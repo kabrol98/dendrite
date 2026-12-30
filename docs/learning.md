@@ -13,7 +13,7 @@ Store three layers separately. Curriculum nodes have stable IDs, aliases and sec
 
 Context builder starts at the selected concept, retrieves one-hop neighbors and ranks by relevant prior attempts, recent exposure and unresolved errors. Use up to three prior observations with IDs. If none qualify, omit personal claims. Show the reason for a recommendation and allow dismissal or correction.
 
-For factual recall, use stable cards per concept, direction and skill. For the first prototype, retry misses after intervening cards and schedule a next-day check. For later scheduling evaluate FSRS using persisted review timestamps and ratings. Keep pending items across restarts. Avoid treating exposure, a reveal or a skipped question as success.
+For factual recall, use stable cards per concept, direction and skill. For the first prototype, bring every reviewed card back: 1 day after a first independent success, then 3, 7, 14 and every 30 days, each counted from the day a due card was answered independently and correctly. An early success changes nothing. Retry misses after 3 other cards, ahead of other due reviews, and check them the next day; the spacing then restarts. For later scheduling evaluate FSRS using persisted review timestamps and ratings. Keep pending items across restarts. Avoid treating exposure, a reveal or a skipped question as success.
 
 Start the trainer with reviewed data for all 20 standard amino acids. Include names, one- and three-letter codes, side-chain classes, reference drawings and charge under stated conditions. Review content before distribution. Do not generate answer keys at runtime for this deck.
 

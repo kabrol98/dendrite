@@ -374,11 +374,14 @@ import Testing
 
         log.append(card("f", right, noon(1, 4)))
         #expect(queue(log).nextCard(at: today, from: deck) == "z")
-        #expect(queue(log).pending.map(\.dueDay) == [tomorrow.localDay])
-        #expect(queue(log).nextCard(at: tomorrow, from: deck) == "f")
+        #expect(queue(log).pending.map(\.cardID) == ["r", "x", "y", "f"])
+        #expect(queue(log).pending.map(\.dueDay) == Array(repeating: tomorrow.localDay, count: 4))
+        #expect(queue(log).pending.map(\.followsMiss) == [false, false, false, true])
+        #expect(queue(log).nextCard(at: tomorrow, from: ["f"]) == "f")
 
         log.append(card("f", right, noon(2)))
-        #expect(queue(log).pending.isEmpty)
+        #expect(queue(log).pending.last?.dueDay == noon(5).localDay)
+        #expect(queue(log).pending.last?.followsMiss == false)
     }
 
     @Test(arguments: [hinted, afterReveal, .skipped, .revealed, wrong])
@@ -396,15 +399,21 @@ import Testing
     }
 
     @Test func missedReverseCardLeavesForwardCardIntact() {
-        let before = queue([card("f", right, noon(1))])
-        #expect(before.pending.isEmpty)
-        #expect(queue([card("f", right, noon(1)), card("r", wrong, noon(1, 1))]).pending.map(\.cardID) == ["r"])
+        let before = queue([card("f", right, noon(1))]).pending
+        let after = queue([card("f", right, noon(1)), card("r", wrong, noon(1, 1))]).pending
+        #expect(before.map(\.followsMiss) == [false])
+        #expect(after.map(\.cardID) == ["f", "r"])
+        #expect(after.map(\.followsMiss) == [false, true])
+        #expect(after[0] == before[0])
     }
 
     @Test func correctingAMissClearsIt() {
         let miss = attempt("1", card: "f", wrong, noon(1))
-        #expect(queue([miss]).pending.count == 1)
-        #expect(queue([miss, attempt("2", card: "f", right, noon(1), corrects: "1")]).pending.isEmpty)
+        #expect(queue([miss]).pending.map(\.followsMiss) == [true])
+        let corrected = queue([miss, attempt("2", card: "f", right, noon(1), corrects: "1")]).pending
+        #expect(corrected.map(\.followsMiss) == [false])
+        #expect(corrected.map(\.cardsUntilRetry) == [nil])
+        #expect(corrected.map(\.reasonObservationID) == ["2"])
     }
 
     @Test func clockChangesDoNotBreakScheduling() {
@@ -413,17 +422,17 @@ import Testing
         var log = [card("f", wrong, ahead)]
         #expect(queue(log).pending[0].isReady(at: noon(1)))
         log += ["r", "x", "y"].enumerated().map { card($1, right, noon(1, $0)) }
-        #expect(queue(log).pending.map(\.cardsUntilRetry) == [0])
+        #expect(queue(log).pending.map(\.cardsUntilRetry) == [0, nil, nil, nil])
 
         log.append(card("f", right, noon(1, 4)))
-        #expect(queue(log).pending.map(\.dueDay) == [noon(2).localDay])
-        #expect(queue(log).pending.first?.cardsUntilRetry == nil)
-        #expect(!queue(log).pending[0].isReady(at: noon(1, 5)))
+        #expect(queue(log).pending.last?.dueDay == noon(2).localDay)
+        #expect(queue(log).pending.last?.cardsUntilRetry == nil)
+        #expect(queue(log).pending.last?.isReady(at: noon(1, 5)) == false)
         log.append(card("f", right, noon(2)))
-        #expect(queue(log).pending.isEmpty)
+        #expect(queue(log).pending.last?.followsMiss == false)
 
         // A success dated in the future does not hide a later miss.
-        #expect(queue([card("f", right, ahead), card("f", wrong, noon(1))]).pending.map(\.cardID) == ["f"])
+        #expect(queue([card("f", right, ahead), card("f", wrong, noon(1))]).pending.map(\.followsMiss) == [true])
     }
 
     @Test func aCorrectionKeepsItsPlaceAmongReviews() {
@@ -444,7 +453,9 @@ import Testing
         #expect(queue(log).nextCard(at: moment("2026-12-02T01:03:00Z", in: zone), from: ["f"]) == nil)
         let tomorrow = moment("2026-12-03T01:00:00Z", in: zone)
         #expect(queue(log).nextCard(at: tomorrow, from: ["f"]) == "f")
-        #expect(queue(log + [card("f", right, tomorrow)]).pending.isEmpty)
+        let passed = queue(log + [card("f", right, tomorrow)]).pending
+        #expect(passed.map(\.followsMiss) == [false])
+        #expect(passed.map(\.dueDay) == [tomorrow.localDay.adding(days: 3)])
     }
 
     @Test func pendingIsLeastRecentlyReviewedFirst() {
@@ -457,8 +468,9 @@ import Testing
     @Test func nextCardStaysWithinTheRequestedCards() {
         let log = [card("f", wrong, noon(1)), card("r", wrong, noon(1, 1)), card("x", right, noon(1, 2))]
         #expect(queue(log).nextCard(at: noon(2), from: ["x", "r", "y"]) == "r")
-        #expect(queue(log).nextCard(at: noon(2), from: ["x", "y"]) == "y")
-        #expect(queue(log).nextCard(at: noon(2), from: ["x"]) == nil)
+        #expect(queue(log).nextCard(at: noon(2), from: ["x", "y"]) == "x")
+        #expect(queue(log).nextCard(at: noon(2), from: ["y"]) == "y")
+        #expect(queue(log).nextCard(at: noon(1, 3), from: ["x"]) == nil)
     }
 
     @Test func schedulerIsReplaceable() {
@@ -470,6 +482,195 @@ import Testing
         let history = StudyHistory([card("f", right, noon(1))])
         #expect(ReviewQueue(history: history, scheduler: Weekly()).pending.map(\.dueDay) == [noon(8).localDay])
         #expect(ReviewQueue(history: StudyHistory([card("f", wrong, noon(1))]),
-                            scheduler: RetryScheduler(interveningCards: 1)).pending[0].cardsUntilRetry == 1)
+                            scheduler: IntervalScheduler(interveningCards: 1)).pending[0].cardsUntilRetry == 1)
+    }
+}
+
+@Suite struct IntervalTests {
+    let start = noon(1)
+
+    /// Noon in New York `days` after 1 December 2026, across month ends and clock changes.
+    func day(_ days: Int, _ minute: Int = 0) -> StudyMoment {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = newYork
+        let date = calendar.date(byAdding: .day, value: days, to: start.instant)!
+        return StudyMoment(date.addingTimeInterval(Double(minute) * 60), in: newYork)
+    }
+    func card(_ id: String, _ response: AttemptResponse, _ at: StudyMoment) -> Observation {
+        attempt("\(id)@\(at.millisecondsSince1970)", card: id, response, at)
+    }
+    func queue(_ log: [Observation]) -> ReviewQueue { ReviewQueue(history: StudyHistory(log)) }
+    /// Days after 1 December that the only card in the log is due.
+    func due(_ log: [Observation]) -> Int? { queue(log).pending.first?.dueDay.days(since: start.localDay) }
+    func successes(_ days: Int...) -> [Observation] { days.map { card("f", right, day($0)) } }
+
+    @Test func successesWhenDueWalkTheIntervalsThenRepeatTheLast() {
+        var log: [Observation] = [], today = 0
+        for interval in [1, 3, 7, 14, 30, 30, 30, 30] {
+            log.append(card("f", right, day(today)))
+            let review = queue(log).pending[0]
+            #expect(!review.followsMiss)
+            #expect(review.reasonObservationID == log.last?.id)
+            #expect(!review.isReady(at: day(today + interval - 1)))
+            #expect(review.isReady(at: day(today + interval)))
+            today += interval
+            #expect(due(log) == today)
+        }
+    }
+
+    @Test func anEarlySuccessChangesNothing() {
+        let log = successes(0, 1)  // Next due on day 4.
+        #expect(due(log) == 4)
+        #expect(due(log + successes(1, 2, 3)) == 4)
+        #expect(due(log + successes(2, 4)) == 11)
+        #expect(due(successes(0, 0)) == 1)
+    }
+
+    @Test func aLateSuccessCountsFromTheDayItWasGiven() {
+        #expect(due(successes(0, 1, 20)) == 27)
+        #expect(due(successes(0, 60)) == 63)
+    }
+
+    @Test(arguments: [wrong, hinted, afterReveal, .skipped, .revealed])
+    func aMissRestartsTheSpacing(_ response: AttemptResponse) {
+        // Missed when due on day 11, and missed early on day 9.
+        for missDay in [11, 9] {
+            var log = successes(0, 1, 4) + [card("f", response, day(missDay))]
+            let review = queue(log).pending[0]
+            #expect(review.followsMiss)
+            #expect(review.reasonObservationID == log.last?.id)
+            #expect(review.cardsUntilRetry == 3)
+            #expect(due(log) == missDay + 1)
+            log.append(card("f", right, day(missDay, 5)))  // The same-day retry.
+            #expect(queue(log).pending[0].followsMiss)
+            #expect(due(log) == missDay + 1)
+            var today = missDay + 1
+            for interval in [3, 7, 14, 30] {
+                log.append(card("f", right, day(today)))
+                today += interval
+                #expect(due(log) == today)
+                #expect(!queue(log).pending[0].followsMiss)
+                #expect(queue(log).pending[0].reasonObservationID == log.last?.id)
+            }
+        }
+    }
+
+    @Test func readyRetriesComeBeforeADueBacklog() {
+        let backlog = (0..<10).map { "b\($0)" }
+        let deck = backlog + ["new"]
+        var log = backlog.enumerated().map { card($1, right, day(0, $0)) }
+        log.append(card("b0", wrong, day(1)))
+        for (index, expected) in ["b1", "b2", "b3", "b0", "b4"].enumerated() {
+            let now = day(1, index + 1)
+            #expect(queue(log).nextCard(at: now, from: deck) == expected)
+            log.append(card(expected, right, now))
+        }
+        #expect(queue(log).nextCard(at: day(1, 9), from: ["new", "b9"]) == "b9")
+    }
+
+    @Test func aMissFromAnEarlierDayKeepsItsPlaceAmongDueReviews() {
+        let log = [card("a", right, day(0)), card("m", wrong, day(0, 1))]
+            + ["x", "y", "z"].enumerated().map { card($1, right, day(0, $0 + 2)) }
+        #expect(queue(log).nextCard(at: day(0, 9), from: ["a", "m"]) == "m")
+        #expect(queue(log).nextCard(at: day(1), from: ["a", "m"]) == "a")
+    }
+
+    @Test func directionsAreScheduledSeparately() {
+        let log = [
+            card("f", right, day(0)), card("r", right, day(0, 1)),
+            card("f", right, day(1)), card("r", wrong, day(1, 1)),
+        ]
+        let pending = queue(log).pending
+        #expect(pending.map(\.cardID) == ["f", "r"])
+        #expect(pending.map(\.dueDay) == [day(4).localDay, day(2).localDay])
+        #expect(pending.map(\.followsMiss) == [false, true])
+    }
+
+    @Test func theWholeAminoAcidDeckReturnsTheNextDay() throws {
+        struct Deck: Decodable {
+            struct Card: Decodable { let id: String }
+            let cards: [Card]
+        }
+        let deck: Deck = try FixtureTests.load("curriculum/amino_acids.json")
+        let ids = deck.cards.map(\.id)
+        #expect(ids.count == 40)
+        var log: [Observation] = []
+        for today in [0, 1] {
+            var seen: [String] = []
+            while seen.count <= ids.count, let next = queue(log).nextCard(at: day(today, seen.count), from: ids) {
+                log.append(card(next, right, day(today, seen.count)))
+                seen.append(next)
+            }
+            #expect(seen == ids)
+        }
+        #expect(queue(log).nextCard(at: day(3), from: ids) == nil)
+    }
+
+    @Test func correctionsAndDeletionsRecomputeTheSchedule() throws {
+        let log = successes(0, 1, 4)
+        #expect(due(log) == 11)
+        // Correcting the middle answer to a miss leaves day 4 as the passed next-day check.
+        let correction = attempt("fix", card: "f", wrong, day(1), corrects: log[1].id)
+        #expect(due(log + [correction]) == 7)
+        let retraction = Observation(
+            id: "gone", topicID: "amino_acids", source: .practice, occurred: day(4), body: .retraction,
+            corrects: log[2].id)
+        #expect(due(log + [retraction]) == 4)
+
+        let store = InMemoryStudyStore()
+        try store.saveCurriculum(sampleCurriculum)
+        try store.saveCards(sampleCards)
+        try store.append(log)
+        try store.deleteObservation(id: log[1].id)
+        #expect(due(store.snapshot().observations) == 7)
+        for id in [log[0].id, log[2].id] { try store.deleteObservation(id: id) }
+        #expect(queue(store.snapshot().observations).nextCard(at: day(4), from: ["f"]) == "f")
+        #expect(queue(store.snapshot().observations).pending.isEmpty)
+    }
+
+    @Test func aClockSetAheadCannotStrandARoutineReview() {
+        // First success logged three months ahead, then the clock is corrected.
+        var log = successes(90)
+        #expect(queue(log).nextCard(at: day(0), from: ["f"]) == "f")
+        log += successes(0)
+        #expect(due(log) == 1)
+        #expect(!queue(log).pending[0].isReady(at: day(0, 1)))
+        #expect(due(log + successes(1)) == 4)
+
+        // The same midway. The answer after the correction restarts the count, not the interval.
+        log = successes(0, 1, 4, 90)
+        #expect(queue(log).pending[0].isReady(at: day(11)))
+        #expect(due(log + successes(11)) == 25)
+        #expect(due(log + successes(11, 25)) == 55)
+    }
+
+    @Test(arguments: [london, kolkata, tokyo]) func travelAloneIsNotADay(_ zone: TimeZone) {
+        // 20:00 in New York is already the next local day in each zone.
+        let first = card("f", right, moment("2026-12-02T01:00:00Z"))
+        let landed = moment("2026-12-02T01:02:00Z", in: zone)
+        #expect(landed.localDay.days(since: first.occurred.localDay) == 1)
+        #expect(!queue([first]).pending[0].isReady(at: landed))
+
+        let log = [first, card("f", right, landed)]
+        #expect(!queue(log).pending[0].isReady(at: moment("2026-12-02T01:03:00Z", in: zone)))
+        let tomorrow = moment("2026-12-03T01:00:00Z", in: zone)
+        #expect(queue(log).pending[0].isReady(at: tomorrow))
+        let passed = queue(log + [card("f", right, tomorrow)]).pending[0]
+        #expect(passed.dueDay == tomorrow.localDay.adding(days: 3))
+        #expect(!passed.isReady(at: moment("2026-12-05T01:00:00Z", in: zone)))
+        #expect(passed.isReady(at: moment("2026-12-06T01:00:00Z", in: zone)))
+    }
+
+    @Test func intervalsAreConfigurable() {
+        func due(_ intervals: [Int], _ log: [Observation]) -> LocalDay? {
+            ReviewQueue(history: StudyHistory(log), scheduler: IntervalScheduler(intervalDays: intervals))
+                .pending.first?.dueDay
+        }
+        #expect(due([2, 5], successes(0)) == day(2).localDay)
+        #expect(due([2, 5], successes(0, 2, 7)) == day(12).localDay)
+        #expect(due([2, 5], [card("f", wrong, day(0))]) == day(2).localDay)
+        // Unusable values fall back to one day.
+        #expect(due([], successes(0, 1)) == day(2).localDay)
+        #expect(due([0, -4], successes(0, 1)) == day(2).localDay)
     }
 }
