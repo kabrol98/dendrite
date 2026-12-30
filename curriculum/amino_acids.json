@@ -1,0 +1,1189 @@
+{
+  "schema_version": 1,
+  "deck_id": "amino_acids",
+  "content_status": "pending human review",
+  "schema_notes": {
+    "ids": "Amino acids: aa.<code3 lowercase>. Cards: aa.<code3 lowercase>.<direction>. Contrasts: contrast.<code3>_<code3>. IDs are stable; never reuse or rename one.",
+    "directions": {
+      "code1_to_name": "Prompt is the one-letter code; answer is the amino acid name.",
+      "name_to_code1": "Prompt is the amino acid name; answer is the one-letter code."
+    },
+    "answers": "A response is correct if it matches any accepted_answers entry, ignoring letter case and surrounding spaces.",
+    "side_chain_classes": {
+      "nonpolar": "Mostly hydrocarbon or hydrogen side chain",
+      "polar_uncharged": "Polar side chain, predominantly neutral at pH 7.4",
+      "acidic": "Side-chain carboxylic acid",
+      "basic": "Side chain with a nitrogen base; describes the group, not its charge at pH 7.4"
+    },
+    "classification_convention": "Four classes. The nonpolar and polar uncharged groups match libretexts and lumen. libretexts puts the other five in one charged polar group; lumen splits them into negatively and positively charged. This deck calls those acidic and basic, because His is basic but mostly neutral at pH 7.4. aromatic is a separate flag, so an amino acid can be both polar and aromatic.",
+    "structure": "SMILES are copied from PubChem and drawn uncharged, with neutral amine and carboxylic acid groups. They fix connectivity and stereochemistry and do not show the form present at pH 7.4. cip gives R/S labels; L-cysteine is R because sulfur changes the priority order.",
+    "ionization": "null means the source table lists no side-chain pKa; the side chain is treated as uncharged at pH 7.4."
+  },
+  "conditions": {
+    "ph": 7.4,
+    "charge_basis": "Side chain only, excluding the alpha-amino and alpha-carboxyl groups. Calculated from pka_free_amino_acid with the Henderson-Hasselbalch equation. mean is the population average to 3 decimals; predominant is mean rounded to the nearest integer.",
+    "pka_free_amino_acid": "Read as free amino acid values because the table lists them beside alpha-amino and alpha-carboxyl pKa values. Source: libretexts. nku values differ by up to about 0.4, which changes no predominant charge. The source table does not state temperature or ionic strength.",
+    "pka_model_peptide": "Residue in a blocked alanine pentapeptide, 0.1 M KCl, 25 C. Source: thurlkill2006. For comparison only.",
+    "pka_folded_protein_mean": "Mean, standard deviation and count of measured values in folded proteins. Source: grimsley2009. For comparison only; an individual residue can differ widely."
+  },
+  "sources": [
+    {
+      "id": "pubchem",
+      "title": "PubChem compound records: SMILES, InChIKey, formula. Each record is at /compound/<pubchem_cid>",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/"
+    },
+    {
+      "id": "rcsb",
+      "title": "RCSB PDB Chemical Component Dictionary: names, codes, SMILES, InChIKey. Each record is at /rest/v1/core/chemcomp/<CODE3>",
+      "url": "https://data.rcsb.org/rest/v1/core/chemcomp/ALA"
+    },
+    {
+      "id": "iupac",
+      "title": "IUPAC-IUB Nomenclature and Symbolism for Amino Acids and Peptides, 3AA-1, Table 1: names, codes, formulas",
+      "url": "https://iupac.qmul.ac.uk/AminoAcid/AA1n2.html"
+    },
+    {
+      "id": "libretexts",
+      "title": "LibreTexts, Principles of Biochemistry 3.1 (H. Jakubowski): primary source for free amino acid pKa and classes",
+      "url": "https://bio.libretexts.org/Courses/Wheaton_College_Massachusetts/Principles_of_Biochemistry/03%3A_Amino_Acids/3.1%3AStructure_and_Property_of_the_Naturally-Occurring_Amino_Acids"
+    },
+    {
+      "id": "nku",
+      "title": "Northern Kentucky University CHE 311 amino acid table: second free amino acid pKa set",
+      "url": "https://nku.edu/~russellk/courses/che311/aminoacids.htm"
+    },
+    {
+      "id": "lumen",
+      "title": "Lumen Learning, Organic and Biochemistry, Properties of Amino Acids, Table 18.2: second classification source",
+      "url": "https://courses.lumenlearning.com/suny-orgbiochemistry/chapter/properties-of-amino-acids/"
+    },
+    {
+      "id": "guelph",
+      "title": "University of Guelph BIOC*2580, Amino Acid Properties: differing polarity classification; fractional charge method",
+      "url": "https://ecampusontario.pressbooks.pub/bioc2580/?p=50"
+    },
+    {
+      "id": "libretexts_remix",
+      "title": "LibreTexts Biochem Remix 3.01: groups Tyr with the nonpolar aromatics",
+      "url": "https://bio.libretexts.org/Workbench/Biochem_Remix_Acevedo/03%3A_Amino_Acids_Peptides_and_Proteins/3.01%3A_Amino_Acids_and_Peptides"
+    },
+    {
+      "id": "thurlkill2006",
+      "title": "Thurlkill et al. 2006, alanine pentapeptide pKa values, 0.1 M KCl, 25 C (abstract read)",
+      "url": "https://doi.org/10.1110/ps.051840806"
+    },
+    {
+      "id": "grimsley2009",
+      "title": "Grimsley, Scholtz and Pace 2009, measured pKa values in folded proteins (abstract read)",
+      "url": "https://doi.org/10.1002/pro.19"
+    },
+    {
+      "id": "fitch2015",
+      "title": "Fitch et al. 2015, arginine pKa 13.8 +/- 0.1 (abstract read)",
+      "url": "https://doi.org/10.1002/pro.2647"
+    }
+  ],
+  "amino_acids": [
+    {
+      "id": "aa.ala",
+      "name": "Alanine",
+      "aliases": [],
+      "code3": "Ala",
+      "code1": "A",
+      "side_chain_class": "nonpolar",
+      "aromatic": false,
+      "classification_note": null,
+      "side_chain": "Methyl group (-CH3)",
+      "structure": {
+        "smiles": "C[C@@H](C(=O)O)N",
+        "formula": "C3H7NO2",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "QNAYBMKLOCPYGJ-REOHCLBHSA-N",
+        "pubchem_cid": 5950
+      },
+      "ionization": null,
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "id": "aa.arg",
+      "name": "Arginine",
+      "aliases": [],
+      "code3": "Arg",
+      "code1": "R",
+      "side_chain_class": "basic",
+      "aromatic": false,
+      "classification_note": null,
+      "side_chain": "Three-carbon chain ending in a guanidinium group (guanidino when neutral)",
+      "structure": {
+        "smiles": "C(C[C@@H](C(=O)O)N)CN=C(N)N",
+        "formula": "C6H14N4O2",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "ODKSFYDXXFIFQN-BYPYZUCNSA-N",
+        "pubchem_cid": 6322
+      },
+      "ionization": {
+        "group": "guanidinium",
+        "charge_protonated": 1,
+        "charge_deprotonated": 0,
+        "pka_free_amino_acid": 12.48,
+        "pka_model_peptide": null,
+        "pka_folded_protein_mean": null,
+        "note": "The textbook value 12.48 is used. Fitch et al. (2015) measured 13.8 +/- 0.1. The charge at pH 7.4 is +1 with either value."
+      },
+      "charge_ph_7_4": {
+        "predominant": 1,
+        "mean": 1.0
+      }
+    },
+    {
+      "id": "aa.asn",
+      "name": "Asparagine",
+      "aliases": [],
+      "code3": "Asn",
+      "code1": "N",
+      "side_chain_class": "polar_uncharged",
+      "aromatic": false,
+      "classification_note": null,
+      "side_chain": "One CH2 ending in a carboxamide (-CH2-CO-NH2)",
+      "structure": {
+        "smiles": "C([C@@H](C(=O)O)N)C(=O)N",
+        "formula": "C4H8N2O3",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "DCXYFEDJOCDNAF-REOHCLBHSA-N",
+        "pubchem_cid": 6267
+      },
+      "ionization": null,
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "id": "aa.asp",
+      "name": "Aspartic acid",
+      "aliases": [
+        "Aspartate"
+      ],
+      "code3": "Asp",
+      "code1": "D",
+      "side_chain_class": "acidic",
+      "aromatic": false,
+      "classification_note": null,
+      "side_chain": "One CH2 ending in a carboxylic acid; carboxylate (-CH2-COO-) at pH 7.4",
+      "structure": {
+        "smiles": "C([C@@H](C(=O)O)N)C(=O)O",
+        "formula": "C4H7NO4",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "CKLJMWTZIZZHCS-REOHCLBHSA-N",
+        "pubchem_cid": 5960
+      },
+      "ionization": {
+        "group": "carboxylic acid",
+        "charge_protonated": 0,
+        "charge_deprotonated": -1,
+        "pka_free_amino_acid": 3.9,
+        "pka_model_peptide": 3.67,
+        "pka_folded_protein_mean": {
+          "mean": 3.5,
+          "sd": 1.2,
+          "n": 139
+        }
+      },
+      "charge_ph_7_4": {
+        "predominant": -1,
+        "mean": -1.0
+      }
+    },
+    {
+      "id": "aa.cys",
+      "name": "Cysteine",
+      "aliases": [],
+      "code3": "Cys",
+      "code1": "C",
+      "side_chain_class": "polar_uncharged",
+      "aromatic": false,
+      "classification_note": "Classed polar uncharged, following both classification sources. The thiol is only weakly polar, so some courses call cysteine moderately nonpolar. It is ionizable, but the free amino acid side chain is mostly neutral at pH 7.4; reactive cysteines in proteins can have much lower pKa values.",
+      "side_chain": "CH2 bearing a thiol (-CH2-SH)",
+      "structure": {
+        "smiles": "C([C@@H](C(=O)O)N)S",
+        "formula": "C3H7NO2S",
+        "chirality": "L",
+        "cip": {
+          "alpha": "R"
+        },
+        "inchikey": "XUJNEKJLAYXESH-REOHCLBHSA-N",
+        "pubchem_cid": 5862
+      },
+      "ionization": {
+        "group": "thiol",
+        "charge_protonated": 0,
+        "charge_deprotonated": -1,
+        "pka_free_amino_acid": 8.37,
+        "pka_model_peptide": 8.55,
+        "pka_folded_protein_mean": {
+          "mean": 6.8,
+          "sd": 2.7,
+          "n": 25
+        },
+        "note": "The folded-protein mean is far below the free value and has a wide spread (25 measurements). Do not use it as a typical cysteine value."
+      },
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": -0.097
+      }
+    },
+    {
+      "id": "aa.gln",
+      "name": "Glutamine",
+      "aliases": [],
+      "code3": "Gln",
+      "code1": "Q",
+      "side_chain_class": "polar_uncharged",
+      "aromatic": false,
+      "classification_note": null,
+      "side_chain": "Two CH2 groups ending in a carboxamide (-CH2-CH2-CO-NH2)",
+      "structure": {
+        "smiles": "C(CC(=O)N)[C@@H](C(=O)O)N",
+        "formula": "C5H10N2O3",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "ZDXPYRJPNDTMRX-VKHMYHEASA-N",
+        "pubchem_cid": 5961
+      },
+      "ionization": null,
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "id": "aa.glu",
+      "name": "Glutamic acid",
+      "aliases": [
+        "Glutamate"
+      ],
+      "code3": "Glu",
+      "code1": "E",
+      "side_chain_class": "acidic",
+      "aromatic": false,
+      "classification_note": null,
+      "side_chain": "Two CH2 groups ending in a carboxylic acid; carboxylate (-CH2-CH2-COO-) at pH 7.4",
+      "structure": {
+        "smiles": "C(CC(=O)O)[C@@H](C(=O)O)N",
+        "formula": "C5H9NO4",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "WHUUTDBJXJRKMK-VKHMYHEASA-N",
+        "pubchem_cid": 33032
+      },
+      "ionization": {
+        "group": "carboxylic acid",
+        "charge_protonated": 0,
+        "charge_deprotonated": -1,
+        "pka_free_amino_acid": 4.07,
+        "pka_model_peptide": 4.25,
+        "pka_folded_protein_mean": {
+          "mean": 4.2,
+          "sd": 0.9,
+          "n": 153
+        }
+      },
+      "charge_ph_7_4": {
+        "predominant": -1,
+        "mean": -1.0
+      }
+    },
+    {
+      "id": "aa.gly",
+      "name": "Glycine",
+      "aliases": [],
+      "code3": "Gly",
+      "code1": "G",
+      "side_chain_class": "nonpolar",
+      "aromatic": false,
+      "classification_note": "Classed nonpolar, following both classification sources. With only H as its side chain it has little hydrophobic character, so some courses place it with polar residues or in its own group. It is the only achiral standard amino acid.",
+      "side_chain": "A single hydrogen atom (-H)",
+      "structure": {
+        "smiles": "C(C(=O)O)N",
+        "formula": "C2H5NO2",
+        "chirality": "achiral",
+        "cip": null,
+        "inchikey": "DHMQDGOQFOQNFH-UHFFFAOYSA-N",
+        "pubchem_cid": 750
+      },
+      "ionization": null,
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "id": "aa.his",
+      "name": "Histidine",
+      "aliases": [],
+      "code3": "His",
+      "code1": "H",
+      "side_chain_class": "basic",
+      "aromatic": true,
+      "classification_note": "Classed basic, but the free amino acid side chain is mostly neutral at pH 7.4 because its pKa is near 6. Many tables list it as positively charged. Its class and its charge at pH 7.4 are therefore stored separately. The aromatic flag refers to the imidazole ring; many courses list only Phe, Tyr and Trp as the aromatic amino acids.",
+      "side_chain": "CH2 bearing an imidazole ring",
+      "structure": {
+        "smiles": "C1=C(NC=N1)C[C@@H](C(=O)O)N",
+        "formula": "C6H9N3O2",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "HNDVDQJCIGZPNO-YFKPBYRVSA-N",
+        "pubchem_cid": 6274
+      },
+      "ionization": {
+        "group": "imidazolium",
+        "charge_protonated": 1,
+        "charge_deprotonated": 0,
+        "pka_free_amino_acid": 6.04,
+        "pka_model_peptide": 6.54,
+        "pka_folded_protein_mean": {
+          "mean": 6.6,
+          "sd": 1.0,
+          "n": 131
+        }
+      },
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": 0.042
+      }
+    },
+    {
+      "id": "aa.ile",
+      "name": "Isoleucine",
+      "aliases": [],
+      "code3": "Ile",
+      "code1": "I",
+      "side_chain_class": "nonpolar",
+      "aromatic": false,
+      "classification_note": null,
+      "side_chain": "sec-Butyl group, branched at the beta carbon (-CH(CH3)-CH2-CH3)",
+      "structure": {
+        "smiles": "CC[C@H](C)[C@@H](C(=O)O)N",
+        "formula": "C6H13NO2",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S",
+          "beta": "S"
+        },
+        "inchikey": "AGPKZVBTJJNPAG-WHFBIAKZSA-N",
+        "pubchem_cid": 6306
+      },
+      "ionization": null,
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "id": "aa.leu",
+      "name": "Leucine",
+      "aliases": [],
+      "code3": "Leu",
+      "code1": "L",
+      "side_chain_class": "nonpolar",
+      "aromatic": false,
+      "classification_note": null,
+      "side_chain": "Isobutyl group, branched at the gamma carbon (-CH2-CH(CH3)2)",
+      "structure": {
+        "smiles": "CC(C)C[C@@H](C(=O)O)N",
+        "formula": "C6H13NO2",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "ROHFNLRQFUQHCH-YFKPBYRVSA-N",
+        "pubchem_cid": 6106
+      },
+      "ionization": null,
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "id": "aa.lys",
+      "name": "Lysine",
+      "aliases": [],
+      "code3": "Lys",
+      "code1": "K",
+      "side_chain_class": "basic",
+      "aromatic": false,
+      "classification_note": null,
+      "side_chain": "Four CH2 groups ending in a primary amine; ammonium (-NH3+) at pH 7.4",
+      "structure": {
+        "smiles": "C(CCN)C[C@@H](C(=O)O)N",
+        "formula": "C6H14N2O2",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "KDXKERNSBIXSRK-YFKPBYRVSA-N",
+        "pubchem_cid": 5962
+      },
+      "ionization": {
+        "group": "ammonium",
+        "charge_protonated": 1,
+        "charge_deprotonated": 0,
+        "pka_free_amino_acid": 10.54,
+        "pka_model_peptide": 10.4,
+        "pka_folded_protein_mean": {
+          "mean": 10.5,
+          "sd": 1.1,
+          "n": 35
+        }
+      },
+      "charge_ph_7_4": {
+        "predominant": 1,
+        "mean": 0.999
+      }
+    },
+    {
+      "id": "aa.met",
+      "name": "Methionine",
+      "aliases": [],
+      "code3": "Met",
+      "code1": "M",
+      "side_chain_class": "nonpolar",
+      "aromatic": false,
+      "classification_note": "Classed nonpolar. It contains sulfur, but as a thioether with no S-H group, unlike cysteine.",
+      "side_chain": "Two CH2 groups, then a methyl thioether (-CH2-CH2-S-CH3)",
+      "structure": {
+        "smiles": "CSCC[C@@H](C(=O)O)N",
+        "formula": "C5H11NO2S",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "FFEARJCKVFRZRR-BYPYZUCNSA-N",
+        "pubchem_cid": 6137
+      },
+      "ionization": null,
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "id": "aa.phe",
+      "name": "Phenylalanine",
+      "aliases": [],
+      "code3": "Phe",
+      "code1": "F",
+      "side_chain_class": "nonpolar",
+      "aromatic": true,
+      "classification_note": null,
+      "side_chain": "Benzyl group (CH2 bearing a phenyl ring)",
+      "structure": {
+        "smiles": "C1=CC=C(C=C1)C[C@@H](C(=O)O)N",
+        "formula": "C9H11NO2",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "COLNVLDHVKWLRT-QMMMGPOBSA-N",
+        "pubchem_cid": 6140
+      },
+      "ionization": null,
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "id": "aa.pro",
+      "name": "Proline",
+      "aliases": [],
+      "code3": "Pro",
+      "code1": "P",
+      "side_chain_class": "nonpolar",
+      "aromatic": false,
+      "classification_note": "Classed nonpolar. Its amine is secondary; older texts call it an imino acid. Some courses put it in a special-case group.",
+      "side_chain": "Three CH2 groups that close a ring onto the backbone nitrogen (pyrrolidine)",
+      "structure": {
+        "smiles": "C1C[C@H](NC1)C(=O)O",
+        "formula": "C5H9NO2",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "ONIBWKKTOPOVIA-BYPYZUCNSA-N",
+        "pubchem_cid": 145742
+      },
+      "ionization": null,
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "id": "aa.ser",
+      "name": "Serine",
+      "aliases": [],
+      "code3": "Ser",
+      "code1": "S",
+      "side_chain_class": "polar_uncharged",
+      "aromatic": false,
+      "classification_note": null,
+      "side_chain": "CH2 bearing a hydroxyl (-CH2-OH)",
+      "structure": {
+        "smiles": "C([C@@H](C(=O)O)N)O",
+        "formula": "C3H7NO3",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "MTCFGRXMJLQNBG-REOHCLBHSA-N",
+        "pubchem_cid": 5951
+      },
+      "ionization": null,
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "id": "aa.thr",
+      "name": "Threonine",
+      "aliases": [],
+      "code3": "Thr",
+      "code1": "T",
+      "side_chain_class": "polar_uncharged",
+      "aromatic": false,
+      "classification_note": null,
+      "side_chain": "Beta carbon bearing a hydroxyl and a methyl (-CH(OH)-CH3)",
+      "structure": {
+        "smiles": "C[C@H]([C@@H](C(=O)O)N)O",
+        "formula": "C4H9NO3",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S",
+          "beta": "R"
+        },
+        "inchikey": "AYFVYJQAPQTCCC-GBXIJSLDSA-N",
+        "pubchem_cid": 6288
+      },
+      "ionization": null,
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "id": "aa.trp",
+      "name": "Tryptophan",
+      "aliases": [],
+      "code3": "Trp",
+      "code1": "W",
+      "side_chain_class": "nonpolar",
+      "aromatic": true,
+      "classification_note": "Classed nonpolar and flagged aromatic. The indole N-H can donate a hydrogen bond, so some courses call it moderately nonpolar. The indole nitrogen is not basic.",
+      "side_chain": "CH2 bearing an indole ring system",
+      "structure": {
+        "smiles": "C1=CC=C2C(=C1)C(=CN2)C[C@@H](C(=O)O)N",
+        "formula": "C11H12N2O2",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "QIVBCDIJIAJPQS-VIFPVBQESA-N",
+        "pubchem_cid": 6305
+      },
+      "ionization": null,
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": 0.0
+      }
+    },
+    {
+      "id": "aa.tyr",
+      "name": "Tyrosine",
+      "aliases": [],
+      "code3": "Tyr",
+      "code1": "Y",
+      "side_chain_class": "polar_uncharged",
+      "aromatic": true,
+      "classification_note": "Classed polar uncharged because of its phenol hydroxyl, and flagged aromatic. Other courses group it with Phe and Trp as aromatic or nonpolar. It is ionizable but neutral at pH 7.4.",
+      "side_chain": "CH2 bearing a phenol ring",
+      "structure": {
+        "smiles": "C1=CC(=CC=C1C[C@@H](C(=O)O)N)O",
+        "formula": "C9H11NO3",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "OUYCCCASQSFEME-QMMMGPOBSA-N",
+        "pubchem_cid": 6057
+      },
+      "ionization": {
+        "group": "phenol",
+        "charge_protonated": 0,
+        "charge_deprotonated": -1,
+        "pka_free_amino_acid": 10.46,
+        "pka_model_peptide": 9.84,
+        "pka_folded_protein_mean": {
+          "mean": 10.3,
+          "sd": 1.2,
+          "n": 20
+        }
+      },
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": -0.001
+      }
+    },
+    {
+      "id": "aa.val",
+      "name": "Valine",
+      "aliases": [],
+      "code3": "Val",
+      "code1": "V",
+      "side_chain_class": "nonpolar",
+      "aromatic": false,
+      "classification_note": null,
+      "side_chain": "Isopropyl group (-CH(CH3)2)",
+      "structure": {
+        "smiles": "CC(C)[C@@H](C(=O)O)N",
+        "formula": "C5H11NO2",
+        "chirality": "L",
+        "cip": {
+          "alpha": "S"
+        },
+        "inchikey": "KZSNJWFQEVHDMF-BYPYZUCNSA-N",
+        "pubchem_cid": 6287
+      },
+      "ionization": null,
+      "charge_ph_7_4": {
+        "predominant": 0,
+        "mean": 0.0
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "aa.ala.code1_to_name",
+      "amino_acid_id": "aa.ala",
+      "direction": "code1_to_name",
+      "prompt": "A",
+      "answer": "Alanine",
+      "accepted_answers": [
+        "Alanine"
+      ]
+    },
+    {
+      "id": "aa.ala.name_to_code1",
+      "amino_acid_id": "aa.ala",
+      "direction": "name_to_code1",
+      "prompt": "Alanine",
+      "answer": "A",
+      "accepted_answers": [
+        "A"
+      ]
+    },
+    {
+      "id": "aa.arg.code1_to_name",
+      "amino_acid_id": "aa.arg",
+      "direction": "code1_to_name",
+      "prompt": "R",
+      "answer": "Arginine",
+      "accepted_answers": [
+        "Arginine"
+      ]
+    },
+    {
+      "id": "aa.arg.name_to_code1",
+      "amino_acid_id": "aa.arg",
+      "direction": "name_to_code1",
+      "prompt": "Arginine",
+      "answer": "R",
+      "accepted_answers": [
+        "R"
+      ]
+    },
+    {
+      "id": "aa.asn.code1_to_name",
+      "amino_acid_id": "aa.asn",
+      "direction": "code1_to_name",
+      "prompt": "N",
+      "answer": "Asparagine",
+      "accepted_answers": [
+        "Asparagine"
+      ]
+    },
+    {
+      "id": "aa.asn.name_to_code1",
+      "amino_acid_id": "aa.asn",
+      "direction": "name_to_code1",
+      "prompt": "Asparagine",
+      "answer": "N",
+      "accepted_answers": [
+        "N"
+      ]
+    },
+    {
+      "id": "aa.asp.code1_to_name",
+      "amino_acid_id": "aa.asp",
+      "direction": "code1_to_name",
+      "prompt": "D",
+      "answer": "Aspartic acid",
+      "accepted_answers": [
+        "Aspartic acid",
+        "Aspartate"
+      ]
+    },
+    {
+      "id": "aa.asp.name_to_code1",
+      "amino_acid_id": "aa.asp",
+      "direction": "name_to_code1",
+      "prompt": "Aspartic acid (aspartate)",
+      "answer": "D",
+      "accepted_answers": [
+        "D"
+      ]
+    },
+    {
+      "id": "aa.cys.code1_to_name",
+      "amino_acid_id": "aa.cys",
+      "direction": "code1_to_name",
+      "prompt": "C",
+      "answer": "Cysteine",
+      "accepted_answers": [
+        "Cysteine"
+      ]
+    },
+    {
+      "id": "aa.cys.name_to_code1",
+      "amino_acid_id": "aa.cys",
+      "direction": "name_to_code1",
+      "prompt": "Cysteine",
+      "answer": "C",
+      "accepted_answers": [
+        "C"
+      ]
+    },
+    {
+      "id": "aa.gln.code1_to_name",
+      "amino_acid_id": "aa.gln",
+      "direction": "code1_to_name",
+      "prompt": "Q",
+      "answer": "Glutamine",
+      "accepted_answers": [
+        "Glutamine"
+      ]
+    },
+    {
+      "id": "aa.gln.name_to_code1",
+      "amino_acid_id": "aa.gln",
+      "direction": "name_to_code1",
+      "prompt": "Glutamine",
+      "answer": "Q",
+      "accepted_answers": [
+        "Q"
+      ]
+    },
+    {
+      "id": "aa.glu.code1_to_name",
+      "amino_acid_id": "aa.glu",
+      "direction": "code1_to_name",
+      "prompt": "E",
+      "answer": "Glutamic acid",
+      "accepted_answers": [
+        "Glutamic acid",
+        "Glutamate"
+      ]
+    },
+    {
+      "id": "aa.glu.name_to_code1",
+      "amino_acid_id": "aa.glu",
+      "direction": "name_to_code1",
+      "prompt": "Glutamic acid (glutamate)",
+      "answer": "E",
+      "accepted_answers": [
+        "E"
+      ]
+    },
+    {
+      "id": "aa.gly.code1_to_name",
+      "amino_acid_id": "aa.gly",
+      "direction": "code1_to_name",
+      "prompt": "G",
+      "answer": "Glycine",
+      "accepted_answers": [
+        "Glycine"
+      ]
+    },
+    {
+      "id": "aa.gly.name_to_code1",
+      "amino_acid_id": "aa.gly",
+      "direction": "name_to_code1",
+      "prompt": "Glycine",
+      "answer": "G",
+      "accepted_answers": [
+        "G"
+      ]
+    },
+    {
+      "id": "aa.his.code1_to_name",
+      "amino_acid_id": "aa.his",
+      "direction": "code1_to_name",
+      "prompt": "H",
+      "answer": "Histidine",
+      "accepted_answers": [
+        "Histidine"
+      ]
+    },
+    {
+      "id": "aa.his.name_to_code1",
+      "amino_acid_id": "aa.his",
+      "direction": "name_to_code1",
+      "prompt": "Histidine",
+      "answer": "H",
+      "accepted_answers": [
+        "H"
+      ]
+    },
+    {
+      "id": "aa.ile.code1_to_name",
+      "amino_acid_id": "aa.ile",
+      "direction": "code1_to_name",
+      "prompt": "I",
+      "answer": "Isoleucine",
+      "accepted_answers": [
+        "Isoleucine"
+      ]
+    },
+    {
+      "id": "aa.ile.name_to_code1",
+      "amino_acid_id": "aa.ile",
+      "direction": "name_to_code1",
+      "prompt": "Isoleucine",
+      "answer": "I",
+      "accepted_answers": [
+        "I"
+      ]
+    },
+    {
+      "id": "aa.leu.code1_to_name",
+      "amino_acid_id": "aa.leu",
+      "direction": "code1_to_name",
+      "prompt": "L",
+      "answer": "Leucine",
+      "accepted_answers": [
+        "Leucine"
+      ]
+    },
+    {
+      "id": "aa.leu.name_to_code1",
+      "amino_acid_id": "aa.leu",
+      "direction": "name_to_code1",
+      "prompt": "Leucine",
+      "answer": "L",
+      "accepted_answers": [
+        "L"
+      ]
+    },
+    {
+      "id": "aa.lys.code1_to_name",
+      "amino_acid_id": "aa.lys",
+      "direction": "code1_to_name",
+      "prompt": "K",
+      "answer": "Lysine",
+      "accepted_answers": [
+        "Lysine"
+      ]
+    },
+    {
+      "id": "aa.lys.name_to_code1",
+      "amino_acid_id": "aa.lys",
+      "direction": "name_to_code1",
+      "prompt": "Lysine",
+      "answer": "K",
+      "accepted_answers": [
+        "K"
+      ]
+    },
+    {
+      "id": "aa.met.code1_to_name",
+      "amino_acid_id": "aa.met",
+      "direction": "code1_to_name",
+      "prompt": "M",
+      "answer": "Methionine",
+      "accepted_answers": [
+        "Methionine"
+      ]
+    },
+    {
+      "id": "aa.met.name_to_code1",
+      "amino_acid_id": "aa.met",
+      "direction": "name_to_code1",
+      "prompt": "Methionine",
+      "answer": "M",
+      "accepted_answers": [
+        "M"
+      ]
+    },
+    {
+      "id": "aa.phe.code1_to_name",
+      "amino_acid_id": "aa.phe",
+      "direction": "code1_to_name",
+      "prompt": "F",
+      "answer": "Phenylalanine",
+      "accepted_answers": [
+        "Phenylalanine"
+      ]
+    },
+    {
+      "id": "aa.phe.name_to_code1",
+      "amino_acid_id": "aa.phe",
+      "direction": "name_to_code1",
+      "prompt": "Phenylalanine",
+      "answer": "F",
+      "accepted_answers": [
+        "F"
+      ]
+    },
+    {
+      "id": "aa.pro.code1_to_name",
+      "amino_acid_id": "aa.pro",
+      "direction": "code1_to_name",
+      "prompt": "P",
+      "answer": "Proline",
+      "accepted_answers": [
+        "Proline"
+      ]
+    },
+    {
+      "id": "aa.pro.name_to_code1",
+      "amino_acid_id": "aa.pro",
+      "direction": "name_to_code1",
+      "prompt": "Proline",
+      "answer": "P",
+      "accepted_answers": [
+        "P"
+      ]
+    },
+    {
+      "id": "aa.ser.code1_to_name",
+      "amino_acid_id": "aa.ser",
+      "direction": "code1_to_name",
+      "prompt": "S",
+      "answer": "Serine",
+      "accepted_answers": [
+        "Serine"
+      ]
+    },
+    {
+      "id": "aa.ser.name_to_code1",
+      "amino_acid_id": "aa.ser",
+      "direction": "name_to_code1",
+      "prompt": "Serine",
+      "answer": "S",
+      "accepted_answers": [
+        "S"
+      ]
+    },
+    {
+      "id": "aa.thr.code1_to_name",
+      "amino_acid_id": "aa.thr",
+      "direction": "code1_to_name",
+      "prompt": "T",
+      "answer": "Threonine",
+      "accepted_answers": [
+        "Threonine"
+      ]
+    },
+    {
+      "id": "aa.thr.name_to_code1",
+      "amino_acid_id": "aa.thr",
+      "direction": "name_to_code1",
+      "prompt": "Threonine",
+      "answer": "T",
+      "accepted_answers": [
+        "T"
+      ]
+    },
+    {
+      "id": "aa.trp.code1_to_name",
+      "amino_acid_id": "aa.trp",
+      "direction": "code1_to_name",
+      "prompt": "W",
+      "answer": "Tryptophan",
+      "accepted_answers": [
+        "Tryptophan"
+      ]
+    },
+    {
+      "id": "aa.trp.name_to_code1",
+      "amino_acid_id": "aa.trp",
+      "direction": "name_to_code1",
+      "prompt": "Tryptophan",
+      "answer": "W",
+      "accepted_answers": [
+        "W"
+      ]
+    },
+    {
+      "id": "aa.tyr.code1_to_name",
+      "amino_acid_id": "aa.tyr",
+      "direction": "code1_to_name",
+      "prompt": "Y",
+      "answer": "Tyrosine",
+      "accepted_answers": [
+        "Tyrosine"
+      ]
+    },
+    {
+      "id": "aa.tyr.name_to_code1",
+      "amino_acid_id": "aa.tyr",
+      "direction": "name_to_code1",
+      "prompt": "Tyrosine",
+      "answer": "Y",
+      "accepted_answers": [
+        "Y"
+      ]
+    },
+    {
+      "id": "aa.val.code1_to_name",
+      "amino_acid_id": "aa.val",
+      "direction": "code1_to_name",
+      "prompt": "V",
+      "answer": "Valine",
+      "accepted_answers": [
+        "Valine"
+      ]
+    },
+    {
+      "id": "aa.val.name_to_code1",
+      "amino_acid_id": "aa.val",
+      "direction": "name_to_code1",
+      "prompt": "Valine",
+      "answer": "V",
+      "accepted_answers": [
+        "V"
+      ]
+    }
+  ],
+  "contrasts": [
+    {
+      "id": "contrast.asp_asn",
+      "amino_acid_ids": [
+        "aa.asp",
+        "aa.asn"
+      ],
+      "note": "Asp (D) ends in a carboxylic acid, which is a carboxylate with charge -1 at pH 7.4. Asn (N) is its amide: neutral, and not ionizable at physiological pH. Same chain length, different charge."
+    },
+    {
+      "id": "contrast.glu_gln",
+      "amino_acid_ids": [
+        "aa.glu",
+        "aa.gln"
+      ],
+      "note": "Glu (E) ends in a carboxylic acid, which is a carboxylate with charge -1 at pH 7.4. Gln (Q) is its amide: neutral, and not ionizable at physiological pH. Same chain length, different charge."
+    },
+    {
+      "id": "contrast.asp_glu",
+      "amino_acid_ids": [
+        "aa.asp",
+        "aa.glu"
+      ],
+      "note": "Both are carboxylates with charge -1 at pH 7.4. Asp (D) has one side-chain CH2; Glu (E) has two."
+    },
+    {
+      "id": "contrast.asn_gln",
+      "amino_acid_ids": [
+        "aa.asn",
+        "aa.gln"
+      ],
+      "note": "Both are neutral amides. Asn (N) has one side-chain CH2; Gln (Q) has two."
+    },
+    {
+      "id": "contrast.leu_ile",
+      "amino_acid_ids": [
+        "aa.leu",
+        "aa.ile"
+      ],
+      "note": "Constitutional isomers, both C6H13NO2 and nonpolar. Leu (L) branches at the gamma carbon. Ile (I) branches at the beta carbon, which carries four different groups (H, CH3, C2H5 and the alpha carbon), so it is a second stereocenter. Val also branches there, but its two methyls are identical, so it has only one stereocenter."
+    },
+    {
+      "id": "contrast.leu_lys",
+      "amino_acid_ids": [
+        "aa.leu",
+        "aa.lys"
+      ],
+      "note": "The codes are easy to swap: L is leucine, K is lysine. Leu is nonpolar and neutral; Lys carries +1 at pH 7.4."
+    },
+    {
+      "id": "contrast.lys_arg",
+      "amino_acid_ids": [
+        "aa.lys",
+        "aa.arg"
+      ],
+      "note": "Both carry +1 at pH 7.4. Lys (K) ends in an ammonium group; Arg (R) ends in a guanidinium group and has the higher pKa."
+    },
+    {
+      "id": "contrast.arg_his",
+      "amino_acid_ids": [
+        "aa.arg",
+        "aa.his"
+      ],
+      "note": "Both are classed as basic. Arg (R) stays +1 at pH 7.4. His (H), with a pKa near 6 as a free amino acid, is mostly neutral at pH 7.4."
+    },
+    {
+      "id": "contrast.phe_tyr",
+      "amino_acid_ids": [
+        "aa.phe",
+        "aa.tyr"
+      ],
+      "note": "Tyr (Y) is Phe (F) with a hydroxyl on the ring. The hydroxyl makes Tyr more polar and ionizable, though it is neutral at pH 7.4."
+    },
+    {
+      "id": "contrast.tyr_trp",
+      "amino_acid_ids": [
+        "aa.tyr",
+        "aa.trp"
+      ],
+      "note": "Tyr (Y) has a phenol, a single ring with a hydroxyl. Trp (W) has an indole, two fused rings containing an N-H."
+    },
+    {
+      "id": "contrast.ser_thr",
+      "amino_acid_ids": [
+        "aa.ser",
+        "aa.thr"
+      ],
+      "note": "Both have a hydroxyl on the beta carbon. Thr (T) also has a methyl there, which gives it a second stereocenter."
+    },
+    {
+      "id": "contrast.cys_met",
+      "amino_acid_ids": [
+        "aa.cys",
+        "aa.met"
+      ],
+      "note": "Both contain sulfur. Cys (C) has a thiol (S-H), which is ionizable. Met (M) has a thioether (C-S-C), which has no S-H to ionize."
+    }
+  ]
+}
