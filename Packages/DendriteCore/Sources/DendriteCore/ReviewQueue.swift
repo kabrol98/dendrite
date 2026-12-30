@@ -4,11 +4,16 @@ public struct ReviewPlan: Hashable, Sendable {
     public var dueAfterDays: Int
     /// Show again before the due day, once this many other reviews have followed the card's last one.
     public var retryAfterCards: Int?
+    /// The review checks a card whose last miss has not been cleared yet, rather than a known card.
+    public var followsMiss: Bool
 
-    public init(anchor: StudyMoment, dueAfterDays: Int, retryAfterCards: Int? = nil) {
+    public init(
+        anchor: StudyMoment, dueAfterDays: Int, retryAfterCards: Int? = nil, followsMiss: Bool = false
+    ) {
         self.anchor = anchor
         self.dueAfterDays = dueAfterDays
         self.retryAfterCards = retryAfterCards
+        self.followsMiss = followsMiss
     }
 }
 
@@ -20,39 +25,55 @@ public protocol ReviewScheduler: Sendable {
     func plan(for history: [Review]) -> ReviewPlan?
 }
 
-/// Anything but an independent success is retried after some other cards and checked on a
-/// later day. Only an independent success on or after the check day clears it. The check counts
-/// from the earliest moment since the miss, in case the miss was logged with the clock ahead.
-public struct RetryScheduler: ReviewScheduler {
-    public var interveningCards: Int
-    public var checkAfterDays: Int
+/// Brings every reviewed card back at growing intervals. An independent success given when the
+/// card is due starts the next interval, and the last interval repeats. An earlier success changes
+/// nothing. Anything else is a miss: the card is retried after some other cards and the intervals
+/// start over, so the first one is also the wait before a missed card is checked.
+///
+/// Days count from the answer that started the interval. If a later answer has an earlier time,
+/// the clock was ahead before, so they count from that answer instead.
+public struct IntervalScheduler: ReviewScheduler {
+    /// In days, never empty and each at least 1.
+    public let intervalDays: [Int]
+    public let interveningCards: Int
 
-    public init(interveningCards: Int = 3, checkAfterDays: Int = 1) {
+    public init(intervalDays: [Int] = [1, 3, 7, 14, 30], interveningCards: Int = 3) {
+        self.intervalDays = intervalDays.isEmpty ? [1] : intervalDays.map { max(1, $0) }
         self.interveningCards = max(0, interveningCards)
-        self.checkAfterDays = max(1, checkAfterDays)
     }
 
     public func plan(for history: [Review]) -> ReviewPlan? {
-        guard let miss = history.lastIndex(where: { !$0.response.isIndependentSuccess }) else { return nil }
-        var anchor = history[miss].moment
-        let successes = history[(miss + 1)...]
-        for moment in successes.map(\.moment) {
-            if moment.days(since: anchor) >= checkAfterDays { return nil }
-            if moment.millisecondsSince1970 < anchor.millisecondsSince1970 { anchor = moment }
+        guard var anchor = history.first?.moment else { return nil }
+        var step = 0
+        var followsMiss = false
+        for (index, review) in history.enumerated() {
+            let moment = review.moment
+            if !review.response.isIndependentSuccess {
+                (anchor, step, followsMiss) = (moment, 0, true)
+            } else if index > 0, moment.days(since: anchor) >= intervalDays[step] {
+                (anchor, step, followsMiss) = (moment, min(step + 1, intervalDays.count - 1), false)
+            } else if moment.millisecondsSince1970 < anchor.millisecondsSince1970 {
+                anchor = moment
+            }
         }
+        let awaitsRetry = history.last?.response.isIndependentSuccess == false
         return ReviewPlan(
-            anchor: anchor, dueAfterDays: checkAfterDays,
-            retryAfterCards: successes.isEmpty ? interveningCards : nil)
+            anchor: anchor, dueAfterDays: intervalDays[step],
+            retryAfterCards: awaitsRetry ? interveningCards : nil, followsMiss: followsMiss)
     }
 }
 
+/// A card's next review, whether it follows a miss or is routine.
 public struct PendingReview: Hashable, Sendable {
     public let cardID: String
-    /// The latest attempt that was not an independent success, or the latest review if none.
+    /// The latest miss if the review follows one, otherwise the latest review.
     public let reasonObservationID: String
     fileprivate let plan: ReviewPlan
-    /// Other cards still to come before a same-day retry. `nil` once retried.
+    /// Other cards still to come before a same-day retry. `nil` if no retry is waiting.
     public let cardsUntilRetry: Int?
+
+    /// `true` until a missed card passes its check on a later day. `false` for a routine review.
+    public var followsMiss: Bool { plan.followsMiss }
 
     /// For display, in the zone the card was studied in. After travel, `isReady` decides.
     public var dueDay: LocalDay { plan.anchor.localDay.adding(days: plan.dueAfterDays) }
@@ -62,15 +83,20 @@ public struct PendingReview: Hashable, Sendable {
         // A negative count means the clock was ahead at the time. Waiting could take months.
         return cardsUntilRetry == 0 || days >= plan.dueAfterDays || days < 0
     }
+
+    /// Ready as a retry before its due day.
+    fileprivate func isRetryReady(at now: StudyMoment) -> Bool {
+        cardsUntilRetry == 0 && now.days(since: plan.anchor) < plan.dueAfterDays
+    }
 }
 
 /// Derived from persisted reviews, so restarts and corrections need no special handling.
 public struct ReviewQueue: Sendable {
-    /// Least recently reviewed first.
+    /// Every scheduled card, due or not, least recently reviewed first.
     public let pending: [PendingReview]
     private let reviewedCardIDs: Set<String>
 
-    public init(history: StudyHistory, scheduler: some ReviewScheduler = RetryScheduler()) {
+    public init(history: StudyHistory, scheduler: some ReviewScheduler = IntervalScheduler()) {
         let reviews = history.reviews
         var indices: [String: [Int]] = [:]
         for (index, review) in reviews.enumerated() { indices[review.cardID, default: []].append(index) }
@@ -81,7 +107,8 @@ public struct ReviewQueue: Sendable {
                 let cardReviews = cardIndices.map { reviews[$0] }
                 guard let plan = scheduler.plan(for: cardReviews) else { return nil }
                 let last = cardReviews.last!
-                let reason = cardReviews.last { !$0.response.isIndependentSuccess } ?? last
+                let miss = cardReviews.last { !$0.response.isIndependentSuccess }
+                let reason = plan.followsMiss ? miss ?? last : last
                 let cardsSince = reviews.count - 1 - cardIndices.last!
                 return PendingReview(
                     cardID: last.cardID, reasonObservationID: reason.observationID, plan: plan,
@@ -90,10 +117,12 @@ public struct ReviewQueue: Sendable {
     }
 
     /// The next ready review among `cardIDs`, otherwise the first of `cardIDs` never seen before.
+    /// Retries go first, so that a backlog of due reviews cannot hold them up.
     /// `nil` means nothing is ready; a retry still waiting for other cards is not forced early.
     public func nextCard(at now: StudyMoment, from cardIDs: [String]) -> String? {
         let requested = Set(cardIDs)
-        return pending.first { requested.contains($0.cardID) && $0.isReady(at: now) }?.cardID
+        let ready = pending.filter { requested.contains($0.cardID) && $0.isReady(at: now) }
+        return (ready.first { $0.isRetryReady(at: now) } ?? ready.first)?.cardID
             ?? cardIDs.first { !reviewedCardIDs.contains($0) }
     }
 }

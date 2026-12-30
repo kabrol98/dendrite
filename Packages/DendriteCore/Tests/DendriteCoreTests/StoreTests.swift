@@ -158,7 +158,8 @@ func seed(_ store: some StudyStore) throws {
         let reopened = try SQLiteStudyStore(path: file.path).snapshot()
         #expect(reopened == before)
         let pending = ReviewQueue(history: StudyHistory(reopened.observations)).pending
-        #expect(pending.map(\.cardID) == ["f"])
+        #expect(pending.map(\.cardID) == ["f", "x"])
+        #expect(pending.map(\.followsMiss) == [true, false])
         #expect(pending.first?.cardsUntilRetry == 2)
         #expect(pending.first?.dueDay == noon(2).localDay)
     }
