@@ -17,8 +17,12 @@ public struct StudySnapshot: Hashable, Sendable {
 public protocol StudyStore: Sendable {
     func snapshot() throws -> StudySnapshot
     /// Replaces the topic map. Throws if it drops a topic that cards or observations use.
+    /// Limits: observations stay under the topic they were logged with, so splitting or merging
+    /// topics does not move their history. Corrected originals stay in the log and count as use,
+    /// so correcting an observation to another topic does not free the old one.
     func saveCurriculum(_ curriculum: Curriculum) throws
-    /// Inserts cards, or updates those whose ID exists.
+    /// Inserts cards, or updates those whose ID exists. Changing a card's topic does not move
+    /// its past observations.
     func saveCards(_ cards: [ReviewCard]) throws
     func append(_ observations: [Observation]) throws
     /// Permanently removes an observation with everything it corrects or that corrects it.

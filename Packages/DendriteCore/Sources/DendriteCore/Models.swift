@@ -54,6 +54,7 @@ public enum Assistance: String, Hashable, Sendable { case none, hint, afterRevea
 public enum Confidence: String, Hashable, Sendable { case low, medium, high }
 
 public enum AttemptResponse: Hashable, Sendable {
+    /// `optionID` holds the text typed when the item has no options.
     case answered(optionID: String, isCorrect: Bool, assistance: Assistance)
     case skipped
     /// The answer was shown and the student did not answer.

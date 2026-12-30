@@ -41,7 +41,8 @@ public struct LocalDay: Hashable, Comparable, Sendable, CustomStringConvertible 
 }
 
 /// A UTC instant plus the local day the student experienced it on. The day is fixed at
-/// capture, so later travel does not move past study to another day.
+/// capture for display, so later travel does not move past study to another day. To compare
+/// two moments use `days(since:)`, not their local days.
 public struct StudyMoment: Hashable, Sendable {
     /// Whole milliseconds, so a moment is identical before and after storage.
     public let millisecondsSince1970: Int64
@@ -55,6 +56,17 @@ public struct StudyMoment: Hashable, Sendable {
         timeZoneID = timeZone.identifier
         localDay = LocalDay(
             containing: Date(timeIntervalSince1970: Double(millisecondsSince1970) / 1000), in: timeZone)
+    }
+
+    /// Calendar days since a moment logged earlier, with both days taken in this moment's zone
+    /// so that travel alone never counts as a day. Negative if the clock was moved back.
+    /// Falls back to the stored days when the zone is unknown on this device.
+    public func days(since earlier: StudyMoment) -> Int {
+        guard let zone = TimeZone(identifier: timeZoneID) else {
+            return localDay.days(since: earlier.localDay)
+        }
+        return LocalDay(containing: instant, in: zone)
+            .days(since: LocalDay(containing: earlier.instant, in: zone))
     }
 
     /// Rebuilds a stored moment without recomputing its day.
