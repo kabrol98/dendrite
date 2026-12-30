@@ -22,4 +22,4 @@ After logging yesterday's transcription and translation lessons, start gene regu
 
 Run `python3 fixtures/check.py` from this directory. Uses only the standard library. Examples illustrate contracts, not production content.
 
-Open-source intent. Select a license before publishing. No real student records, course screenshots or credentials belong in this repository.
+Licensed under the [MIT License](LICENSE). No real student records, course screenshots or credentials belong in this repository.
