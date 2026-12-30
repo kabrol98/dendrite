@@ -1,0 +1,9 @@
+{
+  "topics": ["transcription", "translation", "gene_regulation", "amino_acids", "protein_structure"],
+  "edges": [
+    ["gene_regulation", "can_control", "transcription"],
+    ["gene_regulation", "can_control", "translation"],
+    ["translation", "uses", "amino_acids"],
+    ["amino_acids", "influence", "protein_structure"]
+  ]
+}
