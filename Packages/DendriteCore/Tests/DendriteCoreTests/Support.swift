@@ -3,6 +3,8 @@ import Foundation
 
 let newYork = TimeZone(identifier: "America/New_York")!
 let tokyo = TimeZone(identifier: "Asia/Tokyo")!
+let london = TimeZone(identifier: "Europe/London")!
+let kolkata = TimeZone(identifier: "Asia/Kolkata")!
 
 func moment(_ iso: String, in zone: TimeZone = newYork) -> StudyMoment {
     StudyMoment(try! Date(iso, strategy: .iso8601), in: zone)

@@ -5,7 +5,7 @@ public enum Evidence: String, Hashable, Sendable {
     case assistedPractice
     /// First answer to this item or card, without help.
     case independentAnswer
-    /// Unassisted answer on a later day than the previous encounter.
+    /// Unassisted answer on a later day (see `StudyMoment.days(since:)`) than the previous encounter.
     case delayedIndependentAnswer
     /// Unassisted answer too soon after the previous encounter to show retention.
     case sameDayRepeat
@@ -46,39 +46,47 @@ public struct StudyHistory: Sendable {
         public let evidence: Evidence
     }
 
-    /// Current observations, oldest first.
+    /// Current observations by when the study happened, oldest first. Lessons can be backdated.
     public let entries: [Entry]
+    /// The same entries in the order they were logged, which a wrong device clock cannot change.
+    let logged: [Entry]
 
     /// - Parameters:
     ///   - log: observations in the order they were appended.
-    ///   - delayedAfterDays: local days needed since the previous encounter to count as delayed.
+    ///   - delayedAfterDays: local days needed since the previously logged encounter to count as delayed.
     public init(_ log: [Observation], delayedAfterDays: Int = 1) {
-        var lastEncounter: [Attempt.Subject: LocalDay] = [:]
-        entries = Self.applyingCorrections(log).map { observation in
+        var lastEncounter: [Attempt.Subject: StudyMoment] = [:]
+        logged = Self.applyingCorrections(log).map { observation in
             let evidence: Evidence
             switch observation.body {
             case .exposure: evidence = .exposure
             case .drawingSelfGrade: evidence = .drawingSelfGrade
             case .retraction: evidence = .unscored  // Removed by applyingCorrections.
             case .attempt(let attempt):
-                let day = observation.occurred.localDay
+                let moment = observation.occurred
                 let previous = lastEncounter[attempt.subject]
                 switch attempt.response {
                 case .skipped, .revealed: evidence = .unscored
                 case .answered(_, _, let assistance) where assistance != .none: evidence = .assistedPractice
                 case .answered:
                     if let previous {
-                        evidence = day.days(since: previous) >= max(1, delayedAfterDays)
+                        evidence = moment.days(since: previous) >= max(1, delayedAfterDays)
                             ? .delayedIndependentAnswer : .sameDayRepeat
                     } else {
                         evidence = .independentAnswer
                     }
                 }
                 // A skip shows nothing, so the next answer can still be a first answer.
-                if attempt.response != .skipped { lastEncounter[attempt.subject] = day }
+                if attempt.response != .skipped { lastEncounter[attempt.subject] = moment }
             }
             return Entry(observation: observation, evidence: evidence)
         }
+        entries = logged.enumerated()
+            .sorted {
+                ($0.element.observation.occurred.millisecondsSince1970, $0.offset)
+                    < ($1.element.observation.occurred.millisecondsSince1970, $1.offset)
+            }
+            .map(\.element)
     }
 
     /// The latest appended correction in a chain wins and takes the original's place.
@@ -92,18 +100,12 @@ public struct StudyHistory: Sendable {
             rootOf[observation.id] = root
             current[root] = observation
         }
-        return roots.compactMap { current[$0] }
-            .filter { $0.body != .retraction }
-            .enumerated()
-            .sorted {
-                ($0.element.occurred.millisecondsSince1970, $0.offset)
-                    < ($1.element.occurred.millisecondsSince1970, $1.offset)
-            }
-            .map(\.element)
+        return roots.compactMap { current[$0] }.filter { $0.body != .retraction }
     }
 
+    /// In the order they were logged.
     public var reviews: [Review] {
-        entries.compactMap { entry in
+        logged.compactMap { entry in
             guard case .attempt(let attempt) = entry.observation.body, let cardID = attempt.cardID else {
                 return nil
             }
