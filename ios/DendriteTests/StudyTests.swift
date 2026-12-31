@@ -7,7 +7,7 @@ import Testing
 /// A clock the test moves by hand.
 @MainActor final class StudyClock {
     var date = try! Date("2026-12-30T20:00:00Z", strategy: .iso8601)
-    let zone = TimeZone(identifier: "America/New_York")!
+    var zone = TimeZone(identifier: "America/New_York")!
     var now: StudyMoment { StudyMoment(date, in: zone) }
     func advance(days: Int = 0, minutes: Int = 0) { date += Double(days) * 86_400 + Double(minutes) * 60 }
 }

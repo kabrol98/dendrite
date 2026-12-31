@@ -20,3 +20,17 @@ Start the trainer with reviewed data for all 20 standard amino acids. Include na
 Progress shows coverage of mapped topics with an explicit denominator, independent first-attempt accuracy, delayed recall, assisted attempts and unfamiliar application separately. Display sample counts, time range and unknown states. Keep CARS passage skills separate. Store dated external exam scores with source and section. No scaled-score inference from generated quizzes.
 
 Example milestone — recall all 20 one-letter codes in both directions independently across two different days. Show remaining items and allow editing. A missed reverse card leaves the forward card intact.
+
+## Goals before a practice exam
+
+Goals are suggested once, when an exam is the next one and at most 14 days away. The app takes the first three that apply:
+
+1. Amino acid cards missed last time or due now, up to 10, from the exercise with more of them.
+2. Questions missed in a finished lesson and not yet answered correctly without help.
+3. A lesson that was started but not finished.
+4. Five more amino acid structures, or codes once all structures are recalled.
+5. A lesson not started yet, if none is in progress.
+
+The text and the list of cards or questions are saved with the goal, so it stays the same until the exam. It completes when enough different items have been answered correctly since it was set, up to the end of the exam day. Shown answers never count, and hints count only for finishing a lesson. A later miss does not undo a goal. Logged lessons are exposure, so they neither suggest nor complete one.
+
+If an earlier exam is added, the later exam's goals are set again when its turn comes, unless one was dismissed or has progress. Past exams list only the goals that were done.

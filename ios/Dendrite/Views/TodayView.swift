@@ -6,6 +6,7 @@ struct TodayView: View {
     let tutor: TutorModel
     let operons: TutorModel
     let drawing: DrawingModel
+    let exams: ExamPlanModel
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
@@ -18,6 +19,7 @@ struct TodayView: View {
             }
             hero
             Columns { practice } trailing: { milestone }
+            NextExamCard(plan: exams)
             ViewThatFits(in: .horizontal) {
                 HStack { countdown; Spacer(); customize }
                 VStack(alignment: .leading) { countdown; customize }
