@@ -64,11 +64,6 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-5-the-parathyroid-glands"
     },
     {
-      "id": "os_ap_17_6",
-      "title": "Anatomy and Physiology 2e, 17.6 The Adrenal Glands",
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands"
-    },
-    {
       "id": "os_ap_17_9",
       "title": "Anatomy and Physiology 2e, 17.9 The Endocrine Pancreas",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas"
@@ -966,7 +961,7 @@
       "id": "3a.q.glutamate_pumps_blocked",
       "topic": "neurons",
       "subtopic": "Ending a synaptic signal",
-      "prompt": "A chemical blocks the pumps that carry glutamate out of the synaptic gap and into cells. A single action potential then makes one neuron release glutamate onto another. What is the most likely effect at first?",
+      "prompt": "A chemical blocks the transporters that carry glutamate out of the synaptic gap and into cells. A single action potential then makes one neuron release glutamate onto another. What is the most likely effect at first?",
       "options": {
         "a": "Less glutamate is released, so the second neuron responds weakly",
         "b": "Glutamate can't bind its receptors, so the second neuron stays at rest",
@@ -974,8 +969,8 @@
         "d": "Glutamate stays in the gap, so its receptors are active for longer"
       },
       "key": "d",
-      "hint": "What do these pumps normally do to the signal once glutamate has been released?",
-      "explanation": "Pumps in neurons and nearby glial cells take glutamate back up, and this is the main way its signal ends. With the pumps blocked, glutamate lingers and keeps activating its receptors. The pumps aren't needed for release or for binding, so those steps go on as usual. Enzymes in the gap end the signal of acetylcholine, not of glutamate.",
+      "hint": "What do these transporters normally do to the signal once glutamate has been released?",
+      "explanation": "Transporters in neurons and nearby glial cells take glutamate back up, and this is the main way its signal ends. With them blocked, glutamate lingers and keeps activating its receptors. The transporters aren't needed for release or for binding, so those steps go on as usual. Enzymes in the gap end the signal of acetylcholine, not of glutamate.",
       "sources": [
         "os_ap_12_5",
         "os_bio_35_2"
@@ -1274,24 +1269,6 @@
       "explanation": "The same-side (cis) and opposite-side (trans) forms are stereoisomers, which are different molecules. To change one into the other, a bond at the junction has to break and form again on the other face. Even where a ring can flip, the flip changes only its shape. Groups that were on the same side stay on the same side.",
       "sources": [
         "os_org_27_6"
-      ]
-    },
-    {
-      "id": "3a.q.adrenal_nerves_stimulated",
-      "topic": "endocrine_system",
-      "subtopic": "Adrenal cortex and medulla",
-      "prompt": "In an anesthetized animal, researchers use a weak current to stimulate the nerve fibers that run from the spinal cord to the adrenal glands. Within seconds, the level of one hormone in the blood rises sharply. Which event best explains this?",
-      "options": {
-        "a": "Release of cortisol from the cortex",
-        "b": "Release of ACTH from the pituitary",
-        "c": "Release of epinephrine from the medulla",
-        "d": "Release of aldosterone from the cortex"
-      },
-      "key": "c",
-      "hint": "Which part of the adrenal gland is wired like part of the nervous system?",
-      "explanation": "The adrenal medulla acts like part of the sympathetic nervous system. Nerve signals from the spinal cord make it release epinephrine within seconds. The cortex takes its main orders from the blood: ACTH for cortisol, and angiotensin II and K⁺ for aldosterone. ACTH comes from the pituitary, which these fibers don't reach.",
-      "sources": [
-        "os_ap_17_6"
       ]
     },
     {

@@ -74,6 +74,11 @@
       "url": "https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle"
     },
     {
+      "id": "os_bio_14_5",
+      "title": "Biology 2e, 14.5 DNA Replication in Eukaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes"
+    },
+    {
       "id": "os_bio_43_3",
       "title": "Biology 2e, 43.3 Human Reproductive Anatomy and Gametogenesis",
       "url": "https://openstax.org/books/biology-2e/pages/43-3-human-reproductive-anatomy-and-gametogenesis"
@@ -780,10 +785,10 @@
       ]
     },
     {
-      "id": "2c.q.counting_divisions",
+      "id": "2c.q.delayed_stop",
       "topic": "development",
-      "subtopic": "Aging of cells",
-      "prompt": "Normal human cells in a dish divide about 50 times and then stop. Matching cells that are given an enzyme that rebuilds the ends of chromosomes go on dividing past 100. What does this suggest about the normal cells?",
+      "subtopic": "Telomeres and cell division",
+      "prompt": "Tumor cells in a dish have kept dividing for months. Matching cells in the same medium are given a drug that blocks only telomerase. They divide normally for several weeks and then stop, while the untreated cells go on. What best explains why they stop only after a delay?",
       "options": {
         "a": "Each division removes one chromosome until too few are left to divide",
         "b": "Each division shortens their chromosomes' ends until they can't divide",
@@ -791,10 +796,11 @@
         "d": "Each division lowers their stock of ribosomes until protein synthesis ends"
       },
       "key": "b",
-      "hint": "Only one thing differed between the two sets of cells. What must the normal cells be running short of?",
-      "explanation": "The ends of chromosomes, called telomeres, get a little shorter every time a cell divides. Once they are too short, the cell stops dividing. Rebuilding them removed the limit. Both sets of cells grew under the same conditions, so a lack of nutrients would have stopped both.",
+      "hint": "What does telomerase normally make up for, and how quickly would its absence be felt?",
+      "explanation": "The ends of chromosomes, called telomeres, get a little shorter every time a cell divides. In these tumor cells, telomerase normally rebuilds them. With it blocked, the ends shorten step by step, and the cells stop only when the ends are too short. Both sets of cells grew in the same medium, so a lack of nutrients would have stopped both.",
       "sources": [
-        "os_ap_4_6"
+        "os_ap_4_6",
+        "os_bio_14_5"
       ]
     },
     {
