@@ -39,6 +39,21 @@
       "url": "https://openstax.org/books/psychology-2e/pages/3-5-the-endocrine-system"
     },
     {
+      "id": "os_psy_6_2",
+      "title": "Psychology 2e, 6.2 Classical Conditioning",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-2-classical-conditioning"
+    },
+    {
+      "id": "os_psy_6_3",
+      "title": "Psychology 2e, 6.3 Operant Conditioning",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning"
+    },
+    {
+      "id": "os_psy_9_3",
+      "title": "Psychology 2e, 9.3 Stages of Development",
+      "url": "https://openstax.org/books/psychology-2e/pages/9-3-stages-of-development"
+    },
+    {
       "id": "os_psy_10_1",
       "title": "Psychology 2e, 10.1 Motivation",
       "url": "https://openstax.org/books/psychology-2e/pages/10-1-motivation"
@@ -64,9 +79,29 @@
       "url": "https://openstax.org/books/psychology-2e/pages/11-4-learning-approaches"
     },
     {
+      "id": "os_psy_11_6",
+      "title": "Psychology 2e, 11.6 Biological Approaches",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-6-biological-approaches"
+    },
+    {
+      "id": "os_psy_11_7",
+      "title": "Psychology 2e, 11.7 Trait Theorists",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-7-trait-theorists"
+    },
+    {
       "id": "os_psy_12_3",
       "title": "Psychology 2e, 12.3 Attitudes and Persuasion",
       "url": "https://openstax.org/books/psychology-2e/pages/12-3-attitudes-and-persuasion"
+    },
+    {
+      "id": "os_psy_12_4",
+      "title": "Psychology 2e, 12.4 Conformity, Compliance, and Obedience",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience"
+    },
+    {
+      "id": "os_psy_15_1",
+      "title": "Psychology 2e, 15.1 What Are Psychological Disorders?",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-1-what-are-psychological-disorders"
     },
     {
       "id": "os_psy_15_3",
@@ -79,6 +114,16 @@
       "url": "https://openstax.org/books/psychology-2e/pages/15-4-anxiety-disorders"
     },
     {
+      "id": "os_psy_15_5",
+      "title": "Psychology 2e, 15.5 Obsessive-Compulsive and Related Disorders",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-5-obsessive-compulsive-and-related-disorders"
+    },
+    {
+      "id": "os_psy_15_6",
+      "title": "Psychology 2e, 15.6 Trauma- and Stressor-Related Disorders",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-6-trauma-and-stressor-related-disorders"
+    },
+    {
       "id": "os_psy_15_7",
       "title": "Psychology 2e, 15.7 Depressive, Bipolar, and Related Disorders",
       "url": "https://openstax.org/books/psychology-2e/pages/15-7-depressive-bipolar-and-related-disorders"
@@ -87,6 +132,16 @@
       "id": "os_psy_15_8",
       "title": "Psychology 2e, 15.8 Schizophrenia",
       "url": "https://openstax.org/books/psychology-2e/pages/15-8-schizophrenia"
+    },
+    {
+      "id": "os_psy_15_9",
+      "title": "Psychology 2e, 15.9 Dissociative Disorders",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-9-dissociative-disorders"
+    },
+    {
+      "id": "os_psy_15_11",
+      "title": "Psychology 2e, 15.11 Personality Disorders",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-11-personality-disorders"
     }
   ],
   "questions": [
@@ -542,6 +597,461 @@
       "explanation": "Dissonance is the discomfort that comes from inconsistency, and people change their attitudes to get rid of it. Without the discomfort, there is less reason to change, even though these people can still see the contradiction. Noticing a conflict is what sets off the discomfort, but the discomfort does the motivating.",
       "sources": [
         "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "7a.q.fewer_connections_better_skill",
+      "topic": "biology_of_behavior",
+      "subtopic": "Brain development",
+      "prompt": "Researchers estimate how many connections neurons have in one brain region. The average is 40 units at age 1, 100 at age 3, 70 at age 12 and 60 at age 20. Skill at complex tasks that depend on the region improves throughout. Which process best explains both the drop after age 3 and the rising skill?",
+      "options": {
+        "a": "Pruning, which cuts back connections so the region works better",
+        "b": "Blooming, which adds connections as each new skill is learned",
+        "c": "Neurodegeneration, which kills off neurons as the brain grows older",
+        "d": "Lateralization, which moves connections to the opposite hemisphere"
+      },
+      "key": "a",
+      "hint": "Which way does each number move after age 3? Look for a process that could explain both directions at once.",
+      "explanation": "Early in life, connections form rapidly, which is called blooming. Pruning then reduces them, and this is thought to help the brain work more efficiently. That fits fewer connections alongside better skill. Losing connections sounds like damage, but neurodegeneration would be expected to make performance worse, not better.",
+      "sources": [
+        "os_psy_9_3",
+        "os_bio_35_5"
+      ]
+    },
+    {
+      "id": "7a.q.wobble_board_no_gain",
+      "topic": "biology_of_behavior",
+      "subtopic": "Brain regions and lateralization",
+      "prompt": "After a brain injury, a patient practices on a wobble board every day for two weeks. The patient can describe each session in detail, but their balance never improves. Their muscles are as strong as before the injury. Damage to which structure best explains this?",
+      "options": {
+        "a": "The hippocampus",
+        "b": "The amygdala",
+        "c": "The occipital lobe",
+        "d": "The cerebellum"
+      },
+      "key": "d",
+      "hint": "Separate remembering that you practiced from getting better at the task. Which of the two is missing here?",
+      "explanation": "The cerebellum controls balance and coordination, and it is thought to support procedural memory, which is memory for how to do things. The patient's clear memory of each session suggests that the hippocampus is working. Damage there would give the reverse pattern: the skill could improve while the sessions were forgotten.",
+      "sources": [
+        "os_psy_3_4"
+      ]
+    },
+    {
+      "id": "7a.q.two_signals_timed",
+      "topic": "biology_of_behavior",
+      "subtopic": "Hormones and their targets",
+      "prompt": "Two chemical signals are recorded in an animal. Signal 1 changes one muscle within a few thousandths of a second, and the effect ends almost at once. Signal 2 takes twenty minutes to have an effect, changes several organs, and is still acting hours later. What are the signals most likely to be?",
+      "options": {
+        "a": "Both are neurotransmitters, but signal 2 is released in larger amounts",
+        "b": "Both are hormones, but signal 1 comes from a gland closer to its target",
+        "c": "Signal 1 is a neurotransmitter, and signal 2 is a hormone",
+        "d": "Signal 1 is a hormone, and signal 2 is a neurotransmitter"
+      },
+      "key": "c",
+      "hint": "How does each kind of messenger travel to its target, and what would that mean for its speed and reach?",
+      "explanation": "Neurotransmitters are released right beside their target cells, so they act quickly and locally. Hormones travel through the blood, so they are slower to take effect, can reach many organs and tend to last longer. Releasing more of a neurotransmitter wouldn't by itself make it act on organs across the body.",
+      "sources": [
+        "os_psy_3_5"
+      ]
+    },
+    {
+      "id": "7a.q.hiding_fish",
+      "topic": "biology_of_behavior",
+      "subtopic": "Genes and environment",
+      "prompt": "Researchers raise two genetically different strains of fish and time how long each fish hides after a shadow passes. Strain A hides for 20 minutes on average if raised alone and 8 minutes if raised in a group. Strain B hides for 9 minutes either way. What is the best conclusion?",
+      "options": {
+        "a": "Rearing has no effect, because strain B hides equally long either way",
+        "b": "How much rearing matters depends on the strain's genes",
+        "c": "Genes have no effect, because both strains hide equally long in groups",
+        "d": "Strain A's genes cause long hiding however the fish are raised"
+      },
+      "key": "b",
+      "hint": "Work out the effect of rearing for each strain separately. Are the two effects the same size?",
+      "explanation": "Being raised alone adds 12 minutes of hiding in strain A and none in strain B. The same surroundings had different effects on different genes, which is a gene-environment interaction. Looking only at strain B hides the effect of rearing, and looking only at fish raised in groups hides the effect of genes.",
+      "sources": [
+        "os_psy_3_1"
+      ]
+    },
+    {
+      "id": "7a.q.same_dose_different_day",
+      "topic": "biology_of_behavior",
+      "subtopic": "Prenatal development",
+      "prompt": "Pregnant mice get one equal dose of a chemical on a single day. When it's given on day 8, the pups' hearts form abnormally. On day 12, their hearts are normal but their palates aren't. On day 18, no defects are seen. What best explains these results?",
+      "options": {
+        "a": "The mothers' bodies learned to clear the chemical as the days went by",
+        "b": "Each organ is most easily harmed during the time when it is forming",
+        "c": "The chemical reaches the pups only through milk, which comes after birth",
+        "d": "The later pups inherited genes that protect them from the chemical"
+      },
+      "key": "b",
+      "hint": "The dose never changed. What was different about the pups on each of those days?",
+      "explanation": "Each organ develops during its own critical, or sensitive, period, when an outside agent can do the most damage. An early dose met a forming heart, and a later one met a forming palate. If the mothers were simply getting better at clearing the chemical, the damage should have faded, not moved to another organ.",
+      "sources": [
+        "os_psy_9_3"
+      ]
+    },
+    {
+      "id": "7a.q.reading_a_profile",
+      "topic": "personality",
+      "subtopic": "Big Five traits",
+      "prompt": "On a Big Five questionnaire, a worker scores high in conscientiousness and low in both extroversion and neuroticism. Which description fits these scores best?",
+      "options": {
+        "a": "Dependable and hardworking, quiet in groups, and calm under pressure",
+        "b": "Curious and imaginative, talkative in groups, and calm under pressure",
+        "c": "Dependable and hardworking, talkative in groups, and easily upset",
+        "d": "Trusting and good-natured, quiet in groups, and easily upset"
+      },
+      "key": "a",
+      "hint": "Turn each score into plain words, one at a time, and mind which ones are low.",
+      "explanation": "High conscientiousness means being dependable and hardworking. Low extroversion goes with being quiet, and low neuroticism with being calm and even-tempered. Curiosity belongs to openness, and being trusting belongs to agreeableness. Neither of those was reported.",
+      "sources": [
+        "os_psy_11_7"
+      ]
+    },
+    {
+      "id": "7a.q.slammed_door",
+      "topic": "personality",
+      "subtopic": "Biological view of personality",
+      "prompt": "Two friends enjoy busy parties equally. When a door slams, one friend's heart races and they stay tense for some time, while the other barely reacts. In the Eysencks' theory of personality, how do the friends most likely differ?",
+      "options": {
+        "a": "In extroversion, but not in neuroticism",
+        "b": "In both extroversion and neuroticism",
+        "c": "In neuroticism, but not in extroversion",
+        "d": "In psychoticism, but not in neuroticism"
+      },
+      "key": "c",
+      "hint": "The story gives two pieces of evidence. Which dimension does each one speak to?",
+      "explanation": "The Eysencks linked high neuroticism to an overactive sympathetic nervous system, so that even mild stress sets off a strong reaction. The slammed door suggests a difference there. Extroversion concerns how sociable a person is, and the friends enjoy parties equally. Psychoticism is about being cold, impulsive and hostile, which isn't described.",
+      "sources": [
+        "os_psy_11_7"
+      ]
+    },
+    {
+      "id": "7a.q.twins_two_homes",
+      "topic": "personality",
+      "subtopic": "Heritability of traits",
+      "prompt": "A study measures cheerfulness in pairs of twins. A correlation of 0 means no likeness, and 1 means perfect likeness. It is 0.50 for identical twins raised together, 0.49 for identical twins raised apart and 0.24 for fraternal twins raised together. What do these numbers suggest?",
+      "options": {
+        "a": "Sharing a home matters most, because twins raised together are alike",
+        "b": "Genes decide the trait completely, because identical twins are so alike",
+        "c": "Neither genes nor homes matter, because no correlation is above 0.50",
+        "d": "Genes play a part, while sharing a home adds little extra likeness"
+      },
+      "key": "d",
+      "hint": "Find two groups that differ in only one thing, compare them, and then do the same for the other thing.",
+      "explanation": "Identical twins raised together and apart are almost equally alike, so the shared home seems to add little. Among twins raised together, identical pairs are more alike than fraternal pairs, which points to genes. But 0.50 is far from 1, so genes can't be the whole story.",
+      "sources": [
+        "os_psy_11_6"
+      ]
+    },
+    {
+      "id": "7a.q.why_they_stay_quiet",
+      "topic": "personality",
+      "subtopic": "Behaviorist view of personality",
+      "prompt": "An adult hardly ever speaks up in groups. Which explanation would a strict behaviorist such as Skinner give?",
+      "options": {
+        "a": "“They inherited a temperament that makes new situations hard for them.”",
+        "b": "“Speaking up used to bring teasing, and staying quiet made it stop.”",
+        "c": "“They have buried an anger toward others that they aren't aware of.”",
+        "d": "“They feel far from the confident person that they would like to be.”"
+      },
+      "key": "b",
+      "hint": "Which explanation could be checked entirely by watching what happened around the person?",
+      "explanation": "Skinner held that lasting patterns of behavior come from their consequences: we repeat what brings good results and drop what brings bad ones. Inherited temperament is a biological account, hidden anger is a psychodynamic one, and the gap between the real and ideal self is a humanistic one.",
+      "sources": [
+        "os_psy_11_4"
+      ]
+    },
+    {
+      "id": "7a.q.costumed_visitor",
+      "topic": "personality",
+      "subtopic": "Temperament",
+      "prompt": "A visitor in a costume walks up to two toddlers. Both cry out, and their heart rates jump by the same amount. One hides their face for a moment and is calm within a minute. The other is still crying half an hour later. How do the toddlers' temperaments seem to differ?",
+      "options": {
+        "a": "In reactivity, but not in self-regulation",
+        "b": "In both reactivity and self-regulation",
+        "c": "In neither reactivity nor self-regulation",
+        "d": "In self-regulation, but not in reactivity"
+      },
+      "key": "d",
+      "hint": "Split the episode into the first few seconds and everything after. When do the toddlers stop looking alike?",
+      "explanation": "Reactivity is how a person responds to something new or challenging, and both toddlers reacted equally strongly at first. Self-regulation is the ability to control that response, and only one toddler managed it quickly. The long crying looks like a bigger reaction, but the starting response was the same.",
+      "sources": [
+        "os_psy_11_6"
+      ]
+    },
+    {
+      "id": "7a.q.two_tidy_desks",
+      "topic": "psychological_disorders",
+      "subtopic": "Obsessive-compulsive conditions",
+      "prompt": "Two people lose hours each day lining up the items on their desks. Person 1 has unwanted thoughts that something terrible will happen if an item is crooked, knows this makes no sense, and wishes it would stop. Person 2 has insisted on rigid order and perfection since early adulthood, thinks everyone should do the same, and rarely finishes a task. Which conditions fit best?",
+      "options": {
+        "a": "Person 1: obsessive-compulsive personality disorder; person 2: obsessive-compulsive disorder",
+        "b": "Person 1: generalized anxiety disorder; person 2: obsessive-compulsive disorder",
+        "c": "Person 1: obsessive-compulsive disorder; person 2: obsessive-compulsive personality disorder",
+        "d": "Both people: obsessive-compulsive disorder, because both arrange things for hours"
+      },
+      "key": "c",
+      "hint": "The behavior looks the same. How does each person feel about their own need for order?",
+      "explanation": "In obsessive-compulsive disorder, unwanted thoughts cause distress, and the acts are done to ease it. People usually know that the thoughts are irrational. In obsessive-compulsive personality disorder, perfectionism and rigid rules are part of a lasting style that the person insists on. The names are alike, but the two are separate diagnoses.",
+      "sources": [
+        "os_psy_15_5",
+        "os_psy_15_11"
+      ]
+    },
+    {
+      "id": "7a.q.nine_days_after_flood",
+      "topic": "psychological_disorders",
+      "subtopic": "Posttraumatic stress disorder",
+      "prompt": "Nine days after nearly drowning in a flood, a person has flashbacks, avoids the river, feels cut off from others and jumps at small noises. A clinician says that it's too early to diagnose posttraumatic stress disorder (PTSD). What is the clinician's most likely reason?",
+      "options": {
+        "a": "The symptoms haven't lasted long enough to meet the criteria for PTSD",
+        "b": "A natural disaster isn't the kind of event that can lead to PTSD",
+        "c": "People with PTSD can't recall the event that set off the symptoms",
+        "d": "PTSD is diagnosed only after repeated events, as in military combat"
+      },
+      "key": "a",
+      "hint": "The symptoms fit. Look at the one number in the story and ask why it might matter.",
+      "explanation": "PTSD is diagnosed only when its symptoms have lasted at least a month, and nine days have passed. Natural disasters that threaten life do count as traumatic events, and a single event is enough. Distressing memories of the event are a symptom of PTSD, so remembering it doesn't rule the diagnosis out.",
+      "sources": [
+        "os_psy_15_6"
+      ]
+    },
+    {
+      "id": "7a.q.drug_that_stops_helping",
+      "topic": "psychological_disorders",
+      "subtopic": "Alzheimer's disease",
+      "prompt": "Some drugs for Alzheimer's disease block the enzyme that destroys acetylcholine in the synapse. Based on how these drugs work, why might one of them help less as the disease advances?",
+      "options": {
+        "a": "The enzyme is also needed to make acetylcholine, so the supply runs out",
+        "b": "Fewer neurons are left to release the acetylcholine that it protects",
+        "c": "Acetylcholine turns into amyloid plaques if it stays in the synapse",
+        "d": "Dopamine builds up in the synapse and takes over the same receptors"
+      },
+      "key": "b",
+      "hint": "The drug doesn't make acetylcholine. What does it need to be there already?",
+      "explanation": "The drug makes released acetylcholine last longer, so it can work only where neurons are still releasing some. Alzheimer's disease destroys neurons, and activity of the ones that use acetylcholine falls, so there is less and less for the drug to preserve. The enzyme breaks acetylcholine down and doesn't make it.",
+      "sources": [
+        "os_bio_35_5"
+      ]
+    },
+    {
+      "id": "7a.q.unusual_or_disordered",
+      "topic": "psychological_disorders",
+      "subtopic": "Defining a disorder",
+      "prompt": "Wakefield defined a psychological disorder as a harmful dysfunction. Which person's situation fits that definition best?",
+      "options": {
+        "a": "The only person in town who collects doorknobs, and who enjoys it a great deal",
+        "b": "A person who misses home and cries at times in the first weeks at a new school",
+        "c": "A person so afraid of pigeons that they haven't left home for several months",
+        "d": "A person who hears a dead relative's voice, as their culture expects and values"
+      },
+      "key": "c",
+      "hint": "The definition has two parts. Test each person against both.",
+      "explanation": "Fear normally matches the danger, so extreme fear of a mostly harmless bird suggests that a mental process isn't working as it should. Being stuck at home is the harm. Being unusual isn't enough by itself, and neither is ordinary sadness after a move. In this model, harm is judged by the standards of the person's own culture, and there the voice is a valued experience.",
+      "sources": [
+        "os_psy_15_1"
+      ]
+    },
+    {
+      "id": "7a.q.new_name_new_city",
+      "topic": "psychological_disorders",
+      "subtopic": "Dissociative disorders",
+      "prompt": "After surviving a violent attack, a person is found in another city using a new name. They can't recall their own past or family. They have no injury to the brain, haven't used drugs, and easily remember what happened since they arrived. Which condition fits best?",
+      "options": {
+        "a": "Damage to the hippocampus",
+        "b": "Dissociative identity disorder",
+        "c": "Depersonalization disorder",
+        "d": "Dissociative amnesia with fugue"
+      },
+      "key": "d",
+      "hint": "Which memories are missing, and which are being formed normally?",
+      "explanation": "Dissociative amnesia is the loss of important personal information, usually after severe stress, without a physical cause. Wandering off and taking a new identity is called fugue. Hippocampal damage mainly blocks new memories, but this person forms them easily. Dissociative identity disorder involves two or more separate personality states, and nothing here shows them taking turns.",
+      "sources": [
+        "os_psy_15_9",
+        "os_psy_3_4"
+      ]
+    },
+    {
+      "id": "7a.q.spiders_raised_alone",
+      "topic": "motivation",
+      "subtopic": "Instincts",
+      "prompt": "Which observation is the best evidence that a behavior is an instinct?",
+      "options": {
+        "a": "Spiders raised alone from the egg all spin the web typical of their species",
+        "b": "Crows near a harbor crack shells on the road, as older crows there do",
+        "c": "Rats run through a maze faster when there is a larger meal at the end",
+        "d": "Puppies sit when a hand is raised, after weeks of getting treats for it"
+      },
+      "key": "a",
+      "hint": "For each animal, ask where the behavior could have been picked up.",
+      "explanation": "An instinct is an unlearned pattern of behavior shared by a species. The spiders had nobody to copy and nobody to train them, yet all of them built the usual web. The crows could have learned by watching, the puppies were rewarded, and the rats' speed depends on an outside reward.",
+      "sources": [
+        "os_psy_10_1"
+      ]
+    },
+    {
+      "id": "7a.q.hungry_at_three",
+      "topic": "motivation",
+      "subtopic": "Drive theory",
+      "prompt": "For weeks, a night worker who gets hungry at 3 a.m. has bought soup from the same machine, and the hunger has gone away. One night, several other food machines appear next to it. What does drive theory predict the next time the worker is hungry?",
+      "options": {
+        "a": "They will tend to try something new, because novelty reduces hunger",
+        "b": "They will tend to skip eating, because the drive weakens each time",
+        "c": "They will choose at random, because a drive doesn't direct behavior",
+        "d": "They will tend to buy the soup, because it has reduced this drive before"
+      },
+      "key": "d",
+      "hint": "In drive theory, what happens to a behavior once it has done its job?",
+      "explanation": "In drive theory, a bodily need creates a drive, and behavior that reduces the drive is more likely to be used again when the drive returns. In this way it becomes a habit. Hunger comes back each night because the need for food does. Seeking novelty fits arousal theory better.",
+      "sources": [
+        "os_psy_10_1"
+      ]
+    },
+    {
+      "id": "7a.q.after_two_failed_tests",
+      "topic": "motivation",
+      "subtopic": "Self-efficacy",
+      "prompt": "After failing two tests, a student decides, “I just can't do math,” and stops studying, although they know that the course matters for their career. According to Bandura's ideas about self-efficacy, which step is most likely to restore the student's motivation?",
+      "options": {
+        "a": "Explaining again how much people with math skills can earn",
+        "b": "Starting with similar but easier problems that they can solve",
+        "c": "Offering a small cash reward for each hour spent at the desk",
+        "d": "Pointing out how much their family is counting on them to pass"
+      },
+      "key": "b",
+      "hint": "What does the student doubt: the value of math, or something else?",
+      "explanation": "The student already sees the value of the course. What's missing is self-efficacy, the belief that they are able to do the task. Earlier success on a similar task can support that belief. Money and family pressure add reasons to want the result, but they don't change what the student thinks they can do.",
+      "sources": [
+        "os_psy_10_1"
+      ]
+    },
+    {
+      "id": "7a.q.weight_that_moved",
+      "topic": "motivation",
+      "subtopic": "Set-point theory",
+      "prompt": "Which finding would be hardest for the set-point theory of body weight to explain?",
+      "options": {
+        "a": "After losing weight, people feel hungrier until they have regained it",
+        "b": "After a month of overeating, people eat less until their weight returns",
+        "c": "After moving where richer food is sold, people gain weight and keep it on",
+        "d": "Over many years, an adult's weight changes by only a few kilograms"
+      },
+      "key": "c",
+      "hint": "State what the theory says will happen when weight moves away from its usual level. Which finding breaks that rule?",
+      "explanation": "Set-point theory says that each person has a genetically set weight, and that the body resists moving away from it. Weight that rises in new surroundings and stays there goes against this. The theory has been criticized for leaving out social and environmental influences. In the other findings, weight stays steady or is pulled back to its usual level.",
+      "sources": [
+        "os_psy_10_2"
+      ]
+    },
+    {
+      "id": "7a.q.reasons_to_join",
+      "topic": "motivation",
+      "subtopic": "Social motives",
+      "prompt": "Four people join a running club, each for a different reason. Whose reason shows a need for intimacy, as psychologists who study social motives use the term?",
+      "options": {
+        "a": "Someone who hopes to find one close friend to confide in",
+        "b": "Someone who wants to beat their own best time by spring",
+        "c": "Someone who enjoys chatting with the whole crowd after a run",
+        "d": "Someone who wants to be the one who decides on the routes"
+      },
+      "key": "a",
+      "hint": "Two of these reasons involve enjoying other people. How do those two differ?",
+      "explanation": "The need for intimacy leads people to seek deep, meaningful relationships, such as a friend to confide in. Enjoying friendly contact with many people is the need for affiliation. Beating a personal best shows a need for achievement, and wanting to choose the routes is closer to a need for power.",
+      "sources": [
+        "os_psy_10_1"
+      ]
+    },
+    {
+      "id": "7a.q.missing_survey_question",
+      "topic": "attitudes",
+      "subtopic": "Parts of an attitude",
+      "prompt": "A survey about wind farms has two questions so far: “How proud would you feel to have one nearby?” and “How many meetings in support of one have you attended?” The researchers want one question for each part of an attitude. Which one should they add?",
+      "options": {
+        "a": "“How angry would you be if a wind farm were closed?”",
+        "b": "“How much do you think wind farms cut pollution?”",
+        "c": "“Have you ever signed a petition for a wind farm?”",
+        "d": "“How much would you enjoy the sight of a wind farm?”"
+      },
+      "key": "b",
+      "hint": "Name the part that each existing question measures. Which part is left?",
+      "explanation": "An attitude has three parts: feelings, behavior and thoughts. Pride is a feeling, and going to meetings is a behavior, so a question about beliefs is needed. Anger and enjoyment are feelings again, and signing a petition is another behavior.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "7a.q.stuck_with_the_lease",
+      "topic": "attitudes",
+      "subtopic": "Reducing dissonance",
+      "prompt": "Two people chose apartments that turned out to be equally noisy, and both regret it. One can move out at any time for free. The other has a three-year lease that can't be broken. According to dissonance theory, who is more likely to start seeing good sides to the apartment, and why?",
+      "options": {
+        "a": "The one who can leave, because being free to go makes the noise easier to bear",
+        "b": "The one with the lease, because the noise gets quieter to them as they hear it more",
+        "c": "The one with the lease, because a change of mind is the main way out that is left",
+        "d": "Neither, because an opinion can't change while the noise itself stays the same"
+      },
+      "key": "c",
+      "hint": "List the ways of getting rid of the discomfort. Which of them does each person have?",
+      "explanation": "Regretting a choice while living with it causes dissonance, which can be eased by changing the behavior or changing the attitude. The person who is free to go can simply leave. The person with the lease can't, so that leaves the attitude to change. Getting used to a sound is habituation, a different process from resolving a conflict.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "7a.q.tea_nobody_tasted",
+      "topic": "attitudes",
+      "subtopic": "How attitudes form",
+      "prompt": "People see the name of a new tea again and again beside photos of friends laughing. Later they rate the name more warmly than people who saw it beside plain gray squares, although nobody has tasted the tea. Which process best explains the difference?",
+      "options": {
+        "a": "Operant conditioning",
+        "b": "Cognitive dissonance",
+        "c": "The central route",
+        "d": "Classical conditioning"
+      },
+      "key": "d",
+      "hint": "What was the name linked with, and did the viewers have to do anything?",
+      "explanation": "The photos already bring on a good feeling, and the name comes to bring on that feeling too after being paired with them. That is classical conditioning. In operant conditioning, the viewers' own actions would have been rewarded. The central route needs arguments about the tea's quality, and there weren't any.",
+      "sources": [
+        "os_psy_6_2",
+        "os_psy_6_3",
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "7a.q.hard_gym_programs",
+      "topic": "attitudes",
+      "subtopic": "Justification of effort",
+      "prompt": "Members of a gym's hardest programs rate the gym more highly than members of its easiest ones. A psychologist says that this shows justification of effort. A critic says that hard programs simply give better results. Which finding would best support the psychologist over the critic?",
+      "options": {
+        "a": "The difference remains among members who got equally fit",
+        "b": "The hard programs' members got fitter, on average, than the others",
+        "c": "The members who got the fittest gave the gym the highest ratings",
+        "d": "The difference disappears among members who got equally fit"
+      },
+      "key": "a",
+      "hint": "Which finding would the two of them disagree about in advance?",
+      "explanation": "The critic thinks that results explain the ratings, so with equal results the ratings should be equal. If the hard programs' members still rate the gym more highly, results can't be the reason, and effort itself is a likely one. If the difference disappeared, that would support the critic.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "7a.q.praising_the_logo",
+      "topic": "attitudes",
+      "subtopic": "Attitudes and public behavior",
+      "prompt": "At a meeting, everyone praises the new logo, and an employee praises it too. That evening the employee tells a friend that it's ugly, and says the same in an anonymous survey a month later. What does this show about the employee's attitude?",
+      "options": {
+        "a": "It became more favorable, to match what the employee had said",
+        "b": "It became more favorable, but only in its cognitive part",
+        "c": "It can't be known, because attitudes exist only in public",
+        "d": "It stayed unfavorable, although public behavior went along"
+      },
+      "key": "d",
+      "hint": "Compare what the employee does when others can hear with what they do when nobody can.",
+      "explanation": "People may go along with a group in public without accepting its view in private. The two private statements agree with each other, so the attitude itself doesn't seem to have changed. Dissonance can shift an attitude to match behavior, but then the later survey should have been more favorable.",
+      "sources": [
+        "os_psy_12_4"
       ]
     }
   ]
