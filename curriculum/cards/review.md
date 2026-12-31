@@ -1,6 +1,6 @@
 # Card review sheet
 
-Status: **pending human review**. Claude Opus 5.6 wrote the cards for all 31 categories. Each set, including the 60 newer [gap cards](#gap-cards), had two checks: a separate agent answered every prompt without seeing the answers, and a second model reviewed the cards. The findings then changed the prompt or answer of 50 cards, and both checks were repeated on those. The gap cards were fixed later, and their fixes have not been rechecked.
+Status: **pending human review**. Claude Opus 5.6 wrote the cards for all 31 categories. Each set, including the 60 newer [gap cards](#gap-cards), had two checks: a separate agent answered every prompt without seeing the answers, and a second model reviewed the cards. The findings then changed the prompt or answer of 50 cards, and both checks were repeated on those. The gap cards were fixed later. The second model answered the eight changed ones again without the answers and agreed with all of them.
 
 ## All categories
 
@@ -508,7 +508,7 @@ Status: **pending human review.** Both [independent checks](#checks-of-the-gap-c
 
 ### Checks of the gap cards
 
-A separate Claude agent answered all 60 prompts without the answers, and so did a second model. Both agreed with every answer. The first asked for six fixes and the second for seven, four of them about the same cards. The fixes have not been rechecked.
+A separate Claude agent answered all 60 prompts without the answers, and so did a second model. Both agreed with every answer. The first asked for six fixes and the second for seven, four of them about the same cards. The second model then answered the eight changed cards again without the answers and agreed with all of them. Its one finding made the `3b.pepsinogen_cells` prompt ask for the main source.
 
 | Card | Change |
 |---|---|
