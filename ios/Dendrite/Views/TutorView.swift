@@ -9,6 +9,7 @@ struct TutorView: View {
     let lessons: [TutorModel]
     let sessions: PracticeModel
     @Environment(Navigation.self) private var navigation
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var confirmsRestart = false
 
     var body: some View {
@@ -27,7 +28,9 @@ struct TutorView: View {
                 guard let step = tutor.lesson.steps.first(where: {
                     old.answers[$0.id] != new.answers[$0.id] || old.hinted.contains($0.id) != new.hinted.contains($0.id)
                 }) else { return }
-                withAnimation { scroll.scrollTo(new.answers != old.answers && tutor.isAtEnd ? NextStep.id : step.replyID) }
+                // The next step shows once, when it appears, and only where the explanation above it still fits.
+                let wasAtEnd = tutor.lesson.steps.allSatisfy { old.answers[$0.id] != nil }
+                withAnimation { scroll.scrollTo(tutor.isAtEnd && !wasAtEnd && !textSize.isAccessibilitySize ? NextStep.id : step.replyID) }
             }
         }
     }
@@ -217,6 +220,10 @@ struct Conversation: View {
             ForEach(tutor.messages) { MessageRow(message: $0, tutorName: study.preferences.tutorName, isStreaming: tutor.isReplying && $0.id == tutor.messages.last?.id) }
             if let notice = tutor.notice { Label(notice, systemImage: "info.circle").foregroundStyle(Color.sideChain).accessibilityIdentifier("tutor-notice") }
             composer.id(Self.composerID)
+            // Another conversation's reply may still be coming in.
+            if isConnected, !tutor.isReplying, account.activity == .generation {
+                Label("Another reply is still coming in. You can send this when it finishes.", systemImage: "hourglass").foregroundStyle(Color.quiet)
+            }
             if tutor.isTooLong {
                 Label("That’s \(tutor.draft.count.formatted()) characters. Shorten it to \(TutorChat.maximumDraft.formatted()) to send it.", systemImage: "exclamationmark.circle").foregroundStyle(Color.sideChain)
             }

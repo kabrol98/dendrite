@@ -44,7 +44,7 @@ final class QuestionChat: TutorChat {
 
     override var placeholder: String { "Ask about this question" }
     override var disclosure: String {
-        "Sending shares this question, your answer, this conversation, your tutor’s name and any screenshot you attach with OpenAI. It uses your ChatGPT plan."
+        "Sending shares this question with its topic, answer and explanation, your answer and whether you used a hint, this conversation, your tutor’s name and style, and any screenshot you attach with OpenAI. It uses your ChatGPT plan."
     }
 
     override var instructions: String {

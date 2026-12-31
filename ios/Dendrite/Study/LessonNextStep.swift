@@ -16,7 +16,7 @@ enum LessonNextStep: Equatable {
                 return .practice(topicID: topicID)
             }
         }
-        if let other = lessons.first(where: { $0.lesson != lesson && $0.solvedCount < $0.lesson.steps.count }) {
+        if let other = lessons.first(where: { $0.lesson != lesson && !$0.isAtEnd }) {
             return .lesson(other.lesson, hasStarted: other.progress.hasStarted)
         }
         return .today

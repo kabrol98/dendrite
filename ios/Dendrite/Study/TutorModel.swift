@@ -95,7 +95,7 @@ final class TutorModel: TutorChat {
 
     override var placeholder: String { "Ask about this lesson, or paste a question" }
     override var disclosure: String {
-        "Sending shares this conversation, your tutor’s name, any screenshot you attach and up to three notes from your study history with OpenAI. It uses your ChatGPT plan."
+        "Sending shares this conversation, your tutor’s name and style, any screenshot you attach and up to three notes from your study history with OpenAI. It uses your ChatGPT plan."
     }
     override var usesHistory: Bool { true }
 

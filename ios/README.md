@@ -69,6 +69,6 @@ Practice exams and their goals are one setting, `exam.plan`, with a version numb
 
 The Keychain holds the tokens, granted scopes, host ID, issued client ID and account subject. Items are device-only and do not sync. The email and name claims are not stored separately, but the retained ID token contains them. **Disconnect** removes the tokens and keeps the identifiers, so the next sign-in reuses the registration. iPadOS may keep Keychain items after the app is deleted, so disconnect first.
 
-A tutor question sends the conversation, the tutor's name, any attached screenshot and up to three notes from the study history. From a study session it sends the practice question, its answer and explanation and the student's answer instead of the notes. Ink is never sent.
+A tutor question sends the conversation, the lesson's subject, the tutor's name and style, any attached screenshot and up to three notes from the study history. From a study session it sends the practice question, its topic, options, answer and explanation, the student's answer and whether they used a hint instead of the notes. Ink is never sent.
 
 The log takes only fixed text, numbers, and codes whose shape was checked. An unfamiliar provider code can therefore show as `unrecognized`.
