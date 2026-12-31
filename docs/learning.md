@@ -56,6 +56,13 @@ If an earlier exam is added, the later exam's goals are set again when its turn 
 
 From the exam's own day, the student can log each question they missed: the exam section, a syllabus topic, one of four reasons (didn't know it, misread it, reasoning slip, ran out of time) and an optional note in their own words. CARS has no topics. The app never asks for the question, because it is copyrighted.
 
-The log is the student's own report. It is not an answer or evidence of recall, so it changes no card, goal or session yet. `MistakeLog.loggedTopics` in DendriteCore lists every logged topic with its reason and exam day, for ranking weak topics later.
+The log is the student's own report. It is not an answer or evidence of recall, so it changes no card, goal or session yet.
+
+`MistakeLog.loggedTopics` in DendriteCore lists each miss that has a topic, for topic strengths. Anything that uses it must follow these rules:
+
+- **Count exams, not logging days.** One exam can be logged over several evenings. `examDay` is the same for the whole exam and never later than its first logged mistake, even if the exam was then moved.
+- **Weigh the reason.** "Didn't know it" and "Reasoning slip" suggest a topic gap (`suggestsTopicGap`). "Misread it" and "Ran out of time" do not.
+- **Expect mixed topic levels.** A topic can be a broad one, a subtopic or one the syllabus no longer lists.
+- **These are misses, not a success rate.** The app does not know how many questions were right.
 
 Each log keeps its own copy of the exam's name and day. If the exam is deleted, the log stays listed under Practice exams until the student deletes it.

@@ -151,7 +151,7 @@ import Testing
         plan.move(exam.id, to: day("2027-01-30"))
         #expect(!plan.canLogMistakes(plan.exams[0]) && plan.mistakes.count(exam.id) == 1 && plan.removedExams.isEmpty)
         let reopened = ExamPlanModel(study: try study())
-        #expect(reopened.mistakes.count(exam.id) == 1 && reopened.mistakes.log.loggedTopics[0].examDay == day("2027-01-30"))
+        #expect(reopened.mistakes.count(exam.id) == 1 && reopened.mistakes.log.loggedTopics[0].examDay == day("2026-12-30"), "the miss stays in the past")
     }
 
     @Test func aPlanThatCannotBeReadLeavesTheLogInReach() throws {

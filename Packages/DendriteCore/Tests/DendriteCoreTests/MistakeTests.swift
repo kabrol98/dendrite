@@ -79,6 +79,23 @@ func fillMistakes(_ store: some StudyStore) throws {
         #expect(log.loggedTopics.map(\.topicID) == ["enzymes", "enzymes"])
         #expect(log.loggedTopics.map(\.examDay) == [first.day, second.day] && log.loggedTopics.map(\.reason) == [.misread, .didNotKnow])
         #expect(log.loggedTopics.map(\.examID) == ["e1", "e2"] && log.loggedTopics[1].logged == noon(13))
+        #expect(log.loggedTopics.map(\.id) == ["a", "c"])
+    }
+
+    @Test func aMissIsDatedByItsExamAndNeverInTheFuture() {
+        var log = MistakeLog()
+        log.save(mistake("a", at: noon(6)), on: first)
+        log.save(mistake("b", at: noon(8)), on: first)
+        #expect(log.loggedTopics.map(\.examDay) == [first.day, first.day], "logging over two days is still one exam")
+        log.update(LoggedExam(id: "e1", name: "Trial 1", day: LocalDay("2027-01-30")!))
+        #expect(log.loggedTopics.map(\.examDay) == [noon(6).localDay, noon(6).localDay], "moved to a day still to come")
+        // The exam's own record could not be read.
+        log.exams = []
+        #expect(log.loggedTopics.map(\.examDay) == [noon(6).localDay, noon(6).localDay])
+    }
+
+    @Test func onlySomeReasonsSuggestATopicGap() {
+        #expect(MistakeReason.allCases.filter(\.suggestsTopicGap) == [.didNotKnow, .reasoningSlip])
     }
 
     @Test func theLogSurvivesReopeningAndDeletedNotesLeaveNoBytes() throws {

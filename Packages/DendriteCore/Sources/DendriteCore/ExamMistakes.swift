@@ -8,6 +8,15 @@ public enum ExamSection: String, CaseIterable, Hashable, Sendable {
 
 public enum MistakeReason: String, CaseIterable, Hashable, Sendable {
     case didNotKnow = "did_not_know", misread, reasoningSlip = "reasoning_slip", ranOutOfTime = "ran_out_of_time"
+
+    /// Whether the miss says something about how well the topic is known. The others are about timing or reading the question,
+    /// and could have happened on any topic.
+    public var suggestsTopicGap: Bool {
+        switch self {
+        case .didNotKnow, .reasoningSlip: true
+        case .misread, .ranOutOfTime: false
+        }
+    }
 }
 
 /// One question the student missed on a practice exam. The question itself is copyrighted, so it is never stored.
@@ -68,13 +77,22 @@ public struct MistakeLog: Hashable, Sendable {
         public let withoutTopic: Int
     }
 
-    /// One missed question on a syllabus topic.
-    public struct LoggedTopic: Hashable, Sendable {
+    /// One missed question on a syllabus topic. These are misses only: how many questions the exam asked is not known, so they
+    /// give no success rate.
+    public struct LoggedTopic: Hashable, Sendable, Identifiable {
+        /// The mistake's own ID.
+        public let id: String
+        /// As the student chose it: a broad topic, one of its subtopics, or a topic a later syllabus no longer lists.
+        /// To compare broad topics, follow `parentID` in the syllabus and leave out IDs it does not have.
         public let topicID: String
+        /// Rank weak topics only by reasons whose `suggestsTopicGap` is true.
         public let reason: MistakeReason
         public let examID: String
-        /// `nil` if the exam's own record cannot be read.
-        public let examDay: LocalDay?
+        /// When the question was missed. The same for the whole exam, and never after its first mistake was logged,
+        /// even if the exam was later moved to a day still to come.
+        public let examDay: LocalDay
+        /// When it was written down. One exam can be logged over several days, so never count these as separate misses in time:
+        /// count exams, or `examDay`.
         public let logged: StudyMoment
     }
 
@@ -96,13 +114,16 @@ public struct MistakeLog: Hashable, Sendable {
             withoutTopic: mistakes.count { $0.topicID == nil })
     }
 
-    /// For ranking weak topics: one entry for each missed question, from every exam, in the order they were logged.
+    /// For topic strengths: one entry for each missed question that has a topic, from every exam, in the order they were logged.
     public var loggedTopics: [LoggedTopic] {
-        let days = Dictionary(exams.map { ($0.id, $0.day) }) { first, _ in first }
+        // An exam was taken by the day its first mistake was logged. That day stands in when the saved one is later or cannot be read.
+        var days: [String: LocalDay] = [:]
+        for mistake in mistakes { days[mistake.examID] = min(days[mistake.examID] ?? mistake.logged.localDay, mistake.logged.localDay) }
+        for exam in exams { if let first = days[exam.id] { days[exam.id] = min(first, exam.day) } }
         return mistakes.compactMap { mistake in
-            mistake.topicID.map {
-                LoggedTopic(topicID: $0, reason: mistake.reason, examID: mistake.examID, examDay: days[mistake.examID], logged: mistake.logged)
-            }
+            guard let topicID = mistake.topicID, let day = days[mistake.examID] else { return nil }
+            return LoggedTopic(
+                id: mistake.id, topicID: topicID, reason: mistake.reason, examID: mistake.examID, examDay: day, logged: mistake.logged)
         }
     }
 
