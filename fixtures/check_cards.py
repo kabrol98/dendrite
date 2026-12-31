@@ -142,6 +142,8 @@ def card_problems(syllabus, files):
             # Optional, so files written before the field still pass.
             if not isinstance(card.get("core", False), bool):
                 out.append(f"{where}: core must be true or false")
+            if "was_core" in card and (card["was_core"] is not True or card.get("core")):
+                out.append(f"{where}: was_core must be true, on a card outside the core")
 
             accepted = card.get("accepted_answers")
             if card.get("kind") == "typed":
@@ -245,6 +247,8 @@ def self_test(syllabus):
     broken("needs an https URL", lambda f, a, b: f["sources"][0].pop("url"))
     for value in ("true", 1, None):
         broken("core must be true or false", lambda f, a, b: a.update(core=value))
+    broken("was_core must be true", lambda f, a, b: a.update(core=False, was_core=False))
+    broken("was_core must be true", lambda f, a, b: a.update(core=True, was_core=True))
     broken("content_status", lambda f, a, b: f.update(content_status="reviewed"))
     broken("schema_version", lambda f, a, b: f.update(schema_version=2))
     broken("must match", lambda f, a, b: f.update(category="1A"))

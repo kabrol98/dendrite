@@ -88,6 +88,8 @@ public struct FactCard: Identifiable, Hashable, Sendable {
     public let sources: [Source]
     /// One of the facts most worth reviewing daily.
     public let isCore: Bool
+    /// Core in an earlier version. If the student started it then, it stays in the reviews.
+    public let wasCore: Bool
 
     /// `nil` for a card the student rates themselves.
     public var reviewCard: ReviewCard? { if case .typed(_, let card) = kind { card } else { nil } }
@@ -303,6 +305,7 @@ private struct CardFile: Decodable {
         let sources: [String]
         /// Files written before this field leave it out, which means not core.
         let core: Bool?
+        let wasCore: Bool?
 
         func card(categoryID: String, sources known: [String: FactCard.Source]) throws -> FactCard {
             guard ![id, prompt, answer, explanation].contains(where: isBlank) else { throw CardLibraryError.emptyField(id) }
@@ -310,7 +313,8 @@ private struct CardFile: Decodable {
             guard !cited.isEmpty, cited.count == sources.count else { throw CardLibraryError.badSource(id) }
             return FactCard(
                 id: id, topicID: topic, categoryID: categoryID, kind: try cardKind(), prompt: prompt, answer: answer,
-                explanation: explanation, sources: cited, isCore: core ?? false)
+                explanation: explanation, sources: cited, isCore: core ?? false,
+                wasCore: wasCore ?? false)
         }
 
         private func cardKind() throws -> FactCard.Kind {

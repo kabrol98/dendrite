@@ -344,7 +344,7 @@ final class FactModel {
         var actions: [FactAction] = []
         if schedule.has(.known, card.id) {
             actions.append(change("Bring back", nil, .known, false))
-        } else if card.isCore {
+        } else if card.isCore || schedule.isKept(card) {
             actions.append(change("I know this already", "checkmark", .known, true))
         } else if schedule.has(.added, card.id) {
             actions.append(change("Remove from my reviews", "minus", .added, false))

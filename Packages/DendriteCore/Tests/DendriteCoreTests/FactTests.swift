@@ -21,11 +21,11 @@ func fillFacts(_ store: some StudyStore) throws {
 private func makeLibrary() throws -> CardLibrary { try library(typed: 1) }
 
 /// `typed` and `rated` core cards named t1, r1 and so on, then `extra` typed cards outside the core named x1 and on.
-private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> CardLibrary {
+private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Set<String> = []) throws -> CardLibrary {
     func card(_ id: String, isTyped: Bool, isCore: Bool) -> [String: Any] {
         var card: [String: Any] = [
             "id": id, "topic": "enzymes", "kind": isTyped ? "typed" : "reveal", "prompt": "Prompt \(id)?", "answer": "yes",
-            "explanation": "E", "sources": ["s"], "core": isCore,
+            "explanation": "E", "sources": ["s"], "core": isCore && !demoted.contains(id), "was_core": demoted.contains(id),
         ]
         if isTyped { card["accepted_answers"] = ["yes"] }
         return card
@@ -280,6 +280,30 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         #expect(offer(schedule(library), noon(1, 1)).introduced == 0 && offer(schedule(library), noon(2)).due == ["x2"])
         record.set(.added, "x2", nil)
         #expect(offer(schedule(library), noon(2)).due.isEmpty && schedule(library).pending.isEmpty)
+    }
+
+    /// The same cards in a later version, where t1 to t3 have left the core.
+    @Test mutating func aStartedCardThatLeavesTheCoreKeepsComingUp() throws {
+        let before = try library(typed: 8), after = try library(typed: 8, demoted: ["t1", "t2", "t3"])
+        for id in ["t1", "t2", "t4"] { answer(id, known, noon(1)) }
+        record.set(.known, "t2", noon(1, 1))
+        #expect(offer(schedule(before), noon(2)).due == ["t1", "t4"])
+
+        var now = schedule(after)
+        #expect(Set(offer(now, noon(2)).due) == ["t1", "t4"] && now.pending == schedule(before).pending, "on the same day as before")
+        #expect(!offer(now, noon(2)).new.contains("t3"), "never started, so it is like any other card outside the core")
+        #expect(now.results.typed == schedule(before).results.typed)
+
+        // It takes time, but the core counts leave it out everywhere.
+        let forecast = try #require(now.forecast(at: noon(2), mcat: LocalDay("2030-06-30"), practiceExams: []))
+        #expect(now.results.core == Tally(correct: 1, total: 5) && forecast.total == 5 && forecast.met == 5)
+        #expect(offer(now, noon(2)).new.count + offer(now, noon(2)).later == 4 && offer(now, noon(1, 2)).introduced == 1)
+
+        // Skipping and bringing back work as for a core card.
+        record.set(.known, "t2", nil)
+        record.set(.known, "t1", noon(2))
+        now = schedule(after)
+        #expect(Set(offer(now, noon(2)).due) == ["t2", "t4"] && now.cards(marked: .known).map(\.id) == ["t1"])
     }
 
     // MARK: The day's time
@@ -735,13 +759,29 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         ("4b.poiseuille_radius", ["16 times greater", "16.0"], ["fifteenfold", "16 times smaller", "1/16", "increases by 15"]), ("1b.nucleotide_link", ["phosphodiester linkage"], ["phosphotriester bond", "phosphoester bond"]),
         ("4c.series_capacitors_calc", ["2.0 microfarads"], ["2 picofarads", "2 farads"]), ("1d.fatty_acid_synthase_product", ["hexadecanoic acid"], ["hexadecenoic acid", "heptadecanoic acid", "octadecanoic acid"]),
         ("1b.base_percentages", [".2", "20.0%"], ["2.0%", "0.02", ".20%", "30.0%"]), ("4a.gravity_distance_scaling", ["1/4 as much", "1 out of 4"], ["4 times greater", "4 times as much", "1/2 as much"]),
-        ("4a.second_law_scaling", ["4 times larger", "x4", "x 4"], ["x-4", "1/4 as much", "4 times smaller", "increases by 4%"]), ("4e.permanganate_oxidation_state", ["Mn7+"], ["Mn2+", "Mn7-", "-7"]),
+        ("4a.second_law_scaling", ["4 times larger", "x4", "x 4"], ["x-4", "1/4 as much", "4 times smaller", "increases by 4%"]), ("4e.permanganate_oxidation_state", ["Mn7+"], ["Mn2+", "Mn7-", "-7", "+7 charge"]),
         ("1a.heme_iron_state", ["iron II"], ["iron III", "iron I"]), ("1a.glycine_charge_high_ph", ["—1", "-1 net charge", "-1.0"], ["1", "+1 net charge"]), ("1c.two_carriers_child", ["1 out of 4", "25.0%"], ["3 out of 4", "1 out of 2"]),
         ("3b.cardiac_output_calculation", ["4200 mL/min", "4.2 L min⁻¹"], ["4.2 mL/min", "4200 L/min", "420 mL/min"]), ("5a.dilution_calc", ["400 mM", "0.4 moles/L"], ["0.4 mM", "400 M", "40 mM"]),
         ("4e.percent_yield_calc", ["0.8"], ["0.08", "8%"]), ("1d.pfk1_product", ["fructose 1,6-biphosphate"], ["fructose 2,6-biphosphate", "fructose 6-phosphate", "fructose 1,6-triphosphate"]),
         ("4c.wire_radius_resistance", ["decreases by a factor of 4"], ["increases by a factor of 4", "4 times bigger", "factor of 4"]), ("4b.charles_celsius_trap", ["doubled", "increases by a factor of 2"], ["tripled", "decreases by a factor of 2"]),
         ("5e.no_heat_process", ["adiabatic"], ["diabatic", "isothermal"]), ("5d.sphingolipid_backbone", ["sphingosine"], ["sphinganine"]), ("5b.equal_enantiomer_mix", ["racemate"], ["racemase"]),
         ("4d.thin_lens_calc", ["15cm"], ["15 m", "15mm", "-15 cm"]), ("5a.dilution_calc", ["0.4M"], ["0.4 mM"]), ("4e.hydrogen_level_energy", ["-3.4eV"], ["3.4 eV", "-3.4 J"]),
+        ("5a.conjugate_base_formula", ["CO3^2-"], ["carbonate", "HCO3-"]), ("3b.universal_donor_type", ["O negative"], ["AB negative"]),
+        ("5d.vision_vitamin", ["vitamin-A", "retinol"], ["vitamin D", "vitamin E", "retinal"]), ("5d.calcium_absorption_vitamin", ["vitamin D3"], ["vitamin A", "vitamin B3"]),
+        ("5d.membrane_antioxidant_vitamin", ["vitamin-E"], ["vitamin D", "vitamin C"]), ("5d.cyanide_addition_product", ["cyanohydrins"], ["cyanide", "hydrate"]),
+        ("1a.reducing_agent_target", ["disulfide bonds", "disulphide bridges", "S-S bonds"], ["peptide bonds", "sulfide", "disulfate"]),
+        ("1a.lineweaver_burk_shared_y", ["competitive"], ["noncompetitive", "uncompetitive", "non-competitive"]), ("1a.catalytic_efficiency_ratio", ["kcat / Km"], ["Km/kcat", "kcat"]),
+        ("1a.rate_at_three_km", ["75.0"], ["25", "7.5"]), ("1b.rna_only_base", ["uracils"], ["uridine", "thymine"]), ("1c.testis_gene", ["the SRY gene", "TDF"], ["SOX9", "TGF"]),
+        ("2a.particle_count_properties", ["colligative"], ["cohesive"]), ("2b.infectious_rna", ["viroids"], ["virion", "virus", "prion", "virusoid"]),
+        ("2c.implantation_site", ["the endometrium", "uterine lining"], ["uterus", "myometrium", "endometriosis"]), ("3a.milk_making_hormone", ["prolactin"], ["oxytocin", "progesterone", "lactin"]),
+        ("3b.pepsinogen_cells", ["chief"], ["parietal cells", "mucous cells"]), ("3b.site_covering_protein", ["tropomyosin"], ["troponin", "myosin", "tropomodulin"]),
+        ("3b.b_cell_maturation_site", ["the bone marrow"], ["thymus", "spleen", "bone"]), ("3b.bone_to_bone_tissue", ["ligaments"], ["tendon", "ligand", "ligase"]),
+        ("4a.work_from_power", ["500 J", "500 joules"], ["500 W", "5", "50 J"]), ("4c.ohms_law_calc", ["3 A", "3.0 amps"], ["3 V", "48", "0.33"]),
+        ("4e.particles_per_mole", ["6.02e23", "6.02 x 10^23 molecules"], ["6.02 x 10^-23", "6.02 x 10^22"]), ("4e.theoretical_yield_calc", ["4 moles"], ["10", "6"]),
+        ("5a.water_ion_product", ["1e-14", "10^-14"], ["10^14", "10^-7", "14"]), ("5e.engine_efficiency_calc", ["30 %", "0.3"], ["70%", "0.7"]), ("5e.carnot_limit_calc", ["50 percent"], ["200%", "5%"]),
+        ("6a.two_eye_depth_cue", ["binocular disparity"], ["convergence", "motion parallax"]), ("6a.three_cone_theory", ["trichromatic"], ["opponent process", "dichromatic", "monochromatic"]),
+        ("6b.one_view_child", ["egocentric"], ["ethnocentrism", "egotism"]), ("6b.representativeness_example", ["representativeness"], ["availability heuristic", "reproductive heuristic"]),
+        ("7c.discrimination", ["discrimination"], ["generalization", "stimulus generalization"]),
     ]
     @Test(arguments: fair) func fairAnswersOnTheShippedCardsAreRight(_ id: String, _ right: [String], _ wrong: [String]) throws {
         let item = try #require(library.cards.first { $0.id == id }?.typedItem)
