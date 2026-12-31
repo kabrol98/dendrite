@@ -13,6 +13,7 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Core logic and storage | Used by the app; tested on macOS and in the simulator | [Package](../Packages/DendriteCore) |
 | Amino acid deck | 20 structures and 40 code cards. Fact-checked, but stays "pending human review" until the student has used it. | [Deck](../curriculum/amino_acids.json), [drawings](../curriculum/amino_acid_structures.json), [review sheet](../curriculum/amino_acids_review.md) |
 | Operon exercise | Six offline questions in Today and Tutor. Fact-checked, but stays "pending human review" until a person has reviewed it. | [Review sheet](operons-review.md) |
+| Practice exam calendar | The student adds exams, and gets up to three goals before the next one. Opens from Today. Tried in the simulator only. | [Goal rules](learning.md#goals-before-a-practice-exam) |
 | Backup export and import | Saving and restoring work on an iPad. Restoring after a reinstall has only been tried in the simulator, and restoring under another bundle ID is untested. | [Stored data](../ios/README.md#stored-data) |
 | TestFlight rehearsal | Not started; waiting on Apple Developer enrollment | [Task](tasks/001-release.md) |
 | CI | Runs the tests and an unsigned Release build on every pull request | [Workflow](../.github/workflows/tests.yml) |
@@ -37,6 +38,7 @@ Done on both iPads. [The results](tasks/000-results.md) list what is still unkno
 - **Recall:** crossing midnight counts as delayed. Correct cards return after 1, 3, 7 and 14 days, then every 30. There is no daily limit; add one if the load is too much.
 - **Tutor context:** incoming topic links stay off. Suggest turning on `followsIncomingEdges` after some real sessions.
 - **Recall answers:** Structure and Code are typed and scored. Drawings are self-rated, kept apart and never scheduled.
+- **Practice exams:** kept in the app only, with no calendar access or notifications. No scores or readiness claims. An exam review for past exams is not built; `ExamDetail` marks its place.
 - **Deletion:** "delete all" also erases edited topics.
 - **Backups:** include tutor conversations, never the ChatGPT sign-in. A restore replaces everything and never merges.
 - **Target:** iPadOS 17 or later until the student's device details arrive.
@@ -81,7 +83,7 @@ python3 fixtures/check_amino_acids.py
 cd ios && ./test.sh
 ```
 
-Expect both checks to pass, 83 package tests and 100 app tests. No test contacts OpenAI.
+Expect both checks to pass, 83 package tests and 119 app tests. No test contacts OpenAI.
 
 ## Suggested skills
 

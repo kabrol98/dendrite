@@ -1,0 +1,254 @@
+import DendriteCore
+import Foundation
+import Observation
+
+/// Practice exams and their prep goals, saved as one setting. The MCAT date is not here: it stays in `Preferences.examDay`.
+/// Raise `version` when an older app could misread what is saved.
+struct ExamPlan: Codable, Equatable {
+    static let currentVersion = 1
+    var version = currentVersion
+    var exams: [PracticeExam] = []
+}
+
+struct PracticeExam: Codable, Equatable, Identifiable {
+    var id = UUID().uuidString
+    var name: String
+    @CalendarDay var day: LocalDay
+    var goals: [PrepGoal] = []
+
+    /// The suggestions still showing, then the student's own.
+    var activeGoals: [PrepGoal] { goals.filter { !$0.isDismissed } }
+    /// True once goals have been suggested, even if all were dismissed. They are never suggested twice.
+    var hasSuggestions: Bool { goals.contains { $0.check != nil } }
+}
+
+/// One small thing to do before an exam. The text is saved, so it reads the same until the exam.
+struct PrepGoal: Codable, Equatable, Identifiable {
+    /// Completes a suggested goal from saved answers.
+    struct Check: Codable, Equatable {
+        /// Only answers from this moment on count.
+        var since: Int64
+        /// Card or lesson question IDs.
+        var items: [String]
+        /// How many different items need a right answer.
+        var needed: Int
+        /// Finishing a lesson allows hints. Everything else needs an answer without help.
+        var allowsHelp = false
+        /// Where to do it: a `Lesson` or `AminoAcidDeck.Exercise` raw value.
+        var place: String
+    }
+    var id = UUID().uuidString
+    var title: String
+    var why = ""
+    /// `nil` for the student's own goals, which are ticked by hand.
+    var check: Check?
+    var isTicked = false
+    var isDismissed = false
+}
+
+/// Saves a day as `yyyy-MM-dd`, so travel never moves it. A date that does not exist fails to load.
+@propertyWrapper struct CalendarDay: Codable, Equatable {
+    var wrappedValue: LocalDay
+    init(wrappedValue: LocalDay) { self.wrappedValue = wrappedValue }
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        guard let day = LocalDay(try container.decode(String.self)) else {
+            throw DecodingError.dataCorruptedError(in: container, debugDescription: "Not a calendar day")
+        }
+        wrappedValue = day
+    }
+    func encode(to encoder: any Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(wrappedValue.description)
+    }
+}
+
+/// The exam calendar. Every change is saved at once.
+@MainActor @Observable
+final class ExamPlanModel {
+    static let key = "exam.plan"
+    static let maximumName = 40, maximumGoal = 80
+    /// Goals are suggested once an exam is the next one and this close.
+    static let goalWindow = 14
+
+    private let study: StudyModel
+    /// Erasing or restoring all data ends this model.
+    @ObservationIgnored private let generation: Int
+    private(set) var plan = ExamPlan()
+    /// The saved plan is damaged or from a newer version. It is left alone until the student starts a new one.
+    private(set) var isUnreadable = false
+    /// Updated by `refresh`, so an open screen moves on at midnight or after travel.
+    private(set) var today: LocalDay
+
+    init(study: StudyModel) {
+        self.study = study
+        generation = study.generation
+        today = study.now().localDay
+        do {
+            if let data = try study.store.setting(Self.key) {
+                struct Header: Decodable { let version: Int }
+                let decoder = JSONDecoder()
+                if try decoder.decode(Header.self, from: data).version == ExamPlan.currentVersion {
+                    plan = try decoder.decode(ExamPlan.self, from: data)
+                } else {
+                    isUnreadable = true
+                }
+            }
+        } catch {
+            isUnreadable = true
+        }
+        refresh()
+    }
+
+    // MARK: Dates
+
+    /// By day. Exams on the same day keep the order they were added in.
+    var exams: [PracticeExam] {
+        plan.exams.enumerated().sorted { ($0.element.day, $0.offset) < ($1.element.day, $1.offset) }.map(\.element)
+    }
+    /// An exam stays next through its own day.
+    var next: PracticeExam? { exams.first { $0.day >= today } }
+    var later: [PracticeExam] { Array(exams.filter { $0.day >= today }.dropFirst()) }
+    /// Latest first.
+    var past: [PracticeExam] { exams.filter { $0.day < today }.reversed() }
+    func exam(_ id: String) -> PracticeExam? { plan.exams.first { $0.id == id } }
+
+    var mcatDay: LocalDay? { LocalDay(study.preferences.examDay) }
+    func moveMCAT(to day: LocalDay) { study.update { $0.examDay = day.description } }
+
+    /// "10 days left", or `nil` once the day has passed.
+    func countdown(to day: LocalDay) -> String? {
+        switch day.days(since: today) {
+        case ..<0: nil
+        case 0: "Today"
+        case 1: "Tomorrow"
+        case let days: "\(days) days left"
+        }
+    }
+
+    /// Things to check about a day. None of them blocks saving it.
+    func notices(for day: LocalDay, except id: String? = nil) -> [String] {
+        var notices: [String] = []
+        if let mcat = mcatDay, day >= mcat {
+            notices.append(day == mcat ? "This is the day of your MCAT." : "This is after your MCAT on \(mcat.friendly).")
+        }
+        let others = exams.filter { $0.day == day && $0.id != id }.map(\.name)
+        if !others.isEmpty { notices.append("Same day as \(others.formatted(.list(type: .and))).") }
+        return notices
+    }
+
+    // MARK: Suggestions for the next entry
+
+    /// A week after the last exam, or two if the last two were two weeks apart. The first is a Saturday.
+    var suggestedDay: LocalDay {
+        let days = exams.map(\.day)
+        guard let last = days.last else {
+            // 1970-01-03 was a Saturday.
+            let sinceSaturday = today.days(since: LocalDay("1970-01-03")!) % 7
+            return today.adding(days: 7 - sinceSaturday)
+        }
+        let gap = days.count > 1 ? last.days(since: days[days.count - 2]) : 7
+        return last.adding(days: gap == 14 ? 14 : 7)
+    }
+
+    /// Counts on from the last exam's name: "Exam 4" is followed by "Exam 5".
+    var suggestedName: String {
+        guard let name = exams.last?.name else { return "Practice exam 1" }
+        let digits = String(name.reversed().prefix { $0.isASCII && $0.isNumber }.reversed())
+        guard let number = Int(digits), number < 1000 else { return "Practice exam \(plan.exams.count + 1)" }
+        return name.dropLast(digits.count) + "\(number + 1)"
+    }
+
+    // MARK: Editing
+
+    @discardableResult
+    func add(_ name: String, on day: LocalDay) -> Bool {
+        commit { $0.exams.append(PracticeExam(name: Self.clean(name, Self.maximumName) ?? "Practice exam", day: day)) }
+    }
+
+    /// A blank name keeps the old one.
+    func rename(_ id: String, _ name: String) {
+        guard let name = Self.clean(name, Self.maximumName) else { return }
+        edit(id) { $0.name = name }
+    }
+    func move(_ id: String, to day: LocalDay) { edit(id) { $0.day = day } }
+    func delete(_ id: String) { commit { $0.exams.removeAll { $0.id == id } } }
+
+    func addGoal(_ title: String, to id: String) {
+        guard let title = Self.clean(title, Self.maximumGoal) else { return }
+        edit(id) { $0.goals.append(PrepGoal(title: title)) }
+    }
+    /// Only the student's own goals can be reworded, ticked or deleted.
+    func renameGoal(_ goalID: String, in id: String, _ title: String) {
+        guard let title = Self.clean(title, Self.maximumGoal) else { return }
+        editGoal(goalID, in: id) { if $0.check == nil { $0.title = title } }
+    }
+    func toggleGoal(_ goalID: String, in id: String) { editGoal(goalID, in: id) { if $0.check == nil { $0.isTicked.toggle() } } }
+    func deleteGoal(_ goalID: String, in id: String) { edit(id) { $0.goals.removeAll { $0.id == goalID && $0.check == nil } } }
+    func dismissGoal(_ goalID: String, in id: String) { editGoal(goalID, in: id) { if $0.check != nil { $0.isDismissed = true } } }
+    func bringBackGoals(in id: String) { edit(id) { for index in $0.goals.indices { $0.goals[index].isDismissed = false } } }
+
+    /// Replaces a plan that could not be read. The student has confirmed it.
+    func startNewPlan() {
+        guard isUnreadable else { return }
+        isUnreadable = false
+        if !commit({ _ in }, always: true) { isUnreadable = true }
+    }
+
+    private static func clean(_ text: String, _ limit: Int) -> String? {
+        let clean = text.split(whereSeparator: \.isNewline).joined(separator: " ").trimmingCharacters(in: .whitespaces)
+        return clean.isEmpty ? nil : String(clean.prefix(limit))
+    }
+
+    private func edit(_ id: String, _ change: (inout PracticeExam) -> Void) {
+        commit { plan in if let index = plan.exams.firstIndex(where: { $0.id == id }) { change(&plan.exams[index]) } }
+    }
+    private func editGoal(_ goalID: String, in id: String, _ change: (inout PrepGoal) -> Void) {
+        edit(id) { exam in if let index = exam.goals.firstIndex(where: { $0.id == goalID }) { change(&exam.goals[index]) } }
+    }
+
+    /// Moves on when an exam has passed, and sets the next one's goals.
+    func refresh() { commit { _ in } }
+
+    /// Saves first, so a failed save changes nothing on screen either.
+    @discardableResult
+    private func commit(_ change: (inout ExamPlan) -> Void, always: Bool = false) -> Bool {
+        guard study.generation == generation else { return false }
+        if today != study.now().localDay { today = study.now().localDay }
+        guard !isUnreadable else { return false }
+        var updated = plan
+        change(&updated)
+        setGoals(in: &updated)
+        guard always || updated != plan else { return true }
+        do { try study.store.saveSetting(Self.key, JSONEncoder().encode(updated)) } catch {
+            study.saveFailed = true
+            return false
+        }
+        plan = updated
+        return true
+    }
+
+    // MARK: Goals
+
+    /// Suggests goals for the next exam once. They then stay as they are, whatever the history does.
+    private func setGoals(in plan: inout ExamPlan) {
+        let upcoming = plan.exams.indices.filter { plan.exams[$0].day >= today }
+        let next = upcoming.min { (plan.exams[$0].day, $0) < (plan.exams[$1].day, $1) }
+        // An earlier exam was added or moved in front. Goals nobody has touched are set again when this one's turn comes.
+        for index in upcoming where index != next && plan.exams[index].hasSuggestions {
+            let suggested = plan.exams[index].goals.filter { $0.check != nil }
+            if suggested.allSatisfy({ !$0.isDismissed && study.progress(of: $0, before: plan.exams[index].day).done == 0 }) {
+                plan.exams[index].goals.removeAll { $0.check != nil }
+            }
+        }
+        guard let next, !plan.exams[next].hasSuggestions, plan.exams[next].day.days(since: today) <= Self.goalWindow else { return }
+        plan.exams[next].goals = study.suggestedGoals() + plan.exams[next].goals
+    }
+
+    func progress(of goal: PrepGoal, in exam: PracticeExam) -> StudyModel.GoalProgress { study.progress(of: goal, before: exam.day) }
+
+    func goalCount(_ exam: PracticeExam) -> (done: Int, total: Int) {
+        let goals = exam.activeGoals
+        return (goals.count { progress(of: $0, in: exam).isDone }, goals.count)
+    }
+}
