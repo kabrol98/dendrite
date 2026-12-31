@@ -220,7 +220,7 @@
       "sources": [
         "os_17-1-sound"
       ],
-      "core": true
+      "was_core": true
     },
     {
       "id": "4d.sound_speed_by_medium",
@@ -927,6 +927,29 @@
         "os_26-2-vision-correction"
       ],
       "core": true
+    },
+    {
+      "id": "4d.snells_law",
+      "topic": "reflection_and_refraction",
+      "kind": "reveal",
+      "prompt": "Which equation relates the angles of a light ray on the two sides of a boundary, and where are the angles measured from?",
+      "answer": "Snell's law: n₁ sin θ₁ = n₂ sin θ₂. The angles are measured from the normal, the line perpendicular to the surface.",
+      "explanation": "The side with the larger index of refraction n has the smaller angle.",
+      "sources": [
+        "os_25-3-the-law-of-refraction"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.farsightedness_lens",
+      "topic": "lenses",
+      "kind": "reveal",
+      "prompt": "Which type of lens corrects farsightedness (hyperopia), and why?",
+      "answer": "A converging (convex) lens. The eye doesn't bend light from close objects enough, so the image would form behind the retina. The lens adds bending power.",
+      "explanation": "Nearsightedness is the opposite problem, and a diverging lens corrects it.",
+      "sources": [
+        "os_26-2-vision-correction"
+      ]
     }
   ],
   "drawings_needed": [

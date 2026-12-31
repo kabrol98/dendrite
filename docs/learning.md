@@ -54,17 +54,17 @@ Reviews that don't fit wait for the next days, and Coming up shows them there. T
 
 After the first week, the forecast was within 20% of what a made-up student met from the first day back after any break of 1 to 21 days, at 60% to 95% right. It is too high in three cases: a pattern whose gap has not come back yet (weekends only, for about three weeks), the start of a long break that the app cannot see coming, and weekends that are also practice exam days (by about 20%).
 
-**Does it fit?** Not all of it. `FactLoadTests` plays a made-up student through 77 days with the 783 core cards, 7 practice exams and 85% right:
+**Does it fit?** Not all of it. `FactLoadTests` plays a made-up student through 77 days with the 786 core cards, 7 practice exams and 85% right:
 
-| Student | Core cards met, before → now | Average on days she studies | Longest day |
+| Student | Core cards met, no limit → 30 min | Average on days she studies | Longest day |
 |---|---|---|---|
-| Every day | 783 → 476 | 47 → 27 min | 73 → 33 min |
-| 7 days missed | 783 → 441 | 51 → 27 min | 232 → 33 min |
-| 9 days missed before exams | 783 → 421 | 52 → 28 min | 143 → 33 min |
-| Stops at 30 min | 469 → 476 | 27 → 27 min | 31 → 30 min |
-| Stops at 15 min | 235 → 254 | 14 → 14 min | 16 → 16 min |
+| Every day | 786 → 473 | 46 → 27 min | 66 → 33 min |
+| 7 days missed | 786 → 443 | 50 → 28 min | 229 → 33 min |
+| 9 days missed before exams | 786 → 422 | 51 → 28 min | 142 → 33 min |
+| Stops at 30 min | 483 → 471 | 27 → 27 min | 31 → 30 min |
+| Stops at 15 min | 253 → 253 | 14 → 14 min | 16 → 16 min |
 
-"Before" had no limit on time. Studying every day with a budget of 40 minutes meets 615, 45 meets 700 and 50 meets 764.
+"No limit" is the same schedule with `dailySeconds` lifted. Studying every day with a budget of 40 minutes meets 638, 45 meets 692 and 50 meets 769.
 
 ## Amino acid deck and progress
 

@@ -164,7 +164,7 @@ public struct FactSchedule: Sendable {
     public let record: FactRecord
     /// Reviews of every kind of fact card, since they are practiced in one round.
     public let queue: ReviewQueue
-    /// Core or added, and neither known already nor hidden. In file order.
+    /// Core, added or kept, and neither known already nor hidden. In file order.
     public let scheduled: [FactCard]
     /// Reviews of scheduled cards, due or not, least recently reviewed first.
     public let pending: [PendingReview]
@@ -175,8 +175,9 @@ public struct FactSchedule: Sendable {
         (self.library, self.record) = (library, record)
         byID = Dictionary(library.cards.map { ($0.id, $0) }) { first, _ in first }
         queue = ReviewQueue(reviews: record.reviews.map(\.review))
-        seen = Set(record.reviews.map(\.cardID))
-        scheduled = library.cards.filter { Self.isScheduled($0, record) }
+        let seen = Set(record.reviews.map(\.cardID))
+        self.seen = seen
+        scheduled = library.cards.filter { Self.isScheduled($0, record, seen) }
         let ids = Set(scheduled.map(\.id))
         pending = queue.pending.filter { ids.contains($0.cardID) }
     }
@@ -184,13 +185,15 @@ public struct FactSchedule: Sendable {
     /// Rough times, not measured: a new card takes longer, and so does one the student explains.
     static func seconds(_ card: FactCard?, isNew: Bool) -> Int { (card?.typedItem == nil ? 40 : 20) + (isNew ? 20 : 0) }
 
-    private static func isScheduled(_ card: FactCard, _ record: FactRecord) -> Bool {
-        (card.isCore || record.marks[.added]?[card.id] != nil) && record.marks[.known]?[card.id] == nil && record.marks[.flagged]?[card.id] == nil
+    private static func isScheduled(_ card: FactCard, _ record: FactRecord, _ seen: Set<String>) -> Bool {
+        (card.isCore || record.marks[.added]?[card.id] != nil || (card.wasCore && seen.contains(card.id))) && record.marks[.known]?[card.id] == nil && record.marks[.flagged]?[card.id] == nil
     }
 
     public func card(_ id: String) -> FactCard? { byID[id] }
     public func has(_ mark: FactMark, _ cardID: String) -> Bool { record.marks[mark]?[cardID] != nil }
-    public func isScheduled(_ card: FactCard) -> Bool { Self.isScheduled(card, record) }
+    public func isScheduled(_ card: FactCard) -> Bool { Self.isScheduled(card, record, seen) }
+    /// Started, and no longer core. It keeps coming up, but doesn't count as a core card.
+    public func isKept(_ card: FactCard) -> Bool { card.wasCore && !card.isCore && seen.contains(card.id) }
 
     /// Cards with a mark, the latest first. A hidden card is listed as hidden only.
     public func cards(marked mark: FactMark) -> [FactCard] {

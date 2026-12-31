@@ -301,6 +301,36 @@
       "id": "wp_Hydroquinone",
       "title": "Hydroquinone (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Hydroquinone"
+    },
+    {
+      "id": "os_14-9-conjugation-color-and-the-chemistry-of-vision",
+      "title": "Organic Chemistry, 14.9 Conjugation, Color, and the Chemistry of Vision (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/14-9-conjugation-color-and-the-chemistry-of-vision"
+    },
+    {
+      "id": "os_34-2-nutrition-and-energy-production",
+      "title": "Biology 2e, 34.2 Nutrition and Energy Production (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/34-2-nutrition-and-energy-production"
+    },
+    {
+      "id": "wp_Vitamin_A",
+      "title": "Vitamin A (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Vitamin_A"
+    },
+    {
+      "id": "os_6-6-exercise-nutrition-hormones-and-bone-tissue",
+      "title": "Anatomy and Physiology 2e, 6.6 Exercise, Nutrition, Hormones, and Bone Tissue (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-6-exercise-nutrition-hormones-and-bone-tissue"
+    },
+    {
+      "id": "os_17-5-the-parathyroid-glands",
+      "title": "Anatomy and Physiology 2e, 17.5 The Parathyroid Glands (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-5-the-parathyroid-glands"
+    },
+    {
+      "id": "wp_Vitamin_E",
+      "title": "Vitamin E (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Vitamin_E"
     }
   ],
   "cards": [
@@ -1052,6 +1082,106 @@
         "os_24-9-heterocyclic-amines"
       ],
       "core": true
+    },
+    {
+      "id": "5d.vision_vitamin",
+      "topic": "signaling_lipids",
+      "kind": "typed",
+      "prompt": "Which fat-soluble vitamin is converted into retinal, the light-absorbing part of rhodopsin?",
+      "answer": "Vitamin A",
+      "accepted_answers": [
+        "Vitamin A",
+        "A",
+        "retinol",
+        "vitamin A1",
+        "vitamin A (retinol)"
+      ],
+      "explanation": "The body can also make it from beta-carotene, the orange pigment in carrots. Night blindness is an early sign of too little.",
+      "sources": [
+        "os_14-9-conjugation-color-and-the-chemistry-of-vision",
+        "os_34-2-nutrition-and-energy-production",
+        "wp_Vitamin_A"
+      ]
+    },
+    {
+      "id": "5d.calcium_absorption_vitamin",
+      "topic": "signaling_lipids",
+      "kind": "typed",
+      "prompt": "Which fat-soluble vitamin does the intestine need to absorb calcium well?",
+      "answer": "Vitamin D",
+      "accepted_answers": [
+        "Vitamin D",
+        "D",
+        "vitamin D3",
+        "vitamin D2",
+        "calcitriol",
+        "cholecalciferol",
+        "1,25-dihydroxyvitamin D"
+      ],
+      "explanation": "Skin makes it in sunlight, and the kidneys help turn it into its active hormone form, calcitriol. Too little causes rickets in children.",
+      "sources": [
+        "os_6-6-exercise-nutrition-hormones-and-bone-tissue",
+        "os_17-5-the-parathyroid-glands"
+      ]
+    },
+    {
+      "id": "5d.membrane_antioxidant_vitamin",
+      "topic": "signaling_lipids",
+      "kind": "typed",
+      "prompt": "Which fat-soluble vitamin, also called tocopherol, protects membrane lipids from oxidation?",
+      "answer": "Vitamin E",
+      "accepted_answers": [
+        "Vitamin E",
+        "E"
+      ],
+      "explanation": "It gives a hydrogen atom to lipid radicals, which stops them from attacking more lipids.",
+      "sources": [
+        "os_34-2-nutrition-and-energy-production",
+        "wp_Vitamin_E"
+      ]
+    },
+    {
+      "id": "5d.cyanide_addition_product",
+      "topic": "carbonyl_addition",
+      "kind": "typed",
+      "prompt": "HCN adds to an aldehyde. What is the product, with an OH and a C≡N on the same carbon, called?",
+      "answer": "Cyanohydrin",
+      "accepted_answers": [
+        "Cyanohydrin",
+        "cyanohydrins",
+        "a cyanohydrin",
+        "cyanohydrine",
+        "hydroxynitrile",
+        "α-hydroxynitrile",
+        "alpha-hydroxynitrile",
+        "2-hydroxynitrile"
+      ],
+      "explanation": "Cyanide ion attacks the carbonyl carbon, and the oxygen then picks up a proton. The reaction is reversible.",
+      "sources": [
+        "os_19-6-nucleophilic-addition-of-hcn-cyanohydrin-formation"
+      ]
+    },
+    {
+      "id": "5d.secondary_amine_product",
+      "topic": "carbonyl_addition",
+      "kind": "reveal",
+      "prompt": "A secondary amine reacts with a ketone that has alpha hydrogens, and water is lost. What functional group forms, and why isn't it an imine?",
+      "answer": "An enamine: an amine attached to a C=C bond. The nitrogen has no hydrogen left to lose, so the alpha carbon loses one instead.",
+      "explanation": "A primary amine still has a hydrogen on nitrogen to lose, so it gives an imine, with a C=N bond.",
+      "sources": [
+        "os_19-8-nucleophilic-addition-of-amines-imine-and-enamine-formation"
+      ]
+    },
+    {
+      "id": "5d.sn2_substrate_order",
+      "topic": "alcohol_reactions",
+      "kind": "reveal",
+      "prompt": "Rank methyl, primary, secondary and tertiary alkyl halides from fastest to slowest in an SN2 reaction, and explain why.",
+      "answer": "Methyl, primary, secondary, tertiary. The nucleophile attacks from behind the carbon, and bulkier groups block its way. Tertiary halides hardly react.",
+      "explanation": "SN1 favors the opposite end, because more substituted carbocations are more stable.",
+      "sources": [
+        "os_11-3-characteristics-of-the-sn2-reaction"
+      ]
     }
   ],
   "drawings_needed": [

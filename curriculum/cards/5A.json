@@ -112,8 +112,7 @@
         "CO₃⁻²",
         "(CO₃)²⁻",
         "(CO3)2-",
-        "CO3(2-)",
-        "carbonate"
+        "CO3(2-)"
       ],
       "explanation": "Remove one H⁺ and lower the charge by one. Adding H⁺ instead gives the conjugate acid, H₂CO₃. Bicarbonate can do either, so it is amphoteric.",
       "sources": [
@@ -353,7 +352,7 @@
       "sources": [
         "os_2-6-ionic-and-molecular-compounds"
       ],
-      "core": true
+      "was_core": true
     },
     {
       "id": "5a.always_soluble_cations",
@@ -560,6 +559,38 @@
         "os_14-7-acid-base-titrations"
       ],
       "core": true
+    },
+    {
+      "id": "5a.water_ion_product",
+      "topic": "ph_and_water",
+      "kind": "typed",
+      "prompt": "What is the value of Kw, the ion product of water, at 25 °C?",
+      "answer": "1.0 × 10⁻¹⁴",
+      "accepted_answers": [
+        "1.0 × 10⁻¹⁴",
+        "1 × 10⁻¹⁴",
+        "10⁻¹⁴",
+        "1.00 × 10⁻¹⁴",
+        "1.0 × 10⁻¹⁴ M²",
+        "1 × 10⁻¹⁴ M²",
+        "10⁻¹⁴ M²"
+      ],
+      "explanation": "Kw = [H₃O⁺][OH⁻]. This is why pH and pOH add up to 14 at 25 °C. Kw is larger at higher temperatures.",
+      "sources": [
+        "os_14-1-bronsted-lowry-acids-and-bases"
+      ],
+      "core": true
+    },
+    {
+      "id": "5a.bronsted_acid_and_base",
+      "topic": "acids_and_bases",
+      "kind": "reveal",
+      "prompt": "By the Brønsted-Lowry definition, what do an acid and a base each do?",
+      "answer": "An acid donates a proton (H⁺), and a base accepts one.",
+      "explanation": "Water can do either. It accepts a proton from HCl and donates one to ammonia.",
+      "sources": [
+        "os_14-1-bronsted-lowry-acids-and-bases"
+      ]
     }
   ],
   "drawings_needed": [

@@ -141,6 +141,51 @@
       "id": "wp_Vacuum_distillation",
       "title": "Vacuum distillation (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Vacuum_distillation"
+    },
+    {
+      "id": "os_14-8-interpreting-ultraviolet-spectra-the-effect-of-conjugation",
+      "title": "Organic Chemistry, 14.8 Interpreting Ultraviolet Spectra: The Effect of Conjugation (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/14-8-interpreting-ultraviolet-spectra-the-effect-of-conjugation"
+    },
+    {
+      "id": "web_rice_a280",
+      "title": "Measuring protein concentration using absorbance at 280 nm (Rice University)",
+      "url": "https://www.ruf.rice.edu/~bioslabs/methods/protein/abs280.html"
+    },
+    {
+      "id": "wp_Protein_quantification",
+      "title": "Protein quantification (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Protein_quantification"
+    },
+    {
+      "id": "os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points",
+      "title": "Organic Chemistry, 26.2 Amino Acids and the Henderson–Hasselbalch Equation: Isoelectric Points (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points"
+    },
+    {
+      "id": "wp_Bradford_protein_assay",
+      "title": "Bradford protein assay (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Bradford_protein_assay"
+    },
+    {
+      "id": "web_rice_bradford",
+      "title": "Protein determination by the Bradford method (Rice University)",
+      "url": "https://www.ruf.rice.edu/~bioslabs/methods/protein/bradford.html"
+    },
+    {
+      "id": "os_6-5-enzymes",
+      "title": "Biology 2e, 6.5 Enzymes (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    },
+    {
+      "id": "wp_Enzyme_assay",
+      "title": "Enzyme assay (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Enzyme_assay"
+    },
+    {
+      "id": "wp_Salting_out",
+      "title": "Salting out (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Salting_out"
     }
   ],
   "cards": [
@@ -448,6 +493,58 @@
         "os_5-8-racemic-mixtures-and-the-resolution-of-enantiomers"
       ],
       "core": true
+    },
+    {
+      "id": "5c.protein_absorbance_280",
+      "topic": "protein_purification",
+      "kind": "reveal",
+      "prompt": "Why does measuring absorbance at 280 nm show how much protein is in a solution, and which amino acids absorb most there?",
+      "answer": "Aromatic side chains absorb ultraviolet light at 280 nm, mainly those of tryptophan and tyrosine. More protein means more absorbance.",
+      "explanation": "It is quick and doesn't use up the sample. Nucleic acids also absorb at 280 nm, so they can throw off the reading.",
+      "sources": [
+        "os_14-8-interpreting-ultraviolet-spectra-the-effect-of-conjugation",
+        "web_rice_a280",
+        "wp_Protein_quantification"
+      ]
+    },
+    {
+      "id": "5c.bradford_assay",
+      "topic": "protein_purification",
+      "kind": "reveal",
+      "prompt": "How does the Bradford assay measure protein concentration?",
+      "answer": "A dye, Coomassie blue, turns from reddish brown to blue when it binds protein. You compare the absorbance near 595 nm with standards of known concentration.",
+      "explanation": "The dye binds mainly to arginine and other basic side chains, so different proteins can give different readings. Detergents such as SDS interfere.",
+      "sources": [
+        "os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points",
+        "wp_Bradford_protein_assay",
+        "web_rice_bradford"
+      ]
+    },
+    {
+      "id": "5c.specific_activity",
+      "topic": "protein_purification",
+      "kind": "reveal",
+      "prompt": "What is an enzyme's specific activity, and what should happen to it as the enzyme is purified?",
+      "answer": "It is enzyme activity divided by the total mass of protein. It should rise as other proteins are removed.",
+      "explanation": "Total activity usually falls at the same time, because some of the enzyme is lost at each step.",
+      "sources": [
+        "os_6-5-enzymes",
+        "lt_3.03",
+        "wp_Enzyme_assay"
+      ]
+    },
+    {
+      "id": "5c.salting_out",
+      "topic": "protein_purification",
+      "kind": "reveal",
+      "prompt": "How does adding a lot of ammonium sulfate help separate proteins?",
+      "answer": "High salt makes proteins less soluble. Different proteins come out of solution at different salt concentrations, so they can be collected in turn.",
+      "explanation": "This is called salting out. The proteins usually keep their folded shape, and dialysis then removes the salt.",
+      "sources": [
+        "os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points",
+        "lt_3.03",
+        "wp_Salting_out"
+      ]
     }
   ],
   "drawings_needed": [

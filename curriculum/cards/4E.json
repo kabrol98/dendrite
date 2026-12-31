@@ -101,6 +101,11 @@
       "id": "wp_Paramagnetism",
       "title": "Paramagnetism (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Paramagnetism"
+    },
+    {
+      "id": "os_3-1-formula-mass-and-the-mole-concept",
+      "title": "Chemistry 2e, 3.1 Formula Mass and the Mole Concept (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"
     }
   ],
   "cards": [
@@ -120,7 +125,7 @@
       "sources": [
         "os_21-1-nuclear-structure-and-stability"
       ],
-      "core": true
+      "was_core": true
     },
     {
       "id": "4e.mass_defect",
@@ -604,8 +609,7 @@
         "positive seven",
         "Mn7+",
         "Mn⁷⁺",
-        "Mn VII",
-        "+7 charge"
+        "Mn VII"
       ],
       "explanation": "Oxygen is usually −2, and the oxidation numbers must add up to the ion's charge: x + 4(−2) = −1, so x = +7.",
       "sources": [
@@ -671,6 +675,81 @@
         "os_4-4-reaction-yields"
       ],
       "core": true
+    },
+    {
+      "id": "4e.pauli_exclusion",
+      "topic": "quantum_numbers",
+      "kind": "reveal",
+      "prompt": "What does the Pauli exclusion principle say, and what does it mean for the electrons in one orbital?",
+      "answer": "No two electrons in an atom can have the same four quantum numbers. So an orbital holds at most two electrons, with opposite spins.",
+      "explanation": "Electrons in one orbital already share n, l and ml, so only their spins can differ.",
+      "sources": [
+        "os_6-3-development-of-quantum-theory"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.position_momentum_limit",
+      "topic": "quantum_numbers",
+      "kind": "reveal",
+      "prompt": "Which pair of an electron's properties can't both be known exactly at the same time, according to the Heisenberg uncertainty principle?",
+      "answer": "Position and momentum. The more precisely one is known, the less precisely the other can be.",
+      "explanation": "This is a limit of nature, not of the instruments. For large objects, the effect is too small to notice.",
+      "sources": [
+        "os_6-3-development-of-quantum-theory"
+      ]
+    },
+    {
+      "id": "4e.gamma_decay_change",
+      "topic": "radioactive_decay",
+      "kind": "reveal",
+      "prompt": "How do a nucleus's atomic number and mass number change in gamma decay, and what is given off?",
+      "answer": "Neither changes. The nucleus drops to a lower energy state and gives off a high-energy photon.",
+      "explanation": "Gamma decay often follows alpha or beta decay, which can leave the new nucleus in an excited state.",
+      "sources": [
+        "os_21-3-radioactive-decay"
+      ]
+    },
+    {
+      "id": "4e.particles_per_mole",
+      "topic": "moles_and_formulas",
+      "kind": "typed",
+      "prompt": "About how many molecules are in one mole of a molecular substance? Give the number in scientific notation.",
+      "answer": "6.02 × 10²³",
+      "accepted_answers": [
+        "6.02 × 10²³",
+        "6.022 × 10²³",
+        "6 × 10²³",
+        "6.0 × 10²³",
+        "6.023 × 10²³",
+        "6.02214076 × 10²³",
+        "6.02 × 10²³ molecules",
+        "6.022 × 10²³ molecules",
+        "6 × 10²³ molecules"
+      ],
+      "explanation": "This is Avogadro's number. It links the number of particles to an amount you can weigh.",
+      "sources": [
+        "os_3-1-formula-mass-and-the-mole-concept"
+      ]
+    },
+    {
+      "id": "4e.theoretical_yield_calc",
+      "topic": "balancing_and_yields",
+      "kind": "typed",
+      "prompt": "N₂ + 3 H₂ → 2 NH₃. You start with 5 mol N₂ and 6 mol H₂. What is the greatest amount of NH₃ you can make, in moles?",
+      "answer": "4",
+      "accepted_answers": [
+        "4",
+        "4 mol",
+        "4 moles",
+        "4 mole",
+        "four",
+        "4 mol NH₃"
+      ],
+      "explanation": "Hydrogen runs out first: 5 mol of N₂ would need 15 mol of H₂. So 6 mol of H₂ sets the theoretical yield, 4 mol of NH₃. Compare amounts with the equation, not with each other.",
+      "sources": [
+        "os_4-4-reaction-yields"
+      ]
     }
   ],
   "drawings_needed": [

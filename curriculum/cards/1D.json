@@ -136,7 +136,12 @@
     {"id": "wp_Urea_cycle", "title": "Urea cycle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Urea_cycle"},
     {"id": "web_iu_cellular_respiration", "title": "Cellular Respiration, Human Physiology (Indiana University)", "url": "https://iu.pressbooks.pub/humanphys/chapter/cellular-respiration/"},
     {"id": "wp_Cellular_respiration", "title": "Cellular respiration (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cellular_respiration"},
-    {"id": "web_lt_glucose_energy_yield", "title": "8.7: Energy yield by complete oxidation of glucose (LibreTexts)", "url": "https://chem.libretexts.org/Courses/Brevard_College/CHE_301_Biochemistry/08%3A_Metabolism_of_carbohydrates/8.07%3A_Energy_yield_by_complete_oxidation_of_glucose"}
+    {"id": "web_lt_glucose_energy_yield", "title": "8.7: Energy yield by complete oxidation of glucose (LibreTexts)", "url": "https://chem.libretexts.org/Courses/Brevard_College/CHE_301_Biochemistry/08%3A_Metabolism_of_carbohydrates/8.07%3A_Energy_yield_by_complete_oxidation_of_glucose"},
+    {"id": "lt_nutrition_6.02", "title": "The Science of Nutrition, 6.2: Lipid Transport (LibreTexts)", "url": "https://med.libretexts.org/Bookshelves/Medicine/The_Science_of_Nutrition_(Lehman)/06%3A_Lipids/6.02%3A_Lipid_Transport"},
+    {"id": "wp_High-density_lipoprotein", "title": "High-density lipoprotein (Wikipedia)", "url": "https://en.wikipedia.org/wiki/High-density_lipoprotein"},
+    {"id": "wp_Low-density_lipoprotein", "title": "Low-density lipoprotein (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Low-density_lipoprotein"},
+    {"id": "wp_Ketogenic_amino_acid", "title": "Ketogenic amino acid (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ketogenic_amino_acid"},
+    {"id": "lt_18.05", "title": "Fundamentals of Biochemistry, 18.5: Pathways of Amino Acid Degradation (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/18%3A_Nitrogen_-_Amino_Acid_Catabolism/18.05%3A_Pathways_of_Amino_Acid_Degradation"}
   ],
   "cards": [
     {
@@ -2014,6 +2019,24 @@
       "explanation": "It is 32 if electrons from glycolysis's NADH pass to NAD+ in the mitochondria, and 30 if they pass to FAD. Older books give 36 to 38.",
       "sources": ["os_7-4-oxidative-phosphorylation", "wp_Cellular_respiration", "web_lt_glucose_energy_yield"],
       "core": true
+    },
+    {
+      "id": "1d.ldl_vs_hdl",
+      "topic": "fat_transport",
+      "kind": "reveal",
+      "prompt": "How do the jobs of LDL and HDL differ?",
+      "answer": "LDL delivers cholesterol to tissues. HDL picks up excess cholesterol and carries it back to the liver.",
+      "explanation": "High LDL is linked to cholesterol buildup in artery walls, which is why it is called \"bad\" cholesterol.",
+      "sources": ["os_24-3-lipid-metabolism", "lt_nutrition_6.02", "wp_High-density_lipoprotein", "wp_Low-density_lipoprotein"]
+    },
+    {
+      "id": "1d.ketogenic_only_amino_acids",
+      "topic": "protein_catabolism",
+      "kind": "reveal",
+      "prompt": "Which two amino acids are only ketogenic, and why can't they supply net glucose?",
+      "answer": "Leucine and lysine. They break down to acetyl-CoA or acetoacetyl-CoA, which humans can't turn into net glucose.",
+      "explanation": "Glucogenic amino acids give pyruvate or a citric acid cycle intermediate instead. A few amino acids do both.",
+      "sources": ["os_34-2-nutrition-and-energy-production", "wp_Ketogenic_amino_acid", "lt_18.05"]
     }
   ],
   "drawings_needed": [

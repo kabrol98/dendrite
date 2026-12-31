@@ -6,7 +6,7 @@ The [syllabus cards](../../curriculum/cards/README.md), beside the amino acid ex
 
 | Subject | Rule |
 |---|---|
-| Scheduled | Core cards, and any other card the student adds. The rest can be browsed by topic. |
+| Scheduled | Core cards, any other card the student adds, and [cards that left the core](../../curriculum/cards/README.md#format) after the student started them. The rest can be browsed by topic. |
 | Typed cards | Right when due: back after 1, 3, 7, 14, then every 30 days. Wrong or shown: after 3 other fact cards, then the next day. |
 | Cards the student rates | The [drawing rule](../learning.md#self-rated-drawings). Ratings never count as typed answers or towards a milestone. |
 | I was right | After a typed miss. The answer then counts as the student's own "Got it", never as a typed success. |

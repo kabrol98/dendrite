@@ -15,13 +15,14 @@ import Testing
     deinit { try? FileManager.default.removeItem(at: folder) }
 
     /// Core typed cards t1..., core rated cards r1..., and typed cards x1... outside the core. Every typed answer is "zymogen".
-    private static func file(_ category: String = "1A", typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> Data {
+    private static func file(_ category: String = "1A", typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Set<String> = []) throws -> Data {
         func cards(_ prefix: String, _ count: Int) -> [[String: Any]] {
             (0..<count).map { n in
                 var card: [String: Any] = [
                     "id": "\(category).\(prefix)\(n + 1)", "topic": category == "1A" ? "enzymes" : "glycolysis", "kind": prefix == "r" ? "reveal" : "typed",
                     "prompt": "Made-up prompt \(category) \(prefix)\(n + 1)?", "answer": "Zymogen", "explanation": "Made up.", "sources": ["s"], "core": prefix != "x",
                 ]
+                if demoted.contains("\(prefix)\(n + 1)") { (card["core"], card["was_core"]) = (false, true) }
                 if prefix != "r" { card["accepted_answers"] = ["Zymogen"] }
                 return card
             }
@@ -32,8 +33,8 @@ import Testing
         ] as [String: Any])
     }
 
-    private static func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> CardLibrary {
-        try CardLibrary(syllabus: #require(CardLibrary.bundledSyllabus()), cardFiles: [file(typed: typed, rated: rated, extra: extra)])
+    private static func library(typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Set<String> = []) throws -> CardLibrary {
+        try CardLibrary(syllabus: #require(CardLibrary.bundledSyllabus()), cardFiles: [file(typed: typed, rated: rated, extra: extra, demoted: demoted)])
     }
 
     private func study(_ library: CardLibrary?, at name: String = "study") throws -> StudyModel {
@@ -553,6 +554,22 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         model.refresh()
         model.set(.added, "1A.x2", false)
         #expect(model.status == "1 due")
+    }
+
+    @Test func aStartedCardThatLeavesTheCoreStaysInTheReviews() throws {
+        let model = facts(try study(Self.library(typed: 3)))
+        try pass(model)
+        clock.advance(days: 1)
+        let updated = facts(try study(Self.library(typed: 3, demoted: ["t1", "t2"])))
+        #expect(updated.status == "1 due, 1 new")
+        #expect(updated.scoredRows.first.map { [$0.count, $0.total] } == [0, 1], "only t3 is a core card now")
+        func titles(_ id: String) throws -> [String] { updated.listActions(try #require(updated.schedule?.card(id))).map(\.title) }
+        #expect(try titles("1A.t1") == ["I know this already", "Looks wrong"] && titles("1A.t2") == ["Add to my reviews", "Looks wrong"])
+        updated.set(.known, "1A.t1", true)
+        #expect(updated.status == "1 new")
+        #expect(try titles("1A.t1") == ["Bring back", "Looks wrong"])
+        updated.set(.known, "1A.t1", false)
+        #expect(updated.status == "1 due, 1 new")
     }
 
     // MARK: Backup, erasing and failures
