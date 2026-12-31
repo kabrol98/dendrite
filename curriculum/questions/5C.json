@@ -134,7 +134,7 @@
       "id": "5c.q.amine_acid_and_ketone",
       "topic": "separations",
       "subtopic": "Extraction with acid and base",
-      "prompt": "An ether solution holds three compounds: an amine, a carboxylic acid with ten carbons, and a ketone. It is shaken with dilute HCl, and the water layer is drawn off. The ether is then shaken with dilute NaOH, and that water layer is drawn off too. Where does each compound end up?",
+      "prompt": "Ether holds an amine, a ten-carbon carboxylic acid and a ketone. Uncharged, each of them strongly favors ether, and the salts strongly favor water. The ether is washed with excess dilute HCl and then with excess dilute NaOH, and each water layer is drawn off. Where does most of each compound end up?",
       "options": {
         "a": "Acid in the HCl layer, amine in the NaOH layer, ketone in the ether",
         "b": "Amine in the HCl layer, acid in the NaOH layer, ketone in the ether",
@@ -143,7 +143,7 @@
       },
       "key": "b",
       "hint": "Which compounds become ions when they meet HCl, and which when they meet NaOH? Where do ions prefer to be?",
-      "explanation": "HCl gives the amine a proton, and the charged salt dissolves in water. NaOH takes a proton from the carboxylic acid, and that salt dissolves in water too. The ketone is neutral in both washes, so it stays in the ether. It's tempting to send the acid to the acidic layer, but acid keeps it uncharged, and an uncharged molecule of this size barely dissolves in water.",
+      "explanation": "HCl gives the amine a proton, and the charged salt dissolves in water. NaOH takes a proton from the carboxylic acid, and that salt dissolves in water too. The ketone is neutral in both washes, so most of it stays in the ether. It's tempting to send the acid to the acidic layer, but acid keeps it uncharged, and an uncharged molecule of this size barely dissolves in water.",
       "sources": [
         "os_org_24_3",
         "os_org_20_2"

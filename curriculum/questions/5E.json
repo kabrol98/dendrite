@@ -233,37 +233,37 @@
       ]
     },
     {
-      "id": "5e.q.hot_metal_in_water",
+      "id": "5e.q.metal_against_water",
       "topic": "thermodynamics",
       "subtopic": "Calorimetry",
-      "prompt": "A 40 g piece of metal at 100 °C is dropped into 100 g of water at 20 °C in an insulated cup. Both settle at 24 °C. What is the metal's specific heat? Use 4.18 J/(g·°C) for water.",
+      "prompt": "Equal masses of a metal at 90 °C and water at 20 °C are put together in an insulated cup. Both settle at 30 °C. How does the metal's specific heat compare with that of water?",
       "options": {
-        "a": "0.42 J/(g·°C)",
-        "b": "0.55 J/(g·°C)",
-        "c": "4.2 J/(g·°C)",
-        "d": "10 J/(g·°C)"
+        "a": "It is one-sixth as large",
+        "b": "It is one-seventh as large",
+        "c": "It is one-ninth as large",
+        "d": "It is six times as large"
       },
-      "key": "b",
+      "key": "a",
       "hint": "The heat the water gains equals the heat the metal loses. By how many degrees does each one change?",
-      "explanation": "The water gains 100 × 4.18 × 4 = 1,672 J. The metal loses that much while cooling by 76 °C, so its specific heat is 1,672/(40 × 76) = 0.55 J/(g·°C). Using 100 °C as the metal's change gives 0.42. Using the water's 4 °C change for the metal gives about 10.",
+      "explanation": "The water warms by 10 °C and the metal cools by 60 °C, and the heat that moves is the same for both. With equal masses, the metal changes six times as much in temperature, so its specific heat is one-sixth of water's. One-ninth comes from using the metal's starting temperature, 90 °C, in place of its change. One-seventh uses the 70 °C gap between the two at the start.",
       "sources": [
         "os_chem_5_2"
       ]
     },
     {
-      "id": "5e.q.around_the_rectangle",
+      "id": "5e.q.around_the_triangle",
       "topic": "thermodynamics",
       "subtopic": "Work on a pressure-volume graph",
-      "prompt": "On a graph of pressure against volume, a gas follows a rectangle. It expands from 2.0 L to 5.0 L at 300 kPa, cools at constant volume to 100 kPa, is compressed back to 2.0 L at 100 kPa, and is heated to its starting state. What is the net work done by the gas in one cycle? (1 kPa·L = 1 J)",
+      "prompt": "On a graph of pressure against volume, a gas follows a triangle. It expands from 2.0 L to 6.0 L at 300 kPa, then cools at constant volume to 100 kPa. It returns to its starting state along a straight line. What is the net work done by the gas in one cycle? (1 kPa·L = 1 J)",
       "options": {
-        "a": "300 J",
-        "b": "600 J",
-        "c": "900 J",
-        "d": "1,200 J"
+        "a": "400 J",
+        "b": "800 J",
+        "c": "1,200 J",
+        "d": "2,000 J"
       },
-      "key": "b",
-      "hint": "On which sides of the rectangle does the volume change, and is the gas doing work or having work done on it?",
-      "explanation": "The expansion does 300 × 3.0 = 900 J of work. During the compression, 100 × 3.0 = 300 J of work is done on the gas. The vertical sides involve no work, because the volume doesn't change. The net is 900 − 300 = 600 J, the area inside the rectangle. Adding the two gives 1,200 J, but the second has the opposite sign.",
+      "key": "a",
+      "hint": "On which sides of the triangle does the volume change? What is the average pressure along the sloping side?",
+      "explanation": "The expansion does 300 × 4.0 = 1,200 J of work. On the way back the pressure averages 200 kPa, so 200 × 4.0 = 800 J of work is done on the gas. The vertical side involves no work, because the volume doesn't change. The net is 1,200 − 800 = 400 J, the area inside the triangle. Adding the two gives 2,000 J, but the second has the opposite sign.",
       "sources": [
         "os_phys_15_2"
       ]
@@ -287,19 +287,19 @@
       ]
     },
     {
-      "id": "5e.q.heat_between_two_blocks",
+      "id": "5e.q.how_cold_is_the_second_block",
       "topic": "thermodynamics",
       "subtopic": "Entropy and heat flow",
-      "prompt": "A block at 400 K passes 1,200 J of heat to a block at 300 K. Both blocks are so large that their temperatures hardly change. What is the total entropy change of the two blocks?",
+      "prompt": "A block at 400 K passes 1,200 J of heat to a second block. Both are so large that their temperatures hardly change. Together, the entropy of the two blocks rises by 1.0 J/K. What is the temperature of the second block?",
       "options": {
-        "a": "−1.0 J/K",
-        "b": "0 J/K",
-        "c": "+1.0 J/K",
-        "d": "+7.0 J/K"
+        "a": "100 K",
+        "b": "200 K",
+        "c": "300 K",
+        "d": "350 K"
       },
       "key": "c",
-      "hint": "Work out the entropy change of each block separately. Does the same amount of heat count equally at both temperatures?",
-      "explanation": "The hot block loses 1,200/400 = 3.0 J/K, and the cold block gains 1,200/300 = 4.0 J/K, so the total rises by 1.0 J/K. The energy lost and gained is equal, but the entropy isn't, because the same heat counts for more at a lower temperature. That is why heat flows from hot to cold on its own. Adding the two sizes without signs gives 7.0.",
+      "hint": "Work out the entropy change of the 400 K block first. What must the second block gain to give the stated total?",
+      "explanation": "The first block loses 1,200/400 = 3.0 J/K. For the total to rise by 1.0 J/K, the second block must gain 4.0 J/K, so its temperature is 1,200/4.0 = 300 K. The same heat counts for more entropy at a lower temperature, which is why heat flows from hot to cold on its own. At 200 K the second block would gain 6.0 J/K, and the total would rise by 3.0 J/K.",
       "sources": [
         "os_phys_15_6"
       ]
@@ -420,11 +420,11 @@
       "options": {
         "a": "Zero order, because the same amount is lost every minute",
         "b": "First order, because the concentration halves each time",
-        "c": "Second order, because the half-life doubles as it halves",
+        "c": "Second order, because halving again took twice as long",
         "d": "Third order, because the reaction takes 30 minutes"
       },
       "key": "c",
-      "hint": "How long did each halving take? How does the half-life depend on concentration for each order?",
+      "hint": "Read off the first two half-lives from the data. How does the half-life depend on concentration for each order?",
       "explanation": "The first halving took 10 minutes and the second took 20. In a first-order reaction every halving takes the same time, so that is ruled out. In a second-order reaction the half-life is inversely proportional to the starting concentration, so it doubles when the concentration is halved. In a zero-order reaction the half-life would get shorter.",
       "sources": [
         "os_chem_12_4"
@@ -582,12 +582,12 @@
       "id": "5e.q.labeled_molecules_at_equilibrium",
       "topic": "chemical_equilibrium",
       "subtopic": "Dynamic equilibrium",
-      "prompt": "A sealed flask of X ⇌ Y has been at equilibrium for a day. A few molecules of X are swapped for radioactive X, with no change in any concentration. What is found an hour later?",
+      "prompt": "A sealed flask of X ⇌ Y is at equilibrium with similar amounts of X and Y. On average, a molecule of X turns into Y within a minute. Some of the X is swapped for X that carries a heavy isotope, which doesn't affect the reaction. Where is the isotope an hour later?",
       "options": {
-        "a": "Some radioactivity is in Y, because both reactions are still going",
-        "b": "All the radioactivity is in Y, because X keeps turning into Y",
-        "c": "All the radioactivity is still in X, because the reaction has stopped",
-        "d": "Some radioactivity is in Y, because the flask has left equilibrium"
+        "a": "In both X and Y, because both reactions are still going",
+        "b": "Only in Y, because X keeps on turning into Y for the hour",
+        "c": "Only in X, because the reaction stopped at equilibrium",
+        "d": "In both X and Y, because the flask left equilibrium"
       },
       "key": "a",
       "hint": "The amounts of X and Y don't change at equilibrium. Does that mean that individual molecules don't?",

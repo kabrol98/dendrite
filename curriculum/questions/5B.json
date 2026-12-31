@@ -109,11 +109,6 @@
       "url": "https://openstax.org/books/organic-chemistry/pages/5-2-the-reason-for-handedness-in-molecules-chirality"
     },
     {
-      "id": "os_org_26_1",
-      "title": "Organic Chemistry, 26.1 Structures of Amino Acids",
-      "url": "https://openstax.org/books/organic-chemistry/pages/26-1-structures-of-amino-acids"
-    },
-    {
       "id": "os_org_4_7",
       "title": "Organic Chemistry, 4.7 Conformations of Monosubstituted Cyclohexanes",
       "url": "https://openstax.org/books/organic-chemistry/pages/4-7-conformations-of-monosubstituted-cyclohexanes"
@@ -132,6 +127,11 @@
       "id": "os_chem_11_3",
       "title": "Chemistry 2e, 11.3 Solubility",
       "url": "https://openstax.org/books/chemistry-2e/pages/11-3-solubility"
+    },
+    {
+      "id": "os_org_25_3",
+      "title": "Organic Chemistry, 25.3 D,L Sugars",
+      "url": "https://openstax.org/books/organic-chemistry/pages/25-3-d-l-sugars"
     }
   ],
   "questions": [
@@ -281,19 +281,19 @@
       ]
     },
     {
-      "id": "5b.q.five_chlorines",
+      "id": "5b.q.odd_electron_out",
       "topic": "covalent_bonding",
       "subtopic": "Exceptions to the octet rule",
-      "prompt": "Phosphorus forms both PCl₃ and PCl₅. Nitrogen is in the same group and forms NCl₃, but NCl₅ isn't known. Which explanation fits the usual Lewis model?",
+      "prompt": "In which of these molecules must at least one atom lack an octet, however the Lewis structure is drawn?",
       "options": {
-        "a": "Nitrogen's valence shell holds no more than eight electrons",
-        "b": "Nitrogen has fewer valence electrons than phosphorus",
-        "c": "Nitrogen is more electronegative, so it can't share electrons",
-        "d": "Nitrogen already has a full octet before it forms any bonds"
+        "a": "CO₂",
+        "b": "N₂O",
+        "c": "NO₂",
+        "d": "O₃"
       },
-      "key": "a",
-      "hint": "How many electrons would surround the central atom in each compound, and which period is each atom in?",
-      "explanation": "Five bonds would put ten electrons around nitrogen. A second-period atom has four valence orbitals, the 2s and the 2p set, so eight is its limit. Phosphorus is in the third period, where the model allows more. Both atoms have five valence electrons, so that can't be the difference.",
+      "key": "c",
+      "hint": "Add up the valence electrons in each molecule. Can every total be divided completely into pairs?",
+      "explanation": "NO₂ has 5 + 6 + 6 = 17 valence electrons. An odd number can't all be paired, so one electron is left over and one atom falls short of an octet. CO₂ and N₂O have 16 valence electrons each, and O₃ has 18. Each of those three can be drawn with a full octet on every atom, even though N₂O and O₃ need formal charges.",
       "sources": [
         "os_chem_7_3"
       ]
@@ -467,29 +467,29 @@
       ]
     },
     {
-      "id": "5b.q.oxygen_swapped_for_sulfur",
+      "id": "5b.q.oxygen_swapped_for_chlorine",
       "topic": "stereochemistry",
       "subtopic": "Assigning R and S",
-      "prompt": "The α carbon of serine holds NH₂, CO₂H, CH₂OH and H, and natural serine is S. If the side chain's OH were replaced by SH, with every group kept in its place, how would the α carbon be labeled?",
+      "prompt": "The middle carbon of natural glyceraldehyde holds OH, CHO, CH₂OH and H, and it is R. If the OH of the CH₂OH group were replaced by Cl, with every group kept in its place, how would the middle carbon be labeled?",
       "options": {
-        "a": "S, because no group has moved",
-        "b": "S, because sulfur isn't attached to the α carbon itself",
-        "c": "R, because CH₂SH now ranks above CO₂H",
-        "d": "R, because sulfur now ranks above the nitrogen"
+        "a": "R, because no group has moved",
+        "b": "R, because chlorine isn't attached to the middle carbon",
+        "c": "S, because CH₂Cl now ranks above CHO",
+        "d": "S, because chlorine now ranks above the OH group"
       },
       "key": "c",
       "hint": "Rank the groups again. Where is the first point at which the two carbon groups differ?",
-      "explanation": "Nitrogen still ranks first, because ranking starts with the atoms bonded directly to the center. CO₂H and CH₂OH tie at carbon, and CO₂H wins at the next atoms, with three oxygens against one. In CH₂SH the highest next atom is sulfur, which outranks oxygen, so that group moves from third to second. Swapping two ranks reverses the direction of travel, so the label changes although the arrangement doesn't.",
+      "explanation": "The OH on the middle carbon still ranks first, because ranking starts with the atoms bonded directly to the center. CHO and CH₂OH tie at carbon, and CHO wins at the next atoms, because its double-bonded oxygen counts twice. In CH₂Cl the highest next atom is chlorine, which outranks oxygen, so that group moves from third to second. Swapping two ranks reverses the direction of travel, so the label changes although the arrangement doesn't.",
       "sources": [
         "os_org_5_5",
-        "os_org_26_1"
+        "os_org_25_3"
       ]
     },
     {
       "id": "5b.q.methyl_or_hydroxyl_axial",
       "topic": "stereochemistry",
       "subtopic": "Cyclohexane chairs",
-      "prompt": "In a cyclohexane chair, an axial methyl group adds 7.6 kJ/mol of strain and an axial OH group adds 4.2 kJ/mol. Which chair does cis-4-methylcyclohexanol favor, and by how much?",
+      "prompt": "In a cyclohexane chair, an axial methyl group adds 7.6 kJ/mol of strain and an axial OH group adds 4.2 kJ/mol. Which chair does trans-3-methylcyclohexanol favor, and by how much?",
       "options": {
         "a": "Both groups equatorial, by 11.8 kJ/mol",
         "b": "Methyl equatorial and OH axial, by 11.8 kJ/mol",
@@ -497,8 +497,8 @@
         "d": "OH equatorial and methyl axial, by 3.4 kJ/mol"
       },
       "key": "c",
-      "hint": "In a cis-1,4 ring, what positions can the two groups take in each of the two chairs?",
-      "explanation": "When two groups are cis on carbons 1 and 4, one is axial and the other equatorial, and a ring flip swaps them. One chair has the methyl axial, at 7.6 kJ/mol, and the other has the OH axial, at 4.2 kJ/mol. The second is favored by 7.6 − 4.2 = 3.4 kJ/mol. Both groups can be equatorial only in the trans isomer.",
+      "hint": "In a trans-1,3 ring, what positions can the two groups take in each of the two chairs?",
+      "explanation": "When two groups are trans on carbons 1 and 3, one is axial and the other equatorial, and a ring flip swaps them. One chair has the methyl axial, at 7.6 kJ/mol, and the other has the OH axial, at 4.2 kJ/mol. The second is favored by 7.6 − 4.2 = 3.4 kJ/mol. Both groups can be equatorial only in the cis isomer.",
       "sources": [
         "os_org_4_7",
         "os_org_4_8"
@@ -613,19 +613,19 @@
       ]
     },
     {
-      "id": "5b.q.cis_or_trans_boils_higher",
+      "id": "5b.q.two_boiling_points_one_formula",
       "topic": "intermolecular_forces",
       "subtopic": "Dipole-dipole forces",
-      "prompt": "cis- and trans-1,2-Dichloroethene, ClCH=CHCl, have the same mass and nearly the same size. Which boils at the higher temperature, and why?",
+      "prompt": "The cis and trans isomers of 1,2-difluoroethene, FCH=CHF, have nearly the same size, but one boils almost 30 °C higher than the other. Which is the higher-boiling isomer, and why?",
       "options": {
         "a": "The cis isomer, because its bond dipoles don't cancel",
-        "b": "The cis isomer, because its C–Cl bonds are stronger",
+        "b": "The cis isomer, because its C–F bonds are stronger",
         "c": "The trans isomer, because its bond dipoles don't cancel",
-        "d": "The trans isomer, because its C–Cl bonds are more polar"
+        "d": "The trans isomer, because its C–F bonds are more polar"
       },
       "key": "a",
-      "hint": "Sketch each isomer and add up the pulls of the two chlorines. What does that mean for attraction between molecules?",
-      "explanation": "In the cis isomer both chlorines pull electrons toward the same side, so the molecule has a dipole, and its molecules attract one another by dipole-dipole forces as well as dispersion forces. In the trans isomer the two pulls point in opposite directions and cancel. Each C–Cl bond is polar in both isomers. What differs is the sum.",
+      "hint": "Sketch each isomer and add up the pulls of the two fluorines. What does that mean for attraction between molecules?",
+      "explanation": "In the cis isomer both fluorines pull electrons toward the same side, so the molecule has a dipole, and its molecules attract one another by dipole-dipole forces as well as dispersion forces. In the trans isomer the two pulls point in opposite directions and cancel. Each C–F bond is polar in both isomers. What differs is the sum. Boiling separates molecules and doesn't break their C–F bonds.",
       "sources": [
         "os_chem_7_6",
         "os_chem_10_1"

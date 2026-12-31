@@ -304,14 +304,14 @@
       "url": "https://openstax.org/books/organic-chemistry/pages/21-8-chemistry-of-thioesters-and-acyl-phosphates-biological-carboxylic-acid-derivatives"
     },
     {
-      "id": "os_org_16_4",
-      "title": "Organic Chemistry, 16.4 Substituent Effects in Electrophilic Substitutions",
-      "url": "https://openstax.org/books/organic-chemistry/pages/16-4-substituent-effects-in-electrophilic-substitutions"
-    },
-    {
       "id": "os_org_15_4",
       "title": "Organic Chemistry, 15.4 Aromatic Ions",
       "url": "https://openstax.org/books/organic-chemistry/pages/15-4-aromatic-ions"
+    },
+    {
+      "id": "os_org_25_9",
+      "title": "Organic Chemistry, 25.9 Polysaccharides and Their Synthesis",
+      "url": "https://openstax.org/books/organic-chemistry/pages/25-9-polysaccharides-and-their-synthesis"
     }
   ],
   "questions": [
@@ -445,38 +445,38 @@
       ]
     },
     {
-      "id": "5d.q.tertiary_alcohol_and_hbr",
+      "id": "5d.q.one_alcohol_two_bromides",
       "topic": "alcohols",
       "subtopic": "Stereochemistry of substitution",
-      "prompt": "Pure (R)-3-methyl-3-hexanol is treated with cold, concentrated HBr. The product, 3-bromo-3-methylhexane, rotates polarized light very little or not at all. What does this suggest?",
+      "prompt": "In a pure sample of 1,4-dimethylcyclohexanol, the OH and the methyl on carbon 4 are on the same side of the ring. Cold, concentrated HBr replaces the OH with Br. In some product molecules the Br is on the same side as that methyl, and in others it is on the opposite side. What does this suggest?",
       "options": {
         "a": "Bromide attacked the back of the carbon in one step",
         "b": "Bromide replaced only the hydrogen of the OH group",
-        "c": "The product has no carbon with four different groups",
+        "c": "The methyl on carbon 4 moved to the other side",
         "d": "Water left before bromide attacked the carbon"
       },
       "key": "d",
       "hint": "What kind of carbon holds the OH group? How does that affect the order in which bonds break and form?",
-      "explanation": "Acid turns the OH of a tertiary alcohol into water, which leaves and gives a flat carbocation. Bromide can then attack either face, so the product is mostly racemic. An attack from the back in one step would invert the carbon and leave a clear rotation. The product still has four different groups on its central carbon: methyl, ethyl, propyl and bromine.",
+      "explanation": "The OH is on a tertiary carbon. Acid turns it into water, which leaves and gives a flat carbocation. Bromide can then attack from either side of the ring, so both products form. An attack from the back in one step would put the bromine on the opposite side every time. Nothing in the reaction breaks a bond to carbon 4, so the methyl there stays where it was.",
       "sources": [
         "os_org_17_6",
         "os_org_11_4"
       ]
     },
     {
-      "id": "5d.q.which_half_is_the_halide",
+      "id": "5d.q.alkene_in_place_of_ether",
       "topic": "alcohols",
       "subtopic": "Making ethers from alcohols",
-      "prompt": "A chemist wants to make cyclohexyl methyl ether by letting an alkoxide displace a halide. Which pair should give the best yield?",
+      "prompt": "A chemist heats sodium ethoxide with bromocyclopentane, hoping to make cyclopentyl ethyl ether, but gets mostly cyclopentene. Which change should give much more of the ether?",
       "options": {
-        "a": "Sodium methoxide and bromocyclohexane",
-        "b": "Sodium cyclohexoxide and iodomethane",
-        "c": "Cyclohexanol and methanol with dilute NaOH",
-        "d": "Cyclohexanol and iodomethane with dilute HCl"
+        "a": "Use twice as much sodium ethoxide",
+        "b": "Use sodium cyclopentoxide and iodoethane",
+        "c": "Use cyclopentanol, ethanol and dilute NaOH",
+        "d": "Use a higher temperature and a longer time"
       },
       "key": "b",
-      "hint": "The reaction is an SN2 displacement. Which of the two carbon groups is easier to attack from behind?",
-      "explanation": "Methyl halides are the least crowded, so the alkoxide should carry the larger group and the halide the methyl. Methoxide and bromocyclohexane look equivalent on paper, but attack on a ring carbon is slow, and methoxide would mostly remove a hydrogen and give cyclohexene. Two alcohols with NaOH don't react, because hydroxide is a poor leaving group.",
+      "hint": "What else can a strong base do to a halide on a crowded carbon? Which pair of partners avoids that?",
+      "explanation": "Ethoxide is a strong base, and the carbon that holds the bromine is secondary, so removing a hydrogen competes with displacement and gives the alkene. If the ring carries the oxygen and the ethyl group carries the halide, the attack is on an uncrowded primary carbon. More ethoxide leaves the same poor match, and heat tends to favor elimination. Two alcohols with NaOH don't react this way, because hydroxide is a poor leaving group.",
       "sources": [
         "os_org_18_2"
       ]
@@ -610,19 +610,19 @@
       ]
     },
     {
-      "id": "5d.q.amine_with_one_hydrogen",
+      "id": "5d.q.amine_for_an_enamine",
       "topic": "aldehydes_and_ketones",
       "subtopic": "Enamine formation",
-      "prompt": "Cyclopentanone reacts with methylamine, CH₃NH₂, to give a product with a C=N bond. With dimethylamine, (CH₃)₂NH, the product has a C=C bond instead. Why?",
+      "prompt": "A chemist wants to turn cyclopentanone into a product in which the former C=O carbon is bonded to nitrogen and joined to the next ring carbon by a C=C bond. With a trace of acid, which amine should give it?",
       "options": {
-        "a": "Dimethylamine is too crowded to attack the C=O carbon",
-        "b": "Dimethylamine has no lone pair on its nitrogen",
-        "c": "Dimethylamine removes the oxygen as hydroxide, not water",
-        "d": "Its nitrogen has no hydrogen left to lose at the end"
+        "a": "Ammonia, NH₃",
+        "b": "Propylamine, CH₃CH₂CH₂NH₂",
+        "c": "Dipropylamine, (CH₃CH₂CH₂)₂NH",
+        "d": "Tripropylamine, (CH₃CH₂CH₂)₃N"
       },
-      "key": "d",
-      "hint": "Follow each amine through the steps. Once water has gone, which atoms could give up a proton to make the ion neutral?",
-      "explanation": "Both amines add to the C=O carbon, and both lose water to give an ion with a C=N⁺ bond. With methylamine, that nitrogen still has a hydrogen, and losing it gives a neutral imine. Dimethylamine used its only hydrogen earlier, so a proton is lost from the carbon next door, and the double bond ends up between two carbons. Dimethylamine does attack, or no product would form.",
+      "key": "c",
+      "hint": "Follow each amine through addition and loss of water. How many hydrogens on nitrogen does each step use up?",
+      "explanation": "Dipropylamine adds to the C=O carbon and loses water to give an ion with a C=N⁺ bond. Its nitrogen has no hydrogen left, so a proton comes off the neighboring carbon, and the double bond ends up between two carbons. This is an enamine. Ammonia and propylamine still have a hydrogen on nitrogen at that stage, and losing it gives a C=N bond. Tripropylamine has no hydrogen to begin with, so it can't form either neutral product.",
       "sources": [
         "os_org_19_8"
       ]
@@ -646,38 +646,38 @@
       ]
     },
     {
-      "id": "5d.q.splitting_a_hydroxy_ketone",
+      "id": "5d.q.which_hydroxy_ketone_splits",
       "topic": "aldehydes_and_ketones",
       "subtopic": "Reversing an aldol reaction",
-      "prompt": "4-Hydroxy-4-methyl-2-pentanone, CH₃COCH₂C(OH)(CH₃)₂, is warmed gently with dilute base. Much of it breaks into a single smaller compound. Which one?",
+      "prompt": "These four compounds all have the formula C₇H₁₄O₂. Which one should break into two smaller ketones when it is warmed gently with dilute base?",
       "options": {
-        "a": "Acetone, CH₃COCH₃",
-        "b": "Acetic acid, CH₃CO₂H",
-        "c": "Acetaldehyde, CH₃CHO",
-        "d": "2-Propanol, (CH₃)₂CHOH"
+        "a": "CH₃COC(OH)(CH₃)CH₂CH₂CH₃",
+        "b": "CH₃COCH₂CH₂CH₂CH(OH)CH₃",
+        "c": "CH₃COCH₂CH₂C(OH)(CH₃)₂",
+        "d": "CH₃CH₂COCH₂C(OH)(CH₃)₂"
       },
-      "key": "a",
-      "hint": "Find the OH group and the C=O group. Which C–C bond would have formed if two carbonyl compounds had joined to make this molecule?",
-      "explanation": "The OH is on the β carbon, so the molecule looks like an aldol product. Running the reaction backward breaks the bond between the CH₂ and the carbon with the OH. The CH₂ takes a proton and becomes the CH₃ of one acetone, and the carbon with the OH becomes the C=O of another. The aldol reaction is reversible, and for most ketones the balance lies on the side of the separate molecules.",
+      "key": "d",
+      "hint": "Joining two carbonyl compounds with base leaves a C=O and an OH a certain distance apart. How far?",
+      "explanation": "An aldol reaction gives a product with the OH on the β carbon, two carbons from the C=O. Only CH₃CH₂COCH₂C(OH)(CH₃)₂ has that arrangement. Running the aldol backward breaks the bond between the CH₂ and the carbon with the OH, which gives 2-butanone and acetone. In the others the OH is closer to the C=O or farther away, so breaking a C–C bond wouldn't leave an enolate and a second carbonyl compound.",
       "sources": [
         "os_org_29_5",
         "os_org_23_1"
       ]
     },
     {
-      "id": "5d.q.butanal_warmed_with_base",
+      "id": "5d.q.aldehyde_behind_an_enal",
       "topic": "aldehydes_and_ketones",
       "subtopic": "Aldol condensation",
-      "prompt": "Butanal, CH₃CH₂CH₂CHO, is heated with dilute NaOH until two molecules join and water is lost. What is the main product?",
+      "prompt": "One aldehyde was heated with dilute NaOH. Two molecules joined and lost water, giving CH₃CH₂CH₂CH₂CH=C(CH₂CH₂CH₃)CHO. Which aldehyde was it?",
       "options": {
-        "a": "CH₃CH₂CH₂CH=CHCH₂CH₂CHO",
-        "b": "CH₃CH₂CH₂CH(OH)CH(CH₂CH₃)CHO",
-        "c": "CH₃CH₂CH₂CH=C(CH₂CH₃)CHO",
-        "d": "CH₃CH₂CH₂COCH(CH₂CH₃)CHO"
+        "a": "Butanal",
+        "b": "Heptanal",
+        "c": "Pentanal",
+        "d": "Decanal"
       },
       "key": "c",
-      "hint": "Which carbon of one molecule attacks the C=O carbon of the other? Then where does the double bond form?",
-      "explanation": "The enolate forms at the carbon next to the CHO group, so that carbon, which carries an ethyl group, attacks the other C=O carbon. Losing water then puts the double bond next to the remaining CHO, where it is conjugated. The structure with an OH is the aldol product before water is lost. Joining at the far end of the chain would need a proton to be lost from a carbon that isn't acidic.",
+      "hint": "Which bond in the product joined the two molecules? Divide the carbons there.",
+      "explanation": "In an aldol condensation, the α carbon of one molecule joins the C=O carbon of the other, and losing water makes a C=C bond between those two carbons. Splitting the product there gives CH₃CH₂CH₂CH₂CH, five carbons, and C(CH₂CH₂CH₃)CHO, also five. So two molecules of pentanal were used. The longest chain has seven carbons, which makes heptanal tempting, but that chain runs through both molecules. Decanal has as many carbons as the whole product.",
       "sources": [
         "os_org_23_1",
         "os_org_23_3"
@@ -833,16 +833,16 @@
       "id": "5d.q.bromide_for_malonic_ester",
       "topic": "carboxylic_acids",
       "subtopic": "Lengthening a carbon chain",
-      "prompt": "The enolate of diethyl malonate, CH₂(CO₂Et)₂, displaces bromide from an alkyl bromide. Heating the product in aqueous acid then gives a carboxylic acid. Which bromide leads to 4-methylpentanoic acid, (CH₃)₂CHCH₂CH₂CO₂H?",
+      "prompt": "The enolate of diethyl malonate, CH₂(CO₂Et)₂, displaces bromide from an alkyl bromide. Heating the product in aqueous acid then gives a carboxylic acid. Which bromide leads to 5-methylhexanoic acid, (CH₃)₂CHCH₂CH₂CH₂CO₂H?",
       "options": {
         "a": "(CH₃)₂CHBr",
         "b": "(CH₃)₂CHCH₂Br",
         "c": "(CH₃)₂CHCH₂CH₂Br",
         "d": "(CH₃)₂CHCH₂CH₂CH₂Br"
       },
-      "key": "b",
+      "key": "c",
       "hint": "After hydrolysis and loss of CO₂, how many of the product's carbons came from the malonate?",
-      "explanation": "Heating in acid turns both esters into acids, and one is lost as CO₂. The malonate then leaves behind CH₂CO₂H, two carbons. Taking those away from the product leaves (CH₃)₂CHCH₂, which came from the bromide. Choosing the bromide with one more CH₂ would be right if the reaction added only one carbon, as cyanide does.",
+      "explanation": "Heating in acid turns both esters into acids, and one is lost as CO₂. The malonate then leaves behind CH₂CO₂H, two carbons. Taking those away from the product leaves (CH₃)₂CHCH₂CH₂, which came from the bromide. Choosing the bromide with one more CH₂ would be right if the reaction added only one carbon, as cyanide does.",
       "sources": [
         "os_org_22_7"
       ]
@@ -959,7 +959,7 @@
       "id": "5d.q.nothing_to_resolve",
       "topic": "amino_acid_synthesis",
       "subtopic": "Racemic products",
-      "prompt": "A lab makes glycine from bromoacetic acid, BrCH₂CO₂H, and ammonia. It makes alanine from 2-bromopropanoic acid in the same way. Only the alanine has to be resolved before it is used to build a natural protein. Why?",
+      "prompt": "A lab makes glycine from bromoacetic acid, BrCH₂CO₂H, and ammonia. It makes alanine in the same way from racemic 2-bromopropanoic acid. Only the alanine has to be resolved before it is used to build a natural protein. Why?",
       "options": {
         "a": "Ammonia inverts the carbon in glycine but not in alanine",
         "b": "Glycine forms only as its S enantiomer in this reaction",
@@ -968,7 +968,7 @@
       },
       "key": "c",
       "hint": "Draw the four groups on the α carbon of each product. What does a molecule need before it can have two mirror-image forms?",
-      "explanation": "Glycine's α carbon holds NH₂, CO₂H and two hydrogens, so it isn't a chirality center and there is only one form. Alanine's α carbon holds four different groups, and this route gives equal amounts of its R and S forms. A meso compound needs chirality centers, and glycine has none.",
+      "explanation": "Glycine's α carbon holds NH₂, CO₂H and two hydrogens, so it isn't a chirality center and there is only one form. Alanine's α carbon holds four different groups. Ammonia inverts that carbon as it displaces bromide, so the two enantiomers of the racemic bromo acid give equal amounts of R and S alanine. A meso compound needs chirality centers, and glycine has none.",
       "sources": [
         "os_org_26_3",
         "os_org_5_2"
@@ -1202,14 +1202,14 @@
       "subtopic": "Electron carriers",
       "prompt": "A tube holds an enzyme, 10 µmol of an alcohol and 1 µmol of NAD⁺. The enzyme oxidizes the alcohol to a ketone and is known to be able to go to completion, but the reaction stops after 1 µmol of ketone forms. Which addition would let the rest of the alcohol react?",
       "options": {
-        "a": "More of the enzyme that oxidizes the alcohol",
+        "a": "More of the enzyme that oxidizes the alcohol, and more buffer",
         "b": "More of the ketone that the reaction makes",
         "c": "An enzyme that splits NAD⁺ into its two nucleotides",
-        "d": "An enzyme that uses NADH to reduce another compound"
+        "d": "An enzyme that uses NADH to reduce pyruvate, and excess pyruvate"
       },
       "key": "d",
       "hint": "What has been used up when the reaction stops? How could it be made again?",
-      "explanation": "Each alcohol oxidized turns one NAD⁺ into NADH, so 1 µmol of NAD⁺ is gone after 1 µmol of ketone forms. A second reaction that takes electrons from NADH gives NAD⁺ back, and the same small amount can be used again and again. The first enzyme isn't used up, so adding more of it only speeds the reaction to the same stopping point.",
+      "explanation": "Each alcohol oxidized turns one NAD⁺ into NADH, so the 1 µmol of NAD⁺ is gone after 1 µmol of ketone forms. When pyruvate takes electrons from NADH, NAD⁺ is made again, and the same small amount can be used over and over. The first enzyme isn't used up, so adding more of it only speeds the reaction to the same stopping point.",
       "sources": [
         "os_bio_7_1"
       ]
@@ -1367,16 +1367,16 @@
       "id": "5d.q.cells_without_cholesterol",
       "topic": "lipids",
       "subtopic": "Products made from cholesterol",
-      "prompt": "A cultured cell can't make cholesterol, and none is supplied. The cell has every other enzyme and building block it needs. Which of these could it still make?",
+      "prompt": "A cultured cell can't make cholesterol, and none is supplied. It has all the enzymes it needs for other pathways and plenty of fatty acids. Which of these could it still make?",
       "options": {
         "a": "Estradiol",
-        "b": "Vitamin D",
+        "b": "Testosterone",
         "c": "Bile salts",
         "d": "Prostaglandins"
       },
       "key": "d",
       "hint": "For each molecule, ask whether it is built from four fused rings or from a long fatty acid.",
-      "explanation": "Prostaglandins are made from arachidonic acid, a 20-carbon fatty acid, so they don't need cholesterol. Estradiol is a steroid, and bile salts and vitamin D are also made from cholesterol. Estradiol and prostaglandins can both act as signals, but they come from different kinds of lipid.",
+      "explanation": "Prostaglandins are made from arachidonic acid, a 20-carbon fatty acid, so they don't need cholesterol. Estradiol and testosterone are steroid hormones made from cholesterol, and bile salts are made from it too. Estradiol and prostaglandins can both act as signals, but they come from different kinds of lipid.",
       "sources": [
         "os_bio_3_3",
         "os_org_27_4"
@@ -1531,20 +1531,21 @@
       ]
     },
     {
-      "id": "5d.q.sugar_joined_at_both_anomeric_carbons",
+      "id": "5d.q.four_glucoses_in_a_chain",
       "topic": "sugar_tautomerism",
-      "subtopic": "Disaccharides",
-      "prompt": "Trehalose is two glucose units joined through oxygen from carbon 1 of one to carbon 1 of the other. How should it behave in water and in a test for reducing sugars?",
+      "subtopic": "Chains of sugars",
+      "prompt": "Four glucose units form a straight chain. Each link runs from carbon 1 of one unit to carbon 4 of the next. In water, how many of the four rings can open to give an aldehyde?",
       "options": {
-        "a": "It shows no mutarotation and gives a negative test",
-        "b": "It shows no mutarotation but gives a positive test",
-        "c": "It shows mutarotation and gives a positive test",
-        "d": "It shows mutarotation but gives a negative test"
+        "a": "None of them",
+        "b": "One of them",
+        "c": "Two of them",
+        "d": "All of them"
       },
-      "key": "a",
-      "hint": "Both properties need a ring that can open. Is there an OH left on either carbon 1?",
-      "explanation": "A glucose ring opens to an aldehyde only if carbon 1 is a hemiacetal, with a free OH. In trehalose the link uses carbon 1 of both units, so both are acetals and neither ring opens. With no aldehyde, there is no change of anomer and nothing to oxidize. If the link used carbon 4 of one unit, that unit would keep a free OH on carbon 1, and both properties would appear.",
+      "key": "b",
+      "hint": "What must carbon 1 carry for a ring to open? In which units is it already taken?",
+      "explanation": "A glucose ring opens to an aldehyde only if carbon 1 is a hemiacetal, with a free OH. Three links use up carbon 1 of three units, which makes them acetals. The unit at one end has its carbon 1 free, so only that ring opens. The unit at the other end has a free OH on carbon 4, but that OH doesn't let a ring open. This is why a very long chain of glucose hardly acts as a reducing sugar.",
       "sources": [
+        "os_org_25_9",
         "os_org_25_8"
       ]
     },
@@ -1914,22 +1915,21 @@
       ]
     },
     {
-      "id": "5d.q.nitrating_a_phenol",
+      "id": "5d.q.three_bromines_on_phenol",
       "topic": "phenols_and_quinones",
       "subtopic": "Reactions of the phenol ring",
-      "prompt": "Phenol, benzene and nitrobenzene are each treated with the same dilute nitric acid. Which reacts fastest, and where does the new nitro group go?",
+      "prompt": "Bromine water is added to phenol and to benzene. Benzene doesn't change, but each phenol molecule quickly takes up three bromines on its ring. Where are they, relative to the OH?",
       "options": {
-        "a": "Nitrobenzene, mostly at the position meta to its NO₂",
-        "b": "Benzene, at any of its six equivalent positions",
-        "c": "Phenol, mostly at the positions meta to its OH",
-        "d": "Phenol, mostly at the positions ortho and para to its OH"
+        "a": "On both ortho carbons and the para carbon",
+        "b": "On both meta carbons and the para carbon",
+        "c": "On both ortho carbons and one meta carbon",
+        "d": "On one ortho, one meta and the para carbon"
       },
-      "key": "d",
-      "hint": "The attacking reagent is short of electrons. Which ring has the most to offer, and at which carbons?",
-      "explanation": "The OH oxygen shares a lone pair with the ring, which adds electron density at the ortho and para carbons, so those carbons attack the reagent fastest. A nitro group draws electrons out, which makes nitrobenzene the slowest of the three. Oxygen is electronegative, but in phenol its donation by resonance matters more.",
+      "key": "a",
+      "hint": "Why does the ring in phenol react when benzene doesn't? Which carbons gain the most from that?",
+      "explanation": "The OH oxygen shares a lone pair with the ring. That adds electron density at the two ortho carbons and the para carbon, so those three attack bromine fastest. The same effect explains why phenol reacts with bromine water and benzene doesn't. The meta carbons don't gain in this way. Oxygen is electronegative, but in phenol its donation by resonance matters more.",
       "sources": [
-        "os_org_17_10",
-        "os_org_16_4"
+        "os_org_17_10"
       ]
     },
     {
@@ -2082,10 +2082,10 @@
       ]
     },
     {
-      "id": "5d.q.oxygen_in_furan",
+      "id": "5d.q.oxygen_in_benzofuran",
       "topic": "aromatic_heterocycles",
       "subtopic": "Counting π electrons",
-      "prompt": "Furan is an aromatic five-membered ring with four carbons, two C=C bonds and one oxygen. The oxygen has two lone pairs. How many of the oxygen's electrons are in the aromatic π system?",
+      "prompt": "Benzofuran is a benzene ring fused to a five-membered ring that holds one oxygen. The whole molecule is aromatic, and each of its eight carbons gives one π electron. The oxygen has two lone pairs. How many of the oxygen's electrons are in the aromatic π system?",
       "options": {
         "a": "0",
         "b": "1",
@@ -2093,10 +2093,11 @@
         "d": "4"
       },
       "key": "c",
-      "hint": "How many π electrons do the carbons supply, and what total does an aromatic ring need?",
-      "explanation": "The two C=C bonds supply four electrons. A total of six fits the 4n + 2 rule, so the oxygen adds two, one lone pair in a p orbital. The other lone pair lies in the plane of the ring and can't overlap with the π system. Counting both pairs would give eight electrons, which doesn't fit the rule.",
+      "hint": "Start from the electrons that the carbons supply. What totals does an aromatic system allow?",
+      "explanation": "The eight carbons supply eight electrons. A total of ten fits the 4n + 2 rule, so the oxygen adds two, one lone pair in a p orbital. The other lone pair lies in the plane of the ring and can't overlap with the π system. Counting both pairs would give twelve electrons, which doesn't fit the rule.",
       "sources": [
         "os_org_15_3",
+        "os_org_15_6",
         "os_org_24_9"
       ]
     },
@@ -2130,7 +2131,7 @@
         "d": "Both stay in the ether, because aromatic rings aren't basic"
       },
       "key": "b",
-      "hint": "For each nitrogen, is the lone pair needed for the ring's six π electrons?",
+      "hint": "For each nitrogen, is the lone pair needed to complete the π system that the two rings share?",
       "explanation": "Quinoline's nitrogen resembles pyridine's: its lone pair lies outside the π system, so HCl gives it a proton and the ion dissolves in water. Indole's resembles pyrrole's: its lone pair is part of the aromatic system, so it stays neutral and stays in the ether. The N–H group makes indole look like an ordinary amine, but that is the nitrogen that isn't basic.",
       "sources": [
         "os_org_24_9",

@@ -421,14 +421,14 @@
       "subtopic": "Heredity and environment",
       "prompt": "A study compares test scores within pairs of siblings. The correlation is 0.85 for identical twins raised together, 0.72 for identical twins raised apart, and 0.55 for fraternal twins raised together. Which conclusion fits all three results?",
       "options": {
-        "a": "Only genes matter, because identical twins are the most alike",
+        "a": "Only genes matter, because identical twins are the most alike of the three",
         "b": "Only the home matters, because twins raised together are alike",
-        "c": "Both matter, because sharing genes and sharing a home each raise it",
-        "d": "Neither matters, because no correlation reaches 1.0"
+        "c": "Both may matter, because sharing genes or a home goes with a higher value",
+        "d": "Neither seems to matter, because no correlation in the study reaches 1.0"
       },
       "key": "c",
-      "hint": "Make two comparisons. Which two groups differ only in the home, and which two differ only in how many genes are shared?",
-      "explanation": "Identical twins raised together are more alike than identical twins raised apart, so sharing a home makes a difference. Among twins raised together, identical pairs are more alike than fraternal pairs, so sharing more genes does too. Looking at only one of these comparisons leads to the answers that name a single cause.",
+      "hint": "Make two comparisons: identical twins in the same home or different homes, and the two kinds of twins raised together.",
+      "explanation": "Identical twins raised together are more alike than identical twins raised apart, 0.85 against 0.72, which fits an effect of the home. Among twins raised together, identical pairs are more alike than fraternal pairs, 0.85 against 0.55, which fits an effect of genes. These are correlations, so they support both influences without proving either. Looking at only one comparison leads to the answers that name a single cause.",
       "sources": [
         "os_psy_7_6"
       ]
@@ -567,13 +567,13 @@
       "prompt": "A technician sees only a brain wave recording, and it could come from someone who is awake or in REM sleep. Which added measurement would best tell the two apart?",
       "options": {
         "a": "Body weight, because it falls during REM sleep",
-        "b": "Muscle tone in the chin, because it is nearly absent in REM sleep",
+        "b": "Chin muscle tone, because it is nearly absent in REM sleep",
         "c": "Sleep spindles, because they fill the recording in REM sleep",
         "d": "Delta waves, because they are at their largest in REM sleep"
       },
       "key": "b",
       "hint": "In REM sleep the brain looks awake. What about the rest of the body?",
-      "explanation": "In REM sleep, brain waves resemble those of wakefulness, but the voluntary muscles are paralyzed. An awake person has some muscle tone, so measuring it separates the two. Spindles belong to stage 2 and large delta waves to stage 3, so neither one would point to REM sleep.",
+      "explanation": "In REM sleep, brain waves resemble those of wakefulness, but most voluntary muscles, including those of the chin, go limp. The eyes still move and breathing continues. An awake person has some tone in the chin, so measuring it separates the two. Spindles belong to stage 2 and large delta waves to stage 3, so neither one would point to REM sleep.",
       "sources": [
         "os_psy_4_3"
       ]
@@ -724,21 +724,21 @@
       ]
     },
     {
-      "id": "6b.q.fluent_without_sense",
+      "id": "6b.q.calls_or_a_language",
       "topic": "language",
-      "subtopic": "Language areas of the brain",
-      "prompt": "After a stroke, a patient speaks quickly and easily, but what they say makes little sense. They can't follow simple spoken instructions, although their hearing is normal. Which area is most likely damaged?",
+      "subtopic": "What makes a language",
+      "prompt": "A species of bird has five calls, one for each kind of predator. Which finding would best show that the birds have a language in the full sense, and not only a set of signals?",
       "options": {
-        "a": "Broca's area in the frontal lobe",
-        "b": "Wernicke's area in the temporal lobe",
-        "c": "The motor cortex for the lips and tongue",
-        "d": "The visual cortex in the occipital lobe"
+        "a": "Young birds make the calls without being taught",
+        "b": "Birds call more loudly when a predator is close",
+        "c": "Birds that hear a call fly to the nearest shelter",
+        "d": "Birds combine the calls by rules into new messages"
       },
-      "key": "b",
-      "hint": "Split language into producing words and understanding them. Which one still works?",
-      "explanation": "The words flow, so the parts of the brain that produce speech still work. What is lost is the understanding of language, both what the patient hears and what they say. That points to Wernicke's area. Damage to Broca's area gives the reverse: slow, broken speech, with understanding better preserved.",
+      "key": "d",
+      "hint": "Communication is common among animals. What can speakers do with words that a fixed list of signals doesn't allow?",
+      "explanation": "A language has rules for combining its words, so its users can say things that have never been said before. Combining calls by rules into new messages would show this. Fleeing when a call is heard shows only that the signal is understood, and louder calls show only that it can vary in strength. Many species communicate with signals like these without having a language.",
       "sources": [
-        "os_ap_16_2"
+        "os_psy_7_2"
       ]
     },
     {
@@ -784,13 +784,13 @@
       "prompt": "Adults who began learning a language at age 3 do better on a test of its grammar than adults who began at 15. Someone objects that the early starters have simply had more practice. Which extra fact would best answer the objection?",
       "options": {
         "a": "The early starters enjoyed learning the language more",
-        "b": "Both groups had used the language for the same number of years",
+        "b": "Both groups had used the language for equally long",
         "c": "Both groups took the grammar test on the same day",
         "d": "The late starters knew more words in their first language"
       },
       "key": "b",
       "hint": "The objection names a second difference between the groups. How could a study remove that difference?",
-      "explanation": "Early starters who are tested at the same age have usually had more years of use. If both groups have had equal years and the early starters still do better, practice can't be the whole explanation, and starting age matters. That is what a critical period predicts. Taking the test on the same day doesn't make their experience equal.",
+      "explanation": "Early starters who are tested at the same age have usually had more years of use. If both groups have had equal years and the early starters still do better, extra years can't explain it. That fits the idea of a critical period. It doesn't settle the matter, because hours of practice each day or the kind of teaching could still differ. Taking the test on the same day doesn't make their experience equal.",
       "sources": [
         "os_psy_7_2"
       ]
@@ -808,7 +808,7 @@
       },
       "key": "a",
       "hint": "What differed between the communities, and what didn't? What would each view have predicted?",
-      "explanation": "If praise and correction drove language learning, children who got little of either should fall behind or follow a different path. They didn't, which fits the view that people are born prepared to acquire language. The children still need to hear a language. The finding is about how much reward and teaching matter.",
+      "explanation": "If praise and correction drove language learning, children who got little of either should fall behind or follow a different path. They didn't, which fits the view that people are born prepared to acquire language. Children still need a language around them, spoken or signed. The finding is about how much reward and teaching matter.",
       "sources": [
         "os_psy_7_2"
       ]
