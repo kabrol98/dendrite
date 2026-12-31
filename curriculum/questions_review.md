@@ -1,6 +1,6 @@
 # Starter question review sheet
 
-Status: **one recheck still to come, for 13 questions**, and no human review. Data: [`questions/`](questions). Format and rules: [questions.md](questions.md).
+Status: **every check is done**, but no person has reviewed the questions. Data: [`questions/`](questions). Format and rules: [questions.md](questions.md).
 
 A model wrote these questions and other model passes checked them. That reduces mistakes. It does not guarantee accuracy.
 
@@ -27,21 +27,8 @@ Rewritten questions were then checked again:
 |---|---|---|
 | Blind check of questions with a changed prompt or options, or new since their first check | 73 | 73 of 73 keys agreed, 4 corrected |
 | Second model, on questions rewritten after it first read them | 46 | 46 of 46 agreed, 4 corrected |
-
-## Still to come
-
-The last corrections changed the prompt or options of 13 questions. Whoever applied them did not certify them. The files say `source-checked` because the app loads nothing else, so don't release these until a blind recheck passes:
-
-- `1b.q.two_blots_disagree`
-- `1c.q.two_altered_coats`, `1c.q.fins_and_flippers`
-- `2b.q.toxin_when_crowded`, `2b.q.drug_after_integration`
-- `2c.q.silent_growth_factors`
-- `3b.q.thin_plasma`, `3b.q.two_rhythms`, `3b.q.missing_class_two`
-- `4a.q.ramp_or_straight_up`, `4a.q.two_water_slides`
-- `6b.q.cup_and_leaf`
-- `7a.q.twins_equally_alike`
-
-The other questions corrected in that round changed only in their hint or explanation. A blind file doesn't show those, so nobody has reread them since.
+| Blind check of the 13 questions whose prompt or options changed in the last round | 13 | 13 of 13 keys agreed, none corrected |
+| Reading of the questions whose hint or explanation changed in the last round | 31 | None corrected |
 
 ## Changed beyond the checkers' wording
 
