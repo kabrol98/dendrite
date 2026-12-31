@@ -133,7 +133,8 @@ struct RootView: View {
             // Above the keyboard it would cover what is being typed.
             if isCompact, !isKeyboardUp { tabs.padding(.vertical, 6).frame(maxWidth: .infinity).background(Color.paper).overlay(alignment: .top) { Color.line.frame(height: 1) } }
         }
-        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { isKeyboardUp = Self.isOnScreenKeyboard($0) }
+        // When only a bar is left of the keyboard, its frame changes but it never hides.
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { isKeyboardUp = Self.isOnScreenKeyboard($0) }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in isKeyboardUp = false }
         .background(Color.canvas)
         .foregroundStyle(Color.ink)
@@ -191,10 +192,11 @@ struct RootView: View {
         }
     }
 
-    /// Not the shortcut bar of a hardware keyboard, nor another app's keyboard.
-    private static func isOnScreenKeyboard(_ note: Notification) -> Bool {
+    /// Not the shortcut bar of a hardware keyboard, nor another app's keyboard. One that is leaving keeps its height, but below the screen.
+    static func isOnScreenKeyboard(_ note: Notification) -> Bool {
         let frame = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect ?? .zero
-        return frame.height > 150 && note.userInfo?[UIResponder.keyboardIsLocalUserInfoKey] as? Bool != false
+        let screen = (note.object as? UIScreen ?? .main).bounds
+        return frame.intersection(screen).height > 150 && note.userInfo?[UIResponder.keyboardIsLocalUserInfoKey] as? Bool != false
     }
 
     private var header: some View {

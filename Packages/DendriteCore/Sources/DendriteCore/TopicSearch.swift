@@ -7,7 +7,9 @@ extension Syllabus {
     ///
     /// `broadOnly` puts the broad topic in place of a narrower one, for screens that list only those. It also finds a broad
     /// topic by words from different things it covers, such as "glycolysis gluconeogenesis".
-    public func search(_ text: String, broadOnly: Bool = false) -> [Entry] {
+    ///
+    /// `ownNamesOnly` leaves out the topics that need the words of the broader topic or the category.
+    public func search(_ text: String, broadOnly: Bool = false, ownNamesOnly: Bool = false) -> [Entry] {
         let typed = Self.plain(text).split(separator: " ").map(String.init)
         let telling = typed.filter { !Self.fillers.contains($0) }
         let words = (telling.isEmpty ? typed : telling).map(Self.stem)
@@ -25,7 +27,7 @@ extension Syllabus {
                 else if text.others.contains(where: { starts(text.name + $0) }) { 3 }
                 // "Peptide" is in "polypeptide", but "bone" is also in "backbone".
                 else if words.allSatisfy(text.name.contains) { 4 }
-                else if words.allSatisfy({ text.name.contains($0) || text.around.contains($0) }) { 5 }
+                else if !ownNamesOnly, words.allSatisfy({ text.name.contains($0) || text.around.contains($0) }) { 5 }
                 else if broadOnly, starts(text.covered) { 6 }
                 else { nil }
             if let tier { tiers[tier].append(topic) }
