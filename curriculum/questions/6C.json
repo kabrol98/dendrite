@@ -121,6 +121,96 @@
       ]
     },
     {
+      "id": "6c.q.at_the_same_moment",
+      "topic": "emotion",
+      "subtopic": "Theories of emotion",
+      "prompt": "A hiker hears a loud crack overhead. One theory says that the hiker's racing heart and feeling of fear begin at the same time, and that neither one causes the other. Which theory is this?",
+      "options": {
+        "a": "James-Lange theory",
+        "b": "Schachter-Singer theory",
+        "c": "Cannon-Bard theory",
+        "d": "Facial feedback hypothesis"
+      },
+      "key": "c",
+      "hint": "For each theory, ask what comes first, and whether one part produces the other.",
+      "explanation": "The Cannon-Bard theory holds that bodily arousal and the emotional experience happen together but independently. In the James-Lange theory, the arousal comes first and the feeling follows from it. In the Schachter-Singer theory, the arousal has to be interpreted before it is felt as a particular emotion.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "6c.q.mask_during_a_comedy",
+      "topic": "emotion",
+      "subtopic": "Facial expression",
+      "prompt": "People watch a comedy while wearing a stiff mask that keeps their faces from moving. They rate it as less funny than people who wear a loose mask of the same weight. Which idea does this support best?",
+      "options": {
+        "a": "Moving the face can affect how strongly an emotion is felt",
+        "b": "Seeing other people's faces is needed to feel an emotion",
+        "c": "Emotions are felt only after they have been given a label",
+        "d": "Culture decides which emotions people are allowed to show"
+      },
+      "key": "a",
+      "hint": "What was different about the two masks, and what stayed the same?",
+      "explanation": "The masks differed only in whether the face could move, and the amusement differed too. That fits the facial feedback hypothesis, which says that our expressions can influence what we feel. Nobody needed to see another face. Display rules are about showing emotions to others, and here the feeling itself was weaker.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "6c.q.honest_but_nervous",
+      "topic": "emotion",
+      "subtopic": "Arousal and emotion",
+      "prompt": "A lie detector records heart rate, breathing and sweating. An honest job applicant is worried about being doubted, and the test marks their answers as lies. What weakness of the test does this show?",
+      "options": {
+        "a": "Heart rate and sweating can't be measured accurately",
+        "b": "Honest people have no arousal when they answer questions",
+        "c": "Arousal starts too long after a question to be recorded",
+        "d": "Arousal can have many causes, and lying is only one of them"
+      },
+      "key": "d",
+      "hint": "What does the machine actually measure? What else could produce the same reading?",
+      "explanation": "The machine measures bodily arousal and not dishonesty. Fear of being doubted can raise heart rate and sweating too, and no pattern of arousal is known to be special to lying. So a strong reading may be correct as a measurement and still be misread. An honest person can clearly be aroused, as this applicant was.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "6c.q.identical_body_readings",
+      "topic": "emotion",
+      "subtopic": "Theories of emotion",
+      "prompt": "Suppose researchers find that anger and joy produce exactly the same changes in the body, yet people easily tell which one they feel. Which theory would have the most trouble with this?",
+      "options": {
+        "a": "Schachter-Singer theory, because arousal must be interpreted",
+        "b": "James-Lange theory, because each feeling needs its own arousal",
+        "c": "Cannon-Bard theory, because feeling is separate from arousal",
+        "d": "Appraisal theory, because thoughts shape the emotion"
+      },
+      "key": "b",
+      "hint": "In which theory is the body's response the only thing that could tell one emotion from another?",
+      "explanation": "The James-Lange theory says that feelings come from bodily arousal, so different emotions need different patterns. If the pattern is the same, the theory can't say why anger and joy feel different. The other three allow for it. Schachter-Singer and appraisal theory add an interpretation, and Cannon-Bard doesn't derive the feeling from the arousal.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "6c.q.smaller_before_or_after",
+      "topic": "emotion",
+      "subtopic": "Emotion and the brain",
+      "prompt": "Brain scans show that people with posttraumatic stress disorder (PTSD) have, on average, a smaller hippocampus than people without it. Which study would best test whether the size difference comes before the disorder?",
+      "options": {
+        "a": "Scan a larger number of people who already have PTSD",
+        "b": "Scan people with PTSD twice on the same day",
+        "c": "Scan people before a dangerous job and follow who develops PTSD",
+        "d": "Ask people with PTSD how severe their symptoms are"
+      },
+      "key": "c",
+      "hint": "A single scan of people who are already ill can't show what came first. What would you need to know, and when?",
+      "explanation": "The first finding is a correlation. A smaller hippocampus could make PTSD more likely, or PTSD could lead to a smaller hippocampus. Scanning people beforehand shows whether the difference was already there in those who later develop the disorder. A larger sample of people who are already ill makes the correlation more certain but leaves the order unknown.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
       "id": "6c.q.same_layoff_news",
       "topic": "stress",
       "subtopic": "Appraisal of stress",
@@ -209,6 +299,96 @@
       "explanation": "Job strain combines heavy demands with little say over how the work is done. The packing line has both. The design studio is just as busy, which makes it tempting, but its staff control their methods and hours. The front desk offers little control, but its demands are low.",
       "sources": [
         "os_psy_14_2"
+      ]
+    },
+    {
+      "id": "6c.q.no_signal_from_the_pituitary",
+      "topic": "stress",
+      "subtopic": "Hormones of stress",
+      "prompt": "A drug prevents the pituitary gland from releasing ACTH. A person taking it is startled by a car that nearly hits them. Which response should be the most reduced over the next hour?",
+      "options": {
+        "a": "The rise in heart rate",
+        "b": "The release of adrenaline",
+        "c": "The widening of the pupils",
+        "d": "The rise in cortisol"
+      },
+      "key": "d",
+      "hint": "Two systems respond to stress. Which one passes through the pituitary?",
+      "explanation": "In the hormonal pathway, the hypothalamus signals the pituitary, which releases ACTH, and ACTH tells the adrenal glands to release cortisol. Without ACTH, cortisol barely rises. The sympathetic nervous system triggers adrenaline without using the pituitary, so the fast changes in the heart and pupils still happen.",
+      "sources": [
+        "os_psy_14_1"
+      ]
+    },
+    {
+      "id": "6c.q.more_pressure_or_less",
+      "topic": "stress",
+      "subtopic": "Stress and performance",
+      "prompt": "A call center tracks accuracy at three levels of time pressure. It is 70% under low pressure, 90% under moderate pressure and 65% under high pressure. Which statement fits these results?",
+      "options": {
+        "a": "Any stress harms performance",
+        "b": "The more stress there is, the better people perform",
+        "c": "Performance is best at a moderate level of stress",
+        "d": "Stress and performance are unrelated"
+      },
+      "key": "c",
+      "hint": "Picture the three points on a graph. What shape do they make?",
+      "explanation": "Accuracy goes up from low to moderate pressure and then falls. A graph of performance against stress has the shape of a hill. Some stress can energize people, but beyond the best level it wears them down. Comparing only the low and high results would hide the gain in the middle.",
+      "sources": [
+        "os_psy_14_1"
+      ]
+    },
+    {
+      "id": "6c.q.a_happy_busy_year",
+      "topic": "stress",
+      "subtopic": "Life changes",
+      "prompt": "A scale of life events gives points for how much adjustment each one takes. Marriage gets 50, a change of home 20, a vacation 13 and a serious illness 53. In one year, Ana marries, moves and takes a vacation, and she is happy about all three. Ben has a serious illness. What does the scale imply?",
+      "options": {
+        "a": "Ana faces no stress, because all of her events were welcome",
+        "b": "Ana faces more adjustment, because welcome changes also count",
+        "c": "Ben faces more adjustment, because only unwelcome events count",
+        "d": "Ben faces more adjustment, because his is the largest single event"
+      },
+      "key": "b",
+      "hint": "What do the points measure: how bad an event is, or something else?",
+      "explanation": "The points measure how much a person has to readjust, whether or not the event is welcome. Ana's three events add up to 50 + 20 + 13 = 83, and Ben has 53. His illness is the largest single event, but the scale adds events up. The total describes adjustment, so it doesn't mean that Ana had the more unpleasant year.",
+      "sources": [
+        "os_psy_14_2"
+      ]
+    },
+    {
+      "id": "6c.q.broken_heater_unreported",
+      "topic": "stress",
+      "subtopic": "Control and helplessness",
+      "prompt": "At his old job, a man reported safety problems for years and nothing was ever fixed. At his new job, posters ask staff to report problems, and coworkers' reports are fixed within a day. His heater breaks, and he sits in the cold without telling anyone. What best explains his behavior?",
+      "options": {
+        "a": "Learned helplessness, because he expects that nothing he does will help",
+        "b": "Problem-focused coping, because he is dealing with the cold directly",
+        "c": "Eustress, because the cold motivates him to work harder",
+        "d": "Exhaustion, because his body has used up its stress hormones"
+      },
+      "key": "a",
+      "hint": "He could solve this easily now. What might his past have taught him about trying?",
+      "explanation": "Years of reports that changed nothing taught him that his actions don't matter. He carries that belief into a new setting where acting would work. This is learned helplessness. Problem-focused coping would mean reporting the heater or fixing it. Nothing suggests that the cold motivates him or that his body is worn out.",
+      "sources": [
+        "os_psy_14_4"
+      ]
+    },
+    {
+      "id": "6c.q.ambition_or_hostility",
+      "topic": "stress",
+      "subtopic": "Personality and heart disease",
+      "prompt": "Researchers follow four groups for 20 years. Heart disease develops in 5% of people low in both ambition and hostility, 6% of those high only in ambition, 14% of those high only in hostility, and 15% of those high in both. What do the data suggest?",
+      "options": {
+        "a": "Ambition is the main risk, and hostility adds little",
+        "b": "Hostility is the main risk, and ambition adds little",
+        "c": "Neither trait matters unless a person has both",
+        "d": "Both traits raise the risk by about the same amount"
+      },
+      "key": "b",
+      "hint": "Change one trait at a time. How far does the rate move when only ambition is high, and when only hostility is high?",
+      "explanation": "High ambition alone moves the rate from 5% to 6%. High hostility alone moves it from 5% to 14%. Adding ambition to hostility changes it only from 14% to 15%. So hostility goes with most of the added risk. Hard-driving people may look like the ones in danger, but research on the Type A pattern also points to anger and hostility.",
+      "sources": [
+        "os_psy_14_3"
       ]
     }
   ]
