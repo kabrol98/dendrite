@@ -398,12 +398,12 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         func plan(_ days: Int?) { study.update { $0.examDay = days.map { clock.now.localDay.adding(days: $0).description } ?? "" } }
         plan(120)
         #expect(model.newSummary == "10 new fact cards today, and 90 for later.")
-        #expect(model.todayReason == "At about 30 min a day, you’ll likely meet every core card before the last two weeks.")
+        #expect(model.todayReason == "As a first guess, at about 30 min a day, you’ll likely meet every core card before the last two weeks.")
         #expect(model.moreNote == model.planNote + " Each one you add now comes back for review tomorrow.")
         // Two days that can take new cards: 25 each.
         plan(16)
-        #expect(model.newSummary == "25 new fact cards today, and 75 for later.")
-        #expect(model.todayReason == "At about 30 min a day, you’d meet about 50 of 100 core cards before the last two weeks. The most useful come first: some from every exam section.")
+        #expect(model.newSummary == "25 new fact cards today, and about 25 more before the last two weeks.", "not the 75 left")
+        #expect(model.todayReason == "As a first guess, at about 30 min a day, you’d meet about 50 of 100 core cards before the last two weeks. The most useful come first: some from every exam section.")
         study.logLesson("Naming enzymes")
         #expect(model.planNote.hasSuffix("some from every exam section."), "no core card is on that topic")
         study.logLesson("Enzymes")
@@ -423,7 +423,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
     @Test func thePromiseFollowsWhatSheHasBeenDoing() throws {
         let study = try study(Self.library(typed: 400, rated: 400)), model = facts(study)
         study.update { $0.examDay = clock.now.localDay.adding(days: 60).description }
-        #expect(model.planNote.hasPrefix("At about 30 min a day, you’d meet about") && model.forecast?.basis == .assumed)
+        #expect(model.planNote.hasPrefix("As a first guess, at about 30 min a day, you’d meet about") && model.forecast?.basis == .assumed)
         let first = try #require(model.forecast?.met)
         for _ in 0..<4 {
             for _ in 0..<8 { try pass(model) }
@@ -436,6 +436,15 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         clock.advance(days: 20)
         model.refresh()
         #expect(model.planNote.hasPrefix("If you pick this up again at about 30 min a day, you’d meet about"))
+        // Three full days back, and the estimate never drops below what she has met.
+        for _ in 0..<3 {
+            while model.card != nil { try pass(model) }
+            clock.advance(days: 1)
+            model.refresh()
+            let met = try #require(model.schedule?.results.core.correct), text = try #require(model.planNote.firstMatch(of: /about (\d+) of/)?.1)
+            #expect(try #require(Int(text)) >= met && model.forecast?.minutesPerDay == 30, "\(model.planNote)")
+        }
+        #expect(model.forecast?.basis == .recent)
     }
 
     /// 200 reviews fall due at once after a break. She sees about 30 minutes of them.
@@ -483,7 +492,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         model.set(.added, "1A.x1", true)
         // 10 typed reviews, 3 new typed ones and 8 new rated ones.
         #expect(model.summary == "10 due, 11 new · about 13 min")
-        #expect(model.todayReason == "10 are back for review. You added 1. At about 30 min a day, you’ll likely meet every core card before the last two weeks.")
+        #expect(model.todayReason == "10 are back for review. You added 1. As a first guess, at about 30 min a day, you’ll likely meet every core card before the last two weeks.")
         model.askForMore()
         #expect(model.todayReason == "10 are back for review. You added 1. You asked for more today.")
     }

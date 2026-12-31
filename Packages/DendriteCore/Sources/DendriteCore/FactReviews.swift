@@ -118,8 +118,8 @@ public struct ExtraCards: Codable, Hashable, Sendable {
     public let day: String
     /// Core cards to introduce that day in all.
     public let total: Int
-    /// The day's time for facts, when it is more than `FactSchedule.dailySeconds`. Older versions did not save it.
-    public var seconds: Int?
+    /// Cards offered that day however long it takes: those on offer when she asked, and the ones she asked for.
+    public var cards: [String]?
 }
 
 /// What to review and what the answers show. All of it is derived from the stored record, so undoing a mark, relaunching
@@ -205,8 +205,8 @@ public struct FactSchedule: Sendable {
         return last
     }
 
-    /// Reviews come first, then new cards, until the day's time is used up. Two things are never held back: a card missed
-    /// today, and a card she added today. Nothing here changes a due date: a review that waits stays due.
+    /// Reviews come first, then new cards, until the day's time is used up. Three things are never held back: a card missed
+    /// today, a card she added today, and what she asked for today. Nothing here changes a due date: a review that waits stays due.
     ///
     /// - Parameter order: which core cards come first. The library's own order if `nil`.
     public func offer(
@@ -225,7 +225,7 @@ public struct FactSchedule: Sendable {
         let core = order.sorted(unseen.filter(\.isCore)).map(\.id), own = unseen.filter { !$0.isCore }.map(\.id)
         let isFromToday = { (id: String) in record.marks[.added]?[id].map { now.days(since: $0) <= 0 } ?? false }
 
-        var left = max(Self.dailySeconds, extra?.seconds ?? 0) - spent
+        var left = Self.dailySeconds - spent
         func cost(_ id: String, _ isNew: Bool) -> Int { Self.seconds(byID[id], isNew: isNew) }
         /// As many as fit, without passing over a longer one for a shorter one.
         func take(_ ids: some Collection<String>, isNew: Bool) -> [String] {
@@ -235,18 +235,20 @@ public struct FactSchedule: Sendable {
                 return fits
             })
         }
-        let retries = pending.filter { $0.isSameDayRetry(at: now) }.map(\.cardID), fresh = own.filter(isFromToday)
-        left -= retries.reduce(0) { $0 + cost($1, false) } + fresh.reduce(0) { $0 + cost($1, true) }
-        let due = inOrder(pending.filter { !$0.isSameDayRetry(at: now) && $0.isReady(at: now) }, at: now, order)
+        let asked = Set(extra?.cards ?? [])
+        let retries = pending.filter { $0.isSameDayRetry(at: now) }.map(\.cardID), fresh = own.filter { isFromToday($0) || asked.contains($0) }
+        let ready = inOrder(pending.filter { !$0.isSameDayRetry(at: now) && $0.isReady(at: now) }, at: now, order)
+        let kept = ready.filter(asked.contains), due = ready.filter { !asked.contains($0) }
+        left -= (retries + kept).reduce(0) { $0 + cost($1, false) } + fresh.reduce(0) { $0 + cost($1, true) }
         let reviews = take(due, isNew: false)
-        let older = own.filter { !isFromToday($0) }
+        let older = own.filter { !fresh.contains($0) }
         let added = reviews.count == due.count ? take(older, isNew: true) : []
         let waiting = Array(due.dropFirst(reviews.count) + older.dropFirst(added.count))
 
         let plan = NewCardPlan(unseen: core.count + introduced, today: now.localDay, mcat: mcat, practiceExams: practiceExams)
         let fitting = waiting.isEmpty ? take(core.prefix(max(0, plan.limit - introduced)), isNew: true).count : 0
         let today = core.prefix(max(fitting, (extra?.total ?? 0) - introduced))
-        let (dueToday, new) = (retries + reviews, fresh + added + today)
+        let (dueToday, new) = (retries + kept + reviews, fresh + added + today)
         return Offer(
             due: dueToday, new: new, waiting: waiting, plan: plan, introduced: introduced, later: core.count - today.count,
             added: fresh.count + added.count, spent: spent,
@@ -268,11 +270,10 @@ public struct FactSchedule: Sendable {
     /// Adds one step to what is offered now: reviews that wait, or else new core cards.
     public func more(than offer: Offer, at now: StudyMoment) -> ExtraCards {
         let isWaiting = !offer.waiting.isEmpty
-        let reviews = offer.waiting.prefix(NewCardPlan.step).reduce(0) { $0 + Self.seconds(byID[$1], isNew: !seen.contains($1)) }
         return ExtraCards(
             day: now.localDay.description,
             total: offer.introduced + offer.new.count - offer.added + (isWaiting ? 0 : min(NewCardPlan.step, offer.later)),
-            seconds: offer.spent + offer.seconds + reviews)
+            cards: offer.due + offer.new.prefix(offer.added) + offer.waiting.prefix(NewCardPlan.step))
     }
 
     /// The first that is ready, in the order of the offer, so stopping early leaves the least useful. `nil` when only misses

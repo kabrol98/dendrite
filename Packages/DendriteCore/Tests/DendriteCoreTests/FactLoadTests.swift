@@ -15,6 +15,9 @@ struct Student {
     /// She stops once this much time has passed.
     var limit = Int.max
     var seed: UInt64 = 1
+    var right = 0.85
+    /// Days on which to note the forecast.
+    var notes: Set<Int> = Set(stride(from: 3, to: 77, by: 7))
 
     static func noon(_ day: Int, _ second: Int = 0) -> StudyMoment {
         let morning = start.adding(days: day)
@@ -26,7 +29,7 @@ struct Student {
         var (record, outcome, random, seen) = (FactRecord(), Outcome(), seed, Set<String>())
         func isRight() -> Bool {
             random = random &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
-            return Double(random >> 33) / Double(1 << 31) < 0.85
+            return Double(random >> 33) / Double(1 << 31) < right
         }
         for day in 0..<Self.days {
             var time = 0
@@ -35,7 +38,7 @@ struct Student {
                 let offer = schedule.offer(at: now, mcat: Self.mcat, practiceExams: Self.exams)
                 if time == 0 {
                     outcome.mostDue = max(outcome.mostDue, offer.due.count)
-                    if day % 7 == 3 { outcome.forecasts[day] = schedule.forecast(at: now, mcat: Self.mcat, practiceExams: Self.exams) }
+                    if notes.contains(day) { outcome.forecasts[day] = schedule.forecast(at: now, mcat: Self.mcat, practiceExams: Self.exams) }
                 }
                 let batch = (offer.due + offer.new).prefix(15)
                 if batch.isEmpty { break }
@@ -95,5 +98,25 @@ struct Student {
         let sections = Dictionary(grouping: core) { section[$0.categoryID]! }
         #expect(sections.count == 3)
         for (name, cards) in sections { #expect(abs(Double(cards.count { met.contains($0.id) }) / Double(cards.count) - share) < 0.05, "\(name)") }
+    }
+}
+
+/// The forecast against what she actually meets. The numbers are printed for docs/learning.md.
+@Suite struct ForecastTests {
+    /// She stops on day 20. The app must not take the break as her pace, or count a full day back against her.
+    @Test(arguments: [5, 10, 13, 14]) func aBreakDoesNotDecideTheForecast(_ length: Int) throws {
+        let back = 20 + length, outcome = Student(library: try loadLibrary(), missed: Set(20..<back), notes: Set(back...(back + 4))).play()
+        let forecasts = (back...(back + 4)).compactMap { outcome.forecasts[$0] }
+        print("\(length) days off: \(forecasts.map(\.met)), met \(outcome.met)")
+        #expect(forecasts.prefix(3).allSatisfy { $0.basis == .restarting && $0.minutesPerDay == 30 })
+        #expect(forecasts.count == 5 && forecasts.allSatisfy { $0.minutesPerDay >= 30 })
+        for forecast in forecasts { #expect(abs(forecast.met - outcome.met) * 100 <= outcome.met * 12, "\(forecast.met)") }
+    }
+
+    @Test(arguments: [0.7, 0.95]) func theForecastLearnsHowOftenSheIsRight(_ right: Double) throws {
+        let days = [0, 1, 2, 3, 7, 14, 28], outcome = Student(library: try loadLibrary(), right: right, notes: Set(days)).play()
+        print("\(right) right: \(days.map { outcome.forecasts[$0]!.met }), met \(outcome.met)")
+        for day in days.dropFirst(3) { #expect(abs(outcome.forecasts[day]!.met - outcome.met) * 100 <= outcome.met * 20, "day \(day)") }
+        #expect(outcome.forecasts[0]?.basis == .assumed && outcome.forecasts[2]?.basis == .assumed && outcome.forecasts[3]?.basis == .recent)
     }
 }

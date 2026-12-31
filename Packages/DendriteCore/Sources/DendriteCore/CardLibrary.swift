@@ -198,16 +198,17 @@ public struct CardOrder: Hashable, Sendable {
 
 extension Syllabus {
     /// The topics a logged lesson covers, with the narrower ones under them. A lesson that is not a topic here is matched by
-    /// the words in its title: "Cell cycle" covers "The cell cycle and mitosis". No match is an empty set.
+    /// the words in its title: "Cell cycle" covers "Cell cycle and checkpoints". No match is an empty set.
     public func topics(forLesson id: String, title: String) -> Set<String> {
-        var found = Set(topics.map(\.id).filter { $0 == id })
+        var found = topics.contains { $0.id == id } ? [id] : matches(Self.words(title))
         if found.isEmpty {
-            let lesson = Self.words(title)
-            guard !lesson.isEmpty else { return [] }
-            found = Set(topics.filter {
-                let name = Self.words($0.name)
-                return lesson.isSubset(of: name) || (name.count > 1 && name.isSubset(of: lesson))
-            }.map(\.id))
+            // "Work and energy" is two topics. In a category that has both, "energy" means the one beside "work".
+            let separators = /\band\b|[,;:&+\/]/.ignoresCase()
+            let parts = title.split(separator: separators).map { matches(Self.words(String($0))) }.filter { !$0.isEmpty }
+            let category = Dictionary(uniqueKeysWithValues: topics.map { ($0.id, $0.categoryID) })
+            let shared = parts.dropFirst().reduce(Set(parts.first?.compactMap { category[$0] } ?? [])) { $0.intersection($1.compactMap { category[$0] }) }
+            found = parts.reduce(into: []) { $0.formUnion($1) }
+            if !shared.isEmpty { found = found.filter { shared.contains(category[$0]!) } }
         }
         // The loader has checked that parents end, so this does too.
         while true {
@@ -215,6 +216,20 @@ extension Syllabus {
             if narrower.isEmpty { return found }
             found.formUnion(narrower.map(\.id))
         }
+    }
+
+    /// A topic with exactly these words, otherwise those that share all of them. One word can mean several things, so it
+    /// counts only in the exam section that uses it most: "Cell" is biology, not batteries.
+    private func matches(_ lesson: Set<String>) -> Set<String> {
+        guard !lesson.isEmpty else { return [] }
+        let names = topics.map { (topic: $0, words: Self.words($0.name)) }
+        let same = names.filter { $0.words == lesson }
+        if !same.isEmpty { return Set(same.map(\.topic.id)) }
+        let alike = names.filter { lesson.isSubset(of: $0.words) || ($0.words.count > 1 && $0.words.isSubset(of: lesson)) }.map(\.topic)
+        guard lesson.count == 1 else { return Set(alike.map(\.id)) }
+        let section = Dictionary(uniqueKeysWithValues: categories.map { ($0.id, $0.section) })
+        let bySection = Dictionary(grouping: alike) { section[$0.categoryID]! }, most = bySection.values.map(\.count).max()
+        return Set(bySection.values.filter { $0.count == most }.joined().map(\.id))
     }
 
     private static func words(_ text: String) -> Set<String> {

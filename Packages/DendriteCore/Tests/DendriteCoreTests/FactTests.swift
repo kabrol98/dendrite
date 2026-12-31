@@ -357,9 +357,31 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         #expect(offer.due.count == 80 && offer.waiting.count == 20 && offer.spent + offer.seconds == 1_800)
     }
 
+    /// Misses take time, but not from the ten she asked for.
+    @Test mutating func askingForTenGivesTen() throws {
+        let library = try library(rated: 100)
+        for n in 1...100 { answer("r\(n)", .rated(.matched), noon(1)) }
+        var offer = offer(schedule(library), noon(9)), minute = 0
+        while let next = schedule(library).next(in: offer, at: noon(9, minute)) {
+            answer(next.id, .rated(.matched), noon(9, minute))
+            offer = self.offer(schedule(library), noon(9, minute))
+        }
+        minute = 1
+        let extra = schedule(library).more(than: offer, at: noon(9, minute)), asked = Array(offer.waiting.prefix(10))
+        offer = self.offer(schedule(library), noon(9, minute), extra: extra)
+        #expect(offer.due == asked && asked.count == 10)
+        var shown: Set<String> = []
+        while let next = schedule(library).next(in: offer, at: noon(9, minute)), shown.count < 50 {
+            // Each is missed the first time.
+            answer(next.id, .rated(shown.insert(next.id).inserted ? .missed : .matched), noon(9, minute))
+            offer = self.offer(schedule(library), noon(9, minute), extra: extra)
+        }
+        #expect(shown == Set(asked) && offer.due.allSatisfy(asked.contains) && offer.waiting.count == 45)
+    }
+
     @Test func anOlderSavedRequestStillLoads() throws {
         let old = try JSONDecoder().decode(ExtraCards.self, from: Data(#"{"day":"2026-12-01","total":15}"#.utf8))
-        #expect(old == ExtraCards(day: "2026-12-01", total: 15) && old.seconds == nil)
+        #expect(old == ExtraCards(day: "2026-12-01", total: 15) && old.cards == nil)
         #expect(offer(schedule(try library(typed: 40)), noon(1), extra: old).new.count == 15)
     }
 
@@ -378,6 +400,22 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         #expect(slow.basis == .recent && slow.minutesPerDay == 2 && slow.met < start.met / 2 && slow.met > 15)
         #expect(forecast(25, mcat)?.basis == .restarting)
         #expect(forecast(1, noon(1).localDay.adding(days: 300))?.meetsAll == true)
+    }
+
+    @Test mutating func workAfterABreakNeverLowersThePace() throws {
+        let library = try library(typed: 400), mcat = noon(1).localDay.adding(days: 90)
+        func forecast(_ day: Int) -> FactForecast { schedule(library).forecast(at: noon(day), mcat: mcat, practiceExams: [])! }
+        for n in 1...50 { answer("t\(n)", known, noon(1)); answer("t\(n + 50)", known, noon(2)); answer("t\(n + 100)", known, noon(3)) }
+        // Three days off are part of her pace. Four are a break.
+        #expect(forecast(4).basis == .recent && forecast(7).basis == .recent && forecast(7).minutesPerDay < 30 && forecast(8).basis == .restarting)
+        let back = forecast(12)
+        #expect(back.basis == .restarting && back.minutesPerDay == 30 && back.met > 150)
+        for day in 12...16 {
+            // 29 minutes, since another card would not fit.
+            for n in 1...87 { answer("t\(n)", known, noon(day, n / 2)) }
+            let next = forecast(day + 1)
+            #expect(next.basis == (day < 14 ? .restarting : .recent) && next.minutesPerDay == 30 && next.met >= 150, "day \(day)")
+        }
     }
 
     /// She ran out of cards, not of time.

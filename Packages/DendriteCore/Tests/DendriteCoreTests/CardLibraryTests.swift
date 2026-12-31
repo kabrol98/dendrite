@@ -180,7 +180,13 @@ private func edited(_ json: String, _ old: String, _ new: String) -> Data {
         #expect(names("user.1", "michaelis-menten KINETICS") == ["Michaelis-Menten kinetics"])
         #expect(names("user.1", "Lecture 12: Disulfide bonds between cysteines, part 2") == ["Disulfide bonds between cysteines"])
         #expect(names("user.1", "The structural level").contains("The four structural levels"))
-        for title in ["", "Chapter 4", "Basket weaving"] { #expect(names("user.1", title).isEmpty, "\(title)") }
+        let cell = names("user.1", "Cell")
+        #expect(cell.contains("Cell theory") && cell.contains("Cell cycle and checkpoints") && !cell.contains("Batteries") && !cell.contains("Electrochemical cells"))
+        #expect(names("user.1", "Learning and memory").isSuperset(of: ["Associative learning", "Learning by watching", "Memory", "Forgetting and memory errors"]))
+        #expect(names("user.1", "Work & Energy") == ["Work", "Mechanical energy and power"])
+        #expect(names("user.1", "Electrochemistry and batteries").contains("Batteries"))
+        #expect(names("user.1", "Amino acids").contains("Peptide bonds, made and broken") == names("amino_acids", "").contains("Peptide bonds, made and broken"))
+        for title in ["", "and", "Chapter 4", "Basket weaving"] { #expect(names("user.1", title).isEmpty, "\(title)") }
     }
 
     @Test func searchFindsEveryWordInTheQuestionAnswerOrTopic() throws {
