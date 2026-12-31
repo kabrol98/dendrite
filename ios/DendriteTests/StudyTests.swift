@@ -102,10 +102,10 @@ import Testing
         #expect(recall.aminoAcid?.code1 == "N" && recall.text.isEmpty)
     }
 
-    @Test func misspellingsAndAbbreviationsAreNotRecorded() throws {
+    @Test func unclearAnswersAreNotRecorded() throws {
         let study = try study()
         let recall = RecallModel(.structure, study: study)
-        for text in ["Asp", "aspartat"] {
+        for text in ["Asp", "aspartine"] {
             recall.text = text
             recall.check()
             #expect(recall.result == nil && recall.hint != nil)
@@ -113,6 +113,20 @@ import Testing
         #expect(study.history.reviews.isEmpty)
         recall.text = "Aspartic acid"
         #expect(recall.hint == nil)
+    }
+
+    @Test func aSmallSpellingMistakeCountsAndShowsTheRightSpelling() throws {
+        let study = try study()
+        let recall = RecallModel(.structure, study: study)
+        recall.text = "aspertic acid"
+        recall.check()
+        #expect(recall.result?.isCorrect == true && recall.result?.spelling == "aspartic acid")
+        #expect(study.milestone(.structure).known == 1)
+        recall.advance()
+        // A misspelled wrong answer is still wrong.
+        recall.text = "aspertic acid"
+        recall.check()
+        #expect(recall.result?.isCorrect == false && recall.result?.confusedWith?.code1 == "D" && recall.result?.spelling == nil)
     }
 
     @Test func aMixUpExplainsThatPairAndComesBackAfterThreeCards() throws {
@@ -400,9 +414,7 @@ import Testing
 @MainActor struct TutorRequestTests {
     @Test func aChatIsOneStreamedRequestWithoutStoredState() async throws {
         let h = Harness()
-        let app = AppModel(mock: h.provider, backends: [
-            .mock: .init(config: MockProvider.config, transport: h.provider, store: h.store, browser: h.browser, log: StepLog(log: h.log, mode: .mock)),
-        ], log: h.log, defaults: UserDefaults(suiteName: "test-\(UUID())")!)
+        let app = h.app()
         let chat = ChatPrompt(instructions: "Be brief.", turns: [
             .init(isStudent: true, text: "SECRET question"), .init(isStudent: false, text: "Answer"), .init(isStudent: true, text: "Next"),
         ], jpeg: Data([1, 2]))

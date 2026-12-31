@@ -1,3 +1,4 @@
+#if DEBUG
 import CryptoKit
 import Foundation
 import Security
@@ -15,8 +16,8 @@ enum MockScenario: String, CaseIterable, Identifiable, Sendable {
     var id: Self { self }
 }
 
-/// A fake provider inside the app. It checks PKCE, client IDs and refresh-token reuse, and never uses the network.
-/// Its sign-in page is served on 127.0.0.1, so Mock mode uses the real sheet, listener, verifier and Keychain code.
+/// A fake provider for tests and `-demo` launches, left out of Release builds. It checks PKCE, client IDs and refresh-token reuse, and never uses the network.
+/// Its sign-in page is served on 127.0.0.1, so a demo uses the real sheet, listener, verifier and Keychain code.
 @MainActor
 final class MockProvider: Transport {
     enum Decision: String, CaseIterable { case approve, withoutPlan = "without-plan", decline }
@@ -227,3 +228,4 @@ final class MockProvider: Transport {
                 "n": Encoding.base64URL(der.dropLast(5).suffix(256)), "e": Encoding.base64URL(der.suffix(3))]
     }
 }
+#endif

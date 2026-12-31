@@ -6,7 +6,7 @@ struct SignInFlow {
     let oauth: OAuthClient
     let vault: TokenVault
     let receiver: CallbackReceiver
-    /// Mock mode serves its own sign-in page on a port that is only known once it starts.
+    /// The fake provider serves its own sign-in page on a port that is only known once it starts.
     var authorizePage: (@MainActor () async throws -> URL)?
     var now: @Sendable () -> Date = { .now }
 

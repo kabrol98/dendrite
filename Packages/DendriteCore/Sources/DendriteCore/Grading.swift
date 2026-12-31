@@ -57,10 +57,11 @@ public struct TypedItem: Hashable, Sendable {
         self.acceptedAnswers = acceptedAnswers
     }
 
-    /// Records the text as typed. Anything that does not match is a wrong answer.
-    public func grade(_ submission: Submission, confidence: Confidence? = nil) -> Attempt {
+    /// Records the text as typed. Anything that does not match is a wrong answer. `reading` is what the text stands
+    /// for when it was misspelled.
+    public func grade(_ submission: Submission, reading: String? = nil, confidence: Confidence? = nil) -> Attempt {
         let response = submission.response { text in
-            acceptedAnswers.map(Self.normalized).contains(Self.normalized(text))
+            acceptedAnswers.map(Self.normalized).contains(Self.normalized(reading ?? text))
         }
         return Attempt(
             itemID: id, cardID: cardID, skill: skill, format: format,

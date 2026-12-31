@@ -41,7 +41,7 @@ final class CallbackReceiver {
     private var port: UInt16?
     private var waiting: CheckedContinuation<[URLQueryItem], any Error>?
     private var checking = false
-    /// Mock mode uses this to stop the listener on purpose.
+    /// Tests use this to stop the listener on purpose.
     var onListening: ((LoopbackServer) -> Void)?
 
     init(browser: any AuthBrowser, log: StepLog) {

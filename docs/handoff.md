@@ -50,7 +50,7 @@ Record it in [the results](tasks/000-results.md). The owner's approval covered o
 - `PKCanvasView`'s `.default` drawing policy ignores fingers unless a tool picker is showing. `InkPad` reads the iPad's Pencil setting instead.
 - The app allows one window. Two would each hold their own lesson and ink and overwrite each other.
 - Work that can finish after "Erase all study data" or a restore must check `StudyModel.generation` before saving.
-- Recall asks for the full amino acid name. Text that is not one of the 20 names, such as "Asp", asks for another try and records nothing.
+- Recall asks for the full amino acid name. A small spelling mistake counts as right and shows the spelling. Text that is not a name, such as "Asp", or that could mean two, such as "lycine", asks for another try and records nothing.
 - Use a font that distinguishes capital I from lowercase l.
 - "Name the aromatic amino acids" expects Phe, Tyr and Trp. The deck's aromatic flag also includes His, so do not generate the answer from it.
 - The deck's SMILES are uncharged. Show the drawings in `amino_acid_structures.json`, which are at pH 7.4.
@@ -83,7 +83,7 @@ python3 fixtures/check_amino_acids.py
 cd ios && ./test.sh
 ```
 
-Expect both checks to pass, 80 package tests and 93 app tests. No test contacts OpenAI.
+Expect both checks to pass, 83 package tests and 94 app tests. No test contacts OpenAI.
 
 ## Suggested skills
 

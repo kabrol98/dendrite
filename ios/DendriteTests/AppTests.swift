@@ -3,57 +3,40 @@ import Testing
 @testable import Dendrite
 
 @MainActor struct AppTests {
-    private func model(_ h: Harness, liveStore: MemoryStore = MemoryStore(), defaults: UserDefaults? = nil) -> AppModel {
-        AppModel(mock: h.provider, backends: [
-            .mock: .init(config: MockProvider.config, transport: h.provider, store: h.store, browser: h.browser, log: StepLog(log: h.log, mode: .mock)),
-            .live: .init(config: .openAI, transport: h.provider, store: liveStore, browser: h.browser, log: StepLog(log: h.log, mode: .live)),
-        ], log: h.log, defaults: defaults ?? UserDefaults(suiteName: "test-\(UUID())")!)
+    private let chat = ChatPrompt(instructions: "Be brief.", turns: [.init(isStudent: true, text: "What does a ribosome do?")], jpeg: nil)
+
+    @Test func theAppUsesTheRealProviderUnlessLaunchedAsADemo() {
+        #expect(AppModel.standard().mode == .live)
     }
 
-    @Test func startsInMockAndLiveSendsNothingUntilATap() async throws {
+    @Test func launchingAndReturningSendNothing() async throws {
         let h = Harness()
-        let model = model(h)
-        #expect(model.mode == .mock)
-        await model.load()
-        await model.select(.live)
-        await model.returnedToForeground()
-        #expect(model.mode == .live && h.provider.requests.isEmpty && h.browser.opened.isEmpty)
-        #expect(model.connection == .signedOut(registered: false))
+        let app = h.app()
+        await app.load()
+        await app.returnedToForeground()
+        #expect(h.provider.requests.isEmpty && h.browser.opened.isEmpty)
+        #expect(app.connection == .signedOut(registered: false))
     }
 
-    @Test func fullMockRunSurvivesRelaunchAndDisconnects() async throws {
+    @Test func aConnectionSurvivesRelaunchAndDisconnects() async throws {
         let h = Harness()
-        let defaults = UserDefaults(suiteName: "test-\(UUID())")!
-        var app = model(h, defaults: defaults)
+        var app = h.app()
         app.signIn(); await app.task?.value
         #expect(app.connection == .signedIn(plan: true))
-        app.loadModels(); await app.task?.value
-        app.send(.structured); await app.task?.value
-        #expect(app.question?.correct_option == "a")
-        let marker = app.marker
 
         h.provider.scenario = .offline
-        app = model(h, defaults: defaults)
+        app = h.app()
         await app.load()
-        #expect(app.connection == .signedIn(plan: true) && app.marker == marker)
+        #expect(app.connection == .signedIn(plan: true))
         h.provider.scenario = .success
         app.disconnect(); await app.task?.value
         #expect(app.connection == .signedOut(registered: true) && h.store.credentials == nil)
     }
 
-    @Test func modesDoNotShareAccess() async throws {
-        let h = Harness()
-        let live = MemoryStore()
-        let app = model(h, liveStore: live)
-        app.signIn(); await app.task?.value
-        await app.select(.live)
-        #expect(app.connection == .signedOut(registered: false) && live.registration == nil)
-    }
-
     @Test func noPlanAccessIsNotShownAsSuccess() async throws {
         let h = Harness()
         h.browser.action = .decide(.withoutPlan)
-        let app = model(h)
+        let app = h.app()
         app.signIn(); await app.task?.value
         #expect(app.connection == .signedIn(plan: false))
         #expect(app.notice.contains("no plan access"))
@@ -62,11 +45,12 @@ import Testing
 
     @Test func aSecondTapDoesNotSendASecondRequest() async throws {
         let h = Harness()
-        let app = model(h)
+        let app = h.app()
         app.signIn(); await app.task?.value
-        app.loadModels(); await app.task?.value
-        app.send(.text); app.send(.text)
-        await app.task?.value
+        async let first: Void = app.reply(to: chat) { _ in }
+        while app.activity == nil { await Task.yield() }
+        #expect(await kind { try await app.reply(to: chat) { _ in } } == .busy)
+        try await first
         #expect(h.requests("/responses").count == 1)
     }
 
@@ -74,9 +58,9 @@ import Testing
 
     @Test func theLogLeaksNothing() async throws {
         let h = Harness()
-        let app = model(h)
+        let app = h.app()
         var secrets: Set<String> = ["mock-subject", "mock.student", "Mock Student", "SECRET", "secret-value", "127.0.0.1", "://", "?", "@",
-                                    Prompt.explanation, "ribosome"]
+                                    "ribosome"]
         // Planted in every place a provider error can carry text.
         let planted = MockProvider.json(["error": ["code": "sk-SECRET-token.value", "param": "SECRET", "message": "SECRET a@b.invalid"], "detail": "SECRET"])
         func collect() {
@@ -95,11 +79,11 @@ import Testing
                 h.provider.scenario = .success
                 h.provider.respond = { _ in nil }
                 app.signIn(); await app.task?.value; collect()
-                app.loadModels(); await app.task?.value
+                try? await app.reply(to: chat) { _ in }
                 h.provider.scenario = scenario
                 if plant { h.provider.respond = { _ in (400, planted) } }
-                app.send(.text); await app.task?.value; collect()
-                app.loadModels(); await app.task?.value; collect()
+                try? await app.reply(to: chat) { _ in }; collect()
+                try? await app.reply(to: chat) { _ in }; collect()
                 app.signIn(); await app.task?.value; collect()
                 app.disconnect(); await app.task?.value; collect()
             }
