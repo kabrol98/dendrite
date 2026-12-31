@@ -215,7 +215,8 @@ private struct DrawingExercise: View {
                 }
                 Text("Draw the side chain at physiological pH").foregroundStyle(Color.quiet)
                 Text(aminoAcid.displayName).font(.display(32)).accessibilityAddTraits(.isHeader)
-                InkPad(study: study, key: key).id(model.attempt)
+                let attempt = model.attempt
+                InkPad(study: study, key: key, isCurrent: { model.attempt == attempt }, onInk: { model.padHasInk = $0 }).id(attempt)
                 if model.isRevealed {
                     AnswerCard(aminoAcid: aminoAcid, showsStructure: true, note: study.deck.contrast(for: aminoAcid.id))
                     Text("How close was your drawing?").font(.body.weight(.semibold))

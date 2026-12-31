@@ -1,5 +1,6 @@
 import DendriteCore
 import Foundation
+import PencilKit
 import Testing
 @testable import Dendrite
 
@@ -37,7 +38,7 @@ import Testing
         rate(drawing, .matched)
         #expect(!drawing.isRevealed && drawing.aminoAcid?.code1 == "N" && drawing.attempt != attempt)
         #expect(drawing.status == "19 to draw" && DrawingModel(study: study).status == "19 to draw")
-        #expect(try store.setting("ink.draw.aa.asp") == nil)
+        #expect(store.setting("ink.draw.aa.asp") == nil)
     }
 
     @Test func theButtonsKeepTheirStoredValues() {
@@ -137,6 +138,7 @@ import Testing
         let drawing = DrawingModel(study: study)
         rate(drawing, .partial)
         let current = drawing.aminoAcid
+        study.save(try #require(drawing.inkKey), Data([1]))
         #expect(drawing.readyCount == 19)
         clock.advance(minutes: 15)
         drawing.refresh()
@@ -149,6 +151,137 @@ import Testing
         #expect(drawing.aminoAcid == nil && drawing.status == "Nothing due", "the count follows what is on offer")
         drawing.refresh()
         #expect(drawing.aminoAcid != nil && drawing.readyCount > 0)
+    }
+
+    /// A new drawing, and one in extra practice.
+    @Test(arguments: [false, true]) func aBlankDrawingLeftOvernightGivesWayToDueOnes(isExtra: Bool) throws {
+        let study = try study()
+        let drawing = DrawingModel(study: study)
+        if isExtra {
+            rateAll(drawing)
+            // Asp has now waited the shortest, so tomorrow it is due last, but it starts extra practice.
+            study.recordDrawing(study.deck.aminoAcids[0], grade: .matched)
+            drawing.practiceAll()
+        } else {
+            rate(drawing, .matched)
+        }
+        let (blank, attempt) = (drawing.aminoAcid, drawing.attempt)
+        drawing.refresh()
+        #expect(drawing.aminoAcid == blank && drawing.attempt == attempt, "the same day, the pad and its Undo stay")
+        clock.advance(days: 1)
+        drawing.refresh()
+        #expect(blank?.code1 == (isExtra ? "D" : "N") && drawing.aminoAcid?.code1 == (isExtra ? "N" : "D"))
+        #expect(drawing.reason == "You marked this “Got it” yesterday. The next check is due after 1 day." && drawing.status == "20 to draw")
+    }
+
+    @Test func workInProgressIsKeptOvernight() throws {
+        let study = try study()
+        let drawing = DrawingModel(study: study)
+        rate(drawing, .matched)
+        let current = drawing.aminoAcid
+        // A first stroke that is not saved yet, or could not be.
+        drawing.padHasInk = true
+        clock.advance(days: 1)
+        drawing.refresh()
+        #expect(drawing.aminoAcid == current)
+        drawing.padHasInk = false
+        drawing.reveal()
+        drawing.refresh()
+        #expect(drawing.aminoAcid == current && drawing.isRevealed)
+    }
+
+    @Test(arguments: ["blank", "ink", "revealed"]) func travellingWestKeepsTheCountAndTheDrawingTogether(_ state: String) throws {
+        clock.zone = TimeZone(identifier: "Asia/Tokyo")!
+        clock.date = try Date("2026-12-30T11:00:00Z", strategy: .iso8601)
+        let study = try study()
+        let drawing = DrawingModel(study: study)
+        rateAll(drawing)
+        // The next morning in Tokyo they are due. In Los Angeles it is still the day they were drawn.
+        clock.date = try Date("2026-12-30T23:00:00Z", strategy: .iso8601)
+        drawing.refresh()
+        let current = drawing.aminoAcid
+        #expect(current != nil && drawing.status == "20 to draw")
+        if state == "ink" { study.save(try #require(drawing.inkKey), Data([1])) }
+        if state == "revealed" { drawing.reveal() }
+        clock.zone = TimeZone(identifier: "America/Los_Angeles")!
+        drawing.refresh()
+        if state == "blank" {
+            #expect(drawing.aminoAcid == nil && drawing.status == "Nothing due")
+        } else {
+            #expect(drawing.aminoAcid == current && drawing.status == "1 extra")
+            let due = study.drawingQueue.pending.map(\.dueDay)
+            rate(drawing, .matched)
+            #expect(drawing.status == "Nothing due" && study.drawingQueue.pending.map(\.dueDay) == due, "travel is not a day")
+        }
+    }
+
+    @Test func travellingEastIntoTheNextDayMakesNothingDue() throws {
+        let study = try study()
+        let drawing = DrawingModel(study: study)
+        rateAll(drawing)
+        let evening = clock.date
+        clock.zone = TimeZone(identifier: "Asia/Tokyo")!
+        #expect(clock.now.localDay == LocalDay("2026-12-31"))
+        drawing.refresh()
+        #expect(drawing.aminoAcid == nil && drawing.status == "Nothing due")
+        clock.date = evening + 86_400
+        drawing.refresh()
+        #expect(drawing.status == "20 to draw")
+    }
+
+    @Test func practiceAllMakesAnEarlierMissWaitForThreeOthers() throws {
+        let study = try study()
+        rateAll(DrawingModel(study: study))
+        // Asp is first in the deck, so nothing but the wait holds it back.
+        study.recordDrawing(study.deck.aminoAcids[0], grade: .missed)
+        let drawing = DrawingModel(study: study)
+        #expect(drawing.aminoAcid == nil && drawing.waitingForRetry.map(\.code1) == ["D"])
+        drawing.practiceAll()
+        #expect((0..<4).map { _ in rate(drawing, .matched) } == ["N", "K", "E", "D"])
+        #expect(drawing.status == "16 extra")
+    }
+
+    // MARK: Saving
+
+    @Test func aRatingThatFailsToSaveKeepsTheInkAndTheDrawing() throws {
+        let store = FailingStore()
+        let study = try StudyModel(store: store, deck: StudyModel.bundledDeck(), now: { [clock] in clock.now })
+        let drawing = DrawingModel(study: study)
+        let (current, attempt) = (drawing.aminoAcid, drawing.attempt)
+        let key = try #require(drawing.inkKey)
+        study.save(key, Data([1]))
+        store.failsToAppend = true
+        rate(drawing, .matched)
+        #expect(study.saveFailed && study.drawingGrades.isEmpty && study.load(key) == Data([1]))
+        #expect(drawing.aminoAcid == current && drawing.isRevealed && drawing.attempt == attempt && drawing.status == "20 to draw")
+        store.failsToAppend = false
+        rate(drawing, .matched)
+        #expect(study.drawingGrades.count == 1 && drawing.aminoAcid != current && study.load(key) as Data? == nil)
+    }
+
+    @Test func aStrokeReportedAfterTheRatingIsNotSaved() throws {
+        let study = try study()
+        let drawing = DrawingModel(study: study)
+        func pad() -> InkCanvas.Coordinator {
+            let attempt = drawing.attempt
+            return .init(InkController(), study, drawing.inkKey!, { drawing.attempt == attempt }, { drawing.padHasInk = $0 })
+        }
+        let canvas = PKCanvasView()
+        let points = [0.0, 40].map { PKStrokePoint(location: CGPoint(x: $0, y: $0), timeOffset: $0 / 100, size: CGSize(width: 4, height: 4), opacity: 1, force: 1, azimuth: 0, altitude: 1) }
+        canvas.drawing = PKDrawing(strokes: [PKStroke(ink: PKInk(.pen), path: PKStrokePath(controlPoints: points, creationDate: .now))])
+
+        let (old, oldKey) = (pad(), try #require(drawing.inkKey))
+        old.canvasViewDidBeginUsingTool(canvas)
+        #expect(drawing.padHasInk)
+        old.canvasViewDrawingDidChange(canvas)
+        #expect(study.load(oldKey) as Data? != nil)
+        rate(drawing, .matched)
+        old.canvasViewDrawingDidChange(canvas)
+        #expect(study.load(oldKey) as Data? == nil && !drawing.padHasInk)
+
+        // The drawing that followed is the unfinished one.
+        pad().canvasViewDrawingDidChange(canvas)
+        #expect(DrawingModel(study: study).aminoAcid == drawing.aminoAcid && drawing.aminoAcid?.code1 == "N")
     }
 
     // MARK: Relaunching and updating
@@ -262,6 +395,23 @@ import Testing
         #expect(after?.independent == estimate?.independent && after?.delayed == estimate?.delayed && after?.unscored == estimate?.unscored)
     }
 
+    @Test func aDrawingDoesNotCountTowardsAStructureGoal() throws {
+        let study = try study()
+        let recall = RecallModel(.structure, study: study)
+        recall.reveal()
+        let goal = try #require(study.suggestedGoals().first)
+        #expect(goal.check?.items == ["aa.asp.structure_to_name"])
+        let titles = study.suggestedGoals().map(\.title)
+        clock.advance(minutes: 1)
+        rateAll(DrawingModel(study: study))
+        let day = clock.now.localDay
+        #expect(study.progress(of: goal, before: day).done == 0 && study.suggestedGoals().map(\.title) == titles)
+        recall.retryMissed()
+        recall.text = try #require(recall.aminoAcid).name
+        recall.check()
+        #expect(study.progress(of: goal, before: day).isDone)
+    }
+
     @Test func comingUpIncludesDrawingsInTheirOwnWords() throws {
         let study = try study()
         let drawing = DrawingModel(study: study)
@@ -275,4 +425,25 @@ import Testing
         clock.advance(days: -40)
         #expect(study.reviewReason(forDrawing: study.deck.aminoAcids[2]) == "The iPad’s date has moved back since you drew this, so it’s ready now.")
     }
+}
+
+/// An in-memory store that can refuse new observations, as when the iPad is full.
+private final class FailingStore: StudyStore, @unchecked Sendable {
+    private let store = InMemoryStudyStore()
+    var failsToAppend = false
+
+    func append(_ observations: [StudyObservation]) throws {
+        if failsToAppend { throw CocoaError(.fileWriteOutOfSpace) }
+        try store.append(observations)
+    }
+    func snapshot() throws -> StudySnapshot { store.snapshot() }
+    func saveCurriculum(_ curriculum: Curriculum) throws { try store.saveCurriculum(curriculum) }
+    func saveCards(_ cards: [ReviewCard]) throws { try store.saveCards(cards) }
+    func deleteObservation(id: String) throws { try store.deleteObservation(id: id) }
+    func deleteAll() throws { store.deleteAll() }
+    func setting(_ key: String) throws -> Data? { store.setting(key) }
+    func saveSetting(_ key: String, _ value: Data?) throws { store.saveSetting(key, value) }
+    func messages(in conversationID: String) throws -> [ChatMessage] { store.messages(in: conversationID) }
+    func saveMessages(_ messages: [ChatMessage]) throws { store.saveMessages(messages) }
+    func deleteMessages(in conversationID: String) throws { store.deleteMessages(in: conversationID) }
 }
