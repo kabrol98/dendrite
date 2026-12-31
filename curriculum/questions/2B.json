@@ -4,6 +4,11 @@
   "category": "2B",
   "sources": [
     {
+      "id": "os_bio_1_2",
+      "title": "Biology 2e, 1.2 Themes and Concepts of Biology",
+      "url": "https://openstax.org/books/biology-2e/pages/1-2-themes-and-concepts-of-biology"
+    },
+    {
       "id": "os_bio_4_1",
       "title": "Biology 2e, 4.1 Studying Cells",
       "url": "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
@@ -14,9 +19,19 @@
       "url": "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
     },
     {
+      "id": "os_bio_5_2",
+      "title": "Biology 2e, 5.2 Passive Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+    },
+    {
       "id": "os_bio_7_1",
       "title": "Biology 2e, 7.1 Energy in Living Systems",
       "url": "https://openstax.org/books/biology-2e/pages/7-1-energy-in-living-systems"
+    },
+    {
+      "id": "os_bio_7_5",
+      "title": "Biology 2e, 7.5 Metabolism without Oxygen",
+      "url": "https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen"
     },
     {
       "id": "os_bio_9_4",
@@ -27,6 +42,16 @@
       "id": "os_bio_10_5",
       "title": "Biology 2e, 10.5 Prokaryotic Cell Division",
       "url": "https://openstax.org/books/biology-2e/pages/10-5-prokaryotic-cell-division"
+    },
+    {
+      "id": "os_bio_15_2",
+      "title": "Biology 2e, 15.2 Prokaryotic Transcription",
+      "url": "https://openstax.org/books/biology-2e/pages/15-2-prokaryotic-transcription"
+    },
+    {
+      "id": "os_bio_16_1",
+      "title": "Biology 2e, 16.1 Regulation of Gene Expression",
+      "url": "https://openstax.org/books/biology-2e/pages/16-1-regulation-of-gene-expression"
     },
     {
       "id": "os_bio_17_1",
@@ -44,9 +69,19 @@
       "url": "https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts"
     },
     {
+      "id": "os_bio_21_3",
+      "title": "Biology 2e, 21.3 Prevention and Treatment of Viral Infections",
+      "url": "https://openstax.org/books/biology-2e/pages/21-3-prevention-and-treatment-of-viral-infections"
+    },
+    {
       "id": "os_bio_21_4",
       "title": "Biology 2e, 21.4 Other Acellular Entities: Prions and Viroids",
       "url": "https://openstax.org/books/biology-2e/pages/21-4-other-acellular-entities-prions-and-viroids"
+    },
+    {
+      "id": "os_bio_22_1",
+      "title": "Biology 2e, 22.1 Prokaryotic Diversity",
+      "url": "https://openstax.org/books/biology-2e/pages/22-1-prokaryotic-diversity"
     },
     {
       "id": "os_bio_22_2",
@@ -62,6 +97,11 @@
       "id": "os_bio_22_4",
       "title": "Biology 2e, 22.4 Bacterial Diseases in Humans",
       "url": "https://openstax.org/books/biology-2e/pages/22-4-bacterial-diseases-in-humans"
+    },
+    {
+      "id": "os_bio_22_5",
+      "title": "Biology 2e, 22.5 Beneficial Prokaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/22-5-beneficial-prokaryotes"
     }
   ],
   "questions": [
@@ -521,6 +561,463 @@
       "explanation": "Cytoplasm has a lot of dissolved material, so water enters cells placed in pure water. A wall normally withstands the pressure. Without it, the membrane stretches until it breaks. In the sugar solution, little net water enters, so the missing wall doesn't matter. Water can cross the wall.",
       "sources": [
         "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "2b.q.drifting_cell",
+      "topic": "cell_theory",
+      "subtopic": "Using a microscope",
+      "prompt": "Through a student's light microscope, a cell appears near the top right edge of the view. This microscope's lenses invert the image. To bring the cell to the center, which way should the student push the slide?",
+      "options": {
+        "a": "Down and to the left",
+        "b": "Up and to the right",
+        "c": "Up and to the left",
+        "d": "Down and to the right"
+      },
+      "key": "b",
+      "hint": "Decide which way the image has to travel. How does that compare with the way the slide travels?",
+      "explanation": "The image has to move down and to the left to reach the center. Because the lenses invert the view, the image moves in the opposite direction to the slide. So the slide goes up and to the right. Pushing it down and to the left feels natural, but it would send the cell out of view.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "2b.q.measure_the_photo",
+      "topic": "cell_theory",
+      "subtopic": "Magnification and size",
+      "prompt": "In a printed micrograph, a red blood cell measures 4 mm across and a nearby white blood cell measures 7 mm across. A red blood cell is really about 8 µm wide. About how wide is the white blood cell?",
+      "options": {
+        "a": "3.5 µm",
+        "b": "11 µm",
+        "c": "14 µm",
+        "d": "28 µm"
+      },
+      "key": "c",
+      "hint": "Both cells were enlarged by the same amount. What does 1 mm on the print stand for?",
+      "explanation": "On this print, 4 mm stands for 8 µm, so 1 mm stands for 2 µm. The white blood cell is 7 × 2 = 14 µm wide. The print is enlarged 500 times. Adding the 3 mm difference to 8 µm gives 11 µm, but enlarging multiplies sizes and doesn't add to them.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "2b.q.clear_but_still",
+      "topic": "cell_theory",
+      "subtopic": "Staining cells",
+      "prompt": "A student adds a common stain to living pond cells. The nuclei, hard to see before, now stand out, but no cell moves any more. What is the best explanation?",
+      "options": {
+        "a": "The stain enlarged the nuclei until the cells couldn't move",
+        "b": "The stain improved the resolution but slowed the light",
+        "c": "The stain made the cells transparent but left them alive",
+        "d": "The stain added contrast to parts of the cells but killed them"
+      },
+      "key": "d",
+      "hint": "Why were the nuclei hard to see at first, and what else did the stain change?",
+      "explanation": "Most cells are nearly transparent, so their parts are hard to tell apart until a stain colors them. But staining usually kills cells, which is why these stopped moving. A stain adds contrast. It doesn't change the microscope's resolution, and it doesn't make anything bigger.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "2b.q.cells_or_viruses",
+      "topic": "cell_theory",
+      "subtopic": "What all cells share",
+      "prompt": "A liquid sample can cause disease, and researchers want to know whether it holds living cells or only viruses. Which finding would be the best evidence of cells?",
+      "options": {
+        "a": "Ribosomes",
+        "b": "DNA",
+        "c": "Proteins",
+        "d": "Phospholipids"
+      },
+      "key": "a",
+      "hint": "For each item, ask whether some virus could also carry it.",
+      "explanation": "Every cell has ribosomes to make its proteins, but viruses lack them and use those of the host. The other three don't settle the question. Many viruses carry DNA, all have a protein coat, and some are wrapped in a phospholipid membrane taken from a host cell.",
+      "sources": [
+        "os_bio_4_2",
+        "os_bio_21_1"
+      ]
+    },
+    {
+      "id": "2b.q.parts_in_a_tube",
+      "topic": "cell_theory",
+      "subtopic": "Cell as the basic unit",
+      "prompt": "Researchers gently break a single-celled organism into its parts. In separate tubes, the ribosomes still make protein and the mitochondria still make ATP for a while, but no part grows or produces a new organism. Whole cells beside them do both. Which idea does this support best?",
+      "options": {
+        "a": "Every living thing is made of more than one cell",
+        "b": "Each organelle is alive, because it can do a job",
+        "c": "New cells can be put together from loose organelles",
+        "d": "The cell is the smallest unit that is alive"
+      },
+      "key": "d",
+      "hint": "Doing one job and being alive aren't the same. Which tubes showed each?",
+      "explanation": "The separated parts can each do one task, but only whole cells grow and reproduce. This fits the part of the cell theory that calls the cell life's basic unit. It's tempting to call a working organelle alive, but doing one reaction isn't enough. No new cell came from the parts either.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "2b.q.round_and_thick",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Bacterial shapes and walls",
+      "prompt": "A lab report describes bacteria from a wound as spheres with a thick peptidoglycan wall that contains teichoic acids. There is no outer membrane. How would these bacteria be classified?",
+      "options": {
+        "a": "Gram-negative cocci",
+        "b": "Gram-negative bacilli",
+        "c": "Gram-positive cocci",
+        "d": "Gram-positive bacilli"
+      },
+      "key": "c",
+      "hint": "The report gives you two separate clues, one about shape and one about the wall.",
+      "explanation": "Spherical bacteria are cocci, and rod-shaped ones are bacilli. A thick peptidoglycan wall with teichoic acids and no outer membrane is typical of Gram-positive bacteria. Gram-negative bacteria have a thin wall with an outer membrane around it.",
+      "sources": [
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "2b.q.no_longer_slippery",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Capsules",
+      "prompt": "A strain of bacteria causes severe pneumonia. A mutant of it grows just as fast in broth, but in the lungs, white blood cells engulf and clear it within a day. Its wall and membrane are normal. Which structure did the mutant most likely lose?",
+      "options": {
+        "a": "Its flagella",
+        "b": "Its capsule",
+        "c": "Its plasmids",
+        "d": "Its nucleoid"
+      },
+      "key": "b",
+      "hint": "Which part would matter little in broth but a lot when white blood cells are near?",
+      "explanation": "A capsule is a coat outside the cell wall that makes it harder for phagocytes to engulf the cell. Broth has no phagocytes, so losing the capsule makes no difference there. Flagella move the cell, but they don't shield it. A cell that lost its nucleoid would lose its chromosome and couldn't grow at all.",
+      "sources": [
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "2b.q.swims_but_wont_stick",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Surface structures",
+      "prompt": "Three mutants come from one strain of bacteria. Mutant 1 sticks to bladder cells but can't swim. Mutant 2 swims but can't stick to bladder cells, and it still passes its plasmid to other bacteria. Mutant 3 swims and sticks but can't pass on its plasmid. Which part is most likely missing in each?",
+      "options": {
+        "a": "1: flagella, 2: fimbriae, 3: sex pilus",
+        "b": "1: flagella, 2: sex pilus, 3: fimbriae",
+        "c": "1: fimbriae, 2: flagella, 3: sex pilus",
+        "d": "1: sex pilus, 2: fimbriae, 3: flagella"
+      },
+      "key": "a",
+      "hint": "For each mutant, name the one ability it lost before you match it to a part.",
+      "explanation": "Mutant 1 can't swim, which points to flagella. Mutant 2 can't attach to host cells, which is the job of fimbriae. Mutant 3 can't transfer DNA by contact, which needs a sex pilus. Pili and fimbriae are easy to mix up, but mutant 2 still transfers its plasmid, so its sex pilus must work.",
+      "sources": [
+        "os_bio_4_2"
+      ]
+    },
+    {
+      "id": "2b.q.protein_within_seconds",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Life without a nucleus",
+      "prompt": "A new gene is switched on in a bacterium and in a yeast cell. In the bacterium, ribosomes are making the protein before the end of the mRNA has been copied from the DNA. In yeast, which is a eukaryote, this doesn't happen. What best explains the difference?",
+      "options": {
+        "a": "Bacterial genes are made of RNA, so ribosomes read them directly",
+        "b": "Yeast has no ribosomes of its own, so it has to wait for new ones to form",
+        "c": "Bacterial ribosomes can reach mRNA while it's being made, with no nucleus between",
+        "d": "Bacterial ribosomes can start in the middle of a gene and work backward"
+      },
+      "key": "c",
+      "hint": "Where is the mRNA made in each cell, and where are the ribosomes?",
+      "explanation": "A bacterium's DNA lies in the cytoplasm with the ribosomes, so translation can begin on an mRNA that isn't finished. In a eukaryote, mRNA is made in the nucleus and must be moved out to the ribosomes first. Both kinds of cell store genes as DNA.",
+      "sources": [
+        "os_bio_15_2",
+        "os_bio_16_1"
+      ]
+    },
+    {
+      "id": "2b.q.membrane_wont_split",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Archaeal membranes",
+      "prompt": "When frozen cells are struck, their membranes usually split down the middle, between the two layers of lipid. The membrane of a microbe from a hot spring never splits this way. What is the best explanation?",
+      "options": {
+        "a": "Its membrane is made of peptidoglycan instead of lipid",
+        "b": "Its membrane has three layers of lipid instead of two",
+        "c": "Its lipids have no part that water repels",
+        "d": "Its lipids reach all the way across, forming one layer"
+      },
+      "key": "d",
+      "hint": "What has to be true of a membrane for it to come apart down the middle?",
+      "explanation": "Splitting down the middle needs two separate layers that meet there. Some archaea have a membrane made of a single layer, so there is no gap in the middle to open. Three layers would leave two places to split. Peptidoglycan is found in the walls of bacteria, not in membranes.",
+      "sources": [
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "2b.q.long_threads",
+      "topic": "bacterial_growth",
+      "subtopic": "Binary fission",
+      "prompt": "A compound stops a bacterial protein called FtsZ from forming a ring. Treated cells still copy their DNA and keep growing. What will they look like after several hours?",
+      "options": {
+        "a": "Long cells with several chromosomes",
+        "b": "Tiny round cells with no DNA",
+        "c": "Pairs of cells with one nucleus each",
+        "d": "Normal cells, but fewer than before"
+      },
+      "key": "a",
+      "hint": "Bacterial division has several steps. Which ones still happen, and which one can't?",
+      "explanation": "The FtsZ ring marks where the new wall forms and splits the cell in two. Without it, DNA is still copied and the cell still gets longer, but it can't divide. The result is a long cell with many copies of the chromosome. Bacteria have no nucleus.",
+      "sources": [
+        "os_bio_10_5"
+      ]
+    },
+    {
+      "id": "2b.q.boiled_soil",
+      "topic": "bacterial_growth",
+      "subtopic": "Endospores",
+      "prompt": "Soil is heated to 80 °C for ten minutes and then spread on a plate at 30 °C. Growing cells of every species in the soil die at 80 °C, yet colonies of one species appear the next day. What is the best explanation?",
+      "options": {
+        "a": "That species got used to the heat by growing in it for ten minutes",
+        "b": "Some of its cells were resting in a form that resists heat",
+        "c": "That species swam away from the heated part of the soil",
+        "d": "Its cells were formed again from the proteins of dead cells"
+      },
+      "key": "b",
+      "hint": "The growing cells all died. In what other state could the bacteria have been?",
+      "explanation": "Some soil bacteria form endospores, a tough resting form that can survive heat and drought. When conditions improve, they start growing again. Growing cells of this species die at 80 °C, so they had no chance to grow in the heat. New cells come only from existing cells, not from loose protein.",
+      "sources": [
+        "os_bio_22_1"
+      ]
+    },
+    {
+      "id": "2b.q.where_in_the_tube",
+      "topic": "bacterial_growth",
+      "subtopic": "Oxygen and growth",
+      "prompt": "A tall tube of nutrient gel has plenty of oxygen at the top and none at the bottom. Species 1 grows only at the bottom. Species 2 grows all the way down but most thickly at the top. Species 3 grows only at the top. Which one can switch between aerobic respiration and fermentation?",
+      "options": {
+        "a": "Species 1",
+        "b": "Species 2",
+        "c": "Species 3",
+        "d": "None of them"
+      },
+      "key": "b",
+      "hint": "What would switching allow a cell to do that it couldn't do otherwise?",
+      "explanation": "Species 2 grows with or without oxygen, so it must have a way to make ATP in each case. It grows best at the top because aerobic respiration yields more ATP than fermentation. Species 3 needs oxygen. Species 1 can't live where oxygen is present.",
+      "sources": [
+        "os_bio_7_5"
+      ]
+    },
+    {
+      "id": "2b.q.rush_to_the_tube",
+      "topic": "bacterial_growth",
+      "subtopic": "Movement toward chemicals",
+      "prompt": "Bacteria swim in a dish of plain salt solution. Thin glass tubes are placed in it. After an hour, a tube of salt solution holds 1,000 cells and a tube of salt solution with an amino acid holds 40,000. The cells divide about once every two hours. What best explains the difference?",
+      "options": {
+        "a": "The cells sensed the amino acid and swam toward it",
+        "b": "The cells that entered the amino acid tube divided more often",
+        "c": "The cells drifted equally into both tubes, and most in the salt tube died",
+        "d": "The cells were pulled in by osmosis, because the amino acid is a solute"
+      },
+      "key": "a",
+      "hint": "Could growth alone make a difference this large in one hour?",
+      "explanation": "Many bacteria can sense a chemical and move toward it, which is called chemotaxis. At one division every two hours, growth can't turn 1,000 cells into 40,000 in an hour. Osmosis moves water across a membrane. It doesn't pull whole cells into a tube.",
+      "sources": [
+        "os_bio_1_2",
+        "os_bio_5_2"
+      ]
+    },
+    {
+      "id": "2b.q.smaller_dose_needed",
+      "topic": "bacterial_growth",
+      "subtopic": "Bacteria as partners",
+      "prompt": "A pathogen makes normal mice sick only if they swallow at least 100,000 cells. Mice that were given an antibiotic beforehand get sick from 100 cells. By then the drug has left their bodies, and it never affected the pathogen. What best explains the change?",
+      "options": {
+        "a": "The drug gave the pathogen a gene that made it more harmful",
+        "b": "The drug stayed in the gut and fed the pathogen as it grew",
+        "c": "The drug killed the mice's own cells that make stomach acid",
+        "d": "The drug removed gut bacteria that had been holding the pathogen back"
+      },
+      "key": "d",
+      "hint": "What else lives in the gut that an antibiotic could affect?",
+      "explanation": "The bacteria that normally live in the gut help protect against pathogens. Once the drug has killed many of them, far fewer pathogen cells are enough to cause disease. The drug was gone by then, so it couldn't feed the pathogen. An antibiotic acts on bacteria, not on the mice's own cells.",
+      "sources": [
+        "os_bio_22_5"
+      ]
+    },
+    {
+      "id": "2b.q.linear_piece",
+      "topic": "bacterial_genetics",
+      "subtopic": "Transformation",
+      "prompt": "A bacterium takes up a short, linear piece of DNA that carries a gene for using a sugar. The piece has no origin of replication, so it can't be copied by itself. Yet millions of descendants later, all of them can use the sugar. What must have happened?",
+      "options": {
+        "a": "The piece was translated into a protein that is copied at each division",
+        "b": "The piece closed into a circle and was copied as a plasmid",
+        "c": "The piece was joined into the cell's own chromosome",
+        "d": "The piece was passed on through pili at each division"
+      },
+      "key": "c",
+      "hint": "For all the descendants to have the gene, what must happen to it before every division?",
+      "explanation": "DNA is passed to both daughter cells only if it is copied first. This piece can't be copied alone, so it must have become part of the chromosome, which is copied before each division. A plasmid would also be passed on, but a plasmid needs its own origin of replication. Proteins aren't copied.",
+      "sources": [
+        "os_bio_22_2",
+        "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "2b.q.wrong_cargo",
+      "topic": "bacterial_genetics",
+      "subtopic": "Transduction",
+      "prompt": "When a phage forms inside a bacterium, its coat is sometimes filled by mistake with a piece of the bacterium's chromosome and no phage DNA. What is most likely when this particle attaches to a new bacterium?",
+      "options": {
+        "a": "The new cell fills with phages and bursts",
+        "b": "The new cell can't receive the DNA, because it isn't from a phage",
+        "c": "The new cell inherits a prophage that becomes active later",
+        "d": "The new cell survives and may gain a gene from the first one"
+      },
+      "key": "d",
+      "hint": "What instructions does a cell need in order to make new phages?",
+      "explanation": "The particle can still attach and inject its DNA, because its coat is normal. But the DNA holds only bacterial genes, so there are no instructions for making phages, and the cell isn't destroyed. If the piece joins the chromosome, the cell gains genes from the first bacterium. A prophage would need phage DNA.",
+      "sources": [
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "2b.q.faster_than_growth",
+      "topic": "bacterial_genetics",
+      "subtopic": "Conjugation",
+      "prompt": "Resistant cells make up 1% of a mixed culture that contains no antibiotic. Two hours later, 80% of the cells are resistant. All of the cells divide about once an hour, and hardly any have died. What best explains this?",
+      "options": {
+        "a": "The resistant cells divided until they outnumbered the sensitive ones",
+        "b": "The sensitive cells each mutated in the same gene by chance",
+        "c": "The resistant cells passed copies of a plasmid to sensitive cells",
+        "d": "The sensitive cells died, which left mostly resistant cells behind"
+      },
+      "key": "c",
+      "hint": "If both kinds divide equally fast, what happens to the 1% over time?",
+      "explanation": "When both kinds divide at the same rate, the share of resistant cells stays at 1%. So existing cells must have become resistant. Passing a plasmid by conjugation can do this quickly, because each cell that receives it can pass it on. Mutation is far too rare to change most of a culture in two hours.",
+      "sources": [
+        "os_bio_22_4",
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "2b.q.never_met_drug_b",
+      "topic": "bacterial_genetics",
+      "subtopic": "Plasmids and resistance",
+      "prompt": "A farm uses only drug A. Later, bacteria from the farm resist not only drug A but also drugs B and C, which were never used there and work in different ways. When these bacteria are mixed with a sensitive strain, it gains all three resistances at once. What is the best explanation?",
+      "options": {
+        "a": "One plasmid carries the genes for all three, so using drug A favors them all",
+        "b": "Drug A changed into drugs B and C, so the cells met all three",
+        "c": "The cells sensed that drugs B and C might be used later and prepared",
+        "d": "The three drugs share one target, so resisting one means resisting all"
+      },
+      "key": "a",
+      "hint": "What does gaining all three at the same moment say about where the genes are?",
+      "explanation": "The traits move together in one transfer, so their genes most likely sit on the same plasmid. Drug A kills cells without the plasmid, and those that survive keep everything on it, including resistance to drugs they never met. The drugs work in different ways, so a shared target doesn't fit.",
+      "sources": [
+        "os_bio_17_1",
+        "os_bio_22_4"
+      ]
+    },
+    {
+      "id": "2b.q.sealed_off_strain",
+      "topic": "bacterial_genetics",
+      "subtopic": "Sources of variation",
+      "prompt": "A strain of bacteria can't take up free DNA or make pili, and no phage can infect it. It starts from one cell and grows for thousands of generations. What is the source of any new traits that appear?",
+      "options": {
+        "a": "Crossing over during meiosis",
+        "b": "Errors made when DNA is copied",
+        "c": "Mixing of parents' genes at fission",
+        "d": "Plasmids received from neighbors"
+      },
+      "key": "b",
+      "hint": "Cross out each way that DNA could arrive from another cell. What is left?",
+      "explanation": "The three ways of getting genes from other cells are closed to this strain. That leaves mutations, such as mistakes in copying DNA, as the source of new versions of genes. Bacteria divide by binary fission from a single parent, so there is no meiosis and no mixing of parents' genes.",
+      "sources": [
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "2b.q.mouse_cells_resist",
+      "topic": "viruses",
+      "subtopic": "Attachment and host range",
+      "prompt": "A human virus doesn't infect mouse cells. When its genome alone is placed inside mouse cells, new viruses form. These new viruses infect human cells but not mouse cells. What most likely protects mouse cells?",
+      "options": {
+        "a": "Their ribosomes can't read the virus's genes",
+        "b": "Their enzymes destroy the virus's genome once it enters",
+        "c": "They lack the surface molecule the virus attaches to",
+        "d": "They can't put the virus's coat proteins together"
+      },
+      "key": "c",
+      "hint": "Which steps of infection did the researchers skip by placing the genome inside?",
+      "explanation": "Once inside, the genome was copied, its proteins were made and new viruses were put together, so mouse cells can do all of those steps. The part that was skipped is attaching and getting in. A virus needs a matching receptor on the cell surface, and mouse cells seem to lack it.",
+      "sources": [
+        "os_bio_21_2"
+      ]
+    },
+    {
+      "id": "2b.q.two_drugs_at_once",
+      "topic": "viruses",
+      "subtopic": "Drug resistance",
+      "prompt": "In a patient with a retrovirus, about 1 in 10⁵ new viruses resists drug A by chance, and about 1 in 10⁵ resists drug B. The two mutations are independent. The patient makes 10⁸ new viruses a day. About how many of them each day would resist both drugs?",
+      "options": {
+        "a": "2,000",
+        "b": "1,000",
+        "c": "100",
+        "d": "0.01"
+      },
+      "key": "d",
+      "hint": "How do you find the chance that two independent things both happen?",
+      "explanation": "The chance of resisting both is 10⁻⁵ × 10⁻⁵ = 10⁻¹⁰. Out of 10⁸ viruses, that is 0.01 a day, or one about every 100 days. For either drug alone, there would be about 1,000 resistant viruses every day. This is why several drugs are given together.",
+      "sources": [
+        "os_bio_21_3"
+      ]
+    },
+    {
+      "id": "2b.q.just_a_ring_of_rna",
+      "topic": "viruses",
+      "subtopic": "Viroids",
+      "prompt": "An agent that stunts tomato plants is destroyed by an enzyme that breaks down RNA. An enzyme that breaks down protein has no effect on it. The agent codes for no proteins, and it multiplies only inside plant cells. What is it?",
+      "options": {
+        "a": "A prion",
+        "b": "A viroid",
+        "c": "A bacterium",
+        "d": "A virus"
+      },
+      "key": "b",
+      "hint": "Make two lists: what the agent is made of, and what it seems to lack.",
+      "explanation": "The agent is made of RNA alone, with no protein coat and no genes for proteins. That describes a viroid. A prion is the reverse, protein with no nucleic acid. A virus has a protein coat and codes for its own proteins, and a bacterium is a whole cell that would contain both.",
+      "sources": [
+        "os_bio_21_4"
+      ]
+    },
+    {
+      "id": "2b.q.shuffled_segments",
+      "topic": "viruses",
+      "subtopic": "Segmented genomes",
+      "prompt": "A virus has a genome of 5 separate RNA segments. One cell is infected by two strains at once. Each new virus gets one copy of every segment, taken at random from either strain. How many different combinations of segments are possible among the new viruses?",
+      "options": {
+        "a": "2",
+        "b": "10",
+        "c": "25",
+        "d": "32"
+      },
+      "key": "d",
+      "hint": "Take the segments one at a time. How many choices does each one have?",
+      "explanation": "Each segment can come from either of two strains, and there are 5 segments, so there are 2 × 2 × 2 × 2 × 2 = 2⁵ = 32 combinations. Two of them match the original strains, and the other 30 are new. Multiplying 5 by 2 gives only the number of segments on offer. A genome in one piece couldn't be mixed this way.",
+      "sources": [
+        "os_bio_21_1"
+      ]
+    },
+    {
+      "id": "2b.q.stuck_on_the_surface",
+      "topic": "viruses",
+      "subtopic": "Steps of infection",
+      "prompt": "Cells infected with an animal virus are given a drug. Microscope images show normal, complete viruses crowded on the outside of the infected cells, but neighboring cells stay healthy. Fluid from the dish has almost no viruses in it. Which step does the drug block?",
+      "options": {
+        "a": "Release from the infected cell",
+        "b": "Attachment to a new cell",
+        "c": "Copying of the viral genome",
+        "d": "Assembly of new viruses"
+      },
+      "key": "a",
+      "hint": "Put the steps of infection in order, then find the last one that clearly worked.",
+      "explanation": "Complete viruses have formed, so copying and assembly worked. They sit on the infected cell and don't reach the fluid, so the step that fails is letting go. If the drug blocked attachment to new cells, free viruses would collect in the fluid.",
+      "sources": [
+        "os_bio_21_2",
+        "os_bio_21_3"
       ]
     }
   ]
