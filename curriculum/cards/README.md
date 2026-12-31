@@ -30,7 +30,7 @@ Each card:
 
 **Core** cards are the small set to schedule. The rest stay browsable. There are 783. Aim to stay near 800 across the whole syllabus, so take a weaker card out of core when you add one.
 
-**Typed** cards have one short, definite answer. The app ignores capital letters, spaces, hyphens inside a term and [small spelling mistakes](../../docs/tasks/004-fact-cards.md#typed-answers). List abbreviations, synonyms, unusual plurals and spelled-out symbols. For a number with a unit, list the number alone and with the unit, both with and without the space ("15 cm", "15cm"). If a fair answer could be marked wrong, use `reveal`.
+**Typed** cards have one short, definite answer. The app ignores capital letters, spaces, hyphens inside a term and [small spelling mistakes](../../docs/tasks/004-fact-cards.md#typed-answers). It also accepts a missing space before a unit and [other notation for the same value](../../docs/tasks/004-fact-cards.md#typed-answers), so list one form of those. List abbreviations, synonyms, unusual plurals and spelled-out symbols. For a number with a unit, list it with and without the unit. If a fair answer could be marked wrong, use `reveal`.
 
 **Reveal** cards are for explanations, lists and comparisons. The student thinks, reveals the answer and rates themselves. Those ratings must stay separate from scored answers. The loader gives them no `ReviewCard`, so a rating can't become a scored answer.
 

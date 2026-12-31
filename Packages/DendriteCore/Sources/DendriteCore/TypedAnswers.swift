@@ -27,34 +27,81 @@ public struct TypedAnswers: Sendable {
         byLength = Dictionary(grouping: words, by: \.count)
     }
 
-    public func read(_ text: String, for item: TypedItem) -> Reading { reader(for: item)(text) }
+    public func read(_ text: String, for item: TypedItem) -> Reading { reader(for: item)(Typed(text)) }
 
     /// Reads many answers to one card without preparing its answers again.
-    package func reader(for item: TypedItem) -> (String) -> Reading {
-        let accepted = item.acceptedAnswers.map { answer in
-            let text = Self.normalized(answer)
-            return Accepted(answer: answer, text: text, parts: Self.parts(text), letters: text.filter { $0 != " " })
-        }
-        return { read(Self.normalized($0), accepted) }
+    package func reader(for item: TypedItem) -> (Typed) -> Reading {
+        let accepted = item.acceptedAnswers.map { Accepted(answer: $0, form: Form(Self.normalized($0))) }
+        return { read($0, accepted) }
     }
 
-    private struct Accepted { let answer, text: String, parts: [String], letters: String }
+    /// Text ready to compare, with what is left when an article or an abbreviation in parentheses is set aside.
+    package struct Typed: Sendable {
+        fileprivate let whole: Form, withoutArticle: Form?, term: Form?, abbreviation: Form?
 
-    private func read(_ typed: String, _ accepted: [Accepted]) -> Reading {
-        if accepted.contains(where: { $0.text == typed }) { return .right(spelling: nil) }
-        let parts = Self.parts(typed)
-        guard !parts.isEmpty else { return .wrong }
-        // Only spaces and hyphens differ.
-        if accepted.contains(where: { $0.parts == parts }) { return .right(spelling: nil) }
-        if typed.allSatisfy({ $0.isLetter || $0 == " " }), accepted.contains(where: { $0.letters == typed.filter { $0 != " " } }) {
-            return .right(spelling: nil)
+        package init(_ text: String) {
+            let text = normalized(text)
+            whole = Form(text)
+            withoutArticle = TypedAnswers.withoutArticle(text).map(Form.init)
+            // "myoglobin (mb)"
+            if text.hasSuffix(")"), let open = text.lastIndex(of: "("), open > text.startIndex {
+                let before = text[..<open].trimmingCharacters(in: .whitespaces)
+                term = Form(TypedAnswers.withoutArticle(before) ?? before)
+                abbreviation = Form(String(text[text.index(after: open)...].dropLast()))
+            } else {
+                (term, abbreviation) = (nil, nil)
+            }
         }
+    }
+
+    fileprivate struct Form: Sendable {
+        let text: String, parts: [String], letters: String, isWords: Bool
+        init(_ text: String) {
+            (self.text, parts) = (text, TypedAnswers.parts(text))
+            letters = text.filter { $0 != " " }
+            isWords = letters.allSatisfy(\.isLetter)
+        }
+    }
+
+    private struct Accepted { let answer: String, form: Form }
+
+    private func read(_ typed: Typed, _ accepted: [Accepted]) -> Reading {
+        let whole = read(typed.whole, accepted)
+        if case .right = whole { return whole }
+        if let rest = typed.withoutArticle {
+            let reading = read(rest, accepted)
+            if reading != .wrong { return reading }
+        }
+        // Both must be answers to this card, and the abbreviation exactly.
+        if let term = typed.term, let abbreviation = typed.abbreviation, read(abbreviation, accepted) == .right(spelling: nil) {
+            let reading = read(term, accepted)
+            if reading != .wrong { return reading }
+        }
+        return whole
+    }
+
+    private func read(_ typed: Form, _ accepted: [Accepted]) -> Reading {
+        if accepted.contains(where: { $0.form.text == typed.text }) { return .right(spelling: nil) }
+        guard !typed.parts.isEmpty else { return .wrong }
+        // Only spaces and hyphens differ.
+        if accepted.contains(where: { $0.form.parts == typed.parts }) { return .right(spelling: nil) }
+        if typed.isWords, accepted.contains(where: { $0.form.letters == typed.letters }) { return .right(spelling: nil) }
         let readings = accepted.compactMap { candidate in
-            misspelling(parts, of: candidate.parts).map { (answer: candidate.answer, $0.edits, $0.isUnclear) }
+            misspelling(typed.parts, of: candidate.form.parts).map { (answer: candidate.answer, $0.edits, $0.isUnclear) }
         }
         guard let best = readings.min(by: { ($0.2 ? 1 : 0, $0.1) < ($1.2 ? 1 : 0, $1.1) }) else { return .wrong }
         // With no slip at all, only a plural differs.
         return best.2 ? .unclear : .right(spelling: best.1 == 0 ? nil : best.answer)
+    }
+
+    /// Names that start with the letter A, not the article.
+    private static let namesWithA: Set<String> = [
+        "a site", "a band", "a antigen", "a chain", "a wave", "a tubule", "a form", "a fiber", "a delta", "a dna", "a kinase",
+    ]
+
+    private static func withoutArticle(_ text: String) -> String? {
+        guard !namesWithA.contains(text), let article = ["in the ", "the ", "an ", "a "].first(where: text.hasPrefix) else { return nil }
+        return String(text.dropFirst(article.count))
     }
 
     /// `nil` when the text is too far off, or is itself another term.
@@ -62,13 +109,16 @@ public struct TypedAnswers: Sendable {
         guard typed.count == answer.count else { return nil }
         var total = 0, isUnclear = false
         // A plural is the same term, whether or not the cards use it.
-        for (word, target) in zip(typed, answer) where word != target && !Self.isPlural(word, target) {
+        for (word, target) in zip(typed, answer) where word != target {
+            // Quick to check, and true of almost every pair: two slips change at most four bytes.
+            guard abs(word.utf8.count - target.utf8.count) <= 4 else { return nil }
+            if Self.isPlural(word, target) { continue }
             let allowed = Self.allowance(word, target)
             guard allowed > 0, abs(word.count - target.count) <= allowed else { return nil }
             let distance = edits(word, target)
             guard distance <= allowed else { return nil }
             total += distance
-            guard !words.contains(word), !endsInAnotherWord(word, target), !Self.addsOrDropsPrefix(word, target) else { return nil }
+            guard !isKnown(word), !endsInAnotherWord(word, target), !Self.addsOrDropsPrefix(word, target) else { return nil }
             for opposite in Self.opposites(of: target) {
                 let away = edits(word, opposite.word)
                 guard away >= distance, !Self.isPlural(word, opposite.word) else { return nil }
@@ -78,6 +128,11 @@ public struct TypedAnswers: Sendable {
         }
         // Two slips in all, as in one long amino acid name.
         return total <= 2 ? (total, isUnclear) : nil
+    }
+
+    /// A real term, in the singular or the plural.
+    private func isKnown(_ word: String) -> Bool {
+        words.contains(word) || words.contains(word + "s") || (word.last == "s" && words.contains(String(word.dropLast())))
     }
 
     private static func isPlural(_ a: String, _ b: String) -> Bool {
@@ -141,13 +196,11 @@ public struct TypedAnswers: Sendable {
         return min(word.count, target.count) >= 10 ? 2 : 1
     }
 
-    private static let units = ["kj", "kcal", "kg", "residue", "round"].map(Array.init)
-
     /// One way to write each answer: "+ 1" is "+1", "5.7kJ / mol" is "5.7 kj/mol", "ΔG < 0" is "δg<0" and "B-3" is "b3".
     static func normalized(_ text: String) -> String {
-        let plain = Array(
-            String(text.lowercased().map { "−–‐‑".contains($0) ? "-" : $0 == "’" ? "'" : $0 == "∆" ? "δ" : $0 })
-                .split(whereSeparator: \.isWhitespace).joined(separator: " "))
+        var folded = String(text.lowercased().map { sameCharacter[$0] ?? $0 }).split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        while folded.last == "." { folded.removeLast() }
+        let plain = Array(notation(folded))
         var out: [Character] = []
         /// "B", "GLUT" or "Fe", but not a longer word: "glucose 6-phosphate" keeps its space.
         func endsInShortWord() -> Bool {
@@ -157,17 +210,72 @@ public struct TypedAnswers: Sendable {
         for (index, character) in plain.enumerated() {
             let next = index + 1 < plain.count ? plain[index + 1] : nil
             if character == " ", let next, let last = out.last {
-                if "<>=/".contains(last) || "<>=/".contains(next) { continue }
+                if "<>=/≥≤".contains(last) || "<>=/≥≤".contains(next) { continue }
                 if "+-".contains(last), next.isNumber, out.count == 1 || out[out.count - 2] == " " { continue }
                 if last.isNumber, "+-".contains(next), index + 2 == plain.count { continue }
             }
             if character == " " || character == "-", next?.isNumber == true, endsInShortWord() { continue }
-            if character.isLetter, out.last?.isNumber == true, units.contains(where: { plain[index...].starts(with: $0) }) { out.append(" ") }
             out.append(character)
         }
         var result = String(out)
         for ending in ["/mole", " per mole", " per mol"] where result.hasSuffix(ending) { result = result.dropLast(ending.count) + "/mol" }
-        return result
+        guard result.contains(where: isDigit) else { return result }
+        // A number and what follows it, so this holds for every unit: "15cm" is "15 cm".
+        return result.replacing(#"(?<![^\s=<>≥≤~(])([+-]?(?:\d[\d.,]*|\.\d+)(?:×10)?(?:\^-?\d+)?)(?=[\p{L}°%])"#, with: "$1 ")
+    }
+
+    private static let sameCharacter: [Character: Character] = [
+        "−": "-", "–": "-", "‐": "-", "‑": "-", "’": "'", "′": "'", "∆": "δ", "µ": "μ",
+    ]
+    private static let superscripts: [Character: Character] = Dictionary(uniqueKeysWithValues: zip("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ", "0123456789+-n"))
+    private static let subscripts: [Character: Character] = Dictionary(uniqueKeysWithValues: zip("₀₁₂₃₄₅₆₇₈₉₊₋ₐ", "0123456789+-a"))
+    private static func isDigit(_ character: Character) -> Bool { ("0"..."9").contains(character) }
+
+    /// One notation for the same value or formula. An exponent keeps its "^", so "10^-7" is never "10-7", nor "2⁴" "24".
+    /// A charge and a subscript lose their mark: "Ca²⁺" is "ca2+" and "H₂O" is "h2o".
+    private static func notation(_ text: String) -> String {
+        var text = plainScripts(text)
+        if text.contains("d") || text.contains("δ") {
+            text = text.replacing(#"(?<!\p{L})(?:delta|δ)[ -]?(?=[a-z](?!\p{L}))"#, with: "δ")
+                .replacing(#"(?<![\p{L}\d])d(?=[gh](?![\p{L}\d]))"#, with: "δ")
+        }
+        guard text.contains(where: { isDigit($0) || $0 == "^" }) else { return text }
+        for (pattern, plain) in [
+            (#"\s*(?:\^|\*\*)\s*"#, "^"),
+            (#"\^[({]([+-]?\w+[+-]?)[)}]"#, "^$1"),
+            // A mass number, as in "²³⁴Th".
+            (#"(?<![\w)\]'])\^"#, ""),
+            // A charge, as in "Ca^2+" and "CN^-".
+            (#"([a-z)\]]\d*)\^(\d*[+-])(?!\w)"#, "$1$2"),
+            (#"\^([+-])(?!\w)"#, "$1"),
+            (#"(?<=\d)\s*[x×*·⋅∙]\s*(?=\.?\d)"#, "×"),
+            (#"(?<![\w.,^])(\d[\d,]*(?:\.\d+)?|\.\d+)e([+-]?\d+)"#, "$1×10^$2"),
+            (#"(?<=\d\^)\+(?=\d)"#, ""),
+            (#"(?<![\w.,×^])1×10\^"#, "10^"),
+            (#"^(about |= ?)?(?:minus|negative) (?=\.?\d)"#, "$1-"),
+            (#"^(about |= ?)?(?:plus|positive) (?=\.?\d)"#, "$1+"),
+        ] { text = text.replacing(pattern, with: plain) }
+        return text
+    }
+
+    /// "x²" is "x^2" and "H₂" is "h2". `notation` then tells powers, charges and mass numbers apart.
+    private static func plainScripts(_ text: String) -> String {
+        guard text.contains(where: { superscripts[$0] != nil || subscripts[$0] != nil }) else { return text }
+        var out = "", last: Character = " "
+        for character in text {
+            if let raised = superscripts[character] {
+                out += superscripts[last] == nil ? "^" : ""
+                out.append(raised)
+            } else if let lowered = subscripts[character] {
+                // Two numbers, as in "²³⁴₉₀Th".
+                out += out.last.map(isDigit) == true && subscripts[last] == nil ? "_" : ""
+                out.append(lowered)
+            } else {
+                out.append(character)
+            }
+            last = character
+        }
+        return out
     }
 
     /// Splits at spaces, and at hyphens inside a term. The minus in "-30.5" or "h-" belongs to the answer.
@@ -178,8 +286,8 @@ public struct TypedAnswers: Sendable {
         return String(spaced).split(separator: " ").map(String.init)
     }
 
-    private static func words(in text: String) -> [String] {
-        normalized(text).split { !$0.isLetter }.map(String.init).filter { $0.count > 4 }
+    package static func words(in text: String) -> [String] {
+        text.lowercased().split { !$0.isLetter }.map(String.init).filter { $0.count > 4 }
     }
 
     /// Real terms a small slip away from others on the exam, for when no card happens to use them.
@@ -211,8 +319,37 @@ public struct TypedAnswers: Sendable {
         intramembranous lepton proton photon neutron ketose ketone aldehyde ferric ferrous anion cation dehydration hydration rehydration \
         phosphonic phosphorus demulsify oxidize reduce reduced positive negative \
         glutarate ketoglutamate phosphocreatinine thiazine symmetric asymmetric sexual asexual biotic abiotic cellular acellular \
-        absorb adsorb abduct adduct glucogenic glycogenic
+        absorb adsorb abduct adduct glucogenic glycogenic \
+        demulsification emulsification transamidation transamination methanol ethanol propanal propanol hyperkalemia hypercalcemia \
+        repression regression conductance inductance isotonic isotopic translocation translation \
+        acceleration deceleration androsterone allylic allelic amidation annular participatory arteriosus abstraction \
+        dicarbonate bisphosphonate caval carbonation dicarboxylic cardia cholestanol nondominant recompression compensation \
+        connectivity observation cycling phytochrome derivation hydroxybenzene distinction dysfunction distension misplaced \
+        ductus anergy endoscope diequatorial erythropoiesis formyl formulation fluorite colic junctional difunctional gastric \
+        genera mineralization denitrification denervation genus habitation hypertonia hypophysis intervention isotropic \
+        emigration immigration lineage paternal maternal motile motility neurosis neuroses nucleotidase dinucleotide \
+        polygynous representation preservation quadrupole quinine radian preference upregulation downregulation germinal \
+        transactional virion tunic ubiquitous rectum pion ketal acetal hcooh rconh ether ester diether thioether million \
+        billion trillion thirteen thirty fourteen forty fifteen fifty fifth sixteen sixty sixth seventeen seventy seventh \
+        eighteen eighty eighth nineteen ninety ninth centimeter centiliter millimeter milliliter micrometer nanometer \
+        decimeter deciliter kilometer fibrin fibril fibroin propanone butanol butanal butanone pentanol pentanal hexanol \
+        hexanal ethanal methanal acetyl alkyl allyl phenyl phenol transfection transduction transversion transposition \
+        conjugation conjunction respiration inspiration expiration refraction reflection diffraction retraction convection \
+        conduction connection convention homolysis hemolysis heterolysis hemostasis homeostasis glucogenesis glycogenesis \
+        spermatogenesis spermiogenesis ileum ilium metatarsal metacarpal extinction introversion extroversion extraversion \
+        introjection projection oppression aggression progression primacy recency mortality morality morbidity acculturation \
+        enculturation conformation confirmation molarity molality normality steric stearic linoleic linolenic arachidonic \
+        arachidic primase primate prophage prophase epistasis epistaxis hemizygous homozygous matrilineal patrilineal \
+        matriarchy patriarchy matrilocal patrilocal isotope isotone hypokalemia hypocalcemia hypernatremia hyponatremia \
+        hypercapnia hypocapnia inhibin inhibit aspartate aspartame nitrile nitrite nitride dextran dextrin \
+        plural pleural polyp motional oxide hydra glycal foliate unity
         """.split(separator: " ").map(String.init)
+}
+
+private extension String {
+    func replacing(_ pattern: String, with template: String) -> String {
+        replacingOccurrences(of: pattern, with: template, options: .regularExpression)
+    }
 }
 
 /// Letters to add, remove, change or swap with a neighbor to turn one word into the other.

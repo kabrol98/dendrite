@@ -35,13 +35,22 @@ Today and Recall show a rough time beside the count: 20 seconds for a typed revi
 
 `TypedAnswers` allows one mistake in a word, or two in a word of ten letters or more, and at most two in all. It then shows the right spelling.
 
-- Spacing never matters in "+ 1", "5.7kJ/mol", "ΔG < 0" or "vitamin B-3".
+- Spacing never matters in "+ 1", "5.7kJ/mol", "ΔG < 0" or "vitamin B-3", nor between a number and its unit: "15cm" is "15 cm". Another unit or number is wrong.
+- The same value in another notation is right: "x^2" for "x²", "H2O" for "H₂O", "Ca2+" for "Ca²⁺", "3e8" or "3*10^8" for "3 × 10⁸", "minus 30.5" for "-30.5", "dG" for "ΔG". An exponent keeps its mark, so "2^4" is never "24" and "10^-7" is never "10-7".
+- Capitals never matter, so no card may need them to tell mM from MM. A test checks this.
+- A final period and a leading "a", "an", "the" or "in the" are ignored, except in names such as "A site". An abbreviation in parentheses after the answer is fine if the card accepts both.
 - Words of up to four letters, numbers and signs must be exact: "complex III" is not "complex II". A plural "s" is always fine.
 - A word part with an opposite, such as hypo and hyper or blast and clast, is never a typo of the other, even if no card uses the word. The pairs are in `TypedAnswers.opposing`.
 - A word that is another real term is wrong, never a typo. The terms are every word in the cards, topics and amino acids, plus `lookalikes`.
 - Text as close to another term as to the answer asks for another try and records nothing.
 
-A package test checks every accepted answer in the deck against every other. When a new category has easily confused terms that no card mentions, add them to `lookalikes`.
+A package test checks every accepted answer in the deck against every other. After adding cards, also look for real terms that would pass as typos. This prints them, reading the words from a folder of `.txt` science texts such as the private library:
+
+```
+DENDRITE_TEXTS=FOLDER Packages/DendriteCore/test.sh --filter noScienceWordPassesAsATypo
+```
+
+Add each real term to `lookalikes`, and the others to `harmless` in the test. Without the variable the test is skipped.
 
 ## Storage
 
