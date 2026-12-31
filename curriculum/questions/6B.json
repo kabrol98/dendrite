@@ -69,26 +69,26 @@
         "d": "Depolarization makes the presynaptic cell release calcium"
       },
       "key": "a",
-      "hint": "Glutamate alone isn't enough. Ask what might still be plugging the channel at rest.",
+      "hint": "Glutamate is present both times. What else about the receptor channel could a change in voltage affect?",
       "explanation": "At rest, magnesium sits in the NMDA receptor and blocks it. Strong depolarization expels the magnesium, so calcium can enter and start the changes that strengthen the synapse. Magnesium is the plug, not something that props the channel open. In this kind of strengthening, AMPA receptors are added, not removed.",
       "sources": [
         "os_bio_35_2"
       ]
     },
     {
-      "id": "6b.q.surprise_word_test",
+      "id": "6b.q.vowels_or_usefulness",
       "topic": "memory",
       "subtopic": "Depth of encoding",
-      "prompt": "Volunteers see 40 words. For each one, group 1 says whether it is in capitals, group 2 says whether it rhymes with another word, and group 3 says whether it makes sense in a given sentence. No one is told that a memory test will follow. What is the most likely result of that test?",
+      "prompt": "Two students each spend ten minutes on the same list of 30 nouns, and neither knows that a test is coming. One counts the vowels in each word. The other decides how useful each thing would be on a camping trip. Who will probably recall more of the words, and why?",
       "options": {
-        "a": "All groups score alike, because no one tried to learn the words",
-        "b": "Group 1 scores highest, because it studied how each word looked",
-        "c": "Group 2 scores highest, because sound is the deepest encoding",
-        "d": "Group 3 scores highest, because it dealt with what each word meant"
+        "a": "The one who counted vowels, because counting takes closer attention",
+        "b": "The one who counted vowels, because visual encoding is the deepest",
+        "c": "Neither, because people recall only what they try to learn",
+        "d": "The one who judged usefulness, because that required each word's meaning"
       },
       "key": "d",
-      "hint": "Rank the three tasks by how much thought about the word itself each one requires.",
-      "explanation": "Judging whether a word makes sense in a sentence requires its meaning, and semantic encoding is deeper than encoding by look or sound. Not trying to learn the words doesn't erase the difference: the task itself sets how deeply they are processed.",
+      "hint": "Ask what each student has to know about a word to do the task.",
+      "explanation": "Judging how useful something is requires the word's meaning, and semantic encoding is deeper than encoding by look or sound. Vowels can be counted without knowing what the word means. Not trying to learn the words doesn't erase the difference, because the task itself sets how deeply they are processed.",
       "sources": [
         "os_psy_8_1"
       ]
@@ -105,7 +105,7 @@
         "d": "Hindsight bias, because the outcome came to seem inevitable"
       },
       "key": "c",
-      "hint": "The witness has gained a detail, not lost one. Look for where it came from.",
+      "hint": "Compare the first description with the later memory. What kind of change took place?",
       "explanation": "The officer's question assumed a backpack, and that false detail became part of what the witness remembers. Transience and blocking explain information that is lost or out of reach. They don't explain a new, false detail.",
       "sources": [
         "os_psy_8_3"

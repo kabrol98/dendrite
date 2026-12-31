@@ -118,7 +118,7 @@
         "d": "X has six-membered rings, and Y has open chains"
       },
       "key": "a",
-      "hint": "The enzyme's name tells you which kind of link it recognizes.",
+      "hint": "Think of a glucose polymer that people can digest and one that they can't. How do their links differ?",
       "explanation": "The enzyme cuts α links and leaves β links alone. That is why people can digest starch but not cellulose, although both are made of glucose. Reversing the two would predict that people could digest cellulose. Reducing ability doesn't separate them, because neither long chain acts as a reducing sugar.",
       "sources": [
         "os_org_25_9"
@@ -422,19 +422,20 @@
       "id": "1d.q.adp_starts_oxygen_use",
       "topic": "oxidative_phosphorylation",
       "subtopic": "Control of respiration",
-      "prompt": "Isolated mitochondria have oxygen, succinate and phosphate, but they use little oxygen until ADP is added. Then oxygen use jumps. What is the best explanation?",
+      "prompt": "Isolated mitochondria have oxygen, succinate and phosphate, but they use little oxygen until ADP is added. Then oxygen use jumps. What is the best interpretation?",
       "options": {
         "a": "ADP donates electrons that are passed along to oxygen",
-        "b": "Electron transport speeds up when ADP is there to be used",
+        "b": "The rate of electron transport depends on how much ADP there is",
         "c": "ADP makes the inner membrane leaky to protons",
         "d": "ADP carries oxygen across the inner membrane to complex IV"
       },
       "key": "b",
-      "hint": "Think about what a high or low ADP level tells the chain about demand for ATP.",
-      "explanation": "The pace of electron transport follows the balance of ADP and ATP. Plenty of ADP signals that ATP is being used, so the chain runs faster and uses more oxygen. The electrons come from succinate. ADP is what gets phosphorylated, not a source of electrons.",
+      "hint": "What does oxygen use tell you about the chain? Then ask what was in short supply.",
+      "explanation": "Oxygen takes the electrons at the end of the chain, so oxygen use shows how fast electrons are moving. Oxygen and succinate were there from the start, and adding ADP was enough to raise the rate, so a lack of ADP had been holding it back. The electrons come from succinate. ADP is what gets phosphorylated, not a source of electrons.",
       "sources": [
         "os_bio_7_7",
-        "os_bio_7_4"
+        "os_bio_7_4",
+        "os_bio_7_3"
       ]
     }
   ]

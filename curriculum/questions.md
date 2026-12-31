@@ -46,6 +46,14 @@ Every field is required, written once, and no others are allowed.
 
 Text is plain, trimmed and holds no links. Never name an option by its letter, as in "The answer is C", and never use "all of the above". Don't put the answer in the hint. Spread the right answers over the four positions.
 
+## Writing hints and explanations
+
+- **Hint:** point to the next question to ask. Never state the fact being tested, or rule options out.
+- **Key:** when the prompt asks why, give a cause. Don't repeat the observation in other words.
+- **Explanation:** say what physically happens. “ADP signals demand” isn't a mechanism. If no source supports the mechanism, ask for the narrower claim that one does support.
+- **Setup:** don't reuse a textbook's experiment or example, even in new words. That tests memory of the page.
+- **Side facts:** leave out anything the answer doesn't need, especially if it can be misread.
+
 ## Changing a file that has shipped
 
 - **Fix wording** of the prompt, hint or explanation under the same ID.
