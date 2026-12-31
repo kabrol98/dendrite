@@ -61,7 +61,10 @@ final class StudyModel {
     let store: any StudyStore
     private(set) var curriculum = Curriculum()
     private(set) var history = StudyHistory([])
+    /// Typed cards only.
     private(set) var queue = ReviewQueue(history: StudyHistory([]))
+    /// Drawings, scheduled from the student's own ratings. Kept apart so neither kind counts towards the other's retries.
+    private(set) var drawingQueue = ReviewQueue(reviews: [])
     private(set) var preferences = Preferences()
     /// Set when a write failed. Nothing was saved in that case.
     var saveFailed = false
@@ -127,6 +130,7 @@ final class StudyModel {
         curriculum = snapshot.curriculum
         history = StudyHistory(snapshot.observations)
         queue = ReviewQueue(history: history)
+        drawingQueue = ReviewQueue(reviews: history.selfRatings.map(\.review))
     }
 
     /// Runs one write. On failure nothing is saved and the student is told.
@@ -259,21 +263,18 @@ final class StudyModel {
 
     /// The latest self-rating of each drawing. Kept apart from scored answers.
     var drawingGrades: [String: SelfGrade] {
-        var grades: [String: SelfGrade] = [:]
-        for entry in history.entries {
-            if case .drawingSelfGrade(let item, let grade) = entry.observation.body { grades[item] = grade }
-        }
-        return grades
+        Dictionary(history.selfRatings.map { ($0.itemID, $0.grade) }) { _, latest in latest }
     }
 
-    /// Cards that can be practiced now: due, waiting for a retry, or new.
+    /// Where the drawings stand by the student's own latest ratings, in deck order. `nil` holds those never drawn.
+    var drawingStanding: [SelfGrade?: [AminoAcidDeck.AminoAcid]] {
+        let grades = drawingGrades
+        return Dictionary(grouping: deck.aminoAcids) { grades[$0.drawingItemID] }
+    }
+
+    /// Typed cards that can be practiced now: due, waiting for a retry, or new. `DrawingModel` counts drawings.
     func readyCount(_ exercise: AminoAcidDeck.Exercise) -> Int {
-        let pending = Dictionary(queue.pending.map { ($0.cardID, $0) }) { first, _ in first }
-        let moment = now()
-        return (deck.questions[exercise] ?? []).count { question in
-            guard let review = pending[question.id] else { return true }
-            return review.isReady(at: moment) || review.cardsUntilRetry != nil
-        }
+        queue.offeredCardIDs(at: now(), from: (deck.questions[exercise] ?? []).map(\.id)).count
     }
 
     // MARK: Erasing and restoring

@@ -99,48 +99,106 @@ final class RecallModel {
 }
 
 /// Side chain drawing. The student compares and rates it; nothing is graded automatically.
+/// The ratings decide what comes next: due and missed drawings, then ones never drawn, then extra practice.
 @MainActor @Observable
 final class DrawingModel {
     private let study: StudyModel
     private(set) var aminoAcid: AminoAcidDeck.AminoAcid?
     private(set) var isRevealed = false
-    /// What is left in this round, saved so a relaunch resumes it.
-    private var queue: [AminoAcidDeck.AminoAcid] {
-        didSet { if study.generation == generation { study.save(Self.roundKey, queue.map(\.id)) } }
+    /// Why this drawing is showing. Set before the rating, which changes the schedule.
+    private(set) var reason: String?
+    /// Drawings left in extra practice, which the student starts when nothing is due. Saved so a relaunch resumes it.
+    private var extra: [AminoAcidDeck.AminoAcid] {
+        didSet { if study.generation == generation { study.save(Self.extraKey, extra.map(\.id)) } }
     }
+    /// What the counts and the order are worked out for, so that they always agree. `refresh` moves it on.
+    private var moment: StudyMoment
     private let generation: Int
-    private static let roundKey = "draw.round"
+    private static let extraKey = "draw.extra"
+    /// Up to version 0.1.1: everything left in the round, whatever its rating.
+    private static let oldRoundKey = "draw.round"
     /// Changes with every rating, so the pad starts blank even when the same amino acid comes back at once.
     private(set) var attempt = 0
 
     init(study: StudyModel) {
         self.study = study
         generation = study.generation
-        if let saved: [String] = study.load(Self.roundKey) {
-            queue = saved.compactMap(study.deck.aminoAcid)
+        moment = study.now()
+        if let saved: [String] = study.load(Self.extraKey) {
+            extra = saved.compactMap(study.deck.aminoAcid)
         } else {
-            queue = study.deck.aminoAcids
+            // The schedule already brings back what was never drawn, partly right or missed. Only a repeat round
+            // could hold drawings last rated "Got it", so those are what is left of one.
+            let old: [String] = study.load(Self.oldRoundKey) ?? []
+            let grades = study.drawingGrades
+            extra = old.compactMap(study.deck.aminoAcid).filter { grades[$0.drawingItemID] == .matched }
         }
-        aminoAcid = queue.first
+        // Ink is erased by the rating, so what still has some was being drawn. It goes first, whatever became due since.
+        if let unfinished = study.deck.aminoAcids.first(where: { (study.load(Self.inkKey($0)) as Data?) != nil }) {
+            if !offered.contains(unfinished), !extra.contains(unfinished) { extra.insert(unfinished, at: 0) }
+            aminoAcid = unfinished
+            explain()
+        } else {
+            advance()
+        }
     }
 
-    var remaining: Int { queue.count }
-    var inkKey: String? { aminoAcid.map { "ink.draw.\($0.id)" } }
+    private static func inkKey(_ aminoAcid: AminoAcidDeck.AminoAcid) -> String { "ink.draw.\(aminoAcid.id)" }
+    var inkKey: String? { aminoAcid.map(Self.inkKey) }
+
+    /// Due, missed or never drawn, in deck order.
+    private var offered: [AminoAcidDeck.AminoAcid] {
+        let ids = Set(study.drawingQueue.offeredCardIDs(at: moment, from: study.deck.aminoAcids.map(\.drawingItemID)))
+        return study.deck.aminoAcids.filter { ids.contains($0.drawingItemID) }
+    }
+    var readyCount: Int { offered.count }
+    var extraCount: Int { Set(extra).subtracting(offered).count }
+    /// The count on Today and in Recall.
+    var status: String {
+        let parts = [readyCount > 0 ? "\(readyCount) to draw" : nil, extraCount > 0 ? "\(extraCount) extra" : nil].compactMap { $0 }
+        return parts.isEmpty ? "Nothing due" : parts.joined(separator: ", ")
+    }
+    /// Missed drawings that are waiting for others to come first.
+    var waitingForRetry: [AminoAcidDeck.AminoAcid] {
+        let waiting = Set(study.drawingQueue.pending.filter { $0.cardsUntilRetry != nil }.map(\.cardID))
+        return study.deck.aminoAcids.filter { waiting.contains($0.drawingItemID) }
+    }
+    var nextDueDay: LocalDay? {
+        study.drawingQueue.pending.map { $0.daysUntilDue(at: moment) }.min().map(moment.localDay.adding)
+    }
 
     func reveal() { isRevealed = true }
 
     func rate(_ grade: SelfGrade) {
         guard isRevealed, let current = aminoAcid, study.recordDrawing(current, grade: grade) else { return }
-        study.save(inkKey!, nil as Data?)
-        queue = Array(queue.dropFirst()) + (grade == .matched ? [] : [current])
+        study.save(Self.inkKey(current), nil as Data?)
+        extra = extra.filter { $0 != current }
         attempt += 1
-        aminoAcid = queue.first
-        isRevealed = false
+        advance()
     }
 
-    func startAgain() {
-        queue = study.deck.aminoAcids
-        aminoAcid = queue.first
+    private func advance() {
+        moment = study.now()
         isRevealed = false
+        let next = study.drawingQueue.nextCard(at: moment, from: study.deck.aminoAcids.map(\.drawingItemID))
+        // A missed drawing keeps waiting for three others while there are any.
+        let waiting = waitingForRetry
+        aminoAcid = study.deck.aminoAcids.first { $0.drawingItemID == next } ?? extra.first { !waiting.contains($0) } ?? extra.first
+        explain()
+    }
+
+    private func explain() { reason = aminoAcid.map { study.reviewReason(forDrawing: $0) } }
+
+    /// Picks up drawings that became due since. Never replaces one in progress.
+    func refresh() {
+        moment = study.now()
+        if aminoAcid == nil { advance() } else if !isRevealed { explain() }
+    }
+
+    func retryMissed() { practice(waitingForRetry) }
+    func practiceAll() { practice(study.deck.aminoAcids) }
+    private func practice(_ drawings: [AminoAcidDeck.AminoAcid]) {
+        extra = drawings
+        advance()
     }
 }

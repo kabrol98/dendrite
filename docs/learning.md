@@ -9,11 +9,28 @@ Store three layers separately. Curriculum nodes have stable IDs, aliases and sec
 | Independent first answer | Evidence for that skill and format |
 | Delayed independent answer | Retention evidence |
 | High-confidence error | Possible misconception, verify before labeling |
-| Drawing self-grade | Self-report, separate from scored performance |
+| Drawing self-grade | Self-report. Schedules that drawing, but never counts as scored performance |
 
 Context builder starts at the selected concept, retrieves one-hop neighbors and ranks by relevant prior attempts, recent exposure and unresolved errors. Use up to three prior observations with IDs. If none qualify, omit personal claims. Show the reason for a recommendation and allow dismissal or correction.
 
 For factual recall, use stable cards per concept, direction and skill. For the first prototype, bring every reviewed card back: 1 day after a first independent success, then 3, 7, 14 and every 30 days, each counted from the day a due card was answered independently and correctly. An early success changes nothing. Retry misses after 3 other cards, ahead of other due reviews, and check them the next day; the spacing then restarts. For later scheduling evaluate FSRS using persisted review timestamps and ratings. Keep pending items across restarts. Avoid treating exposure, a reveal or a skipped question as success.
+
+## Self-rated drawings
+
+The student draws a side chain, compares it with the reference, then marks it. The saved ratings set the schedule, using the typed cards' intervals:
+
+| Rating | Comes back |
+|---|---|
+| Got it, when due | After 1, 3, 7, 14, then every 30 days |
+| Got it, early | No change |
+| Partly | The next day; intervals start over |
+| Missed it | After 3 other drawings, then the next day; intervals start over |
+
+Due and missed drawings come first, then ones never drawn. When nothing is due, the student can practice all 20. Typed cards and drawings have separate queues, so neither counts towards the other's "3 others". Progress shows the latest rating of each drawing and labels it as the student's own.
+
+Any other self-rated card must use the same rule: `SelfGrade.outcome` in DendriteCore, with `ReviewQueue(reviews:)`.
+
+## Amino acid deck and progress
 
 Start the trainer with reviewed data for all 20 standard amino acids. Include names, one- and three-letter codes, side-chain classes, reference drawings and charge under stated conditions. Review content before distribution. Do not generate answer keys at runtime for this deck.
 

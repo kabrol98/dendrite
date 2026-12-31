@@ -111,11 +111,15 @@ struct RootView: View {
         // Erasing or restoring all data replaces this view, so stop any answer still arriving.
         .onDisappear { tutor.cancel(); operons.cancel() }
         // Midnight, or a new time zone.
-        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in exams.refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            exams.refresh()
+            drawing.refresh()
+        }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             structure.refresh()
             code.refresh()
+            drawing.refresh()
             exams.refresh()
             Task { await account.returnedToForeground() }
         }

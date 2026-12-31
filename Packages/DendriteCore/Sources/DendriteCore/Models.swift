@@ -98,7 +98,41 @@ public struct Attempt: Hashable, Sendable {
     var subject: Subject { cardID.map(Subject.card) ?? .item(itemID) }
 }
 
-public enum SelfGrade: String, Hashable, Sendable { case missed, partial, matched }
+/// The student's own rating. The raw values are stored, so they stay the same when a button is renamed.
+public enum SelfGrade: String, CaseIterable, Hashable, Sendable {
+    case missed, partial, matched
+
+    /// The one rule for scheduling anything the student rates.
+    public var outcome: ReviewOutcome {
+        switch self {
+        case .matched: .success
+        case .partial: .partial
+        case .missed: .miss
+        }
+    }
+}
+
+/// What a review means for the schedule, whether it was scored or self-rated.
+public enum ReviewOutcome: Hashable, Sendable {
+    case success
+    /// Starts the intervals over, with no retry on the same day.
+    case partial
+    /// Starts the intervals over, with a retry after some other cards.
+    case miss
+}
+
+/// A self-rating as it stands after corrections. Self-report, never mixed into scored performance.
+public struct SelfRating: Hashable, Sendable {
+    public let observationID: String
+    public let itemID: String
+    public let moment: StudyMoment
+    public let grade: SelfGrade
+
+    /// For a `ReviewQueue` that holds only self-rated items.
+    public var review: Review {
+        Review(observationID: observationID, cardID: itemID, moment: moment, outcome: grade.outcome)
+    }
+}
 public enum ObservationSource: String, Hashable, Sendable { case studentLog, practice, tutor, progressImport }
 
 public struct StudyObservation: Hashable, Sendable, Identifiable {
@@ -136,17 +170,17 @@ public struct StudyObservation: Hashable, Sendable, Identifiable {
     }
 }
 
-/// An attempt on a card, as seen by a scheduler.
+/// An attempt on a card or a self-rating, as seen by a scheduler.
 public struct Review: Hashable, Sendable {
     public var observationID: String
     public var cardID: String
     public var moment: StudyMoment
-    public var response: AttemptResponse
+    public var outcome: ReviewOutcome
 
-    public init(observationID: String, cardID: String, moment: StudyMoment, response: AttemptResponse) {
+    public init(observationID: String, cardID: String, moment: StudyMoment, outcome: ReviewOutcome) {
         self.observationID = observationID
         self.cardID = cardID
         self.moment = moment
-        self.response = response
+        self.outcome = outcome
     }
 }

@@ -96,7 +96,7 @@ struct TodayView: View {
             let (solved, total) = (operons.solvedCount, operons.lesson.steps.count)
             row(operons.lesson.title, (solved == 0 ? "\(total) questions" : "\(solved) of \(total) done") + " · Works offline", "switch.2", .mint) { navigation.open(.operons) }
             Color.line.frame(height: 1)
-            row("Draw a side chain", "\(drawing.remaining) left · Apple Pencil or touch", "scribble.variable", .lilac) { navigation.practice(.drawing) }
+            row("Draw a side chain", "\(drawing.status) · Apple Pencil or touch", "scribble.variable", .lilac) { navigation.practice(.drawing) }
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .card()
