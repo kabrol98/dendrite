@@ -88,7 +88,8 @@ struct TodayView: View {
         return "\(prior.when) you studied \(prior.titles.formatted(.list(type: .and))). Now explore how two cells with the same DNA make different proteins."
     }
 
-    private var practice: some View {
+    /// Not private, so a test can measure it.
+    var practice: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Quick practice").font(.display(25)).accessibilityAddTraits(.isHeader)
             if sessions.hasQuestions {

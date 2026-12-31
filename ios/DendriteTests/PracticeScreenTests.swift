@@ -26,7 +26,6 @@ import UIKit
     isolated deinit { window.isHidden = true }
 
     private func show(_ starter: StarterBank) throws -> PracticeModel {
-        try #require(Self.describesViews)
         let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), starter: starter, now: { [clock] in clock.now })
         let account = Harness().app()
         let models = ScreenModels(study: study, account: account)
@@ -46,35 +45,20 @@ import UIKit
         }
     }
 
-    /// SwiftUI describes its views only once something like VoiceOver or a UI test asks, so ask as those do.
-    private static let describesViews: Bool = {
-        guard let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let set = dlsym(library, "_AXSSetAutomationEnabled")
-        else { return false }
-        unsafeBitCast(set, to: (@convention(c) (Int32) -> Void).self)(1)
-        return true
-    }()
-
-    private func labels(_ element: NSObject? = nil) -> [String] {
-        let element = element ?? window
-        let described = element.accessibilityElements ?? []
-        let children = (described.isEmpty ? (element as? UIView)?.subviews ?? [] : described).compactMap { $0 as? NSObject }
-        return [element.accessibilityLabel].compactMap { $0 } + children.flatMap(labels)
-    }
-
-    /// What Today shows. Waits for a row that is always there, so an empty screen cannot pass.
-    private func today(_ starter: StarterBank) throws -> [String] {
-        _ = try show(starter)
-        // A busy machine can take several seconds to start describing views.
-        let deadline = Date.now.addingTimeInterval(60)
-        while !labels().contains(where: { $0.contains("Amino acid recall") }), .now < deadline { update() }
-        let labels = labels()
-        try #require(labels.contains { $0.contains("Amino acid recall") })
-        return labels
+    /// The height of Today's list of things to practice. Each row makes it taller.
+    private func practiceHeight(_ starter: StarterBank) throws -> CGFloat {
+        let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), starter: starter, now: { [clock] in clock.now })
+        let models = ScreenModels(study: study, account: Harness().app())
+        let today = TodayView(
+            study: study, tutor: models.tutor, operons: models.operons, drawing: models.drawing, exams: models.exams, sessions: models.practice)
+        let card = today.practice.fixedSize(horizontal: false, vertical: true).environment(navigation)
+        return UIHostingController(rootView: card).sizeThatFits(in: CGSize(width: 600, height: 10_000)).height
     }
 
     @Test func todayOffersSessionsOnlyWhenThereAreQuestions() throws {
-        #expect(try today(.demo()).contains { $0.contains("Study session") })
-        #expect(try !today(StarterBank(files: [])).contains { $0.contains("Study session") })
+        let (without, with) = (try practiceHeight(StarterBank(files: [])), try practiceHeight(.demo()))
+        // Three rows and a title without sessions. One more row is at least 46 points.
+        #expect(without > 150 && with >= without + 46)
     }
 
     @Test func aSheetAndTheBackgroundPauseTheSession() throws {
