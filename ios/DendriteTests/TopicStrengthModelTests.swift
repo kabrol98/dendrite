@@ -60,7 +60,7 @@ import UIKit
         let took = ContinuousClock().measure {
             let strengths = TopicStrengths(
                 syllabus: library.syllabus, curriculum: study.curriculum, history: study.history, bank: full, facts: schedule, mistakes: models.exams.mistakes.log)
-            #expect(strengths.sessionQuestions.total == 695)
+            #expect(strengths.sessionQuestions.total == questions.count)
         }
         print("TOPIC STRENGTHS TOOK \(took)")
         #expect(took < .seconds(2))

@@ -72,6 +72,66 @@
       "id": "os_org_7_5",
       "title": "Organic Chemistry, 7.5 Alkene Stereochemistry and the E,Z Designation",
       "url": "https://openstax.org/books/organic-chemistry/pages/7-5-alkene-stereochemistry-and-the-e-z-designation"
+    },
+    {
+      "id": "os_org_2_1",
+      "title": "Organic Chemistry, 2.1 Polar Covalent Bonds and Electronegativity",
+      "url": "https://openstax.org/books/organic-chemistry/pages/2-1-polar-covalent-bonds-and-electronegativity"
+    },
+    {
+      "id": "os_chem_8_2",
+      "title": "Chemistry 2e, 8.2 Hybrid Atomic Orbitals",
+      "url": "https://openstax.org/books/chemistry-2e/pages/8-2-hybrid-atomic-orbitals"
+    },
+    {
+      "id": "os_chem_7_3",
+      "title": "Chemistry 2e, 7.3 Lewis Symbols and Structures",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures"
+    },
+    {
+      "id": "os_org_2_5",
+      "title": "Organic Chemistry, 2.5 Rules for Resonance Forms",
+      "url": "https://openstax.org/books/organic-chemistry/pages/2-5-rules-for-resonance-forms"
+    },
+    {
+      "id": "os_org_3_7",
+      "title": "Organic Chemistry, 3.7 Conformations of Other Alkanes",
+      "url": "https://openstax.org/books/organic-chemistry/pages/3-7-conformations-of-other-alkanes"
+    },
+    {
+      "id": "os_org_4_2",
+      "title": "Organic Chemistry, 4.2 Cis–Trans Isomerism in Cycloalkanes",
+      "url": "https://openstax.org/books/organic-chemistry/pages/4-2-cis-trans-isomerism-in-cycloalkanes"
+    },
+    {
+      "id": "os_org_5_2",
+      "title": "Organic Chemistry, 5.2 The Reason for Handedness in Molecules: Chirality",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-2-the-reason-for-handedness-in-molecules-chirality"
+    },
+    {
+      "id": "os_org_4_7",
+      "title": "Organic Chemistry, 4.7 Conformations of Monosubstituted Cyclohexanes",
+      "url": "https://openstax.org/books/organic-chemistry/pages/4-7-conformations-of-monosubstituted-cyclohexanes"
+    },
+    {
+      "id": "os_org_4_8",
+      "title": "Organic Chemistry, 4.8 Conformations of Disubstituted Cyclohexanes",
+      "url": "https://openstax.org/books/organic-chemistry/pages/4-8-conformations-of-disubstituted-cyclohexanes"
+    },
+    {
+      "id": "os_chem_10_3",
+      "title": "Chemistry 2e, 10.3 Phase Transitions",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions"
+    },
+    {
+      "id": "os_chem_11_3",
+      "title": "Chemistry 2e, 11.3 Solubility",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-3-solubility"
+    },
+    {
+      "id": "os_org_25_3",
+      "title": "Organic Chemistry, 25.3 D,L Sugars",
+      "url": "https://openstax.org/books/organic-chemistry/pages/25-3-d-l-sugars"
     }
   ],
   "questions": [
@@ -164,6 +224,97 @@
       "explanation": "The π bond in ethene comes from p orbitals overlapping side by side, above and below the line between the carbons. Turning one end takes those orbitals out of line and breaks the π bond, which costs a lot of energy. The σ bond overlaps end to end, so rotation doesn't disturb it in either molecule.",
       "sources": [
         "os_chem_8_3"
+      ]
+    },
+    {
+      "id": "5b.q.where_carbon_is_negative",
+      "topic": "covalent_bonding",
+      "subtopic": "Bond polarity",
+      "prompt": "These electronegativities are given: Mg 1.2, H 2.1, C 2.5, Br 2.8, O 3.5. In which bond does carbon carry the largest partial negative charge?",
+      "options": {
+        "a": "C–O",
+        "b": "C–Br",
+        "c": "C–H",
+        "d": "C–Mg"
+      },
+      "key": "d",
+      "hint": "Which atom in each bond pulls the shared electrons more strongly, and by how much?",
+      "explanation": "Carbon is partly negative only when its partner attracts electrons less than it does. That is true of hydrogen and magnesium, and the difference is far larger for magnesium: 1.3 compared with 0.4. The C–O bond is also strongly polar, with a difference of 1.0, but there the oxygen is the negative end and carbon is positive.",
+      "sources": [
+        "os_org_2_1"
+      ]
+    },
+    {
+      "id": "5b.q.carbons_of_ketene",
+      "topic": "covalent_bonding",
+      "subtopic": "Hybridization",
+      "prompt": "Ketene is H₂C=C=O. What is the hybridization of the CH₂ carbon and of the carbon in the middle, in that order?",
+      "options": {
+        "a": "sp² and sp²",
+        "b": "sp² and sp",
+        "c": "sp³ and sp²",
+        "d": "sp and sp²"
+      },
+      "key": "b",
+      "hint": "For each carbon, count the directions in which electrons point, not the number of bonds.",
+      "explanation": "Both pairs in a double bond point the same way, so it counts once. The CH₂ carbon has three regions, two C–H bonds and one C=C bond, so it is sp². The middle carbon has only two, one double bond on each side, so it is sp and the C=C=O line is straight. Matching every double-bonded carbon to sp² fails here, because the middle carbon has two of them.",
+      "sources": [
+        "os_chem_8_2"
+      ]
+    },
+    {
+      "id": "5b.q.ammonia_takes_a_proton",
+      "topic": "covalent_bonding",
+      "subtopic": "Molecular shape",
+      "prompt": "The H–N–H angles in ammonia are about 107°. What happens to them when ammonia picks up a proton to become NH₄⁺, and why?",
+      "options": {
+        "a": "They narrow, because four hydrogens crowd the nitrogen",
+        "b": "They narrow, because the positive charge pulls the bonds inward",
+        "c": "They widen, because the lone pair is now a bonding pair",
+        "d": "They stay the same, because both have four electron pairs"
+      },
+      "key": "c",
+      "hint": "Compare the four electron pairs around nitrogen before and after. Do they all take up the same amount of space?",
+      "explanation": "Ammonia's lone pair takes up more space than a bonding pair, so it pushes the three N–H bonds together. In NH₄⁺ all four pairs are bonding pairs and repel each other equally, so the angles open to 109.5°, those of a regular tetrahedron. Both species do have four electron pairs, but that sets only the approximate angle.",
+      "sources": [
+        "os_chem_7_6"
+      ]
+    },
+    {
+      "id": "5b.q.odd_electron_out",
+      "topic": "covalent_bonding",
+      "subtopic": "Exceptions to the octet rule",
+      "prompt": "In which of these molecules must at least one atom lack an octet, however the Lewis structure is drawn?",
+      "options": {
+        "a": "CO₂",
+        "b": "N₂O",
+        "c": "NO₂",
+        "d": "O₃"
+      },
+      "key": "c",
+      "hint": "Add up the valence electrons in each molecule. Can every total be divided completely into pairs?",
+      "explanation": "NO₂ has 5 + 6 + 6 = 17 valence electrons. An odd number can't all be paired, so one electron is left over and one atom falls short of an octet. CO₂ and N₂O have 16 valence electrons each, and O₃ has 18. Each of those three can be drawn with a full octet on every atom, even though N₂O and O₃ need formal charges.",
+      "sources": [
+        "os_chem_7_3"
+      ]
+    },
+    {
+      "id": "5b.q.best_cyanate_form",
+      "topic": "covalent_bonding",
+      "subtopic": "Comparing resonance forms",
+      "prompt": "The cyanate ion, OCN⁻, has carbon in the middle. Three resonance forms can be drawn in which every atom has an octet, plus one that leaves carbon short. Which form should look most like the real ion?",
+      "options": {
+        "a": "O≡C–N, with one lone pair on O and three on N",
+        "b": "O=C=N, with two lone pairs on O and two on N",
+        "c": "O–C≡N, with three lone pairs on O and one on N",
+        "d": "O–C=N, with three lone pairs on O and two on N"
+      },
+      "key": "c",
+      "hint": "Work out the formal charges in each form, then ask which atom is best able to hold any negative charge.",
+      "explanation": "In O–C≡N, oxygen has a formal charge of −1 and the other atoms have 0. In O=C=N, the −1 is on nitrogen, which is less electronegative than oxygen, so that form counts for less. O≡C–N puts +1 on oxygen and −2 on nitrogen. The form O–C=N leaves carbon with only six electrons. The real ion is a blend, but it is closest to the best form.",
+      "sources": [
+        "os_chem_7_4",
+        "os_org_2_5"
       ]
     },
     {
@@ -260,6 +411,100 @@
       ]
     },
     {
+      "id": "5b.q.one_bottle_or_two",
+      "topic": "stereochemistry",
+      "subtopic": "Conformations and isomers",
+      "prompt": "Which pair can't be kept in two separate bottles at room temperature, because each form keeps turning into the other?",
+      "options": {
+        "a": "cis-2-Butene and trans-2-butene",
+        "b": "Gauche butane and anti butane",
+        "c": "(R)-2-Butanol and (S)-2-butanol",
+        "d": "cis- and trans-1,3-Dichlorocyclobutane"
+      },
+      "key": "b",
+      "hint": "For each pair, what would have to happen to a bond to change one form into the other?",
+      "explanation": "Gauche and anti butane differ only by rotation around a C–C single bond, which happens constantly at room temperature. They are two conformations of one compound. Turning the cis form into the trans form would mean breaking a π bond or opening a ring. Changing R to S would mean breaking a bond to the chirality center.",
+      "sources": [
+        "os_org_3_7",
+        "os_org_4_2",
+        "os_chem_8_3"
+      ]
+    },
+    {
+      "id": "5b.q.which_ring_is_chiral",
+      "topic": "stereochemistry",
+      "subtopic": "Finding chirality centers",
+      "prompt": "Which of these compounds is chiral?",
+      "options": {
+        "a": "4-Methylcyclohexanone",
+        "b": "3,3-Dimethylcyclohexanone",
+        "c": "4,4-Dimethylcyclohexanone",
+        "d": "3-Methylcyclohexanone"
+      },
+      "key": "d",
+      "hint": "Start at the carbon that carries the methyl group and follow the ring in each direction. Do you meet the same things?",
+      "explanation": "In 3-methylcyclohexanone, carbon 3 has a hydrogen, a methyl group and two different ring paths: one reaches the C=O group after one CH₂, the other after three. That makes four different groups. In 4-methylcyclohexanone the two paths are the same, so a symmetry plane runs through carbons 1 and 4. The dimethyl compounds have two identical groups on the carbon.",
+      "sources": [
+        "os_org_5_2"
+      ]
+    },
+    {
+      "id": "5b.q.rotation_in_a_long_tube",
+      "topic": "stereochemistry",
+      "subtopic": "Specific rotation",
+      "prompt": "A solution of a pure compound contains 0.15 g/mL. In a tube 20 cm long, it rotates sodium light by +6.0°. What is the compound's specific rotation?",
+      "options": {
+        "a": "+2.0",
+        "b": "+20",
+        "c": "+40",
+        "d": "+80"
+      },
+      "key": "b",
+      "hint": "What length and what concentration are the standard conditions that specific rotation refers to?",
+      "explanation": "Specific rotation is the observed rotation divided by the path length in decimeters and the concentration in g/mL. A 20 cm tube is 2.0 dm, so 6.0/(2.0 × 0.15) = +20. Using 20 for the length gives +2.0, and leaving the length out gives +40.",
+      "sources": [
+        "os_org_5_3"
+      ]
+    },
+    {
+      "id": "5b.q.oxygen_swapped_for_chlorine",
+      "topic": "stereochemistry",
+      "subtopic": "Assigning R and S",
+      "prompt": "The middle carbon of natural glyceraldehyde holds OH, CHO, CH₂OH and H, and it is R. If the OH of the CH₂OH group were replaced by Cl, with every group kept in its place, how would the middle carbon be labeled?",
+      "options": {
+        "a": "R, because no group has moved",
+        "b": "R, because chlorine isn't attached to the middle carbon",
+        "c": "S, because CH₂Cl now ranks above CHO",
+        "d": "S, because chlorine now ranks above the OH group"
+      },
+      "key": "c",
+      "hint": "Rank the groups again. Where is the first point at which the two carbon groups differ?",
+      "explanation": "The OH on the middle carbon still ranks first, because ranking starts with the atoms bonded directly to the center. CHO and CH₂OH tie at carbon, and CHO wins at the next atoms, because its double-bonded oxygen counts twice. In CH₂Cl the highest next atom is chlorine, which outranks oxygen, so that group moves from third to second. Swapping two ranks reverses the direction of travel, so the label changes although the arrangement doesn't.",
+      "sources": [
+        "os_org_5_5",
+        "os_org_25_3"
+      ]
+    },
+    {
+      "id": "5b.q.methyl_or_hydroxyl_axial",
+      "topic": "stereochemistry",
+      "subtopic": "Cyclohexane chairs",
+      "prompt": "In a cyclohexane chair, an axial methyl group adds 7.6 kJ/mol of strain and an axial OH group adds 4.2 kJ/mol. Which chair does trans-3-methylcyclohexanol favor, and by how much?",
+      "options": {
+        "a": "Both groups equatorial, by 11.8 kJ/mol",
+        "b": "Methyl equatorial and OH axial, by 11.8 kJ/mol",
+        "c": "Methyl equatorial and OH axial, by 3.4 kJ/mol",
+        "d": "OH equatorial and methyl axial, by 3.4 kJ/mol"
+      },
+      "key": "c",
+      "hint": "In a trans-1,3 ring, what positions can the two groups take in each of the two chairs?",
+      "explanation": "When two groups are trans on carbons 1 and 3, one is axial and the other equatorial, and a ring flip swaps them. One chair has the methyl axial, at 7.6 kJ/mol, and the other has the OH axial, at 4.2 kJ/mol. The second is favored by 7.6 − 4.2 = 3.4 kJ/mol. Both groups can be equatorial only in the cis isomer.",
+      "sources": [
+        "os_org_4_7",
+        "os_org_4_8"
+      ]
+    },
+    {
       "id": "5b.q.two_amines_same_formula",
       "topic": "intermolecular_forces",
       "subtopic": "Hydrogen bonding",
@@ -347,6 +592,97 @@
       "explanation": "More OH groups mean more hydrogen bonds between molecules, so glycerol's molecules move past one another with more difficulty. Warming gives them more kinetic energy to overcome those attractions, so the liquid flows more easily. Warming does speed the molecules up, but that lowers viscosity in a liquid.",
       "sources": [
         "os_chem_10_2"
+      ]
+    },
+    {
+      "id": "5b.q.two_vapor_pressures",
+      "topic": "intermolecular_forces",
+      "subtopic": "Vapor pressure and boiling",
+      "prompt": "At 20 °C, liquid P has a vapor pressure of 440 torr and liquid Q has one of 18 torr. How does Q compare with P?",
+      "options": {
+        "a": "Weaker attractions between molecules, and a lower boiling point",
+        "b": "Weaker attractions between molecules, and a higher boiling point",
+        "c": "Stronger attractions between molecules, and a lower boiling point",
+        "d": "Stronger attractions between molecules, and a higher boiling point"
+      },
+      "key": "d",
+      "hint": "What does a low vapor pressure say about how easily molecules leave the liquid? What must that pressure reach for the liquid to boil?",
+      "explanation": "Few molecules escape from Q, so its molecules must hold one another more strongly. A liquid boils when its vapor pressure equals the pressure of the air around it. Q starts far below that, so it has to be heated more. A low vapor pressure doesn't mean a low boiling point. The two run in opposite directions.",
+      "sources": [
+        "os_chem_10_3"
+      ]
+    },
+    {
+      "id": "5b.q.two_boiling_points_one_formula",
+      "topic": "intermolecular_forces",
+      "subtopic": "Dipole-dipole forces",
+      "prompt": "The cis and trans isomers of 1,2-difluoroethene, FCH=CHF, have nearly the same size, but one boils almost 30 °C higher than the other. Which is the higher-boiling isomer, and why?",
+      "options": {
+        "a": "The cis isomer, because its bond dipoles don't cancel",
+        "b": "The cis isomer, because its C–F bonds are stronger",
+        "c": "The trans isomer, because its bond dipoles don't cancel",
+        "d": "The trans isomer, because its C–F bonds are more polar"
+      },
+      "key": "a",
+      "hint": "Sketch each isomer and add up the pulls of the two fluorines. What does that mean for attraction between molecules?",
+      "explanation": "In the cis isomer both fluorines pull electrons toward the same side, so the molecule has a dipole, and its molecules attract one another by dipole-dipole forces as well as dispersion forces. In the trans isomer the two pulls point in opposite directions and cancel. Each C–F bond is polar in both isomers. What differs is the sum. Boiling separates molecules and doesn't break their C–F bonds.",
+      "sources": [
+        "os_chem_7_6",
+        "os_chem_10_1"
+      ]
+    },
+    {
+      "id": "5b.q.waxed_tube",
+      "topic": "intermolecular_forces",
+      "subtopic": "Cohesion and adhesion",
+      "prompt": "The inside of a narrow glass tube is coated with wax, and one end is dipped in water. Where does the water settle in the tube?",
+      "options": {
+        "a": "Above the level outside, because wax makes the tube narrower",
+        "b": "Above the level outside, because water pulls on itself strongly",
+        "c": "Below the level outside, because wax attracts water only weakly",
+        "d": "At the level outside, because wax and water don't interact"
+      },
+      "key": "c",
+      "hint": "Two attractions compete at the edge of the water. How does coating the glass change each one?",
+      "explanation": "Water climbs clean glass because it is strongly attracted to the surface. Wax is nonpolar and attracts water weakly, so the attraction of water molecules for one another wins. The water pulls away from the wall and sits lower than outside, as mercury does in glass. Water's pull on itself doesn't lift it. Climbing depends on attraction to the wall.",
+      "sources": [
+        "os_chem_10_2"
+      ]
+    },
+    {
+      "id": "5b.q.hexane_floats_on_water",
+      "topic": "intermolecular_forces",
+      "subtopic": "Mixing liquids",
+      "prompt": "Hexane and water are shaken together and soon separate into two layers. Which statement best explains why they don't mix?",
+      "options": {
+        "a": "Hexane and water molecules repel each other",
+        "b": "Hexane molecules are held together by hydrogen bonds",
+        "c": "Hexane can't replace the hydrogen bonds between waters",
+        "d": "Hexane is less dense than water, so it can't stay mixed"
+      },
+      "key": "c",
+      "hint": "To let hexane in, water molecules have to move apart. What would they give up, and what would they get in return?",
+      "explanation": "Water molecules hold one another by hydrogen bonds. Hexane is nonpolar, so its attraction to water is weak and can't replace the hydrogen bonds that would be broken. The two do attract each other slightly, so they don't repel. Density decides which layer is on top, but not whether layers form: many liquids with different densities mix completely.",
+      "sources": [
+        "os_chem_11_3"
+      ]
+    },
+    {
+      "id": "5b.q.decane_outboils_water",
+      "topic": "intermolecular_forces",
+      "subtopic": "Adding up weak forces",
+      "prompt": "Decane, C₁₀H₂₂, boils at 174 °C, well above water. Its molecules can't form hydrogen bonds. What does this show about the forces between molecules?",
+      "options": {
+        "a": "Decane's C–C bonds are harder to break than water's O–H bonds",
+        "b": "Many weak contacts along a large molecule can add up to a strong pull",
+        "c": "One contact by dispersion forces is stronger than one hydrogen bond",
+        "d": "Water's hydrogen bonds stop working as it nears its boiling point"
+      },
+      "key": "b",
+      "hint": "Compare the sizes of the two molecules. How much of each can touch its neighbors?",
+      "explanation": "Dispersion forces act wherever molecules touch, and they grow with the size of the molecule. Decane has 32 atoms along a long chain, so its total attraction is greater than that of a tiny water molecule. Contact for contact, a hydrogen bond is still the stronger one. Covalent bonds don't matter here, because boiling doesn't break them.",
+      "sources": [
+        "os_chem_10_1"
       ]
     }
   ]

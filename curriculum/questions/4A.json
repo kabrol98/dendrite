@@ -152,6 +152,71 @@
       "id": "os_phys_16_11",
       "title": "College Physics 2e, 16.11 Energy in Waves: Intensity",
       "url": "https://openstax.org/books/college-physics-2e/pages/16-11-energy-in-waves-intensity"
+    },
+    {
+      "id": "os_phys_2_8",
+      "title": "College Physics 2e, 2.8 Graphical Analysis of One-Dimensional Motion",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-8-graphical-analysis-of-one-dimensional-motion"
+    },
+    {
+      "id": "os_phys_3_5",
+      "title": "College Physics 2e, 3.5 Addition of Velocities",
+      "url": "https://openstax.org/books/college-physics-2e/pages/3-5-addition-of-velocities"
+    },
+    {
+      "id": "os_phys_2_7",
+      "title": "College Physics 2e, 2.7 Falling Objects",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects"
+    },
+    {
+      "id": "os_phys_6_5",
+      "title": "College Physics 2e, 6.5 Newton’s Universal Law of Gravitation",
+      "url": "https://openstax.org/books/college-physics-2e/pages/6-5-newtons-universal-law-of-gravitation"
+    },
+    {
+      "id": "os_phys_9_3",
+      "title": "College Physics 2e, 9.3 Stability",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-3-stability"
+    },
+    {
+      "id": "os_phys_5_2",
+      "title": "College Physics 2e, 5.2 Drag Forces",
+      "url": "https://openstax.org/books/college-physics-2e/pages/5-2-drag-forces"
+    },
+    {
+      "id": "os_phys_16_1",
+      "title": "College Physics 2e, 16.1 Hooke’s Law: Stress and Strain Revisited",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-1-hookes-law-stress-and-strain-revisited"
+    },
+    {
+      "id": "os_phys_16_2",
+      "title": "College Physics 2e, 16.2 Period and Frequency in Oscillations",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-2-period-and-frequency-in-oscillations"
+    },
+    {
+      "id": "os_phys_16_4",
+      "title": "College Physics 2e, 16.4 The Simple Pendulum",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-4-the-simple-pendulum"
+    },
+    {
+      "id": "os_phys_27_3",
+      "title": "College Physics 2e, 27.3 Young’s Double Slit Experiment",
+      "url": "https://openstax.org/books/college-physics-2e/pages/27-3-youngs-double-slit-experiment"
+    },
+    {
+      "id": "os_phys_17_4",
+      "title": "College Physics 2e, 17.4 Doppler Effect and Sonic Booms",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-4-doppler-effect-and-sonic-booms"
+    },
+    {
+      "id": "os_phys_18_5",
+      "title": "College Physics 2e, 18.5 Electric Field Lines: Multiple Charges",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-5-electric-field-lines-multiple-charges"
+    },
+    {
+      "id": "os_phys_17_3",
+      "title": "College Physics 2e, 17.3 Sound Intensity and Sound Level",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-3-sound-intensity-and-sound-level"
     }
   ],
   "questions": [
@@ -705,6 +770,567 @@
       "hint": "How does the energy carried by a wave depend on its amplitude?",
       "explanation": "Intensity is proportional to the square of the amplitude, so three times the amplitude gives nine times the intensity. A larger disturbance needs both a larger force and a larger distance to create it, so the energy grows faster than the amplitude does.",
       "sources": [
+        "os_phys_16_11"
+      ]
+    },
+    {
+      "id": "4a.q.lines_that_cross",
+      "topic": "motion",
+      "subtopic": "Position-time graphs",
+      "prompt": "Two dogs, Rex and Bo, run along the same straight path. On one graph of position against time, both make straight lines that slope upward. Rex's line is steeper but starts lower, and the lines cross at 6 s. What is true at 6 s?",
+      "options": {
+        "a": "They are side by side, but Rex has the greater velocity",
+        "b": "They have the same velocity, and they are side by side",
+        "c": "They have the same velocity, but Rex is still behind",
+        "d": "They are side by side, but Bo has the greater velocity"
+      },
+      "key": "a",
+      "hint": "What does the height of a line on this graph tell you? What does its slope tell you?",
+      "explanation": "The height of a line gives the position, so where the lines cross the dogs are at the same place. The slope gives the velocity, and Rex's line is steeper all the way along, so Rex is faster. Equal velocities would show up as parallel lines, not as lines that cross.",
+      "sources": [
+        "os_phys_2_8"
+      ]
+    },
+    {
+      "id": "4a.q.beetle_on_moving_paper",
+      "topic": "motion",
+      "subtopic": "Combining perpendicular velocities",
+      "prompt": "A beetle walks at 4.0 cm/s straight across a strip of paper that is 12 cm wide. Meanwhile the paper is pulled lengthwise along a table at 3.0 cm/s. How far is the beetle from its starting point on the table when it reaches the other edge?",
+      "options": {
+        "a": "9.0 cm",
+        "b": "12 cm",
+        "c": "15 cm",
+        "d": "21 cm"
+      },
+      "key": "c",
+      "hint": "How long does the crossing take? What does the paper do to the beetle during that time?",
+      "explanation": "The crossing takes 12 ÷ 4.0 = 3.0 s, and the paper carries the beetle 3.0 × 3.0 = 9.0 cm sideways in that time. The two displacements are perpendicular, so the total is √(12² + 9.0²) = 15 cm. Adding 12 and 9.0 to get 21 cm would be right only if they pointed the same way.",
+      "sources": [
+        "os_phys_3_5",
+        "os_phys_3_4",
+        "os_phys_3_3"
+      ]
+    },
+    {
+      "id": "4a.q.ball_back_off_a_wall",
+      "topic": "motion",
+      "subtopic": "Change in velocity",
+      "prompt": "A ball moving east at 4.0 m/s hits a wall and bounces back west at 3.0 m/s. It touches the wall for 0.10 s. What is its average acceleration while it touches the wall?",
+      "options": {
+        "a": "10 m/s², west",
+        "b": "10 m/s², east",
+        "c": "70 m/s², east",
+        "d": "70 m/s², west"
+      },
+      "key": "d",
+      "hint": "Give each velocity a sign before you subtract. Which one do you subtract from which?",
+      "explanation": "Take east as positive. The velocity goes from +4.0 to −3.0 m/s, a change of −7.0 m/s, and −7.0 ÷ 0.10 s = −70 m/s². The negative sign means west. The value 10 m/s² compares only the speeds, as if the ball had slowed down without turning around.",
+      "sources": [
+        "os_phys_2_4"
+      ]
+    },
+    {
+      "id": "4a.q.tram_between_stops",
+      "topic": "motion",
+      "subtopic": "Velocity-time graphs",
+      "prompt": "On a graph of velocity against time, a tram's line rises steadily from 0 to 6.0 m/s in 4.0 s, stays flat for 5.0 s, then falls steadily to 0 in 2.0 s. How far does the tram travel?",
+      "options": {
+        "a": "30 m",
+        "b": "33 m",
+        "c": "48 m",
+        "d": "66 m"
+      },
+      "key": "c",
+      "hint": "Break the trip into three parts. What is the average velocity in each one?",
+      "explanation": "While the velocity changes steadily, its average is halfway between the first and last values, here 3.0 m/s. The parts are 3.0 × 4.0 = 12 m, 6.0 × 5.0 = 30 m and 3.0 × 2.0 = 6.0 m, or 48 m in total. That is also the area under the line. The value 66 m uses the top speed for all 11 s, and 30 m counts only the flat part.",
+      "sources": [
+        "os_phys_2_5"
+      ]
+    },
+    {
+      "id": "4a.q.rocket_engine_stops",
+      "topic": "motion",
+      "subtopic": "Free fall with an upward start",
+      "prompt": "A toy rocket's engine stops when the rocket is 20 m above the ground and moving straight up at 15 m/s. Air resistance is negligible. How long after that does the rocket hit the ground? (g = 10 m/s²)",
+      "options": {
+        "a": "1.0 s",
+        "b": "2.0 s",
+        "c": "3.0 s",
+        "d": "4.0 s"
+      },
+      "key": "d",
+      "hint": "What is the rocket's velocity at the moment the engine stops? Choose a positive direction and keep the signs consistent.",
+      "explanation": "With up as positive, the ground is at −20 m from where the engine stopped: −20 = 15t − 5t². That gives t² − 3t − 4 = 0, so t = 4.0 s. The rocket keeps rising at first, because gravity takes time to reverse its velocity. A time of 2.0 s would be right for a drop from rest, and at 3.0 s the rocket is only back at 20 m.",
+      "sources": [
+        "os_phys_2_7",
+        "os_phys_2_5"
+      ]
+    },
+    {
+      "id": "4a.q.mug_on_a_braking_train",
+      "topic": "forces",
+      "subtopic": "Inertia",
+      "prompt": "A train moves at constant velocity, and a mug sits on a smooth, level tray table. When the train brakes, the mug slides toward the front of the train. Which is the best explanation?",
+      "options": {
+        "a": "The mug keeps moving forward while the train slows beneath it",
+        "b": "The brakes exert a forward force on the mug as the train slows",
+        "c": "The mug exerts a forward force on itself to resist the change",
+        "d": "The mug speeds up because some of the train's motion passes to it"
+      },
+      "key": "a",
+      "hint": "Picture this from the platform beside the track. What is the mug doing just before the brakes go on, and what force acts on it afterward?",
+      "explanation": "Before braking, the mug and the train move at the same velocity. The brakes slow the train, but the smooth table can exert only a small friction force on the mug, so the mug's velocity hardly changes and it slides ahead relative to the train. No forward force is needed. Seen from the platform, the mug doesn't speed up at all.",
+      "sources": [
+        "os_phys_4_2"
+      ]
+    },
+    {
+      "id": "4a.q.satellite_one_radius_up",
+      "topic": "forces",
+      "subtopic": "Gravitation",
+      "prompt": "A satellite weighs 800 N on Earth's surface. It is moved to an orbit whose height above the surface equals Earth's radius. How large is Earth's gravitational pull on it there?",
+      "options": {
+        "a": "0 N",
+        "b": "200 N",
+        "c": "400 N",
+        "d": "800 N"
+      },
+      "key": "b",
+      "hint": "From what point is the distance in the law of gravitation measured?",
+      "explanation": "The distance is measured from Earth's center. It goes from one Earth radius to two, and the force falls with the square of distance, so it is 800 ÷ 4 = 200 N. The value 400 N forgets the square. The pull isn't zero in orbit: it is the force that keeps the satellite moving in a circle.",
+      "sources": [
+        "os_phys_6_5"
+      ]
+    },
+    {
+      "id": "4a.q.rope_between_carts",
+      "topic": "forces",
+      "subtopic": "Newton's second law for a system",
+      "prompt": "A 2.0 kg cart is tied by a light rope behind a 3.0 kg cart on a level track with negligible friction. Someone pulls the front cart, the 3.0 kg one, forward with 20 N. What is the tension in the rope between the carts?",
+      "options": {
+        "a": "8.0 N",
+        "b": "10 N",
+        "c": "12 N",
+        "d": "20 N"
+      },
+      "key": "a",
+      "hint": "Find the acceleration of the two carts together. Then ask which cart the rope has to accelerate.",
+      "explanation": "Together the carts have a mass of 5.0 kg, so they accelerate at 20 ÷ 5.0 = 4.0 m/s². The rope is the only thing pulling the rear cart forward, so its tension is 2.0 × 4.0 = 8.0 N. The full 20 N isn't passed along, because part of it accelerates the front cart. The value 12 N is the net force on the front cart.",
+      "sources": [
+        "os_phys_4_3",
+        "os_phys_4_5"
+      ]
+    },
+    {
+      "id": "4a.q.uneven_dumbbell",
+      "topic": "forces",
+      "subtopic": "Center of mass",
+      "prompt": "A light rod is 80 cm long. A small 1.0 kg ball is fixed to its left end and a small 3.0 kg ball to its right end. How far from the left end is the center of mass?",
+      "options": {
+        "a": "20 cm",
+        "b": "27 cm",
+        "c": "40 cm",
+        "d": "60 cm"
+      },
+      "key": "d",
+      "hint": "Which end holds more of the mass? Weight each position by the mass found there.",
+      "explanation": "The center of mass is the average position of the mass. Measured from the left end, it is (1.0 × 0 + 3.0 × 80) ÷ 4.0 = 60 cm. It lies closer to the heavier ball. The value 20 cm is the distance from the right end, and 40 cm would need equal masses.",
+      "sources": [
+        "os_phys_6_5"
+      ]
+    },
+    {
+      "id": "4a.q.sled_pulled_upward",
+      "topic": "forces",
+      "subtopic": "Kinetic friction and the normal force",
+      "prompt": "A sled weighing 100 N is dragged across level ground by a 50 N pull. The rope makes an angle θ above the horizontal, with sin θ = 0.60 and cos θ = 0.80. The coefficient of kinetic friction is 0.50. How large is the friction force?",
+      "options": {
+        "a": "25 N",
+        "b": "35 N",
+        "c": "50 N",
+        "d": "65 N"
+      },
+      "key": "b",
+      "hint": "Does the ground have to hold up all of the sled's weight?",
+      "explanation": "The rope lifts with 50 × 0.60 = 30 N, so the ground pushes up with only 100 − 30 = 70 N. Friction is 0.50 × 70 = 35 N. The value 50 N takes the normal force to be the full weight, which is right only when nothing else pushes or pulls vertically. The value 65 N adds the 30 N, as if the rope pressed the sled down.",
+      "sources": [
+        "os_phys_5_1",
+        "os_phys_9_1"
+      ]
+    },
+    {
+      "id": "4a.q.hardest_lamp_to_tip",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Stability",
+      "prompt": "Four floor lamps have the same height and the same total weight. Which one can be tilted farthest before it falls over?",
+      "options": {
+        "a": "One with a wide base and most of its weight near the top",
+        "b": "One with a wide base and most of its weight near the floor",
+        "c": "One with a narrow base and most of its weight near the top",
+        "d": "One with a narrow base and most of its weight near the floor"
+      },
+      "key": "b",
+      "hint": "As a lamp tilts, what has to pass beyond the edge of its base before it falls?",
+      "explanation": "A tilted lamp falls back into place as long as its center of gravity is still above its base. A wide base gives the center of gravity farther to travel sideways, and a low center of gravity moves sideways less for each degree of tilt. A wide base with a heavy top has only one of these advantages.",
+      "sources": [
+        "os_phys_9_3"
+      ]
+    },
+    {
+      "id": "4a.q.one_cord_cut",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "First condition for equilibrium",
+      "prompt": "A ring is held at rest by three cords that pull in different directions. One of them pulls due north with 5.0 N. That cord is suddenly cut, and at that moment the other two pulls are unchanged. What is the net force on the ring?",
+      "options": {
+        "a": "5.0 N south, opposite to the direction of the lost pull",
+        "b": "5.0 N north, in the direction of the lost pull",
+        "c": "Zero, because the other two cords balance each other",
+        "d": "It can't be found without the sizes of the other two pulls"
+      },
+      "key": "a",
+      "hint": "What did the three pulls add up to before the cut? What does that say about the other two taken together?",
+      "explanation": "At rest, the three pulls add to zero. So the other two together must equal 5.0 N south, whatever their separate sizes and directions are. Once the northward pull is gone, that 5.0 N south is all that is left. The other two never balanced each other: if they had, the third cord would have pulled the ring north.",
+      "sources": [
+        "os_phys_9_1"
+      ]
+    },
+    {
+      "id": "4a.q.sign_on_two_cables",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Tension in angled cables",
+      "prompt": "A 100 N sign hangs at rest from two cables tied to the same point on it. Each cable makes an angle of 30° with the horizontal, one going up to the left and the other up to the right. What is the tension in each cable? (sin 30° = 0.50, cos 30° = 0.87)",
+      "options": {
+        "a": "50 N",
+        "b": "58 N",
+        "c": "100 N",
+        "d": "200 N"
+      },
+      "key": "c",
+      "hint": "Which part of each cable's pull holds the sign up? What do the other parts do to each other?",
+      "explanation": "The horizontal parts of the two pulls cancel. The vertical parts must share the weight: 2 × T × 0.50 = 100 N, so T = 100 N. If the cables were vertical, each would need only 50 N. At an angle, only part of the pull is upward, so the tension must be larger. The value 58 N uses the cosine, which gives the horizontal part.",
+      "sources": [
+        "os_phys_9_1",
+        "os_phys_4_5"
+      ]
+    },
+    {
+      "id": "4a.q.hands_on_a_fishing_rod",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Combining force and torque balance",
+      "prompt": "A light rod is held level and at rest by two pegs in a wall. One peg is attached at the rod's left end, and the other 0.30 m to its right. A 20 N plant hangs from the rod's right end, 1.5 m from the left end. What force does the left peg exert on the rod?",
+      "options": {
+        "a": "20 N upward",
+        "b": "80 N upward",
+        "c": "100 N downward",
+        "d": "80 N downward"
+      },
+      "key": "d",
+      "hint": "Use turning effects to find the force from the other peg. Then make sure that all the vertical forces cancel.",
+      "explanation": "Take torques about the left peg. The other peg must supply F × 0.30 m = 20 N × 1.5 m, so it pushes up with 100 N. The vertical forces must also add to zero: 100 N up is balanced by the plant's 20 N down and another 80 N down from the left peg. If both pegs pushed up, nothing would stop the right end from dropping.",
+      "sources": [
+        "os_phys_9_2",
+        "os_phys_9_1",
+        "os_phys_9_4"
+      ]
+    },
+    {
+      "id": "4a.q.plank_past_the_edge",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Tipping point",
+      "prompt": "A uniform plank 6.0 m long weighs 300 N. It lies on a flat dock with 2.0 m of its length sticking out past the edge. A child weighing 200 N walks out along it. How far past the edge can the child go before the plank starts to tip?",
+      "options": {
+        "a": "0.67 m",
+        "b": "1.0 m",
+        "c": "1.5 m",
+        "d": "2.0 m"
+      },
+      "key": "c",
+      "hint": "Around which point would the plank turn? Where does its own weight act, measured from that point?",
+      "explanation": "The plank would turn about the edge of the dock. Its weight acts at its middle, 3.0 m from the end, which is 1.0 m back from the edge. It is about to tip when the torques match: 200 × x = 300 × 1.0, so x = 1.5 m. The value 0.67 m turns the ratio of the weights upside down. At the far end, 2.0 m out, the child's torque of 400 N·m would be more than the plank's 300 N·m.",
+      "sources": [
+        "os_phys_9_2"
+      ]
+    },
+    {
+      "id": "4a.q.box_lifted_steadily",
+      "topic": "work",
+      "subtopic": "Net work",
+      "prompt": "A worker lifts a 100 N box straight up by 1.5 m at constant speed. How much work is done on the box by the worker, by gravity, and in total?",
+      "options": {
+        "a": "+150 J, 0 J and +150 J",
+        "b": "+150 J, −150 J and 0 J",
+        "c": "+150 J, +150 J and +300 J",
+        "d": "0 J, −150 J and −150 J"
+      },
+      "key": "b",
+      "hint": "Find the work done by each force on its own. How should the total compare with the change in the box's motion?",
+      "explanation": "At constant speed the worker pushes up with 100 N, along the motion, and does +150 J of work. Gravity pulls down with 100 N, against the motion, and does −150 J. The total is zero, which matches the unchanged kinetic energy. The worker's effort isn't lost: it goes into gravitational potential energy.",
+      "sources": [
+        "os_phys_7_2",
+        "os_phys_7_3",
+        "os_phys_7_5"
+      ]
+    },
+    {
+      "id": "4a.q.fading_push",
+      "topic": "work",
+      "subtopic": "Force-distance graphs",
+      "prompt": "A cart is pushed along a straight track. On a graph of the push against distance, the force stays at 20 N for the first 3.0 m, then falls steadily to zero over the next 2.0 m. How much work does the push do?",
+      "options": {
+        "a": "50 J",
+        "b": "60 J",
+        "c": "80 J",
+        "d": "100 J"
+      },
+      "key": "c",
+      "hint": "What feature of a graph of force against distance stands for work?",
+      "explanation": "The work is the area under the line. The flat part gives 20 × 3.0 = 60 J, and the triangle gives ½ × 20 × 2.0 = 20 J, for a total of 80 J. The value 100 J treats the force as 20 N the whole way. The value 60 J ignores the falling part, where the push is weaker but still does work.",
+      "sources": [
+        "os_phys_7_2"
+      ]
+    },
+    {
+      "id": "4a.q.puck_comes_to_rest",
+      "topic": "work",
+      "subtopic": "Work done in stopping",
+      "prompt": "A 2.0 kg puck slides onto a rough patch at 6.0 m/s and stops after 3.0 m. What is the average size of the friction force on it?",
+      "options": {
+        "a": "4.0 N",
+        "b": "12 N",
+        "c": "24 N",
+        "d": "108 N"
+      },
+      "key": "b",
+      "hint": "How much energy does friction have to remove, and over what distance does it do that?",
+      "explanation": "The puck starts with ½(2.0)(6.0²) = 36 J of kinetic energy. Friction takes all of it away over 3.0 m, so the force averages 36 ÷ 3.0 = 12 N. The value 24 N leaves out the ½, and 4.0 N divides mv by the distance instead of dividing the kinetic energy.",
+      "sources": [
+        "os_phys_7_5",
+        "os_phys_7_2"
+      ]
+    },
+    {
+      "id": "4a.q.sled_on_rough_hill",
+      "topic": "work",
+      "subtopic": "Work by friction on a slope",
+      "prompt": "A 2.0 kg sled starts from rest and slides down a rough hill, dropping 5.0 m in height. It reaches the bottom at 8.0 m/s. How much work did friction do on it? (g = 10 m/s²)",
+      "options": {
+        "a": "−36 J",
+        "b": "−64 J",
+        "c": "−100 J",
+        "d": "−164 J"
+      },
+      "key": "a",
+      "hint": "How much kinetic energy would the sled have at the bottom if the hill had no friction?",
+      "explanation": "Gravity does 2.0 × 10 × 5.0 = 100 J of work. The sled ends with only ½(2.0)(8.0²) = 64 J of kinetic energy, so friction did 64 − 100 = −36 J. The value −64 J confuses the energy the sled kept with the energy that friction removed. The length of the slope isn't needed.",
+      "sources": [
+        "os_phys_7_5"
+      ]
+    },
+    {
+      "id": "4a.q.same_push_same_time",
+      "topic": "work",
+      "subtopic": "Work over equal times",
+      "prompt": "A 1.0 kg cart and a 4.0 kg cart start from rest on a track with negligible friction. Each is pushed with the same constant force for the same length of time. How does the work done on the 1.0 kg cart compare with the work done on the 4.0 kg cart?",
+      "options": {
+        "a": "It is one fourth as large",
+        "b": "It is the same",
+        "c": "It is twice as large",
+        "d": "It is 4 times as large"
+      },
+      "key": "d",
+      "hint": "The forces match, but work depends on something else too. Does that also match when the times are equal?",
+      "explanation": "The lighter cart accelerates 4 times as much, so in the same time it travels 4 times as far. The same force acting over 4 times the distance does 4 times the work. The amounts of work would match if the carts were pushed over the same distance, but here it is the time that is the same.",
+      "sources": [
+        "os_phys_7_1",
+        "os_phys_2_5"
+      ]
+    },
+    {
+      "id": "4a.q.cyclist_into_the_wind",
+      "topic": "mechanical_energy",
+      "subtopic": "Power at constant speed",
+      "prompt": "A cyclist rides on level ground at a steady 8.0 m/s against a total resisting force of 25 N. How much useful power does the cyclist deliver?",
+      "options": {
+        "a": "3.1 W",
+        "b": "33 W",
+        "c": "200 W",
+        "d": "1600 W"
+      },
+      "key": "c",
+      "hint": "How far does the bike go each second? What does it take to push that far against the resistance?",
+      "explanation": "At steady speed the forward force must equal the resistance, 25 N. Each second the bike moves 8.0 m, so the work done in that second is 25 × 8.0 = 200 J, which is a power of 200 W. The kinetic energy isn't changing, but energy is still needed, because the resisting force keeps removing it. The value 3.1 W divides the force by the speed.",
+      "sources": [
+        "os_phys_7_7",
+        "os_phys_7_1"
+      ]
+    },
+    {
+      "id": "4a.q.two_choices_of_zero",
+      "topic": "mechanical_energy",
+      "subtopic": "Reference level for potential energy",
+      "prompt": "An 8.0 N book is moved from a shelf 0.50 m above a desk to a shelf 1.5 m above the desk. The desk top is 1.0 m above the floor. One student calls the potential energy zero at the desk, and another calls it zero at the floor. What change in potential energy does each one find?",
+      "options": {
+        "a": "Both find 8.0 J",
+        "b": "Both find 12 J",
+        "c": "8.0 J from the desk, and 16 J from the floor",
+        "d": "12 J from the desk, and 20 J from the floor"
+      },
+      "key": "a",
+      "hint": "Work out the starting and final heights for each student. What do the two pairs of numbers have in common?",
+      "explanation": "The book rises 1.0 m either way, so both students find 8.0 N × 1.0 m = 8.0 J. The values 12 J and 20 J are the potential energies on the upper shelf, and those do depend on where zero is. But moving the zero shifts the first and last values by the same amount, so the difference stays the same.",
+      "sources": [
+        "os_phys_7_3"
+      ]
+    },
+    {
+      "id": "4a.q.three_throws_from_a_bridge",
+      "topic": "mechanical_energy",
+      "subtopic": "Conservation of mechanical energy",
+      "prompt": "A spray nozzle at the top of a tall mast sends out identical water drops at the same speed in every direction. Air resistance is negligible. Which drops are moving fastest just before they hit the level ground?",
+      "options": {
+        "a": "Those sent straight up, because they fall the farthest",
+        "b": "Those sent sideways, because they move in two directions",
+        "c": "Those sent straight down, because they start in gravity's direction",
+        "d": "None of them, because they all lose the same potential energy"
+      },
+      "key": "d",
+      "hint": "Compare the energy of the drops as they leave the nozzle, then compare the heights at which they start and finish.",
+      "explanation": "All of the drops start with the same kinetic energy and end the same distance lower, so they gain the same amount of kinetic energy and hit with the same speed. A drop sent straight up does fall farther, but it first slows on the way up and is back to its starting speed when it passes the nozzle again. The directions and the times differ, but not the speeds.",
+      "sources": [
+        "os_phys_7_3"
+      ]
+    },
+    {
+      "id": "4a.q.ball_rebounds_lower",
+      "topic": "mechanical_energy",
+      "subtopic": "Energy lost in a bounce",
+      "prompt": "A ball dropped from 1.00 m bounces back up to 0.64 m. Air resistance is negligible. What is the ratio of its speed just after the bounce to its speed just before it?",
+      "options": {
+        "a": "0.36",
+        "b": "0.41",
+        "c": "0.64",
+        "d": "0.80"
+      },
+      "key": "d",
+      "hint": "How is the height reached related to the kinetic energy at the floor? How is that energy related to speed?",
+      "explanation": "Kinetic energy at the floor equals mgh, so it is proportional to height, and the ball keeps 0.64 of it in the bounce. Speed goes as the square root of kinetic energy, so the ratio of speeds is √0.64 = 0.80. The value 0.64 is the ratio of the energies, and 0.41 squares that ratio instead of taking its root.",
+      "sources": [
+        "os_phys_7_3"
+      ]
+    },
+    {
+      "id": "4a.q.twice_as_fast_against_drag",
+      "topic": "mechanical_energy",
+      "subtopic": "Power against drag",
+      "prompt": "The drag force on a boat is proportional to the square of its speed. Drag is the only force opposing the boat. The boat now travels at a steady speed twice as high as before. By what factor does the power needed to drive it rise?",
+      "options": {
+        "a": "2",
+        "b": "4",
+        "c": "6",
+        "d": "8"
+      },
+      "key": "d",
+      "hint": "The force isn't the only thing that changes. What else sets the rate at which work is done?",
+      "explanation": "Twice the speed means 4 times the drag, so the driving force must be 4 times as large. The boat also covers twice the distance each second. The work done each second is therefore 4 × 2 = 8 times as large. The factor of 4 counts only the larger force and leaves out the extra distance.",
+      "sources": [
+        "os_phys_5_2",
+        "os_phys_7_7"
+      ]
+    },
+    {
+      "id": "4a.q.end_of_the_swing",
+      "topic": "waves_basics",
+      "subtopic": "Simple harmonic motion",
+      "prompt": "A block on a smooth level surface oscillates at the end of a spring. What are its speed and the size of its acceleration at the moment it is farthest from equilibrium?",
+      "options": {
+        "a": "Both are zero",
+        "b": "Both are at their greatest",
+        "c": "The speed is at its greatest, and the acceleration is zero",
+        "d": "The speed is zero, and the acceleration is at its greatest"
+      },
+      "key": "d",
+      "hint": "What happens to the direction of motion at that point? How hard is the spring pulling or pushing there?",
+      "explanation": "At its farthest point the block stops for an instant and turns around, so its speed is zero. The spring's force is proportional to the displacement, so it is largest there, and so is the acceleration. If the acceleration were zero too, the block would stay where it stopped. At equilibrium the two are the other way around.",
+      "sources": [
+        "os_phys_16_5",
+        "os_phys_16_1",
+        "os_phys_16_3"
+      ]
+    },
+    {
+      "id": "4a.q.half_a_cycle_on_a_graph",
+      "topic": "waves_basics",
+      "subtopic": "Reading period and frequency",
+      "prompt": "On a graph of displacement against time, a buoy's bobbing makes a sine wave centered on zero. The line crosses zero going up at 0.10 s, and next crosses zero, going down, at 0.50 s. What is the frequency of the motion?",
+      "options": {
+        "a": "0.80 Hz",
+        "b": "1.25 Hz",
+        "c": "2.0 Hz",
+        "d": "2.5 Hz"
+      },
+      "key": "b",
+      "hint": "Is the buoy back where it started and moving the same way at the second crossing?",
+      "explanation": "At the second crossing the buoy is moving down, so only half of an oscillation has passed. Half of the period is 0.40 s, the period is 0.80 s, and the frequency is 1 ÷ 0.80 = 1.25 Hz. The value 2.5 Hz treats 0.40 s as the whole period, and 0.80 is the period in seconds.",
+      "sources": [
+        "os_phys_16_2"
+      ]
+    },
+    {
+      "id": "4a.q.two_timers_in_weak_gravity",
+      "topic": "waves_basics",
+      "subtopic": "Pendulum and spring periods",
+      "prompt": "On Earth, a small-swing pendulum and a block sliding on a smooth surface at the end of a spring both have a period of 1.0 s. Both are taken to a planet where g is one fourth as large. What are their new periods there?",
+      "options": {
+        "a": "Both are 2.0 s",
+        "b": "0.50 s for the pendulum, and 1.0 s for the spring",
+        "c": "2.0 s for the pendulum, and 1.0 s for the spring",
+        "d": "4.0 s for the pendulum, and 1.0 s for the spring"
+      },
+      "key": "c",
+      "hint": "For each timer, what supplies the force that brings it back toward the middle?",
+      "explanation": "Gravity brings the pendulum back, and its period is 2π√(L/g), so one fourth of g gives twice the period. The spring brings the block back, and its period is 2π√(m/k). The mass and the stiffness of the spring are the same on any planet, so that period doesn't change. The value 4.0 s forgets the square root.",
+      "sources": [
+        "os_phys_16_4",
+        "os_phys_16_3"
+      ]
+    },
+    {
+      "id": "4a.q.two_paddles_one_leaf",
+      "topic": "waves_basics",
+      "subtopic": "Path difference",
+      "prompt": "Two paddles dip into a pond in step with each other and send out ripples with a wavelength of 2.0 cm. A small leaf floats 9.0 cm from one paddle and 12.0 cm from the other. The two sets of ripples are equally high where they reach the leaf. What does the leaf do?",
+      "options": {
+        "a": "It stays nearly still, because the ripples arrive out of step",
+        "b": "It bobs twice as high as with one paddle, because the ripples arrive in step",
+        "c": "It bobs just as high as with one paddle, because the ripples pass through each other",
+        "d": "It bobs twice as often as with one paddle, because two sets of ripples arrive"
+      },
+      "key": "a",
+      "hint": "How many wavelengths farther does one set of ripples travel to reach the leaf?",
+      "explanation": "One set travels 3.0 cm farther, which is 1.5 wavelengths. After an extra half wavelength, the crests of one set meet the troughs of the other, and equal ripples cancel. The leaf would bob twice as high if the difference were a whole number of wavelengths, such as 2.0 or 4.0 cm. The ripples do pass through each other, but where they overlap their heights add.",
+      "sources": [
+        "os_phys_27_3",
+        "os_phys_16_10"
+      ]
+    },
+    {
+      "id": "4a.q.siren_three_times_as_far",
+      "topic": "waves_basics",
+      "subtopic": "Intensity and amplitude with distance",
+      "prompt": "A small siren sends sound out equally in all directions, and none is absorbed or reflected. At distance r, the amplitude of the sound wave is A. What is the amplitude at distance 3r?",
+      "options": {
+        "a": "A/9",
+        "b": "A/3",
+        "c": "A/√3",
+        "d": "A"
+      },
+      "key": "b",
+      "hint": "First find what happens to the intensity as the same power spreads over a larger sphere. Then go from intensity to amplitude.",
+      "explanation": "The same power spreads over a sphere whose area grows with r², so at 3r the intensity is 1/9 as large. Intensity is proportional to the square of the amplitude, so the amplitude falls to √(1/9) = 1/3 of A. One ninth is the change in the intensity, not in the amplitude.",
+      "sources": [
+        "os_phys_17_4",
+        "os_phys_18_5",
+        "os_phys_17_3",
         "os_phys_16_11"
       ]
     }

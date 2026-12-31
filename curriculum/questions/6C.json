@@ -31,10 +31,10 @@
   ],
   "questions": [
     {
-      "id": "6c.q.steady_heart_still_afraid",
+      "id": "6c.q.button_and_heartbeat",
       "topic": "emotion",
       "subtopic": "Theories of emotion",
-      "prompt": "A volunteer takes a drug that keeps her heart rate, breathing and sweating steady. During a frightening film, she feels as much fear as she did without the drug. Which theory does this result challenge most directly?",
+      "prompt": "A volunteer presses a button the moment they feel afraid. Trial after trial, sudden scares lead to a press at the same instant that their heart rate and sweating start to change, never after. Which theory does this result challenge most directly?",
       "options": {
         "a": "Cannon-Bard theory",
         "b": "Cognitive-mediational theory",
@@ -42,8 +42,8 @@
         "d": "Facial feedback hypothesis"
       },
       "key": "c",
-      "hint": "The drug removed the body's reaction, but the feeling stayed. Which theory needs the reaction to come first?",
-      "explanation": "The James-Lange theory says that the feeling of fear arises from the body's arousal, so without the arousal, the fear should fade. It didn't. The Cannon-Bard theory can handle this result, because it treats arousal and feeling as happening together but independently. The cognitive-mediational theory puts the cause in how she appraises the film, which the drug leaves alone.",
+      "hint": "Put the feeling and the body's reaction in the order that each theory expects.",
+      "explanation": "The James-Lange theory says that the feeling of fear arises from the body's arousal, so the arousal should come first. Here the two start together. That fits the Cannon-Bard theory, which says that they happen at the same time and independently. The cognitive-mediational theory is about how a person appraises an event, and the facial feedback hypothesis is about expressions. Neither was measured here.",
       "sources": [
         "os_psy_10_4"
       ]
@@ -116,6 +116,96 @@
       "key": "d",
       "hint": "What had to be learned on the first day, and was the region needed for that learning available?",
       "explanation": "Learning that a neutral cue predicts something bad is classical conditioning, and it depends on the basolateral amygdala, which gives the cue its emotional value. With it silenced during the pairings, the tone gains little emotional meaning, so it triggers little fear the next day. Hearing isn't the problem: the mice hear the tone, but it doesn't signal danger to them.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "6c.q.low_weeks_and_quick_anger",
+      "topic": "emotion",
+      "subtopic": "Emotion and mood",
+      "prompt": "A person has felt slightly low for two weeks and can't say why. When a friend cancels a visit, they feel a burst of anger that passes within minutes. How would psychologists describe the two states?",
+      "options": {
+        "a": "The low feeling is a mood, and the anger is an emotion",
+        "b": "Both are emotions, because both of them are unpleasant",
+        "c": "The low feeling is an emotion, and the anger is a mood",
+        "d": "Both are moods, because both of them affect behavior"
+      },
+      "key": "a",
+      "hint": "Compare the two for how long they last, how strong they are, and whether something set them off.",
+      "explanation": "An emotion is fairly intense and is a response to something that happened, as the anger was to the canceled visit. A mood lasts longer, is milder and needn't have a clear trigger, which fits the two low weeks. Being unpleasant doesn't decide it, because both moods and emotions can be pleasant or unpleasant.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "6c.q.mask_during_a_comedy",
+      "topic": "emotion",
+      "subtopic": "Facial expression",
+      "prompt": "People watch a comedy while wearing a stiff mask that keeps their faces from moving. They rate it as less funny than people who wear a loose mask of the same weight. Which idea does this support best?",
+      "options": {
+        "a": "Moving the face can affect how strongly an emotion is felt",
+        "b": "Seeing other people's faces is needed to feel an emotion",
+        "c": "Emotions are felt only after they have been given a label",
+        "d": "Culture decides which emotions people are allowed to show"
+      },
+      "key": "a",
+      "hint": "What was different about the two masks, and what stayed the same?",
+      "explanation": "The masks differed only in whether the face could move, and the amusement differed too. That fits the facial feedback hypothesis, which says that our expressions can influence what we feel. Nobody needed to see another face. Display rules are about showing emotions to others, and here the feeling itself was weaker.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "6c.q.honest_but_nervous",
+      "topic": "emotion",
+      "subtopic": "Arousal and emotion",
+      "prompt": "A lie detector records heart rate, breathing and sweating. An honest job applicant is worried about being doubted, and the test marks their answers as lies. What weakness of the test does this show?",
+      "options": {
+        "a": "Heart rate and sweating can't be measured accurately",
+        "b": "Honest people have no arousal when they answer questions",
+        "c": "Arousal starts too long after a question to be recorded",
+        "d": "Arousal can have many causes, and lying is only one of them"
+      },
+      "key": "d",
+      "hint": "What does the machine actually measure? What else could produce the same reading?",
+      "explanation": "The machine measures bodily arousal and not dishonesty. Fear of being doubted can raise heart rate and sweating too, and no pattern of arousal is known to be special to lying. So a strong reading may be correct as a measurement and still be misread. An honest person can clearly be aroused, as this applicant was.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "6c.q.identical_body_readings",
+      "topic": "emotion",
+      "subtopic": "Theories of emotion",
+      "prompt": "Suppose researchers find that anger and joy produce exactly the same changes in the body, yet people easily tell which one they feel. Which theory would have the most trouble with this?",
+      "options": {
+        "a": "Schachter-Singer theory, because arousal must be interpreted",
+        "b": "James-Lange theory, because each feeling needs its own arousal",
+        "c": "Cannon-Bard theory, because feeling is separate from arousal",
+        "d": "Appraisal theory, because thoughts shape the emotion"
+      },
+      "key": "b",
+      "hint": "In which theory is the body's response the only thing that could tell one emotion from another?",
+      "explanation": "The James-Lange theory says that feelings come from bodily arousal, so different emotions need different patterns. If the pattern is the same, the theory can't say why anger and joy feel different. The other three allow for it. Schachter-Singer and appraisal theory add an interpretation, and Cannon-Bard doesn't derive the feeling from the arousal.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "6c.q.larger_before_or_after",
+      "topic": "emotion",
+      "subtopic": "Emotion and the brain",
+      "prompt": "Suppose brain scans show that people with a strong fear of flying have, on average, a larger amygdala than people without it. Which study would best test whether the size difference comes before the fear?",
+      "options": {
+        "a": "Scan a larger number of people who already have the fear",
+        "b": "Scan people with the fear twice on the same day",
+        "c": "Scan people without the fear and follow who develops it",
+        "d": "Ask people with the fear how severe it is"
+      },
+      "key": "c",
+      "hint": "A single scan of people who already have the fear can't show what came first. What would you need to know, and when?",
+      "explanation": "The first finding is a correlation. A larger amygdala could make the fear more likely, or the fear could lead to a larger amygdala. Scanning people beforehand shows whether the difference was already there in those who later develop the fear. A larger sample of people who already have it makes the correlation more certain but leaves the order unknown.",
       "sources": [
         "os_psy_10_4"
       ]
@@ -209,6 +299,96 @@
       "explanation": "Job strain combines heavy demands with little say over how the work is done. The packing line has both. The design studio is just as busy, which makes it tempting, but its staff control their methods and hours. The front desk offers little control, but its demands are low.",
       "sources": [
         "os_psy_14_2"
+      ]
+    },
+    {
+      "id": "6c.q.no_signal_from_the_pituitary",
+      "topic": "stress",
+      "subtopic": "Hormones of stress",
+      "prompt": "A drug prevents the pituitary gland from releasing ACTH. A person taking it is startled by a car that nearly hits them. Which response should be the most reduced over the next hour?",
+      "options": {
+        "a": "The rise in heart rate",
+        "b": "The release of adrenaline",
+        "c": "The widening of the pupils",
+        "d": "The rise in cortisol"
+      },
+      "key": "d",
+      "hint": "Two systems respond to stress. Which one passes through the pituitary?",
+      "explanation": "In the hormonal pathway, the hypothalamus signals the pituitary, which releases ACTH, and ACTH tells the adrenal glands to release cortisol. Without ACTH, cortisol barely rises. The sympathetic nervous system triggers adrenaline without using the pituitary, so the fast changes in the heart and pupils still happen.",
+      "sources": [
+        "os_psy_14_1"
+      ]
+    },
+    {
+      "id": "6c.q.more_pressure_or_less",
+      "topic": "stress",
+      "subtopic": "Stress and performance",
+      "prompt": "A call center tracks accuracy at three levels of time pressure. It is 70% under low pressure, 90% under moderate pressure and 65% under high pressure. Which statement fits these results?",
+      "options": {
+        "a": "Any stress harms performance",
+        "b": "The more stress there is, the better people perform",
+        "c": "Performance is best at a moderate level of stress",
+        "d": "Stress and performance are unrelated"
+      },
+      "key": "c",
+      "hint": "Picture the three points on a graph. What shape do they make?",
+      "explanation": "Accuracy goes up from low to moderate pressure and then falls. A graph of performance against stress has the shape of a hill. Some stress can energize people, but beyond the best level it wears them down. Comparing only the low and high results would hide the gain in the middle.",
+      "sources": [
+        "os_psy_14_1"
+      ]
+    },
+    {
+      "id": "6c.q.a_happy_busy_year",
+      "topic": "stress",
+      "subtopic": "Life changes",
+      "prompt": "A scale of life events gives points for how much adjustment each one takes. Marriage gets 50, a change of home 20, a vacation 13 and a serious illness 53. In one year, Ana marries, moves and takes a vacation, and she is happy about all three. Ben has a serious illness. What does the scale imply?",
+      "options": {
+        "a": "Ana faces no stress, because all of her events were welcome",
+        "b": "Ana faces more adjustment, because welcome changes also count",
+        "c": "Ben faces more adjustment, because only unwelcome events count",
+        "d": "Ben faces more adjustment, because his is the largest single event"
+      },
+      "key": "b",
+      "hint": "What do the points measure: how bad an event is, or something else?",
+      "explanation": "The points measure how much a person has to readjust, whether or not the event is welcome. Ana's three events add up to 50 + 20 + 13 = 83, and Ben has 53. His illness is the largest single event, but the scale adds events up. The total describes adjustment, so it doesn't mean that Ana had the more unpleasant year.",
+      "sources": [
+        "os_psy_14_2"
+      ]
+    },
+    {
+      "id": "6c.q.broken_heater_unreported",
+      "topic": "stress",
+      "subtopic": "Control and helplessness",
+      "prompt": "At his old job, a man reported safety problems for years and nothing was ever fixed. At his new job, posters ask staff to report problems, and coworkers' reports are fixed within a day. His heater breaks, and he sits in the cold without telling anyone. What best explains his behavior?",
+      "options": {
+        "a": "Learned helplessness, because he expects that nothing he does will help",
+        "b": "Problem-focused coping, because he is dealing with the cold directly",
+        "c": "Eustress, because the cold motivates him to work harder",
+        "d": "Exhaustion, because his body has used up its stress hormones"
+      },
+      "key": "a",
+      "hint": "He could solve this easily now. What might his past have taught him about trying?",
+      "explanation": "Years of reports that changed nothing taught him that his actions don't matter. He carries that belief into a new setting where acting would work. This is learned helplessness. Problem-focused coping would mean reporting the heater or fixing it. Nothing suggests that the cold motivates him or that his body is worn out.",
+      "sources": [
+        "os_psy_14_4"
+      ]
+    },
+    {
+      "id": "6c.q.ambition_or_hostility",
+      "topic": "stress",
+      "subtopic": "Personality and heart disease",
+      "prompt": "Researchers follow four groups for 20 years. Heart disease develops in 5% of people low in both ambition and hostility, 6% of those high only in ambition, 14% of those high only in hostility, and 15% of those high in both. What do the data suggest?",
+      "options": {
+        "a": "Ambition is the main risk, and hostility adds little",
+        "b": "Hostility is the main risk, and ambition adds little",
+        "c": "Neither trait matters unless a person has both",
+        "d": "Both traits raise the risk by about the same amount"
+      },
+      "key": "b",
+      "hint": "Change one trait at a time. How far does the rate move when only ambition is high, and when only hostility is high?",
+      "explanation": "High ambition alone moves the rate from 5% to 6%. High hostility alone moves it from 5% to 14%. Adding ambition to hostility changes it only from 14% to 15%. So hostility goes with most of the added risk. Hard-driving people may look like the ones in danger, but research on the Type A pattern also points to anger and hostility.",
+      "sources": [
+        "os_psy_14_3"
       ]
     }
   ]

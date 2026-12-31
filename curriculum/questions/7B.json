@@ -4,6 +4,21 @@
   "category": "7B",
   "sources": [
     {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_psy_9_3",
+      "title": "Psychology 2e, 9.3 Stages of Development",
+      "url": "https://openstax.org/books/psychology-2e/pages/9-3-stages-of-development"
+    },
+    {
+      "id": "os_psy_12_1",
+      "title": "Psychology 2e, 12.1 What Is Social Psychology?",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology"
+    },
+    {
       "id": "os_psy_12_4",
       "title": "Psychology 2e, 12.4 Conformity, Compliance, and Obedience",
       "url": "https://openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience"
@@ -12,6 +27,11 @@
       "id": "os_soc_3_2",
       "title": "Introduction to Sociology 3e, 3.2 Elements of Culture",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/3-2-elements-of-culture"
+    },
+    {
+      "id": "os_soc_4_2",
+      "title": "Introduction to Sociology 3e, 4.2 Theoretical Perspectives on Society",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/4-2-theoretical-perspectives-on-society"
     },
     {
       "id": "os_soc_5_1",
@@ -47,6 +67,11 @@
       "id": "os_soc_7_2",
       "title": "Introduction to Sociology 3e, 7.2 Theoretical Perspectives on Deviance and Crime",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/7-2-theoretical-perspectives-on-deviance-and-crime"
+    },
+    {
+      "id": "os_soc_21_1",
+      "title": "Introduction to Sociology 3e, 21.1 Collective Behavior",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/21-1-collective-behavior"
     }
   ],
   "questions": [
@@ -408,6 +433,369 @@
       "explanation": "Conflict theorists argue that socialization reproduces inequality by teaching different expectations to different groups. A functionalist would stress how schooling helps society as a whole to run and last. An interactionist would look closely at everyday exchanges in the classroom.",
       "sources": [
         "os_soc_5_2"
+      ]
+    },
+    {
+      "id": "7b.q.eight_more_ushers",
+      "topic": "social_influence",
+      "subtopic": "Majority size and conformity",
+      "prompt": "At the end of each show, eight ushers seated in one row stand up to clap, and many people near them stand too. The manager plans to seat eight more ushers in the same row. Judging from research on conformity and the size of a majority, how much will the extra ushers most likely add to the pull on the people near them?",
+      "options": {
+        "a": "Twice as much, because each usher adds the same pull as the last one",
+        "b": "Nothing at all, because people conform only with those they know well",
+        "c": "Very little, because the pull of a majority levels off as it grows",
+        "d": "Far more, because a majority has no pull until it passes ten people"
+      },
+      "key": "c",
+      "hint": "Does each new member of a large majority matter as much as the second or third one did?",
+      "explanation": "A larger majority pulls harder, but only up to a point. After that, extra people make little difference, and eight people are already a sizable majority. The audience followed the ushers before any were added, so a majority of eight does have a pull, and strangers can have one too.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "7b.q.fitting_in_or_being_right",
+      "topic": "social_influence",
+      "subtopic": "Reasons for conforming",
+      "prompt": "Students judge the age of paintings after hearing other people's guesses. Some may copy because they want to be accepted, and some because they think that the others know better. Which change should reduce the first kind of copying the most, while leaving the second kind mostly in place?",
+      "options": {
+        "a": "Telling the students that the other people are art experts",
+        "b": "Using paintings whose age is written plainly on the frame",
+        "c": "Adding five more people who all make the same guess",
+        "d": "Letting the students write down their guesses in private"
+      },
+      "key": "d",
+      "hint": "Think about what each kind of copier gets out of agreeing, and who has to see it.",
+      "explanation": "Copying to be accepted is normative influence, and it matters less when nobody sees the answer. Someone who thinks that the others know better would still use their guesses in private, which is informational influence. Calling the others experts would strengthen that second kind. Showing the age would remove the need for anyone's help.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "7b.q.masked_fans",
+      "topic": "social_influence",
+      "subtopic": "Deindividuation",
+      "prompt": "Fans in identical masks throw bottles after a match, though most of them would never do so alone. A stadium wants a change that acts directly on deindividuation. Which one does?",
+      "options": {
+        "a": "Giving each fan a large badge with their name",
+        "b": "Selling the masks in the colors of both teams",
+        "c": "Seating the masked fans closer to one another",
+        "d": "Playing louder music when the match is over"
+      },
+      "key": "a",
+      "hint": "What does a mask take away from a person in a crowd? Which change gives it back?",
+      "explanation": "Deindividuation is a loss of the sense of self and of accountability that can come with being anonymous in a group. A name badge makes each fan identifiable again. Packing masked fans together would make each one harder to pick out. Research on how much deindividuation explains crowd violence has had mixed results, but the badge is the only change here that targets it.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "7b.q.puzzle_or_envelopes",
+      "topic": "social_influence",
+      "subtopic": "Social loafing",
+      "prompt": "In a group whose members' separate results can't be identified, people often try less. Research suggests that the same setting can sometimes help performance. In which case is it most likely to help?",
+      "options": {
+        "a": "Sorting mail, because an easy task needs little attention",
+        "b": "A very hard puzzle, because people worry less about being judged",
+        "c": "Sorting mail, because people enjoy simple work in company",
+        "d": "A very hard puzzle, because each person needs to do less thinking"
+      },
+      "key": "b",
+      "hint": "Not being judged takes away pressure. When might less pressure be a good thing?",
+      "explanation": "When nobody can judge your own part, you feel less anxious and more relaxed. That can help on a difficult task, where people may also feel that the group needs them. On easy tasks, the lack of evaluation mostly makes people try less. Doing less thinking would describe loafing on the puzzle, not better performance.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "7b.q.unusually_cruel_volunteers",
+      "topic": "social_influence",
+      "subtopic": "Obedience to authority",
+      "prompt": "In a study, 54% of volunteers at an archive follow a manager's order to shred what they think are a stranger's only family photos. A critic says, “Those volunteers must have been unusually cruel.” Which finding would weaken the critic's claim the most?",
+      "options": {
+        "a": "Only 18% of similar volunteers obey if given an hour to think first",
+        "b": "The volunteers who obeyed score higher than others on a test of cruelty",
+        "c": "Most of the volunteers who obeyed say that they would do so again",
+        "d": "The same volunteers obey just as often when tested a year later"
+      },
+      "key": "a",
+      "hint": "The critic is pointing to the kind of people they were. What result would point somewhere else?",
+      "explanation": "If obedience came mainly from cruel personalities, similar people should obey about as often with or without time to think. A large drop when only the situation changes suggests that the situation has a strong effect. Higher cruelty scores would support the critic. Obeying again a year later would also fit a lasting trait.",
+      "sources": [
+        "os_psy_12_4",
+        "os_psy_12_1"
+      ]
+    },
+    {
+      "id": "7b.q.sinking_wells",
+      "topic": "group_decisions",
+      "subtopic": "Social traps",
+      "prompt": "Every farm in a valley pumps water from the same underground supply. Each farm gains by pumping a little more. If they all do, the supply will run dry, which nobody wants, but no farm dares to cut back alone. What is this situation called?",
+      "options": {
+        "a": "Social loafing",
+        "b": "Groupthink",
+        "c": "Group polarization",
+        "d": "A social trap"
+      },
+      "key": "d",
+      "hint": "Compare what is good for one farm this year with what is good for the whole valley later.",
+      "explanation": "In a social trap, people act in ways that end up working against their own long-term interest, and the pattern is hard to escape once it has begun. In groupthink, members would hide their doubts to protect harmony. Loafing is trying less because your share of the work can't be seen, and here every farm is pumping hard.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "7b.q.said_at_the_meeting",
+      "topic": "group_decisions",
+      "subtopic": "Recognizing groupthink",
+      "prompt": "Four remarks are made while an expedition team plans a climb. Which one is the clearest warning sign of groupthink?",
+      "options": {
+        "a": "“Two of us disagree, so let's hear both sides before we go on.”",
+        "b": "“This team has never failed, so we don't need a backup plan.”",
+        "c": "“I don't know the weather there, so I'll ask a local guide.”",
+        "d": "“I still like my route better, but I'll accept the vote.”"
+      },
+      "key": "b",
+      "hint": "Which remark would make it harder for the team to notice a problem?",
+      "explanation": "Believing that the group can't fail is a symptom of groupthink, and planning for the worst is one of the ways to avoid it. Hearing both sides and asking an outsider both bring in other views. A member who openly disagrees and then accepts a vote isn't hiding their doubts.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "7b.q.everyone_must_agree",
+      "topic": "group_decisions",
+      "subtopic": "Leadership styles",
+      "prompt": "The leader of a volunteer group never acts until all of the members have been heard and most of them agree. Members like the leader a great deal. In which situation would this style of leadership be the biggest drawback?",
+      "options": {
+        "a": "A choice between three places for next year's trip",
+        "b": "A new set of rules that members will have to follow",
+        "c": "A gas leak that calls for action within a minute",
+        "d": "A disagreement over which charity should get a gift"
+      },
+      "key": "c",
+      "hint": "What does it cost a group to listen to everyone first?",
+      "explanation": "This is democratic leadership. People often like it, but reaching agreement takes time, which a gas leak doesn't allow. An authoritarian leader, who simply gives orders, suits decisions that must be made quickly. In the other three cases there is time to talk, and members' support is valuable.",
+      "sources": [
+        "os_soc_6_2"
+      ]
+    },
+    {
+      "id": "7b.q.tenants_group_grows",
+      "topic": "group_decisions",
+      "subtopic": "Group size",
+      "prompt": "A tenants' group grows from 6 neighbors to 300 people across the city. Based on what sociologists say about group size, what trade-off should its founders expect?",
+      "options": {
+        "a": "Closer ties between members, but less power over landlords",
+        "b": "Closer ties between members, and more power over landlords",
+        "c": "More power over landlords, but a higher risk of splitting up",
+        "d": "Less power over landlords, and a higher risk of splitting up"
+      },
+      "key": "c",
+      "hint": "Take the two effects one at a time: what can 300 people do that 6 can't, and what do 6 people have that 300 don't?",
+      "explanation": "Larger groups draw more attention and can put more pressure behind a goal. They also risk division and a loss of closeness, because not everyone can know everyone else or join one conversation. Small groups tend to be the reverse: tightly knit, but easily ignored.",
+      "sources": [
+        "os_soc_6_2"
+      ]
+    },
+    {
+      "id": "7b.q.testing_the_leaders_voice",
+      "topic": "group_decisions",
+      "subtopic": "Preventing groupthink",
+      "prompt": "Researchers think that hearing the leader's opinion first makes members less willing to disagree. Which study would test this idea best?",
+      "options": {
+        "a": "Compare groups that have a popular leader with groups that have a disliked one",
+        "b": "Ask members after each meeting whether the leader had changed their minds",
+        "c": "Count disagreements in groups whose leaders usually prefer to speak first",
+        "d": "Assign leaders by chance to speak first or last, and count the disagreements"
+      },
+      "key": "d",
+      "hint": "What should be the only difference between the groups that are compared?",
+      "explanation": "Assigning the order by chance means that the groups should differ, on average, only in when the leader speaks. A difference in disagreement can then be put down to the order. Leaders who usually choose to speak first may also be more forceful in other ways, so watching them can't separate the two causes. Members may not notice, or admit, that they were swayed.",
+      "sources": [
+        "os_psy_12_4",
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "7b.q.read_every_sign",
+      "topic": "norms_and_deviance",
+      "subtopic": "Formal and informal norms",
+      "prompt": "Before a trip abroad, a visitor studies the country's laws, the rules of its trains and the signs in its museums. Even so, the visitor keeps upsetting people at dinners by sitting down too early and leaving too soon. What is the best explanation?",
+      "options": {
+        "a": "The visitor broke informal norms, which people learn mostly by watching",
+        "b": "The visitor broke formal norms, which are written but seldom enforced",
+        "c": "The visitor broke mores, which are written into law in most countries",
+        "d": "The visitor broke no norms, because no law covers how people have dinner"
+      },
+      "key": "a",
+      "hint": "Where could the visitor have looked up the rules that they broke?",
+      "explanation": "Laws, train rules and museum signs are formal norms: they're written down. Expectations about when to sit or leave are informal. They're unwritten, so newcomers find them hard to learn except by watching others. A rule doesn't have to be a law to count as a norm.",
+      "sources": [
+        "os_soc_3_2"
+      ]
+    },
+    {
+      "id": "7b.q.stuck_on_the_train",
+      "topic": "norms_and_deviance",
+      "subtopic": "Explaining crowd behavior",
+      "prompt": "A storm strands a train overnight. Strangers begin talking in small groups. Soon they agree that it's fine to open the closed snack car and share the food, with children eating first. How would emergent norm theory explain this?",
+      "options": {
+        "a": "Being in a crowd took away the passengers' ability to think clearly",
+        "b": "The passengers worked out new rules to fit an unfamiliar situation",
+        "c": "The passengers had weak ties to society even before the storm began",
+        "d": "A few passengers gave orders, and the others obeyed to avoid trouble"
+      },
+      "key": "b",
+      "hint": "Did the passengers act without rules, or did the rules change?",
+      "explanation": "Emergent norm theory says that when usual rules no longer fit, people interact and develop new ones that seem reasonable. Letting children eat first shows that the crowd was following a rule, not acting blindly. Picturing crowds as irrational is an older view, which this theory rejects.",
+      "sources": [
+        "os_soc_21_1"
+      ]
+    },
+    {
+      "id": "7b.q.last_bus_canceled",
+      "topic": "norms_and_deviance",
+      "subtopic": "Types of crowds",
+      "prompt": "Forty people wait at a bus stop, each looking at a phone. Then a sign says that the last bus is canceled. They begin to talk, and march together to the company's office to demand a ride home. In Turner and Killian's terms, how has the crowd changed?",
+      "options": {
+        "a": "From a conventional crowd to an expressive crowd",
+        "b": "From a casual crowd to a conventional crowd",
+        "c": "From a casual crowd to an acting crowd",
+        "d": "From an expressive crowd to an acting crowd"
+      },
+      "key": "c",
+      "hint": "Describe what the people have in common before the sign changes, and what they have in common after it.",
+      "explanation": "At first the people share only a place and hardly interact, which makes them a casual crowd. Marching to demand a ride gives them a specific goal, so they become an acting crowd. A conventional crowd gathers for a regular, scheduled event, such as a service. An expressive crowd gathers to share emotion, as at a wedding. The marchers may be angry, but it's the goal that defines them.",
+      "sources": [
+        "os_soc_21_1"
+      ]
+    },
+    {
+      "id": "7b.q.sudden_oil_wealth",
+      "topic": "norms_and_deviance",
+      "subtopic": "Anomie",
+      "prompt": "Oil is found in a quiet region, and within two years most families are rich. The old expectations about work, marriage and helping neighbors no longer seem to apply, and nothing has replaced them. Many people say that they feel adrift. Which of Durkheim's ideas fits best?",
+      "options": {
+        "a": "Mechanical solidarity",
+        "b": "Collective conscience",
+        "c": "Organic solidarity",
+        "d": "Anomie"
+      },
+      "key": "d",
+      "hint": "What has happened to the shared rules, and does it matter that the change brought good fortune?",
+      "explanation": "Anomie is a state in which shared norms have weakened, so people lack clear guidance. A sudden rise in the economy can bring it on, not only a collapse. The collective conscience is the shared beliefs themselves, which are what has faded here. Both kinds of solidarity describe what holds a society together.",
+      "sources": [
+        "os_soc_4_2"
+      ]
+    },
+    {
+      "id": "7b.q.who_watches_the_street",
+      "topic": "norms_and_deviance",
+      "subtopic": "Comparing theories of deviance",
+      "prompt": "Two neighborhoods have the same average income and the same share of people out of work. In one, neighbors know each other and keep an eye on the street. In the other, most people move away within a year, and nobody steps in when there's trouble. Crime is much higher in the second. Which theory does this support most directly?",
+      "options": {
+        "a": "Strain theory, because people there can't reach the goal of wealth",
+        "b": "Social disorganization theory, because community ties there are weak",
+        "c": "Labeling theory, because people there are treated as criminals",
+        "d": "Conflict theory, because the powerful decide what counts as a crime"
+      },
+      "key": "b",
+      "hint": "List what the two neighborhoods share. What is left to explain the difference?",
+      "explanation": "Social disorganization theory expects more crime where social ties are weak and nobody exercises social control. That is the difference between these neighborhoods. Strain theory points to blocked paths to success, but income and jobs are the same in both. Nothing is said about labels or about who makes the laws.",
+      "sources": [
+        "os_soc_7_2"
+      ]
+    },
+    {
+      "id": "7b.q.festival_nobody_teaches",
+      "topic": "socialization",
+      "subtopic": "Why socialization matters",
+      "prompt": "On a small island, a yearly boat festival has its own songs, food and rules. The older people stop teaching these things, and the children spend their time on other activities. What will most likely happen to this part of the culture, and what does that show about socialization?",
+      "options": {
+        "a": "It will fade, because a culture lasts only if new members learn it",
+        "b": "It will return in the children, because culture is passed on through genes",
+        "c": "It will carry on unchanged, because the boats themselves are still there",
+        "d": "It will fade, because children can't learn customs that are very old"
+      },
+      "key": "a",
+      "hint": "How did the older people come to know the songs and rules in the first place?",
+      "explanation": "A culture survives by being taught to each new generation. If the songs and rules aren't passed on, they are lost, even if objects such as the boats remain. Children can learn old customs perfectly well. The problem here is that nobody is teaching them.",
+      "sources": [
+        "os_soc_5_2"
+      ]
+    },
+    {
+      "id": "7b.q.twins_in_two_countries",
+      "topic": "socialization",
+      "subtopic": "Nature and nurture",
+      "prompt": "Identical twins were adopted as babies by families in different countries. Researchers meet them at age 30. Which finding points most directly to the effect of socialization?",
+      "options": {
+        "a": "Both twins get restless when they have to sit still for a long time",
+        "b": "One twin bows to greet people, and the other always shakes hands",
+        "c": "One twin is taller, because of better food during early childhood",
+        "d": "Both twins laugh in the same way and wave their hands as they talk"
+      },
+      "key": "b",
+      "hint": "Look for a finding that genes can't explain. Then ask whether it was learned from other people.",
+      "explanation": "The twins have the same genes, so likenesses between them point toward nature and differences point toward their surroundings. Of the two differences, only the greeting was learned from other people, which is what socialization means. Nutrition is part of the environment too, but better food isn't social learning.",
+      "sources": [
+        "os_soc_5_2",
+        "os_psy_9_3"
+      ]
+    },
+    {
+      "id": "7b.q.scanner_and_first_names",
+      "topic": "socialization",
+      "subtopic": "Agents of socialization",
+      "prompt": "In the first week at a warehouse, a new worker learns to use the scanner and the forklift. A month later, the worker still isn't sure whether it's all right to call the manager by first name or to eat lunch alone. What part of workplace socialization is unfinished?",
+      "options": {
+        "a": "Learning the material culture of the workplace",
+        "b": "Learning the hidden curriculum taught by schools",
+        "c": "Learning the role of a parent or other caregiver",
+        "d": "Learning the nonmaterial culture of the workplace"
+      },
+      "key": "d",
+      "hint": "Sort what the worker has learned and what they haven't. What kind of thing is in each group?",
+      "explanation": "Material culture is the objects that a group uses, such as the scanner, and the worker has learned those. Nonmaterial culture includes the group's norms and expectations, such as how to speak to a manager. The hidden curriculum is also about unspoken lessons, but that term is used for what schools teach.",
+      "sources": [
+        "os_soc_5_3"
+      ]
+    },
+    {
+      "id": "7b.q.waiting_at_the_door",
+      "topic": "socialization",
+      "subtopic": "Resocialization",
+      "prompt": "After 20 years in prison, a person is released. For weeks they stop at every door and wait for someone to open it, and they find it hard to choose what to eat. Why is adjusting to life outside likely to be more stressful than, say, learning the customs of a new job?",
+      "options": {
+        "a": "Adults can no longer take in new norms once they have left school",
+        "b": "Life outside has far fewer norms than life inside a prison does",
+        "c": "Habits that worked for years have to be unlearned, not just added to",
+        "d": "Prisons teach people nothing, so every skill has to be learned"
+      },
+      "key": "c",
+      "hint": "Where did the habit of waiting at doors come from, and did it once make sense?",
+      "explanation": "This is resocialization: old behavior that suited a former setting must be dropped because the rules have changed. Unlearning habits that have become second nature makes it harder than ordinary socialization. Prison did teach this person something, which is why they wait at doors. Socialization goes on throughout life, so age doesn't prevent it.",
+      "sources": [
+        "os_soc_5_4"
+      ]
+    },
+    {
+      "id": "7b.q.still_at_home_at_25",
+      "topic": "socialization",
+      "subtopic": "Socialization across life",
+      "prompt": "Two healthy 25-year-olds live with their parents in different countries. In one country, people say that this one is behind in life. In the other, people see nothing unusual. Which idea explains the different reactions best?",
+      "options": {
+        "a": "Each society has its own expectations about what to do by what age",
+        "b": "People mature biologically at different ages in the two countries",
+        "c": "Socialization ends at 18 in one of the countries but not in the other",
+        "d": "The two people have gone through different stages of moral reasoning"
+      },
+      "key": "a",
+      "hint": "The two people are doing the same thing. What are the people around them comparing it with?",
+      "explanation": "Societies have age norms: shared expectations about when people should finish school, leave home or start a family. The same life can look late by one set of norms and ordinary by another. Nothing suggests that the two people differ in biology, and socialization continues all through life in every society.",
+      "sources": [
+        "os_soc_5_4"
       ]
     }
   ]
