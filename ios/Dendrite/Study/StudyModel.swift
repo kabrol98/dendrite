@@ -300,7 +300,15 @@ final class StudyModel {
         // Off first, so new questions never start arriving again after an erase.
         let before = topUps.record
         guard topUps.save({ $0.turnOff() }) else { saveFailed = true; return }
-        guard write({ try store.deleteAll(); try prepare() }) else { topUps.save { $0 = before }; return }
+        do { try store.deleteAll() } catch {
+            topUps.save { $0 = before }
+            saveFailed = true
+            return
+        }
+        // The data is gone now, so this counts as erased even if setting up again fails. The next launch does that too.
+        preferences = Preferences()
+        show(StudySnapshot(curriculum: Self.startingCurriculum))
+        try? prepare()
         generation += 1
     }
 

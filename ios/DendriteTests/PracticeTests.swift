@@ -363,6 +363,27 @@ import Testing
         #expect(model.report?.items.map(ReportPage.answer) == ["Your answer: 11", "Your answer, after a hint: 12", "Your answer: 10\nCorrect answer: 13"])
     }
 
+    @Test func erasingIsDoneEvenIfSettingUpAgainFails() throws {
+        let study = try study()
+        #expect(study.logLesson("Cell cycle"))
+        try edit("CREATE TRIGGER full BEFORE INSERT ON settings BEGIN SELECT RAISE(ABORT, 'full'); END")
+        study.eraseEverything()
+        #expect(study.generation == 1 && !study.saveFailed, "it must not say that nothing changed")
+        #expect(study.history.entries.isEmpty && study.curriculum == StudyModel.startingCurriculum && study.preferences == Preferences())
+        try edit("DROP TRIGGER full")
+        let again = try self.study()
+        #expect(again.history.entries.isEmpty && again.curriculum == StudyModel.startingCurriculum && again.logLesson("Translation"))
+    }
+
+    @Test func anEraseThatFailsChangesNothing() throws {
+        let study = try study()
+        #expect(study.logLesson("Cell cycle"))
+        let before = study.history.entries.count
+        try edit("CREATE TRIGGER stuck BEFORE DELETE ON topics BEGIN SELECT RAISE(ABORT, 'stuck'); END")
+        study.eraseEverything()
+        #expect(study.generation == 0 && study.saveFailed && study.history.entries.count == before)
+    }
+
     @Test func backupsSayWhenRecordsOnThisIPadCannotBeRead() throws {
         let model = try launch()
         model.start("enzymes", .five)
