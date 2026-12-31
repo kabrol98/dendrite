@@ -12,7 +12,7 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Student app, version 0.1 | Today, Tutor, Recall and Progress work. Runs on both iPads with live ChatGPT. | [App](../ios/README.md), [design notes](design/README.md) |
 | Core logic and storage | Used by the app; tested on macOS and in the simulator | [Package](../Packages/DendriteCore) |
 | Amino acid deck | 20 structures and 40 code cards. Fact-checked, but stays "pending human review" until the student has used it. | [Deck](../curriculum/amino_acids.json), [drawings](../curriculum/amino_acid_structures.json), [review sheet](../curriculum/amino_acids_review.md) |
-| Backup export and import | Saving works on an iPad. Restoring has only been tried in the simulator, including after a reinstall. | [Stored data](../ios/README.md#stored-data) |
+| Backup export and import | Saving and restoring work on an iPad. Restoring after a reinstall has only been tried in the simulator, and restoring under another bundle ID is untested. | [Stored data](../ios/README.md#stored-data) |
 | TestFlight rehearsal | Not started; waiting on Apple Developer enrollment | [Task](tasks/001-release.md) |
 | CI | Runs the tests and an unsigned Release build on every pull request | [Workflow](../.github/workflows/tests.yml) |
 
@@ -24,7 +24,7 @@ Done on both iPads. [The results](tasks/000-results.md) list what is still unkno
 
 ## Next work
 
-1. **TestFlight rehearsal** as soon as enrollment is done. Choose the permanent bundle ID and try a restore on an iPad first. It needs the student's iPad, which is available only for a short time, so it comes before more features.
+1. **TestFlight rehearsal** as soon as enrollment is done. Move the history from the test build with a backup. It needs the student's iPad, which is available only for a short time, so it comes before more features.
 2. **Test version 0.1** with VoiceOver, a hardware keyboard and iPadOS 17.
 
 ## Decisions already made

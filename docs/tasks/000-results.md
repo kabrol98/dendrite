@@ -128,7 +128,7 @@ The owner was given the checks below and reported that everything worked, withou
 ### Still unknown
 
 - How the app behaves when a Plus plan reaches its five-hour usage limit. Pro does not have that limit.
-- Restoring a backup on a physical iPad, or into an app with another bundle ID.
+- Restoring a backup into an app with another bundle ID. The owner restored one on their own iPad into the same app, and it worked.
 - Real token expiry and refresh, and whether OpenAI rejects a token after Disconnect.
 - Whether the listener survives a real suspension. Tests stop it on purpose.
 - Whether OpenAI's preview flow changes. Recheck its pages before release.
