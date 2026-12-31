@@ -102,6 +102,7 @@ struct RootView: View {
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
     @Environment(\.scenePhase) private var scenePhase
+    @State private var isKeyboardUp = false
 
     /// Tests pass the last two, to see what the screens do to them.
     init(study: StudyModel, account: AppModel, navigation: Navigation = Navigation(), models: ScreenModels? = nil) {
@@ -127,8 +128,13 @@ struct RootView: View {
         VStack(spacing: 0) {
             header
             screen.frame(maxWidth: .infinity, maxHeight: .infinity)
-            if isCompact { tabs.padding(.vertical, 6).frame(maxWidth: .infinity).background(Color.paper).overlay(alignment: .top) { Color.line.frame(height: 1) } }
+                // The button that led here is gone, and something else is in its place.
+                .ignoresTapsAtFirst(navigation.destination).ignoresTapsAtFirst([navigation.showsPractice, navigation.showsTopics])
+            // Above the keyboard it would cover what is being typed.
+            if isCompact, !isKeyboardUp { tabs.padding(.vertical, 6).frame(maxWidth: .infinity).background(Color.paper).overlay(alignment: .top) { Color.line.frame(height: 1) } }
         }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { isKeyboardUp = Self.isOnScreenKeyboard($0) }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in isKeyboardUp = false }
         .background(Color.canvas)
         .foregroundStyle(Color.ink)
         .tint(.evergreen)
@@ -185,6 +191,12 @@ struct RootView: View {
         }
     }
 
+    /// Not the shortcut bar of a hardware keyboard, nor another app's keyboard.
+    private static func isOnScreenKeyboard(_ note: Notification) -> Bool {
+        let frame = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect ?? .zero
+        return frame.height > 150 && note.userInfo?[UIResponder.keyboardIsLocalUserInfoKey] as? Bool != false
+    }
+
     private var header: some View {
         HStack(spacing: 12) {
             HStack(spacing: 7) {
@@ -193,7 +205,11 @@ struct RootView: View {
             }
             .accessibilityElement(children: .combine).accessibilityAddTraits(.isHeader)
             Spacer(minLength: 8)
-            if !isCompact { tabs; Spacer(minLength: 8) }
+            if !isCompact {
+                // Portrait on a small iPad has less room. A name never breaks in the middle.
+                ViewThatFits(in: .horizontal) { tabs; tabs(padding: 8); tabs(padding: 4, isStacked: true) }
+                Spacer(minLength: 8)
+            }
             Button { navigation.sheet = .profile } label: {
                 Image(systemName: "person").font(.title3).frame(width: 46, height: 46).background(Color(hex: 0xF5DFCC), in: .circle)
             }
@@ -206,20 +222,22 @@ struct RootView: View {
         .overlay(alignment: .bottom) { Color(hex: 0xDEDFD5).frame(height: 1) }
     }
 
-    private var tabs: some View {
+    private var tabs: some View { tabs(padding: isCompact ? 4 : 16, isStacked: isCompact) }
+
+    private func tabs(padding: CGFloat, isStacked: Bool = false) -> some View {
         HStack(spacing: 4) {
             ForEach(Array(Destination.allCases.enumerated()), id: \.element) { index, item in
                 let isSelected = navigation.destination == item
                 Button { navigation.destination = item } label: {
                     Group {
-                        if isCompact {
+                        if isStacked {
                             VStack(spacing: 3) { Image(systemName: item.icon); Text(item.rawValue).font(.caption).lineLimit(1).minimumScaleFactor(0.5) }
                                 .frame(maxWidth: .infinity)
                         } else {
-                            Label(item.rawValue, systemImage: item.icon).font(.callout.weight(.semibold))
+                            Label(item.rawValue, systemImage: item.icon).font(.callout.weight(.semibold)).lineLimit(1)
                         }
                     }
-                    .padding(.horizontal, isCompact ? 4 : 16).frame(minHeight: 46)
+                    .padding(.horizontal, padding).frame(minHeight: 46)
                     .background(isSelected ? Color.chosen : .clear, in: .capsule).contentShape(.capsule)
                 }
                 .buttonStyle(.plain).hoverEffect()

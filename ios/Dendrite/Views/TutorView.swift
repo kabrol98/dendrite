@@ -22,7 +22,7 @@ struct TutorView: View {
                     VStack(alignment: .leading, spacing: 12) { title; controls }
                 }
                 picker
-                Columns(ratio: 1.3) { lesson } trailing: { scratchpad }
+                Columns(ratio: 1.3) { lesson.ignoresTapsAtFirst(tutor.progress) } trailing: { scratchpad }
                 Conversation(study: study, account: account, tutor: tutor, connect: { navigation.sheet = .profile }) { withAnimation { scroll.scrollTo(Conversation.composerID, anchor: .bottom) } }
             }
             // An explanation or hint can open below the edge of the screen.
@@ -134,6 +134,7 @@ struct TutorView: View {
             }
             nextStep
         }
+        .fixedSize(horizontal: false, vertical: true)
         .card()
     }
 
@@ -284,6 +285,8 @@ struct Conversation: View {
                 }
                 .buttonStyle(.plain).hoverEffect().disabled(!canPress).keyboardShortcut(.return)
                 .accessibilityLabel(tutor.isReplying ? "Stop" : "Send").padding(8)
+                // Stop takes the place of Send.
+                .ignoresTapsAtFirst(tutor.isReplying)
             }
             .background(.white, in: .rect(cornerRadius: 14))
             .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color(hex: 0xC9D2C6)) }

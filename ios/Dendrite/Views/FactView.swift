@@ -23,6 +23,8 @@ struct FactExercise: View {
             Divider()
             lists
         }
+        // Links, ratings and the next card's buttons take the place of what was tapped.
+        .ignoresTapsAtFirst(model.card?.id).ignoresTapsAtFirst(model.result).ignoresTapsAtFirst(model.isRevealed).ignoresTapsAtFirst(model.notice)
         // Cards can become due while another screen is open.
         .onAppear { model.refresh() }
         .onChange(of: model.notice) { _, notice in if let notice { AccessibilityNotification.Announcement(notice.text).post() } }
@@ -225,6 +227,8 @@ struct HiddenList: View {
                     } header: { if let title = section.title { Text(title) } } footer: { Text(section.footer) }
                 }
             }
+            // The next row moves up under the finger.
+            .ignoresTapsAtFirst(sections.flatMap(\.rows).map(\.id))
             .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
@@ -303,6 +307,8 @@ private struct FactRows: View {
                     FactButtons(actions: model.listActions(card))
                 }
                 .padding(.vertical, 6)
+                // "Add to my reviews" turns into "Remove from my reviews".
+                .ignoresTapsAtFirst(model.listActions(card).map(\.title))
             } label: {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(verbatim: card.prompt)

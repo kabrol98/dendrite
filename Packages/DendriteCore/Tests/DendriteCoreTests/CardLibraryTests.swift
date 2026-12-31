@@ -197,4 +197,16 @@ private func edited(_ json: String, _ old: String, _ new: String) -> Data {
         #expect(library.search("michaélis").map(\.id) == library.search("Michaelis").map(\.id) && !library.search("michaelis").isEmpty)
         #expect(library.search("  ").isEmpty && library.search("michaelis zzzz").isEmpty)
     }
+
+    @Test(arguments: [("krebs", "citric_acid_cycle"), ("TCA", "citric_acid_cycle"), ("Ohm's law", "resistance"), ("Freud", "personality")])
+    func searchFindsEveryCardOfATopicByAnEverydayName(_ text: String, _ topicID: String) throws {
+        let found = library.search(text).map(\.id), topic = library.cards(topicID: topicID, includingSubtopics: false).map(\.id)
+        #expect(!topic.isEmpty && Set(found).isSuperset(of: topic) && Set(found).count == found.count, "\(text)")
+    }
+
+    @Test func cardsWithTheWordsComeBeforeTheRestOfATopic() throws {
+        let found = library.search("krebs"), first = try #require(found.first)
+        #expect((first.prompt + first.answer).localizedCaseInsensitiveContains("krebs"))
+        #expect(!(found.last!.prompt + found.last!.answer).localizedCaseInsensitiveContains("krebs"))
+    }
 }
