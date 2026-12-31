@@ -64,7 +64,9 @@ import UIKit
     /// What Today shows. Waits for a row that is always there, so an empty screen cannot pass.
     private func today(_ starter: StarterBank) throws -> [String] {
         _ = try show(starter)
-        for _ in 0..<20 where !labels().contains(where: { $0.contains("Amino acid recall") }) { update() }
+        // A busy machine can take several seconds to start describing views.
+        let deadline = Date.now.addingTimeInterval(60)
+        while !labels().contains(where: { $0.contains("Amino acid recall") }), .now < deadline { update() }
         let labels = labels()
         try #require(labels.contains { $0.contains("Amino acid recall") })
         return labels
