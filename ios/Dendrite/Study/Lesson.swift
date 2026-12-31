@@ -19,6 +19,13 @@ enum Lesson: String, CaseIterable {
         case .operons: "bacterial operon control: negative or positive (repressor or activator), and inducible or repressible (what the small molecule does to transcription)"
         }
     }
+    /// Syllabus topics whose bank questions follow on from the lesson, the closest first.
+    var practiceTopicIDs: [String] {
+        switch self {
+        case .geneExpression: ["gene_regulation", "translation", "transcription"]
+        case .operons: ["gene_regulation"]
+        }
+    }
     var steps: [LessonStep] {
         switch self {
         case .geneExpression: [GeneExpressionLesson.question, GeneExpressionLesson.followUp]

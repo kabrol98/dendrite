@@ -6,6 +6,8 @@ struct TutorView: View {
     let study: StudyModel
     let account: AppModel
     let tutor: TutorModel
+    let lessons: [TutorModel]
+    let sessions: PracticeModel
     @Environment(Navigation.self) private var navigation
     @State private var confirmsRestart = false
 
@@ -13,19 +15,19 @@ struct TutorView: View {
         ScrollViewReader { scroll in
             Page {
                 ViewThatFits(in: .horizontal) {
-                    HStack { title; Spacer(); controls }
+                    HStack { title; Spacer(); controls.fixedSize(horizontal: true, vertical: false) }
                     VStack(alignment: .leading, spacing: 12) { title; controls }
                 }
                 picker
                 Columns(ratio: 1.3) { lesson } trailing: { scratchpad }
-                Conversation(study: study, account: account, tutor: tutor) { withAnimation { scroll.scrollTo(Conversation.composerID, anchor: .bottom) } }
+                Conversation(study: study, account: account, tutor: tutor, connect: { navigation.sheet = .profile }) { withAnimation { scroll.scrollTo(Conversation.composerID, anchor: .bottom) } }
             }
             // An explanation or hint can open below the edge of the screen.
             .onChange(of: tutor.progress) { old, new in
                 guard let step = tutor.lesson.steps.first(where: {
                     old.answers[$0.id] != new.answers[$0.id] || old.hinted.contains($0.id) != new.hinted.contains($0.id)
                 }) else { return }
-                withAnimation { scroll.scrollTo(step.replyID) }
+                withAnimation { scroll.scrollTo(new.answers != old.answers && tutor.isAtEnd ? NextStep.id : step.replyID) }
             }
         }
     }
@@ -42,7 +44,6 @@ struct TutorView: View {
                 } message: { Text("This clears the page, scratchpad and conversation. Your answers stay in your history.") }
         }
         .buttonStyle(.quiet)
-        .fixedSize(horizontal: true, vertical: false)
     }
 
     private var picker: some View {
@@ -84,6 +85,7 @@ struct TutorView: View {
                 Text("All \(steps.count) done").font(.display(25)).accessibilityAddTraits(.isHeader)
                 Text(OperonLesson.summary)
             }
+            nextStep
         }
         .fixedSize(horizontal: false, vertical: true)
         .card()
@@ -100,7 +102,14 @@ struct TutorView: View {
                     Button("Hint") { tutor.showHint(GeneExpressionLesson.question) }
                 }
                 Button("How does this connect?") { tutor.showConnection() }
-                Button("Try a follow-up") { tutor.showFollowUp() }
+                if !tutor.progress.showsFollowUp {
+                    // The next thing to do once the question is answered.
+                    if tutor.progress.answers[GeneExpressionLesson.question.id] != nil {
+                        Button("Try a follow-up") { tutor.showFollowUp() }.buttonStyle(.primary)
+                    } else {
+                        Button("Try a follow-up") { tutor.showFollowUp() }
+                    }
+                }
             }
             .buttonStyle(.quiet)
             if tutor.progress.showsConnection { Reply(GeneExpressionLesson.connection) }
@@ -112,8 +121,13 @@ struct TutorView: View {
                     Button("Hint") { tutor.showHint(GeneExpressionLesson.followUp) }.buttonStyle(.quiet)
                 }
             }
+            nextStep
         }
         .card()
+    }
+
+    @ViewBuilder private var nextStep: some View {
+        if tutor.isAtEnd { NextStep(step: .after(tutor.lesson, lessons: lessons, sessions: sessions), sessions: sessions) }
     }
 
     private var premise: String {
@@ -177,14 +191,15 @@ private struct StepView: View {
 }
 
 /// Free questions to the tutor. The only part of the screen that needs a connection.
-private struct Conversation: View {
+struct Conversation: View {
     let study: StudyModel
     let account: AppModel
-    @Bindable var tutor: TutorModel
+    @Bindable var tutor: TutorChat
     @Environment(Navigation.self) private var navigation
     @State private var photo: PhotosPickerItem?
     @State private var photoFailed = false
     @FocusState private var isTyping: Bool
+    let connect: () -> Void
     /// Brings the text field, and the reply above it, into view.
     let showComposer: () -> Void
     static let composerID = "composer"
@@ -203,18 +218,18 @@ private struct Conversation: View {
             if let notice = tutor.notice { Label(notice, systemImage: "info.circle").foregroundStyle(Color.sideChain).accessibilityIdentifier("tutor-notice") }
             composer.id(Self.composerID)
             if tutor.isTooLong {
-                Label("That’s \(tutor.draft.count.formatted()) characters. Shorten it to \(TutorModel.maximumDraft.formatted()) to send it.", systemImage: "exclamationmark.circle").foregroundStyle(Color.sideChain)
+                Label("That’s \(tutor.draft.count.formatted()) characters. Shorten it to \(TutorChat.maximumDraft.formatted()) to send it.", systemImage: "exclamationmark.circle").foregroundStyle(Color.sideChain)
             }
             if isConnected {
                 Text(account.mode == .mock
                     ? "Demo mode. Nothing leaves this iPad."
-                    : "Sending shares this conversation, your tutor’s name, any screenshot you attach and up to three notes from your study history with OpenAI. It uses your ChatGPT plan.")
+                    : tutor.disclosure)
                     .font(.footnote).foregroundStyle(Color.quiet)
             } else {
                 Label("Connect ChatGPT to ask questions. Everything else works without it, and your draft is saved.", systemImage: "bolt.horizontal.circle").foregroundStyle(Color.quiet)
-                Button("Connect ChatGPT") { navigation.sheet = .profile }.buttonStyle(.quiet)
+                Button("Connect ChatGPT", action: connect).buttonStyle(.quiet)
             }
-            Button("See which topics \(study.preferences.tutorName) can use", systemImage: "point.3.connected.trianglepath.dotted") { navigation.openTopics() }.buttonStyle(.quiet)
+            if tutor.usesHistory { Button("See which topics \(study.preferences.tutorName) can use", systemImage: "point.3.connected.trianglepath.dotted") { navigation.openTopics() }.buttonStyle(.quiet) }
         }
         .card()
         .onChange(of: tutor.messages.last?.text) { showComposer() }
@@ -245,7 +260,7 @@ private struct Conversation: View {
             if photoFailed { Text("That image could not be read. Try another one.").foregroundStyle(Color.sideChain) }
             // Send sits beside the text, so the keyboard never covers it.
             HStack(alignment: .bottom, spacing: 6) {
-                TextField("Ask about this lesson, or paste a question", text: $tutor.draft, axis: .vertical)
+                TextField(tutor.placeholder, text: $tutor.draft, axis: .vertical)
                     .lineLimit(2...8).padding(14)
                     .focused($isTyping).accessibilityIdentifier("tutor-draft")
                 Button { if tutor.isReplying { tutor.cancel() } else { isTyping = false; tutor.send() } } label: {

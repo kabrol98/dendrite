@@ -42,7 +42,9 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/TopicMap` | Correcting topic connections, and what the tutor can use |
 | `Study/ReviewReason` | Why a card is showing, and the reviews coming up |
 | `Study/Lesson`, `Study/OperonLesson` | The lessons’ fixed text, answer keys and saved progress |
-| `Study/TutorModel` | One lesson’s answers and its tutor conversation |
+| `Study/TutorChat` | A tutor conversation: draft, messages and sending |
+| `Study/TutorModel`, `Study/LessonNextStep` | One lesson’s answers and conversation, and what to do after it |
+| `Study/QuestionChat` | A conversation about one answered session question |
 | `Study/ExamPlan`, `Study/PrepGoals` | Practice exams, and the goals suggested before each |
 | `Study/FactModel` | [Fact cards in Recall](../docs/tasks/004-fact-cards.md) |
 | `Study/SessionGenerator`, `Study/SessionPrompt` | [Source-checked study sessions](../docs/tasks/002-study-sessions.md). No screens yet |
@@ -67,6 +69,6 @@ Practice exams and their goals are one setting, `exam.plan`, with a version numb
 
 The Keychain holds the tokens, granted scopes, host ID, issued client ID and account subject. Items are device-only and do not sync. The email and name claims are not stored separately, but the retained ID token contains them. **Disconnect** removes the tokens and keeps the identifiers, so the next sign-in reuses the registration. iPadOS may keep Keychain items after the app is deleted, so disconnect first.
 
-A tutor question sends the conversation, the tutor's name, any attached screenshot and up to three notes from the study history. Ink is never sent.
+A tutor question sends the conversation, the tutor's name, any attached screenshot and up to three notes from the study history. From a study session it sends the practice question, its answer and explanation and the student's answer instead of the notes. Ink is never sent.
 
 The log takes only fixed text, numbers, and codes whose shape was checked. An unfamiliar provider code can therefore show as `unrecognized`.

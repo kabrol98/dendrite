@@ -50,6 +50,8 @@ private func questions(_ count: Int) -> String { "\(count) \(count == 1 ? "quest
 private struct PracticeChooser: View {
     let model: PracticeModel
     @Environment(Navigation.self) private var navigation
+    @Environment(\.horizontalSizeClass) private var width
+    @Environment(\.dynamicTypeSize) private var type
     @State private var topicID: String?
     @State private var length = PracticeLength.fifteen
     @State private var showsHidden = false
@@ -58,12 +60,18 @@ private struct PracticeChooser: View {
         // Worked out once, because a full bank has 139 topics.
         let groups = model.groups, rows = groups.flatMap(\.topics)
         // The student's choice, or the first topic with something to do.
-        let selected = rows.first { $0.id == topicID } ?? rows.first { $0.standing.unused + $0.standing.due > 0 } ?? rows.first
+        let selected = rows.first { $0.id == topicID ?? model.suggestedTopicID } ?? rows.first { $0.standing.unused + $0.standing.due > 0 } ?? rows.first
         Page {
             Button("Today", systemImage: "chevron.left") { navigation.destination = .today }.buttonStyle(.quiet).accessibilityLabel("Back to Today")
             Title("Study session")
             Notice(model: model)
-            Columns(ratio: 1.2) { topics(groups, selected?.id) } trailing: { time(selected) }
+            if width == .compact || type.isAccessibilitySize {
+                // One column. Below the topics, Start would be more than a hundred rows down.
+                time(selected)
+                topics(groups, selected?.id)
+            } else {
+                Columns(ratio: 1.2) { topics(groups, selected?.id) } trailing: { time(selected) }
+            }
             Flow {
                 if model.lastReported != nil { Button("Last report", systemImage: "list.bullet.clipboard") { model.showLastReport() } }
                 if !model.bank.hidden.isEmpty { Button("Hidden questions (\(model.bank.hidden.count))", systemImage: "eye.slash") { showsHidden = true } }
@@ -118,7 +126,10 @@ private struct PracticeChooser: View {
             Text("Time pauses when you leave, and you can always finish the question you’re on.").font(.footnote).foregroundStyle(Color.quiet)
             if let selected {
                 let standing = selected.standing
-                if standing.unused == 0 {
+                if standing.unused > 0 {
+                    // The selected topic can be far down the list.
+                    Text(selected.name).font(.body.weight(.semibold)).padding(.top, 4)
+                } else {
                     Text(standing.due > 0
                         ? "You’ve used every new question in \(selected.name). You can review \(questions(standing.due)) you missed."
                         : "You’ve used every new question in \(selected.name)." + (standing.waiting > 0 ? " \(questions(standing.waiting)) you missed can be reviewed tomorrow." : " Nothing needs review."))
@@ -147,6 +158,19 @@ private struct HiddenQuestions: View {
 }
 
 // MARK: Answering
+
+/// Opens the tutor on one answered question. Shows nothing until it has been answered.
+private struct AskButton: View {
+    let model: PracticeModel
+    let questionID: String
+    @Environment(Navigation.self) private var navigation
+
+    var body: some View {
+        if let answered = model.answered(questionID) {
+            Button("Ask \(model.tutorName)", systemImage: "text.bubble") { navigation.sheet = .question(answered) }.buttonStyle(.quiet)
+        }
+    }
+}
 
 private struct QuestionPage: View {
     let model: PracticeModel
@@ -211,6 +235,7 @@ private struct QuestionPage: View {
                     } else if !use.wasHinted {
                         Button("Hint", systemImage: "lightbulb") { model.showHint() }.buttonStyle(.quiet)
                     }
+                    AskButton(model: model, questionID: content.id)
                     Button("Looks wrong", systemImage: "flag") { model.hide(content.id) }.buttonStyle(.quiet)
                         .accessibilityHint("Hides this question and leaves it out of your results. You can bring it back.")
                 }
@@ -267,6 +292,7 @@ private struct OutOfQuestions: View {
 
 struct ReportPage: View {
     let model: PracticeModel
+    @Environment(\.dynamicTypeSize) private var type
 
     var body: some View {
         Page {
@@ -336,7 +362,10 @@ struct ReportPage: View {
             ForEach(items) { item in
                 if item.id != items.first?.id { Divider() }
                 let content = item.question.content
-                HStack(alignment: .top) {
+                // Buttons beside very large text would leave it a few letters wide.
+                let stacks = type.isAccessibilitySize
+                let row = stacks ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .top, spacing: 20))
+                row {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(verbatim: content.subtopic + (item.isNew ? "" : " · Review")).font(.body.weight(.semibold))
                         Text(verbatim: content.prompt)
@@ -344,9 +373,13 @@ struct ReportPage: View {
                     }
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityElement(children: .combine)
-                    Spacer(minLength: 12)
-                    Button("Looks wrong", systemImage: "flag") { model.hide(item.id) }.buttonStyle(.quiet).fixedSize()
-                        .accessibilityLabel("Looks wrong: \(content.prompt)")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    VStack(alignment: stacks ? .leading : .trailing, spacing: 10) {
+                        AskButton(model: model, questionID: item.id).accessibilityLabel("Ask \(model.tutorName): \(content.prompt)")
+                        Button("Looks wrong", systemImage: "flag") { model.hide(item.id) }.buttonStyle(.quiet)
+                            .accessibilityLabel("Looks wrong: \(content.prompt)")
+                    }
+                    .fixedSize()
                 }
             }
         }

@@ -200,6 +200,27 @@ import UIKit
         #expect(model.millisecondsLeft == 27 * 60_000)
     }
 
+    @Test func askingTheTutorPausesTheSessionAndReturnsToTheQuestion() throws {
+        let model = try show(.demo())
+        navigation.openPractice()
+        update()
+        model.start("enzymes", .thirty)
+        let question = try #require(model.question)
+        model.answer(question.content.keyID)
+        clock.advance(minutes: 1)
+        update()
+        navigation.sheet = .question(try #require(model.answered(question.id)))
+        update()
+        #expect(window.rootViewController?.presentedViewController != nil)
+        clock.advance(minutes: 5)
+        #expect(model.millisecondsLeft == 29 * 60_000)
+        navigation.sheet = nil
+        update()
+        clock.advance(minutes: 1)
+        #expect(model.millisecondsLeft == 28 * 60_000)
+        #expect(navigation.showsPractice && model.screen == .question && model.current?.questionID == question.id && model.current?.optionID != nil)
+    }
+
     @Test func returningAndMidnightUpdateTheDay() throws {
         let model = try show(.demo())
         clock.advance(days: 1)
