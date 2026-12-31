@@ -392,7 +392,8 @@ extension ExamPlanModel {
         }
         let days = pending.map { $0.daysUntilDue(at: now) }
         if days.allSatisfy({ now.localDay.adding(days: $0) > day }) { return GoalStep(note: "The rest come back after the exam.") }
-        return GoalStep(note: days.allSatisfy { $0 == 1 } ? "The rest come back tomorrow." : "The rest come back on a later day.")
+        if days.allSatisfy({ $0 == 1 }) { return GoalStep(note: "The rest come back tomorrow.") }
+        return GoalStep(note: "The rest come back \(days.allSatisfy { now.localDay.adding(days: $0) >= day } ? "on the day of the exam" : "on a later day").")
     }
 
     private func sessionStep(_ place: GoalPlace, _ open: Set<String>, _ day: LocalDay) -> GoalStep {

@@ -19,7 +19,7 @@ struct DendriteApp: App {
                 ContentUnavailableView {
                     Label("Your study data could not be opened", systemImage: "externaldrive.badge.exclamationmark")
                 } description: {
-                    Text("Nothing was deleted. Check TestFlight for an update, and don’t delete the app: that would erase everything since your last backup.\nVersion \(AppInfo.version)")
+                    Text("Nothing was deleted. If the iPad’s storage is almost full, free some space and try again. Otherwise check for an update. Don’t delete the app: that would erase everything since your last backup.\nVersion \(AppInfo.version)")
                 } actions: {
                     Button("Try again") { study = Self.open() }
                 }

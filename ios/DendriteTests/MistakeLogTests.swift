@@ -293,6 +293,16 @@ import Testing
         #expect(try study.store.setting(MistakeLogModel.draftsKey) == nil)
     }
 
+    @Test func aMistakeThatCannotBeReadIsCountedBesideBackups() throws {
+        let study = try study(), backup = BackupModel(study: study, folder: folder.appending(path: "work"))
+        _ = try logged(study)
+        backup.countUnreadable()
+        #expect(backup.unreadable == 0)
+        try edit("UPDATE mistake_entries SET reason = 'newer'")
+        backup.countUnreadable()
+        #expect(backup.unreadable == 1)
+    }
+
     @Test func aBackupCarriesDraftsAndADamagedOneIsIgnored() async throws {
         let (source, target) = (try study("source"), try study("target"))
         let (plan, exam) = try logged(source)

@@ -259,6 +259,7 @@ struct StructureMilestone: View {
             Text("Amino acid structures").font(.body.weight(.semibold))
             Text("Type each name from its structure.").font(.subheadline).foregroundStyle(Color.quiet)
         }
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 

@@ -233,6 +233,9 @@ final class PracticeModel {
         case .offerReview(let count):
             guard id == nil || save(hiding: id) else { return false }
             (current, screen) = (nil, .outOfQuestions(reviews: count))
+        case .nothingLeft where QuestionBank(record).reviews(at: moment).contains { $0.isDue && (session.coversAllTopics || $0.question.topicID == session.topicID) }:
+            // What it asked on an earlier day is due again, and a session never repeats a question, so a new one has to.
+            return finish(hiding: id)
         case .nothingLeft:
             guard id == nil || save(hiding: id) else { return false }
             (current, screen) = (nil, .outOfQuestions(reviews: 0))
