@@ -31,7 +31,7 @@ Record each in [the results](tasks/000-results.md). The owner's approval covered
 ## Next work
 
 1. **TestFlight rehearsal** as soon as enrollment is done. It needs the student's iPad, which is available only for a short time, so it comes before features.
-2. **Version 0.1.** The owner has been asked whether to start with plain screens before the mockups arrive, and has not answered. The recommendation was yes: amino acid trainer, lesson log and tutor chat. Do not create the mockups; the owner is making them.
+2. **Version 0.1.** The student chose the Garden design. Read [the design notes](design/README.md) first: the amino acid drawings need a correction. UI work starts when the owner assigns it, after the sign-in spike.
 3. **Minimal CI**, running the commands below.
 
 ## Decisions already made
