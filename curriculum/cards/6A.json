@@ -111,6 +111,16 @@
       "id": "wp_Subjective_constancy",
       "title": "Subjective constancy (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Subjective_constancy"
+    },
+    {
+      "id": "web_nyu_depth",
+      "title": "Depth, Size and Shape lecture notes (New York University)",
+      "url": "https://www.cns.nyu.edu/~david/courses/perception/lecturenotes/depth/depth-size-11-30-2004.html"
+    },
+    {
+      "id": "wp_Binocular_disparity",
+      "title": "Binocular disparity (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Binocular_disparity"
     }
   ],
   "cards": [
@@ -624,6 +634,47 @@
         "os_8-1-how-memory-functions",
         "wp_Attention",
         "web_noba_attention"
+      ]
+    },
+    {
+      "id": "6a.two_eye_depth_cue",
+      "topic": "perception",
+      "kind": "typed",
+      "prompt": "Each eye sees a slightly different view of a scene. What is this binocular depth cue called?",
+      "answer": "Retinal disparity",
+      "accepted_answers": [
+        "Retinal disparity",
+        "binocular disparity",
+        "disparity",
+        "binocular parallax"
+      ],
+      "explanation": "The brain compares the two views to judge depth. The point you are looking at has no disparity. Objects in front of it or behind it do, and more so the farther they are from it.",
+      "sources": [
+        "os_5-3-vision",
+        "web_nyu_depth",
+        "wp_Binocular_disparity"
+      ]
+    },
+    {
+      "id": "6a.three_cone_theory",
+      "topic": "visual_processing",
+      "kind": "typed",
+      "prompt": "Which theory says color vision depends on three types of cones, each most sensitive to different wavelengths?",
+      "answer": "Trichromatic theory",
+      "accepted_answers": [
+        "Trichromatic theory",
+        "trichromatic",
+        "trichromatic theory of color vision",
+        "trichromacy",
+        "Young-Helmholtz theory",
+        "Young-Helmholtz",
+        "Young-Helmholtz trichromatic theory",
+        "trichromatic color theory",
+        "three-color theory"
+      ],
+      "explanation": "It fits what happens in the cones. Opponent-process theory fits the later stages of processing, so both hold.",
+      "sources": [
+        "os_5-3-vision"
       ]
     }
   ],

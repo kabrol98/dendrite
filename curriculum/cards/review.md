@@ -1,6 +1,6 @@
 # Card review sheet
 
-Status: **pending human review**. Claude Opus 5.6 wrote the cards for all 31 categories. Each set had two checks: a separate agent answered every prompt without seeing the answers, and a second model reviewed the cards. The findings then changed the prompt or answer of 50 cards, and both checks were repeated on those.
+Status: **pending human review**. Claude Opus 5.6 wrote the cards for all 31 categories. Each set, including the 60 newer [gap cards](#gap-cards), had two checks: a separate agent answered every prompt without seeing the answers, and a second model reviewed the cards. The findings then changed the prompt or answer of 50 cards, and both checks were repeated on those. The gap cards were fixed later, and their fixes have not been rechecked.
 
 ## All categories
 
@@ -8,38 +8,38 @@ These are the current counts. Numbers in the older 1A and 1D sections describe t
 
 | | Cards | Core | Not core | Typed | Reveal | Drawings needed |
 |---|---|---|---|---|---|---|
-| 1A | 99 | 45 | 54 | 58 | 41 | 7 |
-| 1B | 63 | 48 | 15 | 36 | 27 | 3 |
-| 1C | 33 | 29 | 4 | 16 | 17 | 3 |
-| 1D | 191 | 65 | 126 | 92 | 99 | 8 |
-| 2A | 36 | 30 | 6 | 19 | 17 | 3 |
-| 2B | 26 | 21 | 5 | 13 | 13 | 3 |
-| 2C | 32 | 26 | 6 | 19 | 13 | 3 |
-| 3A | 62 | 45 | 17 | 33 | 29 | 0 |
-| 3B | 80 | 57 | 23 | 39 | 41 | 0 |
-| 4A | 28 | 24 | 4 | 16 | 12 | 3 |
+| 1A | 109 | 47 | 62 | 62 | 47 | 7 |
+| 1B | 65 | 48 | 17 | 37 | 28 | 3 |
+| 1C | 34 | 29 | 5 | 17 | 17 | 3 |
+| 1D | 193 | 65 | 128 | 92 | 101 | 8 |
+| 2A | 38 | 30 | 8 | 20 | 18 | 3 |
+| 2B | 27 | 21 | 6 | 14 | 13 | 3 |
+| 2C | 33 | 26 | 7 | 20 | 13 | 3 |
+| 3A | 63 | 45 | 18 | 34 | 29 | 0 |
+| 3B | 86 | 57 | 29 | 43 | 43 | 0 |
+| 4A | 29 | 24 | 5 | 17 | 12 | 3 |
 | 4B | 23 | 19 | 4 | 15 | 8 | 2 |
-| 4C | 29 | 22 | 7 | 17 | 12 | 3 |
-| 4D | 33 | 25 | 8 | 16 | 17 | 4 |
-| 4E | 29 | 24 | 5 | 18 | 11 | 2 |
-| 5A | 24 | 19 | 5 | 12 | 12 | 2 |
+| 4C | 30 | 22 | 8 | 18 | 12 | 3 |
+| 4D | 35 | 25 | 10 | 16 | 19 | 4 |
+| 4E | 34 | 24 | 10 | 20 | 14 | 2 |
+| 5A | 26 | 19 | 7 | 13 | 13 | 2 |
 | 5B | 29 | 24 | 5 | 19 | 10 | 5 |
-| 5C | 15 | 12 | 3 | 6 | 9 | 3 |
-| 5D | 40 | 30 | 10 | 22 | 18 | 6 |
-| 5E | 29 | 24 | 5 | 16 | 13 | 5 |
-| 6A | 29 | 24 | 5 | 17 | 12 | 0 |
-| 6B | 30 | 26 | 4 | 18 | 12 | 0 |
+| 5C | 19 | 12 | 7 | 6 | 13 | 3 |
+| 5D | 46 | 30 | 16 | 26 | 20 | 6 |
+| 5E | 35 | 24 | 11 | 18 | 17 | 5 |
+| 6A | 31 | 24 | 7 | 19 | 12 | 0 |
+| 6B | 33 | 26 | 7 | 20 | 13 | 0 |
 | 6C | 11 | 10 | 1 | 4 | 7 | 0 |
-| 7A | 48 | 26 | 22 | 23 | 25 | 0 |
+| 7A | 49 | 27 | 22 | 23 | 26 | 0 |
 | 7B | 23 | 18 | 5 | 16 | 7 | 0 |
-| 7C | 27 | 25 | 2 | 16 | 11 | 0 |
+| 7C | 28 | 25 | 3 | 17 | 11 | 0 |
 | 8A | 14 | 10 | 4 | 8 | 6 | 0 |
 | 8B | 12 | 10 | 2 | 10 | 2 | 0 |
 | 8C | 26 | 12 | 14 | 13 | 13 | 0 |
 | 9A | 27 | 16 | 11 | 14 | 13 | 0 |
 | 9B | 20 | 8 | 12 | 10 | 10 | 0 |
 | 10A | 16 | 9 | 7 | 10 | 6 | 0 |
-| **Total** | **1184** | **783** | **401** | **641** | **543** | **65** |
+| **Total** | **1244** | **786** | **458** | **671** | **573** | **65** |
 
 ### Checks of the newer sets
 
@@ -179,24 +179,23 @@ Not checked:
 
 ### Gaps to fill
 
-The assigned OpenStax sections don't cover these, so their cards were removed. Don't reuse the IDs for other facts; restore a card under its old ID once a trusted source supports it.
+The assigned OpenStax sections don't cover these, so their cards were removed. Some have since come back as [gap cards](#gap-cards) and are off this list. Don't reuse the IDs for other facts; restore a card under its old ID once a trusted source supports it.
 
-Five may only need a wider topic map, because OpenStax sections assigned to other categories appear to support them: `1a.trypsin_specificity`, `1a.phosphorylated_residues`, `1d.one_center_difference`, `1d.free_fatty_acid_carrier` and `1d.respiratory_quotient_fat`.
+Four may only need a wider topic map, because OpenStax sections assigned to other categories appear to support them: `1a.trypsin_specificity`, `1d.one_center_difference`, `1d.free_fatty_acid_carrier` and `1d.respiratory_quotient_fat`.
 
 | Topic | Missing |
 |---|---|
-| Enzyme kinetics | The Michaelis-Menten equation, catalytic efficiency, double-reciprocal plots |
 | Enzyme inhibition | Transition state analogs |
 | Ligand binding and cooperativity | Kd, Hill coefficient, T and R states |
-| Protein electrophoresis | SDS-PAGE, reducing and native gels, isoelectric focusing |
-| Protein structure | Cystine, disulfide location and reducing agents, domains, proline, turns, collagen's triple helix, the hydrophobic effect, amyloid, trypsin's cutting sites, absorbance at 280 nm |
-| Other enzymes and motors | Kinesin and dynein, translocases, apoenzyme and holoenzyme, which residues are phosphorylated |
+| Protein electrophoresis | Native gels, isoelectric focusing |
+| Protein structure | Cystine, disulfide location, domains, turns, collagen's triple helix, amyloid, trypsin's cutting sites |
+| Other enzymes and motors | Kinesin and dynein, translocases, apoenzyme and holoenzyme |
 | ATP yield | ATP per acetyl-CoA and palmitate; protons pumped and used |
 | Sugars | The words epimer and dihydroxyacetone as the simplest ketose, and why glycogen's branches help |
 | Glucose pathways | Fructose 2,6-bisphosphate control, AMPK, the cost and activation of gluconeogenesis, the two phases of the pentose phosphate pathway, entry of fructose and galactose |
 | Glycogen | UDP-glucose, glycogenin, branching and debranching enzymes, control by calcium, AMP and glucose |
-| Lipids | VLDL, LDL and HDL jobs, hormone-sensitive lipase, albumin, carnitine transport control, activation cost, unsaturated fats, control of acetyl-CoA carboxylase |
-| Amino acid breakdown | Glutamate dehydrogenase, ammonia transport, glucogenic and ketogenic amino acids |
+| Lipids | VLDL, hormone-sensitive lipase, albumin, carnitine transport control, activation cost, unsaturated fats, control of acetyl-CoA carboxylase |
+| Amino acid breakdown | Glutamate dehydrogenase, ammonia transport |
 | Mitochondria | ATP synthase parts, oligomycin, thermogenin, cytochrome c and caspases in apoptosis |
 | Fuel use | Heart at rest, muscle by intensity, respiratory quotient, leptin resistance |
 
@@ -295,7 +294,7 @@ These rest mainly on the library and use one or two Wikipedia pages, or one othe
 
 ### Still missing
 
-- 1A: the Michaelis-Menten equation, catalytic efficiency, double-reciprocal plots, transition state analogs.
+- 1A: transition state analogs.
 - 1D: ATP per acetyl-CoA and per palmitate.
 - 1B: gene amplification. 2C: regeneration.
 - Some details in explanations come from general knowledge, not from a quote. Examples are the names of diseases and drugs.
@@ -442,9 +441,8 @@ Outside sources also support PCC in `5d.mild_oxidation_product`, vacuum distilla
 
 ### Gaps
 
-- **Protein purification:** specific activity, percent yield, salting out, and measuring protein by absorbance or dye. The library has nothing on specific activity, so it has no card.
-- **5D:** vitamins A, D and E, and lactones and lactams beyond the one penicillin card. Cyanohydrins, enamines and Grignard reagents have no card of their own.
-- **5E:** thermal expansion, the zeroth and third laws, the critical point and heat engines have no card. The library covers them; they were left out to keep the set small.
+- **5D:** lactones and lactams beyond the one penicillin card. Grignard reagents have no card of their own.
+- **5E:** thermal expansion, the third law and the critical point have no card. The library covers them; they were left out to keep the set small.
 
 ### Look at these first
 
@@ -501,6 +499,92 @@ Status: **pending human review**.
 - `9b.demographic_transition`: departs from the textbook.
 - `9b.racialization`: definitions vary between authors.
 - `10a.social_exclusion`: accepts "marginalization", which some authors keep separate.
+
+## Gap cards
+
+Status: **pending human review.** Both [independent checks](#checks-of-the-gap-cards) are done. These 60 cards fill gaps the earlier checks reported, plus others found by comparing every card with the syllabus. By category: 1A 10, 1B 2, 1C 1, 1D 2, 2A 2, 2B 1, 2C 1, 3A 1, 3B 6, 4A 1, 4C 1, 4D 2, 4E 5, 5A 2, 5C 4, 5D 6, 5E 6, 6A 2, 6B 3, 7A 1, 7C 1. Thirty are typed and 13 are core.
+
+`4e.limiting_reactant_name` and `4e.percent_yield_calc` already covered part of the reported yield gap. `4e.theoretical_yield_calc` adds the calculation from two given amounts. Nine IDs return from the removed list with the same fact: `1a.michaelis_menten_equation`, `1a.rate_at_three_km`, `1a.lineweaver_burk_intercepts`, `1a.catalytic_efficiency_ratio`, `1a.sds_page_principle`, `1a.hydrophobic_effect` and `1a.proline_breaks_helices`, along with `1a.phosphorylated_residues` and `1d.ldl_vs_hdl`.
+
+### Checks of the gap cards
+
+A separate Claude agent answered all 60 prompts without the answers, and so did a second model. Both agreed with every answer. The first asked for six fixes and the second for seven, four of them about the same cards. The fixes have not been rechecked.
+
+| Card | Change |
+|---|---|
+| `5e.arrhenius_equation` | The prompt now asks what activation energy and temperature each do, since raising A also raises k |
+| `1c.testis_gene` | The explanation now speaks of XX embryos. An XY embryo without a working SRY gene usually gets streak gonads, not ovaries. Also accepts "testis-determining factor" and "TDF" |
+| `2c.implantation_site` | No longer accepts "uterus", which is the whole organ |
+| `3a.milk_making_hormone` | Oxytocin acts on cells around the milk-making sacs, not mainly on the ducts |
+| `3b.pepsinogen_cells` | Also accepts "chief" |
+| `4e.particles_per_mole` | Also accepts the number followed by "molecules" |
+| `6a.two_eye_depth_cue` | Disparity depends on distance from the point you look at. "Nearer objects give a bigger difference" was wrong |
+| `3b.b_cell_maturation_site` | The prompt now asks about development up to immature B cells, because they finish maturing elsewhere, mainly in the spleen |
+
+One finding was not applied: listing plurals such as "disulfide bonds" for `1a.reducing_agent_target`. The app already accepts them.
+
+### Filled from outside the library
+
+The library gives only background for these. Each main fact rests on two outside sources that agree.
+
+| Card | Sources |
+|---|---|
+| `1a.michaelis_menten_equation`, `1a.rate_at_three_km` | LibreTexts 6.3, Wikipedia |
+| `1a.lineweaver_burk_intercepts` | LibreTexts 6.3, Wikipedia |
+| `1a.lineweaver_burk_shared_y` | LibreTexts 6.4, Wikipedia |
+| `1a.catalytic_efficiency_ratio` | University of Washington, LibreTexts 6.3 |
+| `1a.sds_page_principle` | LibreTexts 3.3, Wikipedia |
+| `1a.reducing_agent_target` | LibreTexts 3.3, Wikipedia |
+| `1a.hydrophobic_effect` | LibreTexts 4.9, Wikipedia |
+| `1a.proline_breaks_helices` | LibreTexts 4.2, Wikipedia; the library gives the ring |
+| `1d.ldl_vs_hdl` | LibreTexts Science of Nutrition 6.2, Wikipedia |
+| `1d.ketogenic_only_amino_acids` | LibreTexts 18.5, Wikipedia |
+| `5c.protein_absorbance_280`, `5c.bradford_assay` | Rice University, Wikipedia |
+| `5c.specific_activity`, `5c.salting_out` | LibreTexts 3.3, Wikipedia |
+
+`5d.vision_vitamin`, `5d.membrane_antioxidant_vitamin` and `6b.representativeness_example` rest on the library, with one outside source for a detail. So does `1c.testis_gene`, for the gene's other name. `6a.two_eye_depth_cue` and `3b.b_cell_maturation_site` each take a detail from two.
+
+### Differs from the textbook
+
+- `5d.calcium_absorption_vitamin`: the book says calcium can't be absorbed without vitamin D. Some is absorbed anyway, so the card says "well".
+- `2a.osmotic_pressure_equation`: the book's equation has no factor for ions. The card includes i and says many books leave it out.
+- `3b.b_cell_maturation_site`: the book has mature B cells leaving the bone marrow. The two outside sources say immature ones leave and finish maturing in the spleen.
+- `1c.testis_gene`: the book says anyone without a working SRY gene will be female. The card says only what usually happens in XX embryos.
+
+### Core swaps
+
+Ten older cards left the core to make room, which brings it to 786. They stay in the deck.
+
+| New core card | Left the core | Core card that still covers the idea |
+|---|---|---|
+| `1a.lineweaver_burk_intercepts` | `1a.tightest_bound_state` | `1a.enzyme_lowers`, `1a.catalytic_strategies` |
+| `1a.hydrophobic_effect` | `1a.class_lyase` | None; three other enzyme classes were already outside |
+| `2a.particle_count_properties` | `2a.hollow_tube_protein` | `2a.three_filaments` |
+| `3b.fsh_roles` | `3b.heart_cell_junctions` | `2a.junction_jobs` |
+| `4c.ohms_law_calc` | `4c.recharging_cell_type` | `4c.nonspontaneous_cell` |
+| `4d.snells_law` | `4d.sound_wave_type` | `4a.transverse_vs_longitudinal` |
+| `4e.pauli_exclusion` | `4e.isotope_name` | None |
+| `5a.water_ion_product` | `5a.phosphate_formula` | None |
+| `6b.representativeness_example` | `6b.smallest_meaning_unit` | None |
+| `7c.discrimination` | `7c.instinctive_drift` | None |
+
+`1a.mixed_effect`, `1a.achiral_amino_acid` and `7a.overjustification` were considered and stay in the core. The last is the only core card on motivation.
+
+Two more topics now have no core card of their own: `batteries` (4C) and `sound` (4D). The table names the cards that cover them.
+
+The ten cards are marked `was_core`. A student who has already started one keeps getting it on the same schedule, until they choose "I know this already". It no longer counts as a core card. One they never started is like any other card outside the core.
+
+### Gaps left open
+
+- **No second source opened, or none found:** Kd, how a bacterial flagellum turns, Kelley's covariation model.
+- **Beyond the depth needed:** transition state analogs, kinesin and dynein, cytochrome c in apoptosis, ATP per palmitate, gene amplification, disproportionation, thermal expansion, the critical point, the third law, source monitoring, spreading activation, crude birth rate.
+- **Useful, but outside the limit of about 60:** isoelectric focusing, origins of replication, inbreeding, growth hormone, isoprene units, mean arterial pressure, T-tubules, lung volumes, vitamin B12 absorption, the large intestine, Q = CV, lead-acid batteries, dispersion and lens aberration, electron affinity, lactones and lactams, state functions, conduction and convection, feature detection, the cocktail party effect, the reward pathway, Korsakoff syndrome, narcolepsy and sleep apnea, linguistic determinism, belief perseverance, achieved status, culture and attribution.
+
+### Look at these first
+
+- `4e.theoretical_yield_calc`, `4c.ohms_law_calc`, `5e.engine_efficiency_calc`, `5e.carnot_limit_calc`, `4a.work_from_power`, `1a.rate_at_three_km`: the numbers are the writer's own.
+- `6a.two_eye_depth_cue`: accepts both "retinal disparity" and "binocular disparity".
+- `1a.hydrophobic_effect`: true near room temperature, as the card says.
 
 ## Human review
 

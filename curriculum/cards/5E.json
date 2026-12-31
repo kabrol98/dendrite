@@ -131,6 +131,26 @@
       "id": "wp_Hesss_law",
       "title": "Hess's law (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Hess%27s_law"
+    },
+    {
+      "id": "os_15-3-introduction-to-the-second-law-of-thermodynamics-heat-engines-and-their-efficiency",
+      "title": "College Physics 2e, 15.3 Introduction to the Second Law of Thermodynamics: Heat Engines and Their Efficiency (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/15-3-introduction-to-the-second-law-of-thermodynamics-heat-engines-and-their-efficiency"
+    },
+    {
+      "id": "os_15-4-carnots-perfect-heat-engine-the-second-law-of-thermodynamics-restated",
+      "title": "College Physics 2e, 15.4 Carnot’s Perfect Heat Engine: The Second Law of Thermodynamics Restated (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/15-4-carnots-perfect-heat-engine-the-second-law-of-thermodynamics-restated"
+    },
+    {
+      "id": "os_13-1-temperature",
+      "title": "College Physics 2e, 13.1 Temperature (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/13-1-temperature"
+    },
+    {
+      "id": "os_16-2-entropy",
+      "title": "Chemistry 2e, 16.2 Entropy (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/16-2-entropy"
     }
   ],
   "cards": [
@@ -672,6 +692,88 @@
         "os_13-3-shifting-equilibria-le-chateliers-principle"
       ],
       "core": true
+    },
+    {
+      "id": "5e.engine_efficiency_calc",
+      "topic": "laws_of_thermodynamics",
+      "kind": "typed",
+      "prompt": "In each cycle, a heat engine takes in 500 J of heat and releases 350 J to its surroundings. What is its efficiency, as a percentage?",
+      "answer": "30%",
+      "accepted_answers": [
+        "30%",
+        "30",
+        "30 percent",
+        "0.30",
+        "0.3"
+      ],
+      "explanation": "The work done is 500 − 350 = 150 J. Efficiency is work out divided by heat in: 150/500 = 0.30.",
+      "sources": [
+        "os_15-3-introduction-to-the-second-law-of-thermodynamics-heat-engines-and-their-efficiency"
+      ]
+    },
+    {
+      "id": "5e.no_perfect_engine",
+      "topic": "laws_of_thermodynamics",
+      "kind": "reveal",
+      "prompt": "Why can't a heat engine that runs in cycles turn all the heat it takes in into work?",
+      "answer": "By the second law of thermodynamics, it must always release some heat to a colder place.",
+      "explanation": "Better design can cut the waste but never remove it. A machine that turned all its heat into work could still obey the first law, so the first law doesn't rule it out.",
+      "sources": [
+        "os_15-4-carnots-perfect-heat-engine-the-second-law-of-thermodynamics-restated"
+      ]
+    },
+    {
+      "id": "5e.carnot_limit_calc",
+      "topic": "laws_of_thermodynamics",
+      "kind": "typed",
+      "prompt": "A heat engine runs between 600 K and 300 K. What is its greatest possible efficiency, as a percentage?",
+      "answer": "50%",
+      "accepted_answers": [
+        "50%",
+        "50",
+        "50 percent",
+        "0.50",
+        "0.5",
+        "1/2",
+        "half"
+      ],
+      "explanation": "The ideal (Carnot) limit is 1 − Tc/Th = 1 − 300/600, with both temperatures in kelvins. Real engines do worse.",
+      "sources": [
+        "os_15-4-carnots-perfect-heat-engine-the-second-law-of-thermodynamics-restated"
+      ]
+    },
+    {
+      "id": "5e.zeroth_law",
+      "topic": "laws_of_thermodynamics",
+      "kind": "reveal",
+      "prompt": "What does the zeroth law of thermodynamics say?",
+      "answer": "If two objects are each in thermal equilibrium with a third, they are in thermal equilibrium with each other.",
+      "explanation": "All three are then at the same temperature. This is what lets a thermometer compare objects that never touch.",
+      "sources": [
+        "os_13-1-temperature"
+      ]
+    },
+    {
+      "id": "5e.entropy_by_phase",
+      "topic": "laws_of_thermodynamics",
+      "kind": "reveal",
+      "prompt": "Rank the solid, liquid and gas forms of a substance from lowest to highest entropy, and explain why.",
+      "answer": "Solid, liquid, gas. The particles have more freedom to move and more ways to be arranged at each step.",
+      "explanation": "So ΔS is positive for melting and boiling, and negative for freezing and condensing.",
+      "sources": [
+        "os_16-2-entropy"
+      ]
+    },
+    {
+      "id": "5e.arrhenius_equation",
+      "topic": "activation_energy",
+      "kind": "reveal",
+      "prompt": "Write the Arrhenius equation. How do the activation energy and the temperature each affect the rate constant?",
+      "answer": "k = Ae^(−Ea/RT). A lower activation energy Ea or a higher temperature T makes k larger.",
+      "explanation": "A larger A, which reflects how often collisions happen with the right orientation, also raises k. A catalyst works by offering a path with a lower Ea.",
+      "sources": [
+        "os_12-5-collision-theory"
+      ]
     }
   ],
   "drawings_needed": [

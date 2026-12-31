@@ -2,7 +2,7 @@
 
 One JSON file per content category, such as `1A.json`. Topics come from [`../syllabus.json`](../syllabus.json). Every file is `pending human review`; [`review.md`](review.md) records what has been checked and what was wrong. Every JSON file here ships with the app, which shows them in [Recall](../../docs/tasks/004-fact-cards.md) and sends the ones that cite an allowed site as background for [question top-ups](../../docs/tasks/007-question-top-ups.md).
 
-All 31 categories are written: 1,184 cards, of which 783 are core. Amino acid names, codes, structures and side-chain pKa values stay in the amino acid deck and are not repeated here.
+All 31 categories are written: 1,244 cards, of which 786 are core. Amino acid names, codes, structures and side-chain pKa values stay in the amino acid deck and are not repeated here.
 
 ## Format
 
@@ -27,8 +27,9 @@ Each card:
 | `accepted_answers` | Typed cards only. Must include every fair way to write the answer. |
 | `sources` | One or more source IDs from this file. The first is the textbook page that supports the card. Add a second source for anything that page omits or gets wrong. |
 | `core` | Optional. `true` marks a fact worth reviewing daily. Leave it out otherwise; a missing value means not core. |
+| `was_core` | Optional. Set it to `true` when a card leaves the core after a version has shipped with it. A student who started the card keeps getting it. Never use it together with `core`. |
 
-**Core** cards are the small set to schedule. The rest stay browsable. There are 783. Aim to stay near 800 across the whole syllabus, so take a weaker card out of core when you add one.
+**Core** cards are the small set to schedule. The rest stay browsable. There are 786. Aim to stay near 800 across the whole syllabus, so take a weaker card out of core when you add one.
 
 **Typed** cards have one short, definite answer. The app ignores capital letters, spaces, hyphens inside a term and [small spelling mistakes](../../docs/tasks/004-fact-cards.md#typed-answers). It also accepts a missing space before a unit and [other notation for the same value](../../docs/tasks/004-fact-cards.md#typed-answers), so list one form of those. List abbreviations, synonyms, unusual plurals and spelled-out symbols. For a number with a unit, list it with and without the unit. If a fair answer could be marked wrong, use `reveal`.
 
@@ -100,7 +101,7 @@ Each category is its own file, so writers can work at the same time without conf
 
 ## Size
 
-The 1,184 cards cover all 452 topics, between two and three per topic. [`review.md`](review.md#all-categories) has the counts by category and the gaps that remain.
+The 1,244 cards cover all 452 topics, between two and three per topic. [`review.md`](review.md#all-categories) has the counts by category and the gaps that remain.
 
 ## Drawings
 

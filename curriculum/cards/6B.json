@@ -96,6 +96,11 @@
       "id": "wp_Fluid_and_crystallized_intelligence",
       "title": "Fluid and crystallized intelligence (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Fluid_and_crystallized_intelligence"
+    },
+    {
+      "id": "web_apa_representativeness",
+      "title": "Representativeness heuristic, APA Dictionary of Psychology",
+      "url": "https://dictionary.apa.org/representativeness-heuristic"
     }
   ],
   "cards": [
@@ -574,7 +579,7 @@
       "sources": [
         "os_7-2-language"
       ],
-      "core": true
+      "was_core": true
     },
     {
       "id": "6b.chomsky_vs_skinner",
@@ -599,6 +604,54 @@
         "os_16-2-the-mental-status-exam",
         "wp_Conduction_aphasia",
         "web_apa_conduction"
+      ]
+    },
+    {
+      "id": "6b.one_view_child",
+      "topic": "cognitive_development",
+      "kind": "typed",
+      "prompt": "A 4-year-old assumes that everyone sees a scene just as they do. What did Piaget call this inability to take another person's view?",
+      "answer": "Egocentrism",
+      "accepted_answers": [
+        "Egocentrism",
+        "egocentric",
+        "egocentricity"
+      ],
+      "explanation": "It is typical of the preoperational stage, about ages 2 to 7. It isn't the same as being selfish.",
+      "sources": [
+        "os_9-2-lifespan-theories"
+      ]
+    },
+    {
+      "id": "6b.representativeness_example",
+      "topic": "problem_solving",
+      "kind": "typed",
+      "prompt": "A quiet person loves poetry, so you guess they are a poet, not an accountant, though accountants are far more common. Which heuristic is this?",
+      "answer": "Representativeness heuristic",
+      "accepted_answers": [
+        "Representativeness heuristic",
+        "representativeness",
+        "representative heuristic",
+        "representative",
+        "representativeness bias",
+        "representative bias"
+      ],
+      "explanation": "You judge by how well the person matches a typical example and ignore how common each group is. The availability heuristic relies on how easily examples come to mind.",
+      "sources": [
+        "os_7-3-problem-solving",
+        "web_apa_representativeness"
+      ],
+      "core": true
+    },
+    {
+      "id": "6b.semantic_vs_episodic",
+      "topic": "encoding_and_storage",
+      "kind": "reveal",
+      "prompt": "How do semantic memory and episodic memory differ?",
+      "answer": "Semantic memory holds facts and word meanings. Episodic memory holds events you experienced yourself.",
+      "explanation": "Knowing that Paris is in France is semantic. Remembering your trip there is episodic. Both are explicit memories.",
+      "sources": [
+        "os_8-1-how-memory-functions"
       ]
     }
   ],

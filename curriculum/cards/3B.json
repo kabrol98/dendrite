@@ -267,6 +267,26 @@
       "id": "wp_Lymphatic_vessel",
       "title": "Lymphatic vessel (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Lymphatic_vessel"
+    },
+    {
+      "id": "os_27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system",
+      "title": "Anatomy and Physiology 2e, 27.2 Anatomy and Physiology of the Ovarian Reproductive System (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+    },
+    {
+      "id": "os_27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+      "title": "Anatomy and Physiology 2e, 27.1 Anatomy and Physiology of the Testicular Reproductive System (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system"
+    },
+    {
+      "id": "wp_B_cell",
+      "title": "B cell (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/B_cell"
+    },
+    {
+      "id": "web_roswell_b_cells",
+      "title": "B-Cell Development, Activation, and Differentiation (Roswell Park)",
+      "url": "https://www.roswellpark.org/sites/default/files/holstein_b_cell_lecture_11-12-15.pdf"
     }
   ],
   "cards": [
@@ -1421,7 +1441,7 @@
       "sources": [
         "os_10-7-cardiac-muscle-tissue"
       ],
-      "core": true
+      "was_core": true
     },
     {
       "id": "3b.muscle_to_bone_tissue",
@@ -1562,6 +1582,97 @@
         "os_5-3-functions-of-the-integumentary-system"
       ],
       "core": true
+    },
+    {
+      "id": "3b.fsh_roles",
+      "topic": "reproductive_hormones",
+      "kind": "reveal",
+      "prompt": "What does follicle-stimulating hormone (FSH) do in the ovaries and in the testes?",
+      "answer": "In the ovaries, it makes follicles grow. In the testes, it acts on Sertoli cells to support sperm production.",
+      "explanation": "LH works alongside it. LH triggers ovulation, and in the testes it makes Leydig cells produce testosterone.",
+      "sources": [
+        "os_27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system",
+        "os_27-1-anatomy-and-physiology-of-the-testicular-reproductive-system"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.pepsinogen_cells",
+      "topic": "mouth_to_stomach",
+      "kind": "typed",
+      "prompt": "Which stomach cells secrete pepsinogen?",
+      "answer": "Chief cells",
+      "accepted_answers": [
+        "Chief cells",
+        "chief cell",
+        "gastric chief cells",
+        "peptic cells",
+        "zymogenic cells",
+        "chief"
+      ],
+      "explanation": "Stomach acid turns pepsinogen into pepsin, which starts protein digestion. Parietal cells make the acid.",
+      "sources": [
+        "os_23-4-the-stomach"
+      ]
+    },
+    {
+      "id": "3b.salt_pumping_limb",
+      "topic": "urine_formation",
+      "kind": "reveal",
+      "prompt": "What does the thick ascending limb of the loop of Henle do with salt and with water, and how does that help concentrate urine?",
+      "answer": "It moves salt out but doesn't let water follow. This makes the medulla salty, so water can later be drawn out of the collecting duct.",
+      "explanation": "The descending limb does the opposite and lets water out. Together, the two limbs act as a countercurrent multiplier.",
+      "sources": [
+        "os_25-6-tubular-reabsorption"
+      ]
+    },
+    {
+      "id": "3b.site_covering_protein",
+      "topic": "sarcomere_contraction",
+      "kind": "typed",
+      "prompt": "In resting skeletal muscle, which protein covers the myosin-binding sites on actin?",
+      "answer": "Tropomyosin",
+      "accepted_answers": [
+        "Tropomyosin"
+      ],
+      "explanation": "When Ca²⁺ binds to troponin, troponin changes shape and tropomyosin moves off the sites. Myosin can then attach.",
+      "sources": [
+        "os_38-4-muscle-contraction-and-locomotion"
+      ]
+    },
+    {
+      "id": "3b.b_cell_maturation_site",
+      "topic": "lymphoid_tissues",
+      "kind": "typed",
+      "prompt": "In adults, where do B cells develop from stem cells into immature B cells?",
+      "answer": "Bone marrow",
+      "accepted_answers": [
+        "Bone marrow",
+        "red bone marrow",
+        "marrow",
+        "the bone marrow"
+      ],
+      "explanation": "They finish maturing after they leave, mainly in the spleen. T cells start in the bone marrow too, but they mature in the thymus.",
+      "sources": [
+        "os_18-4-leukocytes-and-platelets",
+        "wp_B_cell",
+        "web_roswell_b_cells"
+      ]
+    },
+    {
+      "id": "3b.bone_to_bone_tissue",
+      "topic": "cartilage_and_tendons",
+      "kind": "typed",
+      "prompt": "What is the name of the tough band of tissue that joins one bone to another at a joint?",
+      "answer": "Ligament",
+      "accepted_answers": [
+        "Ligament",
+        "ligaments"
+      ],
+      "explanation": "Ligaments steady a joint and limit how far it moves. A tendon joins muscle to bone.",
+      "sources": [
+        "os_9-4-synovial-joints"
+      ]
     }
   ],
   "drawings_needed": []

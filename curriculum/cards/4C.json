@@ -156,6 +156,11 @@
       "id": "wp_Galvanic_cell",
       "title": "Galvanic cell (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Galvanic_cell"
+    },
+    {
+      "id": "os_20-2-ohms-law-resistance-and-simple-circuits",
+      "title": "College Physics 2e, 20.2 Ohm’s Law: Resistance and Simple Circuits (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits"
     }
   ],
   "cards": [
@@ -787,6 +792,27 @@
       "sources": [
         "os_17-7-electrolysis",
         "os_17-5-batteries-and-fuel-cells"
+      ],
+      "was_core": true
+    },
+    {
+      "id": "4c.ohms_law_calc",
+      "topic": "resistance",
+      "kind": "typed",
+      "prompt": "A 12 V battery is connected across a 4 Ω resistor. Ignoring internal resistance, what current flows, in amperes?",
+      "answer": "3",
+      "accepted_answers": [
+        "3",
+        "3 A",
+        "3 amps",
+        "3 amperes",
+        "3 amp",
+        "3 ampere",
+        "three"
+      ],
+      "explanation": "Ohm's law is V = IR, so I = V/R = 12/4. For a fixed resistance, doubling the voltage doubles the current.",
+      "sources": [
+        "os_20-2-ohms-law-resistance-and-simple-circuits"
       ],
       "core": true
     }

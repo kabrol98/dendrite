@@ -1338,6 +1338,32 @@
         "os_17-1-biotechnology"
       ],
       "core": true
+    },
+    {
+      "id": "1b.rna_only_base",
+      "topic": "nucleotides",
+      "kind": "typed",
+      "prompt": "Which base does RNA normally use where DNA uses thymine?",
+      "answer": "Uracil",
+      "accepted_answers": [
+        "Uracil",
+        "U"
+      ],
+      "explanation": "Uracil pairs with adenine, as thymine does. Both are pyrimidines, with a single ring.",
+      "sources": [
+        "os_3-5-nucleic-acids"
+      ]
+    },
+    {
+      "id": "1b.gel_fragment_speed",
+      "topic": "dna_detection",
+      "kind": "reveal",
+      "prompt": "In gel electrophoresis of linear DNA, which fragments travel farthest from the wells, and why?",
+      "answer": "The smallest. They slip through the pores of the gel more easily, so they move faster.",
+      "explanation": "All the fragments are negatively charged, so they all move toward the positive electrode. Size separates them.",
+      "sources": [
+        "os_17-1-biotechnology"
+      ]
     }
   ],
   "drawings_needed": [

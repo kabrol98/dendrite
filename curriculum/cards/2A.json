@@ -620,7 +620,7 @@
       "sources": [
         "os_4-5-the-cytoskeleton"
       ],
-      "core": true
+      "was_core": true
     },
     {
       "id": "2a.cilium_motor",
@@ -709,6 +709,34 @@
         "os_4-3-connective-tissue-supports-and-protects"
       ],
       "core": true
+    },
+    {
+      "id": "2a.particle_count_properties",
+      "topic": "osmosis_and_diffusion",
+      "kind": "typed",
+      "prompt": "Freezing point depression, boiling point elevation and osmotic pressure depend on how many solute particles are dissolved, not on what they are. What are such properties called?",
+      "answer": "Colligative properties",
+      "accepted_answers": [
+        "Colligative properties",
+        "colligative",
+        "colligative property"
+      ],
+      "explanation": "Vapor pressure lowering is another. Salts count once for each ion they release, so 1 mol of NaCl has nearly twice the effect of 1 mol of glucose.",
+      "sources": [
+        "os_11-4-colligative-properties"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.osmotic_pressure_equation",
+      "topic": "osmosis_and_diffusion",
+      "kind": "reveal",
+      "prompt": "Which equation gives the osmotic pressure of a dilute solution? Include the factor for solutes that split into ions.",
+      "answer": "Π = iMRT. i is the number of particles per formula unit, M the molarity, R the gas constant and T the absolute temperature.",
+      "explanation": "For glucose, i is 1. For dilute NaCl, i is close to 2. Many books leave out i when the solute doesn't split.",
+      "sources": [
+        "os_11-4-colligative-properties"
+      ]
     }
   ],
   "drawings_needed": [

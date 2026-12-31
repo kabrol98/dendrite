@@ -74,7 +74,16 @@
     {"id": "wp_Enzyme_inhibitor", "title": "Enzyme inhibitor (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Enzyme_inhibitor"},
     {"id": "wp_Michaelis-Menten_kinetics", "title": "Michaelis-Menten kinetics (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Michaelis%E2%80%93Menten_kinetics"},
     {"id": "wp_Mixed_inhibition", "title": "Mixed inhibition (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mixed_inhibition"},
-    {"id": "wp_Uncompetitive_inhibition", "title": "Uncompetitive inhibition (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Uncompetitive_inhibition"}
+    {"id": "wp_Uncompetitive_inhibition", "title": "Uncompetitive inhibition (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Uncompetitive_inhibition"},
+    {"id": "lt_6.03", "title": "Fundamentals of Biochemistry, 6.3: Kinetics with Enzymes (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/06%3A_Enzyme_Activity/6.03%3A_Kinetics_with_Enzymes"},
+    {"id": "wp_Lineweaver-Burk_plot", "title": "Lineweaver–Burk plot (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lineweaver%E2%80%93Burk_plot"},
+    {"id": "lt_6.04", "title": "Fundamentals of Biochemistry, 6.4: Enzyme Inhibition (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/06%3A_Enzyme_Activity/6.04%3A_Enzyme_Inhibition"},
+    {"id": "lt_3.03", "title": "Fundamentals of Biochemistry, 3.3: Protein Purification (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/03%3A_Amino_Acids_Peptides_and_Proteins/3.03%3A_Protein_Purification"},
+    {"id": "wp_SDS-PAGE", "title": "SDS-PAGE (Wikipedia)", "url": "https://en.wikipedia.org/wiki/SDS-PAGE"},
+    {"id": "wp_2-Mercaptoethanol", "title": "2-Mercaptoethanol (Wikipedia)", "url": "https://en.wikipedia.org/wiki/2-Mercaptoethanol"},
+    {"id": "wp_Hydrophobic_effect", "title": "Hydrophobic effect (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hydrophobic_effect"},
+    {"id": "os_9-2-propagation-of-the-signal", "title": "Biology 2e, 9.2 Propagation of the Signal (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/9-2-propagation-of-the-signal"},
+    {"id": "wp_Alpha_helix", "title": "Alpha helix (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Alpha_helix"}
   ],
   "cards": [
     {
@@ -599,7 +608,7 @@
       "accepted_answers": ["Lyase", "lyases", "ec 4", "ec4"],
       "explanation": "Enzymes that remove water, called dehydratases, belong here too.",
       "sources": ["os_26-10-enzymes-and-coenzymes", "wp_Dehydratase"],
-      "core": true
+      "was_core": true
     },
     {
       "id": "1a.class_isomerase",
@@ -651,7 +660,7 @@
       "accepted_answers": ["Transition state", "the transition state", "transition-state", "activated complex"],
       "explanation": "Stabilizing this form more than the substrate is what lowers the barrier.",
       "sources": ["os_26-10-enzymes-and-coenzymes", "os_6-2-potential-kinetic-free-and-activation-energy"],
-      "core": true
+      "was_core": true
     },
     {
       "id": "1a.enzyme_does_not_change",
@@ -1070,6 +1079,104 @@
       "explanation": "A cell usually has to make new enzyme to recover. Aspirin acts this way on cyclooxygenase.",
       "sources": ["os_6-5-enzymes", "wp_Enzyme_inhibitor", "web_uw_enzyme_kinetics"],
       "core": true
+    },
+    {
+      "id": "1a.michaelis_menten_equation",
+      "topic": "enzyme_kinetics",
+      "kind": "reveal",
+      "prompt": "Write the Michaelis-Menten equation, and say what each symbol means.",
+      "answer": "v = Vmax[S] / (Km + [S]). v is the initial rate, Vmax the maximum rate, [S] the substrate concentration, and Km the [S] that gives half of Vmax.",
+      "explanation": "When [S] is far below Km, the rate rises almost in proportion to [S]. When [S] is far above Km, the rate levels off near Vmax.",
+      "sources": ["os_6-5-enzymes", "lt_6.03", "wp_Michaelis-Menten_kinetics", "web_uw_enzyme_kinetics"],
+      "core": true
+    },
+    {
+      "id": "1a.rate_at_three_km",
+      "topic": "enzyme_kinetics",
+      "kind": "typed",
+      "prompt": "An enzyme that follows Michaelis-Menten kinetics has Vmax = 100 µmol/min. What is its rate, in µmol/min, when [S] is three times Km?",
+      "answer": "75",
+      "accepted_answers": ["75", "75 µmol/min", "75 micromoles per minute", "75 umol/min"],
+      "explanation": "v = Vmax[S] / (Km + [S]) = 100 × 3Km / (Km + 3Km) = 100 × 3/4. Even at three times Km, the enzyme is only three-quarters of the way to Vmax.",
+      "sources": ["os_6-5-enzymes", "lt_6.03", "wp_Michaelis-Menten_kinetics"]
+    },
+    {
+      "id": "1a.lineweaver_burk_intercepts",
+      "topic": "enzyme_kinetics",
+      "kind": "reveal",
+      "prompt": "On a Lineweaver-Burk plot (1/v against 1/[S]), what do the y-intercept, x-intercept and slope equal?",
+      "answer": "The y-intercept is 1/Vmax, the x-intercept is −1/Km, and the slope is Km/Vmax.",
+      "explanation": "Both intercepts are reciprocals, so a higher y-intercept means a lower Vmax. An x-intercept closer to zero means a higher Km.",
+      "sources": ["os_6-5-enzymes", "wp_Lineweaver-Burk_plot", "lt_6.03"],
+      "core": true
+    },
+    {
+      "id": "1a.lineweaver_burk_shared_y",
+      "topic": "enzyme_inhibition",
+      "kind": "typed",
+      "prompt": "On a Lineweaver-Burk plot, the lines with and without an inhibitor cross on the y-axis. Which type of reversible inhibition is this?",
+      "answer": "Competitive",
+      "accepted_answers": ["Competitive", "competitive inhibition", "competitive inhibitor"],
+      "explanation": "The shared y-intercept means Vmax is the same. The slope is steeper because the apparent Km is higher. With pure noncompetitive inhibition, the lines cross on the x-axis instead.",
+      "sources": ["os_6-5-enzymes", "lt_6.04", "wp_Lineweaver-Burk_plot"]
+    },
+    {
+      "id": "1a.catalytic_efficiency_ratio",
+      "topic": "enzyme_kinetics",
+      "kind": "typed",
+      "prompt": "Which ratio of two kinetic constants measures an enzyme's catalytic efficiency?",
+      "answer": "kcat/Km",
+      "accepted_answers": ["kcat/Km", "kcat over Km", "kcat divided by Km", "kcat to Km", "turnover number over Km", "turnover number divided by Km", "turnover number/Km"],
+      "explanation": "A fast turnover (high kcat) and a low Km both raise it. It is used to compare how well an enzyme handles different substrates.",
+      "sources": ["os_6-5-enzymes", "web_uw_enzyme_kinetics", "lt_6.03"]
+    },
+    {
+      "id": "1a.sds_page_principle",
+      "topic": "protein_electrophoresis",
+      "kind": "reveal",
+      "prompt": "Why does SDS-PAGE separate proteins by mass, not by their own charge or shape?",
+      "answer": "SDS unfolds the proteins and coats them with negative charge, roughly in proportion to their mass. All then move toward the positive electrode, and smaller ones move faster through the gel.",
+      "explanation": "Without SDS, how far a protein moves depends on its charge and shape as well as its size.",
+      "sources": ["os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points", "lt_3.03", "wp_SDS-PAGE"],
+      "core": true
+    },
+    {
+      "id": "1a.reducing_agent_target",
+      "topic": "disulfide_bonds",
+      "kind": "typed",
+      "prompt": "Before a protein gel is run, β-mercaptoethanol or DTT may be added to the sample. Which type of covalent bond do they break?",
+      "answer": "Disulfide bond",
+      "accepted_answers": ["Disulfide bond", "disulfide", "disulfides", "disulfide bridge", "disulfide linkage", "S-S bond", "S-S", "disulphide bond", "disulphide", "disulphide bridge", "cystine bond"],
+      "explanation": "They reduce each disulfide to two thiols. Chains held together only by disulfides then separate and show up as smaller bands.",
+      "sources": ["os_3-4-proteins", "wp_2-Mercaptoethanol", "lt_3.03"]
+    },
+    {
+      "id": "1a.hydrophobic_effect",
+      "topic": "protein_folding",
+      "kind": "reveal",
+      "prompt": "Folding makes a protein chain more ordered. How can burying its nonpolar side chains still raise entropy?",
+      "answer": "Water around exposed nonpolar groups is more ordered. Burying the groups frees that water, and its gain in entropy helps drive folding.",
+      "explanation": "This is the hydrophobic effect near room temperature. The balance between entropy and enthalpy shifts as temperature changes.",
+      "sources": ["os_3-4-proteins", "wp_Hydrophobic_effect", "lt_4.09"],
+      "core": true
+    },
+    {
+      "id": "1a.phosphorylated_residues",
+      "topic": "covalent_modification",
+      "kind": "reveal",
+      "prompt": "Which three amino acids do kinases most often phosphorylate in animal proteins, and what do their side chains share?",
+      "answer": "Serine, threonine and tyrosine. Each has a hydroxyl group, which is where the phosphate attaches.",
+      "explanation": "Most protein kinases act either on serine and threonine or on tyrosine. The insulin receptor is a tyrosine kinase.",
+      "sources": ["os_9-2-propagation-of-the-signal"]
+    },
+    {
+      "id": "1a.proline_breaks_helices",
+      "topic": "secondary_structure",
+      "kind": "reveal",
+      "prompt": "Why does proline often bend or break an alpha helix?",
+      "answer": "Its side chain forms a ring with the backbone nitrogen. That leaves no N-H to donate a hydrogen bond, and the rigid ring gets in the way of the helix.",
+      "explanation": "Proline does turn up in the first turn of a helix, and it is common in the tight turns between other structures.",
+      "sources": ["os_3-4-proteins", "wp_Alpha_helix", "lt_4.02"]
     }
   ],
   "drawings_needed": [
