@@ -22,6 +22,8 @@ final class RecallModel {
     private(set) var result: Result?
     /// Asks for another try when the text was not an answer. Nothing is recorded.
     private(set) var hint: String?
+    /// Why this card is showing. Set before the answer, which changes the schedule.
+    private(set) var reason: String?
     var text = "" { didSet { if text != oldValue { hint = nil } } }
     /// Cards left in extra practice, which the student starts when nothing is due.
     private var extra: [AminoAcidDeck.Question] = []
@@ -41,8 +43,8 @@ final class RecallModel {
         return questions.filter { waiting.contains($0.id) }
     }
     var nextDueDay: LocalDay? {
-        let ids = Set(questions.map(\.id))
-        return study.queue.pending.filter { ids.contains($0.cardID) }.map(\.dueDay).min()
+        let (ids, now) = (Set(questions.map(\.id)), study.now())
+        return study.queue.pending.filter { ids.contains($0.cardID) }.map { $0.daysUntilDue(at: now) }.min().map(now.localDay.adding)
     }
 
     func check() {
@@ -77,10 +79,15 @@ final class RecallModel {
             let next = study.queue.nextCard(at: study.now(), from: questions.map(\.id))
             question = questions.first { $0.id == next }
         }
+        explain()
     }
 
+    private func explain() { reason = question.map { study.reviewReason(for: $0.id) } }
+
     /// Picks up cards that became due while the app was away. Never replaces a card in progress.
-    func refresh() { if question == nil { advance() } }
+    func refresh() {
+        if question == nil { advance() } else if result == nil { explain() }
+    }
 
     func retryMissed() { practice(waitingForRetry) }
     func practiceAll() { practice(questions.shuffled()) }

@@ -118,7 +118,8 @@ struct TutorView: View {
 
     private var premise: String {
         let start = if let prior = tutor.priorLessons {
-            "\(prior.when) you studied \(prior.titles.formatted(.list(type: .and))). Think back to the ribosome reading a message."
+            "\(prior.when) you studied \(prior.titles.formatted(.list(type: .and))). "
+                + (prior.topicIDs.contains { ["transcription", "translation"].contains($0) } ? "Think back to the ribosome reading a message." : "Ribosomes translate mRNA into protein.")
         } else {
             "Ribosomes translate mRNA into protein."
         }
@@ -213,6 +214,7 @@ private struct Conversation: View {
                 Label("Connect ChatGPT to ask questions. Everything else works without it, and your draft is saved.", systemImage: "bolt.horizontal.circle").foregroundStyle(Color.quiet)
                 Button("Connect ChatGPT") { navigation.sheet = .profile }.buttonStyle(.quiet)
             }
+            Button("See which topics \(study.preferences.tutorName) can use", systemImage: "point.3.connected.trianglepath.dotted") { navigation.openTopics() }.buttonStyle(.quiet)
         }
         .card()
         .onChange(of: tutor.messages.last?.text) { showComposer() }

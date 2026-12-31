@@ -49,12 +49,10 @@ final class TutorModel {
 
     // MARK: What the tutor may say about the past
 
-    var context: [ContextItem] {
-        ContextSelector().select(startingAt: StudyModel.lessonTopic, curriculum: study.curriculum, history: study.history, now: study.now())
-    }
+    var context: [ContextItem] { study.tutorContext }
 
     /// Lessons on earlier days that this one builds on, with when they were studied.
-    var priorLessons: (titles: [String], when: String)? {
+    var priorLessons: (titles: [String], when: String, topicIDs: [String])? {
         let items = context.compactMap { item -> (String, Int)? in
             guard case .recentExposure(let days) = item.reason, item.topicID != StudyModel.lessonTopic else { return nil }
             return (item.topicID, days)
@@ -62,10 +60,10 @@ final class TutorModel {
         guard !items.isEmpty else { return nil }
         // Transcription before translation, the order they happen in.
         let order = study.curriculum.topics.map(\.id)
-        let titles = items.map(\.0).sorted { order.firstIndex(of: $0)! < order.firstIndex(of: $1)! }.map { study.title(of: $0).lowercased() }
+        let topicIDs = items.map(\.0).sorted { order.firstIndex(of: $0)! < order.firstIndex(of: $1)! }
         let days = Set(items.map(\.1))
         let when = days.count > 1 ? "Recently" : Self.phrase(days.first!)
-        return (titles, when)
+        return (topicIDs.map(study.titleInSentence), when, topicIDs)
     }
 
     static func phrase(_ daysAgo: Int) -> String {
@@ -76,19 +74,7 @@ final class TutorModel {
         }
     }
 
-    /// Facts sent with a message. "Studied" is used for exposure and never means the student knows it.
-    var contextNotes: [String] {
-        context.map { item in
-            let title = study.title(of: item.topicID)
-            switch item.reason {
-            case .recentExposure(let days): return "\(Self.phrase(days)), studied \(title) (exposure only)"
-            case .unresolvedError(let confident): return "Answered a question on \(title) incorrectly" + (confident ? ", with high confidence" : "") + ", and has not yet answered it correctly without help"
-            case .priorAttempt(let evidence, let correct):
-                let help = evidence == .assistedPractice ? " with help" : ""
-                return "Answered a question on \(title) \(correct ? "correctly" : "incorrectly")\(help)"
-            }
-        }
-    }
+    var contextNotes: [String] { study.tutorNotes }
 
     // MARK: Lesson
 

@@ -458,6 +458,25 @@ import Testing
         #expect(passed.map(\.dueDay) == [tomorrow.localDay.adding(days: 3)])
     }
 
+    @Test func daysUntilDueAgreesWithBeingReady() {
+        // Answered late in the evening in New York, then opened in Tokyo, where it is already the next day.
+        let pending = queue([card("f", right, moment("2026-12-02T01:00:00Z"))]).pending[0]
+        for (now, days) in [
+            (moment("2026-12-02T01:30:00Z"), 1), (moment("2026-12-02T01:30:00Z", in: tokyo), 1),
+            (moment("2026-12-02T16:00:00Z", in: tokyo), 0), (noon(5), 0), (moment("2026-11-20T17:00:00Z"), 0),
+        ] {
+            #expect(pending.daysUntilDue(at: now) == days)
+            #expect(pending.isReady(at: now) == (days == 0))
+        }
+        #expect(pending.intervalDays == 1 && pending.daysWaited(at: moment("2026-11-20T17:00:00Z")) < 0)
+    }
+
+    @Test func extraPracticeDoesNotRestartTheWait() {
+        let log = [card("f", right, noon(1)), card("f", right, noon(2)), card("f", right, noon(3))]
+        let pending = queue(log).pending[0]
+        #expect(pending.intervalDays == 3 && pending.daysWaited(at: noon(4)) == 2 && pending.daysUntilDue(at: noon(4)) == 1)
+    }
+
     @Test func pendingIsLeastRecentlyReviewedFirst() {
         let log = [card("f", wrong, noon(1)), card("x", wrong, noon(1, 1)), card("r", wrong, noon(1, 2)),
                    card("f", wrong, noon(1, 3))]

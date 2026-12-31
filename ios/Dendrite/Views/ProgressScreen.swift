@@ -4,11 +4,14 @@ import SwiftUI
 struct ProgressScreen: View {
     let study: StudyModel
     @Environment(Navigation.self) private var navigation
+    /// A lesson whose removal would also delete connections, waiting for a yes.
+    @State private var removing: StudyObservation?
 
     var body: some View {
         Page {
             Text("Progress").font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
             Columns { lessons } trailing: { recall }
+            Columns { upcoming } trailing: { topics }
         }
     }
 
@@ -24,7 +27,7 @@ struct ProgressScreen: View {
                         Text(lesson.occurred.localDay.friendly).font(.subheadline).foregroundStyle(Color.quiet)
                     }
                     Spacer()
-                    Button("Remove") { study.removeLesson(lesson) }.buttonStyle(.quiet)
+                    Button("Remove") { if study.connectionsLost(removing: lesson).isEmpty { study.removeLesson(lesson) } else { removing = lesson } }.buttonStyle(.quiet)
                         .accessibilityLabel("Remove \(study.title(of: lesson.topicID)), \(lesson.occurred.localDay.friendly)")
                 }
             }
@@ -32,6 +35,58 @@ struct ProgressScreen: View {
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .card()
+        .accessibilityElement(children: .contain)
+        .alert("Remove this topic too?", isPresented: Binding { removing != nil } set: { if !$0 { removing = nil } }, presenting: removing) { lesson in
+            Button("Remove", role: .destructive) { study.removeLesson(lesson) }
+            Button("Cancel", role: .cancel) {}
+        } message: { lesson in
+            let count = study.connectionsLost(removing: lesson).count
+            Text("This is the only record of \(study.title(of: lesson.topicID)), so the topic and its \(count == 1 ? "connection" : "\(count) connections") go with it. This can’t be undone.")
+        }
+    }
+
+    private var upcoming: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            let days = study.upcomingReviews, new = study.newCardCount
+            Text("Coming up").font(.display(25)).accessibilityAddTraits(.isHeader)
+            Text(days.isEmpty ? "No reviews yet. Cards come back on their own once you’ve practiced them." : "Reviews come back on their own. Open a day to see why.").foregroundStyle(Color.quiet)
+            ForEach(days.prefix(Self.daysShown)) { day in
+                DisclosureGroup {
+                    VStack(alignment: .leading, spacing: 6) { ForEach(day.reasons, id: \.self) { Text($0) } }
+                        .font(.subheadline).frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 8)
+                } label: {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(day.title).font(.body.weight(.semibold))
+                        Spacer()
+                        Text(Self.reviews(day.count)).monospacedDigit()
+                    }
+                    .foregroundStyle(Color.ink).frame(minHeight: 44).accessibilityElement(children: .combine)
+                }
+            }
+            if days.count > Self.daysShown { Text("\(Self.reviews(days.dropFirst(Self.daysShown).map(\.count).reduce(0, +))) after that.").foregroundStyle(Color.quiet) }
+            if new > 0 { Text("\(new) new \(new == 1 ? "card" : "cards") whenever you like.").font(.footnote).foregroundStyle(Color.quiet) }
+        }
+        .frame(maxHeight: .infinity, alignment: .top)
+        .card()
+        .accessibilityElement(children: .contain)
+    }
+
+    private static let daysShown = 5
+    private static func reviews(_ count: Int) -> String { "\(count) \(count == 1 ? "review" : "reviews")" }
+
+    private var topics: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            let studied = Set(study.lessons.map(\.topicID)), loose = study.unconnectedTopics.filter { studied.contains($0.id) }
+            Text("Topic connections").font(.display(25)).accessibilityAddTraits(.isHeader)
+            Text("See how your topics fit together, and correct anything that looks wrong.").foregroundStyle(Color.quiet)
+            if let first = loose.first {
+                Text(loose.count == 1 ? "\(study.title(of: first.id)) isn’t connected yet." : "\(loose.count) topics you logged aren’t connected yet.")
+            }
+            Button("View connections") { navigation.openTopics() }.buttonStyle(.quiet)
+        }
+        .frame(maxHeight: .infinity, alignment: .top)
+        .card()
+        .accessibilityElement(children: .contain)
     }
 
     private var recall: some View {
@@ -46,6 +101,7 @@ struct ProgressScreen: View {
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .card()
+        .accessibilityElement(children: .contain)
     }
 
     private func fact(_ title: String, _ count: Int, _ total: Int) -> some View {

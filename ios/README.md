@@ -39,6 +39,8 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/StudyModel` | Saved history, settings, lessons and milestones |
 | `Study/BackupModel` | Saving a backup, and checking one before a restore |
 | `Study/RecallModel` | Typed recall and self-rated drawing |
+| `Study/TopicMap` | Correcting topic connections, and what the tutor can use |
+| `Study/ReviewReason` | Why a card is showing, and the reviews coming up |
 | `Study/Lesson`, `Study/OperonLesson` | The lessons’ fixed text, answer keys and saved progress |
 | `Study/TutorModel` | One lesson’s answers and its tutor conversation |
 | `Study/ExamPlan`, `Study/PrepGoals` | Practice exams, and the goals suggested before each |
