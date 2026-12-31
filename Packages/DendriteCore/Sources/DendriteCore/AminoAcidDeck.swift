@@ -108,13 +108,68 @@ public struct AminoAcidDeck: Sendable {
 
     public func aminoAcid(_ id: String) -> AminoAcid? { aminoAcids.first { $0.id == id } }
 
-    /// The amino acid a typed answer names, right or wrong. `nil` means the text is not an answer at
-    /// all, so ask again instead of recording a misspelling as a mistake.
-    public func recognized(_ text: String, for question: Question) -> AminoAcid? {
+    /// What a typed answer names, right or wrong.
+    public struct Recognition: Hashable, Sendable {
+        public let aminoAcid: AminoAcid
+        /// The accepted name or code that the text stands for.
+        public let answer: String
+        /// False when a small spelling mistake was overlooked.
+        public let isExact: Bool
+    }
+
+    /// Reads a typed answer. Small spelling mistakes are fine, since the exam does not grade spelling. `nil` means
+    /// the text is not an answer or could mean two amino acids, so ask again instead of recording a mistake.
+    public func recognized(_ text: String, for question: Question) -> Recognition? {
         let typed = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        return aminoAcids.first { acid in
-            (question.asksForCode ? [acid.code1] : acid.names).contains { $0.lowercased() == typed }
+        for acid in aminoAcids {
+            for answer in question.asksForCode ? [acid.code1] : acid.names where answer.lowercased() == typed {
+                return Recognition(aminoAcid: acid, answer: answer, isExact: true)
+            }
         }
+        guard !question.asksForCode, !Self.otherMolecules.contains(typed) else { return nil }
+
+        // "acid" is left out of the comparison, so "glutamine acid" is not read as a typo of "glutamic acid".
+        let suffix = " acid"
+        let saysAcid = typed.hasSuffix(suffix)
+        let word = saysAcid ? String(typed.dropLast(suffix.count)) : typed
+        var closest: (acid: AminoAcid, answer: String, distance: Int)?
+        var isTied = false
+        for acid in aminoAcids {
+            for answer in acid.names {
+                let name = answer.lowercased()
+                let isAcid = name.hasSuffix(suffix)
+                if saysAcid, !isAcid { continue }
+                let distance = Self.edits(word, isAcid ? String(name.dropLast(suffix.count)) : name)
+                if distance < closest?.distance ?? .max {
+                    (closest, isTied) = ((acid, answer, distance), false)
+                } else if distance == closest?.distance, acid.id != closest?.acid.id {
+                    isTied = true
+                }
+            }
+        }
+        // Two mistakes in a short name can make another molecule, such as cytosine from tyrosine.
+        guard let closest, !isTied, closest.distance <= (word.count >= 10 ? 2 : 1) else { return nil }
+        return Recognition(aminoAcid: closest.acid, answer: closest.answer, isExact: false)
+    }
+
+    /// Real molecules whose names are a small typo away from an amino acid's.
+    private static let otherMolecules: Set = ["cystine", "phenylamine"]
+
+    /// Letters to add, remove, change or swap with a neighbor to turn one word into the other.
+    private static func edits(_ a: String, _ b: String) -> Int {
+        let (a, b) = (Array(a), Array(b))
+        guard !a.isEmpty, !b.isEmpty else { return max(a.count, b.count) }
+        var rows = [Array(0...b.count)]
+        for i in 1...a.count {
+            var row = [i]
+            for j in 1...b.count {
+                var best = min(rows[i - 1][j] + 1, row[j - 1] + 1, rows[i - 1][j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1))
+                if i > 1, j > 1, a[i - 1] == b[j - 2], a[i - 2] == b[j - 1] { best = min(best, rows[i - 2][j - 2] + 1) }
+                row.append(best)
+            }
+            rows.append(row)
+        }
+        return rows[a.count][b.count]
     }
 
     /// The note comparing two amino acids, or any note about `id` if there is none for the pair.

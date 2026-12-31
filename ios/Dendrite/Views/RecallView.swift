@@ -131,7 +131,7 @@ private struct TypedExercise: View {
     }
 
     private func verdict(_ result: RecallModel.Result) -> String {
-        if result.isCorrect { return "Correct" }
+        if result.isCorrect { return result.spelling.map { "Correct. It’s spelled \($0)." } ?? "Correct" }
         if result.wasRevealed { return "Shown, so it will come back" }
         return result.confusedWith.map { "Not quite. You named \($0.name.lowercased()) (\($0.code1)). It will come back." } ?? "Not quite. It will come back."
     }

@@ -90,9 +90,6 @@ struct ProfileSheet: View {
                 Section {
                     NavigationLink("Back up and restore") { BackupView(study: study) }
                     Button("Copy diagnostic log") { UIPasteboard.general.string = account.logForCopying }
-                    #if DEBUG
-                    NavigationLink("Sign-in diagnostics") { DiagnosticsView(model: account) }
-                    #endif
                     Button("Erase all study data", role: .destructive) { confirmsErase = true }
                         .confirmationDialog("Erase all study data?", isPresented: $confirmsErase, titleVisibility: .visible) {
                             Button("Erase everything", role: .destructive) { study.eraseEverything() }

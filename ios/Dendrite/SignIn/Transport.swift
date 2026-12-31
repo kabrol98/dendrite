@@ -1,6 +1,6 @@
 import Foundation
 
-/// The only way the app reaches a provider. Tests and Mock mode inject a fake.
+/// The only way the app reaches a provider. Tests and demos inject a fake.
 protocol Transport: Sendable {
     func send(_ request: URLRequest) async throws -> (HTTPURLResponse, Data)
     func stream(_ request: URLRequest) async throws -> (HTTPURLResponse, AsyncThrowingStream<Data, any Error>)

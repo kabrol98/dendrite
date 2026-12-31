@@ -11,6 +11,8 @@ final class RecallModel {
         /// The amino acid the student named instead.
         let confusedWith: AminoAcidDeck.AminoAcid?
         let contrast: String?
+        /// The right spelling, when a small mistake was overlooked.
+        var spelling: String?
     }
 
     let exercise: AminoAcidDeck.Exercise
@@ -51,12 +53,13 @@ final class RecallModel {
                 : "That isn’t one of the 20 full names. Check the spelling. This didn’t count."
             return
         }
-        let attempt = question.item.grade(.answer(text.trimmingCharacters(in: .whitespacesAndNewlines)))
+        let attempt = question.item.grade(.answer(text.trimmingCharacters(in: .whitespacesAndNewlines)), reading: named.answer)
         guard study.record(attempt, topicID: question.card.topicID) else { return }
         let isCorrect = attempt.response.isIndependentSuccess
-        let other = isCorrect ? nil : named
+        let other = isCorrect ? nil : named.aminoAcid
         result = Result(isCorrect: isCorrect, wasRevealed: false, confusedWith: other,
-                        contrast: study.deck.contrast(for: aminoAcid.id, confusedWith: other?.id))
+                        contrast: study.deck.contrast(for: aminoAcid.id, confusedWith: other?.id),
+                        spelling: isCorrect && !named.isExact ? named.answer.lowercased() : nil)
     }
 
     /// Showing the answer is never counted as knowing it.

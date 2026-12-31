@@ -38,7 +38,7 @@ import Testing
     }
 
     @Test func imageAndStructuredRequestsUseTheDocumentedShapes() throws {
-        let png = Diagram.png()
+        let png = Data([0x89, 0x50, 0x4E, 0x47])
         let image = try #require(JSONSerialization.jsonObject(with: Prompt.image(png: png).body(model: "m")) as? [String: Any])
         let content = try #require((image["input"] as? [[String: Any]])?[0]["content"] as? [[String: String]])
         #expect(content.map { $0["type"] } == ["input_text", "input_image"])

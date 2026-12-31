@@ -91,6 +91,11 @@ final class Clock: @unchecked Sendable {
         receiver.onListening = { [browser] server in browser.killListener = { server.stop() } }
     }
 
+    func app() -> AppModel {
+        AppModel(mode: .mock, backend: .init(
+            config: MockProvider.config, transport: provider, store: store, browser: browser, log: StepLog(log: log, mode: .mock)), log: log)
+    }
+
     /// Runs a sign-in and returns the failure, logging it as the app does.
     func failure(askForConsent: Bool = false) async -> Failure.Kind? {
         do { _ = try await flow.signIn(askForConsent: askForConsent); return nil } catch let failure as Failure {

@@ -33,15 +33,45 @@ func loadDeck() throws -> AminoAcidDeck {
         let question = deck.questions[.structure]![0]
         for answer in ["Aspartate", " aspartic ACID "] {
             #expect(question.item.grade(.answer(answer)).response.isIndependentSuccess)
-            #expect(deck.recognized(answer, for: question)?.code1 == "D")
+            #expect(deck.recognized(answer, for: question)?.aminoAcid.code1 == "D")
         }
         #expect(question.item.grade(.answer("Asparagine")).response.isError)
-        #expect(deck.recognized("asparagine", for: question)?.code1 == "N")
-        for unclear in ["Asp", "D", "aspartat", ""] { #expect(deck.recognized(unclear, for: question) == nil) }
+        #expect(deck.recognized("asparagine", for: question)?.aminoAcid.code1 == "N")
+        for unclear in ["Asp", "D", "acid", ""] { #expect(deck.recognized(unclear, for: question) == nil) }
 
         let reverse = deck.questions[.code]!.first { $0.asksForCode }!
-        #expect(deck.recognized("d", for: reverse)?.code1 == "D")
+        #expect(deck.recognized("d", for: reverse)?.aminoAcid.code1 == "D")
         #expect(deck.recognized("B", for: reverse) == nil && deck.recognized("Aspartate", for: reverse) == nil)
+    }
+
+    @Test(arguments: [
+        ("aspertic acid", "D"), ("Aspartic", "D"), ("aspartat", "D"), ("glutemic acid", "E"), ("glutamic", "E"),
+        ("asperagine", "N"), ("glutamime", "Q"), ("tirosine", "Y"), ("phenylalinine", "F"), ("triptophane", "W"),
+        ("isolucine", "I"), ("luecine", "L"), ("argenine", "R"), ("methionin", "M"),
+    ])
+    func smallSpellingMistakesAreRead(_ typed: String, _ code: String) throws {
+        let deck = try loadDeck()
+        let question = try #require(deck.questions[.structure]!.first { $0.aminoAcidID == deck.aminoAcids.first { $0.code1 == code }?.id })
+        let read = try #require(deck.recognized(typed, for: question))
+        #expect(read.aminoAcid.code1 == code && !read.isExact)
+        #expect(question.item.grade(.answer(typed), reading: read.answer).response == .answered(optionID: typed, isCorrect: true, assistance: .none))
+    }
+
+    /// Between two amino acids, or the name of another molecule.
+    @Test(arguments: ["lycine", "glutamin", "glutamite", "glutamine acid", "aspartine", "cystine", "cytosine", "guanine", "adenine", "tyramine", "histamine", "phenylamine"])
+    func unclearSpellingsAskAgain(_ typed: String) throws {
+        let deck = try loadDeck()
+        #expect(deck.recognized(typed, for: deck.questions[.structure]![0]) == nil)
+    }
+
+    @Test func everyRightNameIsReadAsItself() throws {
+        let deck = try loadDeck()
+        for acid in deck.aminoAcids {
+            for name in acid.names {
+                let read = deck.recognized(name, for: deck.questions[.structure]![0])
+                #expect(read?.aminoAcid.id == acid.id && read?.isExact == true)
+            }
+        }
     }
 
     @Test func aMixUpShowsTheNoteForThatPair() throws {

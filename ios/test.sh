@@ -3,7 +3,11 @@
 cd "$(dirname "$0")" || exit 1
 to="platform=iOS Simulator,name=${1:-iPad Pro 11-inch (M5)}"
 app() { xcodebuild "$@" -project Dendrite.xcodeproj -scheme Dendrite -destination "$to" -derivedDataPath DerivedData 2>&1; }
-app build-for-testing -quiet | grep -E 'error:|warning:|FAILED' | sort -u
+mkdir -p DerivedData
+# Stop here if the build fails. Otherwise the last build's tests would run and pass.
+app build-for-testing -quiet > DerivedData/build.log; built=$?
+grep -E 'error:|warning:|FAILED' DerivedData/build.log | sort -u
+[ $built = 0 ] || exit 1
 result=DerivedData/tests.xcresult
 rm -rf "$result"
 ../Packages/DendriteCore/test.sh > DerivedData/core.log 2>&1 & core=$!

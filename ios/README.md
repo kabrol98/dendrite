@@ -2,9 +2,9 @@
 
 The native SwiftUI app. iPadOS 17 or later, iPad only, Swift 6. Built with Xcode 27.3. Its only third-party package is GRDB, through [DendriteCore](../Packages/DendriteCore). It works offline except for questions to the tutor, which use the student's ChatGPT plan.
 
-- **Debug** builds start with a fake provider inside the app, labeled "demo". The sign-in sheet, loopback listener, ID token checks and Keychain are the real ones. Profile → Sign-in diagnostics switches to **Live**, which sends requests to OpenAI. Each request follows a button tap, and a generation is never retried.
-- **Release** builds, including TestFlight, are always Live and have no diagnostics screen.
-- Fake and Live use separate Keychain items.
+Every build connects to the student's real ChatGPT account. Each request follows a button tap, and a generation is never retried.
+
+To work on the app without an account, launch a Debug build with the argument `-demo` (Xcode: Product → Scheme → Edit Scheme → Arguments). It uses a fake provider inside the app, labeled "demo", with the real sign-in sheet, loopback listener, ID token checks and Keychain. The two use separate Keychain items. Release builds do not contain the fake.
 
 ## Build and test
 
@@ -46,8 +46,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `SignIn/TokenVault`, `SecretStore` | Refresh, disconnect, Keychain |
 | `SignIn/Inference`, `Transport` | Models, streaming, network access |
 | `SignIn/DiagnosticLog`, `Failure` | Copyable log and error text |
-| `SignIn/MockProvider` | Fake provider for Debug builds and tests |
-| `Diagnostics/` | Sign-in test screen, Debug builds only |
+| `SignIn/MockProvider` | Fake provider for tests and `-demo` |
 
 The amino acid deck and drawings are bundled from [`curriculum/`](../curriculum). To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
 

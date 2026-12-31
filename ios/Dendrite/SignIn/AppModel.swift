@@ -6,9 +6,9 @@ final class AppModel {
     enum Connection: Equatable {
         case signedOut(registered: Bool), signedIn(plan: Bool), unreadable
     }
-    enum Activity: String { case signIn = "Signing in", models = "Loading models", generation = "Receiving", disconnect = "Disconnecting" }
+    enum Activity: String { case signIn = "Signing in", generation = "Receiving", disconnect = "Disconnecting" }
 
-    /// Everything one mode needs. Mock and Live share no state and no Keychain items.
+    /// Everything needed to reach one provider. The real one and the fake one share no Keychain items.
     @MainActor struct Backend {
         let vault: TokenVault
         let receiver: CallbackReceiver
@@ -27,105 +27,53 @@ final class AppModel {
         }
     }
 
-    private(set) var mode: Mode
     private(set) var connection = Connection.signedOut(registered: false)
     private(set) var activity: Activity?
-    private(set) var models: [Model] = []
-    var selectedModel: String?
-    private(set) var output = ""
-    private(set) var question: Question?
+    private var model: Model?
     private(set) var notice = ""
-    private(set) var logText = ""
-    var scenario = MockScenario.success { didSet { mock.scenario = scenario } }
-    let marker: String
+    let mode: Mode
 
     @ObservationIgnored private(set) var task: Task<Void, Never>?
     @ObservationIgnored private let log: DiagnosticLog
-    @ObservationIgnored private let mock: MockProvider
-    @ObservationIgnored private let backends: [Mode: Backend]
-    private var backend: Backend { backends[mode]! }
+    @ObservationIgnored private let backend: Backend
 
-    init(mode: Mode = .mock, mock: MockProvider = MockProvider(), backends: [Mode: Backend], log: DiagnosticLog, defaults: UserDefaults) {
+    init(mode: Mode, backend: Backend, log: DiagnosticLog) {
         self.mode = mode
-        self.mock = mock
+        self.backend = backend
         self.log = log
-        self.backends = backends
-        // Harmless value that should survive an app update.
-        marker = defaults.string(forKey: "first-launch") ?? Date.now.formatted(.iso8601)
-        defaults.set(marker, forKey: "first-launch")
-        logText = log.text
-        log.onChange = { [weak self] in Task { @MainActor in self?.logText = log.text } }
-        backends[.mock]?.receiver.onListening = { [weak mock] server in
-            guard mock?.scenario == .listenerStops else { return }
-            Task { try? await Task.sleep(for: .seconds(2)); server.simulateDeath() }
-        }
     }
 
-    /// Development builds start with the fake provider. Released builds have only the real one.
+    /// The student's ChatGPT account. A Debug build launched with `-demo` uses a fake provider instead.
     static func standard() -> AppModel {
-        #if DEBUG
-        let mode = Mode.mock
-        #else
-        let mode = Mode.live
-        #endif
         let log = DiagnosticLog(defaults: .standard)
-        let mock = MockProvider()
-        return AppModel(mode: mode, mock: mock, backends: [
-            .mock: Backend(config: MockProvider.config, transport: mock, store: KeychainStore(service: "dendrite.mock"),
-                           browser: SystemAuthBrowser(), log: StepLog(log: log, mode: .mock), authorizePage: { try await mock.startPage() }),
-            .live: Backend(config: .openAI, transport: URLSessionTransport(), store: KeychainStore(service: "dendrite.live"),
-                           browser: SystemAuthBrowser(), log: StepLog(log: log, mode: .live)),
-        ], log: log, defaults: .standard)
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-demo") {
+            let mock = MockProvider()
+            return AppModel(mode: .mock, backend: Backend(
+                config: MockProvider.config, transport: mock, store: KeychainStore(service: "dendrite.mock"),
+                browser: SystemAuthBrowser(), log: StepLog(log: log, mode: .mock), authorizePage: { try await mock.startPage() }), log: log)
+        }
+        #endif
+        return AppModel(mode: .live, backend: Backend(
+            config: .openAI, transport: URLSessionTransport(), store: KeychainStore(service: "dendrite.live"),
+            browser: SystemAuthBrowser(), log: StepLog(log: log, mode: .live)), log: log)
     }
 
     // MARK: Actions
 
-    /// Only reads the Keychain. Changing mode or launching never sends anything.
+    /// Only reads the Keychain. Launching never sends anything.
     func load() async { await refreshConnection() }
-
-    func select(_ mode: Mode) async {
-        guard activity == nil, mode != self.mode else { return }
-        self.mode = mode
-        (models, selectedModel, output, question, notice) = ([], nil, "", nil, "")
-        await refreshConnection()
-    }
 
     func signIn() {
         let askForConsent = connection == .signedIn(plan: false)
         run(.signIn, .callback) { [self] in
             let credentials = try await backend.signIn.signIn(askForConsent: askForConsent)
-            (models, selectedModel) = ([], nil)
-            notice = credentials.hasPlan ? "Signed in with plan access. " + (mode == .live ? "Requests use your ChatGPT plan." : "Mock requests use nothing.") : "Signed in, but no plan access. Requests are off."
+            model = nil
+            notice = credentials.hasPlan ? "Signed in. " + (mode == .live ? "Questions use your ChatGPT plan." : "This is the fake provider, so nothing is sent.") : "Signed in, but no plan access. Questions are off."
         }
     }
 
-    func loadModels() {
-        run(.models, .models) { [self] in
-            models = try await backend.inference.models()
-            selectedModel = models.first?.slug
-            notice = models.isEmpty ? "The provider returned no usable models." : "\(models.count) models available."
-        }
-    }
-
-    func send(_ prompt: Prompt) {
-        guard let model = selectedModel else { return }
-        run(.generation, .stream) { [self] in
-            (output, question) = ("", nil)
-            try await backend.inference.generate(prompt, model: model) { self.output += $0 }
-            notice = "Complete."
-            if case .structured = prompt {
-                question = Question.parse(output)
-                if question == nil {
-                    notice = "Complete, but the answer did not match the two-option format."
-                    backend.log.info(.stream, "structured output did not match the schema")
-                } else {
-                    backend.log.ok(.stream, "structured output matched the schema")
-                }
-            }
-        }
-    }
-
-    /// Sends one tutor request, choosing the first listed model if none was chosen.
+    /// Sends one tutor request, using the first model the provider lists.
     func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws {
         guard activity == nil else { throw Failure(.app, .busy) }
         activity = .generation
@@ -136,12 +84,9 @@ final class AppModel {
             background.end()
         }
         do {
-            if selectedModel == nil {
-                models = try await backend.inference.models()
-                selectedModel = models.first?.slug
-            }
-            guard let model = selectedModel else { throw Failure(.models, .malformed) }
-            try await backend.inference.generate(.chat(chat), model: model, onText: onText)
+            if model == nil { model = try await backend.inference.models().first }
+            guard let model else { throw Failure(.models, .malformed) }
+            try await backend.inference.generate(.chat(chat), model: model.slug, onText: onText)
         } catch {
             if let failure = error as? Failure { backend.log.fail(failure) } else { backend.log.cancelled(.stream) }
             await refreshConnection()
@@ -154,7 +99,7 @@ final class AppModel {
         run(.disconnect, .revoke) { [self] in
             let result = try await backend.vault.disconnect()
             backend.log.ok(.storage, "tokens removed from this iPad")
-            (models, selectedModel, output, question) = ([], nil, "", nil)
+            model = nil
             notice = switch result {
             case .confirmed: "Disconnected. Access was revoked and tokens were removed."
             case .notConfirmed: "Tokens were removed from this iPad, but the provider did not confirm the revocation. Disconnect Dendrite in ChatGPT settings too."
@@ -178,11 +123,6 @@ final class AppModel {
 
     func returnedToForeground() async {
         await backend.receiver.checkListener()
-    }
-
-    func clearLog() {
-        log.clear()
-        logText = ""
     }
 
     var logForCopying: String {
@@ -227,7 +167,6 @@ final class AppModel {
                 connection = .signedOut(registered: try await backend.vault.registration()?.clientID != nil)
             }
         } catch { connection = .unreadable }
-        logText = log.text
     }
 }
 
