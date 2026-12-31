@@ -109,8 +109,10 @@ import Testing
         #expect(plan.next?.name == "Trial 1" && plan.countdown(to: day("2027-01-02")) == "Today" && plan.past.isEmpty)
         clock.advance(days: 1)
         plan.refresh()
-        #expect(plan.next?.name == "Trial 2" && plan.next?.hasSuggestions == true && plan.past.map(\.name) == ["Trial 1"])
+        #expect(plan.next?.name == "Trial 2" && plan.next?.hasSuggestions == false && plan.past.map(\.name) == ["Trial 1"], "no goals on the day after an exam")
         #expect(plan.countdown(to: day("2027-01-02")) == nil)
+        clock.advance(days: 1)
+        plan.refresh()
         // Practice after an exam does not count toward it.
         try answer(RecallModel(.structure, study: study))
         #expect(plan.progress(of: plan.past[0].goals[0], in: plan.past[0]).done == 0)
@@ -166,7 +168,7 @@ import Testing
     @Test func missedLessonQuestionsNeedAnUnassistedAnswer() throws {
         let study = try study()
         solve(.operons, study, missing: 2)
-        let goal = try #require(study.suggestedGoals().first)
+        let goal = try #require(study.suggestedGoals().dropFirst().first)
         #expect(goal.title == "Retry 2 Operon control questions without help" && goal.check?.items == OperonLesson.steps.prefix(2).map(\.id))
         clock.advance(minutes: 1)
         let tutor = TutorModel(.operons, study: study, service: FakeTutor())
@@ -213,7 +215,7 @@ import Testing
         try answer(RecallModel(.code, study: study), right: false)
         solve(.geneExpression, study, missing: 1)
         TutorModel(.operons, study: study, service: FakeTutor()).answer(OperonLesson.steps[0], OperonLesson.steps[0].item.keyID)
-        #expect(study.suggestedGoals().map { $0.check?.place } == ["code", Lesson.geneExpression.rawValue, Lesson.operons.rawValue])
+        #expect(study.suggestedGoals().map { $0.check?.place } == [Lesson.operons.rawValue, "code", "structure"])
     }
 
     @Test func goalsAreSetOnceWhenTheExamIsNextAndClose() throws {
@@ -231,7 +233,7 @@ import Testing
         clock.advance(days: 2)
         let reopened = ExamPlanModel(study: try self.study())
         let next = try #require(reopened.next)
-        #expect(next.goals == goals)
+        #expect(next.goals.map(\.title) == goals.map(\.title) && next.goals.map(\.check) == goals.map(\.check) && next.goals.map(\.isTicked) == [true, false])
         #expect(reopened.goalCount(next) == (1, 2))
     }
 

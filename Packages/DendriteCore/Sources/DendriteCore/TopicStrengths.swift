@@ -286,7 +286,7 @@ public struct TopicStrengths: Sendable {
         }
     }
 
-    private static func isLaterDay(_ day: StudyMoment, than start: StudyMoment) -> Bool {
+    static func isLaterDay(_ day: StudyMoment, than start: StudyMoment) -> Bool {
         day.days(since: start) >= 1 && day.millisecondsSince1970 - start.millisecondsSince1970 >= Int64(hoursBetweenDays) * 3_600_000
     }
 

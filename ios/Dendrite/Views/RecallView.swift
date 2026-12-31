@@ -86,14 +86,15 @@ private struct TypedExercise: View {
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var textSize
 
-    /// The keyboard leaves too little height for a structure with its answer below. Tyrosine without its top is phenylalanine,
-    /// so the whole structure has to stay in view.
-    private var isCramped: Bool { isTyping && room < 560 && model.question?.prompt == .structure }
+    /// The keyboard leaves too little height for a question with its answer below. Tyrosine without its top is phenylalanine,
+    /// so the whole question has to stay in view.
+    private var isCramped: Bool { isTyping && room < 560 }
     private var isSideBySide: Bool { isCramped && width == .regular }
     /// Then only the structure and the field fit. Return checks the answer, and closing the keyboard brings back the rest.
     private var showsOnlyEssentials: Bool { isCramped && textSize.isAccessibilitySize }
-    /// Leaves room for the caption, and for the field unless that is beside it.
-    private var structureHeight: CGFloat { isCramped ? max(100, room - (isSideBySide ? showsOnlyEssentials ? 24 : 80 : 200)) : .infinity }
+    /// In a narrow window the hint needs the buttons' room, or the structure gets too small to read. Typing brings them back.
+    private var showsButtons: Bool { !showsOnlyEssentials && (!isCramped || isSideBySide || model.hint == nil || model.question?.prompt != .structure) }
+    private var showsCaption: Bool { !isCramped || (isSideBySide && !showsOnlyEssentials) }
 
     var body: some View {
         if let question = model.question, let aminoAcid = model.aminoAcid {
@@ -103,7 +104,7 @@ private struct TypedExercise: View {
                         .frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("review-reason")
                 }
                 // One layout that changes keeps the keyboard up, where two views would close it.
-                (isSideBySide ? AnyLayout(HStackLayout(alignment: showsOnlyEssentials ? .top : .center, spacing: 24)) : AnyLayout(VStackLayout(spacing: 18))) {
+                (isSideBySide ? AnyLayout(HStackLayout(alignment: showsOnlyEssentials ? .top : .center, spacing: 24)) : AnyLayout(VStackLayout(spacing: isCramped ? 8 : 18))) {
                     VStack(spacing: isCramped ? 8 : 18) { prompt(question, aminoAcid) }
                     if let result = model.result {
                         answer(result, question, aminoAcid)
@@ -111,26 +112,39 @@ private struct TypedExercise: View {
                         entry(question)
                     }
                 }
-                .keptAboveKeyboard(isTyping: isCramped, hint: model.hint, scroll, id: "whole-question", anchor: isSideBySide && !showsOnlyEssentials ? .center : .top)
+                // The structure takes what the field, the hint and the buttons leave.
+                .frame(height: isCramped ? max(180, room - 16) : nil, alignment: showsOnlyEssentials ? .top : .center)
+                .keptAboveKeyboard(isTyping: isCramped, hint: model.hint, scroll, id: "whole-question", anchor: .center)
             }
+            // Next, and then the next card's "Show answer", take the place of what was tapped.
+            .ignoresTapsAtFirst(model.question?.id).ignoresTapsAtFirst(model.result)
+            // Next can be below the edge of the screen. While the keyboard closes, the page is still too short to tell.
+            .onChange(of: model.result) { showNext() }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidHideNotification)) { _ in showNext() }
             .frame(maxWidth: .infinity)
         } else {
-            finished
+            finished.ignoresTapsAtFirst(true)
         }
+    }
+
+    private func showNext() {
+        guard model.result != nil, room >= 560 else { return }
+        // Large text can make the answer taller than the screen, so then its start matters.
+        withAnimation { if textSize.isAccessibilitySize { scroll.scrollTo("result", anchor: .top) } else { scroll.scrollTo("next") } }
     }
 
     @ViewBuilder private func prompt(_ question: AminoAcidDeck.Question, _ aminoAcid: AminoAcidDeck.AminoAcid) -> some View {
         switch question.prompt {
         case .structure:
-            if !showsOnlyEssentials { caption("Which amino acid is this?") }
-            MoleculeView(structure: aminoAcid.structure, description: aminoAcid.sideChain).frame(maxHeight: structureHeight)
+            if showsCaption { caption("Which amino acid is this?") }
+            MoleculeView(structure: aminoAcid.structure, description: aminoAcid.sideChain)
         case .code(let code):
-            caption("Which amino acid has this code?")
+            if showsCaption { caption("Which amino acid has this code?") }
             // Georgia has serifs, so I and l cannot be confused.
-            Text(code).font(.display(68, relativeTo: .largeTitle)).padding(.vertical, 8).speechSpellsOutCharacters()
+            Text(code).font(.display(68, relativeTo: .largeTitle)).minimumScaleFactor(0.5).padding(.vertical, isCramped ? 0 : 8).speechSpellsOutCharacters()
         case .name(let name):
-            caption("What is its one-letter code?")
-            Text(aminoAcid.names.first == name ? aminoAcid.displayName : name).font(.display(34, relativeTo: .largeTitle)).multilineTextAlignment(.center).padding(.vertical, 18)
+            if showsCaption { caption("What is its one-letter code?") }
+            Text(aminoAcid.names.first == name ? aminoAcid.displayName : name).font(.display(34, relativeTo: .largeTitle)).multilineTextAlignment(.center).minimumScaleFactor(0.5).padding(.vertical, isCramped ? 0 : 18)
         }
     }
 
@@ -139,7 +153,7 @@ private struct TypedExercise: View {
     }
 
     private func entry(_ question: AminoAcidDeck.Question) -> some View {
-        VStack(spacing: 14) {
+        VStack(spacing: isCramped && !isSideBySide ? 8 : 14) {
             TextField(question.asksForCode ? "One letter" : "Full name", text: $model.text)
                 .font(.title3).multilineTextAlignment(.center)
                 .textInputAutocapitalization(question.asksForCode ? .characters : .words)
@@ -150,15 +164,23 @@ private struct TypedExercise: View {
                 .background(.white, in: .rect(cornerRadius: 14))
                 .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(isTyping ? Color.ring : Color(hex: 0xC9D2C6), lineWidth: isTyping ? 2 : 1) }
                 .accessibilityIdentifier("answer")
-            if let hint = model.hint { Text(hint).font(.callout).foregroundStyle(Color.sideChain).multilineTextAlignment(.center) }
-            if !showsOnlyEssentials { Flow {
-                Button("Check answer") { model.check() }.buttonStyle(.primary).disabled(model.text.trimmingCharacters(in: .whitespaces).isEmpty)
-                Button("Show answer") { model.reveal() }.buttonStyle(.quiet)
+            if let hint = model.hint {
+                Text(hint).font(.callout).foregroundStyle(Color.sideChain).multilineTextAlignment(.center)
+                    // At the largest sizes the whole hint only fits beside or below the question if it is smaller.
+                    .dynamicTypeSize(...(!isCramped ? .accessibility5 : isSideBySide ? .accessibility1 : .xxxLarge))
             }
-            .fixedSize(horizontal: true, vertical: false) }
+            if showsButtons {
+                ViewThatFits(in: .horizontal) { HStack(spacing: 10) { buttons }; VStack(spacing: 10) { buttons } }
+            }
         }
+        .fixedSize(horizontal: false, vertical: true)
         .keptAboveKeyboard(isTyping: isTyping && !isCramped, hint: model.hint, scroll)
         .onChange(of: model.result) { _, result in if result != nil { readsResult = true } }
+    }
+
+    @ViewBuilder private var buttons: some View {
+        Button("Check answer") { model.check() }.buttonStyle(.primary).disabled(model.text.trimmingCharacters(in: .whitespaces).isEmpty)
+        Button("Show answer") { model.reveal() }.buttonStyle(.quiet)
     }
 
     private func answer(_ result: RecallModel.Result, _ question: AminoAcidDeck.Question, _ aminoAcid: AminoAcidDeck.AminoAcid) -> some View {
@@ -167,8 +189,9 @@ private struct TypedExercise: View {
                 .font(.body.weight(.semibold)).foregroundStyle(result.isCorrect ? Color.ring : Color.sideChain)
                 .accessibilityFocused($readsResult)
             AnswerCard(aminoAcid: aminoAcid, showsStructure: question.prompt != .structure, note: result.contrast)
-            Button("Next") { model.advance() }.buttonStyle(.primary).keyboardShortcut(.defaultAction)
+            Button("Next") { model.advance() }.buttonStyle(.primary).keyboardShortcut(.defaultAction).padding(.bottom, 12).id("next")
         }
+        .id("result")
         .onAppear { readsResult = true }
     }
 
@@ -255,18 +278,20 @@ private struct DrawingExercise: View {
                 Text(aminoAcid.displayName).font(.display(32)).accessibilityAddTraits(.isHeader)
                 let attempt = model.attempt
                 InkPad(study: study, key: key, isCurrent: { model.attempt == attempt }, onInk: { model.padHasInk = $0 }).id(attempt)
+                // Not the pad, where a stroke can start at once.
                 if model.isRevealed {
-                    AnswerCard(aminoAcid: aminoAcid, showsStructure: true, note: study.deck.contrast(for: aminoAcid.id))
+                    AnswerCard(aminoAcid: aminoAcid, showsStructure: true, note: study.deck.contrast(for: aminoAcid.id)).ignoresTapsAtFirst(attempt)
                     Text("How close was your drawing?").font(.body.weight(.semibold))
                     Flow {
                         Button(SelfGrade.matched.title) { model.rate(.matched) }.buttonStyle(.primary)
                         Button(SelfGrade.partial.title) { model.rate(.partial) }.buttonStyle(.quiet)
                         Button(SelfGrade.missed.title) { model.rate(.missed) }.buttonStyle(.quiet)
                     }
+                    .ignoresTapsAtFirst(attempt)
                     Text("This is your own rating. It decides when the drawing comes back, and is kept apart from scored answers.").font(.footnote).foregroundStyle(Color.quiet)
                 } else {
                     Text("Draw it, compare it with the reference, then mark it yourself.").font(.subheadline)
-                    Button("Show reference") { model.reveal() }.buttonStyle(.primary)
+                    Button("Show reference") { model.reveal() }.buttonStyle(.primary).ignoresTapsAtFirst(attempt)
                 }
             }
         } else {
@@ -280,6 +305,7 @@ private struct DrawingExercise: View {
                 }
                 Text("In extra practice, “Got it” doesn’t move a drawing’s next review later. “Partly” and “Missed it” bring it back tomorrow.").font(.footnote).foregroundStyle(Color.quiet)
             }
+            .ignoresTapsAtFirst(true)
             .padding(.vertical, 12)
         }
     }

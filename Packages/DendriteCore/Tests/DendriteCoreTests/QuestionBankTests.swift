@@ -356,3 +356,18 @@ func fillBank(_ store: some StudyStore) throws {
             "hint": "Double it.", "explanation": "4 + 4 = 8.", "sources": ["os"]}]}
         """
 }
+
+/// What practice exam goals count.
+@Suite struct RightAnswerTests {
+    @Test func onlyRightAnswersWithoutAHintCountAndHidingKeepsThem() {
+        let ids = ["right", "wrong", "hinted", "hidden", "withdrawn", "early", "open"]
+        var bank = BankSnapshot(questions: ids.map { sum($0, topic: "enzymes") }, flags: ["hidden": noon(2)])
+        bank.questions[4].isRetired = true
+        bank.uses = ids.map { id in
+            QuestionUse(sessionID: "s", questionID: id, wasHinted: id == "hinted", optionID: id == "open" ? nil : id == "wrong" ? "b" : "a", used: noon(id == "early" ? 1 : 2))
+        }
+        let start = noon(2).millisecondsSince1970
+        #expect(QuestionBank(bank).answeredRight { $0.millisecondsSince1970 >= start } == ["right", "hidden", "withdrawn"])
+        #expect(Set(QuestionBank(bank).unsettled.map(\.id)) == ["wrong", "hinted", "open"])
+    }
+}

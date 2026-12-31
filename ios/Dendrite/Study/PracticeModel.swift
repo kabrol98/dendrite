@@ -35,6 +35,8 @@ final class PracticeModel {
     let study: StudyModel
     private let generation: Int
     private(set) var bank: QuestionBank
+    /// The saved questions could not be read, so `bank` is empty.
+    let isUnreadable: Bool
     private(set) var screen = Screen.choosing
     /// The one in progress, or the one being reported.
     private(set) var session: PracticeSession?
@@ -57,8 +59,8 @@ final class PracticeModel {
         self.study = study
         self.uptime = uptime
         (generation, now) = (study.generation, study.now())
-        do { bank = QuestionBank(try study.store.bank()) } catch {
-            bank = QuestionBank(BankSnapshot())
+        do { (bank, isUnreadable) = (QuestionBank(try study.store.bank()), false) } catch {
+            (bank, isUnreadable) = (QuestionBank(BankSnapshot()), true)
             study.saveFailed = true
         }
         place = study.load(Self.placeKey)
@@ -141,7 +143,15 @@ final class PracticeModel {
     /// The app came to the front, or the day changed.
     func refresh() {
         now = study.now()
+        finishIfUsedUp()
         if isOnScreen, !isCovered, session?.ended == nil, runningSince == nil { runningSince = uptime() }
+    }
+
+    /// A session never repeats a question, so one with nothing left cannot ask what is due on a later day. A new one can.
+    private func finishIfUsedUp() {
+        guard screen == .outOfQuestions(reviews: 0), let session, dueCount > 0,
+              now.days(since: bank.uses(in: session.id).map(\.used).max { $0.millisecondsSince1970 < $1.millisecondsSince1970 } ?? session.started) != 0 else { return }
+        finish()
     }
 
     /// Time away from the session does not count.
@@ -332,6 +342,7 @@ final class PracticeModel {
         var record = bank.record
         update(&record)
         bank = QuestionBank(record)
+        study.onAnswer()
         return true
     }
 }

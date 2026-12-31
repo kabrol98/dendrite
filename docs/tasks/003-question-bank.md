@@ -33,7 +33,7 @@ A row this version cannot read is left out of sessions but stays in the file, an
 
 A review across topics is an ordinary row in `bank_sessions`, with `review.all` in place of a topic ID (`PracticeSession.allTopics`). It needs no migration. The version just before this one keeps the answers and offers any question left unanswered, but adds no more.
 
-`topic_id` is a syllabus ID with no link to `topics`, which holds the topics the student edits. For the same reason session answers are not in `study_events`, so prep goals and the tutor’s notes do not include them yet. The tutor gets one answer when the student asks about that question. Progress reads them all for [topic labels](../learning.md#stronger-and-weaker-topics).
+`topic_id` is a syllabus ID with no link to `topics`, which holds the topics the student edits. For the same reason session answers are not in `study_events`, so the tutor’s notes do not include them yet. [Prep goals](../learning.md#goals-before-a-practice-exam) read them from the bank. The tutor gets one answer when the student asks about that question. Progress reads them all for [topic labels](../learning.md#stronger-and-weaker-topics).
 
 `bank_questions.origin` is `starter` or `generated`. [Question top-ups](007-question-top-ups.md) write `generated`. Updating the shipped files never touches those rows.
 

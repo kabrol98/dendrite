@@ -86,6 +86,8 @@ struct TodayView: View {
                 }
             }
             .padding(.top, 6)
+            // "No thanks" puts the next suggestion's button under the finger.
+            .ignoresTapsAtFirst(step)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain).accessibilityIdentifier("today-suggestion")

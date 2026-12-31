@@ -122,6 +122,8 @@ struct ProfileSheet: View {
                     Text("Dendrite \(AppInfo.version). Study data stays on this iPad and in its backups. The log holds no messages, names or sign-in codes. Deleting the app erases your history, so save a backup first.")
                 }
             }
+            // Disconnecting puts the sign-in button where Disconnect was.
+            .ignoresTapsAtFirst(account.connection)
             .navigationTitle("Profile").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }

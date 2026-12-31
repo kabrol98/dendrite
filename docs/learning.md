@@ -91,17 +91,39 @@ Example milestone — recall all 20 one-letter codes in both directions independ
 
 ## Goals before a practice exam
 
-Goals are suggested once, when an exam is the next one and at most 14 days away. The app takes the first three that apply:
+Goals are suggested once, when an exam is the next one and at most 14 days away. The app takes the first three of these that apply (`GoalChoice`):
 
-1. Amino acid cards missed last time or due now, up to 10, from the exercise with more of them.
-2. Questions missed in a finished lesson and not yet answered correctly without help.
-3. A lesson that was started but not finished.
-4. Five more amino acid structures, or codes once all structures are recalled.
-5. A lesson not started yet, if none is in progress.
+1. **Missed session questions that are due**, up to 10.
+2. **One topic to work on**, 3 new questions right, or fewer if it has fewer left. It is the first topic on [Progress's list](#what-to-work-on) that still has a new question. Topics logged as gaps from the latest exam come first, until they are [made up for](#exam-mistakes). A topic with only missed questions left is covered by goal 1.
+3. **Core fact cards that are due** and have a typed answer, up to 10. Only cards the daily 30 minutes are expected to reach by the exam are chosen.
+4. **A lesson that was started** but not finished.
+5. **Amino acid cards** missed last time or due now, up to 10, from the exercise with more of them.
+6. **Five more amino acid structures**, or codes once all structures are recalled.
+7. **Questions missed in a finished lesson** and not yet answered correctly without help.
+8. **A lesson not started yet**, if none is in progress.
 
-The text and the list of cards or questions are saved with the goal, so it stays the same until the exam. It completes when enough different items have been answered correctly since it was set, up to the end of the exam day. Shown answers never count, and hints count only for finishing a lesson. A later miss does not undo a goal. Logged lessons are exposure, so they neither suggest nor complete one.
+No goals are made on a practice exam day or the day after. They are made on the next day the app is opened, so questions logged on the day after can shape them. An exam at most two days after another therefore gets none, and says so. On those two days, a goal with new work (a topic, or a lesson or amino acid cards with something never tried) has no button and says why. Reviews and retries can still be opened.
 
-If an earlier exam is added, the later exam's goals are set again when its turn comes, unless one was dismissed or has progress. Past exams list only the goals that were done.
+**What counts.** Only answers given after the goal was made, up to the end of the exam day. An answer that was right when given keeps counting, even if its question or card is later missed, hidden, skipped or withdrawn. A finished goal is saved as finished and stays that way, also when the exam is moved or a question is brought back. The exception is a goal finished with fewer than it first asked for (see "Out of reach").
+
+| Goal | Counts |
+|---|---|
+| Missed questions, topic | A right answer without a hint. For a topic, any question on it that was not used before the goal was made, including ones added later. A review of missed questions therefore never completes a topic goal too. |
+| Fact cards | The card typed right on its first try of the day, by the same rule as [topic labels](#which-answers-count). Not a shown answer, a rating or "I was right". |
+| Amino acid cards | A right answer without help |
+| Finishing a lesson | A right answer, even with a hint, because it is about finishing |
+
+**Out of reach.** The text, the number and the list of cards or questions are saved with the goal and never change. Something not yet answered right can stop being able to count:
+
+- It was hidden, skipped or withdrawn.
+- A question no longer needs an answer, because its key was corrected or the iPad's clock was behind when it was answered.
+- A fact card isn't due again until after the exam, because of "I was right" or a right answer too soon after the last one. A miss is different: it never makes a goal easier, so the goal stays open and says that the card comes back after the exam.
+
+If too few are left, the goal is done when the rest are right, and it says why. Until the exam day is over, such a goal opens again if something can count after all, as after Undo. If none is left, it says that and leaves the count of goals. Once the exam day is over, nothing lowers what a goal needs.
+
+**The button** only shows when an answer now can count. Otherwise the goal says what it is waiting for: tomorrow, a later day, later today, or room in today's reviews. If the saved answers can't be read, it says so instead of showing 0.
+
+If an earlier exam is added, the later exam's goals are set again when its turn comes, unless one was dismissed or has progress. Past exams list only the goals that were done. Goals from an older version stay as they are, so the new kinds first appear for the next exam without goals. An older app version that adds an earlier exam drops the later exam's new kinds of goals, because it cannot count them.
 
 ## Stronger and weaker topics
 
