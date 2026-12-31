@@ -1,8 +1,8 @@
 import SwiftUI
 import UIKit
 
-struct ContentView: View {
-    @State var model: AppModel
+struct DiagnosticsView: View {
+    @Bindable var model: AppModel
     @State private var confirmForget = false
     @Environment(\.scenePhase) private var scenePhase
     private let diagram = Diagram.png()
@@ -12,7 +12,7 @@ struct ContentView: View {
     private var canSend: Bool { idle && model.connection == .signedIn(plan: true) && model.selectedModel != nil }
 
     var body: some View {
-        NavigationStack {
+        Group {
             Form {
                 modeSection
                 connectionSection
@@ -20,7 +20,7 @@ struct ContentView: View {
                 requestSection
                 logSection
             }
-            .navigationTitle("Dendrite sign-in test")
+            .navigationTitle("Sign-in diagnostics")
             .navigationBarTitleDisplayMode(.inline)
         }
         .tint(isLive ? .red : .blue)

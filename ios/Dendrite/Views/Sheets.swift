@@ -1,0 +1,151 @@
+import DendriteCore
+import SwiftUI
+
+struct LogLessonSheet: View {
+    let study: StudyModel
+    @Environment(\.dismiss) private var dismiss
+    @State private var title = ""
+    @State private var date = Date.now
+    static let maximumTitle = 65
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("What did you cover?") {
+                    TextField("Lesson title", text: $title).submitLabel(.done).onSubmit(save)
+                        .onChange(of: title) { _, text in if text.count > Self.maximumTitle { title = String(text.prefix(Self.maximumTitle)) } }
+                        .accessibilityIdentifier("lesson-title")
+                    DatePicker("Studied on", selection: $date, in: ...Date.now, displayedComponents: .date)
+                }
+                if !study.suggestedTopics.isEmpty {
+                    Section("Or choose a topic") {
+                        ForEach(study.suggestedTopics, id: \.id) { topic in
+                            Button { title = study.title(of: topic.id) } label: {
+                                HStack {
+                                    Text(verbatim: study.title(of: topic.id)).foregroundStyle(Color.ink)
+                                    Spacer()
+                                    if title == study.title(of: topic.id) { Image(systemName: "checkmark") }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("I just studied…").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Log topic", action: save).disabled(title.trimmingCharacters(in: .whitespaces).isEmpty) }
+            }
+        }
+    }
+
+    private func save() {
+        // Today keeps the exact time. Another day has no known time, so it uses noon.
+        let calendar = Calendar.current
+        let day = calendar.isDateInToday(date) ? nil : calendar.date(bySettingHour: 12, minute: 0, second: 0, of: date)
+        if study.logLesson(title, on: day) { dismiss() }
+    }
+}
+
+struct ProfileSheet: View {
+    let study: StudyModel
+    let account: AppModel
+    @Environment(\.dismiss) private var dismiss
+    @State private var name: String
+    @State private var examDate: Date
+    @State private var confirmsErase = false
+    @State private var confirmsForget = false
+
+    init(study: StudyModel, account: AppModel) {
+        self.study = study
+        self.account = account
+        _name = State(initialValue: study.preferences.tutorName)
+        _examDate = State(initialValue: Self.calendarDate(study.preferences.examDay))
+    }
+
+    private static func calendarDate(_ day: String) -> Date {
+        let parts = day.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return .now }
+        return Calendar.current.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12)) ?? .now
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField("Tutor name", text: $name)
+                        .onChange(of: name) { _, text in
+                            if text.count > Preferences.maximumNameLength { name = String(text.prefix(Preferences.maximumNameLength)) }
+                            study.update { $0.rename(name) }
+                        }
+                    Picker("Teaching style", selection: Binding(get: { study.preferences.style }, set: { style in study.update { $0.style = style } })) {
+                        ForEach(TeachingStyle.allCases) { Text($0.title).tag($0) }
+                    }
+                    DatePicker("MCAT date", selection: $examDate, displayedComponents: .date)
+                        .onChange(of: examDate) { _, date in
+                            study.update { $0.examDay = LocalDay(containing: date, in: .current).description }
+                        }
+                } header: { Text("Your tutor") } footer: { Text("Style changes tone only. Scoring and history stay the same.") }
+                connection
+                Section {
+                    Button("Copy diagnostic log") { UIPasteboard.general.string = account.logForCopying }
+                    #if DEBUG
+                    NavigationLink("Sign-in diagnostics") { DiagnosticsView(model: account) }
+                    #endif
+                    Button("Erase all study data", role: .destructive) { confirmsErase = true }
+                        .confirmationDialog("Erase all study data?", isPresented: $confirmsErase, titleVisibility: .visible) {
+                            Button("Erase everything", role: .destructive) { study.eraseEverything() }
+                        } message: { Text("This removes your lessons, answers, drawings, conversations and settings from this iPad. It can’t be undone. ChatGPT stays connected.") }
+                } header: { Text("Help and data") } footer: {
+                    Text("Dendrite \(AppInfo.version). Study data stays on this iPad and in its backups. The log holds no messages, names or sign-in codes. Deleting the app erases your history.")
+                }
+            }
+            .navigationTitle("Meet your tutor").navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+    }
+
+    private var isIdle: Bool { account.activity == nil }
+
+    private var connection: some View {
+        Section {
+            LabeledContent("ChatGPT", value: status)
+            if let activity = account.activity {
+                HStack {
+                    ProgressView()
+                    Text(activity.rawValue)
+                    Spacer()
+                    if activity == .signIn { Button("Cancel") { account.cancel() } }
+                }
+            }
+            if !account.notice.isEmpty { Text(account.notice).foregroundStyle(Color.quiet) }
+            switch account.connection {
+            case .signedOut(let registered):
+                Button("Continue with ChatGPT") { account.signIn() }.disabled(!isIdle)
+                if registered {
+                    Button("Reset saved registration", role: .destructive) { confirmsForget = true }.disabled(!isIdle)
+                        .confirmationDialog("Register again next time?", isPresented: $confirmsForget, titleVisibility: .visible) {
+                            Button("Reset registration", role: .destructive) { account.forgetRegistration() }
+                        } message: { Text("Use this only if connecting keeps failing.") }
+                }
+            case .signedIn(let plan):
+                if !plan { Button("Allow plan use") { account.signIn() }.disabled(!isIdle) }
+                Button("Disconnect", role: .destructive) { account.disconnect() }.disabled(!isIdle)
+            case .unreadable:
+                Button("Connect again") { account.signIn() }.disabled(!isIdle)
+                Button("Disconnect", role: .destructive) { account.disconnect() }.disabled(!isIdle)
+            }
+        } header: { Text(account.mode == .mock ? "Connection (demo)" : "Connection") } footer: {
+            Text("Questions to your tutor use your ChatGPT plan and its limits. Dendrite never switches to paid use. Dendrite is not made or endorsed by OpenAI.")
+        }
+    }
+
+    private var status: String {
+        switch account.connection {
+        case .signedOut: "Not connected"
+        case .signedIn(plan: true): "Connected"
+        case .signedIn(plan: false): "Connected, without plan use"
+        case .unreadable: "Couldn’t be read"
+        }
+    }
+}

@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import DendriteAuthSpike
+@testable import Dendrite
 
 @MainActor struct AppTests {
     private func model(_ h: Harness, liveStore: MemoryStore = MemoryStore(), defaults: UserDefaults? = nil) -> AppModel {

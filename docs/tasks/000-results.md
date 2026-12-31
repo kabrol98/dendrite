@@ -100,6 +100,8 @@ Environment: the owner's iPad Pro 11-inch (M5), iPadOS 27.2.1, ChatGPT Pro, live
 
 All three requests used `gpt-6.3-astra` and completed in about 2 to 5 s. Sign-in took 16 s from tap to saved tokens. The callback included a matching `iss`, which OpenAI's documented example omits.
 
+The test app was later deleted from the owner's iPad. Its code moved into the student app, where the three unconfirmed checks will be done.
+
 ### Still unknown
 
 - The student's iPad, iPadOS version and plan. Plus has a five-hour usage limit that Pro does not.

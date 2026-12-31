@@ -1,0 +1,133 @@
+import PencilKit
+import SwiftUI
+
+/// A dotted scratchpad for Apple Pencil or touch. Ink is saved on this iPad under `key` and never sent anywhere.
+struct InkPad: View {
+    let study: StudyModel
+    let key: String
+    var height = 240.0
+    @State private var ink = InkController()
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            InkCanvas(controller: ink, study: study, key: key)
+                .id(key)
+                .frame(height: height)
+                .background {
+                    Canvas { context, size in
+                        for x in stride(from: 9.0, to: size.width, by: 17) {
+                            for y in stride(from: 9.0, to: size.height, by: 17) {
+                                context.fill(Path(ellipseIn: CGRect(x: x, y: y, width: 1.8, height: 1.8)), with: .color(Color(hex: 0xD5D8CE)))
+                            }
+                        }
+                    }
+                }
+                .clipShape(.rect(cornerRadius: 16))
+                .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.line) }
+                .accessibilityLabel("Drawing area")
+                .accessibilityValue(ink.isEmpty ? "Empty" : "Has ink")
+            Flow {
+                Button("Undo", systemImage: "arrow.uturn.backward") { ink.canvas?.undoManager?.undo() }.disabled(!ink.canUndo)
+                Button("Clear ink", systemImage: "trash") { ink.clear() }.disabled(ink.isEmpty)
+            }
+            .buttonStyle(.quiet)
+        }
+    }
+}
+
+@MainActor @Observable
+final class InkController {
+    var isEmpty = true
+    var canUndo = false
+    weak var canvas: PKCanvasView?
+
+    /// Can be undone.
+    func clear() {
+        guard let canvas else { return }
+        let old = canvas.drawing
+        canvas.undoManager?.registerUndo(withTarget: canvas) { canvas in MainActor.assumeIsolated { canvas.drawing = old } }
+        canvas.drawing = PKDrawing()
+    }
+}
+
+/// Zooms out when saved ink reaches past the pad, such as after rotating to a narrower layout, so none is hidden.
+private final class FittingCanvas: PKCanvasView {
+    private var fitted = CGSize.zero
+
+    /// Follows "Only Draw with Apple Pencil" in Settings. When it is on, fingers scroll the page. When it is off, they draw.
+    /// The `.default` policy does not do this: without a tool picker it ignores fingers.
+    func followDrawingSetting() {
+        drawingPolicy = UIPencilInteraction.prefersPencilOnlyDrawing ? .pencilOnly : .anyInput
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        NotificationCenter.default.removeObserver(self, name: UIApplication.didBecomeActiveNotification, object: nil)
+        guard window != nil else { return }
+        followDrawingSetting()
+        NotificationCenter.default.addObserver(self, selector: #selector(becameActive), name: UIApplication.didBecomeActiveNotification, object: nil)
+    }
+
+    @objc private func becameActive() { followDrawingSetting() }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.size != fitted, bounds.width > 0, bounds.height > 0 else { return }
+        fitted = bounds.size
+        let ink = drawing.bounds
+        let scale = drawing.strokes.isEmpty ? 1 : max(0.25, min(1, bounds.width / (ink.maxX + 4), bounds.height / (ink.maxY + 4)))
+        minimumZoomScale = scale
+        maximumZoomScale = scale
+        zoomScale = scale
+        contentSize = bounds.size
+        contentOffset = .zero
+    }
+}
+
+private struct InkCanvas: UIViewRepresentable {
+    let controller: InkController
+    let study: StudyModel
+    let key: String
+
+    func makeCoordinator() -> Coordinator { Coordinator(controller, study, key) }
+
+    func makeUIView(context: Context) -> PKCanvasView {
+        let canvas = FittingCanvas()
+        canvas.backgroundColor = .clear
+        canvas.isOpaque = false
+        canvas.followDrawingSetting()
+        canvas.isScrollEnabled = false
+        canvas.overrideUserInterfaceStyle = .light
+        canvas.tool = PKInkingTool(.pen, color: UIColor(Color.evergreen), width: 4)
+        if let data: Data = study.load(key), let saved = try? PKDrawing(data: data) { canvas.drawing = saved }
+        canvas.delegate = context.coordinator
+        let controller = controller
+        Task { @MainActor in
+            controller.canvas = canvas
+            controller.isEmpty = canvas.drawing.strokes.isEmpty
+            controller.canUndo = false
+        }
+        return canvas
+    }
+
+    func updateUIView(_ canvas: PKCanvasView, context: Context) {}
+
+    @MainActor final class Coordinator: NSObject, PKCanvasViewDelegate {
+        private let controller: InkController
+        private let study: StudyModel
+        private let key: String
+
+        init(_ controller: InkController, _ study: StudyModel, _ key: String) {
+            self.controller = controller
+            self.study = study
+            self.key = key
+        }
+
+        func canvasViewDrawingDidChange(_ canvas: PKCanvasView) {
+            let empty = canvas.drawing.strokes.isEmpty
+            study.save(key, empty ? nil : canvas.drawing.dataRepresentation())
+            controller.isEmpty = empty
+            controller.canUndo = canvas.undoManager?.canUndo ?? false
+        }
+    }
+}

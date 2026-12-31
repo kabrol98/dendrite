@@ -8,30 +8,31 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 
 | Area | State | Read |
 |---|---|---|
-| ChatGPT sign-in | Works live on the owner's iPad, including streaming and structured output. A few checks remain, listed below. | [Results](tasks/000-results.md), [contract](tasks/000-contract.md), [app](../ios/README.md) |
-| Core logic and storage | 61 tests pass on macOS. Compiles for iOS; never run on an iPad. Independently reviewed and fixed. | [Package](../Packages/DendriteCore), PRs #3 and #4 |
-| Amino acid deck | Fact-checked, but stays "pending human review" until the student has used it. No reference drawings yet. | [Deck](../curriculum/amino_acids.json), [review sheet](../curriculum/amino_acids_review.md) |
-| Student app | Not started | [Scope](product.md) |
+| ChatGPT sign-in | Worked live on the owner's iPad in the earlier test app, including streaming and structured output. A few checks remain, listed below. | [Results](tasks/000-results.md), [contract](tasks/000-contract.md) |
+| Student app, version 0.1 | Today, Tutor, Recall and Progress work in the simulator with a fake provider. Never run on an iPad or with live ChatGPT. | [App](../ios/README.md), [design notes](design/README.md) |
+| Core logic and storage | Used by the app; tested on macOS and in the simulator | [Package](../Packages/DendriteCore) |
+| Amino acid deck | 20 structures and 40 code cards. Fact-checked, but stays "pending human review" until the student has used it. | [Deck](../curriculum/amino_acids.json), [drawings](../curriculum/amino_acid_structures.json), [review sheet](../curriculum/amino_acids_review.md) |
+| Backup export and import | Not built; the rehearsal needs it | [Task](tasks/001-release.md) |
 | TestFlight rehearsal | Not started; waiting on Apple Developer enrollment | [Task](tasks/001-release.md) |
 | CI | None | |
 
-`ios/` is the disposable sign-in app, not the student app. `spikes/loopback/` is the earlier callback test, kept only for repeating it on another iPad.
+`ios/` is the student app. It grew out of the sign-in test app and keeps that code in `SignIn/`. `spikes/loopback/` is the earlier callback test, kept only for repeating it on another iPad.
 
-## Finish the sign-in spike
+## Finish the sign-in checks
 
-These need the owner and an iPad, not new code:
+The test app is gone from the owner's iPad, so do these in version 0.1. They need the owner and an iPad:
 
-1. Relaunch the test app, switch to Live, and confirm it is still signed in.
-2. Tap Disconnect and confirm that access was revoked.
-3. Confirm whether the second live request was the image test, and whether its answer was right.
+1. Connect, relaunch, and confirm it is still connected.
+2. Ask a question with a screenshot and confirm the answer is about that image.
+3. Tap Disconnect and confirm that access was revoked.
 4. Repeat the sign-in on the student's iPad and plan. Get the student's agreement first, because it registers an app on their account.
 
 Record each in [the results](tasks/000-results.md). The owner's approval covered one live test on their own account. Ask before any other live sign-in or registration.
 
 ## Next work
 
-1. **TestFlight rehearsal** as soon as enrollment is done. It needs the student's iPad, which is available only for a short time, so it comes before features.
-2. **Version 0.1.** The student chose the Garden design. Read [the design notes](design/README.md) first: the amino acid drawings need a correction. UI work starts when the owner assigns it, after the sign-in spike.
+1. **TestFlight rehearsal** as soon as enrollment is done. Choose the permanent bundle ID and build backup export first. It needs the student's iPad, which is available only for a short time, so it comes before more features.
+2. **Run version 0.1 on an iPad** with an Apple Pencil, VoiceOver and a hardware keyboard.
 3. **Minimal CI**, running the commands below.
 
 ## Decisions already made
@@ -42,15 +43,20 @@ Record each in [the results](tasks/000-results.md). The owner's approval covered
 - **Accepted sign-in limits:** no paid fallback, shared plan usage limits, regional refusals, history resent with each request, no output-length parameter, and signing in again after 30 idle days.
 - **Recall:** crossing midnight counts as delayed. Correct cards return after 1, 3, 7 and 14 days, then every 30. There is no daily limit; add one if the load is too much.
 - **Tutor context:** incoming topic links stay off. Suggest turning on `followsIncomingEdges` after some real sessions.
+- **Recall answers:** Structure and Code are typed and scored. Drawings are self-rated, kept apart and never scheduled.
 - **Deletion:** "delete all" also erases edited topics.
 - **Target:** iPadOS 17 or later until the student's device details arrive.
 
 ## Traps when building the app
 
-- Recall asks for the full amino acid name, so "Asp" for D is marked wrong. Build typed answers with `TypedItem` and the deck's `accepted_answers`. There is no deck loader yet.
+- Name nothing `Observation` in the package: it clashes with Swift's `@Observable`. The core type is `StudyObservation`.
+- `PKCanvasView`'s `.default` drawing policy ignores fingers unless a tool picker is showing. `InkPad` reads the iPad's Pencil setting instead.
+- The app allows one window. Two would each hold their own lesson and ink and overwrite each other.
+- Work that can finish after "Erase all study data" must check `StudyModel.generation` before saving.
+- Recall asks for the full amino acid name. Text that is not one of the 20 names, such as "Asp", asks for another try and records nothing.
 - Use a font that distinguishes capital I from lowercase l.
 - "Name the aromatic amino acids" expects Phe, Tyr and Trp. The deck's aromatic flag also includes His, so do not generate the answer from it.
-- The deck's SMILES are uncharged. Do not show them as the form at pH 7.4.
+- The deck's SMILES are uncharged. Show the drawings in `amino_acid_structures.json`, which are at pH 7.4.
 - Use `isReady` to decide whether a card is due. After travel, `dueDay` can show a different day.
 - Share one `SQLiteStudyStore` per file. In review, two instances writing at once lost writes to "database is locked" errors.
 - Close the sign-in sheet with `cancel()` when the callback arrives; its completion handler does not run.
@@ -69,7 +75,7 @@ Record each in [the results](tasks/000-results.md). The owner's approval covered
 
 2. Clone the repo, and set the git name and email to use for its public commits.
 3. In Xcode → Settings → Accounts, add the Apple account. Create `ios/Signing.local.xcconfig` as described in [ios/README.md](../ios/README.md). Git ignores it, so it does not come with the clone.
-4. Connect the iPad and trust the new Mac. Use the same signing team, so the test app updates in place. A different team cannot read the sign-in it saved.
+4. Connect the iPad and trust the new Mac. Keep the same signing team and bundle ID, so the app updates in place and keeps its history and sign-in.
 5. Boot an iPad simulator once from Xcode. T3 Code's device tools hide simulators that have never been started.
 
 Then check that everything runs, from the repo root:
@@ -77,12 +83,10 @@ Then check that everything runs, from the repo root:
 ```sh
 python3 fixtures/check.py
 python3 fixtures/check_amino_acids.py
-Packages/DendriteCore/test.sh
-cd ios && xcodebuild test -project DendriteAuthSpike.xcodeproj -scheme DendriteAuthSpike \
-  -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5)' -derivedDataPath DerivedData
+cd ios && ./test.sh
 ```
 
-Expect both checks to pass, 61 package tests and 60 app tests. No test contacts OpenAI.
+Expect both checks to pass, 69 package tests and 88 app tests. No test contacts OpenAI.
 
 ## Suggested skills
 

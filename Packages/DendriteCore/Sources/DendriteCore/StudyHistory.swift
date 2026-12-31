@@ -42,7 +42,7 @@ public struct TopicEstimate: Hashable, Sendable {
 /// again after a correction or deletion recomputes every estimate.
 public struct StudyHistory: Sendable {
     public struct Entry: Hashable, Sendable {
-        public let observation: Observation
+        public let observation: StudyObservation
         public let evidence: Evidence
     }
 
@@ -54,7 +54,7 @@ public struct StudyHistory: Sendable {
     /// - Parameters:
     ///   - log: observations in the order they were appended.
     ///   - delayedAfterDays: local days needed since the previously logged encounter to count as delayed.
-    public init(_ log: [Observation], delayedAfterDays: Int = 1) {
+    public init(_ log: [StudyObservation], delayedAfterDays: Int = 1) {
         var lastEncounter: [Attempt.Subject: StudyMoment] = [:]
         logged = Self.applyingCorrections(log).map { observation in
             let evidence: Evidence
@@ -90,10 +90,10 @@ public struct StudyHistory: Sendable {
     }
 
     /// The latest appended correction in a chain wins and takes the original's place.
-    private static func applyingCorrections(_ log: [Observation]) -> [Observation] {
+    private static func applyingCorrections(_ log: [StudyObservation]) -> [StudyObservation] {
         var rootOf: [String: String] = [:]
         var roots: [String] = []
-        var current: [String: Observation] = [:]
+        var current: [String: StudyObservation] = [:]
         for observation in log {
             let root = observation.corrects.flatMap { rootOf[$0] } ?? observation.id
             if root == observation.id { roots.append(root) }

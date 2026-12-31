@@ -1,19 +1,19 @@
 # Design
 
-**Garden is the approved visual design.** Start with [garden/START-HERE.md](garden/START-HERE.md). Build it natively in SwiftUI once the owner assigns the UI phase. The packet is kept as delivered; corrections and open questions go here.
+**Garden is the approved visual design.** Start with [garden/START-HERE.md](garden/START-HERE.md). The [iPad app](../../ios/README.md) builds it natively in SwiftUI. The packet is kept as delivered; corrections and decisions go here.
 
-## Correct before use
+## Corrected in the app
 
 **All five amino acid drawings have the wrong stereochemistry.** They show NH₃⁺ on a wedge, H on a hash, COO⁻ at upper left and the side chain at upper right. That reads as the D form (R); the deck and proteins use L (S). RDKit also calls the wedge-opposite-hash pattern ambiguous and ignores it. With H left out, it reads all five as R. The atoms, bonds and charges match the deck.
 
-When drawing natively, keep the layout, put NH₃⁺ on a hash and leave out H. Check every structure against the deck's SMILES. `garden/assets/` and `Garden.html` both have the error, so do not ship or trace them unchanged.
+The app draws all 20 from `curriculum/amino_acid_structures.json`, in the L form, with NH₃⁺ on a wedge and the side chain to the right. `curriculum/make_structures.py --check` compares each one with the deck. `garden/assets/` and `Garden.html` still have the error, so do not ship or trace them.
 
-## Settle when planning the UI
+## Differences from Garden
 
-- **Self-rated recall.** Garden's Structure and Code exercises are self-rated after a reveal, and the ring counts "Got it". The core package schedules only graded attempts, treats a reveal as a miss, and has a self-grade only for drawings, which is never scheduled. Either type the answers, which fits the package as it is, or add a separate self-rated result.
-- **Structure cards.** The deck has code cards only. Structure needs its own cards, and 15 more drawings to cover all 20 amino acids.
-- **Storage.** There are no tables yet for preferences, drafts or lesson sessions.
-- **App target.** The packet says to reuse the existing target in `ios/`, which was built as a disposable test app. Settle its name and bundle ID before the first TestFlight upload.
+- **Typed recall.** Garden's Structure and Code exercises are self-rated after a reveal. In the app the student types the answer and it is scored. Showing the answer counts as a miss. Draw stays self-rated.
+- **All 20 amino acids.** Garden shows five; the app starts with those.
+- **Send button.** It sits inside the text field, so the keyboard does not cover it.
+- **Light appearance only**, as in Garden.
 
 ## Original mockup brief
 

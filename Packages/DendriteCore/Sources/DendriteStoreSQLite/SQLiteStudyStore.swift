@@ -44,9 +44,9 @@ public final class SQLiteStudyStore: StudyStore {
         }
     }
 
-    private static func observation(_ row: Row) throws -> Observation {
+    private static func observation(_ row: Row) throws -> StudyObservation {
         let id: String = row["id"]
-        let body: Observation.Body
+        let body: StudyObservation.Body
         switch row["kind"] as String {
         case "exposure": body = .exposure
         case "retraction": body = .retraction
@@ -73,7 +73,7 @@ public final class SQLiteStudyStore: StudyStore {
                 response: response, confidence: try confidence.map { try value($0, in: id) }))
         default: throw StudyStoreError.corruptRecord(id)
         }
-        return Observation(
+        return StudyObservation(
             id: id, topicID: row["topic_id"], source: try value(row["source"], in: id),
             occurred: try moment(row, "occurred", in: id), recorded: try moment(row, "recorded", in: id),
             body: body, corrects: row["corrects_id"])
@@ -150,13 +150,13 @@ public final class SQLiteStudyStore: StudyStore {
         }
     }
 
-    public func append(_ observations: [Observation]) throws {
+    public func append(_ observations: [StudyObservation]) throws {
         try database.write { db in
             for observation in observations { try Self.insert(observation, db) }
         }
     }
 
-    private static func insert(_ observation: Observation, _ db: Database) throws {
+    private static func insert(_ observation: StudyObservation, _ db: Database) throws {
         let id = observation.id
         guard try !exists(db, "study_events", "id", id) else { throw StudyStoreError.duplicateID(id) }
         guard try exists(db, "topics", "id", observation.topicID) else {
@@ -245,10 +245,63 @@ public final class SQLiteStudyStore: StudyStore {
 
     public func deleteAll() throws {
         try database.write { db in
-            for table in ["attempts", "study_events", "review_cards", "edges", "topics"] {
+            for table in ["messages", "settings", "attempts", "study_events", "review_cards", "edges", "topics"] {
                 try db.execute(sql: "DELETE FROM \(table)")
             }
         }
+    }
+
+    // MARK: Settings and messages
+
+    public func setting(_ key: String) throws -> Data? {
+        try database.read { try Data.fetchOne($0, sql: "SELECT value FROM settings WHERE key = ?", arguments: [key]) }
+    }
+
+    public func saveSetting(_ key: String, _ value: Data?) throws {
+        try database.write { db in
+            if let value {
+                try db.execute(sql: """
+                    INSERT INTO settings (key, value) VALUES (?, ?)
+                    ON CONFLICT (key) DO UPDATE SET value = excluded.value
+                    """, arguments: [key, value])
+            } else {
+                try db.execute(sql: "DELETE FROM settings WHERE key = ?", arguments: [key])
+            }
+        }
+    }
+
+    public func messages(in conversationID: String) throws -> [ChatMessage] {
+        try database.read { db in
+            try Row.fetchAll(
+                db, sql: "SELECT * FROM messages WHERE conversation_id = ? ORDER BY sequence", arguments: [conversationID]
+            ).map { row in
+                let id: String = row["id"]
+                return ChatMessage(
+                    id: id, conversationID: row["conversation_id"], role: try Self.value(row["role"], in: id),
+                    text: row["text"], status: try Self.value(row["status"], in: id),
+                    sent: try Self.moment(row, "sent", in: id))
+            }
+        }
+    }
+
+    public func saveMessages(_ messages: [ChatMessage]) throws {
+        try database.write { db in
+            for message in messages {
+                try db.execute(sql: """
+                    INSERT INTO messages (id, conversation_id, role, text, status, sent_ms, sent_zone, sent_day)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT (id) DO UPDATE SET text = excluded.text, status = excluded.status
+                    """, arguments: [
+                        message.id, message.conversationID, message.role.rawValue, message.text,
+                        message.status.rawValue, message.sent.millisecondsSince1970, message.sent.timeZoneID,
+                        message.sent.localDay.description,
+                    ])
+            }
+        }
+    }
+
+    public func deleteMessages(in conversationID: String) throws {
+        try database.write { try $0.execute(sql: "DELETE FROM messages WHERE conversation_id = ?", arguments: [conversationID]) }
     }
 
     /// `table` and `column` are always literals from this file.

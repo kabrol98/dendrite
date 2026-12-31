@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import DendriteAuthSpike
+@testable import Dendrite
 
 @MainActor struct InferenceTests {
     private func signedIn() async throws -> Harness {

@@ -1,7 +1,7 @@
 import Foundation
 import Security
 import Testing
-@testable import DendriteAuthSpike
+@testable import Dendrite
 
 @MainActor struct VaultTests {
     private func signedIn() async throws -> (Harness, Credentials) {
@@ -138,7 +138,7 @@ import Testing
     }
 
     @Test func keychainItemIsDeviceOnlyAndReplacedInPlace() throws {
-        let store = KeychainStore(service: "dendrite-auth-spike.test-\(UUID())")
+        let store = KeychainStore(service: "dendrite.test-\(UUID())")
         defer { SecretItem.allCases.forEach { try? store.delete($0) } }
         #expect(try store.read(.credentials) == nil)
         try store.write(.credentials, Data("one".utf8))

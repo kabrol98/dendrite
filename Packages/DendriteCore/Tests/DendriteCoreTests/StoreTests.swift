@@ -19,19 +19,19 @@ final class TemporaryDatabase {
     }
 }
 
-let everyKind: [Observation] = [
-    Observation(
+let everyKind: [StudyObservation] = [
+    StudyObservation(
         id: "e", topicID: "translation", source: .progressImport, occurred: noon(1), recorded: noon(2),
         body: .exposure),
     attempt("a", card: "f", wrong, moment("2026-12-02T03:30:00.123Z", in: tokyo), confidence: .high),
     attempt("h", hinted, noon(2)),
     attempt("s", .skipped, noon(2, 1)),
     attempt("v", .revealed, noon(2, 2)),
-    Observation(
+    StudyObservation(
         id: "d", topicID: "amino_acids", source: .practice, occurred: noon(3),
         body: .drawingSelfGrade(itemID: "asp", grade: .partial)),
     attempt("c", card: "f", right, moment("2026-12-02T03:30:00.123Z", in: tokyo), corrects: "a"),
-    Observation(
+    StudyObservation(
         id: "x", topicID: "translation", source: .studentLog, occurred: noon(4), body: .retraction,
         corrects: "e"),
 ]
@@ -68,12 +68,12 @@ func seed(_ store: some StudyStore) throws {
             try store.append([exposure("first", "translation", noon(1))])
             let before = try store.snapshot()
             let good = exposure("good", "translation", noon(2))
-            let failures: [(Observation, StudyStoreError)] = [
+            let failures: [(StudyObservation, StudyStoreError)] = [
                 (exposure("first", "translation", noon(2)), .duplicateID("first")),
                 (exposure("bad", "nowhere", noon(2)), .unknownTopic("nowhere")),
                 (attempt("bad", card: "none", right, noon(2)), .unknownCard("none")),
                 (attempt("bad", right, noon(2), corrects: "none"), .unknownObservation("none")),
-                (Observation(
+                (StudyObservation(
                     id: "bad", topicID: "translation", source: .studentLog, occurred: noon(2),
                     body: .retraction), .retractionWithoutTarget("bad")),
             ]
@@ -135,10 +135,37 @@ func seed(_ store: some StudyStore) throws {
     @Test(arguments: Kind.allCases) func deleteAllLeavesAReusableStore(_ kind: Kind) throws {
         try withStore(kind) { store in
             try store.append(everyKind)
+            try store.saveSetting("exam", Data("2027-03-19".utf8))
+            try store.saveMessages([ChatMessage(id: "m", conversationID: "c", role: .student, text: "hi", sent: noon(1))])
             try store.deleteAll()
             #expect(try store.snapshot() == StudySnapshot())
+            #expect(try store.setting("exam") == nil && store.messages(in: "c").isEmpty)
             try seed(store)
             try store.append(everyKind)
+        }
+    }
+
+    @Test(arguments: Kind.allCases) func settingsAndMessagesRoundTrip(_ kind: Kind) throws {
+        try withStore(kind) { store in
+            try store.saveSetting("a", Data("1".utf8))
+            try store.saveSetting("a", Data("2".utf8))
+            #expect(try store.setting("a") == Data("2".utf8))
+            try store.saveSetting("a", nil)
+            #expect(try store.setting("a") == nil)
+
+            var answer = ChatMessage(
+                id: "2", conversationID: "c", role: .tutor, text: "Tra", status: .incomplete, sent: noon(1, 1))
+            let question = ChatMessage(id: "1", conversationID: "c", role: .student, text: "Why?", sent: noon(1))
+            let other = ChatMessage(id: "3", conversationID: "d", role: .student, text: "Else", sent: noon(1))
+            try store.saveMessages([question, answer, other])
+            answer.text = "Translation."
+            answer.status = .complete
+            try store.saveMessages([answer])
+            #expect(try store.messages(in: "c") == [question, answer])
+            try store.deleteMessages(in: "other")
+            #expect(try store.messages(in: "c").count == 2)
+            try store.deleteMessages(in: "c")
+            #expect(try store.messages(in: "c").isEmpty)
         }
     }
 }
@@ -187,6 +214,8 @@ func seed(_ store: some StudyStore) throws {
         try store.saveCards([sampleCards[0]])
         try store.append([attempt("new", card: "f", right, noon(2))])
         #expect(try store.snapshot().observations.count == 2)
+        try store.saveSetting("added in v3", Data("yes".utf8))
+        #expect(try store.setting("added in v3") == Data("yes".utf8))
     }
 
     @Test func refusesAFileFromANewerVersion() throws {

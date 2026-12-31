@@ -1,0 +1,243 @@
+import DendriteCore
+import PhotosUI
+import SwiftUI
+
+struct TutorView: View {
+    let study: StudyModel
+    let account: AppModel
+    let tutor: TutorModel
+    @Environment(Navigation.self) private var navigation
+    @State private var confirmsRestart = false
+
+    var body: some View {
+        ScrollViewReader { scroll in
+            Page {
+                ViewThatFits(in: .horizontal) {
+                    HStack { title; Spacer(); controls }
+                    VStack(alignment: .leading, spacing: 12) { title; controls }
+                }
+                Columns(ratio: 1.3) { lesson } trailing: { scratchpad }
+                Conversation(study: study, account: account, tutor: tutor) { withAnimation { scroll.scrollTo(Conversation.composerID, anchor: .bottom) } }
+            }
+        }
+    }
+
+    private var title: some View { Text(GeneExpressionLesson.title).font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader) }
+
+    private var controls: some View {
+        Flow {
+            Button("\(study.preferences.tutorName) · \(study.preferences.style.title)") { navigation.sheet = .profile }
+            Button("Start again", systemImage: "arrow.counterclockwise") { confirmsRestart = true }
+                .disabled(!tutor.progress.hasStarted && tutor.messages.isEmpty)
+                .confirmationDialog("Start this lesson again?", isPresented: $confirmsRestart, titleVisibility: .visible) {
+                    Button("Start again", role: .destructive) { tutor.startAgain() }
+                } message: { Text("This clears the page, scratchpad and conversation. Your answers stay in your history.") }
+        }
+        .buttonStyle(.quiet)
+        .fixedSize(horizontal: true, vertical: false)
+    }
+
+    private var lesson: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("01 / Protein abundance").eyebrow()
+            Text(GeneExpressionLesson.opening(study.preferences.style)).font(.display(25)).accessibilityAddTraits(.isHeader)
+            Text(premise)
+            StepView(step: GeneExpressionLesson.question, tutor: tutor)
+            Flow {
+                if tutor.progress.answers[GeneExpressionLesson.question.id] == nil {
+                    Button("Hint") { tutor.showHint(GeneExpressionLesson.question) }
+                }
+                Button("How does this connect?") { tutor.showConnection() }
+                Button("Try a follow-up") { tutor.showFollowUp() }
+            }
+            .buttonStyle(.quiet)
+            if tutor.progress.showsConnection { Reply(GeneExpressionLesson.connection) }
+            if tutor.progress.showsFollowUp {
+                Divider().padding(.vertical, 4)
+                Text("02 / Follow-up").eyebrow()
+                StepView(step: GeneExpressionLesson.followUp, tutor: tutor)
+                if tutor.progress.answers[GeneExpressionLesson.followUp.id] == nil {
+                    Button("Hint") { tutor.showHint(GeneExpressionLesson.followUp) }.buttonStyle(.quiet)
+                }
+            }
+        }
+        .card()
+    }
+
+    private var premise: String {
+        let start = if let prior = tutor.priorLessons {
+            "\(prior.when) you studied \(prior.titles.formatted(.list(type: .and))). Think back to the ribosome reading a message."
+        } else {
+            "Ribosomes translate mRNA into protein."
+        }
+        return start + " Two cells contain equal amounts of the same mRNA."
+    }
+
+    private var scratchpad: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Scratchpad").font(.display(25)).accessibilityAddTraits(.isHeader)
+            Text("Sketch a pathway or jot down your reasoning. Ink is never sent to your tutor.").foregroundStyle(Color.quiet)
+            InkPad(study: study, key: tutor.inkKey, height: 300)
+        }
+        .card()
+    }
+}
+
+private struct Reply: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        Text(text).fixedSize(horizontal: false, vertical: true)
+            .padding(17).frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(hex: 0xEBF3E9), in: .rect(cornerRadius: 16))
+    }
+}
+
+private struct StepView: View {
+    let step: GeneExpressionLesson.Step
+    let tutor: TutorModel
+
+    var body: some View {
+        let chosen = tutor.progress.answers[step.id]
+        VStack(alignment: .leading, spacing: 12) {
+            Text(step.prompt).font(.body.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+            ForEach(step.options, id: \.id) { option in
+                let isChosen = chosen == option.id
+                Button { tutor.answer(step, option.id) } label: {
+                    Label(option.text, systemImage: isChosen ? "largecircle.fill.circle" : "circle")
+                        .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .buttonStyle(.quiet(selected: isChosen))
+                .accessibilityAddTraits(isChosen ? .isSelected : [])
+            }
+            if let chosen {
+                Reply(chosen == step.item.keyID ? step.whenRight : step.whenWrong)
+            } else if tutor.progress.hinted.contains(step.id), !tutor.progress.showsConnection || step.id != GeneExpressionLesson.question.id {
+                Reply(step.hint)
+            }
+        }
+    }
+}
+
+/// Free questions to the tutor. The only part of the screen that needs a connection.
+private struct Conversation: View {
+    let study: StudyModel
+    let account: AppModel
+    @Bindable var tutor: TutorModel
+    @Environment(Navigation.self) private var navigation
+    @State private var photo: PhotosPickerItem?
+    @State private var photoFailed = false
+    @FocusState private var isTyping: Bool
+    /// Brings the text field, and the reply above it, into view.
+    let showComposer: () -> Void
+    static let composerID = "composer"
+
+    private var isConnected: Bool { account.connection == .signedIn(plan: true) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("Ask \(study.preferences.tutorName)").font(.display(25)).accessibilityAddTraits(.isHeader)
+                if account.mode == .mock {
+                    Text("Demo replies").font(.caption.weight(.semibold)).padding(.horizontal, 10).padding(.vertical, 5).background(Color.lilac, in: .capsule)
+                }
+            }
+            ForEach(tutor.messages) { MessageRow(message: $0, tutorName: study.preferences.tutorName, isStreaming: tutor.isReplying && $0.id == tutor.messages.last?.id) }
+            if let notice = tutor.notice { Label(notice, systemImage: "info.circle").foregroundStyle(Color.sideChain).accessibilityIdentifier("tutor-notice") }
+            composer.id(Self.composerID)
+            if tutor.isTooLong {
+                Label("That’s \(tutor.draft.count.formatted()) characters. Shorten it to \(TutorModel.maximumDraft.formatted()) to send it.", systemImage: "exclamationmark.circle").foregroundStyle(Color.sideChain)
+            }
+            if isConnected {
+                Text(account.mode == .mock
+                    ? "Demo mode. Nothing leaves this iPad."
+                    : "Sending shares this conversation, your tutor’s name, any screenshot you attach and up to three notes from your study history with OpenAI. It uses your ChatGPT plan.")
+                    .font(.footnote).foregroundStyle(Color.quiet)
+            } else {
+                Label("Connect ChatGPT to ask questions. Everything else works without it, and your draft is saved.", systemImage: "bolt.horizontal.circle").foregroundStyle(Color.quiet)
+                Button("Connect ChatGPT") { navigation.sheet = .profile }.buttonStyle(.quiet)
+            }
+        }
+        .card()
+        .onChange(of: tutor.messages.last?.text) { showComposer() }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { _ in
+            if isTyping { showComposer() }
+        }
+        .onChange(of: photo) { _, item in
+            guard let item else { return }
+            Task {
+                let image = try? await item.loadTransferable(type: Data.self)
+                tutor.screenshot = image.flatMap(Screenshot.prepared)
+                photoFailed = tutor.screenshot == nil
+                photo = nil
+            }
+        }
+    }
+
+    private var canPress: Bool { tutor.isReplying || (isConnected && tutor.canSend && account.activity == nil) }
+
+    private var composer: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if let data = tutor.screenshot, let image = UIImage(data: data) {
+                HStack {
+                    Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 110).clipShape(.rect(cornerRadius: 10)).accessibilityLabel("Attached screenshot")
+                    Button("Remove screenshot", systemImage: "xmark.circle.fill") { tutor.screenshot = nil }.labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44)
+                }
+            }
+            if photoFailed { Text("That image could not be read. Try another one.").foregroundStyle(Color.sideChain) }
+            // Send sits beside the text, so the keyboard never covers it.
+            HStack(alignment: .bottom, spacing: 6) {
+                TextField("Ask about this lesson, or paste a question", text: $tutor.draft, axis: .vertical)
+                    .lineLimit(2...8).padding(14)
+                    .focused($isTyping).accessibilityIdentifier("tutor-draft")
+                Button { if tutor.isReplying { tutor.cancel() } else { isTyping = false; tutor.send() } } label: {
+                    Image(systemName: tutor.isReplying ? "stop.fill" : "arrow.up").font(.body.weight(.bold)).foregroundStyle(.white)
+                        .frame(width: 44, height: 44).background(Color.evergreen.opacity(canPress ? 1 : 0.4), in: .circle)
+                }
+                .buttonStyle(.plain).hoverEffect().disabled(!canPress).keyboardShortcut(.return)
+                .accessibilityLabel(tutor.isReplying ? "Stop" : "Send").padding(8)
+            }
+            .background(.white, in: .rect(cornerRadius: 14))
+            .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color(hex: 0xC9D2C6)) }
+            PhotosPicker(selection: $photo, matching: .images) { Label("Add screenshot", systemImage: "photo") }.buttonStyle(.quiet).disabled(tutor.isReplying)
+        }
+    }
+}
+
+private struct MessageRow: View {
+    let message: ChatMessage
+    let tutorName: String
+    let isStreaming: Bool
+
+    var body: some View {
+        let isStudent = message.role == .student
+        VStack(alignment: .leading, spacing: 5) {
+            Text(isStudent ? "You" : tutorName).font(.caption.weight(.semibold)).foregroundStyle(Color.quiet)
+            // Plain text only: replies are never treated as markup or links.
+            Text(verbatim: message.text).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
+            if !isStudent, message.status == .incomplete, !isStreaming {
+                Text("Incomplete answer").font(.caption).foregroundStyle(Color.sideChain)
+            }
+        }
+        .padding(15).frame(maxWidth: .infinity, alignment: .leading)
+        .background(isStudent ? Color.canvas : Color(hex: 0xEBF3E9), in: .rect(cornerRadius: 16))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+enum Screenshot {
+    /// Shrinks the image and re-encodes it, which also drops location and other metadata.
+    static func prepared(_ data: Data) -> Data? {
+        guard let image = UIImage(data: data), image.size.width > 0, image.size.height > 0 else { return nil }
+        let scale = min(1, 1600 / max(image.size.width, image.size.height))
+        let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        return UIGraphicsImageRenderer(size: size, format: format).jpegData(withCompressionQuality: 0.85) { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+            image.draw(in: CGRect(origin: .zero, size: size))
+        }
+    }
+}

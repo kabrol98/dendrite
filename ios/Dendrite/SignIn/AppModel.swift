@@ -27,7 +27,7 @@ final class AppModel {
         }
     }
 
-    private(set) var mode = Mode.mock
+    private(set) var mode: Mode
     private(set) var connection = Connection.signedOut(registered: false)
     private(set) var activity: Activity?
     private(set) var models: [Model] = []
@@ -45,7 +45,8 @@ final class AppModel {
     @ObservationIgnored private let backends: [Mode: Backend]
     private var backend: Backend { backends[mode]! }
 
-    init(mock: MockProvider = MockProvider(), backends: [Mode: Backend], log: DiagnosticLog, defaults: UserDefaults) {
+    init(mode: Mode = .mock, mock: MockProvider = MockProvider(), backends: [Mode: Backend], log: DiagnosticLog, defaults: UserDefaults) {
+        self.mode = mode
         self.mock = mock
         self.log = log
         self.backends = backends
@@ -60,13 +61,19 @@ final class AppModel {
         }
     }
 
+    /// Development builds start with the fake provider. Released builds have only the real one.
     static func standard() -> AppModel {
+        #if DEBUG
+        let mode = Mode.mock
+        #else
+        let mode = Mode.live
+        #endif
         let log = DiagnosticLog(defaults: .standard)
         let mock = MockProvider()
-        return AppModel(mock: mock, backends: [
-            .mock: Backend(config: MockProvider.config, transport: mock, store: KeychainStore(service: "dendrite-auth-spike.mock"),
+        return AppModel(mode: mode, mock: mock, backends: [
+            .mock: Backend(config: MockProvider.config, transport: mock, store: KeychainStore(service: "dendrite.mock"),
                            browser: SystemAuthBrowser(), log: StepLog(log: log, mode: .mock), authorizePage: { try await mock.startPage() }),
-            .live: Backend(config: .openAI, transport: URLSessionTransport(), store: KeychainStore(service: "dendrite-auth-spike.live"),
+            .live: Backend(config: .openAI, transport: URLSessionTransport(), store: KeychainStore(service: "dendrite.live"),
                            browser: SystemAuthBrowser(), log: StepLog(log: log, mode: .live)),
         ], log: log, defaults: .standard)
     }
@@ -118,6 +125,31 @@ final class AppModel {
         }
     }
 
+    /// Sends one tutor request, choosing the first listed model if none was chosen.
+    func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws {
+        guard activity == nil else { throw Failure(.app, .busy) }
+        activity = .generation
+        notice = ""
+        let background = BackgroundTime()
+        defer {
+            activity = nil
+            background.end()
+        }
+        do {
+            if selectedModel == nil {
+                models = try await backend.inference.models()
+                selectedModel = models.first?.slug
+            }
+            guard let model = selectedModel else { throw Failure(.models, .malformed) }
+            try await backend.inference.generate(.chat(chat), model: model, onText: onText)
+        } catch {
+            if let failure = error as? Failure { backend.log.fail(failure) } else { backend.log.cancelled(.stream) }
+            await refreshConnection()
+            throw error
+        }
+        await refreshConnection()
+    }
+
     func disconnect() {
         run(.disconnect, .revoke) { [self] in
             let result = try await backend.vault.disconnect()
@@ -159,7 +191,7 @@ final class AppModel {
         #else
         let device = "physical iPad"
         #endif
-        return "Dendrite auth spike, \(device), iPadOS \(UIDevice.current.systemVersion)\n" + log.text
+        return "Dendrite \(AppInfo.version), \(device), iPadOS \(UIDevice.current.systemVersion)\n" + log.text
     }
 
     // MARK: Running
@@ -198,6 +230,8 @@ final class AppModel {
         logText = log.text
     }
 }
+
+extension AppModel: TutorService {}
 
 /// Extra time to run after leaving the app. It must be given back when it runs out, or iPadOS ends the app,
 /// which would lose a sign-in while the user fetches a two-factor code.
