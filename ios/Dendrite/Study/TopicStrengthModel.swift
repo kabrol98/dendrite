@@ -2,8 +2,8 @@ import DendriteCore
 import Foundation
 import Observation
 
-/// Stronger and weaker topics for Progress, with what to do about each. Nothing here is saved: DendriteCore works it out
-/// from the answers, logged lessons and exam mistakes each time.
+/// Stronger and weaker topics for Progress, with what to do about each. DendriteCore works it out from the answers, logged
+/// lessons and exam mistakes each time. Only dismissed rewatch suggestions are saved.
 @MainActor @Observable
 final class TopicStrengthModel {
     /// What a tap can start now.
@@ -64,8 +64,13 @@ final class TopicStrengthModel {
 
     struct Notice: Equatable {
         let text: String
-        /// The lesson just logged, for Undo.
-        let lesson: StudyObservation
+        let undo: Undo
+        enum Undo: Equatable {
+            case lesson(StudyObservation)
+            /// The topic, and the day it was dismissed before.
+            case dismissal(String, String?)
+        }
+        var undoLabel: String { if case .lesson = undo { "Undo logging the topic" } else { "Undo dismissing the suggestion" } }
     }
 
     private let study: StudyModel
@@ -73,22 +78,27 @@ final class TopicStrengthModel {
     private let facts: FactModel
     private let exams: ExamPlanModel
     private(set) var notice: Notice?
+    /// The day each topic's suggestion was last dismissed, as `yyyy-MM-dd`.
+    private var dismissed: [String: String]
+    private static let dismissedKey = "topics.rewatchDismissed"
     @ObservationIgnored private lazy var syllabus = study.starter?.syllabus ?? study.factCards?.syllabus ?? CardLibrary.bundledSyllabus()
 
     init(study: StudyModel, sessions: PracticeModel, facts: FactModel, exams: ExamPlanModel) {
         (self.study, self.sessions, self.facts, self.exams) = (study, sessions, facts, exams)
+        dismissed = study.load(Self.dismissedKey) ?? [:]
     }
 
     /// `nil` only if the topic list cannot be read. Goes through every answer, so read it once per screen update.
     var overview: Overview? {
         guard let syllabus else { return nil }
         let strengths = TopicStrengths(
-            syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: sessions.bank, facts: facts.schedule, mistakes: exams.mistakes.log)
-        let standings = sessions.bank.standings(at: sessions.now)
+            syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: sessions.bank, facts: facts.schedule, mistakes: exams.mistakes.log,
+            dismissed: dismissed.compactMapValues(LocalDay.init))
+        let standings = sessions.bank.standings(at: sessions.now), hidden = Set(sessions.bank.hidden.map(\.topicID))
         let open = sessions.session.flatMap { $0.ended == nil ? $0.topicID : nil }
         func row(_ standing: TopicStrengths.Standing) -> Row {
             Row(
-                standing: standing, practice: practice(standing, standings[standing.id], open), details: details(standing),
+                standing: standing, practice: practice(standing, standings[standing.id], open, isHidden: hidden.contains(standing.id)), details: details(standing),
                 ratings: standing.rated.total == 0 ? nil : "Your own ratings: \(standing.rated.correct) of \(standing.rated.total) “Got it”",
                 rewatch: standing.rewatch.map { rewatch($0, standing.topic) })
         }
@@ -109,10 +119,14 @@ final class TopicStrengthModel {
         let answers = standing.answers, missing = TopicStrengths.minimumAnswers - answers.total
         var parts: [String] = []
         if answers.total > 0 {
-            parts.append("\(answers.correct) of \(answers.total) right without help")
-            if missing > 0 { parts[0] += ". \(missing) more for a label." }
-            if standing.strength == .gettingThere, standing.isMostlyRight { parts[0] += ", all on one day. Strong needs right answers on another day." }
-            if standing.strength == .strong { parts[0] += ", on \(standing.rightDays) days" }
+            if standing.strength == .rightSoFar {
+                parts.append("\(answers.correct) of \(answers.total) right. There are no more questions to check it on another day yet.")
+            } else {
+                parts.append(Self.share(standing))
+            }
+            if missing > 0 { parts.append("\(missing) more for a label") }
+            if standing.strength == .gettingThere, standing.isMostlyRight { parts.append("Strong needs right answers on another day too") }
+            if standing.strength == .strong { parts.append("Right on \(standing.rightDays) days") }
             // Answers do not expire, so an old one shows its age.
             if let last = standing.lastAnswered, sessions.now.days(since: last) > 30 { parts.append("Last answered \(last.localDay.friendly)") }
         } else {
@@ -122,6 +136,14 @@ final class TopicStrengthModel {
         return parts
     }
 
+    /// Questions and cards apart, because questions can hold a label down.
+    private static func share(_ standing: TopicStrengths.Standing) -> String {
+        let (questions, cards) = (standing.questions, standing.cards)
+        if questions.total == 0 { return "Of the cards you answered without help, \(cards.correct) of \(cards.total) right." }
+        let text = "Of the questions you answered without help, \(questions.correct) of \(questions.total) right."
+        return cards.total == 0 ? text : text + " Of the cards, \(cards.correct) of \(cards.total) right."
+    }
+
     private func rewatch(_ rewatch: TopicStrengths.Rewatch, _ topic: Syllabus.Entry) -> String {
         let last = rewatch.lesson.map { " You logged “\(study.title(of: $0.topicID))” on \($0.occurred.localDay.friendly)." } ?? ""
         return "You’ve missed this on \(rewatch.days) different days.\(last) Try rewatching your course’s video that covers “\(topic.name)”."
@@ -129,20 +151,25 @@ final class TopicStrengthModel {
 
     // MARK: Practicing
 
-    private func practice(_ standing: TopicStrengths.Standing, _ left: QuestionBank.Standing?, _ open: String?) -> Practice {
+    private func practice(_ standing: TopicStrengths.Standing, _ left: QuestionBank.Standing?, _ open: String?, isHidden: Bool) -> Practice {
         if open == standing.id { return .resume }
         if let left, left.unused + left.due > 0 { return open == nil ? .questions : .blocked }
-        // The missed cards themselves come back in Recall.
+        // The missed cards themselves come back in Recall, once it has something to show.
         for item in standing.missed.reversed() {
             switch item {
-            case .factCard(let id): if let card = facts.schedule?.card(id), facts.schedule?.isScheduled(card) == true { return .factCards }
+            case .factCard(let id):
+                if let schedule = facts.schedule, let card = schedule.card(id), schedule.isScheduled(card), !schedule.queue.offeredCardIDs(at: sessions.now, from: [id]).isEmpty {
+                    return .factCards
+                }
             case .aminoAcidCard(let id):
-                if let exercise = study.deck.questions.first(where: { $0.value.contains { $0.id == id } })?.key { return .aminoAcids(exercise) }
+                if let exercise = study.deck.questions.first(where: { $0.value.contains { $0.id == id } })?.key, study.readyCount(exercise) > 0 { return .aminoAcids(exercise) }
             case .question, .lessonStep: break
             }
         }
         if let waiting = left?.waiting, waiting > 0 { return .nothing("\(waiting) \(waiting == 1 ? "question comes" : "questions come") back tomorrow") }
-        return .nothing(left == nil ? "No questions on this yet" : "You’ve used every question here")
+        let reason = left != nil ? "You’ve used every question here." : isHidden ? "You’ve hidden every question here. You can bring them back in Study session, on Today." : "No questions on this yet."
+        // Nothing is left to ask, so what is left is a card.
+        return .nothing(standing.hasMore ? reason + " Its cards come up in Recall." : reason)
     }
 
     func practice(_ row: Row, _ navigation: Navigation) {
@@ -161,17 +188,35 @@ final class TopicStrengthModel {
 
     /// Logs the topic as studied today, like "I just studied…". That ends the suggestion.
     func logRewatch(_ row: Row) {
+        guard let syllabus else { return }
         // A topic the student renamed keeps its own name.
         let title = study.curriculum.topics.contains { $0.id == row.id } ? study.title(of: row.id) : row.name
-        let before = Set(study.lessons.map(\.id))
-        guard study.logLesson(title), let lesson = study.lessons.first(where: { !before.contains($0.id) }) else { return }
-        notice = Notice(text: "Logged \(title) in your study history.", lesson: lesson)
+        let before = Set(study.lessons.map(\.id)), lessonTopics = TopicStrengths.LessonTopics(syllabus)
+        // A renamed topic can still answer to this name while it counts for another one.
+        guard study.logLesson(title, where: { lessonTopics.broadTopic(of: $0) == row.id }),
+            let lesson = study.lessons.first(where: { !before.contains($0.id) })
+        else { return }
+        notice = Notice(text: "Logged \(study.title(of: lesson.topicID)) in your study history.", undo: .lesson(lesson))
     }
 
-    func undoRewatch() {
-        guard let notice else { return }
-        if study.lessons.contains(notice.lesson) { study.removeLesson(notice.lesson) }
-        self.notice = nil
+    /// Hides the suggestion until a new miss on a later day.
+    func dismissRewatch(_ row: Row) {
+        notice = Notice(text: "Dismissed. It comes back if you miss \(row.name) again on a later day.", undo: .dismissal(row.id, dismissed[row.id]))
+        dismiss(row.id, study.now().localDay.description)
+    }
+
+    private func dismiss(_ id: String, _ day: String?) {
+        dismissed[id] = day
+        study.save(Self.dismissedKey, dismissed.isEmpty ? nil : dismissed)
+    }
+
+    func undo() {
+        switch notice?.undo {
+        case .lesson(let lesson): if study.lessons.contains(lesson) { study.removeLesson(lesson) }
+        case .dismissal(let id, let day): dismiss(id, day)
+        case nil: break
+        }
+        notice = nil
     }
 
     /// Progress was opened again, so the last notice is old.

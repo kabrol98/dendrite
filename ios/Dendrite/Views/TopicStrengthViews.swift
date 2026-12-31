@@ -7,6 +7,7 @@ extension TopicStrength {
         case .notEnough: "Not enough yet"
         case .needsWork: "Needs work"
         case .gettingThere: "Getting there"
+        case .rightSoFar: "Right so far"
         case .strong: "Strong"
         }
     }
@@ -15,7 +16,7 @@ extension TopicStrength {
         case .notEnough: .canvas
         case .needsWork: .apricot
         case .gettingThere: .lilac
-        case .strong: .sage
+        case .rightSoFar, .strong: .sage
         }
     }
 }
@@ -36,14 +37,14 @@ struct TopicStrengthCard: View {
                 if overview.toWorkOn.isEmpty { Text(Self.empty(overview)).accessibilityIdentifier("no-topics-to-work-on") }
                 BlockedNote(overview: overview, rows: Array(overview.toWorkOn.prefix(Self.limit)))
                 ForEach(overview.toWorkOn.prefix(Self.limit)) { row in
-                    TopicStrengthRow(model: model, row: row)
+                    TopicStrengthRow(model: model, row: row, openSession: overview.openSession)
                     Color.line.frame(height: 1)
                 }
                 if !overview.toWorkOn.isEmpty, overview.waiting > 0 {
                     Text("\(overview.waiting) more \(overview.waiting == 1 ? "topic" : "topics") to work on, with nothing to practice right now.").foregroundStyle(Color.quiet)
                 }
                 fact("Topics covered, right or wrong", overview.covered)
-                if overview.sessionQuestions.total > 0 { fact("Session questions right without help", overview.sessionQuestions) }
+                if overview.sessionQuestions.total > 0 { fact("Of the session questions you answered without help", overview.sessionQuestions, " right") }
                 Button("See all topics") { showsAll = true }.buttonStyle(.quiet).padding(.top, 2)
             }
             .fixedSize(horizontal: false, vertical: true)
@@ -60,11 +61,11 @@ struct TopicStrengthCard: View {
         return "Nothing stands out right now."
     }
 
-    private func fact(_ title: String, _ tally: Tally) -> some View {
+    private func fact(_ title: String, _ tally: Tally, _ unit: String = "") -> some View {
         HStack(alignment: .firstTextBaseline) {
             Text(title)
             Spacer()
-            Text("\(tally.correct) of \(tally.total)").font(.body.weight(.semibold)).monospacedDigit()
+            Text("\(tally.correct) of \(tally.total)\(unit)").font(.body.weight(.semibold)).monospacedDigit()
         }
         .accessibilityElement(children: .combine)
     }
@@ -77,7 +78,7 @@ private struct RewatchNotice: View {
         if let notice = model.notice {
             Flow {
                 Label(notice.text, systemImage: "info.circle").foregroundStyle(Color.sideChain).frame(minHeight: 44)
-                Button("Undo", systemImage: "arrow.uturn.backward") { model.undoRewatch() }.buttonStyle(.quiet).accessibilityLabel("Undo logging the topic")
+                Button("Undo", systemImage: "arrow.uturn.backward") { model.undo() }.buttonStyle(.quiet).accessibilityLabel(notice.undoLabel)
             }
         }
     }
@@ -103,7 +104,9 @@ private struct BlockedNote: View {
 struct TopicStrengthRow: View {
     let model: TopicStrengthModel
     let row: TopicStrengthModel.Row
-    var showsRatings = false
+    let openSession: String?
+    /// In the full list: the ratings too, and beside each button that is off, why.
+    var isFull = false
     @Environment(Navigation.self) private var navigation
 
     var body: some View {
@@ -115,8 +118,12 @@ struct TopicStrengthRow: View {
             if let rewatch = row.rewatch {
                 VStack(alignment: .leading, spacing: 10) {
                     Label(rewatch, systemImage: "play.rectangle").fixedSize(horizontal: false, vertical: true)
-                    Button("I rewatched it", systemImage: "checkmark") { model.logRewatch(row) }.buttonStyle(.quiet)
-                        .accessibilityLabel("I rewatched \(row.name)").accessibilityHint("Logs it in your study history")
+                    Flow {
+                        Button("I rewatched it", systemImage: "checkmark") { model.logRewatch(row) }.buttonStyle(.quiet)
+                            .accessibilityLabel("I rewatched \(row.name)").accessibilityHint("Logs it in your study history")
+                        Button("Dismiss") { model.dismissRewatch(row) }.buttonStyle(.quiet)
+                            .accessibilityLabel("Dismiss the suggestion for \(row.name)").accessibilityHint("It comes back after a new miss on a later day")
+                    }
                 }
                 .padding(17).frame(maxWidth: .infinity, alignment: .leading)
                 .background(Color(hex: 0xEBF3E9), in: .rect(cornerRadius: 16))
@@ -133,8 +140,11 @@ struct TopicStrengthRow: View {
                     .background(row.standing.strength.color, in: .capsule)
             }
             ForEach(row.details, id: \.self) { Text($0).font(.subheadline).foregroundStyle(Color.quiet) }
-            if showsRatings, let ratings = row.ratings { Text(ratings).font(.subheadline).foregroundStyle(Color.quiet) }
-            if case .nothing(let reason) = row.practice, row.standing.strength != .strong { Text(reason).font(.subheadline).foregroundStyle(Color.quiet) }
+            if isFull, let ratings = row.ratings { Text(ratings).font(.subheadline).foregroundStyle(Color.quiet) }
+            if case .nothing(let reason) = row.practice, ![.strong, .rightSoFar].contains(row.standing.strength) { Text(reason).font(.subheadline).foregroundStyle(Color.quiet) }
+            if isFull, row.practice == .blocked, let openSession {
+                Text("Finish your session on \(openSession) first.").font(.subheadline).foregroundStyle(Color.quiet)
+            }
         }
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .combine)
@@ -144,6 +154,7 @@ struct TopicStrengthRow: View {
         if let title = row.practice.title {
             Button(title) { model.practice(row, navigation) }.buttonStyle(.quiet).fixedSize().disabled(row.practice == .blocked)
                 .accessibilityLabel("\(title): \(row.name)")
+                .accessibilityHint(row.practice == .blocked ? openSession.map { "Finish your session on \($0) first" } ?? "" : "")
         }
     }
 }
@@ -157,20 +168,20 @@ private struct AllTopicsSheet: View {
         NavigationStack {
             List {
                 if let overview = model.overview {
-                    let labeled = [TopicStrength.needsWork, .gettingThere, .strong].filter { overview.labeled[$0] != nil }
+                    let labeled = [TopicStrength.needsWork, .gettingThere, .rightSoFar, .strong].filter { overview.labeled[$0] != nil }
                     Section {
                         RewatchNotice(model: model)
-                        BlockedNote(overview: overview, rows: overview.labeled.values.flatMap { $0 })
-                        Text("Labels use your latest \(TopicStrengths.latest) questions and \(TopicStrengths.latest) cards in each topic, answered without help. Needs work is under 60% right. Strong is 80% or more, with right answers on different days.")
+                        BlockedNote(overview: overview, rows: overview.labeled.values.flatMap { $0 } + overview.unlabeled.flatMap(\.rows))
+                        Text("Labels use your latest \(TopicStrengths.latest) questions and \(TopicStrengths.latest) cards in each topic, answered without help. Needs work is under 60% right. Strong is 80% or more, with right answers on different days. Right so far is the same on one day, with nothing left to check it on another. With \(TopicStrengths.minimumAnswers) or more questions, cards can’t raise a label above what your questions show.")
                             .font(.subheadline).foregroundStyle(Color.quiet)
                     }
                     ForEach(labeled, id: \.self) { strength in
-                        Section(strength.title) { ForEach(overview.labeled[strength]!) { TopicStrengthRow(model: model, row: $0, showsRatings: true).padding(.vertical, 4) } }
+                        Section(strength.title) { ForEach(overview.labeled[strength]!) { TopicStrengthRow(model: model, row: $0, openSession: overview.openSession, isFull: true).padding(.vertical, 4) } }
                     }
                     Section(TopicStrength.notEnough.title) {
                         ForEach(overview.unlabeled) { category in
                             DisclosureGroup {
-                                ForEach(category.rows) { TopicStrengthRow(model: model, row: $0, showsRatings: true).padding(.vertical, 4) }
+                                ForEach(category.rows) { TopicStrengthRow(model: model, row: $0, openSession: overview.openSession, isFull: true).padding(.vertical, 4) }
                             } label: {
                                 LabeledContent(category.name, value: "\(category.rows.count)").frame(minHeight: 44)
                             }

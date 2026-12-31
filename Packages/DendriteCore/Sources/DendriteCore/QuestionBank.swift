@@ -189,6 +189,11 @@ public struct QuestionBank: Sendable {
         return standings
     }
 
+    /// Topics with a question not yet answered right without help, whether it can be asked now or later.
+    var unsettledTopics: Set<String> {
+        Set(questions.filter { if case .done = status($0) { false } else { true } }.map(\.topicID))
+    }
+
     public func next(in session: PracticeSession, at now: StudyMoment) -> Next {
         // Hiding a question and then undoing it can leave one that was shown and passed over.
         if let passed = uses(in: session.id).first(where: { $0.optionID == nil }) { return .question(byID[passed.questionID]!) }

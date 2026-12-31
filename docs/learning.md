@@ -54,7 +54,7 @@ If an earlier exam is added, the later exam's goals are set again when its turn 
 
 ## Stronger and weaker topics
 
-Progress labels each of the 139 broad topics. `TopicStrengths` in DendriteCore works the labels out from the saved records every time, so nothing extra is stored. A model never sets one. Narrower topics count towards their broad topic.
+Progress labels each of the 139 broad topics. `TopicStrengths` in DendriteCore works the labels out from the saved records every time. Only dismissed rewatch suggestions are stored, as a setting. A model never sets one. Narrower topics count towards their broad topic.
 
 ### Which answers count
 
@@ -64,6 +64,7 @@ These don't count:
 
 - an answer after a hint, or after the answer was shown
 - "Show answer", a skip, or a rating the student gave, including "I was right"
+- cards skipped with "I know this already"
 - anything hidden with "Looks wrong", and questions or cards that no longer ship
 
 An answer is marked by the question's current key. A question with corrected wording keeps its answers; one that asks something else has a new ID and starts empty.
@@ -71,37 +72,47 @@ An answer is marked by the question's current key. A question with corrected wor
 ### Working out a label by hand
 
 1. Take the latest answer that counts for each question and each card in the topic. A question answered twice counts once.
-2. Keep the 10 most recent questions and the 10 most recent cards. Many card reviews then can't hide a few missed questions.
-3. Work out the share that is right.
+2. Keep the 10 most recent questions and the 10 most recent cards.
+3. Work out the share that is right, questions and cards together. With 5 or more questions, also work out the share for the questions alone, and use the lower of the two. Cards then can't hide missed questions.
 
 | Label | Rule |
 |---|---|
 | Not enough yet | Fewer than 5 questions and cards |
 | Needs work | Under 60% right |
-| Getting there | 60% or more, but not Strong |
 | Strong | 80% or more, and right answers on at least two different days |
+| Right so far | 80% or more on one day, with nothing left to check it on another |
+| Getting there | Anything else |
 
-**Different days** means different calendar days, at least 6 hours apart, so studying past midnight is one day. Both days are read in the time zone of the later answer, so travel alone doesn't add one. A study session belongs to the day it started, even if it is finished the next day.
+For Strong, count the days of only the questions and cards kept in step 2 that are right now. All the days each one was right count.
+
+**Nothing left** means every question in the topic is settled or hidden, and no typed card on it is in the reviews. A question answered right without help is settled and doesn't come back. A topic ships with 5 questions, so 5 right on one day is Right so far until there are new ones.
+
+**Different days** means different calendar days, at least 6 hours apart, so studying past midnight is one day. Both days are read in the time zone of the later answer, so travel alone doesn't add one. An answer in a study session belongs to the day the session started, until it is on a later calendar day and at least 6 hours after the start. Then it has its own day.
 
 Answers never expire, because a quiet month doesn't show that something was forgotten. They drop out only when 10 newer ones exist. After 30 days Progress shows the date of the last one.
 
-A topic ships with 5 questions, and one answered right doesn't come back. If all 5 are right on one day, the topic stays at Getting there until there are new questions, or cards, to answer on another day.
-
 ### Exam mistakes
 
-"Didn't know it" and "Reasoning slip" put a topic on the list of topics to work on. "Misread it" and "Ran out of time" don't, because they could happen on any topic. A mistake is never an answer and never changes a label. It stops counting after right answers on two different days after the exam's day.
+"Didn't know it" and "Reasoning slip" put a topic on the list of topics to work on. "Misread it" and "Ran out of time" don't, because they could happen on any topic. A mistake is never an answer and never changes a label. It stops counting after any one of these:
+
+- a lesson logged on the topic on a later day than the exam
+- right answers on two different days after the exam
+- at least 80% right since the exam, by the latest answer to each question and card, when nothing is left to answer
+
+An exam has no time, so for answers its day lasts until 6 the next morning.
 
 ### What to work on
 
-A topic is listed if it is Needs work, has an open exam mistake, or has a video to rewatch. Needs work comes first, then more exams with a mistake, more mistakes, the lower share right, and syllabus order. Progress shows the first four that have something to do now.
+A topic is listed if it is Needs work, has an open exam mistake, or has a video to rewatch. Needs work comes first, then more exams with a mistake, more mistakes, the lower share from step 3, and syllabus order. Progress shows the first four that have something to do now.
 
 ### Rewatching a video
 
 Progress suggests rewatching the course's video when all of these hold:
 
-- There are misses on at least two different days. A question or card stops counting as missed once it is answered right. An open exam mistake counts on the exam's day, however many evenings it took to log.
+- At least two different questions or cards are missed, on at least two different days. A question or card stops counting as missed once it is answered right. An open exam mistake counts on the exam's day, however many evenings it took to log.
 - Those days are after the last lesson logged on the topic.
-- Under 60% of the answers in the label are right, or there are none yet.
+- The share from step 3 is under 60%, or there are no answers yet.
+- If the student dismissed the suggestion, there is a new miss on a later day than that. That day also lasts until 6 the next morning.
 
 So one bad session never triggers it, and it goes away once the student logs a rewatch or answers well again. A logged lesson matches a topic by its name in the list, by its short name ("Enzymes" for "How enzymes work"), or by a narrower topic's. A title that matches neither changes nothing, so the "I rewatched it" button is the sure way. The app has no links to videos, so it names only the topic and the last lesson logged.
 

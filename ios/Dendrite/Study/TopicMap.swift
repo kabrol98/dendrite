@@ -85,8 +85,8 @@ final class TopicMap {
 /// Reading the map.
 extension StudyModel {
     /// Any name the topic has had counts.
-    func topic(named name: String) -> Topic? {
-        curriculum.topics.first { $0.aliases.contains { $0.localizedCaseInsensitiveCompare(name) == .orderedSame } }
+    func topic(named name: String, where fits: (Topic) -> Bool = { _ in true }) -> Topic? {
+        curriculum.topics.first { fits($0) && $0.aliases.contains { $0.localizedCaseInsensitiveCompare(name) == .orderedSame } }
     }
 
     /// The app's own names lose their capital inside a sentence. The student's words stay as typed, such as "DNA repair".
