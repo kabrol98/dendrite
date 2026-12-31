@@ -95,6 +95,11 @@
       "id": "wp_Taboo",
       "title": "Taboo",
       "url": "https://en.wikipedia.org/wiki/Taboo"
+    },
+    {
+      "id": "wp_Milgram_experiment",
+      "title": "Milgram experiment (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Milgram_experiment"
     }
   ],
   "cards": [
@@ -107,8 +112,7 @@
       "accepted_answers": [
         "Social facilitation",
         "social facilitation effect",
-        "the social facilitation effect",
-        "audience effect"
+        "the social facilitation effect"
       ],
       "explanation": "Zajonc proposed that other people raise arousal, which strengthens your most likely response. That helps on easy tasks but can hurt on hard ones.",
       "sources": [
@@ -216,18 +220,18 @@
       "explanation": "Conformity also fell when people answered privately. It rose with the size of the majority only up to a point.",
       "sources": [
         "os_12-4-conformity-compliance-and-obedience"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "7b.milgram",
       "topic": "conformity_and_obedience",
       "kind": "reveal",
       "prompt": "What did Stanley Milgram's shock experiments show about obedience?",
-      "answer": "Many ordinary people would harm a stranger when an authority figure told them to. About 65% gave the highest shock in the original study.",
-      "explanation": "The shocks were fake, but participants believed they were real. Obedience fell when the setting seemed less official or the authority was less present.",
+      "answer": "Many people followed orders to give what seemed to be painful shocks. In the original study, 65% went to the highest setting.",
+      "explanation": "The shocks were fake, though some participants doubted they were real. Obedience fell when the experimenter was farther away.",
       "sources": [
-        "os_12-4-conformity-compliance-and-obedience"
+        "os_12-4-conformity-compliance-and-obedience",
+        "wp_Milgram_experiment"
       ],
       "core": true
     },
@@ -307,8 +311,7 @@
         "os_12-3-sexuality",
         "wp_Taboo",
         "web_Social_Norms_Folkways_Mores_and_Taboos_Open_Oregon"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "7b.sanctions",
@@ -392,23 +395,20 @@
       "id": "7b.mass_hysteria",
       "topic": "deviance_and_crowds",
       "kind": "typed",
-      "prompt": "What is it called when intense fear of a false or exaggerated danger spreads through many people?",
+      "prompt": "What is the two-word term, now seen as dated, for intense fear of a false or exaggerated danger that spreads through many people?",
       "answer": "Mass hysteria",
       "accepted_answers": [
         "Mass hysteria",
         "collective hysteria",
-        "mass psychogenic illness",
         "group hysteria",
-        "mass sociogenic illness",
         "epidemic hysteria"
       ],
-      "explanation": "In some cases people also develop real symptoms with no physical cause, called mass psychogenic illness.",
+      "explanation": "In some cases people also develop real symptoms with no physical cause, now called mass psychogenic illness. A moral panic is different: the supposed danger is to a society's values.",
       "sources": [
         "os_21-1-collective-behavior",
         "web_Sociology_Types_of_Collective_Behavior",
         "wp_Mass_psychogenic_illness"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "7b.fad",
@@ -447,8 +447,7 @@
       "explanation": "Peers and schools gain influence as children grow. Mass media, religion and work are other agents.",
       "sources": [
         "os_5-3-agents-of-socialization"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "7b.resocialization",

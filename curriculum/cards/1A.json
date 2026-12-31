@@ -511,15 +511,6 @@
       "sources": ["os_18-3-erythrocytes"]
     },
     {
-      "id": "1a.antibody_binding",
-      "topic": "antibody_proteins",
-      "kind": "reveal",
-      "prompt": "How does an antibody recognize one specific target?",
-      "answer": "The variable domains of its heavy and light chains form a binding site that fits a particular part of the antigen. A closer fit gives tighter binding.",
-      "explanation": "The constant domains do a different job: those of the heavy chain decide how that antibody class acts.",
-      "sources": ["os_42-3-antibodies"]
-    },
-    {
       "id": "1a.epitope_name",
       "topic": "antibody_proteins",
       "kind": "typed",
@@ -1026,7 +1017,7 @@
       "prompt": "For an enzyme that follows Michaelis-Menten kinetics, which constant is the substrate concentration that gives half the maximum rate?",
       "answer": "Km",
       "accepted_answers": ["Km", "Michaelis constant", "K_m", "K m", "Michaelis-Menten constant", "the Michaelis constant", "Kₘ"],
-      "explanation": "A low Km means the enzyme works well even when substrate is scarce. It is often read as high affinity, though that is only an approximation.",
+      "explanation": "A low Km means little substrate is needed to reach half of Vmax. It often suggests high affinity.",
       "sources": ["os_6-5-enzymes", "wp_Michaelis-Menten_kinetics", "web_uw_enzyme_kinetics"],
       "core": true
     },

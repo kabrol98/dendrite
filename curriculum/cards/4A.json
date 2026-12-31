@@ -182,7 +182,7 @@
       "id": "4a.velocity_graph_area",
       "topic": "velocity_and_acceleration",
       "kind": "typed",
-      "prompt": "On a graph of velocity against time, which quantity does the area between the line and the time axis give?",
+      "prompt": "On a velocity-time graph, what does the area between the line and the time axis give, counting area below the axis as negative?",
       "answer": "Displacement",
       "accepted_answers": [
         "Displacement",
@@ -190,9 +190,14 @@
         "change in position",
         "the change in position",
         "net displacement",
-        "Δx"
+        "Δx",
+        "delta x",
+        "net change in position",
+        "change of position",
+        "position change",
+        "displacement (Δx)"
       ],
-      "explanation": "Velocity times time is displacement. Area below the time axis counts as negative, so this is not always the distance traveled.",
+      "explanation": "Velocity times time is displacement. Adding up all the area as positive gives the distance traveled instead.",
       "sources": [
         "os_2-1-displacement",
         "wp_Velocity",
@@ -263,7 +268,14 @@
         "x component",
         "x-component",
         "the x-component",
-        "vx"
+        "vx",
+        "v_x",
+        "x velocity",
+        "horizontal component of velocity",
+        "the horizontal component of velocity",
+        "x-direction",
+        "the x-direction",
+        "horizontal direction"
       ],
       "explanation": "Gravity acts only vertically, so nothing changes the horizontal motion. The vertical motion alone sets the time in the air.",
       "sources": [
@@ -317,7 +329,11 @@
         "4-fold",
         "four-fold",
         "quadruples",
-        "it quadruples"
+        "it quadruples",
+        "by a factor of 4",
+        "by a factor of four",
+        "4 times as much",
+        "four times as much"
       ],
       "explanation": "a = F/m, so the change is 2 ÷ ½ = 4. The acceleration points the same way as the net force.",
       "sources": [
@@ -359,7 +375,11 @@
         "4-fold",
         "four-fold",
         "quadruples",
-        "it quadruples"
+        "it quadruples",
+        "by a factor of 4",
+        "by a factor of four",
+        "4 times as much",
+        "four times as much"
       ],
       "explanation": "F = mv²/r, so the force grows with the square of the speed. It points toward the center of the curve.",
       "sources": [
@@ -386,7 +406,12 @@
         "0.25",
         "25%",
         "25 percent",
-        ".25"
+        ".25",
+        "1/4 of the original",
+        "one fourth of the original",
+        "one quarter of the original",
+        "a quarter of the original",
+        "1/4th"
       ],
       "explanation": "F = Gm₁m₂/r², so the force falls with the square of the distance.",
       "sources": [
@@ -432,7 +457,9 @@
         "CM",
         "COM",
         "the CM",
-        "the COM"
+        "the COM",
+        "center of mass (CM)",
+        "center of mass (COM)"
       ],
       "explanation": "For a uniform, symmetric object it is the geometric center. In a uniform gravitational field it is also the center of gravity.",
       "sources": [
@@ -480,7 +507,9 @@
         "1.50",
         "1.50 m",
         "one and a half",
-        "one and a half meters"
+        "one and a half meters",
+        "3/2 m",
+        "one and a half metres"
       ],
       "explanation": "The torques must match: 300 N × 2 m = 600 N·m = 400 N × 1.5 m. The heavier child sits closer.",
       "sources": [
@@ -524,7 +553,8 @@
         "its kinetic energy",
         "K",
         "translational kinetic energy",
-        "Ek"
+        "Ek",
+        "kinetic energy (KE)"
       ],
       "explanation": "Net work = ½mv² at the end minus ½mv² at the start. Negative net work, such as from friction alone, slows the object.",
       "sources": [
@@ -565,7 +595,11 @@
         "a factor of nine",
         "ninefold",
         "9-fold",
-        "nine-fold"
+        "nine-fold",
+        "by a factor of 9",
+        "by a factor of nine",
+        "9 times as much",
+        "nine times as much"
       ],
       "explanation": "KE = ½mv², so kinetic energy grows with the square of the speed: 3² = 9.",
       "sources": [
@@ -596,7 +630,11 @@
         "4-fold",
         "four-fold",
         "quadruples",
-        "it quadruples"
+        "it quadruples",
+        "by a factor of 4",
+        "by a factor of four",
+        "4 times as much",
+        "four times as much"
       ],
       "explanation": "PE = ½kx², where k is the spring constant and x is the distance from the relaxed length. The spring's force, kx, only doubles.",
       "sources": [
@@ -621,42 +659,9 @@
     {
       "id": "4a.wave_speed_equation",
       "topic": "waves_basics",
-      "kind": "typed",
+      "kind": "reveal",
       "prompt": "Which equation gives a wave's speed v from its frequency f and wavelength λ?",
       "answer": "v = fλ",
-      "accepted_answers": [
-        "v = fλ",
-        "v = λf",
-        "v=fλ",
-        "v=λf",
-        "fλ",
-        "λf",
-        "f × λ",
-        "f x λ",
-        "λ × f",
-        "λ x f",
-        "f*λ",
-        "v = f × λ",
-        "v = f x λ",
-        "v = λ × f",
-        "v = f*λ",
-        "v = f·λ",
-        "v = f λ",
-        "fλ = v",
-        "λf = v",
-        "frequency times wavelength",
-        "wavelength times frequency",
-        "frequency × wavelength",
-        "wavelength × frequency",
-        "speed = frequency × wavelength",
-        "v = frequency times wavelength",
-        "v = f lambda",
-        "v = lambda f",
-        "v = f * λ",
-        "v = f * lambda",
-        "f lambda",
-        "lambda f"
-      ],
       "explanation": "The equation holds for every kind of wave. At a fixed speed, higher frequency means shorter wavelength.",
       "sources": [
         "os_16-9-waves"
@@ -698,7 +703,11 @@
         "4-fold",
         "four-fold",
         "quadruples",
-        "it quadruples"
+        "it quadruples",
+        "by a factor of 4",
+        "by a factor of four",
+        "4 times as much",
+        "four times as much"
       ],
       "explanation": "The energy a wave carries, and so its intensity, is proportional to the square of its amplitude.",
       "sources": [

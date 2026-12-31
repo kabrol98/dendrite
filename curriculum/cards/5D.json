@@ -271,6 +271,36 @@
       "id": "wp_Strecker_amino_acid_synthesis",
       "title": "Strecker amino acid synthesis (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Strecker_amino_acid_synthesis"
+    },
+    {
+      "id": "web_moc_strecker",
+      "title": "The Strecker Synthesis of Amino Acids (Master Organic Chemistry)",
+      "url": "https://www.masterorganicchemistry.com/2018/11/12/the-strecker-synthesis/"
+    },
+    {
+      "id": "wp_Arachidonic_acid",
+      "title": "Arachidonic acid (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Arachidonic_acid"
+    },
+    {
+      "id": "wp_Vitamin_K",
+      "title": "Vitamin K (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Vitamin_K"
+    },
+    {
+      "id": "web_moc_decarboxylation",
+      "title": "Decarboxylation of beta-keto carboxylic acids (Master Organic Chemistry)",
+      "url": "https://www.masterorganicchemistry.com/reaction-guide/decarboxylation-of-beta-keto-acids/"
+    },
+    {
+      "id": "wp_Peptide_bond",
+      "title": "Peptide bond (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Peptide_bond"
+    },
+    {
+      "id": "wp_Hydroquinone",
+      "title": "Hydroquinone (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Hydroquinone"
     }
   ],
   "cards": [
@@ -293,14 +323,19 @@
         "nacn",
         "potassium cyanide",
         "sodium cyanide",
-        "a cyanide salt"
+        "a cyanide salt",
+        "cyanide anion",
+        "cyanide salt",
+        "the cyanide ion",
+        "hydrocyanic acid"
       ],
-      "explanation": "It adds to the imine and becomes the carboxyl carbon when the nitrile is hydrolyzed. Without a chiral reagent or catalyst, the product is racemic.",
+      "explanation": "It adds to the imine and becomes the carboxyl carbon when the nitrile is hydrolyzed. Without a chiral reagent or catalyst, the product is usually racemic.",
       "sources": [
         "os_19-6-nucleophilic-addition-of-hcn-cyanohydrin-formation",
         "os_26-3-synthesis-of-amino-acids",
         "wp_Strecker_amino_acid_synthesis",
-        "lt_25.06"
+        "lt_25.06",
+        "web_moc_strecker"
       ],
       "core": true
     },
@@ -357,7 +392,7 @@
         "tags",
         "tg"
       ],
-      "explanation": "Three ester bonds hold it together, and forming them releases three waters. It has no charged head group, so it doesn't form membranes.",
+      "explanation": "Three ester bonds join the fatty acids to glycerol. With no polar head group, it doesn't form membranes.",
       "sources": [
         "os_27-1-waxes-fats-and-oils",
         "os_3-3-lipids",
@@ -409,7 +444,9 @@
       "accepted_answers": [
         "Wax",
         "waxes",
-        "a wax"
+        "a wax",
+        "wax ester",
+        "a wax ester"
       ],
       "explanation": "Waxes repel water, which is why they coat leaves, fruit and feathers.",
       "sources": [
@@ -422,16 +459,21 @@
       "id": "5d.prostaglandin_precursor",
       "topic": "signaling_lipids",
       "kind": "typed",
-      "prompt": "Which 20-carbon fatty acid do cells convert into prostaglandins, thromboxanes and leukotrienes?",
+      "prompt": "Which 20-carbon omega-6 fatty acid do cells convert into prostaglandins, thromboxanes and leukotrienes?",
       "answer": "Arachidonic acid",
       "accepted_answers": [
         "Arachidonic acid",
         "arachidonate",
-        "arachidonic"
+        "arachidonic",
+        "aa",
+        "20:4 n-6",
+        "20:4 omega-6",
+        "20:4 ω-6"
       ],
       "explanation": "The products are called eicosanoids. They act near where they are made, in inflammation, clotting and other processes.",
       "sources": [
-        "os_27-4-prostaglandins-and-other-eicosanoids"
+        "os_27-4-prostaglandins-and-other-eicosanoids",
+        "wp_Arachidonic_acid"
       ],
       "core": true
     },
@@ -447,12 +489,15 @@
         "vit k",
         "vit. k",
         "vitamin k1",
-        "vitamin k2"
+        "vitamin k2",
+        "phylloquinone",
+        "menaquinone"
       ],
       "explanation": "Gut bacteria make some of it. A lack of it leads to poor clotting and bleeding.",
       "sources": [
         "os_18-5-hemostasis",
-        "os_40-2-components-of-the-blood"
+        "os_40-2-components-of-the-blood",
+        "wp_Vitamin_K"
       ],
       "core": true
     },
@@ -476,8 +521,7 @@
       "sources": [
         "os_29-5-catabolism-of-carbohydrates-glycolysis",
         "os_25-6-reactions-of-monosaccharides"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "5d.carbonyl_attack_site",
@@ -638,7 +682,7 @@
       "id": "5d.aldol_condensation_product",
       "topic": "enolates",
       "kind": "reveal",
-      "prompt": "What happens when an aldol product is heated with acid or base?",
+      "prompt": "What usually happens when an aldol product is heated with acid or base?",
       "answer": "It loses water and forms an alpha,beta-unsaturated aldehyde or ketone.",
       "explanation": "The new C=C bond is conjugated with the carbonyl. Losing water is what makes this an aldol condensation.",
       "sources": [
@@ -649,8 +693,8 @@
       "id": "5d.kinetic_enolate",
       "topic": "enolates",
       "kind": "reveal",
-      "prompt": "An unsymmetrical ketone is treated with LDA at -78 °C. Which enolate forms, and why?",
-      "answer": "The kinetic one, with the double bond toward the less substituted alpha carbon. The bulky base takes the most accessible hydrogen, and the step doesn't reverse.",
+      "prompt": "2-Butanone, CH₃COCH₂CH₃, is treated with LDA at −78 °C. Which enolate mainly forms, and why?",
+      "answer": "The kinetic one, with the double bond toward the less substituted alpha carbon (the CH₃ side). The bulky base takes the most accessible hydrogen, and the step doesn't reverse.",
       "explanation": "A smaller base at a higher temperature lets the enolates equilibrate. The more substituted, more stable one then wins.",
       "sources": [
         "os_22-7-alkylation-of-enolate-ions",
@@ -713,7 +757,12 @@
         "rcooh",
         "co2h",
         "-co2h",
-        "rco2h"
+        "rco2h",
+        "carboxylate ion",
+        "carboxylate salt",
+        "rcoo-",
+        "coo-",
+        "-coo-"
       ],
       "explanation": "It passes through an aldehyde, which is oxidized too quickly to collect. Under basic conditions the product stays a carboxylate until acid is added.",
       "sources": [
@@ -839,7 +888,8 @@
       "answer": "A second carbonyl on the beta carbon, as in a beta-keto acid or a malonic acid.",
       "explanation": "That carbonyl lets the electrons shift in a six-membered ring, giving an enol that turns into the keto form. Ordinary carboxylic acids don't do this easily.",
       "sources": [
-        "os_22-7-alkylation-of-enolate-ions"
+        "os_22-7-alkylation-of-enolate-ions",
+        "web_moc_decarboxylation"
       ],
       "core": true
     },
@@ -879,10 +929,11 @@
       "kind": "reveal",
       "prompt": "Why are amides the least reactive of the common carboxylic acid derivatives?",
       "answer": "The nitrogen shares its lone pair with the carbonyl by resonance, so the carbon is less positive. The nitrogen group is also a poor leaving group.",
-      "explanation": "This keeps proteins stable in water. Breaking an amide without an enzyme takes strong acid or base and heat.",
+      "explanation": "Amides break down very slowly in water, which helps keep proteins stable. Enzymes, or heat with strong acid or base, speed this up.",
       "sources": [
         "os_24-3-basicity-of-amines",
-        "os_21-7-chemistry-of-amides"
+        "os_21-7-chemistry-of-amides",
+        "wp_Peptide_bond"
       ],
       "core": true
     },
@@ -912,7 +963,7 @@
         "tetrahedron",
         "tetrahedral shape"
       ],
-      "explanation": "It then rebuilds the C=O bond and pushes out the leaving group. Aldehydes and ketones have no good leaving group, so they stop at addition.",
+      "explanation": "It then rebuilds the C=O bond and pushes out the leaving group. Aldehydes and ketones don't have such a leaving group, so nucleophiles add to them instead of replacing a group.",
       "sources": [
         "os_21-2-nucleophilic-acyl-substitution-reactions"
       ],
@@ -934,7 +985,7 @@
       "id": "5d.reduced_quinone",
       "topic": "phenols_and_quinones",
       "kind": "typed",
-      "prompt": "What is the reduced form of a quinone called, with two OH groups on an aromatic ring?",
+      "prompt": "What compound forms when both C=O groups of 1,4-benzoquinone are reduced to OH groups?",
       "answer": "Hydroquinone",
       "accepted_answers": [
         "Hydroquinone",
@@ -943,11 +994,17 @@
         "quinol",
         "quinols",
         "hydro-quinone",
-        "hydroquinol"
+        "hydroquinol",
+        "1,4-benzenediol",
+        "benzene-1,4-diol",
+        "1,4-dihydroxybenzene",
+        "p-dihydroxybenzene",
+        "p-benzenediol"
       ],
       "explanation": "The change is easily reversed, so quinones can carry electrons. Coenzyme Q uses the same chemistry in mitochondria.",
       "sources": [
-        "os_17-10-reactions-of-phenols"
+        "os_17-10-reactions-of-phenols",
+        "wp_Hydroquinone"
       ]
     },
     {
@@ -981,7 +1038,7 @@
       "id": "5d.pyridine_vs_pyrrole_basicity",
       "topic": "aromatic_heterocycles",
       "kind": "reveal",
-      "prompt": "Pyridine and pyrrole are both aromatic rings with one nitrogen. Why is only pyridine basic?",
+      "prompt": "Why is pyridine much more basic than pyrrole, though both are aromatic rings with one nitrogen?",
       "answer": "Pyridine's lone pair lies outside the pi system, so it can take a proton. Pyrrole's lone pair is part of the six aromatic electrons.",
       "explanation": "Protonating pyrrole's nitrogen would destroy its aromaticity. Histidine's ring has one nitrogen of each kind.",
       "sources": [

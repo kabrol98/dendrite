@@ -262,6 +262,11 @@
       "id": "os_43-4-hormonal-control-of-human-reproduction",
       "title": "Biology 2e, 43.4 Hormonal Control of Human Reproduction (OpenStax)",
       "url": "https://openstax.org/books/biology-2e/pages/43-4-hormonal-control-of-human-reproduction"
+    },
+    {
+      "id": "wp_Lymphatic_vessel",
+      "title": "Lymphatic vessel (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Lymphatic_vessel"
     }
   ],
   "cards": [
@@ -319,7 +324,10 @@
         "Vital capacity",
         "vc",
         "vital capacity (vc)",
-        "the vital capacity"
+        "the vital capacity",
+        "forced vital capacity",
+        "fvc",
+        "forced vital capacity (fvc)"
       ],
       "explanation": "It leaves out the residual volume, the air that always stays in the lungs. Total lung capacity includes both.",
       "sources": [
@@ -336,8 +344,7 @@
       "explanation": "Goblet cells make the mucus. Particles that still reach the alveoli are eaten by macrophages.",
       "sources": [
         "os_22-1-organs-and-structures-of-the-respiratory-system"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "3b.alveolar_gas_direction",
@@ -480,7 +487,12 @@
         "4.2 liters",
         "4.2 litres per minute",
         "4.2 l/minute",
-        "4.20"
+        "4.20",
+        "4.2l/min",
+        "4.2l",
+        "4.20 l/min",
+        "4.2 litres/min",
+        "4.2 l per min"
       ],
       "explanation": "Cardiac output = stroke volume × heart rate. 70 mL × 60 per min = 4,200 mL/min.",
       "sources": [
@@ -514,32 +526,6 @@
         "systemic arterioles"
       ],
       "explanation": "Smooth muscle in their walls changes their radius, which controls blood pressure and which tissues get blood.",
-      "sources": [
-        "os_20-2-blood-flow-blood-pressure-and-resistance"
-      ],
-      "core": true
-    },
-    {
-      "id": "3b.radius_and_resistance",
-      "topic": "blood_vessels",
-      "kind": "typed",
-      "prompt": "A vessel narrows to half its radius. By what factor does its resistance to flow increase, assuming smooth flow?",
-      "answer": "16",
-      "accepted_answers": [
-        "16",
-        "sixteen",
-        "16 times",
-        "16x",
-        "x16",
-        "16-fold",
-        "16 fold",
-        "sixteen times",
-        "sixteenfold",
-        "a factor of 16",
-        "16×",
-        "16fold"
-      ],
-      "explanation": "Resistance is proportional to 1/r⁴, and 2⁴ = 16.",
       "sources": [
         "os_20-2-blood-flow-blood-pressure-and-resistance"
       ],
@@ -580,7 +566,7 @@
       "id": "3b.universal_donor_type",
       "topic": "blood",
       "kind": "typed",
-      "prompt": "Red blood cells of which ABO type can be given to people of any ABO type?",
+      "prompt": "Ignoring Rh type, red blood cells of which ABO type can be given to people of any ABO type?",
       "answer": "O",
       "accepted_answers": [
         "O",
@@ -589,14 +575,10 @@
         "blood type o",
         "group o",
         "o blood",
-        "o negative",
-        "o-",
-        "o neg",
-        "type o negative",
-        "o−",
-        "type o-"
+        "blood group o",
+        "type o blood"
       ],
-      "explanation": "They carry neither the A nor the B antigen, so there is nothing for the recipient's antibodies to attack. Rh type must also be matched.",
+      "explanation": "They carry neither the A nor the B antigen, so anti-A and anti-B antibodies have nothing to attack. Rh and other blood groups still matter.",
       "sources": [
         "os_18-6-blood-typing"
       ],
@@ -646,7 +628,8 @@
         "bicarbonate ions",
         "hydrogen carbonate",
         "hydrogencarbonate",
-        "bicarb"
+        "bicarb",
+        "bicarbonate (hco3-)"
       ],
       "explanation": "Carbonic anhydrase in red blood cells speeds its formation. About 70 percent of CO₂ travels this way.",
       "sources": [
@@ -689,7 +672,9 @@
         "2,3-bisphosphoglyceric acid",
         "23bpg",
         "2,3bpg",
-        "2,3dpg"
+        "2,3dpg",
+        "2,3-bisphosphoglycerate (2,3-bpg)",
+        "2,3-bpg (2,3-bisphosphoglycerate)"
       ],
       "explanation": "Lower affinity means more O₂ is released to the tissues.",
       "sources": [
@@ -737,10 +722,11 @@
       "topic": "lymphatic_system",
       "kind": "reveal",
       "prompt": "The heart doesn't pump lymph. What squeezes it along, and what keeps it going one way?",
-      "answer": "Muscle movements and breathing squeeze the vessels. One-way valves stop lymph from flowing back.",
+      "answer": "Muscle movements, breathing and the vessels' own contractions squeeze it along. One-way valves stop lymph from flowing back.",
       "explanation": "Lymph rejoins the blood at veins near the neck.",
       "sources": [
-        "os_21-1-anatomy-of-the-lymphatic-and-immune-systems"
+        "os_21-1-anatomy-of-the-lymphatic-and-immune-systems",
+        "wp_Lymphatic_vessel"
       ]
     },
     {
@@ -805,7 +791,13 @@
         "type i interferons",
         "type i interferon",
         "type 1 interferon",
-        "type 1 interferons"
+        "type 1 interferons",
+        "type I IFN",
+        "type 1 IFN",
+        "interferons alpha and beta",
+        "interferon alpha and beta",
+        "IFN-alpha and IFN-beta",
+        "IFN-α and IFN-β"
       ],
       "explanation": "Neighboring cells respond by making proteins that block viral growth.",
       "sources": [
@@ -875,7 +867,8 @@
         "IgM",
         "immunoglobulin m",
         "ig m",
-        "ig-m"
+        "ig-m",
+        "immunoglobulin m (igm)"
       ],
       "explanation": "B cells can later switch class to IgG, IgA or IgE. The antigen they bind stays the same.",
       "sources": [
@@ -893,7 +886,8 @@
         "IgG",
         "immunoglobulin g",
         "ig g",
-        "ig-g"
+        "ig-g",
+        "immunoglobulin g (igg)"
       ],
       "explanation": "This is passive immunity: the fetus gets antibodies without making them, so protection fades.",
       "sources": [
@@ -959,7 +953,7 @@
       "topic": "adaptive_responses",
       "kind": "reveal",
       "prompt": "How does the body avoid making T cells that attack its own tissues?",
-      "answer": "T cells that bind strongly to the body's own antigens are killed by apoptosis in the thymus. This is negative selection.",
+      "answer": "Most T cells that bind strongly to the body's own antigens are killed by apoptosis in the thymus. This is negative selection.",
       "explanation": "Backup controls act outside the thymus. When tolerance fails, autoimmune disease can follow.",
       "sources": [
         "os_21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types",
@@ -1030,7 +1024,7 @@
       "kind": "reveal",
       "prompt": "How does the route of absorbed long-chain fats differ from that of glucose and amino acids?",
       "answer": "Long-chain fats are packed into chylomicrons and enter lymph vessels (lacteals). Glucose and amino acids enter blood capillaries that lead to the liver.",
-      "explanation": "Chylomicrons are too large to enter blood capillaries. Lymph carries them to a large vein near the neck.",
+      "explanation": "Intestinal cells rebuild the fat before packing it. Chylomicrons are too large to enter blood capillaries, so lymph carries them to a large vein near the neck.",
       "sources": [
         "os_23-7-chemical-digestion-and-absorption-a-closer-look"
       ],
@@ -1112,7 +1106,8 @@
         "the proximal convoluted tubule",
         "proximal convoluted tubule (pct)",
         "proximal tubules",
-        "pt"
+        "pt",
+        "proximal tubule (pct)"
       ],
       "explanation": "It is carried in with Na⁺. In uncontrolled diabetes the carriers are saturated, so glucose appears in the urine.",
       "sources": [
@@ -1135,7 +1130,10 @@
         "thin descending limb",
         "descending loop",
         "the descending loop",
-        "descending limb of loop of henle"
+        "descending limb of loop of henle",
+        "descending limb of henle's loop",
+        "thin descending limb of the loop of henle",
+        "descending limb of henle"
       ],
       "explanation": "The ascending limb does the reverse: it moves salt out but not water. That salt keeps the medulla concentrated, which draws water out of the descending limb.",
       "sources": [
@@ -1198,8 +1196,7 @@
       "explanation": "Parasympathetic signals make the bladder wall contract and the internal sphincter relax.",
       "sources": [
         "os_25-2-gross-anatomy-of-urine-transport"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "3b.sperm_maturation_site",
@@ -1214,51 +1211,6 @@
         "epididymus"
       ],
       "explanation": "From there they travel through the vas deferens to the urethra.",
-      "sources": [
-        "os_43-3-human-reproductive-anatomy-and-gametogenesis"
-      ],
-      "core": true
-    },
-    {
-      "id": "3b.sperm_per_spermatocyte",
-      "topic": "reproductive_anatomy",
-      "kind": "typed",
-      "prompt": "How many sperm come from one primary spermatocyte after meiosis?",
-      "answer": "4",
-      "accepted_answers": [
-        "4",
-        "four",
-        "4 sperm",
-        "four sperm"
-      ],
-      "explanation": "A primary oocyte gives only one egg. Its cytoplasm divides unevenly, and the extra chromosomes go into small polar bodies.",
-      "sources": [
-        "os_43-3-human-reproductive-anatomy-and-gametogenesis"
-      ],
-      "core": true
-    },
-    {
-      "id": "3b.fertilization_site",
-      "topic": "reproductive_anatomy",
-      "kind": "typed",
-      "prompt": "In which structure does an egg usually get fertilized?",
-      "answer": "Fallopian tube",
-      "accepted_answers": [
-        "Fallopian tube",
-        "fallopian tubes",
-        "oviduct",
-        "oviducts",
-        "uterine tube",
-        "uterine tubes",
-        "the fallopian tube",
-        "the oviduct",
-        "the uterine tube",
-        "salpinx",
-        "ampulla of the fallopian tube",
-        "ampulla",
-        "ampulla of the uterine tube"
-      ],
-      "explanation": "Cilia and smooth muscle then move the embryo to the uterus over about a week.",
       "sources": [
         "os_43-3-human-reproductive-anatomy-and-gametogenesis"
       ],
@@ -1417,7 +1369,10 @@
         "Sarcoplasmic reticulum",
         "sr",
         "the sarcoplasmic reticulum",
-        "sarcoplasmic reticulum (sr)"
+        "sarcoplasmic reticulum (sr)",
+        "terminal cisternae",
+        "terminal cisternae of the sarcoplasmic reticulum",
+        "terminal cisternae of the SR"
       ],
       "explanation": "The action potential reaches it through the T-tubules. Pumping Ca²⁺ back in lets the muscle relax.",
       "sources": [
@@ -1467,7 +1422,7 @@
       "id": "3b.muscle_to_bone_tissue",
       "topic": "cartilage_and_tendons",
       "kind": "typed",
-      "prompt": "Which type of connective tissue attaches a muscle to a bone?",
+      "prompt": "What is the name of the tough band of tissue that joins a muscle to a bone?",
       "answer": "Tendon",
       "accepted_answers": [
         "Tendon",
@@ -1502,8 +1457,7 @@
       "explanation": "A third type, the hydrostatic skeleton, is a fluid-filled space under pressure, as in earthworms.",
       "sources": [
         "os_38-1-types-of-skeletal-systems"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "3b.bone_breakdown_cell",
@@ -1557,8 +1511,7 @@
       "explanation": "Below both lies the hypodermis, which stores fat.",
       "sources": [
         "os_5-1-layers-of-the-skin"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "3b.skin_waterproof_protein",

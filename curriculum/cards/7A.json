@@ -191,6 +191,26 @@
       "id": "wp_Somatic_symptom_disorder",
       "title": "Somatic symptom disorder",
       "url": "https://en.wikipedia.org/wiki/Somatic_symptom_disorder"
+    },
+    {
+      "id": "wp_Post-traumatic_stress_disorder",
+      "title": "Post-traumatic stress disorder (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Post-traumatic_stress_disorder"
+    },
+    {
+      "id": "wp_Persistent_depressive_disorder",
+      "title": "Persistent depressive disorder (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Persistent_depressive_disorder"
+    },
+    {
+      "id": "wp_SNRI",
+      "title": "Serotonin-norepinephrine reuptake inhibitor (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Serotonin%E2%80%93norepinephrine_reuptake_inhibitor"
+    },
+    {
+      "id": "wp_Dissociative_identity_disorder",
+      "title": "Dissociative identity disorder (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Dissociative_identity_disorder"
     }
   ],
   "cards": [
@@ -221,28 +241,7 @@
       "explanation": "The drug does not bind the receptor as serotonin does. It makes the serotonin already released last longer.",
       "sources": [
         "os_3-2-cells-of-the-nervous-system"
-      ],
-      "core": true
-    },
-    {
-      "id": "7a.sympathetic_division",
-      "topic": "nervous_system_and_behavior",
-      "kind": "typed",
-      "prompt": "Which division of the autonomic nervous system raises heart rate and widens the pupils under threat?",
-      "answer": "Sympathetic",
-      "accepted_answers": [
-        "Sympathetic",
-        "sympathetic division",
-        "sympathetic nervous system",
-        "the sympathetic nervous system",
-        "sympathetic division of the autonomic nervous system",
-        "sns"
-      ],
-      "explanation": "The parasympathetic division reverses these changes and returns the body to rest once the threat is over.",
-      "sources": [
-        "os_3-3-parts-of-the-nervous-system"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "7a.why_reflexes_are_fast",
@@ -271,7 +270,7 @@
       "id": "7a.hippocampus",
       "topic": "brain_regions",
       "kind": "typed",
-      "prompt": "Damage to which limbic structure leaves a person unable to form new long-term memories of facts and events?",
+      "prompt": "Severe damage to which limbic structure can make it hard to form new long-term memories of facts and events?",
       "answer": "Hippocampus",
       "accepted_answers": [
         "Hippocampus",
@@ -280,25 +279,6 @@
         "hippocampal formation"
       ],
       "explanation": "The patient known as H.M. lost this ability after surgery that removed the region. He could still learn new physical skills, which depend more on other areas such as the cerebellum.",
-      "sources": [
-        "os_3-4-the-brain-and-spinal-cord"
-      ],
-      "core": true
-    },
-    {
-      "id": "7a.amygdala",
-      "topic": "brain_regions",
-      "kind": "typed",
-      "prompt": "Which limbic structure is most tied to experiencing emotions such as fear and attaching emotional meaning to memories?",
-      "answer": "Amygdala",
-      "accepted_answers": [
-        "Amygdala",
-        "the amygdala",
-        "amygdalae",
-        "amygdalas",
-        "amygdaloid complex"
-      ],
-      "explanation": "Its neighbor, the hippocampus, handles the memory of what happened. The amygdala adds how it felt.",
       "sources": [
         "os_3-4-the-brain-and-spinal-cord"
       ],
@@ -322,23 +302,6 @@
       "core": true
     },
     {
-      "id": "7a.cerebellum",
-      "topic": "brain_regions",
-      "kind": "typed",
-      "prompt": "Which hindbrain structure coordinates balance and smooth, skilled movement?",
-      "answer": "Cerebellum",
-      "accepted_answers": [
-        "Cerebellum",
-        "the cerebellum",
-        "cerebella"
-      ],
-      "explanation": "It also supports procedural memory, such as knowing how to ride a bicycle.",
-      "sources": [
-        "os_3-4-the-brain-and-spinal-cord"
-      ],
-      "core": true
-    },
-    {
       "id": "7a.broca_vs_wernicke",
       "topic": "brain_regions",
       "kind": "reveal",
@@ -351,26 +314,6 @@
         "wp_Expressive_aphasia"
       ],
       "core": true
-    },
-    {
-      "id": "7a.thalamus_exception",
-      "topic": "brain_regions",
-      "kind": "typed",
-      "prompt": "Which sense reaches the cerebral cortex without first being relayed through the thalamus?",
-      "answer": "Smell",
-      "accepted_answers": [
-        "Smell",
-        "olfaction",
-        "sense of smell",
-        "the sense of smell",
-        "olfactory",
-        "smelling",
-        "olfactory sense"
-      ],
-      "explanation": "Smell projects straight to olfactory and limbic areas, which may be why odors can bring up strong emotion.",
-      "sources": [
-        "os_3-4-the-brain-and-spinal-cord"
-      ]
     },
     {
       "id": "7a.fmri_vs_eeg",
@@ -393,27 +336,6 @@
       "explanation": "A neurotransmitter crosses a tiny gap to a nearby cell, so its effect is local. Both work only on cells that have the right receptor.",
       "sources": [
         "os_3-5-the-endocrine-system"
-      ],
-      "core": true
-    },
-    {
-      "id": "7a.adrenal_stress_hormone",
-      "topic": "hormones_and_behavior",
-      "kind": "typed",
-      "prompt": "Which paired glands, one above each kidney, release epinephrine during stress?",
-      "answer": "Adrenal glands",
-      "accepted_answers": [
-        "Adrenal glands",
-        "adrenals",
-        "adrenal gland",
-        "adrenal",
-        "the adrenal glands",
-        "suprarenal glands",
-        "suprarenal gland"
-      ],
-      "explanation": "They also release norepinephrine. Both raise arousal and prepare the body for action.",
-      "sources": [
-        "os_3-5-the-endocrine-system"
       ]
     },
     {
@@ -425,8 +347,7 @@
       "explanation": "Two people with the same potential for a trait can therefore differ if they grow up in different conditions.",
       "sources": [
         "os_3-1-human-genetics"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "7a.identical_vs_fraternal_logic",
@@ -438,8 +359,7 @@
       "sources": [
         "os_15-7-depressive-bipolar-and-related-disorders",
         "os_15-8-schizophrenia"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "7a.heritability_meaning",
@@ -485,8 +405,7 @@
       "explanation": "The harm depends partly on timing, because each organ has a period when it is most vulnerable.",
       "sources": [
         "os_9-3-stages-of-development"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "7a.prefrontal_adolescence",
@@ -509,8 +428,7 @@
       "explanation": "Its late development is one proposed reason for greater risk-taking in the teenage years.",
       "sources": [
         "os_9-3-stages-of-development"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "7a.synaptic_pruning",
@@ -556,8 +474,7 @@
       "explanation": "An example is being overly kind to someone you strongly dislike.",
       "sources": [
         "os_11-2-freud-and-the-psychodynamic-perspective"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "7a.projection",
@@ -599,7 +516,7 @@
         "reciprocal causation",
         "triadic reciprocal causation"
       ],
-      "explanation": "It contrasts with Skinner's view that the environment alone shapes behavior.",
+      "explanation": "Skinner emphasized how consequences shape behavior. Bandura added that our thoughts and actions shape our surroundings too.",
       "sources": [
         "os_11-4-learning-approaches"
       ],
@@ -652,7 +569,10 @@
         "vulnerability stress model",
         "stress diathesis model",
         "stress vulnerability model",
-        "the diathesis stress model"
+        "the diathesis stress model",
+        "stress vulnerability",
+        "vulnerability stress",
+        "stress diathesis"
       ],
       "explanation": "The predisposition can be biological or psychological. The greater it is, the less stress is needed.",
       "sources": [
@@ -670,8 +590,7 @@
       "sources": [
         "os_15-3-perspectives-on-psychological-disorders",
         "wp_Biopsychosocial_model"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "7a.obsession_vs_compulsion",
@@ -728,10 +647,11 @@
       "topic": "disorder_types",
       "kind": "reveal",
       "prompt": "What kinds of symptoms define posttraumatic stress disorder (PTSD), and how long must they last?",
-      "answer": "Reliving the event, avoiding reminders of it, negative mood or thoughts, and being constantly on edge. They must last at least a month.",
+      "answer": "Reliving the event, avoiding reminders of it, negative changes in mood or thinking, and being easily startled or on edge. They must last more than a month.",
       "explanation": "In the DSM-5, PTSD is grouped with trauma- and stressor-related disorders, not anxiety disorders.",
       "sources": [
-        "os_15-6-trauma-and-stressor-related-disorders"
+        "os_15-6-trauma-and-stressor-related-disorders",
+        "wp_Post-traumatic_stress_disorder"
       ],
       "core": true
     },
@@ -749,11 +669,14 @@
         "at least 2 weeks",
         "at least two weeks",
         "2 wk",
-        "2 wks"
+        "2 wks",
+        "14 days",
+        "fourteen days"
       ],
-      "explanation": "Depressed mood or loss of interest must be one of the symptoms. Milder depression that lasts two years or more is called persistent depressive disorder.",
+      "explanation": "Depressed mood or loss of interest must be one of the symptoms. Depression that lasts two years or more, whether mild or severe, can be diagnosed as persistent depressive disorder.",
       "sources": [
-        "os_15-7-depressive-bipolar-and-related-disorders"
+        "os_15-7-depressive-bipolar-and-related-disorders",
+        "wp_Persistent_depressive_disorder"
       ]
     },
     {
@@ -795,17 +718,16 @@
       "id": "7a.dissociative_identity",
       "topic": "disorder_types",
       "kind": "typed",
-      "prompt": "Which disorder involves two or more distinct identities, often with gaps in memory?",
+      "prompt": "Which disorder involves two or more distinct identities, along with repeated gaps in memory?",
       "answer": "Dissociative identity disorder",
       "accepted_answers": [
         "Dissociative identity disorder",
-        "did",
-        "multiple personality disorder",
-        "mpd"
+        "did"
       ],
       "explanation": "It is a dissociative disorder, not a form of schizophrenia. Its older name was multiple personality disorder.",
       "sources": [
-        "os_15-9-dissociative-disorders"
+        "os_15-9-dissociative-disorders",
+        "wp_Dissociative_identity_disorder"
       ]
     },
     {
@@ -831,8 +753,7 @@
         "os_11-9-personality-assessment",
         "web_Somatic_Symptom_and_Related_Disorders",
         "wp_Somatic_symptom_disorder"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "7a.dopamine_schizophrenia",
@@ -888,12 +809,13 @@
       "id": "7a.depression_neurotransmitters",
       "topic": "disorder_biology",
       "kind": "reveal",
-      "prompt": "Most common antidepressants raise the activity of which two neurotransmitters, and why does this not prove that low levels cause depression?",
-      "answer": "Serotonin and norepinephrine. The drugs change these levels within hours, but mood usually takes weeks to improve, so the cause must be more complex.",
-      "explanation": "High cortisol, genes and stressful events are also linked to depression.",
+      "prompt": "Which two neurotransmitters do SNRI antidepressants act on, and why doesn't this prove that low levels cause depression?",
+      "answer": "Serotonin and norepinephrine. Boosting their signals can ease symptoms without showing what caused them.",
+      "explanation": "The drugs change these levels within hours, but mood usually takes weeks to improve. High cortisol, genes and stressful events are also linked to depression.",
       "sources": [
         "os_15-7-depressive-bipolar-and-related-disorders",
-        "os_35-5-nervous-system-disorders"
+        "os_35-5-nervous-system-disorders",
+        "wp_SNRI"
       ]
     },
     {
@@ -938,7 +860,7 @@
       "kind": "reveal",
       "prompt": "According to the Yerkes-Dodson law, how does the best level of arousal for performance change as a task gets harder?",
       "answer": "It falls. Difficult tasks go best at lower arousal, and simple tasks go best at higher arousal.",
-      "explanation": "For most tasks, performance follows an upside-down U: too little or too much arousal hurts it.",
+      "explanation": "For a difficult task, performance often follows an upside-down U: too little or too much arousal hurts it.",
       "sources": [
         "os_10-1-motivation"
       ],
@@ -961,16 +883,14 @@
       "id": "7a.instinct",
       "topic": "motivation",
       "kind": "typed",
-      "prompt": "What is the term for a complex behavior that is unlearned and typical of a whole species?",
+      "prompt": "In theories of motivation, what is the general term for a complex, unlearned behavior typical of a whole species?",
       "answer": "Instinct",
       "accepted_answers": [
         "Instinct",
         "instincts",
         "an instinct",
         "instinctive behavior",
-        "instinctual behavior",
-        "innate behavior",
-        "fixed action pattern"
+        "instinctual behavior"
       ],
       "explanation": "William James proposed that instincts drive much of human behavior, but he and his peers could not agree on which behaviors count.",
       "sources": [

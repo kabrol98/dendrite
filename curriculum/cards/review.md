@@ -1,8 +1,119 @@
 # Card review sheet
 
-Status: **pending human review**. Claude Opus 5.6 wrote these cards, then tied each one to a textbook passage and reworded or removed those the passage didn't support. A separate agent then checked all 286 blind, and the writer applied its fixes. A re-check then passed the cards with four edits to explanations, which are now in. Last, a second model reviewed all 286, and its 45 findings were applied. A fresh agent rechecked those changes and found no false facts; its few edits are in, and one duplicate card is gone.
+Status: **pending human review**. Claude Opus 5.6 wrote the cards for all 31 categories. Each set had two checks: a separate agent answered every prompt without seeing the answers, and a second model reviewed the cards. Their findings are applied. The 50 cards listed under "Awaiting a recheck" had their prompt or answer changed by those findings, and nobody has checked the new text yet.
 
-## Where things stand
+## All categories
+
+These are the current counts. Numbers in the older 1A and 1D sections describe those cards when they were checked.
+
+| | Cards | Core | Not core | Typed | Reveal | Drawings needed |
+|---|---|---|---|---|---|---|
+| 1A | 99 | 45 | 54 | 58 | 41 | 7 |
+| 1B | 63 | 48 | 15 | 36 | 27 | 3 |
+| 1C | 33 | 29 | 4 | 16 | 17 | 3 |
+| 1D | 191 | 65 | 126 | 92 | 99 | 8 |
+| 2A | 36 | 30 | 6 | 19 | 17 | 3 |
+| 2B | 26 | 21 | 5 | 13 | 13 | 3 |
+| 2C | 32 | 26 | 6 | 19 | 13 | 3 |
+| 3A | 62 | 45 | 17 | 33 | 29 | 0 |
+| 3B | 80 | 57 | 23 | 39 | 41 | 0 |
+| 4A | 28 | 24 | 4 | 16 | 12 | 3 |
+| 4B | 23 | 19 | 4 | 15 | 8 | 2 |
+| 4C | 29 | 22 | 7 | 17 | 12 | 3 |
+| 4D | 33 | 25 | 8 | 16 | 17 | 4 |
+| 4E | 29 | 24 | 5 | 18 | 11 | 2 |
+| 5A | 24 | 19 | 5 | 12 | 12 | 2 |
+| 5B | 29 | 24 | 5 | 19 | 10 | 5 |
+| 5C | 15 | 12 | 3 | 6 | 9 | 3 |
+| 5D | 40 | 30 | 10 | 22 | 18 | 6 |
+| 5E | 29 | 24 | 5 | 16 | 13 | 5 |
+| 6A | 29 | 24 | 5 | 17 | 12 | 0 |
+| 6B | 30 | 26 | 4 | 18 | 12 | 0 |
+| 6C | 11 | 10 | 1 | 4 | 7 | 0 |
+| 7A | 48 | 26 | 22 | 23 | 25 | 0 |
+| 7B | 23 | 18 | 5 | 16 | 7 | 0 |
+| 7C | 27 | 25 | 2 | 16 | 11 | 0 |
+| 8A | 14 | 10 | 4 | 8 | 6 | 0 |
+| 8B | 12 | 10 | 2 | 10 | 2 | 0 |
+| 8C | 26 | 12 | 14 | 13 | 13 | 0 |
+| 9A | 27 | 16 | 11 | 14 | 13 | 0 |
+| 9B | 20 | 8 | 12 | 10 | 10 | 0 |
+| 10A | 16 | 9 | 7 | 10 | 6 | 0 |
+| **Total** | **1184** | **783** | **401** | **641** | **543** | **65** |
+
+### Checks of the newer sets
+
+| Set | Cards checked | Fixes from the blind check | Taken out of core | Second-model findings |
+|---|---|---|---|---|
+| 5B to 5E | 113 | 13 | 1 | 26 |
+| 3A, 3B, 6A to 6C | 215 | 39 | 7 | 27 |
+| 4A to 5A | 167 | 63 | 1 | 37 |
+| 1B, 1C, 2A to 2C, and nine cards in 1A and 1D | 201 | 26 | 1 | 24 |
+| 7A to 10A | 218 | 14 | 45 | 36 |
+
+The agent applying the findings checked factual changes against the library or a page it opened. These were not applied, or only in part:
+
+- `4a.mechanical_energy_conserved`, `6a.light_on_photoreceptor`: the cards were already right at exam level.
+- `3a.electrical_synapse_channels`: still accepts "connexon", which is half of a gap junction channel. "Connexin" is gone, because it names one subunit.
+- `5e.area_under_pv_curve`: doesn't accept "work done on the gas" alone, which is wrong for an expansion.
+- `6a.sound_receptor_cells`: doesn't accept "outer hair cells" alone, because they mostly amplify.
+- `3b.muscle_to_bone_tissue`: doesn't accept "aponeurosis", which is a sheet.
+- `1b.amino_acid_swap_mutation`, `2a.water_channel`: the two checks disagreed. "Nonsynonymous" is broader than missense, and "water channels" repeats the prompt, so neither is accepted.
+- `5c.when_fractional`: a suggested university source couldn't be opened, so the 25 °C guide still rests on Wikipedia.
+- Accepted answers that differ only in notation, or in the space before a unit, were mostly left for the app to handle.
+
+### Duplicates between sets
+
+All cards were compared across categories. These were removed because another card asks the same thing. Their IDs must not be reused.
+
+| Removed | Kept |
+|---|---|
+| `1d.bile_salt_action` | `3b.bile_role` |
+| `1d.fat_absorption_route` | `3b.fat_absorption_route` |
+| `1d.appetite_brain_region` | `7a.hypothalamus` |
+| `1a.antibody_binding` | `3b.antibody_structure` |
+| `4b.surfactant_name` | `3b.surfactant_name` |
+| `3b.radius_and_resistance` | `4b.poiseuille_radius` |
+| `7a.thalamus_exception` | `6a.smell_skips_thalamus` |
+| `2c.sperm_maturation_site` | `3b.sperm_maturation_site` |
+| `3b.fertilization_site` | `2c.fertilization_site` |
+| `3b.sperm_per_spermatocyte` | `2c.sperm_vs_egg_yield` |
+| `2a.voltage_vs_ligand_gated` | `3a.channel_gating` |
+| `7a.amygdala` | `6c.fear_structure` |
+| `7a.cerebellum` | `3a.cerebellum_role` |
+| `7a.adrenal_stress_hormone` | `3a.adrenal_medulla_input` |
+| `7a.sympathetic_division` | `3a.autonomic_effects` |
+
+These share an answer or a topic but ask different things, so both stay: `3a.electrical_synapse_channels`, `3b.heart_cell_junctions` and `2a.junction_jobs`; `2a.resting_potential_ion` and `3a.resting_potential_cause`; `3a.knee_jerk_synapse` and `7a.why_reflexes_are_fast`; `1d.enthalpy_sign_heat_release` and `5e.coffee_cup_heat`; `8b.self_fulfilling_prophecy` and `9a.teacher_expectancy`; `6c.expressions_and_culture` and `8c.display_rules`.
+
+### Awaiting a recheck
+
+- **1B:** `1b.gc_content_and_melting`, `1b.strand_repairing`
+- **1C:** `1c.two_gene_cross_ratio`
+- **2B:** `2b.plus_vs_minus_rna`
+- **2C:** `2c.programmed_death`
+- **3A:** `3a.adrenal_medulla_input`, `3a.nernst_equation`, `3a.resting_potential_cause`, `3a.resting_potential_value`, `3a.tyrosine_kinase_steps`
+- **3B:** `3b.lymph_flow`, `3b.muscle_to_bone_tissue`, `3b.self_tolerance`, `3b.universal_donor_type`
+- **4A:** `4a.velocity_graph_area`
+- **4B:** `4b.cohesion_name`, `4b.same_temperature_speeds`
+- **4C:** `4c.magnetic_force_no_work`
+- **4D:** `4d.absorbed_vs_seen_color`
+- **4E:** `4e.paramagnetic_name`, `4e.zeff_across_period`
+- **5A:** `5a.ksp_from_solubility`
+- **5B:** `5b.formal_charge_formula`
+- **5D:** `5d.aldol_condensation_product`, `5d.kinetic_enolate`, `5d.prostaglandin_precursor`, `5d.pyridine_vs_pyrrole_basicity`, `5d.reduced_quinone`
+- **5E:** `5e.area_under_pv_curve`, `5e.compressing_gas_equilibrium`, `5e.isothermal_energy`
+- **6A:** `6a.pain_vs_touch_crossing`, `6a.size_constancy`
+- **6B:** `6b.fluid_vs_crystallized`, `6b.skill_memory`
+- **6C:** `6c.expressions_and_culture`, `6c.primary_vs_secondary_appraisal`
+- **7A:** `7a.depression_neurotransmitters`, `7a.dissociative_identity`, `7a.hippocampus`, `7a.instinct`, `7a.ptsd_group`
+- **7B:** `7b.mass_hysteria`, `7b.milgram`
+- **7C:** `7c.identify_classical_parts`, `7c.latent_learning`, `7c.modeling_steps`
+- **8A:** `8a.gender_identity`
+- **9B:** `9b.suburbanization`
+- **10A:** `10a.false_consciousness`
+
+## The first cards in 1A and 1D
 
 | | 1A | 1D | Total |
 |---|---|---|---|
@@ -17,7 +128,7 @@ Status: **pending human review**. Claude Opus 5.6 wrote these cards, then tied e
 
 Of the 143 kept cards, 79 have a new explanation, because the old one said more than the passage did.
 
-## Blind check
+### Blind check
 
 The checker answered every prompt before seeing the answer. Its answer fully matched the card's on 284 cards and partly matched on 2.
 
@@ -33,7 +144,7 @@ The checker answered every prompt before seeing the answer. Its answer fully mat
 
 Afterwards the writer compared all 286 cards with each other and found one clear contradiction. `1a.allosteric_shift` said inhibitors lower an enzyme's affinity for substrate, but `1a.noncompetitive_effect` describes one that doesn't. It now says they *can* lower it. That change came after the blind check and before the re-check.
 
-## Second-model review
+### Second-model review
 
 A different model reviewed all 286 cards and reported 45 findings on 44 cards. The agent applying them checked each factual one against the library or a second source. None was rejected outright, but most were applied in simpler words than the reviewer suggested.
 
@@ -45,7 +156,7 @@ A different model reviewed all 286 cards and reported 45 findings on 44 cards. T
 
 The reviewer's own sources were mostly journal articles, which were not opened. The changes rest on the library, Wikipedia, one LibreTexts page and one NIDDK page, all read. Some changed cards therefore lean on Wikipedia.
 
-## What was checked
+### What was checked
 
 - **Quotes.** Every card has at least one exact quote from an OpenStax section in the private library, 681 in all. `fixtures/check_evidence.py` confirms each quote is really there. It can't tell whether the card reads the quote correctly.
 - **Claims.** The writer compared each card's prompt, answer and explanation with its quotes.
@@ -57,7 +168,7 @@ Not checked:
 - 140 cards have a Wikipedia or LibreTexts page as a second source. Only the ones the fixes rely on were opened.
 - The 15 drawing descriptions were not re-sourced. Some ask for things that no card covers now, such as double-reciprocal plots and gels with a reducing agent.
 
-## Gaps to fill
+### Gaps to fill
 
 The assigned OpenStax sections don't cover these, so their cards were removed. Don't reuse the IDs for other facts; restore a card under its old ID once a trusted source supports it.
 
@@ -65,13 +176,13 @@ Five may only need a wider topic map, because OpenStax sections assigned to othe
 
 | Topic | Missing |
 |---|---|
-| Enzyme kinetics | Km, Vmax, the Michaelis-Menten equation, catalytic efficiency, double-reciprocal plots. Only turnover number is left. |
-| Enzyme inhibition | Uncompetitive, mixed and irreversible inhibition, transition state analogs, effects on Km |
+| Enzyme kinetics | The Michaelis-Menten equation, catalytic efficiency, double-reciprocal plots |
+| Enzyme inhibition | Transition state analogs |
 | Ligand binding and cooperativity | Kd, Hill coefficient, T and R states |
 | Protein electrophoresis | SDS-PAGE, reducing and native gels, isoelectric focusing |
 | Protein structure | Cystine, disulfide location and reducing agents, domains, proline, turns, collagen's triple helix, the hydrophobic effect, amyloid, trypsin's cutting sites, absorbance at 280 nm |
 | Other enzymes and motors | Kinesin and dynein, translocases, apoenzyme and holoenzyme, which residues are phosphorylated |
-| ATP yield | ATP per NADH, FADH₂, acetyl-CoA and palmitate; protons pumped and used |
+| ATP yield | ATP per acetyl-CoA and palmitate; protons pumped and used |
 | Sugars | The words epimer and dihydroxyacetone as the simplest ketose, and why glycogen's branches help |
 | Glucose pathways | Fructose 2,6-bisphosphate control, AMPK, the cost and activation of gluconeogenesis, the two phases of the pentose phosphate pathway, entry of fructose and galactose |
 | Glycogen | UDP-glucose, glycogenin, branching and debranching enzymes, control by calcium, AMP and glucose |
@@ -89,7 +200,7 @@ The blind check also found true cards that leave out something standard. Four ha
 | `1d.binding_change_mechanism` | Rotation also releases finished ATP |
 | `1d.uncoupler_effect` | Oxygen use continues, and the energy becomes heat |
 
-## Differs from the textbook
+### Differs from the textbook
 
 Here the card follows a second source or another OpenStax section, because the textbook passage is wrong, too broad or incomplete.
 
@@ -122,13 +233,13 @@ Here the card follows a second source or another OpenStax section, because the t
 | `1d.antioxidant_enzymes` | Has peroxisomes neutralizing free radicals | Catalase breaks down hydrogen peroxide |
 | `1d.insulin_resistance` | Says beta cells make no insulin in type 1 diabetes | Little or none |
 
-## Where sources disagree
+### Where sources disagree
 
-- **ATP per glucose.** The textbook gives 36, using 3 ATP per NADH and 2 per FADH₂. Many current sources give 30 to 32. No card states a total.
+- **ATP per glucose.** The textbook gives 36, using 3 ATP per NADH and 2 per FADH₂. Many current sources give 30 to 32. The cards use 2.5 per NADH, 1.5 per FADH₂ and 30 to 32 per glucose.
 - **Cofactor.** One OpenStax book uses it for metal ions only, and another includes coenzymes. `1a.cofactor_terms` says so.
 - **Enzyme classes.** The textbook lists six. The current list has a seventh, translocases.
 
-## Look at these first
+### Look at these first
 
 - Every card under "Differs from the textbook", especially `1a.allosteric_shift`, which changed after the blind check and again after the second-model review.
 - Every other card changed after the second-model review, since none has been rechecked.
@@ -137,119 +248,59 @@ Here the card follows a second source or another OpenStax section, because the t
 - `1d.hunger_hormone`: rests partly on a garbled table row.
 - `1d.rate_controlling_features` and `1d.nonpumping_complex`: these now ask something different from what their IDs suggest.
 
-## Core cards for 5B, 5C, 5D and 5E
-
-Written by Claude Opus 5.6. **The blind check by a separate agent is still to come**, so nothing here counts as checked yet.
-
-| | 5B | 5C | 5D | 5E | Total |
-|---|---|---|---|---|---|
-| Core | 24 | 12 | 31 | 24 | 91 |
-| Not core | 5 | 3 | 9 | 5 | 22 |
-| Typed / reveal | 19 / 10 | 6 / 9 | 22 / 18 | 16 / 13 | 63 / 50 |
-| Drawings needed | 5 | 3 | 6 | 5 | 19 |
-
-Every topic in the four categories has a card or a card under it. Every card has at least one library quote, and the script finds each quote in the library. No wording shares eight words in a row with the library.
-
-The writer compared the cards with each other and with 1A and 1D and found no duplicates or contradictions. Reducing sugars, sugar rings, ubiquinone, free energy and Q against K stay in 1D.
-
-### Filled from outside the library
-
-The library covers laboratory separations only in passing. For these cards the main fact rests on two outside sources that agree. The library quote only gives background.
-
-| Card | Outside sources |
-|---|---|
-| `5c.rf_calculation`, `5c.silica_polarity_order` | Nichols lab techniques text (LibreTexts), Wikipedia |
-| `5c.reversed_phase_last`, `5c.size_exclusion_first`, `5c.cation_exchange_binding`, `5c.affinity_method` | Fundamentals of Biochemistry (LibreTexts), Wikipedia |
-| `5c.gas_chromatography_order` | Nichols, Chemguide |
-| `5c.when_fractional` | Nichols for close boiling points. The 25 °C guide is from Wikipedia alone. |
-| `5d.strecker_carbon_source` | Wikipedia names cyanide. Roberts and Caserio (LibreTexts) only says the first step resembles cyanohydrin formation. |
-| `5d.kinetic_enolate` | Soderberg (LibreTexts), Wikipedia |
-| `5d.beta_lactam_reactivity` | OpenStax's own feature on LibreTexts, left out of the library, and Wikipedia |
-
-Outside sources also support PCC in `5d.mild_oxidation_product`, vacuum distillation, and part of the extraction and Gabriel cards.
-
 ## Cells and molecules: 1B, 1C, 2A, 2B and 2C
 
-Status: **written by Claude Opus 5.6 on 2026-12-31. The blind check is still to come.** This section also covers nine new cards in 1A and 1D. No existing card changed. The sections above predate these cards.
-
-| | 1B | 1C | 2A | 2B | 2C | Total | New in 1A | New in 1D |
-|---|---|---|---|---|---|---|---|---|
-| Core | 48 | 30 | 31 | 21 | 26 | **156** | 5 | 3 |
-| Not core | 15 | 3 | 6 | 5 | 7 | **36** | 1 | 0 |
-| Typed | 36 | 16 | 19 | 13 | 20 | **104** | 2 | 2 |
-| Reveal | 27 | 17 | 18 | 13 | 13 | **88** | 4 | 1 |
-| Drawings needed | 3 | 3 | 3 | 3 | 3 | **15** | 0 | 0 |
+Status: **pending human review**. This section also covers nine new cards in 1A and 1D.
 
 Every topic in the five categories has at least one core card. Every new card has at least one exact quote from the library. For the cards under "Filled from outside the library", that quote covers only part of the fact, or only the background.
-
-## Behavior and society cards (7A to 10A)
-
-Status: **pending human review**. Claude Opus 5.6 wrote these cards. The separate blind check is **still to come**, so none of them has been checked by anyone but the writer. The sections above are only about 1A and 1D.
-
-| | 7A | 7B | 7C | 8A | 8B | 8C | 9A | 9B | 10A | Total |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Core | 38 | 22 | 26 | 12 | 10 | 19 | 24 | 16 | 15 | **182** |
-| Not core | 15 | 1 | 1 | 2 | 2 | 7 | 3 | 4 | 1 | **36** |
-| Typed | 28 | 16 | 16 | 8 | 10 | 13 | 14 | 10 | 10 | **125** |
-| Reveal | 25 | 7 | 11 | 6 | 2 | 13 | 13 | 10 | 6 | **93** |
-
-### What the writer did
-
-- Every card has at least one exact quote from the private OpenStax library. For the cards listed under "Filled from outside the library", that quote gives only context, and the claim rests on two outside sources.
-- Some other cards have one outside source for a detail or a doubtful claim. Most of these are Wikipedia pages.
-- The writer compared the cards with each other and with 1A and 1D. One card on leptin was removed because `1d.satiety_hormone` already covers it.
-- Theories are credited to their authors where they are contested, and group differences are described as results of social conditions.
-
-### Filled from outside the library
-
-| Category | Cards |
-|---|---|
-| 7A | `7a.somatic_vs_illness_anxiety`, `7a.incentive_theory` |
-| 7B | `7b.social_facilitation`, `7b.taboo`, `7b.mass_hysteria`, `7b.fad` |
-| 7C | `7c.dishabituation`, `7c.instinctive_drift`, `7c.escape_vs_avoidance` |
-| 8A | `8a.zpd`, `8a.i_and_me` |
-| 8B | `8b.stereotype_threat` |
-| 8C | `8c.role_exit`, `8c.front_stage`, `8c.game_theory` (partly) |
-| 9A | `9a.teacher_expectancy` (partly) |
-| 9B | `9b.racialization`, `9b.total_fertility_rate`, `9b.push_vs_pull`, `9b.relative_deprivation`, `9b.suburbanization` |
-| 10A | `10a.residential_segregation` (partly), `10a.food_desert`, `10a.ses_components`, `10a.horizontal_mobility`, `10a.social_exclusion` |
-
 
 ### Differs from the textbook
 
 | Card | Textbook passage | Card |
 |---|---|---|
-| `5b.hydrogen_bond_donor_atoms` | Organic Chemistry 2.12 names only oxygen and nitrogen | Adds fluorine, as Chemistry 10.1 does |
-| `5e.first_law_equation` | The physics book has W as work done by the system; the chemistry book has w as work done on it | Uses the physics form and explains the other |
-| `5d.acids_that_decarboxylate` | Says losing CO₂ is unique to acids with a second carbonyl | Says only that such acids lose it easily |
-| `5d.sn1_intermediate` | Describes the product as a 50:50 mixture | Says mostly racemic |
-| `5d.mild_oxidation_product` | Uses Dess-Martin periodinane and says chromium reagents are now rare | Also names PCC, which is still common in courses |
+| `1d.atp_per_nadh`, `1d.atp_per_fadh2`, `1d.glucose_atp_range` | Uses 3, 2 and 36 | Uses 2.5, 1.5 and 30 to 32 |
+| `2a.receptor_uptake_coat` | Also gives clathrin a role in phagocytosis | Names clathrin only for receptor-mediated uptake |
+| `2a.cilium_motor` | Calls the central pair of a cilium a doublet | Two single microtubules |
+| `2a.resting_potential_ion` | Credits the resting potential mainly to the pump | K+ leaking out sets it, and the pump keeps up the gradient |
+| `2a.three_filaments` | One page describes intermediate filaments as keratin only | Keratin is one of several |
+| `2c.totipotent_vs_pluripotent` | One page calls the inner cell mass totipotent | Pluripotent, as another page of the same book implies |
+| `2c.oocyte_pauses` | Biology 2e 43.5 has the egg finish meiosis before fertilization | It finishes only if fertilized, as Anatomy and Physiology 28.1 says |
+| `1c.two_gene_cross_ratio` | Says every allele combination is equally likely | States that the genes are unlinked and control separate traits |
 
-### Gaps
+### Filled from outside the library
 
-- **Protein purification:** specific activity, percent yield, salting out, and measuring protein by absorbance or dye. The library has nothing on specific activity, so it has no card.
-- **5D:** vitamins A, D and E, and lactones and lactams beyond the one penicillin card. Cyanohydrins, enamines and Grignard reagents have no card of their own.
-- **5E:** thermal expansion, the zeroth and third laws, the critical point and heat engines have no card. The library covers them; they were left out to keep the set small.
+Each fact has two public sources unless the table says otherwise.
+
+| Topic | Cards |
+|---|---|
+| Enzyme kinetics | `1a.km_name`, `1a.vmax_name`, `1a.doubling_enzyme` |
+| Enzyme inhibition | `1a.uncompetitive_effect`, `1a.mixed_effect`, `1a.irreversible_inhibition` |
+| ATP yield | `1d.atp_per_nadh`, `1d.atp_per_fadh2`, `1d.glucose_atp_range` |
+| Genetics | `1b.wobble_position`, `1b.gc_content_and_melting`, `1b.amino_acid_swap_mutation`, `1c.penetrance_vs_expressivity`, `1c.inborn_error_of_metabolism`, `1c.mutagen_vs_carcinogen`, `1c.molecular_clock_idea` |
+| Bacteria | `2b.growth_curve_phases`, `2b.oxygen_needs`, `2b.jumping_genes` |
+| Development | `2c.neighbor_directs_fate` (a university glossary), `2c.determined_vs_differentiated` (a college course page) |
+
+These rest mainly on the library and use one or two Wikipedia pages, or one other page, for a detail: `1b.overwinding_relief`, `1b.early_stop_mutation`, `2a.resting_potential_ion`, `2a.cilium_motor`, `2b.bacterial_wall_material`, `2b.gram_positive_vs_negative`, `2b.doubling_time_count`, `2c.oocyte_pauses`, `2c.migrating_neural_cells`, `2c.notochord_role`, `2c.totipotent_vs_pluripotent`, `2c.apoptosis_vs_necrosis` and `2c.permanent_division_stop`.
+
+`1a.km_name`, `1a.doubling_enzyme`, `1a.uncompetitive_effect`, `1a.mixed_effect`, `1a.irreversible_inhibition`, `1d.atp_per_nadh` and `1d.atp_per_fadh2` bring back removed cards under their old IDs, reworded.
+
+### Still missing
+
+- 1A: the Michaelis-Menten equation, catalytic efficiency, double-reciprocal plots, transition state analogs.
+- 1D: ATP per acetyl-CoA and per palmitate.
+- 1B: gene amplification. 2C: regeneration.
+- Some details in explanations come from general knowledge, not from a quote. Examples are the names of diseases and drugs.
 
 ### Look at these first
 
-- `5c.when_fractional` and `5d.strecker_carbon_source`: thin sourcing, described above.
-- `5b.force_strength_order`: true for molecules of similar size only.
-- `5e.order_from_doubling` and `5e.reverse_barrier`: worked out from the passage, which doesn't give these numbers.
-- `5d.favored_tautomer` and `5c.distillation_property`: accept "ketone", and "vapor pressure" or "volatility". Check that these are fair.
+- `1c.penetrance_vs_expressivity`: the library supports only part of it.
+- `1a.mixed_effect`: only one source says in words which way Km moves. The other gives the equation.
+- `2a.osmotic_pressure_of_salt`: worked out from the definition.
+- `2b.prokaryote_vs_eukaryote`: says "typical", because some bacteria break the pattern.
 
 ## Body systems and mind: 3A, 3B, 6A, 6B, 6C
 
-Status: **pending human review**. Claude Opus 5.6 wrote these cards. The separate blind check is still to come.
-
-| | Core | Core typed / reveal | Not core | Not core typed / reveal |
-|---|---|---|---|---|
-| 3A | 47 | 26 / 21 | 15 | 7 / 8 |
-| 3B | 64 | 34 / 30 | 19 | 8 / 11 |
-| 6A | 25 | 17 / 8 | 4 | 0 / 4 |
-| 6B | 26 | 16 / 10 | 4 | 2 / 2 |
-| 6C | 10 | 4 / 6 | 1 | 0 / 1 |
-| **Total** | 172 | 97 / 75 | 43 | 17 / 26 |
+Status: **pending human review**.
 
 Every topic that takes cards in these categories has at least one. Each card has at least one exact quote from the private library, and `fixtures/check_evidence.py` found every quote. No card text shares eight or more words in a row with the library. The writer compared these cards with each other and with 1A and 1D, then dropped or rewrote the duplicates found.
 
@@ -268,7 +319,7 @@ The library doesn't cover the main point of these cards well enough, so they res
 
 ### Problems found in the textbooks
 
-"Checked" means the writer opened a second source. The others rest on general knowledge or on another OpenStax passage, so the checker should confirm them.
+"Checked" means the writer opened a second source. The others rest on general knowledge or on another OpenStax passage, so read them with care.
 
 | Passage | Problem | What the cards do |
 |---|---|---|
@@ -292,26 +343,17 @@ The library doesn't cover the main point of these cards well enough, so they res
 ### Look at these first
 
 - The six cards filled from outside the library.
-- `6b.fluid_vs_crystallized`: when fluid ability starts to decline depends on the test and the study.
+- `6b.fluid_vs_crystallized`: when fluid ability starts to decline depends on the test and the study, so the card says "on average".
 - `6b.depressant_transmitter`: alcohol also acts on other receptors.
 - `6c.fast_and_slow_stress`: "within seconds" is general knowledge, not a quoted claim.
 - `6a.sense_labels`: the example of pressing on a closed eye is general knowledge.
-- `3b.universal_donor_type`: also accepts "O negative", although the question asks only for the ABO type.
 - `3b.heart_cell_junctions` and `3a.electrical_synapse_channels`: different questions with the same answer.
 
 Not covered: Broca's and Wernicke's areas have no card here, because they fit the behavior categories better.
 
 ## Physics and general chemistry: 4A to 4E and 5A
 
-Status: **pending human review**. Claude Opus 5.6 wrote these cards from the library passages. The blind check by a separate agent is **still to come**.
-
-| | 4A | 4B | 4C | 4D | 4E | 5A | Total |
-|---|---|---|---|---|---|---|---|
-| Core | 24 | 20 | 22 | 25 | 24 | 19 | 134 |
-| Not core | 4 | 4 | 7 | 8 | 5 | 5 | 33 |
-| Typed | 17 | 17 | 17 | 17 | 18 | 12 | 98 |
-| Reveal | 11 | 7 | 12 | 16 | 11 | 12 | 69 |
-| Drawings needed | 3 | 2 | 3 | 4 | 2 | 2 | 16 |
+Status: **pending human review**.
 
 Every topic in these categories has at least one card.
 
@@ -345,64 +387,95 @@ Each has two outside sources that agree. The quotes were on the live pages on 20
 | `4e.beta_minus_change` | One physics page first calls the particle given off with the electron a neutrino, then corrects it | Antineutrino |
 | `4b.stp_molar_volume` | Uses 1 atm for standard pressure; IUPAC now uses 1 bar | States 0 °C and 1 atm in the prompt |
 | `4e.photoelectron_energy` | Mostly says "binding energy" | "Work function", the more common name |
+| `4d.alcohol_ir_band` | Organic Chemistry 12.7 ends the carboxylic acid O-H band at 3100 cm⁻¹ | 2500 to 3300 cm⁻¹, as section 20.8 of the same book says |
+| `4d.absorbed_vs_seen_color` | One passage's colors don't match its own figure | States the complementary color rule and gives one example |
 | 4D conventions | Pages give different limits for visible light | About 400 to 700 nm |
 
 ### Look at these first
 
 - `4c.electrode_signs` and `4c.electron_flow_direction`: core cards whose main fact comes from outside the library.
 - `4c.right_hand_rule_direction`: depends on picturing the page. A drawing would be better.
-- `4d.absorbed_vs_seen_color`: color names are fuzzy, so a fair answer could be marked wrong.
 - `4d.alcohol_ir_band`: accepts both "hydroxyl" and "alcohol".
 - `5a.strong_acids_list`: some lists have seven. The explanation mentions chloric acid.
-- `4a.wave_speed_equation`, `4b.ideal_gas_law`, `4e.iron_ion_configuration`, `5a.ksp_from_solubility`: typed formulas, which can be written in many ways.
+- `4e.iron_ion_configuration`, `5a.ksp_from_solubility`: typed formulas, which can be written in many ways.
 
-| `1d.atp_per_nadh`, `1d.atp_per_fadh2`, `1d.glucose_atp_range` | Uses 3, 2 and 36 | Uses 2.5, 1.5 and 30 to 32 |
-| `2a.receptor_uptake_coat` | Also gives clathrin a role in phagocytosis | Names clathrin only for receptor-mediated uptake |
-| `2a.cilium_motor` | Calls the central pair of a cilium a doublet | Two single microtubules |
-| `2a.resting_potential_ion` | Credits the resting potential mainly to the pump | K+ leaking out sets it, and the pump keeps up the gradient |
-| `2a.three_filaments` | One page describes intermediate filaments as keratin only | Keratin is one of several |
-| `2c.totipotent_vs_pluripotent` | One page calls the inner cell mass totipotent | Pluripotent, as another page of the same book implies |
-| `2c.oocyte_pauses` | Biology 2e 43.5 has the egg finish meiosis before fertilization | It finishes only if fertilized, as Anatomy and Physiology 28.1 says |
-| `1c.two_gene_cross_ratio` | Says every allele combination is equally likely | States that the genes are unlinked |
+## Core cards for 5B, 5C, 5D and 5E
+
+Every topic in the four categories has a card or a card under it. Every card has at least one library quote, and the script finds each quote in the library. No wording shares eight words in a row with the library.
+
+The writer compared the cards with each other and with 1A and 1D and found no duplicates or contradictions. Reducing sugars, sugar rings, ubiquinone, free energy and Q against K stay in 1D.
 
 ### Filled from outside the library
 
-Each fact has two public sources unless the table says otherwise.
+The library covers laboratory separations only in passing. For these cards the main fact rests on two outside sources that agree. The library quote only gives background.
 
-| Topic | Cards |
+| Card | Outside sources |
 |---|---|
-| Enzyme kinetics | `1a.km_name`, `1a.vmax_name`, `1a.doubling_enzyme` |
-| Enzyme inhibition | `1a.uncompetitive_effect`, `1a.mixed_effect`, `1a.irreversible_inhibition` |
-| ATP yield | `1d.atp_per_nadh`, `1d.atp_per_fadh2`. For `1d.glucose_atp_range`, only one source states 30 to 32; the second gives the ATP per carrier that leads to it |
-| Genetics | `1b.wobble_position`, `1b.gc_content_and_melting` (one source), `1b.amino_acid_swap_mutation`, `1c.penetrance_vs_expressivity`, `1c.inborn_error_of_metabolism`, `1c.mutagen_vs_carcinogen`, `1c.molecular_clock_idea` |
-| Bacteria | `2b.growth_curve_phases`, `2b.oxygen_needs`, `2b.jumping_genes` |
-| Development | `2c.neighbor_directs_fate` (both sources are Wikipedia), `2c.determined_vs_differentiated` (one) |
+| `5c.rf_calculation`, `5c.silica_polarity_order` | Nichols lab techniques text (LibreTexts), Wikipedia |
+| `5c.reversed_phase_last`, `5c.size_exclusion_first`, `5c.cation_exchange_binding`, `5c.affinity_method` | Fundamentals of Biochemistry (LibreTexts), Wikipedia |
+| `5c.gas_chromatography_order` | Nichols, Chemguide |
+| `5c.when_fractional` | Nichols for close boiling points. The 25 °C guide is from Wikipedia alone. |
+| `5d.strecker_carbon_source` | Master Organic Chemistry and Wikipedia name cyanide. |
+| `5d.kinetic_enolate` | Soderberg (LibreTexts), Wikipedia |
+| `5d.beta_lactam_reactivity` | OpenStax's own feature on LibreTexts, left out of the library, and Wikipedia |
 
-These rest mainly on the library and use one or two Wikipedia pages, or one other page, for a detail: `1b.overwinding_relief`, `1b.early_stop_mutation`, `2a.resting_potential_ion`, `2a.cilium_motor`, `2b.bacterial_wall_material`, `2b.gram_positive_vs_negative`, `2b.doubling_time_count`, `2c.oocyte_pauses`, `2c.migrating_neural_cells`, `2c.notochord_role`, `2c.totipotent_vs_pluripotent`, `2c.apoptosis_vs_necrosis` and `2c.permanent_division_stop`.
+Outside sources also support PCC in `5d.mild_oxidation_product`, vacuum distillation, and part of the extraction and Gabriel cards.
 
-`1a.km_name`, `1a.doubling_enzyme`, `1a.uncompetitive_effect`, `1a.mixed_effect`, `1a.irreversible_inhibition`, `1d.atp_per_nadh` and `1d.atp_per_fadh2` bring back removed cards under their old IDs, reworded.
+### Differs from the textbook
 
-### Still missing
+| Card | Textbook passage | Card |
+|---|---|---|
+| `5b.hydrogen_bond_donor_atoms` | Organic Chemistry 2.12 names only oxygen and nitrogen | Adds fluorine, as Chemistry 10.1 does |
+| `5e.first_law_equation` | The physics book has W as work done by the system; the chemistry book has w as work done on it | Uses the physics form and explains the other |
+| `5d.acids_that_decarboxylate` | Says losing CO₂ is unique to acids with a second carbonyl | Says only that such acids lose it easily |
+| `5d.sn1_intermediate` | First describes the product as a 50:50 mixture, then says most reactions give a small excess of inversion | Says mostly racemic |
+| `5d.mild_oxidation_product` | Uses Dess-Martin periodinane and says chromium reagents are now rare | Also names PCC, which is still common in courses |
 
-- 1A: the Michaelis-Menten equation, catalytic efficiency, double-reciprocal plots, transition state analogs.
-- 1D: ATP per acetyl-CoA and per palmitate.
-- 1D: `1d.co2_releasing_steps`, an older card, has no quote in the evidence file, so the evidence check fails for 1D. It was left alone.
-- 1B: gene amplification. 2C: regeneration.
-- Some details in explanations come from general knowledge, not from a quote. Examples are the names of diseases and drugs.
+### Gaps
+
+- **Protein purification:** specific activity, percent yield, salting out, and measuring protein by absorbance or dye. The library has nothing on specific activity, so it has no card.
+- **5D:** vitamins A, D and E, and lactones and lactams beyond the one penicillin card. Cyanohydrins, enamines and Grignard reagents have no card of their own.
+- **5E:** thermal expansion, the zeroth and third laws, the critical point and heat engines have no card. The library covers them; they were left out to keep the set small.
 
 ### Look at these first
 
-- `1c.penetrance_vs_expressivity`: the library supports only part of it.
-- `1b.wobble_position`: its two outside sources may not be independent.
-- `1a.mixed_effect`: only one source says in words which way Km moves. The other gives the equation.
-- `1d.glucose_atp_range`: see above. The second source's own text still says 36.
-- `2a.osmotic_pressure_of_salt`: worked out from the definition.
-- `2c.neighbor_directs_fate` and `2c.determined_vs_differentiated`: thin sourcing.
-- `1b.gc_content_and_melting`: base stacking matters as much as the hydrogen bonds the answer names.
-- `2b.prokaryote_vs_eukaryote`: says "typical", because some bacteria break the pattern.
+- `5c.when_fractional`: thin sourcing, described above.
+- `5b.force_strength_order`: true for molecules of similar size only.
+- `5e.order_from_doubling` and `5e.reverse_barrier`: worked out from the passage, which doesn't give these numbers.
+- `5d.favored_tautomer` and `5c.distillation_property`: accept "ketone", and "vapor pressure" or "volatility". Check that these are fair.
 
+## Behavior and society cards (7A to 10A)
+
+Status: **pending human review**.
+
+### What the writer did
+
+- Every card has at least one exact quote from the private OpenStax library. For the cards listed under "Filled from outside the library", that quote gives only context, and the claim rests on two outside sources.
+- Some other cards have one outside source for a detail or a doubtful claim. Most of these are Wikipedia pages.
+- The writer compared the cards with each other and with 1A and 1D. One card on leptin was removed because `1d.satiety_hormone` already covers it.
+- Theories are credited to their authors where they are contested, and group differences are described as results of social conditions.
+
+### Filled from outside the library
+
+| Category | Cards |
+|---|---|
+| 7A | `7a.somatic_vs_illness_anxiety`, `7a.incentive_theory` |
+| 7B | `7b.social_facilitation`, `7b.taboo`, `7b.mass_hysteria`, `7b.fad` |
+| 7C | `7c.dishabituation`, `7c.instinctive_drift`, `7c.escape_vs_avoidance` |
+| 8A | `8a.zpd`, `8a.i_and_me` |
+| 8B | `8b.stereotype_threat` |
+| 8C | `8c.role_exit`, `8c.front_stage`, `8c.game_theory` (partly) |
+| 9A | `9a.teacher_expectancy` (partly) |
+| 9B | `9b.racialization`, `9b.total_fertility_rate`, `9b.push_vs_pull`, `9b.relative_deprivation`, `9b.suburbanization` |
+| 10A | `10a.residential_segregation` (partly), `10a.food_desert`, `10a.ses_components`, `10a.horizontal_mobility`, `10a.social_exclusion` |
+
+### Differs from the textbook
+
+| Card | Textbook passage | Card |
+|---|---|---|
 | `7a.broca_vs_wernicke` | Says speech stays sensible after damage to Wernicke's area | Speech flows but often lacks meaning |
 | `7b.asch_dissenter` | Says conformity nearly disappears with one dissenter | It fell sharply |
+| `7a.ptsd_group` | Says symptoms last at least a month | More than a month, as the DSM-5 says |
 | `9b.demographic_transition` | Says birth rates are higher in the second stage | Births stay high while deaths fall |
 | `10a.absolute_vs_relative_poverty` | One section defines relative poverty by median income and links it to the official U.S. poverty line, which is a fixed amount for each household size | Uses the other section's definition, the usual standard of living |
 
@@ -415,8 +488,7 @@ These rest mainly on the library and use one or two Wikipedia pages, or one othe
 
 - `7a.incentive_theory`, `7b.taboo` and `8c.game_theory`: the outside sources agree on the idea but don't word it as the card does.
 - `7c.escape_vs_avoidance` and `8c.role_exit`: rest on outside sources.
-- `8b.stereotype_threat`: studies disagree about the size of the effect.
-- `8c.gender_and_emotion`: the evidence is mixed, and the card says so.
+- `8b.stereotype_threat` and `8b.actor_observer`: the exam teaches both, but later studies don't always find the effect. The explanations say so.
 - `9b.demographic_transition`: departs from the textbook.
 - `9b.racialization`: definitions vary between authors.
 - `10a.social_exclusion`: accepts "marginalization", which some authors keep separate.

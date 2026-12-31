@@ -2,7 +2,7 @@
 
 One JSON file per content category, such as `1A.json`. Topics come from [`../syllabus.json`](../syllabus.json). Every file is `pending human review`; [`review.md`](review.md) records what has been checked and what was wrong. Every JSON file here ships with the app, which shows them in [Recall](../../docs/tasks/004-fact-cards.md) and sends the ones that cite an allowed site as background for [question top-ups](../../docs/tasks/007-question-top-ups.md).
 
-So far 1A and 1D are written. Amino acid names, codes, structures and side-chain pKa values stay in the amino acid deck and are not repeated here.
+All 31 categories are written: 1,184 cards, of which 783 are core. Amino acid names, codes, structures and side-chain pKa values stay in the amino acid deck and are not repeated here.
 
 ## Format
 
@@ -28,9 +28,9 @@ Each card:
 | `sources` | One or more source IDs from this file. The first is the textbook page that supports the card. Add a second source for anything that page omits or gets wrong. |
 | `core` | Optional. `true` marks a fact worth reviewing daily. Leave it out otherwise; a missing value means not core. |
 
-**Core** cards are the small set to schedule. The rest stay browsable. 1A and 1D have 102 between them; aim for about 800 across the whole syllabus.
+**Core** cards are the small set to schedule. The rest stay browsable. There are 783. Aim to stay near 800 across the whole syllabus, so take a weaker card out of core when you add one.
 
-**Typed** cards have one short, definite answer. The app ignores capital letters, spaces, hyphens inside a term and [small spelling mistakes](../../docs/tasks/004-fact-cards.md#typed-answers). List abbreviations, synonyms, unusual plurals and spelled-out symbols. If a fair answer could be marked wrong, use `reveal`.
+**Typed** cards have one short, definite answer. The app ignores capital letters, spaces, hyphens inside a term and [small spelling mistakes](../../docs/tasks/004-fact-cards.md#typed-answers). List abbreviations, synonyms, unusual plurals and spelled-out symbols. For a number with a unit, list the number alone and with the unit, both with and without the space ("15 cm", "15cm"). If a fair answer could be marked wrong, use `reveal`.
 
 **Reveal** cards are for explanations, lists and comparisons. The student thinks, reveals the answer and rates themselves. Those ratings must stay separate from scored answers. The loader gives them no `ReviewCard`, so a rating can't become a scored answer.
 
@@ -74,41 +74,34 @@ python3 -I fixtures/check_evidence.py --library LIBRARY --evidence cards-1A.json
 
 It checks library quotes only. Keep support from second sources in a separate private file.
 
-## Writing the other 29 categories
+## Changing a category
 
 Each category is its own file, so writers can work at the same time without conflicts.
 
-1. Give each writer one category, or two small ones. They edit only that file and don't change `syllabus.json`; topic changes go through one person.
+1. Give each writer their own categories. They edit only those files and don't change `syllabus.json`; topic changes go through one person.
 2. Write cards only for topics whose `category` is yours. If a topic lists your category under `also_in`, its cards belong in the other file.
-3. Agree on these boundaries first:
+3. Keep to these boundaries:
 
    | Subject | Goes in |
    |---|---|
    | Hemoglobin affinity (pH, CO₂, 2,3-BPG, CO, fetal) and antibody structure | 3B |
-   | Hormone classes and signaling | 3A |
-   | Hormone effects on fuel use | 1D (done) |
+   | Ion channels, hormone classes and signaling | 3A |
+   | Digestion and absorption of fat, bile, surfactant and where sperm mature | 3B |
+   | How radius affects flow | 4B |
+   | Brain regions in behavior | 7A, except the amygdala (6C), cerebellum and autonomic nerves (3A) and smell (6A) |
+   | Hormone effects on fuel use | 1D |
    | Chromatography and other separations | 5C |
    | Reaction mechanisms of sugars, lipids and amino acid derivatives | 5D |
    | Heat, entropy, equilibrium and rate laws in general | 5E |
-   | The same quantities applied to metabolism and enzymes | 1D and 1A (done) |
+   | The same quantities applied to metabolism and enzymes | 1D and 1A |
 
 4. Have someone other than the writer answer every prompt without seeing the answers and open every source. Add the results to `review.md`.
-5. After merging, run the checks over all files together. They compare prompts and IDs across categories.
+5. After merging, run the checks over all files together. They catch repeated prompts and IDs across categories, but not two cards that ask the same thing in different words. Compare the answers by reading.
 
-Suggested order: 1B, 3A, 3B, 2A and 5D, which have the most facts to recall. The physics categories (4A to 4D) need fewer cards, because most of that work is problem solving.
+## Size
 
-## Expected size
-
-1A and 1D have 285 cards for 76 topics, about 4 per topic. At that rate all 452 topics come to about **1,700 cards**. Some topics in 1A and 1D are still thin, so expect more once their gaps are filled.
-
-This is a rough estimate from two dense biochemistry categories. Physics and sociology may need fewer cards per topic.
+The 1,184 cards cover all 452 topics, between two and three per topic. [`review.md`](review.md#all-categories) has the counts by category and the gaps that remain.
 
 ## Drawings
 
-1A needs 7 drawings and 1D needs 8; both files describe them. Elsewhere, expect:
-
-| Need | Categories |
-|---|---|
-| Many | 2A (membranes, organelles), 2C (cell division, embryo), 3A (neurons), 3B (organs, nephron, heart), 4A (force diagrams), 4C (circuits), 4D (rays, waves, spectra), 5B (orbitals, shapes), 5D (structures, mechanisms) |
-| Some | 1B (DNA, replication), 1C (pedigrees, crossing over), 2B (cells, viruses), 4B (flow, manometers), 4E (energy levels, mass spectra), 5A (titration curves), 5C (chromatography plates, distillation), 5E (energy and phase diagrams), 6A (eye, ear), 6B (brain regions), 9B (population pyramids) |
-| Few or none | 6C, 7A, 7B, 7C, 8A, 8B, 8C, 9A, 10A |
+The files describe 65 drawings still needed, all in categories 1A to 2C and 4A to 5E. The files for 3A, 3B and 6A to 10A list none yet, though 3A (neurons), 3B (organs, nephron, heart), 6A (eye, ear), 6B (brain regions) and 9B (population pyramids) would benefit from some.

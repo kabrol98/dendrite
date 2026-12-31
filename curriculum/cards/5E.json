@@ -116,6 +116,21 @@
       "id": "os_7-5-strengths-of-ionic-and-covalent-bonds",
       "title": "Chemistry 2e, 7.5 Strengths of Ionic and Covalent Bonds (OpenStax)",
       "url": "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds"
+    },
+    {
+      "id": "os_up2-3-2-work-heat-and-internal-energy",
+      "title": "University Physics Volume 2, 3.2 Work, Heat, and Internal Energy",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-2-work-heat-and-internal-energy"
+    },
+    {
+      "id": "wp_Standard_enthalpy_of_formation",
+      "title": "Standard enthalpy of formation (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Standard_enthalpy_of_formation"
+    },
+    {
+      "id": "wp_Hesss_law",
+      "title": "Hess's law (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Hess%27s_law"
     }
   ],
   "cards": [
@@ -160,7 +175,7 @@
       "id": "5e.area_under_pv_curve",
       "topic": "pv_work",
       "kind": "typed",
-      "prompt": "On a graph of pressure against volume for a gas, what does the area under the curve equal?",
+      "prompt": "A gas expands slowly. On its pressure-volume graph, what does the area under the curve represent?",
       "answer": "Work",
       "accepted_answers": [
         "Work",
@@ -170,11 +185,20 @@
         "work done by the gas",
         "the work done by the gas",
         "work done on or by the gas",
-        "w"
+        "w",
+        "pv work",
+        "p-v work",
+        "pressure-volume work",
+        "expansion work",
+        "work by the gas",
+        "work by gas",
+        "work done by gas",
+        "work done by the system"
       ],
       "explanation": "Expanding gas does work on its surroundings. Around a closed loop, the net work is the area inside the loop.",
       "sources": [
-        "os_15-2-the-first-law-of-thermodynamics-and-some-simple-processes"
+        "os_15-2-the-first-law-of-thermodynamics-and-some-simple-processes",
+        "os_up2-3-2-work-heat-and-internal-energy"
       ],
       "core": true
     },
@@ -189,7 +213,7 @@
         "adiabatic process",
         "an adiabatic process"
       ],
-      "explanation": "A gas that expands this way cools, because it does work using its own internal energy.",
+      "explanation": "A gas that does work as it expands this way cools, because the energy comes from its own internal energy.",
       "sources": [
         "os_15-2-the-first-law-of-thermodynamics-and-some-simple-processes"
       ],
@@ -200,7 +224,7 @@
       "topic": "pv_work",
       "kind": "reveal",
       "prompt": "An ideal gas expands at constant temperature. What happens to its internal energy, and how do Q and W compare?",
-      "answer": "Internal energy stays the same, so Q = W. All the heat absorbed goes out as work.",
+      "answer": "Internal energy stays the same, so Q = W, where W is the work done by the gas. All the heat absorbed goes out as work.",
       "explanation": "An ideal gas's internal energy depends only on temperature. That is why constant temperature means ΔU = 0.",
       "sources": [
         "os_15-2-the-first-law-of-thermodynamics-and-some-simple-processes"
@@ -220,7 +244,9 @@
         "0 j",
         "0 joules",
         "zero joules",
-        "no work"
+        "no work",
+        "0j",
+        "no joules"
       ],
       "explanation": "Work needs a change in volume. Here all the heat goes into internal energy, so the temperature and pressure rise.",
       "sources": [
@@ -245,7 +271,10 @@
         "4.2 × 10³",
         "4.2x10^3",
         "4.2×10³",
-        "4.2e3"
+        "4.2e3",
+        "4200j",
+        "4,200j",
+        "4.2 kilojoules"
       ],
       "explanation": "Use Q = mcΔT: 100 × 4.2 × 10. It applies while the substance stays in one phase.",
       "sources": [
@@ -305,11 +334,14 @@
         "hess",
         "hess's",
         "hess's law of heat summation",
-        "law of hess"
+        "law of hess",
+        "Hess's law of constant heat summation",
+        "law of constant heat summation"
       ],
       "explanation": "It works because enthalpy depends only on the start and end, not the path. Reverse a step and its ΔH changes sign.",
       "sources": [
-        "os_5-3-enthalpy"
+        "os_5-3-enthalpy",
+        "wp_Hesss_law"
       ],
       "core": true
     },
@@ -338,9 +370,10 @@
         "zero kj/mol",
         "0 kj"
       ],
-      "explanation": "Any element in its most stable form counts as the starting point, so forming it from itself takes no energy.",
+      "explanation": "An element in its standard form is the starting point, so forming it from itself takes no energy. That form is usually the most stable one, such as O₂ gas.",
       "sources": [
-        "os_5-3-enthalpy"
+        "os_5-3-enthalpy",
+        "wp_Standard_enthalpy_of_formation"
       ],
       "core": true
     },
@@ -612,7 +645,15 @@
         "the left side",
         "reverse",
         "backward",
-        "backwards"
+        "backwards",
+        "toward the left",
+        "towards the left",
+        "to the left side",
+        "left-hand side",
+        "the left-hand side",
+        "reverse direction",
+        "the reverse direction",
+        "in reverse"
       ],
       "explanation": "Treat heat as a product. Adding it pushes the reaction backward, and K gets smaller.",
       "sources": [
@@ -624,7 +665,7 @@
       "id": "5e.compressing_gas_equilibrium",
       "topic": "chemical_equilibrium",
       "kind": "reveal",
-      "prompt": "A gas mixture at equilibrium is squeezed into a smaller volume. Which way does it shift?",
+      "prompt": "A gas mixture at equilibrium is squeezed into a smaller volume at constant temperature. Which way does it shift?",
       "answer": "Toward the side with fewer moles of gas. If both sides have the same number, it doesn't shift.",
       "explanation": "This lowers the total number of gas particles.",
       "sources": [

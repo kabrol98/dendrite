@@ -77,19 +77,9 @@
       "url": "https://en.wikipedia.org/wiki/Cell_potency"
     },
     {
-      "id": "wp_cell_fate_determination",
-      "title": "Cell fate determination (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Cell_fate_determination"
-    },
-    {
       "id": "os_9-1-signaling-molecules-and-cellular-receptors",
       "title": "Biology 2e, 9.1 Signaling Molecules and Cellular Receptors",
       "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors"
-    },
-    {
-      "id": "wp_spemann_e2_80_93mangold_organizer",
-      "title": "Spemann-Mangold organizer (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Spemann%E2%80%93Mangold_organizer"
     },
     {
       "id": "os_9-3-response-to-the-signal",
@@ -115,6 +105,21 @@
       "id": "wp_cellular_senescence",
       "title": "Cellular senescence (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Cellular_senescence"
+    },
+    {
+      "id": "web_lancaster_induction",
+      "title": "Induction (embryology) (Lancaster Glossary of Child Development)",
+      "url": "https://www.lancaster.ac.uk/fas/psych/glossary/induction_-embryology/"
+    },
+    {
+      "id": "web_kenyon_determination",
+      "title": "Chapter 11, Development: Differentiation and Determination (Kenyon College)",
+      "url": "https://biology.kenyon.edu/courses/biol114/Chap11/Chapter_11.html"
+    },
+    {
+      "id": "web_nhs_folic_acid",
+      "title": "About folic acid (NHS)",
+      "url": "https://www.nhs.uk/medicines/folic-acid/about-folic-acid/"
     }
   ],
   "cards": [
@@ -239,7 +244,9 @@
         "quiescence",
         "quiescent",
         "quiescent state",
-        "g nought"
+        "g nought",
+        "quiescent phase",
+        "G0 quiescence"
       ],
       "explanation": "Some cells return to the cycle when signaled. Others, such as most mature neurons, normally stay out for good.",
       "sources": [
@@ -305,23 +312,6 @@
       "core": true
     },
     {
-      "id": "2c.sperm_maturation_site",
-      "topic": "gametogenesis",
-      "kind": "typed",
-      "prompt": "Sperm form in the seminiferous tubules. In which structure do they then mature and get stored?",
-      "answer": "Epididymis",
-      "accepted_answers": [
-        "Epididymis",
-        "the epididymis",
-        "epididymides",
-        "epididymus"
-      ],
-      "explanation": "They gain the ability to swim there. The vas deferens carries them away during ejaculation.",
-      "sources": [
-        "os_27-1-testicular-reproductive-system"
-      ]
-    },
-    {
       "id": "2c.sperm_enzyme_cap",
       "topic": "gametogenesis",
       "kind": "typed",
@@ -358,7 +348,14 @@
         "ampulla of the fallopian tube",
         "ampulla of the uterine tube",
         "the fallopian tube",
-        "the uterine tube"
+        "the uterine tube",
+        "ampulla of the oviduct",
+        "ampulla of oviduct",
+        "ampullary region",
+        "ampullary region of the fallopian tube",
+        "the oviduct",
+        "salpinx",
+        "tubal ampulla"
       ],
       "explanation": "The embryo then travels to the uterus and starts to implant about a week after fertilization.",
       "sources": [
@@ -496,10 +493,11 @@
       "kind": "reveal",
       "prompt": "What does the neural tube become?",
       "answer": "The brain and spinal cord.",
-      "explanation": "If the tube doesn't close fully, the result can be spina bifida. Getting enough folate early in pregnancy lowers this risk.",
+      "explanation": "If the tube doesn't close fully, the result can be spina bifida. Getting enough folic acid before and early in pregnancy lowers this risk.",
       "sources": [
         "os_13-1-the-embryologic-perspective",
-        "os_28-2-embryonic-development"
+        "os_28-2-embryonic-development",
+        "web_nhs_folic_acid"
       ],
       "core": true
     },
@@ -579,7 +577,7 @@
       "explanation": "Determination comes first. A determined cell keeps its fate even if it is moved elsewhere in the embryo.",
       "sources": [
         "os_3-6-cellular-differentiation",
-        "wp_cell_fate_determination"
+        "web_kenyon_determination"
       ]
     },
     {
@@ -618,8 +616,7 @@
       "explanation": "For example, signals from the notochord lead the ectoderm above it to form the neural plate.",
       "sources": [
         "os_43-7-organogenesis-and-vertebrate-axis-formation",
-        "wp_notochord",
-        "wp_spemann_e2_80_93mangold_organizer"
+        "web_lancaster_induction"
       ],
       "core": true
     },
@@ -627,7 +624,7 @@
       "id": "2c.programmed_death",
       "topic": "cell_death_and_aging",
       "kind": "typed",
-      "prompt": "What is the orderly, programmed death of a cell called?",
+      "prompt": "What is it called when a cell dies in an orderly way, taken apart by its own enzymes?",
       "answer": "Apoptosis",
       "accepted_answers": [
         "Apoptosis",

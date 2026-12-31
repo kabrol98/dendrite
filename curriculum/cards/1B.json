@@ -150,6 +150,21 @@
       "id": "os_28-6-dna-sequencing",
       "title": "Organic Chemistry, 28.6 DNA Sequencing",
       "url": "https://openstax.org/books/organic-chemistry/pages/28-6-dna-sequencing"
+    },
+    {
+      "id": "web_mun_wobble",
+      "title": "\"Wobble\" (Memorial University of Newfoundland)",
+      "url": "https://www.mun.ca/biology/scarr/Wobble.html"
+    },
+    {
+      "id": "wp_GC-content",
+      "title": "GC-content (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/GC-content"
+    },
+    {
+      "id": "wp_Xeroderma_pigmentosum",
+      "title": "Xeroderma pigmentosum (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Xeroderma_pigmentosum"
     }
   ],
   "cards": [
@@ -211,7 +226,13 @@
         "second carbon",
         "the second carbon",
         "the 2' carbon",
-        "the 2′ carbon"
+        "the 2′ carbon",
+        "2 prime carbon",
+        "2nd carbon",
+        "2nd",
+        "2' position",
+        "position 2",
+        "carbon two"
       ],
       "explanation": "Deoxyribose has a plain hydrogen there. Both sugars have the 3′ hydroxyl that links to the next nucleotide.",
       "sources": [
@@ -291,12 +312,13 @@
       "topic": "dna_melting",
       "kind": "reveal",
       "prompt": "Two DNA double helices are the same length. Why does the one with more G-C pairs separate at a higher temperature?",
-      "answer": "A G-C pair has three hydrogen bonds and an A-T pair has two, so more heat is needed to pull the strands apart.",
-      "explanation": "Regions rich in A-T open more easily, which suits places where the helix must unwind, such as promoters. Stacking between neighboring bases also helps hold a helix together.",
+      "answer": "A G-C pair has three hydrogen bonds and an A-T pair has two. G-C pairs also stack more strongly. So more heat is needed to pull the strands apart.",
+      "explanation": "Regions rich in A-T open more easily, which suits places where the helix must unwind, such as promoters.",
       "sources": [
         "os_14-2-dna-structure-and-sequencing",
         "os_15-3-eukaryotic-transcription",
-        "web_chapter_11_translation"
+        "web_chapter_11_translation",
+        "wp_GC-content"
       ],
       "core": true
     },
@@ -304,7 +326,7 @@
       "id": "1b.strand_repairing",
       "topic": "dna_melting",
       "kind": "typed",
-      "prompt": "Heated DNA separates into single strands. When it cools, matching strands pair up again. What is this pairing called?",
+      "prompt": "Heated DNA separates into single strands. When it cools, matching strands join again. What is this process called?",
       "answer": "Annealing",
       "accepted_answers": [
         "Annealing",
@@ -315,7 +337,15 @@
         "renaturing",
         "hybridization",
         "hybridisation",
-        "dna annealing"
+        "dna annealing",
+        "renature",
+        "reanneal",
+        "hybridize",
+        "hybridizing",
+        "dna hybridization",
+        "reassociation",
+        "DNA reassociation",
+        "DNA renaturation"
       ],
       "explanation": "PCR primers and labeled probes find their targets this way. It works because complementary bases form hydrogen bonds.",
       "sources": [
@@ -377,7 +407,14 @@
         "5 prime to 3 prime",
         "five prime to three prime",
         "from 5' to 3'",
-        "from 5′ to 3′"
+        "from 5′ to 3′",
+        "5' to 3' direction",
+        "5'-3' direction",
+        "5 to 3 direction",
+        "in the 5' to 3' direction",
+        "5 prime to 3 prime direction",
+        "from the 5' end to the 3' end",
+        "5' end to 3' end"
       ],
       "explanation": "Each new nucleotide is added to the free 3′ hydroxyl at the end of the growing chain. RNA polymerase works in the same direction.",
       "sources": [
@@ -488,7 +525,8 @@
       "answer": "Telomerase",
       "accepted_answers": [
         "Telomerase",
-        "telomerase enzyme"
+        "telomerase enzyme",
+        "telomere terminal transferase"
       ],
       "explanation": "It is active in germ cells and many stem cells but not in most body cells. Many cancers switch it back on, which lets them keep dividing.",
       "sources": [
@@ -512,8 +550,10 @@
         "3' to 5' exonuclease",
         "3'-5' exonuclease activity",
         "3'-5' exonuclease",
-        "exonuclease activity",
-        "exonuclease proofreading"
+        "exonuclease proofreading",
+        "DNA polymerase proofreading",
+        "polymerase proofreading",
+        "DNA proofreading"
       ],
       "explanation": "The enzyme steps back and cuts out the wrong nucleotide from the 3′ end, then carries on.",
       "sources": [
@@ -527,9 +567,10 @@
       "kind": "reveal",
       "prompt": "What does each of these fix: mismatch repair and nucleotide excision repair?",
       "answer": "Mismatch repair fixes wrongly paired bases left after replication. Nucleotide excision repair cuts out damaged stretches, such as thymine dimers.",
-      "explanation": "Both remove a piece of one strand and refill it using the other strand as a guide. People with xeroderma pigmentosum lack working excision repair and have a higher risk of skin cancer.",
+      "explanation": "Both remove a piece of one strand and refill it using the other strand as a guide. Most people with xeroderma pigmentosum lack working excision repair, which greatly raises their risk of skin cancer.",
       "sources": [
-        "os_14-6-dna-repair"
+        "os_14-6-dna-repair",
+        "wp_Xeroderma_pigmentosum"
       ],
       "core": true
     },
@@ -550,7 +591,10 @@
         "ultra-violet",
         "ultra violet",
         "ultraviolet rays",
-        "uvb"
+        "uvb",
+        "uvc",
+        "uvb light",
+        "uvc light"
       ],
       "explanation": "The resulting thymine dimer bends the helix and can disrupt replication.",
       "sources": [
@@ -582,7 +626,7 @@
       "kind": "reveal",
       "prompt": "What are the three stop codons in mRNA?",
       "answer": "UAA, UAG and UGA.",
-      "explanation": "They code for no amino acid, so 61 of the 64 codons are left for the 20 amino acids.",
+      "explanation": "They normally code for no amino acid, so 61 of the 64 codons are left for the 20 amino acids.",
       "sources": [
         "os_15-5-ribosomes-and-protein-synthesis",
         "os_15-1-the-genetic-code"
@@ -638,13 +682,18 @@
         "3' end",
         "3' position",
         "last",
-        "the last base"
+        "the last base",
+        "third letter",
+        "3rd letter",
+        "3rd nucleotide",
+        "third codon position",
+        "third base of the codon"
       ],
       "explanation": "This loose pairing is called wobble. It involves the first base of the anticodon, counted from its 5′ end.",
       "sources": [
         "os_14-6-dna-repair",
-        "web_chapter_11_translation",
-        "wp_wobble_base_pair"
+        "wp_wobble_base_pair",
+        "web_mun_wobble"
       ],
       "core": true
     },
@@ -660,11 +709,7 @@
         "mis-sense",
         "a missense mutation",
         "missense point mutation",
-        "missense substitution",
-        "nonsynonymous",
-        "non-synonymous",
-        "nonsynonymous mutation",
-        "non-synonymous mutation"
+        "missense substitution"
       ],
       "explanation": "The effect depends on how different the new amino acid is and where it sits in the protein.",
       "sources": [
@@ -689,8 +734,9 @@
         "stop-gain",
         "stop gain",
         "stop-gained",
-        "stop mutation",
-        "nonsense point mutation"
+        "nonsense point mutation",
+        "stop-gain mutation",
+        "stop-gained mutation"
       ],
       "explanation": "Translation ends early, so the protein is cut short and often doesn't work.",
       "sources": [
@@ -712,7 +758,11 @@
         "synonymous",
         "synonymous mutation",
         "same-sense mutation",
-        "samesense"
+        "samesense",
+        "synonymous substitution",
+        "silent substitution",
+        "synonymous point mutation",
+        "silent point mutation"
       ],
       "explanation": "It is possible because several codons can specify the same amino acid.",
       "sources": [
@@ -747,7 +797,10 @@
         "5' augccu 3'",
         "5′ augccu 3′",
         "5'-aug ccu-3'",
-        "augccu-3'"
+        "augccu-3'",
+        "5'augccu3'",
+        "5'-augccu",
+        "5' aug ccu 3'"
       ],
       "explanation": "The mRNA is complementary to the template and matches the other strand, the coding strand, except that U replaces T.",
       "sources": [
@@ -796,7 +849,10 @@
         "rna pol ii",
         "rna pol 2",
         "rnap ii",
-        "rnapii"
+        "rnapii",
+        "rnap 2",
+        "polymerase two",
+        "rna polymerase two"
       ],
       "explanation": "RNA polymerase I makes most rRNA, and III makes tRNA and the small 5S rRNA. Bacteria use one RNA polymerase for all their genes.",
       "sources": [
@@ -874,7 +930,6 @@
         "aminoacyl-trna-synthetase",
         "trna synthetase",
         "aars",
-        "trna ligase",
         "aminoacyl-trna ligase"
       ],
       "explanation": "It spends ATP to do this. The energy stored in the new bond later drives peptide bond formation.",
@@ -907,7 +962,8 @@
         "70 s",
         "seventy",
         "70 svedberg units",
-        "70 svedbergs"
+        "70 svedbergs",
+        "70S ribosome"
       ],
       "explanation": "Its subunits are 30S and 50S. Ribosomes in the eukaryotic cytoplasm are 80S, so some antibiotics can block bacterial ribosomes and spare ours.",
       "sources": [
@@ -1067,7 +1123,9 @@
         "barr bodies",
         "a barr body",
         "barr-body",
-        "barr"
+        "barr",
+        "sex chromatin",
+        "X chromatin"
       ],
       "explanation": "Shutting down one X keeps the dose of most X-linked genes similar in XX and XY cells. In each early embryonic cell, chance decides which X is silenced.",
       "sources": [

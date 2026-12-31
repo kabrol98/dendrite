@@ -135,8 +135,6 @@
         "a lone pair",
         "lone pair",
         "lone pairs",
-        "two electrons",
-        "2 electrons",
         "an electron-pair",
         "electron-pair",
         "a lone pair of electrons",
@@ -203,7 +201,11 @@
         "a factor of 100",
         "100-fold",
         "hundredfold",
-        "100 times larger"
+        "100 times larger",
+        "by a factor of 100",
+        "by a factor of one hundred",
+        "100 times as much",
+        "one hundred times as much"
       ],
       "explanation": "pKa = −log Ka, so each unit is a factor of 10. A lower pKa means a larger Ka and a stronger acid.",
       "sources": [
@@ -361,7 +363,7 @@
       "id": "5a.ksp_from_solubility",
       "topic": "solubility",
       "kind": "typed",
-      "prompt": "CaF₂ dissolves in pure water with molar solubility s. What is its Ksp in terms of s, ignoring other reactions?",
+      "prompt": "CaF₂ dissolves in pure water with molar solubility s. What is its Ksp in terms of s, multiplied out to a single term? Ignore other reactions.",
       "answer": "4s³",
       "accepted_answers": [
         "4s³",
@@ -377,12 +379,6 @@
         "4(s^3)",
         "4*s^3",
         "4 × s³",
-        "4x^3",
-        "4x³",
-        "s(2s)²",
-        "s(2s)^2",
-        "(s)(2s)²",
-        "(s)(2s)^2",
         "4 s cubed",
         "4s cubed"
       ],
@@ -464,7 +460,10 @@
         "0.4 mol/L",
         "0.40 mol/L",
         "2/5",
-        "0.4 molar"
+        "0.4 molar",
+        ".40",
+        ".40 M",
+        "0.40 molar"
       ],
       "explanation": "C₁V₁ = C₂V₂, because the moles of solute don't change: 2.0 × 100 ÷ 500 = 0.40 M.",
       "sources": [
@@ -516,7 +515,12 @@
         "pK_a",
         "−log Ka",
         "-log Ka",
-        "pKₐ"
+        "pKₐ",
+        "-log(Ka)",
+        "negative log of Ka",
+        "acid pKa",
+        "pKa of the weak acid",
+        "the pKa of the weak acid"
       ],
       "explanation": "Half the acid has become conjugate base, so [A⁻] = [HA] and the log term in the Henderson-Hasselbalch equation is zero. The curve is flattest near this point.",
       "sources": [

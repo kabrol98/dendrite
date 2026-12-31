@@ -151,13 +151,14 @@
         "cohorts",
         "age cohorts",
         "birth cohort",
-        "birth cohorts"
+        "birth cohorts",
+        "generation",
+        "generations"
       ],
       "explanation": "Members live through the same events at similar ages. A difference between age groups may reflect cohort, not aging itself.",
       "sources": [
         "os_13-1-who-are-the-elderly-aging"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "9b.activity_vs_disengagement",
@@ -187,8 +188,7 @@
       "explanation": "It can target any age but is most often discussed for older adults. In medicine it can lead to treatable symptoms being dismissed as \"just old age.\"",
       "sources": [
         "os_13-3-challenges-facing-the-elderly"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "9b.sex_vs_gender",
@@ -199,8 +199,7 @@
       "explanation": "Neither is always a simple pair: some people are intersex, and some have a gender other than man or woman.",
       "sources": [
         "os_12-1-sex-gender-identity-and-expression"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "9b.doing_gender",
@@ -212,8 +211,7 @@
       "sources": [
         "os_12-2-gender-and-gender-inequality",
         "os_12-1-sex-gender-identity-and-expression"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "9b.glass_ceiling",
@@ -253,8 +251,7 @@
       "sources": [
         "os_11-1-racial-ethnic-and-minority-groups",
         "wp_Race_human_categorization"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "9b.racialization",
@@ -265,7 +262,6 @@
       "accepted_answers": [
         "Racialization",
         "racialisation",
-        "ethnicization",
         "racialized",
         "racialised"
       ],
@@ -367,8 +363,7 @@
         "os_20-1-demography-and-population",
         "web_Introduction_to_Human_Geography_Migration",
         "wp_Human_migration"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "9b.relative_deprivation",
@@ -420,8 +415,7 @@
       "explanation": "Trade and communication technology drive it. Supporters point to growth; critics point to inequality and the loss of local jobs and cultures.",
       "sources": [
         "os_18-2-globalization-and-the-economy"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "9b.gentrification",
@@ -437,15 +431,14 @@
       "explanation": "It can bring investment and services. The harm falls on residents who can no longer afford to stay.",
       "sources": [
         "os_20-2-urbanization"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "9b.suburbanization",
       "topic": "globalization_and_urbanization",
       "kind": "reveal",
-      "prompt": "What is the movement of people from cities to the communities around them called, and how can it lead to urban decline?",
-      "answer": "Suburbanization. When better-off residents and businesses leave, the city loses tax money, so its services and buildings can decline.",
+      "prompt": "How can suburbanization, the movement of people from cities to the communities around them, lead to urban decline?",
+      "answer": "When better-off residents and businesses leave, the city loses tax money, so its services and buildings can decline.",
       "explanation": "In the United States, part of this movement was \"white flight\" from racially mixed city areas.",
       "sources": [
         "os_20-2-urbanization",

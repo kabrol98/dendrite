@@ -137,6 +137,26 @@
       "id": "os_37-3-regulation-of-body-processes",
       "title": "Biology 2e, 37.3 Regulation of Body Processes (OpenStax)",
       "url": "https://openstax.org/books/biology-2e/pages/37-3-regulation-of-body-processes"
+    },
+    {
+      "id": "os_3-4-the-brain-and-spinal-cord",
+      "title": "Psychology 2e, 3.4 The Brain and Spinal Cord",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-4-the-brain-and-spinal-cord"
+    },
+    {
+      "id": "os_3-3-parts-of-the-nervous-system",
+      "title": "Psychology 2e, 3.3 Parts of the Nervous System",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-3-parts-of-the-nervous-system"
+    },
+    {
+      "id": "wp_Resting_potential",
+      "title": "Resting potential (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Resting_potential"
+    },
+    {
+      "id": "wp_Axon_hillock",
+      "title": "Axon hillock (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Axon_hillock"
     }
   ],
   "cards": [
@@ -150,9 +170,10 @@
         "Cerebellum",
         "the cerebellum"
       ],
-      "explanation": "It gets a copy of each motor command and the sensory report of what really happened. It then adjusts the movement.",
+      "explanation": "It gets a copy of each motor command and the sensory report of what really happened, then adjusts the movement. It also coordinates balance.",
       "sources": [
-        "os_13-2-the-central-nervous-system"
+        "os_13-2-the-central-nervous-system",
+        "os_3-4-the-brain-and-spinal-cord"
       ],
       "core": true
     },
@@ -176,7 +197,8 @@
       "answer": "Acetylcholine",
       "accepted_answers": [
         "Acetylcholine",
-        "ach"
+        "ach",
+        "acetylcholine (ach)"
       ],
       "explanation": "It acts on nicotinic receptors on the next neuron, so a drug that blocks those receptors shuts down both divisions.",
       "sources": [
@@ -202,10 +224,11 @@
       "kind": "reveal",
       "prompt": "How do the sympathetic and parasympathetic divisions affect heart rate, airways and digestion?",
       "answer": "Sympathetic: faster heart rate, wider airways, slower digestion. Parasympathetic: slower heart rate and more digestion, with narrower airways.",
-      "explanation": "Sympathetic activity prepares the body for exertion (\"fight or flight\"). Parasympathetic activity supports recovery (\"rest and digest\").",
+      "explanation": "Sympathetic activity prepares the body for exertion (\"fight or flight\") and also widens the pupils. Parasympathetic activity supports recovery (\"rest and digest\").",
       "sources": [
         "os_35-4-the-peripheral-nervous-system",
-        "os_15-3-central-control"
+        "os_15-3-central-control",
+        "os_3-3-parts-of-the-nervous-system"
       ],
       "core": true
     },
@@ -213,18 +236,16 @@
       "id": "3a.adrenal_medulla_input",
       "topic": "autonomic_nervous_system",
       "kind": "typed",
-      "prompt": "Preganglionic sympathetic fibers signal which gland directly, making it release epinephrine into the blood?",
+      "prompt": "Preganglionic sympathetic fibers directly signal which part of the adrenal gland, making it release epinephrine into the blood?",
       "answer": "Adrenal medulla",
       "accepted_answers": [
         "Adrenal medulla",
         "the adrenal medulla",
-        "adrenal gland",
-        "adrenal glands",
-        "the adrenal gland",
-        "adrenal",
-        "adrenals",
         "medulla of the adrenal gland",
-        "adrenal medullae"
+        "adrenal medullae",
+        "medulla",
+        "the medulla",
+        "inner adrenal gland"
       ],
       "explanation": "Its cells act like postganglionic neurons that release their signal into blood, so the effect reaches the whole body.",
       "sources": [
@@ -368,7 +389,9 @@
         "Microglia",
         "microglial cells",
         "microglial cell",
-        "microglial"
+        "microglial",
+        "microglia cells",
+        "microglia cell"
       ],
       "explanation": "They engulf and digest damaged cells, as macrophages do elsewhere.",
       "sources": [
@@ -390,7 +413,10 @@
         "ca 2+",
         "ca",
         "calcium ion",
-        "calcium ions"
+        "calcium ions",
+        "calcium (ca2+)",
+        "ca2+ ion",
+        "ca2+ ions"
       ],
       "explanation": "The action potential opens voltage-gated channels for this ion. It then triggers vesicles to fuse with the membrane.",
       "sources": [
@@ -448,7 +474,8 @@
         "acetylcholine esterase",
         "acetyl cholinesterase",
         "acetylcholine-esterase",
-        "cholinesterase"
+        "cholinesterase",
+        "acetylcholinesterase (ache)"
       ],
       "explanation": "Inhibiting it keeps acetylcholine in the cleft, so the muscle keeps being stimulated.",
       "sources": [
@@ -491,8 +518,11 @@
         "gap junction channel",
         "connexons",
         "connexon",
-        "connexins",
-        "connexin channels"
+        "connexin channels",
+        "connexon channels",
+        "paired connexons",
+        "docked connexons",
+        "two connexons"
       ],
       "explanation": "Current passes straight through, so there is almost no delay. A chemical synapse takes about a millisecond.",
       "sources": [
@@ -503,7 +533,7 @@
       "id": "3a.resting_potential_value",
       "topic": "membrane_and_action_potentials",
       "kind": "typed",
-      "prompt": "What is the resting membrane potential of a typical neuron, in mV?",
+      "prompt": "What resting membrane potential do textbooks usually give for a typical neuron, in mV?",
       "answer": "-70",
       "accepted_answers": [
         "-70",
@@ -516,7 +546,11 @@
         "about -70 mv",
         "negative 70",
         "negative 70 mv",
-        "minus 70"
+        "minus 70",
+        "-70 millivolts",
+        "minus 70 mv",
+        "negative 70 millivolts",
+        "minus 70 millivolts"
       ],
       "explanation": "The minus sign means the inside is negative compared with the outside. The exact value varies between cells.",
       "sources": [
@@ -530,10 +564,11 @@
       "topic": "membrane_and_action_potentials",
       "kind": "reveal",
       "prompt": "Why is the inside of a resting neuron negative?",
-      "answer": "Potassium is concentrated inside, and at rest the membrane is far more permeable to K⁺ than to Na⁺. More positive charge leaks out than in.",
+      "answer": "Potassium is concentrated inside, and at rest the membrane is far more permeable to K⁺ than to Na⁺. K⁺ leaks out until the negative inside pulls it back about as fast as it leaves.",
       "explanation": "The Na⁺/K⁺ pump keeps the gradients going. It moves 3 Na⁺ out and 2 K⁺ in for each ATP.",
       "sources": [
-        "os_35-2-how-neurons-communicate"
+        "os_35-2-how-neurons-communicate",
+        "wp_Resting_potential"
       ],
       "core": true
     },
@@ -550,7 +585,10 @@
         "na",
         "sodium ion",
         "sodium ions",
-        "na 1+"
+        "na 1+",
+        "sodium (na+)",
+        "na+ ion",
+        "na+ ions"
       ],
       "explanation": "Voltage-gated channels for it open at threshold. It flows in down both its concentration gradient and its electrical gradient.",
       "sources": [
@@ -571,7 +609,10 @@
         "k",
         "potassium ion",
         "potassium ions",
-        "k 1+"
+        "k 1+",
+        "potassium (k+)",
+        "k+ ion",
+        "k+ ions"
       ],
       "explanation": "Its channels are slow to close, so the voltage briefly dips below the resting value.",
       "sources": [
@@ -594,13 +635,18 @@
         "the initial segment",
         "axon hillock and initial segment",
         "trigger zone",
-        "the trigger zone"
+        "the trigger zone",
+        "AIS",
+        "axonal initial segment",
+        "initial segment of the axon",
+        "the axon initial segment"
       ],
-      "explanation": "This spot, where the axon leaves the cell body, is packed with voltage-gated Na⁺ channels.",
+      "explanation": "This is where the axon leaves the cell body. The action potential starts in the initial segment right beside it, which is packed with voltage-gated Na⁺ channels.",
       "sources": [
         "os_35-2-how-neurons-communicate",
         "os_12-2-nervous-tissue",
-        "os_12-5-communication-between-neurons"
+        "os_12-5-communication-between-neurons",
+        "wp_Axon_hillock"
       ],
       "core": true
     },
@@ -632,7 +678,7 @@
       "id": "3a.nernst_equation",
       "topic": "nernst_and_concentration_cells",
       "kind": "reveal",
-      "prompt": "Write the Nernst equation for a cell at 25 °C, using a base-10 logarithm.",
+      "prompt": "Write the Nernst equation for the voltage of an electrochemical cell at 25 °C, using a base-10 logarithm.",
       "answer": "E = E° − (0.0592 V/n) log Q. n is the moles of electrons transferred and Q is the reaction quotient.",
       "explanation": "Raising product concentrations raises Q, which lowers E.",
       "sources": [
@@ -658,7 +704,10 @@
         "0.0 v",
         "0.000",
         "0.000 v",
-        "0v"
+        "0v",
+        "0.0 volts",
+        "0.00 volts",
+        "0.000 volts"
       ],
       "explanation": "Both half-cells use the same half-reaction, so their standard potentials cancel. Any voltage comes from the difference in concentration.",
       "sources": [
@@ -688,9 +737,15 @@
         "+0.0592 v",
         "+0.0592",
         ".059",
-        ".0592"
+        ".0592",
+        "0.06v",
+        "0.059v",
+        "0.0592v",
+        "0.059 volts",
+        "0.0592 volts",
+        ".059 v"
       ],
-      "explanation": "E = 0 − (0.0592/2) log(0.010/1.0) = −0.0296 × (−2) = 0.059 V. Copper transfers 2 electrons.",
+      "explanation": "Each Cu²⁺ gains 2 electrons. E = 0 − (0.0592/2) log(0.010/1.0) = 0.0592 V, which rounds to 0.06 V.",
       "sources": [
         "os_17-4-potential-free-energy-and-equilibrium"
       ]
@@ -700,7 +755,7 @@
       "topic": "receptor_signaling",
       "kind": "reveal",
       "prompt": "What happens to receptor tyrosine kinases after a signal molecule binds outside the cell?",
-      "answer": "Two receptors pair up (dimerize) and add phosphate groups to tyrosines on each other. Those phosphates pass the signal on inside the cell.",
+      "answer": "Two receptors usually pair up (dimerize) and add phosphate groups to tyrosines on each other. Those phosphates pass the signal on inside the cell.",
       "explanation": "Insulin uses this type of receptor. When one called HER2 is stuck on, cells divide without control.",
       "sources": [
         "os_9-1-signaling-molecules-and-cellular-receptors"
@@ -761,7 +816,9 @@
         "GTP",
         "guanosine triphosphate",
         "guanosine 5'-triphosphate",
-        "guanosine-triphosphate"
+        "guanosine-triphosphate",
+        "guanosine triphosphate (gtp)",
+        "gtp (guanosine triphosphate)"
       ],
       "explanation": "When a signal binds the receptor, the alpha subunit swaps GDP for GTP and separates from the beta and gamma subunits.",
       "sources": [
@@ -798,8 +855,7 @@
       "sources": [
         "os_3-3-lipids",
         "os_27-6-steroids"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "3a.steroid_hormone_precursor",
@@ -897,8 +953,7 @@
       "explanation": "The number in each name counts the atoms of it per molecule. Without enough of it, the thyroid enlarges into a goiter.",
       "sources": [
         "os_17-4-the-thyroid-gland"
-      ],
-      "core": true
+      ]
     },
     {
       "id": "3a.darkness_hormone",
@@ -969,7 +1024,7 @@
       "kind": "reveal",
       "prompt": "The thyroid gland is damaged and makes too little hormone. What happens to TSH, and why?",
       "answer": "TSH rises. Low T3 and T4 remove the negative feedback on the hypothalamus and pituitary.",
-      "explanation": "If the pituitary were the problem instead, TSH and thyroid hormones would both be low.",
+      "explanation": "If the pituitary were the problem instead, TSH and thyroid hormones would usually both be low.",
       "sources": [
         "os_17-4-the-thyroid-gland"
       ],
@@ -1103,7 +1158,9 @@
         "cyclic amp-dependent protein kinase",
         "cyclic amp dependent protein kinase",
         "protein kinase a (pka)",
-        "protein kinase-a"
+        "protein kinase-a",
+        "cyclic amp-dependent kinase",
+        "camp-dependent protein kinase a"
       ],
       "explanation": "It adds phosphate groups to serine and threonine on many proteins, which changes their activity.",
       "sources": [
@@ -1134,7 +1191,12 @@
         "pde",
         "phosphodiesterases",
         "camp phosphodiesterase",
-        "cyclic nucleotide phosphodiesterase"
+        "cyclic nucleotide phosphodiesterase",
+        "phosphodiesterase (pde)",
+        "cyclic amp phosphodiesterase",
+        "cAMP PDE",
+        "cAMP-specific phosphodiesterase",
+        "cyclic adenosine monophosphate phosphodiesterase"
       ],
       "explanation": "Inhibiting it would make the signal last longer.",
       "sources": [
