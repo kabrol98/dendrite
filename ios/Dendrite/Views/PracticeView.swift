@@ -50,6 +50,8 @@ private func questions(_ count: Int) -> String { "\(count) \(count == 1 ? "quest
 private struct PracticeChooser: View {
     let model: PracticeModel
     @Environment(Navigation.self) private var navigation
+    @Environment(\.horizontalSizeClass) private var width
+    @Environment(\.dynamicTypeSize) private var type
     @State private var topicID: String?
     @State private var length = PracticeLength.fifteen
     @State private var showsHidden = false
@@ -63,7 +65,13 @@ private struct PracticeChooser: View {
             Button("Today", systemImage: "chevron.left") { navigation.destination = .today }.buttonStyle(.quiet).accessibilityLabel("Back to Today")
             Title("Study session")
             Notice(model: model)
-            Columns(ratio: 1.2) { topics(groups, selected?.id) } trailing: { time(selected) }
+            if width == .compact || type.isAccessibilitySize {
+                // One column. Below the topics, Start would be more than a hundred rows down.
+                time(selected)
+                topics(groups, selected?.id)
+            } else {
+                Columns(ratio: 1.2) { topics(groups, selected?.id) } trailing: { time(selected) }
+            }
             Flow {
                 if model.lastReported != nil { Button("Last report", systemImage: "list.bullet.clipboard") { model.showLastReport() } }
                 if !model.bank.hidden.isEmpty { Button("Hidden questions (\(model.bank.hidden.count))", systemImage: "eye.slash") { showsHidden = true } }
@@ -284,6 +292,7 @@ private struct OutOfQuestions: View {
 
 struct ReportPage: View {
     let model: PracticeModel
+    @Environment(\.dynamicTypeSize) private var type
 
     var body: some View {
         Page {
@@ -353,7 +362,10 @@ struct ReportPage: View {
             ForEach(items) { item in
                 if item.id != items.first?.id { Divider() }
                 let content = item.question.content
-                HStack(alignment: .top) {
+                // Buttons beside very large text would leave it a few letters wide.
+                let stacks = type.isAccessibilitySize
+                let row = stacks ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .top, spacing: 20))
+                row {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(verbatim: content.subtopic + (item.isNew ? "" : " · Review")).font(.body.weight(.semibold))
                         Text(verbatim: content.prompt)
@@ -361,8 +373,8 @@ struct ReportPage: View {
                     }
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityElement(children: .combine)
-                    Spacer(minLength: 12)
-                    VStack(alignment: .trailing, spacing: 10) {
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    VStack(alignment: stacks ? .leading : .trailing, spacing: 10) {
                         AskButton(model: model, questionID: item.id).accessibilityLabel("Ask \(model.tutorName): \(content.prompt)")
                         Button("Looks wrong", systemImage: "flag") { model.hide(item.id) }.buttonStyle(.quiet)
                             .accessibilityLabel("Looks wrong: \(content.prompt)")

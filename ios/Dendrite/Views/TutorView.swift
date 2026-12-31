@@ -15,7 +15,7 @@ struct TutorView: View {
         ScrollViewReader { scroll in
             Page {
                 ViewThatFits(in: .horizontal) {
-                    HStack { title; Spacer(); controls }
+                    HStack { title; Spacer(); controls.fixedSize(horizontal: true, vertical: false) }
                     VStack(alignment: .leading, spacing: 12) { title; controls }
                 }
                 picker
@@ -44,7 +44,6 @@ struct TutorView: View {
                 } message: { Text("This clears the page, scratchpad and conversation. Your answers stay in your history.") }
         }
         .buttonStyle(.quiet)
-        .fixedSize(horizontal: true, vertical: false)
     }
 
     private var picker: some View {

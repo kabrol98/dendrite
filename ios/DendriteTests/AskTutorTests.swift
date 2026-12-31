@@ -206,6 +206,32 @@ import Testing
         #expect(LessonNextStep.after(.geneExpression, lessons: [gene, operons], sessions: practice(study)) == .lesson(.operons, hasStarted: false))
     }
 
+    /// The questions the app ships, not the demo ones. If a topic lost them or changed its ID, lessons would quietly stop
+    /// offering practice.
+    @Test(arguments: Lesson.allCases) func everyLessonLeadsToAFullSessionOnShippedQuestions(lesson: Lesson) throws {
+        let bundled = try StarterBank.bundled()
+        for id in lesson.practiceTopicIDs {
+            #expect(bundled.questions.count { $0.topicID == id } >= 5, "\(id) has too few shipped questions")
+        }
+        let study = try study("shipped", bundled)
+        let tutors = Lesson.allCases.map { TutorModel($0, study: study, service: service) }
+        finish(try #require(tutors.first { $0.lesson == lesson }))
+        let model = practice(study)
+        let next = LessonNextStep.after(lesson, lessons: tutors, sessions: model)
+        #expect(next == .practice(topicID: "gene_regulation") && model.name(of: "gene_regulation") == "Gene regulation")
+        guard case .practice(let topicID) = next else { return }
+
+        model.suggest(topicID)
+        model.start(try #require(model.suggestedTopicID), .freestyle)
+        while model.screen == .question {
+            #expect(model.question?.topicID == topicID)
+            try answer(model)
+            model.next()
+        }
+        model.finish()
+        #expect(model.report?.new.total ?? 0 >= 5)
+    }
+
     @Test func practiceOpensOnTheSuggestedTopicEvenFromAReport() throws {
         let model = practice(try study())
         model.start("enzymes", .five)
