@@ -11,6 +11,8 @@ struct TutorView: View {
     @Environment(Navigation.self) private var navigation
     @Environment(\.dynamicTypeSize) private var textSize
     @State private var confirmsRestart = false
+    @AccessibilityFocusState private var readsConnection: Bool
+    private static let connectionID = "connection"
 
     var body: some View {
         ScrollViewReader { scroll in
@@ -25,6 +27,11 @@ struct TutorView: View {
             }
             // An explanation or hint can open below the edge of the screen.
             .onChange(of: tutor.progress) { old, new in
+                if new.showsConnection, !old.showsConnection {
+                    withAnimation { scroll.scrollTo(Self.connectionID) }
+                    readsConnection = true
+                    return
+                }
                 guard let step = tutor.lesson.steps.first(where: {
                     old.answers[$0.id] != new.answers[$0.id] || old.hinted.contains($0.id) != new.hinted.contains($0.id)
                 }) else { return }
@@ -104,7 +111,8 @@ struct TutorView: View {
                 if tutor.progress.answers[GeneExpressionLesson.question.id] == nil {
                     Button("Hint") { tutor.showHint(GeneExpressionLesson.question) }
                 }
-                Button("How does this connect?") { tutor.showConnection() }
+                // Its explanation stays open, so there is nothing left to tap for.
+                if !tutor.progress.showsConnection { Button("How does this connect?") { tutor.showConnection() } }
                 if !tutor.progress.showsFollowUp {
                     // The next thing to do once the question is answered.
                     if tutor.progress.answers[GeneExpressionLesson.question.id] != nil {
@@ -115,7 +123,7 @@ struct TutorView: View {
                 }
             }
             .buttonStyle(.quiet)
-            if tutor.progress.showsConnection { Reply(GeneExpressionLesson.connection) }
+            if tutor.progress.showsConnection { Reply(GeneExpressionLesson.connection).id(Self.connectionID).accessibilityFocused($readsConnection) }
             if tutor.progress.showsFollowUp {
                 Divider().padding(.vertical, 4)
                 Text("02 / Follow-up").eyebrow()

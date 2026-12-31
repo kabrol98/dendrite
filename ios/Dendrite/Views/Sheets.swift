@@ -47,6 +47,24 @@ struct LogLessonSheet: View {
     }
 }
 
+/// Everything `StudyModel.eraseEverything` removes, by the tables that hold it. A test checks that no table is left out.
+enum EraseWarning {
+    static let contents: [(name: String, tables: Set<String>)] = [
+        ("lessons and topics", ["topics", "edges"]),
+        ("answers and drawings", ["study_events", "attempts", "review_cards"]),
+        ("study sessions and added questions", ["bank_sessions", "bank_uses", "bank_questions"]),
+        ("fact card reviews", ["fact_reviews"]),
+        ("anything you hid or skipped", ["bank_flags", "fact_marks"]),
+        ("logged exam mistakes", ["mistake_exams", "mistake_entries"]),
+        ("conversations", ["messages"]),
+        // The exam plan and its goals are a setting too.
+        ("practice exams, goals, drafts and settings", ["settings"]),
+    ]
+    static var text: String {
+        "This removes from this iPad your \(contents.map(\.name).joined(separator: ", ")). It can’t be undone. “Add new questions automatically” turns off. ChatGPT stays connected."
+    }
+}
+
 struct ProfileSheet: View {
     let study: StudyModel
     let account: AppModel
@@ -56,6 +74,9 @@ struct ProfileSheet: View {
     @State private var examDate: Date
     @State private var confirmsErase = false
     @State private var confirmsForget = false
+    /// Counts the copies, so tapping again confirms again.
+    @State private var logCopies = 0
+    @State private var showsCopied = false
 
     init(study: StudyModel, account: AppModel, topUps: TopUpModel) {
         self.study = study
@@ -92,17 +113,37 @@ struct ProfileSheet: View {
                 TopUpSection(model: topUps)
                 Section {
                     NavigationLink("Back up and restore") { BackupView(study: study) }
-                    Button("Copy diagnostic log") { UIPasteboard.general.string = account.logForCopying }
+                    copyLog
                     Button("Erase all study data", role: .destructive) { confirmsErase = true }
                         .confirmationDialog("Erase all study data?", isPresented: $confirmsErase, titleVisibility: .visible) {
                             Button("Erase everything", role: .destructive) { study.eraseEverything() }
-                        } message: { Text("This removes your lessons, answers, drawings, conversations and settings from this iPad. It can’t be undone. ChatGPT stays connected.") }
+                        } message: { Text(EraseWarning.text) }
                 } header: { Text("Help and data") } footer: {
                     Text("Dendrite \(AppInfo.version). Study data stays on this iPad and in its backups. The log holds no messages, names or sign-in codes. Deleting the app erases your history, so save a backup first.")
                 }
             }
-            .navigationTitle("Meet your tutor").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("Profile").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+    }
+
+    private var copyLog: some View {
+        Button {
+            UIPasteboard.general.string = account.logForCopying
+            logCopies += 1
+            AccessibilityNotification.Announcement("Diagnostic log copied").post()
+        } label: {
+            HStack {
+                Text("Copy diagnostic log")
+                Spacer(minLength: 8)
+                if showsCopied { Label("Copied", systemImage: "checkmark.circle.fill").foregroundStyle(Color.ring) }
+            }
+        }
+        .task(id: logCopies) {
+            guard logCopies > 0 else { return }
+            showsCopied = true
+            try? await Task.sleep(for: .seconds(4))
+            if !Task.isCancelled { showsCopied = false }
         }
     }
 

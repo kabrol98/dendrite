@@ -34,6 +34,8 @@ final class BackupModel {
     private let folder: URL
     private(set) var work: Work?
     private(set) var notice: String?
+    static let savedNotice = "Backup saved. Keep a copy somewhere other than this iPad."
+    var didSave: Bool { notice == Self.savedNotice }
     /// Study session records on this iPad that this version cannot read.
     private(set) var unreadable = 0
     var document: BackupDocument?
@@ -73,7 +75,7 @@ final class BackupModel {
 
     func finishSaving(saved: Bool) {
         document = nil
-        notice = saved ? "Backup saved. Keep a copy somewhere other than this iPad." : nil
+        notice = saved ? Self.savedNotice : nil
     }
 
     // MARK: Restoring

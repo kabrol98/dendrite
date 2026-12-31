@@ -31,7 +31,7 @@ struct InkPad: View {
                 .accessibilityLabel("Drawing area")
                 .accessibilityValue(ink.isEmpty ? "Empty" : "Has ink")
             Flow {
-                Button("Undo", systemImage: "arrow.uturn.backward") { ink.canvas?.undoManager?.undo() }.disabled(!ink.canUndo)
+                Button("Undo", systemImage: "arrow.uturn.backward") { ink.undo() }.disabled(!ink.canUndo)
                 Button("Clear ink", systemImage: "trash") { ink.clear() }.disabled(ink.isEmpty)
             }
             .buttonStyle(.quiet)
@@ -45,6 +45,19 @@ final class InkController {
     var canUndo = false
     weak var canvas: PKCanvasView?
 
+    func refresh() {
+        guard let canvas else { return }
+        isEmpty = canvas.drawing.strokes.isEmpty
+        canUndo = !isEmpty || canvas.undoManager?.canUndo == true
+    }
+
+    /// Ink from an earlier visit has no undo history, so its last stroke goes instead.
+    func undo() {
+        guard let canvas else { return }
+        if let history = canvas.undoManager, history.canUndo { history.undo() } else if !canvas.drawing.strokes.isEmpty { canvas.drawing.strokes.removeLast() }
+        refresh()
+    }
+
     /// Can be undone.
     func clear() {
         guard let canvas else { return }
@@ -57,6 +70,9 @@ final class InkController {
 /// Zooms out when saved ink reaches past the pad, such as after rotating to a narrower layout, so none is hidden.
 private final class FittingCanvas: PKCanvasView {
     private var fitted = CGSize.zero
+    /// Its own, so Undo never reaches typing elsewhere or a pad that has been replaced.
+    private let history = UndoManager()
+    override var undoManager: UndoManager? { history }
 
     /// Follows "Only Draw with Apple Pencil" in Settings. When it is on, fingers scroll the page. When it is off, they draw.
     /// The `.default` policy does not do this: without a tool picker it ignores fingers.
@@ -111,8 +127,7 @@ struct InkCanvas: UIViewRepresentable {
         let controller = controller
         Task { @MainActor in
             controller.canvas = canvas
-            controller.isEmpty = canvas.drawing.strokes.isEmpty
-            controller.canUndo = false
+            controller.refresh()
         }
         return canvas
     }
@@ -145,8 +160,7 @@ struct InkCanvas: UIViewRepresentable {
             onInk(!empty)
             // PencilKit can report a stroke late, after all data was erased or restored.
             if study.generation == generation { study.save(key, empty ? nil : canvas.drawing.dataRepresentation()) }
-            controller.isEmpty = empty
-            controller.canUndo = canvas.undoManager?.canUndo ?? false
+            controller.refresh()
         }
     }
 }
