@@ -65,7 +65,7 @@ final class Navigation {
     lazy var structure = RecallModel(.structure, study: study)
     lazy var code = RecallModel(.code, study: study)
     lazy var drawing = DrawingModel(study: study)
-    lazy var exams = ExamPlanModel(study: study)
+    lazy var exams = ExamPlanModel(study: study, sessions: practice)
     lazy var practice = PracticeModel(study: study)
     lazy var facts = FactModel(study: study, exams: exams)
     lazy var topUps = TopUpModel(study: study, practice: practice, account: account)

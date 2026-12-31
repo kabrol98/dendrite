@@ -308,6 +308,29 @@ public struct FactSchedule: Sendable {
         return days
     }
 
+    /// Core cards with a typed answer that are due, not counting a miss from today that waits for its retry.
+    public func typedCoreDue(at now: StudyMoment) -> [String] {
+        pending.filter { $0.daysUntilDue(at: now) == 0 && byID[$0.cardID]?.isCore == true && byID[$0.cardID]?.typedItem != nil }.map(\.cardID)
+    }
+
+    /// Cards typed right at such a moment. As for topic labels, only the first answer of a day counts, so typing one just after
+    /// seeing it does not, and neither does the student's own rating. One hidden, skipped or withdrawn since then still counts.
+    public func answeredRight(where counts: (StudyMoment) -> Bool) -> Set<String> {
+        var (last, right) = ([String: StudyMoment](), Set<String>())
+        for review in record.reviews {
+            let isFresh = last[review.cardID].map { TopicStrengths.isLaterDay(review.moment, than: $0) } ?? true
+            last[review.cardID] = review.moment
+            if isFresh, case .typed(_, isRight: true) = review.response, counts(review.moment) { right.insert(review.cardID) }
+        }
+        return right
+    }
+
+    /// When a card was last answered.
+    public func lastReviewed(_ cardID: String) -> StudyMoment? { record.reviews.last { $0.cardID == cardID }?.moment }
+
+    /// Whether an answer now would be the first of its day, as `answeredRight` needs.
+    public func isFresh(_ cardID: String, at now: StudyMoment) -> Bool { lastReviewed(cardID).map { TopicStrengths.isLaterDay(now, than: $0) } ?? true }
+
     /// Hidden cards are left out. Ratings are never mixed into the typed answers.
     public var results: Results {
         var latest: [String: FactReview.Response] = [:]
