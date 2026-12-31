@@ -99,7 +99,7 @@ Suggested order: 1B, 3A, 3B, 2A and 5D, which have the most facts to recall. The
 
 ## Expected size
 
-1A and 1D have 286 cards for 76 topics, about 4 per topic. At that rate all 452 topics come to about **1,700 cards**. Some topics in 1A and 1D are still thin, so expect more once their gaps are filled.
+1A and 1D have 285 cards for 76 topics, about 4 per topic. At that rate all 452 topics come to about **1,700 cards**. Some topics in 1A and 1D are still thin, so expect more once their gaps are filled.
 
 This is a rough estimate from two dense biochemistry categories. Physics and sociology may need fewer cards per topic.
 

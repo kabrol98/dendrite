@@ -1,17 +1,17 @@
 # Card review sheet
 
-Status: **pending human review**. Claude Opus 5.6 wrote these cards, then tied each one to a textbook passage and reworded or removed those the passage didn't support. A separate agent then checked all 286 blind, and the writer applied its fixes. A re-check then passed the cards with four edits to explanations, which are now in. Last, a second model reviewed all 286, and its 45 findings were applied. Those changes have not been rechecked.
+Status: **pending human review**. Claude Opus 5.6 wrote these cards, then tied each one to a textbook passage and reworded or removed those the passage didn't support. A separate agent then checked all 286 blind, and the writer applied its fixes. A re-check then passed the cards with four edits to explanations, which are now in. Last, a second model reviewed all 286, and its 45 findings were applied. A fresh agent rechecked those changes and found no false facts; its few edits are in, and one duplicate card is gone.
 
 ## Where things stand
 
 | | 1A | 1D | Total |
 |---|---|---|---|
 | Before | 140 | 247 | 387 |
-| Kept, prompt and answer unchanged | 43 | 100 | 143 |
+| Kept, prompt and answer unchanged | 43 | 99 | 142 |
 | Reworded or narrowed | 51 | 92 | 143 |
-| Removed | 46 | 55 | 101 |
-| **Now** | **94** | **192** | **286** |
-| Typed / reveal | 56 / 38 | 92 / 100 | 148 / 138 |
+| Removed | 46 | 56 | 102 |
+| **Now** | **94** | **191** | **285** |
+| Typed / reveal | 56 / 38 | 92 / 99 | 148 / 137 |
 | Core | 40 | 62 | 102 |
 | Drawings still needed | 7 | 8 | 15 |
 
@@ -41,13 +41,13 @@ A different model reviewed all 286 cards and reported 45 findings on 44 cards. T
 - **Accepted answers.** 17 findings added missing forms. All 148 typed cards were then checked for the same gaps, such as combined names, spaces for hyphens, superscripts and units. "C ascorbate" and its variants were left out as unnatural.
 - **Answers no longer accepted.** Chaperonin, "feedback" on its own and the carnitine shuttle, from the findings. The wider check also removed polyubiquitin (`1a.degradation_tag`) and hepatocytes (`1d.ketone_making_organ`), which name something other than what is asked.
 - **Glucagon and fat.** `1d.glucagon_actions` and `1d.glycerol_fate` no longer say glucagon drives fat breakdown. The textbook says it does, but its role in people is disputed, so the cards say nothing either way.
-- **Overlap.** `1d.cycle_rate_limiting_enzyme` (core) now asks for the enzymes that both release CO₂ and control the cycle. `1d.co2_releasing_steps` (not core) has the same answer, so one of them could go.
+- **Overlap.** `1d.cycle_rate_limiting_enzyme` (core) now asks for the enzymes that both release CO₂ and control the cycle. `1d.co2_releasing_steps` (not core) had the same answer, so it was removed.
 
 The reviewer's own sources were mostly journal articles, which were not opened. The changes rest on the library, Wikipedia, one LibreTexts page and one NIDDK page, all read. Some changed cards therefore lean on Wikipedia.
 
 ## What was checked
 
-- **Quotes.** Every card has at least one exact quote from an OpenStax section in the private library, 683 in all. `fixtures/check_evidence.py` confirms each quote is really there. It can't tell whether the card reads the quote correctly.
+- **Quotes.** Every card has at least one exact quote from an OpenStax section in the private library, 681 in all. `fixtures/check_evidence.py` confirms each quote is really there. It can't tell whether the card reads the quote correctly.
 - **Claims.** The writer compared each card's prompt, answer and explanation with its quotes.
 - **Section choice.** Every quote comes from a section assigned to 1A or 1D, except one for `1d.high_energy_bond_misconception` from Organic Chemistry 1.4. For 33 cards, none comes from the card's own topic; the support is in a neighboring topic's section.
 - **Copying.** No tracked text shares eight or more words in a row with the library.

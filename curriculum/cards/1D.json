@@ -1213,7 +1213,7 @@
       "kind": "typed",
       "prompt": "In the citric acid cycle, isocitrate loses CO2 and electrons to become which five-carbon molecule?",
       "answer": "Alpha-ketoglutarate",
-      "accepted_answers": ["Alpha-ketoglutarate", "α-ketoglutarate", "alpha ketoglutarate", "α ketoglutarate", "a-ketoglutarate", "α-kg", "akg", "alpha-kg", "ketoglutarate", "2-oxoglutarate", "alpha-ketoglutaric acid", "α-ketoglutaric acid", "2-ketoglutarate", "alpha-oxoglutarate", "α-oxoglutarate", "oxoglutarate", "alpha kg", "a-kg", "α kg", "a ketoglutarate", "a kg"],
+      "accepted_answers": ["Alpha-ketoglutarate", "α-ketoglutarate", "alpha ketoglutarate", "α ketoglutarate", "a-ketoglutarate", "α-kg", "akg", "alpha-kg", "ketoglutarate", "2-oxoglutarate", "alpha-ketoglutaric acid", "α-ketoglutaric acid", "2-ketoglutarate", "alpha-oxoglutarate", "α-oxoglutarate", "oxoglutarate", "alpha kg", "a-kg", "α kg", "a ketoglutarate", "a kg", "alpha ketoglutaric acid"],
       "explanation": "This is the first of the cycle's two CO2-releasing steps and it makes NADH.",
       "sources": ["os_7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle", "wp_Citric_acid_cycle"]
     },
@@ -1276,15 +1276,6 @@
       "accepted_answers": ["Succinate dehydrogenase", "sdh", "complex ii", "complex 2", "succinate-coq reductase", "succinate dehydrogenase complex", "succinate dehydrogenase (complex ii)", "complex ii (succinate dehydrogenase)", "succinate dehydrogenase (sdh)"],
       "explanation": "It is also Complex II of the chain. Electrons from its FADH2 go on to ubiquinone.",
       "sources": ["os_7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle", "os_7-4-oxidative-phosphorylation"]
-    },
-    {
-      "id": "1d.co2_releasing_steps",
-      "topic": "citric_acid_cycle",
-      "kind": "reveal",
-      "prompt": "Which two enzymes of the citric acid cycle release CO2?",
-      "answer": "Isocitrate dehydrogenase and the alpha-ketoglutarate dehydrogenase complex.",
-      "explanation": "Both also make NADH, and both are control points.",
-      "sources": ["os_24-2-carbohydrate-metabolism", "os_7-7-regulation-of-cellular-respiration", "wp_Citric_acid_cycle"]
     },
     {
       "id": "1d.cycle_needs_oxygen",
@@ -1742,7 +1733,7 @@
       "kind": "typed",
       "prompt": "Which small lipid-soluble molecule carries electrons to Complex III?",
       "answer": "Coenzyme Q",
-      "accepted_answers": ["Ubiquinone", "coenzyme q", "coq", "coq10", "coenzyme q10", "q", "ubiquinol", "coenzyme-q", "uq", "coqh2", "qh2", "coenzyme q (ubiquinone)", "ubiquinone (coenzyme q)", "ubiquinone (coq)", "coq-10", "coenzyme q-10", "co-q", "co q", "co q10", "q10", "qh₂", "coqh₂"],
+      "accepted_answers": ["Ubiquinone", "coenzyme q", "coq", "coq10", "coenzyme q10", "q", "ubiquinol", "coenzyme-q", "uq", "coqh2", "qh2", "coenzyme q (ubiquinone)", "ubiquinone (coenzyme q)", "ubiquinone (coq)", "coq-10", "coenzyme q-10", "co-q", "co q", "co q10", "q10", "qh₂", "coqh₂", "coenzyme q (coq)", "coenzyme q (coq10)"],
       "explanation": "It moves freely within the membrane and picks up electrons from Complexes I and II. It delivers them in its reduced form, ubiquinol.",
       "sources": ["os_7-4-oxidative-phosphorylation", "os_24-2-carbohydrate-metabolism", "wp_Coenzyme_Q10"]
     },
