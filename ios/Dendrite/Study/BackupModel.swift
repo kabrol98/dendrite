@@ -34,12 +34,23 @@ final class BackupModel {
     private let folder: URL
     private(set) var work: Work?
     private(set) var notice: String?
+    /// Study session records on this iPad that this version cannot read.
+    private(set) var unreadable = 0
     var document: BackupDocument?
     var pending: Pending?
 
     init(study: StudyModel, folder: URL = workFolder) {
         self.study = study
         self.folder = folder
+    }
+
+    func countUnreadable() { unreadable = (try? study.store.bank().unreadable) ?? 0 }
+
+    /// `nil` when there is nothing to say.
+    static func unreadableNote(_ count: Int, _ place: String) -> String? {
+        if count == 0 { return nil }
+        return "This version of Dendrite can’t read \(count) study session \(count == 1 ? "record" : "records") \(place). "
+            + "\(count == 1 ? "It’s" : "They’re") kept, but not shown. Everything else works as usual."
     }
 
     // MARK: Saving
@@ -100,6 +111,7 @@ final class BackupModel {
         guard let pending else { return }
         self.pending = nil
         do { try study.restore(pending.backup) } catch { notice = Self.message(for: error) }
+        countUnreadable()
     }
 
     static func message(for error: any Error) -> String {

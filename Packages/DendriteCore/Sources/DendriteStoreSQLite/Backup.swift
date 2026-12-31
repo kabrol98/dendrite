@@ -136,7 +136,7 @@ extension SQLiteStudyStore {
         }
         summary.unreadable = bank.unreadable
         summary.answers += bank.uses.count { $0.optionID != nil }
-        summary.latestActivity = (snapshot.observations.map(\.recorded) + messages.map(\.sent) + bank.uses.map(\.used) + bank.flags.values)
+        summary.latestActivity = (snapshot.observations.map(\.recorded) + messages.map(\.sent) + bank.uses.map(\.used) + bank.flags.values.filter { $0 != BankSnapshot.unknownTime })
             .max { $0.millisecondsSince1970 < $1.millisecondsSince1970 }
         return summary
     }

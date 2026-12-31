@@ -3,10 +3,10 @@
 python3 fixtures/check_questions.py              check the real files
 python3 fixtures/check_questions.py --self-test  prove each rule catches a broken file
 
-StarterQuestions.swift applies most of these rules too. Repeated fields, hints that give the answer away, answer positions
-and changes to released questions are only checked here.
+StarterQuestions.swift applies most of these rules too. Repeated fields, hints that give the answer away, answer positions,
+most ways to name an option by its letter and changes to released questions are only checked here.
 
-Released questions are read from the v* tags. Changing one's options or key fails until curriculum/question_changes.json
+Released questions are read from the v* tags. Changing one's prompt, options or key fails until curriculum/question_changes.json
 gives the reason, as described in curriculum/questions.md.
 """
 import copy
@@ -28,7 +28,14 @@ TARGET = 5
 FILE = {"schema_version", "content_status", "category", "sources", "questions"}
 QUESTION = {"id", "topic", "subtopic", "prompt", "options", "key", "hint", "explanation", "sources"}
 BY_LETTER = re.compile(r"\b([Oo]ption|[Cc]hoice|[Aa]nswer)s? \(?[A-D]\b|(?i:\b(all|none) of the above\b)"
-                       r"|\b(?i:(answer|option|choice)s?( is| are|:)) ([\"“(]?[A-D]|\([a-d])(?=\s*($|[.,;:!?)\"”]|because\b|since\b))")
+                       r"|\b(?i:(answer|option|choice)s?( is| are|:)) ([\"“(]?[A-D]|\([a-d])(?=\s*($|[.,;:!?)\"”]|because\b|since\b))"
+                       r"|\b(?i:(answer|option|choice)s? (must|should|has to|have to|can only|could only|would) be) ([\"“(]?[A-D]|\([a-d])(?=\s*($|[.,;:!?)\"”]|because\b|since\b))")
+# "C is correct" and "A and B are both wrong", but only where a clause starts, so that "vitamin C is correct" is left alone.
+LETTER = r"\(?[A-D]\)?"
+CLAUSE = r"(?:^|[.;:!?]\s+|,\s+(?:(?:and|but|or|so)\s+)?|\b(?i:so|because|since|that|why|but|while|whereas|only|both|thus|therefore|hence|then|if|whether)\s+)"
+VERDICT = r"\s+(?:(?:both|all|also|not|clearly|therefore|still|the)\s+)*(?:correct|incorrect|right|wrong|true|false|best)\b"
+LETTER_VERDICT = re.compile(CLAUSE + rf"(?:{LETTER}\s+(?:is|was|must be|cannot be|can't be|can’t be)"
+                            rf"|{LETTER}(?:,\s+{LETTER})*,?\s+(?:and|or|nor)\s+{LETTER}\s+(?:are|were|is|must be|cannot be))" + VERDICT)
 
 
 def fold(text):
@@ -101,7 +108,7 @@ def problems(syllabus, files):
             texts = [question[f] for f in ("subtopic", "prompt", "hint", "explanation")] + list(options.values())
             if not all(map(usable, texts)):
                 out.append(f"{where}: blank, untrimmed or oversized text, or a link in the text")
-            elif any(map(BY_LETTER.search, texts)):
+            elif any(map(BY_LETTER.search, texts)) or any(map(LETTER_VERDICT.search, texts)):
                 out.append(f"{where}: name an option by its content, not its letter")
             answer = re.escape(fold(options[key]).lower())
             if re.search(r"(?<!\w)" + answer + r"(?!\w)", fold(question["hint"]).lower()):
@@ -148,9 +155,11 @@ def released():
 
 
 def change_problems(old, new, reasons):
-    """Stored answers hold only an option's letter, so moving or rewording options can change what an old answer meant."""
-    changed = {i for i in old.keys() & new.keys() if any(old[i][f] != new[i][f] for f in ("options", "key"))}
-    return ([f"question {i}: options or key differ from the released ones. Use a new ID, or give the reason in curriculum/question_changes.json"
+    """Stored answers hold only an option's letter, so a new prompt or new options can change what an old answer meant."""
+    def meaning(question):
+        return unpunctuated(question["prompt"]).lower(), question["options"], question["key"]
+    changed = {i for i in old.keys() & new.keys() if meaning(old[i]) != meaning(new[i])}
+    return ([f"question {i}: prompt, options or key differ from the released ones. Use a new ID, or give the reason in curriculum/question_changes.json"
              for i in sorted(changed - reasons.keys())]
             + [f"question_changes.json: {i} is not a changed question. Remove it" for i in sorted(reasons.keys() - changed)]
             + [f"question_changes.json: {i} needs a reason" for i, reason in reasons.items() if not usable(reason)])
@@ -200,7 +209,8 @@ def self_test(syllabus):
     broken("needs a source from", lambda f, q: q.update(sources=["w"]))
     broken("same prompt", lambda f, q: q.update(prompt="what is  4 + 4?"))
     broken("over half", lambda f, q: f["questions"].extend(dict(q, id=f"1d.q.n{n}", prompt=f"{n}?") for n in range(12)))
-    for text in ("The answer is C.", "the answer is (b) no, Answer: D", "Correct answer is A because it adds up.", "The answer is (c)."):
+    for text in ("The answer is C.", "the answer is (b) no, Answer: D", "Correct answer is A because it adds up.", "The answer is (c).",
+                 "C is correct.", "The answer must be C.", "A and B are both wrong.", "Count up, so (C) is right.", "A, B, and D are incorrect."):
         broken("not its letter", lambda f, q: q.update(explanation=text))
     broken("read the same", lambda f, q: q["options"].update(a="7."))
     broken("allowed site", lambda f, q: f["sources"][0].update(url="https://openstax.org/?q=sums"))
@@ -212,17 +222,20 @@ def self_test(syllabus):
         return warnings({"1D": file})
 
     assert accepted(lambda q: q.update(explanation="The answer is B cells, and the choice is A-form DNA.")) == []
+    for text in ("B cells are correct here, and vitamin C is correct for collagen.", "The answer must be B cells.", "Hepatitis B is wrong.",
+                 "Vitamins A and D are both correct.", "C is the symbol for carbon.", "Types A and B are both wrong for an O recipient."):
+        assert accepted(lambda q: q.update(explanation=text)) == []
     assert accepted(lambda q: q["options"].update(a="+7", b="-7", d="0.7")) == []
     assert len(accepted(lambda q: q["options"].update(a="Bb", b="bb"))) == 1
 
     old = by_id({"1D": good})
     assert change_problems(old, old, {}) == [] and change_problems(old, {}, {}) == []
-    for change in (dict(key="a"), dict(options=dict(question["options"], a="7", c="5"), key="a"), dict(options=dict(question["options"], a="five"))):
+    for change in (dict(key="a"), dict(options=dict(question["options"], a="7", c="5"), key="a"), dict(options=dict(question["options"], a="five")), dict(prompt="What is 3 + 5?")):
         new = dict(old, **{"1d.q.sum": dict(question, **change)})
         assert "differ from the released" in change_problems(old, new, {})[0]
         assert change_problems(old, new, {"1d.q.sum": "The key was wrong."}) == []
         assert "needs a reason" in change_problems(old, new, {"1d.q.sum": " "})[0]
-    assert change_problems(old, dict(old, **{"1d.q.sum": dict(question, prompt="Add 3 and 4.", hint="Add.")}), {}) == []
+    assert change_problems(old, dict(old, **{"1d.q.sum": dict(question, prompt="what is  3 + 4", hint="Add.")}), {}) == []
     assert "Remove it" in change_problems(old, old, {"1d.q.sum": "Old news."})[0]
     strict_json.self_test()
     print("Self-test passed: every broken file was caught")

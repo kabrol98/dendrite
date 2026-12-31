@@ -292,7 +292,7 @@ private struct OutOfQuestions: View {
 
 // MARK: Report
 
-private struct ReportPage: View {
+struct ReportPage: View {
     let model: PracticeModel
 
     var body: some View {
@@ -367,7 +367,7 @@ private struct ReportPage: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(verbatim: content.subtopic + (item.isNew ? "" : " · Review")).font(.body.weight(.semibold))
                         Text(verbatim: content.prompt)
-                        Text(verbatim: answer(item)).font(.subheadline).foregroundStyle(Color.quiet)
+                        Text(verbatim: Self.answer(item)).font(.subheadline).foregroundStyle(Color.quiet)
                     }
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityElement(children: .combine)
@@ -381,13 +381,14 @@ private struct ReportPage: View {
         .accessibilityElement(children: .contain)
     }
 
-    private func answer(_ item: SessionReport.Item) -> String {
+    /// Labels, because an option can be a whole sentence with its own capital and full stop.
+    static func answer(_ item: SessionReport.Item) -> String {
         func text(_ id: String) -> String { item.question.content.options.first { $0.id == id }?.text ?? "" }
         let key = text(item.question.content.keyID)
         return switch item.result {
-        case .right: "You answered \(key)."
-        case .helped: "You answered \(key), after a hint."
-        case .wrong: "You answered \(text(item.optionID)). The answer is \(key)."
+        case .right: "Your answer: \(key)"
+        case .helped: "Your answer, after a hint: \(key)"
+        case .wrong: "Your answer: \(text(item.optionID))\nCorrect answer: \(key)"
         }
     }
 }

@@ -315,6 +315,74 @@ import Testing
         #expect(model.report == report && model.screen == .report && model.notice == nil)
     }
 
+    @Test func aRelaunchAfterUndoReturnsToTheSameQuestion() throws {
+        var model = try launch()
+        model.start("enzymes", .five)
+        let first = try #require(model.current?.questionID)
+        model.hide(first)
+        let second = try #require(model.current?.questionID)
+        model.undoHide()
+        model = try launch()
+        #expect(model.current?.questionID == first && model.number == 1, "even before the hint")
+        model.showHint()
+        // The time runs out before she answers.
+        clock.advance(minutes: 6)
+        model.pause()
+        model = try launch()
+        #expect(model.current?.questionID == first && model.current?.wasHinted == true && model.millisecondsLeft == 0)
+        try answer(model)
+        model = try launch()
+        #expect(model.current?.questionID == first && model.current?.optionID != nil)
+        model.next()
+        #expect(model.report?.items.map(\.question.id) == [first] && model.report?.items.map(\.result) == [.helped])
+        #expect(model.report?.onlyHinted.isEmpty == true && model.report?.left == .init(unused: 7, waiting: 1))
+
+        // A place from a finished session is not used, and moving on clears it.
+        model.closeReport()
+        model.start("enzymes", .five)
+        #expect(try launch().current?.questionID == second)
+        try answer(model)
+        model.hide(second)
+        let third = model.current?.questionID
+        model.undoHide()
+        #expect(try launch().current?.questionID == second)
+        model.next()
+        #expect(model.current?.questionID == third)
+        #expect(try launch().current?.questionID == third)
+    }
+
+    @Test func theReportLabelsAnswersInsteadOfJoiningThemToASentence() throws {
+        let model = try launch()
+        model.start("enzymes", .five)
+        try answer(model)
+        model.next()
+        try answer(model, hint: true)
+        model.next()
+        try answer(model, right: false)
+        model.finish()
+        #expect(model.report?.items.map(ReportPage.answer) == ["Your answer: 11", "Your answer, after a hint: 12", "Your answer: 10\nCorrect answer: 13"])
+    }
+
+    @Test func backupsSayWhenRecordsOnThisIPadCannotBeRead() throws {
+        let model = try launch()
+        model.start("enzymes", .five)
+        try answer(model)
+        let study = try study(), backup = BackupModel(study: study, folder: folder)
+        backup.countUnreadable()
+        #expect(backup.unreadable == 0 && BackupModel.unreadableNote(0, "on this iPad") == nil)
+        try edit("UPDATE bank_uses SET option_id = 'e'")
+        backup.countUnreadable()
+        #expect(backup.unreadable == 1 && !study.saveFailed)
+        #expect(BackupModel.unreadableNote(1, "on this iPad") == "This version of Dendrite can’t read 1 study session record on this iPad. It’s kept, but not shown. Everything else works as usual.")
+        #expect(BackupModel.unreadableNote(2, "in the backup")?.contains("2 study session records in the backup. They’re kept") == true)
+
+        // Going on with the open session leaves that row as it was.
+        let resumed = try launch()
+        while resumed.screen == .question { try answer(resumed); resumed.next() }
+        #expect(resumed.bank.record.uses.count == 7)
+        #expect(try study.store.bank().unreadable == 1)
+    }
+
     @Test func hidingTheOnlyAnswerIsNotCalledAnsweringNothing() throws {
         let model = try launch()
         model.start("enzymes", .five)

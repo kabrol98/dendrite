@@ -17,13 +17,13 @@ Multiple-choice questions stored on the iPad and practiced in sessions on one to
 | Looks wrong | Hides the question everywhere and leaves it out of every result until it is brought back. Undo in the notice returns to it. |
 | Next step | One of five, chosen from the answers in `SessionReport.nextStep`. |
 
-An open session is saved at every step, including an opened hint, and continues after a relaunch. Whether an answer was right is worked out from the question's key each time, so correcting a key corrects old results.
+An open session is saved at every step, including an opened hint, and continues after a relaunch on the question she was on. Whether an answer was right is worked out from the question's key each time, so correcting a key corrects old results.
 
 ## Storage
 
 Migration `v4-question-bank` adds four tables and changes no others: `bank_questions`, `bank_flags`, `bank_sessions` and `bank_uses`. All are in backups. A backup from before them restores with an empty bank, then gets the shipped questions.
 
-A row this version cannot read is left out of sessions but stays in the file, and is replaced if the app ships that question. It never stops the app, a backup or a restore. Before a restore the student sees how many such rows the backup has. Other damage to a backup is still refused.
+A row this version cannot read is left out of sessions but stays in the file, and is replaced if the app ships that question. An answer like that is never asked again in its own session, which would overwrite it, and a question marked as looking wrong stays hidden even if the time of the mark cannot be read. Back up and restore says how many rows this iPad has. Such a row never stops the app, a backup or a restore. Before a restore the student sees how many such rows the backup has. Other damage to a backup is still refused.
 
 `topic_id` is a syllabus ID with no link to `topics`, which holds the topics the student edits. For the same reason session answers are not in `study_events`, so Progress, prep goals and the tutor do not see them yet.
 

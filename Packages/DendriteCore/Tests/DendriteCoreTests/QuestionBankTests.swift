@@ -81,6 +81,28 @@ func fillBank(_ store: some StudyStore) throws {
         }
     }
 
+    /// Asking the question again in the same session would replace the row.
+    @Test func anUnreadableAnswerInAnOpenSessionIsNotOverwritten() throws {
+        let file = try TemporaryDatabase(), store = try SQLiteStudyStore(path: file.path)
+        try store.saveStarterQuestions([sum("q1"), sum("q2")])
+        try store.saveSession(session(), use: QuestionUse(sessionID: "s", questionID: "q1", optionID: "a", used: noon(1)))
+        try store.database.write { try $0.execute(sql: "UPDATE bank_uses SET option_id = 'e'") }
+        var record = try store.bank()
+        #expect(record.unreadable == 1 && record.unreadableUses == ["s": ["q1"]] && record.uses.isEmpty)
+        #expect(QuestionBank(record).next(in: session(), at: noon(1)) == .question(sum("q2")))
+        #expect(QuestionBank(record).next(in: session("s2"), at: noon(1)) == .question(sum("q1")), "another session has its own row")
+        record.save(session(), use: QuestionUse(sessionID: "s", questionID: "q2", optionID: "a", used: noon(1)))
+        #expect(QuestionBank(record).next(in: session(), at: noon(1)) == .nothingLeft)
+    }
+
+    @Test func aFlagWithoutATimeIsNotTheLatestActivity() throws {
+        let file = try TemporaryDatabase(), store = try SQLiteStudyStore(path: file.path)
+        try store.saveStarterQuestions([sum("q1")])
+        try store.setFlag("q1", noon(1))
+        try store.database.write { try $0.execute(sql: "UPDATE bank_flags SET flagged_day = ''") }
+        #expect(try QuestionBank(store.bank()).hidden.map(\.id) == ["q1"] && store.summary().latestActivity == nil)
+    }
+
     /// The upgrade every student goes through: version 3 files keep every row.
     @Test func theMigrationOnlyAddsTables() throws {
         let file = try TemporaryDatabase()

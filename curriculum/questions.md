@@ -56,8 +56,8 @@ Text is plain, trimmed and holds no links. Never name an option by its letter, a
 
 ## Changing a file that has shipped
 
-- **Fix wording** of the prompt, hint or explanation under the same ID.
-- **Fix options or a wrong key** under the same ID only if each letter still means the same thing. Stored answers hold the letter, and are scored again by the new key. The check compares every question with the release tags and stops on a change like this until [`question_changes.json`](question_changes.json) gives the ID and the reason, such as `{"1a.q.small_sum": "The key was wrong."}`. After the next release the check asks for the entry to be removed.
+- **Fix wording** of the hint or explanation under the same ID. The same goes for capitals, spacing and punctuation in the prompt.
+- **Fix the prompt, options or a wrong key** under the same ID only if it still asks the same thing and each letter still means the same thing. Stored answers hold the letter, and are scored again by the new key. The check compares every question with the release tags and stops on a change like this until [`question_changes.json`](question_changes.json) gives the ID and the reason, such as `{"1a.q.small_sum": "The key was wrong."}`. After the next release the check asks for the entry to be removed.
 - **Ask something else** under a new ID.
 - **Withdraw a question** by deleting it. The app stops showing it and leaves it out of results. Her answers stay stored, and return if the question does.
 
