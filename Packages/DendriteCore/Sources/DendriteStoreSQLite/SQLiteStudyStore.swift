@@ -3,45 +3,51 @@ import Foundation
 import GRDB
 
 public final class SQLiteStudyStore: StudyStore {
-    private let database: DatabaseQueue
+    let database: DatabaseQueue
 
     /// Opens or creates the file and migrates it to the current schema.
-    public init(path: String) throws {
+    public convenience init(path: String) throws {
         var configuration = Configuration()
         // Overwrite deleted content with zeros instead of leaving it in free pages.
         configuration.prepareDatabase { db in try db.execute(sql: "PRAGMA secure_delete = ON") }
-        database = try DatabaseQueue(path: path, configuration: configuration)
+        try self.init(migrating: DatabaseQueue(path: path, configuration: configuration))
+    }
+
+    init(migrating database: DatabaseQueue) throws {
+        self.database = database
         guard try !database.read(Schema.migrator.hasBeenSuperseded) else {
             throw StudyStoreError.newerSchema
         }
         try Schema.migrator.migrate(database)
     }
 
+    func close() { try? database.close() }
+
     // MARK: Reading
 
-    public func snapshot() throws -> StudySnapshot {
-        try database.read { db in
-            let topics = try Row.fetchAll(db, sql: "SELECT * FROM topics ORDER BY position").map { row in
-                Topic(
-                    id: row["id"], aliases: try Self.strings(row["aliases"]),
-                    sectionTags: try Self.strings(row["section_tags"]))
-            }
-            let edges = try Row.fetchAll(db, sql: "SELECT * FROM edges ORDER BY position").map { row in
-                TopicEdge(from: row["from_id"], predicate: row["predicate"], to: row["to_id"])
-            }
-            let cards = try Row.fetchAll(db, sql: "SELECT * FROM review_cards ORDER BY rowid").map { row in
-                let id: String = row["id"]
-                return ReviewCard(
-                    id: id, topicID: row["topic_id"],
-                    direction: try Self.value(row["direction"], in: id), skill: row["skill"])
-            }
-            let observations = try Row.fetchAll(db, sql: """
-                SELECT * FROM study_events LEFT JOIN attempts ON attempts.event_id = study_events.id
-                ORDER BY study_events.sequence
-                """).map(Self.observation)
-            return StudySnapshot(
-                curriculum: Curriculum(topics: topics, edges: edges), cards: cards, observations: observations)
+    public func snapshot() throws -> StudySnapshot { try database.read(Self.snapshot) }
+
+    static func snapshot(_ db: Database) throws -> StudySnapshot {
+        let topics = try Row.fetchAll(db, sql: "SELECT * FROM topics ORDER BY position").map { row in
+            Topic(
+                id: row["id"], aliases: try Self.strings(row["aliases"]),
+                sectionTags: try Self.strings(row["section_tags"]))
         }
+        let edges = try Row.fetchAll(db, sql: "SELECT * FROM edges ORDER BY position").map { row in
+            TopicEdge(from: row["from_id"], predicate: row["predicate"], to: row["to_id"])
+        }
+        let cards = try Row.fetchAll(db, sql: "SELECT * FROM review_cards ORDER BY rowid").map { row in
+            let id: String = row["id"]
+            return ReviewCard(
+                id: id, topicID: row["topic_id"],
+                direction: try Self.value(row["direction"], in: id), skill: row["skill"])
+        }
+        let observations = try Row.fetchAll(db, sql: """
+            SELECT * FROM study_events LEFT JOIN attempts ON attempts.event_id = study_events.id
+            ORDER BY study_events.sequence
+            """).map(Self.observation)
+        return StudySnapshot(
+            curriculum: Curriculum(topics: topics, edges: edges), cards: cards, observations: observations)
     }
 
     private static func observation(_ row: Row) throws -> StudyObservation {
@@ -244,11 +250,11 @@ public final class SQLiteStudyStore: StudyStore {
     }
 
     public func deleteAll() throws {
-        try database.write { db in
-            for table in ["messages", "settings", "attempts", "study_events", "review_cards", "edges", "topics"] {
-                try db.execute(sql: "DELETE FROM \(table)")
-            }
-        }
+        try database.write(Self.deleteEverything)
+    }
+
+    static func deleteEverything(_ db: Database) throws {
+        for (table, _, _) in Schema.contents.reversed() { try db.execute(sql: "DELETE FROM \(table)") }
     }
 
     // MARK: Settings and messages
@@ -274,14 +280,15 @@ public final class SQLiteStudyStore: StudyStore {
         try database.read { db in
             try Row.fetchAll(
                 db, sql: "SELECT * FROM messages WHERE conversation_id = ? ORDER BY sequence", arguments: [conversationID]
-            ).map { row in
-                let id: String = row["id"]
-                return ChatMessage(
-                    id: id, conversationID: row["conversation_id"], role: try Self.value(row["role"], in: id),
-                    text: row["text"], status: try Self.value(row["status"], in: id),
-                    sent: try Self.moment(row, "sent", in: id))
-            }
+            ).map(Self.message)
         }
+    }
+
+    static func message(_ row: Row) throws -> ChatMessage {
+        let id: String = row["id"]
+        return ChatMessage(
+            id: id, conversationID: row["conversation_id"], role: try value(row["role"], in: id),
+            text: row["text"], status: try value(row["status"], in: id), sent: try moment(row, "sent", in: id))
     }
 
     public func saveMessages(_ messages: [ChatMessage]) throws {
