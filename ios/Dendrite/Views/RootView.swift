@@ -69,6 +69,7 @@ final class Navigation {
     lazy var practice = PracticeModel(study: study)
     lazy var facts = FactModel(study: study, exams: exams)
     lazy var topUps = TopUpModel(study: study, practice: practice, account: account)
+    lazy var strengths = TopicStrengthModel(study: study, sessions: practice, facts: facts, exams: exams)
 
     private var chats: [String: QuestionChat] = [:]
 
@@ -237,7 +238,7 @@ struct RootView: View {
             TutorView(study: study, account: account, tutor: navigation.lesson == .operons ? operons : tutor, lessons: [tutor, operons], sessions: practice)
                 .id(navigation.lesson)
         case .recall: RecallView(study: study, structure: structure, code: code, drawing: drawing, facts: facts)
-        case .progress: if navigation.showsTopics { TopicsScreen(study: study) } else { ProgressScreen(study: study, facts: facts) }
+        case .progress: if navigation.showsTopics { TopicsScreen(study: study) } else { ProgressScreen(study: study, facts: facts, strengths: models.strengths) }
         }
     }
 }

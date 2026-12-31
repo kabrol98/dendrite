@@ -51,6 +51,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/SessionGenerator`, `Study/SessionPrompt` | [Makes source-checked questions](../docs/tasks/002-study-sessions.md) |
 | `Study/TopUpModel` | [Adds those questions to the bank](../docs/tasks/007-question-top-ups.md), within a limit |
 | `Study/TopUpLedger` | The switch and the limits, in a file outside the study data |
+| `Study/TopicStrengthModel` | [Stronger and weaker topics, and videos to rewatch](../docs/learning.md#stronger-and-weaker-topics) |
 | `Study/PracticeModel`, `Study/StarterBank` | [Study sessions on the question bank](../docs/tasks/003-question-bank.md). Hidden while no questions ship |
 | `Views/` | Garden screens. `Theme` has the colors and type, `MoleculeView` draws structures |
 | `SignIn/SignInFlow`, `OAuth`, `IDToken` | Sign-in steps, OAuth requests, ID token verification |

@@ -192,8 +192,9 @@ final class StudyModel {
         return curriculum.topics.filter { !logged.contains($0.id) }
     }
 
+    /// Uses the topic that has this title and passes `fits`, or else adds one.
     @discardableResult
-    func logLesson(_ title: String, on date: Date? = nil) -> Bool {
+    func logLesson(_ title: String, on date: Date? = nil, where fits: (Topic) -> Bool = { _ in true }) -> Bool {
         let title = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !title.isEmpty else { return false }
         let recorded = now()
@@ -201,7 +202,7 @@ final class StudyModel {
         let occurred = date.map { StudyMoment(min($0, recorded.instant), in: zone) } ?? recorded
         var updated = curriculum
         let topicID: String
-        if let match = topic(named: title) {
+        if let match = topic(named: title, where: fits) {
             topicID = match.id
         } else {
             topicID = "user." + UUID().uuidString.lowercased()

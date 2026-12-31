@@ -52,11 +52,88 @@ The text and the list of cards or questions are saved with the goal, so it stays
 
 If an earlier exam is added, the later exam's goals are set again when its turn comes, unless one was dismissed or has progress. Past exams list only the goals that were done.
 
+## Stronger and weaker topics
+
+Progress labels each of the 139 broad topics. `TopicStrengths` in DendriteCore works the labels out from the saved records every time. Only dismissed rewatch suggestions are stored, as a setting. A model never sets one. Narrower topics count towards their broad topic.
+
+### Which answers count
+
+An answer counts if it was given without help, the first time that question or card came up that day. That covers study session questions, lesson questions, typed fact cards and typed amino acid cards. For a card:
+
+- "Show answer" counts as not right, because the answer wasn't recalled.
+- At least 6 hours must have passed since it last came up, so a retry just after midnight doesn't replace a miss. This is only for cards: a question answered right never comes back, so its answer has to count.
+
+These don't count:
+
+- an answer after a hint, or after the answer was shown
+- a skip, or a rating the student gave, including "I was right"
+- fact cards that aren't in the reviews: skipped with "I know this already", or removed
+- anything hidden with "Looks wrong", and questions or cards that no longer ship
+
+An answer is marked by the question's current key. A question with corrected wording keeps its answers; one that asks something else has a new ID and starts empty.
+
+### Working out a label by hand
+
+1. Take the latest answer that counts for each question and each card in the topic. A question answered twice counts once.
+2. Keep the 10 most recent questions and the 10 most recent cards.
+3. Work out the share that is right, questions and cards together. With 5 or more questions, or with 3 or 4 that are all wrong, also work out the share for the questions alone, and use the lower of the two. Cards then can't hide missed questions.
+
+| Label | Rule |
+|---|---|
+| Not enough yet | Fewer than 5 questions and cards |
+| Needs work | Under 60% right |
+| Strong | 80% or more, and right answers on at least two different days |
+| Right so far | 80% or more on one day, with nothing left to check it on another |
+| Getting there | Anything else |
+
+For Strong, count the days of only the questions and cards kept in step 2 that are right now. All the days each one was right count.
+
+**Nothing left** means every question in the topic is settled or hidden, and no typed card on it is in the reviews. A question answered right without help is settled and doesn't come back. A topic ships with 5 questions, so 5 right on one day is Right so far until there are new ones.
+
+**Different days** means different calendar days, at least 6 hours apart, so studying past midnight is one day. Both days are read in the time zone of the later answer, so travel alone doesn't add one. An answer in a study session belongs to the day the session started, until it is on a later calendar day and at least 6 hours after the start. Then it has its own day.
+
+Answers never expire, because a quiet month doesn't show that something was forgotten. They drop out only when 10 newer ones exist. After 30 days Progress shows the date of the last one.
+
+### Exam mistakes
+
+"Didn't know it" and "Reasoning slip" put a topic on the list of topics to work on. "Misread it" and "Ran out of time" don't, because they could happen on any topic. A mistake is never an answer and never changes a label. It stops counting after any one of these:
+
+- a lesson logged on the topic on a later day than the exam
+- right answers on two different days after the exam
+- 5 different questions or cards answered since the exam, at least 80% of them right. Check this after each answer, using the latest answer to each.
+
+A later miss, a new question, or a card leaving the reviews doesn't bring it back. An exam has no time, so for answers its day lasts until 6 the next morning.
+
+If there is nothing to practice on the topic, Progress says how to clear the mistake and offers "I rewatched it" from the day after the exam.
+
+### What to work on
+
+A topic is listed if it is Needs work, has an open exam mistake, or has a video to rewatch. Needs work comes first, then more exams with a mistake, more mistakes, the lower share from step 3, and syllabus order. Progress shows the first four that have something to do now.
+
+### Rewatching a video
+
+Progress suggests rewatching the course's video when all of these hold:
+
+- At least two different questions or cards are missed, on at least two different days. A question or card stops counting as missed once it is answered right. An open exam mistake counts on the exam's day, however many evenings it took to log.
+- Those days are after the last lesson logged on the topic.
+- The share from step 3 is under 60%, or there are no answers yet.
+- If the student dismissed the suggestion, there is a new miss on a later day than that. That day also lasts until 6 the next morning. A dismissal dated after today is ignored.
+
+Dismissing hides only the suggestion. The topic stays listed while it has something to practice.
+
+So one bad session never triggers it, and it goes away once the student logs a rewatch or answers well again. A logged lesson matches a topic by its name in the list, by its short name ("Enzymes" for "How enzymes work"), or by a narrower topic's. A title that matches neither changes nothing, so the "I rewatched it" button is the sure way. The app has no links to videos, so it names only the topic and the last lesson logged.
+
+### Kept apart
+
+- **Coverage** is any topic with a logged lesson or any practice, right or wrong.
+- **Performance** is the label.
+- **Confidence** is the student's own latest ratings of cards and drawings, shown under each topic in the full list.
+
 ## Mistakes on a practice exam
 
 From the exam's own day, the student can log each question they missed: the exam section, a syllabus topic, one of four reasons (didn't know it, misread it, reasoning slip, ran out of time) and an optional note in their own words. CARS has no topics. The app never asks for the question, because it is copyrighted.
 
-The log is the student's own report. It is not an answer or evidence of recall, so it changes no card, goal or session yet.
+The log is the student's own report. It is not an answer or evidence of recall, so it changes no card, goal or session. It can put a topic on [the list to work on](#exam-mistakes).
 
 `MistakeLog.loggedTopics` in DendriteCore lists each miss that has a topic, for topic strengths. Anything that uses it must follow these rules:
 

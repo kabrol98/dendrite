@@ -38,7 +38,7 @@ final class PracticeModel {
     private(set) var session: PracticeSession?
     private(set) var current: QuestionUse? { didSet { rememberPlace() } }
     private(set) var notice: Notice?
-    /// The topic a finished lesson led here for, selected until the student picks another or leaves.
+    /// The topic a finished lesson or Progress led here for, selected until the student picks another or leaves.
     private(set) var suggestedTopicID: String?
     /// Moves on when the app returns, so topics show what is due today.
     private(set) var now: StudyMoment

@@ -4,6 +4,7 @@ import SwiftUI
 struct ProgressScreen: View {
     let study: StudyModel
     let facts: FactModel
+    let strengths: TopicStrengthModel
     @Environment(Navigation.self) private var navigation
     /// A lesson whose removal would also delete connections, waiting for a yes.
     @State private var removing: StudyObservation?
@@ -11,12 +12,13 @@ struct ProgressScreen: View {
     var body: some View {
         Page {
             Text("Progress").font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
+            TopicStrengthCard(model: strengths)
             Columns { lessons } trailing: { recall }
             Columns { drawings } trailing: { upcoming }
             if facts.hasCards { Columns { factCards } trailing: { topics } } else { topics }
         }
         // Cards can become due while another screen is open.
-        .onAppear { facts.refresh() }
+        .onAppear { facts.refresh(); strengths.appeared() }
     }
 
     private var lessons: some View {
