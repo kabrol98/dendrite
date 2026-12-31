@@ -157,19 +157,19 @@
       ]
     },
     {
-      "id": "1c.q.not_a_simple_repeat",
+      "id": "1c.q.which_tube_is_mushroom",
       "topic": "dna_as_genetic_material",
       "subtopic": "Base composition",
-      "prompt": "DNA was once thought to be too simple to carry information, as if the same four-base unit were repeated over and over. Which finding argues most directly against that idea?",
+      "prompt": "Three tubes hold DNA from the liver of a trout, the sperm of the same trout, and a mushroom. Tubes 1 and 3 each contain 31% A and 31% T. Tube 2 contains 28% A and 28% T. Which tube most likely holds the mushroom DNA?",
       "options": {
-        "a": "The proportions of the four bases are the same in all tissues of one person",
-        "b": "The proportions of the four bases differ between species",
-        "c": "The amount of phosphorus in DNA is high in every species",
-        "d": "The amount of adenine equals the amount of thymine in every species"
+        "a": "Tube 2, because only a trout's DNA has equal amounts of A and T",
+        "b": "Tube 2, because base proportions differ between species but not between tissues",
+        "c": "Tube 1 or 3, because base proportions differ between tissues but not between species",
+        "d": "None can be chosen, because base proportions are the same in all species"
       },
       "key": "b",
-      "hint": "If the same four-base unit were repeated, how much of each base would every DNA sample have?",
-      "explanation": "A repeated four-base unit would give every sample 25% of each base. Finding proportions that aren't equal, and that vary from species to species, rules that out. Equal adenine and thymine doesn't help, because a simple repeat would also have equal amounts of them.",
+      "hint": "Which two samples should match, and why?",
+      "explanation": "All the tissues of one animal carry the same DNA, so liver and sperm should have the same base proportions. Tubes 1 and 3 match, which leaves tube 2 for the mushroom. The proportions vary from one species to another. A and T are equal in every tube, so that can't tell them apart.",
       "sources": [
         "os_bio_14_1"
       ]

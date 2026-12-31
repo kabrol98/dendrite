@@ -320,19 +320,19 @@
       ]
     },
     {
-      "id": "2c.q.athlete_on_testosterone",
+      "id": "2c.q.brain_blind_to_testosterone",
       "topic": "gametes_and_reproduction",
       "subtopic": "Hormone feedback",
-      "prompt": "A healthy man injects large doses of testosterone for months. What happens to his LH and to the testosterone made by his own testes?",
+      "prompt": "An experimental drug keeps the hypothalamus and pituitary from detecting sex hormones. It has no effect on the testes. A healthy man takes it for a month. What happens to his LH and his testosterone?",
       "options": {
-        "a": "Both fall",
-        "b": "Both rise",
-        "c": "LH falls and his own testosterone rises",
-        "d": "LH rises and his own testosterone falls"
+        "a": "Both rise",
+        "b": "Both fall",
+        "c": "LH falls and testosterone rises",
+        "d": "LH rises and testosterone falls"
       },
       "key": "a",
-      "hint": "What do the hypothalamus and pituitary do when they sense plenty of this hormone?",
-      "explanation": "High testosterone in the blood makes the brain release less GnRH and the pituitary less LH. LH is the signal that tells Leydig cells to make testosterone, so the testes make less of their own. LH would rise only if the body sensed too little testosterone.",
+      "hint": "What will the brain conclude about the testosterone level, and how will it respond?",
+      "explanation": "Testosterone normally holds back the release of GnRH and LH. If the brain can't detect it, that brake is gone, so LH rises. LH tells Leydig cells to make testosterone, and the testes still respond, so testosterone rises too. LH would rise while testosterone fell only if the testes were failing.",
       "sources": [
         "os_ap_27_1"
       ]
@@ -356,19 +356,19 @@
       ]
     },
     {
-      "id": "2c.q.hcg_doesnt_work",
+      "id": "2c.q.hcg_without_an_embryo",
       "topic": "gametes_and_reproduction",
       "subtopic": "Early pregnancy",
-      "prompt": "An embryo implants, but the hCG it releases can't bind to its receptor in the ovary. What is most likely to follow?",
+      "prompt": "A person who isn't pregnant is given hCG every day, starting a week after ovulation. What will most likely happen to their next period?",
       "options": {
-        "a": "Progesterone rises, and the uterine lining thickens",
-        "b": "Estrogen surges, and a second egg is released",
-        "c": "The placenta forms at once and replaces the ovary",
-        "d": "Progesterone falls, and the uterine lining is shed"
+        "a": "It will come early, because hCG breaks down the corpus luteum",
+        "b": "It will come on time, because hCG acts only on the placenta",
+        "c": "It will be late, because hCG stops the ovary from making progesterone",
+        "d": "It will be late, because the corpus luteum keeps making progesterone"
       },
       "key": "d",
-      "hint": "What does the ovary make after ovulation, and what normally keeps it going past two weeks?",
-      "explanation": "After ovulation, the corpus luteum makes the progesterone that maintains the uterine lining. It breaks down after 10 to 12 days unless hCG signals it to continue. If the signal fails, progesterone falls and the lining is shed. The placenta takes over progesterone production only weeks later.",
+      "hint": "What does hCG act on, and what does that structure release?",
+      "explanation": "A period starts when the corpus luteum breaks down and progesterone falls. hCG keeps the corpus luteum working, just as it does in early pregnancy, so progesterone stays high and the lining stays in place. Stopping progesterone would bring the period on, not delay it.",
       "sources": [
         "os_ap_28_2",
         "os_ap_27_2",

@@ -211,21 +211,23 @@
       ]
     },
     {
-      "id": "2a.q.lots_of_smooth_er",
+      "id": "2a.q.ribosomes_cut_loose",
       "topic": "organelles",
-      "subtopic": "Structure and function",
-      "prompt": "A gland cell is packed with smooth ER and has little rough ER. What is it most likely to release in large amounts?",
+      "subtopic": "Endoplasmic reticulum",
+      "prompt": "A drug keeps ribosomes from attaching to the ER, but the ribosomes can still make protein. Which protein should be affected the least?",
       "options": {
-        "a": "A protein hormone",
-        "b": "A digestive enzyme",
-        "c": "A steroid hormone",
-        "d": "An antibody"
+        "a": "A channel that sits in the plasma membrane",
+        "b": "An enzyme that breaks down glucose in the cytosol",
+        "c": "An antibody that is released into the blood",
+        "d": "A digestive enzyme that is released into the gut"
       },
-      "key": "c",
-      "hint": "Which kind of molecule is made on membranes that have no ribosomes?",
-      "explanation": "Smooth ER makes lipids, and steroid hormones are lipids. Protein hormones, digestive enzymes and antibodies are all exported proteins. A cell that releases a lot of any of these needs plenty of rough ER, where ribosomes make proteins for export.",
+      "key": "b",
+      "hint": "Where does each protein do its job, and what route does it take to get there?",
+      "explanation": "Ribosomes on the rough ER make the proteins that go into membranes or leave the cell. Those proteins enter the ER as they are made. An enzyme of the cytosol is made by free ribosomes and stays in the cytosol, so it never needs the ER. A membrane channel doesn't leave the cell, but it still reaches the plasma membrane by way of the ER.",
       "sources": [
-        "os_ap_3_2"
+        "os_ap_3_2",
+        "os_bio_4_3",
+        "os_bio_4_4"
       ]
     },
     {
@@ -415,19 +417,19 @@
       ]
     },
     {
-      "id": "2a.q.torn_cartilage",
+      "id": "2a.q.drug_misses_cartilage",
       "topic": "epithelial_and_connective_tissue",
-      "subtopic": "Connective tissue repair",
-      "prompt": "Damaged articular cartilage, the smooth layer that covers the ends of bones in a joint, heals much more slowly than a broken bone. Which difference between the tissues best explains this?",
+      "subtopic": "Cartilage and its supply",
+      "prompt": "A drug injected into a vein reaches high levels in muscle, bone and skin within minutes. An hour later, there is still very little of it in the smooth cartilage that covers the ends of the bones. Which feature of cartilage best explains this?",
       "options": {
-        "a": "Cartilage has no living cells, so nothing can build new matrix",
-        "b": "Cartilage is an epithelium, so its cells can't make any matrix",
-        "c": "Cartilage has no matrix, so there is nothing for new cells to hold",
-        "d": "Cartilage has no blood vessels, so nutrients arrive by slow diffusion"
+        "a": "It has no living cells, so nothing there can take up the drug",
+        "b": "It is an epithelium, so tight junctions keep the drug out",
+        "c": "It has no matrix, so there is nothing for the drug to enter",
+        "d": "It has no blood vessels, so the drug must diffuse in slowly"
       },
       "key": "d",
-      "hint": "What does healing tissue need delivered, and how does it get there?",
-      "explanation": "Repair needs a steady supply of nutrients. Bone has blood vessels running through it, but articular cartilage has none, so nutrients must diffuse through its matrix to reach the cells. Cartilage does have living cells, the chondrocytes, and they make its matrix.",
+      "hint": "How does anything carried in the blood get into a tissue?",
+      "explanation": "Blood vessels run through muscle, bone and the deeper skin, so the drug arrives quickly. Cartilage has none, so the drug must diffuse through the matrix from its surroundings. Cartilage is a connective tissue. It has plenty of matrix, and living cells called chondrocytes.",
       "sources": [
         "os_ap_4_3",
         "os_ap_9_4",

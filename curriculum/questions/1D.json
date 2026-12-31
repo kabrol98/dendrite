@@ -270,19 +270,19 @@
       ]
     },
     {
-      "id": "1d.q.count_aldoheptoses",
+      "id": "1d.q.count_deoxy_sugars",
       "topic": "carbohydrates",
       "subtopic": "Sugar stereoisomers",
-      "prompt": "An aldoheptose is a seven-carbon sugar with an aldehyde at C1 and a CH₂OH group at C7. Counting only open-chain forms, how many different D-aldoheptoses are possible?",
+      "prompt": "A 2-deoxyaldohexose is a six-carbon sugar with an aldehyde at C1, a CH₂ group at C2 and a CH₂OH group at C6. Counting only open-chain forms, how many different D sugars fit this description?",
       "options": {
-        "a": "8",
-        "b": "16",
-        "c": "32",
-        "d": "64"
+        "a": "2",
+        "b": "4",
+        "c": "8",
+        "d": "16"
       },
       "key": "b",
       "hint": "Count the chirality centers first. Then ask what the D label fixes.",
-      "explanation": "C2 through C6 are chirality centers, so there are 2⁵ = 32 stereoisomers. They form 16 mirror-image pairs, with one D sugar in each pair, so 16 are D sugars. Answering 32 counts the L sugars too.",
+      "explanation": "C2 holds two hydrogens, so it isn't a chirality center. That leaves C3, C4 and C5, which give 2³ = 8 stereoisomers. They form four mirror-image pairs with one D sugar in each, so 4 are D sugars. Answering 8 counts the L sugars too, or counts C2 as a center.",
       "sources": [
         "os_org_25_4",
         "os_org_25_3"
@@ -547,19 +547,19 @@
       ]
     },
     {
-      "id": "1d.q.complex_four_blocked",
+      "id": "1d.q.detour_around_complex_four",
       "topic": "oxidative_phosphorylation",
       "subtopic": "Poisoning of respiration",
-      "prompt": "Cyanide blocks complex IV. What would you expect in mitochondria soon after they are exposed to it?",
+      "prompt": "Researchers give mitochondria an extra enzyme that passes electrons from ubiquinone straight to oxygen without pumping protons. They then block complex IV. If NADH is the fuel, what happens?",
       "options": {
-        "a": "Cytochrome c loses its electrons, and the proton gradient grows",
-        "b": "Complex II starts passing electrons to oxygen in its place",
-        "c": "ATP synthase speeds up to make up for the lost pumping",
-        "d": "Cytochrome c holds on to its electrons, and ATP synthesis falls"
+        "a": "Oxygen use stops, and so does ATP synthesis",
+        "b": "Oxygen use continues, but no ATP is made",
+        "c": "Oxygen use continues, and some ATP is made",
+        "d": "Oxygen use continues, and ATP synthesis is as fast as before"
       },
-      "key": "d",
-      "hint": "Picture a line of buckets being passed along when the last person stops taking them.",
-      "explanation": "Cytochrome c hands its electrons to complex IV. With that step blocked, the electrons have nowhere to go, the carriers before it back up and proton pumping stops. The gradient that drives ATP synthase then runs down, so the enzyme slows. It can't make up for the loss.",
+      "key": "c",
+      "hint": "Trace the electrons from NADH to oxygen. Which proton pumps do they still pass through?",
+      "explanation": "Electrons from NADH enter at complex I, pass to ubiquinone and then take the new route to oxygen, so oxygen is still used. Complex I still pumps protons, which keeps up a smaller gradient and lets ATP synthase make some ATP. Complexes III and IV pump nothing, because no electrons flow through them. That is why ATP synthesis is slower than before.",
       "sources": [
         "os_bio_7_4"
       ]
@@ -937,19 +937,19 @@
       ]
     },
     {
-      "id": "1d.q.glucagon_making_tumor",
+      "id": "1d.q.receptors_always_on",
       "topic": "metabolic_regulation",
       "subtopic": "Feedback control",
-      "prompt": "A tumor releases glucagon no matter how high blood glucose is. The rest of the body works normally. Compared with a healthy person, what would you expect?",
+      "prompt": "A mutation keeps the glucagon receptors on a person's liver cells switched on, even with no glucagon present. The pancreas works normally. Compared with a healthy person, what would you expect?",
       "options": {
-        "a": "Higher blood glucose and less liver glycogen",
-        "b": "Higher blood glucose and more liver glycogen",
-        "c": "Lower blood glucose and less liver glycogen",
-        "d": "Lower blood glucose and more liver glycogen"
+        "a": "Higher blood glucose, and less glucagon released",
+        "b": "Higher blood glucose, and more glucagon released",
+        "c": "Lower blood glucose, and less glucagon released",
+        "d": "Lower blood glucose, and more glucagon released"
       },
       "key": "a",
-      "hint": "What does the hormone tell the liver to do, and what would normally stop its release?",
-      "explanation": "Glucagon makes the liver break down glycogen and release glucose, so the store shrinks while blood glucose rises. Normally, the higher glucose would shut off glucagon. The tumor ignores that signal. High glucose together with more glycogen would fit extra glucose intake, not extra glucagon.",
+      "hint": "First ask what the liver does when these receptors are on. Then ask how a normal pancreas responds to the result.",
+      "explanation": "The liver acts as if glucagon were always present, so it keeps breaking down glycogen and releasing glucose, and blood glucose rises. The pancreas senses the high glucose and releases less glucagon. That normal feedback can't switch the liver off, because these receptors no longer need the hormone.",
       "sources": [
         "os_ap_17_9",
         "os_ap_24_5"

@@ -329,19 +329,19 @@
       ]
     },
     {
-      "id": "5a.q.more_soluble_in_acid",
+      "id": "5a.q.two_salts_in_acid",
       "topic": "solubility",
       "subtopic": "Solubility and pH",
-      "prompt": "A few drops of nitric acid are added to a saturated solution of each salt, with excess solid present. HF and carbonic acid are weak acids, and HBr, HCl and HI are strong. Which salt dissolves noticeably more?",
+      "prompt": "MX and MZ are slightly soluble salts of the same metal ion, M⁺. HX is a strong acid, and HZ is a weak acid with a pKa of 5.0. Each salt sits in water at pH 7 with excess solid. A strong acid that forms no solid with M⁺ is added until the pH is 3. What happens?",
       "options": {
-        "a": "Silver bromide, AgBr",
-        "b": "Silver chloride, AgCl",
-        "c": "Lead(II) iodide, PbI₂",
-        "d": "Strontium fluoride, SrF₂"
+        "a": "More MX dissolves, and MZ hardly changes",
+        "b": "Much more of both salts dissolves",
+        "c": "More MZ dissolves, and MX hardly changes",
+        "d": "Neither changes, because M⁺ doesn't react with acid"
       },
-      "key": "d",
-      "hint": "What could added acid react with in these solutions? Look at each negative ion as a possible base.",
-      "explanation": "Fluoride is the conjugate base of a weak acid, so added H₃O⁺ turns some of it into HF. That removes a product of the dissolving equilibrium, and more SrF₂ dissolves to replace it. Bromide, chloride and iodide come from strong acids. They are such weak bases that acid barely affects them.",
+      "key": "c",
+      "hint": "What could the added acid react with in each solution?",
+      "explanation": "Z⁻ is the conjugate base of a weak acid. At pH 3, well below the pKa of HZ, most Z⁻ picks up H⁺ and becomes HZ. That removes a product of the dissolving equilibrium, so more MZ dissolves. X⁻ comes from a strong acid and is too weak a base to pick up H⁺, so MX is barely affected. It is true that M⁺ doesn't react, but only one of the two ions has to.",
       "sources": [
         "os_chem_15_3"
       ]

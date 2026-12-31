@@ -34,6 +34,11 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure"
     },
     {
+      "id": "os_ap_6_4",
+      "title": "Anatomy and Physiology 2e, 6.4 Bone Formation and Development",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-4-bone-formation-and-development"
+    },
+    {
       "id": "os_ap_6_6",
       "title": "Anatomy and Physiology 2e, 6.6 Exercise, Nutrition, Hormones, and Bone Tissue",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-6-exercise-nutrition-hormones-and-bone-tissue"
@@ -530,19 +535,19 @@
       ]
     },
     {
-      "id": "3b.q.tracer_in_the_foot",
+      "id": "3b.q.node_above_the_collarbone",
       "topic": "lymphatic_system",
       "subtopic": "Lymph drainage routes",
-      "prompt": "Particles too large to enter blood capillaries are injected under the skin of the right foot. Through which vessel would they first enter the bloodstream?",
+      "prompt": "A stomach tumor sheds cells into nearby lymph vessels. Later, a lymph node just above the left collarbone is swollen with these cells, but the matching node on the right is clear. What best explains why the cells reached the left side?",
       "options": {
-        "a": "The left subclavian vein",
-        "b": "The right subclavian vein",
-        "c": "The right femoral vein",
-        "d": "The hepatic portal vein"
+        "a": "Lymph from the abdomen joins the blood on the left, through the thoracic duct",
+        "b": "Lymph from the abdomen flows into the right lymphatic duct, which crosses to the left",
+        "c": "Lymph always stays on the side of the body where it formed",
+        "d": "Veins from the stomach empty straight into the left subclavian vein"
       },
       "key": "a",
-      "hint": "Trace the lymph up from the leg. Which of the two large ducts does it reach?",
-      "explanation": "Particles this large are carried by lymph. Lymph from both legs flows into the thoracic duct, which empties into the left subclavian vein. The right subclavian vein is tempting because the injection is on the right, but the right lymphatic duct drains only the upper right part of the body.",
+      "hint": "Which large duct collects lymph from below the diaphragm, and where does it end?",
+      "explanation": "The thoracic duct collects lymph from both sides of the body below the diaphragm and empties near the left collarbone, into the left subclavian vein. The right lymphatic duct drains only the upper right part of the body. Lymph can change sides, since the thoracic duct also carries lymph from the right leg. Cells that got straight into a vein would travel in the blood and miss this node.",
       "sources": [
         "os_ap_21_1"
       ]
@@ -844,38 +849,38 @@
       ]
     },
     {
-      "id": "3b.q.testosterone_shots",
+      "id": "3b.q.one_testis_left",
       "topic": "reproductive_system",
       "subtopic": "Hormone feedback in reproduction",
-      "prompt": "A healthy man takes large doses of testosterone for months. His blood testosterone is high, but his sperm count falls. What best explains this?",
+      "prompt": "One testis is removed from a healthy adult rat. Its blood testosterone falls at first, but some weeks later it is close to normal again. What best explains the recovery?",
       "options": {
-        "a": "High testosterone makes the pituitary release too much FSH, which wears out the testes",
-        "b": "High testosterone lowers LH and FSH, so the testes are no longer driven to work",
-        "c": "High testosterone in the blood raises the temperature of the testes too far",
-        "d": "High testosterone turns developing sperm cells back into stem cells in the testes"
+        "a": "LH rises, which drives the other testis to release more",
+        "b": "LH falls, which frees the other testis to release more",
+        "c": "The pituitary begins to make testosterone itself",
+        "d": "The other testis no longer needs LH to make testosterone"
       },
-      "key": "b",
-      "hint": "What does the brain do when blood testosterone is high, and what do the testes need from it?",
-      "explanation": "High testosterone feeds back on the hypothalamus and pituitary, so GnRH, LH and FSH all fall. FSH acts on the Sertoli cells that support sperm, and LH makes the testes produce testosterone of their own, which is normally far more concentrated there than in the blood. Without these signals sperm production slows. FSH falls here. It doesn't rise.",
+      "key": "a",
+      "hint": "How does the brain respond when testosterone falls?",
+      "explanation": "Testosterone normally holds back the release of GnRH and LH. When it falls, that brake eases and LH rises. LH acts on the Leydig cells of the remaining testis, which then release more testosterone. The pituitary sends the signal but doesn't make testosterone.",
       "sources": [
         "os_bio_43_4",
         "os_ap_27_1"
       ]
     },
     {
-      "id": "3b.q.steady_progestin",
+      "id": "3b.q.corpus_luteum_removed",
       "topic": "reproductive_system",
       "subtopic": "Hormone feedback in reproduction",
-      "prompt": "A person takes a progesterone-like drug at a steady dose every day, starting soon after a period ends. Why might they not ovulate that month?",
+      "prompt": "A few days after a monkey ovulates, surgeons remove the corpus luteum. New follicles start to grow much sooner than they normally would. What best explains this?",
       "options": {
-        "a": "The drug makes the uterine lining shed before an egg can be released",
-        "b": "The drug makes the follicle burst early, before its egg is mature",
-        "c": "The drug holds back LH and FSH, so there is no LH surge",
-        "d": "The drug blocks the uterine tube, so the egg stays in the ovary"
+        "a": "LH falls, because the corpus luteum is the main source of LH",
+        "b": "The uterine lining thickens and signals the follicles to grow",
+        "c": "FSH rises, because hormones from the corpus luteum no longer hold it back",
+        "d": "The ovary has more eggs, because the corpus luteum no longer uses them up"
       },
       "key": "c",
-      "hint": "What event directly triggers ovulation, and what does progesterone do to the glands behind it?",
-      "explanation": "Ovulation follows a surge of LH from the pituitary. Progesterone feeds back on the hypothalamus and pituitary and keeps LH and FSH low, as it does naturally after ovulation. Without the surge, the follicle doesn't release its egg. Progesterone maintains the uterine lining. The lining is shed when progesterone falls.",
+      "hint": "What does the corpus luteum release, and what does that do to the pituitary?",
+      "explanation": "The corpus luteum releases progesterone and estrogen. Together they hold back the pituitary, so new follicles don't normally grow while it is active. Without it, FSH rises and starts a new group of follicles. LH comes from the pituitary. The uterine lining is shed when progesterone falls. It doesn't thicken.",
       "sources": [
         "os_ap_27_2",
         "os_bio_43_4"
@@ -936,19 +941,19 @@
       ]
     },
     {
-      "id": "3b.q.washed_out_atp",
+      "id": "3b.q.phosphate_held_by_myosin",
       "topic": "muscle_system",
       "subtopic": "Cross-bridge cycle",
-      "prompt": "A muscle fiber with its membrane removed is contracting in a solution of calcium and ATP. The ATP is then washed out, but the calcium is left in. What happens to the fiber?",
+      "prompt": "A drug lets myosin split ATP but keeps it from releasing the phosphate. A treated muscle fiber has plenty of ATP and calcium. What happens when it is stimulated?",
       "options": {
-        "a": "It relaxes, because myosin lets go of actin when ATP is gone",
-        "b": "It becomes stiff, because myosin can't let go of actin without ATP",
-        "c": "It keeps shortening, because calcium alone can power the cycle",
-        "d": "It relaxes, because calcium leaves troponin when ATP is gone"
+        "a": "It turns stiff, because the heads can't let go of actin",
+        "b": "It pulls as usual, because splitting ATP is what moves actin",
+        "c": "It makes little force, because actin's binding sites stay covered",
+        "d": "It makes little force, because the heads stay cocked"
       },
-      "key": "b",
-      "hint": "Which step of the cycle needs a new ATP to bind: grabbing actin or releasing it?",
-      "explanation": "After each pull, myosin stays attached to actin until a new ATP binds and releases it. Without ATP, the heads stay locked on and the fiber turns stiff. It's natural to link a lack of energy with going limp, but here ATP is what allows the letting go. Calcium exposes the binding sites but doesn't supply the energy.",
+      "key": "d",
+      "hint": "Go around the cross-bridge cycle. What does the head do just after the phosphate leaves?",
+      "explanation": "Splitting ATP cocks the myosin head. The release of phosphate then lets the head grip actin more firmly and swing through its power stroke. If the phosphate stays on, the head stays cocked and doesn't pull. Stiffness comes from a lack of ATP, which leaves heads locked on after the stroke. Calcium is present, so the binding sites are open.",
       "sources": [
         "os_ap_10_3"
       ]
@@ -1029,22 +1034,22 @@
       ]
     },
     {
-      "id": "3b.q.slow_knee",
+      "id": "3b.q.vessels_kept_out",
       "topic": "skeletal_system",
       "subtopic": "Cartilage and bone",
-      "prompt": "A skier breaks a leg bone and tears knee cartilage in the same fall. The bone heals within months, but the cartilage has barely changed. Which difference best explains this?",
+      "prompt": "In an unborn mouse, the leg bones begin as models made of cartilage. A drug keeps blood vessels from growing into the models. What would you expect to find inside them later?",
       "options": {
-        "a": "Cartilage has no living cells that could make new matrix",
-        "b": "Cartilage has no collagen, so repairs can't hold together",
-        "c": "Cartilage is replaced by bone before it's able to heal",
-        "d": "Cartilage has no blood vessels to bring what repair needs"
+        "a": "Bone as usual, because the minerals can diffuse in",
+        "b": "More bone than usual, because no blood carries minerals away",
+        "c": "Little bone, because bone-building cells can't get in",
+        "d": "No cartilage, because it can't form without its own vessels"
       },
-      "key": "d",
-      "hint": "What do both tissues need delivered in order to rebuild, and how does each one get it?",
-      "explanation": "Bone has blood vessels running through it, so supplies and cells for repair arrive easily. Cartilage has none, and nutrients have to diffuse through its matrix, so it heals very slowly. It does have living cells, called chondrocytes, and it does contain collagen.",
+      "key": "c",
+      "hint": "What normally arrives along with the blood vessels?",
+      "explanation": "In a normal leg, blood vessels grow into the middle of the model as its cartilage breaks down. They bring in cells that become osteoblasts, which lay down bone in place of the cartilage. Without the vessels, those cells don't arrive, so the cartilage inside isn't replaced. Minerals alone don't make bone. Cartilage has no blood vessels of its own, so the model can still form.",
       "sources": [
         "os_ap_4_3",
-        "os_ap_6_3"
+        "os_ap_6_4"
       ]
     },
     {

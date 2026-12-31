@@ -205,19 +205,19 @@
       ]
     },
     {
-      "id": "4c.q.membrane_field",
+      "id": "4c.q.widening_the_gap",
       "topic": "electrostatics",
       "subtopic": "Uniform fields",
-      "prompt": "The potential difference across a cell membrane is 80 mV, and the membrane is 8.0 nm thick. If the electric field inside the membrane is uniform, what is its strength?",
+      "prompt": "Two large, parallel metal plates stay connected to a battery while the gap between them is widened from 1.0 mm to 3.0 mm. What happens to the electric field between the plates?",
       "options": {
-        "a": "6.4 × 10⁻¹⁰ V/m",
-        "b": "1.0 × 10⁴ V/m",
-        "c": "1.0 × 10⁷ V/m",
-        "d": "1.0 × 10¹⁰ V/m"
+        "a": "It falls to one ninth",
+        "b": "It falls to one third",
+        "c": "It stays the same",
+        "d": "It triples"
       },
-      "key": "c",
-      "hint": "Convert both values to base units, then check the units of the answer to choose the operation.",
-      "explanation": "For a uniform field, E = V/d. That gives 0.080 V ÷ (8.0 × 10⁻⁹ m) = 1.0 × 10⁷ V/m. Leaving the voltage in millivolts gives 10¹⁰, and multiplying instead of dividing gives 6.4 × 10⁻¹⁰.",
+      "key": "b",
+      "hint": "What does the battery hold constant while the plates move? How is the field related to it?",
+      "explanation": "The battery keeps the potential difference V constant. For a uniform field E = V/d, so three times the gap gives one third of the field. One ninth would fit the force between two small charges, which falls with the square of the distance. The field would stay the same only if the plates had been disconnected first, which would keep their charge constant instead.",
       "sources": [
         "os_phys_19_2"
       ]
@@ -391,19 +391,19 @@
       ]
     },
     {
-      "id": "4c.q.internal_resistance",
+      "id": "4c.q.lamp_then_motor",
       "topic": "circuits",
       "subtopic": "Batteries with internal resistance",
-      "prompt": "A battery has an emf of 12.0 V and an internal resistance of 0.50 Ω. It is connected to a 5.5 Ω resistor. What is the voltage between the battery's terminals?",
+      "prompt": "While a battery runs a lamp, the voltage between its terminals is 0.20 V below its emf. It then runs a motor that draws four times the current. If its internal resistance is the same, how far below its emf is the terminal voltage now?",
       "options": {
-        "a": "1.0 V",
-        "b": "6.0 V",
-        "c": "11.0 V",
-        "d": "12.0 V"
+        "a": "0.05 V",
+        "b": "0.20 V",
+        "c": "0.80 V",
+        "d": "3.2 V"
       },
       "key": "c",
-      "hint": "Find the current through the whole loop first. Some voltage is lost inside the battery.",
-      "explanation": "The current is 12.0 V ÷ (5.5 + 0.50) Ω = 2.0 A. The battery loses 2.0 A × 0.50 Ω = 1.0 V inside itself, which leaves 11.0 V at the terminals. That matches 2.0 A × 5.5 Ω. The terminal voltage equals the full 12.0 V only when no current flows.",
+      "hint": "Where is the missing voltage lost, and what does the size of that loss depend on?",
+      "explanation": "The missing voltage is lost across the internal resistance r, and it equals Ir. With r unchanged, four times the current loses four times the voltage: 4 × 0.20 V = 0.80 V. Answering 3.2 V multiplies by four twice, as if the loss depended on the square of the current. The power wasted inside the battery does, but the voltage doesn't.",
       "sources": [
         "os_phys_21_2"
       ]

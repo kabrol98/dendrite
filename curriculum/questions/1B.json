@@ -200,19 +200,19 @@
       ]
     },
     {
-      "id": "1b.q.lost_exonuclease",
+      "id": "1b.q.two_copying_enzymes",
       "topic": "dna_repair",
       "subtopic": "Proofreading",
-      "prompt": "A mutant DNA polymerase adds nucleotides normally but has lost its 3' exonuclease activity. Mismatch repair still works. How would these cells differ from normal cells?",
+      "prompt": "Two DNA polymerases copy the same gene in separate test tubes. Both choose the right incoming base equally often, yet the copies from enzyme 1 contain 100 times fewer wrong bases than those from enzyme 2. No other proteins are present. What can enzyme 1 most likely do that enzyme 2 can't?",
       "options": {
-        "a": "More wrong bases are left for repair after replication",
-        "b": "Replication ends for good at the first wrong base",
-        "c": "Thymine dimers build up even without UV light",
-        "d": "New DNA fragments can no longer be joined together"
+        "a": "Remove a wrong base just after adding it",
+        "b": "Cut out a damaged stretch and fill the gap",
+        "c": "Tell the old strand from the new by its methyl groups",
+        "d": "Seal the breaks between finished pieces of DNA"
       },
       "key": "a",
-      "hint": "What does the polymerase use this activity for while it copies DNA?",
-      "explanation": "The 3' exonuclease activity is how the polymerase proofreads. Without it, more wrong bases stay in the new strand, and mismatch repair has more to fix after replication. Thymine dimers come from UV damage, not from copying errors, so losing proofreading wouldn't create them.",
+      "hint": "Both enzymes make the same first mistakes. What could happen to a mistake next?",
+      "explanation": "Enzyme 1 proofreads. When it adds a wrong base, its 3' exonuclease activity cuts that base off before copying goes on. The other options describe excision repair, mismatch repair in E. coli and ligase. Those jobs belong to other proteins, and none are in the tube.",
       "sources": [
         "os_bio_14_6"
       ]
@@ -293,19 +293,19 @@
       ]
     },
     {
-      "id": "1b.q.two_purines_face_off",
+      "id": "1b.q.artificial_base_partner",
       "topic": "nucleic_acids",
       "subtopic": "Double helix",
-      "prompt": "A copying error leaves an A across from a G in a DNA double helix. If both bases stay stacked inside, how is the helix most likely to be affected at that point?",
+      "prompt": "Chemists are adding an artificial base pair to DNA. One of the new bases has two rings, as adenine does. If the helix is to keep its normal width, how many rings should the other new base have?",
       "options": {
-        "a": "It is pulled narrower, because both bases have one ring",
-        "b": "It keeps its width, because A and G are both purines",
-        "c": "It loses its backbone, because A and G can't be joined",
-        "d": "It is pushed wider, because both bases have two rings"
+        "a": "Two, because the bases in a normal pair are the same size",
+        "b": "Two, because only bases with two rings form hydrogen bonds",
+        "c": "One, because bases with one ring don't form hydrogen bonds",
+        "d": "One, because a normal pair has one large base and one small one"
       },
       "key": "d",
-      "hint": "Compare the sizes of the two bases with the sizes in a normal pair.",
-      "explanation": "A normal pair matches one two-ring purine with one single-ring pyrimidine, which keeps the helix the same width all along. A and G are both purines, so together they take up more room. Two pyrimidines would be the pair that is too narrow. The backbone runs through the sugars and phosphates, so it stays intact.",
+      "hint": "Compare the sizes of the two bases in A–T and in G–C.",
+      "explanation": "Each normal pair joins a purine, which has two rings, to a pyrimidine, which has one. That keeps the helix the same width all along. Two large bases would push the backbones apart, and two small ones would leave a gap. Bases of both sizes form hydrogen bonds.",
       "sources": [
         "os_bio_14_2"
       ]
@@ -366,19 +366,19 @@
       ]
     },
     {
-      "id": "1b.q.topoisomerase_blocked",
+      "id": "1b.q.nick_frees_helicase",
       "topic": "dna_replication",
       "subtopic": "Replication enzymes",
-      "prompt": "A compound stops topoisomerase but leaves helicase and DNA polymerase intact. What is the most direct problem as replication forks move along a chromosome?",
+      "prompt": "Helicase is loaded onto two circular DNA molecules. In circle 1, both strands are unbroken, and helicase stalls after opening a short stretch. In circle 2, one strand has a single nick, and helicase keeps going. No other enzymes are present. How does the nick help?",
       "options": {
-        "a": "DNA behind the fork winds back into its old helix",
-        "b": "DNA at the fork can't be given a starting primer",
-        "c": "DNA in the finished strand keeps nicks between pieces",
-        "d": "DNA ahead of the fork becomes too tightly wound"
+        "a": "It gives helicase energy that would otherwise come from ATP",
+        "b": "It lets the separated strands pair with each other again",
+        "c": "It supplies the primer that helicase needs to keep going",
+        "d": "It lets the DNA swivel, which releases the extra twist"
       },
       "key": "d",
-      "hint": "What happens to the rest of a twisted rope when you pull its strands apart at one end?",
-      "explanation": "Opening the helix pushes extra twist into the DNA ahead of the fork. Topoisomerase relieves the strain by briefly cutting and resealing the DNA. Without it, the strain builds up and makes further unwinding harder. Keeping separated strands apart is the job of single-strand binding proteins, and sealing nicks is the job of ligase.",
+      "hint": "What happens to the rest of a twisted rope when you pull its strands apart in one place?",
+      "explanation": "Opening the helix pushes extra twist into the part that is still closed. In an unbroken circle the strain can't escape, so it builds up until helicase stalls. At a nick, the DNA can turn and the strain is released. In cells, topoisomerase does this job by briefly cutting and resealing the DNA. Helicase uses ATP and needs no primer.",
       "sources": [
         "os_bio_14_4",
         "os_bio_14_5"
@@ -515,19 +515,19 @@
       ]
     },
     {
-      "id": "1b.q.low_dose_amanitin",
+      "id": "1b.q.unlabeled_small_rnas",
       "topic": "transcription",
       "subtopic": "RNA polymerases",
-      "prompt": "A low dose of the toxin α-amanitin shuts down RNA polymerase II in liver cells but leaves polymerases I and III working. Which molecule will the cells stop making first?",
+      "prompt": "Cells are given labeled RNA building blocks for a few minutes. In a mutant, new tRNA and 5S rRNA carry almost no label, but new mRNA and 28S rRNA are labeled as usual. Which part of the mutant is most likely faulty?",
       "options": {
-        "a": "New mRNA for albumin",
-        "b": "New 28S rRNA",
-        "c": "New tRNA for leucine",
-        "d": "New 5S rRNA"
+        "a": "RNA polymerase III",
+        "b": "RNA polymerase II",
+        "c": "RNA polymerase I",
+        "d": "The spliceosome"
       },
       "key": "a",
-      "hint": "Match each RNA to the enzyme that copies it from DNA.",
-      "explanation": "RNA polymerase II transcribes the genes that code for proteins, such as albumin. Polymerase I makes 28S rRNA, and polymerase III makes tRNAs and 5S rRNA. Those RNAs all take part in making proteins, but none of them carries a protein's code.",
+      "hint": "Look for one enzyme whose loss would explain both of the missing RNAs.",
+      "explanation": "RNA polymerase III makes both tRNAs and 5S rRNA, so losing it stops both. Polymerase II makes mRNA and polymerase I makes 28S rRNA, and both of those RNAs were labeled as usual. The spliceosome removes introns from pre-mRNA. It doesn't make new RNA.",
       "sources": [
         "os_bio_15_3"
       ]
