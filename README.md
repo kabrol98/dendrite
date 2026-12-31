@@ -2,7 +2,7 @@
 
 An open-source MCAT study companion for iPad. The student already has a course. Dendrite helps her connect today's lesson to yesterday's, retrieve what she learned and apply it to a new problem.
 
-**Status** Design and engineering handoff. No student app yet. A [disposable test app](ios/README.md) has signed in with ChatGPT and used a Pro plan from an iPad; see the [results](docs/tasks/000-results.md). Agents start with [AGENTS.md](AGENTS.md). The design track can proceed independently using synthetic data.
+**Status** Design and engineering handoff. No student app yet. A [disposable test app](ios/README.md) has signed in with ChatGPT and used a Pro plan from an iPad; see the [results](docs/tasks/000-results.md). Agents start with [AGENTS.md](AGENTS.md). The visual design is [Garden](docs/design/README.md).
 
 ## Project map
 
@@ -11,7 +11,7 @@ An open-source MCAT study companion for iPad. The student already has a course. 
 - [Teaching behavior and worked sessions](docs/tutor.md)
 - [Student model and progress](docs/learning.md)
 - [Local architecture and privacy](docs/architecture.md)
-- [Design brief](docs/design/README.md)
+- [Garden design and notes](docs/design/README.md)
 - [Release rehearsal](docs/tasks/001-release.md)
 - [Example curriculum](curriculum/sample.json) and [synthetic learner](fixtures/session.json)
 
