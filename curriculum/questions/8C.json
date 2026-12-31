@@ -24,6 +24,11 @@
       "url": "https://openstax.org/books/psychology-2e/pages/12-3-attitudes-and-persuasion"
     },
     {
+      "id": "os_psy_12_5",
+      "title": "Psychology 2e, 12.5 Prejudice and Discrimination",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-5-prejudice-and-discrimination"
+    },
+    {
       "id": "os_psy_12_6",
       "title": "Psychology 2e, 12.6 Aggression",
       "url": "https://openstax.org/books/psychology-2e/pages/12-6-aggression"
@@ -34,6 +39,11 @@
       "url": "https://openstax.org/books/psychology-2e/pages/12-7-prosocial-behavior"
     },
     {
+      "id": "os_psy_14_4",
+      "title": "Psychology 2e, 14.4 Regulation of Stress",
+      "url": "https://openstax.org/books/psychology-2e/pages/14-4-regulation-of-stress"
+    },
+    {
       "id": "os_soc_4_3",
       "title": "Introduction to Sociology 3e, 4.3 Social Constructions of Reality",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/4-3-social-constructions-of-reality"
@@ -42,6 +52,11 @@
       "id": "os_soc_6_1",
       "title": "Introduction to Sociology 3e, 6.1 Types of Groups",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/6-1-types-of-groups"
+    },
+    {
+      "id": "os_soc_6_2",
+      "title": "Introduction to Sociology 3e, 6.2 Group Size and Structure",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/6-2-group-size-and-structure"
     },
     {
       "id": "os_soc_6_3",
@@ -425,6 +440,369 @@
       "explanation": "Women advance as far as men until the highest level, where their share drops sharply without a difference in qualifications or interest. The glass ceiling is this hard-to-see barrier near the top. A pay gap concerns earnings, and no pay figures are given here.",
       "sources": [
         "os_soc_12_2"
+      ]
+    },
+    {
+      "id": "8c.q.what_a_treasurer_does",
+      "topic": "social_structure_of_interaction",
+      "subtopic": "Status and role",
+      "prompt": "A person is elected treasurer of a housing cooperative. Which statement describes the role that comes with this position, rather than the status?",
+      "options": {
+        "a": "Treasurer ranks just below president in the cooperative",
+        "b": "A treasurer is expected to report on spending each month",
+        "c": "Being treasurer brings a seat at the head table each year",
+        "d": "Being treasurer was earned by winning an election"
+      },
+      "key": "b",
+      "hint": "Which statement is about how the person is supposed to behave?",
+      "explanation": "A status is a position in a group, with its rank and benefits. A role is the behavior expected of whoever holds that position, such as reporting on spending. Winning an election tells us how the status was gained.",
+      "sources": [
+        "os_soc_4_3"
+      ]
+    },
+    {
+      "id": "8c.q.one_principal_many_faces",
+      "topic": "social_structure_of_interaction",
+      "subtopic": "Role-set",
+      "prompt": "A school principal advises teachers, disciplines students, reassures parents and answers to the school board. Each relationship calls for different behavior. Which idea describes this best?",
+      "options": {
+        "a": "Role conflict, because several statuses pull apart",
+        "b": "A primary group, because the ties are all personal",
+        "c": "A role-set, because one status brings several roles",
+        "d": "Role strain, because one role has become too much"
+      },
+      "key": "c",
+      "hint": "How many positions does this person hold, and is anything said to be going wrong?",
+      "explanation": "The principal holds one status, and it comes with an array of roles toward different people. That array is a role-set. Role conflict and role strain both mean that the demands are hard to meet, and nothing here says that they are.",
+      "sources": [
+        "os_soc_4_3"
+      ]
+    },
+    {
+      "id": "8c.q.stuck_in_an_elevator",
+      "topic": "social_structure_of_interaction",
+      "subtopic": "Aggregates, categories and groups",
+      "prompt": "Nine strangers ride an elevator in silence. It gets stuck for five hours. They share food, choose someone to call for help, and later meet every year. In sociological terms, what changed?",
+      "options": {
+        "a": "A category became an aggregate",
+        "b": "A group became a category",
+        "c": "A category became a secondary group",
+        "d": "An aggregate became a group"
+      },
+      "key": "d",
+      "hint": "What did the nine people have in common before the elevator stopped?",
+      "explanation": "People who merely happen to share a space, like riders in an elevator, form an aggregate. Interacting and coming to feel that they belong together made them a group. A category is made up of people who share a trait, such as being left-handed, whether or not they ever meet.",
+      "sources": [
+        "os_soc_6_1"
+      ]
+    },
+    {
+      "id": "8c.q.cooperative_of_nine_thousand",
+      "topic": "social_structure_of_interaction",
+      "subtopic": "Iron rule of oligarchy",
+      "prompt": "Twenty farmers start a cooperative in which everyone votes on everything. Decades later it has 9,000 members. The same five officers set the agenda, control the newsletter and are reelected without opponents. Which idea does this history illustrate best?",
+      "options": {
+        "a": "Michels's idea that a few people come to rule large organizations",
+        "b": "Weber's idea that a bureaucracy treats people impersonally",
+        "c": "Etzioni's idea that some organizations have to force people to join",
+        "d": "Simmel's idea that a group of two ends when one person leaves"
+      },
+      "key": "a",
+      "hint": "As the cooperative grew, what happened to the number of people who decide?",
+      "explanation": "Michels argued that large organizations end up run by a small elite, even if they began with shared control. He called this the iron rule of oligarchy. Nothing in the story shows forced membership, and the officers' treatment of members isn't described as impersonal.",
+      "sources": [
+        "os_soc_6_3"
+      ]
+    },
+    {
+      "id": "8c.q.application_with_no_box",
+      "topic": "social_structure_of_interaction",
+      "subtopic": "Strengths and limits of bureaucracy",
+      "prompt": "A benefits office handles 600 standard applications a day by the book. One applicant's situation fits none of the boxes on the form, and the case is passed from desk to desk for months. What does this contrast suggest about bureaucracies?",
+      "options": {
+        "a": "Their rules fail once the number of cases becomes large",
+        "b": "The same fixed rules can speed up routine cases and stall unusual ones",
+        "c": "Their staff work faster when no one is clearly in charge",
+        "d": "The same fixed rules can favor friends of the staff and slow down others"
+      },
+      "key": "b",
+      "hint": "What do the 600 applications share that the slow one lacks?",
+      "explanation": "Written rules and divided tasks let a bureaucracy treat many similar cases quickly. Those features also make it hard to adjust when a case is new. The office copes well with large numbers. Impersonal rules are meant to limit favoritism, and none is described here.",
+      "sources": [
+        "os_soc_6_3"
+      ]
+    },
+    {
+      "id": "8c.q.tools_on_the_wall",
+      "topic": "self_presentation",
+      "subtopic": "Props in dramaturgy",
+      "prompt": "A new repair shop hangs old, worn tools on the wall where customers wait. The mechanics never use them. In Goffman's dramaturgical approach, what are the tools?",
+      "options": {
+        "a": "Props that support an impression",
+        "b": "A role that the mechanics perform",
+        "c": "An audience for the mechanics' work",
+        "d": "A script that the customers follow"
+      },
+      "key": "a",
+      "hint": "If the waiting room were a stage, what would objects on the set be for?",
+      "explanation": "Goffman compared social life to the theater. Objects can help a performance along, as worn tools may suggest long experience. The customers are the audience, and being a mechanic is the role.",
+      "sources": [
+        "os_soc_4_3"
+      ]
+    },
+    {
+      "id": "8c.q.learned_by_watching_faces",
+      "topic": "self_presentation",
+      "subtopic": "Universal facial expressions",
+      "prompt": "Someone claims that people learn to make a happy or sad face only by watching other people's faces. Which finding would count most strongly against this claim?",
+      "options": {
+        "a": "Athletes from two neighboring countries make the same faces after wins and losses",
+        "b": "Athletes hide their sadness more when they know that a camera is on them",
+        "c": "Athletes report stronger feelings after a final than after a practice match",
+        "d": "Athletes blind from birth make the same faces after wins and losses as sighted athletes"
+      },
+      "key": "d",
+      "hint": "Who couldn't have learned expressions in the way the claim describes?",
+      "explanation": "People blind from birth have never seen a face, so watching others can't be how they came to make these expressions. Neighbors could have learned the same faces from one another. Hiding a feeling on camera shows control over an expression, not where it came from.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "8c.q.great_job_by_text",
+      "topic": "self_presentation",
+      "subtopic": "Nonverbal communication",
+      "prompt": "A friend spills soup, and someone texts them, “Great job.” The friend is hurt. Said aloud with a grin and a warm voice, the same words would have made them laugh. What best explains the difference?",
+      "options": {
+        "a": "The text changed the literal meaning of the words",
+        "b": "The text broke a cultural rule against showing anger",
+        "c": "The text had no nonverbal cues to the feeling behind it",
+        "d": "The text was read by a much wider audience than speech is"
+      },
+      "key": "c",
+      "hint": "What would the friend have seen and heard in person that is missing here?",
+      "explanation": "People show emotion through tone of voice, facial expression and body language as well as words. The words are the same in both cases, but the text leaves out the grin and the tone that would mark them as a joke. Nothing suggests that anyone else read it.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "8c.q.palm_up_abroad",
+      "topic": "self_presentation",
+      "subtopic": "Gestures and expressions across cultures",
+      "prompt": "A traveler arrives in a distant country. They easily tell when people there look happy, afraid or disgusted. But they mistake a local hand sign for “stop,” when it means “come closer.” Which explanation fits both facts best?",
+      "options": {
+        "a": "Hand signs express emotion, and faces are used mainly to give instructions",
+        "b": "Basic facial expressions are widely shared, but each culture sets what a hand sign means",
+        "c": "Hand signs are the same everywhere, but this traveler had never learned them back at home",
+        "d": "Faces and hand signs both get their meaning from each culture, so both must be learned"
+      },
+      "key": "b",
+      "hint": "Which of the two did the traveler understand without any local knowledge?",
+      "explanation": "Research suggests that faces showing emotions such as happiness, fear and disgust are recognized across cultures. A hand sign is a symbol, and different societies can give the same movement different meanings. If both had to be learned locally, the traveler should have misread the faces too.",
+      "sources": [
+        "os_psy_10_4",
+        "os_soc_4_3"
+      ]
+    },
+    {
+      "id": "8c.q.same_forceful_speech",
+      "topic": "self_presentation",
+      "subtopic": "Gender and self-presentation",
+      "prompt": "A man and a woman, both managers, are filmed giving the same forceful speech. Viewers rate them as equally competent but say they like the woman less. Which explanation do these results support best?",
+      "options": {
+        "a": "Viewers expected women to act less forcefully than men",
+        "b": "Viewers thought the woman's speech was less convincing",
+        "c": "Viewers thought that men in general make poor managers",
+        "d": "Viewers disliked forceful speeches, whoever gave them"
+      },
+      "key": "a",
+      "hint": "The speeches match, so what must the viewers have brought with them?",
+      "explanation": "The speech and the competence ratings are the same, so the gap in liking points to different expectations. When people expect women to be modest or gentle, a woman who presents herself forcefully may be liked less for the same behavior. A general dislike of forceful speeches would have lowered the man's rating too.",
+      "sources": [
+        "os_psy_12_5",
+        "os_soc_6_2"
+      ]
+    },
+    {
+      "id": "8c.q.desks_given_by_lottery",
+      "topic": "social_behavior",
+      "subtopic": "Proximity",
+      "prompt": "A company assigns desks to new employees by lottery. A year later, 38% of people at neighboring desks call each other friends, compared with 11% on the same floor and 3% on other floors. Why does the lottery make this good evidence for the effect of proximity?",
+      "options": {
+        "a": "It ensures that all of the employees have the same number of friends",
+        "b": "It shows that people who are different from each other are drawn together",
+        "c": "It keeps people who are already alike from choosing to sit together",
+        "d": "It allows the employees to move closer to the friends they have made"
+      },
+      "key": "c",
+      "hint": "If people had picked their own desks, what else could explain the pattern?",
+      "explanation": "People tend to befriend others who are like them. If they chose their desks, similar people might sit together and become friends for that reason. A lottery spreads such likeness evenly, so distance is left as the likely cause. It doesn't make everyone equally popular.",
+      "sources": [
+        "os_psy_12_7"
+      ]
+    },
+    {
+      "id": "8c.q.toddler_at_the_playground",
+      "topic": "social_behavior",
+      "subtopic": "Secure attachment",
+      "prompt": "Four toddlers visit a new playground, each with a parent. Which toddler shows the clearest sign of a secure attachment?",
+      "options": {
+        "a": "One who plays far away and doesn't notice when the parent leaves",
+        "b": "One who won't leave the parent's lap, even to look at the slide",
+        "c": "One who goes to any nearby adult for comfort after a fall",
+        "d": "One who explores, then runs to the parent for comfort after a fall"
+      },
+      "key": "d",
+      "hint": "What does a parent's presence make possible for a toddler who trusts them?",
+      "explanation": "In a secure attachment the parent is a base to explore from and a source of comfort in times of stress. Ignoring the parent or treating them like any other adult fits avoidant attachment better. Clinging too tightly to explore is more typical of resistant attachment.",
+      "sources": [
+        "os_psy_9_3"
+      ]
+    },
+    {
+      "id": "8c.q.snail_beetle_or_crab",
+      "topic": "social_behavior",
+      "subtopic": "Optimal foraging",
+      "prompt": "A shorebird can eat snails (18 kJ each, 2 minutes to find and open), beetles (6 kJ, 1 minute) or crabs (56 kJ, 8 minutes). All three are common, and each minute of effort costs the same energy. Which prey should the bird favor if it forages optimally?",
+      "options": {
+        "a": "Beetles, because they take the least time to catch",
+        "b": "Crabs, because they give the most energy per item",
+        "c": "Any of them, because all three are equally common",
+        "d": "Snails, because they give the most energy per minute"
+      },
+      "key": "d",
+      "hint": "How could you compare a small quick meal with a large slow one fairly?",
+      "explanation": "Optimal foraging gets the most energy for the energy spent, and here the cost depends on time. Snails give 18 ÷ 2 = 9 kJ per minute, beetles give 6, and crabs give 56 ÷ 8 = 7. A big or fast meal isn't best unless it also gives the highest return on effort.",
+      "sources": [
+        "os_bio_45_7"
+      ]
+    },
+    {
+      "id": "8c.q.bright_throats",
+      "topic": "social_behavior",
+      "subtopic": "Mate choice",
+      "prompt": "Male lizards with bright throats are caught by hawks more often than dull males. Even so, bright throats have become more common over many generations. The males don't fight over mates. Which finding would best explain this?",
+      "options": {
+        "a": "Females mate more often with bright-throated males",
+        "b": "Hawks see bright colors better than dull colors",
+        "c": "Bright throats fade as the males grow older",
+        "d": "Dull males live longer than bright males on average"
+      },
+      "key": "a",
+      "hint": "Besides surviving, what must a trait help with if it is to spread?",
+      "explanation": "A trait can spread even if it shortens life, as long as males who have it leave more offspring. When one sex chooses mates by a trait, this is intersexual selection. Better eyesight in hawks and longer lives for dull males would both make the spread of bright throats harder to explain.",
+      "sources": [
+        "os_bio_45_7"
+      ]
+    },
+    {
+      "id": "8c.q.friends_and_deadlines",
+      "topic": "social_behavior",
+      "subtopic": "Social support",
+      "prompt": "Students report symptoms of anxiety on a scale of 0 to 20. In calm weeks, the average is 4 for students with many close friends and 4 for students with few. In exam weeks, it is 6 for those with many and 13 for those with few. Which conclusion fits the data best?",
+      "options": {
+        "a": "Close friends lower anxiety by the same amount in both kinds of weeks",
+        "b": "Close friends are linked with a smaller rise in anxiety under stress",
+        "c": "Close friends raise anxiety, since the score rose from 4 to 6",
+        "d": "Close friends make it less likely that a student will have exams"
+      },
+      "key": "b",
+      "hint": "How much did each group's score change between calm weeks and exam weeks?",
+      "explanation": "Anxiety rose by 2 points for students with many close friends and by 9 for students with few. The groups were equal in calm weeks, so the difference shows up only under stress. This fits the idea that social support helps people cope with hard times. These data show a link and don't prove a cause.",
+      "sources": [
+        "os_psy_14_4"
+      ]
+    },
+    {
+      "id": "8c.q.never_thought_to_ask_him",
+      "topic": "discrimination",
+      "subtopic": "Discrimination without prejudice",
+      "prompt": "A preschool director likes and respects men. When a teaching job opens, the director calls several women about it. It never crosses the director's mind to call a qualified man who had asked about work. How is this best described?",
+      "options": {
+        "a": "Prejudice with no discrimination",
+        "b": "Both prejudice and discrimination",
+        "c": "Discrimination with no clear prejudice",
+        "d": "Neither discrimination nor prejudice at all"
+      },
+      "key": "c",
+      "hint": "What do we know about the director's attitude, and what about the director's actions?",
+      "explanation": "Discrimination is a matter of what someone does, and a qualified man was passed over because of an unexamined habit of seeing the job as a woman's. Prejudice is an attitude, and the director's view of men is good. Unfair treatment doesn't require ill will.",
+      "sources": [
+        "os_soc_11_3"
+      ]
+    },
+    {
+      "id": "8c.q.too_young_to_lead",
+      "topic": "discrimination",
+      "subtopic": "Ageism",
+      "prompt": "A company turns down every applicant under 30 for a team leader job. It says that “people that age aren't responsible,” and it doesn't look at their records. Which statement is correct?",
+      "options": {
+        "a": "It isn't ageism, because ageism is unfair treatment of older adults",
+        "b": "It isn't ageism, because the applicants will grow older in time",
+        "c": "It is ageism only if the company also turns down older applicants",
+        "d": "It is ageism, because people are judged on their age alone"
+      },
+      "key": "d",
+      "hint": "What does the definition of ageism say about which ages it covers?",
+      "explanation": "Ageism is prejudice and discrimination based on age. It is most often aimed at older adults, but younger adults can face it too. Here applicants are turned down for their age, whatever their records show.",
+      "sources": [
+        "os_psy_12_5"
+      ]
+    },
+    {
+      "id": "8c.q.matched_renters",
+      "topic": "discrimination",
+      "subtopic": "Testing for discrimination",
+      "prompt": "Researchers send pairs of people to ask about the same apartments. The two people in each pair have the same income, job, credit history and script but belong to different ethnic groups. Agents show one group 20% fewer apartments. Why does the matching matter?",
+      "options": {
+        "a": "It makes the agents aware that they are being tested",
+        "b": "It shows that the agents hold conscious ill feeling",
+        "c": "It makes income and credit unlikely explanations for the gap",
+        "d": "It shows that the two groups are equal in wealth nationwide"
+      },
+      "key": "c",
+      "hint": "If the pairs weren't matched, what might an agent say to explain the gap?",
+      "explanation": "Without matching, the gap might reflect differences in income or credit. When those are the same, ethnicity is the main thing left that differs. The study shows unequal treatment, which is discrimination. It can't show what the agents felt, or how wealth is spread across the country.",
+      "sources": [
+        "os_soc_11_3"
+      ]
+    },
+    {
+      "id": "8c.q.never_followed_by_guards",
+      "topic": "discrimination",
+      "subtopic": "Privilege",
+      "prompt": "In one city, store guards often follow shoppers from group X but not shoppers from group Y. A shopper from group Y says, “I've never asked for special treatment, so I don't have any advantage.” What does the idea of privilege add to this?",
+      "options": {
+        "a": "The shopper benefits from how their group is treated, asked for or not",
+        "b": "The shopper must have asked for special treatment without remembering it",
+        "c": "The shopper must dislike group X, since they gain from how it is treated",
+        "d": "The shopper has no advantage, since the guards treat them as they should"
+      },
+      "key": "a",
+      "hint": "Does an advantage have to be requested, or even noticed, to exist?",
+      "explanation": "Privilege is a benefit that comes simply from belonging to a dominant group. It comes from how the system treats groups, so it can exist without being asked for or noticed. It says nothing about whether the shopper is a bad person or dislikes anyone. Being left alone is fair treatment, but here only one group can count on it.",
+      "sources": [
+        "os_soc_11_3"
+      ]
+    },
+    {
+      "id": "8c.q.who_owns_the_mills",
+      "topic": "discrimination",
+      "subtopic": "Power and discrimination",
+      "prompt": "In a town, groups R and S dislike each other equally. Group R owns nearly all of the mills, banks and rental housing. Over time, group S ends up with lower pay and worse homes, while group R is hardly affected. What best explains the difference in outcome?",
+      "options": {
+        "a": "Group R's prejudice was stronger than group S's",
+        "b": "Group R had the power to act on its prejudice",
+        "c": "Group S was the smaller of the two groups",
+        "d": "Group S held more stereotypes about group R"
+      },
+      "key": "b",
+      "hint": "The dislike is equal, so what does one group control that the other doesn't?",
+      "explanation": "Prejudice alone doesn't decide pay or housing. Group R controls jobs, loans and homes, so its bias can shut group S out of all three. Group S has the same dislike but few ways to act on it. The town's description doesn't give the size of either group.",
+      "sources": [
+        "os_soc_11_1",
+        "os_soc_11_3"
       ]
     }
   ]
