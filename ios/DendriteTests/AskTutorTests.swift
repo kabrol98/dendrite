@@ -90,6 +90,7 @@ import Testing
         }
         // The text under the field lists what is shared, and it does not mention the study history.
         #expect(!prompt.instructions.contains("studied Translation") && !chat.usesHistory && !chat.disclosure.contains("history"))
+        for shared in ["topic", "explanation", "your answer", "hint", "name and style", "screenshot"] { #expect(chat.disclosure.contains(shared)) }
         #expect(TutorModel(study: study, service: service).usesHistory)
     }
 
@@ -204,6 +205,16 @@ import Testing
         let study = try study("empty", StarterBank(files: []))
         let gene = TutorModel(study: study, service: service), operons = TutorModel(.operons, study: study, service: service)
         #expect(LessonNextStep.after(.geneExpression, lessons: [gene, operons], sessions: practice(study)) == .lesson(.operons, hasStarted: false))
+    }
+
+    @Test func aLessonThatShowsItsEndingIsNotCalledUnfinished() throws {
+        let study = try study("empty", StarterBank(files: []))
+        let gene = TutorModel(study: study, service: service), operons = TutorModel(.operons, study: study, service: service)
+        let (first, second) = (GeneExpressionLesson.question, GeneExpressionLesson.followUp)
+        gene.answer(first, try #require(first.options.first { $0.id != first.item.keyID }).id)
+        gene.answer(second, second.item.keyID)
+        #expect(gene.isAtEnd && gene.solvedCount == 0)
+        #expect(LessonNextStep.after(.operons, lessons: [gene, operons], sessions: practice(study)) == .today)
     }
 
     /// The questions the app ships, not the demo ones. If a topic lost them or changed its ID, lessons would quietly stop
