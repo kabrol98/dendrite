@@ -29,6 +29,14 @@ struct Preferences: Codable, Equatable {
     var style = TeachingStyle.studyPartner
     /// `yyyy-MM-dd`
     var examDay = "2027-03-19"
+    /// `nil` until the student says the day is right or picks another. Missing from settings saved before 0.2.0.
+    var isExamDayConfirmed: Bool?
+
+    var examDate: Date {
+        guard LocalDay(examDay) != nil else { return .now }
+        let parts = examDay.split(separator: "-").compactMap { Int($0) }
+        return Calendar.current.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12)) ?? .now
+    }
 
     /// Shown and sent as plain text, so newlines are dropped and the length is capped.
     mutating func rename(_ text: String) {
@@ -176,6 +184,10 @@ final class StudyModel {
         change(&preferences)
         save("preferences", preferences)
     }
+
+    var asksForExamDay: Bool { preferences.isExamDayConfirmed != true }
+    /// The student's own choice, so it is not asked for again.
+    func setExamDay(_ day: LocalDay) { update { ($0.examDay, $0.isExamDayConfirmed) = (day.description, true) } }
 
     var daysToExam: Int? { LocalDay(preferences.examDay).map { $0.days(since: now().localDay) } }
 

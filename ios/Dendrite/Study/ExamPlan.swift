@@ -137,10 +137,10 @@ final class ExamPlanModel {
 
     var mcatDay: LocalDay? { LocalDay(study.preferences.examDay) }
     func moveMCAT(to day: LocalDay) {
-        let old = study.preferences.examDay
-        study.update { $0.examDay = day.description }
+        let old = study.preferences
+        study.setExamDay(day)
         guard study.saveFailed else { return }
-        study.update { $0.examDay = old }
+        study.update { $0 = old }
         (study.saveFailed, saveFailed) = (false, true)
     }
 

@@ -48,9 +48,11 @@ enum ReviewReason: Hashable {
         self = review.cardsUntilRetry != nil && review.daysUntilDue(at: now) > 0 ? .retry(miss, kind: kind, daysAgo: days) : .check(miss, kind: kind, daysAgo: days)
     }
 
-    /// A session question comes back only after a miss, or after its hint was opened.
+    /// A session question comes back after a miss or an opened hint, and some once after a right answer.
     init(_ review: QuestionBank.Review, now: StudyMoment) {
-        let days = now.days(since: review.missed.used), isWrong = review.missed.optionID.map { $0 != review.question.content.keyID } ?? false
+        let days = now.days(since: review.last.used)
+        if review.isCheck, days >= 0 { self = .routine(daysAgo: days, interval: days + review.daysAway, kind: .question); return }
+        let isWrong = review.last.optionID.map { $0 != review.question.content.keyID } ?? false
         self = days < 0 ? .clockMovedBack(kind: .question) : .check(isWrong ? .wrong : .helped, kind: .question, daysAgo: days)
     }
 
@@ -65,7 +67,7 @@ enum ReviewReason: Hashable {
         case .check(let miss, _, let days): "You \(miss.this) \(Self.ago(days)), so it’s back for a check."
         case .retry(let miss, _, let days): "You \(miss.this) \(Self.ago(days)), so here’s another try."
         case .routine(let days, _, .claimed): "You said you had this right \(Self.ago(days)), so it’s due for a check."
-        case .routine(let days, _, let kind) where kind != .typed: "You marked this “Got it” \(Self.ago(days)), so it’s due for a check."
+        case .routine(let days, _, let kind) where kind != .typed && kind != .question: "You marked this “Got it” \(Self.ago(days)), so it’s due for a check."
         case .routine(let days, _, _): "You got this right \(Self.ago(days)) without help, so it’s due for a check."
         case .clockMovedBack(let kind): "The iPad’s date has moved back since you \(kind == .drawing ? "drew" : "answered") this, so it’s ready now."
         }
@@ -78,8 +80,8 @@ enum ReviewReason: Hashable {
         case .check(let miss, let kind, let days): "You \(miss.several(count, kind)) \(Self.ago(days)), so \(back) for a check."
         case .retry(let miss, let kind, let days): "You \(miss.several(count, kind)) \(Self.ago(days)). \(count == 1 ? "It comes" : "They come") back after a few other \(kind == .drawing ? "drawings" : "cards")."
         case .routine(let days, let interval, .claimed): "You said you had \(Self.items(count, .claimed)) right \(Self.ago(days)). The next check is \(Self.after(interval))."
-        case .routine(let days, let interval, let kind) where kind != .typed: "You marked \(Self.items(count, kind)) “Got it” \(Self.ago(days)). The next check is \(Self.after(interval))."
-        case .routine(let days, let interval, _): "You got \(count) right \(Self.ago(days)) without help. The next check is \(Self.after(interval))."
+        case .routine(let days, let interval, let kind) where kind != .typed && kind != .question: "You marked \(Self.items(count, kind)) “Got it” \(Self.ago(days)). The next check is \(Self.after(interval))."
+        case .routine(let days, let interval, let kind): "You got \(kind == .question ? Self.items(count, kind) : "\(count)") right \(Self.ago(days)) without help. The next check is \(Self.after(interval))."
         case .clockMovedBack(let kind): "The iPad’s date has moved back since you \(kind == .drawing ? "drew" : "answered") \(kind == .question ? Self.items(count, kind) : "\(count)"), so \(count == 1 ? "it’s" : "they’re") ready now."
         }
     }
@@ -162,7 +164,7 @@ extension StudyModel {
 
     var upcomingReviews: [ReviewDay] { upcomingReviews(with: nil) }
 
-    /// Reviews by day, soonest first, drawings, fact cards and missed session questions included. New cards are never due, so they are left out.
+    /// Reviews by day, soonest first, drawings, fact cards and session questions included. New cards are never due, so they are left out.
     func upcomingReviews(with facts: FactModel?, questions: [QuestionBank.Review] = []) -> [ReviewDay] {
         let (moment, items) = (now(), typedCardIDs.union(deck.aminoAcids.map(\.drawingItemID)))
         let observations = Dictionary(history.entries.map { ($0.observation.id, $0.observation) }) { first, _ in first }
@@ -175,8 +177,7 @@ extension StudyModel {
         for review in queue.pending + drawingQueue.pending where items.contains(review.cardID) {
             add(review, ReviewReason(review, observation: observations[review.reasonObservationID], now: moment))
         }
-        // One missed today can come back tomorrow.
-        for review in questions { days[review.isDue ? 0 : 1, default: [:]][ReviewReason(review, now: moment), default: 0] += 1 }
+        for review in questions { days[review.daysAway, default: [:]][ReviewReason(review, now: moment), default: 0] += 1 }
         guard let facts, let schedule = facts.schedule else { return Self.reviewDays(days, from: moment) }
         let (answers, expected) = (Dictionary(schedule.record.reviews.map { ($0.id, $0) }) { first, _ in first }, facts.reviewDays)
         for review in schedule.pending { add(review, ReviewReason(review, fact: answers[review.reasonObservationID], now: moment), on: expected[review.cardID]) }

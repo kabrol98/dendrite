@@ -204,7 +204,7 @@ extension StudyModel {
     }
 
     private func missedQuestionGoal(_ bank: QuestionBank) -> PrepGoal? {
-        let due = bank.reviews(at: now()).filter(\.isDue).map(\.question.id)
+        let due = bank.reviews(at: now()).filter { $0.isDue && !$0.isCheck }.map(\.question.id)
         guard !due.isEmpty else { return nil }
         let needed = min(due.count, Self.questionLimit)
         return goal("Get \(needed) missed question\(needed == 1 ? "" : "s") right",
@@ -407,7 +407,7 @@ extension ExamPlanModel {
             let isThis = session.topicID == topicID
             return GoalStep(title: isThis ? "Resume" : "Finish your open session", note: isThis ? nil : "You have a session open on \(sessions.name(of: session.topicID)).") { $0.openPractice() }
         }
-        if place == .missedQuestions { return GoalStep(title: "Review missed questions") { sessions.startReview(); $0.openPractice() } }
+        if place == .missedQuestions { return GoalStep(title: "Review questions") { sessions.startReview(); $0.openPractice() } }
         return GoalStep(title: "Practice this topic") { sessions.suggest(topicID); $0.openPractice() }
     }
 }
