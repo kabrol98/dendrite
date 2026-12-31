@@ -73,7 +73,8 @@ extension Syllabus {
     private static let greek = ["α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "λ": "lambda", "π": "pi", "σ": "sigma"]
 
     private static func plain(_ text: String) -> String {
-        var text = text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+        // The mapping makes "FADH₂" the same as "FADH2".
+        var text = text.precomposedStringWithCompatibilityMapping.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
         for (letter, name) in greek { text = text.replacing(letter, with: " \(name) ") }
         text.removeAll { "'’‘`".contains($0) }
         return text.split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")

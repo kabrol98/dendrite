@@ -198,6 +198,20 @@ private func edited(_ json: String, _ old: String, _ new: String) -> Data {
         #expect(library.search("  ").isEmpty && library.search("michaelis zzzz").isEmpty)
     }
 
+    @Test(arguments: [("FADH2", "FADH₂"), ("NAD+", "NAD⁺"), ("PO4", "PO₄"), ("-30.5", "−30.5"), ("(1->4)", "(1→4)")])
+    func searchFindsSymbolsTypedOnAPlainKeyboard(typed: String, shown: String) {
+        let found = library.search(typed)
+        #expect(found.contains { ($0.prompt + $0.answer).contains(shown) })
+        #expect(Set(found.map(\.id)) == Set(library.search(shown).map(\.id)))
+    }
+
+    @Test func cardsShowProperSymbols() {
+        let plain = /->|\d x \d|\d\^\d|\b(?:FADH2|CO2|H2O|O2)\b|\bNADP?\+|(?:^|[\s(])-\d/
+        for card in library.cards {
+            for text in [card.prompt, card.answer, card.explanation] { #expect(!text.contains(plain), "\(card.id): \(text)") }
+        }
+    }
+
     @Test(arguments: [("krebs", "citric_acid_cycle"), ("TCA", "citric_acid_cycle"), ("Ohm's law", "resistance"), ("Freud", "personality")])
     func searchFindsEveryCardOfATopicByAnEverydayName(_ text: String, _ topicID: String) throws {
         let found = library.search(text).map(\.id), topic = library.cards(topicID: topicID, includingSubtopics: false).map(\.id)

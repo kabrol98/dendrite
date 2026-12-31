@@ -154,10 +154,14 @@ public struct CardLibrary: Sendable {
 
     public func cards(categoryID: String) -> [FactCard] { byCategory[categoryID] ?? [] }
 
-    /// Cards that have every word, in the question, the answer or the topic's name. Case and accents don't matter. After them
+    /// Cards that have every word, in the question, the answer or the topic's name. Case and accents don't matter, and "H2O",
+    /// "NAD+" and "-30.5" also find "H₂O", "NAD⁺" and "−30.5". After them
     /// come the other cards of the topics that `Syllabus.search` finds by their own names, so "krebs" finds all of the citric acid cycle.
     public func search(_ text: String) -> [FactCard] {
-        func plain(_ text: String) -> String { text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil) }
+        func plain(_ text: String) -> String {
+            text.precomposedStringWithCompatibilityMapping.replacing("\u{2212}", with: "-").replacing("→", with: "->")
+                .folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+        }
         let words = plain(text).split(whereSeparator: \.isWhitespace)
         guard !words.isEmpty else { return [] }
         let names = Dictionary(uniqueKeysWithValues: syllabus.topics.map { ($0.id, $0.name) })
