@@ -46,6 +46,9 @@
     {"id": "wp_B_vitamins", "title": "B vitamins (Wikipedia)", "url": "https://en.wikipedia.org/wiki/B_vitamins"},
     {"id": "wp_Biotin", "title": "Biotin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Biotin"},
     {"id": "wp_Chaperone_(protein)", "title": "Molecular chaperones (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Chaperone_(protein)"},
+    {"id": "wp_Competitive_inhibition", "title": "Competitive inhibition (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Competitive_inhibition"},
+    {"id": "wp_Cooperative_binding", "title": "Cooperative binding (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cooperative_binding"},
+    {"id": "wp_Dehydratase", "title": "Dehydratase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Dehydratase"},
     {"id": "wp_Disulfide", "title": "Disulfide (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Disulfide"},
     {"id": "wp_Enteropeptidase", "title": "Enteropeptidase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Enteropeptidase"},
     {"id": "wp_Enzyme_Commission_number", "title": "Enzyme Commission number (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Enzyme_Commission_number"},
@@ -54,11 +57,13 @@
     {"id": "wp_Isoelectric_point", "title": "Isoelectric point (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Isoelectric_point"},
     {"id": "wp_Myoglobin", "title": "Myoglobin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Myoglobin"},
     {"id": "wp_Myosin", "title": "Myosin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Myosin"},
+    {"id": "wp_Non-competitive_inhibition", "title": "Non-competitive inhibition (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Non-competitive_inhibition"},
     {"id": "wp_Pantothenic_acid", "title": "Pantothenic acid (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Pantothenic_acid"},
     {"id": "wp_Peptide_bond", "title": "Peptide bond (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Peptide_bond"},
     {"id": "wp_Protein_phosphatase", "title": "Protein phosphatase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Protein_phosphatase"},
     {"id": "wp_Riboflavin", "title": "Riboflavin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Riboflavin"},
-    {"id": "wp_Ubiquitin", "title": "Ubiquitin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ubiquitin"}
+    {"id": "wp_Ubiquitin", "title": "Ubiquitin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ubiquitin"},
+    {"id": "wp_Zymogen", "title": "Zymogen (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Zymogen"}
   ],
   "cards": [
     {
@@ -182,7 +187,8 @@
       "answer": "+1",
       "accepted_answers": ["+1", "1+", "plus 1", "plus one", "positive 1", "positive one"],
       "explanation": "N-terminus +1, Lys +1, Asp -1, Arg +1 and C-terminus -1 add up to +1.",
-      "sources": ["os_26-1-structures-of-amino-acids", "os_26-4-peptides-and-proteins", "lt_3.01"]
+      "sources": ["os_26-1-structures-of-amino-acids", "os_26-4-peptides-and-proteins", "lt_3.01"],
+      "core": true
     },
     {
       "id": "1a.histidine_proton_shuttle",
@@ -262,7 +268,7 @@
       "kind": "typed",
       "prompt": "By convention, a peptide sequence is written starting from which end?",
       "answer": "N-terminus",
-      "accepted_answers": ["N-terminus", "n-terminal", "n-terminal end", "n", "n end", "amino terminus", "amino end", "amino-terminus", "amino terminal", "amino terminal end", "the n-terminus"],
+      "accepted_answers": ["N-terminus", "n-terminal", "n-terminal end", "n", "n end", "amino terminus", "amino end", "amino-terminus", "amino terminal", "amino terminal end", "the n-terminus", "n terminus", "n terminal", "amino-terminal", "amino-terminal end", "n-terminal amino acid"],
       "explanation": "This is the end with the free amino group. The free carboxyl group comes last, on the right.",
       "sources": ["os_26-4-peptides-and-proteins", "lt_3.01"]
     },
@@ -352,7 +358,7 @@
       "kind": "typed",
       "prompt": "Which type of interaction between backbone groups holds alpha helices and beta sheets together?",
       "answer": "Hydrogen bonds",
-      "accepted_answers": ["Hydrogen bonds", "hydrogen bond", "hydrogen bonding", "h-bonds", "h-bond", "h bonding", "h-bonding"],
+      "accepted_answers": ["Hydrogen bonds", "hydrogen bond", "hydrogen bonding", "h-bonds", "h-bond", "h bonding", "h-bonding", "h bond", "h bonds", "hydrogen-bonding", "hydrogen-bonds"],
       "explanation": "They form between backbone N-H and C=O groups.",
       "sources": ["os_3-4-proteins", "lt_4.02"]
     },
@@ -392,7 +398,8 @@
       "prompt": "Which side-chain interactions stabilize tertiary structure, and which one is covalent?",
       "answer": "Hydrophobic interactions, hydrogen bonds, ionic attractions (salt bridges) and disulfide bonds. Only the disulfide bond is covalent.",
       "explanation": "Residues that are far apart in the sequence can be brought together by these interactions.",
-      "sources": ["os_3-4-proteins", "os_26-9-protein-structure", "os_2-5-organic-compounds-essential-to-human-functioning"]
+      "sources": ["os_3-4-proteins", "os_26-9-protein-structure", "os_2-5-organic-compounds-essential-to-human-functioning"],
+      "core": true
     },
     {
       "id": "1a.salt_bridge_name",
@@ -400,7 +407,7 @@
       "kind": "typed",
       "prompt": "What is the attraction between a lysine side chain and a nearby aspartate side chain called?",
       "answer": "Salt bridge",
-      "accepted_answers": ["Salt bridge", "ionic bond", "ionic interaction", "ion pair", "electrostatic interaction", "electrostatic attraction", "salt bridges", "ionic bonds", "ionic"],
+      "accepted_answers": ["Salt bridge", "ionic bond", "ionic interaction", "ion pair", "electrostatic interaction", "electrostatic attraction", "salt bridges", "ionic bonds", "ionic", "ionic attraction", "ionic attractions", "ionic interactions", "electrostatic interactions", "salt-bridge"],
       "explanation": "At physiological pH, lysine's side chain is positive and aspartate's is negative.",
       "sources": ["os_26-9-protein-structure", "os_26-1-structures-of-amino-acids", "lt_4.09"]
     },
@@ -557,8 +564,7 @@
       "answer": "Oxidoreductase",
       "accepted_answers": ["Oxidoreductase", "oxidoreductases", "ec 1", "oxido-reductase"],
       "explanation": "Dehydrogenases and oxidases belong here.",
-      "sources": ["os_26-10-enzymes-and-coenzymes"],
-      "core": true
+      "sources": ["os_26-10-enzymes-and-coenzymes"]
     },
     {
       "id": "1a.class_transferase",
@@ -589,8 +595,9 @@
       "prompt": "Which enzyme class adds or removes a small molecule, as when a decarboxylase takes CO2 off a substrate?",
       "answer": "Lyase",
       "accepted_answers": ["Lyase", "lyases", "ec 4"],
-      "explanation": "Enzymes that remove water, called dehydrases, belong here too.",
-      "sources": ["os_26-10-enzymes-and-coenzymes"]
+      "explanation": "Enzymes that remove water, called dehydratases, belong here too.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "wp_Dehydratase"],
+      "core": true
     },
     {
       "id": "1a.class_isomerase",
@@ -670,7 +677,7 @@
       "kind": "typed",
       "prompt": "Which model says the enzyme changes shape as the substrate binds, improving the match?",
       "answer": "Induced fit",
-      "accepted_answers": ["Induced fit", "induced-fit model", "induced fit model", "the induced fit model"],
+      "accepted_answers": ["Induced fit", "induced-fit model", "induced fit model", "the induced fit model", "induced-fit", "the induced-fit model"],
       "explanation": "The older lock-and-key model treats the enzyme as already having the right rigid shape.",
       "sources": ["os_6-5-enzymes"],
       "core": true
@@ -781,7 +788,7 @@
       "topic": "cofactors_and_vitamins",
       "kind": "reveal",
       "prompt": "Which vitamins are fat-soluble, and why can they build up to toxic levels more easily than water-soluble ones?",
-      "answer": "A, D, E and K. They collect in the body's stored fat. The B vitamins and vitamin C dissolve in water, and any excess leaves in urine.",
+      "answer": "A, D, E and K. They collect in the body's stored fat. The B vitamins and vitamin C dissolve in water, and most of any excess leaves in urine.",
       "explanation": "Too much of a vitamin in the body is called hypervitaminosis.",
       "sources": ["os_24-7-nutrition-and-diet"]
     },
@@ -802,8 +809,7 @@
       "prompt": "Why does an enzyme's rate rise with temperature and then fall?",
       "answer": "At first, more reactant molecules have enough energy to react. Past the best range, the active site is disturbed, and high heat unfolds the enzyme.",
       "explanation": "Each enzyme has a best temperature range.",
-      "sources": ["os_6-5-enzymes", "os_6-2-potential-kinetic-free-and-activation-energy"],
-      "core": true
+      "sources": ["os_6-5-enzymes", "os_6-2-potential-kinetic-free-and-activation-energy"]
     },
     {
       "id": "1a.ph_and_enzymes",
@@ -831,7 +837,7 @@
       "prompt": "What is the name for the number of substrate molecules one enzyme molecule turns into product per unit time?",
       "answer": "Turnover number",
       "accepted_answers": ["Turnover number", "kcat", "k_cat", "k cat", "catalytic constant", "the turnover number"],
-      "explanation": "It is a rate constant. A value near 1,000 per second is typical.",
+      "explanation": "It is the rate constant for turning the enzyme-substrate complex into product. Values vary widely between enzymes.",
       "sources": ["os_26-10-enzymes-and-coenzymes"]
     },
     {
@@ -839,9 +845,9 @@
       "topic": "cooperativity",
       "kind": "reveal",
       "prompt": "Why is hemoglobin's oxygen binding curve S-shaped?",
-      "answer": "Binding the first oxygen changes the shape of the protein, which makes the second and third easier to bind.",
+      "answer": "Binding oxygen at one subunit changes the protein's shape, so the remaining subunits bind oxygen more easily. This is called cooperative binding.",
       "explanation": "Hemoglobin has four subunits, and each binds one oxygen.",
-      "sources": ["os_39-4-transport-of-gases-in-human-bodily-fluids"],
+      "sources": ["os_39-4-transport-of-gases-in-human-bodily-fluids", "wp_Cooperative_binding"],
       "core": true
     },
     {
@@ -849,9 +855,9 @@
       "topic": "enzyme_inhibition",
       "kind": "reveal",
       "prompt": "How does a competitive inhibitor work, and what does it do to the maximal rate?",
-      "answer": "It resembles the substrate and occupies the active site, keeping substrate out. It slows the initial rate but leaves the maximal rate unchanged.",
-      "explanation": "A noncompetitive inhibitor, by contrast, does change the maximal rate.",
-      "sources": ["os_6-5-enzymes"],
+      "answer": "It competes with the substrate for the active site, often by resembling it. The reaction is slower at a given substrate level, but the maximal rate (Vmax) does not change.",
+      "explanation": "Enough substrate outcompetes the inhibitor. Km, the substrate level that gives half of Vmax, goes up.",
+      "sources": ["os_6-5-enzymes", "wp_Competitive_inhibition"],
       "core": true
     },
     {
@@ -859,9 +865,9 @@
       "topic": "enzyme_inhibition",
       "kind": "reveal",
       "prompt": "How does a noncompetitive inhibitor work, and what does it do to the maximal rate?",
-      "answer": "It binds somewhere other than the active site and makes the enzyme less effective. The maximal rate falls.",
-      "explanation": "The other binding location is called an allosteric site.",
-      "sources": ["os_6-5-enzymes"],
+      "answer": "It binds somewhere other than the active site, whether or not substrate is bound, and makes the enzyme less effective. The maximal rate (Vmax) falls.",
+      "explanation": "The other site is called an allosteric site. In pure noncompetitive inhibition, Km stays the same, and extra substrate does not help.",
+      "sources": ["os_6-5-enzymes", "wp_Non-competitive_inhibition"],
       "core": true
     },
     {
@@ -878,11 +884,11 @@
       "id": "1a.identify_noncompetitive",
       "topic": "enzyme_inhibition",
       "kind": "typed",
-      "prompt": "An inhibitor binds away from the active site and lowers the maximal rate. Which type of inhibition is this?",
+      "prompt": "An inhibitor binds an enzyme equally well with or without substrate attached. It lowers Vmax and leaves Km unchanged. Which type of inhibition is this?",
       "answer": "Noncompetitive",
       "accepted_answers": ["Noncompetitive", "noncompetitive inhibition", "non-competitive", "non-competitive inhibition", "pure noncompetitive", "noncompetitive inhibitor", "pure noncompetitive inhibition"],
-      "explanation": "A competitive inhibitor would sit in the active site and leave the maximal rate unchanged.",
-      "sources": ["os_6-5-enzymes"]
+      "explanation": "Extra substrate cannot overcome it. A competitive inhibitor does the opposite: Km rises and Vmax stays the same.",
+      "sources": ["os_6-5-enzymes", "wp_Non-competitive_inhibition"]
     },
     {
       "id": "1a.end_product_control_name",
@@ -929,9 +935,9 @@
       "topic": "allosteric_enzymes",
       "kind": "reveal",
       "prompt": "How do allosteric activators and inhibitors change an enzyme?",
-      "answer": "Both bind away from the active site and change the enzyme's shape. Activators raise its affinity for substrate, and inhibitors lower it.",
-      "explanation": "Most allosteric enzymes have more than one subunit, and an inhibitor affects the active sites on all of them.",
-      "sources": ["os_6-5-enzymes"],
+      "answer": "Both bind away from the active site and change the enzyme's shape. Activators raise its affinity for substrate, and inhibitors can lower it.",
+      "explanation": "Not every inhibitor changes affinity: a pure noncompetitive one leaves it the same. Most allosteric enzymes have more than one subunit.",
+      "sources": ["os_6-5-enzymes", "wp_Non-competitive_inhibition"],
       "core": true
     },
     {
@@ -967,11 +973,11 @@
       "id": "1a.inactive_precursor_name",
       "topic": "zymogens",
       "kind": "typed",
-      "prompt": "What is the inactive form of an enzyme, such as pepsinogen, called?",
-      "answer": "Proenzyme",
+      "prompt": "What is the inactive precursor of an enzyme, such as pepsinogen, called?",
+      "answer": "Zymogen",
       "accepted_answers": ["Zymogen", "zymogens", "proenzyme", "proenzymes", "pro-enzyme"],
-      "explanation": "Stomach acid is needed to turn pepsinogen into pepsin. Pancreatic enzymes are released in inactive form too.",
-      "sources": ["os_23-4-the-stomach", "os_24-4-protein-metabolism"]
+      "explanation": "It is also called a proenzyme. Stomach acid is needed to turn pepsinogen into pepsin.",
+      "sources": ["os_23-4-the-stomach", "os_24-4-protein-metabolism", "wp_Zymogen"]
     },
     {
       "id": "1a.why_make_zymogens",

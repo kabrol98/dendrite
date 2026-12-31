@@ -15,7 +15,7 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Operon exercise | Six offline questions in Today and Tutor. Fact-checked, but stays "pending human review" until a person has reviewed it. | [Review sheet](operons-review.md) |
 | Practice exam calendar | The student adds exams, and gets up to three goals before the next one. Opens from Today. Tried in the simulator only. | [Goal rules](learning.md#goals-before-a-practice-exam) |
 | Topic connections and review reasons | The student can rename and connect topics, and sees why each recall card is showing and what is coming up. Tried in the simulator only. | [App](../ios/README.md#code-map) |
-| Topic map and fact cards | 452 topics and 286 cards for two of 31 categories, pending human review. Each card is tied to an OpenStax passage, and 99 are marked core. No screen uses them yet. | [Cards](../curriculum/cards/README.md) |
+| Topic map and fact cards | 452 topics and 286 cards for two of 31 categories, pending human review. Each card is tied to an OpenStax passage, and 102 are marked core. A blind check found 34 to fix, and 33 fixes are in. No screen uses them yet. | [Cards](../curriculum/cards/README.md) |
 | Study session generator | Makes source-checked questions in two ChatGPT requests. No screen uses it yet, and it has only run against a fake provider. | [Task](tasks/002-study-sessions.md) |
 | Backup export and import | Saving and restoring work on an iPad. Restoring after a reinstall has only been tried in the simulator, and restoring under another bundle ID is untested. | [Stored data](../ios/README.md#stored-data) |
 | TestFlight rehearsal | Not started; waiting on Apple Developer enrollment | [Task](tasks/001-release.md) |
