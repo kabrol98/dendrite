@@ -738,7 +738,7 @@
       "kind": "reveal",
       "prompt": "Why can humans digest starch but not cellulose, when both are made of glucose?",
       "answer": "Human enzymes can cut the alpha(1->4) bonds between the glucose units of starch, but not the beta(1->4) bonds between the glucose units of cellulose.",
-      "explanation": "Cellulose passes through as fiber. The limit is specific to cellulose: human lactase does cut a beta(1->4) bond, the one in lactose.",
+      "explanation": "Cellulose passes through as fiber. Not every beta(1->4) bond is off limits: human lactase cuts the one in lactose.",
       "sources": ["os_3-2-carbohydrates", "os_25-9-polysaccharides-and-their-synthesis", "os_25-8-disaccharides", "os_23-7-chemical-digestion-and-absorption-a-closer-look", "wp_Cellulose"],
       "core": true
     },
@@ -948,7 +948,7 @@
       "prompt": "What does pyruvate carboxylase make from pyruvate?",
       "answer": "Oxaloacetate",
       "accepted_answers": ["Oxaloacetate", "oaa", "oxaloacetic acid", "oxalacetate"],
-      "explanation": "The reaction uses ATP, bicarbonate and biotin. It is the first step of gluconeogenesis.",
+      "explanation": "The reaction uses ATP, bicarbonate and biotin. It is the first step in making glucose from pyruvate.",
       "sources": ["os_29-8-carbohydrate-biosynthesis-gluconeogenesis", "wp_Pyruvate_carboxylase"]
     },
     {
@@ -1113,8 +1113,8 @@
       "kind": "reveal",
       "prompt": "How do the purposes of liver glycogen and muscle glycogen differ?",
       "answer": "Liver glycogen keeps blood glucose steady for the whole body. Muscle glycogen fuels that muscle's own contraction.",
-      "explanation": "Glucagon triggers release from the liver. Adrenaline triggers breakdown in muscle.",
-      "sources": ["os_24-5-metabolic-states-of-the-body", "os_9-3-response-to-the-signal", "wp_Glycogen"],
+      "explanation": "Glucagon triggers glycogen breakdown in the liver. Adrenaline triggers it in both liver and muscle.",
+      "sources": ["os_24-5-metabolic-states-of-the-body", "os_9-3-response-to-the-signal", "os_37-3-regulation-of-body-processes", "wp_Glycogen"],
       "core": true
     },
     {
@@ -1641,7 +1641,7 @@
       "prompt": "Alanine loses its amino group. Which three-carbon molecule is it readily converted to?",
       "answer": "Pyruvate",
       "accepted_answers": ["Pyruvate", "pyruvic acid"],
-      "explanation": "Gluconeogenesis starts from this molecule, so alanine can be used to make glucose.",
+      "explanation": "Pyruvate can enter gluconeogenesis, so alanine can be used to make glucose.",
       "sources": ["os_29-8-carbohydrate-biosynthesis-gluconeogenesis", "os_29-9-catabolism-of-proteins-deamination"]
     },
     {

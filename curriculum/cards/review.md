@@ -1,6 +1,6 @@
 # Card review sheet
 
-Status: **pending human review**. Claude Opus 5.6 wrote these cards, then tied each one to a textbook passage and reworded or removed those the passage didn't support. A separate agent then checked all 286 blind, and the writer applied its fixes. **Nobody has rechecked the cards since those fixes.**
+Status: **pending human review**. Claude Opus 5.6 wrote these cards, then tied each one to a textbook passage and reworded or removed those the passage didn't support. A separate agent then checked all 286 blind, and the writer applied its fixes. A re-check then passed the cards with four edits to explanations, which are now in.
 
 ## Where things stand
 
@@ -31,11 +31,11 @@ The checker answered every prompt before seeing the answer. Its answer fully mat
 - All 19 core changes were applied: 11 cards added and 8 removed.
 - `1d.futile_cycle` is unchanged. The fix added that the cycle wastes energy, which its only cited passage doesn't say. Wikipedia's "Futile cycle" page does, so it could be added with that source.
 
-Afterwards the writer compared all 286 cards with each other and found one clear contradiction. `1a.allosteric_shift` said inhibitors lower an enzyme's affinity for substrate, but `1a.noncompetitive_effect` describes one that doesn't. It now says they *can* lower it. **The checker has not seen this wording.**
+Afterwards the writer compared all 286 cards with each other and found one clear contradiction. `1a.allosteric_shift` said inhibitors lower an enzyme's affinity for substrate, but `1a.noncompetitive_effect` describes one that doesn't. It now says they *can* lower it. That change came after the blind check and before the re-check.
 
 ## What was checked
 
-- **Quotes.** Every card has at least one exact quote from an OpenStax section in the private library, 676 in all. `fixtures/check_evidence.py` confirms each quote is really there. It can't tell whether the card reads the quote correctly.
+- **Quotes.** Every card has at least one exact quote from an OpenStax section in the private library, 678 in all. `fixtures/check_evidence.py` confirms each quote is really there. It can't tell whether the card reads the quote correctly.
 - **Claims.** The writer compared each card's prompt, answer and explanation with its quotes.
 - **Section choice.** Every quote comes from a section assigned to 1A or 1D, except one for `1d.high_energy_bond_misconception` from Organic Chemistry 1.4. For 33 cards, none comes from the card's own topic; the support is in a neighboring topic's section.
 - **Copying.** No tracked text shares eight or more words in a row with the library.
@@ -97,6 +97,7 @@ Here the card follows a second source or another OpenStax section, because the t
 | `1a.class_lyase` | Uses an old name, dehydrases | Dehydratases |
 | `1d.gluconeogenesis_precursors` | Says the starting materials all have three carbons | Some amino acids enter through the citric acid cycle |
 | `1d.cellulose_indigestible` | Says human enzymes can't break beta(1->4) links | True of cellulose; lactase does cut the one in lactose |
+| `1d.liver_vs_muscle_glycogen` | Biology 2e 37.3 has glucagon breaking down glycogen in muscle as well as liver | Glucagon acts on the liver, as Anatomy and Physiology 24.5 says |
 | `1d.fat_cannot_become_glucose` | Doesn't mention that odd-chain fatty acids are an exception | States the exception |
 | `1a.competitive_effect` | Doesn't mention Km | Km rises |
 | `1a.inactive_precursor_name` | Uses only "proenzyme" | "Zymogen", with "proenzyme" also accepted |
