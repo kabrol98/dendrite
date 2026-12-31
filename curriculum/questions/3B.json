@@ -4,11 +4,6 @@
   "category": "3B",
   "sources": [
     {
-      "id": "os_ap_4_3",
-      "title": "Anatomy and Physiology 2e, 4.3 Connective Tissue Supports and Protects",
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects"
-    },
-    {
       "id": "os_ap_5_1",
       "title": "Anatomy and Physiology 2e, 5.1 Layers of the Skin",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
@@ -32,11 +27,6 @@
       "id": "os_ap_6_3",
       "title": "Anatomy and Physiology 2e, 6.3 Bone Structure",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure"
-    },
-    {
-      "id": "os_ap_6_4",
-      "title": "Anatomy and Physiology 2e, 6.4 Bone Formation and Development",
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-4-bone-formation-and-development"
     },
     {
       "id": "os_ap_6_6",
@@ -849,29 +839,10 @@
       ]
     },
     {
-      "id": "3b.q.one_testis_left",
-      "topic": "reproductive_system",
-      "subtopic": "Hormone feedback in reproduction",
-      "prompt": "One testis is removed from a healthy adult rat. Its blood testosterone falls at first, but some weeks later it is close to normal again. What best explains the recovery?",
-      "options": {
-        "a": "LH rises, which drives the other testis to release more",
-        "b": "LH falls, which frees the other testis to release more",
-        "c": "The pituitary begins to make testosterone itself",
-        "d": "The other testis no longer needs LH to make testosterone"
-      },
-      "key": "a",
-      "hint": "How does the brain respond when testosterone falls?",
-      "explanation": "Testosterone normally holds back the release of GnRH and LH. When it falls, that brake eases and LH rises. LH acts on the Leydig cells of the remaining testis, which then release more testosterone. The pituitary sends the signal but doesn't make testosterone.",
-      "sources": [
-        "os_bio_43_4",
-        "os_ap_27_1"
-      ]
-    },
-    {
       "id": "3b.q.corpus_luteum_removed",
       "topic": "reproductive_system",
       "subtopic": "Hormone feedback in reproduction",
-      "prompt": "A few days after a monkey ovulates, surgeons remove the corpus luteum. New follicles start to grow much sooner than they normally would. What best explains this?",
+      "prompt": "A few days after a patient ovulates, surgeons have to remove the corpus luteum because it is bleeding. New follicles start to grow much sooner than they normally would. What best explains this?",
       "options": {
         "a": "LH falls, because the corpus luteum is the main source of LH",
         "b": "The uterine lining thickens and signals the follicles to grow",
@@ -944,7 +915,7 @@
       "id": "3b.q.phosphate_held_by_myosin",
       "topic": "muscle_system",
       "subtopic": "Cross-bridge cycle",
-      "prompt": "A drug lets myosin split ATP but keeps it from releasing the phosphate. A treated muscle fiber has plenty of ATP and calcium. What happens when it is stimulated?",
+      "prompt": "In a simple model of muscle, myosin must release its phosphate before the power stroke can begin. A drug lets myosin split ATP but keeps it from releasing the phosphate. A treated muscle fiber has plenty of ATP and calcium. What does the model predict when the fiber is stimulated?",
       "options": {
         "a": "It turns stiff, because the heads can't let go of actin",
         "b": "It pulls as usual, because splitting ATP is what moves actin",
@@ -953,7 +924,7 @@
       },
       "key": "d",
       "hint": "Go around the cross-bridge cycle. What does the head do just after the phosphate leaves?",
-      "explanation": "Splitting ATP cocks the myosin head. The release of phosphate then lets the head grip actin more firmly and swing through its power stroke. If the phosphate stays on, the head stays cocked and doesn't pull. Stiffness comes from a lack of ATP, which leaves heads locked on after the stroke. Calcium is present, so the binding sites are open.",
+      "explanation": "Splitting ATP cocks the myosin head. In this model, the release of phosphate then lets the head grip actin more firmly and swing through its power stroke. If the phosphate stays on, the head stays cocked and doesn't pull. Stiffness comes from a lack of ATP, which leaves heads locked on after the stroke. Calcium is present, so the binding sites are open.",
       "sources": [
         "os_ap_10_3"
       ]
@@ -1031,25 +1002,6 @@
       "sources": [
         "os_ap_19_2",
         "os_ap_10_4"
-      ]
-    },
-    {
-      "id": "3b.q.vessels_kept_out",
-      "topic": "skeletal_system",
-      "subtopic": "Cartilage and bone",
-      "prompt": "In an unborn mouse, the leg bones begin as models made of cartilage. A drug keeps blood vessels from growing into the models. What would you expect to find inside them later?",
-      "options": {
-        "a": "Bone as usual, because the minerals can diffuse in",
-        "b": "More bone than usual, because no blood carries minerals away",
-        "c": "Little bone, because bone-building cells can't get in",
-        "d": "No cartilage, because it can't form without its own vessels"
-      },
-      "key": "c",
-      "hint": "What normally arrives along with the blood vessels?",
-      "explanation": "In a normal leg, blood vessels grow into the middle of the model as its cartilage breaks down. They bring in cells that become osteoblasts, which lay down bone in place of the cartilage. Without the vessels, those cells don't arrive, so the cartilage inside isn't replaced. Minerals alone don't make bone. Cartilage has no blood vessels of its own, so the model can still form.",
-      "sources": [
-        "os_ap_4_3",
-        "os_ap_6_4"
       ]
     },
     {
