@@ -78,8 +78,23 @@ public struct PendingReview: Hashable, Sendable {
     /// For display, in the zone the card was studied in. After travel, `isReady` decides.
     public var dueDay: LocalDay { plan.anchor.localDay.adding(days: plan.dueAfterDays) }
 
+    /// Days from the answer that started the wait to the review.
+    public var intervalDays: Int { plan.dueAfterDays }
+
+    /// Calendar days since the answer that started the wait, as `isReady` counts them. For a routine
+    /// review that is the success being followed up, which extra practice since then does not change.
+    /// Negative if the clock was moved back.
+    public func daysWaited(at now: StudyMoment) -> Int { now.days(since: plan.anchor) }
+
+    /// Days until the review is due, 0 once it is. Agrees with `isReady` after travel, unlike `dueDay`.
+    /// Ignores a retry, which can come sooner.
+    public func daysUntilDue(at now: StudyMoment) -> Int {
+        let days = daysWaited(at: now)
+        return days < 0 ? 0 : max(0, plan.dueAfterDays - days)
+    }
+
     public func isReady(at now: StudyMoment) -> Bool {
-        let days = now.days(since: plan.anchor)
+        let days = daysWaited(at: now)
         // A negative count means the clock was ahead at the time. Waiting could take months.
         return cardsUntilRetry == 0 || days >= plan.dueAfterDays || days < 0
     }

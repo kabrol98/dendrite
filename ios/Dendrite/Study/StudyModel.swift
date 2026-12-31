@@ -41,11 +41,12 @@ struct Preferences: Codable, Equatable {
 @MainActor @Observable
 final class StudyModel {
     static let lessonTopic = "gene_regulation"
+    private static let renamedLessonTopic = "topics.lessonTopicRenamed"
     static let startingCurriculum = Curriculum(
         topics: [
             Topic(id: "transcription", aliases: ["Transcription"]),
             Topic(id: "translation", aliases: ["Translation"]),
-            Topic(id: lessonTopic, aliases: ["Gene expression", "Gene regulation"]),
+            Topic(id: lessonTopic, aliases: ["Gene regulation", "Gene expression"]),
             Topic(id: AminoAcidDeck.topicID, aliases: ["Amino acids"]),
             Topic(id: "protein_structure", aliases: ["Protein structure"]),
         ],
@@ -110,7 +111,13 @@ final class StudyModel {
         let known = Set(saved.topics.map(\.id))
         saved.topics += startingCurriculum.topics.filter { !known.contains($0.id) }
         if isNew { saved.edges = startingCurriculum.edges }
-        if saved.topics.count != known.count { try store.saveCurriculum(saved) }
+        // Earlier versions called this topic "Gene expression", which read wrongly in "can control transcription".
+        // Done once, so the student can still choose that name.
+        let isRenamed = try store.setting(renamedLessonTopic) != nil
+        let renamed = isRenamed ? nil : saved.topics.firstIndex { $0.id == lessonTopic && $0.aliases == ["Gene expression", "Gene regulation"] }
+        if let renamed { saved.topics[renamed].aliases.reverse() }
+        if saved.topics.count != known.count || renamed != nil { try store.saveCurriculum(saved) }
+        if !isRenamed { try store.saveSetting(renamedLessonTopic, Data("true".utf8)) }
         try store.saveCards(deck.cards)
     }
 
@@ -178,7 +185,7 @@ final class StudyModel {
         let occurred = date.map { StudyMoment(min($0, recorded.instant), in: zone) } ?? recorded
         var updated = curriculum
         let topicID: String
-        if let match = curriculum.topics.first(where: { $0.aliases.contains { $0.localizedCaseInsensitiveCompare(title) == .orderedSame } }) {
+        if let match = topic(named: title) {
             topicID = match.id
         } else {
             topicID = "user." + UUID().uuidString.lowercased()
@@ -205,6 +212,9 @@ final class StudyModel {
             try store.saveCurriculum(updated)
         }
     }
+
+    /// Replaces the topic map after a correction. `TopicMap` checks it first.
+    func saveTopics(_ corrected: Curriculum) -> Bool { write { try store.saveCurriculum(corrected) } }
 
     // MARK: Practice
 

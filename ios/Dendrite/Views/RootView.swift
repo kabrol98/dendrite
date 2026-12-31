@@ -18,7 +18,9 @@ enum Destination: String, CaseIterable, Identifiable {
 @MainActor @Observable
 final class Navigation {
     enum Sheet: Identifiable { case log, profile, exams; var id: Self { self } }
-    var destination = Destination.today
+    var destination = Destination.today { didSet { showsTopics = false } }
+    /// Topic connections, opened from Progress. Choosing any tab closes it.
+    private(set) var showsTopics = false
     var exercise = AminoAcidDeck.Exercise.structure
     var lesson = Lesson.geneExpression
     var sheet: Sheet?
@@ -31,6 +33,11 @@ final class Navigation {
     func open(_ lesson: Lesson) {
         self.lesson = lesson
         destination = .tutor
+    }
+
+    func openTopics() {
+        destination = .progress
+        showsTopics = true
     }
 }
 
@@ -163,7 +170,7 @@ struct RootView: View {
             // Each lesson has its own conversation and ink, so nothing on the page carries over.
             TutorView(study: study, account: account, tutor: navigation.lesson == .operons ? operons : tutor).id(navigation.lesson)
         case .recall: RecallView(study: study, structure: structure, code: code, drawing: drawing)
-        case .progress: ProgressScreen(study: study)
+        case .progress: if navigation.showsTopics { TopicsScreen(study: study) } else { ProgressScreen(study: study) }
         }
     }
 }

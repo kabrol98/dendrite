@@ -65,6 +65,10 @@ private struct TypedExercise: View {
     var body: some View {
         if let question = model.question, let aminoAcid = model.aminoAcid {
             VStack(spacing: 18) {
+                if model.result == nil, let reason = model.reason {
+                    Label(reason, systemImage: "calendar").font(.subheadline).foregroundStyle(Color.quiet)
+                        .frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("review-reason")
+                }
                 prompt(question, aminoAcid)
                 if let result = model.result {
                     answer(result, question, aminoAcid)
