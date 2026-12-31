@@ -169,7 +169,7 @@ final class AppModel {
         self.activity = activity
         notice = ""
         // Asks iPadOS for a little time if the user leaves the app, so a token save or callback can finish.
-        let background = UIApplication.shared.beginBackgroundTask()
+        let background = BackgroundTime()
         task = Task {
             do { try await work() } catch let failure as Failure {
                 if failure.kind != .noPlanAccess || activity != .signIn { backend.log.fail(failure) }
@@ -183,7 +183,7 @@ final class AppModel {
             }
             await refreshConnection()
             self.activity = nil
-            UIApplication.shared.endBackgroundTask(background)
+            background.end()
         }
     }
 
@@ -196,5 +196,22 @@ final class AppModel {
             }
         } catch { connection = .unreadable }
         logText = log.text
+    }
+}
+
+/// Extra time to run after leaving the app. It must be given back when it runs out, or iPadOS ends the app,
+/// which would lose a sign-in while the user fetches a two-factor code.
+@MainActor
+private final class BackgroundTime {
+    private var id = UIBackgroundTaskIdentifier.invalid
+
+    init() {
+        id = UIApplication.shared.beginBackgroundTask { [weak self] in self?.end() }
+    }
+
+    func end() {
+        guard id != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(id)
+        id = .invalid
     }
 }
