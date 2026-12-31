@@ -31,9 +31,9 @@ struct ChatPrompt: Equatable, Sendable {
     }
 }
 
-/// The tutor's request, and the three fixed diagnostic ones. Diagnostic content is synthetic and shown before it is sent.
+/// The tutor's request, a study session's two, and the three fixed diagnostic ones. Diagnostic content is synthetic and shown before it is sent.
 enum Prompt: Sendable {
-    case text, image(png: Data), structured, chat(ChatPrompt)
+    case text, image(png: Data), structured, chat(ChatPrompt), session(SessionPrompt)
 
     static let explanation = "In two short sentences, explain how translation turns mRNA into a protein."
     static let imageQuestion = "This is a simple labeled diagram. In one sentence, say which labeled part reads the mRNA."
@@ -52,6 +52,8 @@ enum Prompt: Sendable {
         case .chat(let chat):
             body["instructions"] = chat.instructions
             body["input"] = chat.input
+        case .session(let session):
+            body.merge(try session.fields()) { $1 }
         case .structured:
             body["input"] = [["role": "user", "content": Self.question]]
             body["text"] = ["format": ["type": "json_schema", "name": "two_option_question", "strict": true, "schema": [
@@ -75,6 +77,36 @@ struct Question: Decodable, Equatable {
               ["a", "b"].contains(result.correct_option), result.option_a != result.option_b,
               [result.question, result.option_a, result.option_b].allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else { return nil }
         return result
+    }
+}
+
+/// A finished response, taken from the provider's completed output items.
+struct ModelReply: Equatable, Sendable {
+    /// The last message. Earlier ones can be progress notes.
+    var text = ""
+    /// Web searches that completed.
+    var searches = 0
+    /// URLs the provider reported as search results or citations. Pages the model chose to open are left out,
+    /// because it writes those addresses itself.
+    var pages: [String] = []
+    /// The message itself was a refusal.
+    var refused = false
+
+    fileprivate mutating func add(_ item: [String: Any]) {
+        switch item["type"] as? String {
+        case "web_search_call":
+            guard item["status"] as? String == "completed", let action = item["action"] as? [String: Any],
+                  action["type"] as? String == "search" else { return }
+            searches += 1
+            pages += (action["sources"] as? [[String: Any]] ?? []).compactMap { $0["url"] as? String }
+        case "message":
+            let parts = item["content"] as? [[String: Any]] ?? []
+            text = parts.compactMap { $0["type"] as? String == "output_text" ? $0["text"] as? String : nil }.joined()
+            if parts.contains(where: { $0["type"] as? String == "refusal" }) { refused = true }
+            pages += parts.flatMap { $0["annotations"] as? [[String: Any]] ?? [] }
+                .compactMap { $0["type"] as? String == "url_citation" ? $0["url"] as? String : nil }
+        default: break
+        }
     }
 }
 
@@ -104,10 +136,13 @@ struct InferenceClient: Sendable {
     }
 
     /// Sends exactly one generation. Returns only after `response.completed`.
-    func generate(_ prompt: Prompt, model: String, onText: @MainActor (String) -> Void) async throws {
+    @discardableResult
+    func generate(_ prompt: Prompt, model: String, onText: @MainActor (String) -> Void) async throws -> ModelReply {
         let token = try await vault.accessToken()
         try Task.checkCancellation()
         var request = URLRequest(url: config.responsesURL, timeoutInterval: 120)
+        // Searching and reasoning can go quiet for longer than a chat answer.
+        if case .session = prompt { request.timeoutInterval = 300 }
         request.httpMethod = "POST"
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -115,11 +150,11 @@ struct InferenceClient: Sendable {
         request.httpBody = try prompt.body(model: model)
         log.info(.stream, "sending one request", detail: .model(model))
         do {
-            try await stream(request, onText)
+            return try await stream(request, onText)
         } catch let failure as Failure { throw await afterRejection(failure, token: token) }
     }
 
-    private func stream(_ request: URLRequest, _ onText: @MainActor (String) -> Void) async throws {
+    private func stream(_ request: URLRequest, _ onText: @MainActor (String) -> Void) async throws -> ModelReply {
         let (response, chunks) = try await mappingNetworkErrors(.stream) { try await transport.stream(request) }
         guard response.statusCode == 200 else {
             var body = Data()
@@ -131,7 +166,8 @@ struct InferenceClient: Sendable {
         log.ok(.stream, "stream opened", status: response.statusCode, detail: .requestID(response.requestID))
         var parser = SSEParser()
         var refused = false
-        try await mappingNetworkErrors(.stream) {
+        var reply = ModelReply()
+        return try await mappingNetworkErrors(.stream) {
             for try await chunk in chunks {
                 try Task.checkCancellation()
                 for data in parser.feed(chunk) {
@@ -143,10 +179,12 @@ struct InferenceClient: Sendable {
                         if let text = event["delta"] as? String { await onText(text) }
                     case "response.refusal.delta":
                         refused = true
+                    case "response.output_item.done":
+                        if let item = event["item"] as? [String: Any] { reply.add(item) }
                     case "response.completed":
                         if refused { throw Failure(.stream, .refused) }
                         log.ok(.stream, "response.completed received")
-                        return
+                        return reply
                     case "response.failed", "error":
                         let error = result?["error"] as? [String: Any] ?? event["error"] as? [String: Any] ?? event
                         throw Failure(.stream, .provider(ProviderError(status: nil, rawCode: error["code"] as? String,

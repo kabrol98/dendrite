@@ -1,3 +1,4 @@
+import DendriteCore
 import Observation
 import UIKit
 
@@ -75,6 +76,18 @@ final class AppModel {
 
     /// Sends one tutor request, using the first model the provider lists.
     func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws {
+        try await generating { try await backend.inference.generate(.chat(chat), model: $0, onText: onText) }
+    }
+
+    func makeSession(_ request: SessionRequest, onStage: @escaping @MainActor (SessionStage) -> Void) async throws -> StudySession {
+        do {
+            return try await generating { try await SessionGenerator(inference: backend.inference).make(request, model: $0, onStage: onStage) }
+        } catch let failure as Failure { throw SessionFailure(failure) }
+    }
+
+    /// Runs one user action with the first model the provider lists. Only one runs at a time.
+    @discardableResult
+    private func generating<T>(_ work: @MainActor (String) async throws -> T) async throws -> T {
         guard activity == nil else { throw Failure(.app, .busy) }
         activity = .generation
         notice = ""
@@ -83,16 +96,18 @@ final class AppModel {
             activity = nil
             background.end()
         }
+        let result: T
         do {
             if model == nil { model = try await backend.inference.models().first }
             guard let model else { throw Failure(.models, .malformed) }
-            try await backend.inference.generate(.chat(chat), model: model.slug, onText: onText)
+            result = try await work(model.slug)
         } catch {
-            if let failure = error as? Failure { backend.log.fail(failure) } else { backend.log.cancelled(.stream) }
+            if let failure = error as? Failure { backend.log.fail(failure) } else if error is CancellationError { backend.log.cancelled(.stream) }
             await refreshConnection()
             throw error
         }
         await refreshConnection()
+        return result
     }
 
     func disconnect() {
@@ -170,7 +185,7 @@ final class AppModel {
     }
 }
 
-extension AppModel: TutorService {}
+extension AppModel: TutorService, SessionService {}
 
 /// Extra time to run after leaving the app. It must be given back when it runs out, or iPadOS ends the app,
 /// which would lose a sign-in while the user fetches a two-factor code.

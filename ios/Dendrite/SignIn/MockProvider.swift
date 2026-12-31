@@ -1,5 +1,6 @@
 #if DEBUG
 import CryptoKit
+import DendriteCore
 import Foundation
 import Security
 
@@ -30,6 +31,10 @@ final class MockProvider: Transport {
     /// Tests use these to break one thing at a time.
     var editClaims: (inout [String: Any]) -> Void = { _ in }
     var editTokens: (inout [String: Any]) -> Void = { _ in }
+    /// The same for study sessions: the drafted answer, the check's answer, and the URLs each search reports.
+    var editDraft: (inout [String: Any]) -> Void = { _ in }
+    var editCheck: (inout [String: Any]) -> Void = { _ in }
+    var editPages: (inout [String]) -> Void = { _ in }
     var respond: (URLRequest) async throws -> (Int, Data)? = { _ in nil }
     private(set) var requests: [URLRequest] = []
     private(set) var registered = 0
@@ -121,6 +126,8 @@ final class MockProvider: Transport {
             (status, chunks) = (401, [Self.json(["error": ["code": "subscription_sharing_invalid_user"]])])
         } else if scenario == .rateLimit {
             (status, chunks) = (429, [Self.json(["error": ["code": "subscription_sharing_usage_limit_exceeded"]])])
+        } else if let events = sessionEvents(for: request) {
+            chunks = scenario == .interruptedStream ? Array(events.prefix(events.count / 2)) : events
         } else {
             chunks = Self.reply(to: request).map { Self.event(["type": "response.output_text.delta", "delta": $0]) }
             if scenario == .interruptedStream { chunks = Array(chunks.prefix(chunks.count / 2)) } else {
@@ -140,6 +147,53 @@ final class MockProvider: Transport {
             continuation.onTermination = { _ in task.cancel() }
         }
         return (Self.response(request, status), stream)
+    }
+
+    // MARK: Study sessions. Arithmetic, so nobody mistakes it for study material.
+
+    static let sessionPage = "https://openstax.org/books/demo/pages/1-introduction"
+
+    static func demoQuestion(_ number: Int) -> (question: String, options: [String]) {
+        ("Demo question \(number): what is \(number) plus 10?", [10, 11, 9, 20].map { "\(number + $0)" })
+    }
+
+    /// The events of a finished session response, or nil for any other request.
+    private func sessionEvents(for request: URLRequest) -> [Data]? {
+        guard let body = (try? JSONSerialization.jsonObject(with: request.httpBody ?? Data())) as? [String: Any],
+              let name = ((body["text"] as? [String: Any])?["format"] as? [String: Any])?["name"] as? String,
+              let content = (body["input"] as? [[String: Any]])?.first?["content"] as? String,
+              let input = (try? JSONSerialization.jsonObject(with: Data(content.utf8))) as? [String: Any] else { return nil }
+        let sources = [["title": "Demo page", "url": Self.sessionPage]]
+        var answer: [String: Any]
+        switch name {
+        case SessionPrompt.draftName:
+            answer = ["primer": ["text": "Demo primer. The demo questions are simple sums.", "sources": sources] as [String: Any],
+                      "questions": (1...(input["question_count"] as? Int ?? 1)).map { number -> [String: Any] in
+                          let (question, options) = Self.demoQuestion(number)
+                          return ["subtopic": number.isMultiple(of: 2) ? "Even sums" : "Odd sums", "question": question, "options": options,
+                                  "correct_index": 0, "hint": "Add the tens first.", "explanation": "\(number) plus 10 is \(number + 10).", "sources": sources]
+                      }]
+            editDraft(&answer)
+        case SessionPrompt.checkName:
+            let results = (input["questions"] as? [[String: Any]] ?? []).map { item -> [String: Any] in
+                let number = (item["question"] as? String)?.split(separator: " ").compactMap { Int($0) }.first ?? 0
+                let right = (item["options"] as? [[String: String]])?.first { $0["text"] == "\(number + 10)" }?["id"]
+                return ["id": item["id"] ?? "", "answer": right ?? "none", "issue": "none", "sources": sources]
+            }
+            answer = ["results": results]
+            editCheck(&answer)
+        default: return nil
+        }
+        var pages = [Self.sessionPage + "?utm_source=openai"]
+        editPages(&pages)
+        let text = String(decoding: Self.json(answer), as: UTF8.self)
+        let search: [String: Any] = ["type": "web_search_call", "id": "ws_demo", "status": "completed",
+                                     "action": ["type": "search", "queries": ["demo"], "sources": pages.map { ["type": "url", "url": $0] }] as [String: Any]]
+        let message: [String: Any] = ["type": "message", "role": "assistant", "status": "completed",
+                                      "content": [["type": "output_text", "text": text, "annotations": [Any]()] as [String: Any]]]
+        return [["type": "response.output_item.done", "item": search], ["type": "response.output_text.delta", "delta": text],
+                ["type": "response.output_item.done", "item": message],
+                ["type": "response.completed", "response": ["status": "completed"]]].map(Self.event)
     }
 
     private func answer(_ request: URLRequest) -> (Int, Any) {
