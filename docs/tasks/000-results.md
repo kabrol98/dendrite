@@ -1,8 +1,10 @@
 # Spike 000 results
 
+**Status, 2026-12-30:** a physical iPad signed in with ChatGPT and streamed answers using the owner's Pro plan, with no server or API key. Staying signed in after a relaunch, disconnecting, and the student's own iPad and plan are not confirmed yet, so the final GO is still open. See [Step B live run](#step-b-live-run-2026-12-30).
+
 ## Step A: loopback callback, 2026-12-30
 
-**Passed on one physical iPad.** A request to `http://127.0.0.1:<port>/auth/callback` reached the app while its `ASWebAuthenticationSession` sheet was open. This is not yet a GO for task 000: no OpenAI sign-in or inference has been tried.
+**Passed on one physical iPad.** A request to `http://127.0.0.1:<port>/auth/callback` reached the app while its `ASWebAuthenticationSession` sheet was open. This step used no OpenAI sign-in or inference.
 
 Environment: iPad Pro 11-inch (M5), iPadOS 27.2.1, built with Xcode 26.6, no debugger attached at the start of each test. This is the owner's iPad, not the student's. No simulator run was made. A throwaway app served its own test page, with no OpenAI account and no third-party service.
 
@@ -32,7 +34,7 @@ Step B in [the contract](000-contract.md): one live sign-in, which needs the own
 
 ## Step B preparation, 2026-12-30
 
-The test app is built and works against a fake provider. **No live sign-in has been run**, so this is still not a GO. Commands are in [ios/README.md](../../ios/README.md).
+The state before the live run: the test app was built and worked against a fake provider. Commands are in [ios/README.md](../../ios/README.md).
 
 Environment: Xcode 26.6, iPad Pro 11-inch (M5) simulator, iPadOS 26.5.
 
@@ -68,14 +70,6 @@ The image and structured-output buttons were not tried by hand; unit tests cover
 
 The sheet stayed blank for up to a minute on some later attempts. The simulator log showed WebKit's page process taking 64 s to start, while the app's listeners answered at once.
 
-### Physical iPad
-
-An unsigned Release build compiles for iPadOS. The app has not been installed or run on an iPad.
-
-### Live provider
-
-**Not run.** No client was registered, no sign-in was made, and no request went to an OpenAI sign-in or API endpoint. Only public documentation, the discovery document and the published keys were read.
-
 ### Differences from the contract
 
 OpenAI's pages were read again before coding. Nothing contradicts [the contract](000-contract.md). These details add to it:
@@ -87,10 +81,28 @@ OpenAI's pages were read again before coding. Nothing contradicts [the contract]
 - The model list is `models[].slug`, not the usual `data[].id`.
 - OpenAI prefers a key-derived host ID. UUIDs are still supported, and the app uses one.
 
+## Step B live run, 2026-12-30
+
+Environment: the owner's iPad Pro 11-inch (M5), iPadOS 27.2.1, ChatGPT Pro, live OpenAI service. The owner ran it once. Evidence is the app's sanitized log.
+
+| Check | Actual | Result |
+|---|---|---|
+| Redirect from OpenAI's HTTPS page to `127.0.0.1` in the sheet | Callback received, state matched | Pass |
+| Register from an iPad | Client ID issued and saved | Pass |
+| Code exchange and ID token | HTTP 200; signature, issuer, audience, expiry and nonce verified | Pass |
+| Plan access | All six requested scopes granted | Pass |
+| List models | HTTP 200, 9 models | Pass |
+| Stream text | `response.completed` | Pass |
+| Structured output | `response.completed`, matched the two-option schema | Pass |
+| Image input | A second request completed; the log does not record which button sent it | Unconfirmed |
+| Still signed in after relaunch | Not in the log | Unconfirmed |
+| Disconnect and revoke | Not in the log | Unconfirmed |
+
+All three requests used `gpt-6.3-astra` and completed in about 2 to 5 s. Sign-in took 16 s from tap to saved tokens. The callback included a matching `iss`, which OpenAI's documented example omits.
+
 ### Still unknown
 
-- Whether the redirect from OpenAI's HTTPS page to `http://127.0.0.1` loads in the sheet on an iPad. This is the riskiest assumption.
-- Whether OpenAI accepts this registration from an iPad, and whether the plan is eligible.
-- Whether image input and structured output work with plan usage.
+- The student's iPad, iPadOS version and plan. Plus has a five-hour usage limit that Pro does not.
 - Real token expiry, refresh and revocation.
 - Whether the listener survives a real suspension. Tests stop it on purpose.
+- Whether OpenAI's preview flow changes. Recheck its pages before release.
