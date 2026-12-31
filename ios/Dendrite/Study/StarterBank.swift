@@ -7,10 +7,11 @@ struct StarterBank: Sendable {
     let questions: [BankQuestion]
 
     /// `nil` if a file is broken, so that a content mistake cannot lock the student out of everything else.
-    /// Tests load the same files and fail instead.
+    /// The package's tests check the same files in full and fail instead.
     static func standard() -> StarterBank? {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-demo") { return try? demo() }
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("-demo") { return try? arguments.contains("-full-bank") ? fullDemo() : demo() }
         #endif
         return try? bundled()
     }
@@ -23,13 +24,21 @@ struct StarterBank: Sendable {
     init(files: [Data]) throws {
         guard let url = Bundle.main.url(forResource: "syllabus", withExtension: "json") else { throw CocoaError(.fileNoSuchFile) }
         syllabus = try Syllabus(Data(contentsOf: url))
-        questions = try StarterQuestions(syllabus: syllabus, files: files).questions
+        questions = try StarterQuestions(syllabus: syllabus, files: files, checkingWording: false).questions
     }
 
     #if DEBUG
     /// Sums that nobody could mistake for study material, for `-demo` launches and tests. Left out of Release builds.
     static func demo() throws -> StarterBank {
         try StarterBank(files: [demoFile("1A", ["enzymes": 8, "protein_structure": 3]), demoFile("1B", ["transcription": 2])])
+    }
+
+    /// Five sums for every broad topic, the size the real bank aims for: `-demo -full-bank`.
+    static func fullDemo() throws -> StarterBank {
+        let topics = try StarterBank(files: []).syllabus.topics.filter { $0.parentID == nil }
+        return try StarterBank(files: Dictionary(grouping: topics, by: \.categoryID).sorted { $0.key < $1.key }.map { category, topics in
+            try demoFile(category, Dictionary(uniqueKeysWithValues: topics.map { ($0.id, 5) }))
+        })
     }
 
     /// `topics` gives the number of questions for each topic. The right answer to question `n` is `n + 10`.

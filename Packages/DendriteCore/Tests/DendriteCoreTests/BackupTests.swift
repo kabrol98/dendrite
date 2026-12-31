@@ -175,25 +175,50 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         "UPDATE messages SET role = 'system' WHERE id = 'x'",
         "UPDATE messages SET sent_day = 'today' WHERE id = 'x'",
         "UPDATE messages SET text = x'ff00' WHERE id = 'x'",
-        "UPDATE bank_questions SET origin = 'invented'",
-        "UPDATE bank_questions SET key_id = 'e'",
-        "UPDATE bank_questions SET options = '[]'",
-        "UPDATE bank_questions SET sources = '[{\"title\":\"T\",\"url\":\"http://example.org/a\"}]'",
-        "UPDATE bank_questions SET prompt = ' '",
-        "UPDATE bank_sessions SET minutes = 7",
-        "UPDATE bank_sessions SET active_ms = -1",
-        "UPDATE bank_sessions SET ended_ms = NULL WHERE id = 's1'",
-        "UPDATE bank_sessions SET started_ms = 9223372036854775807",
-        "UPDATE bank_uses SET option_id = 'e'",
-        "UPDATE bank_uses SET used_day = 'today'",
         "UPDATE bank_uses SET question_id = 'nowhere' WHERE question_id = 'q1'",
-        "UPDATE bank_flags SET flagged_ms = 'soon'",
     ]) func aCraftedFileIsRefused(_ sql: String) throws {
         try fill(live)
         try live.writeBackup(to: file)
         try edit(sql, foreignKeys: false)
         #expect(throws: BackupError.damaged) { try read() }
         try expectNothingLeftBehind()
+    }
+
+    /// One bad row must not cost the student the backup. It is counted, kept and left out.
+    @Test(arguments: [
+        ("UPDATE bank_questions SET origin = 'invented' WHERE id = 'q1'", 1),
+        ("UPDATE bank_questions SET key_id = 'e' WHERE id = 'q1'", 1),
+        ("UPDATE bank_questions SET options = '[]'", 3),
+        ("UPDATE bank_questions SET options = x'ff00' WHERE id = 'q1'", 1),
+        ("UPDATE bank_questions SET sources = '[{\"title\":\"T\",\"url\":\"http://example.org/a\"}]' WHERE id = 'q1'", 1),
+        ("UPDATE bank_questions SET prompt = ' ' WHERE id = 'q1'", 1),
+        ("UPDATE bank_questions SET is_retired = 'maybe' WHERE id = 'q1'", 1),
+        ("UPDATE bank_sessions SET minutes = 7 WHERE id = 's1'", 1),
+        ("UPDATE bank_sessions SET active_ms = -1 WHERE id = 's1'", 1),
+        ("UPDATE bank_sessions SET ended_ms = NULL WHERE id = 's1'", 1),
+        ("UPDATE bank_sessions SET started_ms = 9223372036854775807 WHERE id = 's1'", 1),
+        ("UPDATE bank_uses SET option_id = 'e' WHERE question_id = 'q1'", 1),
+        ("UPDATE bank_uses SET option_id = 5 WHERE question_id = 'q1'", 1),
+        ("UPDATE bank_uses SET used_day = 'today' WHERE question_id = 'q1'", 1),
+        ("UPDATE bank_uses SET used_ms = 253402300800000 WHERE question_id = 'q1'", 1),
+        ("UPDATE bank_uses SET used_ms = -62135596800001 WHERE question_id = 'q1'", 1),
+        ("UPDATE bank_flags SET flagged_ms = 'soon'", 1),
+        ("UPDATE bank_flags SET flagged_ms = 9223372036854775807", 1),
+    ]) func anUnreadableBankRowIsKeptAndCounted(_ sql: String, _ count: Int) throws {
+        try fill(live)
+        let before = try contents(live)
+        try live.database.write { try $0.execute(sql: sql) }
+        let damaged = try contents(live)
+        #expect(damaged != before)
+        let bank = try live.bank()
+        #expect(bank.unreadable == count)
+        try live.writeBackup(to: file)
+        #expect(try read().summary.unreadable == count)
+        try live.replaceEverything(with: read())
+        #expect(try contents(live) == damaged && live.bank() == bank, "nothing is dropped")
+        // Shipping the questions again repairs them, with their answers.
+        try live.saveStarterQuestions([sum("q1"), sum("q2"), sum("q3")])
+        #expect(try live.bank().questions.count == 3)
     }
 
     /// The last message fails after every other row was replaced.

@@ -45,10 +45,14 @@ public protocol StudyStore: Sendable {
     /// Makes the starter questions exactly these. One left out is retired rather than deleted, so its answers stay
     /// and it can return. Questions from elsewhere, flags and answers are not touched.
     func saveStarterQuestions(_ questions: [BankQuestion]) throws
-    /// Inserts or updates a session, together with one question's use when given.
-    func saveSession(_ session: PracticeSession, use: QuestionUse?) throws
+    /// Inserts or updates a session, together with one question's use and one flag when given. All of it is saved or none.
+    func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws
     /// Hides a question, or brings it back when `flagged` is `nil`.
     func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws
+}
+
+extension StudyStore {
+    public func saveSession(_ session: PracticeSession, use: QuestionUse?) throws { try saveSession(session, use: use, hiding: nil) }
 }
 
 public struct ChatMessage: Hashable, Sendable, Identifiable {
@@ -228,12 +232,12 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
         }
     }
 
-    public func saveSession(_ session: PracticeSession, use: QuestionUse?) throws {
+    public func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
         try lock.withLock {
-            if let use, !questionBank.questions.contains(where: { $0.id == use.questionID }) {
-                throw StudyStoreError.unknownQuestion(use.questionID)
+            for id in [use?.questionID, flag?.questionID].compactMap({ $0 }) where !questionBank.questions.contains(where: { $0.id == id }) {
+                throw StudyStoreError.unknownQuestion(id)
             }
-            questionBank.save(session, use: use)
+            questionBank.save(session, use: use, hiding: flag)
         }
     }
 

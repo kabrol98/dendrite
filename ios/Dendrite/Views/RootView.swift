@@ -49,7 +49,7 @@ final class Navigation {
 }
 
 /// The screens' models, each created once on first use. SwiftUI may create `RootView` many times.
-@MainActor private final class ScreenModels {
+@MainActor final class ScreenModels {
     private let study: StudyModel
     private let account: AppModel
     lazy var tutor = TutorModel(study: study, service: account)
@@ -69,16 +69,18 @@ final class Navigation {
 struct RootView: View {
     @Bindable var study: StudyModel
     let account: AppModel
-    @State private var navigation = Navigation()
+    @State private var navigation: Navigation
     @State private var models: ScreenModels
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
     @Environment(\.scenePhase) private var scenePhase
 
-    init(study: StudyModel, account: AppModel) {
+    /// Tests pass the last two, to see what the screens do to them.
+    init(study: StudyModel, account: AppModel, navigation: Navigation = Navigation(), models: ScreenModels? = nil) {
         self.study = study
         self.account = account
-        _models = State(initialValue: ScreenModels(study: study, account: account))
+        _navigation = State(initialValue: navigation)
+        _models = State(initialValue: models ?? ScreenModels(study: study, account: account))
     }
 
     private var tutor: TutorModel { models.tutor }
@@ -125,6 +127,8 @@ struct RootView: View {
             drawing.refresh()
             practice.refresh()
         }
+        // Session time stops under Profile and the other sheets.
+        .onChange(of: navigation.sheet != nil) { _, isCovered in practice.isCovered = isCovered }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { practice.pause(); return }
             practice.refresh()

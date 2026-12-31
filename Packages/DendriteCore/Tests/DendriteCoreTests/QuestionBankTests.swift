@@ -50,7 +50,13 @@ func fillBank(_ store: some StudyStore) throws {
             #expect(throws: StudyStoreError.unknownQuestion("none")) {
                 try store.saveSession(session("s3"), use: QuestionUse(sessionID: "s3", questionID: "none", used: noon(1)))
             }
+            // A session, use and flag are saved together or not at all.
+            let use = QuestionUse(sessionID: "s3", questionID: "q3", used: noon(8))
+            #expect(throws: StudyStoreError.unknownQuestion("none")) { try store.saveSession(session("s3"), use: use, hiding: ("none", noon(8))) }
             #expect(try store.bank() == bank)
+            try store.saveSession(session("s3"), use: use, hiding: ("q1", noon(8)))
+            bank.save(session("s3"), use: use, hiding: ("q1", noon(8)))
+            #expect(try store.bank() == bank && bank.flags == ["q1": noon(8)])
             try store.deleteAll()
             #expect(try store.bank() == BankSnapshot())
         }
@@ -145,8 +151,9 @@ func fillBank(_ store: some StudyStore) throws {
         #expect(bank.standing("t", at: noon(2)) == .init(unused: 1, due: 2))
         use("q2", "a", in: "s2", noon(2))
         use("q3", "a", in: "s2", noon(2))
+        #expect(bank.report(on: session()).items.map(\.question.id) == ["q1"] && bank.report(on: session()).onlyHinted.map(\.questionID) == ["q2"])
         let report = bank.report(on: session("s2"))
-        #expect(report.new == Tally(correct: 1, total: 1) && report.review == Tally(correct: 1, total: 1))
+        #expect(report.onlyHinted.isEmpty && report.new == Tally(correct: 1, total: 1) && report.review == Tally(correct: 1, total: 1))
     }
 
     @Test mutating func missesLeadEachBatchAndNewQuestionsFillTheRest() {
@@ -172,6 +179,17 @@ func fillBank(_ store: some StudyStore) throws {
         use("q1", "b", noon(2))
         #expect(bank.next(in: open, at: noon(3)) == .nothingLeft, "not twice in one session, even past midnight")
         #expect(bank.next(in: session("s", .five), at: noon(2)) == .nothingLeft)
+    }
+
+    @Test mutating func aQuestionPassedOverComesFirst() {
+        record.questions = [sum("q1"), sum("q2"), sum("q3")]
+        use("q1", "a", noon(1))
+        use("q2", nil, noon(1))
+        record.flags = ["q2": noon(1)]
+        #expect(nextID(session(), noon(1)) == "q3")
+        record.flags = [:]
+        #expect(nextID(session(), noon(1)) == "q2" && bank.uses(in: "s").map(\.questionID) == ["q1", "q2"])
+        #expect(bank.standings(at: noon(1)) == ["t": .init(unused: 2)])
     }
 
     @Test mutating func aFlagHidesTheQuestionAndItsResultsUntilUndone() {
@@ -257,18 +275,45 @@ func fillBank(_ store: some StudyStore) throws {
         (#""topic": "enzymes""#, #""topic": "amino_acid_chirality""#, .badTopic("1a.q.sum")),
         (#""topic": "enzymes""#, #""topic": "dna_repair""#, .badTopic("1a.q.sum")),
         (#", "d": "8""#, "", .badOptions("1a.q.sum")),
+        (#""d": "8""#, #""d": "7.""#, .badOptions("1a.q.sum")),
         (#""d": "8""#, #""d": "7 ""#, .badOptions("1a.q.sum")),
         (#""key": "c""#, #""key": "e""#, .badOptions("1a.q.sum")),
         (#""hint": "Count up.""#, #""hint": " ""#, .badText("1a.q.sum")),
         ("Count up.", "Not option B.", .badText("1a.q.sum")),
+        ("Count up.", "The answer is C.", .badText("1a.q.sum")),
+        ("Count up.", "Correct answer: (c) or D", .badText("1a.q.sum")),
         ("Count up.", "See https://example.org.", .badText("1a.q.sum")),
         ("What is 4 + 4?", "what is  3 + 4?", .repeatedPrompt("1a.q.twice")),
         ("openstax.org", "example.org", .badSource("os")),
+        ("openstax.org/books/made-up/pages/1", "openstax.org/?q=sums", .badSource("os")),
         (#"["os", "wp"]"#, #"["wp"]"#, .badSource("1a.q.sum")),
         (#"["os", "wp"]"#, #"["os", "x"]"#, .badSource("1a.q.sum")),
         (#"["os", "wp"]"#, "[]", .badSource("1a.q.sum")),
     ]) func aBrokenFileIsRejected(_ old: String, _ new: String, _ error: StarterQuestionError) {
         #expect(throws: error) { try load(old, new) }
+    }
+
+    @Test(arguments: [
+        ("Count up.", "The answer is B cells, and the choice is A-form DNA."),
+        (#""a": "5", "b": "6", "c": "7""#, #""a": "+7", "b": "-7", "c": "0.7""#),
+        (#""a": "5", "b": "6""#, #""a": "Bb", "b": "bb""#),
+    ]) func aMeaningfulDifferenceIsAllowed(_ old: String, _ new: String) throws {
+        #expect(try load(old, new).count == 2)
+    }
+
+    /// At launch only the structure is checked, but the questions that come out are the same.
+    @Test func theQuickLoadSkipsOnlyWording() throws {
+        func quick(_ old: String = "?", _ new: String = "?") throws -> [BankQuestion] {
+            let file = Data(sample.replacingOccurrences(of: old, with: new).utf8)
+            return try StarterQuestions(syllabus: syllabus(), files: [file], checkingWording: false).questions
+        }
+        #expect(try quick() == load() && quick("Count up.", "Not option B.").count == 2)
+        #expect(throws: StarterQuestionError.badOptions("1a.q.sum")) { try quick(#""key": "c""#, #""key": "e""#) }
+        #expect(throws: StarterQuestionError.badOptions("1a.q.sum")) { try quick(#""d": "8""#, #""d": "7""#) }
+        #expect(throws: StarterQuestionError.badText("1a.q.sum")) { try quick(#""hint": "Count up.""#, #""hint": " ""#) }
+        #expect(throws: StarterQuestionError.badSource("os")) { try quick("openstax.org", "example.org") }
+        #expect(throws: StarterQuestionError.badSource("1a.q.sum")) { try quick(#"["os", "wp"]"#, #"["wp"]"#) }
+        #expect(throws: StarterQuestionError.notSourceChecked("1A")) { try quick("source-checked", "draft") }
     }
 
     @Test func twoFilesForOneCategoryAreRejected() throws {

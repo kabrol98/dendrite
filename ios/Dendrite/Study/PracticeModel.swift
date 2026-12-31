@@ -21,6 +21,12 @@ final class PracticeModel {
         let topics: [Row]
     }
 
+    struct Notice: Equatable {
+        let text: String
+        /// The question just hidden, while that can be undone from the notice.
+        var hidden: String?
+    }
+
     private let study: StudyModel
     private let generation: Int
     private(set) var bank: QuestionBank
@@ -28,15 +34,20 @@ final class PracticeModel {
     /// The one in progress, or the one being reported.
     private(set) var session: PracticeSession?
     private(set) var current: QuestionUse?
-    private(set) var notice: String?
+    private(set) var notice: Notice?
     /// Moves on when the app returns, so topics show what is due today.
     private(set) var now: StudyMoment
     /// When the time still to be added started. `nil` while the session is off screen.
-    @ObservationIgnored private var runningSince: StudyMoment?
+    @ObservationIgnored private var runningSince: ContinuousClock.Instant?
     @ObservationIgnored private var isOnScreen = false
+    /// A sheet hides the session, such as Profile.
+    @ObservationIgnored var isCovered = false { didSet { if isCovered { pause() } else { refresh() } } }
+    /// Measures session time, which a change to the iPad's date or time must not affect.
+    @ObservationIgnored private let uptime: () -> ContinuousClock.Instant
 
-    init(study: StudyModel) {
+    init(study: StudyModel, uptime: @escaping () -> ContinuousClock.Instant = { .now }) {
         self.study = study
+        self.uptime = uptime
         (generation, now) = (study.generation, study.now())
         do { bank = QuestionBank(try study.store.bank()) } catch {
             bank = QuestionBank(BankSnapshot())
@@ -63,39 +74,36 @@ final class PracticeModel {
 
     func name(of topicID: String) -> String { study.starter?.syllabus.topics.first { $0.id == topicID }?.name ?? "This topic" }
 
-    /// Topics with questions, by exam category.
+    /// Topics with questions, by exam category. Goes through the whole bank, so read it once per screen update.
     var groups: [TopicGroup] {
         guard let syllabus = study.starter?.syllabus else { return [] }
-        let used = Set(bank.questions.map(\.topicID))
-        let topics = Dictionary(grouping: syllabus.topics.filter { used.contains($0.id) }, by: \.categoryID)
+        let standings = bank.standings(at: now)
+        let topics = Dictionary(grouping: syllabus.topics.filter { standings[$0.id] != nil }, by: \.categoryID)
         return syllabus.categories.compactMap { category in
             topics[category.id].map { topics in
-                TopicGroup(id: category.id, name: category.name, topics: topics.map {
-                    .init(id: $0.id, name: $0.name, standing: bank.standing($0.id, at: now))
-                })
+                TopicGroup(id: category.id, name: category.name, topics: topics.map { .init(id: $0.id, name: $0.name, standing: standings[$0.id]!) })
             }
         }
     }
 
     var question: BankQuestion? { current.flatMap { bank.question($0.questionID) } }
     var isNew: Bool { current.map(bank.isNew) ?? true }
-    /// Counts the one on screen, and leaves out hidden ones.
-    var number: Int { bank.record.uses.count { $0.sessionID == session?.id && bank.question($0.questionID) != nil } }
+    /// The place of the one on screen, leaving out hidden ones.
+    var number: Int { session.flatMap { bank.uses(in: $0.id).firstIndex { $0.questionID == current?.questionID } }.map { $0 + 1 } ?? 0 }
     var report: SessionReport? { session.map(bank.report) }
 
     /// The latest finished session that has results to show.
     var lastReported: PracticeSession? { bank.record.sessions.last { $0.ended != nil && !bank.report(on: $0).items.isEmpty } }
 
     /// `nil` when the session has no limit.
-    var millisecondsLeft: Int? { timed(at: study.now())?.millisecondsLeft }
+    var millisecondsLeft: Int? { timed(at: uptime())?.millisecondsLeft }
 
     // MARK: Time
 
     /// The session including the time since it was last saved.
-    private func timed(at moment: StudyMoment) -> PracticeSession? {
+    private func timed(at instant: ContinuousClock.Instant) -> PracticeSession? {
         guard var session else { return nil }
-        // Never negative, in case the clock was moved back.
-        if let runningSince { session.activeMilliseconds += max(0, Int(moment.millisecondsSince1970 - runningSince.millisecondsSince1970)) }
+        if let runningSince { session.activeMilliseconds += Int((instant - runningSince) / .milliseconds(1)) }
         return session
     }
 
@@ -112,7 +120,7 @@ final class PracticeModel {
     /// The app came to the front, or the day changed.
     func refresh() {
         now = study.now()
-        if isOnScreen, session?.ended == nil, runningSince == nil { runningSince = now }
+        if isOnScreen, !isCovered, session?.ended == nil, runningSince == nil { runningSince = uptime() }
     }
 
     /// Time away from the session does not count.
@@ -130,7 +138,7 @@ final class PracticeModel {
         guard session == nil || session?.ended != nil, standing.unused + standing.due > 0 else { return }
         let previous = (session, runningSince)
         session = PracticeSession(id: UUID().uuidString, topicID: topicID, length: length, isReviewOnly: standing.unused == 0, started: now)
-        (runningSince, notice) = (isOnScreen ? now : nil, nil)
+        (runningSince, notice) = (isOnScreen && !isCovered ? uptime() : nil, nil)
         if !advance() { (session, runningSince) = previous }
     }
 
@@ -159,32 +167,42 @@ final class PracticeModel {
         advance()
     }
 
+    /// Shows what comes next. Hiding the question on screen is part of the same write, so a failure leaves it there.
     @discardableResult
-    private func advance() -> Bool {
+    private func advance(hiding id: String? = nil) -> Bool {
         let moment = study.now()
-        guard let session = timed(at: moment) else { return false }
-        if session.millisecondsLeft == 0 { return finish() }
-        switch bank.next(in: session, at: moment) {
+        guard let session = timed(at: uptime()) else { return false }
+        if session.millisecondsLeft == 0 { return finish(hiding: id) }
+        var record = bank.record
+        if let id { record.flags[id] = moment }
+        switch (id == nil ? bank : QuestionBank(record)).next(in: session, at: moment) {
         case .question(let question):
-            let use = QuestionUse(sessionID: session.id, questionID: question.id, used: moment)
-            guard save(use: use) else { return false }
+            let use = bank.uses(in: session.id).first { $0.questionID == question.id }
+                ?? QuestionUse(sessionID: session.id, questionID: question.id, used: moment)
+            guard save(use: use, hiding: id) else { return false }
             (current, screen) = (use, .question)
-        case .offerReview(let count): (current, screen) = (nil, .outOfQuestions(reviews: count))
-        case .nothingLeft: (current, screen) = (nil, .outOfQuestions(reviews: 0))
+        case .offerReview(let count):
+            guard id == nil || save(hiding: id) else { return false }
+            (current, screen) = (nil, .outOfQuestions(reviews: count))
+        case .nothingLeft:
+            guard id == nil || save(hiding: id) else { return false }
+            (current, screen) = (nil, .outOfQuestions(reviews: 0))
         }
         return true
     }
 
     @discardableResult
-    func finish() -> Bool {
+    func finish() -> Bool { finish(hiding: nil) }
+
+    private func finish(hiding id: String?) -> Bool {
         let moment = study.now()
-        guard session?.ended == nil, save({ $0.ended = moment }) else { return false }
+        guard let sessionID = session?.id, session?.ended == nil, save({ $0.ended = moment }, hiding: id) else { return false }
         (current, runningSince, now) = (nil, nil, moment)
-        if report?.items.isEmpty ?? true {
-            (session, screen, notice) = (nil, .choosing, "You didn’t answer any questions, so there’s no report.")
-        } else {
-            screen = .report
-        }
+        guard let report, report.items.isEmpty else { screen = .report; return true }
+        let answered = bank.record.uses.contains { $0.sessionID == sessionID && $0.optionID != nil }
+        let text = (answered ? "Every question you answered is hidden, so there’s no report." : "You didn’t answer any questions, so there’s no report.")
+            + (report.onlyHinted.isEmpty ? "" : " You opened a hint without answering, so that question comes back on a later day.")
+        (session, screen, notice) = (nil, .choosing, Notice(text: text, hidden: id ?? notice?.hidden))
         return true
     }
 
@@ -202,12 +220,26 @@ final class PracticeModel {
 
     /// Hides a question everywhere and leaves it out of every result.
     func hide(_ questionID: String) {
-        guard setFlag(questionID, study.now()) else { return }
-        notice = "Hidden, and left out of your results. You can bring it back from Hidden questions."
-        if current?.questionID == questionID { advance() }
+        guard current?.questionID == questionID ? advance(hiding: questionID) : setFlag(questionID, study.now()) else { return }
+        // Finishing without a report has its own notice.
+        if screen != .choosing {
+            notice = Notice(text: "Hidden, and left out of your results. You can bring it back from Hidden questions.", hidden: questionID)
+        }
     }
 
-    func bringBack(_ questionID: String) { _ = setFlag(questionID, nil) }
+    func bringBack(_ questionID: String) {
+        if setFlag(questionID, nil), notice?.hidden == questionID { notice = nil }
+    }
+
+    /// Brings back the question just hidden, and returns to it unless the next one was already used.
+    func undoHide() {
+        guard let id = notice?.hidden, setFlag(id, nil) else { return }
+        notice = nil
+        guard let session, session.ended == nil, current?.optionID == nil, current?.wasHinted != true,
+            let use = bank.uses(in: session.id).first(where: { $0.questionID == id })
+        else { return }
+        (current, screen) = (use, .question)
+    }
 
     private func setFlag(_ questionID: String, _ moment: StudyMoment?) -> Bool {
         write { try study.store.setFlag(questionID, moment) } then: { $0.flags[questionID] = moment }
@@ -215,15 +247,17 @@ final class PracticeModel {
 
     // MARK: Saving
 
-    /// Saves the session with its time so far, and one question's use when given.
+    /// Saves the session with its time so far, with one question's use and one to hide when given.
     @discardableResult
-    private func save(_ change: (inout PracticeSession) -> Void = { _ in }, use: QuestionUse? = nil) -> Bool {
-        let moment = study.now()
-        guard var updated = timed(at: moment) else { return false }
+    private func save(_ change: (inout PracticeSession) -> Void = { _ in }, use: QuestionUse? = nil, hiding id: String? = nil) -> Bool {
+        let (instant, moment) = (uptime(), study.now())
+        guard var updated = timed(at: instant) else { return false }
         change(&updated)
-        guard write({ try study.store.saveSession(updated, use: use) }, then: { $0.save(updated, use: use) }) else { return false }
+        let flag = id.map { (questionID: $0, at: moment) }
+        guard write({ try study.store.saveSession(updated, use: use, hiding: flag) }, then: { $0.save(updated, use: use, hiding: flag) })
+        else { return false }
         session = updated
-        if runningSince != nil { runningSince = moment }
+        if runningSince != nil { runningSince = instant }
         return true
     }
 

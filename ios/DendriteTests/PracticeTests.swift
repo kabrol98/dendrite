@@ -19,8 +19,18 @@ import Testing
         try StudyModel(store: SQLiteStudyStore(path: path), deck: StudyModel.bundledDeck(), starter: starter, now: { [clock] in clock.now })
     }
 
+    private func practice(_ study: StudyModel) -> PracticeModel { PracticeModel(study: study, uptime: { [clock] in clock.uptime }) }
+
+    /// Runs SQL on the file, as another version of the app or a damaged disk might leave it.
+    private func edit(_ sql: String) throws {
+        var database: OpaquePointer?
+        defer { sqlite3_close(database) }
+        try #require(sqlite3_open(path, &database) == SQLITE_OK)
+        try #require(sqlite3_exec(database, sql, nil, nil, nil) == SQLITE_OK)
+    }
+
     private func launch() throws -> PracticeModel {
-        let model = PracticeModel(study: try study())
+        let model = practice(try study())
         model.appeared()
         return model
     }
@@ -39,20 +49,21 @@ import Testing
 
     @Test func anEmptyBankWorksAndShowsNoWayIn() throws {
         let study = try study(StarterBank(files: []))
-        let model = PracticeModel(study: study)
+        let model = practice(study)
         #expect(!model.hasQuestions && model.groups.isEmpty && model.screen == .choosing && model.lastReported == nil)
         model.start("enzymes", .five)
         #expect(model.session == nil && !study.saveFailed)
         #expect(try launch().hasQuestions)
-        #expect(!PracticeModel(study: try self.study(StarterBank(files: []))).hasQuestions, "demo questions do not outlive a demo")
+        #expect(!practice(try self.study(StarterBank(files: []))).hasQuestions, "demo questions do not outlive a demo")
     }
 
     @Test func theBundledFilesLoadAndUnreadableOnesKeepTheBank() throws {
         let bundled = try StarterBank.bundled()
         #expect(bundled.syllabus.topics.contains { $0.id == "enzymes" })
         #expect(bundled.questions.allSatisfy { !$0.content.prompt.contains("Demo") })
+        #expect(try StarterBank.fullDemo().questions.count == 695)
         _ = try launch()
-        #expect(PracticeModel(study: try study(nil)).bank.questions.count == 13)
+        #expect(practice(try study(nil)).bank.questions.count == 13)
     }
 
     // MARK: Relaunching
@@ -113,6 +124,29 @@ import Testing
         #expect(model.report?.nextStep == .moreNewQuestions(6))
         model.closeReport()
         #expect(model.screen == .choosing && model.session == nil)
+    }
+
+    @Test func changingTheClockOrOpeningASheetUsesNoTime() throws {
+        let model = try launch()
+        model.start("enzymes", .five)
+        clock.date += 3_600
+        #expect(model.millisecondsLeft == 300_000)
+        clock.date -= 7_200
+        clock.advance(minutes: 1)
+        #expect(model.millisecondsLeft == 240_000)
+        model.isCovered = true
+        clock.advance(minutes: 30)
+        model.refresh()
+        clock.advance(minutes: 30)
+        #expect(model.millisecondsLeft == 240_000, "midnight under the sheet does not start it again")
+        model.isCovered = false
+        clock.advance(minutes: 1)
+        #expect(model.millisecondsLeft == 180_000)
+        model.disappeared()
+        model.isCovered = true
+        model.isCovered = false
+        clock.advance(minutes: 30)
+        #expect(model.millisecondsLeft == 180_000, "closing a sheet over another screen does not start it")
     }
 
     @Test func freestyleRunsUntilStoppedOrTheTopicRunsOut() throws {
@@ -240,16 +274,128 @@ import Testing
         model.hide(try #require(model.current?.questionID))
         #expect(model.screen == .outOfQuestions(reviews: 0))
         model.finish()
-        #expect(model.screen == .choosing && model.notice?.contains("no report") == true && model.lastReported == nil)
+        #expect(model.screen == .choosing && model.notice?.text.contains("no report") == true && model.lastReported == nil)
         model.bank.questions.map(\.id).forEach(model.hide)
         #expect(model.hasQuestions && model.groups.isEmpty && model.bank.hidden.count == 13)
     }
 
+    @Test func undoReturnsToTheHiddenQuestion() throws {
+        let model = try launch()
+        model.start("enzymes", .freestyle)
+        let first = model.current
+        model.showHint()
+        model.hide(first!.questionID)
+        let second = model.current
+        #expect(model.notice?.hidden == first?.questionID && second?.questionID != first?.questionID)
+        model.undoHide()
+        #expect(model.current?.questionID == first?.questionID && model.current?.wasHinted == true && model.number == 1)
+        #expect(model.notice == nil && model.bank.hidden.isEmpty)
+        try answer(model)
+        model.next()
+        #expect(model.current == second && model.number == 2, "the one passed over is next")
+
+        // Once the next question is in use, Undo only brings the hidden one back. It is asked again later in the session.
+        model.hide(second!.questionID)
+        model.showHint()
+        let third = model.current
+        model.undoHide()
+        #expect(model.current == third && model.bank.hidden.isEmpty)
+        try answer(model)
+        #expect(model.notice == nil)
+        model.next()
+        #expect(model.current?.questionID == second?.questionID)
+
+        // From the report.
+        try answer(model)
+        model.finish()
+        let report = model.report
+        model.hide(first!.questionID)
+        #expect(model.report?.items.count == 2)
+        model.undoHide()
+        #expect(model.report == report && model.screen == .report && model.notice == nil)
+    }
+
+    @Test func hidingTheOnlyAnswerIsNotCalledAnsweringNothing() throws {
+        let model = try launch()
+        model.start("enzymes", .five)
+        try answer(model)
+        let answered = try #require(model.current?.questionID)
+        clock.advance(minutes: 5)
+        model.hide(answered)
+        #expect(model.screen == .choosing && model.notice?.text == "Every question you answered is hidden, so there’s no report.")
+        model.undoHide()
+        #expect(model.screen == .choosing && model.lastReported != nil && model.notice == nil)
+    }
+
+    @Test func anOpenedHintWithoutAnAnswerIsMentioned() throws {
+        let model = try launch()
+        model.start("enzymes", .five)
+        model.showHint()
+        model.finish()
+        #expect(model.notice?.text == "You didn’t answer any questions, so there’s no report. You opened a hint without answering, so that question comes back on a later day.")
+        model.start("enzymes", .five)
+        try answer(model)
+        model.next()
+        model.showHint()
+        let hinted = try #require(model.current)
+        model.finish()
+        #expect(model.report?.items.count == 1 && model.report?.onlyHinted == [hinted])
+        #expect(standing(model, "enzymes") == .init(unused: 5, waiting: 2))
+    }
+
     // MARK: Backup, erasing and failures
+
+    /// A stored question that this version's rules refuse.
+    @Test func anUnreadableRowNeverLocksTheApp() async throws {
+        let model = try launch()
+        model.start("enzymes", .five)
+        try answer(model)
+        let id = try #require(model.current?.questionID)
+        model.finish()
+        do { try study().logLesson("Cell cycle") }
+        try edit("UPDATE bank_questions SET hint = ' ' WHERE id = '\(id)'")
+        for starter in [nil, try StarterBank(files: [])] {
+            let study = try study(starter)
+            #expect(study.lessons.count == 1 && !study.saveFailed)
+            #expect(practice(study).bank.record.unreadable == 1 && practice(study).bank.question(id) == nil)
+        }
+        let old = try study(nil), backup = BackupModel(study: old, folder: folder.appending(path: "work"))
+        await backup.prepare()
+        let document = try #require(backup.document)
+        old.eraseEverything()
+        await backup.open(.success(document.url))
+        #expect(backup.pending?.backup.summary.answers == 1 && backup.pending?.backup.summary.unreadable == 1)
+        backup.restore()
+        #expect(old.lessons.count == 1 && practice(old).bank.record.uses.count == 1)
+        // The app ships it again, so the row is repaired and the answer counts.
+        let repaired = practice(try study())
+        #expect(repaired.bank.record.unreadable == 0 && standing(repaired, "enzymes") == .init(unused: 7))
+    }
+
+    @Test func aBankThatCannotBeUpdatedDoesNotStopTheLaunch() throws {
+        do { try study(StarterBank(files: [])).logLesson("Cell cycle") }
+        try edit("CREATE TRIGGER full BEFORE INSERT ON bank_questions BEGIN SELECT RAISE(ABORT, 'full'); END")
+        #expect(try study().lessons.count == 1)
+    }
+
+    /// The flag could be saved, and then the next question not.
+    @Test func hidingIsSavedWithTheNextQuestionOrNotAtAll() throws {
+        let study = try study()
+        let model = practice(study)
+        model.start("enzymes", .five)
+        let before = try #require(model.current)
+        try edit("CREATE TRIGGER full BEFORE INSERT ON bank_uses BEGIN SELECT RAISE(ABORT, 'full'); END")
+        model.hide(before.questionID)
+        #expect(study.saveFailed && model.current == before && model.question != nil && model.notice == nil)
+        #expect(try study.store.bank().flags.isEmpty)
+        try edit("DROP TRIGGER full")
+        model.hide(before.questionID)
+        #expect(model.current != before && model.question != nil && model.bank.hidden.map(\.id) == [before.questionID])
+    }
 
     @Test func aBackupCarriesTheOpenSessionAndFlags() async throws {
         let old = try study()
-        let model = PracticeModel(study: old)
+        let model = practice(old)
         model.start("enzymes", .fifteen)
         model.hide(try #require(model.current?.questionID))
         try answer(model, right: false)
@@ -261,7 +407,7 @@ import Testing
         let new = try StudyModel(
             store: SQLiteStudyStore(path: folder.appending(path: "new.sqlite").path(percentEncoded: false)), deck: StudyModel.bundledDeck(),
             starter: .demo(), now: { [clock] in clock.now })
-        let stale = PracticeModel(study: new)
+        let stale = practice(new)
         stale.start("transcription", .five)
         let restore = BackupModel(study: new, folder: work)
         await restore.open(.success(saved))
@@ -271,7 +417,7 @@ import Testing
         stale.showHint()
         stale.disappeared()
         #expect(try new.store.bank() == old.store.bank())
-        let restored = PracticeModel(study: new)
+        let restored = practice(new)
         #expect(restored.screen == .question && restored.current == model.current && restored.bank.hidden.count == 1)
     }
 
@@ -290,14 +436,14 @@ import Testing
                 """, nil, nil, nil) == SQLITE_OK)
         }
         let study = try study()
-        let model = PracticeModel(study: study)
+        let model = practice(study)
         model.start("enzymes", .five)
         try answer(model)
         let restore = BackupModel(study: study, folder: folder.appending(path: "work"))
         await restore.open(.success(file))
         restore.restore()
         #expect(restore.notice == nil && study.lessons.count == 1)
-        let fresh = PracticeModel(study: study)
+        let fresh = practice(study)
         #expect(fresh.screen == .choosing && standing(fresh, "enzymes") == .init(unused: 8))
         fresh.start("enzymes", .five)
         #expect(fresh.screen == .question && !study.saveFailed)
@@ -305,7 +451,7 @@ import Testing
 
     @Test func erasingClearsAnswersAndKeepsTheShippedQuestions() throws {
         let study = try study()
-        let model = PracticeModel(study: study)
+        let model = practice(study)
         model.appeared()
         model.start("enzymes", .five)
         model.hide(try #require(model.current?.questionID))
@@ -319,7 +465,7 @@ import Testing
 
     @Test func aFailedSaveChangesNothingOnScreen() throws {
         let study = try study()
-        let model = PracticeModel(study: study)
+        let model = practice(study)
         try Lock(path).hold { model.start("enzymes", .five) }
         #expect(study.saveFailed && model.screen == .choosing && model.session == nil)
         model.start("enzymes", .five)

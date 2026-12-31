@@ -3,15 +3,23 @@
 python3 fixtures/check_questions.py              check the real files
 python3 fixtures/check_questions.py --self-test  prove each rule catches a broken file
 
-The app applies the structural rules too. The rules about wording and answer positions are only here.
+StarterQuestions.swift applies most of these rules too. Repeated fields, hints that give the answer away, answer positions
+and changes to released questions are only checked here.
+
+Released questions are read from the v* tags. Changing one's options or key fails until curriculum/question_changes.json
+gives the reason, as described in curriculum/questions.md.
 """
 import copy
-import json
+import io
 import re
+import subprocess
 import sys
+import tarfile
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urlparse
+
+import strict_json
 
 root = Path(__file__).resolve().parents[1]
 TRUSTED = ("openstax.org", "ncbi.nlm.nih.gov", "aamc.org")
@@ -19,11 +27,17 @@ SUPPORTING = ("libretexts.org", "wikipedia.org")
 TARGET = 5
 FILE = {"schema_version", "content_status", "category", "sources", "questions"}
 QUESTION = {"id", "topic", "subtopic", "prompt", "options", "key", "hint", "explanation", "sources"}
-BY_LETTER = re.compile(r"\b([Oo]ption|[Cc]hoice|[Aa]nswer)s? \(?[A-D]\b|(?i:\b(all|none) of the above\b)")
+BY_LETTER = re.compile(r"\b([Oo]ption|[Cc]hoice|[Aa]nswer)s? \(?[A-D]\b|(?i:\b(all|none) of the above\b)"
+                       r"|\b(?i:(answer|option|choice)s?( is| are|:)) ([\"“(]?[A-D]|\([a-d])(?=\s*($|[.,;:!?)\"”]|because\b|since\b))")
 
 
 def fold(text):
     return " ".join(str(text).split())
+
+
+def unpunctuated(text):
+    """Without sentence punctuation. Signs, decimal points and primes stay, because they change the answer."""
+    return fold(re.sub(r'[.,;:?"“”](?!\w)', "", str(text)))
 
 
 def usable(value):
@@ -35,7 +49,7 @@ def usable(value):
 def on(url, sites):
     parts = urlparse(url if isinstance(url, str) else "")
     host = (parts.hostname or "").lower()
-    return parts.scheme == "https" and any(host == s or host.endswith("." + s) for s in sites) and bool(parts.path.strip("/") or parts.query)
+    return parts.scheme == "https" and any(host == s or host.endswith("." + s) for s in sites) and bool(parts.path.strip("/"))
 
 
 def problems(syllabus, files):
@@ -82,7 +96,7 @@ def problems(syllabus, files):
             if sorted(options) != list("abcd") or key not in options:
                 out.append(f"{where}: needs options a to d and a key among them")
                 continue
-            if len({fold(o) for o in options.values()}) != 4:
+            if len({unpunctuated(o) for o in options.values()}) != 4:
                 out.append(f"{where}: two options read the same")
             texts = [question[f] for f in ("subtopic", "prompt", "hint", "explanation")] + list(options.values())
             if not all(map(usable, texts)):
@@ -108,13 +122,47 @@ def problems(syllabus, files):
     return out + [f"question ID {i} used {n} times" for i, n in ids.items() if n > 1]
 
 
+def warnings(files):
+    """Allowed, because case can carry meaning, as in the genotypes Aa and aa."""
+    return [f"question {q['id']}: two options differ only by case. Check that this is meant"
+            for f in files.values() for q in f["questions"] if len({unpunctuated(o).lower() for o in q["options"].values()}) != 4]
+
+
+def by_id(files):
+    return {q["id"]: q for f in files.values() for q in f["questions"]}
+
+
+def released():
+    """Every question that ever shipped, as the latest release with it had it."""
+    def git(*command):
+        return subprocess.run(["git", *command], cwd=root, check=True, capture_output=True).stdout
+    tags = git("tag", "--list", "v*", "--sort=v:refname").decode().split()
+    if not tags:
+        sys.exit("No v* tags, so released questions cannot be compared. Run: git fetch --tags")
+    questions = {}
+    for tag in tags:
+        with tarfile.open(fileobj=io.BytesIO(git("archive", "--format=tar", tag, "curriculum"))) as archive:
+            files = {m.name: archive.extractfile(m).read() for m in archive if re.fullmatch(r"curriculum/questions/[^/]+\.json", m.name)}
+        questions.update(by_id({name: strict_json.parse(text) for name, text in files.items()}))
+    return questions
+
+
+def change_problems(old, new, reasons):
+    """Stored answers hold only an option's letter, so moving or rewording options can change what an old answer meant."""
+    changed = {i for i in old.keys() & new.keys() if any(old[i][f] != new[i][f] for f in ("options", "key"))}
+    return ([f"question {i}: options or key differ from the released ones. Use a new ID, or give the reason in curriculum/question_changes.json"
+             for i in sorted(changed - reasons.keys())]
+            + [f"question_changes.json: {i} is not a changed question. Remove it" for i in sorted(reasons.keys() - changed)]
+            + [f"question_changes.json: {i} needs a reason" for i, reason in reasons.items() if not usable(reason)])
+
+
 def self_test(syllabus):
     categories = {c["id"] for c in syllabus["categories"]}
     topic = next(t["id"] for t in syllabus["topics"] if t["parent"] == "1D")
     narrow = next(t["id"] for t in syllabus["topics"] if t["category"] == "1D" and t["parent"] not in categories)
     question = dict(id="1d.q.sum", topic=topic, subtopic="Adding", prompt="What is 3 + 4?", key="c",
                     options=dict(a="5", b="6", c="7", d="8"), hint="Count up.", explanation="3 + 4 = 7.", sources=["s", "w"])
-    second = dict(question, id="1d.q.more", prompt="What is 4 + 4?", key="d", sources=["s"])
+    second = dict(question, options=dict(question["options"]), id="1d.q.more", prompt="What is 4 + 4?", key="d", sources=["s"])
     good = dict(schema_version=1, content_status="source-checked", category="1D", questions=[question, second], sources=[
         dict(id="s", title="Made up", url="https://openstax.org/books/made-up/pages/1"),
         dict(id="w", title="Addition", url="https://en.wikipedia.org/wiki/Addition")])
@@ -152,16 +200,44 @@ def self_test(syllabus):
     broken("needs a source from", lambda f, q: q.update(sources=["w"]))
     broken("same prompt", lambda f, q: q.update(prompt="what is  4 + 4?"))
     broken("over half", lambda f, q: f["questions"].extend(dict(q, id=f"1d.q.n{n}", prompt=f"{n}?") for n in range(12)))
+    for text in ("The answer is C.", "the answer is (b) no, Answer: D", "Correct answer is A because it adds up.", "The answer is (c)."):
+        broken("not its letter", lambda f, q: q.update(explanation=text))
+    broken("read the same", lambda f, q: q["options"].update(a="7."))
+    broken("allowed site", lambda f, q: f["sources"][0].update(url="https://openstax.org/?q=sums"))
+
+    def accepted(change):
+        file = copy.deepcopy(good)
+        change(file["questions"][0])
+        assert problems(syllabus, {"1D": file}) == [], problems(syllabus, {"1D": file})
+        return warnings({"1D": file})
+
+    assert accepted(lambda q: q.update(explanation="The answer is B cells, and the choice is A-form DNA.")) == []
+    assert accepted(lambda q: q["options"].update(a="+7", b="-7", d="0.7")) == []
+    assert len(accepted(lambda q: q["options"].update(a="Bb", b="bb"))) == 1
+
+    old = by_id({"1D": good})
+    assert change_problems(old, old, {}) == [] and change_problems(old, {}, {}) == []
+    for change in (dict(key="a"), dict(options=dict(question["options"], a="7", c="5"), key="a"), dict(options=dict(question["options"], a="five"))):
+        new = dict(old, **{"1d.q.sum": dict(question, **change)})
+        assert "differ from the released" in change_problems(old, new, {})[0]
+        assert change_problems(old, new, {"1d.q.sum": "The key was wrong."}) == []
+        assert "needs a reason" in change_problems(old, new, {"1d.q.sum": " "})[0]
+    assert change_problems(old, dict(old, **{"1d.q.sum": dict(question, prompt="Add 3 and 4.", hint="Add.")}), {}) == []
+    assert "Remove it" in change_problems(old, old, {"1d.q.sum": "Old news."})[0]
+    strict_json.self_test()
     print("Self-test passed: every broken file was caught")
 
 
 if __name__ == "__main__":
-    syllabus = json.loads((root / "curriculum/syllabus.json").read_text())
+    syllabus = strict_json.load(root / "curriculum/syllabus.json")
     if "--self-test" in sys.argv[1:]:
         self_test(syllabus)
         sys.exit()
-    files = {p.stem: json.loads(p.read_text()) for p in sorted((root / "curriculum/questions").glob("*.json"))}
+    files = {p.stem: strict_json.load(p) for p in sorted((root / "curriculum/questions").glob("*.json"))}
     found = problems(syllabus, files)
+    if not found:
+        found = change_problems(released(), by_id(files), strict_json.load(root / "curriculum/question_changes.json"))
+        print("\n".join(f"Warning: {w}" for w in warnings(files)), end="\n" if warnings(files) else "")
     if found:
         sys.exit("\n".join(found + [f"{len(found)} problems"]))
     counts = Counter(q["topic"] for f in files.values() for q in f["questions"])

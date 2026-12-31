@@ -125,7 +125,8 @@ final class StudyModel {
         if saved.topics.count != known.count || renamed != nil { try store.saveCurriculum(saved) }
         if !isRenamed { try store.saveSetting(renamedLessonTopic, Data("true".utf8)) }
         try store.saveCards(deck.cards)
-        if let starter { try store.saveStarterQuestions(starter.questions) }
+        // Study history, chats and backups must open even if the question bank cannot be updated. The next launch tries again.
+        if let starter { try? store.saveStarterQuestions(starter.questions) }
     }
 
     private func refresh() throws { show(try store.snapshot()) }

@@ -9,7 +9,13 @@ import Testing
     var date = try! Date("2026-12-30T20:00:00Z", strategy: .iso8601)
     var zone = TimeZone(identifier: "America/New_York")!
     var now: StudyMoment { StudyMoment(date, in: zone) }
-    func advance(days: Int = 0, minutes: Int = 0) { date += Double(days) * 86_400 + Double(minutes) * 60 }
+    /// Changing `date` alone is like changing the time in Settings.
+    private(set) var uptime = ContinuousClock.now
+    func advance(days: Int = 0, minutes: Int = 0) {
+        let seconds = days * 86_400 + minutes * 60
+        date += Double(seconds)
+        uptime += .seconds(seconds)
+    }
 }
 
 @MainActor final class FakeTutor: TutorService {

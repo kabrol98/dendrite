@@ -24,6 +24,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Brings the release tags, which check_questions.py compares released questions with.
+          fetch-depth: 0
       - run: python3 fixtures/check.py && python3 fixtures/check_amino_acids.py && python3 fixtures/check_cards.py && python3 fixtures/check_questions.py && python3 fixtures/check_questions.py --self-test
       - run: ios/test.sh "iPad Air 11-inch (M4)"
       - name: Show logs

@@ -85,6 +85,8 @@ public struct BankSnapshot: Hashable, Sendable {
     public var sessions: [PracticeSession]
     /// In the order the questions were first shown.
     public var uses: [QuestionUse]
+    /// Rows left out of the above because this version cannot read them. They stay in the file, and in backups.
+    public var unreadable = 0
 
     public init(
         questions: [BankQuestion] = [], flags: [String: StudyMoment] = [:], sessions: [PracticeSession] = [],
@@ -93,8 +95,9 @@ public struct BankSnapshot: Hashable, Sendable {
         (self.questions, self.flags, self.sessions, self.uses) = (questions, flags, sessions, uses)
     }
 
-    /// Inserts or updates a session and one use, as `StudyStore.saveSession` does.
-    public mutating func save(_ session: PracticeSession, use: QuestionUse?) {
+    /// Inserts or updates a session, one use and one flag, as `StudyStore.saveSession` does.
+    public mutating func save(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)? = nil) {
+        if let flag { flags[flag.questionID] = flag.at }
         if let index = sessions.firstIndex(where: { $0.id == session.id }) { sessions[index] = session } else { sessions.append(session) }
         guard let use else { return }
         if let index = uses.firstIndex(where: { ($0.sessionID, $0.questionID) == (use.sessionID, use.questionID) }) {
@@ -156,22 +159,34 @@ public struct QuestionBank: Sendable {
 
     public var openSession: PracticeSession? { record.sessions.last { $0.ended == nil } }
 
+    /// The questions shown in a session, without hidden and withdrawn ones.
+    public func uses(in sessionID: String) -> [QuestionUse] {
+        record.uses.filter { $0.sessionID == sessionID && byID[$0.questionID] != nil }
+    }
+
     // MARK: Choosing questions
 
-    public func standing(_ topicID: String, at now: StudyMoment) -> Standing {
-        var standing = Standing()
-        for question in questions where question.topicID == topicID {
+    public func standing(_ topicID: String, at now: StudyMoment) -> Standing { standings(at: now)[topicID] ?? Standing() }
+
+    /// Every topic that has questions, in one pass.
+    public func standings(at now: StudyMoment) -> [String: Standing] {
+        var standings: [String: Standing] = [:]
+        for question in questions {
+            var standing = standings[question.topicID] ?? Standing()
             switch status(question) {
             case .unused: standing.unused += 1
             case .missed(let moment) where Self.isDue(moment, at: now): standing.due += 1
             case .missed: standing.waiting += 1
             case .done: break
             }
+            standings[question.topicID] = standing
         }
-        return standing
+        return standings
     }
 
     public func next(in session: PracticeSession, at now: StudyMoment) -> Next {
+        // Hiding a question and then undoing it can leave one that was shown and passed over.
+        if let passed = uses(in: session.id).first(where: { $0.optionID == nil }) { return .question(byID[passed.questionID]!) }
         let shown = Set(record.uses.filter { $0.sessionID == session.id }.map(\.questionID))
         var unused: [BankQuestion] = [], due: [(question: BankQuestion, missed: Int64)] = []
         for question in questions where question.topicID == session.topicID && !shown.contains(question.id) {
@@ -211,7 +226,9 @@ public struct QuestionBank: Sendable {
             let result: SessionReport.Result = optionID != question.content.keyID ? .wrong : use.wasHinted ? .helped : .right
             return SessionReport.Item(question: question, optionID: optionID, result: result, isNew: isNew(use), answered: use.used)
         }
-        return SessionReport(items: items, left: standing(session.topicID, at: items.last?.answered ?? session.started))
+        return SessionReport(
+            items: items, onlyHinted: uses(in: session.id).filter { $0.wasHinted && $0.optionID == nil },
+            left: standing(session.topicID, at: items.last?.answered ?? session.started))
     }
 }
 
@@ -242,6 +259,8 @@ public struct SessionReport: Hashable, Sendable {
 
     /// In the order they were shown.
     public let items: [Item]
+    /// Not answered after the hint was opened. These are not results, but they come back like a miss.
+    public let onlyHinted: [QuestionUse]
     /// What was left in the topic at the last answer.
     public let left: QuestionBank.Standing
 

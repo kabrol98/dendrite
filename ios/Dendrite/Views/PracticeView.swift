@@ -18,13 +18,23 @@ struct PracticeView: View {
         }
         .onAppear { model.appeared() }
         .onDisappear { model.disappeared() }
-        .onChange(of: model.notice) { _, notice in if let notice { AccessibilityNotification.Announcement(notice).post() } }
+        .onChange(of: model.notice) { _, notice in if let notice { AccessibilityNotification.Announcement(notice.text).post() } }
     }
 }
 
 private struct Notice: View {
-    let text: String?
-    var body: some View { if let text { Label(text, systemImage: "info.circle").foregroundStyle(Color.sideChain).accessibilityIdentifier("practice-notice") } }
+    let model: PracticeModel
+
+    var body: some View {
+        if let notice = model.notice {
+            Flow {
+                Label(notice.text, systemImage: "info.circle").foregroundStyle(Color.sideChain).frame(minHeight: 44).accessibilityIdentifier("practice-notice")
+                if notice.hidden != nil {
+                    Button("Undo", systemImage: "arrow.uturn.backward") { model.undoHide() }.buttonStyle(.quiet).accessibilityLabel("Undo hiding the question")
+                }
+            }
+        }
+    }
 }
 
 private struct Title: View {
@@ -44,18 +54,16 @@ private struct PracticeChooser: View {
     @State private var length = PracticeLength.fifteen
     @State private var showsHidden = false
 
-    private var rows: [PracticeModel.TopicGroup.Row] { model.groups.flatMap(\.topics) }
-    /// The student's choice, or the first topic with something to do.
-    private var selected: PracticeModel.TopicGroup.Row? {
-        rows.first { $0.id == topicID } ?? rows.first { $0.standing.unused + $0.standing.due > 0 } ?? rows.first
-    }
-
     var body: some View {
+        // Worked out once, because a full bank has 139 topics.
+        let groups = model.groups, rows = groups.flatMap(\.topics)
+        // The student's choice, or the first topic with something to do.
+        let selected = rows.first { $0.id == topicID } ?? rows.first { $0.standing.unused + $0.standing.due > 0 } ?? rows.first
         Page {
             Button("Today", systemImage: "chevron.left") { navigation.destination = .today }.buttonStyle(.quiet).accessibilityLabel("Back to Today")
             Title("Study session")
-            Notice(text: model.notice)
-            Columns(ratio: 1.2) { topics } trailing: { time }
+            Notice(model: model)
+            Columns(ratio: 1.2) { topics(groups, selected?.id) } trailing: { time(selected) }
             Flow {
                 if model.lastReported != nil { Button("Last report", systemImage: "list.bullet.clipboard") { model.showLastReport() } }
                 if !model.bank.hidden.isEmpty { Button("Hidden questions (\(model.bank.hidden.count))", systemImage: "eye.slash") { showsHidden = true } }
@@ -65,14 +73,14 @@ private struct PracticeChooser: View {
         .sheet(isPresented: $showsHidden) { HiddenQuestions(model: model).preferredColorScheme(.light).tint(.evergreen) }
     }
 
-    private var topics: some View {
+    private func topics(_ groups: [PracticeModel.TopicGroup], _ selectedID: String?) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Pick a topic").font(.display(25)).accessibilityAddTraits(.isHeader)
-            if rows.isEmpty { Text("Every question is hidden. Bring one back to practice again.") }
-            ForEach(model.groups) { group in
+            if groups.isEmpty { Text("Every question is hidden. Bring one back to practice again.") }
+            ForEach(groups) { group in
                 Text(group.name).font(.subheadline.weight(.semibold)).foregroundStyle(Color.quiet).padding(.top, 6).accessibilityAddTraits(.isHeader)
                 ForEach(group.topics) { row in
-                    let isSelected = row.id == selected?.id
+                    let isSelected = row.id == selectedID
                     Button { topicID = row.id } label: {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(row.name)
@@ -97,7 +105,7 @@ private struct PracticeChooser: View {
         return parts.joined(separator: " · ")
     }
 
-    private var time: some View {
+    private func time(_ selected: PracticeModel.TopicGroup.Row?) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("How long?").font(.display(25)).accessibilityAddTraits(.isHeader)
             ForEach(PracticeLength.allCases, id: \.self) { option in
@@ -170,7 +178,7 @@ private struct QuestionPage: View {
                         HStack { heading(session); Spacer(minLength: 16); stop }
                         VStack(alignment: .leading, spacing: 12) { heading(session); stop }
                     }
-                    Notice(text: model.notice)
+                    Notice(model: model)
                     card(question.content, use)
                 }
                 // Feedback can open below the edge of the screen.
@@ -265,7 +273,7 @@ private struct OutOfQuestions: View {
         Page {
             let topic = model.session.map { model.name(of: $0.topicID) } ?? "", isReview = model.session?.isReviewOnly == true
             Title(isReview ? "Review finished" : "No new questions left")
-            Notice(text: model.notice)
+            Notice(model: model)
             VStack(alignment: .leading, spacing: 16) {
                 Text(isReview ? "That’s every question you can review in \(topic) for now." : "You’ve used every new question in \(topic).")
                 if reviews > 0 { Text("You can still review \(questions(reviews)) you missed before. Reviews are counted separately from new questions.") }
@@ -295,7 +303,7 @@ private struct ReportPage: View {
                     Title("Your report")
                     Text(model.name(of: session.topicID)).font(.title3)
                 }
-                Notice(text: model.notice)
+                Notice(model: model)
                 if report.items.isEmpty {
                     Text("Every question from this session is hidden, so there are no results.").card()
                 } else {
@@ -315,6 +323,11 @@ private struct ReportPage: View {
             Divider().padding(.vertical, 2)
             if report.new.total > 0 { fact("New questions right without help", report.new) }
             if report.review.total > 0 { fact("Review questions right without help", report.review) }
+            if let last = report.onlyHinted.last {
+                let count = report.onlyHinted.count
+                Text("You opened the hint on \(questions(count)) without answering. \(count == 1 ? "It comes" : "They come") back as review from \(last.used.localDay.adding(days: 1).friendly).")
+                    .accessibilityIdentifier("only-hinted")
+            }
         }
         .fixedSize(horizontal: false, vertical: true)
         .card()
