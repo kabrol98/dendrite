@@ -146,7 +146,7 @@ extension SQLiteStudyStore {
         }
         summary.answers += bank.uses.count { $0.optionID != nil }
         summary.latestActivity = (snapshot.observations.map(\.recorded) + messages.map(\.sent) + bank.uses.map(\.used) + bank.flags.values.filter { $0 != BankSnapshot.unknownTime }
-            + facts.reviews.map(\.moment) + facts.marks.values.flatMap(\.values))
+            + facts.reviews.map(\.moment) + facts.marks.values.flatMap(\.values).filter { $0 != BankSnapshot.unknownTime })
             .max { $0.millisecondsSince1970 < $1.millisecondsSince1970 }
         return summary
     }

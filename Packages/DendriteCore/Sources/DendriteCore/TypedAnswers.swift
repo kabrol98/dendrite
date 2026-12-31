@@ -27,19 +27,30 @@ public struct TypedAnswers: Sendable {
         byLength = Dictionary(grouping: words, by: \.count)
     }
 
-    public func read(_ text: String, for item: TypedItem) -> Reading {
-        let typed = Self.normalized(text)
-        let accepted = item.acceptedAnswers.map { (answer: $0, text: Self.normalized($0)) }
+    public func read(_ text: String, for item: TypedItem) -> Reading { reader(for: item)(text) }
+
+    /// Reads many answers to one card without preparing its answers again.
+    package func reader(for item: TypedItem) -> (String) -> Reading {
+        let accepted = item.acceptedAnswers.map { answer in
+            let text = Self.normalized(answer)
+            return Accepted(answer: answer, text: text, parts: Self.parts(text), letters: text.filter { $0 != " " })
+        }
+        return { read(Self.normalized($0), accepted) }
+    }
+
+    private struct Accepted { let answer, text: String, parts: [String], letters: String }
+
+    private func read(_ typed: String, _ accepted: [Accepted]) -> Reading {
         if accepted.contains(where: { $0.text == typed }) { return .right(spelling: nil) }
         let parts = Self.parts(typed)
         guard !parts.isEmpty else { return .wrong }
         // Only spaces and hyphens differ.
-        if accepted.contains(where: { Self.parts($0.text) == parts }) { return .right(spelling: nil) }
-        if typed.allSatisfy({ $0.isLetter || $0 == " " }), accepted.contains(where: { $0.text.filter { $0 != " " } == typed.filter { $0 != " " } }) {
+        if accepted.contains(where: { $0.parts == parts }) { return .right(spelling: nil) }
+        if typed.allSatisfy({ $0.isLetter || $0 == " " }), accepted.contains(where: { $0.letters == typed.filter { $0 != " " } }) {
             return .right(spelling: nil)
         }
         let readings = accepted.compactMap { candidate in
-            misspelling(parts, of: Self.parts(candidate.text)).map { (answer: candidate.answer, $0.edits, $0.isUnclear) }
+            misspelling(parts, of: candidate.parts).map { (answer: candidate.answer, $0.edits, $0.isUnclear) }
         }
         guard let best = readings.min(by: { ($0.2 ? 1 : 0, $0.1) < ($1.2 ? 1 : 0, $1.1) }) else { return .wrong }
         // With no slip at all, only a plural differs.

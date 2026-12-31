@@ -22,13 +22,13 @@ func loadLibrary() throws -> CardLibrary {
         for id in ["amino_acids", "transcription", "translation", "gene_regulation", "protein_structure"] {
             #expect(library.syllabus.topics.contains { $0.id == id })
         }
-        #expect(!library.cards(categoryID: "1A").isEmpty && !library.cards(categoryID: "1D").isEmpty)
         #expect(library.cards.count == library.syllabus.categories.map { library.cards(categoryID: $0.id).count }.reduce(0, +))
     }
 
-    @Test func bothWrittenCategoriesHaveCoreCards() throws {
-        let library = try loadLibrary()
-        for category in ["1A", "1D"] { #expect(library.cards(categoryID: category).contains { $0.isCore }) }
+    @Test func everyWrittenCategoryHasCoreCards() throws {
+        let library = try loadLibrary(), written = Set(library.cards.map(\.categoryID))
+        #expect(written.count >= 2)
+        for category in written { #expect(library.cards(categoryID: category).contains { $0.isCore }, "\(category)") }
     }
 
     @Test(arguments: [("", false), (#", "core": null"#, false), (#", "core": false"#, false), (#", "core": true"#, true)])

@@ -88,7 +88,7 @@ python3 fixtures/check_cards.py
 cd ios && ./test.sh
 ```
 
-Expect all three checks to pass, 158 package tests and 230 app tests. No test contacts OpenAI.
+Expect all three checks to pass, 160 package tests and 234 app tests. No test contacts OpenAI.
 
 ## Suggested skills
 

@@ -97,6 +97,11 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         }
         let record = try store.facts()
         #expect(record.unreadable == 3 && record.reviews.map(\.id) == ["f1"] && record.marks.count == 2)
+        // A card stays hidden when only the time is lost, and comes back when she says so.
+        try store.database.write { try $0.execute(sql: "INSERT INTO fact_marks VALUES ('c7', 'flagged', 'soon', 'GMT', 'never')") }
+        #expect(try store.facts().marks[.flagged]?["c7"] == BankSnapshot.unknownTime && store.facts().unreadable == 3)
+        try store.setMark(.flagged, "c7", nil)
+        #expect(try store.facts() == record)
         let saved = file.directory.appending(path: "saved")
         try store.writeBackup(to: saved)
         let backup = try StudyBackup(reading: saved, in: file.directory.appending(path: "work"))
@@ -430,9 +435,9 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         let terms = Set((typed.flatMap(\.acceptedAnswers) + deck.aminoAcids.flatMap(\.names) + TypedAnswers.lookalikes).map { $0.lowercased() })
         #expect(typed.count > 100 && terms.count > 700)
         for (index, item) in typed.enumerated() where index % 8 == part {
-            let own = item.acceptedAnswers.map { $0.lowercased() }
+            let own = item.acceptedAnswers.map { $0.lowercased() }, read = answers.reader(for: item)
             for term in terms where !own.contains(term) && !own.contains(where: { $0 + "s" == term || term + "s" == $0 }) {
-                if case .right(let spelling?) = answers.read(term, for: item) { Issue.record("\(item.id) takes “\(term)” for \(spelling)") }
+                if case .right(let spelling?) = read(term) { Issue.record("\(item.id) takes “\(term)” for \(spelling)") }
             }
         }
     }

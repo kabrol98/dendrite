@@ -373,8 +373,8 @@ import Testing
         try edit("UPDATE bank_uses SET option_id = 'e'")
         backup.countUnreadable()
         #expect(backup.unreadable == 1 && !study.saveFailed)
-        #expect(BackupModel.unreadableNote(1, "on this iPad") == "This version of Dendrite can’t read 1 study session record on this iPad. It’s kept, but not shown. Everything else works as usual.")
-        #expect(BackupModel.unreadableNote(2, "in the backup")?.contains("2 study session records in the backup. They’re kept") == true)
+        #expect(BackupModel.unreadableNote(1, "on this iPad") == "This version of Dendrite can’t read 1 study record on this iPad. It’s kept, but not shown. Everything else works as usual.")
+        #expect(BackupModel.unreadableNote(2, "in the backup")?.contains("2 study records in the backup. They’re kept") == true)
 
         // Going on with the open session leaves that row as it was.
         let resumed = try launch()

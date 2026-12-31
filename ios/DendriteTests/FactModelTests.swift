@@ -69,7 +69,8 @@ import Testing
 
     @Test func theShippedCardsLoadWithoutTheirNotes() throws {
         let library = try #require(CardLibrary.bundled(nil))
-        #expect(library.cards.count >= 286 && library.cards.count { $0.isCore } >= 102)
+let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(forResource: $0, withExtension: "json") != nil }
+        #expect(written.count >= 2 && Set(library.cards.map(\.categoryID)) == Set(written), "every file that ships loads")
         #expect(Bundle.main.url(forResource: "review", withExtension: "md") == nil && Bundle.main.url(forResource: "README", withExtension: "md") == nil)
     }
 
@@ -90,13 +91,47 @@ import Testing
         #expect(try study.store.facts().reviews.count == 1 && study.upcomingReviews(with: model.schedule).isEmpty)
     }
 
-    /// Slow enough limits not to fail on a busy machine. The time is printed.
-    @Test func aFullDeckOpensQuickly() throws {
-        let syllabus = try #require(CardLibrary.bundledSyllabus()), url = try #require(Bundle.main.url(forResource: "1D", withExtension: "json"))
-        let real = try Data(contentsOf: url)
-        let time = ContinuousClock().measure { for _ in 0..<9 { _ = CardLibrary.load(syllabus, [real]) } }
-        print("Loaded 1,728 cards in \(time)")
-        #expect(time < .seconds(2))
+    /// About three times today's deck, in every category, with a long history. The times are printed. The limits are wide
+    /// enough not to fail on a busy machine.
+    @Test func aLargeDeckAndHistoryOpenQuickly() throws {
+        let syllabus = try #require(CardLibrary.bundledSyllabus())
+        let files = try syllabus.categories.map { category -> Data in
+            let topics = syllabus.topics.filter { $0.categoryID == category.id }
+            let cards: [[String: Any]] = (0..<30).map { n in
+                let text = "Made-up fact \(n) about \(topics[n % topics.count].name)"
+                var card: [String: Any] = [
+                    "id": "\(category.id.lowercased()).made_up_\(n)", "topic": topics[n % topics.count].id, "kind": n % 2 == 0 ? "typed" : "reveal", "prompt": text + "?",
+                    "answer": "Zymogen \(n)", "explanation": String(repeating: text + ". ", count: 4), "sources": ["s"], "core": n % 3 == 0,
+                ]
+                if n % 2 == 0 { card["accepted_answers"] = ["Zymogen \(n)", "zymogens \(n)", "proenzyme \(n)"] }
+                return card
+            }
+            return try JSONSerialization.data(withJSONObject: [
+                "schema_version": 1, "category": category.id, "sources": [["id": "s", "title": "Made-up page", "url": "https://openstax.org/made-up"]],
+                "cards": cards, "drawings_needed": [],
+            ] as [String: Any])
+        }
+        let clock = ContinuousClock()
+        var library: CardLibrary?, model: FactModel?, first: FactModel?
+        let load = clock.measure { library = CardLibrary.load(syllabus, files) }
+        let broken = clock.measure { #expect(CardLibrary.load(syllabus, [Data()] + files)?.cards.count == 930) }
+        let deck = try #require(library)
+        #expect(deck.cards.count == 930 && Set(deck.cards.map(\.categoryID)).count == 31)
+
+        let new = try study(deck)
+        let open = try clock.measure { first = facts(try study(deck)); #expect(first?.card != nil && first?.summary.isEmpty == false) }
+        for n in 0..<6_000 {
+            let card = deck.cards[n % deck.cards.count], at = StudyMoment(self.clock.date - Double((6_000 - n) * 1_200), in: self.clock.zone)
+            try new.store.append(FactReview(id: "\(n)", cardID: card.id, response: card.typedItem == nil ? .rated(.matched) : .typed("zymogen", isRight: n % 5 > 0), moment: at))
+        }
+        let reopen = try clock.measure { model = facts(try study(deck)); #expect(model?.summary.isEmpty == false) }
+        let used = try #require(model)
+        while used.card?.typedItem == nil { used.reveal(); used.rate(.matched) }
+        used.text = "banana"
+        let answer = clock.measure { used.check() }
+        #expect(used.result == .typed(isRight: false, spelling: nil))
+        print("930 cards: load \(load), one file broken \(broken), first open \(open), open with 6,000 answers \(reopen), first inexact answer \(answer)")
+        for (time, limit) in [(load, 1.0), (broken, 5), (open, 2), (reopen, 3), (answer, 3)] { #expect(time < .seconds(limit)) }
     }
 
     // MARK: Practicing
@@ -500,6 +535,16 @@ import Testing
         #expect(fresh.status == "5 new")
         try pass(fresh)
         #expect(!study.saveFailed)
+    }
+
+    @Test func backupsCountFactRecordsThatCannotBeRead() throws {
+        let study = try study(Self.library(typed: 2)), backup = BackupModel(study: study, folder: folder)
+        try pass(facts(study))
+        backup.countUnreadable()
+        #expect(backup.unreadable == 0)
+        try edit(path, "UPDATE fact_reviews SET kind = 'sung'")
+        backup.countUnreadable()
+        #expect(backup.unreadable == 1)
     }
 
     @Test func erasingClearsAnswersAndMarks() throws {

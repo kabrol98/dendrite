@@ -12,8 +12,9 @@ extension SQLiteStudyStore {
             if let review = review(row) { record.reviews.append(review) } else { record.unreadable += 1 }
         }
         for row in try Row.fetchAll(db, sql: "SELECT * FROM fact_marks ORDER BY rowid") {
-            if let id: String = field(row, "card_id"), let mark = (field(row, "mark") as String?).flatMap(FactMark.init), let moment = time(row, "marked") {
-                record.set(mark, id, moment)
+            if let id: String = field(row, "card_id"), let mark = (field(row, "mark") as String?).flatMap(FactMark.init), (time(row, "marked") != nil || mark == .flagged) {
+                // Hiding matters more than when, as for a question.
+                record.set(mark, id, time(row, "marked") ?? BankSnapshot.unknownTime)
             } else {
                 record.unreadable += 1
             }
