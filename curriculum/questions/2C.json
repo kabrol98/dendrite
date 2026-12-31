@@ -4,9 +4,24 @@
   "category": "2C",
   "sources": [
     {
+      "id": "os_ap_3_5",
+      "title": "Anatomy and Physiology 2e, 3.5 Cell Growth and Division",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-5-cell-growth-and-division"
+    },
+    {
       "id": "os_ap_3_6",
       "title": "Anatomy and Physiology 2e, 3.6 Cellular Differentiation",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-6-cellular-differentiation"
+    },
+    {
+      "id": "os_ap_4_6",
+      "title": "Anatomy and Physiology 2e, 4.6 Tissue Injury and Aging",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-6-tissue-injury-and-aging"
+    },
+    {
+      "id": "os_ap_13_1",
+      "title": "Anatomy and Physiology 2e, 13.1 The Embryologic Perspective",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-1-the-embryologic-perspective"
     },
     {
       "id": "os_ap_27_1",
@@ -39,6 +54,11 @@
       "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal"
     },
     {
+      "id": "os_bio_10_1",
+      "title": "Biology 2e, 10.1 Cell Division",
+      "url": "https://openstax.org/books/biology-2e/pages/10-1-cell-division"
+    },
+    {
       "id": "os_bio_10_2",
       "title": "Biology 2e, 10.2 The Cell Cycle",
       "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
@@ -57,6 +77,11 @@
       "id": "os_bio_43_3",
       "title": "Biology 2e, 43.3 Human Reproductive Anatomy and Gametogenesis",
       "url": "https://openstax.org/books/biology-2e/pages/43-3-human-reproductive-anatomy-and-gametogenesis"
+    },
+    {
+      "id": "os_bio_43_5",
+      "title": "Biology 2e, 43.5 Human Pregnancy and Birth",
+      "url": "https://openstax.org/books/biology-2e/pages/43-5-human-pregnancy-and-birth"
     },
     {
       "id": "os_bio_43_6",
@@ -436,6 +461,377 @@
       "explanation": "The neural plate folds up on both sides, and the folds meet to form the neural tube. If they don't close in one region, the spinal cord stays exposed there. If the neural plate or the mesoderm had never formed, the damage would be far more widespread than one opening.",
       "sources": [
         "os_ap_28_2"
+      ]
+    },
+    {
+      "id": "2c.q.count_the_chromatids",
+      "topic": "cell_division",
+      "subtopic": "Chromosomes and chromatids",
+      "prompt": "The body cells of an animal have 12 chromosomes in G1. How many chromatids does one of these cells have in G2, and how many chromosomes does each nucleus have after mitosis?",
+      "options": {
+        "a": "12 chromatids, then 6 chromosomes",
+        "b": "12 chromatids, then 12 chromosomes",
+        "c": "24 chromatids, then 6 chromosomes",
+        "d": "24 chromatids, then 12 chromosomes"
+      },
+      "key": "d",
+      "hint": "Think about what S phase does to each chromosome, and then what anaphase does.",
+      "explanation": "In S phase, each of the 12 chromosomes is copied and becomes two joined chromatids, which makes 24. Anaphase separates them and sends 12 to each side, so each new nucleus has the same number as the first cell. An answer of 6 would mean the number had been halved, which happens in meiosis but not in mitosis.",
+      "sources": [
+        "os_ap_3_5",
+        "os_bio_10_2"
+      ]
+    },
+    {
+      "id": "2c.q.steady_kinase",
+      "topic": "cell_division",
+      "subtopic": "Cyclins and Cdks",
+      "prompt": "Researchers measure one cyclin-dependent kinase (Cdk) as cells go through the cycle. The amount of the Cdk hardly changes, but its activity climbs sharply before one checkpoint and then drops to almost nothing. What best explains the change in activity?",
+      "options": {
+        "a": "The Cdk gene is lost and regained in each cycle",
+        "b": "The Cdk's cyclin partner builds up and is then broken down",
+        "c": "The Cdk is made only while the cell is in S phase",
+        "d": "The Cdk is carried out of the cell just after each checkpoint"
+      },
+      "key": "b",
+      "hint": "If the amount of kinase is steady, what else does it need before it can work?",
+      "explanation": "A Cdk works only when a cyclin is bound to it. The cyclin builds up until it switches the Cdk on, and once the cell moves on, enzymes break the cyclin down and the activity ends. If the Cdk itself were made only in S phase or removed after each checkpoint, its amount would change too.",
+      "sources": [
+        "os_bio_10_3"
+      ]
+    },
+    {
+      "id": "2c.q.one_copy_or_two",
+      "topic": "cell_division",
+      "subtopic": "Oncogenes and tumor suppressors",
+      "prompt": "In cultured cells, a mutation in just one copy of gene X makes the cells divide too fast. A mutation in gene Y has no effect until both copies are damaged, and then the cells divide too fast. What are the normal genes X and Y most likely to be?",
+      "options": {
+        "a": "X is a tumor suppressor gene, and Y is a proto-oncogene",
+        "b": "Both are tumor suppressor genes, which slow division",
+        "c": "X is a proto-oncogene, and Y is a tumor suppressor gene",
+        "d": "Both are proto-oncogenes, which speed division"
+      },
+      "key": "c",
+      "hint": "Picture a gas pedal and a brake. Which one causes trouble when a single copy is faulty?",
+      "explanation": "A mutation can make a protein that drives division overactive, and one such copy is enough to push the cell on. That is how a proto-oncogene becomes an oncogene. A tumor suppressor works as a brake. With one good copy left, the cell can still make the brake protein, so trouble starts when both are lost.",
+      "sources": [
+        "os_bio_10_4"
+      ]
+    },
+    {
+      "id": "2c.q.too_late_to_stop",
+      "topic": "cell_division",
+      "subtopic": "Cell cycle checkpoints",
+      "prompt": "Growth factors are removed from cells that each take 24 hours to divide. Cells that had finished mitosis one hour earlier never divide. Cells that had just started copying their DNA finish the cycle and divide once. What is the best explanation?",
+      "options": {
+        "a": "Growth factors are needed to pass a point in G1, but not after it",
+        "b": "Cells that are copying their DNA make growth factors of their own",
+        "c": "Growth factors are used up as building material in the first hour",
+        "d": "Growth factors keep the chromosomes attached to the spindle"
+      },
+      "key": "a",
+      "hint": "Where was each group of cells in the cycle when the signal was taken away?",
+      "explanation": "The first group was early in G1. Without growth factors, these cells can't get past the G1 checkpoint, so they stop. The second group had passed it and was committed to dividing, so it went on without the signal. If the cells in S phase made their own growth factors, they would be expected to keep dividing, but they divided only once.",
+      "sources": [
+        "os_bio_10_3"
+      ]
+    },
+    {
+      "id": "2c.q.double_the_dna",
+      "topic": "cell_division",
+      "subtopic": "Phases of the cell cycle",
+      "prompt": "Cells have 1 unit of DNA just after they divide. A drug is added to a growing culture. A day later, almost every cell has 2 units of DNA, a whole nucleus, and no visible chromosomes. In which phase does the drug stop the cycle?",
+      "options": {
+        "a": "G1",
+        "b": "Prophase",
+        "c": "G2",
+        "d": "Metaphase"
+      },
+      "key": "c",
+      "hint": "Use the DNA to rule out some phases, and then use the look of the nucleus.",
+      "explanation": "With 2 units of DNA, the cells have finished S phase, which rules out G1. A whole nucleus with no visible chromosomes shows that mitosis hasn't begun, which rules out prophase and metaphase. That leaves G2. Cells in metaphase also have 2 units, but their nuclear envelope is gone and their chromosomes are lined up.",
+      "sources": [
+        "os_bio_10_2",
+        "os_bio_10_3"
+      ]
+    },
+    {
+      "id": "2c.q.not_ready_to_swim",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Sperm maturation",
+      "prompt": "Sperm taken straight from the testis don't swim, even in a rich medium. Sperm taken from the far end of the epididymis in the same animal swim well. What does this suggest?",
+      "options": {
+        "a": "Sperm finish meiosis II as they pass through the epididymis",
+        "b": "Sperm gain the ability to swim as they pass through the epididymis",
+        "c": "Sperm receive their DNA as they pass through the epididymis",
+        "d": "Sperm in the testis have no mitochondria until they are fully released"
+      },
+      "key": "b",
+      "hint": "What did one group of sperm go through that the other group didn't?",
+      "explanation": "Newly formed sperm can't move themselves when they leave the testis. They are pushed into the epididymis, and over about 12 days there they mature and become able to swim. Meiosis is over before sperm leave the testis, and they carry their DNA from the start.",
+      "sources": [
+        "os_ap_27_1"
+      ]
+    },
+    {
+      "id": "2c.q.which_day",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Timing of fertilization",
+      "prompt": "A person ovulates on day 14 of a cycle. If they have intercourse only once in that cycle, on which of these days is a pregnancy most likely?",
+      "options": {
+        "a": "Day 6",
+        "b": "Day 12",
+        "c": "Day 16",
+        "d": "Day 20"
+      },
+      "key": "b",
+      "hint": "Compare how long sperm and an egg cell can each wait for the other.",
+      "explanation": "Sperm can live in the uterine tubes for several days, so sperm from day 12 may still be there when the egg cell arrives on day 14. The egg cell lasts only about a day, so by day 16 it is too late. Day 16 is just as close to ovulation as day 12, but the two cells don't wait equally well. Sperm from day 6 would have to last 8 days.",
+      "sources": [
+        "os_ap_28_1"
+      ]
+    },
+    {
+      "id": "2c.q.stopped_at_the_coat",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Fertilization",
+      "prompt": "A man's sperm swim normally and reach the egg cell in a dish, but none gets through the zona pellucida. When one of his sperm is injected into the egg cell, a normal embryo forms. Which part of the sperm is most likely faulty?",
+      "options": {
+        "a": "The tail",
+        "b": "The nucleus",
+        "c": "The mid-piece",
+        "d": "The acrosome"
+      },
+      "key": "d",
+      "hint": "List what each part of a sperm does. Which job hasn't been done here?",
+      "explanation": "The acrosome holds enzymes that clear a path through the zona pellucida. Injecting the sperm skips this step, and the rest goes well. The tail and the mid-piece, which supplies the energy, must work because the sperm swim normally. A normal embryo formed, so the DNA in the nucleus is sound.",
+      "sources": [
+        "os_ap_28_1",
+        "os_ap_27_1"
+      ]
+    },
+    {
+      "id": "2c.q.placenta_without_atp",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Exchange across the placenta",
+      "prompt": "In an animal study, a poison lowers the ATP supply in the cells of the placenta. Blood flow on both sides stays normal. The supply of which substance to the fetus should fall the most?",
+      "options": {
+        "a": "Amino acids",
+        "b": "Oxygen",
+        "c": "Glucose",
+        "d": "Carbon dioxide"
+      },
+      "key": "a",
+      "hint": "Sort the substances by how they cross. Which kind of crossing depends on energy?",
+      "explanation": "Amino acids are moved to the fetus by active transport, which needs ATP. Oxygen and carbon dioxide cross by simple diffusion, and carbon dioxide mostly leaves the fetus. Glucose is tempting because it needs carrier proteins, but it crosses by facilitated diffusion, which runs down its gradient without ATP.",
+      "sources": [
+        "os_ap_28_2"
+      ]
+    },
+    {
+      "id": "2c.q.silent_cervix",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Labor and feedback",
+      "prompt": "Late in pregnancy, the sensory nerves from an animal's cervix are cut. The uterus and pituitary still work normally. When labor begins, contractions start but don't build up as they usually do. What best explains this?",
+      "options": {
+        "a": "Stretching of the cervix no longer leads to more oxytocin release",
+        "b": "The uterus can't contract at all without signals from sensory nerves",
+        "c": "The placenta can no longer pass oxytocin from the fetus to the mother",
+        "d": "Progesterone rises whenever the cervix stretches, which stops labor"
+      },
+      "key": "a",
+      "hint": "Labor normally feeds itself. Trace the loop and find the link that was cut.",
+      "explanation": "As the baby presses on the cervix, nerves report the stretch to the brain, and the pituitary releases oxytocin. Oxytocin strengthens the contractions, which stretch the cervix more. This is positive feedback. Cutting the nerves breaks the loop, so contractions don't build up. The uterus itself can still contract, since contractions did begin.",
+      "sources": [
+        "os_bio_43_5",
+        "os_ap_28_4"
+      ]
+    },
+    {
+      "id": "2c.q.two_sperm_one_egg",
+      "topic": "embryogenesis",
+      "subtopic": "Blocking extra sperm",
+      "prompt": "Every step that keeps out extra sperm fails, and two sperm fuse with one human egg cell. The egg cell finishes meiosis as usual. How many chromosomes does the zygote have?",
+      "options": {
+        "a": "46",
+        "b": "69",
+        "c": "92",
+        "d": "138"
+      },
+      "key": "b",
+      "hint": "Count the sets of chromosomes. How many does each cell bring?",
+      "explanation": "The egg cell and each sperm bring one set of 23, so the zygote has 3 × 23 = 69 chromosomes. A normal zygote has two sets, or 46. Such an embryo doesn't survive, which is why the egg cell has more than one way to block extra sperm. An answer of 92 would need a fourth set.",
+      "sources": [
+        "os_ap_28_1",
+        "os_bio_10_1"
+      ]
+    },
+    {
+      "id": "2c.q.slow_journey",
+      "topic": "embryogenesis",
+      "subtopic": "Implantation",
+      "prompt": "A smoker's uterine tubes have few working cilia. Fertilization takes place normally, and the embryo divides at its usual pace, but it moves along the tube very slowly. What is the most likely problem?",
+      "options": {
+        "a": "The embryo stays a single cell until it reaches the uterus",
+        "b": "The embryo is fertilized again by sperm that arrive later",
+        "c": "The embryo reaches the uterus before the lining is thick",
+        "d": "The embryo is still in the tube when it is ready to implant"
+      },
+      "key": "d",
+      "hint": "Two things go on at the same time here. Which one is on schedule, and which one is late?",
+      "explanation": "The embryo keeps dividing on schedule and is ready to implant about a week after fertilization. If it hasn't reached the uterus by then, it may implant in the wall of the tube, where a pregnancy can't go on normally. Its cell divisions don't wait for the uterus. Being slow would make it arrive late, not early.",
+      "sources": [
+        "os_ap_28_2"
+      ]
+    },
+    {
+      "id": "2c.q.no_way_through",
+      "topic": "embryogenesis",
+      "subtopic": "Gastrulation",
+      "prompt": "In a two-layered embryo, a drug keeps cells of the upper layer from moving in through the primitive streak. The cells stay alive where they are. Which tissues would you expect the embryo to be able to form?",
+      "options": {
+        "a": "Muscle and gut lining, but no epidermis or nervous tissue",
+        "b": "Epidermis and muscle, but no nervous tissue or gut lining",
+        "c": "Epidermis and nervous tissue, but no muscle or gut lining",
+        "d": "Nervous tissue and gut lining, but no epidermis or muscle"
+      },
+      "key": "c",
+      "hint": "Which germ layers are made by the cells that move in, and which by the cells that stay behind?",
+      "explanation": "Cells that move through the primitive streak form the endoderm and the mesoderm. The cells that stay in the upper layer become the ectoderm, which forms the epidermis and nervous system. With no movement, only the ectoderm's tissues are possible. Muscle comes from the mesoderm, and the gut lining comes from the endoderm.",
+      "sources": [
+        "os_ap_28_2",
+        "os_bio_43_6"
+      ]
+    },
+    {
+      "id": "2c.q.stranded_crest",
+      "topic": "embryogenesis",
+      "subtopic": "Neural crest",
+      "prompt": "In an embryo, the neural tube closes normally, but the neural crest cells can't move away from it. Which finding is most likely at birth?",
+      "options": {
+        "a": "A brain that lacks its front half",
+        "b": "A spinal cord that is left open at its lower end",
+        "c": "An intestine that lacks its own nerve network",
+        "d": "A heart that lacks its muscle layer"
+      },
+      "key": "c",
+      "hint": "Which structures come from the tube itself, and which from cells that leave it?",
+      "explanation": "Neural crest cells travel through the embryo and form much of the peripheral nervous system, including the nerve network in the wall of the gut. If they can't travel, the gut lacks those neurons. The brain and spinal cord form from the neural tube, which closed normally here. Heart muscle comes from the mesoderm.",
+      "sources": [
+        "os_ap_13_1",
+        "os_ap_28_2"
+      ]
+    },
+    {
+      "id": "2c.q.missing_blocks",
+      "topic": "embryogenesis",
+      "subtopic": "Somites",
+      "prompt": "Researchers remove a few somites from the left side of a chick embryo, near the middle of its back. The neural tube is left intact. What is most likely missing when the chick hatches?",
+      "options": {
+        "a": "Some ribs and back muscle on its left side",
+        "b": "Feathers and epidermis on the left side of its back",
+        "c": "The left half of its brain and its left eye",
+        "d": "The left half of its liver and its pancreas"
+      },
+      "key": "a",
+      "hint": "What germ layer are somites made of, and what do these blocks grow into?",
+      "explanation": "Somites are blocks of mesoderm on both sides of the neural tube. They form the vertebrae, the ribs and the muscles of the back, so losing a few leaves gaps at that level on that side. The epidermis and the brain come from the ectoderm. The liver and pancreas come from the endoderm.",
+      "sources": [
+        "os_bio_43_7",
+        "os_ap_28_2"
+      ]
+    },
+    {
+      "id": "2c.q.quiet_cell_death",
+      "topic": "development",
+      "subtopic": "Programmed cell death",
+      "prompt": "A doctor compares two tissue samples in which many cells have died. Sample 1 is red and swollen and full of immune cells. Sample 2 shows no inflammation. How did the cells most likely die?",
+      "options": {
+        "a": "By apoptosis in sample 1, and by necrosis in sample 2",
+        "b": "By apoptosis in both, but sample 1 is older",
+        "c": "By necrosis in both, but sample 2 is older",
+        "d": "By necrosis in sample 1, and by apoptosis in sample 2"
+      },
+      "key": "d",
+      "hint": "What makes one kind of cell death set off an immune response, while the other kind doesn't?",
+      "explanation": "Necrosis is accidental death, as after an injury, and it causes inflammation. In apoptosis, the cell takes itself apart in a controlled way that keeps harmful molecules from leaking out, and the tissue around it stays calm. Swapping the two would give the controlled process the messy result.",
+      "sources": [
+        "os_ap_4_6",
+        "os_bio_9_3"
+      ]
+    },
+    {
+      "id": "2c.q.one_added_gene",
+      "topic": "development",
+      "subtopic": "Differentiation",
+      "prompt": "Researchers add a single gene to skin fibroblasts and switch it on. The cells soon make dozens of muscle proteins, line up and fuse into fibers. What does the added gene most likely code for?",
+      "options": {
+        "a": "An enzyme that breaks down skin proteins",
+        "b": "A structural protein found in muscle fibers",
+        "c": "A transcription factor that controls muscle genes",
+        "d": "A receptor that takes in proteins from muscle cells"
+      },
+      "key": "c",
+      "hint": "The cells made dozens of new proteins, but they received only one gene. What kind of protein could do that?",
+      "explanation": "The fibroblasts already had all the genes for muscle proteins but weren't using them. One transcription factor can turn on many genes, so adding it can start the whole muscle program. A structural protein would add only itself, not dozens of others.",
+      "sources": [
+        "os_ap_3_6"
+      ]
+    },
+    {
+      "id": "2c.q.counting_divisions",
+      "topic": "development",
+      "subtopic": "Aging of cells",
+      "prompt": "Normal human cells in a dish divide about 50 times and then stop. Matching cells that are given an enzyme that rebuilds the ends of chromosomes go on dividing past 100. What does this suggest about the normal cells?",
+      "options": {
+        "a": "Each division removes one chromosome until too few are left to divide",
+        "b": "Each division shortens the ends of their chromosomes until they can't divide",
+        "c": "Each division uses up nutrients until none are left in the dish",
+        "d": "Each division lowers their stock of ribosomes until protein synthesis ends"
+      },
+      "key": "b",
+      "hint": "Only one thing differed between the two sets of cells. What must the normal cells be running short of?",
+      "explanation": "The ends of chromosomes, called telomeres, get a little shorter every time a cell divides. Once they are too short, the cell stops dividing. Rebuilding them removed the limit. Both sets of cells grew under the same conditions, so a lack of nutrients would have stopped both.",
+      "sources": [
+        "os_ap_4_6"
+      ]
+    },
+    {
+      "id": "2c.q.let_go_and_live",
+      "topic": "development",
+      "subtopic": "Signals for survival",
+      "prompt": "Normal epithelial cells die by apoptosis within a day of coming loose from the matrix below them. Some tumor cells come loose and live. The tumor cells' apoptosis enzymes work when tested in a tube. Which change in the tumor cells best explains their survival?",
+      "options": {
+        "a": "Their receptors for the matrix no longer reach the cell surface",
+        "b": "Their genes for the apoptosis enzymes have been deleted",
+        "c": "Their death signal turns on as soon as the matrix is lost",
+        "d": "Their survival signal stays on even with no matrix attached"
+      },
+      "key": "d",
+      "hint": "Why do normal cells die when they come loose? What did the matrix give them?",
+      "explanation": "When a cell's receptors bind the matrix, they send a signal that keeps the cell alive. A cell that comes loose loses this signal and starts apoptosis. A tumor cell in which the signal is always on won't notice the loss. Without matrix receptors, the signal would stop and the cell should die sooner. The enzymes work, so their genes are present.",
+      "sources": [
+        "os_bio_9_3"
+      ]
+    },
+    {
+      "id": "2c.q.moved_early_or_late",
+      "topic": "development",
+      "subtopic": "How cells commit",
+      "prompt": "In a fish embryo, cells that would normally line the gut are moved to a region that forms muscle. If they are moved early, they become muscle. If they are moved a day later, they form a patch of gut lining inside the muscle. What changed during that day?",
+      "options": {
+        "a": "The cells' fate was set and no longer depended on their neighbors",
+        "b": "The cells lost all of the genes needed to make muscle proteins",
+        "c": "The cells finished dividing and could no longer make proteins",
+        "d": "The cells' neighbors stopped sending signals of any kind"
+      },
+      "key": "a",
+      "hint": "In each case, did the cells follow their new surroundings or their old plan?",
+      "explanation": "Early on, the cells responded to signals from their new neighbors and changed course. A day later they followed their old plan, so their fate had been fixed even though they had moved. Cells keep their full set of DNA as they specialize, so they didn't lose the muscle genes. They just don't use them.",
+      "sources": [
+        "os_ap_28_2",
+        "os_bio_43_7",
+        "os_ap_3_6"
       ]
     }
   ]
