@@ -179,9 +179,10 @@ struct TodayView: View {
                 Text(FactModel.unreadableNote).font(.subheadline).padding(.vertical, 10)
                 line
             }
-            ForEach([tutor, operons].filter { !isSuggested($0.lesson, step) }, id: \.lesson) { model in
+            // Finished lessons stay in Tutor.
+            ForEach([tutor, operons].filter { !$0.isAtEnd && !isSuggested($0.lesson, step) }, id: \.lesson) { model in
                 let (solved, total) = (model.solvedCount, model.lesson.steps.count)
-                row(model.lesson.title, (model.isAtEnd ? "Lesson finished" : solved == 0 ? "\(total) questions" : "\(solved) of \(total) done") + " · Works offline", "switch.2", .mint) { navigation.open(model.lesson) }
+                row(model.lesson.title, (solved == 0 ? "\(total) questions" : "\(solved) of \(total) done") + " · Works offline", "switch.2", .mint) { navigation.open(model.lesson) }
                 line
             }
             row("Draw a side chain", "\(drawing.status) · Apple Pencil or touch", "scribble.variable", .lilac) { navigation.practice(.drawing) }

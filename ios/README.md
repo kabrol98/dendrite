@@ -52,6 +52,8 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/TopUpModel` | [Adds those questions to the bank](../docs/tasks/007-question-top-ups.md), within a limit |
 | `Study/TopUpLedger` | The switch and the limits, in a file outside the study data |
 | `Study/TopicStrengthModel` | [Stronger and weaker topics, and videos to rewatch](../docs/learning.md#stronger-and-weaker-topics) |
+| `Study/TodayStep` | [The one thing Today suggests](../docs/learning.md#what-today-suggests), and the question after a practice exam |
+| `Study/PracticeChoices` | The order of topics on the session page, and its search |
 | `Study/PracticeModel`, `Study/StarterBank` | [Study sessions on the question bank](../docs/tasks/003-question-bank.md). Hidden while no questions ship |
 | `Views/` | Garden screens. `Theme` has the colors and type, `MoleculeView` draws structures |
 | `SignIn/SignInFlow`, `OAuth`, `IDToken` | Sign-in steps, OAuth requests, ID token verification |
@@ -69,7 +71,7 @@ Study history, settings, drafts, ink and conversations are in one SQLite file in
 
 Profile → **Back up and restore** saves all of it to one unencrypted `.dendritebackup` file, a compact SQLite copy without the Keychain, UserDefaults or the log. To leave conversations out, change `StudyBackup.includesConversations`. Restoring checks and migrates a private copy of the chosen file, asks, then replaces everything in one transaction. It never merges. A file that is damaged, over 200 MB or from a newer app version is refused, and any failure leaves the data unchanged. A migration that adds a table or column must also add it to `Schema.contents`.
 
-Practice exams and their goals are one setting, `exam.plan`, with a version number. The app ships with none. The MCAT date is separate, in the preferences. A plan that is damaged or from a newer version is left as it is until the student chooses to start a new one. Logged mistakes are in their own tables (`v6-exam-mistakes`), so they outlast the plan. Unfinished entries are the setting `mistake.drafts`, so backups hold them, like the tutor's drafts.
+Practice exams and their goals are one setting, `exam.plan`, with a version number. The app ships with none. The MCAT date is separate, in the preferences. A plan that is damaged or from a newer version is left as it is until the student chooses to start a new one. Logged mistakes are in their own tables (`v6-exam-mistakes`), so they outlast the plan. The exams she chose not to log are the setting `today.examLogDismissed`. Unfinished entries are the setting `mistake.drafts`, so backups hold them, like the tutor's drafts.
 
 The Keychain holds the tokens, granted scopes, host ID, issued client ID and account subject. Items are device-only and do not sync. The email and name claims are not stored separately, but the retained ID token contains them. **Disconnect** removes the tokens and keeps the identifiers, so the next sign-in reuses the registration. iPadOS may keep Keychain items after the app is deleted, so disconnect first.
 

@@ -28,7 +28,9 @@ struct ExamPlanSheet: View {
                 switch page {
                 case .add: AddExams(plan: plan)
                 case .exam(let id): ExamDetail(plan: plan, id: id, open: open)
-                case .mistakes(let id): MistakesPage(plan: plan, examID: id)
+                case .mistakes(let id):
+                    // Today opens this page directly, so it needs its own way out.
+                    MistakesPage(plan: plan, examID: id).toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
                 }
             }
         }

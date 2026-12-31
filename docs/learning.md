@@ -15,6 +15,21 @@ Context builder starts at the selected concept, retrieves one-hop neighbors and 
 
 For factual recall, use stable cards per concept, direction and skill. For the first prototype, bring every reviewed card back: 1 day after a first independent success, then 3, 7, 14 and every 30 days, each counted from the day a due card was answered independently and correctly. An early success changes nothing. Retry misses after 3 other cards, ahead of other due reviews, and check them the next day; the spacing then restarts. For later scheduling evaluate FSRS using persisted review timestamps and ratings. Keep pending items across restarts. Avoid treating exposure, a reveal or a skipped question as success.
 
+## What Today suggests
+
+Today shows one main suggestion. It is the first of these that applies, worked out each time by `TodayStep.next`:
+
+1. **An open study session.** Only one can be open, so nothing else can start until it is finished.
+2. **A practice exam to log**, from the exam's own day until she logs one missed question or says "No thanks". The latest exam comes first. An exam moved to another day asks again.
+3. **Missed questions that are due**, all of them in one review across topics.
+4. **A lesson she started** and has not finished.
+5. **Fact cards that are due.** New cards alone don't count.
+6. **The gene expression lesson**, if she has not started it.
+7. **What follows that lesson** (`LessonNextStep`): questions on its topic, or else the operon lesson.
+8. **Any topic with new questions**, or else amino acid recall.
+
+Everything else is a short row under Quick practice. While a session is open, the rows for other sessions are left out. Finished lessons stay in Tutor.
+
 ## Self-rated drawings
 
 The student draws a side chain, compares it with the reference, then marks it. The saved ratings set the schedule, using the typed cards' intervals:

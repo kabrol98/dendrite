@@ -69,19 +69,22 @@ private struct PracticeChooser: View {
         // Worked out once, because a full bank has 139 topics.
         let choices = PracticeChoices(model), selected = choices.selected(topicID ?? model.suggestedTopicID)
         Page {
-            Button("Today", systemImage: "chevron.left") { navigation.destination = .today }.buttonStyle(.quiet).accessibilityLabel("Back to Today")
-            Title("Study session")
-            Notice(model: model)
-            TopUpNote(model: topUps)
-            if model.lastReported != nil || !model.bank.hidden.isEmpty {
-                Flow {
-                    if model.lastReported != nil { Button("Last report", systemImage: "list.bullet.clipboard") { model.showLastReport() } }
-                    if !model.bank.hidden.isEmpty { Button("Hidden questions (\(model.bank.hidden.count))", systemImage: "eye.slash") { showsHidden = true } }
+            // The keyboard leaves little room in landscape, so while typing the results come right below the search.
+            if !isSearching {
+                Button("Today", systemImage: "chevron.left") { navigation.destination = .today }.buttonStyle(.quiet).accessibilityLabel("Back to Today")
+                Title("Study session")
+                Notice(model: model)
+                TopUpNote(model: topUps)
+                if model.lastReported != nil || !model.bank.hidden.isEmpty {
+                    Flow {
+                        if model.lastReported != nil { Button("Last report", systemImage: "list.bullet.clipboard") { model.showLastReport() } }
+                        if !model.bank.hidden.isEmpty { Button("Hidden questions (\(model.bank.hidden.count))", systemImage: "eye.slash") { showsHidden = true } }
+                    }
+                    .buttonStyle(.quiet)
                 }
-                .buttonStyle(.quiet)
             }
             VStack(alignment: .leading, spacing: 12) {
-                heading("Pick a topic")
+                if !isSearching { heading("Pick a topic") }
                 if choices.rows.isEmpty { Text("Every question is hidden. Bring one back to practice again.") } else { search }
                 if text.allSatisfy(\.isWhitespace) { all(choices, selected?.id) } else { results(selected?.id) }
             }
