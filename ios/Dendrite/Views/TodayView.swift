@@ -103,6 +103,9 @@ struct TodayView: View {
             if facts.hasCards {
                 row("Fact cards", [facts.summary + " · Works offline", facts.todayReason].compactMap { $0 }.joined(separator: "\n"), "rectangle.stack", .chosen) { navigation.practiceFacts() }
                 Color.line.frame(height: 1)
+            } else if facts.isUnreadable {
+                Text(FactModel.unreadableNote).font(.subheadline).padding(.vertical, 10)
+                Color.line.frame(height: 1)
             }
             let (solved, total) = (operons.solvedCount, operons.lesson.steps.count)
             row(operons.lesson.title, (solved == 0 ? "\(total) questions" : "\(solved) of \(total) done") + " · Works offline", "switch.2", .mint) { navigation.open(.operons) }

@@ -264,15 +264,17 @@ public final class SQLiteStudyStore: StudyStore {
     }
 
     public func saveSetting(_ key: String, _ value: Data?) throws {
-        try database.write { db in
-            if let value {
-                try db.execute(sql: """
-                    INSERT INTO settings (key, value) VALUES (?, ?)
-                    ON CONFLICT (key) DO UPDATE SET value = excluded.value
-                    """, arguments: [key, value])
-            } else {
-                try db.execute(sql: "DELETE FROM settings WHERE key = ?", arguments: [key])
-            }
+        try database.write { try Self.save((key, value), $0) }
+    }
+
+    static func save(_ setting: SettingChange, _ db: Database) throws {
+        if let value = setting.value {
+            try db.execute(sql: """
+                INSERT INTO settings (key, value) VALUES (?, ?)
+                ON CONFLICT (key) DO UPDATE SET value = excluded.value
+                """, arguments: [setting.key, value])
+        } else {
+            try db.execute(sql: "DELETE FROM settings WHERE key = ?", arguments: [setting.key])
         }
     }
 

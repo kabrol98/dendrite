@@ -193,7 +193,7 @@ private struct MistakeSheet: View {
                     Section {
                         TextField("What to remember next time", text: $editor.draft.note, axis: .vertical).lineLimit(2...5).focused($isWriting).accessibilityIdentifier("mistake-note")
                         if !editor.isKept {
-                            Label("This can’t be kept if the app closes. Check that the iPad has free storage.", systemImage: "exclamationmark.circle")
+                            Label("This can’t be kept if the app closes. Save it before you leave, and check that the iPad has free storage.", systemImage: "exclamationmark.circle")
                                 .font(.subheadline).foregroundStyle(Color.sideChain)
                         }
                     } header: {

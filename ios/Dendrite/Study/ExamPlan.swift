@@ -78,6 +78,8 @@ final class ExamPlanModel {
     private(set) var plan = ExamPlan()
     /// The saved plan is damaged or from a newer version. It is left alone until the student starts a new one.
     private(set) var isUnreadable = false
+    /// Something the student did could not be saved. The exam sheet shows it, since the app's own alert would close the sheet.
+    var saveFailed = false
     /// Updated by `refresh`, so an open screen moves on at midnight or after travel.
     private(set) var today: LocalDay
 
@@ -116,7 +118,13 @@ final class ExamPlanModel {
     func exam(_ id: String) -> PracticeExam? { plan.exams.first { $0.id == id } }
 
     var mcatDay: LocalDay? { LocalDay(study.preferences.examDay) }
-    func moveMCAT(to day: LocalDay) { study.update { $0.examDay = day.description } }
+    func moveMCAT(to day: LocalDay) {
+        let old = study.preferences.examDay
+        study.update { $0.examDay = day.description }
+        guard study.saveFailed else { return }
+        study.update { $0.examDay = old }
+        (study.saveFailed, saveFailed) = (false, true)
+    }
 
     /// "10 days left", or `nil` once the day has passed.
     func countdown(to day: LocalDay) -> String? {
@@ -170,22 +178,30 @@ final class ExamPlanModel {
 
     /// A blank name keeps the old one.
     func rename(_ id: String, _ name: String) {
-        guard let name = Self.clean(name, Self.maximumName) else { return }
-        edit(id) { $0.name = name }
+        if let exam = exam(id) { change(id, name, exam.day) }
     }
     func move(_ id: String, to day: LocalDay) { edit(id) { $0.day = day } }
-    func delete(_ id: String) {
-        if commit({ $0.exams.removeAll { $0.id == id } }) { mistakes.discardNewDraft(for: id) }
+    @discardableResult
+    func change(_ id: String, _ name: String, _ day: LocalDay) -> Bool {
+        edit(id) { ($0.name, $0.day) = (Self.clean(name, Self.maximumName) ?? $0.name, day) }
     }
+    /// Whether the exam is saved with this name and day.
+    func isSaved(_ id: String, _ name: String, _ day: LocalDay) -> Bool {
+        exam(id).map { $0.day == day && $0.name == Self.clean(name, Self.maximumName) ?? $0.name } ?? true
+    }
+    @discardableResult
+    func delete(_ id: String) -> Bool { commit { $0.exams.removeAll { $0.id == id } } }
 
-    func addGoal(_ title: String, to id: String) {
-        guard let title = Self.clean(title, Self.maximumGoal) else { return }
-        edit(id) { $0.goals.append(PrepGoal(title: title)) }
+    @discardableResult
+    func addGoal(_ title: String, to id: String) -> Bool {
+        guard let title = Self.clean(title, Self.maximumGoal) else { return true }
+        return edit(id) { $0.goals.append(PrepGoal(title: title)) }
     }
-    /// Only the student's own goals can be reworded, ticked or deleted.
-    func renameGoal(_ goalID: String, in id: String, _ title: String) {
-        guard let title = Self.clean(title, Self.maximumGoal) else { return }
-        editGoal(goalID, in: id) { if $0.check == nil { $0.title = title } }
+    /// Only the student's own goals can be reworded, ticked or deleted. False if it could not be saved.
+    @discardableResult
+    func renameGoal(_ goalID: String, in id: String, _ title: String) -> Bool {
+        guard let title = Self.clean(title, Self.maximumGoal) else { return true }
+        return editGoal(goalID, in: id) { if $0.check == nil { $0.title = title } }
     }
     func toggleGoal(_ goalID: String, in id: String) { editGoal(goalID, in: id) { if $0.check == nil { $0.isTicked.toggle() } } }
     func deleteGoal(_ goalID: String, in id: String) { edit(id) { $0.goals.removeAll { $0.id == goalID && $0.check == nil } } }
@@ -204,22 +220,25 @@ final class ExamPlanModel {
         return clean.isEmpty ? nil : String(clean.prefix(limit))
     }
 
-    private func edit(_ id: String, _ change: (inout PracticeExam) -> Void) {
+    @discardableResult
+    private func edit(_ id: String, _ change: (inout PracticeExam) -> Void) -> Bool {
         commit { plan in if let index = plan.exams.firstIndex(where: { $0.id == id }) { change(&plan.exams[index]) } }
     }
-    private func editGoal(_ goalID: String, in id: String, _ change: (inout PrepGoal) -> Void) {
+    @discardableResult
+    private func editGoal(_ goalID: String, in id: String, _ change: (inout PrepGoal) -> Void) -> Bool {
         edit(id) { exam in if let index = exam.goals.firstIndex(where: { $0.id == goalID }) { change(&exam.goals[index]) } }
     }
 
-    /// Moves on when an exam has passed, and sets the next one's goals.
+    /// Moves on when an exam has passed, and sets the next one's goals. The student did nothing, so a failure is not reported:
+    /// it is tried again next time.
     func refresh() {
         mistakes.refresh()
-        commit { _ in }
+        commit({ _ in }, reports: false)
     }
 
     /// Saves first, so a failed save changes nothing on screen either.
     @discardableResult
-    private func commit(_ change: (inout ExamPlan) -> Void, always: Bool = false) -> Bool {
+    private func commit(_ change: (inout ExamPlan) -> Void, always: Bool = false, reports: Bool = true) -> Bool {
         guard study.generation == generation else { return false }
         if today != study.now().localDay { today = study.now().localDay }
         guard !isUnreadable else { return false }
@@ -229,7 +248,7 @@ final class ExamPlanModel {
         defer { mistakes.keepUp(with: plan.exams) }
         guard always || updated != plan else { return true }
         do { try study.store.saveSetting(Self.key, JSONEncoder().encode(updated)) } catch {
-            study.saveFailed = true
+            if reports { saveFailed = true }
             return false
         }
         plan = updated
@@ -259,4 +278,27 @@ final class ExamPlanModel {
         let goals = exam.activeGoals
         return (goals.count { progress(of: $0, in: exam).isDone }, goals.count)
     }
+}
+
+/// An open exam. Its name and day are saved with each change. If that fails they stay as entered, to try again.
+@MainActor @Observable
+final class ExamEditor {
+    private let plan: ExamPlanModel
+    private let id: String
+    var name: String {
+        didSet {
+            if name.count > ExamPlanModel.maximumName { name = String(name.prefix(ExamPlanModel.maximumName)) }
+            if name != oldValue { save() }
+        }
+    }
+    var day: LocalDay { didSet { if day != oldValue { save() } } }
+
+    init(_ plan: ExamPlanModel, id: String) {
+        (self.plan, self.id) = (plan, id)
+        let exam = plan.exam(id)
+        (name, day) = (exam?.name ?? "", exam?.day ?? plan.today)
+    }
+
+    var isSaved: Bool { plan.isSaved(id, name, day) }
+    func save() { plan.change(id, name, day) }
 }

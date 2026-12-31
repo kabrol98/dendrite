@@ -68,6 +68,31 @@ func fillMistakes(_ store: some StudyStore) throws {
         }
     }
 
+    @Test func aSettingIsSavedWithItsChangeOrNotAtAll() throws {
+        try eachStore { store in
+            try store.saveMistake(mistake("m1"), on: first, with: ("draft", Data("a".utf8)))
+            #expect(try store.setting("draft") == Data("a".utf8) && store.mistakeLog().mistakes.count == 1)
+            #expect(throws: (any Error).self) { try store.saveMistake(mistake("m2", on: second), on: nil, with: ("draft", nil)) }
+            #expect(try store.setting("draft") != nil)
+            try store.deleteMistake("m1", with: ("draft", nil))
+            #expect(try store.setting("draft") == nil && store.mistakeLog() == MistakeLog())
+            try store.saveMistake(mistake("m1"), on: first)
+            try store.deleteMistakes(in: "e1", with: ("draft", Data("b".utf8)))
+            #expect(try store.setting("draft") == Data("b".utf8) && store.mistakeLog() == MistakeLog())
+        }
+        let file = try TemporaryDatabase()
+        let store = try SQLiteStudyStore(path: file.path)
+        try store.saveMistake(mistake("m1"), on: first, with: ("draft", Data()))
+        try store.database.write {
+            try $0.execute(sql: "CREATE TRIGGER fail BEFORE DELETE ON settings BEGIN SELECT RAISE(ABORT, 'boom'); END")
+        }
+        let before = try store.mistakeLog()
+        #expect(throws: DatabaseError.self) { try store.saveMistake(mistake("m2"), on: first, with: ("draft", nil)) }
+        #expect(throws: DatabaseError.self) { try store.deleteMistake("m1", with: ("draft", nil)) }
+        #expect(throws: DatabaseError.self) { try store.deleteMistakes(in: "e1", with: ("draft", nil)) }
+        #expect(try store.mistakeLog() == before)
+    }
+
     @Test func deletingALogKeepsRecordsThatCannotBeRead() throws {
         let file = try TemporaryDatabase()
         let store = try SQLiteStudyStore(path: file.path)

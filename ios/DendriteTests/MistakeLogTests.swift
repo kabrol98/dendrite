@@ -309,6 +309,64 @@ import Testing
         #expect(damaged.draft(for: exam.id) == nil && damaged.count(exam.id) == 1 && !target.saveFailed)
     }
 
+    @Test func draftsThatCannotBeReadYetAreNotWrittenOver() throws {
+        let study = try study()
+        let (plan, exam) = try logged(study)
+        MistakeEditor(plan.mistakes, examID: exam.id, exam: exam).draft.note = "Precious"
+        try edit("ALTER TABLE settings RENAME TO hidden")
+        let mistakes = MistakeLogModel(study: study)
+        #expect(mistakes.isUnreadable)
+        try edit("ALTER TABLE hidden RENAME TO settings")
+        #expect(!mistakes.keep(draft(note: "x"), for: "other") && !mistakes.save(draft(), to: exam.id, on: exam))
+        mistakes.refresh()
+        #expect(!mistakes.isUnreadable && mistakes.draft(for: exam.id)?.note == "Precious")
+        #expect(mistakes.keep(draft(note: "x"), for: "other"))
+        #expect(MistakeLogModel(study: study).draft(for: exam.id)?.note == "Precious")
+    }
+
+    @Test func aDamagedDraftNeitherHidesNorLosesTheOthers() throws {
+        let study = try study()
+        let (plan, exam) = try logged(study)
+        try study.store.saveSetting(MistakeLogModel.draftsKey, Data(#"{"m8":3,"m9":{"section":"XX","note":"Newer"},"new.\#(exam.id)":{"note":"Good"}}"#.utf8))
+        let mistakes = MistakeLogModel(study: study)
+        #expect(mistakes.draft(for: exam.id)?.note == "Good")
+        #expect(mistakes.keep(draft(note: "Changed"), for: exam.id, changing: plan.mistakes.entries(exam.id)[0]))
+        let saved = try #require(try study.store.setting(MistakeLogModel.draftsKey).map { String(decoding: $0, as: UTF8.self) })
+        #expect(saved.contains(#""m8":3"#) && saved.contains(#""XX""#) && saved.contains("Good") && saved.contains("Changed"))
+    }
+
+    @Test func aSavedQuestionNeverComesBackAsUnfinished() throws {
+        let study = try study()
+        let (plan, exam) = try logged(study)
+        let editor = MistakeEditor(plan.mistakes, examID: exam.id, exam: exam)
+        editor.draft = draft(note: "Once")
+        try edit("CREATE TRIGGER fail BEFORE DELETE ON settings BEGIN SELECT RAISE(ABORT, 'boom'); END")
+        #expect(!editor.save() && editor.problem == .save && editor.draft.note == "Once" && plan.mistakes.count(exam.id) == 1)
+        #expect(MistakeLogModel(study: study).count(exam.id) == 1)
+        try edit("DROP TRIGGER fail")
+        #expect(!editor.save() && editor.savedCount == 1)
+        let reopened = MistakeLogModel(study: study)
+        #expect(reopened.count(exam.id) == 2 && reopened.draft(for: exam.id) == nil)
+    }
+
+    @Test func startingANewPlanClearsNewQuestionsButKeepsChangesToLoggedOnes() throws {
+        let study = try study()
+        let (plan, exam) = try logged(study)
+        let entry = plan.mistakes.entries(exam.id)[0]
+        MistakeEditor(plan.mistakes, examID: exam.id, exam: exam).draft.note = "New"
+        MistakeEditor(plan.mistakes, examID: exam.id, exam: exam, changing: entry).draft.note = "Changed"
+        let saved = try study.store.setting(ExamPlanModel.key)
+        try study.store.saveSetting(ExamPlanModel.key, Data("not json".utf8))
+        let damaged = ExamPlanModel(study: study)
+        #expect(damaged.isUnreadable && damaged.mistakes.hasNewDraft, "the exams may still come back")
+        try study.store.saveSetting(ExamPlanModel.key, saved)
+        #expect(ExamPlanModel(study: study).mistakes.draft(for: exam.id)?.note == "New")
+        damaged.startNewPlan()
+        for mistakes in [damaged.mistakes, MistakeLogModel(study: study)] {
+            #expect(!mistakes.hasNewDraft && mistakes.draft(for: exam.id, changing: entry)?.note == "Changed")
+        }
+    }
+
     // MARK: Notes
 
     @Test func aLongNoteIsNeverCut() throws {
@@ -324,5 +382,50 @@ import Testing
         #expect(plan.mistakes.draft(for: exam.id)?.note.count == 1001, "still kept as a draft")
         editor.draft.note.removeFirst()
         #expect(!editor.save() && plan.mistakes.entries(exam.id)[0].note.count == 1000 && plan.mistakes.entries(exam.id)[0].note.hasSuffix("END"))
+    }
+
+    // MARK: Failed saves of the plan
+
+    @Test func aFailedExamChangeIsShownInTheSheetAndKeepsWhatWasEntered() throws {
+        let study = try study()
+        let (plan, exam) = try logged(study)
+        plan.addGoal("Read", to: exam.id)
+        let (before, mcat) = (plan.plan, plan.mcatDay)
+        let editor = ExamEditor(plan, id: exam.id)
+        #expect(editor.isSaved)
+        func expectReport(_ change: () -> Bool) {
+            #expect(!change() && plan.saveFailed && !study.saveFailed && plan.plan == before)
+            plan.saveFailed = false
+        }
+        try Lock(path).hold {
+            expectReport { plan.add("Other", on: day("2027-01-09")) }
+            expectReport { editor.name = "Trial A"; return editor.isSaved }
+            expectReport { editor.day = day("2026-12-28"); return editor.isSaved }
+            expectReport { plan.addGoal("Rest", to: exam.id) }
+            expectReport { plan.renameGoal(before.exams[0].goals.last!.id, in: exam.id, "Read more") }
+            expectReport { plan.delete(exam.id) }
+            expectReport { plan.moveMCAT(to: day("2027-06-01")); return plan.mcatDay != mcat }
+        }
+        #expect(editor.name == "Trial A" && editor.day == day("2026-12-28"))
+        editor.save()
+        #expect(editor.isSaved && !plan.saveFailed)
+        let saved = try #require(ExamPlanModel(study: try self.study()).exam(exam.id))
+        #expect(saved.name == "Trial A" && saved.day == day("2026-12-28"))
+        editor.name = "  "
+        #expect(editor.isSaved && plan.exam(exam.id)?.name == "Trial A", "a blank name keeps the old one")
+        editor.name = String(repeating: "a", count: 60)
+        #expect(editor.name.count == ExamPlanModel.maximumName && editor.isSaved)
+    }
+
+    @Test func aRefreshThatCannotSaveStaysQuietAndTriesAgain() throws {
+        let study = try study()
+        let plan = ExamPlanModel(study: study)
+        plan.add("Trial", on: day("2027-01-20"))
+        #expect(!plan.exams[0].hasSuggestions)
+        clock.advance(days: 10)
+        try Lock(path).hold { plan.refresh() }
+        #expect(!plan.saveFailed && !study.saveFailed && !plan.exams[0].hasSuggestions)
+        plan.refresh()
+        #expect(plan.exams[0].hasSuggestions)
     }
 }

@@ -1,3 +1,5 @@
+import Foundation
+
 /// The exam's four sections, in test order. Raw values match the syllabus.
 public enum ExamSection: String, Codable, CaseIterable, Hashable, Sendable {
     case chemPhys = "CP", cars = "CARS", bioBiochem = "BB", psychSoc = "PS"
@@ -162,15 +164,25 @@ public struct MistakeLog: Hashable, Sendable {
     }
 }
 
+/// A setting to save together with another change. `nil` removes it.
+public typealias SettingChange = (key: String, value: Data?)
+
+/// A change that comes with a setting saves both or neither, so a saved mistake cannot come back as an unfinished one.
 public protocol MistakeStore: Sendable {
     func mistakeLog() throws -> MistakeLog
     /// Inserts or updates a mistake, together with its exam's name and day. The exam and logging time of a saved mistake never change.
     /// `exam` is `nil` for a change to a log whose exam has left the calendar, which keeps the saved name and day.
     /// Throws, saving nothing, if the mistake's exam is neither given nor already logged.
-    func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?) throws
+    func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?, with setting: SettingChange?) throws
     /// Keeps the log's copy of a renamed or moved exam current. Does nothing for an exam without a log.
     func updateLoggedExam(_ exam: LoggedExam) throws
-    func deleteMistake(_ id: String) throws
+    func deleteMistake(_ id: String, with setting: SettingChange?) throws
     /// Permanently removes one exam's log. Records this version cannot read are kept, since the student has never seen them.
-    func deleteMistakes(in examID: String) throws
+    func deleteMistakes(in examID: String, with setting: SettingChange?) throws
+}
+
+extension MistakeStore {
+    public func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?) throws { try saveMistake(mistake, on: exam, with: nil) }
+    public func deleteMistake(_ id: String) throws { try deleteMistake(id, with: nil) }
+    public func deleteMistakes(in examID: String) throws { try deleteMistakes(in: examID, with: nil) }
 }
