@@ -94,11 +94,6 @@
       "url": "https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution"
     },
     {
-      "id": "os_bio_21_1",
-      "title": "Biology 2e, 21.1 Viral Evolution, Morphology, and Classification",
-      "url": "https://openstax.org/books/biology-2e/pages/21-1-viral-evolution-morphology-and-classification"
-    },
-    {
       "id": "os_bio_21_2",
       "title": "Biology 2e, 21.2 Virus Infections and Hosts",
       "url": "https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts"
@@ -593,24 +588,6 @@
       ]
     },
     {
-      "id": "1c.q.rna_alone_infects",
-      "topic": "dna_as_genetic_material",
-      "subtopic": "Genetic information",
-      "prompt": "A plant virus contains only protein and RNA. Researchers separate the two and put the pure RNA into plant cells. The cells make complete new viruses with normal protein coats. What does this show about the virus?",
-      "options": {
-        "a": "Its RNA carries the instructions for its coat protein",
-        "b": "Its RNA is built from the same units as its coat protein",
-        "c": "Its coat protein must enter a cell before RNA can be copied",
-        "d": "Its coat protein is made from instructions in the plant's DNA"
-      },
-      "key": "a",
-      "hint": "What was put into the cells, and what came out that wasn't put in?",
-      "explanation": "No viral protein was added, yet new coats appeared. The instructions for them must have come in with the RNA. Unlike cells, some viruses use RNA rather than DNA as their genetic material. If the plant's DNA held the instructions, healthy plants could make the coat protein without any virus.",
-      "sources": [
-        "os_bio_21_1"
-      ]
-    },
-    {
       "id": "1c.q.constant_per_nucleus",
       "topic": "dna_as_genetic_material",
       "subtopic": "Amount of DNA",
@@ -618,7 +595,7 @@
       "options": {
         "a": "DNA is halved in gametes, which proves that sperm contain no protein",
         "b": "DNA is constant in body cells, so it must be what makes tissues differ",
-        "c": "DNA is heavier than protein in every tissue, so it can store more",
+        "c": "DNA is heavier than protein in every tissue, so it can store more information",
         "d": "DNA is constant in body cells and halved in gametes, as genes should be"
       },
       "key": "d",
@@ -638,7 +615,7 @@
         "a": "The ability is carried by an enzyme that works without its shape",
         "b": "The ability isn't carried by a protein that needs its folded shape",
         "c": "The ability must be carried by DNA, because RNA would not survive",
-        "d": "The ability comes from sugar S left over in the heated extract"
+        "d": "The ability comes from sugar S that was left over in the heated extract"
       },
       "key": "b",
       "hint": "What did the heat remove from the list of suspects? Which suspects are still there?",
@@ -655,7 +632,7 @@
       "options": {
         "a": "The genes for P and Q are near each other on one DNA molecule",
         "b": "The genes for P and Q are the same gene, read in two ways",
-        "c": "The gene for P must be active before Q can be taken up",
+        "c": "The gene for P must be active before the gene for Q can be taken up",
         "d": "The genes for P and Q are destroyed when the DNA is broken"
       },
       "key": "a",
@@ -669,7 +646,7 @@
       "id": "1c.q.same_look_different_seed",
       "topic": "mendelian_genetics",
       "subtopic": "Genotype and phenotype",
-      "prompt": "Two bean plants both have purple flowers. When plant 1 fertilizes itself, all of its offspring have purple flowers. When plant 2 fertilizes itself, a quarter of its offspring have white flowers. How do the two plants compare?",
+      "prompt": "Two bean plants both have purple flowers, and flower color depends on one gene. When plant 1 fertilizes itself, all 200 of its offspring have purple flowers. When plant 2 fertilizes itself, about 50 of its 200 offspring have white flowers. How do the two plants compare?",
       "options": {
         "a": "Same genotype, different phenotypes",
         "b": "Same phenotype and same genotype",
@@ -678,7 +655,7 @@
       },
       "key": "d",
       "hint": "Separate what you can see from what each plant can pass on.",
-      "explanation": "Both plants look purple, so their phenotype is the same. Plant 2 must carry a hidden white allele, because white offspring appear. Plant 1 shows no sign of one. Their genotypes are therefore different: one is homozygous and the other is heterozygous.",
+      "explanation": "Both plants look purple, so their phenotype is the same. Plant 2 must carry a hidden white allele, because white offspring appear. Plant 1 shows no sign of one, even in 200 offspring. Their genotypes are therefore different: one is homozygous and the other is heterozygous.",
       "sources": [
         "os_bio_12_2"
       ]
@@ -687,7 +664,7 @@
       "id": "1c.q.healthy_child_of_two",
       "topic": "mendelian_genetics",
       "subtopic": "Pedigrees",
-      "prompt": "In a family, two parents both have a rare inherited disorder that is controlled by one gene and always shows when the genotype for it is present. Their first child doesn't have it. How is the disorder inherited?",
+      "prompt": "In a family, two parents both have a rare inherited disorder that is controlled by one gene that isn't on a sex chromosome and always shows when the genotype for it is present. Their first child doesn't have it. How is the disorder inherited?",
       "options": {
         "a": "Recessive, because the parents must each carry a hidden normal allele",
         "b": "Dominant, because the child must carry one allele for the disorder",
@@ -702,19 +679,19 @@
       ]
     },
     {
-      "id": "1c.q.four_tall_in_a_row",
+      "id": "1c.q.enough_black_young",
       "topic": "mendelian_genetics",
       "subtopic": "Test cross",
-      "prompt": "A tall plant of unknown genotype is crossed with a short plant. Tall is completely dominant. The first four offspring are all tall. If the tall parent were heterozygous, how likely would this result be?",
+      "prompt": "A black rabbit of unknown genotype is mated with white rabbits. Black is completely dominant over white. What is the smallest number of young that would give a heterozygous black rabbit less than a 1% chance of having no white young?",
       "options": {
-        "a": "1/16",
-        "b": "1/8",
-        "c": "1/4",
-        "d": "81/256"
+        "a": "6",
+        "b": "7",
+        "c": "17",
+        "d": "100"
       },
-      "key": "a",
-      "hint": "Work out the chance for one offspring of this cross first. Then think about four separate events.",
-      "explanation": "A heterozygous tall plant crossed with a short one gives a tall offspring half of the time. Four in a row has a chance of (1/2)⁴ = 1/16. So four tall offspring make a homozygous parent likely but don't prove it. The value 81/256 is (3/4)⁴, which would apply if both parents were heterozygous.",
+      "key": "b",
+      "hint": "What is the chance that a single young rabbit is black if the parent is heterozygous? How does the chance change with each birth?",
+      "explanation": "A heterozygous black rabbit passes on the white allele half of the time, and its white mate always does. The chance that every one of n young is black is (1/2)ⁿ. Six young give 1/64, about 1.6%, and seven give 1/128, about 0.8%. The value 17 comes from using 3/4, which would apply if both parents were heterozygous.",
       "sources": [
         "os_bio_12_2",
         "os_bio_12_1"
@@ -758,19 +735,19 @@
       ]
     },
     {
-      "id": "1c.q.why_the_recessive_partner",
+      "id": "1c.q.no_test_cross_needed",
       "topic": "genetic_analysis",
       "subtopic": "Test cross",
-      "prompt": "To find out which gametes an AaBb plant makes, a breeder crosses it with an aabb plant rather than with another AaBb plant. What makes the aabb plant the better partner?",
+      "prompt": "A test cross can reveal a plant's genotype when its appearance can't. Each cross below is between two true-breeding plants. For which trait would a test cross not be needed, because every genotype can be told by looking?",
       "options": {
-        "a": "Its gametes contain every combination of the two genes",
-        "b": "Its gametes don't hide the alleles from the other parent",
-        "c": "Its chromosomes can't pair, so no crossing over occurs",
-        "d": "Its offspring all look the same, which makes them easy to count"
+        "a": "Purple × white gives purple",
+        "b": "Red × white gives pink",
+        "c": "Tall × short gives tall",
+        "d": "Round × wrinkled gives round"
       },
       "key": "b",
-      "hint": "What does the aabb plant add to each offspring? How would that affect what you see?",
-      "explanation": "An aabb plant can give only ab gametes. Whatever the offspring look like is then decided by the AaBb parent, so each phenotype stands for one kind of gamete. With another AaBb plant, a dominant allele from one parent could hide a recessive allele from the other. The offspring of the test cross don't all look the same, which is what makes it useful.",
+      "hint": "What does the heterozygote look like in each case?",
+      "explanation": "Crossing true-breeding plants gives heterozygotes. Pink offspring show that the heterozygote looks different from both parents, so red, pink and white each stand for one genotype. In the other three crosses the heterozygote looks just like the dominant parent. Only a cross could tell those two apart.",
       "sources": [
         "os_bio_12_2"
       ]
@@ -912,7 +889,7 @@
       "options": {
         "a": "It is cut off from its parent species because it can't make seeds",
         "b": "It has twice the DNA, so it must have twice as many kinds of genes",
-        "c": "It has kept the same alleles, so natural selection can't act on it",
+        "c": "It has kept the same alleles, so natural selection can no longer act on it",
         "d": "It is cut off from its parent species by reproduction, not distance"
       },
       "key": "d",

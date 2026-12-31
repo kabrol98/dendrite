@@ -59,11 +59,6 @@
       "url": "https://openstax.org/books/biology-2e/pages/3-3-lipids"
     },
     {
-      "id": "os_bio_6_3",
-      "title": "Biology 2e, 6.3 The Laws of Thermodynamics",
-      "url": "https://openstax.org/books/biology-2e/pages/6-3-the-laws-of-thermodynamics"
-    },
-    {
       "id": "os_bio_6_4",
       "title": "Biology 2e, 6.4 ATP: Adenosine Triphosphate",
       "url": "https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate"
@@ -987,11 +982,11 @@
       "options": {
         "a": "Pyruvate and α-ketoglutarate",
         "b": "Pyruvate and succinate",
-        "c": "Citrate and α-ketoglutarate",
+        "c": "Isocitrate and α-ketoglutarate",
         "d": "Succinyl CoA and malate"
       },
       "key": "a",
-      "hint": "TPP helps enzymes take CO₂ off one type of acid. Which compounds are of that type?",
+      "hint": "Which steps in and just before the citric acid cycle depend on this coenzyme? What feeds into each of them?",
       "explanation": "TPP helps remove CO₂ from α-keto acids. Pyruvate dehydrogenase and α-ketoglutarate dehydrogenase both depend on it, so their starting materials pile up. Isocitrate also loses CO₂, but it is oxidized first by an enzyme that doesn't use TPP. Succinate and malate are oxidized without losing CO₂.",
       "sources": [
         "os_org_29_6",
@@ -1025,11 +1020,11 @@
       "options": {
         "a": "The step would be unfavorable, because NAD⁺ can accept electrons only outside mitochondria",
         "b": "The step would be more favorable, because NADH holds more energy than FADH₂ does",
-        "c": "The step would be unfavorable, because succinate's electrons have too little energy to reduce NAD⁺",
+        "c": "The step would be unfavorable, because succinate's electrons have too little energy",
         "d": "The step would be unchanged, because both carriers accept two electrons from a fuel"
       },
       "key": "c",
-      "hint": "NADH holds higher-energy electrons than FADH₂. Where would that energy have to come from?",
+      "hint": "Which carrier takes more energy to load with electrons? Can succinate supply it?",
       "explanation": "The electrons removed from succinate have enough energy to reduce FAD but not NAD⁺. NADH does hold more energy, but that makes it harder to form, not easier. Both carriers take two electrons, so the number of electrons isn't what matters.",
       "sources": [
         "os_bio_7_3"
@@ -1062,7 +1057,7 @@
         "a": "Trans chains are more bent, so they tangle with each other",
         "b": "Trans double bonds hold more hydrogen than cis ones do",
         "c": "Trans double bonds form covalent links between the chains",
-        "d": "Trans chains are straighter, so they pack together more tightly"
+        "d": "Trans chains are straighter, so they pack more tightly"
       },
       "key": "d",
       "hint": "Think about the shape of a chain at each kind of double bond.",
@@ -1084,7 +1079,7 @@
       },
       "key": "c",
       "hint": "Something is getting into the blood but isn't being cleared. What form does absorbed fat travel in?",
-      "explanation": "Absorbed fat reaches the blood as triglycerides inside chylomicrons. Lipoprotein lipase normally breaks these down so that tissues can take up the fatty acids, so without it the particles stay and cloud the plasma. A lack of pancreatic lipase or bile salts would keep fat from being absorbed at all.",
+      "explanation": "Absorbed fat reaches the blood as triglycerides inside chylomicrons. Lipoprotein lipase normally breaks these down so that tissues can take up the fatty acids, so without it the particles stay and cloud the plasma. A lack of pancreatic lipase or bile salts would reduce the digestion or absorption of fat, and both are normal here.",
       "sources": [
         "os_ap_23_7"
       ]
@@ -1096,35 +1091,36 @@
       "prompt": "Fasting liver cells can make a little net glucose from the carbons of a 17-carbon fatty acid, but not from those of a 16-carbon one. Why?",
       "options": {
         "a": "Its extra carbon is released as CO₂ and then built into glucose",
-        "b": "Its last three carbons enter the citric acid cycle as succinate",
+        "b": "Its last three carbons become succinyl CoA, a cycle compound",
         "c": "It gives one more acetyl CoA than the 16-carbon chain does",
         "d": "It is broken down to pyruvate by the enzymes of glycolysis"
       },
       "key": "b",
       "hint": "Take off two carbons at a time from each chain. What is left at the end?",
-      "explanation": "The 17-carbon chain gives 7 acetyl CoA and one three-carbon piece, propionyl CoA, which is turned into succinate. That adds a four-carbon compound to the cycle, so some oxaloacetate can be spared for glucose. The 16-carbon chain gives 8 acetyl CoA and nothing else, and acetyl CoA gives no net glucose.",
+      "explanation": "The 17-carbon chain gives 7 acetyl CoA and one three-carbon piece, propionyl CoA. A carbon is added to that piece, and it becomes succinyl CoA. This adds a four-carbon compound to the citric acid cycle, so some oxaloacetate can be spared for glucose. The 16-carbon chain gives 8 acetyl CoA and nothing else, and acetyl CoA gives no net glucose.",
       "sources": [
         "os_org_29_3",
         "os_org_29_8"
       ]
     },
     {
-      "id": "1d.q.extra_protein",
+      "id": "1d.q.diet_without_vitamin_b6",
       "topic": "fat_and_protein_metabolism",
-      "subtopic": "Protein breakdown",
-      "prompt": "An adult who isn't gaining muscle eats much more protein than their body needs. What happens to most of the extra amino acids?",
+      "subtopic": "Transamination",
+      "prompt": "A person's diet lacks vitamin B₆, so their cells make very little of the coenzyme pyridoxal phosphate (PLP). Which conversion would slow down most directly?",
       "options": {
-        "a": "They are stored in muscle as extra protein until the next fast",
-        "b": "They are stored in the liver as free amino acids, much like glycogen",
-        "c": "Their nitrogen leaves as urea, and their carbon is burned or stored as fuel",
-        "d": "They leave whole in the urine, because they can't be broken down"
+        "a": "Lactate to pyruvate",
+        "b": "Pyruvate to acetyl CoA",
+        "c": "Alanine to pyruvate",
+        "d": "Succinate to fumarate"
       },
       "key": "c",
-      "hint": "Does the body have a store for amino acids like the ones it has for glucose and fat?",
-      "explanation": "The body has no way to store spare amino acids. Their amino groups are removed and turned into urea, and the carbon that is left can be burned or turned into glucose or fat. Muscle protein can be used as fuel in a long fast, but eating extra protein doesn't by itself add to it.",
+      "hint": "What kind of reaction uses PLP? Look for the matching change between start and finish.",
+      "explanation": "PLP is the coenzyme of the aminotransferases, which move amino groups from amino acids to keto acids. Alanine becomes pyruvate this way. Lactate also becomes pyruvate, but that is an oxidation that uses NAD⁺. Pyruvate dehydrogenase uses a different B vitamin, thiamine, for its first step, and succinate passes electrons to FAD.",
       "sources": [
-        "os_ap_24_4",
-        "os_bio_7_6"
+        "os_org_29_9",
+        "os_org_29_6",
+        "os_org_29_7"
       ]
     },
     {
@@ -1170,7 +1166,7 @@
       "subtopic": "Hormones and fuel",
       "prompt": "A patient takes a high dose of a cortisol-like drug for many months. Their arms and legs become thin and weak, and their blood glucose is high. What links the two changes?",
       "options": {
-        "a": "Muscle glycogen is overfilled, and the extra leaks into the blood as glucose",
+        "a": "Muscle glycogen is overfilled, and the extra leaks out into the blood as glucose",
         "b": "Muscle takes up more glucose, and it uses this to build less protein",
         "c": "Muscle turns its stored fat into glucose, and this shrinks the fibers",
         "d": "Muscle protein is broken down, and the liver makes glucose from its amino acids"
@@ -1208,7 +1204,7 @@
       "options": {
         "a": "Leptin has risen, so the brain receives a stronger signal of hunger",
         "b": "Leptin has fallen, so the brain receives a weaker signal of fullness",
-        "c": "Leptin has fallen, so fat cells take up less glucose from the blood",
+        "c": "Leptin has fallen, so fat cells take up less glucose from the bloodstream",
         "d": "Leptin has risen, so the stomach empties more slowly after meals"
       },
       "key": "b",
@@ -1299,7 +1295,7 @@
       "id": "1d.q.signal_lost_on_the_way",
       "topic": "metabolic_regulation",
       "subtopic": "Glycogen control",
-      "prompt": "Epinephrine is added to a patient's muscle cells. Cyclic AMP rises and protein kinase A becomes active as usual, and glycogen synthase is switched off. But glycogen isn't broken down. Adding active glycogen phosphorylase to an extract of the cells restores breakdown. Which protein is most likely faulty?",
+      "prompt": "Epinephrine is added to a patient's muscle cells. Cyclic AMP rises and protein kinase A becomes active as usual, and glycogen synthase is switched off. But glycogen isn't broken down. When researchers attach a phosphate to the patient's own glycogen phosphorylase in a test tube, it breaks down glycogen normally. Which protein is most likely faulty?",
       "options": {
         "a": "Phosphorylase kinase, which acts between the two enzymes",
         "b": "The epinephrine receptor, which starts the signal",
@@ -1308,7 +1304,7 @@
       },
       "key": "a",
       "hint": "Find the last step known to work and the first step known to fail.",
-      "explanation": "Protein kinase A works, and glycogen phosphorylase is able to break down this glycogen once it is active. The fault lies between them, where phosphorylase kinase normally passes the signal on. A faulty receptor or G protein would have kept cyclic AMP from rising.",
+      "explanation": "Protein kinase A works, and the patient's glycogen phosphorylase works once it has its phosphate. The fault lies between them, where phosphorylase kinase normally adds that phosphate. A faulty receptor or G protein would have kept cyclic AMP from rising.",
       "sources": [
         "os_bio_9_3"
       ]
@@ -1340,7 +1336,7 @@
         "a": "Its electrons skip complex IV, so less oxygen is used",
         "b": "Its electrons skip complex I, so fewer protons are pumped",
         "c": "Its glycolysis makes fewer NADH from each glucose",
-        "d": "Its electrons leak back out before they reach the chain"
+        "d": "Its electrons leak back out before they can reach the chain"
       },
       "key": "b",
       "hint": "At which point in the chain does each carrier give up its electrons?",
@@ -1368,24 +1364,6 @@
       ]
     },
     {
-      "id": "1d.q.washed_out_carrier",
-      "topic": "oxidative_phosphorylation",
-      "subtopic": "Mobile carriers",
-      "prompt": "Mitochondria are treated so that cytochrome c washes out while the four complexes stay in the inner membrane. They then use very little oxygen, even with plenty of NADH. Which transfer has been lost?",
-      "options": {
-        "a": "From complex I to ubiquinone",
-        "b": "From complex II to ubiquinone",
-        "c": "From complex IV to oxygen",
-        "d": "From complex III to complex IV"
-      },
-      "key": "d",
-      "hint": "Which parts of the chain move between complexes, and what does each one connect?",
-      "explanation": "Cytochrome c carries electrons from complex III to complex IV, so without it they don't reach the last complex. Ubiquinone is the other mobile carrier. It dissolves in the membrane and serves complexes I and II. Complex IV could still pass electrons to oxygen, but it isn't being given any.",
-      "sources": [
-        "os_bio_7_4"
-      ]
-    },
-    {
       "id": "1d.q.reading_the_carriers",
       "topic": "oxidative_phosphorylation",
       "subtopic": "Electron transport chain",
@@ -1397,7 +1375,7 @@
         "d": "Complex IV"
       },
       "key": "c",
-      "hint": "Carriers before a block fill with electrons, and those after it empty. Which carrier is which here?",
+      "hint": "Which carrier is holding on to its electrons, and which one isn't being given any?",
       "explanation": "Ubiquinone is full of electrons, and cytochrome c has lost its electrons, so the block lies between them, at complex III. If complex IV were blocked, cytochrome c would be reduced too. A block at complex I or II would leave the other one still feeding electrons to ubiquinone and on to oxygen.",
       "sources": [
         "os_bio_7_4"
@@ -1407,7 +1385,7 @@
       "id": "1d.q.one_electron_at_a_time",
       "topic": "oxidative_phosphorylation",
       "subtopic": "Mobile carriers",
-      "prompt": "Three NADH pass all their electrons down the transport chain. How many times is a cytochrome c molecule reduced along the way?",
+      "prompt": "Three NADH pass all their electrons down the transport chain to oxygen. How many times in total are cytochrome c molecules reduced along the way?",
       "options": {
         "a": "3",
         "b": "6",
@@ -1416,7 +1394,7 @@
       },
       "key": "b",
       "hint": "How many electrons does each NADH give up, and how many can cytochrome c hold?",
-      "explanation": "Each NADH gives up two electrons, so three give six. Cytochrome c accepts one electron at a time, so it is reduced six times. Ubiquinone carries electrons in pairs, so it would be reduced only three times.",
+      "explanation": "Each NADH gives up two electrons, so three give six. Cytochrome c accepts one electron at a time, so passing six electrons takes six reductions, shared among many molecules. An answer of 3 treats cytochrome c as if it carried electrons in pairs.",
       "sources": [
         "os_bio_7_4"
       ]
@@ -1466,7 +1444,7 @@
       "options": {
         "a": "NADH, which passes electrons to the transport chain",
         "b": "ATP, which is made in the first step of glycolysis",
-        "c": "Pyruvate, which carries oxygen damage out of the cell",
+        "c": "Pyruvate, which carries the damage from oxygen out of the cell",
         "d": "NADPH, which keeps glutathione able to protect proteins"
       },
       "key": "d",
@@ -1477,10 +1455,10 @@
       ]
     },
     {
-      "id": "1d.q.yeast_loses_its_air",
+      "id": "1d.q.cell_loses_its_air",
       "topic": "glucose_pathways",
       "subtopic": "Energy yield",
-      "prompt": "Yeast cells make 36 ATP from each glucose when they have oxygen. Their oxygen is then removed. If they must keep making ATP at the same rate, by what factor must their use of glucose rise?",
+      "prompt": "Suppose a cell makes 36 ATP from each glucose when it has oxygen. Its oxygen is then removed, and it survives by fermentation. If it must keep making ATP at the same rate, by what factor must its use of glucose rise?",
       "options": {
         "a": "2",
         "b": "17",
@@ -1570,22 +1548,22 @@
       ]
     },
     {
-      "id": "1d.q.flame_and_cell",
+      "id": "1d.q.leaky_cells_same_heat",
       "topic": "bioenergetics",
       "subtopic": "Heat and energy",
-      "prompt": "One mole of glucose is burned to CO₂ and liquid water in a flame. Another is turned into the same products by resting cells, which use up their ATP as fast as they make it. At the same temperature and pressure, and with no work done outside the cells, how does the total heat released compare?",
+      "prompt": "Resting cells burn one mole of a fatty acid and use up their ATP as fast as they make it. In a second group, a drug lets protons leak back into the mitochondria without passing through ATP synthase, so burning one mole of the same fatty acid makes almost no ATP. Neither group does work on its surroundings. How does the total heat released compare?",
       "options": {
-        "a": "It is less in cells, because ATP keeps part of the energy for good",
-        "b": "It is less in cells, because enzymes lower the energy released",
-        "c": "It is greater in cells, because the change takes many more steps",
-        "d": "It is the same, because the start and end states are the same"
+        "a": "It is greater with the drug, because no energy is kept in ATP",
+        "b": "It is less with the drug, because the leak wastes the energy",
+        "c": "It is greater with the drug, because electrons move faster",
+        "d": "It is the same, because the fuel and products are the same"
       },
       "key": "d",
-      "hint": "Is there any difference between the two once the ATP has been used up?",
-      "explanation": "The heat released depends only on the starting materials and the products, not on the path between them. Cells catch some energy in ATP for a while, but when the ATP is used and remade, that energy is given off as heat too. Enzymes change how fast a reaction goes, not how much energy it releases.",
+      "hint": "Follow the energy in the first group. Where is it once the ATP has been used up?",
+      "explanation": "Both groups turn the same fuel and oxygen into the same products, and the heat released depends only on the start and the end. In the first group some energy passes through ATP, but it is given off as heat when the ATP is used. The drug can make cells burn fuel faster, so they may give off more heat per hour, but not more per mole.",
       "sources": [
         "os_chem_5_3",
-        "os_bio_6_3"
+        "os_bio_7_4"
       ]
     },
     {
@@ -1647,7 +1625,7 @@
       "id": "1d.q.ends_of_a_branched_chain",
       "topic": "carbohydrates",
       "subtopic": "Polysaccharides",
-      "prompt": "A glycogen molecule has 40 branch points, and every chain in it is made of ordinary glucose units. How many of its glucose units have a free anomeric carbon?",
+      "prompt": "A branched polymer has the same bonds as glycogen and 40 branch points. It is made only of glucose units, with nothing else attached. How many of its glucose units have a free anomeric carbon?",
       "options": {
         "a": "1",
         "b": "40",
@@ -1656,7 +1634,7 @@
       },
       "key": "a",
       "hint": "At a branch point, which carbon of the new branch is used to attach it?",
-      "explanation": "Each branch is attached through its own C1, so its anomeric carbon is tied up in a bond. Only the one chain that isn't attached to anything else keeps a free anomeric carbon. There are 41 ends of the other kind, which is why it is tempting to count ends.",
+      "explanation": "Each branch is attached through its own C1, so its anomeric carbon is tied up in a bond. Only the one chain that isn't attached to anything else keeps a free anomeric carbon. There are 41 ends of the other kind, which is why it is tempting to count ends. In cells, glycogen's one free end is usually attached to a protein.",
       "sources": [
         "os_org_25_9"
       ]
@@ -1665,7 +1643,7 @@
       "id": "1d.q.three_test_results",
       "topic": "carbohydrates",
       "subtopic": "Disaccharides",
-      "prompt": "An unknown disaccharide is tested. Acid breaks it into glucose and nothing else. It reacts with Benedict's reagent. An enzyme that cuts only α-glycosidic bonds has no effect on it. Which sugar fits all three results?",
+      "prompt": "An unknown disaccharide is tested. Acid breaks it into glucose and nothing else. It reacts with Benedict's reagent. An enzyme that cuts α(1→4) bonds between glucose units, but not β bonds, has no effect on it. Which sugar fits all three results?",
       "options": {
         "a": "Maltose",
         "b": "Cellobiose",
@@ -1674,7 +1652,7 @@
       },
       "key": "b",
       "hint": "Which candidates does each result rule out?",
-      "explanation": "Giving only glucose rules out lactose and sucrose, which each contain a second kind of sugar. Maltose and cellobiose are both two glucose units, and both are reducing sugars. The enzyme separates them: maltose has an α bond and would be cut, while cellobiose has a β bond.",
+      "explanation": "Giving only glucose rules out lactose and sucrose, which each contain a second kind of sugar. Maltose and cellobiose are both two glucose units, and both are reducing sugars. The enzyme separates them: maltose has an α(1→4) bond and would be cut, while cellobiose has a β bond.",
       "sources": [
         "os_org_25_8"
       ]

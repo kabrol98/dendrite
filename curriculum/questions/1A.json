@@ -84,9 +84,9 @@
       "url": "https://openstax.org/books/biology-2e/pages/42-3-antibodies"
     },
     {
-      "id": "os_org_5_5",
-      "title": "Organic Chemistry, 5.5 Sequence Rules for Specifying Configuration",
-      "url": "https://openstax.org/books/organic-chemistry/pages/5-5-sequence-rules-for-specifying-configuration"
+      "id": "os_org_5_6",
+      "title": "Organic Chemistry, 5.6 Diastereomers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-6-diastereomers"
     },
     {
       "id": "os_org_5_12",
@@ -637,22 +637,22 @@
       ]
     },
     {
-      "id": "1a.q.serine_s_cysteine_r",
+      "id": "1a.q.stereoisomers_of_a_tripeptide",
       "topic": "amino_acids",
       "subtopic": "Chirality",
-      "prompt": "L-Serine and L-cysteine differ only in that cysteine has a sulfur where serine has an oxygen. Yet the α carbon is labeled S in L-serine and R in L-cysteine. Why?",
+      "prompt": "A tripeptide has the sequence Gly-Ala-Ile. The side chain of isoleucine is –CH(CH₃)CH₂CH₃. Counting every possible arrangement around the chirality centers, how many stereoisomers have this sequence?",
       "options": {
-        "a": "Sulfur moves the side chain to the opposite face of the α carbon",
-        "b": "Sulfur makes L-cysteine the mirror image of the matching D form",
-        "c": "Sulfur rotates polarized light the other way, which flips the label",
-        "d": "Sulfur raises the rank of the side chain, though the layout is the same"
+        "a": "2",
+        "b": "4",
+        "c": "8",
+        "d": "16"
       },
-      "key": "d",
-      "hint": "What are the R and S labels worked out from? Go through the four groups on each α carbon.",
-      "explanation": "R and S come from ranking the four groups by atomic number and then tracing the order. In serine the carboxylate ranks above the side chain. In cysteine the side chain ranks higher, because sulfur has a higher atomic number than oxygen. Swapping two ranks flips the label while the groups keep the same positions. The labels say nothing about how the molecule rotates light.",
+      "key": "c",
+      "hint": "Go through the amino acids one at a time. Which carbons hold four different groups?",
+      "explanation": "Glycine's α carbon holds two hydrogens, so it isn't a chirality center. Alanine has one center. Isoleucine has two, because the first carbon of its side chain also holds four different groups. Three centers give 2³ = 8. Missing the one in the side chain gives 4, and counting glycine gives 16.",
       "sources": [
         "os_org_26_1",
-        "os_org_5_5"
+        "os_org_5_6"
       ]
     },
     {
@@ -718,7 +718,7 @@
         "a": "Those nitrogens can't donate hydrogen bonds",
         "b": "Those nitrogens can't form ionic bonds",
         "c": "Those nitrogens can't join disulfide bonds",
-        "d": "Those nitrogens can't form peptide bonds"
+        "d": "Those nitrogens can no longer form peptide bonds"
       },
       "key": "a",
       "hint": "Which attraction holds a helix in shape, and which atoms of the chain take part in it?",
@@ -731,9 +731,9 @@
       "id": "1a.q.clumps_when_crowded",
       "topic": "protein_structure",
       "subtopic": "Folding and denaturation",
-      "prompt": "An unfolded protein is allowed to refold. In a dilute solution nearly all of it folds correctly. In a concentrated solution most of it clumps together, unless a chaperone protein is added. What does the chaperone most likely do?",
+      "prompt": "An unfolded protein is allowed to refold. In a dilute solution nearly all of it folds correctly. In a concentrated solution very little of it does, unless a chaperone protein is added. What does the chaperone most likely do?",
       "options": {
-        "a": "It keeps unfolded chains from sticking to each other",
+        "a": "It keeps unfolded chains from sticking together",
         "b": "It gives each chain the sequence it needs to fold",
         "c": "It stays in the folded protein as an extra subunit",
         "d": "It rejoins chains whose peptide bonds have broken"
@@ -777,7 +777,7 @@
       },
       "key": "b",
       "hint": "Is water being used to split the substrate, or is it something else here?",
-      "explanation": "Lyases remove a small molecule such as water from a substrate, or add one to it. A hydrolase does something different with water: it uses water to split a bond and give two products. An isomerase would leave all the atoms in place, and an oxidoreductase would move electrons to or from another substance.",
+      "explanation": "Lyases remove a small molecule such as water from a substrate, or add one to it. A hydrolase does something different with water: it uses water to split a bond and give two products. An isomerase rearranges a molecule without adding or removing any atoms, and an oxidoreductase would move electrons to or from another substance.",
       "sources": [
         "os_org_26_10"
       ]
@@ -846,7 +846,7 @@
         "a": "Serving as a cofactor that the protein needs to work",
         "b": "Serving as a coenzyme made from a dietary vitamin",
         "c": "Serving as the substrate that the enzyme converts",
-        "d": "Serving as an inhibitor that keeps the enzyme off"
+        "d": "Serving as an inhibitor that keeps the enzyme turned off"
       },
       "key": "a",
       "hint": "Did the wash take away part of the enzyme's protein, or something it was holding?",
@@ -887,7 +887,7 @@
         "d": "More is bound, because carbon monoxide frees up more sites"
       },
       "key": "c",
-      "hint": "Oxygen pressure and oxygen content are different things. Which one depends on open heme groups?",
+      "hint": "What does the carbon monoxide occupy, and what would normally be there?",
       "explanation": "Carbon monoxide binds to hemoglobin in preference to oxygen, so the heme groups it holds can't carry oxygen. Fewer are left, and less oxygen is bound even though its partial pressure is normal. Looking only at the pressure would miss the problem.",
       "sources": [
         "os_bio_39_4"
@@ -916,16 +916,16 @@
       "id": "1a.q.overstretched_fiber",
       "topic": "nonenzymatic_proteins",
       "subtopic": "Motor proteins",
-      "prompt": "A muscle fiber is stretched until its thin and thick filaments barely overlap. It is then held at that length and stimulated. Its calcium and ATP are normal. What happens?",
+      "prompt": "A muscle fiber is stretched until its thin and thick filaments barely overlap. It is then held at that length and stimulated. Its calcium and ATP are normal. How much extra tension does the stimulation produce?",
       "options": {
-        "a": "Little tension develops, because calcium can't reach troponin",
-        "b": "Extra tension develops, because the filaments have further to slide",
-        "c": "Normal tension develops, because every myosin head has ATP",
-        "d": "Little tension develops, because few myosin heads can reach actin"
+        "a": "Little, because calcium can't reach troponin",
+        "b": "More than usual, because the filaments have further to slide",
+        "c": "The usual amount, because every myosin head has ATP",
+        "d": "Little, because few myosin heads can reach actin"
       },
       "key": "d",
       "hint": "Where along the filaments can a cross-bridge form?",
-      "explanation": "Each myosin head pulls only if there is actin beside it. With little overlap, few cross-bridges form, so tension is low however much calcium and ATP there is. Having ATP lets a head work, but it can't bind actin that is out of reach. A longer distance to slide doesn't add force.",
+      "explanation": "Each myosin head pulls only if there is actin beside it. With little overlap, few cross-bridges form, so stimulation adds little tension however much calcium and ATP there is. Having ATP lets a head work, but it can't bind actin that is out of reach. A longer distance to slide doesn't add force. The stretch itself also creates some tension, but that was there before the stimulation.",
       "sources": [
         "os_bio_38_4"
       ]
@@ -961,7 +961,7 @@
       },
       "key": "b",
       "hint": "Compare the two side chains. What does the kinase attach its phosphate to?",
-      "explanation": "The phosphate takes the place of the hydroxyl group on serine. Alanine's side chain has no hydroxyl group, so the switch is missing and the kinase can't turn this enzyme off. A phosphatase could reverse the change only if a phosphate had been added first.",
+      "explanation": "The kinase attaches the phosphate to the oxygen of serine's hydroxyl group. Alanine's side chain has no hydroxyl group, so the switch is missing and the kinase can't turn this enzyme off. A phosphatase could reverse the change only if a phosphate had been added first.",
       "sources": [
         "os_bio_9_2"
       ]
@@ -1007,7 +1007,7 @@
       "id": "1a.q.fork_in_the_pathway",
       "topic": "enzyme_control",
       "subtopic": "Feedback inhibition",
-      "prompt": "Cells turn A into B at a steady rate. B is then used in two ways: B → C → X or B → D → Y. X inhibits only the enzyme that turns B into C. Cells are given a large supply of X. What happens to the production of Y at first?",
+      "prompt": "Cells turn A into B at a steady rate. B is then used in two ways: B → C → X or B → D → Y. X inhibits only the enzyme that turns B into C. Both branches are running, and the enzymes that lead to Y could work faster than they do. Cells are then given enough X to block its target. What happens to the production of Y?",
       "options": {
         "a": "It falls, because X also slows the step that makes B",
         "b": "It falls, because B is drained away to make more X",
@@ -1016,7 +1016,7 @@
       },
       "key": "d",
       "hint": "Mark the blocked step. What happens to the B that would have gone that way?",
-      "explanation": "With B → C inhibited, the cell stops spending B on X. B is still made at the same rate, so more of it can go toward D and Y. X acts directly on only one enzyme, but both branches draw on the same supply, so the other branch feels the effect. X would lower Y only if it blocked the step before the fork.",
+      "explanation": "With B → C inhibited, the cell stops spending B on X. B is still made at the same rate, so it builds up, and the enzymes toward D and Y, which had room to spare, use more of it. X acts directly on only one enzyme, but both branches draw on the same supply, so the other branch feels the effect. X would lower Y only if it blocked the step before the fork.",
       "sources": [
         "os_bio_6_5"
       ]

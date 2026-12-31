@@ -1104,7 +1104,7 @@
       "prompt": "DNA strands of species X are paired with matching strands from X, Y or Z, all of the same length. When warmed in the same solution, half of the X–X pieces have separated at 84 °C, half of the X–Y pieces at 79 °C and half of the X–Z pieces at 66 °C. What do the data suggest?",
       "options": {
         "a": "Z's sequence differs from X's more than Y's does",
-        "b": "Z's strands are longer than those of X or Y",
+        "b": "Z's strands are much longer than those of X or of Y",
         "c": "Z's sequence is richer in G and C than Y's is",
         "d": "Z's strands have fewer phosphates than Y's do"
       },
@@ -1160,14 +1160,14 @@
       "subtopic": "DNA polymerase",
       "prompt": "A tube holds DNA polymerase, a template and a paired primer. The four nucleotides are added with one phosphate each instead of three. No new DNA is made. What is missing?",
       "options": {
-        "a": "The energy released when extra phosphates are split off",
+        "a": "The extra phosphates whose loss drives the reaction",
         "b": "The free 3' end that the first nucleotide is added to",
         "c": "The base pairing that picks each nucleotide in turn",
         "d": "The nitrogen atoms needed to build the new bases"
       },
       "key": "a",
       "hint": "Forming a bond between nucleotides has a cost. What usually pays for it?",
-      "explanation": "Nucleotides normally arrive with three phosphates. Splitting off two of them releases the energy that forms the bond to the growing strand. With one phosphate each, the nucleotides can still pair with the template but can't be joined. The primer supplies the 3' end here.",
+      "explanation": "Nucleotides normally arrive with three phosphates. As each one joins the strand, its two outer phosphates leave together. Losing them, and then splitting them apart, drives the reaction forward. A nucleotide with one phosphate can still pair with the template, but it has nothing to give up. The primer supplies the 3' end here.",
       "sources": [
         "os_bio_14_4",
         "os_org_28_3"
@@ -1192,28 +1192,10 @@
       ]
     },
     {
-      "id": "1b.q.primers_left_in_place",
-      "topic": "dna_replication",
-      "subtopic": "Leading and lagging strands",
-      "prompt": "A mutant cell copies its DNA but can't remove RNA primers. Where will most of the leftover RNA be found?",
-      "options": {
-        "a": "In the strand built in short pieces, away from the fork",
-        "b": "In the strand built in one piece, toward the fork",
-        "c": "In the two old strands that served as templates",
-        "d": "In equal amounts in both of the new strands"
-      },
-      "key": "a",
-      "hint": "How often does each new strand need a fresh start?",
-      "explanation": "The lagging strand is made in many short fragments, and each begins with its own RNA primer. The leading strand needs only one primer at the start, so little RNA is left there. The old strands are copied but not rebuilt, so they gain no primers.",
-      "sources": [
-        "os_bio_14_4"
-      ]
-    },
-    {
       "id": "1b.q.edited_telomerase",
       "topic": "dna_replication",
       "subtopic": "Telomeres",
-      "prompt": "Human telomeres repeat the sequence TTAGGG. Researchers change one base in the RNA that telomerase carries, and the enzyme still works. What happens to the telomeres in these cells?",
+      "prompt": "Human telomeres repeat the sequence TTAGGG. Researchers change one base in the stretch of telomerase's RNA that is complementary to this repeat, and the enzyme still works. What happens to the telomeres in these cells?",
       "options": {
         "a": "All of the repeats, old and new, take on the changed sequence",
         "b": "New repeats with a changed sequence are added at the ends",
@@ -1222,7 +1204,7 @@
       },
       "key": "b",
       "hint": "What does the enzyme use this RNA for? Which DNA does it touch?",
-      "explanation": "Telomerase uses its own RNA as the template for the DNA it adds. A change in that RNA shows up in every repeat made from it. Repeats that were already there aren't rewritten, because the enzyme only adds to the end. The prompt says the enzyme still works, so the ends don't simply shrink.",
+      "explanation": "Telomerase uses its own RNA as the template for the DNA it adds. A change in the template stretch shows up in every repeat made from it. Repeats that were already there aren't rewritten, because the enzyme only adds to the end. The prompt says the enzyme still works, so the ends don't simply shrink.",
       "sources": [
         "os_bio_14_5"
       ]
@@ -1246,25 +1228,6 @@
       ]
     },
     {
-      "id": "1b.q.harmless_third_bases",
-      "topic": "genetic_code",
-      "subtopic": "Degenerate code",
-      "prompt": "Researchers list 50 single-base changes in a gene that leave its protein exactly the same. Of these, 46 are in the third base of a codon. What best explains the pattern?",
-      "options": {
-        "a": "Ribosomes read just the first two bases and skip the third base",
-        "b": "DNA polymerase makes nearly all of its errors at the third base",
-        "c": "Changes in the third base are repaired after the mRNA is made",
-        "d": "Codons for the same amino acid often differ only in the third base"
-      },
-      "key": "d",
-      "hint": "The list includes only changes with no effect on the protein. What would make a change invisible there?",
-      "explanation": "Most amino acids have more than one codon, and those codons usually share their first two bases. A change in the third base therefore often spells the same amino acid. Ribosomes do read all three bases, because some third-base changes swap the amino acid or make a stop codon. The list was chosen by effect, so it says nothing about where errors are most common.",
-      "sources": [
-        "os_bio_14_6",
-        "os_bio_15_1"
-      ]
-    },
-    {
       "id": "1b.q.code_with_an_exception",
       "topic": "genetic_code",
       "subtopic": "Universal code",
@@ -1277,7 +1240,7 @@
       },
       "key": "a",
       "hint": "The message is the same in both places. What changes is who reads it.",
-      "explanation": "In the cytoplasm no tRNA reads UGA, so the ribosome stops at the first one and releases a short chain. The base sequence alone doesn't fix the protein; it also depends on the code used to read it. A shift in the amino acids after UGA would need a change of reading frame, and the bases are still read in threes.",
+      "explanation": "In the cytoplasm UGA normally means stop, so translation ends at the first one and releases a short chain. The base sequence alone doesn't fix the protein; it also depends on the code used to read it. A shift in the amino acids after UGA would need a change of reading frame, and the bases are still read in threes.",
       "sources": [
         "os_bio_15_5",
         "os_bio_15_1"
@@ -1333,7 +1296,7 @@
       },
       "key": "d",
       "hint": "Write two codons in a row and cross out the bases. What do the ones left behind spell?",
-      "explanation": "The first codon keeps one base and the second keeps two, and together they form one new codon. Two amino acids are replaced by one, which may or may not match either of them. Three bases are missing, so later codons are still grouped as before. Losing one or two bases would have changed every later codon.",
+      "explanation": "The first codon keeps one base and the second keeps two, and together they form one new codon. Unless that codon is a stop, two amino acids are replaced by one, which may or may not match either of them. Three bases are missing, so later codons are still grouped as before. Losing one or two bases would have shifted the grouping of every later codon.",
       "sources": [
         "os_bio_15_1"
       ]
@@ -1453,14 +1416,14 @@
       "subtopic": "Protein targeting",
       "prompt": "A gland cell's mRNA codes for a protein of 310 amino acids. In a mixture of ribosomes, tRNAs and mRNA without any ER, the product has 310. The protein that the gland secretes has 288, and the missing part is at the amino end. What best explains this?",
       "options": {
-        "a": "A signal sequence is cut off after the protein enters the ER",
+        "a": "A signal sequence is cut off as the chain enters the ER",
         "b": "A signal sequence is left out when the mRNA is spliced",
         "c": "The ribosomes on the ER start at a later codon in the mRNA",
         "d": "The ribosomes on the ER stop at an earlier codon in the mRNA"
       },
       "key": "a",
       "hint": "The mRNA is the same in both cases. What happens in the cell that can't happen in the mixture?",
-      "explanation": "Secreted proteins begin with a signal sequence that brings the ribosome to the ER. Once the protein has reached its place, this stretch is usually clipped off, which shortens the chain at its amino end. The mixture shows that ribosomes read the whole message. Stopping early would remove amino acids from the other end.",
+      "explanation": "Secreted proteins begin with a signal sequence that brings the ribosome to the ER. This stretch is usually clipped off, often while the rest of the chain is still being made, and that shortens the protein at its amino end. The mixture shows that ribosomes read the whole message. Stopping early would remove amino acids from the other end.",
       "sources": [
         "os_bio_15_5"
       ]
@@ -1490,7 +1453,7 @@
       "prompt": "A bacterial mRNA codes for proteins A, B and C, one after another. A mutation removes a short sequence just before B's start codon that normally pairs with ribosomal RNA. A and C are made normally, but B is not. What does this show?",
       "options": {
         "a": "Ribosomes find each protein's start separately on one mRNA",
-        "b": "Ribosomes must finish protein A before they can begin C",
+        "b": "Ribosomes must finish making protein A before they can begin C",
         "c": "Ribosomes begin at the 5' end and make one long chain",
         "d": "Ribosomes need B's start codon in order to begin C"
       },
@@ -1560,36 +1523,36 @@
     {
       "id": "1b.q.quiet_metaphase",
       "topic": "chromosome_organization",
-      "subtopic": "Chromatin",
+      "subtopic": "Transcription in mitosis",
       "prompt": "Dividing cells are given a labeled building block of RNA for a few minutes. Cells in interphase put a lot of it into new RNA. Cells in metaphase put in very little. What is the most likely reason?",
       "options": {
-        "a": "Their DNA is packed too tightly for RNA polymerase to reach",
+        "a": "Their transcription proteins are mostly switched off",
         "b": "Their DNA is being copied, so it can't act as a template",
         "c": "Their DNA has lost its promoters, so no gene can be read",
         "d": "Their DNA has left the cell, so no template remains"
       },
       "key": "a",
-      "hint": "What do chromosomes look like in metaphase, and what does transcription need?",
-      "explanation": "Chromosomes are at their most condensed in metaphase. RNA polymerase and transcription factors must get at the DNA, and tight packing keeps them away. DNA is copied earlier, in S phase, so copying isn't the reason. The base sequence, promoters included, is unchanged by packing.",
+      "hint": "Which of these changes really takes place as a cell enters mitosis?",
+      "explanation": "As cells enter mitosis, many of the proteins that carry out transcription are switched off or leave the chromosomes, so few new RNAs are started. The chromosomes are also at their most condensed, but proteins can still reach many promoters, so tight packing isn't the whole reason. DNA is copied earlier, in S phase, and the promoters are still there.",
       "sources": [
         "os_bio_10_1",
-        "os_bio_16_3"
+        "os_bio_15_3"
       ]
     },
     {
       "id": "1b.q.without_linker_histone",
       "topic": "chromosome_organization",
       "subtopic": "DNA packing",
-      "prompt": "Histone H1 is removed from chromatin, and the eight-histone cores are left in place. What will the chromatin most likely look like?",
+      "prompt": "Histone H1 is removed from chromatin, and the histone cores that DNA winds around are left in place. What will the chromatin most likely look like?",
       "options": {
-        "a": "A 30-nm fiber that can't fold into larger loops",
+        "a": "A fiber that is packed as tightly as before",
         "b": "A bare double helix with no proteins wound in it",
         "c": "Fully condensed chromosomes like those of metaphase",
-        "d": "Beads on a string that don't coil into a 30-nm fiber"
+        "d": "A string of beads that is packed more loosely"
       },
       "key": "d",
       "hint": "Put the levels of packing in order. Which one depends on this histone?",
-      "explanation": "DNA wound around the eight-histone cores gives the beads, and those cores are still there. H1 is the linker histone, which helps organize the beads into a 30-nm fiber. Without it the packing stops at the first level. A bare double helix would need the cores to be removed too.",
+      "explanation": "DNA wound around the histone cores gives the beads, and those cores are still there. H1 binds where the DNA enters and leaves each bead and helps draw the beads together. Without it, the string of beads is packed more loosely. A bare double helix would need the cores to be removed too.",
       "sources": [
         "os_bio_10_1",
         "os_bio_16_3"
@@ -1618,7 +1581,7 @@
       "id": "1b.q.message_that_lingers",
       "topic": "gene_regulation",
       "subtopic": "RNA-level control",
-      "prompt": "A mutation in the untranslated end of an mRNA makes the mRNA break down half as fast. The gene is transcribed at the same rate as before. What happens to the amount of its protein?",
+      "prompt": "A mutation in the untranslated end of an mRNA makes the mRNA break down half as fast. The gene is transcribed at the same rate as before, each mRNA is translated at the same rate, and the protein lasts as long as it did. What happens to the amount of its protein?",
       "options": {
         "a": "It rises, because each mRNA is translated for longer",
         "b": "It rises, because more mRNA is transcribed each minute",
@@ -1659,7 +1622,7 @@
         "a": "Liver cells have a genetic code that fits the glowing protein",
         "b": "Kidney cells have no RNA polymerase to read protein genes",
         "c": "Liver cells have a transcription factor that binds the enhancer",
-        "d": "Kidney cells have lost the DNA that codes for liver proteins"
+        "d": "Kidney cells have lost the stretch of DNA that codes for liver proteins"
       },
       "key": "c",
       "hint": "The added DNA is identical in both cell types. What must differ in the cells themselves?",
@@ -1733,7 +1696,7 @@
         "a": "The gene is expressed at a very high level",
         "b": "The PCR enzyme copies RNA as well as DNA",
         "c": "The primers don't match any part of the gene",
-        "d": "The sample contains DNA that PCR copied directly"
+        "d": "The sample contains DNA that PCR could copy"
       },
       "key": "d",
       "hint": "What does reverse transcriptase make, and what could take its place as a template?",
@@ -1751,7 +1714,7 @@
         "a": "Their cells took up a plasmid that contains the foreign gene",
         "b": "Their cells took up the foreign gene without any plasmid",
         "c": "Their cells took up a plasmid, with or without the foreign gene",
-        "d": "Their cells took up nothing and grew resistant on their own"
+        "d": "Their cells took up nothing and became resistant through a mutation"
       },
       "key": "c",
       "hint": "Which piece of DNA lets a cell survive here? Can that piece be complete without the insert?",
@@ -1782,16 +1745,16 @@
       "id": "1b.q.put_the_gene_back",
       "topic": "biotechnology",
       "subtopic": "Studying gene function",
-      "prompt": "Mice with gene T deleted can't hear. Researchers add a working copy of T to these mice at a different place in the genome, and hearing returns. What does the second step rule out?",
+      "prompt": "Mice with gene T deleted can't hear. Researchers add a working copy of T to these mice at a different place in the genome, and hearing returns. Which explanation does the second step make much less likely?",
       "options": {
-        "a": "That gene T is active in other organs as well as in the ear",
-        "b": "That other genes besides T are also needed for hearing",
-        "c": "That gene T codes for a protein that hair cells use",
-        "d": "That an accidental change in another gene caused the deafness"
+        "a": "Gene T is active in other organs as well as in the ear",
+        "b": "Other genes besides T are also needed for hearing",
+        "c": "Gene T codes for a protein that the ear's hair cells use",
+        "d": "Accidental damage to another gene caused the deafness"
       },
       "key": "d",
       "hint": "After the first step alone, what else besides the loss of T could have made these mice deaf?",
-      "explanation": "Deleting a gene can damage something else by accident, so deafness alone doesn't prove that T is responsible. If another gene had been harmed, adding T back wouldn't have helped. Its return restored hearing, so the loss of T was the cause. Many other genes may still be needed for hearing, and T may have other jobs.",
+      "explanation": "Deleting a gene can damage something else by accident, so deafness alone doesn't prove that T is responsible. If harm to another gene were the cause, adding T back would usually not have helped. Hearing returned, which is strong evidence that losing T caused the deafness. Other genes may still be needed for hearing, and T may have other jobs.",
       "sources": [
         "os_bio_17_1"
       ]
