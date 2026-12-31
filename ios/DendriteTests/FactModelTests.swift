@@ -556,6 +556,15 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         #expect(try study.store.facts().reviews.count == 1 && study.store.facts().marks.isEmpty)
     }
 
+    @Test func answersThatCannotBeReadAreNotReportedAsAFailedSave() throws {
+        let study = try study(Self.library(typed: 2))
+        try edit(path, "ALTER TABLE fact_reviews RENAME TO hidden")
+        let model = facts(study)
+        #expect(!model.hasCards && !study.saveFailed)
+        try edit(path, "ALTER TABLE hidden RENAME TO fact_reviews")
+        #expect(facts(study).hasCards)
+    }
+
     @Test func aFailedSaveChangesNothingOnScreen() throws {
         let study = try study(Self.library(typed: 2, rated: 1)), model = facts(study), card = model.card
         try Lock(path).hold {

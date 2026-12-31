@@ -14,6 +14,7 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Amino acid deck | 20 structures and 40 code cards. Fact-checked, but stays "pending human review" until the student has used it. | [Deck](../curriculum/amino_acids.json), [drawings](../curriculum/amino_acid_structures.json), [review sheet](../curriculum/amino_acids_review.md) |
 | Operon exercise | Six offline questions in Today and Tutor. Fact-checked, but stays "pending human review" until a person has reviewed it. | [Review sheet](operons-review.md) |
 | Practice exam calendar | The student adds exams, and gets up to three goals before the next one. Opens from Today. Tried in the simulator only. | [Goal rules](learning.md#goals-before-a-practice-exam) |
+| Exam mistake log | From an exam’s own day, the student logs each missed question: section, topic, reason and an optional note. Tried in the simulator only. | [Rules](learning.md#mistakes-on-a-practice-exam) |
 | Topic connections and review reasons | The student can rename and connect topics, and sees why each recall card is showing and what is coming up. Tried in the simulator only. | [App](../ios/README.md#code-map) |
 | Topic map and fact cards | 452 topics and 285 cards for two of 31 categories, pending human review. Each card is tied to an OpenStax passage, and 102 are marked core. A blind check found 34 to fix, and 33 fixes are in. Recall schedules the core cards and lets the student browse the rest. Tried in the simulator only. | [Cards](../curriculum/cards/README.md), [app](tasks/004-fact-cards.md) |
 | Study session generator | Makes source-checked questions in two ChatGPT requests. No screen uses it yet, and it has only run against a fake provider. | [Task](tasks/002-study-sessions.md) |
@@ -42,7 +43,7 @@ Done on both iPads. [The results](tasks/000-results.md) list what is still unkno
 - **Tutor context:** incoming topic links stay off. Suggest turning on `followsIncomingEdges` after some real sessions.
 - **Topic names:** renaming keeps the old name as an alias, so logging it still finds the topic. The tutor is not told how a connection is worded.
 - **Recall answers:** Structure and Code are typed and scored. Drawings are self-rated and kept apart from scores. Since 2026-12-30 the ratings bring drawings back [on the typed cards' intervals](learning.md#self-rated-drawings).
-- **Practice exams:** kept in the app only, with no calendar access or notifications. No scores or readiness claims. An exam review for past exams is not built; `ExamDetail` marks its place.
+- **Practice exams:** kept in the app only, with no calendar access or notifications. No scores or readiness claims. Logged mistakes are kept when their exam is deleted, moved or cannot be read. Never store an exam question’s text.
 - **Deletion:** "delete all" also erases edited topics.
 - **Backups:** include tutor conversations, never the ChatGPT sign-in. A restore replaces everything and never merges.
 - **Target:** iPadOS 17 or later until the student's device details arrive.
@@ -88,7 +89,7 @@ python3 fixtures/check_cards.py
 cd ios && ./test.sh
 ```
 
-Expect all three checks to pass, 160 package tests and 234 app tests. No test contacts OpenAI.
+Expect all three checks to pass, 172 package tests and 266 app tests. No test contacts OpenAI.
 
 ## Suggested skills
 

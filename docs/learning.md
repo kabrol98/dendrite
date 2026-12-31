@@ -51,3 +51,20 @@ Goals are suggested once, when an exam is the next one and at most 14 days away.
 The text and the list of cards or questions are saved with the goal, so it stays the same until the exam. It completes when enough different items have been answered correctly since it was set, up to the end of the exam day. Shown answers never count, and hints count only for finishing a lesson. A later miss does not undo a goal. Logged lessons are exposure, so they neither suggest nor complete one.
 
 If an earlier exam is added, the later exam's goals are set again when its turn comes, unless one was dismissed or has progress. Past exams list only the goals that were done.
+
+## Mistakes on a practice exam
+
+From the exam's own day, the student can log each question they missed: the exam section, a syllabus topic, one of four reasons (didn't know it, misread it, reasoning slip, ran out of time) and an optional note in their own words. CARS has no topics. The app never asks for the question, because it is copyrighted.
+
+The log is the student's own report. It is not an answer or evidence of recall, so it changes no card, goal or session yet.
+
+`MistakeLog.loggedTopics` in DendriteCore lists each miss that has a topic, for topic strengths. Anything that uses it must follow these rules:
+
+- **Count exams, not logging days.** One exam can be logged over several evenings. `examDay` is the same for the whole exam and never later than its first logged mistake, even if the exam was then moved.
+- **Weigh the reason.** "Didn't know it" and "Reasoning slip" suggest a topic gap (`suggestsTopicGap`). "Misread it" and "Ran out of time" do not.
+- **Expect mixed topic levels.** A topic can be a broad one, a subtopic or one the syllabus no longer lists.
+- **These are misses, not a success rate.** The app does not know how many questions were right.
+
+Each log keeps its own copy of the exam's name and day. If the exam is deleted, the log stays listed under Practice exams until the student deletes it. That leaves records this version cannot read. Nothing can be deleted while the log or the exam plan cannot be read.
+
+A note holds up to 1,000 characters. A longer one can't be saved, and is never cut. What is typed is kept as it is typed, for a new question on each exam and for a change to each logged one, until it is saved or discarded. It goes with its exam or entry.

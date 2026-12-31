@@ -7,6 +7,7 @@ enum Schema {
     static let v3 = "v3-settings-messages"
     static let v4 = "v4-question-bank"
     static let v5 = "v5-fact-cards"
+    static let v6 = "v6-exam-mistakes"
 
     /// Every table a restore copies, parents first, with the order its rows must keep.
     /// `sequence` is left out: the live file numbers the rows again.
@@ -42,6 +43,10 @@ enum Schema {
             "id", "card_id", "kind", "answer", "is_correct", "is_claimed", "grade", "reviewed_ms", "reviewed_zone", "reviewed_day",
         ], "sequence"),
         ("fact_marks", ["card_id", "mark", "marked_ms", "marked_zone", "marked_day"], "rowid"),
+        ("mistake_exams", ["id", "name", "day"], "rowid"),
+        ("mistake_entries", [
+            "id", "exam_id", "section", "topic_id", "reason", "note", "logged_ms", "logged_zone", "logged_day",
+        ], "sequence"),
     ]
 
     static let migrator: DatabaseMigrator = {
@@ -197,6 +202,8 @@ enum Schema {
                 );
                 """)
         }
+        // Uses nothing from v5, and either can be applied first.
+        migrator.registerMigration(v6, migrate: createMistakes)
         return migrator
     }()
 }

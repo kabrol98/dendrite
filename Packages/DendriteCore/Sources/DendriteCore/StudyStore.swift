@@ -14,7 +14,7 @@ public struct StudySnapshot: Hashable, Sendable {
 }
 
 /// Local storage. Each write either applies completely or throws and changes nothing.
-public protocol StudyStore: Sendable {
+public protocol StudyStore: MistakeStore {
     func snapshot() throws -> StudySnapshot
     /// Replaces the topic map. Throws if it drops a topic that cards or observations use.
     /// Limits: observations stay under the topic they were logged with, so splitting or merging
@@ -27,7 +27,8 @@ public protocol StudyStore: Sendable {
     func append(_ observations: [StudyObservation]) throws
     /// Permanently removes an observation with everything it corrects or that corrects it.
     func deleteObservation(id: String) throws
-    /// Permanently removes everything: history, edited topic mappings, settings, messages, the question bank and fact card reviews.
+    /// Permanently removes everything: history, edited topic mappings, settings, messages, the question bank, fact card reviews
+    /// and exam mistakes.
     func deleteAll() throws
 
     /// Preferences and unfinished work, such as a draft. Study evidence belongs in observations.
@@ -96,6 +97,8 @@ public enum StudyStoreError: Error, Equatable {
     case unknownQuestion(String)
     /// There is no typed miss with this ID.
     case unknownReview(String)
+    /// A mistake names an exam that has no log and was not given.
+    case unknownExam(String)
     case retractionWithoutTarget(String)
     /// The file was written by a newer version of the app.
     case newerSchema
@@ -109,6 +112,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
     private var messages: [ChatMessage] = []
     private var questionBank = BankSnapshot()
     private var factRecord = FactRecord()
+    private var examMistakes = MistakeLog()
 
     public init() {}
 
@@ -198,7 +202,10 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
     }
 
     public func deleteAll() {
-        lock.withLock { (state, settings, messages, questionBank, factRecord) = (StudySnapshot(), [:], [], BankSnapshot(), FactRecord()) }
+        lock.withLock {
+            (state, settings, messages) = (StudySnapshot(), [:], [])
+            (questionBank, factRecord, examMistakes) = (BankSnapshot(), FactRecord(), MistakeLog())
+        }
     }
 
     public func setting(_ key: String) -> Data? { lock.withLock { settings[key] } }
@@ -277,6 +284,19 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
     public func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) {
         lock.withLock { factRecord.set(mark, cardID, moment) }
     }
+
+    public func mistakeLog() -> MistakeLog { lock.withLock { examMistakes } }
+    public func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?) throws {
+        try lock.withLock {
+            guard exam?.id == mistake.examID || examMistakes.exams.contains(where: { $0.id == mistake.examID }) else {
+                throw StudyStoreError.unknownExam(mistake.examID)
+            }
+            examMistakes.save(mistake, on: exam)
+        }
+    }
+    public func updateLoggedExam(_ exam: LoggedExam) { lock.withLock { examMistakes.update(exam) } }
+    public func deleteMistake(_ id: String) { lock.withLock { examMistakes.delete(id) } }
+    public func deleteMistakes(in examID: String) { lock.withLock { examMistakes.deleteAll(in: examID) } }
 
     private static func requireTopic(_ id: String, in state: StudySnapshot) throws {
         guard state.curriculum.topics.contains(where: { $0.id == id }) else {

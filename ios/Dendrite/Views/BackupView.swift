@@ -8,7 +8,7 @@ struct BackupView: View {
 
     init(study: StudyModel) { _model = State(initialValue: BackupModel(study: study)) }
 
-    private static let contents = "your lessons, answers, ratings, drawings, settings and drafts"
+    private static let contents = "your lessons, answers, ratings, drawings, exam mistakes, settings and drafts"
         + (StudyBackup.includesConversations ? ", and your conversations with your tutor" : ". Conversations with your tutor are not included")
 
     var body: some View {
@@ -69,7 +69,8 @@ private struct SavePicker: UIViewControllerRepresentable {
     }
 }
 
-private struct RestoreSheet: View {
+/// The button stays in view below the list, however long that gets.
+struct RestoreSheet: View {
     let pending: BackupModel.Pending
     let model: BackupModel
     @Environment(\.dismiss) private var dismiss
@@ -96,14 +97,17 @@ private struct RestoreSheet: View {
                         row("Answers", \.answers)
                         row("Drawings rated", \.drawings)
                         row("Fact cards rated", \.ratings)
+                        row("Exam mistakes logged", \.mistakes)
                         row("Tutor messages", \.messages)
                     }
                 } footer: {
                     if let note = BackupModel.unreadableNote(pending.backup.summary.unreadable, "in the backup") { Text(note) }
                 }
-                Section {
-                    Button("Replace everything on this iPad", role: .destructive) { model.restore() }
-                }
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                Button("Replace everything on this iPad", role: .destructive) { model.restore() }
+                    .frame(maxWidth: .infinity, minHeight: 44).padding(.horizontal, 20).padding(.vertical, 8)
+                    .background(.bar).overlay(alignment: .top) { Divider() }
             }
             .navigationTitle("Restore this backup?").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
