@@ -354,19 +354,19 @@
       ]
     },
     {
-      "id": "1a.q.no_atp_left",
+      "id": "1a.q.atp_that_cant_be_split",
       "topic": "nonenzymatic_proteins",
       "subtopic": "Motor proteins",
-      "prompt": "A muscle fiber runs out of ATP partway through a contraction, while calcium around its filaments stays high. What state are most myosin heads left in?",
+      "prompt": "Muscle filaments in a dish have plenty of calcium but no ATP. A molecule is then added that binds to myosin just as ATP does but can't be split. What state do most myosin heads end up in?",
       "options": {
-        "a": "Detached from actin, because holding on needs ATP",
-        "b": "Cocked and ready, because ADP can supply the energy",
-        "c": "Attached to actin, because letting go needs ATP",
-        "d": "Hidden from actin, because tropomyosin has moved back"
+        "a": "Attached to actin, because letting go needs energy from splitting ATP",
+        "b": "Pulling again and again, because calcium supplies the energy",
+        "c": "Cocked and attached, because binding the molecule resets them",
+        "d": "Detached from actin, because binding the molecule releases them"
       },
-      "key": "c",
-      "hint": "Go around the cross-bridge cycle and ask which step a new ATP molecule makes possible.",
-      "explanation": "After the power stroke, myosin is still bound to actin. It lets go only when a new ATP binds, so without ATP the heads stay attached. It is tempting to think that energy is needed to hold on, but here it is needed for release and for resetting the head.",
+      "key": "d",
+      "hint": "Go around the cross-bridge cycle. Which step needs ATP only to bind, and which needs it to be split?",
+      "explanation": "After a power stroke, myosin stays bound to actin until ATP binds to it. Binding alone loosens its hold, so this molecule releases the heads. Splitting ATP is what resets a head to its cocked position. These heads can't reset, so they stay detached and don't pull again.",
       "sources": [
         "os_bio_38_4"
       ]

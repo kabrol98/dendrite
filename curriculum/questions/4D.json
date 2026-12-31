@@ -277,55 +277,55 @@
       ]
     },
     {
-      "id": "4d.q.narrowing_a_slit",
+      "id": "4d.q.same_band_new_color",
       "topic": "light",
       "subtopic": "Single-slit diffraction",
-      "prompt": "Light passes through a single slit and makes a wide bright band in the center of a screen. The slit is then made narrower, but it stays wider than the wavelength. What happens to the central band?",
+      "prompt": "Light with a wavelength of 640 nm passes through a single slit and makes a wide bright band in the center of a screen. The light is changed to 480 nm. How wide should the slit now be to make the central band the same width as before?",
       "options": {
-        "a": "It gets narrower, because less light gets through",
-        "b": "It gets narrower, because the slit casts a narrower image",
-        "c": "It stays as wide, because the wavelength is the same",
-        "d": "It gets wider, because the first dark lines move outward"
+        "a": "Nine sixteenths of its first width",
+        "b": "Three fourths of its first width",
+        "c": "The same as its first width",
+        "d": "Four thirds of its first width"
       },
-      "key": "d",
-      "hint": "What path difference across the slit produces the first dark line, and at what angle does it occur now?",
-      "explanation": "The first dark lines are where D sin θ = λ. With a smaller slit width D, that happens at a larger angle, so the central band between them grows. If light only traveled in straight lines, a narrower slit would give a narrower band. Diffraction does the opposite. Less light does get through, but that makes the band dimmer.",
+      "key": "b",
+      "hint": "Which two lengths set the angle of the first dark line? How must one change if the other does?",
+      "explanation": "The first dark lines, which edge the central band, are where sin θ = λ/D. To keep that angle, the slit width D must change in step with the wavelength. The new wavelength is 480/640 = 3/4 of the old one, so the slit must be 3/4 as wide. With the slit unchanged, the shorter wavelength would spread less and the band would shrink.",
       "sources": [
         "os_phys_27_5"
       ]
     },
     {
-      "id": "4d.q.filter_slipped_between",
+      "id": "4d.q.turned_and_turned_back",
       "topic": "light",
       "subtopic": "Polarized light",
-      "prompt": "Vertically polarized light meets an ideal polarizing filter with a horizontal axis, and none gets through. A second ideal filter, with its axis at 45°, is placed in front of the first one. What fraction of the light now gets through both?",
+      "prompt": "Vertically polarized light passes through an ideal polarizing filter whose axis is 60° from vertical. It then meets a second ideal filter whose axis is vertical. What fraction of the original intensity gets through both? (cos 60° = 0.50)",
       "options": {
-        "a": "0",
+        "a": "1/16",
         "b": "1/8",
         "c": "1/4",
-        "d": "1/2"
+        "d": "1"
       },
-      "key": "c",
-      "hint": "Follow the light one filter at a time. In what direction is it polarized after the first one it meets?",
-      "explanation": "The 45° filter passes cos² 45° = 1/2 of the intensity, and the light that leaves it is polarized at 45°. The horizontal filter is another 45° away, so it passes half of that, leaving 1/4. It seems that adding a filter can only block more light, but this one also turns the direction of polarization.",
+      "key": "a",
+      "hint": "Follow the light one filter at a time. In what direction is it polarized when it reaches the second filter?",
+      "explanation": "The first filter passes cos² 60° = 1/4 of the intensity, and the light that leaves it is polarized along its axis. That is again 60° from the second filter's axis, so 1/4 of what is left gets through: 1/4 × 1/4 = 1/16. The second axis matches the original light, but the light no longer has its original direction.",
       "sources": [
         "os_phys_27_8"
       ]
     },
     {
-      "id": "4d.q.alcohol_becomes_ketone",
+      "id": "4d.q.band_that_should_be_gone",
       "topic": "spectroscopy",
       "subtopic": "Infrared spectra",
-      "prompt": "Cyclopentanol is being oxidized to cyclopentanone. Which change in the infrared spectrum would show that the reaction is finished?",
+      "prompt": "A chemist reduces an ester to alcohols. The infrared spectrum of the crude product has a broad band near 3400 cm⁻¹ and a strong one near 1735 cm⁻¹. What does this suggest?",
       "options": {
-        "a": "A broad band near 3400 cm⁻¹ disappears, and a strong one near 1750 cm⁻¹ appears",
-        "b": "A broad band near 3400 cm⁻¹ appears, and a strong one near 1750 cm⁻¹ disappears",
-        "c": "A sharp band near 2200 cm⁻¹ disappears, and a broad one near 3400 cm⁻¹ appears",
-        "d": "The bands just below 3000 cm⁻¹ disappear, and one near 1650 cm⁻¹ appears"
+        "a": "The reaction is complete, because the alcohols give both bands",
+        "b": "Some ester is left, because it gives the band near 1735 cm⁻¹",
+        "c": "No ester has reacted, because it gives the band near 3400 cm⁻¹",
+        "d": "An alkene has formed, because it gives the band near 1735 cm⁻¹"
       },
-      "key": "a",
-      "hint": "Name the bond that is lost and the bond that is formed. Where does each absorb?",
-      "explanation": "The reaction removes an O–H group, which gives a broad band at 3400 to 3650 cm⁻¹, and forms a C=O group, which absorbs strongly at about 1750 cm⁻¹ in a five-membered ring. The bands just below 3000 cm⁻¹ come from C–H bonds, which both compounds have, so they stay.",
+      "key": "b",
+      "hint": "Match each band to a bond. Which of those bonds should the finished product not have?",
+      "explanation": "The broad band near 3400 cm⁻¹ comes from O–H bonds, so some alcohol has formed. Alcohols have no C=O bond, and a strong band near 1735 cm⁻¹ is typical of the C=O in an ester. The mixture therefore still holds some starting material. An alkene's C=C bond absorbs at a lower wavenumber, near 1650 cm⁻¹, and usually more weakly.",
       "sources": [
         "os_org_12_8",
         "os_org_12_7"
@@ -350,22 +350,21 @@
       ]
     },
     {
-      "id": "4d.q.c4h10o_two_signals",
+      "id": "4d.q.doublet_becomes_singlet",
       "topic": "spectroscopy",
       "subtopic": "Reading a proton NMR spectrum",
-      "prompt": "A compound with the formula C₄H₁₀O shows only two proton NMR signals: a quartet for 4 H and a triplet for 6 H. What is it?",
+      "prompt": "In the proton NMR spectrum of 2-propanol, (CH₃)₂CHOH, the signal for 6 H is a doublet. After a reaction, the product shows a single signal, a singlet for 6 H. What is the product most likely to be?",
       "options": {
-        "a": "1-Butanol",
-        "b": "2-Methyl-2-propanol",
-        "c": "Methyl propyl ether",
-        "d": "Diethyl ether"
+        "a": "Acetone, CH₃COCH₃",
+        "b": "Propene, CH₃CH=CH₂",
+        "c": "2-Chloropropane, (CH₃)₂CHCl",
+        "d": "Diisopropyl ether, (CH₃)₂CHOCH(CH₃)₂"
       },
-      "key": "d",
-      "hint": "How many neighbors does each set of protons have? Then look for symmetry that would double the counts.",
-      "explanation": "By the n + 1 rule, the quartet comes from protons with three neighbors and the triplet from protons with two. That is an ethyl group, and the counts of 4 H and 6 H mean there are two equivalent ones. 2-Methyl-2-propanol also has only two kinds of protons, but they are 9 H and 1 H, and its methyl groups have no neighboring protons to split them.",
+      "key": "a",
+      "hint": "Which proton split the 6 H signal in 2-propanol, and what must have become of it?",
+      "explanation": "In 2-propanol, the one H on the middle carbon splits the signal of the six methyl protons into a doublet. A singlet means that this H is gone. In acetone, the middle carbon is a C=O group with no hydrogen, and the two CH₃ groups are equivalent, so there is one unsplit signal. 2-Chloropropane and the ether keep the CH proton, so their methyl signals are still doublets.",
       "sources": [
         "os_org_13_6",
-        "os_org_13_5",
         "os_org_13_2"
       ]
     },

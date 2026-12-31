@@ -191,19 +191,19 @@
       ]
     },
     {
-      "id": "3a.q.same_messenger_two_tissues",
+      "id": "3a.q.swapped_kinase",
       "topic": "receptor_signaling",
       "subtopic": "Second messengers",
-      "prompt": "One hormone raises cAMP and activates A-kinase in two different tissues, yet the tissues respond in different ways. Which explanation is best supported?",
+      "prompt": "In a liver cell, A-kinase is replaced by the A-kinase from a muscle cell. Both versions respond to cAMP and recognize the same target sites. A hormone then raises cAMP in the liver cell. How will the cell most likely respond?",
       "options": {
-        "a": "cAMP has a different structure in each tissue",
-        "b": "A-kinase meets different target proteins in each tissue",
-        "c": "Only one of the tissues makes cAMP from ATP",
-        "d": "The hormone enters the cells in only one tissue"
+        "a": "Like a muscle cell, because the kinase carries the muscle's instructions",
+        "b": "Like a liver cell, because the kinase's targets there haven't changed",
+        "c": "Not at all, because each tissue uses its own form of cAMP",
+        "d": "Not at all, because the hormone must enter the cell to reach the kinase"
       },
       "key": "b",
-      "hint": "The first steps are shared by both tissues. Look for the first point where they could differ.",
-      "explanation": "Both tissues use the same messenger and the same kinase. What differs is the set of proteins that A-kinase finds to phosphorylate, so the outcome differs. The hormone doesn't need to enter either tissue, because cAMP is there to carry the message inside.",
+      "hint": "What was replaced, and what stayed the same in the cell?",
+      "explanation": "A-kinase only adds phosphates. What happens next depends on which proteins receive them, and those are still the liver cell's own proteins. cAMP is the same molecule in every tissue. The hormone can stay outside, because cAMP carries the message inside.",
       "sources": [
         "os_bio_9_2",
         "os_bio_37_2"

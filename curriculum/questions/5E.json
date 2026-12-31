@@ -119,19 +119,19 @@
       ]
     },
     {
-      "id": "5e.q.freezing_and_entropy",
+      "id": "5e.q.strands_that_pair_up",
       "topic": "thermodynamics",
       "subtopic": "Entropy and spontaneity",
-      "prompt": "Water in a freezer at −10 °C freezes on its own, although its entropy falls as it does. Why doesn't this break the second law of thermodynamics?",
+      "prompt": "Two short DNA strands with matching sequences are mixed in water at 25 °C. They pair up on their own and give off heat, although the entropy of the solution falls. Why doesn't this break the second law of thermodynamics?",
       "options": {
-        "a": "The second law applies only to gases and liquids",
-        "b": "The heat given off raises the entropy of the surroundings by more",
-        "c": "Below 0 °C, ice has a higher entropy than liquid water",
-        "d": "The heat absorbed raises the entropy of the water again"
+        "a": "The second law doesn't apply to molecules made by living things",
+        "b": "Paired strands have a higher entropy than separate ones",
+        "c": "The strands regain the lost entropy once they have paired",
+        "d": "The heat given off raises the entropy of the surroundings by more"
       },
-      "key": "b",
-      "hint": "The second law makes a claim about more than the water itself.",
-      "explanation": "When a change happens on its own, the second law requires the entropy of the universe to rise, not that of every system. Freezing gives off heat, and at −10 °C this raises the entropy of the surroundings by more than the water's falls. Ice is still the more ordered phase, so its entropy is lower than that of the liquid.",
+      "key": "d",
+      "hint": "Whose entropy does the second law make a claim about?",
+      "explanation": "When a change happens on its own, the second law requires the entropy of the universe to rise, not that of every system. Pairing gives off heat. That heat flows out of the solution and raises the entropy of the surroundings by more than the solution's falls. The paired strands stay the more ordered form, so nothing is regained later.",
       "sources": [
         "os_chem_16_3",
         "os_chem_16_2"

@@ -64,6 +64,11 @@
       "url": "https://openstax.org/books/organic-chemistry/pages/22-1-keto-enol-tautomerism"
     },
     {
+      "id": "os_org_22_4",
+      "title": "Organic Chemistry, 22.4 Alpha Bromination of Carboxylic Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/22-4-alpha-bromination-of-carboxylic-acids"
+    },
+    {
       "id": "os_org_22_5",
       "title": "Organic Chemistry, 22.5 Acidity of Alpha Hydrogen Atoms: Enolate Ion Formation",
       "url": "https://openstax.org/books/organic-chemistry/pages/22-5-acidity-of-alpha-hydrogen-atoms-enolate-ion-formation"
@@ -384,19 +389,19 @@
       ]
     },
     {
-      "id": "5d.q.no_self_aldol",
+      "id": "5d.q.methyl_in_the_wrong_place",
       "topic": "aldehydes_and_ketones",
       "subtopic": "Aldol reaction",
-      "prompt": "Each of these aldehydes is treated on its own with dilute NaOH. Which one can't undergo an aldol reaction with itself?",
+      "prompt": "4-Methylbenzaldehyde, CH₃C₆H₄CHO, is stirred on its own with cold, dilute NaOH. No aldol product forms, although the molecule has both a CHO group and a methyl group. Why not?",
       "options": {
-        "a": "Propanal",
-        "b": "Butanal",
-        "c": "3-Methylbutanal",
-        "d": "2,2-Dimethylpropanal"
+        "a": "The C=O carbon is joined to a ring carbon that has no hydrogen",
+        "b": "The aromatic ring keeps nucleophiles from attacking any C=O group",
+        "c": "The methyl group uses up the NaOH before the C=O can react",
+        "d": "The enolate forms, but it is too stable to attack a C=O group"
       },
-      "key": "d",
-      "hint": "One partner has to become an enolate. What must its α carbon have?",
-      "explanation": "To form an enolate, the carbon next to the carbonyl must carry a hydrogen. In 2,2-dimethylpropanal that carbon holds three methyl groups and no hydrogen. 3-Methylbutanal is branched too, but its branch is one carbon farther away, so its α carbon still has two hydrogens.",
+      "key": "a",
+      "hint": "One partner has to become an enolate. Which carbon would have to lose a hydrogen?",
+      "explanation": "To form an enolate, the carbon right beside the C=O group must lose a hydrogen. Here that carbon is part of the ring and holds no hydrogen. The methyl hydrogens are on the far side of the ring, and dilute NaOH is too weak a base to remove them. The C=O group can still be attacked, so this aldehyde could react with an enolate made from another compound.",
       "sources": [
         "os_org_23_1",
         "os_org_22_1"
@@ -494,21 +499,22 @@
       ]
     },
     {
-      "id": "5d.q.acid_for_phenylalanine",
+      "id": "5d.q.butanoic_acid_to_amino_acid",
       "topic": "amino_acid_synthesis",
       "subtopic": "Bromination, then ammonia",
-      "prompt": "A chemist makes racemic phenylalanine, C₆H₅CH₂CH(NH₂)CO₂H, by treating a carboxylic acid with Br₂ and PBr₃, adding water, and then adding excess ammonia. Which acid did the chemist start with?",
+      "prompt": "Butanoic acid is treated with Br₂ and PBr₃, and then water is added. The product is treated with excess ammonia. What is the main organic product?",
       "options": {
-        "a": "Benzoic acid, C₆H₅CO₂H",
-        "b": "Phenylacetic acid, C₆H₅CH₂CO₂H",
-        "c": "3-Phenylpropanoic acid, C₆H₅CH₂CH₂CO₂H",
-        "d": "4-Phenylbutanoic acid, C₆H₅CH₂CH₂CH₂CO₂H"
+        "a": "Butanamide, CH₃CH₂CH₂CONH₂",
+        "b": "2-Aminobutanoic acid, CH₃CH₂CH(NH₂)CO₂H",
+        "c": "3-Aminobutanoic acid, CH₃CH(NH₂)CH₂CO₂H",
+        "d": "4-Aminobutanoic acid, H₂NCH₂CH₂CH₂CO₂H"
       },
-      "key": "c",
-      "hint": "Work backward from the C–N bond. What was on that carbon before ammonia, and before bromine? Did any step add a carbon?",
-      "explanation": "Br₂ and PBr₃ put a bromine on the carbon next to the acid group, and ammonia then replaces it by SN2. Neither step changes the carbon chain, so the starting acid has phenylalanine's skeleton with a hydrogen where the nitrogen will go. Phenylacetic acid is one carbon short and would give phenylglycine.",
+      "key": "b",
+      "hint": "Where does the bromine go in the first step? What can ammonia do at that carbon?",
+      "explanation": "Br₂ and PBr₃ put a bromine on the carbon next to the acid group, because the reaction runs through the enol of an acid bromide. Water turns the acid bromide back into an acid. Ammonia then replaces the bromine by SN2, so the nitrogen ends up on that same carbon. An amide would need a more reactive acid derivative. With the free acid, ammonia mainly forms a salt.",
       "sources": [
-        "os_org_26_3"
+        "os_org_26_3",
+        "os_org_22_4"
       ]
     },
     {
@@ -789,19 +795,19 @@
       ]
     },
     {
-      "id": "5d.q.share_of_alpha_form",
+      "id": "5d.q.rotation_of_the_beta_form",
       "topic": "sugar_tautomerism",
       "subtopic": "Mutarotation",
-      "prompt": "The pure α form of a sugar has a specific rotation of +150°, and the pure β form has one of +50°. A solution of either settles at +80°. What percentage of the sugar is then in the α form? Ignore any open-chain sugar.",
+      "prompt": "The pure α form of a sugar has a specific rotation of +100°. In water it settles into a mixture of 25% α form and 75% β form, and the rotation is then +40°. What is the specific rotation of the pure β form? Ignore any open-chain sugar.",
       "options": {
-        "a": "30%",
-        "b": "50%",
-        "c": "53%",
-        "d": "70%"
+        "a": "−20°",
+        "b": "+20°",
+        "c": "+53°",
+        "d": "+70°"
       },
-      "key": "a",
-      "hint": "The final value is a weighted average of the two forms. Which form is it closer to?",
-      "explanation": "If x is the fraction in the α form, then 150x + 50(1 − x) = 80, so 100x = 30 and x = 0.30. The final value is closer to the β form's rotation, so most of the sugar is β. The answer 70% is the share of the β form.",
+      "key": "b",
+      "hint": "The final value is a weighted average of the two forms. How much of it does the α form supply?",
+      "explanation": "The α form supplies 0.25 × 100° = 25° of the 40°. The β form supplies the other 15°, so its own rotation is 15° ÷ 0.75 = +20°. The value −20° would be right if the mixture were half and half, and +53° leaves out the α form's share.",
       "sources": [
         "os_org_25_5"
       ]
@@ -826,19 +832,19 @@
       ]
     },
     {
-      "id": "5d.q.mannose_from_glucose",
+      "id": "5d.q.deuterium_lost_from_carbon_two",
       "topic": "sugar_tautomerism",
       "subtopic": "Enediols",
-      "prompt": "D-Glucose and D-mannose differ only in configuration at carbon 2. When D-glucose is left in dilute base, some D-mannose appears. What makes this possible?",
+      "prompt": "An aldopentose carries deuterium in place of the hydrogen on carbon 2. After some time in dilute NaOH in ordinary water, some of the sugar has swapped its deuterium for hydrogen. What else is likely to have happened to some of those molecules?",
       "options": {
-        "a": "The ring opens and closes, which reverses carbon 1",
-        "b": "Base displaces the OH on carbon 2 by an SN2 reaction",
-        "c": "The sugar passes through an enediol, in which carbon 2 is flat",
-        "d": "Base removes a hydrogen from carbon 5, which then inverts"
+        "a": "Their carbon 1 has been oxidized to an acid",
+        "b": "Their arrangement at carbon 4 has reversed",
+        "c": "Their OH group on carbon 2 has been lost",
+        "d": "Their arrangement at carbon 2 has reversed"
       },
-      "key": "c",
-      "hint": "Look at the hydrogen on carbon 2, right beside the aldehyde. What could a base do with it?",
-      "explanation": "Carbon 2 is next to the aldehyde, so base can remove its hydrogen and form an enediol with a C=C bond between carbons 1 and 2. Carbon 2 is then flat and no longer a chirality center. When a hydrogen returns, it can add to either face, which gives glucose or mannose. Opening and closing the ring changes only carbon 1.",
+      "key": "d",
+      "hint": "What forms when base takes the deuterium? What shape does carbon 2 have then?",
+      "explanation": "Carbon 2 is next to the aldehyde, so base can remove its deuterium. The enediol that forms has a C=C bond between carbons 1 and 2, which makes carbon 2 flat. A hydrogen from water can then add to either face, so some molecules end up with the opposite arrangement there. Carbon 4 is too far from the C=O group to lose its hydrogen this way.",
       "sources": [
         "os_org_25_6",
         "os_org_22_1"
@@ -900,37 +906,37 @@
       ]
     },
     {
-      "id": "5d.q.ester_and_excess_grignard",
+      "id": "5d.q.too_little_grignard",
       "topic": "acid_derivatives",
       "subtopic": "Grignard reactions",
-      "prompt": "Methyl propanoate, CH₃CH₂CO₂CH₃, is treated with excess CH₃MgBr, and then aqueous acid is added. What is the main organic product made from the acyl part?",
+      "prompt": "You mix 0.10 mol of methyl butanoate with 0.10 mol of CH₃MgBr, then add aqueous acid. The ketone that forms along the way reacts with CH₃MgBr much faster than the ester does. What does the mixture mostly contain?",
       "options": {
-        "a": "2-Butanone, CH₃CH₂COCH₃",
-        "b": "2-Butanol, CH₃CH₂CH(OH)CH₃",
-        "c": "2-Methyl-2-butanol, CH₃CH₂C(CH₃)₂OH",
-        "d": "3-Methyl-3-pentanol, (CH₃CH₂)₂C(CH₃)OH"
+        "a": "0.10 mol of a ketone",
+        "b": "0.10 mol of a tertiary alcohol",
+        "c": "0.05 mol of a ketone and 0.05 mol of the ester",
+        "d": "0.05 mol of a tertiary alcohol and 0.05 mol of the ester"
       },
-      "key": "c",
-      "hint": "What forms after the first CH₃ group adds and the leaving group goes? Can that react again?",
-      "explanation": "The first CH₃ group adds and methoxide leaves, which gives 2-butanone. A ketone also reacts with a Grignard reagent, so a second CH₃ group adds, and acid then gives the tertiary alcohol. The alcohol carbon holds two CH₃ groups from the reagent and one ethyl group from the ester. The ketone would be the product only if the reaction could be stopped halfway.",
+      "key": "d",
+      "hint": "Once a little ketone forms, which molecule does the next CH₃MgBr react with? Then count how much each finished molecule uses.",
+      "explanation": "The first CH₃ group adds to the ester and methoxide leaves, which gives a ketone. The ketone is attacked faster than the ester, so it takes up a second CH₃ group almost at once and becomes a tertiary alcohol after acid is added. Each ester molecule that reacts therefore uses two of CH₃MgBr. The 0.10 mol of reagent converts 0.05 mol of ester and leaves 0.05 mol untouched.",
       "sources": [
         "os_org_21_6"
       ]
     },
     {
-      "id": "5d.q.reducing_an_amide",
+      "id": "5d.q.amide_for_an_amine",
       "topic": "acid_derivatives",
       "subtopic": "Reduction",
-      "prompt": "N-Ethylbenzamide, C₆H₅CONHCH₂CH₃, is treated with excess LiAlH₄, and then water is added. What is the main product?",
+      "prompt": "A chemist wants to make the amine CH₃CH₂CH₂CH₂NHCH₂CH₃ by treating an amide with excess LiAlH₄ and then adding water. Which amide would work?",
       "options": {
-        "a": "C₆H₅CH₂NHCH₂CH₃",
-        "b": "C₆H₅CH₂OH and CH₃CH₂NH₂",
-        "c": "C₆H₅CHO and CH₃CH₂NH₂",
-        "d": "C₆H₅CH(OH)NHCH₂CH₃"
+        "a": "CH₃CH₂CONHCH₂CH₃",
+        "b": "CH₃CH₂CH₂CONHCH₂CH₃",
+        "c": "CH₃CH₂CH₂CH₂CONHCH₂CH₃",
+        "d": "CH₃CH₂CH₂CONH₂"
       },
-      "key": "a",
-      "hint": "After hydride adds, the carbon holds both an oxygen and a nitrogen. Which one leaves in this case?",
-      "explanation": "In an amide, the oxygen leaves as an aluminum compound and the nitrogen stays, giving an iminium ion that takes a second hydride. The C=O group becomes CH₂, and the product is an amine. An ester would lose its OR group and give an alcohol, but nitrogen is a much poorer leaving group.",
+      "key": "b",
+      "hint": "What becomes of the C=O carbon in this reaction? Find that carbon in the amine.",
+      "explanation": "LiAlH₄ turns the C=O group of an amide into a CH₂ group, and the nitrogen stays attached. No carbon is lost, so the four-carbon chain in the amine must already have four carbons in the amide, counting the C=O carbon. The nitrogen must also carry its ethyl group from the start. Counting the C=O carbon as extra leads to the five-carbon amide, which would give a five-carbon chain.",
       "sources": [
         "os_org_21_7"
       ]
@@ -1102,22 +1108,22 @@
       ]
     },
     {
-      "id": "5d.q.electrons_from_purine_nitrogens",
+      "id": "5d.q.sulfur_and_two_nitrogens",
       "topic": "aromatic_heterocycles",
       "subtopic": "Counting π electrons",
-      "prompt": "Purine has two fused rings with four nitrogens. Three of the nitrogens are in C=N bonds, and one is bonded to hydrogen. How many π electrons do the four nitrogens supply in total?",
+      "prompt": "1,3,4-Thiadiazole is a flat, aromatic ring of two carbons, two nitrogens and one sulfur. Each nitrogen is in a C=N bond, and the sulfur has only single bonds. How many π electrons do the sulfur and the two nitrogens supply in total?",
       "options": {
-        "a": "4",
-        "b": "5",
+        "a": "3",
+        "b": "4",
         "c": "6",
         "d": "8"
       },
       "key": "b",
-      "hint": "Decide what each kind of nitrogen gives to the π system: one electron, or a whole lone pair.",
-      "explanation": "A nitrogen in a C=N bond gives one π electron and keeps its lone pair in the plane of the ring. The N–H nitrogen has no double bond, so it gives its lone pair, two electrons. The total is 3 × 1 + 2 = 5. The five ring carbons add one each, for 10 in all, which fits the 4n + 2 rule. The answer 8 counts a lone pair from every nitrogen.",
+      "hint": "For each atom, ask whether it is already part of a double bond. What does it give to the ring in each case?",
+      "explanation": "A nitrogen in a C=N bond gives one π electron and keeps its lone pair in the plane of the ring. The sulfur has no double bond, so it gives one lone pair, two electrons, and its other lone pair stays out of the π system. The total is 2 × 1 + 2 = 4. The two carbons add one each, for 6 in all, which fits the 4n + 2 rule. The answer 6 counts a lone pair from every one of the three atoms.",
       "sources": [
         "os_org_15_6",
-        "os_org_24_9"
+        "os_org_15_5"
       ]
     },
     {

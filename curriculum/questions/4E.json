@@ -291,19 +291,19 @@
       ]
     },
     {
-      "id": "4e.q.same_electrons_different_size",
+      "id": "4e.q.one_gains_one_loses",
       "topic": "periodic_table",
       "subtopic": "Sizes of ions",
-      "prompt": "S²⁻, Cl⁻, K⁺ and Ca²⁺ each have 18 electrons. Which one has the smallest radius?",
+      "prompt": "A neutral atom of X gains one electron, and a neutral atom of Y loses two. The ions X⁻ and Y²⁺ then have the same number of electrons. Which ion is larger, and why?",
       "options": {
-        "a": "S²⁻",
-        "b": "Cl⁻",
-        "c": "K⁺",
-        "d": "Ca²⁺"
+        "a": "X⁻, because its nucleus pulls on the electrons with fewer protons",
+        "b": "Y²⁺, because its nucleus has more protons",
+        "c": "Y²⁺, because its atom started with more electrons",
+        "d": "Neither, because ions with equal numbers of electrons are the same size"
       },
-      "key": "d",
-      "hint": "The electrons are the same in all four. What differs, and how does it act on them?",
-      "explanation": "With equal numbers of electrons, the number of protons decides the size. Calcium has 20 protons, the most of the four, so it pulls the same 18 electrons in closest. S²⁻ has only 16 protons and is the largest.",
+      "key": "a",
+      "hint": "How many protons does each nucleus have, compared with the electrons the ions share?",
+      "explanation": "If each ion has N electrons, X has N − 1 protons and Y has N + 2. The same number of electrons is pulled by three more protons in Y²⁺, so they are drawn in closer. X⁻ is the larger ion. When the electrons are equal in number, more protons make an ion smaller, not larger.",
       "sources": [
         "os_chem_6_5"
       ]

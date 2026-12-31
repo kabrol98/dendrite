@@ -213,19 +213,19 @@
       ]
     },
     {
-      "id": "2b.q.film_on_a_catheter",
+      "id": "2b.q.strain_without_slime",
       "topic": "bacterial_growth",
       "subtopic": "Biofilms",
-      "prompt": "An antibiotic kills a strain of bacteria floating in broth but not the same strain growing as a film on a catheter. When cells from the film are spread out in broth, the drug kills them again. What best explains the survival?",
+      "prompt": "A normal strain of bacteria makes a sticky matrix, and a mutant strain can't. A disinfectant kills floating cells of both strains equally well. Each strain is left to grow on plastic for two days, and then the disinfectant is added. What is the most likely result?",
       "options": {
-        "a": "The film's cells gained a lasting mutation for resistance",
-        "b": "The film's sticky matrix and slow growth protected the cells",
-        "c": "The film's cells turned into a different species of bacteria",
-        "d": "The film's cells had no cell walls for the drug to act on"
+        "a": "Both strains survive equally, because surfaces protect any cell",
+        "b": "More of the normal strain survives, because its matrix shields the cells",
+        "c": "More of the mutant strain survives, because the drug can't find a matrix",
+        "d": "Neither strain survives, because floating cells of both were killed"
       },
       "key": "b",
-      "hint": "The protection disappeared when the cells left the film. What does that rule out?",
-      "explanation": "In a film, a sticky matrix shields the cells, and slow growth makes them less sensitive to drugs that act on growing cells. Both protections are lost in broth. A lasting mutation would have stayed with the cells after they left the film.",
+      "hint": "What can the normal strain build on the plastic that the mutant can't?",
+      "explanation": "On a surface, the normal strain builds a biofilm. Its sticky matrix slows the disinfectant and shields the cells inside. The mutant can't build this shield, so its cells stay exposed. The test on floating cells doesn't predict the result, because floating cells of the normal strain have no film around them.",
       "sources": [
         "os_bio_22_4"
       ]
