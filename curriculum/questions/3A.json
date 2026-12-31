@@ -59,6 +59,11 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology"
     },
     {
+      "id": "os_ap_26_3",
+      "title": "Anatomy and Physiology 2e, 26.3 Electrolyte Balance",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-3-electrolyte-balance"
+    },
+    {
       "id": "os_bio_9_1",
       "title": "Biology 2e, 9.1 Signaling Molecules and Cellular Receptors",
       "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors"
@@ -283,7 +288,7 @@
       "id": "3a.q.uncorrected_steps",
       "topic": "nervous_system",
       "subtopic": "Brain regions and movement",
-      "prompt": "After a small stroke, a patient's muscles are at full strength and the patient can feel where each limb is. But steps that go wrong on uneven ground are no longer smoothly corrected. Damage to which structure fits best?",
+      "prompt": "After a small stroke, a patient's muscles are at full strength and the patient can feel where each limb is. But when a reach for a cup drifts off course, the movement is no longer smoothly corrected. Damage to which structure fits best?",
       "options": {
         "a": "The primary motor cortex, which starts voluntary movements",
         "b": "The spinal cord's anterior horn, which holds motor neurons",
@@ -292,7 +297,7 @@
       },
       "key": "d",
       "hint": "Strength and position sense are both intact. What must happen between sending a command and fixing its errors?",
-      "explanation": "Correcting a step means comparing what was commanded with what the body reports, and the cerebellum does this. Damage to the motor cortex or the anterior horn would weaken movement. Damage to the posterior columns would take away the feeling of where the limbs are.",
+      "explanation": "Correcting a movement means comparing what was commanded with what the body reports, and the cerebellum does this. Damage to the motor cortex or the anterior horn would weaken movement. Damage to the posterior columns would take away the feeling of where the limbs are.",
       "sources": [
         "os_ap_13_2"
       ]
@@ -580,12 +585,12 @@
       "id": "3a.q.lost_carrier",
       "topic": "steroids_and_terpenes",
       "subtopic": "Steroid transport",
-      "prompt": "A patient's blood contains very little of the protein that normally binds cortisol. The rate at which cortisol is released hasn't changed. What is the most likely effect on cortisol in the blood?",
+      "prompt": "A patient's blood contains very little of the protein that normally binds cortisol. The rate at which cortisol is released hasn't changed. What is the most likely effect on the half-life of total cortisol (bound plus unbound) in the blood?",
       "options": {
-        "a": "Its half-life lengthens, because unbound cortisol dissolves well in water",
-        "b": "Its half-life shortens, because binding normally protects it from breakdown",
-        "c": "Its half-life is unchanged, because the protein is needed only inside cells",
-        "d": "Its half-life is unchanged, because cortisol travels inside red blood cells"
+        "a": "It lengthens, because unbound cortisol dissolves well in water",
+        "b": "It shortens, because binding normally protects cortisol from breakdown",
+        "c": "It is unchanged, because the protein is needed only inside cells",
+        "d": "It is unchanged, because cortisol travels inside red blood cells"
       },
       "key": "b",
       "hint": "Compare how long steroid and amino acid hormones last in blood. What about their transport could explain it?",
@@ -657,16 +662,17 @@
       "prompt": "A person lacks the kidney enzyme that makes calcitriol, the active form of vitamin D. Their kidneys are otherwise normal, and parathyroid hormone (PTH) and its receptors work. Which effect of PTH is reduced the most?",
       "options": {
         "a": "Breakdown of bone matrix by osteoclasts",
-        "b": "Slowing of bone deposition by osteoblasts",
+        "b": "Loss of phosphate into the urine",
         "c": "Recovery of calcium by the kidney tubules",
         "d": "Absorption of calcium from food in the intestine"
       },
       "key": "d",
       "hint": "PTH acts on some organs directly and on another through a middleman. Which one needs the middleman?",
-      "explanation": "PTH raises calcium uptake from food indirectly: it makes the kidneys produce calcitriol, and calcitriol acts on the intestine. Without calcitriol, that effect is lost. PTH's effects on bone cells and on the kidney tubules don't wait for calcitriol, so they are still there.",
+      "explanation": "PTH raises calcium uptake from food indirectly: it makes the kidneys produce calcitriol, and calcitriol acts on the intestine. Without calcitriol, that effect is lost. PTH's effects on bone breakdown and on the kidney tubules don't wait for calcitriol, so they are still there.",
       "sources": [
         "os_bio_37_3",
-        "os_ap_17_5"
+        "os_ap_17_5",
+        "os_ap_26_3"
       ]
     },
     {
@@ -765,7 +771,7 @@
       "id": "3a.q.hormone_b_alone",
       "topic": "hormone_action",
       "subtopic": "Hormone interactions",
-      "prompt": "Fat cells release 2 units of fatty acids with hormone A, none with hormone B, and 14 units with A and B together. Which describes hormone B's effect best?",
+      "prompt": "Skin gland cells release 2 units of oil with hormone A, none with hormone B, and 14 units with A and B together. Which describes hormone B's effect best?",
       "options": {
         "a": "Antagonistic, because B does nothing on its own",
         "b": "Permissive, because B lets A have its full effect",

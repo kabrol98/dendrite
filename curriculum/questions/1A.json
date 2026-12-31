@@ -171,16 +171,16 @@
       "id": "1a.q.acid_treated_enzyme",
       "topic": "protein_structure",
       "subtopic": "Folding and denaturation",
-      "prompt": "An enzyme loses all activity in mildly acidic buffer. When the buffer is returned to neutral pH, activity comes back without any other protein being added. Which conclusion fits best?",
+      "prompt": "An enzyme unfolds completely and loses all activity in acidic buffer. When the buffer is returned to neutral pH, activity comes back without any other protein being added. Which conclusion fits best?",
       "options": {
         "a": "Its peptide bonds broke in acid and formed again at neutral pH",
-        "b": "Its shape was unchanged, because activity was only paused",
+        "b": "Its active site kept its shape while the rest of it unfolded",
         "c": "Its disulfide bonds were copied from another folded protein",
         "d": "Its sequence held enough information for it to fold again"
       },
       "key": "d",
       "hint": "Decide which level of structure must have survived for the shape to return.",
-      "explanation": "A mild change in pH disrupts the weak attractions that hold a protein's shape but leaves the amino acid sequence intact. Since nothing else was added, the intact chain was able to refold by itself. If peptide bonds had broken, there would be no simple way to rebuild the same sequence.",
+      "explanation": "Acid can disrupt the weak attractions that hold a protein's shape but leaves the amino acid sequence intact. Since nothing else was added, the intact chain was able to refold by itself. If peptide bonds had broken, there would be no simple way to rebuild the same sequence. A completely unfolded chain has no working active site left, which is why activity was lost.",
       "sources": [
         "os_org_26_9",
         "os_bio_3_4"

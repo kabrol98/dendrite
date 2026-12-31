@@ -170,16 +170,16 @@
       "id": "4d.q.echo_from_blood",
       "topic": "sound",
       "subtopic": "Doppler effect",
-      "prompt": "An ultrasound probe sends a pulse at 5.000 MHz into a vessel, where blood cells reflect it. The echo returns at 4.998 MHz. What does this show about the blood?",
+      "prompt": "An ultrasound probe sends a pulse at 5.000 MHz toward a flap of a heart valve, which reflects it. The echo returns at 4.998 MHz. What does this show about the flap?",
       "options": {
         "a": "It is moving toward the probe",
         "b": "It is absorbing energy from the pulse",
         "c": "It is moving away from the probe",
-        "d": "It carries sound more slowly than the tissue around it"
+        "d": "It carries sound more slowly than the blood around it"
       },
       "key": "c",
       "hint": "Compare the two frequencies. Are the returning waves more crowded together or more spread out?",
-      "explanation": "The echo has a lower frequency than the pulse, which happens when the reflector moves away from the source. The cells meet fewer waves each second, and as they recede they spread out the waves they send back. Absorbing energy makes an echo weaker, but it doesn't change the frequency this way. Nor does a change in sound speed.",
+      "explanation": "The echo has a lower frequency than the pulse, which happens when the reflector moves away from the source. The flap meets fewer waves each second, and as it recedes it spreads out the waves it sends back. Absorbing energy makes an echo weaker, but it doesn't change the frequency this way. Nor does a change in sound speed.",
       "sources": [
         "os_phys_17_4",
         "os_phys_17_7"
@@ -207,7 +207,7 @@
       "id": "4d.q.tightening_a_string",
       "topic": "sound",
       "subtopic": "Beats",
-      "prompt": "A guitar string and a 330 Hz tone sound together and give 4 beats per second. Tightening the string slightly raises its frequency, and the beats become faster. What was the string's original frequency?",
+      "prompt": "A guitar string and a 330 Hz tone sound together and give 4 beats per second. As the string is slowly tightened, its frequency rises, and the beats speed up from the start. What was the string's original frequency?",
       "options": {
         "a": "322 Hz",
         "b": "326 Hz",

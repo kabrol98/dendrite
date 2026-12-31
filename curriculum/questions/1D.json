@@ -199,7 +199,7 @@
       },
       "key": "a",
       "hint": "Think of a glucose polymer that people can digest and one that they can't. How do their links differ?",
-      "explanation": "The enzyme cuts α links and leaves β links alone. That is why people can digest starch but not cellulose, although both are made of glucose. Reversing the two would predict that people could digest cellulose. Reducing ability doesn't separate them, because neither long chain acts as a reducing sugar.",
+      "explanation": "The enzyme cuts α links and leaves β links alone. That is why people can digest starch but not cellulose, although both are made of glucose. Reversing the two would predict that people could digest cellulose. Reducing ability doesn't separate them, because each long chain has just one reducing end.",
       "sources": [
         "os_org_25_9"
       ]
@@ -321,15 +321,16 @@
       "prompt": "During a long fast, stored triglycerides supply carbon for new glucose through their glycerol but not through most of their fatty acids. Why?",
       "options": {
         "a": "Fatty acids can't enter cells, but glycerol can",
-        "b": "Fatty acids give acetyl CoA, which can't be made into glucose",
+        "b": "Fatty acids give acetyl CoA, which yields no net glucose",
         "c": "Fatty acids give pyruvate, which must be burned for ATP",
         "d": "Fatty acids give lactate, which can't be made into glucose"
       },
       "key": "b",
       "hint": "Compare what each part becomes with the starting materials gluconeogenesis can use.",
-      "explanation": "Burning fats yields acetyl CoA, and people have no net route from acetyl CoA to glucose. Glycerol is a three-carbon precursor that can be used. If fatty acids gave pyruvate or lactate, they could feed gluconeogenesis, because both are starting materials for it.",
+      "explanation": "Burning fats yields acetyl CoA. It brings two carbons into the citric acid cycle, and two carbons leave as CO₂, so the cycle gains nothing extra to build glucose from. Glycerol is a three-carbon precursor that can be used. If fatty acids gave pyruvate or lactate, they could feed gluconeogenesis, because both are starting materials for it.",
       "sources": [
-        "os_org_29_8"
+        "os_org_29_8",
+        "os_bio_7_3"
       ]
     },
     {
@@ -383,7 +384,7 @@
       },
       "key": "c",
       "hint": "Add the step before the cycle to one full turn of it.",
-      "explanation": "Pyruvate dehydrogenase gives 1 CO₂ and 1 NADH. One turn of the cycle gives 2 CO₂, 3 NADH and 1 FADH₂. The total is 3 CO₂, 4 NADH and 1 FADH₂. The answer with 2 CO₂ leaves out the first step, and the one with 6 CO₂ is for a whole glucose, which gives two pyruvates.",
+      "explanation": "Pyruvate dehydrogenase gives 1 CO₂ and 1 NADH. One turn of the cycle gives 2 CO₂, 3 NADH and 1 FADH₂. The total is 3 CO₂, 4 NADH and 1 FADH₂. The answer with 2 CO₂ leaves out the first step. The one with 6 CO₂ is for two pyruvates, and it doesn't include the NADH made earlier, in glycolysis.",
       "sources": [
         "os_bio_7_3"
       ]
@@ -604,7 +605,7 @@
       },
       "key": "c",
       "hint": "What goes into this cycle, and what comes out?",
-      "explanation": "Extra amino acids lose their amino groups when they are broken down, and this releases ammonium. The liver normally turns it into urea. With the cycle blocked, ammonium builds up and little urea is made. Both would rise if a healthy person simply broke down more protein or if the kidneys failed to clear them.",
+      "explanation": "Extra amino acids lose their amino groups when they are broken down, and this releases ammonium. The liver normally turns it into urea. With the cycle blocked, ammonium builds up and little urea is made. In a healthy baby, the same meal would mainly raise urea, because the working cycle would use up the extra ammonium.",
       "sources": [
         "os_ap_24_4"
       ]
@@ -640,7 +641,7 @@
         "d": "Blood glucose, because muscle can then burn more of it"
       },
       "key": "c",
-      "hint": "If the brain needs less glucose, which source of new glucose can the body draw on less?",
+      "hint": "Weeks into a fast, where does the body get the glucose that the brain still needs?",
       "explanation": "Glycogen runs out early, so later glucose must be newly made, partly from amino acids. When the brain uses ketone bodies, less glucose is needed and muscle protein is broken down more slowly. Fat isn't spared, because ketone bodies are made from it.",
       "sources": [
         "os_ap_24_5",
@@ -670,7 +671,7 @@
       "id": "1d.q.two_kinds_of_obesity",
       "topic": "fuel_integration",
       "subtopic": "Leptin and appetite",
-      "prompt": "One patient's fat cells make no leptin. Another patient makes leptin, but their brain's leptin receptors don't work. Both are obese. Who should eat less when given leptin?",
+      "prompt": "One patient's fat cells make no leptin. Another patient makes leptin, but their brain's leptin receptors don't work. Both have obesity. Who should eat less when given leptin?",
       "options": {
         "a": "Only the patient whose receptors don't work",
         "b": "Both, because each lacks leptin's signal",

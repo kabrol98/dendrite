@@ -86,19 +86,19 @@
   ],
   "questions": [
     {
-      "id": "1c.q.mixed_virus",
+      "id": "1c.q.two_altered_coats",
       "topic": "dna_as_genetic_material",
       "subtopic": "Genetic information",
-      "prompt": "Researchers build a virus with the protein coat of strain X and the nucleic acid of strain Y. It infects cells and new viruses are released. What will the new viruses have?",
+      "prompt": "A virus that infects bacteria is treated in one of two ways. Treatment 1 chemically alters the proteins of its coat. Treatment 2 changes the gene for the coat protein in its DNA. Both kinds of treated virus can still infect bacteria. Which will give rise to new viruses with altered coats?",
       "options": {
-        "a": "The coat and nucleic acid of strain Y",
-        "b": "The coat and nucleic acid of strain X",
-        "c": "The coat of X and nucleic acid of Y",
-        "d": "The coat of Y and nucleic acid of X"
+        "a": "Only treatment 2, because new coats are built from the gene",
+        "b": "Only treatment 1, because new coats are copied from the old coat",
+        "c": "Both, because the whole virus is copied inside the cell",
+        "d": "Neither, because the bacterium's genes supply the new coats"
       },
       "key": "a",
-      "hint": "Inside the host cell, what is used as the instructions for building new coats?",
-      "explanation": "Viral nucleic acid is copied in the host and also directs the making of coat proteins. The instructions here all come from strain Y, so both parts of the new viruses are strain Y. The X coat only helps the first virus deliver its contents. It isn't copied.",
+      "hint": "Follow each altered part after the virus attaches to a cell. What becomes of it?",
+      "explanation": "The virus puts its DNA into the cell, where it is copied and used to make new coat proteins. A changed gene therefore gives changed coats. The old coat isn't used as a pattern, so altering its proteins has no effect on the new viruses. The bacterium supplies ribosomes and energy, but the instructions for the coat come from the virus.",
       "sources": [
         "os_bio_14_1",
         "os_bio_21_2"
@@ -207,7 +207,7 @@
         "d": "3/4"
       },
       "key": "c",
-      "hint": "Knowing that the sibling is healthy removes one genotype. What is left?",
+      "hint": "List the genotypes these parents can produce. What does the sibling's good health tell you?",
       "explanation": "Both parents must be carriers, so their children are expected in the ratio 1 AA : 2 Aa : 1 aa. The healthy sibling can't be aa. Of the three remaining equal chances, two are Aa, which gives 2/3. An answer of 1/2 is the chance before we know the sibling is healthy.",
       "sources": [
         "os_bio_12_2"

@@ -47,7 +47,7 @@
       "id": "5c.q.reading_an_amino_acid_trace",
       "topic": "separations",
       "subtopic": "Identifying and measuring by chromatography",
-      "prompt": "A peptide is broken into its amino acids, which are separated on a column and colored with ninhydrin. A standard with 1 nmol of each amino acid was run the same way. The peptide's sample gives a peak at the time of the leucine standard, but with twice the total absorbance. What does it contain?",
+      "prompt": "A peptide is broken into its amino acids, which are separated on a column and colored with ninhydrin. A standard with 1 nmol of each amino acid was run the same way, and each one gave its own peak. The peptide's sample gives a peak at the time of the leucine standard, but with twice the total absorbance. What does this peak show?",
       "options": {
         "a": "1 nmol of leucine",
         "b": "2 nmol of leucine",
@@ -56,7 +56,7 @@
       },
       "key": "b",
       "hint": "The trace gives two readings for each peak: when it appears and how strong it is. What does each one tell you?",
-      "explanation": "On the same column, each amino acid comes out at a repeatable time, so the time identifies this one as leucine. The strength of the color shows how much there is, so twice the absorbance means twice as much, 2 nmol. The strength of the color measures amount. It doesn't measure the mass of the molecule.",
+      "explanation": "On the same column, each amino acid comes out at a repeatable time. In the standard each one had its own peak, so the time identifies this one as leucine. The strength of the color shows how much there is, so twice the absorbance means twice as much, 2 nmol. The color says nothing about the mass of the molecule.",
       "sources": [
         "os_org_26_5"
       ]
@@ -92,7 +92,7 @@
       },
       "key": "b",
       "hint": "The two salts must differ in a property such as solubility. What kind of stereoisomers would do that?",
-      "explanation": "Enantiomers have the same solubility, so crystallizing can't separate them. With one enantiomer of a chiral amine, the two acids give salts that aren't mirror images. They are diastereomers, with different properties, so one can crystallize first. Both acids do react with the amine. The amine works because its two salts differ, not because it picks one acid.",
+      "explanation": "Enantiomers have the same solubility in an achiral solvent, so ordinary crystallization usually can't separate them. With one enantiomer of a chiral amine, the two acids give salts that aren't mirror images. They are diastereomers, with different properties, so one can crystallize first. Both acids do react with the amine. The amine works because its two salts differ, not because it picks one acid.",
       "sources": [
         "os_org_5_8"
       ]

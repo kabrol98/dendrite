@@ -83,7 +83,7 @@
       },
       "key": "b",
       "hint": "One checkpoint inspects exactly the connection this drug prevents. What step does it guard?",
-      "explanation": "The M checkpoint holds the cell until the kinetochores of every chromatid pair are attached to fibers from opposite poles. With no attachment, the cell waits and cohesin keeps the chromatids together. Random sorting would require the cell to enter anaphase anyway, and preventing that is this checkpoint's job.",
+      "explanation": "Kinetochores with no fibers attached keep the M checkpoint switched on, so the cell waits before anaphase and cohesin keeps the sister chromatids together. Random sorting would require the cell to enter anaphase anyway. This checkpoint can miss some faulty attachments, but here there are none at all, so it holds the cell back.",
       "sources": [
         "os_bio_10_3",
         "os_bio_10_2"
@@ -130,7 +130,7 @@
       "id": "2c.q.anaphase_duration",
       "topic": "cell_division",
       "subtopic": "Timing the cell cycle",
-      "prompt": "On a slide of 500 embryo cells dividing out of step with one another, 15 are in anaphase. One full cell cycle takes 24 hours. About how long does anaphase last?",
+      "prompt": "A slide holds 500 embryo cells, and 15 of them are in anaphase. One full cell cycle takes 24 hours. Assume the cells are spread evenly through the cycle. About how long does anaphase last?",
       "options": {
         "a": "About 15 minutes",
         "b": "About 43 minutes",
@@ -138,7 +138,7 @@
         "d": "About 3 hours"
       },
       "key": "b",
-      "hint": "The share of cells caught in a stage matches the share of the cycle that stage takes.",
+      "hint": "If the cells are spread evenly, what does the share of cells in a stage tell you about its length?",
       "explanation": "15 of 500 cells is 3%, and 3% of 24 hours is 0.72 hours. Multiplying by 60 gives about 43 minutes. Reading 0.72 hours as 72 minutes skips that conversion, and 3 hours mistakes the percentage for a time.",
       "sources": [
         "os_bio_10_2"
@@ -148,16 +148,16 @@
       "id": "2c.q.actin_ring_blocked",
       "topic": "cell_division",
       "subtopic": "Cytokinesis",
-      "prompt": "A compound stops actin filaments from contracting but doesn't affect microtubules. What would treated animal cells look like after passing through mitosis?",
+      "prompt": "A compound stops the ring of actin and myosin from tightening but doesn't affect microtubules. What would treated animal cells look like after passing through mitosis?",
       "options": {
         "a": "One nucleus with doubled DNA, because chromatids can't separate",
         "b": "One cell stuck in metaphase, because chromosomes can't line up",
         "c": "Two cells with a nucleus each, because division needs only microtubules",
-        "d": "One cell with two nuclei, because the cleavage furrow can't form"
+        "d": "One cell with two nuclei, because the cleavage furrow can't finish"
       },
       "key": "d",
       "hint": "Separate the job of dividing the nucleus from the job of dividing the cytoplasm.",
-      "explanation": "Microtubules still pull the chromatids apart, so two nuclei form. Splitting the cytoplasm of an animal cell depends on a ring of actin that pinches the membrane inward, and that step fails. Chromatids that couldn't separate would point to a spindle problem, but the spindle is untouched.",
+      "explanation": "Microtubules still pull the chromatids apart, so two nuclei form. Splitting the cytoplasm of an animal cell depends on a ring of actin, which myosin tightens to pinch the membrane inward, and that step fails. Chromatids that couldn't separate would point to a spindle problem, but the spindle is untouched.",
       "sources": [
         "os_bio_10_2"
       ]
@@ -202,16 +202,16 @@
       "id": "2c.q.silent_growth_factors",
       "topic": "development",
       "subtopic": "Cell signaling",
-      "prompt": "In an early vertebrate embryo, growth factors tell cells at the edge of the ectoderm what to become. A drug blocks these signals. What should the ectoderm form?",
+      "prompt": "In an early vertebrate embryo, growth factors tell cells at the edge of the ectoderm what to become. Researchers spread the same growth factors over the whole ectoderm before any neural tissue forms. What should the ectoderm form?",
       "options": {
         "a": "Extra epidermis and little neural tissue",
         "b": "Muscle and bone instead of ectoderm tissues",
         "c": "No tissue, because all of its cells die",
         "d": "Extra neural tissue and little epidermis"
       },
-      "key": "d",
+      "key": "a",
       "hint": "Two tissues come from this layer. Which one needs the signal, and which forms without it?",
-      "explanation": "The growth factors make cells at the edge become epidermis. Cells that don't get this signal become neural tissue. With the signals blocked, the edge cells follow the neural path too. Muscle and bone come from the mesoderm, a different layer.",
+      "explanation": "The growth factors make cells at the edge become epidermis. Cells in the center don't normally get this signal, and they become neural tissue. With the signal everywhere, the center should follow the epidermis path too. Muscle and bone come from the mesoderm, a different layer.",
       "sources": [
         "os_bio_43_7"
       ]
@@ -246,7 +246,7 @@
         "d": "They are already nerve cells and need no further change"
       },
       "key": "c",
-      "hint": "Both sources can make nerve cells. How would the patient's body react to each?",
+      "hint": "Both sources can make nerve cells. What is different about where they come from?",
       "explanation": "The reprogrammed cells come from the patient, so the immune system is less likely to treat them as foreign. Donor cells may be rejected. The two types have a similar range of possible fates. Reprogramming doesn't remove genes, and the cells must still be guided to become neurons.",
       "sources": [
         "os_ap_3_6"
@@ -368,7 +368,7 @@
       "id": "2c.q.granules_stay_put",
       "topic": "embryogenesis",
       "subtopic": "Blocking extra sperm",
-      "prompt": "In a mutant egg, the first sperm changes the membrane voltage normally, but the cortical granules can't release their contents. What is most likely?",
+      "prompt": "In a mutant sea urchin egg, the first sperm changes the membrane voltage normally, but the cortical granules can't release their contents. What is most likely?",
       "options": {
         "a": "Extra sperm enter at once but are blocked later",
         "b": "Extra sperm are blocked at first but may enter later",
@@ -376,10 +376,11 @@
         "d": "The first sperm enters but can't deliver its nucleus"
       },
       "key": "b",
-      "hint": "The egg has a fast defense and a slow one. Which is still working, and how long does it last?",
-      "explanation": "The voltage change stops other sperm almost at once, but it lasts only about a minute. The granules normally provide the lasting block by removing sperm receptors and changing the egg's coat. Without them, more sperm can enter once the fast block fades. The embryo would then have too many chromosome sets.",
+      "hint": "Each of these two events guards the egg against extra sperm. When does each one act, and for how long?",
+      "explanation": "The voltage change stops other sperm almost at once, but it soon fades. The granules normally provide the lasting block: their contents help turn the egg's outer coat into a barrier that sperm can't cross. Without them, more sperm can enter once the fast block is gone. The embryo would then have too many chromosome sets.",
       "sources": [
-        "os_ap_28_1"
+        "os_ap_28_1",
+        "os_bio_43_6"
       ]
     },
     {

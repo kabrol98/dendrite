@@ -2,7 +2,7 @@
 
 One JSON file per content category in [`questions/`](questions), such as `1A.json`. The whole folder ships with the app, so put nothing else in it. If it is empty, the app shows no way into study sessions.
 
-Aim for 5 questions per broad topic. A broad topic is one whose `parent` in [`syllabus.json`](syllabus.json) is a category; there are 139.
+Aim for 5 questions per broad topic. A broad topic is one whose `parent` in [`syllabus.json`](syllabus.json) is a category; there are 139. What has been checked, and what hasn't, is in the [review sheet](questions_review.md).
 
 ## Format
 

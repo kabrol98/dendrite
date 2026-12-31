@@ -112,7 +112,7 @@
       },
       "key": "c",
       "hint": "One quantity depends only on the end points. The other is an area on the graph.",
-      "explanation": "Internal energy depends only on the state of the gas, and both routes share the same start and end, so its change is the same. Work is the area under the curve, so the higher route does more. Route A must also take in more heat to cover the extra work.",
+      "explanation": "Internal energy depends only on the state of the gas, and both routes share the same start and end, so its change is the same. Work is the area under the curve, so the higher route does more. To cover the extra work, route A must take in more heat than route B, or give off less.",
       "sources": [
         "os_phys_15_1",
         "os_phys_15_2"
@@ -131,7 +131,7 @@
       },
       "key": "b",
       "hint": "The second law makes a claim about more than the water itself.",
-      "explanation": "The second law requires the entropy of the universe to rise, not that of every system. Freezing gives off heat, and at −10 °C this raises the entropy of the surroundings by more than the water's falls. Ice is still the more ordered phase, so its entropy is lower than that of the liquid.",
+      "explanation": "When a change happens on its own, the second law requires the entropy of the universe to rise, not that of every system. Freezing gives off heat, and at −10 °C this raises the entropy of the surroundings by more than the water's falls. Ice is still the more ordered phase, so its entropy is lower than that of the liquid.",
       "sources": [
         "os_chem_16_3",
         "os_chem_16_2"
@@ -250,7 +250,7 @@
       "id": "5e.q.product_switches_on_warming",
       "topic": "reaction_kinetics",
       "subtopic": "Kinetic and thermodynamic control",
-      "prompt": "A starting material can form product P or product Q. At low temperature the mixture is mostly P. When that mixture is warmed under the same reaction conditions, it slowly becomes mostly Q. What does this show?",
+      "prompt": "A starting material can form product P or product Q. At low temperature, where the reactions hardly reverse, the mixture is mostly P. When it is warmed, both reactions become reversible, and the mixture slowly settles at mostly Q. What does this show?",
       "options": {
         "a": "P forms faster, but Q is more stable",
         "b": "P forms faster and is also more stable",
@@ -259,7 +259,7 @@
       },
       "key": "a",
       "hint": "One temperature shows which product wins a race. The other shows which wins at equilibrium.",
-      "explanation": "At low temperature the reactions don't reverse, so the product that forms faster dominates. Warming makes them reversible, and the mixture shifts toward the more stable product. If P were also more stable, warming wouldn't turn it into Q.",
+      "explanation": "At low temperature the reactions hardly reverse, so the product that forms faster dominates. Warming lets the mixture reach equilibrium, where the more stable product dominates. If P were also more stable under the warm conditions, warming wouldn't turn it into Q.",
       "sources": [
         "os_org_14_3"
       ]
@@ -277,7 +277,7 @@
       },
       "key": "c",
       "hint": "Put the concentrations into the same expression used for K. How does the result compare with K?",
-      "explanation": "Q = (0.10 × 0.30)/0.50 = 0.060, which is greater than K. There is too much product for equilibrium, so Y and Z combine to form X until Q falls to 0.040. Having more X than Y or Z doesn't decide the direction. With a K this small, X should be the largest amount.",
+      "explanation": "Q = (0.10 × 0.30)/0.50 = 0.060, which is greater than K. There is too much product for equilibrium, so Y and Z combine to form X until Q falls to 0.040. Having more X than Y or Z doesn't decide the direction. Only the comparison of Q with K does.",
       "sources": [
         "os_chem_16_4"
       ]

@@ -188,7 +188,7 @@
         "d": "The fluid holds cells that crowd the sparse culture"
       },
       "key": "a",
-      "hint": "What could the cells release that would tell them how many others are nearby?",
+      "hint": "What could still be in the fluid after filtering, and why would the number of cells matter?",
       "explanation": "Many bacteria release signal molecules. When the cells are crowded, the signal reaches a level that turns certain genes on. Adding it to sparse cells makes them act as if they were crowded. They already have the toxin gene, since they make the toxin when crowded.",
       "sources": [
         "os_bio_9_4"
@@ -253,7 +253,7 @@
       "id": "2b.q.passes_a_fine_filter",
       "topic": "bacterial_genetics",
       "subtopic": "Gene transfer",
-      "prompt": "Two bacterial strains grow on either side of a filter whose pores are too small for bacteria. A gene still moves from one strain to the other, even with an enzyme present that destroys free DNA. What most likely carried it?",
+      "prompt": "Fluid from a culture of resistant bacteria is passed through a filter that holds back all cells. An enzyme then destroys any free DNA in it. When the fluid is mixed with sensitive bacteria, a few of them become resistant. What most likely carried the gene?",
       "options": {
         "a": "A pilus",
         "b": "Naked DNA",
@@ -262,7 +262,7 @@
       },
       "key": "d",
       "hint": "Which carrier is small enough for the pores and also shields the DNA inside it?",
-      "explanation": "Phages are much smaller than bacteria, and their protein coat protects the DNA they carry from the enzyme. This kind of transfer is transduction. Naked DNA would have been destroyed. Transfer through a pilus needs the cells to touch, and the filter prevents that.",
+      "explanation": "Phages are much smaller than bacteria, and their protein coat protects the DNA they carry from the enzyme. This kind of transfer is transduction. Naked DNA would have been destroyed. Transfer through a pilus needs a living donor cell to touch the other cell, and the filter removed the donors.",
       "sources": [
         "os_bio_22_2",
         "os_bio_21_1"
@@ -317,7 +317,7 @@
         "d": "The resistance gene was destroyed by the missing antibiotic"
       },
       "key": "c",
-      "hint": "Where else besides the chromosome can a bacterium keep genes?",
+      "hint": "What could a cell lose without any change to its chromosome or its growth?",
       "explanation": "Plasmids are separate from the chromosome and often carry helpful extra genes, such as those for resistance. Cells can live without one when the drug is absent, so cells that lose it aren't at a disadvantage. If the gene were needed for growth, the sensitive cells would do poorly.",
       "sources": [
         "os_bio_22_2",
@@ -427,7 +427,7 @@
         "d": "It divides by fission inside the brain cells"
       },
       "key": "c",
-      "hint": "Without nucleic acid, the agent has no genes. What could it act on that the brain already makes?",
+      "hint": "What does the test rule out about the agent, and what is left that could spread?",
       "explanation": "An infectious agent made only of protein is a prion. It is a misfolded form of a protein that brain cells normally make, and it converts normal copies to the abnormal shape. Viruses and bacteria both need nucleic acid, so destroying it would have stopped them.",
       "sources": [
         "os_bio_21_4"
@@ -491,7 +491,7 @@
       "id": "2b.q.name_the_domain",
       "topic": "prokaryotic_cells",
       "subtopic": "Bacteria and archaea",
-      "prompt": "A newly found microbe has no nucleus and a circular chromosome. Its membrane lipids are joined to glycerol by ether bonds, and it has several kinds of RNA polymerase. Where does it belong?",
+      "prompt": "A newly found microbe has no nucleus and a circular chromosome. Its membrane lipids are joined to glycerol by ether bonds, and its RNA polymerase closely resembles the one that makes mRNA in eukaryotes. Where does it belong?",
       "options": {
         "a": "Bacteria",
         "b": "Eukarya",
@@ -500,7 +500,7 @@
       },
       "key": "c",
       "hint": "Two of these features only rule out eukaryotes. What do the other two tell you?",
-      "explanation": "Having no nucleus shows that the microbe is a prokaryote. Ether-linked lipids and several RNA polymerases are typical of archaea. Bacteria have ester-linked lipids and a single RNA polymerase. A circular chromosome doesn't help, because it is common in both groups.",
+      "explanation": "Having no nucleus shows that the microbe is a prokaryote. Ether-linked lipids and an RNA polymerase like the eukaryotic one are typical of archaea. Bacteria have ester-linked lipids and a simpler RNA polymerase. A circular chromosome doesn't help, because it is common in both groups.",
       "sources": [
         "os_bio_22_2"
       ]

@@ -262,7 +262,7 @@
         "d": "A person who stares at a green square then sees a reddish one"
       },
       "key": "d",
-      "hint": "One theory is about three kinds of receptor. The other is about pairs. Which finding shows two colors working against each other?",
+      "hint": "For each finding, ask whether having three kinds of cone is enough to explain it.",
       "explanation": "In opponent-process theory, some cells are excited by one color of a pair and inhibited by the other, so staring at green is followed by a sense of red. Mixing three lights and missing a cone type both follow from having three kinds of cone, which is the trichromatic theory. Both theories hold, at different stages of the visual system.",
       "sources": [
         "os_psy_5_3"
@@ -345,16 +345,16 @@
       "id": "6a.q.who_gets_an_implant",
       "topic": "hearing",
       "subtopic": "Types of hearing loss",
-      "prompt": "A cochlear implant turns sound into electrical signals that stimulate the auditory nerve directly. Which cause of deafness is it best suited to?",
+      "prompt": "Two people are deaf. When a small electrical pulse is applied near the auditory nerve, the first person hears a click and the second hears nothing. A cochlear implant turns sound into electrical signals that stimulate this nerve. Who is more likely to be helped by one?",
       "options": {
-        "a": "Loss of the hair cells in the cochlea",
-        "b": "Loss of the auditory nerve on both sides",
-        "c": "Damage to the auditory cortex on both sides",
-        "d": "Wax that completely blocks the ear canal"
+        "a": "The first, because their auditory nerve can still carry signals",
+        "b": "The second, because the implant takes the place of the auditory nerve",
+        "c": "Both equally, because an implant works for any cause of deafness",
+        "d": "Neither, because an implant needs working hair cells"
       },
       "key": "a",
       "hint": "What does the implant replace, and what must still be working after that point?",
-      "explanation": "The implant does the job of the hair cells, turning sound into nerve signals. It helps only if the nerve and the brain can carry and use those signals, so losing either one rules it out. A blocked ear canal is a problem with carrying sound to a cochlea that still works, and clearing it is a far simpler answer.",
+      "explanation": "The implant does the job of the hair cells, turning sound into nerve signals. It helps only if the nerve and the brain can carry and use those signals. Hearing a click shows that this route still works in the first person. The second person's silence suggests that it doesn't, and the implant can't replace the nerve.",
       "sources": [
         "os_psy_5_4"
       ]
@@ -363,7 +363,7 @@
       "id": "6a.q.two_points_or_one",
       "topic": "other_senses",
       "subtopic": "Touch acuity",
-      "prompt": "Two pin tips set 5 mm apart feel like two points on a fingertip but like one point on the back. What best explains this?",
+      "prompt": "A person's fingertip can feel each raised dot in a braille letter. Pressed against their back, the same letter feels like a single bump. What best explains this?",
       "options": {
         "a": "The skin of the back has no receptors that respond to light touch",
         "b": "On the back, each touch neuron covers a larger area of skin",
@@ -371,8 +371,8 @@
         "d": "The skin of the fingertip adapts more quickly to steady touch"
       },
       "key": "b",
-      "hint": "To feel two points, two separate neurons need to report. When would a single neuron catch both tips?",
-      "explanation": "Two tips are felt as one when both land in the area covered by one sensory receptor. On the back those areas are large and receptors are sparse, so 5 mm isn't enough. On the fingertip they are small and packed together. The back does respond to touch, or the person wouldn't feel even one point.",
+      "hint": "What does it take for two nearby dots to be reported as separate?",
+      "explanation": "Two dots are felt as one when both land in the area covered by one sensory receptor. On the back those areas are large and receptors are sparse, so the dots blend together. On the fingertip they are small and packed together. The back does respond to touch, or the person wouldn't feel even one bump.",
       "sources": [
         "os_bio_36_2"
       ]
@@ -474,7 +474,7 @@
       "id": "6a.q.evenly_spaced_tiles",
       "topic": "perception",
       "subtopic": "Gestalt principles",
-      "prompt": "Square tiles of the same size are laid in a grid with equal gaps in every direction. Every other column is blue, and the rest are white. People report seeing vertical stripes. Which principle explains this best?",
+      "prompt": "Round and square buttons of the same width are laid in a grid with equal gaps in every direction. Every other column is round, and the rest are square. People report seeing vertical stripes. Which principle explains this best?",
       "options": {
         "a": "Similarity",
         "b": "Proximity",
@@ -482,8 +482,8 @@
         "d": "Figure and ground"
       },
       "key": "a",
-      "hint": "What makes the tiles in one column belong together more than the tiles in one row?",
-      "explanation": "The tiles in a column share a color, and we tend to group things that look alike. Proximity groups things that are close together, but the gaps here are equal in every direction, so spacing favors neither rows nor columns. Closure would mean filling in missing parts of a shape, and nothing is missing.",
+      "hint": "What makes the buttons in one column belong together more than the buttons in one row?",
+      "explanation": "The buttons in a column share a shape, and we tend to group things that look alike. Proximity groups things that are close together, but the gaps here are equal in every direction, so spacing favors neither rows nor columns. Closure would mean filling in missing parts of a shape, and nothing is missing.",
       "sources": [
         "os_psy_5_6"
       ]
@@ -500,7 +500,7 @@
         "d": "Distant houses take up less space than near ones"
       },
       "key": "b",
-      "hint": "Which of these needs a comparison between two images?",
+      "hint": "Picture the same landscape as a flat photograph. Which of these cues would still be there?",
       "explanation": "Comparing two slightly different views takes two eyes, so that cue is gone. This is binocular disparity. Overlap, converging lines and relative size all work with one eye, which is also why a flat photograph can show depth.",
       "sources": [
         "os_psy_5_3"
@@ -547,15 +547,15 @@
       "id": "6a.q.counting_red_cars",
       "topic": "attention",
       "subtopic": "Inattentional blindness",
-      "prompt": "A passenger is counting red cars in traffic. Asked afterward, they never noticed a person in a chicken suit who stood in full view at a crossing. Which explanation fits best?",
+      "prompt": "A passenger is counting red cars in traffic. Asked afterward, they never noticed a hot-air balloon that hung low over the road in full view. Which explanation fits best?",
       "options": {
-        "a": "Sensory adaptation, because the costume had been in view for so long",
+        "a": "Sensory adaptation, because the balloon had been in view for so long",
         "b": "Inattentional blindness, because attention was fixed on the counting",
-        "c": "A subliminal stimulus, because the costume was below the threshold for sight",
+        "c": "A subliminal stimulus, because the balloon was below the threshold for sight",
         "d": "The blind spot, because the image fell where the retina has no receptors"
       },
       "key": "b",
-      "hint": "The person was easy to see. What was the passenger's attention doing at the time?",
+      "hint": "What does noticing something take, besides a clear image of it on the retina?",
       "explanation": "Attending closely to one thing can make us miss another that is plainly visible. That is inattentional blindness. A subliminal stimulus is too weak to be noticed, and this one wasn't weak. The blind spot is small, and with both eyes open each eye covers the other's.",
       "sources": [
         "os_psy_5_1",
@@ -566,16 +566,16 @@
       "id": "6a.q.red_hat_and_alarm",
       "topic": "attention",
       "subtopic": "What directs attention",
-      "prompt": "At a crowded station, you scan the faces for a friend who said they'd wear a red hat. Suddenly an alarm goes off, and you turn toward it without meaning to. Which describes the two shifts of attention?",
+      "prompt": "You are checking a report for missing commas. Suddenly a light on your desk phone starts to flash, and you look up at it without meaning to. Which describes the two shifts of attention?",
       "options": {
-        "a": "The search is bottom-up, and the response to the alarm is top-down",
+        "a": "The search is bottom-up, and the glance at the light is top-down",
         "b": "Both are top-down, because both depend on your goals",
         "c": "Both are bottom-up, because both depend on your senses",
-        "d": "The search is top-down, and the response to the alarm is bottom-up"
+        "d": "The search is top-down, and the glance at the light is bottom-up"
       },
       "key": "d",
       "hint": "For each shift, ask what is in charge: your own goal, or something in the environment?",
-      "explanation": "Looking for a red hat is deliberate and guided by what you know, so it is top-down. The alarm grabs your attention whatever you were trying to do, so it is bottom-up. Both do use the senses, but the terms describe what drives the process.",
+      "explanation": "Looking for missing commas is deliberate and guided by what you know, so it is top-down. The flashing light grabs your attention whatever you were trying to do, so it is bottom-up. Both do use the senses, but the terms describe what drives the process.",
       "sources": [
         "os_psy_5_1"
       ]
@@ -602,16 +602,16 @@
       "id": "6a.q.control_group_needed",
       "topic": "attention",
       "subtopic": "Inattentional blindness",
-      "prompt": "Half the people who watch a video while counting jumps fail to notice an umbrella that crosses the screen. Which extra result would best show that attention is the cause, and not that the umbrella is hard to see?",
+      "prompt": "Half the people who count road signs in a driving simulator fail to notice a deer standing beside the road. Which extra result would best show that attention is the cause, and not that the deer is hard to see?",
       "options": {
-        "a": "People who count jumps in a second video make few errors",
-        "b": "People who missed the umbrella have normal color vision",
-        "c": "People who watch without counting nearly all notice it",
-        "d": "People who saw the umbrella recall it correctly a week later"
+        "a": "People who count signs on a second drive make few errors",
+        "b": "People who missed the deer have normal color vision",
+        "c": "People who take the drive without counting nearly all notice it",
+        "d": "People who saw the deer recall it correctly a week later"
       },
       "key": "c",
-      "hint": "Keep the video the same. Which single thing would you change to test the role of attention?",
-      "explanation": "If people notice the umbrella once the counting task is removed, it must be easy to see, and the task is what hid it. Normal color vision doesn't show that this umbrella is visible in this video. Counting accurately shows that people did the task, but it leaves out the comparison with people who weren't occupied.",
+      "hint": "Keep the drive the same. Which single thing would you change to test the role of attention?",
+      "explanation": "If people notice the deer once the counting task is removed, it must be easy to see, and the task is what hid it. Normal color vision doesn't show that this deer is easy to see on this drive. Counting accurately shows that people did the task, but it leaves out the comparison with people who weren't occupied.",
       "sources": [
         "os_psy_5_1"
       ]

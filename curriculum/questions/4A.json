@@ -124,9 +124,9 @@
       "url": "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines"
     },
     {
-      "id": "os_phys_9_6",
-      "title": "College Physics 2e, 9.6 Forces and Torques in Muscles and Joints",
-      "url": "https://openstax.org/books/college-physics-2e/pages/9-6-forces-and-torques-in-muscles-and-joints"
+      "id": "os_phys_10_3",
+      "title": "College Physics 2e, 10.3 Dynamics of Rotational Motion: Rotational Inertia",
+      "url": "https://openstax.org/books/college-physics-2e/pages/10-3-dynamics-of-rotational-motion-rotational-inertia"
     },
     {
       "id": "os_phys_16_3",
@@ -312,7 +312,7 @@
         "a": "It halves",
         "b": "It stays the same",
         "c": "It doubles",
-        "d": "It becomes four times as large"
+        "d": "It quadruples"
       },
       "key": "d",
       "hint": "What force does it take to keep something moving in a circle, and how does speed enter that formula?",
@@ -379,19 +379,20 @@
     {
       "id": "4a.q.weight_near_the_wrist",
       "topic": "mechanical_equilibrium",
-      "subtopic": "Muscles as levers",
-      "prompt": "A forearm is held level. A muscle pulls straight up on it 4.0 cm from the elbow, and a 20 N weight sits 30 cm from the elbow. Ignoring the weight of the forearm, how hard must the muscle pull?",
+      "subtopic": "Levers and torque",
+      "prompt": "A light, level bracket is hinged to a wall. A cable pulls straight up on it 5.0 cm from the hinge, and a 20 N lamp hangs 40 cm from the hinge. Ignoring the weight of the bracket, how hard must the cable pull?",
       "options": {
-        "a": "2.7 N",
+        "a": "2.5 N",
         "b": "20 N",
-        "c": "150 N",
-        "d": "600 N"
+        "c": "160 N",
+        "d": "800 N"
       },
       "key": "c",
-      "hint": "Take the elbow as the pivot and compare how far each force is from it.",
-      "explanation": "Torques about the elbow must balance: F × 4.0 cm = 20 N × 30 cm, so F = 150 N. The muscle attaches much closer to the joint than the load, so it must pull much harder than the load does. The value 2.7 N comes from inverting the ratio of the distances.",
+      "hint": "Take the hinge as the pivot and compare how far each force is from it.",
+      "explanation": "Torques about the hinge must balance: F × 5.0 cm = 20 N × 40 cm, so F = 160 N. The cable is attached much closer to the hinge than the lamp, so it must pull much harder than the lamp's weight. The value 2.5 N comes from inverting the ratio of the distances.",
       "sources": [
-        "os_phys_9_6"
+        "os_phys_9_2",
+        "os_phys_9_4"
       ]
     },
     {
@@ -425,9 +426,10 @@
       },
       "key": "d",
       "hint": "There are two conditions to test. Which way does each push try to turn the wheel?",
-      "explanation": "The pushes are equal and opposite, so the net force is zero. But each one turns the wheel counterclockwise, so their torques add instead of canceling, and the wheel's rotation speeds up. Zero net force is needed for equilibrium but isn't enough without zero net torque.",
+      "explanation": "The pushes are equal and opposite, so the net force is zero. But each one turns the wheel counterclockwise, so their torques add instead of canceling and give the wheel an angular acceleration. Zero net force is needed for equilibrium but isn't enough without zero net torque.",
       "sources": [
-        "os_phys_9_1"
+        "os_phys_9_1",
+        "os_phys_10_3"
       ]
     },
     {
@@ -481,7 +483,7 @@
       },
       "key": "b",
       "hint": "Find the kinetic energy before and after, then subtract in the right order.",
-      "explanation": "Net work equals the change in kinetic energy: ½(2.0)(3.0²) − ½(2.0)(5.0²) = 9 − 25 = −16 J. It is negative because the cart lost energy. The value −4.0 J comes from squaring the change in speed, but each speed must be squared before subtracting.",
+      "explanation": "Net work equals the change in kinetic energy: ½(2.0)(3.0²) − ½(2.0)(5.0²) = 9 − 25 = −16 J. It is negative because the cart lost energy. The value −4.0 J comes from squaring the change in speed and then adding a minus sign, but each speed must be squared before subtracting.",
       "sources": [
         "os_phys_7_2"
       ]
@@ -498,7 +500,7 @@
         "d": "The force is the same, and so is the work"
       },
       "key": "a",
-      "hint": "A frictionless machine can't change the energy the job needs. What does it trade?",
+      "hint": "Find the energy the drum gains on each route. Then ask how far each push has to act.",
       "explanation": "Either way the drum gains 300 N × 1.0 m = 300 J. The ramp spreads that work over 3.0 m, so the push is 300 J ÷ 3.0 m = 100 N. A machine can reduce the force, but only by making it act over a longer distance, so the work isn't reduced.",
       "sources": [
         "os_phys_9_5"
@@ -517,10 +519,11 @@
       },
       "key": "a",
       "hint": "For which of these forces does the work depend only on where the crate starts and ends?",
-      "explanation": "Friction always acts against the motion, so its work grows with the length of the path. Gravity is conservative: its work depends only on the change in height, and here that is zero on both routes. Friction isn't conservative, so sharing the same start and end points doesn't make its work equal.",
+      "explanation": "Friction always acts against the motion, so its work is negative, and the size of that work grows with the length of the path. Gravity is conservative: its work depends only on the change in height, and here that is zero on both routes. Friction isn't conservative, so sharing the same start and end points doesn't make its work equal.",
       "sources": [
         "os_phys_7_5",
-        "os_phys_7_4"
+        "os_phys_7_4",
+        "os_phys_7_2"
       ]
     },
     {
@@ -536,7 +539,7 @@
       },
       "key": "d",
       "hint": "Write the energy at the top equal to the energy at the bottom. Which quantities cancel?",
-      "explanation": "Without friction, mgh becomes ½mv². The mass cancels, leaving a speed that depends only on the drop in height. The adult does gain more energy, but it is shared by more mass, so the speed is the same. A steeper slide gets there sooner, not faster.",
+      "explanation": "Without friction, mgh becomes ½mv². The mass cancels, leaving a speed that depends only on the drop in height. The adult does gain more energy, but it is shared by more mass, so the speed is the same. The shape of a slide can change how long the trip takes, but not the speed at the bottom.",
       "sources": [
         "os_phys_7_3"
       ]

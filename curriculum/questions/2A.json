@@ -19,9 +19,9 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects"
     },
     {
-      "id": "os_bio_4_3",
-      "title": "Biology 2e, 4.3 Eukaryotic Cells",
-      "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      "id": "os_ap_9_4",
+      "title": "Anatomy and Physiology 2e, 9.4 Synovial Joints",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints"
     },
     {
       "id": "os_bio_4_4",
@@ -54,9 +54,9 @@
       "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
     },
     {
-      "id": "os_bio_22_2",
-      "title": "Biology 2e, 22.2 Structure of Prokaryotes: Bacteria and Archaea",
-      "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+      "id": "os_bio_23_1",
+      "title": "Biology 2e, 23.1 Eukaryotic Origins",
+      "url": "https://openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins"
     },
     {
       "id": "os_bio_33_2",
@@ -124,7 +124,7 @@
         "d": "It speeds up, because more Na⁺ gathers inside the cell"
       },
       "key": "b",
-      "hint": "The carrier itself doesn't use ATP. Where does the energy for moving glucose uphill come from?",
+      "hint": "Where does the energy for moving glucose uphill come from?",
       "explanation": "Na⁺ flowing down its gradient pulls glucose in. The pump keeps that gradient steep by sending Na⁺ back out. When it stops, Na⁺ builds up inside and the driving force fades. The carrier is intact, but it needs the gradient to move glucose uphill.",
       "sources": [
         "os_bio_5_3"
@@ -241,22 +241,22 @@
       ]
     },
     {
-      "id": "2a.q.antibiotic_side_effect",
+      "id": "2a.q.lost_mitochondria",
       "topic": "organelles",
       "subtopic": "Origin of mitochondria",
-      "prompt": "An antibiotic blocks bacterial ribosomes but not the ribosomes in human cytosol. In human cells, it also slows protein synthesis inside mitochondria. What best explains this?",
+      "prompt": "A drug makes a group of human cells break down all of their mitochondria. The cells survive for a while on a sugar-rich medium, and their nuclei are unharmed. The drug is then removed, but no mitochondria ever reappear. What best explains this?",
       "options": {
-        "a": "Mitochondria import their ribosomes from the cytosol",
-        "b": "Mitochondria are often infected with bacteria",
-        "c": "Mitochondria descend from bacteria and have similar ribosomes",
-        "d": "Mitochondria supply the ATP that the antibiotic uses up"
+        "a": "The Golgi makes new mitochondria only when it is short of ATP",
+        "b": "The nucleus stops making RNA whenever mitochondria are missing",
+        "c": "New mitochondria come only from the division of existing ones",
+        "d": "Mitochondria enter cells only from the fluid around them"
       },
       "key": "c",
-      "hint": "Why would these ribosomes be more like those of a bacterium than those in the same cell's cytosol?",
-      "explanation": "Mitochondria are thought to come from bacteria that were taken in by an early host cell. They still have their own DNA and ribosomes, and these resemble the bacterial kind enough for the drug to act on them. If they used ribosomes from the cytosol, the drug wouldn't affect them.",
+      "hint": "How does a cell that already has some mitochondria get more of them?",
+      "explanation": "Mitochondria grow and divide on their own, so each new one comes from an earlier one. The cell can't build one from scratch, even with a healthy nucleus. The Golgi sorts and packages products from the ER, but it doesn't make mitochondria.",
       "sources": [
-        "os_bio_4_3",
-        "os_bio_22_2"
+        "os_bio_23_1",
+        "os_bio_4_4"
       ]
     },
     {
@@ -393,7 +393,7 @@
       "id": "2a.q.torn_cartilage",
       "topic": "epithelial_and_connective_tissue",
       "subtopic": "Connective tissue repair",
-      "prompt": "Torn knee cartilage heals much more slowly than a broken bone. Which difference between the tissues best explains this?",
+      "prompt": "Damaged articular cartilage, the smooth layer that covers the ends of bones in a joint, heals much more slowly than a broken bone. Which difference between the tissues best explains this?",
       "options": {
         "a": "Cartilage has no living cells, so nothing can build new matrix",
         "b": "Cartilage is an epithelium, so its cells can't make any matrix",
@@ -402,9 +402,10 @@
       },
       "key": "d",
       "hint": "What does healing tissue need delivered, and how does it get there?",
-      "explanation": "Repair needs a steady supply of nutrients. Bone has blood vessels running through it, but cartilage has none, so nutrients must diffuse through its matrix to reach the cells. Cartilage does have living cells, the chondrocytes, and they make its matrix.",
+      "explanation": "Repair needs a steady supply of nutrients. Bone has blood vessels running through it, but articular cartilage has none, so nutrients must diffuse through its matrix to reach the cells. Cartilage does have living cells, the chondrocytes, and they make its matrix.",
       "sources": [
         "os_ap_4_3",
+        "os_ap_9_4",
         "os_bio_33_2"
       ]
     },

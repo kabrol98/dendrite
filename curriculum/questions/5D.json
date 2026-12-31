@@ -212,6 +212,11 @@
       "id": "os_org_29_5",
       "title": "Organic Chemistry, 29.5 Catabolism of Carbohydrates: Glycolysis",
       "url": "https://openstax.org/books/organic-chemistry/pages/29-5-catabolism-of-carbohydrates-glycolysis"
+    },
+    {
+      "id": "os_org_7_9",
+      "title": "Organic Chemistry, 7.9 Carbocation Structure and Stability",
+      "url": "https://openstax.org/books/organic-chemistry/pages/7-9-carbocation-structure-and-stability"
     }
   ],
   "questions": [
@@ -237,7 +242,7 @@
       "id": "5d.q.tosylate_or_bromide",
       "topic": "alcohols",
       "subtopic": "Stereochemistry of substitution",
-      "prompt": "(S)-2-Butanol is converted to a product by two routes. Route 1 makes the tosylate first. Route 2 makes the bromide first, using PBr₃. Each route then ends with SN2 attack by the same nucleophile. How are the two products related?",
+      "prompt": "(S)-2-Butanol is converted to a product by two routes. Route 1 makes the tosylate first. Route 2 makes the bromide first, using PBr₃. Each route then ends with SN2 attack by azide (N₃⁻). How are the two products related?",
       "options": {
         "a": "Identical, because both routes invert the carbon once",
         "b": "Identical, because both routes invert the carbon twice",
@@ -281,10 +286,11 @@
         "d": "3-Methyl-2-butanol"
       },
       "key": "c",
-      "hint": "The slow part leaves a positive charge on carbon. Where would that charge be most stable?",
-      "explanation": "Under these conditions the protonated OH group leaves as water and a carbocation forms. 2-Methyl-2-butanol is tertiary, so it gives the most stable carbocation and reacts fastest. 3-Methyl-2-butanol has a branch next door, but its OH is on a secondary carbon, and secondary alcohols need harsher conditions.",
+      "hint": "Water leaves once acid has protonated the OH. Which alcohol could best support the positive charge left behind?",
+      "explanation": "Acid turns the OH group into water, which can leave. 2-Methyl-2-butanol is tertiary, so losing water gives a stable tertiary carbocation, and it reacts fastest. 3-Methyl-2-butanol has a branch next door, but its OH is on a secondary carbon, and secondary alcohols need harsher conditions. The other two are primary, and a primary carbocation is too unstable to form easily.",
       "sources": [
-        "os_org_17_6"
+        "os_org_17_6",
+        "os_org_7_9"
       ]
     },
     {
@@ -721,7 +727,7 @@
       },
       "key": "d",
       "hint": "What new pairing of ions can form in this water, and what would have to be true of it to leave a solid?",
-      "explanation": "Calcium ions pair with the carboxylate ends of the soap to form an insoluble salt, which is the gray solid. Sulfonate detergents don't form insoluble salts with these ions, so they stay dissolved and keep working. Both have a nonpolar tail and a negatively charged end.",
+      "explanation": "Calcium ions pair with the carboxylate ends of the soap to form an insoluble salt, which is the gray solid. In this wash, the detergent's calcium salt stays dissolved, so it leaves no solid. The detergent isn't uncharged: like the soap, it has a nonpolar tail and a negatively charged end.",
       "sources": [
         "os_org_27_2"
       ]
@@ -831,7 +837,7 @@
         "d": "Base removes a hydrogen from carbon 5, which then inverts"
       },
       "key": "c",
-      "hint": "For a chirality center to change, it has to stop being one for a moment. Which form of the sugar allows that at carbon 2?",
+      "hint": "Look at the hydrogen on carbon 2, right beside the aldehyde. What could a base do with it?",
       "explanation": "Carbon 2 is next to the aldehyde, so base can remove its hydrogen and form an enediol with a C=C bond between carbons 1 and 2. Carbon 2 is then flat and no longer a chirality center. When a hydrogen returns, it can add to either face, which gives glucose or mannose. Opening and closing the ring changes only carbon 1.",
       "sources": [
         "os_org_25_6",
@@ -998,7 +1004,8 @@
       "hint": "What does it mean for an acid when the pH is above its pKa? What about below?",
       "explanation": "An acid is half ionized when the pH equals its pKa and mostly ionized when the pH is higher. Only p-nitrophenol has a pKa below 8.2. At one unit above its pKa, about 10 of its molecules are ionized for each one that isn't. The solution is basic, but not basic enough to ionize most of the other three.",
       "sources": [
-        "os_org_17_2"
+        "os_org_17_2",
+        "os_org_20_3"
       ]
     },
     {
@@ -1026,14 +1033,14 @@
       "subtopic": "Quinones as electron carriers",
       "prompt": "Ubiquinone has a long hydrocarbon tail attached to its ring. A chemist makes a version with a short, charged group in place of the tail. The ring still accepts electrons. What problem is most likely in mitochondria?",
       "options": {
-        "a": "It can no longer be reduced by complex I",
+        "a": "Its ring can no longer take up any electrons",
         "b": "It moves poorly through the inside of the membrane",
         "c": "It carries one electron at a time, not two",
         "d": "It passes electrons straight to oxygen"
       },
       "key": "b",
       "hint": "The ring does the chemistry, so what does the tail do? Think about where ubiquinone has to travel.",
-      "explanation": "Ubiquinone carries electrons between protein complexes by moving through the nonpolar inside of the membrane, and its hydrocarbon tail makes it soluble there. A charged group would favor water instead. The ring takes up and gives off the electrons, so its ability to be reduced and the number of electrons it carries shouldn't change much.",
+      "explanation": "Ubiquinone carries electrons between protein complexes by moving through the nonpolar inside of the membrane, and its hydrocarbon tail helps make it soluble there. A charged group would favor water instead. The ring is the part that takes up and gives off electrons, and the prompt says it still accepts them.",
       "sources": [
         "os_bio_7_4"
       ]
