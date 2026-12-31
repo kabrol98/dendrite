@@ -1,0 +1,2565 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "1D",
+  "conventions": [
+    "A negative free energy change means spontaneous as written. A prime (ΔG°') means pH 7, 25 °C and other solutes at 1 M.",
+    "ATP hydrolysis is -30.5 kJ/mol (-7.3 kcal/mol) under those conditions.",
+    "ATP yields use 2.5 per NADH and 1.5 per FADH2, which gives 30 to 32 ATP per glucose. The older values of 3 and 2 give 36 to 38.",
+    "GTP counts as one ATP.",
+    "Cell reaction potentials are the acceptor's reduction potential minus the donor's."
+  ],
+  "sources": [
+    {"id": "lt_10.01", "title": "Fundamentals of Biochemistry, 10.1: Introduction to lipids (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/10%3A_Lipids/10.01%3A_Introduction_to_lipids"},
+    {"id": "lt_12.02", "title": "Fundamentals of Biochemistry, 12.2: Phosphoryl Group Transfers and ATP (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/12%3A_Bioenergetics_and_Biochemical_Reaction_Types/12.02%3A_Phosphoryl_Group_Transfers_and_ATP"},
+    {"id": "lt_12.04", "title": "Fundamentals of Biochemistry, 12.4: Biological Oxidation-Reduction Reactions (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/12%3A_Bioenergetics_and_Biochemical_Reaction_Types/12.04%3A_Biological_Oxidation-Reduction_Reactions"},
+    {"id": "lt_13.01", "title": "Fundamentals of Biochemistry, 13.1: Glycolysis (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/13%3A_Glycolysis_Gluconeogenesis_and_the_Pentose_Phosphate_Pathway/13.01%3A_Glycolysis"},
+    {"id": "lt_13.02", "title": "Fundamentals of Biochemistry, 13.2: Fates of Pyruvate under Anaerobic Conditions- Fermentation (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/13%3A_Glycolysis_Gluconeogenesis_and_the_Pentose_Phosphate_Pathway/13.02%3A_Fates_of_Pyruvate_under_Anaerobic_Conditions-_Fermentation"},
+    {"id": "lt_13.03", "title": "Fundamentals of Biochemistry, 13.3: Gluconeogenesis (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/13%3A_Glycolysis_Gluconeogenesis_and_the_Pentose_Phosphate_Pathway/13.03%3A_Gluconeogenesis"},
+    {"id": "lt_13.04", "title": "Fundamentals of Biochemistry, 13.4: Pentose Phosphate Pathway of Glucose Oxidation (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/13%3A_Glycolysis_Gluconeogenesis_and_the_Pentose_Phosphate_Pathway/13.04%3A_Pentose_Phosphate_Pathway_of_Glucose_Oxidation"},
+    {"id": "lt_14.01", "title": "Fundamentals of Biochemistry, 14.1: Regulation of Metabolic Pathways (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/14%3A_Principles_of_Metabolic_Regulation/14.01%3A_Regulation_of_Metabolic_Pathways"},
+    {"id": "lt_14.02", "title": "Fundamentals of Biochemistry, 14.2: Basic Principles of Metabolic Control Analysis (MCA) (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/14%3A_Principles_of_Metabolic_Regulation/14.02%3A_Basic_Principles_of_Metabolic_Control_Analysis_(MCA)"},
+    {"id": "lt_14.03", "title": "Fundamentals of Biochemistry, 14.3: The Flux Control Coefficient (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/14%3A_Principles_of_Metabolic_Regulation/14.03%3A_The_Flux_Control_Coefficient"},
+    {"id": "lt_15.01", "title": "Fundamentals of Biochemistry, 15.1: Insulin Signaling in the Liver (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/15%3A_Glucose_Glycogen_and_Their_Metabolic_Regulation/15.01%3A_Insulin_Signaling_in_the_Liver"},
+    {"id": "lt_15.02", "title": "Fundamentals of Biochemistry, 15.2: Glycogenesis (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/15%3A_Glucose_Glycogen_and_Their_Metabolic_Regulation/15.02%3A_Glycogenesis"},
+    {"id": "lt_15.03", "title": "Fundamentals of Biochemistry, 15.3: Glycogenolysis and its Regulation by Glucagon and Epinephrine Signaling (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/15%3A_Glucose_Glycogen_and_Their_Metabolic_Regulation/15.03%3A_15.3_Glycogenolyis_and_its_Regulation_by_Glucagon_and_Epinephrine_Signaling"},
+    {"id": "lt_15.04", "title": "Fundamentals of Biochemistry, 15.4: Regulation of Glycolysis (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/15%3A_Glucose_Glycogen_and_Their_Metabolic_Regulation/15.04%3A_Regulation_of_Glycolysis"},
+    {"id": "lt_15.05", "title": "Fundamentals of Biochemistry, 15.5: Regulation of Gluconeogenesis (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/15%3A_Glucose_Glycogen_and_Their_Metabolic_Regulation/15.05%3A_Regulation_of_Gluconeogenesis"},
+    {"id": "lt_16.01", "title": "Fundamentals of Biochemistry, 16.1: Production of Acetyl-CoA (Activated Acetate) (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/16%3A_The_Citric_Acid_Cycle/16.01%3A_Production_of_Acetyl-CoA_(Activated_Acetate)"},
+    {"id": "lt_16.02", "title": "Fundamentals of Biochemistry, 16.2: Reactions of the Citric Acid Cycle (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/16%3A_The_Citric_Acid_Cycle/16.02%3A__Reactions_of_the_Citric_Acid_Cycle"},
+    {"id": "lt_16.03", "title": "Fundamentals of Biochemistry, 16.3: Regulation of the Citric Acid Cycle (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/16%3A_The_Citric_Acid_Cycle/16.03%3A_Regulation_of_the_Citric_Acid_Cycle"},
+    {"id": "lt_17.01", "title": "Fundamentals of Biochemistry, 17.1: Digestion, Mobilization, and Transport of Fats (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/17%3A_Fatty_Acid_Catabolism/17.01%3A_Digestion_Mobilization_and_Transport_of_Fats"},
+    {"id": "lt_17.02", "title": "Fundamentals of Biochemistry, 17.2: Oxidation of Fatty Acids (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/17%3A_Fatty_Acid_Catabolism/17.02%3A_Oxidation_of_Fatty_Acids"},
+    {"id": "lt_17.03", "title": "Fundamentals of Biochemistry, 17.3: Ketone Bodies (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/17%3A_Fatty_Acid_Catabolism/17.03%3A_Ketone_Bodies"},
+    {"id": "lt_18.02", "title": "Fundamentals of Biochemistry, 18.2: Metabolic Fates of Amino Groups (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/18%3A_Nitrogen_-_Amino_Acid_Catabolism/18.02%3A_Metabolic_Fates_of_Amino_Groups"},
+    {"id": "lt_18.03", "title": "Fundamentals of Biochemistry, 18.3: Nitrogen Excretion and the Urea Cycle (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/18%3A_Nitrogen_-_Amino_Acid_Catabolism/18.03%3A_Nitrogen_Excretion_and_the_Urea_Cycle"},
+    {"id": "lt_18.05", "title": "Fundamentals of Biochemistry, 18.5: Pathways of Amino Acid Degradation (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/18%3A_Nitrogen_-_Amino_Acid_Catabolism/18.05%3A_Pathways_of_Amino_Acid_Degradation"},
+    {"id": "lt_19.01", "title": "Fundamentals of Biochemistry, 19.1: Electron-Transfer Reactions in Mitochondria (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/19%3A_Oxidative_Phosphorylation/19.01%3A_Electron-Transfer_Reactions_in_Mitochondria"},
+    {"id": "lt_19.02", "title": "Fundamentals of Biochemistry, 19.2: ATP Synthesis (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/19%3A_Oxidative_Phosphorylation/19.02%3A_ATP_Synthesis"},
+    {"id": "lt_19.03", "title": "Fundamentals of Biochemistry, 19.3: Regulation of Oxidative Phosphorylation (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/19%3A_Oxidative_Phosphorylation/19.03%3A_Regulation_of_Oxidative_Phosphorylation"},
+    {"id": "lt_21.01", "title": "Fundamentals of Biochemistry, 21.1: Biosynthesis of Fatty Acids and Eicosanoids (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/21%3A_Lipid_Biosynthesis/21.01%3A_Biosynthesis_of_Fatty_Acids_and_Eicosanoids"},
+    {"id": "lt_21.02", "title": "Fundamentals of Biochemistry, 21.2: Biosynthesis of Triacylglycerols (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/21%3A_Lipid_Biosynthesis/21.02%3A_Biosynthesis_of_Triacylglycerols"},
+    {"id": "lt_21.05", "title": "Fundamentals of Biochemistry, 21.5: Biosynthesis of Cholesterol and Steroids (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/21%3A_Lipid_Biosynthesis/21.05%3A_Biosynthesis_of_Cholesterol_and_Steroids"},
+    {"id": "lt_7.01", "title": "Fundamentals of Biochemistry, 7.1: Monosaccharides and Disaccharides (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/07%3A_Carbohydrates_and_Glycobiology/7.01%3A_Monosaccharides_and_Disaccharides"},
+    {"id": "lt_7.02", "title": "Fundamentals of Biochemistry, 7.2: Polysaccharides (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/07%3A_Carbohydrates_and_Glycobiology/7.02%3A_Polysaccharides"},
+    {"id": "oa_10-3-muscle-fiber-contraction-and-relaxation", "title": "Anatomy and Physiology 2e, 10.3 Muscle Fiber Contraction and Relaxation (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation"},
+    {"id": "oa_13-3-shifting-equilibria-le-chateliers-principle", "title": "Chemistry 2e, 13.3 Shifting Equilibria: Le Châtelier’s Principle (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"},
+    {"id": "oa_16-4-free-energy", "title": "Chemistry 2e, 16.4 Free Energy (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"},
+    {"id": "oa_17-4-potential-free-energy-and-equilibrium", "title": "Chemistry 2e, 17.4 Potential, Free Energy, and Equilibrium (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium"},
+    {"id": "oa_17-6-the-adrenal-glands", "title": "Anatomy and Physiology 2e, 17.6 The Adrenal Glands (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands"},
+    {"id": "oa_17-9-the-endocrine-pancreas", "title": "Anatomy and Physiology 2e, 17.9 The Endocrine Pancreas (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas"},
+    {"id": "oa_23-7-chemical-digestion-and-absorption-a-closer-look", "title": "Anatomy and Physiology 2e, 23.7 Chemical Digestion and Absorption: A Closer Look (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look"},
+    {"id": "oa_24-2-carbohydrate-metabolism", "title": "Anatomy and Physiology 2e, 24.2 Carbohydrate Metabolism (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-2-carbohydrate-metabolism"},
+    {"id": "oa_24-3-lipid-metabolism", "title": "Anatomy and Physiology 2e, 24.3 Lipid Metabolism (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-3-lipid-metabolism"},
+    {"id": "oa_24-5-metabolic-states-of-the-body", "title": "Anatomy and Physiology 2e, 24.5 Metabolic States of the Body (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-5-metabolic-states-of-the-body"},
+    {"id": "oa_5-3-enthalpy", "title": "Chemistry 2e, 5.3 Enthalpy (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"},
+    {"id": "os_3-2-carbohydrates", "title": "Biology 2e, 3.2 Carbohydrates (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"},
+    {"id": "os_3-3-lipids", "title": "Biology 2e, 3.3 Lipids (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/3-3-lipids"},
+    {"id": "os_34-3-digestive-system-processes", "title": "Biology 2e, 34.3 Digestive System Processes (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/34-3-digestive-system-processes"},
+    {"id": "os_6-1-energy-and-metabolism", "title": "Biology 2e, 6.1 Energy and Metabolism (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"},
+    {"id": "os_6-2-potential-kinetic-free-and-activation-energy", "title": "Biology 2e, 6.2 Potential, Kinetic, Free, and Activation Energy (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/6-2-potential-kinetic-free-and-activation-energy"},
+    {"id": "os_6-4-atp-adenosine-triphosphate", "title": "Biology 2e, 6.4 ATP: Adenosine Triphosphate (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate"},
+    {"id": "os_7-1-energy-in-living-systems", "title": "Biology 2e, 7.1 Energy in Living Systems (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/7-1-energy-in-living-systems"},
+    {"id": "os_7-2-glycolysis", "title": "Biology 2e, 7.2 Glycolysis (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/7-2-glycolysis"},
+    {"id": "os_7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle", "title": "Biology 2e, 7.3 Oxidation of Pyruvate and the Citric Acid Cycle (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle"},
+    {"id": "os_7-4-oxidative-phosphorylation", "title": "Biology 2e, 7.4 Oxidative Phosphorylation (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"},
+    {"id": "os_7-5-metabolism-without-oxygen", "title": "Biology 2e, 7.5 Metabolism without Oxygen (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen"},
+    {"id": "wp_2,4-Dinitrophenol", "title": "2,4-Dinitrophenol (Wikipedia)", "url": "https://en.wikipedia.org/wiki/2,4-Dinitrophenol"},
+    {"id": "wp_AMP-activated_protein_kinase", "title": "AMP-activated protein kinase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/AMP-activated_protein_kinase"},
+    {"id": "wp_ATP_citrate_synthase", "title": "ATP citrate synthase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/ATP_citrate_synthase"},
+    {"id": "wp_ATP_synthase", "title": "ATP synthase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/ATP_synthase"},
+    {"id": "wp_Acetyl-CoA_carboxylase", "title": "Acetyl-CoA carboxylase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Acetyl-CoA_carboxylase"},
+    {"id": "wp_Adenosine_triphosphate", "title": "Adenosine triphosphate (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Adenosine_triphosphate"},
+    {"id": "wp_Adrenaline", "title": "Adrenaline (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Adrenaline"},
+    {"id": "wp_Aldolase", "title": "Fructose-bisphosphate aldolase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Aldolase"},
+    {"id": "wp_Amylose", "title": "Amylose (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Amylose"},
+    {"id": "wp_Anomer", "title": "Anomer (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Anomer"},
+    {"id": "wp_Apoptosis", "title": "Apoptosis (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Apoptosis"},
+    {"id": "wp_Beta_oxidation", "title": "Beta oxidation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Beta_oxidation"},
+    {"id": "wp_Bioenergetic_systems", "title": "Bioenergetic systems (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Bioenergetic_systems"},
+    {"id": "wp_Body_mass_index", "title": "Body mass index (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Body_mass_index"},
+    {"id": "wp_Carnitine_palmitoyltransferase_I", "title": "Carnitine palmitoyltransferase I (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Carnitine_palmitoyltransferase_I"},
+    {"id": "wp_Catalase", "title": "Catalase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Catalase"},
+    {"id": "wp_Cellulose", "title": "Cellulose (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cellulose"},
+    {"id": "wp_Chemiosmosis", "title": "Chemiosmosis (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Chemiosmosis"},
+    {"id": "wp_Chylomicron", "title": "Chylomicron (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Chylomicron"},
+    {"id": "wp_Citrate–malate_shuttle", "title": "Citrate–malate shuttle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Citrate–malate_shuttle"},
+    {"id": "wp_Citric_acid_cycle", "title": "Citric acid cycle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Citric_acid_cycle"},
+    {"id": "wp_Coenzyme_Q10", "title": "Coenzyme Q10 (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Coenzyme_Q10"},
+    {"id": "wp_Cori_cycle", "title": "Cori cycle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cori_cycle"},
+    {"id": "wp_Cortisol", "title": "Cortisol (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cortisol"},
+    {"id": "wp_Cyanide_poisoning", "title": "Cyanide poisoning (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cyanide_poisoning"},
+    {"id": "wp_Cytochrome_c", "title": "Cytochrome c (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cytochrome_c"},
+    {"id": "wp_Dihydroxyacetone", "title": "Dihydroxyacetone (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Dihydroxyacetone"},
+    {"id": "wp_Electron_transport_chain", "title": "Electron transport chain (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Electron_transport_chain"},
+    {"id": "wp_Endothermic_process", "title": "Endothermic process (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Endothermic_process"},
+    {"id": "wp_Epimer", "title": "Epimer (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Epimer"},
+    {"id": "wp_Equilibrium_constant", "title": "Equilibrium constant (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Equilibrium_constant"},
+    {"id": "wp_Essential_fatty_acid", "title": "Essential fatty acid (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Essential_fatty_acid"},
+    {"id": "wp_Ethanol_fermentation", "title": "Ethanol fermentation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ethanol_fermentation"},
+    {"id": "wp_Ethanol_metabolism", "title": "Pharmacology of ethanol (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ethanol_metabolism"},
+    {"id": "wp_Exergonic_reaction", "title": "Exergonic reaction (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Exergonic_reaction"},
+    {"id": "wp_Exothermic_process", "title": "Exothermic process (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Exothermic_process"},
+    {"id": "wp_Fatty_acid_synthesis", "title": "Fatty acid synthesis (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Fatty_acid_synthesis"},
+    {"id": "wp_Flavin_adenine_dinucleotide", "title": "Flavin adenine dinucleotide (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Flavin_adenine_dinucleotide"},
+    {"id": "wp_Food_energy", "title": "Food energy (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Food_energy"},
+    {"id": "wp_Fructose", "title": "Fructose (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Fructose"},
+    {"id": "wp_Fructose_2,6-bisphosphate", "title": "Fructose 2,6-bisphosphate (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Fructose_2,6-bisphosphate"},
+    {"id": "wp_GLUT4", "title": "GLUT4 (Wikipedia)", "url": "https://en.wikipedia.org/wiki/GLUT4"},
+    {"id": "wp_Galactose", "title": "Galactose (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Galactose"},
+    {"id": "wp_Ghrelin", "title": "Ghrelin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ghrelin"},
+    {"id": "wp_Gibbs_free_energy", "title": "Gibbs free energy (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Gibbs_free_energy"},
+    {"id": "wp_Glucagon", "title": "Glucagon (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glucagon"},
+    {"id": "wp_Glucagon_receptor", "title": "Glucagon receptor (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glucagon_receptor"},
+    {"id": "wp_Glucogenic_amino_acid", "title": "Glucogenic amino acid (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glucogenic_amino_acid"},
+    {"id": "wp_Glucokinase", "title": "Glucokinase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glucokinase"},
+    {"id": "wp_Gluconeogenesis", "title": "Gluconeogenesis (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Gluconeogenesis"},
+    {"id": "wp_Glucose", "title": "Glucose (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glucose"},
+    {"id": "wp_Glucose-6-phosphatase", "title": "Glucose 6-phosphatase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glucose-6-phosphatase"},
+    {"id": "wp_Glucose-6-phosphate_dehydrogenase_deficiency", "title": "Glucose-6-phosphate dehydrogenase deficiency (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glucose-6-phosphate_dehydrogenase_deficiency"},
+    {"id": "wp_Glutathione", "title": "Glutathione (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glutathione"},
+    {"id": "wp_Glyceraldehyde", "title": "Glyceraldehyde (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glyceraldehyde"},
+    {"id": "wp_Glyceraldehyde_3-phosphate_dehydrogenase", "title": "Glyceraldehyde 3-phosphate dehydrogenase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glyceraldehyde_3-phosphate_dehydrogenase"},
+    {"id": "wp_Glycerol", "title": "Glycerol (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycerol"},
+    {"id": "wp_Glycerol_3-phosphate", "title": "Glycerol 3-phosphate (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycerol_3-phosphate"},
+    {"id": "wp_Glycerol_kinase", "title": "Glycerol kinase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycerol_kinase"},
+    {"id": "wp_Glycerol_phosphate_shuttle", "title": "Glycerol phosphate shuttle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycerol_phosphate_shuttle"},
+    {"id": "wp_Glycogen", "title": "Glycogen (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycogen"},
+    {"id": "wp_Glycogen_branching_enzyme", "title": "Glycogen branching enzyme (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycogen_branching_enzyme"},
+    {"id": "wp_Glycogen_debranching_enzyme", "title": "Glycogen debranching enzyme (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycogen_debranching_enzyme"},
+    {"id": "wp_Glycogen_phosphorylase", "title": "Glycogen phosphorylase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycogen_phosphorylase"},
+    {"id": "wp_Glycogen_synthase", "title": "Glycogen synthase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycogen_synthase"},
+    {"id": "wp_Glycosidic_bond", "title": "Glycosidic bond (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycosidic_bond"},
+    {"id": "wp_Glyoxylate_cycle", "title": "Glyoxylate cycle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glyoxylate_cycle"},
+    {"id": "wp_Hexokinase", "title": "Hexokinase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hexokinase"},
+    {"id": "wp_Hexose", "title": "Hexose (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hexose"},
+    {"id": "wp_Hormone-sensitive_lipase", "title": "Hormone-sensitive lipase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hormone-sensitive_lipase"},
+    {"id": "wp_Inorganic_pyrophosphatase", "title": "Inorganic pyrophosphatase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Inorganic_pyrophosphatase"},
+    {"id": "wp_Insulin", "title": "Insulin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Insulin"},
+    {"id": "wp_Insulin_resistance", "title": "Insulin resistance (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Insulin_resistance"},
+    {"id": "wp_Ketogenic_amino_acid", "title": "Ketogenic amino acid (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ketogenic_amino_acid"},
+    {"id": "wp_Ketone_bodies", "title": "Ketone bodies (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ketone_bodies"},
+    {"id": "wp_Lactate_dehydrogenase", "title": "Lactate dehydrogenase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lactate_dehydrogenase"},
+    {"id": "wp_Lactic_acid_fermentation", "title": "Lactic acid fermentation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lactic_acid_fermentation"},
+    {"id": "wp_Lactose", "title": "Lactose (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lactose"},
+    {"id": "wp_Leloir_pathway", "title": "Leloir pathway (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Leloir_pathway"},
+    {"id": "wp_Leptin", "title": "Leptin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Leptin"},
+    {"id": "wp_Lipoprotein", "title": "Lipoprotein (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lipoprotein"},
+    {"id": "wp_Lipoprotein_lipase", "title": "Lipoprotein lipase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lipoprotein_lipase"},
+    {"id": "wp_Malonyl-CoA", "title": "Malonyl-CoA (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Malonyl-CoA"},
+    {"id": "wp_Maltose", "title": "Maltose (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Maltose"},
+    {"id": "wp_Medium-chain_triglyceride", "title": "Medium-chain triglyceride (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Medium-chain_triglyceride"},
+    {"id": "wp_Metabolic_control_analysis", "title": "Metabolic control analysis (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Metabolic_control_analysis"},
+    {"id": "wp_Mitochondrial_shuttle", "title": "Mitochondrial shuttle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mitochondrial_shuttle"},
+    {"id": "wp_Mutarotation", "title": "Mutarotation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mutarotation"},
+    {"id": "wp_Nicotinamide_adenine_dinucleotide", "title": "Nicotinamide adenine dinucleotide (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Nicotinamide_adenine_dinucleotide"},
+    {"id": "wp_Obesity", "title": "Obesity (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Obesity"},
+    {"id": "wp_Oligomycin", "title": "Oligomycin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Oligomycin"},
+    {"id": "wp_Oxidative_phosphorylation", "title": "Oxidative phosphorylation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Oxidative_phosphorylation"},
+    {"id": "wp_Pentose_phosphate_pathway", "title": "Pentose phosphate pathway (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Pentose_phosphate_pathway"},
+    {"id": "wp_Phosphocreatine", "title": "Phosphocreatine (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Phosphocreatine"},
+    {"id": "wp_Phosphoenolpyruvic_acid", "title": "Phosphoenolpyruvic acid (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Phosphoenolpyruvic_acid"},
+    {"id": "wp_Phosphofructokinase_1", "title": "Phosphofructokinase 1 (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Phosphofructokinase_1"},
+    {"id": "wp_Phosphofructokinase_2", "title": "Phosphofructokinase 2 (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Phosphofructokinase_2"},
+    {"id": "wp_Pyruvate_carboxylase", "title": "Pyruvate carboxylase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Pyruvate_carboxylase"},
+    {"id": "wp_Pyruvate_dehydrogenase_complex", "title": "Pyruvate dehydrogenase complex (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Pyruvate_dehydrogenase_complex"},
+    {"id": "wp_Pyruvate_kinase", "title": "Pyruvate kinase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Pyruvate_kinase"},
+    {"id": "wp_Reactive_oxygen_species", "title": "Reactive oxygen species (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Reactive_oxygen_species"},
+    {"id": "wp_Reducing_sugar", "title": "Reducing sugar (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Reducing_sugar"},
+    {"id": "wp_Respiratory_quotient", "title": "Respiratory quotient (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Respiratory_quotient"},
+    {"id": "wp_Starch", "title": "Starch (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Starch"},
+    {"id": "wp_Sucrose", "title": "Sucrose (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sucrose"},
+    {"id": "wp_Superoxide_dismutase", "title": "Superoxide dismutase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Superoxide_dismutase"},
+    {"id": "wp_Thermogenin", "title": "Thermogenin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Thermogenin"},
+    {"id": "wp_Thyroid_hormones", "title": "Thyroid hormones (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Thyroid_hormones"},
+    {"id": "wp_Transaminase", "title": "Transaminase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Transaminase"},
+    {"id": "wp_Triosephosphate_isomerase", "title": "Triosephosphate isomerase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Triosephosphate_isomerase"},
+    {"id": "wp_Urea_cycle", "title": "Urea cycle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Urea_cycle"}
+  ],
+  "cards": [
+    {
+      "id": "1d.catabolism_vs_anabolism",
+      "topic": "bioenergetics",
+      "kind": "reveal",
+      "prompt": "How do catabolism and anabolism differ in energy and in electron flow?",
+      "answer": "Catabolism breaks molecules down, releases energy and passes electrons to carriers such as NAD+. Anabolism builds molecules, uses ATP and usually takes electrons from NADPH.",
+      "explanation": "ATP and the electron carriers link the two.",
+      "sources": ["os_6-1-energy-and-metabolism", "lt_13.04"]
+    },
+    {
+      "id": "1d.spontaneous_sign",
+      "topic": "free_energy_and_equilibrium",
+      "kind": "typed",
+      "prompt": "At constant temperature and pressure, what sign does ΔG have for a process that is spontaneous as written?",
+      "answer": "Negative",
+      "accepted_answers": ["Negative", "minus", "-", "less than zero", "<0", "< 0", "below zero"],
+      "explanation": "Spontaneous means the change can happen without added free energy. It may still be very slow.",
+      "sources": ["os_6-2-potential-kinetic-free-and-activation-energy", "oa_16-4-free-energy"]
+    },
+    {
+      "id": "1d.delta_g_at_equilibrium",
+      "topic": "free_energy_and_equilibrium",
+      "kind": "typed",
+      "prompt": "What is the value of ΔG for a reaction that has reached equilibrium?",
+      "answer": "0",
+      "accepted_answers": ["0", "zero", "0 kj/mol", "0 kj"],
+      "explanation": "There is no net drive in either direction. ΔG° is usually not zero at the same time.",
+      "sources": ["oa_16-4-free-energy"]
+    },
+    {
+      "id": "1d.gibbs_equation_signs",
+      "topic": "free_energy_and_equilibrium",
+      "kind": "reveal",
+      "prompt": "Write ΔG in terms of ΔH and ΔS. For which sign combinations does temperature decide whether a process is spontaneous?",
+      "answer": "ΔG = ΔH - TΔS. When ΔH and ΔS are both negative, it is spontaneous only at low temperature. When both are positive, only at high temperature.",
+      "explanation": "If ΔH is negative and ΔS positive, it is spontaneous at every temperature. With the opposite signs it never is.",
+      "sources": ["oa_16-4-free-energy"]
+    },
+    {
+      "id": "1d.standard_free_energy_and_k",
+      "topic": "free_energy_and_equilibrium",
+      "kind": "reveal",
+      "prompt": "Which equation links the biochemical standard free energy change to the equilibrium constant?",
+      "answer": "ΔG°' = -RT ln K'eq, with R = 8.314 J/(mol K) and T in kelvin.",
+      "explanation": "A large K'eq gives a negative ΔG°'. A K'eq below 1 gives a positive one.",
+      "sources": ["oa_16-4-free-energy", "lt_12.02"]
+    },
+    {
+      "id": "1d.sign_from_large_k",
+      "topic": "free_energy_and_equilibrium",
+      "kind": "typed",
+      "prompt": "A reaction has an equilibrium constant of 1,000. What is the sign of its standard free energy change?",
+      "answer": "Negative",
+      "accepted_answers": ["Negative", "minus", "-", "less than zero", "<0", "< 0"],
+      "explanation": "The logarithm of any number above 1 is positive, and the equation has a minus sign in front.",
+      "sources": ["oa_16-4-free-energy"]
+    },
+    {
+      "id": "1d.tenfold_k_energy",
+      "topic": "free_energy_and_equilibrium",
+      "kind": "typed",
+      "prompt": "At 25 °C, by how many kJ/mol does ΔG°' change for each tenfold change in the equilibrium constant? Give one decimal place.",
+      "answer": "5.7",
+      "accepted_answers": ["5.7", "5.7 kj/mol", "5.7 kj", "-5.7", "−5.7", "5.71"],
+      "explanation": "RT ln 10 = 8.314 x 298 x 2.303 = 5,700 J/mol. A tenfold larger K makes ΔG°' that much more negative.",
+      "sources": ["oa_16-4-free-energy"]
+    },
+    {
+      "id": "1d.actual_vs_standard",
+      "topic": "free_energy_and_equilibrium",
+      "kind": "reveal",
+      "prompt": "What is the difference between ΔG, ΔG° and ΔG°'?",
+      "answer": "ΔG applies to the actual concentrations present. ΔG° applies to standard conditions, with solutes at 1 M. ΔG°' is the biochemical version, with pH fixed at 7 instead of 0.",
+      "explanation": "Only ΔG tells you which way a reaction runs in a cell. Water is also treated as constant in ΔG°'.",
+      "sources": ["lt_12.02", "wp_Gibbs_free_energy"]
+    },
+    {
+      "id": "1d.delta_g_vs_rate",
+      "topic": "free_energy_and_equilibrium",
+      "kind": "reveal",
+      "prompt": "What does a very negative ΔG tell you about how fast a reaction goes?",
+      "answer": "Nothing. ΔG gives direction and maximum useful work. The rate depends on the activation energy.",
+      "explanation": "Glucose and oxygen have a very negative ΔG together, yet sugar does not burn on the shelf.",
+      "sources": ["os_6-2-potential-kinetic-free-and-activation-energy"]
+    },
+    {
+      "id": "1d.delta_g_from_q",
+      "topic": "concentration_and_free_energy",
+      "kind": "reveal",
+      "prompt": "Write the equation that gives ΔG at actual concentrations, and define Q.",
+      "answer": "ΔG = ΔG°' + RT ln Q. Q is the ratio of products to reactants at their actual concentrations, written in the same form as the equilibrium constant.",
+      "explanation": "When Q equals K, ΔG is zero.",
+      "sources": ["oa_16-4-free-energy", "wp_Gibbs_free_energy"]
+    },
+    {
+      "id": "1d.q_vs_k",
+      "topic": "concentration_and_free_energy",
+      "kind": "reveal",
+      "prompt": "Which way does a reaction run when Q is less than K, and when Q is greater than K?",
+      "answer": "Q less than K: forward, making products. Q greater than K: in reverse, making reactants.",
+      "explanation": "The reaction always moves Q toward K.",
+      "sources": ["oa_16-4-free-energy", "wp_Equilibrium_constant"]
+    },
+    {
+      "id": "1d.positive_standard_forward",
+      "topic": "concentration_and_free_energy",
+      "kind": "reveal",
+      "prompt": "How can a reaction with a positive ΔG°' still run forward in a cell?",
+      "answer": "If its products are kept scarce or its reactants plentiful, RT ln Q is negative enough to make ΔG negative. Later enzymes often do this by using up the product.",
+      "explanation": "The malate dehydrogenase step of the citric acid cycle works this way, because oxaloacetate is kept very low.",
+      "sources": ["lt_16.02", "lt_16.03", "oa_16-4-free-energy"]
+    },
+    {
+      "id": "1d.product_removal_shift",
+      "topic": "concentration_and_free_energy",
+      "kind": "typed",
+      "prompt": "A reaction is at equilibrium and some product is removed. In which direction does it then run?",
+      "answer": "Forward",
+      "accepted_answers": ["Forward", "right", "to the right", "toward products", "towards products", "toward the products", "forwards", "the forward direction", "forward direction"],
+      "explanation": "This is Le Châtelier's principle: the system partly offsets the change by making more product.",
+      "sources": ["oa_13-3-shifting-equilibria-le-chateliers-principle"]
+    },
+    {
+      "id": "1d.exergonic_vs_exothermic",
+      "topic": "reaction_heat",
+      "kind": "reveal",
+      "prompt": "What is the difference between exergonic and exothermic?",
+      "answer": "Exergonic: free energy falls (ΔG is negative). Exothermic: heat is released (ΔH is negative).",
+      "explanation": "A reaction can be one without the other, because entropy also contributes to ΔG.",
+      "sources": ["wp_Exergonic_reaction", "wp_Exothermic_process"]
+    },
+    {
+      "id": "1d.enthalpy_sign_heat_release",
+      "topic": "reaction_heat",
+      "kind": "typed",
+      "prompt": "What sign does ΔH have for a reaction that gives off heat?",
+      "answer": "Negative",
+      "accepted_answers": ["Negative", "minus", "-", "less than zero", "<0", "< 0"],
+      "explanation": "The products hold less enthalpy than the reactants, and the difference leaves as heat.",
+      "sources": ["oa_5-3-enthalpy"]
+    },
+    {
+      "id": "1d.endothermic_spontaneous",
+      "topic": "reaction_heat",
+      "kind": "reveal",
+      "prompt": "How can a reaction that absorbs heat be spontaneous?",
+      "answer": "If entropy rises enough, TΔS is larger than ΔH, so ΔG = ΔH - TΔS is negative.",
+      "explanation": "Some salts cool water as they dissolve for this reason.",
+      "sources": ["oa_16-4-free-energy", "wp_Endothermic_process"]
+    },
+    {
+      "id": "1d.atp_hydrolysis_value",
+      "topic": "atp_and_phosphoryl_transfer",
+      "kind": "typed",
+      "prompt": "What is the standard free energy change (ΔG°') for ATP + H2O -> ADP + Pi, in kJ/mol? Include the sign.",
+      "answer": "-30.5",
+      "accepted_answers": ["-30.5", "−30.5", "-30.5 kj/mol", "−30.5 kj/mol", "-31", "−31", "-30", "−30", "-31 kj/mol", "−31 kj/mol", "-30 kj/mol", "−30 kj/mol", "-30.5 kj", "−30.5 kj"],
+      "explanation": "This is about -7.3 kcal/mol. Published values vary slightly with magnesium and ionic strength.",
+      "sources": ["lt_12.02", "os_6-4-atp-adenosine-triphosphate"]
+    },
+    {
+      "id": "1d.why_atp_hydrolysis_favorable",
+      "topic": "atp_and_phosphoryl_transfer",
+      "kind": "reveal",
+      "prompt": "Why is ATP hydrolysis so favorable?",
+      "answer": "It relieves repulsion between the negative phosphates, and its products are better stabilized by resonance and by water.",
+      "explanation": "These are differences between products and reactants. The energy is not stored in one special bond.",
+      "sources": ["lt_12.02"]
+    },
+    {
+      "id": "1d.atp_phosphate_linkage",
+      "topic": "atp_and_phosphoryl_transfer",
+      "kind": "typed",
+      "prompt": "What type of bond links one phosphate to the next in ATP?",
+      "answer": "Phosphoanhydride",
+      "accepted_answers": ["Phosphoanhydride", "phosphoanhydride bond", "phosphoanhydride bonds", "phosphoric anhydride", "anhydride", "phosphoanhydride linkage", "acid anhydride"],
+      "explanation": "ATP has two of these. The phosphate nearest the sugar is attached by a phosphoester bond instead.",
+      "sources": ["lt_12.02"]
+    },
+    {
+      "id": "1d.high_energy_bond_misconception",
+      "topic": "atp_and_phosphoryl_transfer",
+      "kind": "reveal",
+      "prompt": "ATP is said to have \"high-energy bonds.\" Does breaking those bonds release energy?",
+      "answer": "No. Breaking any bond takes energy. Energy is released overall because the bonds and interactions formed in the products are more stable.",
+      "explanation": "\"High-energy\" is shorthand for a very negative free energy change on hydrolysis.",
+      "sources": ["lt_12.02"]
+    },
+    {
+      "id": "1d.atp_in_cells",
+      "topic": "atp_and_phosphoryl_transfer",
+      "kind": "reveal",
+      "prompt": "Why is the actual ΔG of ATP hydrolysis in cells more negative than its standard value?",
+      "answer": "Cells hold the ratio of ATP to ADP and phosphate far above its equilibrium value. That makes ΔG much more negative, often quoted as -50 to -60 kJ/mol.",
+      "explanation": "A cell that reached equilibrium for this reaction would have almost no ATP and could do no work with it.",
+      "sources": ["os_6-4-atp-adenosine-triphosphate", "wp_Adenosine_triphosphate"]
+    },
+    {
+      "id": "1d.atp_coupling_mechanism",
+      "topic": "atp_and_phosphoryl_transfer",
+      "kind": "reveal",
+      "prompt": "How does ATP drive an unfavorable reaction?",
+      "answer": "It transfers a phosphoryl group to a reactant or to the enzyme. The new intermediate reacts more readily, and the combined steps have a negative ΔG.",
+      "explanation": "Simply releasing heat from ATP hydrolysis nearby would not drive the reaction.",
+      "sources": ["os_6-4-atp-adenosine-triphosphate", "lt_12.02"]
+    },
+    {
+      "id": "1d.coupled_reaction_sum",
+      "topic": "atp_and_phosphoryl_transfer",
+      "kind": "typed",
+      "prompt": "Adding phosphate to glucose has ΔG°' = +13.8 kJ/mol and ATP hydrolysis has -30.5 kJ/mol. What is ΔG°', in kJ/mol, for the coupled reaction?",
+      "answer": "-16.7",
+      "accepted_answers": ["-16.7", "−16.7", "-16.7 kj/mol", "−16.7 kj/mol", "-16.7 kj", "−16.7 kj"],
+      "explanation": "Free energy changes add when reactions share an intermediate, so +13.8 - 30.5 = -16.7.",
+      "sources": ["lt_12.02", "wp_Hexokinase"]
+    },
+    {
+      "id": "1d.phosphoryl_transfer_ranking",
+      "topic": "atp_and_phosphoryl_transfer",
+      "kind": "reveal",
+      "prompt": "Rank these by how readily they give up a phosphoryl group: ATP, glucose 6-phosphate, phosphoenolpyruvate (PEP). Why does ATP's place matter?",
+      "answer": "PEP, then ATP, then glucose 6-phosphate. ATP sits in the middle, so ADP can accept phosphate from PEP and ATP can pass it to glucose.",
+      "explanation": "1,3-Bisphosphoglycerate and phosphocreatine also rank above ATP.",
+      "sources": ["lt_12.02", "wp_Phosphoenolpyruvic_acid"]
+    },
+    {
+      "id": "1d.pyrophosphate_pull",
+      "topic": "atp_and_phosphoryl_transfer",
+      "kind": "reveal",
+      "prompt": "Some reactions split ATP into AMP and pyrophosphate (PPi). How does this make them harder to reverse?",
+      "answer": "Pyrophosphatase then splits PPi into two phosphates, which is strongly favorable and removes a product.",
+      "explanation": "This costs two ATP equivalents, because two phosphoanhydride bonds are broken.",
+      "sources": ["lt_12.02", "wp_Inorganic_pyrophosphatase"]
+    },
+    {
+      "id": "1d.lactate_redox",
+      "topic": "biological_redox",
+      "kind": "reveal",
+      "prompt": "In pyruvate + NADH + H+ -> lactate + NAD+, what is oxidized, what is reduced and what is the reducing agent?",
+      "answer": "NADH is oxidized and is the reducing agent. Pyruvate is reduced to lactate.",
+      "explanation": "Oxidation is loss of electrons. The reducing agent is always the species that gets oxidized.",
+      "sources": ["wp_Lactate_dehydrogenase", "lt_13.02"]
+    },
+    {
+      "id": "1d.reduction_potential_flow",
+      "topic": "biological_redox",
+      "kind": "reveal",
+      "prompt": "Two carriers have different standard reduction potentials. Which way do electrons flow between them under standard conditions?",
+      "answer": "From the carrier with the lower (more negative) potential to the one with the higher (more positive) potential.",
+      "explanation": "This is why electrons move from NADH (about -0.32 V) to oxygen (about +0.82 V).",
+      "sources": ["lt_12.04"]
+    },
+    {
+      "id": "1d.free_energy_from_potential",
+      "topic": "biological_redox",
+      "kind": "reveal",
+      "prompt": "Which equation converts a difference in reduction potential into a free energy change?",
+      "answer": "ΔG°' = -nFΔE°'. n is the number of electrons moved and F is about 96.5 kJ/(V mol).",
+      "explanation": "ΔE°' is the acceptor's potential minus the donor's. A positive ΔE°' gives a negative ΔG°'.",
+      "sources": ["lt_12.04", "oa_17-4-potential-free-energy-and-equilibrium"]
+    },
+    {
+      "id": "1d.nadh_oxidation_energy",
+      "topic": "biological_redox",
+      "kind": "typed",
+      "prompt": "NADH passes 2 electrons to oxygen with ΔE°' = +1.14 V. Using F = 96.5 kJ/(V mol), find ΔG°' to the nearest 10 kJ/mol.",
+      "answer": "-220",
+      "accepted_answers": ["-220", "−220", "-220 kj/mol", "−220 kj/mol", "-220 kj", "−220 kj"],
+      "explanation": "-2 x 96.5 x 1.14 = -220. That is several times the cost of making one ATP under standard conditions.",
+      "sources": ["lt_12.04", "lt_19.01"]
+    },
+    {
+      "id": "1d.nad_half_reaction",
+      "topic": "biological_redox",
+      "kind": "reveal",
+      "prompt": "Write the half-reaction that turns NAD+ into NADH.",
+      "answer": "NAD+ + 2 e- + H+ -> NADH.",
+      "explanation": "The substrate loses two electrons and two protons. NAD+ takes both electrons and one proton, and the other proton goes into solution.",
+      "sources": ["wp_Nicotinamide_adenine_dinucleotide"]
+    },
+    {
+      "id": "1d.nad_transfer_ion",
+      "topic": "biological_redox",
+      "kind": "typed",
+      "prompt": "NAD+ picks up two electrons and one proton together. What is this ion called?",
+      "answer": "Hydride",
+      "accepted_answers": ["Hydride", "hydride ion", "h-", "h:-", "a hydride", "hydride anion"],
+      "explanation": "It adds to the nicotinamide ring.",
+      "sources": ["wp_Nicotinamide_adenine_dinucleotide", "lt_12.04"]
+    },
+    {
+      "id": "1d.nadh_vs_nadph",
+      "topic": "electron_carriers",
+      "kind": "reveal",
+      "prompt": "How do cells use NADH and NADPH differently?",
+      "answer": "NADH mostly carries electrons from fuel breakdown to the electron transport chain. NADPH mostly supplies electrons for biosynthesis and for protection against oxidative damage.",
+      "explanation": "They differ by one phosphate group, which lets different enzymes recognize them.",
+      "sources": ["lt_13.04", "wp_Nicotinamide_adenine_dinucleotide"]
+    },
+    {
+      "id": "1d.fad_vs_nad",
+      "topic": "electron_carriers",
+      "kind": "reveal",
+      "prompt": "How does FAD differ from NAD+ as an electron carrier?",
+      "answer": "FAD usually stays bound to its enzyme and can take one or two electrons, with protons. NAD+ moves between enzymes and takes two electrons at once as hydride.",
+      "explanation": "FAD is typical for reactions that turn a C-C single bond into a double bond, such as succinate to fumarate.",
+      "sources": ["wp_Flavin_adenine_dinucleotide", "lt_12.04"]
+    },
+    {
+      "id": "1d.flavin_protein_name",
+      "topic": "electron_carriers",
+      "kind": "typed",
+      "prompt": "What is a protein that contains bound FAD or FMN called?",
+      "answer": "Flavoprotein",
+      "accepted_answers": ["Flavoprotein", "flavoproteins", "flavoenzyme", "flavin protein"],
+      "explanation": "Complexes I and II of the electron transport chain are examples.",
+      "sources": ["wp_Flavin_adenine_dinucleotide", "lt_19.01"]
+    },
+    {
+      "id": "1d.aldose_vs_ketose",
+      "topic": "carbohydrates",
+      "kind": "reveal",
+      "prompt": "What is the difference between an aldose and a ketose? Name one of each with six carbons.",
+      "answer": "An aldose has an aldehyde group and a ketose has a ketone group in the open-chain form. Glucose is an aldose and fructose is a ketose.",
+      "explanation": "Both have the formula C6H12O6, so they are structural isomers.",
+      "sources": ["lt_7.01", "os_3-2-carbohydrates"]
+    },
+    {
+      "id": "1d.hexose_formula",
+      "topic": "monosaccharides",
+      "kind": "typed",
+      "prompt": "What molecular formula do glucose, fructose and galactose share?",
+      "answer": "C6H12O6",
+      "accepted_answers": ["C6H12O6", "c6 h12 o6", "c₆h₁₂o₆"],
+      "explanation": "They differ in how the atoms are connected or arranged in space.",
+      "sources": ["os_3-2-carbohydrates"]
+    },
+    {
+      "id": "1d.classify_glucose",
+      "topic": "monosaccharides",
+      "kind": "typed",
+      "prompt": "Classify glucose in one word that gives both its carbonyl type and its number of carbons.",
+      "answer": "Aldohexose",
+      "accepted_answers": ["Aldohexose", "an aldohexose", "aldohexoses", "aldo-hexose"],
+      "explanation": "Fructose is a ketohexose and ribose is an aldopentose.",
+      "sources": ["wp_Glucose", "lt_7.01"]
+    },
+    {
+      "id": "1d.simplest_aldose",
+      "topic": "monosaccharides",
+      "kind": "typed",
+      "prompt": "What is the simplest aldose, with three carbons?",
+      "answer": "Glyceraldehyde",
+      "accepted_answers": ["Glyceraldehyde", "d-glyceraldehyde", "glyceral"],
+      "explanation": "It has one stereocenter and is the reference for D and L sugars.",
+      "sources": ["wp_Glyceraldehyde", "lt_7.01"]
+    },
+    {
+      "id": "1d.simplest_ketose",
+      "topic": "monosaccharides",
+      "kind": "typed",
+      "prompt": "What is the simplest ketose, with three carbons?",
+      "answer": "Dihydroxyacetone",
+      "accepted_answers": ["Dihydroxyacetone", "dha", "1,3-dihydroxyacetone", "glycerone"],
+      "explanation": "It is the only common sugar with no stereocenter.",
+      "sources": ["wp_Dihydroxyacetone"]
+    },
+    {
+      "id": "1d.common_ketohexose",
+      "topic": "monosaccharides",
+      "kind": "typed",
+      "prompt": "Which six-carbon ketose is found in fruit and makes up half of table sugar?",
+      "answer": "Fructose",
+      "accepted_answers": ["Fructose", "d-fructose", "levulose"],
+      "explanation": "The liver handles most of it, entering glycolysis below its main control step.",
+      "sources": ["wp_Fructose"]
+    },
+    {
+      "id": "1d.d_vs_l_sugars",
+      "topic": "sugar_stereochemistry",
+      "kind": "reveal",
+      "prompt": "How do you tell a D sugar from an L sugar in a Fischer projection?",
+      "answer": "Look at the stereocenter farthest from the carbonyl. If its OH points right, the sugar is D. If it points left, the sugar is L.",
+      "explanation": "Most natural sugars are D, while the amino acids in proteins are L.",
+      "sources": ["lt_7.01"]
+    },
+    {
+      "id": "1d.d_label_and_rotation",
+      "topic": "sugar_stereochemistry",
+      "kind": "reveal",
+      "prompt": "Does the label D tell you which way a sugar rotates polarized light?",
+      "answer": "No. D describes configuration. Rotation has to be measured and is written (+) or (-). D-Glucose is (+), but D-fructose is (-).",
+      "explanation": "D and L are therefore not the same as d and l, an older way of writing rotation.",
+      "sources": ["wp_Fructose", "wp_Glucose"]
+    },
+    {
+      "id": "1d.aldohexose_stereoisomers",
+      "topic": "sugar_stereochemistry",
+      "kind": "typed",
+      "prompt": "An open-chain aldohexose has four stereocenters. How many stereoisomers are possible?",
+      "answer": "16",
+      "accepted_answers": ["16", "sixteen", "2^4"],
+      "explanation": "Each stereocenter doubles the count: 2 x 2 x 2 x 2. Eight are D and eight are L.",
+      "sources": ["wp_Hexose"]
+    },
+    {
+      "id": "1d.one_center_difference",
+      "topic": "sugar_stereochemistry",
+      "kind": "typed",
+      "prompt": "Two sugars have several stereocenters but differ in configuration at only one of them. What are they called?",
+      "answer": "Epimers",
+      "accepted_answers": ["Epimers", "epimer"],
+      "explanation": "They are a kind of diastereomer, so their physical properties differ.",
+      "sources": ["wp_Epimer"]
+    },
+    {
+      "id": "1d.glucose_c4_epimer",
+      "topic": "sugar_stereochemistry",
+      "kind": "typed",
+      "prompt": "Which common sugar differs from glucose only at carbon 4?",
+      "answer": "Galactose",
+      "accepted_answers": ["Galactose", "d-galactose", "gal"],
+      "explanation": "It is half of the milk sugar lactose.",
+      "sources": ["wp_Galactose", "wp_Epimer"]
+    },
+    {
+      "id": "1d.glucose_c2_epimer",
+      "topic": "sugar_stereochemistry",
+      "kind": "typed",
+      "prompt": "Which common sugar differs from glucose only at carbon 2?",
+      "answer": "Mannose",
+      "accepted_answers": ["Mannose", "d-mannose", "man"],
+      "explanation": "It is common in the sugar chains attached to proteins.",
+      "sources": ["wp_Epimer"]
+    },
+    {
+      "id": "1d.anomer_vs_epimer",
+      "topic": "sugar_stereochemistry",
+      "kind": "reveal",
+      "prompt": "How are anomers a special case of epimers?",
+      "answer": "Anomers differ only at the anomeric carbon, the stereocenter that forms when a sugar closes into a ring. Epimers can differ at any single stereocenter.",
+      "explanation": "The alpha and beta forms of glucose are anomers. Glucose and galactose are epimers but not anomers.",
+      "sources": ["wp_Anomer", "wp_Epimer"]
+    },
+    {
+      "id": "1d.mirror_image_sugars",
+      "topic": "sugar_stereochemistry",
+      "kind": "typed",
+      "prompt": "What is the stereochemical relationship between D-glucose and L-glucose?",
+      "answer": "Enantiomers",
+      "accepted_answers": ["Enantiomers", "enantiomer", "mirror images", "enantiomeric"],
+      "explanation": "Every stereocenter is reversed, not only the one that gives the label.",
+      "sources": ["lt_7.01"]
+    },
+    {
+      "id": "1d.aldose_ring_group",
+      "topic": "sugar_rings",
+      "kind": "typed",
+      "prompt": "An aldose's hydroxyl group attacks its own aldehyde to close a ring. What functional group forms?",
+      "answer": "Hemiacetal",
+      "accepted_answers": ["Hemiacetal", "hemiacetals", "a hemiacetal", "cyclic hemiacetal"],
+      "explanation": "For a ketose the product is often called a hemiketal.",
+      "sources": ["lt_7.01", "wp_Anomer"]
+    },
+    {
+      "id": "1d.pyranose_vs_furanose",
+      "topic": "sugar_rings",
+      "kind": "reveal",
+      "prompt": "What is the difference between a pyranose and a furanose ring?",
+      "answer": "A pyranose ring has six members, five carbons and one oxygen. A furanose ring has five members, four carbons and one oxygen.",
+      "explanation": "Glucose is mostly a pyranose. Fructose in sucrose is a furanose.",
+      "sources": ["lt_7.01"]
+    },
+    {
+      "id": "1d.glucose_anomeric_carbon",
+      "topic": "sugar_rings",
+      "kind": "typed",
+      "prompt": "Which carbon number is the anomeric carbon in cyclic glucose?",
+      "answer": "1",
+      "accepted_answers": ["1", "one", "c1", "c-1", "carbon 1", "c 1"],
+      "explanation": "It is the aldehyde carbon of the open chain. In the ring it is bonded to two oxygens.",
+      "sources": ["wp_Anomer", "lt_7.01"]
+    },
+    {
+      "id": "1d.fructose_anomeric_carbon",
+      "topic": "sugar_rings",
+      "kind": "typed",
+      "prompt": "Which carbon number is the anomeric carbon in cyclic fructose?",
+      "answer": "2",
+      "accepted_answers": ["2", "two", "c2", "c-2", "carbon 2", "c 2"],
+      "explanation": "The ketone carbon of fructose is its second carbon.",
+      "sources": ["wp_Anomer"]
+    },
+    {
+      "id": "1d.alpha_vs_beta_glucose",
+      "topic": "sugar_rings",
+      "kind": "reveal",
+      "prompt": "In the ring form of D-glucose, how do the alpha and beta anomers differ?",
+      "answer": "In alpha, the OH on carbon 1 is on the opposite side of the ring from the CH2OH group. In beta, it is on the same side.",
+      "explanation": "In a Haworth drawing of D-glucose, that puts the alpha OH down and the beta OH up.",
+      "sources": ["wp_Anomer", "lt_7.01"]
+    },
+    {
+      "id": "1d.ring_opening_interconversion",
+      "topic": "sugar_rings",
+      "kind": "typed",
+      "prompt": "Pure alpha-glucose dissolved in water slowly becomes a mixture of alpha and beta. What is this change called?",
+      "answer": "Mutarotation",
+      "accepted_answers": ["Mutarotation", "muta-rotation"],
+      "explanation": "The ring opens and closes again, and the optical rotation drifts to a constant value.",
+      "sources": ["wp_Mutarotation"]
+    },
+    {
+      "id": "1d.beta_glucose_stability",
+      "topic": "sugar_rings",
+      "kind": "reveal",
+      "prompt": "Why is beta-D-glucopyranose the main form of glucose in water?",
+      "answer": "In its chair form, the CH2OH and every OH group are equatorial, which keeps bulky groups apart.",
+      "explanation": "At equilibrium about 64% is beta and 36% alpha, with only a trace in the open chain.",
+      "sources": ["wp_Glucose", "wp_Mutarotation"]
+    },
+    {
+      "id": "1d.sugar_linkage_name",
+      "topic": "glycosidic_bonds",
+      "kind": "typed",
+      "prompt": "What is the bond called that joins the anomeric carbon of one sugar to a hydroxyl group of another?",
+      "answer": "Glycosidic bond",
+      "accepted_answers": ["Glycosidic bond", "glycosidic", "glycosidic linkage", "o-glycosidic bond", "o-glycosidic", "glycoside bond", "glycosidic bonds", "glycoside linkage"],
+      "explanation": "Making it releases water.",
+      "sources": ["wp_Glycosidic_bond", "os_3-2-carbohydrates"]
+    },
+    {
+      "id": "1d.glycoside_functional_group",
+      "topic": "glycosidic_bonds",
+      "kind": "typed",
+      "prompt": "The OH on a sugar's anomeric carbon is replaced by an OR group. The hemiacetal has become which functional group?",
+      "answer": "Acetal",
+      "accepted_answers": ["Acetal", "acetals", "an acetal", "full acetal"],
+      "explanation": "Unlike a hemiacetal, it does not open on its own in water, so the anomer is locked.",
+      "sources": ["wp_Glycosidic_bond", "wp_Reducing_sugar"]
+    },
+    {
+      "id": "1d.linkage_notation",
+      "topic": "glycosidic_bonds",
+      "kind": "reveal",
+      "prompt": "What does alpha(1->4) mean in the name of a glycosidic bond?",
+      "answer": "Carbon 1 of one sugar, in the alpha configuration, is linked through oxygen to carbon 4 of the next sugar.",
+      "explanation": "The numbers name the carbons joined and the Greek letter gives the configuration at the anomeric carbon.",
+      "sources": ["lt_7.01"]
+    },
+    {
+      "id": "1d.glycosidic_hydrolysis",
+      "topic": "glycosidic_bonds",
+      "kind": "reveal",
+      "prompt": "How is a glycosidic bond broken in digestion, and what is used up?",
+      "answer": "A glycosidase enzyme catalyzes hydrolysis. One water molecule is used for each bond broken.",
+      "explanation": "Acid can also do this. Each enzyme usually accepts only one linkage type, such as alpha but not beta.",
+      "sources": ["wp_Glycosidic_bond", "os_3-2-carbohydrates"]
+    },
+    {
+      "id": "1d.reducing_sugar_test",
+      "topic": "glycosidic_bonds",
+      "kind": "reveal",
+      "prompt": "What makes a sugar a reducing sugar, and how can you detect one?",
+      "answer": "It has a free anomeric carbon, so its ring can open to an aldehyde (or a ketose that rearranges to one). It reduces Benedict's or Tollens' reagent.",
+      "explanation": "Benedict's reagent changes from blue toward brick red. Tollens' reagent deposits silver.",
+      "sources": ["wp_Reducing_sugar"]
+    },
+    {
+      "id": "1d.galactose_glucose_dimer",
+      "topic": "disaccharides",
+      "kind": "typed",
+      "prompt": "Which disaccharide is galactose joined to glucose by a beta(1->4) bond?",
+      "answer": "Lactose",
+      "accepted_answers": ["Lactose", "milk sugar"],
+      "explanation": "People with little lactase cannot digest it well, and gut bacteria ferment it instead.",
+      "sources": ["wp_Lactose", "lt_7.01"]
+    },
+    {
+      "id": "1d.glucose_fructose_dimer",
+      "topic": "disaccharides",
+      "kind": "typed",
+      "prompt": "Which disaccharide is glucose joined to fructose through both anomeric carbons?",
+      "answer": "Sucrose",
+      "accepted_answers": ["Sucrose", "table sugar", "cane sugar"],
+      "explanation": "The bond is alpha-1 of glucose to beta-2 of fructose.",
+      "sources": ["wp_Sucrose", "lt_7.01"]
+    },
+    {
+      "id": "1d.glucose_glucose_dimer",
+      "topic": "disaccharides",
+      "kind": "typed",
+      "prompt": "Which disaccharide is two glucose units joined by an alpha(1->4) bond?",
+      "answer": "Maltose",
+      "accepted_answers": ["Maltose", "malt sugar"],
+      "explanation": "It is a product of starch digestion by amylase.",
+      "sources": ["wp_Maltose", "lt_7.01"]
+    },
+    {
+      "id": "1d.sucrose_nonreducing",
+      "topic": "disaccharides",
+      "kind": "reveal",
+      "prompt": "Why is maltose a reducing sugar but sucrose is not?",
+      "answer": "Maltose has one free anomeric carbon that can open. In sucrose, both anomeric carbons are tied up in the bond between the two sugars.",
+      "explanation": "Splitting sucrose into glucose and fructose makes the test positive.",
+      "sources": ["wp_Reducing_sugar", "wp_Sucrose"]
+    },
+    {
+      "id": "1d.animal_glucose_store",
+      "topic": "polysaccharides",
+      "kind": "typed",
+      "prompt": "What is the branched glucose polymer that animals use for storage?",
+      "answer": "Glycogen",
+      "accepted_answers": ["Glycogen"],
+      "explanation": "Liver and muscle hold most of it.",
+      "sources": ["wp_Glycogen", "os_3-2-carbohydrates"]
+    },
+    {
+      "id": "1d.unbranched_starch",
+      "topic": "polysaccharides",
+      "kind": "typed",
+      "prompt": "Starch has two parts. Which one is essentially unbranched?",
+      "answer": "Amylose",
+      "accepted_answers": ["Amylose", "alpha-amylose", "α-amylose"],
+      "explanation": "The branched part is amylopectin.",
+      "sources": ["wp_Amylose", "wp_Starch"]
+    },
+    {
+      "id": "1d.starch_glycogen_cellulose",
+      "topic": "polysaccharides",
+      "kind": "reveal",
+      "prompt": "Compare the glucose linkages in starch, glycogen and cellulose.",
+      "answer": "Starch and glycogen: alpha(1->4) chains with alpha(1->6) branches, and glycogen has more branches. Cellulose: unbranched beta(1->4) chains.",
+      "explanation": "The alpha linkage gives an open coil suited to storage. The beta linkage gives straight chains that pack into strong fibers.",
+      "sources": ["lt_7.02", "os_3-2-carbohydrates"]
+    },
+    {
+      "id": "1d.cellulose_indigestible",
+      "topic": "polysaccharides",
+      "kind": "reveal",
+      "prompt": "Why can humans digest starch but not cellulose, when both are made of glucose?",
+      "answer": "Human enzymes cut alpha(1->4) bonds but not beta(1->4) bonds.",
+      "explanation": "Cellulose passes through as fiber. Cows rely on microbes that make cellulase.",
+      "sources": ["os_3-2-carbohydrates", "wp_Cellulose"]
+    },
+    {
+      "id": "1d.glycogen_branching_benefit",
+      "topic": "polysaccharides",
+      "kind": "reveal",
+      "prompt": "Why is heavy branching useful in glycogen?",
+      "answer": "It creates many chain ends where enzymes can add or remove glucose at the same time. It also makes the molecule more soluble.",
+      "explanation": "Fast release matters in muscle during a sprint and in liver between meals.",
+      "sources": ["wp_Glycogen_branching_enzyme", "lt_15.02"]
+    },
+    {
+      "id": "1d.glucose_6_phosphate_fates",
+      "topic": "glucose_pathways",
+      "kind": "reveal",
+      "prompt": "What are the main paths open to glucose 6-phosphate in a liver cell?",
+      "answer": "Glycolysis for energy, glycogen synthesis for storage, the pentose phosphate pathway for NADPH and ribose, or loss of its phosphate to release glucose into blood.",
+      "explanation": "The cell's energy supply, its need for NADPH and hormones decide which path dominates.",
+      "sources": ["lt_13.04", "wp_Glucose-6-phosphatase"]
+    },
+    {
+      "id": "1d.glycolysis_location",
+      "topic": "glycolysis",
+      "kind": "typed",
+      "prompt": "In which part of a eukaryotic cell does glycolysis take place?",
+      "answer": "Cytosol",
+      "accepted_answers": ["Cytosol", "cytoplasm", "the cytosol", "the cytoplasm"],
+      "explanation": "It needs no mitochondria, so red blood cells can do it.",
+      "sources": ["os_7-2-glycolysis"]
+    },
+    {
+      "id": "1d.glycolysis_net_reaction",
+      "topic": "glycolysis",
+      "kind": "reveal",
+      "prompt": "What goes in and what comes out when one glucose passes through glycolysis?",
+      "answer": "In: 1 glucose, 2 NAD+, 2 ADP and 2 phosphate. Out: 2 pyruvate, 2 NADH and a net 2 ATP.",
+      "explanation": "Two ATP are spent early and four are made later. Two water molecules and two H+ are also produced.",
+      "sources": ["lt_13.01", "os_7-2-glycolysis"]
+    },
+    {
+      "id": "1d.glucose_trapping_enzyme",
+      "topic": "glycolysis",
+      "kind": "typed",
+      "prompt": "In most tissues, which enzyme traps glucose in the cell by adding a phosphate?",
+      "answer": "Hexokinase",
+      "accepted_answers": ["Hexokinase", "hexokinases", "hexokinase i", "hexokinase ii", "hk"],
+      "explanation": "The charged product cannot use the glucose transporters. Liver and pancreatic beta cells mainly use glucokinase.",
+      "sources": ["wp_Hexokinase", "lt_13.01"]
+    },
+    {
+      "id": "1d.committed_step_enzyme",
+      "topic": "glycolysis",
+      "kind": "typed",
+      "prompt": "Which enzyme catalyzes the committed, main control step of glycolysis?",
+      "answer": "Phosphofructokinase-1",
+      "accepted_answers": ["Phosphofructokinase-1", "phosphofructokinase", "phosphofructokinase 1", "pfk-1", "pfk1", "pfk", "pfk 1", "6-phosphofructokinase", "6-phosphofructo-1-kinase"],
+      "explanation": "It uses ATP to add a second phosphate to fructose 6-phosphate.",
+      "sources": ["wp_Phosphofructokinase_1", "lt_15.04"]
+    },
+    {
+      "id": "1d.pfk1_product",
+      "topic": "glycolysis",
+      "kind": "typed",
+      "prompt": "What does phosphofructokinase-1 make from fructose 6-phosphate?",
+      "answer": "Fructose 1,6-bisphosphate",
+      "accepted_answers": ["Fructose 1,6-bisphosphate", "fructose-1,6-bisphosphate", "f1,6bp", "f-1,6-bp", "fbp", "f16bp", "fructose 1,6 bisphosphate", "fructose-1,6-diphosphate", "fructose 1,6-diphosphate", "f1,6-bp", "f-1,6-bisphosphate"],
+      "explanation": "The next enzyme, aldolase, splits it into two three-carbon sugars.",
+      "sources": ["wp_Phosphofructokinase_1"]
+    },
+    {
+      "id": "1d.six_carbon_splitting_enzyme",
+      "topic": "glycolysis",
+      "kind": "typed",
+      "prompt": "Which glycolysis enzyme splits a six-carbon sugar into two three-carbon ones?",
+      "answer": "Aldolase",
+      "accepted_answers": ["Aldolase", "fructose-bisphosphate aldolase", "fructose bisphosphate aldolase", "aldolase a"],
+      "explanation": "The products are glyceraldehyde 3-phosphate and dihydroxyacetone phosphate (DHAP).",
+      "sources": ["wp_Aldolase", "lt_13.01"]
+    },
+    {
+      "id": "1d.payoff_phase_doubling",
+      "topic": "glycolysis",
+      "kind": "reveal",
+      "prompt": "Why are the products of the second half of glycolysis counted twice per glucose?",
+      "answer": "Splitting the six-carbon sugar gives two three-carbon molecules. An isomerase converts DHAP to glyceraldehyde 3-phosphate, so both follow the same path.",
+      "explanation": "That enzyme is triose phosphate isomerase.",
+      "sources": ["wp_Triosephosphate_isomerase", "os_7-2-glycolysis"]
+    },
+    {
+      "id": "1d.glycolysis_nadh_enzyme",
+      "topic": "glycolysis",
+      "kind": "typed",
+      "prompt": "Which glycolysis enzyme produces NADH? Its abbreviation is fine.",
+      "answer": "GAPDH",
+      "accepted_answers": ["GAPDH", "glyceraldehyde 3-phosphate dehydrogenase", "glyceraldehyde-3-phosphate dehydrogenase", "g3pdh", "g3p dehydrogenase", "gap dehydrogenase", "glyceraldehyde phosphate dehydrogenase"],
+      "explanation": "It also adds inorganic phosphate, making 1,3-bisphosphoglycerate.",
+      "sources": ["wp_Glyceraldehyde_3-phosphate_dehydrogenase"]
+    },
+    {
+      "id": "1d.glycolysis_atp_steps",
+      "topic": "glycolysis",
+      "kind": "reveal",
+      "prompt": "Which two glycolysis enzymes make ATP, and what is this way of making it called?",
+      "answer": "Phosphoglycerate kinase and pyruvate kinase. It is substrate-level phosphorylation: a phosphoryl group passes directly from a metabolite to ADP.",
+      "explanation": "It needs neither oxygen nor a membrane.",
+      "sources": ["lt_13.01", "os_7-2-glycolysis"]
+    },
+    {
+      "id": "1d.pep_to_pyruvate_enzyme",
+      "topic": "glycolysis",
+      "kind": "typed",
+      "prompt": "Which enzyme transfers phosphate from phosphoenolpyruvate (PEP) to ADP?",
+      "answer": "Pyruvate kinase",
+      "accepted_answers": ["Pyruvate kinase", "pk", "pyruvate kinases"],
+      "explanation": "This is the last step of glycolysis and is irreversible in cells.",
+      "sources": ["wp_Pyruvate_kinase"]
+    },
+    {
+      "id": "1d.irreversible_glycolysis_steps",
+      "topic": "glycolysis",
+      "kind": "reveal",
+      "prompt": "Which three glycolysis enzymes catalyze steps that are irreversible in cells?",
+      "answer": "Hexokinase (or glucokinase), phosphofructokinase-1 and pyruvate kinase.",
+      "explanation": "They are the control points, and gluconeogenesis must go around them.",
+      "sources": ["lt_13.03", "lt_15.04"]
+    },
+    {
+      "id": "1d.glucokinase_vs_hexokinase",
+      "topic": "glycolysis",
+      "kind": "reveal",
+      "prompt": "How do glucokinase and hexokinase differ, and why does this suit the liver?",
+      "answer": "Glucokinase has a much lower affinity for glucose, a high capacity and no inhibition by glucose 6-phosphate. The liver therefore takes up glucose mainly when blood glucose is high.",
+      "explanation": "Hexokinase works near its maximum rate even at fasting glucose levels, which protects tissues such as brain.",
+      "sources": ["wp_Glucokinase", "wp_Hexokinase"]
+    },
+    {
+      "id": "1d.glycogen_glucose_atp",
+      "topic": "glycolysis_feeders",
+      "kind": "typed",
+      "prompt": "Glycogen phosphorylase releases a glucose unit from glycogen. How many net ATP does it give in glycolysis to pyruvate?",
+      "answer": "3",
+      "accepted_answers": ["3", "three", "3 atp"],
+      "explanation": "It leaves as glucose 1-phosphate, so the ATP normally spent by hexokinase is saved.",
+      "sources": ["wp_Glycogen_phosphorylase", "lt_15.03"]
+    },
+    {
+      "id": "1d.starch_digesting_enzyme",
+      "topic": "glycolysis_feeders",
+      "kind": "typed",
+      "prompt": "Which enzyme, found in saliva and pancreatic juice, starts starch digestion?",
+      "answer": "Amylase",
+      "accepted_answers": ["Amylase", "alpha-amylase", "α-amylase", "salivary amylase", "pancreatic amylase", "amylases", "ptyalin"],
+      "explanation": "It cuts internal alpha(1->4) bonds. Enzymes on the intestinal lining finish the job.",
+      "sources": ["os_34-3-digestive-system-processes"]
+    },
+    {
+      "id": "1d.g1p_g6p_enzyme",
+      "topic": "glycolysis_feeders",
+      "kind": "typed",
+      "prompt": "Which enzyme converts glucose 1-phosphate to glucose 6-phosphate?",
+      "answer": "Phosphoglucomutase",
+      "accepted_answers": ["Phosphoglucomutase", "pgm", "phosphoglucose mutase"],
+      "explanation": "The reaction is reversible, so it serves both glycogen breakdown and glycogen synthesis.",
+      "sources": ["lt_15.03"]
+    },
+    {
+      "id": "1d.fructose_entry",
+      "topic": "glycolysis_feeders",
+      "kind": "reveal",
+      "prompt": "How does fructose enter glycolysis in the liver, and which control step does it skip?",
+      "answer": "Fructokinase makes fructose 1-phosphate. Aldolase B splits that into DHAP and glyceraldehyde, which join glycolysis as three-carbon sugars. It skips phosphofructokinase-1.",
+      "explanation": "Large amounts of fructose can therefore feed fat synthesis with less control.",
+      "sources": ["wp_Fructose", "lt_13.01"]
+    },
+    {
+      "id": "1d.galactose_entry",
+      "topic": "glycolysis_feeders",
+      "kind": "reveal",
+      "prompt": "How does galactose enter glycolysis?",
+      "answer": "It is phosphorylated to galactose 1-phosphate, exchanged through UDP-sugars to give glucose 1-phosphate, and then converted to glucose 6-phosphate.",
+      "explanation": "A missing enzyme in this path causes galactosemia.",
+      "sources": ["wp_Leloir_pathway", "wp_Galactose"]
+    },
+    {
+      "id": "1d.fermentation_purpose",
+      "topic": "fermentation",
+      "kind": "reveal",
+      "prompt": "What does fermentation achieve for a cell without oxygen, given that it makes no extra ATP?",
+      "answer": "It turns NADH back into NAD+. Glycolysis needs NAD+ to keep running and make its 2 ATP per glucose.",
+      "explanation": "Without this, the GAPDH step would stop.",
+      "sources": ["os_7-5-metabolism-without-oxygen"]
+    },
+    {
+      "id": "1d.anaerobic_muscle_product",
+      "topic": "fermentation",
+      "kind": "typed",
+      "prompt": "When muscle lacks oxygen, what is pyruvate converted to?",
+      "answer": "Lactate",
+      "accepted_answers": ["Lactate", "lactic acid", "l-lactate"],
+      "explanation": "The reaction uses the NADH made in glycolysis.",
+      "sources": ["os_7-5-metabolism-without-oxygen", "wp_Lactic_acid_fermentation"]
+    },
+    {
+      "id": "1d.pyruvate_lactate_enzyme",
+      "topic": "fermentation",
+      "kind": "typed",
+      "prompt": "Which enzyme interconverts pyruvate and lactate?",
+      "answer": "Lactate dehydrogenase",
+      "accepted_answers": ["Lactate dehydrogenase", "ldh", "lactic dehydrogenase", "lactic acid dehydrogenase"],
+      "explanation": "Its direction depends on the ratio of NADH to NAD+.",
+      "sources": ["wp_Lactate_dehydrogenase"]
+    },
+    {
+      "id": "1d.ethanol_fermentation",
+      "topic": "fermentation",
+      "kind": "reveal",
+      "prompt": "How does yeast turn pyruvate into ethanol?",
+      "answer": "Pyruvate loses CO2 to become acetaldehyde. NADH then reduces acetaldehyde to ethanol, which regenerates NAD+.",
+      "explanation": "The enzymes are pyruvate decarboxylase and alcohol dehydrogenase. The CO2 makes bread rise.",
+      "sources": ["wp_Ethanol_fermentation", "lt_13.02"]
+    },
+    {
+      "id": "1d.gluconeogenesis_where_when",
+      "topic": "gluconeogenesis",
+      "kind": "reveal",
+      "prompt": "Where and when does gluconeogenesis mainly happen?",
+      "answer": "In the liver, with some in the kidney cortex. It runs during fasting, long exercise or a low-carbohydrate diet, to keep blood glucose up.",
+      "explanation": "The brain and red blood cells depend on this supply once liver glycogen runs low.",
+      "sources": ["lt_13.03", "oa_24-2-carbohydrate-metabolism"]
+    },
+    {
+      "id": "1d.gluconeogenesis_bypasses",
+      "topic": "gluconeogenesis",
+      "kind": "reveal",
+      "prompt": "Which enzymes let gluconeogenesis go around the irreversible steps of glycolysis?",
+      "answer": "Pyruvate carboxylase and PEP carboxykinase bypass pyruvate kinase. Fructose 1,6-bisphosphatase bypasses phosphofructokinase-1. Glucose 6-phosphatase bypasses hexokinase.",
+      "explanation": "The other steps are shared and run in reverse.",
+      "sources": ["lt_13.03"]
+    },
+    {
+      "id": "1d.pyruvate_carboxylase_product",
+      "topic": "gluconeogenesis",
+      "kind": "typed",
+      "prompt": "What does pyruvate carboxylase make from pyruvate?",
+      "answer": "Oxaloacetate",
+      "accepted_answers": ["Oxaloacetate", "oaa", "oxaloacetic acid", "oxalacetate"],
+      "explanation": "This happens in mitochondria and uses CO2, ATP and biotin.",
+      "sources": ["wp_Pyruvate_carboxylase"]
+    },
+    {
+      "id": "1d.pyruvate_carboxylase_activator",
+      "topic": "gluconeogenesis",
+      "kind": "typed",
+      "prompt": "During fasting, which product of fat breakdown activates pyruvate carboxylase?",
+      "answer": "Acetyl-CoA",
+      "accepted_answers": ["Acetyl-CoA", "acetyl coa", "acetyl coenzyme a", "acetyl-coenzyme a", "acetylcoa"],
+      "explanation": "It signals that fat can supply energy, so pyruvate can be saved for making glucose.",
+      "sources": ["wp_Pyruvate_carboxylase"]
+    },
+    {
+      "id": "1d.muscle_cannot_export_glucose",
+      "topic": "gluconeogenesis",
+      "kind": "reveal",
+      "prompt": "Why can liver glycogen raise blood glucose when muscle glycogen cannot?",
+      "answer": "Muscle lacks glucose 6-phosphatase. It cannot remove the phosphate, so glucose 6-phosphate stays in the cell and is used there.",
+      "explanation": "Muscle can still help indirectly by sending lactate and alanine to the liver.",
+      "sources": ["wp_Glucose-6-phosphatase", "lt_15.03"]
+    },
+    {
+      "id": "1d.gluconeogenesis_precursors",
+      "topic": "gluconeogenesis",
+      "kind": "reveal",
+      "prompt": "Which main molecules supply carbon for gluconeogenesis?",
+      "answer": "Lactate, glycerol from fat, and glucogenic amino acids such as alanine.",
+      "explanation": "Propionyl-CoA from odd-chain fatty acids can contribute a little.",
+      "sources": ["lt_13.03", "wp_Glucogenic_amino_acid"]
+    },
+    {
+      "id": "1d.fat_cannot_become_glucose",
+      "topic": "gluconeogenesis",
+      "kind": "reveal",
+      "prompt": "Why can't humans make net glucose from the acetyl-CoA produced by even-chain fatty acids?",
+      "answer": "Pyruvate dehydrogenase is irreversible, so acetyl-CoA cannot become pyruvate. In the citric acid cycle, its two carbons are balanced by two lost as CO2.",
+      "explanation": "Plants and some microbes avoid this with the glyoxylate cycle. The glycerol part of fat can become glucose.",
+      "sources": ["wp_Glyoxylate_cycle", "lt_13.03"]
+    },
+    {
+      "id": "1d.gluconeogenesis_cost",
+      "topic": "gluconeogenesis",
+      "kind": "typed",
+      "prompt": "How many ATP equivalents (ATP plus GTP) does it take to make one glucose from two pyruvate?",
+      "answer": "6",
+      "accepted_answers": ["6", "six", "6 atp", "6 atp equivalents"],
+      "explanation": "That is four ATP and two GTP. Two NADH are also used.",
+      "sources": ["wp_Gluconeogenesis"]
+    },
+    {
+      "id": "1d.muscle_liver_lactate_loop",
+      "topic": "gluconeogenesis",
+      "kind": "typed",
+      "prompt": "Muscle sends lactate to the liver, which returns glucose. What is this loop called?",
+      "answer": "Cori cycle",
+      "accepted_answers": ["Cori cycle", "the cori cycle", "cori", "lactic acid cycle"],
+      "explanation": "It costs a net four ATP equivalents per glucose and moves the work from muscle to liver.",
+      "sources": ["wp_Cori_cycle"]
+    },
+    {
+      "id": "1d.ppp_products",
+      "topic": "pentose_phosphate_pathway",
+      "kind": "reveal",
+      "prompt": "What are the two main products of the pentose phosphate pathway, and what is each used for?",
+      "answer": "NADPH, for making fatty acids and cholesterol and for keeping glutathione reduced. Ribose 5-phosphate, for making nucleotides.",
+      "explanation": "The pathway runs in the cytosol and makes no ATP directly.",
+      "sources": ["lt_13.04", "wp_Pentose_phosphate_pathway"]
+    },
+    {
+      "id": "1d.ppp_control_enzyme",
+      "topic": "pentose_phosphate_pathway",
+      "kind": "typed",
+      "prompt": "Which enzyme catalyzes the rate-limiting first step of the pentose phosphate pathway?",
+      "answer": "Glucose 6-phosphate dehydrogenase",
+      "accepted_answers": ["Glucose 6-phosphate dehydrogenase", "glucose-6-phosphate dehydrogenase", "g6pd", "g6pdh", "g6p dehydrogenase"],
+      "explanation": "A high level of NADP+ stimulates it and NADPH inhibits it, so the pathway follows demand.",
+      "sources": ["wp_Pentose_phosphate_pathway"]
+    },
+    {
+      "id": "1d.ppp_two_phases",
+      "topic": "pentose_phosphate_pathway",
+      "kind": "reveal",
+      "prompt": "What does each of the two phases of the pentose phosphate pathway do?",
+      "answer": "The oxidative phase is irreversible and makes NADPH, CO2 and a five-carbon sugar. The nonoxidative phase is reversible and converts sugars between five carbons and glycolysis intermediates.",
+      "explanation": "A cell can use the second phase alone when it needs ribose but not NADPH.",
+      "sources": ["lt_13.04", "wp_Pentose_phosphate_pathway"]
+    },
+    {
+      "id": "1d.g6pd_deficiency",
+      "topic": "pentose_phosphate_pathway",
+      "kind": "reveal",
+      "prompt": "Why does G6PD deficiency damage red blood cells in particular?",
+      "answer": "The pentose phosphate pathway is their only source of NADPH, which keeps glutathione reduced. Without enough of it, oxidants such as certain drugs damage the cells and they break open.",
+      "explanation": "Red blood cells have no mitochondria and cannot make replacement enzyme.",
+      "sources": ["wp_Glucose-6-phosphate_dehydrogenase_deficiency"]
+    },
+    {
+      "id": "1d.atp_per_nadh",
+      "topic": "respiration_energy_yield",
+      "kind": "typed",
+      "prompt": "Using current estimates, about how many ATP does one mitochondrial NADH yield?",
+      "answer": "2.5",
+      "accepted_answers": ["2.5", "2.5 atp", "about 2.5"],
+      "explanation": "Convention: this deck uses 2.5 per NADH and 1.5 per FADH2. Older books round these to 3 and 2.",
+      "sources": ["wp_Citric_acid_cycle", "wp_Beta_oxidation"]
+    },
+    {
+      "id": "1d.atp_per_fadh2",
+      "topic": "respiration_energy_yield",
+      "kind": "typed",
+      "prompt": "Using current estimates, about how many ATP does one FADH2 yield?",
+      "answer": "1.5",
+      "accepted_answers": ["1.5", "1.5 atp", "about 1.5"],
+      "explanation": "Its electrons enter after Complex I, so fewer protons are pumped. Older books use 2.",
+      "sources": ["wp_Citric_acid_cycle", "wp_Beta_oxidation"]
+    },
+    {
+      "id": "1d.glucose_total_atp",
+      "topic": "respiration_energy_yield",
+      "kind": "reveal",
+      "prompt": "Using 2.5 ATP per NADH and 1.5 per FADH2, how do you reach the total ATP from one glucose?",
+      "answer": "Glycolysis: 2 ATP and 2 NADH. Pyruvate to acetyl-CoA: 2 NADH. Citric acid cycle: 2 GTP, 6 NADH and 2 FADH2. The total is 30 to 32 ATP.",
+      "explanation": "With the older values of 3 and 2, the same count gives 36 to 38. Use whichever the question states.",
+      "sources": ["wp_Citric_acid_cycle", "wp_Oxidative_phosphorylation"]
+    },
+    {
+      "id": "1d.why_30_or_32",
+      "topic": "respiration_energy_yield",
+      "kind": "reveal",
+      "prompt": "Why does the ATP yield of one glucose vary between 30 and 32?",
+      "answer": "NADH from glycolysis cannot cross the inner mitochondrial membrane. The malate-aspartate shuttle passes its electrons to NADH inside, but the glycerol phosphate shuttle passes them to FADH2, which yields less.",
+      "explanation": "The difference is one ATP for each of the two NADH.",
+      "sources": ["wp_Mitochondrial_shuttle", "wp_Glycerol_phosphate_shuttle"]
+    },
+    {
+      "id": "1d.atp_per_acetyl_coa",
+      "topic": "respiration_energy_yield",
+      "kind": "typed",
+      "prompt": "Using 2.5 ATP per NADH and 1.5 per FADH2, how many ATP come from one acetyl-CoA in the citric acid cycle?",
+      "answer": "10",
+      "accepted_answers": ["10", "ten", "10 atp"],
+      "explanation": "Three NADH give 7.5, one FADH2 gives 1.5 and one GTP counts as 1.",
+      "sources": ["wp_Citric_acid_cycle", "wp_Beta_oxidation"]
+    },
+    {
+      "id": "1d.co2_from_pdh",
+      "topic": "respiration_energy_yield",
+      "kind": "typed",
+      "prompt": "Complete oxidation of one glucose releases six CO2. How many come from converting pyruvate to acetyl-CoA?",
+      "answer": "2",
+      "accepted_answers": ["2", "two"],
+      "explanation": "One comes from each of the two pyruvates. The citric acid cycle releases the other four.",
+      "sources": ["os_7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle"]
+    },
+    {
+      "id": "1d.steady_state_vs_equilibrium",
+      "topic": "metabolic_regulation",
+      "kind": "reveal",
+      "prompt": "How does a metabolic steady state differ from equilibrium?",
+      "answer": "In a steady state, concentrations stay constant because material flows in and out at equal rates, and this takes energy. At equilibrium there is no net flow and no work can be done.",
+      "explanation": "A living cell keeps most pathways near a steady state and far from equilibrium overall.",
+      "sources": ["lt_14.02", "os_6-2-potential-kinetic-free-and-activation-energy"]
+    },
+    {
+      "id": "1d.low_energy_kinase",
+      "topic": "metabolic_regulation",
+      "kind": "typed",
+      "prompt": "Which protein kinase is switched on when a cell runs low on energy and AMP rises?",
+      "answer": "AMPK",
+      "accepted_answers": ["AMPK", "amp-activated protein kinase", "amp kinase", "amp activated protein kinase", "5' amp-activated protein kinase"],
+      "explanation": "It promotes pathways that make ATP and slows those that use it, such as fat synthesis.",
+      "sources": ["wp_AMP-activated_protein_kinase", "wp_Acetyl-CoA_carboxylase"]
+    },
+    {
+      "id": "1d.futile_cycle",
+      "topic": "metabolic_regulation",
+      "kind": "reveal",
+      "prompt": "What is a futile (substrate) cycle, and how do cells limit it?",
+      "answer": "Two opposing reactions run at once, such as making and breaking fructose 1,6-bisphosphate, and waste ATP. Cells limit it by turning one enzyme up and the other down with the same signal.",
+      "explanation": "This opposite control is called reciprocal regulation. A little cycling can produce heat.",
+      "sources": ["wp_Fructose_2,6-bisphosphate", "lt_15.04"]
+    },
+    {
+      "id": "1d.pfk1_effectors",
+      "topic": "glucose_flux_control",
+      "kind": "reveal",
+      "prompt": "Which molecules activate phosphofructokinase-1, and which inhibit it?",
+      "answer": "Activators: AMP, ADP and fructose 2,6-bisphosphate. Inhibitors: ATP, citrate and low pH.",
+      "explanation": "The enzyme speeds up when energy is low. ATP is both a substrate and, at a separate site, an inhibitor.",
+      "sources": ["wp_Phosphofructokinase_1", "lt_15.04"]
+    },
+    {
+      "id": "1d.liver_pfk1_activator",
+      "topic": "glucose_flux_control",
+      "kind": "typed",
+      "prompt": "Which sugar bisphosphate, made only for control, strongly activates phosphofructokinase-1 in the liver?",
+      "answer": "Fructose 2,6-bisphosphate",
+      "accepted_answers": ["Fructose 2,6-bisphosphate", "fructose-2,6-bisphosphate", "f2,6bp", "f-2,6-bp", "f26bp", "fructose 2,6 bisphosphate", "f2,6-bp", "fructose-2,6-diphosphate", "fructose 2,6-diphosphate", "f-2,6-bisphosphate"],
+      "explanation": "It is not a glycolysis intermediate. It carries the insulin or glucagon signal to the pathway.",
+      "sources": ["wp_Fructose_2,6-bisphosphate", "lt_15.04"]
+    },
+    {
+      "id": "1d.f26bp_switch",
+      "topic": "glucose_flux_control",
+      "kind": "reveal",
+      "prompt": "How does fructose 2,6-bisphosphate switch the liver between glycolysis and gluconeogenesis?",
+      "answer": "It activates phosphofructokinase-1 and inhibits fructose 1,6-bisphosphatase. High levels favor glycolysis and low levels favor gluconeogenesis.",
+      "explanation": "One molecule therefore controls opposite steps at the same time.",
+      "sources": ["wp_Fructose_2,6-bisphosphate", "lt_15.05"]
+    },
+    {
+      "id": "1d.hormones_and_f26bp",
+      "topic": "glucose_flux_control",
+      "kind": "reveal",
+      "prompt": "How do glucagon and insulin change fructose 2,6-bisphosphate in the liver?",
+      "answer": "Glucagon lowers it: protein kinase A phosphorylates the two-headed enzyme that makes and destroys it, turning on the destroying half. Insulin raises it by reversing this.",
+      "explanation": "The enzyme is called PFK-2/FBPase-2. In heart muscle the control works differently.",
+      "sources": ["wp_Phosphofructokinase_2", "lt_15.04"]
+    },
+    {
+      "id": "1d.pyruvate_kinase_control",
+      "topic": "glucose_flux_control",
+      "kind": "reveal",
+      "prompt": "What activates and what inhibits liver pyruvate kinase?",
+      "answer": "Fructose 1,6-bisphosphate activates it. ATP, alanine and phosphorylation triggered by glucagon inhibit it.",
+      "explanation": "Inhibition during fasting keeps PEP available for making glucose.",
+      "sources": ["wp_Pyruvate_kinase", "lt_15.04"]
+    },
+    {
+      "id": "1d.hexokinase_product_inhibitor",
+      "topic": "glucose_flux_control",
+      "kind": "typed",
+      "prompt": "Which molecule, its own product, inhibits hexokinase in muscle?",
+      "answer": "Glucose 6-phosphate",
+      "accepted_answers": ["Glucose 6-phosphate", "glucose-6-phosphate", "g6p", "g-6-p", "glucose 6 phosphate"],
+      "explanation": "The liver's glucokinase is not inhibited this way, so it can keep storing glucose.",
+      "sources": ["wp_Hexokinase"]
+    },
+    {
+      "id": "1d.glycogen_breakdown_enzyme",
+      "topic": "glycogen_metabolism",
+      "kind": "typed",
+      "prompt": "Which enzyme catalyzes the rate-limiting step of glycogen breakdown?",
+      "answer": "Glycogen phosphorylase",
+      "accepted_answers": ["Glycogen phosphorylase", "phosphorylase", "glycogen phosphorylases", "phosphorylase a"],
+      "explanation": "It adds inorganic phosphate rather than water across the alpha(1->4) bond.",
+      "sources": ["wp_Glycogen_phosphorylase"]
+    },
+    {
+      "id": "1d.glycogen_breakdown_product",
+      "topic": "glycogen_metabolism",
+      "kind": "typed",
+      "prompt": "What is the main product when glycogen phosphorylase removes a glucose unit from a chain?",
+      "answer": "Glucose 1-phosphate",
+      "accepted_answers": ["Glucose 1-phosphate", "glucose-1-phosphate", "g1p", "g-1-p", "glucose 1 phosphate"],
+      "explanation": "Glucose units at branch points come off as free glucose instead.",
+      "sources": ["wp_Glycogen_phosphorylase"]
+    },
+    {
+      "id": "1d.glycogen_building_enzyme",
+      "topic": "glycogen_metabolism",
+      "kind": "typed",
+      "prompt": "Which enzyme adds glucose units to a growing glycogen chain with alpha(1->4) bonds?",
+      "answer": "Glycogen synthase",
+      "accepted_answers": ["Glycogen synthase", "glycogen synthases", "glycogen synthetase"],
+      "explanation": "It is the main control point of glycogen synthesis and can only extend an existing chain.",
+      "sources": ["wp_Glycogen_synthase"]
+    },
+    {
+      "id": "1d.activated_glucose_donor",
+      "topic": "glycogen_metabolism",
+      "kind": "typed",
+      "prompt": "What activated form of glucose is added to a growing glycogen chain?",
+      "answer": "UDP-glucose",
+      "accepted_answers": ["UDP-glucose", "udp glucose", "udpg", "uridine diphosphate glucose", "udp-glc", "uridine diphosphoglucose"],
+      "explanation": "It is made from glucose 1-phosphate and UTP.",
+      "sources": ["wp_Glycogen_synthase", "lt_15.02"]
+    },
+    {
+      "id": "1d.glycogen_primer",
+      "topic": "glycogen_metabolism",
+      "kind": "typed",
+      "prompt": "Which protein starts a new glycogen particle by attaching the first glucose units to itself?",
+      "answer": "Glycogenin",
+      "accepted_answers": ["Glycogenin"],
+      "explanation": "It remains at the center of the finished particle.",
+      "sources": ["wp_Glycogen", "lt_15.02"]
+    },
+    {
+      "id": "1d.branching_vs_debranching",
+      "topic": "glycogen_metabolism",
+      "kind": "reveal",
+      "prompt": "What do the branching and debranching enzymes do in glycogen metabolism?",
+      "answer": "The branching enzyme moves a short stretch of chain to make a new alpha(1->6) branch. The debranching enzyme moves most of a short branch back to a main chain, then cuts off the last glucose with water.",
+      "explanation": "Phosphorylase stops about four glucose units from a branch, so breakdown needs the second enzyme.",
+      "sources": ["wp_Glycogen_debranching_enzyme", "lt_15.02"]
+    },
+    {
+      "id": "1d.liver_vs_muscle_glycogen",
+      "topic": "glycogen_metabolism",
+      "kind": "reveal",
+      "prompt": "How do the purposes of liver glycogen and muscle glycogen differ?",
+      "answer": "Liver glycogen keeps blood glucose steady for the whole body. Muscle glycogen fuels that muscle's own contraction.",
+      "explanation": "The liver store covers an overnight fast but not much longer.",
+      "sources": ["wp_Glycogen", "wp_Glucose-6-phosphatase"]
+    },
+    {
+      "id": "1d.glycogen_breakdown_cascade",
+      "topic": "glycogen_control",
+      "kind": "reveal",
+      "prompt": "How does glucagon binding to a liver cell lead to glycogen breakdown?",
+      "answer": "Its receptor activates a G protein, adenylyl cyclase makes cAMP, and cAMP activates protein kinase A. That activates phosphorylase kinase, which activates glycogen phosphorylase.",
+      "explanation": "Each enzyme acts on many copies of the next, so the signal is amplified.",
+      "sources": ["lt_15.03", "wp_Glycogen_phosphorylase"]
+    },
+    {
+      "id": "1d.glycogen_phosphorylation_effects",
+      "topic": "glycogen_control",
+      "kind": "reveal",
+      "prompt": "How does phosphorylation affect glycogen phosphorylase and glycogen synthase?",
+      "answer": "It activates the phosphorylase and inhibits the synthase.",
+      "explanation": "One signal starts breakdown and stops synthesis, so the two do not run against each other.",
+      "sources": ["wp_Glycogen_phosphorylase", "wp_Glycogen_synthase"]
+    },
+    {
+      "id": "1d.insulin_and_glycogen",
+      "topic": "glycogen_control",
+      "kind": "reveal",
+      "prompt": "How does insulin promote glycogen synthesis?",
+      "answer": "It leads to removal of phosphate from glycogen synthase, which activates it, and from phosphorylase, which turns it off. It does this by activating protein phosphatase 1 and inhibiting the kinase GSK-3.",
+      "explanation": "In muscle, insulin also increases glucose uptake by moving GLUT4 to the surface.",
+      "sources": ["lt_15.02", "lt_15.01", "wp_Glycogen_synthase"]
+    },
+    {
+      "id": "1d.muscle_glycogen_signals",
+      "topic": "glycogen_control",
+      "kind": "reveal",
+      "prompt": "Which signals inside a working muscle cell speed up glycogen breakdown without any hormone?",
+      "answer": "Calcium released for contraction activates phosphorylase kinase. AMP, which rises as ATP is used, activates glycogen phosphorylase directly.",
+      "explanation": "ATP and glucose 6-phosphate have the opposite effect.",
+      "sources": ["wp_Glycogen_phosphorylase", "lt_15.03"]
+    },
+    {
+      "id": "1d.liver_phosphorylase_inhibitor",
+      "topic": "glycogen_control",
+      "kind": "typed",
+      "prompt": "Which sugar directly inhibits liver glycogen phosphorylase when its blood level is high?",
+      "answer": "Glucose",
+      "accepted_answers": ["Glucose", "d-glucose", "free glucose", "blood glucose"],
+      "explanation": "The liver enzyme acts as a sensor, so breakdown stops when blood sugar is already high.",
+      "sources": ["lt_15.03"]
+    },
+    {
+      "id": "1d.rate_controlling_features",
+      "topic": "pathway_flux",
+      "kind": "reveal",
+      "prompt": "What features make an enzyme likely to control the flux through its pathway?",
+      "answer": "Its reaction is far from equilibrium, its activity is low compared with the rest of the pathway, and signals can change its activity.",
+      "explanation": "Steps near equilibrium mostly follow the concentrations around them.",
+      "sources": ["lt_14.01", "lt_14.02"]
+    },
+    {
+      "id": "1d.flux_control_coefficient",
+      "topic": "pathway_flux",
+      "kind": "reveal",
+      "prompt": "What does an enzyme's flux control coefficient tell you?",
+      "answer": "How much the pathway's flow changes for a small change in that enzyme's activity. A value near 1 means strong control and near 0 means almost none.",
+      "explanation": "In a simple pathway the values add up to 1, so control is often shared by several enzymes.",
+      "sources": ["lt_14.03", "wp_Metabolic_control_analysis"]
+    },
+    {
+      "id": "1d.cycle_location",
+      "topic": "citric_acid_cycle",
+      "kind": "typed",
+      "prompt": "In which part of a eukaryotic cell does the citric acid cycle run?",
+      "answer": "Mitochondrial matrix",
+      "accepted_answers": ["Mitochondrial matrix", "matrix", "the mitochondrial matrix", "matrix of the mitochondria", "mitochondria matrix"],
+      "explanation": "One of its enzymes, succinate dehydrogenase, sits in the inner membrane.",
+      "sources": ["os_7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle"]
+    },
+    {
+      "id": "1d.cycle_products",
+      "topic": "citric_acid_cycle",
+      "kind": "reveal",
+      "prompt": "What does one turn of the citric acid cycle produce from one acetyl-CoA?",
+      "answer": "3 NADH, 1 FADH2, 1 GTP (or ATP) and 2 CO2.",
+      "explanation": "One glucose gives two acetyl-CoA, so double these amounts per glucose.",
+      "sources": ["lt_16.02", "wp_Citric_acid_cycle"]
+    },
+    {
+      "id": "1d.cycle_first_product",
+      "topic": "citric_acid_cycle",
+      "kind": "typed",
+      "prompt": "Acetyl-CoA joins oxaloacetate in the first step of the Krebs cycle. What six-carbon product forms?",
+      "answer": "Citrate",
+      "accepted_answers": ["Citrate", "citric acid"],
+      "explanation": "The enzyme is citrate synthase.",
+      "sources": ["wp_Citric_acid_cycle"]
+    },
+    {
+      "id": "1d.citrate_isomer",
+      "topic": "citric_acid_cycle",
+      "kind": "typed",
+      "prompt": "In the citric acid cycle, citrate is rearranged by aconitase into which molecule?",
+      "answer": "Isocitrate",
+      "accepted_answers": ["Isocitrate", "isocitric acid", "d-isocitrate"],
+      "explanation": "This moves the hydroxyl group to a carbon where it can be oxidized.",
+      "sources": ["wp_Citric_acid_cycle"]
+    },
+    {
+      "id": "1d.isocitrate_product",
+      "topic": "citric_acid_cycle",
+      "kind": "typed",
+      "prompt": "In the citric acid cycle, isocitrate loses CO2 and electrons to become which five-carbon molecule?",
+      "answer": "Alpha-ketoglutarate",
+      "accepted_answers": ["Alpha-ketoglutarate", "α-ketoglutarate", "alpha ketoglutarate", "α ketoglutarate", "a-ketoglutarate", "α-kg", "akg", "alpha-kg", "ketoglutarate", "2-oxoglutarate", "alpha-ketoglutaric acid", "α-ketoglutaric acid"],
+      "explanation": "This is the first of the cycle's two CO2-releasing steps and it makes NADH.",
+      "sources": ["wp_Citric_acid_cycle"]
+    },
+    {
+      "id": "1d.ketoglutarate_product",
+      "topic": "citric_acid_cycle",
+      "kind": "typed",
+      "prompt": "In the citric acid cycle, alpha-ketoglutarate loses CO2 and electrons to become which molecule?",
+      "answer": "Succinyl-CoA",
+      "accepted_answers": ["Succinyl-CoA", "succinyl coa", "succinyl coenzyme a", "succinyl-coenzyme a"],
+      "explanation": "The enzyme complex resembles pyruvate dehydrogenase and uses the same five cofactors.",
+      "sources": ["wp_Citric_acid_cycle"]
+    },
+    {
+      "id": "1d.succinyl_coa_product",
+      "topic": "citric_acid_cycle",
+      "kind": "typed",
+      "prompt": "In the citric acid cycle, the energy in succinyl-CoA's thioester bond is used to make GTP or ATP. What molecule is left?",
+      "answer": "Succinate",
+      "accepted_answers": ["Succinate", "succinic acid"],
+      "explanation": "This is the cycle's only substrate-level phosphorylation.",
+      "sources": ["wp_Citric_acid_cycle"]
+    },
+    {
+      "id": "1d.succinate_product",
+      "topic": "citric_acid_cycle",
+      "kind": "typed",
+      "prompt": "In the citric acid cycle, FAD takes electrons from succinate. What does succinate become?",
+      "answer": "Fumarate",
+      "accepted_answers": ["Fumarate", "fumaric acid"],
+      "explanation": "A carbon-carbon double bond forms, in the trans arrangement.",
+      "sources": ["wp_Citric_acid_cycle"]
+    },
+    {
+      "id": "1d.fumarate_product",
+      "topic": "citric_acid_cycle",
+      "kind": "typed",
+      "prompt": "In the citric acid cycle, water adds across the double bond of fumarate to make which molecule?",
+      "answer": "Malate",
+      "accepted_answers": ["Malate", "l-malate", "malic acid"],
+      "explanation": "The enzyme is fumarase, which makes only the L form.",
+      "sources": ["wp_Citric_acid_cycle"]
+    },
+    {
+      "id": "1d.malate_product",
+      "topic": "citric_acid_cycle",
+      "kind": "typed",
+      "prompt": "In the last step of the citric acid cycle, NAD+ oxidizes malate to which molecule?",
+      "answer": "Oxaloacetate",
+      "accepted_answers": ["Oxaloacetate", "oaa", "oxaloacetic acid", "oxalacetate"],
+      "explanation": "This regenerates the molecule that accepts the next acetyl-CoA.",
+      "sources": ["wp_Citric_acid_cycle"]
+    },
+    {
+      "id": "1d.membrane_bound_cycle_enzyme",
+      "topic": "citric_acid_cycle",
+      "kind": "typed",
+      "prompt": "Which citric acid cycle enzyme is also part of the electron transport chain?",
+      "answer": "Succinate dehydrogenase",
+      "accepted_answers": ["Succinate dehydrogenase", "sdh", "complex ii", "complex 2", "succinate-coq reductase", "succinate dehydrogenase complex"],
+      "explanation": "Its FAD passes electrons straight to ubiquinone.",
+      "sources": ["wp_Citric_acid_cycle", "wp_Electron_transport_chain"]
+    },
+    {
+      "id": "1d.co2_releasing_steps",
+      "topic": "citric_acid_cycle",
+      "kind": "reveal",
+      "prompt": "Which two enzymes of the citric acid cycle release CO2?",
+      "answer": "Isocitrate dehydrogenase and the alpha-ketoglutarate dehydrogenase complex.",
+      "explanation": "Both also make NADH, and both are control points.",
+      "sources": ["wp_Citric_acid_cycle", "lt_16.03"]
+    },
+    {
+      "id": "1d.cycle_needs_oxygen",
+      "topic": "citric_acid_cycle",
+      "kind": "reveal",
+      "prompt": "The citric acid cycle does not use O2 itself. Why does it stop without oxygen?",
+      "answer": "Without oxygen the electron transport chain cannot turn NADH and FADH2 back into NAD+ and FAD. The cycle runs out of electron acceptors.",
+      "explanation": "Glycolysis avoids this problem by using fermentation to regenerate NAD+.",
+      "sources": ["os_7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle", "os_7-5-metabolism-without-oxygen"]
+    },
+    {
+      "id": "1d.cycle_amphibolic",
+      "topic": "citric_acid_cycle",
+      "kind": "reveal",
+      "prompt": "Why is the citric acid cycle called amphibolic, and why does it need refilling reactions?",
+      "answer": "It breaks down fuel and also supplies building blocks, such as for heme, amino acids and glucose. Taking intermediates out would stall the cycle, so other reactions replace them.",
+      "explanation": "Refilling reactions are called anaplerotic. Pyruvate to oxaloacetate is the main one.",
+      "sources": ["wp_Citric_acid_cycle", "wp_Pyruvate_carboxylase"]
+    },
+    {
+      "id": "1d.pdh_reaction",
+      "topic": "acetyl_coa_production",
+      "kind": "reveal",
+      "prompt": "What does the pyruvate dehydrogenase complex do, and where?",
+      "answer": "In the mitochondrial matrix, it converts pyruvate, NAD+ and coenzyme A into acetyl-CoA, NADH and CO2.",
+      "explanation": "The step is irreversible in cells and happens twice per glucose.",
+      "sources": ["wp_Pyruvate_dehydrogenase_complex", "lt_16.01"]
+    },
+    {
+      "id": "1d.pdh_cofactors",
+      "topic": "acetyl_coa_production",
+      "kind": "reveal",
+      "prompt": "Which five cofactors does the pyruvate dehydrogenase complex use?",
+      "answer": "Thiamine pyrophosphate (TPP), lipoic acid, coenzyme A, FAD and NAD+.",
+      "explanation": "Four of them come from B vitamins: B1, B5, B2 and B3.",
+      "sources": ["lt_16.01", "wp_Pyruvate_dehydrogenase_complex"]
+    },
+    {
+      "id": "1d.pdh_control",
+      "topic": "acetyl_coa_production",
+      "kind": "reveal",
+      "prompt": "What turns the pyruvate dehydrogenase complex off, and what turns it on?",
+      "answer": "Off: acetyl-CoA, NADH, ATP and phosphorylation by its own kinase. On: pyruvate, ADP, calcium and removal of the phosphate, which insulin promotes in some tissues.",
+      "explanation": "When fat supplies plenty of acetyl-CoA, this step slows and pyruvate is saved.",
+      "sources": ["wp_Pyruvate_dehydrogenase_complex", "lt_16.03"]
+    },
+    {
+      "id": "1d.acetyl_coa_sources",
+      "topic": "acetyl_coa_production",
+      "kind": "reveal",
+      "prompt": "Besides glucose, what fuels are broken down to acetyl-CoA?",
+      "answer": "Fatty acids, ketone bodies, some amino acids and ethanol.",
+      "explanation": "Acetyl-CoA is where the breakdown of carbohydrate, fat and protein meets.",
+      "sources": ["lt_18.05", "wp_Citric_acid_cycle", "wp_Ketone_bodies", "wp_Ethanol_metabolism"]
+    },
+    {
+      "id": "1d.cycle_rate_limiting_enzyme",
+      "topic": "citric_acid_cycle_control",
+      "kind": "typed",
+      "prompt": "Which enzyme is usually named as the rate-limiting step of the citric acid cycle?",
+      "answer": "Isocitrate dehydrogenase",
+      "accepted_answers": ["Isocitrate dehydrogenase", "idh", "isocitrate dehydrogenases", "idh3"],
+      "explanation": "ADP and calcium activate it. ATP and NADH inhibit it.",
+      "sources": ["wp_Citric_acid_cycle"]
+    },
+    {
+      "id": "1d.cycle_control_signals",
+      "topic": "citric_acid_cycle_control",
+      "kind": "reveal",
+      "prompt": "How do a cell's energy state and calcium control the citric acid cycle?",
+      "answer": "High NADH and ATP slow it. High ADP and calcium speed it up.",
+      "explanation": "Calcium rises in contracting muscle, just when more ATP is needed.",
+      "sources": ["lt_16.03", "wp_Citric_acid_cycle"]
+    },
+    {
+      "id": "1d.fatty_acid_notation",
+      "topic": "fatty_acid_structure",
+      "kind": "reveal",
+      "prompt": "What does the notation 18:1(Δ9) tell you about a fatty acid?",
+      "answer": "It has 18 carbons and one double bond, which starts at carbon 9 counting from the carboxyl end.",
+      "explanation": "This one is oleic acid when the double bond is cis.",
+      "sources": ["lt_10.01"]
+    },
+    {
+      "id": "1d.omega_3_meaning",
+      "topic": "fatty_acid_structure",
+      "kind": "reveal",
+      "prompt": "What does omega-3 mean in the name of a fatty acid?",
+      "answer": "Its first double bond is at the third carbon counting from the methyl end.",
+      "explanation": "The delta system counts from the opposite end, the carboxyl carbon.",
+      "sources": ["os_3-3-lipids", "wp_Essential_fatty_acid"]
+    },
+    {
+      "id": "1d.saturation_and_melting",
+      "topic": "fatty_acid_structure",
+      "kind": "reveal",
+      "prompt": "Why do unsaturated fatty acids with cis double bonds melt at lower temperatures than saturated ones?",
+      "answer": "Each cis double bond puts a bend in the chain. Bent chains pack less tightly, so the attractions between them are weaker.",
+      "explanation": "Olive oil is liquid at room temperature and butter is solid for this reason. Longer chains melt at higher temperatures.",
+      "sources": ["os_3-3-lipids", "lt_10.01"]
+    },
+    {
+      "id": "1d.natural_double_bond_geometry",
+      "topic": "fatty_acid_structure",
+      "kind": "typed",
+      "prompt": "What geometry do most double bonds in natural fatty acids have?",
+      "answer": "Cis",
+      "accepted_answers": ["Cis", "z", "cis configuration", "cis geometry", "cis double bonds"],
+      "explanation": "Partial hydrogenation of oils converts some of them to the other geometry, which has been linked to heart disease.",
+      "sources": ["os_3-3-lipids", "lt_10.01"]
+    },
+    {
+      "id": "1d.essential_fatty_acids",
+      "topic": "fatty_acid_structure",
+      "kind": "reveal",
+      "prompt": "Which two fatty acids are essential in the human diet, and why can't we make them?",
+      "answer": "Linoleic acid (omega-6) and alpha-linolenic acid (omega-3). Human enzymes cannot add double bonds beyond carbon 9, counting from the carboxyl end.",
+      "explanation": "They are used to make longer fatty acids and signals such as prostaglandins.",
+      "sources": ["wp_Essential_fatty_acid"]
+    },
+    {
+      "id": "1d.polar_and_nonpolar_term",
+      "topic": "fatty_acid_structure",
+      "kind": "typed",
+      "prompt": "What word describes a molecule with one polar part and one nonpolar part, such as a fatty acid?",
+      "answer": "Amphipathic",
+      "accepted_answers": ["Amphipathic", "amphiphilic", "amphiphile", "amphipathic molecule"],
+      "explanation": "Such molecules can form micelles or bilayers in water.",
+      "sources": ["lt_10.01"]
+    },
+    {
+      "id": "1d.bile_salt_action",
+      "topic": "fat_transport",
+      "kind": "typed",
+      "prompt": "Bile salts break large fat droplets into tiny ones. What is this process called?",
+      "answer": "Emulsification",
+      "accepted_answers": ["Emulsification", "emulsifying", "emulsify", "emulsification of fat"],
+      "explanation": "It gives lipase more surface to work on. No chemical bonds are broken.",
+      "sources": ["os_34-3-digestive-system-processes", "lt_17.01"]
+    },
+    {
+      "id": "1d.fat_absorption_route",
+      "topic": "fat_transport",
+      "kind": "reveal",
+      "prompt": "How does fat from a meal get from the intestine into the blood?",
+      "answer": "Lipase frees fatty acids and monoacylglycerols, which enter intestinal cells and are rebuilt into triacylglycerols. These leave in chylomicrons through the lymph, which drains into the blood.",
+      "explanation": "Short- and medium-chain fatty acids can go straight into the portal blood.",
+      "sources": ["lt_17.01", "oa_23-7-chemical-digestion-and-absorption-a-closer-look", "wp_Medium-chain_triglyceride"]
+    },
+    {
+      "id": "1d.dietary_fat_lipoprotein",
+      "topic": "fat_transport",
+      "kind": "typed",
+      "prompt": "Which lipoprotein carries fat from a meal out of the intestine?",
+      "answer": "Chylomicron",
+      "accepted_answers": ["Chylomicron", "chylomicrons", "chylomicra"],
+      "explanation": "It is the largest and least dense lipoprotein, because it is mostly triacylglycerol.",
+      "sources": ["wp_Chylomicron", "wp_Lipoprotein"]
+    },
+    {
+      "id": "1d.liver_fat_lipoprotein",
+      "topic": "fat_transport",
+      "kind": "typed",
+      "prompt": "Which lipoprotein carries triacylglycerol made in the liver to other tissues?",
+      "answer": "VLDL",
+      "accepted_answers": ["VLDL", "very low density lipoprotein", "very-low-density lipoprotein", "very low-density lipoprotein", "vldls"],
+      "explanation": "As it loses fat it becomes smaller and denser, ending as LDL.",
+      "sources": ["wp_Lipoprotein"]
+    },
+    {
+      "id": "1d.ldl_vs_hdl",
+      "topic": "fat_transport",
+      "kind": "reveal",
+      "prompt": "How do the jobs of LDL and HDL differ?",
+      "answer": "LDL delivers cholesterol to tissues. HDL collects excess cholesterol and returns it to the liver.",
+      "explanation": "High LDL is linked to cholesterol building up in artery walls.",
+      "sources": ["wp_Lipoprotein"]
+    },
+    {
+      "id": "1d.capillary_lipase",
+      "topic": "fat_transport",
+      "kind": "typed",
+      "prompt": "Which enzyme on capillary walls frees fatty acids from the fat carried in chylomicrons and VLDL?",
+      "answer": "Lipoprotein lipase",
+      "accepted_answers": ["Lipoprotein lipase", "lpl", "lipoprotein lipases"],
+      "explanation": "Insulin raises its activity in fat tissue, which favors storage after a meal.",
+      "sources": ["wp_Lipoprotein_lipase"]
+    },
+    {
+      "id": "1d.fasting_fat_cell_lipase",
+      "topic": "fat_transport",
+      "kind": "typed",
+      "prompt": "During fasting, protein kinase A phosphorylates and activates which lipase in fat cells?",
+      "answer": "Hormone-sensitive lipase",
+      "accepted_answers": ["Hormone-sensitive lipase", "hsl", "hormone sensitive lipase"],
+      "explanation": "Another enzyme, ATGL, removes the first fatty acid. Insulin turns this breakdown off.",
+      "sources": ["wp_Hormone-sensitive_lipase"]
+    },
+    {
+      "id": "1d.free_fatty_acid_carrier",
+      "topic": "fat_transport",
+      "kind": "typed",
+      "prompt": "Which blood protein carries free fatty acids released from fat tissue?",
+      "answer": "Albumin",
+      "accepted_answers": ["Albumin", "serum albumin", "human serum albumin", "plasma albumin"],
+      "explanation": "Long-chain fatty acids dissolve poorly in water, so they need a carrier.",
+      "sources": ["lt_17.01", "oa_24-3-lipid-metabolism"]
+    },
+    {
+      "id": "1d.glycerol_fate",
+      "topic": "fat_transport",
+      "kind": "reveal",
+      "prompt": "What happens to the glycerol released when stored fat is broken down?",
+      "answer": "It travels to the liver, where it is phosphorylated and oxidized to DHAP. DHAP can be used to make glucose or can enter glycolysis.",
+      "explanation": "Fat cells have little glycerol kinase, so they cannot reuse the glycerol well.",
+      "sources": ["wp_Glycerol", "wp_Glycerol_kinase", "lt_13.03"]
+    },
+    {
+      "id": "1d.fatty_acid_activation_cost",
+      "topic": "fatty_acid_oxidation",
+      "kind": "typed",
+      "prompt": "Attaching coenzyme A to a fatty acid before oxidation uses how many ATP equivalents?",
+      "answer": "2",
+      "accepted_answers": ["2", "two", "2 atp", "2 atp equivalents"],
+      "explanation": "One ATP is split to AMP and pyrophosphate, which breaks two phosphoanhydride bonds in all.",
+      "sources": ["wp_Beta_oxidation"]
+    },
+    {
+      "id": "1d.acyl_carrier_into_mitochondria",
+      "topic": "fatty_acid_oxidation",
+      "kind": "typed",
+      "prompt": "Which small molecule carries long-chain fatty acyl groups across the inner mitochondrial membrane?",
+      "answer": "Carnitine",
+      "accepted_answers": ["Carnitine", "l-carnitine", "the carnitine shuttle", "carnitine shuttle"],
+      "explanation": "The acyl group moves from CoA to this carrier and back to CoA inside.",
+      "sources": ["wp_Beta_oxidation", "lt_17.02"]
+    },
+    {
+      "id": "1d.cpt1_inhibitor",
+      "topic": "fatty_acid_oxidation",
+      "kind": "typed",
+      "prompt": "Which intermediate of fatty acid synthesis blocks fatty acids from entering mitochondria?",
+      "answer": "Malonyl-CoA",
+      "accepted_answers": ["Malonyl-CoA", "malonyl coa", "malonyl coenzyme a", "malonyl-coenzyme a"],
+      "explanation": "It inhibits carnitine palmitoyltransferase I, so new fat is not burned as soon as it is made.",
+      "sources": ["wp_Carnitine_palmitoyltransferase_I", "wp_Malonyl-CoA"]
+    },
+    {
+      "id": "1d.beta_oxidation_steps",
+      "topic": "fatty_acid_oxidation",
+      "kind": "reveal",
+      "prompt": "What are the four repeating steps of beta-oxidation?",
+      "answer": "Oxidation by FAD, addition of water, oxidation by NAD+, and cleavage by coenzyme A (thiolysis).",
+      "explanation": "The first three convert the beta carbon to a ketone. The last releases two carbons as acetyl-CoA.",
+      "sources": ["wp_Beta_oxidation", "lt_17.02"]
+    },
+    {
+      "id": "1d.beta_oxidation_round_products",
+      "topic": "fatty_acid_oxidation",
+      "kind": "reveal",
+      "prompt": "What does one round of beta-oxidation of a saturated fatty acid produce?",
+      "answer": "1 FADH2, 1 NADH, 1 acetyl-CoA and a fatty acyl-CoA that is two carbons shorter.",
+      "explanation": "In the final round of an even chain, the remaining piece is itself acetyl-CoA.",
+      "sources": ["wp_Beta_oxidation"]
+    },
+    {
+      "id": "1d.palmitate_rounds",
+      "topic": "fatty_acid_oxidation",
+      "kind": "typed",
+      "prompt": "How many rounds of beta-oxidation fully break down a saturated 16-carbon fatty acid?",
+      "answer": "7",
+      "accepted_answers": ["7", "seven", "7 rounds"],
+      "explanation": "Seven cuts give eight two-carbon pieces, so there are eight acetyl-CoA.",
+      "sources": ["wp_Beta_oxidation", "lt_17.02"]
+    },
+    {
+      "id": "1d.palmitate_atp_total",
+      "topic": "fatty_acid_oxidation",
+      "kind": "reveal",
+      "prompt": "Using 2.5 ATP per NADH and 1.5 per FADH2, how much net ATP comes from one palmitate (16:0)?",
+      "answer": "106. Eight acetyl-CoA give 80, seven NADH give 17.5 and seven FADH2 give 10.5, for 108. Activation costs 2.",
+      "explanation": "Older books, using 3 and 2, give 129.",
+      "sources": ["wp_Beta_oxidation"]
+    },
+    {
+      "id": "1d.unsaturated_oxidation",
+      "topic": "fatty_acid_oxidation",
+      "kind": "reveal",
+      "prompt": "How does the oxidation of an unsaturated fatty acid differ from that of a saturated one?",
+      "answer": "Extra enzymes must move or remove the existing double bonds. It also yields slightly less energy, because a step that would make FADH2 is skipped.",
+      "explanation": "An isomerase is enough for one double bond at an odd position. Some others also need a reductase that uses NADPH.",
+      "sources": ["wp_Beta_oxidation", "lt_17.02"]
+    },
+    {
+      "id": "1d.odd_chain_product",
+      "topic": "fatty_acid_oxidation",
+      "kind": "typed",
+      "prompt": "Beta-oxidation of a fatty acid with an odd number of carbons ends with acetyl-CoA and which three-carbon molecule?",
+      "answer": "Propionyl-CoA",
+      "accepted_answers": ["Propionyl-CoA", "propionyl coa", "propionyl coenzyme a", "propionyl-coenzyme a"],
+      "explanation": "It is converted to succinyl-CoA, using biotin and vitamin B12, so it can contribute to glucose.",
+      "sources": ["wp_Beta_oxidation", "lt_17.02"]
+    },
+    {
+      "id": "1d.fat_energy_density",
+      "topic": "fatty_acid_oxidation",
+      "kind": "reveal",
+      "prompt": "Why does fat store more energy per gram than carbohydrate?",
+      "answer": "Its carbons are more reduced, so more electrons can be passed to oxygen. It is also stored without water, while glycogen binds a lot of it.",
+      "explanation": "Dry fat gives about 9 kcal/g, and carbohydrate and protein about 4 kcal/g.",
+      "sources": ["lt_10.01", "wp_Glycogen", "wp_Food_energy"]
+    },
+    {
+      "id": "1d.why_ketone_bodies",
+      "topic": "ketone_bodies",
+      "kind": "reveal",
+      "prompt": "When and why does the liver make ketone bodies?",
+      "answer": "During long fasting, very low carbohydrate intake or untreated type 1 diabetes. Fat breakdown makes more acetyl-CoA than the citric acid cycle can use, partly because oxaloacetate goes to glucose synthesis.",
+      "explanation": "Making them also frees coenzyme A so that fat oxidation can continue.",
+      "sources": ["wp_Ketone_bodies", "lt_17.03"]
+    },
+    {
+      "id": "1d.ketone_body_names",
+      "topic": "ketone_bodies",
+      "kind": "reveal",
+      "prompt": "What are the three ketone bodies, and which one is not used as fuel?",
+      "answer": "Acetoacetate, beta-hydroxybutyrate and acetone. Acetone is mostly breathed out or excreted.",
+      "explanation": "Beta-hydroxybutyrate is not actually a ketone, but it is counted with them.",
+      "sources": ["wp_Ketone_bodies"]
+    },
+    {
+      "id": "1d.ketone_making_organ",
+      "topic": "ketone_bodies",
+      "kind": "typed",
+      "prompt": "Which organ makes ketone bodies but cannot use them as fuel?",
+      "answer": "Liver",
+      "accepted_answers": ["Liver", "the liver", "hepatocytes"],
+      "explanation": "It lacks the enzyme that attaches CoA to acetoacetate, so it exports them to brain, heart and muscle.",
+      "sources": ["wp_Ketone_bodies", "lt_17.03"]
+    },
+    {
+      "id": "1d.ketoacidosis",
+      "topic": "ketone_bodies",
+      "kind": "reveal",
+      "prompt": "Why can untreated type 1 diabetes make the blood acidic?",
+      "answer": "Without insulin, fat breakdown is unchecked and the liver makes ketone bodies very quickly. Two of them are acids, and they overwhelm the blood's buffers.",
+      "explanation": "The levels in ordinary fasting stay much lower because some insulin is still present.",
+      "sources": ["wp_Ketone_bodies", "lt_17.03"]
+    },
+    {
+      "id": "1d.fat_synthesis_control_enzyme",
+      "topic": "fat_synthesis",
+      "kind": "typed",
+      "prompt": "Which enzyme catalyzes the rate-limiting step of fatty acid synthesis?",
+      "answer": "Acetyl-CoA carboxylase",
+      "accepted_answers": ["Acetyl-CoA carboxylase", "acc", "acetyl coa carboxylase", "acetyl-coenzyme a carboxylase", "acetyl coenzyme a carboxylase"],
+      "explanation": "It uses biotin, ATP and bicarbonate to make malonyl-CoA.",
+      "sources": ["wp_Acetyl-CoA_carboxylase", "lt_21.01"]
+    },
+    {
+      "id": "1d.acc_control",
+      "topic": "fat_synthesis",
+      "kind": "reveal",
+      "prompt": "What turns acetyl-CoA carboxylase on, and what turns it off?",
+      "answer": "On: citrate and insulin. Off: long-chain fatty acyl-CoA, glucagon, epinephrine and AMPK.",
+      "explanation": "Citrate means fuel is plentiful. AMPK means energy is low.",
+      "sources": ["wp_Acetyl-CoA_carboxylase", "lt_21.01"]
+    },
+    {
+      "id": "1d.citrate_shuttle",
+      "topic": "fat_synthesis",
+      "kind": "reveal",
+      "prompt": "How does acetyl-CoA from mitochondria reach the cytosol for fatty acid synthesis?",
+      "answer": "It joins oxaloacetate to form citrate, which leaves the mitochondrion. ATP-citrate lyase then splits citrate back into acetyl-CoA and oxaloacetate.",
+      "explanation": "Acetyl-CoA cannot cross the inner membrane itself. Returning the oxaloacetate can also produce some NADPH.",
+      "sources": ["wp_Citrate–malate_shuttle", "wp_ATP_citrate_synthase"]
+    },
+    {
+      "id": "1d.fat_synthesis_reductant",
+      "topic": "fat_synthesis",
+      "kind": "typed",
+      "prompt": "Which carrier supplies the electrons for fatty acid synthesis?",
+      "answer": "NADPH",
+      "accepted_answers": ["NADPH", "nadph + h+", "nadph+h+"],
+      "explanation": "The pentose phosphate pathway is its main source, with help from malic enzyme.",
+      "sources": ["lt_21.01", "wp_Fatty_acid_synthesis"]
+    },
+    {
+      "id": "1d.fatty_acid_synthase_product",
+      "topic": "fat_synthesis",
+      "kind": "typed",
+      "prompt": "What is the main fatty acid released by human fatty acid synthase?",
+      "answer": "Palmitate",
+      "accepted_answers": ["Palmitate", "palmitic acid", "16:0", "hexadecanoic acid", "hexadecanoate", "c16:0"],
+      "explanation": "It has 16 saturated carbons. Other enzymes can lengthen it or add double bonds.",
+      "sources": ["wp_Fatty_acid_synthesis", "lt_21.01"]
+    },
+    {
+      "id": "1d.synthesis_vs_oxidation",
+      "topic": "fat_synthesis",
+      "kind": "reveal",
+      "prompt": "Compare fatty acid synthesis and beta-oxidation: location, electron carriers, and the molecule the acyl chain is attached to.",
+      "answer": "Synthesis: cytosol, uses NADPH, chain on acyl carrier protein. Oxidation: mitochondria, makes NADH and FADH2, chain on coenzyme A.",
+      "explanation": "Separate locations and carriers let the cell control each one independently.",
+      "sources": ["lt_21.01", "wp_Beta_oxidation"]
+    },
+    {
+      "id": "1d.triacylglycerol_synthesis",
+      "topic": "fat_synthesis",
+      "kind": "reveal",
+      "prompt": "What does a fat cell need to make triacylglycerol, and why does this depend on glucose?",
+      "answer": "Three fatty acyl-CoA and glycerol 3-phosphate. Fat cells have little glycerol kinase, so they make glycerol 3-phosphate mainly from DHAP, a glycolysis intermediate.",
+      "explanation": "Insulin helps by bringing glucose into the cell.",
+      "sources": ["lt_21.02", "wp_Glycerol_3-phosphate", "wp_Glycerol_kinase"]
+    },
+    {
+      "id": "1d.template_vs_nontemplate",
+      "topic": "template_free_synthesis",
+      "kind": "reveal",
+      "prompt": "DNA, RNA and protein are built from a template, but polysaccharides and lipids are not. What sets their structure instead?",
+      "answer": "The specificity of the enzymes that build them: which building blocks they accept and which linkages they make.",
+      "explanation": "Exact length can therefore vary from one glycogen molecule to another, unlike copies of a protein.",
+      "sources": ["lt_7.01", "lt_15.02"]
+    },
+    {
+      "id": "1d.cholesterol_control_enzyme",
+      "topic": "template_free_synthesis",
+      "kind": "typed",
+      "prompt": "Which enzyme catalyzes the rate-limiting step of cholesterol synthesis and is blocked by statins?",
+      "answer": "HMG-CoA reductase",
+      "accepted_answers": ["HMG-CoA reductase", "hmg coa reductase", "hmgcr", "3-hydroxy-3-methylglutaryl-coa reductase", "hmg-coenzyme a reductase", "hmgr"],
+      "explanation": "It uses NADPH to make mevalonate.",
+      "sources": ["lt_21.05"]
+    },
+    {
+      "id": "1d.cholesterol_carbon_source",
+      "topic": "template_free_synthesis",
+      "kind": "typed",
+      "prompt": "Which two-carbon molecule supplies all the carbons of cholesterol?",
+      "answer": "Acetyl-CoA",
+      "accepted_answers": ["Acetyl-CoA", "acetyl coa", "acetyl coenzyme a", "acetyl-coenzyme a", "acetate", "acetylcoa"],
+      "explanation": "Cholesterol is then used to make steroid hormones, bile acids and vitamin D.",
+      "sources": ["lt_21.05"]
+    },
+    {
+      "id": "1d.amino_group_transfer",
+      "topic": "protein_catabolism",
+      "kind": "typed",
+      "prompt": "An amino group moves from an amino acid to an alpha-keto acid. What is this reaction called?",
+      "answer": "Transamination",
+      "accepted_answers": ["Transamination", "transaminations", "transamination reaction", "aminotransfer"],
+      "explanation": "The enzymes are aminotransferases (transaminases), and they need PLP.",
+      "sources": ["lt_18.02", "wp_Transaminase"]
+    },
+    {
+      "id": "1d.ketoglutarate_amino_product",
+      "topic": "protein_catabolism",
+      "kind": "typed",
+      "prompt": "In the liver, alpha-ketoglutarate accepts an amino group from another amino acid. Which amino acid does it become?",
+      "answer": "Glutamate",
+      "accepted_answers": ["Glutamate", "glutamic acid", "glu", "l-glutamate"],
+      "explanation": "Many amino acids pass their nitrogen to this one molecule.",
+      "sources": ["lt_18.02", "wp_Transaminase"]
+    },
+    {
+      "id": "1d.alanine_carbon_skeleton",
+      "topic": "protein_catabolism",
+      "kind": "typed",
+      "prompt": "When alanine loses its amino group by transamination, which molecule is left?",
+      "answer": "Pyruvate",
+      "accepted_answers": ["Pyruvate", "pyruvic acid"],
+      "explanation": "This makes alanine an easy starting point for gluconeogenesis.",
+      "sources": ["lt_18.02", "wp_Transaminase"]
+    },
+    {
+      "id": "1d.glutamate_ammonia_enzyme",
+      "topic": "protein_catabolism",
+      "kind": "typed",
+      "prompt": "Which mitochondrial enzyme removes the amino group from glutamate as ammonia?",
+      "answer": "Glutamate dehydrogenase",
+      "accepted_answers": ["Glutamate dehydrogenase", "gdh", "gldh", "glud1"],
+      "explanation": "It also regenerates alpha-ketoglutarate, which can accept another amino group.",
+      "sources": ["lt_18.02"]
+    },
+    {
+      "id": "1d.ammonia_transport",
+      "topic": "protein_catabolism",
+      "kind": "reveal",
+      "prompt": "How do muscle and other tissues send nitrogen to the liver without releasing much ammonia?",
+      "answer": "As alanine, made from pyruvate in muscle, and as glutamine, made from glutamate in many tissues.",
+      "explanation": "Free ammonia is toxic, especially to the brain.",
+      "sources": ["lt_18.02"]
+    },
+    {
+      "id": "1d.nitrogen_waste_form",
+      "topic": "protein_catabolism",
+      "kind": "typed",
+      "prompt": "In what compound do humans excrete most of their waste nitrogen?",
+      "answer": "Urea",
+      "accepted_answers": ["Urea", "carbamide"],
+      "explanation": "The liver makes it and the kidneys excrete it.",
+      "sources": ["lt_18.03", "wp_Urea_cycle"]
+    },
+    {
+      "id": "1d.urea_nitrogen_sources",
+      "topic": "protein_catabolism",
+      "kind": "reveal",
+      "prompt": "Where do the two nitrogen atoms of urea come from?",
+      "answer": "One from free ammonia, which enters as carbamoyl phosphate. The other from aspartate.",
+      "explanation": "The cycle starts in liver mitochondria and finishes in the cytosol.",
+      "sources": ["lt_18.03", "wp_Urea_cycle"]
+    },
+    {
+      "id": "1d.glucogenic_vs_ketogenic",
+      "topic": "protein_catabolism",
+      "kind": "reveal",
+      "prompt": "What is the difference between glucogenic and ketogenic amino acids, and which two are only ketogenic?",
+      "answer": "Glucogenic ones break down to pyruvate or citric acid cycle intermediates, which can become glucose. Ketogenic ones give acetyl-CoA or acetoacetate. Leucine and lysine are only ketogenic.",
+      "explanation": "Several others, such as phenylalanine and isoleucine, are both.",
+      "sources": ["wp_Glucogenic_amino_acid", "wp_Ketogenic_amino_acid", "lt_18.05"]
+    },
+    {
+      "id": "1d.final_electron_acceptor",
+      "topic": "oxidative_phosphorylation",
+      "kind": "typed",
+      "prompt": "What is the final electron acceptor of the mitochondrial electron transport chain?",
+      "answer": "Oxygen",
+      "accepted_answers": ["Oxygen", "o2", "o₂", "molecular oxygen", "dioxygen"],
+      "explanation": "It takes four electrons and four H+ to become two water molecules.",
+      "sources": ["os_7-4-oxidative-phosphorylation"]
+    },
+    {
+      "id": "1d.etc_location",
+      "topic": "oxidative_phosphorylation",
+      "kind": "typed",
+      "prompt": "In which membrane is the mitochondrial electron transport chain?",
+      "answer": "Inner mitochondrial membrane",
+      "accepted_answers": ["Inner mitochondrial membrane", "inner membrane", "the inner membrane", "inner mitochondrial", "the inner mitochondrial membrane", "mitochondrial inner membrane", "inner", "cristae"],
+      "explanation": "Its folds, the cristae, make room for many copies.",
+      "sources": ["os_7-4-oxidative-phosphorylation"]
+    },
+    {
+      "id": "1d.oxidative_vs_substrate_level",
+      "topic": "oxidative_phosphorylation",
+      "kind": "reveal",
+      "prompt": "How does oxidative phosphorylation make ATP differently from substrate-level phosphorylation?",
+      "answer": "Oxidative: electrons flowing to oxygen build a proton gradient, which powers ATP synthase. Substrate-level: an enzyme passes a phosphoryl group directly from a metabolite to ADP.",
+      "explanation": "Oxidative phosphorylation makes most of the ATP in aerobic cells.",
+      "sources": ["os_7-4-oxidative-phosphorylation", "os_7-1-energy-in-living-systems"]
+    },
+    {
+      "id": "1d.nadh_electron_path",
+      "topic": "electron_transport_chain",
+      "kind": "reveal",
+      "prompt": "Trace electrons from NADH to oxygen through the electron transport chain.",
+      "answer": "NADH -> Complex I -> ubiquinone (CoQ) -> Complex III -> cytochrome c -> Complex IV -> O2.",
+      "explanation": "Each carrier has a higher reduction potential than the one before it.",
+      "sources": ["lt_19.01", "wp_Electron_transport_chain"]
+    },
+    {
+      "id": "1d.succinate_electron_path",
+      "topic": "electron_transport_chain",
+      "kind": "reveal",
+      "prompt": "Where do electrons from succinate enter the electron transport chain, and why do they yield less ATP than those from NADH?",
+      "answer": "They enter at Complex II and pass to ubiquinone. They skip Complex I, so fewer protons are pumped.",
+      "explanation": "The FADH2 involved stays bound to Complex II.",
+      "sources": ["lt_19.01", "os_7-4-oxidative-phosphorylation"]
+    },
+    {
+      "id": "1d.nonpumping_complex",
+      "topic": "electron_transport_chain",
+      "kind": "typed",
+      "prompt": "Which electron transport complex does not pump protons?",
+      "answer": "Complex II",
+      "accepted_answers": ["Complex II", "ii", "2", "two", "complex 2", "succinate dehydrogenase", "cii"],
+      "explanation": "The electrons it handles release too little energy to move protons.",
+      "sources": ["wp_Electron_transport_chain", "lt_19.01"]
+    },
+    {
+      "id": "1d.lipid_electron_carrier",
+      "topic": "electron_transport_chain",
+      "kind": "typed",
+      "prompt": "Which small lipid-soluble molecule carries electrons to Complex III?",
+      "answer": "Ubiquinone",
+      "accepted_answers": ["Ubiquinone", "coenzyme q", "coq", "coq10", "coenzyme q10", "q", "ubiquinol", "coenzyme-q", "uq", "coqh2", "qh2"],
+      "explanation": "It can carry one or two electrons and moves within the membrane.",
+      "sources": ["wp_Coenzyme_Q10", "wp_Electron_transport_chain"]
+    },
+    {
+      "id": "1d.protein_electron_carrier",
+      "topic": "electron_transport_chain",
+      "kind": "typed",
+      "prompt": "Which small, mobile protein carries electrons from Complex III to Complex IV?",
+      "answer": "Cytochrome c",
+      "accepted_answers": ["Cytochrome c", "cyt c", "cytochrome-c", "cytc"],
+      "explanation": "It carries one electron at a time along the outer face of the inner membrane.",
+      "sources": ["wp_Cytochrome_c", "wp_Electron_transport_chain"]
+    },
+    {
+      "id": "1d.cytochrome_metal",
+      "topic": "electron_transport_chain",
+      "kind": "typed",
+      "prompt": "Cytochromes carry electrons on which metal?",
+      "answer": "Iron",
+      "accepted_answers": ["Iron", "fe", "heme iron", "iron ion", "fe2+/fe3+", "fe3+/fe2+", "fe2+", "fe3+"],
+      "explanation": "In a heme group, it switches between Fe3+ and Fe2+. Complex IV also uses copper.",
+      "sources": ["wp_Cytochrome_c", "wp_Electron_transport_chain"]
+    },
+    {
+      "id": "1d.protons_per_carrier",
+      "topic": "electron_transport_chain",
+      "kind": "reveal",
+      "prompt": "How many protons are pumped for each pair of electrons from NADH, and from FADH2?",
+      "answer": "NADH: about 10 (4 at Complex I, 4 at Complex III, 2 at Complex IV). FADH2: about 6, because Complex I is skipped.",
+      "explanation": "These are current consensus values. Dividing by about 4 protons per ATP gives 2.5 and 1.5.",
+      "sources": ["lt_19.01", "wp_Oxidative_phosphorylation"]
+    },
+    {
+      "id": "1d.high_proton_space",
+      "topic": "atp_synthase",
+      "kind": "typed",
+      "prompt": "During respiration, which mitochondrial compartment has the higher concentration of H+?",
+      "answer": "Intermembrane space",
+      "accepted_answers": ["Intermembrane space", "the intermembrane space", "inter-membrane space", "inter membrane space", "intermembrane", "ims"],
+      "explanation": "Protons flow from there back into the matrix through ATP synthase.",
+      "sources": ["os_7-4-oxidative-phosphorylation"]
+    },
+    {
+      "id": "1d.proton_motive_force",
+      "topic": "atp_synthase",
+      "kind": "reveal",
+      "prompt": "What two parts make up the proton motive force across the inner mitochondrial membrane?",
+      "answer": "A pH difference (the matrix is more basic) and a voltage (the matrix is more negative).",
+      "explanation": "In mitochondria the voltage contributes more than the pH difference.",
+      "sources": ["lt_19.02", "wp_Chemiosmosis"]
+    },
+    {
+      "id": "1d.atp_synthase_parts",
+      "topic": "atp_synthase",
+      "kind": "reveal",
+      "prompt": "What do the Fo and F1 parts of ATP synthase do?",
+      "answer": "Fo sits in the membrane and turns as protons pass through it. F1 projects into the matrix and makes ATP as the central stalk turns inside it.",
+      "explanation": "Without a gradient, F1 can run backward and hydrolyze ATP.",
+      "sources": ["lt_19.02", "wp_ATP_synthase"]
+    },
+    {
+      "id": "1d.binding_change_mechanism",
+      "topic": "atp_synthase",
+      "kind": "reveal",
+      "prompt": "In ATP synthase, what does the turning stalk actually change to produce ATP?",
+      "answer": "The shape of the catalytic sites. Each site cycles through binding ADP and phosphate, forming ATP, and releasing it. Rotation mainly provides the energy to release ATP.",
+      "explanation": "This is called the binding change mechanism.",
+      "sources": ["wp_ATP_synthase", "lt_19.02"]
+    },
+    {
+      "id": "1d.protons_per_atp",
+      "topic": "atp_synthase",
+      "kind": "typed",
+      "prompt": "About how many protons enter the matrix per ATP made and delivered to the cytosol? Answer with a whole number.",
+      "answer": "4",
+      "accepted_answers": ["4", "four", "4 protons", "about 4"],
+      "explanation": "About three turn ATP synthase and one pays to bring in phosphate and swap ADP for ATP.",
+      "sources": ["wp_Oxidative_phosphorylation"]
+    },
+    {
+      "id": "1d.respiratory_control",
+      "topic": "respiration_control",
+      "kind": "reveal",
+      "prompt": "What mainly sets the rate of oxidative phosphorylation in a resting cell with plenty of oxygen and fuel?",
+      "answer": "The supply of ADP. With little ADP, ATP synthase slows, the proton gradient stays high and electron transport slows too.",
+      "explanation": "This link is called respiratory control.",
+      "sources": ["lt_19.03", "lt_19.02"]
+    },
+    {
+      "id": "1d.uncoupler_effect",
+      "topic": "respiration_control",
+      "kind": "reveal",
+      "prompt": "What does an uncoupler such as 2,4-dinitrophenol do to oxygen use, ATP production and heat?",
+      "answer": "Oxygen use rises, ATP production falls and more heat is released. It carries protons across the membrane, bypassing ATP synthase.",
+      "explanation": "Electron transport speeds up because the gradient no longer holds it back.",
+      "sources": ["wp_2,4-Dinitrophenol", "lt_19.03"]
+    },
+    {
+      "id": "1d.brown_fat_uncoupler",
+      "topic": "respiration_control",
+      "kind": "typed",
+      "prompt": "Which protein lets brown fat turn the proton gradient into heat?",
+      "answer": "Thermogenin",
+      "accepted_answers": ["Thermogenin", "ucp1", "uncoupling protein 1", "ucp-1", "ucp 1", "uncoupling protein", "ucp", "uncoupling protein-1"],
+      "explanation": "It is important in newborns and hibernating animals.",
+      "sources": ["wp_Thermogenin"]
+    },
+    {
+      "id": "1d.cyanide_target",
+      "topic": "respiration_control",
+      "kind": "typed",
+      "prompt": "Which electron transport complex does cyanide block?",
+      "answer": "Complex IV",
+      "accepted_answers": ["Complex IV", "iv", "4", "four", "complex 4", "cytochrome c oxidase", "cytochrome oxidase", "cytochrome-c oxidase", "civ"],
+      "explanation": "It binds the heme iron there, so electrons cannot reach oxygen. Carbon monoxide blocks the same complex.",
+      "sources": ["wp_Cyanide_poisoning", "wp_Electron_transport_chain"]
+    },
+    {
+      "id": "1d.oligomycin_effect",
+      "topic": "respiration_control",
+      "kind": "reveal",
+      "prompt": "Oligomycin blocks proton flow through ATP synthase. What happens to the proton gradient and to oxygen use?",
+      "answer": "The gradient grows until pumping against it becomes too hard, so electron transport and oxygen use slow down.",
+      "explanation": "Adding an uncoupler then restores oxygen use, but not ATP production.",
+      "sources": ["wp_Oligomycin", "lt_19.03"]
+    },
+    {
+      "id": "1d.blocked_chain_carriers",
+      "topic": "respiration_control",
+      "kind": "reveal",
+      "prompt": "A poison blocks Complex III. Which carriers become more reduced and which more oxidized?",
+      "answer": "Those before the block (NADH, ubiquinone) become more reduced. Those after it (cytochrome c, Complex IV) become more oxidized.",
+      "explanation": "The same reasoning locates an unknown inhibitor from which carriers are reduced.",
+      "sources": ["lt_19.01", "wp_Electron_transport_chain"]
+    },
+    {
+      "id": "1d.cytochrome_c_apoptosis",
+      "topic": "mitochondria_and_cell_death",
+      "kind": "reveal",
+      "prompt": "How can a mitochondrion trigger apoptosis?",
+      "answer": "Damage or stress lets cytochrome c leak into the cytosol. It helps assemble the apoptosome, which activates caspases.",
+      "explanation": "This is the intrinsic pathway. Proteins of the Bcl-2 family decide whether the leak happens.",
+      "sources": ["wp_Apoptosis", "wp_Cytochrome_c"]
+    },
+    {
+      "id": "1d.apoptosis_proteases",
+      "topic": "mitochondria_and_cell_death",
+      "kind": "typed",
+      "prompt": "Which family of proteases carries out apoptosis?",
+      "answer": "Caspases",
+      "accepted_answers": ["Caspases", "caspase", "the caspases"],
+      "explanation": "They exist as inactive precursors until the signal arrives.",
+      "sources": ["wp_Apoptosis"]
+    },
+    {
+      "id": "1d.one_electron_oxygen",
+      "topic": "mitochondria_and_cell_death",
+      "kind": "typed",
+      "prompt": "An electron leaks from the electron transport chain to O2. What reactive species forms first?",
+      "answer": "Superoxide",
+      "accepted_answers": ["Superoxide", "o2-", "superoxide anion", "superoxide radical", "superoxide ion", "superoxide anion radical", "o2.-", "o2•-"],
+      "explanation": "Complexes I and III are the main leak sites.",
+      "sources": ["wp_Reactive_oxygen_species", "lt_19.01"]
+    },
+    {
+      "id": "1d.antioxidant_enzymes",
+      "topic": "mitochondria_and_cell_death",
+      "kind": "reveal",
+      "prompt": "How do cells turn superoxide into harmless products?",
+      "answer": "Superoxide dismutase converts it to hydrogen peroxide and O2. Catalase or glutathione peroxidase then converts the peroxide to water.",
+      "explanation": "Glutathione must be reduced again afterward, which uses NADPH.",
+      "sources": ["wp_Superoxide_dismutase", "wp_Glutathione", "wp_Catalase"]
+    },
+    {
+      "id": "1d.fasting_fuel_timeline",
+      "topic": "fuel_integration",
+      "kind": "reveal",
+      "prompt": "How does the body's main source of blood glucose change from a meal, to an overnight fast, to days of starvation?",
+      "answer": "After a meal: absorbed glucose. Overnight: mostly liver glycogen, with some gluconeogenesis. After a day or more: gluconeogenesis, while ketone bodies replace much of the brain's glucose use.",
+      "explanation": "Switching the brain to ketone bodies saves muscle protein.",
+      "sources": ["oa_24-5-metabolic-states-of-the-body", "wp_Ketone_bodies"]
+    },
+    {
+      "id": "1d.insulin_actions",
+      "topic": "metabolic_hormones",
+      "kind": "reveal",
+      "prompt": "What does insulin do to blood glucose, glycogen, fat and protein?",
+      "answer": "It lowers blood glucose. It promotes glycogen, fat and protein synthesis and slows glycogen breakdown, fat breakdown and gluconeogenesis.",
+      "explanation": "It is the main signal of the fed state.",
+      "sources": ["oa_17-9-the-endocrine-pancreas", "wp_Insulin"]
+    },
+    {
+      "id": "1d.glucagon_actions",
+      "topic": "metabolic_hormones",
+      "kind": "reveal",
+      "prompt": "What does glucagon do, and which organ is its main target?",
+      "answer": "It raises blood glucose. In the liver, it promotes glycogen breakdown, gluconeogenesis and ketone body production.",
+      "explanation": "Its receptors are mainly in the liver and kidney. Muscle glycogen responds to epinephrine instead.",
+      "sources": ["wp_Glucagon", "wp_Glucagon_receptor"]
+    },
+    {
+      "id": "1d.islet_cell_types",
+      "topic": "metabolic_hormones",
+      "kind": "reveal",
+      "prompt": "Which pancreatic cells release insulin and which release glucagon, and what triggers each?",
+      "answer": "Beta cells release insulin when blood glucose rises. Alpha cells release glucagon when it falls.",
+      "explanation": "Both cell types are in the islets of Langerhans.",
+      "sources": ["oa_17-9-the-endocrine-pancreas"]
+    },
+    {
+      "id": "1d.insulin_dependent_transporter",
+      "topic": "metabolic_hormones",
+      "kind": "typed",
+      "prompt": "Which glucose transporter does insulin move to the surface of muscle and fat cells?",
+      "answer": "GLUT4",
+      "accepted_answers": ["GLUT4", "glut-4", "glut 4", "slc2a4"],
+      "explanation": "Exercise also moves it to the surface in muscle, without insulin.",
+      "sources": ["wp_GLUT4"]
+    },
+    {
+      "id": "1d.epinephrine_actions",
+      "topic": "metabolic_hormones",
+      "kind": "reveal",
+      "prompt": "How does epinephrine change fuel use in muscle, liver and fat tissue?",
+      "answer": "Muscle: faster glycogen breakdown and glycolysis. Liver: glucose release. Fat tissue: fatty acid release.",
+      "explanation": "It prepares the body for sudden effort and works through cAMP in many of these cells.",
+      "sources": ["wp_Adrenaline", "lt_15.03", "oa_17-6-the-adrenal-glands"]
+    },
+    {
+      "id": "1d.cortisol_actions",
+      "topic": "metabolic_hormones",
+      "kind": "reveal",
+      "prompt": "How does cortisol change metabolism during prolonged stress or fasting?",
+      "answer": "It raises blood glucose by promoting gluconeogenesis, protein breakdown in muscle and fat breakdown.",
+      "explanation": "As a steroid it acts mainly by changing gene expression, so its effects take hours.",
+      "sources": ["wp_Cortisol", "oa_17-6-the-adrenal-glands"]
+    },
+    {
+      "id": "1d.thyroid_and_metabolic_rate",
+      "topic": "metabolic_hormones",
+      "kind": "reveal",
+      "prompt": "How do thyroid hormones affect metabolism?",
+      "answer": "They raise the basal metabolic rate, so oxygen use and heat production rise in most tissues.",
+      "explanation": "Too much causes weight loss and heat intolerance. Too little causes weight gain and cold intolerance.",
+      "sources": ["wp_Thyroid_hormones"]
+    },
+    {
+      "id": "1d.insulin_vs_glucagon_receptors",
+      "topic": "metabolic_hormones",
+      "kind": "reveal",
+      "prompt": "How do the receptors for insulin and glucagon differ?",
+      "answer": "The insulin receptor is a tyrosine kinase that phosphorylates itself and other proteins. The glucagon receptor is coupled to a G protein and raises cAMP.",
+      "explanation": "Both hormones are peptides, so both receptors are on the cell surface.",
+      "sources": ["wp_Insulin", "lt_15.01", "wp_Glucagon"]
+    },
+    {
+      "id": "1d.brain_fuel",
+      "topic": "tissue_fuel_use",
+      "kind": "reveal",
+      "prompt": "What does the brain use for fuel, normally and in long starvation?",
+      "answer": "Normally glucose. In long starvation, ketone bodies supply a large share.",
+      "explanation": "Fatty acids are not a significant fuel for the brain.",
+      "sources": ["oa_24-5-metabolic-states-of-the-body", "wp_Ketone_bodies"]
+    },
+    {
+      "id": "1d.red_cell_fuel",
+      "topic": "tissue_fuel_use",
+      "kind": "typed",
+      "prompt": "Which fuel do mature red blood cells rely on entirely?",
+      "answer": "Glucose",
+      "accepted_answers": ["Glucose", "d-glucose", "blood glucose", "blood sugar"],
+      "explanation": "They have no mitochondria, so they make ATP only by glycolysis and release lactate.",
+      "sources": ["oa_24-2-carbohydrate-metabolism"]
+    },
+    {
+      "id": "1d.resting_heart_fuel",
+      "topic": "tissue_fuel_use",
+      "kind": "typed",
+      "prompt": "What is the main fuel of the heart at rest?",
+      "answer": "Fatty acids",
+      "accepted_answers": ["Fatty acids", "fatty acid", "free fatty acids", "fats", "fat", "lipids", "lipid"],
+      "explanation": "It can also use lactate, glucose and ketone bodies, and it relies almost entirely on aerobic metabolism.",
+      "sources": ["lt_17.03"]
+    },
+    {
+      "id": "1d.muscle_fuel_by_intensity",
+      "topic": "tissue_fuel_use",
+      "kind": "reveal",
+      "prompt": "How does the main fuel of skeletal muscle change from rest to a sprint?",
+      "answer": "At rest and in light exercise it burns mostly fatty acids. As intensity rises it uses more glucose and glycogen. A sprint relies on phosphocreatine and then anaerobic glycolysis.",
+      "explanation": "Fat supplies ATP too slowly for the hardest efforts.",
+      "sources": ["oa_10-3-muscle-fiber-contraction-and-relaxation", "wp_Bioenergetic_systems", "wp_Phosphocreatine"]
+    },
+    {
+      "id": "1d.fast_atp_buffer",
+      "topic": "tissue_fuel_use",
+      "kind": "typed",
+      "prompt": "Which molecule in muscle can turn ADP back into ATP within seconds of sudden effort?",
+      "answer": "Phosphocreatine",
+      "accepted_answers": ["Phosphocreatine", "creatine phosphate", "pcr", "phosphocreatine (pcr)", "cp"],
+      "explanation": "Creatine kinase transfers the phosphate. The supply lasts only several seconds of maximal effort.",
+      "sources": ["wp_Phosphocreatine"]
+    },
+    {
+      "id": "1d.respiratory_quotient_fat",
+      "topic": "tissue_fuel_use",
+      "kind": "typed",
+      "prompt": "A person's respiratory quotient (CO2 made divided by O2 used) is about 0.7. Which type of fuel are they mainly burning?",
+      "answer": "Fat",
+      "accepted_answers": ["Fat", "fats", "fatty acids", "lipid", "lipids", "fatty acid", "triglycerides", "triacylglycerols"],
+      "explanation": "Pure carbohydrate gives 1.0. Fat gives less because it has little oxygen and needs more O2 to burn.",
+      "sources": ["wp_Respiratory_quotient"]
+    },
+    {
+      "id": "1d.satiety_hormone",
+      "topic": "body_mass_regulation",
+      "kind": "typed",
+      "prompt": "Which hormone, released by fat tissue, tells the brain that energy stores are adequate?",
+      "answer": "Leptin",
+      "accepted_answers": ["Leptin", "leptins"],
+      "explanation": "It acts on the hypothalamus to reduce appetite.",
+      "sources": ["wp_Leptin"]
+    },
+    {
+      "id": "1d.hunger_hormone",
+      "topic": "body_mass_regulation",
+      "kind": "typed",
+      "prompt": "Which hormone, released mainly by an empty stomach, stimulates appetite?",
+      "answer": "Ghrelin",
+      "accepted_answers": ["Ghrelin"],
+      "explanation": "Its level rises before meals and falls after them.",
+      "sources": ["wp_Ghrelin"]
+    },
+    {
+      "id": "1d.leptin_resistance",
+      "topic": "body_mass_regulation",
+      "kind": "reveal",
+      "prompt": "Most people with obesity have high leptin levels. Why doesn't this reduce their appetite?",
+      "answer": "Their brains respond weakly to it, which is called leptin resistance.",
+      "explanation": "Giving extra leptin therefore helps only the rare people who cannot make it.",
+      "sources": ["wp_Leptin"]
+    },
+    {
+      "id": "1d.appetite_brain_region",
+      "topic": "body_mass_regulation",
+      "kind": "typed",
+      "prompt": "Which brain region integrates leptin, ghrelin and insulin signals to control appetite?",
+      "answer": "Hypothalamus",
+      "accepted_answers": ["Hypothalamus", "the hypothalamus", "arcuate nucleus"],
+      "explanation": "Its arcuate nucleus has separate neurons that raise and lower food intake.",
+      "sources": ["wp_Leptin", "wp_Ghrelin"]
+    },
+    {
+      "id": "1d.bmi_definition",
+      "topic": "body_mass_regulation",
+      "kind": "reveal",
+      "prompt": "How is body mass index (BMI) calculated, and what does it miss?",
+      "answer": "Mass in kilograms divided by height in meters squared. It does not separate fat from muscle or show where fat is stored.",
+      "explanation": "A muscular person can have a high BMI without excess fat.",
+      "sources": ["wp_Body_mass_index"]
+    },
+    {
+      "id": "1d.obesity_bmi_cutoff",
+      "topic": "body_mass_regulation",
+      "kind": "typed",
+      "prompt": "In the usual adult classification, obesity starts at what BMI?",
+      "answer": "30",
+      "accepted_answers": ["30", "thirty", "30 kg/m2", "30 kg/m^2", "30.0"],
+      "explanation": "A BMI from 25 up to that value is called overweight. Lower cutoffs are used for some Asian populations.",
+      "sources": ["wp_Obesity", "wp_Body_mass_index"]
+    },
+    {
+      "id": "1d.insulin_resistance",
+      "topic": "body_mass_regulation",
+      "kind": "reveal",
+      "prompt": "What is insulin resistance, and how can it lead to type 2 diabetes?",
+      "answer": "Muscle, liver and fat respond weakly to insulin. The pancreas makes more to compensate, and blood glucose rises when it can no longer keep up.",
+      "explanation": "Excess body fat is a major risk factor. In type 1 diabetes the problem is missing insulin instead.",
+      "sources": ["wp_Insulin_resistance", "oa_17-9-the-endocrine-pancreas"]
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "1d.fischer_projections",
+      "topic": "sugar_stereochemistry",
+      "description": "Fischer projections of glucose, galactose, mannose and fructose, for naming the sugar and spotting the stereocenter that differs."
+    },
+    {
+      "id": "1d.haworth_and_chair_forms",
+      "topic": "sugar_rings",
+      "description": "Haworth and chair drawings of alpha- and beta-D-glucopyranose, for identifying the anomer."
+    },
+    {
+      "id": "1d.glycosidic_linkages",
+      "topic": "glycosidic_bonds",
+      "description": "Drawn disaccharides, for naming the linkage and finding a free anomeric carbon."
+    },
+    {
+      "id": "1d.glycolysis_map",
+      "topic": "glycolysis",
+      "description": "The ten steps of glycolysis with blanks for intermediates, enzymes and the ATP and NADH steps."
+    },
+    {
+      "id": "1d.citric_acid_cycle_map",
+      "topic": "citric_acid_cycle",
+      "description": "The cycle with blanks for intermediates, carbon counts, NADH, FADH2, GTP and CO2."
+    },
+    {
+      "id": "1d.electron_transport_diagram",
+      "topic": "electron_transport_chain",
+      "description": "The inner membrane with the four complexes, mobile carriers and ATP synthase, for placing proton movement on the correct side."
+    },
+    {
+      "id": "1d.fatty_acid_shapes",
+      "topic": "fatty_acid_structure",
+      "description": "Skeletal drawings of saturated, cis and trans fatty acids, for matching to notation."
+    },
+    {
+      "id": "1d.fuel_use_after_a_meal",
+      "topic": "fuel_integration",
+      "description": "A graph of glucose sources against hours since eating, with unlabeled curves."
+    }
+  ]
+}
