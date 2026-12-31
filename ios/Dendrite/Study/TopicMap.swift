@@ -147,16 +147,17 @@ extension StudyModel {
         ContextSelector().select(startingAt: Self.lessonTopic, curriculum: curriculum, history: history, now: now())
     }
 
-    /// Facts sent with a message. "Studied" is used for exposure and never means the student knows it.
+    /// Facts sent with a message, and shown to the student as they are. "Studied" is used for exposure and never means the
+    /// student knows it. `TutorModel.instructions` tells the tutor so.
     var tutorNotes: [String] {
         tutorContext.map { item in
             let title = title(of: item.topicID)
             switch item.reason {
-            case .recentExposure(let days): return "\(TutorModel.phrase(days)), studied \(title) (exposure only)"
-            case .unresolvedError(let confident): return "Answered a question on \(title) incorrectly" + (confident ? ", with high confidence" : "") + ", and has not yet answered it correctly without help"
+            case .recentExposure(let days): return "\(TutorModel.phrase(days)), studied \(title)"
+            case .unresolvedError(let confident): return "Got a question on \(title) wrong" + (confident ? " while feeling sure of it" : "") + ", and hasn’t got it right without help since"
             case .priorAttempt(let evidence, let correct):
                 let help = evidence == .assistedPractice ? " with help" : ""
-                return "Answered a question on \(title) \(correct ? "correctly" : "incorrectly")\(help)"
+                return "Got a question on \(title) \(correct ? "right" : "wrong")\(help)"
             }
         }
     }

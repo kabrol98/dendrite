@@ -126,15 +126,9 @@ final class MistakeLogModel {
         return (logged.isEmpty ? [] : [TopicGroup(id: "logged", name: "Already logged for this exam", topics: logged)]) + all
     }
 
-    /// Topics holding every word, in any order. The section's own come first, since an exam section can also draw on another's topics.
+    /// Topics found by `Syllabus.search`. The section's own come first, since an exam section can also draw on another's topics.
     func search(_ text: String, in section: ExamSection) -> [TopicGroup] {
-        let words = Self.plain(text).split(whereSeparator: \.isWhitespace)
-        guard !words.isEmpty, let syllabus else { return [] }
-        func holds(_ text: String) -> Bool { let text = Self.plain(text); return words.allSatisfy { text.contains($0) } }
-        let named = syllabus.topics.filter { holds($0.name) }
-        let known = Set(named.map(\.id))
-        let near = syllabus.topics.filter { !known.contains($0.id) && holds("\($0.name) \(place(of: $0)) \(categories[$0.categoryID]?.name ?? "")") }
-        let found = named + near
+        let found = syllabus?.search(text) ?? []
         return [
             TopicGroup(id: "here", name: section.title, topics: found.filter { isTopic($0, in: section) }),
             TopicGroup(id: "elsewhere", name: "Other sections", topics: found.filter { !isTopic($0, in: section) }),
@@ -144,7 +138,6 @@ final class MistakeLogModel {
     private func isTopic(_ topic: Syllabus.Entry, in section: ExamSection) -> Bool {
         ([topic.categoryID] + topic.alsoIn).contains { categories[$0]?.section == section.rawValue }
     }
-    private static func plain(_ text: String) -> String { text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil) }
 
     // MARK: Editing
 

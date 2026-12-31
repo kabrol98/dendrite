@@ -4,6 +4,7 @@ import SwiftUI
 /// Fact cards in Recall: typed cards are graded, the others are rated by the student.
 struct FactExercise: View {
     @Bindable var model: FactModel
+    var scroll: ScrollViewProxy?
     @State private var list: CardList?
     @FocusState private var isTyping: Bool
     @AccessibilityFocusState private var readsAnswer: Bool
@@ -100,6 +101,7 @@ struct FactExercise: View {
             if let hint = model.hint { Text(hint).font(.callout).foregroundStyle(Color.sideChain) }
             FactButtons(actions: model.actions)
         }
+        .keptAboveKeyboard(isTyping: isTyping, hint: model.hint, scroll)
     }
 
     private func verdict(_ result: FactModel.Result) -> String {

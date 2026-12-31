@@ -63,6 +63,8 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 
 The amino acid deck and drawings are bundled from [`curriculum/`](../curriculum). So are the topic names, the [starter questions](../curriculum/questions.md) and the [fact cards](../curriculum/cards/README.md). To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
 
+Topic search is `Syllabus.search` in the core package. The everyday names it knows, such as "Krebs cycle", are in `Syllabus.everydayNames` in `TopicSearch.swift`. Screens that list only broad topics pass `broadOnly: true`.
+
 ## Stored data
 
 Study history, settings, drafts, ink and conversations are in one SQLite file in the app's Application Support folder. They are included in the iPad's own backups. Deleting the app erases them. **Erase all study data** clears them and keeps the ChatGPT connection.

@@ -58,9 +58,9 @@ enum ReviewReason: Hashable {
         switch self {
         case .check(let miss, _, let days): "You \(miss.this) \(Self.ago(days)), so it’s back for a check."
         case .retry(let miss, _, let days): "You \(miss.this) \(Self.ago(days)), so here’s another try."
-        case .routine(let days, let interval, .claimed): "You said you had this right \(Self.ago(days)). The next check is due \(Self.after(interval))."
-        case .routine(let days, let interval, let kind) where kind != .typed: "You marked this “Got it” \(Self.ago(days)). The next check is due \(Self.after(interval))."
-        case .routine(let days, let interval, _): "You got this right \(Self.ago(days)) without help. The next check is due \(Self.after(interval))."
+        case .routine(let days, _, .claimed): "You said you had this right \(Self.ago(days)), so it’s due for a check."
+        case .routine(let days, _, let kind) where kind != .typed: "You marked this “Got it” \(Self.ago(days)), so it’s due for a check."
+        case .routine(let days, _, _): "You got this right \(Self.ago(days)) without help, so it’s due for a check."
         case .clockMovedBack(let kind): "The iPad’s date has moved back since you \(kind == .drawing ? "drew" : "answered") this, so it’s ready now."
         }
     }

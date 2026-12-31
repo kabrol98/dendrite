@@ -17,7 +17,7 @@ struct BackupView: View {
                 HStack(spacing: 12) { ProgressView(); Text(work.rawValue) }
             }
             if let notice = model.notice {
-                Label(notice, systemImage: "info.circle").foregroundStyle(Color.sideChain).accessibilityIdentifier("backup-notice")
+                Label(notice, systemImage: model.didSave ? "checkmark.circle.fill" : "info.circle").foregroundStyle(model.didSave ? Color.ring : .sideChain).accessibilityIdentifier("backup-notice")
             }
             Section {
                 Button("Save a backup…") { Task { await model.prepare() } }.disabled(model.work != nil)

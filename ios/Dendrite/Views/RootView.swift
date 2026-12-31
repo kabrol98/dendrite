@@ -197,6 +197,8 @@ struct RootView: View {
             }
             .buttonStyle(.plain).hoverEffect().accessibilityLabel("Profile and tutor settings")
         }
+        // The whole row, so that the name keeps its room.
+        .clearOfWindowControls()
         .padding(.horizontal, isCompact ? 18 : 40)
         .frame(minHeight: isCompact ? 65 : 82)
         .overlay(alignment: .bottom) { Color(hex: 0xDEDFD5).frame(height: 1) }
@@ -240,6 +242,13 @@ struct RootView: View {
         case .recall: RecallView(study: study, structure: structure, code: code, drawing: drawing, facts: facts)
         case .progress: if navigation.showsTopics { TopicsScreen(study: study) } else { ProgressScreen(study: study, facts: facts, strengths: models.strengths) }
         }
+    }
+}
+
+private extension View {
+    /// Moves aside for the close, minimize and resize buttons iPadOS puts in the corner of a window.
+    @ViewBuilder func clearOfWindowControls() -> some View {
+        if #available(iOS 26, *) { containerCornerOffset(.leading, sizeToFit: true) } else { self }
     }
 }
 

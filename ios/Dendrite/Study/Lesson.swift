@@ -8,7 +8,7 @@ enum Lesson: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .geneExpression: "Gene expression"
+        case .geneExpression: "Gene regulation"
         case .operons: "Operon control"
         }
     }
@@ -63,7 +63,7 @@ enum GeneExpressionLesson {
         options: [("yes", "Yes, the message sets the amount"), ("no", "No, other steps can change it")],
         hint: "Imagine one ribosome reading a message once and another reading it repeatedly.",
         whenRight: "Exactly. Translation rates and protein breakdown both influence how much protein accumulates.",
-        whenWrong: "Consider how often each message gets read. Translation rates and protein breakdown both influence how much protein accumulates.")
+        whenWrong: "Not quite. The amounts can differ, even with equal messages. Consider how often each message gets read. Translation rates and protein breakdown both influence how much protein accumulates.")
     static let followUp = step(
         "lesson.gene_expression.turnover", skill: "transfer", key: "rises",
         prompt: "Synthesis stays constant, but degradation slows. What happens to the protein’s steady-state level?",

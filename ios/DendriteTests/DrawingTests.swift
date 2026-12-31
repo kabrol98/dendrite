@@ -171,7 +171,7 @@ import Testing
         clock.advance(days: 1)
         drawing.refresh()
         #expect(blank?.code1 == (isExtra ? "D" : "N") && drawing.aminoAcid?.code1 == (isExtra ? "N" : "D"))
-        #expect(drawing.reason == "You marked this “Got it” yesterday. The next check is due after 1 day." && drawing.status == "20 to draw")
+        #expect(drawing.reason == "You marked this “Got it” yesterday, so it’s due for a check." && drawing.status == "20 to draw")
     }
 
     @Test func workInProgressIsKeptOvernight() throws {

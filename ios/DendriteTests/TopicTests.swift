@@ -76,7 +76,7 @@ import Testing
         let outgoing = TopicEdge(from: lesson, predicate: "can_affect", to: id)
         try map.connect(outgoing, replacing: incoming)
         #expect(study.tutorCanUse(outgoing) && study.curriculum.edges.last == outgoing && study.curriculum.edges.count == 5)
-        #expect(tutor.contextNotes == ["Yesterday, studied Cell cycle (exposure only)"])
+        #expect(tutor.contextNotes == ["Yesterday, studied Cell cycle"])
         #expect(tutor.instructions.contains("studied Cell cycle") && tutor.priorLessons?.titles == ["Cell cycle"])
 
         try map.remove(outgoing)
@@ -94,7 +94,7 @@ import Testing
         #expect(try log("TRANSLATION", study) == "translation" && study.topic(named: "protein synthesis")?.id == "translation")
         #expect(study.curriculum.topics.count == 5 && study.title(of: "translation") == "Making protein")
         clock.advance(days: 1)
-        #expect(TutorModel(study: study, service: FakeTutor()).contextNotes == ["Yesterday, studied Making protein (exposure only)"])
+        #expect(TutorModel(study: study, service: FakeTutor()).contextNotes == ["Yesterday, studied Making protein"])
         // An earlier name can come back without being listed twice.
         try map.rename("translation", to: "translation")
         #expect(study.curriculum.topics[1].aliases == ["translation", "Making protein", "Protein synthesis"])

@@ -21,6 +21,10 @@ struct RecallView: View {
     }
 
     var body: some View {
+        ScrollViewReader { scroll in page(scroll) }
+    }
+
+    private func page(_ scroll: ScrollViewProxy) -> some View {
         Page {
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .firstTextBaseline) { title; Spacer(); status }
@@ -41,11 +45,11 @@ struct RecallView: View {
                 }
                 if facts.isUnreadable { Text(FactModel.unreadableNote).font(.subheadline) }
                 if showsFacts {
-                    FactExercise(model: facts)
+                    FactExercise(model: facts, scroll: scroll)
                 } else {
                     switch navigation.exercise {
-                    case .structure: TypedExercise(model: structure).id("structure")
-                    case .code: TypedExercise(model: code).id("code")
+                    case .structure: TypedExercise(model: structure, scroll: scroll).id("structure")
+                    case .code: TypedExercise(model: code, scroll: scroll).id("code")
                     case .drawing: DrawingExercise(study: study, model: drawing)
                     }
                 }
@@ -72,6 +76,7 @@ extension AminoAcidDeck.Exercise {
 
 private struct TypedExercise: View {
     @Bindable var model: RecallModel
+    let scroll: ScrollViewProxy
     @FocusState private var isTyping: Bool
     @AccessibilityFocusState private var readsResult: Bool
 
@@ -133,6 +138,7 @@ private struct TypedExercise: View {
             }
             .fixedSize(horizontal: true, vertical: false)
         }
+        .keptAboveKeyboard(isTyping: isTyping, hint: model.hint, scroll)
         .onChange(of: model.result) { _, result in if result != nil { readsResult = true } }
     }
 
