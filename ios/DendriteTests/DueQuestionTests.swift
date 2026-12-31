@@ -235,7 +235,7 @@ import UIKit
     @Test func todayAsksAboutAnExamUntilOneIsLoggedOrItIsDismissed() throws {
         var models = try launch()
         let today = clock.now.localDay
-        models.exams.add("First", on: today.adding(days: -14))
+        models.exams.add("First", on: today.adding(days: -10))
         models.exams.add("Second", on: today.adding(days: 1))
         #expect(models.examLog.exam?.name == "First")
         // 3 PM in New York. Nine hours later the second exam's day begins.
@@ -248,20 +248,28 @@ import UIKit
         #expect(second.name == "Second")
 
         models.examLog.dismiss(second)
-        #expect(models.examLog.exam?.name == "First")
+        #expect(models.examLog.exam == nil, "an older exam never takes its place")
         models = try launch()
-        #expect(models.examLog.exam?.name == "First", "a dismissal outlives a relaunch")
+        #expect(models.examLog.exam == nil, "a dismissal outlives a relaunch")
+        models.exams.move(second.id, to: today.adding(days: 3))
         let first = try #require(models.examLog.exam), editor = MistakeEditor(models.exams.mistakes, examID: first.id, exam: first)
         (editor.draft.section, editor.draft.reason) = (.cars, .misread)
         #expect(editor.save() || editor.problem == nil)
         #expect(models.exams.mistakes.count(first.id) == 1 && models.examLog.exam == nil)
 
-        models.exams.move(second.id, to: today.adding(days: 3))
-        #expect(models.examLog.exam == nil)
         clock.advance(days: 3)
         models.exams.refresh()
         #expect(models.examLog.exam?.id == second.id, "it was taken on another day after all")
         #expect(models.exams.canLogMistakes(second))
+    }
+
+    @Test func oldExamsDoNotHoldUpWhatIsDue() throws {
+        let models = try launch(), today = clock.now.localDay
+        for days in [150, 90, 60, 14] { models.exams.add("Exam \(days)", on: today.adding(days: -days)) }
+        #expect(models.examLog.exam?.name == "Exam 14")
+        clock.advance(days: 1)
+        models.exams.refresh()
+        #expect(models.examLog.exam == nil)
     }
 
     @Test func aDismissalThatCannotBeSavedKeepsAsking() throws {
@@ -308,15 +316,18 @@ import UIKit
         ("krebs", "citric_acid_cycle"), ("TCA", "citric_acid_cycle"), ("dna replication", "dna_replication"), ("lac operon", "gene_regulation"), ("SN2", "alcohols"),
         ("Snell’s law", "optics"), ("ohm", "circuits"), ("ohm's", "circuits"), ("ideal gas", "gases"), ("piaget", "cognition"), ("freud", "personality"), ("Citric", "citric_acid_cycle"),
         ("glycolysis", "glucose_pathways"), ("Bernoulli", "fluids"),
+        ("Hess’s law", "thermodynamics"), ("Coulomb's law", "electrostatics"), ("Boyle's law", "gases"), ("Charles’s law", "gases"), ("Dalton's law", "gases"),
+        ("Pascal's law", "fluids"), ("Bernoulli's equation", "fluids"), ("Le Chatelier's principle", "chemical_equilibrium"), ("Kirchhoff's laws", "circuits"),
+        ("Erikson's stages", "identity_formation"), ("Piaget's stages", "cognition"), ("Maslow's hierarchy", "motivation"), ("Punnett squares", "mendelian_genetics"),
+        ("kidneys", "excretory_system"), ("muscles", "muscle_system"), ("Faraday", "electrochemistry"), ("Henry's law", "respiratory_system"), ("Weber's law", "sensation"),
     ]) func searchKnowsEverydayNames(text: String, id: String) throws {
         #expect(try launch("full", .fullDemo()).practice.search(text).first?.id == id)
     }
 
-    @Test func searchFindsNothingForNonsenseAndEveryNameBelongsToATopic() throws {
+    @Test func searchFindsNothingForNonsenseAndEveryTopicByItsName() throws {
         let model = try launch("full", .fullDemo()).practice
         #expect(model.search("zzz").isEmpty && model.search("  ").isEmpty && model.search("krebs optics").isEmpty)
-        let known = Set(model.groups.flatMap(\.topics).map(\.id))
-        #expect(Set(PracticeModel.everydayNames.keys).subtracting(known).isEmpty)
+        for row in model.groups.flatMap(\.topics) { #expect(model.search(row.name).contains { $0.id == row.id }, "\(row.name)") }
     }
 
     // MARK: On screen

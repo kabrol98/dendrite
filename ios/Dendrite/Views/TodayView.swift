@@ -95,12 +95,14 @@ struct TodayView: View {
         switch step {
         case .resumeSession(let topicID):
             let isReview = topicID == PracticeSession.allTopics
-            return ("Study session", isReview ? "Finish your review" : "Finish your session", "You have a session open on \(sessions.name(of: topicID)).", "Resume session")
+            let due = isReview ? 0 : sessions.dueCount
+            return ("Study session", isReview ? "Finish your review" : "Finish your session", "You have a session open on \(sessions.name(of: topicID))."
+                    + (due == 0 ? "" : " You also have \(due) missed \(due == 1 ? "question" : "questions") due."), "Resume session")
         case .logExam(let exam):
             let when = exam.day == exams.today ? "When you’re done, it" : "It"
             return ("Practice exam", "Log what you missed on \(exam.name)?", "\(when) takes a few taps for each question: the topic, and why you missed it.", "Log missed questions")
         case .reviewMissed(let count):
-            return ("Due today", "\(count) missed \(count == 1 ? "question is" : "questions are") back", "Try \(count == 1 ? "it" : "them") again. An answer without a hint settles a question.",
+            return ("Due today", "\(count) missed \(count == 1 ? "question is" : "questions are") back", "Try \(count == 1 ? "it" : "them") again. A right answer without a hint settles a question.",
                     count == 1 ? "Review 1 question" : "Review all \(count) questions")
         case .lesson(.geneExpression, let hasStarted):
             return ("Bio / Biochem  ·  5 min", "What controls gene expression?", introduction, "\(hasStarted ? "Resume" : "Start") lesson with \(study.preferences.tutorName)")
@@ -110,7 +112,7 @@ struct TodayView: View {
             return ("Due today", "\(due) fact \(due == 1 ? "card is" : "cards are") back", facts.summary + ".", "Practice fact cards")
         case .practice(let topicID):
             return ("After your lesson", "Practice \(sessions.name(of: topicID).lowercasedFirst)", "You’ve finished the lesson. Now try some questions on it.", "Practice this topic")
-        case .chooseTopic: return ("Study session", "Practice a topic", "Nothing is due. Pick a topic and a time.", "Choose a topic")
+        case .chooseTopic: return ("Study session", "Practice a topic", "Pick a topic and a time.", "Choose a topic")
         case .recall: return ("Recall", "Practice amino acids", "Name each one from its structure.", "Start recall")
         }
     }

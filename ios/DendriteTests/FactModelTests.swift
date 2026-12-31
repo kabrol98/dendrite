@@ -389,7 +389,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         clock.advance(days: 1)
         model.refresh()
         #expect(model.status == "1 due" && model.reason == "You said you had this right yesterday, so it’s due for a check.")
-        #expect(study.upcomingReviews(with: model).first?.reasons == ["You said you had 1 card right yesterday. The next check is due after 1 day."])
+        #expect(study.upcomingReviews(with: model).first?.reasons == ["You said you had 1 card right yesterday. The next check is 1 day later."])
     }
 
     // MARK: What the plan promises

@@ -123,7 +123,7 @@ import Testing
         pass(study, cards[5])
         #expect(study.upcomingReviews.map(\.title) == ["Tomorrow"] && study.newCardCount == 50)
         #expect(study.upcomingReviews[0].reasons == [
-            "You got 9 right earlier today without help. The next check is due after 1 day.",
+            "You got 9 right earlier today without help. The next check is 1 day later.",
             "You missed 1 earlier today, so it will be back for a check.",
         ])
         clock.advance(days: 1)

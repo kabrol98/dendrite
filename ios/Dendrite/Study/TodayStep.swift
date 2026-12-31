@@ -33,7 +33,7 @@ enum TodayStep: Equatable {
     }
 }
 
-/// Asks about the questions missed on a practice exam, from its own day until one is logged or the student says no.
+/// Asks about the questions missed on a practice exam, from its own day until one is logged, the student says no, or two weeks pass.
 @MainActor @Observable
 final class ExamLogPrompt {
     static let key = "today.examLogDismissed"
@@ -47,10 +47,14 @@ final class ExamLogPrompt {
         dismissed = study.load(Self.key) ?? [:]
     }
 
-    /// The latest one still to ask about.
+    /// Older exams are left to Practice exams, so they never line up ahead of what is due.
+    private static let days = 14
+
+    /// The latest one taken, if it is recent and still to ask about.
     var exam: PracticeExam? {
         guard !exams.mistakes.isUnreadable else { return nil }
-        return exams.exams.last { exams.canLogMistakes($0) && exams.mistakes.count($0.id) == 0 && dismissed[$0.id] != $0.day.description }
+        guard let latest = exams.exams.last(where: exams.canLogMistakes), exams.today <= latest.day.adding(days: Self.days) else { return nil }
+        return exams.mistakes.count(latest.id) == 0 && dismissed[latest.id] != latest.day.description ? latest : nil
     }
 
     /// Only the question goes away. The log stays open under Practice exams.

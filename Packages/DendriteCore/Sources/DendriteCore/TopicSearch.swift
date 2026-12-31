@@ -409,7 +409,7 @@ extension Syllabus {
         "body_position_senses": ["proprioception", "vestibular sense", "kinesthesia", "semicircular canals"],
         "perception": ["Gestalt principles", "bottom-up processing", "top-down processing", "depth perception", "perceptual constancy"],
         "attention": ["selective attention", "divided attention", "cocktail party effect", "Broadbent"],
-        "cognitive_development": ["Piaget", "sensorimotor", "preoperational", "concrete operational", "formal operational", "object permanence"],
+        "cognitive_development": ["Piaget", "Piaget's stages", "sensorimotor", "preoperational", "concrete operational", "formal operational", "object permanence"],
         "problem_solving": ["heuristics", "algorithms", "confirmation bias", "availability heuristic", "representativeness heuristic", "functional fixedness", "decision making"],
         "intelligence": ["IQ", "Gardner", "Spearman", "g factor", "multiple intelligences"],
         "sleep": ["REM", "circadian rhythm", "sleep stages", "insomnia", "narcolepsy", "EEG"],

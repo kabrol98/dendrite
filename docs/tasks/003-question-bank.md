@@ -23,7 +23,7 @@ An open session is saved at every step, including an opened hint, and continues 
 
 ## Choosing a topic
 
-Topics with due questions come first, then up to two suggestions with new questions left, then the rest by exam section. A topic is listed once. Suggestions are the topic a lesson or Progress led here for, then lessons logged in the last 14 days, then topics practiced in the last 14 days. Search also knows everyday names, such as "Krebs" (`PracticeModel.everydayNames`). The topic, length and Start stay in a bar below the list, which hides while she types.
+Topics with due questions come first, then up to two suggestions with new questions left, then the rest by exam section. A topic is listed once. Suggestions are the topic a lesson or Progress led here for, then lessons logged in the last 14 days, then topics practiced in the last 14 days. Search also knows everyday names, such as "Krebs" (`Syllabus.everydayNames`). The topic, length and Start stay in a bar below the list, which hides while she types.
 
 ## Storage
 
@@ -31,7 +31,7 @@ Migration `v4-question-bank` adds four tables and changes no others: `bank_quest
 
 A row this version cannot read is left out of sessions but stays in the file, and is replaced if the app ships that question. An answer like that is never asked again in its own session, which would overwrite it, and a question marked as looking wrong stays hidden even if the time of the mark cannot be read. Back up and restore says how many rows this iPad has. Such a row never stops the app, a backup or a restore. Before a restore the student sees how many such rows the backup has. Other damage to a backup is still refused.
 
-A review across topics is an ordinary row in `bank_sessions`, with `review.all` in place of a topic ID (`PracticeSession.allTopics`). It needs no migration. An older version of the app opens such a session as one with nothing left to ask, and keeps its answers.
+A review across topics is an ordinary row in `bank_sessions`, with `review.all` in place of a topic ID (`PracticeSession.allTopics`). It needs no migration. The version just before this one keeps the answers and offers any question left unanswered, but adds no more.
 
 `topic_id` is a syllabus ID with no link to `topics`, which holds the topics the student edits. For the same reason session answers are not in `study_events`, so prep goals and the tutor’s notes do not include them yet. The tutor gets one answer when the student asks about that question. Progress reads them all for [topic labels](../learning.md#stronger-and-weaker-topics).
 

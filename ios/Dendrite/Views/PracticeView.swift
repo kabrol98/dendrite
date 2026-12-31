@@ -256,6 +256,8 @@ private struct QuestionPage: View {
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
     @AccessibilityFocusState private var readsFeedback: Bool
+    /// The question that has been on screen long enough to take a tap.
+    @State private var readyID: String?
     private static let feedbackID = "feedback"
 
     var body: some View {
@@ -272,6 +274,13 @@ private struct QuestionPage: View {
                 // Feedback can open below the edge of the screen. Large text can make it taller than the screen, so then
                 // its start matters, where it says right or wrong.
                 .onChange(of: use) { withAnimation { scroll.scrollTo(Self.feedbackID, anchor: type.isAccessibilitySize || width == .compact ? .top : .bottom) } }
+            }
+            // A second tap on the button that led here, or on Next, would land on an option, and a first answer can't be changed.
+            .allowsHitTesting(readyID == question.id)
+            .onDisappear { readyID = nil }
+            .task(id: question.id) {
+                do { try await Task.sleep(for: .milliseconds(600)) } catch { return }
+                readyID = question.id
             }
         }
     }

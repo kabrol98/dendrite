@@ -55,7 +55,7 @@ enum ReviewReason: Hashable {
     }
 
     @MainActor private static func ago(_ days: Int?) -> String { days.map { StudyModel.ago($0) } ?? "earlier" }
-    private static func after(_ days: Int) -> String { "after \(days) \(days == 1 ? "day" : "days")" }
+    private static func after(_ days: Int) -> String { "\(days) \(days == 1 ? "day" : "days") later" }
 
     fileprivate static func items(_ count: Int, _ kind: Kind) -> String { "\(count) \(kind == .drawing ? "drawing" : kind == .question ? "question" : "card")\(count == 1 ? "" : "s")" }
 
@@ -77,9 +77,9 @@ enum ReviewReason: Hashable {
         return switch self {
         case .check(let miss, let kind, let days): "You \(miss.several(count, kind)) \(Self.ago(days)), so \(back) for a check."
         case .retry(let miss, let kind, let days): "You \(miss.several(count, kind)) \(Self.ago(days)). \(count == 1 ? "It comes" : "They come") back after a few other \(kind == .drawing ? "drawings" : "cards")."
-        case .routine(let days, let interval, .claimed): "You said you had \(Self.items(count, .claimed)) right \(Self.ago(days)). The next check is due \(Self.after(interval))."
-        case .routine(let days, let interval, let kind) where kind != .typed: "You marked \(Self.items(count, kind)) “Got it” \(Self.ago(days)). The next check is due \(Self.after(interval))."
-        case .routine(let days, let interval, _): "You got \(count) right \(Self.ago(days)) without help. The next check is due \(Self.after(interval))."
+        case .routine(let days, let interval, .claimed): "You said you had \(Self.items(count, .claimed)) right \(Self.ago(days)). The next check is \(Self.after(interval))."
+        case .routine(let days, let interval, let kind) where kind != .typed: "You marked \(Self.items(count, kind)) “Got it” \(Self.ago(days)). The next check is \(Self.after(interval))."
+        case .routine(let days, let interval, _): "You got \(count) right \(Self.ago(days)) without help. The next check is \(Self.after(interval))."
         case .clockMovedBack(let kind): "The iPad’s date has moved back since you \(kind == .drawing ? "drew" : "answered") \(kind == .question ? Self.items(count, kind) : "\(count)"), so \(count == 1 ? "it’s" : "they’re") ready now."
         }
     }

@@ -20,7 +20,7 @@ For factual recall, use stable cards per concept, direction and skill. For the f
 Today shows one main suggestion. It is the first of these that applies, worked out each time by `TodayStep.next`:
 
 1. **An open study session.** Only one can be open, so nothing else can start until it is finished.
-2. **A practice exam to log**, from the exam's own day until she logs one missed question or says "No thanks". The latest exam comes first. An exam moved to another day asks again.
+2. **A practice exam to log**, from the exam's own day until she logs one missed question, says "No thanks" or two weeks pass. Only the latest exam taken counts. An exam moved to another day asks again.
 3. **Missed questions that are due**, all of them in one review across topics.
 4. **A lesson she started** and has not finished.
 5. **Fact cards that are due.** New cards alone don't count.
