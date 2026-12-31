@@ -152,6 +152,7 @@ struct RootView: View {
                 }
             }
             .preferredColorScheme(.light).tint(.evergreen)
+            .staysOpenAtFirst()
         }
         .alert("That could not be saved", isPresented: $study.saveFailed) {} message: {
             Text("Nothing changed. Check that the iPad has free storage, then try again.")

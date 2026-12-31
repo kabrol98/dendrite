@@ -56,6 +56,23 @@ import UIKit
 
     // MARK: The review
 
+    @Test func aReviewLeftOvernightEndsWhenWhatItMissedIsDueAgain() throws {
+        var models = try launch()
+        _ = try miss(models.practice, "enzymes", 2)
+        clock.advance(days: 1)
+        models.practice.refresh()
+        models.practice.startReview()
+        try answer(models.practice, right: false)
+        models.practice.next()
+        clock.advance(days: 1)
+        models = try launch()
+        if models.practice.current?.optionID != nil { models.practice.next() }
+        try answer(models.practice)
+        models.practice.next()
+        #expect(models.practice.screen == .report && models.practice.report?.items.count == 2)
+        #expect(models.practice.dueCount == 1 && step(models) == .reviewMissed(1))
+    }
+
     @Test func oneReviewAsksEveryDueQuestionAcrossTopicsAndResumes() throws {
         var models = try launch()
         let missed = try miss(models.practice, "transcription") + miss(models.practice, "enzymes", 2)

@@ -117,7 +117,7 @@ private struct PracticeChooser: View {
         if !choices.due.isEmpty {
             let count = choices.due.map(\.standing.due).reduce(0, +)
             heading("Due for review", isSmall: true)
-            Button("Review all \(questions(count))", systemImage: "arrow.counterclockwise") { model.startReview() }.buttonStyle(.quiet)
+            Button("Review \(count == 1 ? "" : "all ")\(questions(count))", systemImage: "arrow.counterclockwise") { model.startReview() }.buttonStyle(.quiet)
             grid { ForEach(choices.due) { button($0, selectedID) } }
         }
         if !choices.suggested.isEmpty {

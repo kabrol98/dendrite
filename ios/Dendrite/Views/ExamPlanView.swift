@@ -122,9 +122,10 @@ private struct AddExams: View {
                 Notices(plan.notices(for: day) + (day < plan.today ? ["This day has passed, so it will be listed under Past."] : []))
                 Button("Add exam, \(day.withWeekday)", action: add).buttonStyle(.primary)
             } footer: { Text("The next day and name fill in for you. Change them if they’re different.") }
-            if !added.isEmpty {
+            let shown = added.compactMap(plan.exam)
+            if !shown.isEmpty {
                 Section("Added just now") {
-                    ForEach(added.compactMap(plan.exam)) { exam in
+                    ForEach(shown) { exam in
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(verbatim: exam.name).font(.body.weight(.semibold))
@@ -132,13 +133,22 @@ private struct AddExams: View {
                             }
                             .accessibilityElement(children: .combine)
                             Spacer()
-                            Button("Remove") { plan.delete(exam.id) }.buttonStyle(.quiet).accessibilityLabel("Remove \(exam.name)")
+                            Button("Remove") { remove(exam) }.buttonStyle(.quiet).accessibilityLabel("Remove \(exam.name)")
                         }
                     }
                 }
             }
         }
+        // The next exam's button moves under the finger, and "Add exam" is ready for another one.
+        .ignoresTapsAtFirst(plan.exams.map(\.id))
         .navigationTitle("Add practice exams").navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// The suggested name and day follow, unless they were changed.
+    private func remove(_ exam: PracticeExam) {
+        let isSuggested = (name, day) == (plan.suggestedName, plan.suggestedDay)
+        guard plan.delete(exam.id), isSuggested else { return }
+        (name, day) = (plan.suggestedName, plan.suggestedDay)
     }
 
     private func add() {
@@ -184,6 +194,8 @@ private struct ExamDetail: View {
                 }
             }
         }
+        // The next goal's button moves under the finger, and a deleted goal has no Undo.
+        .ignoresTapsAtFirst(plan.exam(id)?.activeGoals.map(\.id))
         .navigationTitle("Practice exam").navigationBarTitleDisplayMode(.inline)
         // One more try before what was entered goes with the page.
         .onDisappear { if !editor.isSaved { editor.save() } }

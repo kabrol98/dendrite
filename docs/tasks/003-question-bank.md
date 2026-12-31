@@ -14,6 +14,7 @@ Multiple-choice questions stored on the iPad and practiced in sessions on one to
 | Order | Up to 2 of every 5 questions are reviews, the oldest miss first. The rest are new. A question appears once per session. |
 | Review all | Asks every due question, whatever its topic, the oldest miss first. It has no time limit and nothing new. Each answer counts for its question's own topic. |
 | No new questions left | The session says so, and offers review if any is due. |
+| Left open overnight | A session never repeats a question. If nothing is left but one it asked on an earlier day is due again, it ends with its report, so a new review can ask it. |
 | Time | Counts only while the session is on screen with no sheet over it, by a clock that changes to the iPad's date do not affect. After it runs out, the question on screen can still be finished. |
 | Looks wrong | Hides the question everywhere and leaves it out of every result until it is brought back. Undo in the notice returns to it. |
 | Ask the tutor | Offered beside an answered question and in the report, never before an answer. It opens over the session, which pauses. Nothing is sent until the student sends a message. The conversation is saved for that question in that session. |
