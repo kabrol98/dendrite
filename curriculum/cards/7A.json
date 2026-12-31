@@ -211,6 +211,16 @@
       "id": "wp_Dissociative_identity_disorder",
       "title": "Dissociative identity disorder (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Dissociative_identity_disorder"
+    },
+    {
+      "id": "web_hm_postmortem",
+      "title": "Postmortem examination of patient H.M.'s brain (Nature Communications, 2014)",
+      "url": "https://www.nature.com/articles/ncomms4122"
+    },
+    {
+      "id": "web_va_dsm5_ptsd",
+      "title": "PTSD and DSM-5 (U.S. Department of Veterans Affairs, National Center for PTSD)",
+      "url": "https://www.ptsd.va.gov/professional/treat/essentials/dsm5_ptsd.asp"
     }
   ],
   "cards": [
@@ -278,9 +288,10 @@
         "hippocampi",
         "hippocampal formation"
       ],
-      "explanation": "The patient known as H.M. lost this ability after surgery that removed the region. He could still learn new physical skills, which depend more on other areas such as the cerebellum.",
+      "explanation": "The patient known as H.M. lost this ability after surgery that removed much of the region. He could still learn new physical skills, which depend more on other areas such as the cerebellum.",
       "sources": [
-        "os_3-4-the-brain-and-spinal-cord"
+        "os_3-4-the-brain-and-spinal-cord",
+        "web_hm_postmortem"
       ],
       "core": true
     },
@@ -647,11 +658,12 @@
       "topic": "disorder_types",
       "kind": "reveal",
       "prompt": "What kinds of symptoms define posttraumatic stress disorder (PTSD), and how long must they last?",
-      "answer": "Reliving the event, avoiding reminders of it, negative changes in mood or thinking, and being easily startled or on edge. They must last more than a month.",
+      "answer": "Intrusive symptoms (such as unwanted memories or nightmares), avoidance of reminders, negative changes in mood or thinking, and changes in arousal and reactivity (such as being easily startled or having trouble sleeping). They must last more than a month.",
       "explanation": "In the DSM-5, PTSD is grouped with trauma- and stressor-related disorders, not anxiety disorders.",
       "sources": [
         "os_15-6-trauma-and-stressor-related-disorders",
-        "wp_Post-traumatic_stress_disorder"
+        "wp_Post-traumatic_stress_disorder",
+        "web_va_dsm5_ptsd"
       ],
       "core": true
     },

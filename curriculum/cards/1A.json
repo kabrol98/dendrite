@@ -114,7 +114,7 @@
       "kind": "typed",
       "prompt": "L-Serine and L-alanine are S at the alpha carbon. Which L-amino acid, with a thiol side chain, is R?",
       "answer": "Cysteine",
-      "accepted_answers": ["Cysteine", "cys", "c"],
+      "accepted_answers": ["Cysteine", "cys", "c", "l-cysteine"],
       "explanation": "L and S are separate labels, so an L-amino acid is not always S.",
       "sources": ["os_26-1-structures-of-amino-acids"]
     },
@@ -207,7 +207,7 @@
       "kind": "typed",
       "prompt": "Which amino acid has a side-chain pKa of about 6, so its side chain is mostly uncharged at pH 7.3?",
       "answer": "Histidine",
-      "accepted_answers": ["Histidine", "his", "h"],
+      "accepted_answers": ["Histidine", "his", "h", "l-histidine"],
       "explanation": "Its imidazole ring is a weak base. In citrate synthase, histidine side chains both donate and accept protons during catalysis.",
       "sources": ["os_26-1-structures-of-amino-acids", "os_26-11-how-do-enzymes-work-citrate-synthase"],
       "core": true

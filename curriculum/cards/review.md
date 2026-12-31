@@ -1,6 +1,6 @@
 # Card review sheet
 
-Status: **pending human review**. Claude Opus 5.6 wrote the cards for all 31 categories. Each set had two checks: a separate agent answered every prompt without seeing the answers, and a second model reviewed the cards. Their findings are applied. The 50 cards listed under "Awaiting a recheck" had their prompt or answer changed by those findings, and nobody has checked the new text yet.
+Status: **pending human review**. Claude Opus 5.6 wrote the cards for all 31 categories. Each set had two checks: a separate agent answered every prompt without seeing the answers, and a second model reviewed the cards. The findings then changed the prompt or answer of 50 cards, and both checks were repeated on those.
 
 ## All categories
 
@@ -86,7 +86,16 @@ All cards were compared across categories. These were removed because another ca
 
 These share an answer or a topic but ask different things, so both stay: `3a.electrical_synapse_channels`, `3b.heart_cell_junctions` and `2a.junction_jobs`; `2a.resting_potential_ion` and `3a.resting_potential_cause`; `3a.knee_jerk_synapse` and `7a.why_reflexes_are_fast`; `1d.enthalpy_sign_heat_release` and `5e.coffee_cup_heat`; `8b.self_fulfilling_prophecy` and `9a.teacher_expectancy`; `6c.expressions_and_culture` and `8c.display_rules`.
 
-### Awaiting a recheck
+### Recheck of the changed cards
+
+Both checks agreed with the prompt and answer of all 50 cards below, and asked for four smaller fixes, which are in:
+
+- `7a.hippocampus`: the explanation says surgery removed much of H.M.'s hippocampus, not all of it.
+- `5d.reduced_quinone`: accepts more names, such as "p-hydroquinone". Ten other cards on named compounds were given missing forms such as "L-cysteine".
+- `4a.velocity_graph_area`: the explanation says *average* velocity times time.
+- `7a.ptsd_group`: the answer gives examples of each kind of symptom without making any one sound required. Only this answer has changed since the recheck, in wording close to the reviewer's.
+
+The cards rechecked:
 
 - **1B:** `1b.gc_content_and_melting`, `1b.strand_repairing`
 - **1C:** `1c.two_gene_cross_ratio`
