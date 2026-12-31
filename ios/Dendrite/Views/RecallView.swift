@@ -8,11 +8,11 @@ struct RecallView: View {
     let drawing: DrawingModel
     @Environment(Navigation.self) private var navigation
 
-    private var remaining: Int {
+    private var count: String {
         switch navigation.exercise {
-        case .structure: structure.remaining
-        case .code: code.remaining
-        case .drawing: drawing.remaining
+        case .structure: "\(structure.remaining) remaining"
+        case .code: "\(code.remaining) remaining"
+        case .drawing: drawing.status
         }
     }
 
@@ -44,7 +44,7 @@ struct RecallView: View {
     }
 
     private var title: some View { Text("Active recall").font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader) }
-    private var status: some View { Text("\(remaining) remaining · Works offline").font(.subheadline).foregroundStyle(Color.quiet) }
+    private var status: some View { Text("\(count) · Works offline").font(.subheadline).foregroundStyle(Color.quiet) }
 }
 
 extension AminoAcidDeck.Exercise {
@@ -169,6 +169,16 @@ enum ChemicalText {
     }
 }
 
+extension SelfGrade {
+    var title: String {
+        switch self {
+        case .matched: "Got it"
+        case .partial: "Partly"
+        case .missed: "Missed it"
+        }
+    }
+}
+
 /// The revealed answer: name, codes, side chain and one distinguishing feature.
 struct AnswerCard: View {
     let aminoAcid: AminoAcidDeck.AminoAcid
@@ -193,8 +203,16 @@ private struct DrawingExercise: View {
     let model: DrawingModel
 
     var body: some View {
+        // Drawings can become due while another screen is open.
+        content.onAppear { model.refresh() }
+    }
+
+    @ViewBuilder private var content: some View {
         if let aminoAcid = model.aminoAcid, let key = model.inkKey {
             VStack(alignment: .leading, spacing: 16) {
+                if !model.isRevealed, let reason = model.reason {
+                    Label(reason, systemImage: "calendar").font(.subheadline).foregroundStyle(Color.quiet).accessibilityIdentifier("review-reason")
+                }
                 Text("Draw the side chain at physiological pH").foregroundStyle(Color.quiet)
                 Text(aminoAcid.displayName).font(.display(32)).accessibilityAddTraits(.isHeader)
                 InkPad(study: study, key: key).id(model.attempt)
@@ -202,19 +220,26 @@ private struct DrawingExercise: View {
                     AnswerCard(aminoAcid: aminoAcid, showsStructure: true, note: study.deck.contrast(for: aminoAcid.id))
                     Text("How close was your drawing?").font(.body.weight(.semibold))
                     Flow {
-                        Button("Got it") { model.rate(.matched) }.buttonStyle(.primary)
-                        Button("Partly") { model.rate(.partial) }.buttonStyle(.quiet)
-                        Button("Try again later") { model.rate(.missed) }.buttonStyle(.quiet)
+                        Button(SelfGrade.matched.title) { model.rate(.matched) }.buttonStyle(.primary)
+                        Button(SelfGrade.partial.title) { model.rate(.partial) }.buttonStyle(.quiet)
+                        Button(SelfGrade.missed.title) { model.rate(.missed) }.buttonStyle(.quiet)
                     }
-                    Text("This is your own rating. It is kept apart from scored answers.").font(.footnote).foregroundStyle(Color.quiet)
+                    Text("This is your own rating. It decides when the drawing comes back, and is kept apart from scored answers.").font(.footnote).foregroundStyle(Color.quiet)
                 } else {
+                    Text("Draw it, compare it with the reference, then mark it yourself.").font(.subheadline)
                     Button("Show reference") { model.reveal() }.buttonStyle(.primary)
                 }
             }
         } else {
             VStack(alignment: .leading, spacing: 14) {
-                Text("All 20 drawn. Nice work!").font(.display(30)).accessibilityAddTraits(.isHeader)
-                Button("Draw them again") { model.startAgain() }.buttonStyle(.primary)
+                let waiting = model.waitingForRetry.count
+                Text(waiting == 0 ? "All caught up. Nice work!" : "\(waiting) to try again").font(.display(30)).accessibilityAddTraits(.isHeader)
+                if let day = model.nextDueDay, waiting == 0 { Text("The next drawing is due \(day.friendly).").foregroundStyle(Color.quiet) }
+                Flow {
+                    if waiting > 0 { Button("Retry missed drawings") { model.retryMissed() }.buttonStyle(.primary) }
+                    Button("Practice all \(study.deck.aminoAcids.count)") { model.practiceAll() }.buttonStyle(.quiet)
+                }
+                Text("In extra practice, “Got it” doesn’t move a drawing’s next review later. “Partly” and “Missed it” bring it back tomorrow.").font(.footnote).foregroundStyle(Color.quiet)
             }
             .padding(.vertical, 12)
         }

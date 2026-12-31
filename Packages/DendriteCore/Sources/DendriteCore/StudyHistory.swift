@@ -103,7 +103,7 @@ public struct StudyHistory: Sendable {
         return roots.compactMap { current[$0] }.filter { $0.body != .retraction }
     }
 
-    /// In the order they were logged.
+    /// Scored cards only, in the order they were logged.
     public var reviews: [Review] {
         logged.compactMap { entry in
             guard case .attempt(let attempt) = entry.observation.body, let cardID = attempt.cardID else {
@@ -111,7 +111,16 @@ public struct StudyHistory: Sendable {
             }
             return Review(
                 observationID: entry.observation.id, cardID: cardID,
-                moment: entry.observation.occurred, response: attempt.response)
+                moment: entry.observation.occurred, outcome: attempt.response.isIndependentSuccess ? .success : .miss)
+        }
+    }
+
+    /// In the order they were logged.
+    public var selfRatings: [SelfRating] {
+        logged.compactMap { entry in
+            guard case .drawingSelfGrade(let itemID, let grade) = entry.observation.body else { return nil }
+            return SelfRating(
+                observationID: entry.observation.id, itemID: itemID, moment: entry.observation.occurred, grade: grade)
         }
     }
 

@@ -41,7 +41,7 @@ Done on both iPads. [The results](tasks/000-results.md) list what is still unkno
 - **Recall:** crossing midnight counts as delayed. Correct cards return after 1, 3, 7 and 14 days, then every 30. There is no daily limit; add one if the load is too much.
 - **Tutor context:** incoming topic links stay off. Suggest turning on `followsIncomingEdges` after some real sessions.
 - **Topic names:** renaming keeps the old name as an alias, so logging it still finds the topic. The tutor is not told how a connection is worded.
-- **Recall answers:** Structure and Code are typed and scored. Drawings are self-rated, kept apart and never scheduled.
+- **Recall answers:** Structure and Code are typed and scored. Drawings are self-rated and kept apart from scores. Since 2026-12-30 the ratings bring drawings back [on the typed cards' intervals](learning.md#self-rated-drawings).
 - **Practice exams:** kept in the app only, with no calendar access or notifications. No scores or readiness claims. An exam review for past exams is not built; `ExamDetail` marks its place.
 - **Deletion:** "delete all" also erases edited topics.
 - **Backups:** include tutor conversations, never the ChatGPT sign-in. A restore replaces everything and never merges.
@@ -88,7 +88,7 @@ python3 fixtures/check_cards.py
 cd ios && ./test.sh
 ```
 
-Expect all three checks to pass, 104 package tests and 150 app tests. No test contacts OpenAI.
+Expect all three checks to pass, 110 package tests and 168 app tests. No test contacts OpenAI.
 
 ## Suggested skills
 

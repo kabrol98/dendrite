@@ -189,42 +189,6 @@ import Testing
         #expect(recall.question == card && recall.text == "Aspar")
     }
 
-    @Test func drawingsAreSelfRatedAndKeptApart() throws {
-        let study = try study()
-        let drawing = DrawingModel(study: study)
-        study.save(try #require(drawing.inkKey), Data("ink".utf8))
-        drawing.rate(.matched)
-        #expect(study.drawingGrades.isEmpty, "rating needs the reference first")
-        drawing.reveal()
-        drawing.rate(.matched)
-        #expect(!drawing.isRevealed && drawing.aminoAcid?.code1 == "N")
-        drawing.reveal()
-        drawing.rate(.missed)
-        #expect(drawing.aminoAcid?.code1 == "K" && drawing.remaining == 19)
-        #expect(study.milestone(.structure).known == 0 && study.history.reviews.isEmpty)
-        #expect(try study.store.setting("ink.draw.aa.asp") == nil, "ink is cleared once rated")
-        #expect(DrawingModel(study: study).remaining == 19)
-    }
-
-    @Test func theLastDrawingComesBackBlankAndANewRoundSurvivesARelaunch() throws {
-        let study = try study()
-        var drawing = DrawingModel(study: study)
-        for _ in 1..<20 { drawing.reveal(); drawing.rate(.matched) }
-        let (last, attempt) = (drawing.aminoAcid, drawing.attempt)
-        drawing.reveal()
-        drawing.rate(.partial)
-        #expect(drawing.aminoAcid == last && drawing.attempt != attempt, "a new attempt gets a new pad")
-        drawing.reveal()
-        drawing.rate(.matched)
-        #expect(DrawingModel(study: study).aminoAcid == nil)
-
-        drawing.startAgain()
-        drawing.reveal()
-        drawing.rate(.matched)
-        drawing = DrawingModel(study: study)
-        #expect(drawing.remaining == 19)
-    }
-
     @Test func formulasAreTypeset() throws {
         #expect(ChemicalText.typeset("ending in (-CH2-CO-NH2)") == "ending in (–CH₂–CO–NH₂)")
         #expect(ChemicalText.typeset("carboxylate (-CH2-COO-) at pH 7.4") == "carboxylate (–CH₂–COO⁻) at pH 7.4")

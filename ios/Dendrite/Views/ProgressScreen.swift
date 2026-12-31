@@ -11,7 +11,8 @@ struct ProgressScreen: View {
         Page {
             Text("Progress").font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
             Columns { lessons } trailing: { recall }
-            Columns { upcoming } trailing: { topics }
+            Columns { drawings } trailing: { upcoming }
+            topics
         }
     }
 
@@ -89,13 +90,31 @@ struct ProgressScreen: View {
         .accessibilityElement(children: .contain)
     }
 
+    private var drawings: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            let standing = study.drawingStanding
+            Text("Drawings").font(.display(25)).accessibilityAddTraits(.isHeader)
+            Text("Your own latest rating of each side chain, kept apart from scored answers.").foregroundStyle(Color.quiet)
+            ForEach([SelfGrade.matched, .partial, .missed, nil], id: \.self) { grade in
+                fact(grade?.title ?? "Not drawn yet", standing[grade]?.count ?? 0, study.deck.aminoAcids.count)
+            }
+            let redo = [SelfGrade.missed, .partial].flatMap { standing[$0] ?? [] }
+            if !redo.isEmpty {
+                Text("\(Text("To redo:").bold()) \(redo.map(\.name).formatted(.list(type: .and)))").fixedSize(horizontal: false, vertical: true)
+            }
+            Button("Draw") { navigation.practice(.drawing) }.buttonStyle(.quiet).padding(.top, 6)
+        }
+        .frame(maxHeight: .infinity, alignment: .top)
+        .card()
+        .accessibilityElement(children: .contain)
+    }
+
     private var recall: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Recall milestone").font(.display(25)).accessibilityAddTraits(.isHeader)
             StructureMilestone(study: study)
             fact("Structures recalled on a later day", study.milestone(.structure).retained, 20)
             fact("Codes recalled, both directions", study.milestone(.code).known, study.milestone(.code).total)
-            fact("Drawings you rated a match", study.drawingGrades.values.count { $0 == .matched }, 20)
             Text(source).font(.footnote).foregroundStyle(Color.quiet)
             Button("Practice") { navigation.practice(.structure) }.buttonStyle(.primary)
         }
@@ -115,6 +134,6 @@ struct ProgressScreen: View {
 
     private var source: String {
         guard let practice = study.history.estimates[AminoAcidDeck.topicID] else { return "No amino acid practice yet." }
-        return "Counts your latest unassisted typed answer for each card since \(practice.firstDay.friendly). Shown answers don’t count. Drawings are your own ratings."
+        return "Counts your latest unassisted typed answer for each card since \(practice.firstDay.friendly). Shown answers don’t count."
     }
 }

@@ -6,7 +6,7 @@ public struct AminoAcidDeck: Sendable {
 
     public enum Exercise: String, CaseIterable, Hashable, Sendable {
         case structure, code
-        /// Self-rated, so it has no review cards.
+        /// Self-rated, so it has no review cards. `SelfRating` schedules it.
         case drawing
     }
 

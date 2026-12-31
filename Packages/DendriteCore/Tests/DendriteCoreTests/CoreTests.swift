@@ -693,3 +693,73 @@ import Testing
         #expect(due([0, -4], successes(0, 1)) == day(2).localDay)
     }
 }
+
+/// Self-ratings follow the typed cards' intervals, in a queue of their own.
+@Suite struct SelfRatingTests {
+    func rating(_ item: String, _ grade: SelfGrade, _ at: StudyMoment, corrects: String? = nil) -> StudyObservation {
+        StudyObservation(
+            id: "\(item)@\(at.millisecondsSince1970)\(corrects ?? "")", topicID: "amino_acids", source: .practice,
+            occurred: at, body: .drawingSelfGrade(itemID: item, grade: grade), corrects: corrects)
+    }
+    func queue(_ log: [StudyObservation]) -> ReviewQueue {
+        ReviewQueue(reviews: StudyHistory(log).selfRatings.map(\.review))
+    }
+    let deck = ["a", "b", "c", "d", "e"]
+
+    @Test func storedValuesNeverChange() {
+        #expect(SelfGrade.allCases.map(\.rawValue) == ["missed", "partial", "matched"])
+    }
+
+    @Test func gotItWhenDueWalksTheTypedIntervals() {
+        var log: [StudyObservation] = [], at = noon(1)
+        for interval in [1, 3, 7, 14, 30, 30] {
+            log.append(rating("a", .matched, at))
+            let review = queue(log).pending[0]
+            #expect(review.intervalDays == interval && review.daysUntilDue(at: at) == interval && !review.followsMiss)
+            // Rated again early, nothing moves.
+            let early = queue(log + [rating("a", .matched, StudyMoment(at.instant + 60, in: newYork))]).pending[0]
+            #expect(early.dueDay == review.dueDay && early.intervalDays == interval)
+            at = StudyMoment(at.instant + Double(interval) * 86_400, in: newYork)
+        }
+    }
+
+    @Test(arguments: [SelfGrade.partial, .missed]) func anythingElseReturnsTomorrowAndStartsOver(_ grade: SelfGrade) {
+        // Due on the 12th, and rated both when due and early.
+        for day in [12, 7] {
+            var log = [rating("a", .matched, noon(1)), rating("a", .matched, noon(2)), rating("a", .matched, noon(5)), rating("a", grade, noon(day))]
+            let review = queue(log).pending[0]
+            #expect(review.followsMiss && review.dueDay == noon(day + 1).localDay && review.reasonObservationID == log.last?.id)
+            #expect(review.cardsUntilRetry == (grade == .missed ? 3 : nil))
+            #expect(review.isOffered(at: noon(day, 1)) == (grade == .missed))
+            log.append(rating("a", .matched, noon(day + 1)))
+            #expect(queue(log).pending[0].dueDay == noon(day + 4).localDay)
+        }
+    }
+
+    @Test func aMissReturnsAfterThreeOthersAndAgainTomorrow() {
+        var log = [rating("a", .missed, noon(1))]
+        for (index, expected) in ["b", "c", "d"].enumerated() {
+            #expect(queue(log).nextCard(at: noon(1, 9), from: deck) == expected)
+            log.append(rating(expected, .partial, noon(1, index + 1)))
+        }
+        #expect(queue(log).nextCard(at: noon(1, 9), from: deck) == "a", "before the one never drawn")
+        log.append(rating("a", .matched, noon(1, 5)))
+        #expect(queue(log).nextCard(at: noon(1, 9), from: deck) == "e")
+        #expect(queue(log).offeredCardIDs(at: noon(1, 9), from: deck) == ["e"])
+        #expect(Set(queue(log).offeredCardIDs(at: noon(2), from: deck)) == Set(deck))
+    }
+
+    @Test func ratingsAndTypedCardsDoNotMix() {
+        let typed = [attempt("1", card: "f", wrong, noon(1))]
+        let ratings = [rating("a", .missed, noon(1, 1))] + ["b", "c", "d"].map { rating($0, .matched, noon(1, 2)) }
+        let mixed = StudyHistory(typed + ratings)
+        #expect(ReviewQueue(history: mixed).pending == ReviewQueue(history: StudyHistory(typed)).pending)
+        #expect(queue(typed + ratings).pending == queue(ratings).pending)
+        #expect(mixed.estimates["amino_acids"]?.independent == Tally(correct: 0, total: 1))
+    }
+
+    @Test func correctionsApply() {
+        let miss = rating("a", .missed, noon(1))
+        #expect(queue([miss, rating("a", .matched, noon(1), corrects: miss.id)]).pending.map(\.followsMiss) == [false])
+    }
+}
