@@ -54,7 +54,7 @@ struct ProgressScreen: View {
     /// Not private, so a test can measure it.
     var upcoming: some View {
         VStack(alignment: .leading, spacing: 10) {
-            let days = study.upcomingReviews(with: facts.schedule), new = study.newCardCount
+            let days = study.upcomingReviews(with: facts), new = study.newCardCount
             Text("Coming up").font(.display(25)).accessibilityAddTraits(.isHeader)
             Text(days.isEmpty ? "No reviews yet. Cards come back on their own once you’ve practiced them." : "Reviews come back on their own. Open a day to see why.").foregroundStyle(Color.quiet)
             ForEach(days.prefix(Self.daysShown)) { day in
@@ -120,6 +120,7 @@ struct ProgressScreen: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Fact cards").font(.display(25)).accessibilityAddTraits(.isHeader)
             Text("By your latest answer to each card. Cards you hid are left out.").foregroundStyle(Color.quiet)
+            Text("\(FactModel.coreNote) \(facts.planNote)").font(.subheadline).foregroundStyle(Color.quiet).accessibilityIdentifier("core-cards")
             ForEach(facts.scoredRows) { fact($0.title, $0.count, $0.total) }
             Divider()
             Text("Your own ratings, kept apart from typed answers").font(.subheadline).foregroundStyle(Color.quiet)

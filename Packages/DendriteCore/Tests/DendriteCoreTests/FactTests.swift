@@ -1,4 +1,4 @@
-import DendriteCore
+@testable import DendriteCore
 import Foundation
 import GRDB
 import Testing
@@ -136,21 +136,6 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         #expect(plan(100, "2030-07-01").limit == NewCardPlan.minimum && plan(100, "2030-06-20", mcat: nil).limit == NewCardPlan.minimum)
     }
 
-    /// Plays out plans of every size: what is left over is exactly what the plan never reaches.
-    @Test(arguments: [0, 1, 39, 40, 41, 400, 2000, 2600, 4000]) func whatWontFitIsCountedExactly(_ deck: Int) throws {
-        let mcat = day("2030-06-30"), exams = ["2030-05-04", "2030-05-18"]
-        for start in ["2030-04-10", "2030-05-04", "2030-06-13", "2030-06-15", "2030-06-16", "2030-06-30"].map(day) {
-            let first = NewCardPlan(unseen: deck, today: start, mcat: mcat, practiceExams: exams.map(day))
-            let promised = try #require(first.leftOver(of: deck - first.limit))
-            var left = deck
-            for offset in 0...mcat.days(since: start) {
-                left -= NewCardPlan(unseen: left, today: start.adding(days: offset), mcat: mcat, practiceExams: exams.map(day)).limit
-            }
-            #expect(left == promised, "\(deck) from \(start)")
-        }
-        #expect(plan(deck, "2030-07-01").leftOver(of: deck) == nil && plan(deck, "2030-05-01", mcat: nil).leftOver(of: deck) == nil)
-    }
-
     @Test func theLimitStaysInItsRange() {
         #expect(plan(4, "2030-04-01").limit == 4 && plan(0, "2030-04-01").limit == 0)
         #expect(plan(30, "2030-04-01").limit == NewCardPlan.minimum && plan(5000, "2030-04-01").limit == NewCardPlan.maximum)
@@ -176,7 +161,7 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
     private let exams: [LocalDay] = []
 
     private func schedule(_ library: CardLibrary) -> FactSchedule { FactSchedule(library: library, record: record) }
-    private func offer(_ schedule: FactSchedule, _ at: StudyMoment, exams: [LocalDay] = [], extra: ExtraNewCards? = nil) -> FactSchedule.Offer {
+    private func offer(_ schedule: FactSchedule, _ at: StudyMoment, exams: [LocalDay] = [], extra: ExtraCards? = nil) -> FactSchedule.Offer {
         schedule.offer(at: at, mcat: nil, practiceExams: exams, extra: extra)
     }
     private mutating func answer(_ id: String, _ response: FactReview.Response, _ at: StudyMoment) { record.reviews.append(review(id, response, at)) }
@@ -295,6 +280,112 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         #expect(offer(schedule(library), noon(1, 1)).introduced == 0 && offer(schedule(library), noon(2)).due == ["x2"])
         record.set(.added, "x2", nil)
         #expect(offer(schedule(library), noon(2)).due.isEmpty && schedule(library).pending.isEmpty)
+    }
+
+    // MARK: The day's time
+
+    /// 264 due at once after a break, as a week away can cause.
+    @Test mutating func aBacklogIsSpreadAndNothingIsLost() throws {
+        let library = try library(typed: 164, rated: 140)
+        for n in 1...164 { answer("t\(n)", known, noon(1)) }
+        for n in 1...100 { answer("r\(n)", .rated(.matched), noon(1)) }
+        var schedule = schedule(library), offer = offer(schedule, noon(9))
+        let before = schedule.pending
+        #expect(offer.seconds <= 1_800 && offer.seconds > 1_740 && offer.new.isEmpty && offer.later == 40)
+        #expect(Set(offer.due + offer.waiting).count == 264 && offer.due.count + offer.waiting.count == 264)
+        let days = schedule.reviewDays(offer, at: noon(9))
+        #expect(days.count == 264 && offer.due.allSatisfy { days[$0] == 0 } && offer.waiting.allSatisfy { days[$0]! > 0 })
+        for (day, ids) in Dictionary(grouping: days.keys, by: { days[$0]! }) {
+            #expect(ids.reduce(0) { $0 + FactSchedule.seconds(schedule.card($1), isNew: false) } <= 1_800, "day \(day)")
+        }
+        #expect(schedule.pending == before, "due dates stay")
+
+        // Doing the day's cards leaves none, until she asks.
+        let first = offer.due
+        while let next = schedule.next(in: offer, at: noon(9)) {
+            answer(next.id, next.typedItem == nil ? .rated(.matched) : known, noon(9))
+            schedule = self.schedule(library)
+            offer = self.offer(schedule, noon(9))
+        }
+        #expect(record.reviews.dropFirst(264).map(\.cardID) == first && offer.count == 0 && offer.waiting.count == 264 - first.count)
+        let extra = schedule.more(than: offer, at: noon(9))
+        #expect(self.offer(schedule, noon(9), extra: extra).due == Array(offer.waiting.prefix(10)) && self.offer(schedule, noon(9), extra: extra).isExtended)
+        #expect(self.offer(schedule, noon(10), extra: extra).seconds <= 1_800, "only for that day")
+    }
+
+    @Test mutating func theMostOverdueForItsIntervalComesFirst() throws {
+        let library = try library(typed: 4)
+        // t1 is due after 7 days, t2 and t3 after 1, t4 after 3. On day 12 they have waited 8, 5, 5 and 9.
+        for day in [1, 2, 5] { answer("t1", known, noon(day)) }
+        for day in [1, 2] { answer("t4", known, noon(day)) }
+        answer("t2", known, noon(7))
+        answer("t3", missed, noon(7))
+        let schedule = schedule(library), offer = offer(schedule, noon(12))
+        #expect(offer.due == ["t3", "t2", "t4", "t1"], "a miss wins a tie")
+        #expect(schedule.next(in: offer, at: noon(12))?.id == "t3")
+    }
+
+    @Test mutating func newCardsUseOnlyTheTimeLeft() throws {
+        let library = try library(typed: 120)
+        for n in 1...85 { answer("t\(n)", known, noon(1)) }
+        // 85 reviews take 1,700 seconds, which leaves time for two new cards.
+        #expect(offer(schedule(library), noon(2)).due.count == 85 && offer(schedule(library), noon(2)).new == ["t86", "t87"])
+        for n in 1...20 { answer("t\(n)", known, noon(2)) }
+        #expect(offer(schedule(library), noon(2, 1)).count == 67, "answering takes nothing else away")
+    }
+
+    @Test mutating func aRetryAndACardAddedTodayAreNeverHeldBack() throws {
+        let library = try library(typed: 91, extra: 2)
+        for n in 1...90 { answer("t\(n)", known, noon(1)) }
+        for n in 1...89 { answer("t\(n)", known, noon(2)) }
+        answer("t90", missed, noon(2))
+        record.set(.added, "x1", noon(2))
+        let today = offer(schedule(library), noon(2, 1))
+        #expect(today.due == ["t90"] && today.new == ["x1"] && today.waiting.isEmpty && today.later == 1)
+        // The next day it takes its turn, ahead of core cards.
+        record.set(.added, "x2", noon(1))
+        #expect(offer(schedule(library), noon(2, 1)).waiting == ["x2"])
+        #expect(offer(schedule(library), noon(3)).new.prefix(2) == ["x1", "x2"])
+    }
+
+    @Test mutating func retriesUseTheDaysTimeToo() throws {
+        let library = try library(typed: 100)
+        for n in 1...100 { answer("t\(n)", known, noon(1)) }
+        for n in 1...10 { answer("t\(n)", missed, noon(2)) }
+        // 90 reviews fit in a day. Ten are done and ten come back, so 70 others fit.
+        let offer = offer(schedule(library), noon(2, 1))
+        #expect(offer.due.count == 80 && offer.waiting.count == 20 && offer.spent + offer.seconds == 1_800)
+    }
+
+    @Test func anOlderSavedRequestStillLoads() throws {
+        let old = try JSONDecoder().decode(ExtraCards.self, from: Data(#"{"day":"2026-12-01","total":15}"#.utf8))
+        #expect(old == ExtraCards(day: "2026-12-01", total: 15) && old.seconds == nil)
+        #expect(offer(schedule(try library(typed: 40)), noon(1), extra: old).new.count == 15)
+    }
+
+    // MARK: The forecast
+
+    @Test mutating func theForecastFollowsHerOwnPace() throws {
+        let library = try library(typed: 300), mcat = noon(1).localDay.adding(days: 50)
+        func forecast(_ day: Int, _ mcat: LocalDay?) -> FactForecast? { schedule(library).forecast(at: noon(day), mcat: mcat, practiceExams: []) }
+        #expect(forecast(1, nil) == nil && forecast(1, noon(1).localDay.adding(days: -1)) == nil)
+        #expect(forecast(1, noon(1).localDay.adding(days: 14))?.met == 0, "the last two weeks have no new cards")
+        let start = try #require(forecast(1, mcat))
+        #expect(start.basis == .assumed && start.minutesPerDay == 30 && start.total == 300)
+        // Five new cards a day, a little over three minutes, on three days of the last six.
+        for day in 1...3 { for n in 1...5 { answer("t\(day * 5 + n)", known, noon(day)) } }
+        let slow = try #require(forecast(7, mcat))
+        #expect(slow.basis == .recent && slow.minutesPerDay == 2 && slow.met < start.met / 2 && slow.met > 15)
+        #expect(forecast(25, mcat)?.basis == .restarting)
+        #expect(forecast(1, noon(1).localDay.adding(days: 300))?.meetsAll == true)
+    }
+
+    /// She ran out of cards, not of time.
+    @Test mutating func daysWithEveryNewCardCountAsFull() throws {
+        let library = try library(typed: 100), mcat = noon(1).localDay.adding(days: 120)
+        for day in 1...4 { for n in 1...10 { answer("t\((day - 1) * 10 + n)", known, noon(day)) } }
+        let forecast = try #require(schedule(library).forecast(at: noon(5), mcat: mcat, practiceExams: []))
+        #expect(forecast.minutesPerDay == 30 && forecast.basis == .recent && forecast.meetsAll)
     }
 
     @Test mutating func skippingAndHidingLeaveTheScheduleUntilUndone() throws {

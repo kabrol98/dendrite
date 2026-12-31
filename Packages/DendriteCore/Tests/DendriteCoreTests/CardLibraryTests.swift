@@ -141,3 +141,54 @@ private func edited(_ json: String, _ old: String, _ new: String) -> Data {
     precondition(old.isEmpty || json.contains(old))
     return Data((old.isEmpty ? json : json.replacingOccurrences(of: old, with: new)).utf8)
 }
+
+@Suite struct CardOrderTests {
+    private let library: CardLibrary
+    init() throws { library = try loadLibrary() }
+
+    @Test func everyCategoryIsReachedEarlyAndEvenly() {
+        let core = library.cards.filter(\.isCore), sorted = library.order.sorted(library.cards)
+        #expect(Set(sorted.prefix(core.count)) == Set(core), "core cards come before the others")
+        let totals = Dictionary(grouping: core, by: \.categoryID).mapValues(\.count)
+        for share in [0.25, 0.5, 0.75] {
+            let met = Dictionary(grouping: sorted.prefix(Int(Double(core.count) * share)), by: \.categoryID).mapValues(\.count)
+            for (category, total) in totals { #expect(abs(Double(met[category] ?? 0) - Double(total) * share) <= 1.5, "\(category) at \(share)") }
+        }
+    }
+
+    @Test func topicsTakeTurnsWithinACategory() {
+        for (_, cards) in Dictionary(grouping: library.order.sorted(library.cards.filter(\.isCore)), by: \.categoryID) {
+            let topics = Set(cards.map(\.topicID))
+            #expect(Set(cards.prefix(topics.count).map(\.topicID)) == topics)
+        }
+    }
+
+    @Test func watchedLessonsComeFirstAndTheRestKeepsItsOrder() {
+        let watched = library.syllabus.topics(forLesson: "user.1", title: "Glycolysis"), order = CardOrder(library, watched: watched)
+        let sorted = order.sorted(library.cards.filter(\.isCore)), first = sorted.prefix { watched.contains($0.topicID) }
+        #expect(!first.isEmpty && !sorted.dropFirst(first.count).contains { watched.contains($0.topicID) })
+        #expect(Set(sorted) == Set(library.cards.filter(\.isCore)))
+    }
+
+    @Test func aLessonIsFoundByIDOrByItsWords() {
+        func names(_ id: String, _ title: String) -> Set<String> {
+            let found = library.syllabus.topics(forLesson: id, title: title)
+            return Set(library.syllabus.topics.filter { found.contains($0.id) }.map(\.name))
+        }
+        #expect(names("transcription", "Anything").contains("Transcription"))
+        #expect(names("transcription", "Anything").contains("Transfer and ribosomal RNA") == (library.syllabus.topics.first { $0.name == "Transfer and ribosomal RNA" }?.parentID == "transcription"))
+        #expect(names("user.1", "michaelis-menten KINETICS") == ["Michaelis-Menten kinetics"])
+        #expect(names("user.1", "Lecture 12: Disulfide bonds between cysteines, part 2") == ["Disulfide bonds between cysteines"])
+        #expect(names("user.1", "The structural level").contains("The four structural levels"))
+        for title in ["", "Chapter 4", "Basket weaving"] { #expect(names("user.1", title).isEmpty, "\(title)") }
+    }
+
+    @Test func searchFindsEveryWordInTheQuestionAnswerOrTopic() throws {
+        let card = try #require(library.cards.first { $0.typedItem != nil }), name = library.syllabus.topics.first { $0.id == card.topicID }!.name
+        for text in [card.prompt, card.answer.uppercased(), name, "  \(name) \(card.answer) ", card.typedItem!.acceptedAnswers.last!] {
+            #expect(library.search(text).contains(card), "\(text)")
+        }
+        #expect(library.search("michaélis").map(\.id) == library.search("Michaelis").map(\.id) && !library.search("michaelis").isEmpty)
+        #expect(library.search("  ").isEmpty && library.search("michaelis zzzz").isEmpty)
+    }
+}

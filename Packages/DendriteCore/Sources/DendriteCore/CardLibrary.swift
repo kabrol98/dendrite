@@ -102,6 +102,8 @@ public struct CardLibrary: Sendable {
     public let syllabus: Syllabus
     /// In file order.
     public let cards: [FactCard]
+    /// The order to learn cards in before any lesson is logged.
+    public let order: CardOrder
     private let byTopic: [String: [FactCard]]
     private let byCategory: [String: [FactCard]]
     private let subtopics: [String: [String]]
@@ -131,6 +133,7 @@ public struct CardLibrary: Sendable {
             }
         }
         self.syllabus = syllabus
+        order = CardOrder(cards, watched: [])
         byTopic = Dictionary(grouping: cards, by: \.topicID)
         byCategory = Dictionary(grouping: cards, by: \.categoryID)
         subtopics = Dictionary(grouping: syllabus.topics.filter { $0.parentID != nil }) { $0.parentID! }
@@ -145,6 +148,80 @@ public struct CardLibrary: Sendable {
     }
 
     public func cards(categoryID: String) -> [FactCard] { byCategory[categoryID] ?? [] }
+
+    /// Cards that have every word, in the question, the answer or the topic's name. Case and accents don't matter.
+    public func search(_ text: String) -> [FactCard] {
+        func plain(_ text: String) -> String { text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil) }
+        let words = plain(text).split(whereSeparator: \.isWhitespace)
+        guard !words.isEmpty else { return [] }
+        let names = Dictionary(uniqueKeysWithValues: syllabus.topics.map { ($0.id, $0.name) })
+        return cards.filter { card in
+            let content = plain(([card.prompt, card.answer, names[card.topicID] ?? ""] + (card.typedItem?.acceptedAnswers ?? [])).joined(separator: "\n"))
+            return words.allSatisfy { content.contains($0) }
+        }
+    }
+}
+
+/// Which cards come first: core cards of the lessons she has watched, then the other core cards, then the rest. Core cards
+/// are spread so that every category, and so every exam section, is equally far along whenever she stops.
+public struct CardOrder: Hashable, Sendable {
+    private let ranks: [String: Int]
+
+    init(_ cards: [FactCard], watched: Set<String>) {
+        let core = cards.filter(\.isCore)
+        let ordered = Self.spread(core.filter { watched.contains($0.topicID) }) + Self.spread(core.filter { !watched.contains($0.topicID) })
+            + cards.filter { !$0.isCore }
+        ranks = Dictionary(uniqueKeysWithValues: ordered.enumerated().map { ($1.id, $0) })
+    }
+
+    /// - Parameter watched: topics, from `Syllabus.topics(forLesson:title:)`.
+    public init(_ library: CardLibrary, watched: Set<String>) { self.init(library.cards, watched: watched) }
+
+    func rank(_ cardID: String) -> Int { ranks[cardID] ?? .max }
+    public func sorted(_ cards: [FactCard]) -> [FactCard] { cards.sorted { rank($0.id) < rank($1.id) } }
+
+    /// Within a category, the first card of each topic, then the second of each. Then each category's cards at even steps.
+    private static func spread(_ cards: [FactCard]) -> [FactCard] {
+        var (categories, used): ([String: [(card: FactCard, turn: Int)]], [String: Int]) = ([:], [:])
+        for card in cards {
+            categories[card.categoryID, default: []].append((card, used[card.topicID, default: 0]))
+            used[card.topicID, default: 0] += 1
+        }
+        let steps = categories.sorted { $0.key < $1.key }.flatMap { _, cards in
+            // Sorting with the index keeps file order within a turn.
+            cards.enumerated().sorted { ($0.element.turn, $0.offset) < ($1.element.turn, $1.offset) }.enumerated()
+                .map { (card: $1.element.card, step: (Double($0) + 0.5) / Double(cards.count)) }
+        }
+        return steps.enumerated().sorted { ($0.element.step, $0.offset) < ($1.element.step, $1.offset) }.map(\.element.card)
+    }
+}
+
+extension Syllabus {
+    /// The topics a logged lesson covers, with the narrower ones under them. A lesson that is not a topic here is matched by
+    /// the words in its title: "Cell cycle" covers "The cell cycle and mitosis". No match is an empty set.
+    public func topics(forLesson id: String, title: String) -> Set<String> {
+        var found = Set(topics.map(\.id).filter { $0 == id })
+        if found.isEmpty {
+            let lesson = Self.words(title)
+            guard !lesson.isEmpty else { return [] }
+            found = Set(topics.filter {
+                let name = Self.words($0.name)
+                return lesson.isSubset(of: name) || (name.count > 1 && name.isSubset(of: lesson))
+            }.map(\.id))
+        }
+        // The loader has checked that parents end, so this does too.
+        while true {
+            let narrower = topics.filter { !found.contains($0.id) && $0.parentID.map(found.contains) == true }
+            if narrower.isEmpty { return found }
+            found.formUnion(narrower.map(\.id))
+        }
+    }
+
+    private static func words(_ text: String) -> Set<String> {
+        let skipped: Set<String> = ["a", "an", "and", "by", "chapter", "for", "from", "how", "in", "intro", "introduction", "lecture", "lesson", "of", "on", "or", "part", "the", "to", "video", "with"]
+        let words = text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil).split { !$0.isLetter && !$0.isNumber }.map(String.init)
+        return Set(words.filter { !skipped.contains($0) && Int($0) == nil }.map { $0.count > 3 && $0.hasSuffix("s") && !$0.hasSuffix("ss") ? String($0.dropLast()) : $0 })
+    }
 }
 
 public enum CardLibraryError: Error, Equatable {

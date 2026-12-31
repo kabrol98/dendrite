@@ -68,7 +68,10 @@ import Testing
     // MARK: Loading
 
     @Test func theShippedCardsLoadWithoutTheirNotes() throws {
-        let library = try #require(CardLibrary.bundled(nil))
+        var loaded: CardLibrary?
+        let time = ContinuousClock().measure { loaded = CardLibrary.bundled(nil) }
+        let library = try #require(loaded)
+        print("\(library.cards.count) shipped cards: load \(time)")
 let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(forResource: $0, withExtension: "json") != nil }
         #expect(written.count >= 2 && Set(library.cards.map(\.categoryID)) == Set(written), "every file that ships loads")
         #expect(Bundle.main.url(forResource: "review", withExtension: "md") == nil && Bundle.main.url(forResource: "README", withExtension: "md") == nil)
@@ -88,7 +91,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         let study = try study(nil), model = facts(study)
         #expect(!model.hasCards && model.card == nil && model.offer == nil && !study.saveFailed)
         model.check(); model.reveal(); model.mark(.known); model.askForMore(); model.refresh()
-        #expect(try study.store.facts().reviews.count == 1 && study.upcomingReviews(with: model.schedule).isEmpty)
+        #expect(try study.store.facts().reviews.count == 1 && study.upcomingReviews(with: model).isEmpty)
     }
 
     /// About three times today's deck, in every category, with a long history. The times are printed. The limits are wide
@@ -241,7 +244,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         for day in 0..<4 {
             if day > 0 { clock.advance(days: 1); model.refresh() }
             let offer = try #require(model.offer)
-            #expect((study.upcomingReviews(with: model.schedule).first { $0.daysAway == 0 }?.count ?? 0) == offer.due.count)
+            #expect((study.upcomingReviews(with: model).first { $0.daysAway == 0 }?.count ?? 0) == offer.due.count)
             #expect(model.newSummary?.hasPrefix("\(offer.new.count) new") ?? offer.new.isEmpty)
             var shown = 0
             while model.card != nil { try pass(model); shown += 1 }
@@ -385,30 +388,87 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         clock.advance(days: 1)
         model.refresh()
         #expect(model.status == "1 due" && model.reason == "You said you had this right yesterday. The next check is due after 1 day.")
-        #expect(study.upcomingReviews(with: model.schedule).first?.reasons == ["You said you had 1 card right yesterday. The next check is due after 1 day."])
+        #expect(study.upcomingReviews(with: model).first?.reasons == ["You said you had 1 card right yesterday. The next check is due after 1 day."])
     }
 
     // MARK: What the plan promises
 
-    @Test func theNotesPromiseOnlyWhatThePlanReaches() throws {
+    @Test func theNotesPromiseOnlyWhatSheIsLikelyToReach() throws {
         let study = try study(Self.library(typed: 100)), exams = ExamPlanModel(study: study), model = FactModel(study: study, exams: exams)
         func plan(_ days: Int?) { study.update { $0.examDay = days.map { clock.now.localDay.adding(days: $0).description } ?? "" } }
         plan(120)
         #expect(model.newSummary == "10 new fact cards today, and 90 for later.")
-        #expect(model.moreNote.contains("you’ll meet every core card") && model.todayReason == "10 new today keeps you on pace to meet every core card before the last two weeks.")
-        // Two days that can take new cards: 40 each.
+        #expect(model.todayReason == "At about 30 min a day, you’ll likely meet every core card before the last two weeks.")
+        #expect(model.moreNote == model.planNote + " Each one you add now comes back for review tomorrow.")
+        // Two days that can take new cards: 25 each.
         plan(16)
-        #expect(model.newSummary == "40 new fact cards today, 40 for later, and 20 that won’t fit before the MCAT.")
-        #expect(model.moreNote.contains("20 core cards won’t fit") && model.todayReason == "40 new is the most for one day, and 20 core cards won’t fit before the MCAT.")
+        #expect(model.newSummary == "25 new fact cards today, and 75 for later.")
+        #expect(model.todayReason == "At about 30 min a day, you’d meet about 50 of 100 core cards before the last two weeks. The most useful come first: some from every exam section.")
+        study.logLesson("Naming enzymes")
+        #expect(model.planNote.hasSuffix("some from every exam section."), "no core card is on that topic")
+        study.logLesson("Enzymes")
+        #expect(model.planNote.hasSuffix("The most useful come first: lessons you’ve logged, then some from every exam section."))
         plan(14)
-        #expect(model.newSummary == "No more new fact cards today, and 100 that won’t fit before the MCAT.")
-        #expect(model.moreNote.hasPrefix("100 core cards won’t come up before the MCAT unless you ask") && model.todayReason == model.pauseReason)
+        #expect(model.newSummary == "No new fact cards today. 100 won’t come up before the MCAT unless you ask for more.")
+        #expect(model.moreNote.hasPrefix("You’ve met 0 of 100 core cards. The rest won’t come up before the MCAT unless you ask") && model.todayReason == model.pauseReason)
         for days in [-1, nil] as [Int?] {
             plan(days)
             #expect(model.newSummary == "10 new fact cards today, and 90 for later.")
-            #expect(model.moreNote.hasPrefix("Set your MCAT date") && model.todayReason == "10 new a day until you set your MCAT date.")
+            #expect(model.moreNote.hasPrefix("Set your MCAT date") && model.todayReason == "Set your MCAT date to see how many core cards fit before it.")
         }
         for days in [16, 14, -1, nil] as [Int?] { plan(days); #expect(!model.moreNote.contains("every core card")) }
+    }
+
+    /// Four days of about five minutes, not the 30 that the app starts out assuming.
+    @Test func thePromiseFollowsWhatSheHasBeenDoing() throws {
+        let study = try study(Self.library(typed: 400, rated: 400)), model = facts(study)
+        study.update { $0.examDay = clock.now.localDay.adding(days: 60).description }
+        #expect(model.planNote.hasPrefix("At about 30 min a day, you’d meet about") && model.forecast?.basis == .assumed)
+        let first = try #require(model.forecast?.met)
+        for _ in 0..<4 {
+            for _ in 0..<8 { try pass(model) }
+            clock.advance(days: 1)
+            model.refresh()
+        }
+        let later = try #require(model.forecast)
+        #expect(later.basis == .recent && later.minutesPerDay <= 6 && later.met < first / 2, "\(later)")
+        #expect(model.planNote.hasPrefix("At your recent pace of about \(later.minutesPerDay) min a day, you’d meet about"))
+        clock.advance(days: 20)
+        model.refresh()
+        #expect(model.planNote.hasPrefix("If you pick this up again at about 30 min a day, you’d meet about"))
+    }
+
+    /// 200 reviews fall due at once after a break. She sees about 30 minutes of them.
+    @Test func aBacklogIsSpreadOverSeveralDays() throws {
+        let study = try study(Self.library(typed: 240))
+        for n in 1...200 { try study.store.append(FactReview(id: "\(n)", cardID: "1A.t\(n)", response: .typed("Zymogen", isRight: true), moment: clock.now)) }
+        clock.advance(days: 9)
+        let before = try study.store.facts(), model = facts(study)
+        #expect(model.status == "90 due" && model.summary == "90 due · about 30 min" && model.moreCount == 10)
+        #expect(model.todayReason == "90 are back for review. 110 more are spread over the next 2 days, the most useful first. No new cards today, so you can catch up on reviews.")
+        let days = study.upcomingReviews(with: model)
+        #expect(days.map(\.daysAway) == [0, 1, 2] && days.map(\.count) == [90, 90, 20])
+        for _ in 0..<90 { try pass(model) }
+        #expect(model.card == nil && model.status == "Nothing due" && model.nextDueDay == clock.now.localDay.adding(days: 1))
+        #expect(model.moreNote == "110 more are spread over the next 2 days, the most useful first. There’s no need to do them now.")
+        press(model, "Review 10 more")
+        #expect(model.status == "10 due" && facts(study).status == "10 due", "it survives a relaunch")
+        for _ in 0..<10 { try pass(model) }
+        #expect(model.card == nil && model.offer?.waiting.count == 100)
+        #expect(try Array(study.store.facts().reviews.prefix(200)) == before.reviews, "nothing already saved changes")
+    }
+
+    @Test func cardsFromLoggedLessonsComeFirst() throws {
+        let syllabus = try #require(CardLibrary.bundledSyllabus())
+        let library = try CardLibrary(syllabus: syllabus, cardFiles: [Self.file("1A", typed: 5), Self.file("1D", typed: 5)])
+        let study = try study(library), model = facts(study)
+        #expect(model.card?.id == "1A.t1" && model.offer?.new.prefix(4).map { $0.prefix(2) } == ["1A", "1D", "1A", "1D"])
+        study.logLesson("Glycolysis")
+        model.refresh()
+        #expect(model.card?.id == "1D.t1" && model.offer?.new.prefix(6).map { $0.prefix(2) } == ["1D", "1D", "1D", "1D", "1D", "1A"])
+        study.removeLesson(try #require(study.lessons.first))
+        model.refresh()
+        #expect(model.card?.id == "1A.t1")
     }
 
     @Test func aRoughTimeAndTheReasonShowBeforeSheStarts() throws {
@@ -423,9 +483,9 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         model.set(.added, "1A.x1", true)
         // 10 typed reviews, 3 new typed ones and 8 new rated ones.
         #expect(model.summary == "10 due, 11 new · about 13 min")
-        #expect(model.todayReason == "10 are back for review. You added 1. 10 new today keeps you on pace to meet every core card before the last two weeks.")
+        #expect(model.todayReason == "10 are back for review. You added 1. At about 30 min a day, you’ll likely meet every core card before the last two weeks.")
         model.askForMore()
-        #expect(model.todayReason == "10 are back for review. You added 1. You asked for more new cards today.")
+        #expect(model.todayReason == "10 are back for review. You added 1. You asked for more today.")
     }
 
     @Test func theLastNewCardsAreCalledThat() throws {

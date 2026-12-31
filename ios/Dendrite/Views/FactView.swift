@@ -50,7 +50,11 @@ struct FactExercise: View {
     @ViewBuilder private func page(_ card: FactCard) -> some View {
         let isAnswered = model.result != nil || model.isRevealed
         if !isAnswered, let today = model.todayReason {
-            Text(today).font(.subheadline).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("today-reason")
+            VStack(alignment: .leading, spacing: 6) {
+                Text(today).font(.subheadline).accessibilityIdentifier("today-reason")
+                Text(FactModel.coreNote).font(.footnote).foregroundStyle(Color.quiet)
+            }
+            .fixedSize(horizontal: false, vertical: true)
         }
         if !isAnswered, let reason = model.reason {
             Label(reason, systemImage: "calendar").font(.subheadline).foregroundStyle(Color.quiet).accessibilityIdentifier("review-reason")
@@ -110,12 +114,12 @@ struct FactExercise: View {
     private var finished: some View {
         VStack(alignment: .leading, spacing: 14) {
             let waiting = model.waitingForRetry
-            Text(waiting == 0 ? "All caught up. Nice work!" : "\(waiting) to try again").font(.display(30)).accessibilityAddTraits(.isHeader)
+            Text(waiting == 0 ? (model.offer?.waiting.isEmpty == false ? "That’s enough for today. Nice work!" : "All caught up. Nice work!") : "\(waiting) to try again").font(.display(30)).accessibilityAddTraits(.isHeader)
             if let day = model.nextDueDay, waiting == 0 { Text("The next review is due \(day.friendly).").foregroundStyle(Color.quiet) }
             if let pause = model.pauseReason { Text(pause) }
             FactButtons(actions: model.actions)
             if model.moreCount > 0 {
-                Text(model.moreNote).font(.footnote).foregroundStyle(Color.quiet)
+                Text("\(model.moreNote) \(FactModel.coreNote)").font(.footnote).foregroundStyle(Color.quiet)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -243,56 +247,67 @@ private struct HiddenFacts: View {
     }
 }
 
-/// Every card by topic. Looking at one here is not a review.
+/// Every card by topic, or those that match a search. Looking at one here is not a review.
 private struct FactBrowser: View {
     let model: FactModel
+    @State private var search = ""
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
-            List {
-                if let library = model.schedule?.library {
-                    let topics = Dictionary(grouping: library.syllabus.topics.filter { !library.cards(topicID: $0.id, includingSubtopics: false).isEmpty }, by: \.categoryID)
-                    ForEach(library.syllabus.categories.filter { topics[$0.id] != nil }) { category in
-                        Section(category.name) {
-                            ForEach(topics[category.id] ?? []) { topic in
-                                NavigationLink(value: topic.id) {
-                                    LabeledContent(topic.name, value: "\(library.cards(topicID: topic.id, includingSubtopics: false).count)")
-                                }
-                            }
+            List { if search.allSatisfy(\.isWhitespace) { topics } else { results } }
+                .navigationTitle("Browse cards").navigationBarTitleDisplayMode(.inline)
+                .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search cards")
+                .autocorrectionDisabled()
+                .navigationDestination(for: String.self) { topicID in
+                    List { FactRows(model: model, cards: model.schedule?.library.cards(topicID: topicID, includingSubtopics: false) ?? []) }
+                        .navigationTitle(model.name(of: topicID)).navigationBarTitleDisplayMode(.inline)
+                }
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+    }
+
+    @ViewBuilder private var topics: some View {
+        if let library = model.schedule?.library {
+            let topics = Dictionary(grouping: library.syllabus.topics.filter { !library.cards(topicID: $0.id, includingSubtopics: false).isEmpty }, by: \.categoryID)
+            Section { Text("\(FactModel.coreNote) They come up on their own. Add any others you want to review.").font(.subheadline) }
+            ForEach(library.syllabus.categories.filter { topics[$0.id] != nil }) { category in
+                Section(category.name) {
+                    ForEach(topics[category.id] ?? []) { topic in
+                        NavigationLink(value: topic.id) {
+                            LabeledContent(topic.name, value: "\(library.cards(topicID: topic.id, includingSubtopics: false).count)")
                         }
                     }
                 }
             }
-            .navigationTitle("Browse cards").navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(for: String.self) { FactTopic(model: model, topicID: $0) }
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
+    }
+
+    @ViewBuilder private var results: some View {
+        let cards = model.schedule?.library.search(search) ?? []
+        Section(cards.isEmpty ? "No cards match" : "\(cards.count) \(cards.count == 1 ? "card" : "cards")") { FactRows(model: model, cards: cards) }
     }
 }
 
-private struct FactTopic: View {
+private struct FactRows: View {
     let model: FactModel
-    let topicID: String
+    let cards: [FactCard]
 
     var body: some View {
-        List {
-            ForEach(model.schedule?.library.cards(topicID: topicID, includingSubtopics: false) ?? []) { card in
-                DisclosureGroup {
-                    VStack(alignment: .leading, spacing: 14) {
-                        FactAnswer(card: card)
-                        FactButtons(actions: model.listActions(card))
-                    }
-                    .padding(.vertical, 6)
-                } label: {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(verbatim: card.prompt)
-                        Text(status(card)).font(.subheadline).foregroundStyle(Color.quiet)
-                    }
+        ForEach(cards) { card in
+            DisclosureGroup {
+                VStack(alignment: .leading, spacing: 14) {
+                    FactAnswer(card: card)
+                    FactButtons(actions: model.listActions(card))
+                }
+                .padding(.vertical, 6)
+            } label: {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(verbatim: card.prompt)
+                    Text(status(card)).font(.subheadline).foregroundStyle(Color.quiet)
                 }
             }
         }
-        .navigationTitle(model.name(of: topicID)).navigationBarTitleDisplayMode(.inline)
     }
 
     private func status(_ card: FactCard) -> String {
@@ -300,6 +315,7 @@ private struct FactTopic: View {
         if schedule.has(.flagged, card.id) { return "Hidden, because it looks wrong" }
         if schedule.has(.known, card.id) { return "Known already" }
         guard schedule.isScheduled(card) else { return "Not in your reviews" }
-        return schedule.claim(on: card.id) == nil ? "In your reviews" : "In your reviews. You said your last answer was right"
+        let kind = card.isCore ? "Core card, in your reviews" : "In your reviews"
+        return schedule.claim(on: card.id) == nil ? kind : kind + ". You said your last answer was right"
     }
 }

@@ -30,6 +30,35 @@ Due and missed drawings come first, then ones never drawn. When nothing is due, 
 
 Any other self-rated card must use the same rule: `SelfGrade.outcome` in DendriteCore, with `ReviewQueue(reviews:)`. [Fact cards](tasks/004-fact-cards.md) do.
 
+## Daily load of fact cards
+
+Each day has about 30 minutes for facts (`FactSchedule.dailySeconds`). Times are guesses, not measurements: 20 seconds for a typed review, 40 for a rated one or a new typed one, and 60 for a new rated one.
+
+The time is filled in this order:
+
+1. Cards missed today, and cards she added today. These are never held back, so a day can run a few minutes over.
+2. Due reviews, the most useful first: days waited divided by the card's interval, highest first. One day late matters more after 1 day than after 30. On a tie, missed cards come first.
+3. Cards she added on an earlier day.
+4. New core cards, only if nothing above is waiting. At most 25 a day, and none on a practice exam day, the day after, or in the 14 days before the MCAT.
+
+Reviews that don't fit wait for the next days, and Coming up shows them there. Their due dates and past answers never change. She can always ask for 10 more.
+
+**Order of new core cards.** Lessons she has logged come first, with their narrower topics, matched by topic or by the words in the title. The rest follow. Both parts are spread so that every content category, and so every exam section, is about equally far along whenever she stops. Within a category, topics take turns.
+
+**What the app promises.** `FactForecast` plays the days ahead with these rules, at her average time over the last 14 days (days without practice count as zero, exam days are left out) and her own success rate. Until there are three such days it assumes 30 minutes, and says so. The screens give the number she would meet and what comes first, and say "every core card" only when the forecast reaches them all. Without an MCAT date they ask for one. After a break the forecast drops, then recovers as she practices.
+
+**Does it fit?** Not all of it. `FactLoadTests` plays a made-up student through 77 days with the 783 core cards, 7 practice exams and 85% right:
+
+| Student | Core cards met, before → now | Average on days she studies | Longest day |
+|---|---|---|---|
+| Every day | 783 → 476 | 47 → 27 min | 73 → 33 min |
+| 7 days missed | 783 → 441 | 51 → 27 min | 232 → 33 min |
+| 9 days missed before exams | 783 → 421 | 52 → 28 min | 143 → 33 min |
+| Stops at 30 min | 469 → 476 | 27 → 27 min | 31 → 30 min |
+| Stops at 15 min | 235 → 254 | 14 → 14 min | 16 → 16 min |
+
+"Before" had no limit on time. Studying every day with a budget of 40 minutes meets 615, 45 meets 700 and 50 meets 764.
+
 ## Amino acid deck and progress
 
 Start the trainer with reviewed data for all 20 standard amino acids. Include names, one- and three-letter codes, side-chain classes, reference drawings and charge under stated conditions. Review content before distribution. Do not generate answer keys at runtime for this deck.

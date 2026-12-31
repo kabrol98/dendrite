@@ -102,6 +102,15 @@ public struct PendingReview: Hashable, Sendable {
     /// Whether the student can be offered this now, counting a retry that still waits for other cards.
     public func isOffered(at now: StudyMoment) -> Bool { cardsUntilRetry != nil || isReady(at: now) }
 
+    /// Missed, and offered again before its due day.
+    func isSameDayRetry(at now: StudyMoment) -> Bool { cardsUntilRetry != nil && daysUntilDue(at: now) > 0 }
+
+    /// Days waited for each day of the interval, `days` from now: 1 when it falls due. The clock moved back counts as 1.
+    func lateness(at now: StudyMoment, after days: Int) -> Double {
+        let waited = daysWaited(at: now)
+        return waited < 0 ? 1 : Double(waited + days) / Double(intervalDays)
+    }
+
     /// Ready as a retry before its due day.
     fileprivate func isRetryReady(at now: StudyMoment) -> Bool {
         cardsUntilRetry == 0 && now.days(since: plan.anchor) < plan.dueAfterDays

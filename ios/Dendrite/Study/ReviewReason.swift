@@ -157,21 +157,26 @@ extension StudyModel {
     var upcomingReviews: [ReviewDay] { upcomingReviews(with: nil) }
 
     /// Reviews by day, soonest first, drawings and fact cards included. New cards are never due, so they are left out.
-    func upcomingReviews(with facts: FactSchedule?) -> [ReviewDay] {
+    func upcomingReviews(with facts: FactModel?) -> [ReviewDay] {
         let (moment, items) = (now(), typedCardIDs.union(deck.aminoAcids.map(\.drawingItemID)))
         let observations = Dictionary(history.entries.map { ($0.observation.id, $0.observation) }) { first, _ in first }
         var days: [Int: [ReviewReason: Int]] = [:]
-        func add(_ review: PendingReview, _ reason: ReviewReason) {
+        func add(_ review: PendingReview, _ reason: ReviewReason, on day: Int? = nil) {
             // A waiting retry can be practiced today.
-            let away = review.cardsUntilRetry != nil ? 0 : review.daysUntilDue(at: moment)
+            let away = day ?? (review.cardsUntilRetry != nil ? 0 : review.daysUntilDue(at: moment))
             days[away, default: [:]][reason, default: 0] += 1
         }
         for review in queue.pending + drawingQueue.pending where items.contains(review.cardID) {
             add(review, ReviewReason(review, observation: observations[review.reasonObservationID], now: moment))
         }
-        let answers = Dictionary((facts?.record.reviews ?? []).map { ($0.id, $0) }) { first, _ in first }
-        for review in facts?.pending ?? [] { add(review, ReviewReason(review, fact: answers[review.reasonObservationID], now: moment)) }
-        return days.sorted { $0.key < $1.key }.map { away, reasons in
+        guard let facts, let schedule = facts.schedule else { return Self.reviewDays(days, from: moment) }
+        let (answers, expected) = (Dictionary(schedule.record.reviews.map { ($0.id, $0) }) { first, _ in first }, facts.reviewDays)
+        for review in schedule.pending { add(review, ReviewReason(review, fact: answers[review.reasonObservationID], now: moment), on: expected[review.cardID]) }
+        return Self.reviewDays(days, from: moment)
+    }
+
+    private static func reviewDays(_ days: [Int: [ReviewReason: Int]], from moment: StudyMoment) -> [ReviewDay] {
+        days.sorted { $0.key < $1.key }.map { away, reasons in
             let sentences = reasons.map { (count: $0.value, text: $0.key.sentence(for: $0.value, isReady: away == 0)) }
                 .sorted { ($1.count, $0.text) < ($0.count, $1.text) }
             return ReviewDay(daysAway: away, day: moment.localDay.adding(days: away), count: reasons.values.reduce(0, +), reasons: sentences.map(\.text))
