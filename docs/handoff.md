@@ -29,7 +29,6 @@ Record it in [the results](tasks/000-results.md). The owner's approval covered o
 1. **TestFlight rehearsal** as soon as enrollment is done. Choose the permanent bundle ID and try a backup and restore on an iPad first. It needs the student's iPad, which is available only for a short time, so it comes before more features.
 2. **Test version 0.1** with VoiceOver, a hardware keyboard and iPadOS 17.
 3. **Minimal CI**, running the commands below.
-4. **Owner's decision:** whether backups keep tutor conversations. They do now.
 
 ## Decisions already made
 
@@ -41,6 +40,7 @@ Record it in [the results](tasks/000-results.md). The owner's approval covered o
 - **Tutor context:** incoming topic links stay off. Suggest turning on `followsIncomingEdges` after some real sessions.
 - **Recall answers:** Structure and Code are typed and scored. Drawings are self-rated, kept apart and never scheduled.
 - **Deletion:** "delete all" also erases edited topics.
+- **Backups:** include tutor conversations, never the ChatGPT sign-in. A restore replaces everything and never merges.
 - **Target:** iPadOS 17 or later until the student's device details arrive.
 
 ## Traps when building the app
