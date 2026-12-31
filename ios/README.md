@@ -37,6 +37,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | Folder or file | Role |
 |---|---|
 | `Study/StudyModel` | Saved history, settings, lessons and milestones |
+| `Study/BackupModel` | Saving a backup, and checking one before a restore |
 | `Study/RecallModel` | Typed recall and self-rated drawing |
 | `Study/Lesson`, `Study/TutorModel` | The gene expression lesson and tutor conversation |
 | `Views/` | Garden screens. `Theme` has the colors and type, `MoleculeView` draws structures |
@@ -52,7 +53,9 @@ The amino acid deck and drawings are bundled from [`curriculum/`](../curriculum)
 
 ## Stored data
 
-Study history, settings, drafts, ink and conversations are in one SQLite file in the app's Application Support folder. They are included in the iPad's own backups. Deleting the app erases them, and there is no backup export yet. **Erase all study data** clears them and keeps the ChatGPT connection.
+Study history, settings, drafts, ink and conversations are in one SQLite file in the app's Application Support folder. They are included in the iPad's own backups. Deleting the app erases them. **Erase all study data** clears them and keeps the ChatGPT connection.
+
+Profile → **Back up and restore** saves all of it to one unencrypted `.dendritebackup` file, a compact SQLite copy without the Keychain, UserDefaults or the log. To leave conversations out, change `StudyBackup.includesConversations`. Restoring checks and migrates a private copy of the chosen file, asks, then replaces everything in one transaction. It never merges. A file that is damaged, over 200 MB or from a newer app version is refused, and any failure leaves the data unchanged. A migration that adds a table or column must also add it to `Schema.contents`.
 
 The Keychain holds the tokens, granted scopes, host ID, issued client ID and account subject. Items are device-only and do not sync. The email and name claims are not stored separately, but the retained ID token contains them. **Disconnect** removes the tokens and keeps the identifiers, so the next sign-in reuses the registration. iPadOS may keep Keychain items after the app is deleted, so disconnect first.
 

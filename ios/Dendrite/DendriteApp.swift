@@ -13,13 +13,13 @@ struct DendriteApp: App {
         WindowGroup {
             switch study {
             case .success(let study):
-                // Erasing everything starts the screens again with nothing held over.
+                // Erasing or restoring everything starts the screens again with nothing held over.
                 RootView(study: study, account: account).id(study.generation)
             case .failure:
                 ContentUnavailableView {
                     Label("Your study data could not be opened", systemImage: "externaldrive.badge.exclamationmark")
                 } description: {
-                    Text("Nothing was deleted. Check TestFlight for an update, and don’t delete the app: that would erase your history.\nVersion \(AppInfo.version)")
+                    Text("Nothing was deleted. Check TestFlight for an update, and don’t delete the app: that would erase everything since your last backup.\nVersion \(AppInfo.version)")
                 } actions: {
                     Button("Try again") { study = Self.open() }
                 }

@@ -12,7 +12,7 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Student app, version 0.1 | Today, Tutor, Recall and Progress work. Runs on the owner's iPad with live ChatGPT and Apple Pencil. | [App](../ios/README.md), [design notes](design/README.md) |
 | Core logic and storage | Used by the app; tested on macOS and in the simulator | [Package](../Packages/DendriteCore) |
 | Amino acid deck | 20 structures and 40 code cards. Fact-checked, but stays "pending human review" until the student has used it. | [Deck](../curriculum/amino_acids.json), [drawings](../curriculum/amino_acid_structures.json), [review sheet](../curriculum/amino_acids_review.md) |
-| Backup export and import | Not built; the rehearsal needs it | [Task](tasks/001-release.md) |
+| Backup export and import | Works in the simulator through the system file dialogs, including after a reinstall. Not yet tried on an iPad. | [Stored data](../ios/README.md#stored-data) |
 | TestFlight rehearsal | Not started; waiting on Apple Developer enrollment | [Task](tasks/001-release.md) |
 | CI | None | |
 
@@ -26,9 +26,10 @@ Record it in [the results](tasks/000-results.md). The owner's approval covered o
 
 ## Next work
 
-1. **TestFlight rehearsal** as soon as enrollment is done. Choose the permanent bundle ID and build backup export first. It needs the student's iPad, which is available only for a short time, so it comes before more features.
+1. **TestFlight rehearsal** as soon as enrollment is done. Choose the permanent bundle ID and try a backup and restore on an iPad first. It needs the student's iPad, which is available only for a short time, so it comes before more features.
 2. **Test version 0.1** with VoiceOver, a hardware keyboard and iPadOS 17.
 3. **Minimal CI**, running the commands below.
+4. **Owner's decision:** whether backups keep tutor conversations. They do now.
 
 ## Decisions already made
 
@@ -48,7 +49,7 @@ Record it in [the results](tasks/000-results.md). The owner's approval covered o
 - Name nothing `Observation` in the package: it clashes with Swift's `@Observable`. The core type is `StudyObservation`.
 - `PKCanvasView`'s `.default` drawing policy ignores fingers unless a tool picker is showing. `InkPad` reads the iPad's Pencil setting instead.
 - The app allows one window. Two would each hold their own lesson and ink and overwrite each other.
-- Work that can finish after "Erase all study data" must check `StudyModel.generation` before saving.
+- Work that can finish after "Erase all study data" or a restore must check `StudyModel.generation` before saving.
 - Recall asks for the full amino acid name. Text that is not one of the 20 names, such as "Asp", asks for another try and records nothing.
 - Use a font that distinguishes capital I from lowercase l.
 - "Name the aromatic amino acids" expects Phe, Tyr and Trp. The deck's aromatic flag also includes His, so do not generate the answer from it.
@@ -82,7 +83,7 @@ python3 fixtures/check_amino_acids.py
 cd ios && ./test.sh
 ```
 
-Expect both checks to pass, 69 package tests and 88 app tests. No test contacts OpenAI.
+Expect both checks to pass, 80 package tests and 93 app tests. No test contacts OpenAI.
 
 ## Suggested skills
 

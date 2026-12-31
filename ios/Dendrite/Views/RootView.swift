@@ -88,8 +88,9 @@ struct RootView: View {
         .alert("That could not be saved", isPresented: $study.saveFailed) {} message: {
             Text("Nothing changed. Check that the iPad has free storage, then try again.")
         }
+        .alert("Backup restored", isPresented: $study.wasRestored) {} message: { Text("Everything on this iPad now comes from the backup.") }
         .task { await account.load() }
-        // Erasing all data replaces this view, so stop any answer still arriving.
+        // Erasing or restoring all data replaces this view, so stop any answer still arriving.
         .onDisappear { tutor.cancel() }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }

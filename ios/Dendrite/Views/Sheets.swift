@@ -64,8 +64,8 @@ struct ProfileSheet: View {
     }
 
     private static func calendarDate(_ day: String) -> Date {
+        guard LocalDay(day) != nil else { return .now }
         let parts = day.split(separator: "-").compactMap { Int($0) }
-        guard parts.count == 3 else { return .now }
         return Calendar.current.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12)) ?? .now
     }
 
@@ -88,6 +88,7 @@ struct ProfileSheet: View {
                 } header: { Text("Your tutor") } footer: { Text("Style changes tone only. Scoring and history stay the same.") }
                 connection
                 Section {
+                    NavigationLink("Back up and restore") { BackupView(study: study) }
                     Button("Copy diagnostic log") { UIPasteboard.general.string = account.logForCopying }
                     #if DEBUG
                     NavigationLink("Sign-in diagnostics") { DiagnosticsView(model: account) }
@@ -97,7 +98,7 @@ struct ProfileSheet: View {
                             Button("Erase everything", role: .destructive) { study.eraseEverything() }
                         } message: { Text("This removes your lessons, answers, drawings, conversations and settings from this iPad. It can’t be undone. ChatGPT stays connected.") }
                 } header: { Text("Help and data") } footer: {
-                    Text("Dendrite \(AppInfo.version). Study data stays on this iPad and in its backups. The log holds no messages, names or sign-in codes. Deleting the app erases your history.")
+                    Text("Dendrite \(AppInfo.version). Study data stays on this iPad and in its backups. The log holds no messages, names or sign-in codes. Deleting the app erases your history, so save a backup first.")
                 }
             }
             .navigationTitle("Meet your tutor").navigationBarTitleDisplayMode(.inline)

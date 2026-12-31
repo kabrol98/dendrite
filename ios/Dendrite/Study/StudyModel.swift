@@ -64,7 +64,10 @@ final class StudyModel {
     private(set) var preferences = Preferences()
     /// Set when a write failed. Nothing was saved in that case.
     var saveFailed = false
-    /// Changes when all data is erased, so screens drop what they hold.
+    /// Set after a restore, to tell the student.
+    var wasRestored = false
+    /// Changes when all data is erased or replaced, so screens drop what they hold. Work that can finish later
+    /// must compare it before saving.
     private(set) var generation = 0
     @ObservationIgnored let now: () -> StudyMoment
 
@@ -89,25 +92,31 @@ final class StudyModel {
         try FileManager.default.createDirectory(
             at: folder, withIntermediateDirectories: true,
             attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
+        try? FileManager.default.removeItem(at: BackupModel.workFolder)
         let path = folder.appending(path: "study.sqlite").path(percentEncoded: false)
         return try StudyModel(store: SQLiteStudyStore(path: path), deck: bundledDeck())
     }
 
     /// Adds topics and cards this version needs and keeps every edit already made.
     private func prepare() throws {
-        var saved = try store.snapshot().curriculum
-        let isNew = saved.topics.isEmpty
-        let known = Set(saved.topics.map(\.id))
-        saved.topics += Self.startingCurriculum.topics.filter { !known.contains($0.id) }
-        if isNew { saved.edges = Self.startingCurriculum.edges }
-        if saved.topics.count != known.count { try store.saveCurriculum(saved) }
-        try store.saveCards(deck.cards)
-        preferences = load("preferences") ?? Preferences()
+        try Self.addMissing(to: store, deck)
+        preferences = Self.load("preferences", from: store) ?? Preferences()
         try refresh()
     }
 
-    private func refresh() throws {
-        let snapshot = try store.snapshot()
+    private static func addMissing(to store: any StudyStore, _ deck: AminoAcidDeck) throws {
+        var saved = try store.snapshot().curriculum
+        let isNew = saved.topics.isEmpty
+        let known = Set(saved.topics.map(\.id))
+        saved.topics += startingCurriculum.topics.filter { !known.contains($0.id) }
+        if isNew { saved.edges = startingCurriculum.edges }
+        if saved.topics.count != known.count { try store.saveCurriculum(saved) }
+        try store.saveCards(deck.cards)
+    }
+
+    private func refresh() throws { show(try store.snapshot()) }
+
+    private func show(_ snapshot: StudySnapshot) {
         curriculum = snapshot.curriculum
         history = StudyHistory(snapshot.observations)
         queue = ReviewQueue(history: history)
@@ -128,7 +137,9 @@ final class StudyModel {
 
     // MARK: Settings and drafts
 
-    func load<T: Decodable>(_ key: String) -> T? {
+    func load<T: Decodable>(_ key: String) -> T? { Self.load(key, from: store) }
+
+    private static func load<T: Decodable>(_ key: String, from store: any StudyStore) -> T? {
         (try? store.setting(key)).flatMap { $0 }.flatMap { try? JSONDecoder().decode(T.self, from: $0) }
     }
 
@@ -255,10 +266,27 @@ final class StudyModel {
         }
     }
 
-    // MARK: Erasing
+    // MARK: Erasing and restoring
 
     func eraseEverything() {
         guard write({ try store.deleteAll(); try prepare() }) else { return }
         generation += 1
+    }
+
+    /// Replaces everything with a checked backup. Every step that can fail comes before the swap or is the swap itself.
+    /// It runs on the main actor without pausing, so any other save lands before it and is replaced, or after it and
+    /// sees the new generation.
+    func restore(_ backup: StudyBackup) throws {
+        guard let store = store as? SQLiteStudyStore else { throw BackupError.unavailable }
+        try Self.addMissing(to: backup.store, deck)
+        let snapshot = try backup.store.snapshot()
+        let restored: Preferences? = Self.load("preferences", from: backup.store)
+        try store.replaceEverything(with: backup)
+        generation += 1
+        preferences = restored ?? Preferences()
+        // The file may have been edited, so the name follows the same rules as typing it.
+        preferences.rename(preferences.tutorName)
+        show(snapshot)
+        (saveFailed, wasRestored) = (false, true)
     }
 }
