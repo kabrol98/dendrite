@@ -77,7 +77,7 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         try old.write { db in
             try db.execute(sql: "INSERT INTO settings VALUES ('draft', x'01'); INSERT INTO topics VALUES ('a', 0, '[]', '[]')")
         }
-        let shape = "SELECT name, sql FROM sqlite_master WHERE name NOT LIKE '%fact_%'"
+        let shape = "SELECT name, sql FROM sqlite_master WHERE name NOT LIKE '%fact_%' AND name NOT LIKE '%mistake_%'"
         let before = try old.read { try Row.fetchSet($0, sql: shape) }
         try old.close()
         let store = try SQLiteStudyStore(path: file.path)

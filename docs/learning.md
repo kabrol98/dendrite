@@ -51,3 +51,11 @@ Goals are suggested once, when an exam is the next one and at most 14 days away.
 The text and the list of cards or questions are saved with the goal, so it stays the same until the exam. It completes when enough different items have been answered correctly since it was set, up to the end of the exam day. Shown answers never count, and hints count only for finishing a lesson. A later miss does not undo a goal. Logged lessons are exposure, so they neither suggest nor complete one.
 
 If an earlier exam is added, the later exam's goals are set again when its turn comes, unless one was dismissed or has progress. Past exams list only the goals that were done.
+
+## Mistakes on a practice exam
+
+From the exam's own day, the student can log each question they missed: the exam section, a syllabus topic, one of four reasons (didn't know it, misread it, reasoning slip, ran out of time) and an optional note in their own words. CARS has no topics. The app never asks for the question, because it is copyrighted.
+
+The log is the student's own report. It is not an answer or evidence of recall, so it changes no card, goal or session yet. `MistakeLog.loggedTopics` in DendriteCore lists every logged topic with its reason and exam day, for ranking weak topics later.
+
+Each log keeps its own copy of the exam's name and day. If the exam is deleted, the log stays listed under Practice exams until the student deletes it.

@@ -31,6 +31,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         try store.saveMessages(messages)
         try fillBank(store)
         try fillFacts(store)
+        try fillMistakes(store)
     }
 
     /// Everything a student could notice changing.
@@ -61,13 +62,14 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         do {
             let backup = try read()
             #expect(backup.summary == StudySummary(
-                lessons: 0, answers: 5, drawings: 1, ratings: 1, messages: 3, latestActivity: noon(7, 5)))
+                lessons: 0, answers: 5, drawings: 1, ratings: 1, messages: 3, mistakes: 2, latestActivity: noon(7, 5)))
             try clean.replaceEverything(with: backup)
         }
         #expect(try clean.snapshot() == live.snapshot() && clean.setting("ink.draw") == ink)
         #expect(try clean.messages(in: "c") == Array(messages.prefix(2)) && contents(clean) == contents(live))
         #expect(try clean.bank() == live.bank() && clean.bank().flags.count == 1 && clean.bank().uses.count == 3)
         #expect(try clean.facts() == live.facts() && clean.facts().reviews.count == 3)
+        #expect(try clean.mistakeLog() == live.mistakeLog() && clean.mistakeLog().mistakes.count == 2)
         try clean.append([exposure("next", "translation", noon(6))])
         #expect(try clean.snapshot().observations.last?.id == "next")
         try expectNothingLeftBehind()
@@ -78,7 +80,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         try fill(live)
         try live.replaceEverything(with: read())
         #expect(try live.snapshot() == StudySnapshot() && live.setting("draft") == nil && live.messages(in: "c").isEmpty)
-        #expect(try live.bank() == BankSnapshot())
+        #expect(try live.bank() == BankSnapshot() && live.mistakeLog() == MistakeLog())
         #expect(try Data(contentsOf: URL(filePath: folder.path)).range(of: Data("PRIVATE-TEXT".utf8)) == nil)
     }
 
@@ -123,6 +125,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         #expect(try live.snapshot().observations == [attempt("old", wrong, noon(1))] && live.messages(in: "c").isEmpty)
         #expect(try live.bank() == BankSnapshot(), "it had no bank, so the restored iPad starts one afresh")
         #expect(try live.facts() == FactRecord())
+        #expect(try live.mistakeLog() == MistakeLog())
         try fillBank(live)
         try fillFacts(live)
         #expect(try Data(contentsOf: file) == bytes, "the chosen file is not migrated in place")
@@ -180,6 +183,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         "UPDATE messages SET sent_day = 'today' WHERE id = 'x'",
         "UPDATE messages SET text = x'ff00' WHERE id = 'x'",
         "UPDATE bank_uses SET question_id = 'nowhere' WHERE question_id = 'q1'",
+        "UPDATE mistake_entries SET exam_id = 'nowhere'",
     ]) func aCraftedFileIsRefused(_ sql: String) throws {
         try fill(live)
         try live.writeBackup(to: file)
@@ -224,6 +228,28 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         // Shipping the questions again repairs them, with their answers.
         try live.saveStarterQuestions([sum("q1"), sum("q2"), sum("q3")])
         #expect(try live.bank().questions.count == 3)
+    }
+
+    @Test(arguments: [
+        ("UPDATE mistake_entries SET section = 'XX' WHERE id = 'm1'", 1),
+        ("UPDATE mistake_entries SET reason = 'invented' WHERE id = 'm1'", 1),
+        ("UPDATE mistake_entries SET topic_id = NULL WHERE id = 'm1'", 1),
+        ("UPDATE mistake_entries SET topic_id = x'ff00' WHERE id = 'm2'", 1),
+        ("UPDATE mistake_entries SET note = x'ff00' WHERE id = 'm1'", 1),
+        ("UPDATE mistake_entries SET logged_ms = 9223372036854775807", 2),
+        ("UPDATE mistake_entries SET logged_ms = 'soon' WHERE id = 'm1'", 1),
+        ("UPDATE mistake_entries SET logged_day = 'today' WHERE id = 'm1'", 1),
+        ("UPDATE mistake_exams SET day = '2026-02-30' WHERE id = 'e1'", 1),
+        ("UPDATE mistake_exams SET name = x'ff00'", 2),
+    ]) func anUnreadableMistakeIsKeptAndCounted(_ sql: String, _ count: Int) throws {
+        try fill(live)
+        try live.database.write { try $0.execute(sql: sql) }
+        let (damaged, log) = (try contents(live), try live.mistakeLog())
+        #expect(log.unreadable == count && log.exams.count + log.mistakes.count == 4 - count)
+        try live.writeBackup(to: file)
+        #expect(try read().summary.unreadable == count)
+        try live.replaceEverything(with: read())
+        #expect(try contents(live) == damaged && live.mistakeLog() == log, "nothing is dropped")
     }
 
     /// The last message fails after every other row was replaced.

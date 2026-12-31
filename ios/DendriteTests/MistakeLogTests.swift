@@ -1,0 +1,206 @@
+import DendriteCore
+import DendriteStoreSQLite
+import Foundation
+import Testing
+@testable import Dendrite
+
+/// Made-up exams. The clock starts on Wednesday, December 30, 2026, at 15:00.
+@MainActor final class MistakeLogTests {
+    let clock = StudyClock()
+    let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
+
+    init() throws { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
+    deinit { try? FileManager.default.removeItem(at: folder) }
+
+    private func study(_ name: String = "live") throws -> StudyModel {
+        let path = folder.appending(path: name + ".sqlite").path(percentEncoded: false)
+        return try StudyModel(store: SQLiteStudyStore(path: path), deck: StudyModel.bundledDeck(), now: { [clock] in clock.now })
+    }
+    private func day(_ text: String) -> LocalDay { LocalDay(text)! }
+
+    private func draft(_ section: ExamSection = .bioBiochem, _ topic: String? = "enzymes", _ reason: MistakeReason = .misread, note: String = "") -> MistakeDraft {
+        var draft = MistakeDraft()
+        (draft.section, draft.topicID, draft.reason, draft.note) = (section, topic, reason, note)
+        return draft
+    }
+
+    /// A plan with one exam on the given day and one mistake logged for it.
+    private func logged(_ study: StudyModel, on day: String = "2026-12-29") throws -> (plan: ExamPlanModel, exam: PracticeExam) {
+        let plan = ExamPlanModel(study: study)
+        plan.add("Trial", on: self.day(day))
+        let exam = try #require(plan.exams.first)
+        #expect(plan.mistakes.save(draft(note: "Units"), to: exam.id, on: exam))
+        return (plan, exam)
+    }
+
+    // MARK: Logging
+
+    @Test func aMistakeIsLoggedChangedAndDeletedAndARelaunchShowsTheSame() throws {
+        let (plan, exam) = try logged(study())
+        clock.advance(minutes: 1)
+        #expect(plan.mistakes.save(draft(.cars, nil, .ranOutOfTime, note: " Two\nlines "), to: exam.id, on: exam))
+        var entries = plan.mistakes.entries(exam.id)
+        #expect(entries.map(plan.mistakes.title) == ["CARS", plan.mistakes.topicName("enzymes")] && entries[0].note == "Two lines")
+        #expect(entries[0].logged == clock.now && plan.mistakes.countText(exam.id) == "2 mistakes logged")
+
+        let old = entries[1]
+        clock.advance(days: 1)
+        #expect(plan.mistakes.save(draft(.chemPhys, "enzyme_kinetics", .reasoningSlip, note: String(repeating: "a", count: 300)), to: exam.id, on: exam, changing: old))
+        let reopened = ExamPlanModel(study: try study()).mistakes
+        #expect(reopened.log == plan.mistakes.log)
+        entries = reopened.entries(exam.id)
+        #expect(entries.count == 2 && entries[1].id == old.id && entries[1].logged == old.logged && entries[1].reason == .reasoningSlip)
+        #expect(entries[1].note.count == MistakeLogModel.maximumNote)
+
+        #expect(reopened.delete(entries[0]) && reopened.countText(exam.id) == "1 mistake logged")
+        #expect(ExamPlanModel(study: try study()).mistakes.count(exam.id) == 1)
+    }
+
+    @Test func aDraftNeedsASectionAReasonAndATopicExceptInCARS() throws {
+        #expect(!MistakeDraft().isReady && !draft(.psychSoc, nil).isReady)
+        var draft = draft()
+        #expect(draft.isReady && draft.hasContent)
+        draft.reason = nil
+        #expect(!draft.isReady)
+        draft.reason = .didNotKnow
+        draft.section = .chemPhys
+        #expect(draft.topicID == "enzymes", "sections share topics")
+        draft.section = .cars
+        #expect(draft.topicID == nil && draft.isReady)
+        draft = MistakeDraft()
+        draft.section = .cars
+        #expect(!draft.hasContent, "a carried over section is nothing to lose")
+        let plan = try logged(study()).plan
+        #expect(!plan.mistakes.save(MistakeDraft(), to: plan.exams[0].id, on: plan.exams[0]) && plan.mistakes.log.mistakes.count == 1)
+    }
+
+    // MARK: Topics
+
+    @Test func everyTopicCanBeFoundInItsSections() throws {
+        let mistakes = ExamPlanModel(study: try study()).mistakes
+        let syllabus = try StarterBank(files: []).syllabus
+        let offered = ExamSection.allCases.flatMap { mistakes.groups(in: $0, examID: "none").flatMap(\.topics) }
+        #expect(Set(offered) == Set(syllabus.topics) && mistakes.groups(in: .cars, examID: "none").isEmpty)
+        // Amino acids belong to Bio/Biochem and are also listed under a Chem/Phys category.
+        for section in [ExamSection.bioBiochem, .chemPhys] {
+            #expect(mistakes.groups(in: section, examID: "none").contains { $0.topics.contains { $0.id == "amino_acids" } })
+        }
+        for topic in syllabus.topics {
+            #expect(mistakes.search(topic.name, in: .psychSoc).contains { $0.topics.contains(topic) }, "\(topic.name)")
+        }
+    }
+
+    @Test func searchTakesWordsInAnyOrderAndPutsTheSectionFirst() throws {
+        let mistakes = ExamPlanModel(study: try study()).mistakes
+        #expect(mistakes.search("ACIDS  amino", in: .bioBiochem).first?.topics.contains { $0.id == "amino_acids" } == true)
+        let elsewhere = mistakes.search("enzymes", in: .psychSoc)
+        #expect(elsewhere.map(\.name) == ["Other sections"] && elsewhere[0].topics.contains { $0.id == "enzymes" })
+        #expect(mistakes.search("enzymes", in: .bioBiochem).first?.name == "Bio/Biochem")
+        #expect(mistakes.search("zzz", in: .bioBiochem).isEmpty && mistakes.search("  ", in: .bioBiochem).isEmpty)
+    }
+
+    @Test func topicsAlreadyLoggedForTheExamComeFirst() throws {
+        let (plan, exam) = try logged(study())
+        let group = try #require(plan.mistakes.groups(in: .bioBiochem, examID: exam.id).first)
+        #expect(group.id == "logged" && group.topics.map(\.id) == ["enzymes"])
+        #expect(plan.mistakes.groups(in: .psychSoc, examID: exam.id).first?.id != "logged")
+        #expect(plan.mistakes.groups(in: .bioBiochem, examID: "other").first?.id != "logged")
+    }
+
+    // MARK: The exam's day
+
+    @Test func loggingOpensOnTheExamsOwnDayAtMidnight() throws {
+        let plan = ExamPlanModel(study: try study())
+        plan.add("Trial", on: day("2026-12-31"))
+        // 23:59 in New York, then midnight.
+        clock.date = try Date("2026-12-31T04:59:00Z", strategy: .iso8601)
+        plan.refresh()
+        #expect(!plan.canLogMistakes(plan.exams[0]))
+        clock.advance(minutes: 1)
+        plan.refresh()
+        #expect(plan.canLogMistakes(plan.exams[0]))
+        #expect(plan.mistakes.save(draft(), to: plan.exams[0].id, on: plan.exams[0]))
+        #expect(plan.mistakes.log.mistakes[0].logged.localDay == day("2026-12-31"))
+        clock.advance(days: 1)
+        plan.refresh()
+        #expect(plan.past.count == 1 && plan.canLogMistakes(plan.past[0]) && plan.mistakes.count(plan.past[0].id) == 1)
+    }
+
+    // MARK: Moving and deleting exams
+
+    @Test func deletingAnExamKeepsItsLogWithItsLatestNameAndDay() throws {
+        let (plan, exam) = try logged(study())
+        plan.rename(exam.id, "Trial A")
+        plan.move(exam.id, to: day("2026-12-28"))
+        #expect(plan.removedExams.isEmpty)
+        plan.delete(exam.id)
+        let removed = [ExamPlanModel.RemovedExam(id: exam.id, name: "Trial A", day: day("2026-12-28"))]
+        #expect(plan.removedExams == removed && plan.mistakes.count(exam.id) == 1)
+
+        let reopened = ExamPlanModel(study: try study())
+        #expect(reopened.exams.isEmpty && reopened.removedExams == removed)
+        let entry = try #require(reopened.mistakes.entries(exam.id).first)
+        #expect(reopened.mistakes.save(draft(note: "Changed"), to: exam.id, on: nil, changing: entry))
+        #expect(reopened.removedExams == removed && reopened.mistakes.entries(exam.id)[0].note == "Changed")
+        #expect(reopened.mistakes.deleteLog(of: exam.id) && reopened.removedExams.isEmpty)
+        #expect(ExamPlanModel(study: try study()).mistakes.log == MistakeLog())
+    }
+
+    @Test func movingAnExamToALaterDayKeepsItsLog() throws {
+        let (plan, exam) = try logged(study())
+        plan.move(exam.id, to: day("2027-01-30"))
+        #expect(!plan.canLogMistakes(plan.exams[0]) && plan.mistakes.count(exam.id) == 1 && plan.removedExams.isEmpty)
+        let reopened = ExamPlanModel(study: try study())
+        #expect(reopened.mistakes.count(exam.id) == 1 && reopened.mistakes.log.loggedTopics[0].examDay == day("2027-01-30"))
+    }
+
+    @Test func aPlanThatCannotBeReadLeavesTheLogInReach() throws {
+        let study = try study()
+        let id = try logged(study).exam.id
+        try study.store.saveSetting(ExamPlanModel.key, Data("not json".utf8))
+        let plan = ExamPlanModel(study: try self.study())
+        #expect(plan.isUnreadable && plan.removedExams.map(\.id) == [id])
+        plan.startNewPlan()
+        #expect(!plan.isUnreadable && plan.removedExams.map(\.name) == ["Trial"])
+    }
+
+    // MARK: Storage
+
+    @Test func aBackupCarriesTheLogAndAnOlderOneClearsIt() async throws {
+        let (source, target, older) = (try study("source"), try study("target"), try study("older"))
+        let saved = try logged(source)
+        let replaced = try logged(target)
+        func restore(_ from: StudyModel) async throws {
+            let file = folder.appending(path: UUID().uuidString)
+            try #require(from.store as? SQLiteStudyStore).writeBackup(to: file)
+            let model = BackupModel(study: target, folder: folder.appending(path: "work"))
+            await model.open(.success(file))
+            model.restore()
+            #expect(target.wasRestored && model.notice == nil)
+        }
+        try await restore(source)
+        #expect(!replaced.plan.mistakes.save(draft(), to: replaced.exam.id, on: replaced.exam), "a screen from before cannot write")
+        #expect(ExamPlanModel(study: target).mistakes.log == saved.plan.mistakes.log)
+        #expect(ExamPlanModel(study: try study("target")).mistakes.count(saved.exam.id) == 1)
+        try await restore(older)
+        #expect(ExamPlanModel(study: target).mistakes.log == MistakeLog())
+    }
+
+    @Test func erasingClearsTheLogAndALateSaveCannotBringItBack() throws {
+        let study = try study()
+        let (plan, exam) = try logged(study)
+        study.eraseEverything()
+        #expect(!plan.mistakes.save(draft(), to: exam.id, on: exam) && !plan.mistakes.deleteLog(of: exam.id))
+        #expect(try study.store.mistakeLog() == MistakeLog() && ExamPlanModel(study: study).removedExams.isEmpty)
+    }
+
+    @Test func aFailedSaveChangesNothingAndSaysSo() throws {
+        let study = try study()
+        let (plan, exam) = try logged(study)
+        let before = plan.mistakes.log
+        try Lock(folder.appending(path: "live.sqlite").path(percentEncoded: false)).hold {
+            #expect(!plan.mistakes.save(draft(), to: exam.id, on: exam))
+        }
+        #expect(study.saveFailed && plan.mistakes.log == before && plan.mistakes.save(draft(), to: exam.id, on: exam))
+    }
+}

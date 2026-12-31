@@ -72,6 +72,7 @@ final class ExamPlanModel {
     static let goalWindow = 14
 
     private let study: StudyModel
+    let mistakes: MistakeLogModel
     /// Erasing or restoring all data ends this model.
     @ObservationIgnored private let generation: Int
     private(set) var plan = ExamPlan()
@@ -82,6 +83,7 @@ final class ExamPlanModel {
 
     init(study: StudyModel) {
         self.study = study
+        mistakes = MistakeLogModel(study: study)
         generation = study.generation
         today = study.now().localDay
         do {
@@ -219,6 +221,7 @@ final class ExamPlanModel {
         var updated = plan
         change(&updated)
         setGoals(in: &updated)
+        defer { mistakes.keepUp(with: plan.exams) }
         guard always || updated != plan else { return true }
         do { try study.store.saveSetting(Self.key, JSONEncoder().encode(updated)) } catch {
             study.saveFailed = true

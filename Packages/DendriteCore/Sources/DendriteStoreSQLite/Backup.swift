@@ -20,8 +20,10 @@ public struct StudySummary: Hashable, Sendable {
     /// Fact cards the student rated.
     public var ratings = 0
     public var messages = 0
+    /// Questions logged as missed on practice exams.
+    public var mistakes = 0
     public var latestActivity: StudyMoment?
-    /// Study session and fact card records this version cannot read. They are kept but not shown.
+    /// Study session, fact card and exam mistake records this version cannot read. They are kept but not shown.
     public var unreadable = 0
 }
 
@@ -124,8 +126,11 @@ extension SQLiteStudyStore {
     }
 
     public func summary() throws -> StudySummary {
-        let (snapshot, messages, bank, facts) = try database.read { db in
-            (try Self.snapshot(db), try Row.fetchAll(db, sql: "SELECT * FROM messages").map(Self.message), try Self.bank(db), try Self.facts(db))
+        let (snapshot, messages, bank, facts, log) = try database.read { db in
+            (
+                try Self.snapshot(db), try Row.fetchAll(db, sql: "SELECT * FROM messages").map(Self.message), try Self.bank(db),
+                try Self.facts(db), try Self.mistakeLog(db)
+            )
         }
         var summary = StudySummary(messages: messages.count)
         for entry in StudyHistory(snapshot.observations).entries {
@@ -136,7 +141,8 @@ extension SQLiteStudyStore {
             case .retraction: break
             }
         }
-        summary.unreadable = bank.unreadable + facts.unreadable
+        summary.unreadable = bank.unreadable + facts.unreadable + log.unreadable
+        summary.mistakes = log.mistakes.count
         for review in facts.reviews {
             switch review.response {
             case .typed: summary.answers += 1
@@ -146,7 +152,8 @@ extension SQLiteStudyStore {
         }
         summary.answers += bank.uses.count { $0.optionID != nil }
         summary.latestActivity = (snapshot.observations.map(\.recorded) + messages.map(\.sent) + bank.uses.map(\.used) + bank.flags.values.filter { $0 != BankSnapshot.unknownTime }
-            + facts.reviews.map(\.moment) + facts.marks.values.flatMap(\.values).filter { $0 != BankSnapshot.unknownTime })
+            + facts.reviews.map(\.moment) + facts.marks.values.flatMap(\.values).filter { $0 != BankSnapshot.unknownTime }
+            + log.mistakes.map(\.logged))
             .max { $0.millisecondsSince1970 < $1.millisecondsSince1970 }
         return summary
     }
@@ -181,8 +188,17 @@ extension SQLiteStudyStore {
         guard try !Schema.migrator.hasBeenSuperseded(db) else { throw BackupError.newerVersion }
 
         // It must have exactly the tables and columns this app makes: no views, triggers or computed columns.
+        // Earlier migrations it skipped are skipped here too, since one can ship after a later one has already been applied.
         let expected = try DatabaseQueue()
-        try Schema.migrator.migrate(expected, upTo: Schema.migrator.migrations.last(where: applied.contains)!)
+        let known = Schema.migrator.migrations
+        let last = known.lastIndex(where: applied.contains)!
+        try expected.write { db in
+            try db.execute(sql: "CREATE TABLE grdb_migrations (identifier TEXT NOT NULL PRIMARY KEY)")
+            for skipped in known[..<last] where !applied.contains(skipped) {
+                try db.execute(sql: "INSERT INTO grdb_migrations VALUES (?)", arguments: [skipped])
+            }
+        }
+        try Schema.migrator.migrate(expected, upTo: known[last])
         let tables = try expected.read { try String.fetchAll($0, sql: "SELECT name FROM sqlite_master WHERE type = 'table'") }
         let checks = ["SELECT type, name, tbl_name, rootpage > 0 FROM sqlite_master"] + tables.map {
             "SELECT name, type, \"notnull\", pk, hidden FROM pragma_table_xinfo('\($0)')"
@@ -200,9 +216,10 @@ extension SQLiteStudyStore {
     static let years: ClosedRange<Int64> = -62_135_596_800_000...253_402_300_799_999
 
     /// SQLite lets any column hold any type, and reading a record assumes the declared one.
-    /// The question bank and fact cards are left out: `bank` and `facts` check each row, so a bad one cannot cost the student the whole backup.
+    /// The question bank, fact cards and exam mistakes are left out: `bank`, `facts` and `mistakeLog` check each row, so a bad one
+    /// cannot cost the student the whole backup.
     private static func checkContents(_ db: Database) throws {
-        for (table, _, _) in Schema.contents where !table.hasPrefix("bank_") && !table.hasPrefix("fact_") {
+        for (table, _, _) in Schema.contents where !["bank_", "fact_", "mistake_"].contains(where: table.hasPrefix) {
             let wrong = try Row.fetchAll(db, sql: "SELECT name, type, \"notnull\" OR pk AS required FROM pragma_table_xinfo(?)", arguments: [table])
                 .map { row in
                     let name: String = row["name"], type: String = row["type"], required: Bool = row["required"]

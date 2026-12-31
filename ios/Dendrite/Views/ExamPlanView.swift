@@ -5,7 +5,7 @@ import SwiftUI
 struct ExamPlanSheet: View {
     let plan: ExamPlanModel
     let navigation: Navigation
-    private enum Page: Hashable { case add, exam(String) }
+    enum Page: Hashable { case add, exam(String), mistakes(String) }
     @Environment(\.dismiss) private var dismiss
     @State private var path: [Page] = []
     @State private var confirmsNewPlan = false
@@ -14,6 +14,7 @@ struct ExamPlanSheet: View {
         NavigationStack(path: $path) {
             Form {
                 if plan.isUnreadable { unreadable } else { exams }
+                RemovedExamLogs(plan: plan)
             }
             .navigationTitle("Practice exams").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
@@ -21,6 +22,7 @@ struct ExamPlanSheet: View {
                 switch page {
                 case .add: AddExams(plan: plan)
                 case .exam(let id): ExamDetail(plan: plan, id: id, open: open)
+                case .mistakes(let id): MistakesPage(plan: plan, examID: id)
                 }
             }
         }
@@ -33,7 +35,7 @@ struct ExamPlanSheet: View {
             Button("Start a new plan", role: .destructive) { confirmsNewPlan = true }
                 .confirmationDialog("Replace the plan that can’t be read?", isPresented: $confirmsNewPlan, titleVisibility: .visible) {
                     Button("Start a new plan", role: .destructive) { plan.startNewPlan() }
-                } message: { Text("This deletes the saved exams and goals. Your study history stays.") }
+                } message: { Text("This deletes the saved exams and goals. Your study history and logged mistakes stay.") }
         }
     }
 
@@ -61,7 +63,7 @@ struct ExamPlanSheet: View {
         NavigationLink(value: Page.exam(exam.id)) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: exam.name).font(.body.weight(.semibold))
-                Text([exam.day.withWeekday, plan.countdown(to: exam.day)].compactMap { $0 }.joined(separator: " · ")).font(.subheadline).foregroundStyle(Color.quiet)
+                Text([exam.day.withWeekday, plan.countdown(to: exam.day), plan.mistakes.countText(exam.id)].compactMap { $0 }.joined(separator: " · ")).font(.subheadline).foregroundStyle(Color.quiet)
                 Notices(plan.notices(for: exam.day, except: exam.id))
             }
             .padding(.vertical, 4)
@@ -154,13 +156,13 @@ private struct ExamDetail: View {
                     LabeledContent(exam.day.weekday, value: plan.countdown(to: exam.day) ?? "Past")
                     Notices(plan.notices(for: exam.day, except: id))
                 }
-                // A later exam review belongs here, for exams that have passed.
+                MistakeSection(plan: plan, exam: exam)
                 GoalSection(plan: plan, exam: exam, open: open)
                 Section {
                     Button("Delete exam", role: .destructive) { confirmsDelete = true }
                         .confirmationDialog("Delete \(exam.name)?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                             Button("Delete exam", role: .destructive) { plan.delete(id); dismiss() }
-                        } message: { Text("Its goals are deleted too. Your answers stay in your history.") }
+                        } message: { Text("Its goals are deleted too. Your answers stay in your history." + (plan.mistakes.count(id) > 0 ? " The mistakes you logged are kept, and stay listed under Practice exams." : "")) }
                 }
             }
         }
