@@ -100,11 +100,23 @@ Environment: the owner's iPad Pro 11-inch (M5), iPadOS 27.2.1, ChatGPT Pro, live
 
 All three requests used `gpt-6.3-astra` and completed in about 2 to 5 s. Sign-in took 16 s from tap to saved tokens. The callback included a matching `iss`, which OpenAI's documented example omits.
 
-The test app was later deleted from the owner's iPad. Its code moved into the student app, where the three unconfirmed checks will be done.
+The test app was later deleted from the owner's iPad. Its code moved into the student app, where the unconfirmed checks were done.
+
+## Version 0.1 on the owner's iPad, 2026-12-30
+
+Environment: the same iPad and iPadOS 27.2.1, a Debug build of the student app in Live mode, live OpenAI service. The owner ran each check by hand and reported that all passed. No log was collected.
+
+| Check | Result |
+|---|---|
+| Connect ChatGPT from the student app | Pass |
+| Ask about an attached screenshot; the answer matches the image | Pass |
+| Still connected after closing and reopening the app | Pass |
+| Scratchpad ink with Apple Pencil, kept through rotation | Pass |
+| Disconnect | Pass in the app; revocation was not checked separately on OpenAI's side |
 
 ### Still unknown
 
 - The student's iPad, iPadOS version and plan. Plus has a five-hour usage limit that Pro does not.
-- Real token expiry, refresh and revocation.
+- Real token expiry and refresh, and whether OpenAI rejects a token after Disconnect.
 - Whether the listener survives a real suspension. Tests stop it on purpose.
 - Whether OpenAI's preview flow changes. Recheck its pages before release.

@@ -8,8 +8,8 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 
 | Area | State | Read |
 |---|---|---|
-| ChatGPT sign-in | Worked live on the owner's iPad in the earlier test app, including streaming and structured output. A few checks remain, listed below. | [Results](tasks/000-results.md), [contract](tasks/000-contract.md) |
-| Student app, version 0.1 | Today, Tutor, Recall and Progress work in the simulator with a fake provider. Never run on an iPad or with live ChatGPT. | [App](../ios/README.md), [design notes](design/README.md) |
+| ChatGPT sign-in | Works live on the owner's iPad, including streaming, images, relaunch and disconnect. The student's iPad and plan are untested. | [Results](tasks/000-results.md), [contract](tasks/000-contract.md) |
+| Student app, version 0.1 | Today, Tutor, Recall and Progress work. Runs on the owner's iPad with live ChatGPT and Apple Pencil. | [App](../ios/README.md), [design notes](design/README.md) |
 | Core logic and storage | Used by the app; tested on macOS and in the simulator | [Package](../Packages/DendriteCore) |
 | Amino acid deck | 20 structures and 40 code cards. Fact-checked, but stays "pending human review" until the student has used it. | [Deck](../curriculum/amino_acids.json), [drawings](../curriculum/amino_acid_structures.json), [review sheet](../curriculum/amino_acids_review.md) |
 | Backup export and import | Not built; the rehearsal needs it | [Task](tasks/001-release.md) |
@@ -20,19 +20,14 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 
 ## Finish the sign-in checks
 
-The test app is gone from the owner's iPad, so do these in version 0.1. They need the owner and an iPad:
+The owner's iPad passed every check in version 0.1. What remains is to repeat the sign-in on the student's iPad and plan. Get the student's agreement first, because it registers an app on their account.
 
-1. Connect, relaunch, and confirm it is still connected.
-2. Ask a question with a screenshot and confirm the answer is about that image.
-3. Tap Disconnect and confirm that access was revoked.
-4. Repeat the sign-in on the student's iPad and plan. Get the student's agreement first, because it registers an app on their account.
-
-Record each in [the results](tasks/000-results.md). The owner's approval covered one live test on their own account. Ask before any other live sign-in or registration.
+Record it in [the results](tasks/000-results.md). The owner's approval covered one live test on their own account. Ask before any other live sign-in or registration.
 
 ## Next work
 
 1. **TestFlight rehearsal** as soon as enrollment is done. Choose the permanent bundle ID and build backup export first. It needs the student's iPad, which is available only for a short time, so it comes before more features.
-2. **Run version 0.1 on an iPad** with an Apple Pencil, VoiceOver and a hardware keyboard.
+2. **Test version 0.1** with VoiceOver, a hardware keyboard and iPadOS 17.
 3. **Minimal CI**, running the commands below.
 
 ## Decisions already made
@@ -49,6 +44,7 @@ Record each in [the results](tasks/000-results.md). The owner's approval covered
 
 ## Traps when building the app
 
+- A free Personal Team build stops opening after 7 days. Give it a temporary bundle ID, so the permanent one stays free for the paid team.
 - Name nothing `Observation` in the package: it clashes with Swift's `@Observable`. The core type is `StudyObservation`.
 - `PKCanvasView`'s `.default` drawing policy ignores fingers unless a tool picker is showing. `InkPad` reads the iPad's Pencil setting instead.
 - The app allows one window. Two would each hold their own lesson and ink and overwrite each other.
