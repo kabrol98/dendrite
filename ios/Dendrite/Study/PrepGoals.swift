@@ -125,7 +125,8 @@ extension StudyModel {
         // Once the exam is over, time alone must not finish a goal.
         let isOver = now().localDay > day
         return GoalProgress(done: min(state.right.count, check.needed), needed: check.needed,
-                            missing: isOver ? 0 : max(0, check.needed - state.right.count - state.open.count), wasFinished: goal.isTicked)
+                            missing: isOver ? 0 : max(0, check.needed - state.right.count - state.open.count),
+                            wasFinished: goal.isTicked && (isOver || goal.isLowered != true))
     }
 
     /// `nil` if the answers it needs cannot be read.
@@ -352,8 +353,8 @@ extension ExamPlanModel {
         let progress = progress(of: goal, in: exam), place = GoalPlace(rawValue: check.place)
         if progress.isUnreadable { return GoalStep(note: progress.isDone ? nil : Self.unreadableNote) }
         guard let state = study.goalState(check, before: exam.day, in: record) else { return GoalStep() }
-        let why = Self.phrase(state.reasons, place)
-        if progress.isClosed { return GoalStep(note: "Nothing is left to do for this goal. \(place == .factCards ? "Its cards" : "Its questions") \(why).") }
+        let isOne = check.items.count == 1, why = Self.phrase(state.reasons, place, isOne: progress.isClosed && isOne)
+        if progress.isClosed { return GoalStep(note: "Nothing is left to do for this goal. Its \(place == .factCards ? "card" : "question")\(isOne ? "" : "s") \(why).") }
         if progress.isDone { return GoalStep(note: progress.missing > 0 && progress.done < progress.needed ? "The rest \(why)." : nil) }
         guard let place else { return GoalStep(note: "This goal is from another version of Dendrite.") }
         if isRestDay, study.addsNewWork(check) {
@@ -369,12 +370,12 @@ extension ExamPlanModel {
         return step
     }
 
-    private static func phrase(_ reasons: Set<GoalState.Reason>, _ place: GoalPlace?) -> String {
+    private static func phrase(_ reasons: Set<GoalState.Reason>, _ place: GoalPlace?, isOne: Bool) -> String {
         GoalState.Reason.allCases.filter(reasons.contains).map { reason in
             switch reason {
-            case .hidden: place == .factCards ? "were hidden, skipped or withdrawn" : "were hidden or withdrawn"
-            case .settled: "no longer need an answer"
-            case .afterExam: "aren’t due again until after the exam"
+            case .hidden: (isOne ? "was " : "were ") + (place == .factCards ? "hidden, skipped or withdrawn" : "hidden or withdrawn")
+            case .settled: "no longer need\(isOne ? "s" : "") an answer"
+            case .afterExam: "\(isOne ? "isn’t" : "aren’t") due again until after the exam"
             }
         }.joined(separator: ", or ")
     }
@@ -389,7 +390,9 @@ extension ExamPlanModel {
             let isAhead = due.contains { schedule.lastReviewed($0)!.millisecondsSince1970 > now.millisecondsSince1970 }
             return GoalStep(note: isAhead ? "The iPad’s date or time is earlier than your last answers, so new ones don’t count yet." : "You saw the rest a few hours ago. They count again later today.")
         }
-        return GoalStep(note: pending.allSatisfy { now.localDay.adding(days: $0.daysUntilDue(at: now)) > day } ? "The rest come back after the exam." : "The rest come back on a later day.")
+        let days = pending.map { $0.daysUntilDue(at: now) }
+        if days.allSatisfy({ now.localDay.adding(days: $0) > day }) { return GoalStep(note: "The rest come back after the exam.") }
+        return GoalStep(note: days.allSatisfy { $0 == 1 } ? "The rest come back tomorrow." : "The rest come back on a later day.")
     }
 
     private func sessionStep(_ place: GoalPlace, _ open: Set<String>, _ day: LocalDay) -> GoalStep {

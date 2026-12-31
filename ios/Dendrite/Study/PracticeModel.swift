@@ -143,7 +143,15 @@ final class PracticeModel {
     /// The app came to the front, or the day changed.
     func refresh() {
         now = study.now()
+        finishIfUsedUp()
         if isOnScreen, !isCovered, session?.ended == nil, runningSince == nil { runningSince = uptime() }
+    }
+
+    /// A session never repeats a question, so one with nothing left cannot ask what is due on a later day. A new one can.
+    private func finishIfUsedUp() {
+        guard screen == .outOfQuestions(reviews: 0), let session, dueCount > 0,
+              now.days(since: bank.uses(in: session.id).map(\.used).max { $0.millisecondsSince1970 < $1.millisecondsSince1970 } ?? session.started) != 0 else { return }
+        finish()
     }
 
     /// Time away from the session does not count.

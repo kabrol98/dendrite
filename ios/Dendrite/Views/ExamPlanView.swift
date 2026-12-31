@@ -241,6 +241,7 @@ private struct GoalSection: View {
         if exam.hasSuggestions {
             return "Suggested goals come from your saved answers and check themselves off as you practice. Shown answers don’t count. Hints count only for finishing a lesson."
         }
+        if !isNext, let earlier = plan.examJustBefore(exam) { return "No goals are suggested for this exam, because it is so soon after \(earlier.name)." }
         guard isNext, exam.day.days(since: plan.today) <= ExamPlanModel.goalWindow else {
             return "Suggested goals appear when this is your next exam and it is \(ExamPlanModel.goalWindow) days away or less."
         }

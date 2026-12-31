@@ -221,7 +221,7 @@ import Testing
         #expect(try progress(models, .missedQuestions).isDone, "it was right when it was given")
         models.practice.bringBack(items[0])
         models.practice.bringBack(items[1])
-        #expect(try progress(models, .missedQuestions).isDone && progress(launch(), .missedQuestions).isDone, "a finished goal stays finished")
+        #expect(try progress(models, .missedQuestions) == .init(done: 1, needed: 2) && progress(launch(), .missedQuestions) == .init(done: 1, needed: 2), "it was done only because one was hidden")
         #expect(models.exams.next?.goals.map(\.title) == exam.goals.map(\.title) && models.exams.next?.goals.map(\.check) == exam.goals.map(\.check))
     }
 
@@ -233,7 +233,7 @@ import Testing
         let (goal, exam) = try goal(models, .missedQuestions), total = exam.goals.count
         models.practice.hide(try #require(goal.check?.items.first))
         #expect(try progress(models, .missedQuestions).isClosed && !progress(models, .missedQuestions).isDone && models.exams.goalCount(exam).total == total - 1)
-        #expect(try step(models, .missedQuestions).title == nil && step(models, .missedQuestions).note?.contains("hidden") == true)
+        #expect(try step(models, .missedQuestions).title == nil && step(models, .missedQuestions).note == "Nothing is left to do for this goal. Its question was hidden or withdrawn.")
     }
 
     @Test func aTopicThatRunsOutIsHandled() throws {
@@ -247,7 +247,7 @@ import Testing
         clock.advance(days: 1)
         #expect(try step(models, place).title == "Practice this topic")
         try session(models, "transcription", [true])
-        #expect(try progress(models, place) == .init(done: 1, needed: 2, missing: 1, wasFinished: true))
+        #expect(try progress(models, place) == .init(done: 1, needed: 2, missing: 1) && progress(models, place).isDone)
     }
 
     @Test func aQuestionSettledBeforeTheGoalIsNotLeftForIt() throws {
@@ -445,6 +445,90 @@ import Testing
         #expect(models.exams.goalCount(try #require(models.exams.next)).total == 0)
     }
 
+    @Test func undoingLooksWrongReopensTheGoal() throws {
+        let models = try launch()
+        try session(models, "enzymes", [false, false])
+        clock.advance(days: 1)
+        models.exams.add("Trial", on: day("2027-01-02"))
+        models.practice.startReview()
+        models.practice.answer(try #require(models.practice.question).content.keyID)
+        models.practice.next()
+        let content = try #require(models.practice.question).content
+        models.practice.hide(content.id)
+        #expect(try progress(models, .missedQuestions).isDone)
+        models.practice.undoHide()
+        models.practice.answer(content.options.first { $0.id != content.keyID }!.id)
+        #expect(try !progress(models, .missedQuestions).isDone && !progress(launch(), .missedQuestions).isDone)
+        #expect(models.exams.next.map(models.exams.goalCount)?.done == 0)
+    }
+
+    @Test func undoingIWasRightReopensTheGoal() throws {
+        try onSevenDays("1A.t0")
+        try onSevenDays("1A.t1")
+        let models = try launch(cards: 2)
+        models.exams.add("Trial", on: day("2027-01-04"))
+        clock.advance(minutes: 1)
+        models.facts.refresh()
+        models.facts.text = "Zymogen"
+        models.facts.check()
+        models.facts.next()
+        models.facts.text = "other"
+        models.facts.check()
+        models.facts.claim()
+        #expect(try progress(models, .factCards).isDone)
+        models.facts.takeBackClaim(on: "1A.t1")
+        #expect(try !progress(models, .factCards).isDone && !progress(launch(cards: 2), .factCards).isDone)
+        #expect(try step(models, .factCards).note == "The rest come back tomorrow.")
+    }
+
+    @Test func aLoweredGoalStaysDoneOnceTheExamIsOver() throws {
+        let models = try launch()
+        try session(models, "enzymes", [false, false])
+        clock.advance(days: 1)
+        models.exams.add("Trial", on: day("2027-01-09"))
+        let id = try #require(models.exams.next).id, items = try #require(goal(models, .missedQuestions).goal.check?.items)
+        try session(models, nil, [true])
+        for item in items { models.practice.hide(item) }
+        // Not opened again until after the exam.
+        clock.advance(days: 20)
+        let later = try launch()
+        for item in items { later.practice.bringBack(item) }
+        let exam = try #require(later.exams.exam(id)), goal = try #require(exam.goals.first { $0.check?.place == GoalPlace.missedQuestions.rawValue })
+        #expect(later.exams.progress(of: goal, in: exam).isDone)
+    }
+
+    @Test func aUsedUpReviewMakesWayWhenQuestionsAreDueAgain() throws {
+        let models = try launch()
+        try session(models, "enzymes", [false, false])
+        clock.advance(days: 1)
+        models.exams.add("Trial", on: day("2027-01-09"))
+        models.practice.startReview()
+        for _ in 0..<2 {
+            let content = try #require(models.practice.question).content
+            models.practice.answer(content.options.first { $0.id != content.keyID }!.id)
+            models.practice.next()
+        }
+        #expect(models.practice.screen == .outOfQuestions(reviews: 0))
+        models.practice.refresh()
+        #expect(models.practice.screen == .outOfQuestions(reviews: 0), "nothing is due on the same day")
+        clock.advance(days: 1)
+        models.practice.refresh()
+        #expect(models.practice.screen == .report && models.practice.report?.items.count == 2)
+        #expect(TodayStep.next(lessons: [], sessions: models.practice, facts: models.facts, examLog: models.examLog) == .reviewMissed(2))
+        #expect(try step(models, .missedQuestions).title == "Review missed questions")
+        models.practice.startReview()
+        #expect(models.practice.question != nil)
+    }
+
+    @Test func anExamTooSoonAfterAnotherSaysItGetsNoGoals() throws {
+        let models = try launch()
+        for date in ["2027-01-05", "2027-01-07", "2027-01-10"] { models.exams.add(date, on: day(date)) }
+        #expect(models.exams.exams.map { models.exams.examJustBefore($0)?.name } == [nil, "2027-01-05", nil])
+        clock.advance(days: 8)
+        models.exams.refresh()
+        #expect(models.exams.exam(models.exams.exams[1].id)?.hasSuggestions == false)
+    }
+
     /// Also when noting it right after the answer failed.
     @Test(arguments: [true, false]) func movingTheExamEarlierKeepsAFinishedGoal(isNoted: Bool) throws {
         let models = try launch()
@@ -478,7 +562,8 @@ import Testing
                 for goal in exam.goals where goal.check != nil {
                     let progress = models.exams.progress(of: goal, in: exam), step = models.exams.step(for: goal, in: exam)
                     if finished.contains(goal.id) { #expect(progress.isDone, "\(goal.title) un-finished: \(progress) after \(trail.suffix(6))") }
-                    if progress.isDone { finished.insert(goal.id) } else { #expect(step.title != nil || step.note != nil, "\(goal.title): \(trail.suffix(6))") }
+                    if progress.done >= progress.needed { finished.insert(goal.id) }
+                    if !progress.isDone { #expect(step.title != nil || step.note != nil, "\(goal.title): \(trail.suffix(6))") }
                 }
             }
         }

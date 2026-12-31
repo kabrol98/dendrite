@@ -42,9 +42,16 @@ struct PrepGoal: Codable, Equatable, Identifiable {
     var why = ""
     /// `nil` for the student's own goals, which are ticked by hand.
     var check: Check?
-    /// For a suggested goal, that it was finished once. It then stays finished, whatever is hidden, corrected or moved later.
+    /// For a suggested goal, that it was finished once. It then stays finished, whatever is hidden, corrected or moved later, unless `isLowered`.
     var isTicked = false
+    /// Finished with fewer than `needed`, because the rest were out of reach. Until the exam is over it reopens if they can count again, as after Undo.
+    var isLowered: Bool?
     var isDismissed = false
+}
+
+private extension PrepGoal {
+    /// Suggested, and not finished for good.
+    var canChange: Bool { check != nil && (!isTicked || isLowered == true) }
 }
 
 /// Saves a day as `yyyy-MM-dd`, so travel never moves it. A date that does not exist fails to load.
@@ -122,6 +129,11 @@ final class ExamPlanModel {
     /// Latest first.
     var past: [PracticeExam] { exams.filter { $0.day < today }.reversed() }
     func exam(_ id: String) -> PracticeExam? { plan.exams.first { $0.id == id } }
+
+    /// An exam so close before this one that every day between them is without new goals, so this one never gets any.
+    func examJustBefore(_ exam: PracticeExam) -> PracticeExam? {
+        exams.prefix { $0.id != exam.id }.last.flatMap { exam.day.days(since: $0.day) <= 2 ? $0 : nil }
+    }
 
     var mcatDay: LocalDay? { LocalDay(study.preferences.examDay) }
     func moveMCAT(to day: LocalDay) {
@@ -276,12 +288,15 @@ final class ExamPlanModel {
         return GoalRecord(bank: sessions.bank, facts: facts.schedule.map { .schedule($0) } ?? .none)
     }
 
-    /// Notes each goal that is finished now.
+    /// Notes each goal that is finished now. One finished with all it first asked for is never looked at again.
     private func finishGoals(in plan: inout ExamPlan) {
-        for index in plan.exams.indices where plan.exams[index].day >= today && plan.exams[index].goals.contains(where: { $0.check != nil && !$0.isTicked }) {
+        for index in plan.exams.indices where plan.exams[index].day >= today && plan.exams[index].goals.contains(where: \.canChange) {
             let (day, record) = (plan.exams[index].day, record)
-            for goal in plan.exams[index].goals.indices where plan.exams[index].goals[goal].check != nil && !plan.exams[index].goals[goal].isTicked {
-                plan.exams[index].goals[goal].isTicked = study.progress(of: plan.exams[index].goals[goal], before: day, in: record).isDone
+            for goal in plan.exams[index].goals.indices where plan.exams[index].goals[goal].canChange {
+                let progress = study.progress(of: plan.exams[index].goals[goal], before: day, in: record)
+                guard !progress.isUnreadable else { continue }
+                plan.exams[index].goals[goal].isTicked = progress.isDone
+                plan.exams[index].goals[goal].isLowered = progress.isDone && progress.done < progress.needed ? true : nil
             }
         }
     }
