@@ -8,27 +8,24 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 
 | Area | State | Read |
 |---|---|---|
-| ChatGPT sign-in | Works live on the owner's iPad, including streaming, images, relaunch and disconnect. The student's iPad and plan are untested. | [Results](tasks/000-results.md), [contract](tasks/000-contract.md) |
-| Student app, version 0.1 | Today, Tutor, Recall and Progress work. Runs on the owner's iPad with live ChatGPT and Apple Pencil. | [App](../ios/README.md), [design notes](design/README.md) |
+| ChatGPT sign-in | Works live on the owner's iPad (Pro) and the student's iPad (Plus). | [Results](tasks/000-results.md), [contract](tasks/000-contract.md) |
+| Student app, version 0.1 | Today, Tutor, Recall and Progress work. Runs on both iPads with live ChatGPT. | [App](../ios/README.md), [design notes](design/README.md) |
 | Core logic and storage | Used by the app; tested on macOS and in the simulator | [Package](../Packages/DendriteCore) |
 | Amino acid deck | 20 structures and 40 code cards. Fact-checked, but stays "pending human review" until the student has used it. | [Deck](../curriculum/amino_acids.json), [drawings](../curriculum/amino_acid_structures.json), [review sheet](../curriculum/amino_acids_review.md) |
-| Backup export and import | Works in the simulator through the system file dialogs, including after a reinstall. Not yet tried on an iPad. | [Stored data](../ios/README.md#stored-data) |
+| Backup export and import | Saving and restoring work on an iPad. Restoring after a reinstall has only been tried in the simulator, and restoring under another bundle ID is untested. | [Stored data](../ios/README.md#stored-data) |
 | TestFlight rehearsal | Not started; waiting on Apple Developer enrollment | [Task](tasks/001-release.md) |
-| CI | None | |
+| CI | Runs the tests and an unsigned Release build on every pull request | [Workflow](../.github/workflows/tests.yml) |
 
 `ios/` is the student app. It grew out of the sign-in test app and keeps that code in `SignIn/`. `spikes/loopback/` is the earlier callback test, kept only for repeating it on another iPad.
 
-## Finish the sign-in checks
+## Sign-in checks
 
-The owner's iPad passed every check in version 0.1. What remains is to repeat the sign-in on the student's iPad and plan. Get the student's agreement first, because it registers an app on their account.
-
-Record it in [the results](tasks/000-results.md). The owner's approval covered one live test on their own account. Ask before any other live sign-in or registration.
+Done on both iPads. [The results](tasks/000-results.md) list what is still unknown. Ask before any other live sign-in or registration.
 
 ## Next work
 
-1. **TestFlight rehearsal** as soon as enrollment is done. Choose the permanent bundle ID and try a backup and restore on an iPad first. It needs the student's iPad, which is available only for a short time, so it comes before more features.
+1. **TestFlight rehearsal** as soon as enrollment is done. Move the history from the test build with a backup. It needs the student's iPad, which is available only for a short time, so it comes before more features.
 2. **Test version 0.1** with VoiceOver, a hardware keyboard and iPadOS 17.
-3. **Minimal CI**, running the commands below.
 
 ## Decisions already made
 

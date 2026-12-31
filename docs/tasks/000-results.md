@@ -1,6 +1,6 @@
 # Spike 000 results
 
-**Status, 2026-12-30:** a physical iPad signed in with ChatGPT and streamed answers using the owner's Pro plan, with no server or API key. Staying signed in after a relaunch, disconnecting, and the student's own iPad and plan are not confirmed yet, so the final GO is still open. See [Step B live run](#step-b-live-run-2026-12-30).
+**Status, 2026-12-30: GO.** ChatGPT sign-in and tutor answers work on the owner's iPad with a Pro plan and on the student's iPad with a Plus plan, with no server or API key. See [the student's iPad](#student-app-on-the-students-ipad-2026-12-30) and [what is still unknown](#still-unknown).
 
 ## Step A: loopback callback, 2026-12-30
 
@@ -114,9 +114,21 @@ Environment: the same iPad and iPadOS 27.2.1, a Debug build of the student app i
 | Scratchpad ink with Apple Pencil, kept through rotation | Pass |
 | Disconnect | Pass in the app; revocation was not checked separately on OpenAI's side |
 
+## Student app on the student's iPad, 2026-12-30
+
+Environment: iPad Air 11-inch (M4), iPadOS 27.2.1, ChatGPT Plus, live OpenAI service. A Release build signed with a free Personal Team, installed over USB. The student signed in with their own account.
+
+The owner was given the checks below and reported that everything worked, without separate results or a log.
+
+- Connect ChatGPT from the student app
+- Ask the tutor a question, and one with a screenshot
+- Still connected after closing and reopening the app, with the conversation kept
+- Save a backup through the system file dialog
+
 ### Still unknown
 
-- The student's iPad, iPadOS version and plan. Plus has a five-hour usage limit that Pro does not.
+- How the app behaves when a Plus plan reaches its five-hour usage limit. Pro does not have that limit.
+- Restoring a backup into an app with another bundle ID. The owner restored one on their own iPad into the same app, and it worked.
 - Real token expiry and refresh, and whether OpenAI rejects a token after Disconnect.
 - Whether the listener survives a real suspension. Tests stop it on purpose.
 - Whether OpenAI's preview flow changes. Recheck its pages before release.
