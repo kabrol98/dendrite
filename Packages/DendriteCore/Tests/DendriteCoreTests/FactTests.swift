@@ -535,7 +535,7 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         ("the A site", "A site"), ("A site", "a site"), ("A band", "A band"),
         // The same number and unit.
         (".2", "0.2"), ("0.20", "0.2"), ("20.0%", "20%"), ("42.0 percent", "42%"), ("-70.0", "-70"), ("4.0", "4"), ("500.0 N", "500 N"), ("4,200.0 J", "4,200 J"), ("0.4", "0.40"), ("-.5", "-0.5"),
-        ("2.00 × 10⁸", "2 × 10⁸"), ("4.2 liter/min", "4.2 L/min"), ("4.2 litres per minute", "4.2 L/min"), ("5.7 kilojoules per mole", "5.7 kJ/mol"), ("-30.5 kj mol^-1", "-30.5 kJ/mol"),
+        ("2.00 × 10⁸", "2 × 10⁸"), ("4.2 liter/min", "4.2 L/min"), ("4.2 L min⁻¹", "4.2 L/min"), ("0.4 moles/L", "0.4 mol/L"), ("0.4 mol L^-1", "0.4 mol/L"), ("4.2 litres per minute", "4.2 L/min"), ("5.7 kilojoules per mole", "5.7 kJ/mol"), ("-30.5 kj mol^-1", "-30.5 kJ/mol"),
         ("-30.5 kJ mol⁻¹", "-30.5 kJ/mol"), ("-30.5 kJ mol-1", "-30.5 kJ/mol"), ("-3.4 electron volts", "-3.4 eV"), ("2×10^8 meters per second", "2 × 10⁸ m/s"), ("0 m s⁻¹", "0 m/s"),
         ("about -30.5", "-30.5"), ("~2.5", "2.5"), ("approximately 7 rounds", "7 rounds"), ("—30.5", "-30.5"), ("— 1", "-1"), ("2 uF", "2 µF"), ("109.5 degrees", "109.5°"),
     ]) func theSameAnswerWrittenAnotherWayIsRight(_ typed: String, _ answer: String) throws {
@@ -560,6 +560,11 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         ("phosphotriester", "phosphodiester"), ("phosphoester", "phosphodiester"), ("phosphotriester bond", "phosphodiester bond"), ("phosphomonoester", "phosphodiester"),
         ("hexadecenoic acid", "hexadecanoic acid"), ("heptadecanoic acid", "hexadecanoic acid"), ("tetradecanoic acid", "hexadecanoic acid"), ("trisaccharide", "disaccharide"), ("triploid", "diploid"),
         ("2 picofarads", "2 microfarads"), ("2 nanofarads", "2 microfarads"), ("15 decimeters", "15 centimeters"), ("5 megajoules", "5 kilojoules"), ("5 joules", "5 kilojoules"),
+        // Another prefix or ending.
+        ("diabatic", "adiabatic"), ("sphinganine", "sphingosine"), ("keratan", "keratin"), ("racemase", "racemate"), ("glocalization", "globalization"), ("epigenesis", "epigenetics"),
+        ("inductivity", "conductivity"), ("nociception", "nociceptor"), ("hypothalamic", "hypothalamus"), ("niacinamidase", "niacinamide"), ("peptidoglycanase", "peptidoglycan"), ("cohost", "cohort"),
+        ("glycosin", "glycoside"), ("thymol", "thymine"), ("cytosol", "cytosine"), ("isocitrase", "isocitrate"), ("pyruvase", "pyruvate"), ("aldosterol", "aldosterone"), ("riboflavone", "riboflavin"),
+        ("anharmonic", "harmonic"), ("nonsense", "sense"), ("apolar", "polar"), ("albuminase", "albuminate"), ("biogenetics", "biogenesis"),
         ("isotype", "isotope"), ("fluorene", "fluorine"), ("fluoride", "fluorine"), ("chloride", "chlorine"), ("x-4", "x4"), ("x -4", "x4"), ("biliary", "ciliary"), ("glucosidic", "glycosidic"),
         // Numbers and units again.
         ("0.02", "0.2"), ("20", "2.0"), ("4.05", "4.5"), ("40", "4.0"), ("4.01", "4"), ("—30.5", "30.5"), ("about 31", "30.5"), ("about -4", "4"), ("0.4 meters", "0.4 M"), ("2 newtons", "2 N"), ("12 centimeters", "12 cM"),
@@ -644,6 +649,34 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         }
     }
 
+    /// One slip in each longer word of every typed answer: a letter lost, doubled, swapped with the next, or a wrong vowel.
+    /// Most must still be right, however strict the rules for other terms become.
+    @Test func ordinarySlipsAreStillRight() throws {
+        var right = 0, unclear = 0, wrong: [String] = []
+        let targets = Set(library.cards.filter { $0.typedItem != nil }.flatMap { TypedAnswers.words(in: $0.answer) }).filter { $0.count > 5 && $0.allSatisfy(\.isASCII) }.sorted()
+        // Every fourth word keeps this quick.
+        for (index, target) in targets.enumerated() where index % 4 == 0 {
+            let read = answers.reader(for: try TypedItem(id: "q", skill: "s", format: "typed", acceptedAnswers: [target]))
+            let letters = Array(target), vowels = Array("aeiou")
+            for place in [1 + index % (letters.count - 2), letters.count - 2 - index % 3] {
+                var lost = letters, doubled = letters, swapped = letters, changed = letters
+                lost.remove(at: place)
+                doubled.insert(letters[place], at: place)
+                swapped.swapAt(place, place + 1)
+                if let vowel = letters.indices.filter({ vowels.contains(letters[$0]) }).min(by: { abs($0 - place) < abs($1 - place) }) { changed[vowel] = vowels[(vowels.firstIndex(of: letters[vowel])! + 1 + index % 4) % 5] }
+                for slip in [lost, doubled, swapped, changed] where slip != letters {
+                    switch read(TypedAnswers.Typed(String(slip))) {
+                    case .right: right += 1
+                    case .unclear: unclear += 1
+                    case .wrong: wrong.append("\(target)→\(String(slip))")
+                    }
+                }
+            }
+        }
+        print("SLIPS right \(right), ask again \(unclear), wrong \(wrong.count): \(wrong.joined(separator: " "))")
+        #expect(right > 500 && Double(right) > 0.9 * Double(right + unclear + wrong.count))
+    }
+
     /// Every base sequence with one or two letters changed.
     @Test func aBaseSequenceMustBeExact() {
         for item in library.cards.compactMap(\.typedItem) {
@@ -704,6 +737,10 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         ("1b.base_percentages", [".2", "20.0%"], ["2.0%", "0.02", ".20%", "30.0%"]), ("4a.gravity_distance_scaling", ["1/4 as much", "1 out of 4"], ["4 times greater", "4 times as much", "1/2 as much"]),
         ("4a.second_law_scaling", ["4 times larger", "x4", "x 4"], ["x-4", "1/4 as much", "4 times smaller", "increases by 4%"]), ("4e.permanganate_oxidation_state", ["Mn7+"], ["Mn2+", "Mn7-", "-7"]),
         ("1a.heme_iron_state", ["iron II"], ["iron III", "iron I"]), ("1a.glycine_charge_high_ph", ["—1", "-1 net charge", "-1.0"], ["1", "+1 net charge"]), ("1c.two_carriers_child", ["1 out of 4", "25.0%"], ["3 out of 4", "1 out of 2"]),
+        ("3b.cardiac_output_calculation", ["4200 mL/min", "4.2 L min⁻¹"], ["4.2 mL/min", "4200 L/min", "420 mL/min"]), ("5a.dilution_calc", ["400 mM", "0.4 moles/L"], ["0.4 mM", "400 M", "40 mM"]),
+        ("4e.percent_yield_calc", ["0.8"], ["0.08", "8%"]), ("1d.pfk1_product", ["fructose 1,6-biphosphate"], ["fructose 2,6-biphosphate", "fructose 6-phosphate", "fructose 1,6-triphosphate"]),
+        ("4c.wire_radius_resistance", ["decreases by a factor of 4"], ["increases by a factor of 4", "4 times bigger", "factor of 4"]), ("4b.charles_celsius_trap", ["doubled", "increases by a factor of 2"], ["tripled", "decreases by a factor of 2"]),
+        ("5e.no_heat_process", ["adiabatic"], ["diabatic", "isothermal"]), ("5d.sphingolipid_backbone", ["sphingosine"], ["sphinganine"]), ("5b.equal_enantiomer_mix", ["racemate"], ["racemase"]),
         ("4d.thin_lens_calc", ["15cm"], ["15 m", "15mm", "-15 cm"]), ("5a.dilution_calc", ["0.4M"], ["0.4 mM"]), ("4e.hydrogen_level_energy", ["-3.4eV"], ["3.4 eV", "-3.4 J"]),
     ]
     @Test(arguments: fair) func fairAnswersOnTheShippedCardsAreRight(_ id: String, _ right: [String], _ wrong: [String]) throws {
@@ -734,9 +771,9 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
     @Test func wordsWithOppositesStillAllowSlips() throws {
         for (typed, answer) in [
             ("hypertonicty", "hypertonicity"), ("osteoclsat", "osteoclast"), ("intracelullar", "intracellular"), ("deoxyribse", "deoxyribose"), ("insuln", "insulin"),
-            ("insulim", "insulin"), ("cellulaze", "cellulase"), ("dehydrogenaze", "dehydrogenase"), ("coenzime", "coenzyme"), ("mylase", "amylase"), ("hydroxilase", "hydroxylase"),
+            ("insulim", "insulin"), ("cellulaze", "cellulase"), ("dehydrogenaze", "dehydrogenase"), ("coenzime", "coenzyme"), ("hydroxilase", "hydroxylase"),
         ] { #expect(try read(typed, answer) == .right(spelling: answer), "\(typed)") }
-        for (typed, answer) in [("hypetonicity", "hypertonicity"), ("intrcellular", "intracellular"), ("osteolast", "osteoclast")] {
+        for (typed, answer) in [("mylase", "amylase"), ("purone", "purine"), ("carnitane", "carnitine"), ("glycin", "glycine"), ("insuline", "insulin"), ("hypetonicity", "hypertonicity"), ("intrcellular", "intracellular"), ("osteolast", "osteoclast")] {
             #expect(try read(typed, answer) == .unclear, "\(typed)")
         }
     }
@@ -764,12 +801,12 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
 
     /// Words the check below found and a person need not see again: other forms of the answer, and slips in the texts themselves.
     private static let harmless = Set("""
-        accelerating bodied carbonated cerebellar chang collectively communicating compressing compressive conformed cultured cycled \
+        accelerating bodied carbonated cerebellar chang collectively communicating compressing compressive conformed cultured cycled decreased \
         developmental discriminating dissociate doubly eanode ecathode electromagnet electromagnetism electromagnets enhance enhanced \
         enhances environmentally equivalently externa facilitate facilitates facilitating functionally fundamentally generalize \
-        generating generative generators geographically glassy graded horizontally hydrog hypothalamic hypotheses hypothesize imaged \
+        generating generative generators geographically glassy graded horizontally hydrog hypotheses hypothesize imaged increased \
         influenced instantaneously intelligent interferes interfering intermediary isomerizes krista matric maxima maximus myocardial \
-        nociception ntotal osteoblastic perceive perceives phased pheromonal phosphor psychologically ptotal qreaction qsolution ratef \
+        ntotal osteoblastic perceive perceives phased pheromonal phosphor psychologically ptotal qreaction qsolution ratef \
         referenced relativistic restricting sarcoplasm sequenced spontaneously structurally structured substituting successively \
         tetrahedra tinitial transduce transformational transported ψtotal
         """.split(separator: " ").map(String.init))

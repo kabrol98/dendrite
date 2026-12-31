@@ -121,6 +121,11 @@ public struct TypedAnswers: Sendable {
             guard distance <= allowed else { return nil }
             total += distance
             guard !isKnown(word), !endsInAnotherWord(word, target), !Self.addsOrDropsPrefix(word, target) else { return nil }
+            switch Self.anotherForm(word, target, distance) {
+            case .different: return nil
+            case .unsure: isUnclear = true
+            case .same: break
+            }
             for opposite in opposites(of: target) {
                 let away = edits(word, opposite.word)
                 guard away >= distance, !Self.isPlural(word, opposite.word) else { return nil }
@@ -162,7 +167,7 @@ public struct TypedAnswers: Sendable {
         ["philic", "phobic"], ["philia", "phobia"], ["phile", "phobe"], ["tropic", "trophic"], ["anabol", "catabol"], ["apo", "holo"],
         // Chemical groups and bonds between carbons.
         ["anoic", "enoic", "ynoic"], ["anoate", "enoate"], ["anoyl", "enoyl"], ["amide", "amine", "imide", "imine"], ["amido", "amino", "imido", "imino"],
-        ["methyl", "ethyl"], ["hydroxy", "hydro", "peroxy"], ["carboxy", "carbonyl"], ["gluco", "glyco"], ["hemi", "hemo", "homo"],
+        ["methyl", "ethyl"], ["hydroxy", "hydro", "peroxy"], ["carboxy", "carbonyl"], ["gluco", "glyco"], ["conduct", "induct"], ["hemi", "hemo", "homo"],
     ]
     private static let opposingPrefixes: [[String]] = [
         ["de", "re"], ["ex", "in"], ["ex", "im"], ["pico", "nano", "micro", "milli", "centi", "deci", "kilo", "mega", "giga"],
@@ -200,9 +205,31 @@ public struct TypedAnswers: Sendable {
         return found
     }
 
-    /// "Unsaturated" and "saturated". A lost first "a" is more often a slip, so words like "asymmetric" are in `lookalikes`.
+    /// "Unsaturated" and "saturated".
     private static func addsOrDropsPrefix(_ word: String, _ target: String) -> Bool {
-        ["un", "in", "im", "ir", "an", "de", "co", "re", "non", "pre", "dis", "mis", "sub"].contains { word == $0 + target || target == $0 + word } || (!target.hasPrefix("a") && word == "a" + target)
+        ["un", "in", "im", "ir", "an", "de", "co", "re", "non", "pre", "dis", "mis", "sub", "dia"].contains { word == $0 + target || target == $0 + word } || word == "a" + target
+    }
+
+    private enum Change { case same, unsure, different }
+
+    /// Endings that make another term: an enzyme, a salt, a sugar, an alcohol, a process or a field.
+    private static let endings = ["ase", "ate", "ine", "in", "an", "ose", "ol", "one", "ide", "ite", "ane", "ene", "esis", "etics", "ic"]
+
+    /// Whether the text differs from the answer in a way that makes other terms: a first "a" or its ending.
+    private static func anotherForm(_ word: String, _ target: String, _ distance: Int) -> Change {
+        /// The longest ending, in the singular.
+        func ending(_ word: String) -> String? {
+            endings.filter { word.hasSuffix($0) || word.hasSuffix($0 + "s") }.max { $0.count < $1.count }
+        }
+        let (typed, own) = (ending(word), ending(target))
+        if let typed, typed != own {
+            // An enzyme is not its salt: "pyruvase". Another letter could still be a slip, as in "glycin" or "carnitane", so ask.
+            if own != nil { return distance > 1 || Set([typed, own]) == ["ase", "ate"] ? .different : .unsure }
+            // The answer has only gained an ending: "hypothalamic".
+            if typed != "in", typed != "an" { return .different }
+        }
+        // "mylase" for "amylase" is likely a slip, but "diabatic" is not "adiabatic".
+        return target == "a" + word ? .unsure : .same
     }
 
     /// Whether another term is at least as close to what was typed.
@@ -279,7 +306,8 @@ public struct TypedAnswers: Sendable {
     ].map { (#"(?<=\d )"# + $0.0 + #"(?!\p{L})"#, $0.1) } + [
         (#"(?<=\d )(?:meters?|metres?|m)(?: per |/)(?:seconds?|sec|s)$"#, "m/s"), (#"(?<=\d )m s(?:\^-1|-1|1)$"#, "m/s"),
         (#"(?<=\d )(?:newtons?|n)(?: per |/)(?:coulombs?|c)$"#, "n/c"),
-        (#"(?<= l)(?: per |/)(?:minutes?|min)$"#, "/min"), (#"(?<= kj| kcal)(?: per |/)moles?$"#, "/mol"), (#"(?<= kj| kcal)[ ·]mol(?:\^-1|-1|1)$"#, "/mol"),
+        (#"(?<= l| ml)(?:(?: per |/)(?:minutes?|min)|[ ·]min(?:\^-1|-1|1))$"#, "/min"),
+        (#"(?<=\d )(?:moles?|mol)(?:(?: per |/)(?:liters?|litres?|l)|[ ·]l(?:\^-1|-1|1))$"#, "mol/l"), (#"(?<= kj| kcal)(?: per |/)moles?$"#, "/mol"), (#"(?<= kj| kcal)[ ·]mol(?:\^-1|-1|1)$"#, "/mol"),
     ]
 
     private static let sameCharacter: [Character: Character] = [
@@ -464,7 +492,8 @@ public struct TypedAnswers: Sendable {
         carbolate ketene coacervation euchromosome karyoplasmic neurin monovular phasmid polysomous theocentrism autokinesis hypokinesis \
         subluxation oxidate lactid phagocytolysis plasmocyte hydrocyclic atonal azonal imbibition nevus nutation angulation cella tania \
         amnia transportable tonal rotal sonification salinification reduplication triplicative codium glucine glutose astroblast \
-        hemicircular kinematically croton enantiomeride dioxime cyclane anomia quinoyl medullate chorda subligation sublevation
+        hemicircular kinematically croton enantiomeride dioxime cyclane anomia quinoyl medullate chorda subligation sublevation \
+        diabatic sphinganine keratan racemase racemate glocalization epigenesis inductivity nociception hypothalamic niacinamidase peptidoglycanase cohost
         """.split(separator: " ").map(String.init)
 }
 
