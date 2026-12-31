@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "2A",
+  "sources": [
+    {
+      "id": "os_ap_3_2",
+      "title": "Anatomy and Physiology 2e, 3.2 The Cytoplasm and Cellular Organelles",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-2-the-cytoplasm-and-cellular-organelles"
+    },
+    {
+      "id": "os_ap_4_2",
+      "title": "Anatomy and Physiology 2e, 4.2 Epithelial Tissue",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-2-epithelial-tissue"
+    },
+    {
+      "id": "os_ap_4_3",
+      "title": "Anatomy and Physiology 2e, 4.3 Connective Tissue Supports and Protects",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects"
+    },
+    {
+      "id": "os_ap_9_4",
+      "title": "Anatomy and Physiology 2e, 9.4 Synovial Joints",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints"
+    },
+    {
+      "id": "os_bio_4_4",
+      "title": "Biology 2e, 4.4 The Endomembrane System and Proteins",
+      "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
+    },
+    {
+      "id": "os_bio_4_5",
+      "title": "Biology 2e, 4.5 The Cytoskeleton",
+      "url": "https://openstax.org/books/biology-2e/pages/4-5-the-cytoskeleton"
+    },
+    {
+      "id": "os_bio_4_6",
+      "title": "Biology 2e, 4.6 Connections between Cells and Cellular Activities",
+      "url": "https://openstax.org/books/biology-2e/pages/4-6-connections-between-cells-and-cellular-activities"
+    },
+    {
+      "id": "os_bio_5_2",
+      "title": "Biology 2e, 5.2 Passive Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+    },
+    {
+      "id": "os_bio_5_3",
+      "title": "Biology 2e, 5.3 Active Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+    },
+    {
+      "id": "os_bio_10_2",
+      "title": "Biology 2e, 10.2 The Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+    },
+    {
+      "id": "os_bio_23_1",
+      "title": "Biology 2e, 23.1 Eukaryotic Origins",
+      "url": "https://openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins"
+    },
+    {
+      "id": "os_bio_33_2",
+      "title": "Biology 2e, 33.2 Animal Primary Tissues",
+      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues"
+    },
+    {
+      "id": "os_bio_35_2",
+      "title": "Biology 2e, 35.2 How Neurons Communicate",
+      "url": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"
+    },
+    {
+      "id": "os_chem_11_4",
+      "title": "Chemistry 2e, 11.4 Colligative Properties",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+    }
+  ],
+  "questions": [
+    {
+      "id": "2a.q.which_solution_swells",
+      "topic": "plasma_membrane",
+      "subtopic": "Osmosis",
+      "prompt": "The solutes inside a red blood cell add up to about 300 mOsm. Assume that its membrane lets water through but none of these solutes, and that salts separate completely. In which solution will the cell swell?",
+      "options": {
+        "a": "150 mM NaCl",
+        "b": "300 mM sucrose",
+        "c": "300 mM NaCl",
+        "d": "150 mM sucrose"
+      },
+      "key": "d",
+      "hint": "What counts is the number of dissolved particles. How many does each solute give?",
+      "explanation": "Sucrose stays whole, so 150 mM sucrose is 150 mOsm. That is less concentrated than the cell, so water enters and the cell swells. NaCl separates into two ions, which makes 150 mM NaCl about 300 mOsm, the same as the cell. Comparing the molar concentrations alone would make these two look equal.",
+      "sources": [
+        "os_bio_5_2",
+        "os_chem_11_4"
+      ]
+    },
+    {
+      "id": "2a.q.uptake_levels_off",
+      "topic": "plasma_membrane",
+      "subtopic": "Facilitated diffusion",
+      "prompt": "Cells take up a sugar without using energy. At outside levels of 1, 5, 20 and 40 mM, the uptake rates are 20, 60, 90 and 92 units. What best explains this pattern?",
+      "options": {
+        "a": "The sugar slips straight through the lipid bilayer",
+        "b": "The sugar is pumped in with energy taken from ATP",
+        "c": "The sugar crosses on a limited number of carrier proteins",
+        "d": "The sugar has reached equal levels inside and outside"
+      },
+      "key": "c",
+      "hint": "What would the rates look like if nothing limited how fast the sugar could cross?",
+      "explanation": "The rate rises at first, then hardly changes when the concentration doubles. That happens when nearly all the carriers are busy. Crossing straight through the lipid would keep getting faster as the gradient grew. Pumping could also level off, but this uptake uses no energy.",
+      "sources": [
+        "os_bio_5_2"
+      ]
+    },
+    {
+      "id": "2a.q.pump_poisoned",
+      "topic": "plasma_membrane",
+      "subtopic": "Secondary active transport",
+      "prompt": "A gut cell brings in glucose together with Na⁺, even when glucose is more concentrated inside. A poison stops only the Na⁺/K⁺ pump. What happens to this glucose uptake over time?",
+      "options": {
+        "a": "It slows, because the glucose carrier can't use ATP",
+        "b": "It slows, because the Na⁺ gradient runs down",
+        "c": "It continues, because the glucose carrier is still intact",
+        "d": "It speeds up, because more Na⁺ gathers inside the cell"
+      },
+      "key": "b",
+      "hint": "Where does the energy for moving glucose uphill come from?",
+      "explanation": "Na⁺ flowing down its gradient pulls glucose in. The pump keeps that gradient steep by sending Na⁺ back out. When it stops, Na⁺ builds up inside and the driving force fades. The carrier is intact, but it needs the gradient to move glucose uphill.",
+      "sources": [
+        "os_bio_5_3"
+      ]
+    },
+    {
+      "id": "2a.q.extra_potassium_outside",
+      "topic": "plasma_membrane",
+      "subtopic": "Membrane potential",
+      "prompt": "A resting neuron has 155 mM K⁺ inside and 4 mM K⁺ outside. The K⁺ outside is raised to 20 mM. What is the immediate effect on the resting potential?",
+      "options": {
+        "a": "It becomes less negative, because less K⁺ tends to leave",
+        "b": "It becomes more negative, because more K⁺ tends to leave",
+        "c": "It becomes less negative, because more Na⁺ is pumped in",
+        "d": "It stays the same, because K⁺ is still higher inside"
+      },
+      "key": "a",
+      "hint": "Which way does K⁺ tend to move at rest, and what does that do to the charge inside?",
+      "explanation": "K⁺ leaking out down its gradient takes positive charge with it and leaves the inside negative. With more K⁺ outside, the gradient is smaller and less K⁺ tends to leave, so the inside is less negative. K⁺ is still higher inside, but the size of the difference matters too.",
+      "sources": [
+        "os_bio_35_2",
+        "os_bio_5_3"
+      ]
+    },
+    {
+      "id": "2a.q.dye_spreads_to_neighbors",
+      "topic": "plasma_membrane",
+      "subtopic": "Cell junctions",
+      "prompt": "A small dye that can't cross membranes is injected into one cell of a sheet. It soon shows up in the neighboring cells but not in the fluid around them. A large labeled protein stays in the first cell. What connects these cells?",
+      "options": {
+        "a": "Gap junctions",
+        "b": "Tight junctions",
+        "c": "Desmosomes",
+        "d": "Receptors for the dye"
+      },
+      "key": "a",
+      "hint": "The dye never enters the fluid outside. What kind of connection allows that, and why would size matter?",
+      "explanation": "Gap junctions are channels that join the insides of neighboring cells. Small molecules pass through, but large proteins don't fit. Tight junctions seal the space between cells and desmosomes hold cells together, but neither gives a path from one cell's interior to the next.",
+      "sources": [
+        "os_bio_4_6"
+      ]
+    },
+    {
+      "id": "2a.q.golgi_wont_receive",
+      "topic": "organelles",
+      "subtopic": "Secretory pathway",
+      "prompt": "In a mutant cell, vesicles leave the rough ER normally but can't fuse with the Golgi. Where will a newly made digestive enzyme meant for export collect?",
+      "options": {
+        "a": "In vesicles between the Golgi and the plasma membrane",
+        "b": "In the cytosol, outside any vesicle",
+        "c": "In the fluid outside the cell",
+        "d": "In vesicles between the ER and the Golgi"
+      },
+      "key": "d",
+      "hint": "Trace the normal route of an exported protein. Which stop does it reach last?",
+      "explanation": "An exported protein goes from the rough ER to the Golgi in vesicles, then to the plasma membrane. If the vesicles can't fuse with the Golgi, they pile up before it with the enzyme inside. The enzyme doesn't reach the cytosol, because it was put inside the ER as it was made.",
+      "sources": [
+        "os_bio_4_4"
+      ]
+    },
+    {
+      "id": "2a.q.lots_of_smooth_er",
+      "topic": "organelles",
+      "subtopic": "Structure and function",
+      "prompt": "A gland cell is packed with smooth ER and has little rough ER. What is it most likely to release in large amounts?",
+      "options": {
+        "a": "A protein hormone",
+        "b": "A digestive enzyme",
+        "c": "A steroid hormone",
+        "d": "An antibody"
+      },
+      "key": "c",
+      "hint": "Which kind of molecule is made on membranes that have no ribosomes?",
+      "explanation": "Smooth ER makes lipids, and steroid hormones are lipids. Protein hormones, digestive enzymes and antibodies are all exported proteins. A cell that releases a lot of any of these needs plenty of rough ER, where ribosomes make proteins for export.",
+      "sources": [
+        "os_ap_3_2"
+      ]
+    },
+    {
+      "id": "2a.q.half_a_peroxisome",
+      "topic": "organelles",
+      "subtopic": "Peroxisomes",
+      "prompt": "A cell's peroxisomes still transfer hydrogen from toxins to oxygen, but they lack the enzyme that normally acts next. What builds up?",
+      "options": {
+        "a": "Carbon dioxide",
+        "b": "Hydrogen peroxide",
+        "c": "Lactic acid",
+        "d": "Undigested proteins"
+      },
+      "key": "b",
+      "hint": "What does oxygen turn into when it receives those hydrogens?",
+      "explanation": "Adding hydrogen to oxygen makes hydrogen peroxide, which can damage the cell. Another peroxisome enzyme normally turns it into water and oxygen. Without that enzyme, hydrogen peroxide collects. Undigested proteins would point to a fault in lysosomes.",
+      "sources": [
+        "os_ap_3_2"
+      ]
+    },
+    {
+      "id": "2a.q.missing_address_tag",
+      "topic": "organelles",
+      "subtopic": "Lysosomes",
+      "prompt": "A Golgi enzyme that adds the tag for delivery to lysosomes doesn't work. The digestive enzymes are still made. What should happen inside the lysosomes?",
+      "options": {
+        "a": "Digestive enzymes collect in unusual amounts",
+        "b": "New digestive enzymes are made on the spot",
+        "c": "Material is broken down faster than before",
+        "d": "Material brought in for breakdown collects"
+      },
+      "key": "d",
+      "hint": "Do the digestive enzymes reach the place where they are needed?",
+      "explanation": "The Golgi sorts proteins by the tags they carry. Without the right tag, the digestive enzymes don't reach the lysosomes, so material sent there isn't broken down and collects. Lysosomes don't make their own enzymes. Ribosomes at the rough ER do.",
+      "sources": [
+        "os_bio_4_4",
+        "os_ap_3_2"
+      ]
+    },
+    {
+      "id": "2a.q.lost_mitochondria",
+      "topic": "organelles",
+      "subtopic": "Origin of mitochondria",
+      "prompt": "A drug makes a group of human cells break down all of their mitochondria. The cells survive for a while on a sugar-rich medium, and their nuclei are unharmed. The drug is then removed, but no mitochondria ever reappear. What best explains this?",
+      "options": {
+        "a": "The Golgi makes new mitochondria only when it is short of ATP",
+        "b": "The nucleus stops making RNA whenever mitochondria are missing",
+        "c": "New mitochondria come only from the division of existing ones",
+        "d": "Mitochondria enter cells only from the fluid around them"
+      },
+      "key": "c",
+      "hint": "How does a cell that already has some mitochondria get more of them?",
+      "explanation": "New mitochondria form when existing ones grow and divide. Many of their proteins are coded in the nucleus, but even with a healthy nucleus, the cell can't build a mitochondrion from scratch. The Golgi sorts and packages products from the ER, but it doesn't make mitochondria.",
+      "sources": [
+        "os_bio_23_1",
+        "os_bio_4_4"
+      ]
+    },
+    {
+      "id": "2a.q.stalled_vesicles",
+      "topic": "cytoskeleton",
+      "subtopic": "Microtubules",
+      "prompt": "After a drug is added to a nerve cell, vesicles made near the nucleus no longer travel down its long axon. The vesicles and the cell's ATP supply are normal. What did the drug most likely break down?",
+      "options": {
+        "a": "Microfilaments",
+        "b": "Microtubules",
+        "c": "Intermediate filaments",
+        "d": "The plasma membrane"
+      },
+      "key": "b",
+      "hint": "Which part of the cytoskeleton works like a railway for cargo?",
+      "explanation": "Microtubules are the tracks along which vesicles move through the cell. Without them, cargo made near the nucleus can't be carried down the axon. Intermediate filaments would affect the cell's strength, and microfilaments mainly its shape, crawling and contraction.",
+      "sources": [
+        "os_bio_4_5"
+      ]
+    },
+    {
+      "id": "2a.q.frozen_actin",
+      "topic": "cytoskeleton",
+      "subtopic": "Microfilaments",
+      "prompt": "A compound binds to actin filaments and keeps them from coming apart. It doesn't affect other proteins. Which activity of a white blood cell should suffer most?",
+      "options": {
+        "a": "Changing shape to crawl toward bacteria",
+        "b": "Moving vesicles along microtubules",
+        "c": "Making proteins on its ribosomes",
+        "d": "Holding its nucleus in place"
+      },
+      "key": "a",
+      "hint": "Which of these depends on filaments that are taken down and rebuilt again and again?",
+      "explanation": "To crawl, a cell keeps taking actin filaments apart and building new ones where it needs them. Locking the filaments in place stops this, even though they are still there. Vesicles travel on microtubules, and intermediate filaments hold the nucleus in place.",
+      "sources": [
+        "os_bio_4_5"
+      ]
+    },
+    {
+      "id": "2a.q.blistering_skin",
+      "topic": "cytoskeleton",
+      "subtopic": "Intermediate filaments",
+      "prompt": "A child's skin cells divide and move normally, but light rubbing tears them. Microtubules and actin are normal. Which filaments are most likely faulty, and why?",
+      "options": {
+        "a": "Intermediate filaments, because they resist pulling forces",
+        "b": "Intermediate filaments, because they pull the cell forward",
+        "c": "Thick filaments of myosin, because they contract the skin",
+        "d": "Spindle fibers, because they hold skin cells together"
+      },
+      "key": "a",
+      "hint": "Which filaments work like ropes rather than tracks or motors?",
+      "explanation": "Intermediate filaments, such as those made of keratin, bear tension and link to the junctions between skin cells. When they are weak, cells tear under forces they would normally withstand. Pulling a cell forward depends mainly on actin, which is normal here, as is the cells' movement.",
+      "sources": [
+        "os_ap_3_2"
+      ]
+    },
+    {
+      "id": "2a.q.lungs_and_sperm",
+      "topic": "cytoskeleton",
+      "subtopic": "Cilia and flagella",
+      "prompt": "A man has frequent lung infections because mucus isn't cleared from his airways. His sperm are alive but can't swim. Which single defect could explain both?",
+      "options": {
+        "a": "A faulty protein in the actin filaments of muscle cells",
+        "b": "Too little keratin in the cells lining the airways",
+        "c": "Too few microfilaments under the plasma membrane",
+        "d": "A faulty protein in the microtubule core of cilia and flagella"
+      },
+      "key": "d",
+      "hint": "What moves mucus in the airways, what moves sperm, and what do the two have in common?",
+      "explanation": "Beating cilia sweep mucus out of the airways, and a flagellum drives each sperm. Both are built around the same arrangement of microtubules, so one faulty part can stop both. Muscle actin plays no part in either movement.",
+      "sources": [
+        "os_bio_4_5",
+        "os_ap_3_2"
+      ]
+    },
+    {
+      "id": "2a.q.measure_the_fiber",
+      "topic": "cytoskeleton",
+      "subtopic": "Comparing filaments",
+      "prompt": "A fiber isolated from a cell is a hollow tube about 25 nm wide. In the living cell, what job would you expect it to do?",
+      "options": {
+        "a": "Tighten the ring that pinches an animal cell in two",
+        "b": "Slide past myosin when a muscle cell contracts",
+        "c": "Pull chromosomes to opposite ends during mitosis",
+        "d": "Form the tough network that gives nails their strength"
+      },
+      "key": "c",
+      "hint": "Which of the three fiber types is a tube, and is it the widest or the narrowest?",
+      "explanation": "A hollow tube about 25 nm wide is a microtubule. Microtubules form the spindle that moves chromosomes. The pinching ring and muscle contraction use actin, which forms solid filaments about 7 nm wide. Nails get their strength from keratin, an intermediate filament.",
+      "sources": [
+        "os_bio_4_5",
+        "os_bio_10_2"
+      ]
+    },
+    {
+      "id": "2a.q.thickened_air_sacs",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Epithelium and function",
+      "prompt": "Repeated injury replaces the single layer of flat cells lining the lungs' air sacs with several layers of cells. What change is most likely?",
+      "options": {
+        "a": "Gases cross more quickly, and the surface resists wear better",
+        "b": "Gases cross more slowly, but the surface resists wear better",
+        "c": "Gases cross more slowly, and the surface wears away faster",
+        "d": "Gases cross at the same rate, but the surface wears away faster"
+      },
+      "key": "b",
+      "hint": "What is one thin layer good for, and what are many layers good for?",
+      "explanation": "Oxygen and carbon dioxide move by diffusion, which is fast across one thin, flat layer. Extra layers make the path longer and slow it down. Many layers do protect better against wear, which is why they are found on skin and in the mouth.",
+      "sources": [
+        "os_ap_4_2",
+        "os_bio_5_2"
+      ]
+    },
+    {
+      "id": "2a.q.leak_between_cells",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Cell junctions",
+      "prompt": "A tracer that can't enter cells is placed inside a piece of intestine. Normally it stays there. After a toxin is added, the tracer appears in the tissue below the epithelium, though the cells are unharmed. What did the toxin most likely open?",
+      "options": {
+        "a": "Gap junctions",
+        "b": "Desmosomes",
+        "c": "Tight junctions",
+        "d": "Ion channels"
+      },
+      "key": "c",
+      "hint": "The tracer didn't pass through any cell. What normally closes the other route?",
+      "explanation": "Tight junctions seal the space between neighboring epithelial cells. If they open, the tracer can slip between the cells. Gap junctions join the insides of cells, and desmosomes hold cells together without sealing the gap. Ion channels lead into cells, where the tracer can't go.",
+      "sources": [
+        "os_ap_4_2",
+        "os_bio_4_6"
+      ]
+    },
+    {
+      "id": "2a.q.torn_cartilage",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Connective tissue repair",
+      "prompt": "Damaged articular cartilage, the smooth layer that covers the ends of bones in a joint, heals much more slowly than a broken bone. Which difference between the tissues best explains this?",
+      "options": {
+        "a": "Cartilage has no living cells, so nothing can build new matrix",
+        "b": "Cartilage is an epithelium, so its cells can't make any matrix",
+        "c": "Cartilage has no matrix, so there is nothing for new cells to hold",
+        "d": "Cartilage has no blood vessels, so nutrients arrive by slow diffusion"
+      },
+      "key": "d",
+      "hint": "What does healing tissue need delivered, and how does it get there?",
+      "explanation": "Repair needs a steady supply of nutrients. Bone has blood vessels running through it, but articular cartilage has none, so nutrients must diffuse through its matrix to reach the cells. Cartilage does have living cells, the chondrocytes, and they make its matrix.",
+      "sources": [
+        "os_ap_4_3",
+        "os_ap_9_4",
+        "os_bio_33_2"
+      ]
+    },
+    {
+      "id": "2a.q.strong_one_way",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Dense connective tissue",
+      "prompt": "A strip of connective tissue is very hard to stretch along its length but tears easily when pulled sideways. How are its collagen fibers most likely arranged?",
+      "options": {
+        "a": "Packed closely and running in all directions",
+        "b": "Packed closely and running parallel",
+        "c": "Spread out loosely with large spaces between",
+        "d": "Replaced by elastic fibers in a loose mesh"
+      },
+      "key": "b",
+      "hint": "In which direction is a single collagen fiber strong?",
+      "explanation": "Collagen fibers resist stretching along their length. When they all run the same way, the tissue is strong in that direction and weak across it, as in a tendon. Fibers running in many directions, as in the deeper layer of skin, give strength every way.",
+      "sources": [
+        "os_ap_4_3"
+      ]
+    },
+    {
+      "id": "2a.q.uneven_nuclei",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Classifying epithelium",
+      "prompt": "In a slice of airway lining, the nuclei sit at many different heights, so there seem to be several layers. Closer study shows that every cell touches the basal lamina. What is this tissue?",
+      "options": {
+        "a": "Pseudostratified epithelium",
+        "b": "Stratified epithelium",
+        "c": "Transitional epithelium",
+        "d": "Loose connective tissue"
+      },
+      "key": "a",
+      "hint": "What decides whether an epithelium counts as one layer or many?",
+      "explanation": "An epithelium is one layer if every cell rests on the basal lamina, however uneven it looks. Here, cells of different heights only give the impression of layers. In a stratified epithelium, only the bottom cells touch the basal lamina.",
+      "sources": [
+        "os_ap_4_2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "5B",
+  "sources": [
+    {
+      "id": "os_chem_7_4",
+      "title": "Chemistry 2e, 7.4 Formal Charges and Resonance",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-4-formal-charges-and-resonance"
+    },
+    {
+      "id": "os_chem_7_5",
+      "title": "Chemistry 2e, 7.5 Strengths of Ionic and Covalent Bonds",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds"
+    },
+    {
+      "id": "os_chem_7_6",
+      "title": "Chemistry 2e, 7.6 Molecular Structure and Polarity",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+    },
+    {
+      "id": "os_chem_8_1",
+      "title": "Chemistry 2e, 8.1 Valence Bond Theory",
+      "url": "https://openstax.org/books/chemistry-2e/pages/8-1-valence-bond-theory"
+    },
+    {
+      "id": "os_chem_8_3",
+      "title": "Chemistry 2e, 8.3 Multiple Bonds",
+      "url": "https://openstax.org/books/chemistry-2e/pages/8-3-multiple-bonds"
+    },
+    {
+      "id": "os_chem_10_1",
+      "title": "Chemistry 2e, 10.1 Intermolecular Forces",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+    },
+    {
+      "id": "os_chem_10_2",
+      "title": "Chemistry 2e, 10.2 Properties of Liquids",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-2-properties-of-liquids"
+    },
+    {
+      "id": "os_org_2_12",
+      "title": "Organic Chemistry, 2.12 Noncovalent Interactions between Molecules",
+      "url": "https://openstax.org/books/organic-chemistry/pages/2-12-noncovalent-interactions-between-molecules"
+    },
+    {
+      "id": "os_org_5_3",
+      "title": "Organic Chemistry, 5.3 Optical Activity",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-3-optical-activity"
+    },
+    {
+      "id": "os_org_5_5",
+      "title": "Organic Chemistry, 5.5 Sequence Rules for Specifying Configuration",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-5-sequence-rules-for-specifying-configuration"
+    },
+    {
+      "id": "os_org_5_6",
+      "title": "Organic Chemistry, 5.6 Diastereomers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-6-diastereomers"
+    },
+    {
+      "id": "os_org_5_7",
+      "title": "Organic Chemistry, 5.7 Meso Compounds",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-7-meso-compounds"
+    },
+    {
+      "id": "os_org_5_8",
+      "title": "Organic Chemistry, 5.8 Racemic Mixtures and the Resolution of Enantiomers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-8-racemic-mixtures-and-the-resolution-of-enantiomers"
+    },
+    {
+      "id": "os_org_7_5",
+      "title": "Organic Chemistry, 7.5 Alkene Stereochemistry and the E,Z Designation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/7-5-alkene-stereochemistry-and-the-e-z-designation"
+    }
+  ],
+  "questions": [
+    {
+      "id": "5b.q.charge_in_diazomethane",
+      "topic": "covalent_bonding",
+      "subtopic": "Formal charge",
+      "prompt": "Diazomethane can be drawn as H₂C=N=N, with two lone pairs on the end nitrogen and none on the middle one. What are the formal charges on the middle and end nitrogens, in that order?",
+      "options": {
+        "a": "0 and 0",
+        "b": "−1 and +1",
+        "c": "+1 and −1",
+        "d": "+1 and 0"
+      },
+      "key": "c",
+      "hint": "For each nitrogen, count its lone-pair electrons and half of its bonding electrons. Compare the total with a free atom's.",
+      "explanation": "A free nitrogen atom has 5 valence electrons. The middle nitrogen has four bonds and no lone pairs, so 5 − 0 − 4 = +1. The end nitrogen has two bonds and four lone-pair electrons, so 5 − 4 − 2 = −1. The two add to zero, as they must in a neutral molecule, but neither atom's own charge is zero.",
+      "sources": [
+        "os_chem_7_4"
+      ]
+    },
+    {
+      "id": "5b.q.formate_bond_lengths",
+      "topic": "covalent_bonding",
+      "subtopic": "Resonance",
+      "prompt": "The formate ion, HCO₂⁻, can be drawn with one C=O and one C–O⁻ bond. What do measurements of its two carbon-oxygen bonds show?",
+      "options": {
+        "a": "One is as short as a normal C=O, and one is as long as a normal C–O",
+        "b": "Both are the same length, between a normal C=O and a normal C–O",
+        "c": "Both are the same length, as short as a normal C=O",
+        "d": "Each switches quickly between the length of a C=O and that of a C–O"
+      },
+      "key": "b",
+      "hint": "Can you draw a second structure that is just as good? What does having two say about the real ion?",
+      "explanation": "Two equally good structures can be drawn, with the double bond on either oxygen. The real ion is a single average of the two, so each bond is between a single and a double bond. It doesn't flip back and forth. Resonance structures are ways of drawing one arrangement of electrons, not two forms that take turns.",
+      "sources": [
+        "os_chem_7_4",
+        "os_chem_7_5"
+      ]
+    },
+    {
+      "id": "5b.q.polar_bonds_nonpolar_molecule",
+      "topic": "covalent_bonding",
+      "subtopic": "Molecular polarity",
+      "prompt": "Each of these molecules has polar bonds. Which one has no net dipole moment?",
+      "options": {
+        "a": "NCl₃",
+        "b": "BCl₃",
+        "c": "CHCl₃",
+        "d": "SCl₂"
+      },
+      "key": "b",
+      "hint": "Sketch each shape, with any lone pairs on the central atom. In which one do the pulls balance?",
+      "explanation": "Boron in BCl₃ has three bonds and no lone pair, so the molecule is flat with bonds 120° apart, and the three bond dipoles cancel. NCl₃ has a similar formula, but the lone pair on nitrogen makes it a pyramid, so its dipoles don't cancel. SCl₂ is bent, and the four bonds in CHCl₃ aren't alike.",
+      "sources": [
+        "os_chem_7_6"
+      ]
+    },
+    {
+      "id": "5b.q.counting_bonds_in_acrylonitrile",
+      "topic": "covalent_bonding",
+      "subtopic": "Sigma and pi bonds",
+      "prompt": "How many σ and π bonds are in acrylonitrile, CH₂=CH–C≡N?",
+      "options": {
+        "a": "6 σ and 3 π",
+        "b": "4 σ and 5 π",
+        "c": "3 σ and 3 π",
+        "d": "6 σ and 2 π"
+      },
+      "key": "a",
+      "hint": "How many of the bonds in a double or triple bond can lie along the line between the atoms?",
+      "explanation": "Every bonded pair of atoms has exactly one σ bond: three C–H, one C=C, one C–C and one C≡N, which makes 6. The double bond adds one π bond and the triple bond adds two, which makes 3. The count of 3 σ includes only the C–H bonds and leaves out those between the heavier atoms.",
+      "sources": [
+        "os_chem_8_1"
+      ]
+    },
+    {
+      "id": "5b.q.locked_double_bond",
+      "topic": "covalent_bonding",
+      "subtopic": "Rotation around bonds",
+      "prompt": "The two ends of an ethane molecule rotate freely about the C–C bond, but the two ends of an ethene molecule don't rotate about the C=C bond. What accounts for the difference?",
+      "options": {
+        "a": "The σ bond in ethene is too short to allow rotation",
+        "b": "The hydrogens in ethene would collide with one another",
+        "c": "Rotation would break the σ bond between the two carbons",
+        "d": "Rotation would end the side-by-side overlap of p orbitals"
+      },
+      "key": "d",
+      "hint": "Ethene has one kind of overlap that ethane lacks. How does that overlap depend on angle?",
+      "explanation": "The π bond in ethene comes from p orbitals overlapping side by side, above and below the line between the carbons. Turning one end takes those orbitals out of line and breaks the π bond, which costs a lot of energy. The σ bond overlaps end to end, so rotation doesn't disturb it in either molecule.",
+      "sources": [
+        "os_chem_8_3"
+      ]
+    },
+    {
+      "id": "5b.q.stereoisomers_of_dibromopentane",
+      "topic": "stereochemistry",
+      "subtopic": "Meso compounds",
+      "prompt": "How many stereoisomers does 2,4-dibromopentane have?",
+      "options": {
+        "a": "1",
+        "b": "2",
+        "c": "3",
+        "d": "4"
+      },
+      "key": "c",
+      "hint": "Start with the largest number possible for two chirality centers. Then check whether any of those structures is its own mirror image.",
+      "explanation": "Carbons 2 and 4 are chirality centers, so there could be up to 4 stereoisomers. The R,R and S,S forms are a pair of enantiomers. The R,S and S,R forms are the same compound, because a symmetry plane through carbon 3 makes it a meso compound. That leaves 3. The answer 4 counts the meso form twice.",
+      "sources": [
+        "os_org_5_6",
+        "os_org_5_7"
+      ]
+    },
+    {
+      "id": "5b.q.unequal_mixture_rotation",
+      "topic": "stereochemistry",
+      "subtopic": "Optical rotation",
+      "prompt": "A solution of a pure (+) enantiomer rotates polarized light by +24°. What rotation would a solution of the same total concentration show, in the same tube, if 75% of it were the (+) form and 25% the (−) form?",
+      "options": {
+        "a": "+6°",
+        "b": "+12°",
+        "c": "+18°",
+        "d": "+24°"
+      },
+      "key": "b",
+      "hint": "What does each (−) molecule do to the effect of a (+) molecule?",
+      "explanation": "The two enantiomers rotate light equally in opposite directions, so the 25% that is (−) cancels an equal 25% that is (+). That leaves an excess of 50% (+), which gives half the full rotation, +12°. The value +18° counts the (+) part but ignores the opposite rotation of the (−) part.",
+      "sources": [
+        "os_org_5_8",
+        "os_org_5_3"
+      ]
+    },
+    {
+      "id": "5b.q.r_label_and_rotation",
+      "topic": "stereochemistry",
+      "subtopic": "Configuration and rotation",
+      "prompt": "A chemist works out from a compound's structure that its one chirality center is R. What does this alone say about how the compound rotates polarized light?",
+      "options": {
+        "a": "It rotates light clockwise",
+        "b": "It rotates light counterclockwise",
+        "c": "It has no effect on the light",
+        "d": "The direction can't be told from the label"
+      },
+      "key": "d",
+      "hint": "What do the letters R and S describe: a rule for ranking groups, or the result of an experiment?",
+      "explanation": "R means that the ranked groups run clockwise when the lowest one points away. That is a naming rule, and it has no simple link to the direction in which the compound rotates light. A compound with one chirality center is chiral, so it can rotate light, but some R compounds are (+) and others are (−).",
+      "sources": [
+        "os_org_5_5"
+      ]
+    },
+    {
+      "id": "5b.q.one_center_changed",
+      "topic": "stereochemistry",
+      "subtopic": "Enantiomers and diastereomers",
+      "prompt": "A drug has two chirality centers and is 2R,3R. A by-product has the same connections between its atoms but is 2R,3S. How are the two related, and what follows?",
+      "options": {
+        "a": "Enantiomers, so they have the same melting point",
+        "b": "Enantiomers, so they have different melting points",
+        "c": "Diastereomers, so they can have different melting points",
+        "d": "Diastereomers, so they must rotate light in opposite directions"
+      },
+      "key": "c",
+      "hint": "For a pair of mirror images, what has to be true of every chirality center?",
+      "explanation": "Mirror images have opposite configurations at every center. Here only one center differs, so the two are diastereomers. Diastereomers are different compounds with different physical properties, while enantiomers have the same melting point. Equal and opposite rotation is also a feature of enantiomers, not of diastereomers.",
+      "sources": [
+        "os_org_5_6",
+        "os_org_5_8"
+      ]
+    },
+    {
+      "id": "5b.q.trans_methyls_which_label",
+      "topic": "stereochemistry",
+      "subtopic": "E and Z alkenes",
+      "prompt": "In one isomer of 2-bromo-2-butene, CH₃–CBr=CH–CH₃, one methyl lies above the double bond and the other lies below it. Is this isomer E or Z?",
+      "options": {
+        "a": "E, because the methyl groups lie across from each other",
+        "b": "E, because bromine and hydrogen are on the same side",
+        "c": "Z, because the methyl groups lie across from each other",
+        "d": "Z, because bromine is on the same side as the far methyl"
+      },
+      "key": "d",
+      "hint": "The labels compare the higher-ranked group on each carbon. Which group is that on each side?",
+      "explanation": "On one carbon, bromine outranks methyl because it has the higher atomic number. On the other carbon, methyl outranks hydrogen. With one methyl above and one below, bromine is on the same side as the other carbon's methyl, so the isomer is Z. Comparing the two methyls uses the cis-trans idea, which doesn't follow the ranking.",
+      "sources": [
+        "os_org_7_5"
+      ]
+    },
+    {
+      "id": "5b.q.two_amines_same_formula",
+      "topic": "intermolecular_forces",
+      "subtopic": "Hydrogen bonding",
+      "prompt": "Propylamine, CH₃CH₂CH₂NH₂, boils at 48 °C. Trimethylamine, (CH₃)₃N, has the same formula but boils at 3 °C. What best explains the difference?",
+      "options": {
+        "a": "Trimethylamine has weaker covalent bonds, which break sooner",
+        "b": "Propylamine molecules can hydrogen-bond to one another",
+        "c": "Trimethylamine has no lone pair of electrons on its nitrogen",
+        "d": "Propylamine has more electrons, so its dispersion forces are stronger"
+      },
+      "key": "b",
+      "hint": "Compare what is attached to nitrogen in each molecule. What kind of attraction does that allow or prevent?",
+      "explanation": "Propylamine has N–H bonds, and those hydrogens are attracted to the lone pair on a neighboring molecule's nitrogen. Trimethylamine has a lone pair too, but no hydrogen on nitrogen, so its molecules can't hydrogen-bond to one another. Boiling separates molecules without breaking covalent bonds, and equal formulas mean equal numbers of electrons.",
+      "sources": [
+        "os_org_2_12"
+      ]
+    },
+    {
+      "id": "5b.q.branched_or_straight_octane",
+      "topic": "intermolecular_forces",
+      "subtopic": "Dispersion forces and shape",
+      "prompt": "Octane and 2,2,4-trimethylpentane are both C₈H₁₈. Which has the higher boiling point, and why?",
+      "options": {
+        "a": "Octane, because its molecules touch over a larger area",
+        "b": "Octane, because its molecules have a larger mass",
+        "c": "2,2,4-Trimethylpentane, because its molecules are more compact",
+        "d": "2,2,4-Trimethylpentane, because its branches form hydrogen bonds"
+      },
+      "key": "a",
+      "hint": "Both are nonpolar with the same formula. What about their shapes changes how closely they can line up?",
+      "explanation": "Dispersion forces grow with the area of contact between molecules. Long octane molecules can lie side by side, while branching makes the other isomer rounder, with less contact. The masses are the same, and neither compound forms hydrogen bonds, because both contain only carbon and hydrogen.",
+      "sources": [
+        "os_chem_10_1"
+      ]
+    },
+    {
+      "id": "5b.q.heavier_but_less_polar",
+      "topic": "intermolecular_forces",
+      "subtopic": "Comparing attractions",
+      "prompt": "HBr is less polar than HCl, yet it boils at a higher temperature. Neither forms strong hydrogen bonds. What explains this?",
+      "options": {
+        "a": "HBr has the stronger covalent bond within each molecule",
+        "b": "HBr has more electrons, which are more easily pushed out of place",
+        "c": "HBr has fewer electrons, so its molecules repel each other less",
+        "d": "HBr has the larger dipole, because bromine is the larger atom"
+      },
+      "key": "b",
+      "hint": "Polarity predicts the wrong order. Which other attraction between molecules depends on their size?",
+      "explanation": "A larger molecule has an electron cloud that is easier to distort, so its temporary dipoles and its dispersion forces are stronger. In HBr that gain outweighs its weaker permanent dipole. The covalent bond isn't involved, because boiling leaves the molecules whole.",
+      "sources": [
+        "os_chem_10_1"
+      ]
+    },
+    {
+      "id": "5b.q.acetone_and_water",
+      "topic": "intermolecular_forces",
+      "subtopic": "Hydrogen bonding",
+      "prompt": "Acetone, (CH₃)₂C=O, can form hydrogen bonds with water, but its own molecules don't form them with one another. Why?",
+      "options": {
+        "a": "Its oxygen has lone pairs, but none of its hydrogens is on O or N",
+        "b": "Its oxygen has no lone pairs, but its hydrogens can bond to water",
+        "c": "It is nonpolar, so it can only be attracted to polar molecules",
+        "d": "Its molecules are too large to come close to one another"
+      },
+      "key": "a",
+      "hint": "A hydrogen bond needs two partners. Which part can acetone supply, and which part must come from elsewhere?",
+      "explanation": "A hydrogen bond needs a hydrogen attached to a strongly electronegative atom such as O or N, and a lone pair on another. Acetone's oxygen supplies the lone pair, but all its hydrogens are on carbon. Water supplies the O–H. Two acetone molecules together have lone pairs but no suitable hydrogen.",
+      "sources": [
+        "os_org_2_12"
+      ]
+    },
+    {
+      "id": "5b.q.glycerol_flows_slowly",
+      "topic": "intermolecular_forces",
+      "subtopic": "Properties of liquids",
+      "prompt": "Glycerol has three OH groups, and 1-propanol has the same carbon chain with one. How should their viscosities compare, and what should warming do to glycerol?",
+      "options": {
+        "a": "Glycerol is more viscous, and warming lowers its viscosity",
+        "b": "Glycerol is more viscous, and warming raises its viscosity",
+        "c": "1-Propanol is more viscous, and warming lowers glycerol's viscosity",
+        "d": "1-Propanol is more viscous, and warming raises glycerol's viscosity"
+      },
+      "key": "a",
+      "hint": "What must molecules do to flow past each other, and what helps or hinders that?",
+      "explanation": "More OH groups mean more hydrogen bonds between molecules, so glycerol's molecules move past one another with more difficulty. Warming gives them more kinetic energy to overcome those attractions, so the liquid flows more easily. Warming does speed the molecules up, but that lowers viscosity in a liquid.",
+      "sources": [
+        "os_chem_10_2"
+      ]
+    }
+  ]
+}

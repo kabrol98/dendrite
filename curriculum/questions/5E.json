@@ -62,6 +62,21 @@
       "id": "os_phys_15_2",
       "title": "College Physics 2e, 15.2 The First Law of Thermodynamics and Some Simple Processes",
       "url": "https://openstax.org/books/college-physics-2e/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes"
+    },
+    {
+      "id": "os_chem_13_2",
+      "title": "Chemistry 2e, 13.2 Equilibrium Constants",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants"
+    },
+    {
+      "id": "os_chem_13_3",
+      "title": "Chemistry 2e, 13.3 Shifting Equilibria: Le Châtelier’s Principle",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+    },
+    {
+      "id": "os_chem_16_4",
+      "title": "Chemistry 2e, 16.4 Free Energy",
+      "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
     }
   ],
   "questions": [
@@ -97,7 +112,7 @@
       },
       "key": "c",
       "hint": "One quantity depends only on the end points. The other is an area on the graph.",
-      "explanation": "Internal energy depends only on the state of the gas, and both routes share the same start and end, so its change is the same. Work is the area under the curve, so the higher route does more. Route A must also take in more heat to cover the extra work.",
+      "explanation": "Internal energy depends only on the state of the gas, and both routes share the same start and end, so its change is the same. Work is the area under the curve, so the higher route does more. To cover the extra work, route A must take in more heat than route B, or give off less.",
       "sources": [
         "os_phys_15_1",
         "os_phys_15_2"
@@ -116,7 +131,7 @@
       },
       "key": "b",
       "hint": "The second law makes a claim about more than the water itself.",
-      "explanation": "The second law requires the entropy of the universe to rise, not that of every system. Freezing gives off heat, and at −10 °C this raises the entropy of the surroundings by more than the water's falls. Ice is still the more ordered phase, so its entropy is lower than that of the liquid.",
+      "explanation": "When a change happens on its own, the second law requires the entropy of the universe to rise, not that of every system. Freezing gives off heat, and at −10 °C this raises the entropy of the surroundings by more than the water's falls. Ice is still the more ordered phase, so its entropy is lower than that of the liquid.",
       "sources": [
         "os_chem_16_3",
         "os_chem_16_2"
@@ -235,7 +250,7 @@
       "id": "5e.q.product_switches_on_warming",
       "topic": "reaction_kinetics",
       "subtopic": "Kinetic and thermodynamic control",
-      "prompt": "A starting material can form product P or product Q. At low temperature the mixture is mostly P. When that mixture is warmed under the same reaction conditions, it slowly becomes mostly Q. What does this show?",
+      "prompt": "A starting material can form product P or product Q. At low temperature, where the reactions hardly reverse, the mixture is mostly P. When it is warmed, both reactions become reversible, and the mixture slowly settles at mostly Q. What does this show?",
       "options": {
         "a": "P forms faster, but Q is more stable",
         "b": "P forms faster and is also more stable",
@@ -244,9 +259,101 @@
       },
       "key": "a",
       "hint": "One temperature shows which product wins a race. The other shows which wins at equilibrium.",
-      "explanation": "At low temperature the reactions don't reverse, so the product that forms faster dominates. Warming makes them reversible, and the mixture shifts toward the more stable product. If P were also more stable, warming wouldn't turn it into Q.",
+      "explanation": "At low temperature the reactions hardly reverse, so the product that forms faster dominates. Warming lets the mixture reach equilibrium, where the more stable product dominates. If P were also more stable under the warm conditions, warming wouldn't turn it into Q.",
       "sources": [
         "os_org_14_3"
+      ]
+    },
+    {
+      "id": "5e.q.which_way_from_here",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Reaction quotient",
+      "prompt": "For X(g) ⇌ Y(g) + Z(g), Kc = 0.040. A flask holds 0.50 M X, 0.10 M Y and 0.30 M Z at the same temperature. What happens next?",
+      "options": {
+        "a": "X breaks down, because there is more X than Y or Z",
+        "b": "X breaks down, because Q is less than K",
+        "c": "Y and Z combine, because Q is greater than K",
+        "d": "Nothing, because the mixture is already at equilibrium"
+      },
+      "key": "c",
+      "hint": "Put the concentrations into the same expression used for K. How does the result compare with K?",
+      "explanation": "Q = (0.10 × 0.30)/0.50 = 0.060, which is greater than K. There is too much product for equilibrium, so Y and Z combine to form X until Q falls to 0.040. Having more X than Y or Z doesn't decide the direction. Only the comparison of Q with K does.",
+      "sources": [
+        "os_chem_16_4"
+      ]
+    },
+    {
+      "id": "5e.q.k_for_the_rewritten_equation",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Working with K",
+      "prompt": "At a certain temperature, A + 2 B ⇌ 2 C has K = 25. What is K at that temperature for C ⇌ ½ A + B?",
+      "options": {
+        "a": "0.040",
+        "b": "0.20",
+        "c": "5.0",
+        "d": "12.5"
+      },
+      "key": "b",
+      "hint": "Two changes were made to the equation. What does each one do to K?",
+      "explanation": "Reversing the equation turns K into its reciprocal, 1/25 = 0.040. Halving every coefficient raises K to the power ½, so K = √0.040 = 0.20. The answer 0.040 includes only the reversal. The answer 12.5 divides K by 2, but coefficients act as exponents.",
+      "sources": [
+        "os_chem_13_2"
+      ]
+    },
+    {
+      "id": "5e.q.squeezing_with_a_solid",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Pressure and volume",
+      "prompt": "The reaction C(s) + CO₂(g) ⇌ 2 CO(g) is at equilibrium in a cylinder. The volume is halved at constant temperature, and some solid carbon remains. What happens?",
+      "options": {
+        "a": "It shifts to the left, and K stays the same",
+        "b": "It shifts to the right, and K stays the same",
+        "c": "It shifts to the left, and K gets smaller",
+        "d": "It doesn't shift, because there are 2 mol on each side"
+      },
+      "key": "a",
+      "hint": "Which of these substances have a pressure that changes when the volume does? Count only those.",
+      "explanation": "Only gases are squeezed, so compare 1 mol of CO₂ on the left with 2 mol of CO on the right. Halving the volume doubles both pressures, which doubles Q, because CO's pressure is squared. Q is then above K, and the reaction shifts to the side with less gas. The carbon is a solid and doesn't count. K changes only with temperature.",
+      "sources": [
+        "os_chem_13_3",
+        "os_chem_13_2"
+      ]
+    },
+    {
+      "id": "5e.q.k_falls_on_heating",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Temperature",
+      "prompt": "K for a reaction is 50 at 25 °C and 8 at 60 °C. What does this show about the forward reaction?",
+      "options": {
+        "a": "It absorbs heat, so heating favors the products",
+        "b": "It stops being reversible at 60 °C",
+        "c": "It gets slower as the temperature rises",
+        "d": "It gives off heat, so heating favors the reactants"
+      },
+      "key": "d",
+      "hint": "Does the mixture at 60 °C hold more product or less? Treat heat as if it were a reactant or a product.",
+      "explanation": "K falls on heating, so there is less product at equilibrium when it is hot. That is what happens when heat acts like a product, which means the forward reaction gives off heat. K describes how far a reaction goes and not how fast. The rate normally rises with temperature, even when K falls.",
+      "sources": [
+        "os_chem_13_3",
+        "os_chem_13_2"
+      ]
+    },
+    {
+      "id": "5e.q.keeping_product_low",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Free energy and Q",
+      "prompt": "For S ⇌ P, ΔG° = +5.7 kJ/mol. A cell uses up P so quickly that the ratio [P]/[S] stays at 0.010. What is ΔG for S → P in the cell? Use RT ln 10 = 5.7 kJ/mol.",
+      "options": {
+        "a": "−11.4 kJ/mol",
+        "b": "−5.7 kJ/mol",
+        "c": "+5.7 kJ/mol",
+        "d": "+17.1 kJ/mol"
+      },
+      "key": "b",
+      "hint": "ΔG° describes only one set of conditions. How do you correct it for the ratio the cell really has?",
+      "explanation": "ΔG = ΔG° + RT ln Q. Since Q is 10⁻², RT ln Q = −2 × 5.7 = −11.4 kJ/mol, and ΔG = 5.7 − 11.4 = −5.7 kJ/mol. The reaction runs forward in the cell even though ΔG° is positive, because the product is kept so low. The value +5.7 would apply only if the ratio were 1.",
+      "sources": [
+        "os_chem_16_4"
       ]
     }
   ]

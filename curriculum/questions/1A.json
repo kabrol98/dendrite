@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "1A",
+  "sources": [
+    {
+      "id": "os_ap_23_6",
+      "title": "Anatomy and Physiology 2e, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"
+    },
+    {
+      "id": "os_bio_3_4",
+      "title": "Biology 2e, 3.4 Proteins",
+      "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+    },
+    {
+      "id": "os_bio_6_2",
+      "title": "Biology 2e, 6.2 Potential, Kinetic, Free, and Activation Energy",
+      "url": "https://openstax.org/books/biology-2e/pages/6-2-potential-kinetic-free-and-activation-energy"
+    },
+    {
+      "id": "os_bio_6_5",
+      "title": "Biology 2e, 6.5 Enzymes",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    },
+    {
+      "id": "os_bio_7_2",
+      "title": "Biology 2e, 7.2 Glycolysis",
+      "url": "https://openstax.org/books/biology-2e/pages/7-2-glycolysis"
+    },
+    {
+      "id": "os_bio_7_7",
+      "title": "Biology 2e, 7.7 Regulation of Cellular Respiration",
+      "url": "https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration"
+    },
+    {
+      "id": "os_bio_38_4",
+      "title": "Biology 2e, 38.4 Muscle Contraction and Locomotion",
+      "url": "https://openstax.org/books/biology-2e/pages/38-4-muscle-contraction-and-locomotion"
+    },
+    {
+      "id": "os_bio_39_4",
+      "title": "Biology 2e, 39.4 Transport of Gases in Human Bodily Fluids",
+      "url": "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+    },
+    {
+      "id": "os_bio_42_3",
+      "title": "Biology 2e, 42.3 Antibodies",
+      "url": "https://openstax.org/books/biology-2e/pages/42-3-antibodies"
+    },
+    {
+      "id": "os_org_26_1",
+      "title": "Organic Chemistry, 26.1 Structures of Amino Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-1-structures-of-amino-acids"
+    },
+    {
+      "id": "os_org_26_2",
+      "title": "Organic Chemistry, 26.2 Amino Acids and the Henderson–Hasselbalch Equation: Isoelectric Points",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points"
+    },
+    {
+      "id": "os_org_26_4",
+      "title": "Organic Chemistry, 26.4 Peptides and Proteins",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-4-peptides-and-proteins"
+    },
+    {
+      "id": "os_org_26_9",
+      "title": "Organic Chemistry, 26.9 Protein Structure",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-9-protein-structure"
+    },
+    {
+      "id": "os_org_26_10",
+      "title": "Organic Chemistry, 26.10 Enzymes and Coenzymes",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-10-enzymes-and-coenzymes"
+    }
+  ],
+  "questions": [
+    {
+      "id": "1a.q.tetrapeptide_charge",
+      "topic": "amino_acids",
+      "subtopic": "Charge and pH",
+      "prompt": "What is the approximate net charge of the peptide Lys-His-Glu-Arg at pH 7.3? The imidazole side chain of histidine has a pKa of about 6.0.",
+      "options": {
+        "a": "0",
+        "b": "+1",
+        "c": "+2",
+        "d": "+3"
+      },
+      "key": "b",
+      "hint": "List every group that can gain or lose a proton, including the two ends of the chain.",
+      "explanation": "At pH 7.3 the free amino end is +1 and the free carboxyl end is −1. Lysine and arginine side chains add +2, glutamate adds −1, and histidine is mostly uncharged because the pH is above its pKa. The total is +1. Counting histidine as positive gives +2.",
+      "sources": [
+        "os_org_26_1"
+      ]
+    },
+    {
+      "id": "1a.q.basic_side_chain_pi",
+      "topic": "amino_acids",
+      "subtopic": "Isoelectric point",
+      "prompt": "A lab makes an unusual amino acid with an extra amine in its side chain. Its pKa values are 2.2 for the α-carboxyl group, 9.4 for the α-ammonium group and 10.2 for the side-chain ammonium group. What is its isoelectric point?",
+      "options": {
+        "a": "5.8",
+        "b": "6.2",
+        "c": "7.3",
+        "d": "9.8"
+      },
+      "key": "d",
+      "hint": "Write the net charge at each stage as protons come off. Which two pKa values sit on either side of zero?",
+      "explanation": "Fully protonated, the molecule is +2. Losing the carboxyl proton takes it to +1, losing the next takes it to 0, and losing the last takes it to −1. The neutral form lies between pKa 9.4 and 10.2, so the isoelectric point is their average, 9.8. Averaging 2.2 and 9.4 gives 5.8, which would be right only without the basic side chain.",
+      "sources": [
+        "os_org_26_2"
+      ]
+    },
+    {
+      "id": "1a.q.backbone_nitrogen",
+      "topic": "amino_acids",
+      "subtopic": "Peptide bonds",
+      "prompt": "In a peptide at pH 5, the side-chain nitrogen of lysine carries a proton and a positive charge, but the backbone nitrogens don't. What accounts for the difference?",
+      "options": {
+        "a": "A backbone nitrogen has no lone pair left after the bond forms",
+        "b": "A backbone nitrogen is held in the protein's interior, away from water",
+        "c": "A backbone nitrogen shares its lone pair with the carbonyl next to it",
+        "d": "A backbone nitrogen has already gained its proton from the α-carboxyl group"
+      },
+      "key": "c",
+      "hint": "To pick up a proton, a nitrogen has to offer something. Is it equally available in both places?",
+      "explanation": "The lone pair on an amide nitrogen is shared by resonance with the carbonyl beside it, so it is not available to bind a proton. An amine nitrogen like lysine's has no neighboring carbonyl and stays basic. The amide nitrogen still has its lone pair, but it is spread over the amide group.",
+      "sources": [
+        "os_org_26_4",
+        "os_org_26_1"
+      ]
+    },
+    {
+      "id": "1a.q.no_mirror_image_pair",
+      "topic": "amino_acids",
+      "subtopic": "Chirality",
+      "prompt": "A synthesis of α-amino acids gives equal amounts of both arrangements around the α carbon, and the mirror-image forms must then be separated. For which amino acid can the separation be skipped?",
+      "options": {
+        "a": "Glycine",
+        "b": "Alanine",
+        "c": "Serine",
+        "d": "Valine"
+      },
+      "key": "a",
+      "hint": "What must be true of the four groups on a carbon for it to have a mirror image that is different?",
+      "explanation": "A chirality center needs four different groups. Glycine's side chain is just a hydrogen, so its α carbon holds two hydrogens and there is only one form. Alanine may look nearly as simple, but its methyl group makes all four groups different, so it has two enantiomers.",
+      "sources": [
+        "os_org_26_1",
+        "os_bio_3_4"
+      ]
+    },
+    {
+      "id": "1a.q.mild_reduction_two_pieces",
+      "topic": "amino_acids",
+      "subtopic": "Disulfide bonds",
+      "prompt": "A purified protein behaves as one molecule of 60 residues. Mild reduction, which leaves peptide bonds intact, turns it into separate pieces of 20 and 40 residues. What held the original molecule together?",
+      "options": {
+        "a": "A disulfide bond between cysteines in two chains",
+        "b": "A disulfide bond between cysteines in one chain",
+        "c": "A peptide bond between two cysteines in a row",
+        "d": "A peptide bond between the two free chain ends"
+      },
+      "key": "a",
+      "hint": "Which bond does mild reduction break, and where would it have to be for a piece to come loose?",
+      "explanation": "Mild reduction cleaves disulfide bonds. Because two pieces separate, the bond must have linked two chains. A disulfide within one chain forms a loop, so breaking it would open the loop but leave a single 60-residue chain.",
+      "sources": [
+        "os_org_26_4"
+      ]
+    },
+    {
+      "id": "1a.q.acid_treated_enzyme",
+      "topic": "protein_structure",
+      "subtopic": "Folding and denaturation",
+      "prompt": "An enzyme unfolds completely and loses all activity in acidic buffer. When the buffer is returned to neutral pH, activity comes back without any other protein being added. Which conclusion fits best?",
+      "options": {
+        "a": "Its peptide bonds broke in acid and formed again at neutral pH",
+        "b": "Its active site kept its shape while the rest of it unfolded",
+        "c": "Its disulfide bonds were copied from another folded protein",
+        "d": "Its sequence held enough information for it to fold again"
+      },
+      "key": "d",
+      "hint": "Decide which level of structure must have survived for the shape to return.",
+      "explanation": "Acid can disrupt the weak attractions that hold a protein's shape but leaves the amino acid sequence intact. Since nothing else was added, the intact chain was able to refold by itself. If peptide bonds had broken, there would be no simple way to rebuild the same sequence. A completely unfolded chain has no working active site left, which is why activity was lost.",
+      "sources": [
+        "os_org_26_9",
+        "os_bio_3_4"
+      ]
+    },
+    {
+      "id": "1a.q.worst_substitution",
+      "topic": "protein_structure",
+      "subtopic": "Side chains and folding",
+      "prompt": "Each of these single substitutions is made in a protein that is dissolved in the cytoplasm. Which is most likely to disrupt its folded shape?",
+      "options": {
+        "a": "Valine in the interior changed to isoleucine",
+        "b": "Leucine in the interior changed to aspartic acid",
+        "c": "Aspartic acid on the surface changed to glutamic acid",
+        "d": "Lysine on the surface changed to arginine"
+      },
+      "key": "b",
+      "hint": "For each change, compare the chemistry of the old and new side chains with their surroundings.",
+      "explanation": "Nonpolar side chains pack together inside a soluble protein, away from water. Aspartic acid is charged at cellular pH, so placing it there disturbs that packing. The other three swaps keep the same type of side chain: nonpolar for nonpolar, acidic for acidic and basic for basic.",
+      "sources": [
+        "os_org_26_9"
+      ]
+    },
+    {
+      "id": "1a.q.salt_bridge_low_ph",
+      "topic": "protein_structure",
+      "subtopic": "Tertiary structure",
+      "prompt": "A folded protein is stabilized by a salt bridge between an aspartic acid side chain (pKa 3.7) and a lysine side chain (pKa 10.5). The pH is lowered from 7 to 2. What happens to the salt bridge?",
+      "options": {
+        "a": "It is lost, because lysine becomes uncharged",
+        "b": "It gets stronger, because both side chains gain charge",
+        "c": "It is lost, because aspartic acid becomes uncharged",
+        "d": "It is unchanged, because side chains keep their charge"
+      },
+      "key": "c",
+      "hint": "Compare the new pH with each pKa, one side chain at a time.",
+      "explanation": "A salt bridge is an attraction between opposite charges. At pH 2, below its pKa, aspartic acid is mostly protonated and neutral, so it no longer attracts lysine. Lysine keeps its positive charge, because the pH is still far below 10.5. It would lose that charge only in strongly basic solution.",
+      "sources": [
+        "os_org_26_9",
+        "os_org_26_2"
+      ]
+    },
+    {
+      "id": "1a.q.helix_across_membrane",
+      "topic": "protein_structure",
+      "subtopic": "Secondary structure",
+      "prompt": "An α helix has 3.6 residues per turn and rises 5.4 Å with each turn. About how many residues must a straight helix have to cross a layer 30 Å thick?",
+      "options": {
+        "a": "6",
+        "b": "8",
+        "c": "20",
+        "d": "45"
+      },
+      "key": "c",
+      "hint": "Work out how many turns are needed before thinking about residues.",
+      "explanation": "30 Å ÷ 5.4 Å per turn is about 5.6 turns, and 5.6 turns × 3.6 residues per turn is 20 residues. An answer of 6 stops at the number of turns.",
+      "sources": [
+        "os_org_26_9"
+      ]
+    },
+    {
+      "id": "1a.q.reverse_the_migration",
+      "topic": "protein_structure",
+      "subtopic": "Electrophoresis and charge",
+      "prompt": "A protein with an isoelectric point of 6.8 drifts toward the negative electrode during electrophoresis in a gel. Which change would make it move the other way?",
+      "options": {
+        "a": "Using a buffer with a pH of exactly 6.8",
+        "b": "Using a buffer with an even lower pH",
+        "c": "Using the same buffer at a higher voltage",
+        "d": "Using a buffer with a pH above 6.8"
+      },
+      "key": "d",
+      "hint": "What charge must the protein have now? Ask what would flip its sign.",
+      "explanation": "Moving toward the negative electrode means the protein is positive, so the buffer is below its isoelectric point. Raising the pH above 6.8 removes protons and leaves it negative, which sends it toward the positive electrode. At exactly 6.8 it has no net charge and wouldn't migrate. A higher voltage pulls harder but in the same direction.",
+      "sources": [
+        "os_org_26_2"
+      ]
+    },
+    {
+      "id": "1a.q.twice_the_enzyme",
+      "topic": "enzymes",
+      "subtopic": "Enzymes and equilibrium",
+      "prompt": "Two tubes hold the same amount of substrate for a reversible reaction. Tube 2 gets twice as much enzyme as tube 1. Both are left until nothing more changes. How do they compare?",
+      "options": {
+        "a": "Tube 2 finishes sooner, with more product at the end",
+        "b": "Tube 2 finishes sooner, with the same final mixture",
+        "c": "Both finish together, with more product in tube 2",
+        "d": "Both finish together, with the same final mixture"
+      },
+      "key": "b",
+      "hint": "Separate two questions: how fast does the reaction go, and where does it stop?",
+      "explanation": "Enzymes lower the activation energy, which speeds up the reaction. They don't change the free energy of the reactants or products, so the equilibrium mixture is the same. More enzyme means getting there sooner, not going further.",
+      "sources": [
+        "os_org_26_10",
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "1a.q.tightest_binder",
+      "topic": "enzymes",
+      "subtopic": "Transition state binding",
+      "prompt": "A chemist wants a molecule that will bind an enzyme's active site as tightly as possible. Which design is the best starting point?",
+      "options": {
+        "a": "A stable copy of the reaction's transition state",
+        "b": "A stable copy of the enzyme's usual substrate",
+        "c": "A stable copy of the reaction's final product",
+        "d": "A stable copy of the uncatalyzed starting mixture"
+      },
+      "key": "a",
+      "hint": "To speed up a reaction, which species along the path does the enzyme need to hold best?",
+      "explanation": "Enzymes work largely by binding and stabilizing the transition state, and they often bind it far more tightly than the substrate or product. A look-alike of that state should benefit from the same tight fit. Copying the substrate would give a molecule that binds, but usually less tightly.",
+      "sources": [
+        "os_org_26_10"
+      ]
+    },
+    {
+      "id": "1a.q.phosphate_onto_glycerol",
+      "topic": "enzymes",
+      "subtopic": "Enzyme classes",
+      "prompt": "An enzyme moves the end phosphate of ATP onto a hydroxyl group of glycerol, giving glycerol phosphate and ADP. Which class does it belong to?",
+      "options": {
+        "a": "Ligase",
+        "b": "Transferase",
+        "c": "Hydrolase",
+        "d": "Oxidoreductase"
+      },
+      "key": "b",
+      "hint": "Follow the phosphate. Is it released into water, or does it end up somewhere else?",
+      "explanation": "A group leaves one substrate and is attached to another, which is what transferases do. Kinases like this one are a subclass. Ligases often use ATP too, but they spend it to join two molecules together. A hydrolase would use water to break the phosphate off.",
+      "sources": [
+        "os_org_26_10"
+      ]
+    },
+    {
+      "id": "1a.q.one_vitamin_many_enzymes",
+      "topic": "enzymes",
+      "subtopic": "Coenzymes",
+      "prompt": "A diet lacking one vitamin lowers the activity of dozens of unrelated enzymes in an animal's cells. The amounts of the enzyme proteins are normal. What best explains this?",
+      "options": {
+        "a": "The enzymes all use the vitamin as their main substrate",
+        "b": "The enzymes all contain the vitamin as one of their amino acids",
+        "c": "The enzymes all come from genes that the vitamin turns on",
+        "d": "The enzymes all rely on a coenzyme made from the vitamin"
+      },
+      "key": "d",
+      "hint": "The proteins are present but not working. What else might an enzyme need?",
+      "explanation": "Many coenzymes are made from vitamins, and an enzyme that needs one can't work well without it. Several enzymes can share the same coenzyme, so one shortage affects many reactions. If the vitamin acted by turning on genes, the amounts of enzyme protein would have dropped.",
+      "sources": [
+        "os_org_26_10",
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "1a.q.cold_and_hot_samples",
+      "topic": "enzymes",
+      "subtopic": "Temperature and pH",
+      "prompt": "An enzyme works best at 37 °C. One sample is kept at 4 °C and another at 80 °C, and both work very slowly. Both are then brought to 37 °C. The cold sample recovers fully, but the hot one doesn't. Why?",
+      "options": {
+        "a": "Heat unfolded the enzyme, while cold only slowed the reaction",
+        "b": "Heat raised the activation energy, while cold lowered it",
+        "c": "Heat used up the enzyme, while cold kept it from being used",
+        "d": "Heat shifted the equilibrium, while cold left it unchanged"
+      },
+      "key": "a",
+      "hint": "Each temperature lowered the activity. Which one could have changed the enzyme itself?",
+      "explanation": "In the cold, molecules collide less often and with less energy, so the reaction is slow but the enzyme keeps its shape. High heat denatures the protein, which distorts the active site, and that change is often permanent. Enzymes aren't consumed by the reactions they speed up.",
+      "sources": [
+        "os_bio_6_5",
+        "os_org_26_9",
+        "os_bio_6_2"
+      ]
+    },
+    {
+      "id": "1a.q.no_atp_left",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Motor proteins",
+      "prompt": "A muscle fiber runs out of ATP partway through a contraction, while calcium around its filaments stays high. What state are most myosin heads left in?",
+      "options": {
+        "a": "Detached from actin, because holding on needs ATP",
+        "b": "Cocked and ready, because ADP can supply the energy",
+        "c": "Attached to actin, because letting go needs ATP",
+        "d": "Hidden from actin, because tropomyosin has moved back"
+      },
+      "key": "c",
+      "hint": "Go around the cross-bridge cycle and ask which step a new ATP molecule makes possible.",
+      "explanation": "After the power stroke, myosin is still bound to actin. It lets go only when a new ATP binds, so without ATP the heads stay attached. It is tempting to think that energy is needed to hold on, but here it is needed for release and for resetting the head.",
+      "sources": [
+        "os_bio_38_4"
+      ]
+    },
+    {
+      "id": "1a.q.calcium_blind_troponin",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Regulatory proteins",
+      "prompt": "A mutant troponin sits normally on the thin filament but can't bind calcium. What happens when a nerve signal reaches a muscle fiber that has only this troponin?",
+      "options": {
+        "a": "Calcium is not released, so myosin stays bound to actin",
+        "b": "Calcium is released, but myosin still can't reach actin",
+        "c": "Myosin binds actin but can't split ATP to pull on it",
+        "d": "Myosin pulls on actin even before calcium is released"
+      },
+      "key": "b",
+      "hint": "Trace the signal from calcium to the binding sites on actin. Which protein passes the message on?",
+      "explanation": "The nerve signal still releases calcium. Normally calcium binds troponin, which then shifts tropomyosin off the myosin-binding sites. This troponin can't respond, so tropomyosin keeps the sites covered and no cross-bridges form. Contraction without calcium would need the sites to be uncovered at rest.",
+      "sources": [
+        "os_bio_38_4"
+      ]
+    },
+    {
+      "id": "1a.q.swapped_constant_domains",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Antibodies",
+      "prompt": "Engineers take an IgG antibody against a virus and replace its heavy-chain constant domains with those of IgE. The variable domains are unchanged. What should the new antibody do?",
+      "options": {
+        "a": "Bind a different antigen but trigger the same responses",
+        "b": "Bind the same viral antigen and trigger the same responses",
+        "c": "Bind no antigen, because the binding site has been removed",
+        "d": "Bind the same viral antigen but trigger different responses"
+      },
+      "key": "d",
+      "hint": "Give each part of the antibody a job, then see which job was changed.",
+      "explanation": "The variable domains form the binding site, so the target stays the same. The constant domains of the heavy chain set how the antibody acts once it is bound, so that is what changes. An antibody with a new target would need new variable domains.",
+      "sources": [
+        "os_bio_42_3"
+      ]
+    },
+    {
+      "id": "1a.q.hemoglobin_split_apart",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Cooperative binding",
+      "prompt": "Suppose hemoglobin could be separated into single subunits that each still bind one oxygen molecule. How would oxygen binding most likely differ from that of whole hemoglobin?",
+      "options": {
+        "a": "The S shape of the binding curve would get steeper",
+        "b": "Each subunit would now bind four oxygen molecules",
+        "c": "The S shape of the binding curve would be lost",
+        "d": "Each subunit would bind oxygen without its heme group"
+      },
+      "key": "c",
+      "hint": "What does binding one oxygen do to the rest of a whole hemoglobin molecule?",
+      "explanation": "In whole hemoglobin, binding oxygen changes the shape of the molecule and makes the next one easier to bind, which gives the S-shaped curve. A lone subunit has a single site, so one binding event has no other site to help. Removing that cooperation would flatten out the S, not sharpen it.",
+      "sources": [
+        "os_bio_39_4"
+      ]
+    },
+    {
+      "id": "1a.q.same_oxygen_lower_ph",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Conditions and binding",
+      "prompt": "Two blood samples are held at the same partial pressure of oxygen and the same temperature. Sample 1 is at pH 7.4 and sample 2 is at pH 7.2. How do they compare?",
+      "options": {
+        "a": "Sample 2 holds less oxygen, because its hemoglobin binds it less tightly",
+        "b": "Sample 2 holds more oxygen, because its hemoglobin binds it more tightly",
+        "c": "Both hold the same amount, because the oxygen pressure is the same",
+        "d": "Both hold the same amount, because H⁺ binds only to bicarbonate"
+      },
+      "key": "a",
+      "hint": "Oxygen pressure is one influence on binding. What does the other difference do to hemoglobin?",
+      "explanation": "A lower pH reduces hemoglobin's affinity for oxygen and shifts the curve to the right, so at the same oxygen pressure less oxygen stays bound. Oxygen pressure alone doesn't set the amount. This effect helps unload oxygen in tissues that are producing carbon dioxide.",
+      "sources": [
+        "os_bio_39_4"
+      ]
+    },
+    {
+      "id": "1a.q.inhibitor_rate_data",
+      "topic": "enzyme_control",
+      "subtopic": "Enzyme inhibition",
+      "prompt": "An enzyme's rate is measured without and with an inhibitor. At 1 mM substrate the rates are 20 and 5 units. At 400 mM substrate they are 99 and 95 units. What do the data suggest?",
+      "options": {
+        "a": "The inhibitor binds away from the active site and lowers the top rate",
+        "b": "The inhibitor permanently destroys most of the enzyme",
+        "c": "The inhibitor lowers the free energy of the product",
+        "d": "The inhibitor competes with the substrate for the active site"
+      },
+      "key": "d",
+      "hint": "Compare the size of the effect at low and at high substrate. What does adding substrate do to it?",
+      "explanation": "The inhibitor cuts the rate sharply when substrate is scarce but hardly matters when substrate is plentiful. That fits competition for the active site, where enough substrate wins. A noncompetitive inhibitor, or loss of most of the enzyme, would lower the rate even with abundant substrate.",
+      "sources": [
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "1a.q.extra_end_product",
+      "topic": "enzyme_control",
+      "subtopic": "Feedback inhibition",
+      "prompt": "Cells make compound D by the pathway A → B → C → D, with a different enzyme for each step. D is an allosteric inhibitor of the first enzyme. A large dose of D is added to the cells. What happens to the level of B at first?",
+      "options": {
+        "a": "It rises, because B can't be turned into C",
+        "b": "It rises, because D is turned back into B",
+        "c": "It falls, because less A is turned into B",
+        "d": "It stays the same, because D acts only on C"
+      },
+      "key": "c",
+      "hint": "Mark the step that slows down. Is B made by that step or used by it?",
+      "explanation": "D slows the first enzyme, so less B is made. The enzymes after it still work and keep using up B, so its level drops. B would pile up only if the blocked step came after it.",
+      "sources": [
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "1a.q.missing_enteropeptidase",
+      "topic": "enzyme_control",
+      "subtopic": "Zymogens",
+      "prompt": "A child lacks enteropeptidase in the lining of the small intestine. The pancreas secretes its usual proteins, but little dietary protein is digested in the intestine. What is the main reason?",
+      "options": {
+        "a": "Trypsinogen is activated too early, so it digests the pancreas",
+        "b": "Trypsinogen isn't activated, so other pancreatic proteases stay inactive too",
+        "c": "Pepsin isn't activated, so no protein leaves the stomach",
+        "d": "Bicarbonate isn't released, so trypsin is unfolded by stomach acid"
+      },
+      "key": "b",
+      "hint": "Pancreatic proteases are released in an inactive form. Put their activation in order.",
+      "explanation": "Enteropeptidase triggers the change of trypsinogen into trypsin. Trypsin then activates chymotrypsinogen and procarboxypeptidase, so losing the first step holds up the whole chain. Early activation inside the pancreas is the danger that inactive forms help prevent, but this child has the opposite problem.",
+      "sources": [
+        "os_ap_23_6"
+      ]
+    },
+    {
+      "id": "1a.q.activity_after_dialysis",
+      "topic": "enzyme_control",
+      "subtopic": "Allosteric control",
+      "prompt": "A purified enzyme is inactive. Dialysis then removes small dissolved molecules but adds nothing, and the enzyme becomes active. Which kind of control had been keeping it off?",
+      "options": {
+        "a": "An allosteric inhibitor bound to it",
+        "b": "A phosphate group joined to it",
+        "c": "A short peptide that still had to be cut off",
+        "d": "A ubiquitin group joined to it"
+      },
+      "key": "a",
+      "hint": "Which kind of control ends just because something drifts away?",
+      "explanation": "An allosteric effector works only while it is attached. When its concentration falls, it diffuses off the protein and the control is relaxed. Phosphate groups, ubiquitin and uncut peptides are held by covalent bonds, so removing small dissolved molecules wouldn't release them.",
+      "sources": [
+        "os_bio_7_7"
+      ]
+    },
+    {
+      "id": "1a.q.deaf_pyruvate_kinase",
+      "topic": "enzyme_control",
+      "subtopic": "Allosteric control",
+      "prompt": "Fructose 1,6-bisphosphate activates pyruvate kinase, the last enzyme of glycolysis. A mutant pyruvate kinase has normal basic activity but no longer responds to this signal. When phosphofructokinase speeds up, what is most likely in the mutant cells?",
+      "options": {
+        "a": "Pyruvate builds up after the last step",
+        "b": "Fructose 6-phosphate builds up ahead of the third step",
+        "c": "Phosphoenolpyruvate builds up ahead of the last step",
+        "d": "Fructose 1,6-bisphosphate runs low after the third step"
+      },
+      "key": "c",
+      "hint": "The early part of the pathway is now faster. Can the end keep pace?",
+      "explanation": "Fructose 1,6-bisphosphate normally tells the last enzyme that more material is on its way. Without that boost, the last step doesn't speed up as much as the early steps, so its substrate, phosphoenolpyruvate, tends to collect. Pyruvate comes after the slow step, so it isn't what builds up.",
+      "sources": [
+        "os_bio_7_7",
+        "os_bio_7_2"
+      ]
+    }
+  ]
+}

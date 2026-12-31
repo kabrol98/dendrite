@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "4E",
+  "sources": [
+    {
+      "id": "os_chem_2_3",
+      "title": "Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    },
+    {
+      "id": "os_chem_2_5",
+      "title": "Chemistry 2e, 2.5 The Periodic Table",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table"
+    },
+    {
+      "id": "os_chem_3_2",
+      "title": "Chemistry 2e, 3.2 Determining Empirical and Molecular Formulas",
+      "url": "https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas"
+    },
+    {
+      "id": "os_chem_4_2",
+      "title": "Chemistry 2e, 4.2 Classifying Chemical Reactions",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+    },
+    {
+      "id": "os_chem_4_3",
+      "title": "Chemistry 2e, 4.3 Reaction Stoichiometry",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry"
+    },
+    {
+      "id": "os_chem_4_4",
+      "title": "Chemistry 2e, 4.4 Reaction Yields",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields"
+    },
+    {
+      "id": "os_chem_6_2",
+      "title": "Chemistry 2e, 6.2 The Bohr Model",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model"
+    },
+    {
+      "id": "os_chem_6_3",
+      "title": "Chemistry 2e, 6.3 Development of Quantum Theory",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory"
+    },
+    {
+      "id": "os_chem_6_5",
+      "title": "Chemistry 2e, 6.5 Periodic Variations in Element Properties",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    },
+    {
+      "id": "os_chem_18_1",
+      "title": "Chemistry 2e, 18.1 Periodicity",
+      "url": "https://openstax.org/books/chemistry-2e/pages/18-1-periodicity"
+    },
+    {
+      "id": "os_chem_18_11",
+      "title": "Chemistry 2e, 18.11 Occurrence, Preparation, and Properties of Halogens",
+      "url": "https://openstax.org/books/chemistry-2e/pages/18-11-occurrence-preparation-and-properties-of-halogens"
+    },
+    {
+      "id": "os_chem_21_1",
+      "title": "Chemistry 2e, 21.1 Nuclear Structure and Stability",
+      "url": "https://openstax.org/books/chemistry-2e/pages/21-1-nuclear-structure-and-stability"
+    },
+    {
+      "id": "os_chem_21_3",
+      "title": "Chemistry 2e, 21.3 Radioactive Decay",
+      "url": "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
+    },
+    {
+      "id": "os_org_12_1",
+      "title": "Organic Chemistry, 12.1 Mass Spectrometry of Small Molecules: Magnetic-Sector Instruments",
+      "url": "https://openstax.org/books/organic-chemistry/pages/12-1-mass-spectrometry-of-small-molecules-magnetic-sector-instruments"
+    },
+    {
+      "id": "os_phys_29_2",
+      "title": "College Physics 2e, 29.2 The Photoelectric Effect",
+      "url": "https://openstax.org/books/college-physics-2e/pages/29-2-the-photoelectric-effect"
+    },
+    {
+      "id": "os_phys_31_5",
+      "title": "College Physics 2e, 31.5 Half-Life and Activity",
+      "url": "https://openstax.org/books/college-physics-2e/pages/31-5-half-life-and-activity"
+    },
+    {
+      "id": "os_phys_31_6",
+      "title": "College Physics 2e, 31.6 Binding Energy",
+      "url": "https://openstax.org/books/college-physics-2e/pages/31-6-binding-energy"
+    }
+  ],
+  "questions": [
+    {
+      "id": "4e.q.one_alpha_two_betas",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Alpha and beta decay",
+      "prompt": "A nucleus with atomic number Z and mass number A emits one alpha particle and then two beta (β⁻) particles. What is the final nucleus?",
+      "options": {
+        "a": "The same element, with mass number A − 4",
+        "b": "A different element, with mass number A − 4",
+        "c": "A different element, with mass number A − 6",
+        "d": "The same element, with mass number A"
+      },
+      "key": "a",
+      "hint": "Keep two running totals, one for charge and one for the number of nucleons. How does each decay change them?",
+      "explanation": "The alpha particle takes away 2 protons and 2 neutrons, giving Z − 2 and A − 4. Each β⁻ decay turns a neutron into a proton, so two of them bring the atomic number back to Z without changing the mass number. The same atomic number means the same element, now as a lighter isotope.",
+      "sources": [
+        "os_chem_21_3"
+      ]
+    },
+    {
+      "id": "4e.q.tracer_activity",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Half-life",
+      "prompt": "The activity of a tracer falls from 800 units to 100 units in 18 hours. What is its activity 12 hours after that?",
+      "options": {
+        "a": "0 units",
+        "b": "25 units",
+        "c": "33 units",
+        "d": "50 units"
+      },
+      "key": "b",
+      "hint": "How many times was the activity cut in half during the first 18 hours?",
+      "explanation": "Going from 800 to 100 takes three halvings, so the half-life is 18 ÷ 3 = 6 hours. Another 12 hours is two more half-lives, which takes 100 to 50 and then 25. The activity falls by the same fraction in each half-life, not by the same amount, so it doesn't drop straight to zero.",
+      "sources": [
+        "os_phys_31_5"
+      ]
+    },
+    {
+      "id": "4e.q.too_few_neutrons",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Neutron-to-proton ratio",
+      "prompt": "Carbon-12 and carbon-13 are stable, but carbon-11 is not. Which decay would carbon-11 be expected to undergo, and what would it form?",
+      "options": {
+        "a": "β⁻ decay, forming nitrogen-11",
+        "b": "Gamma emission, forming carbon-12",
+        "c": "Alpha decay, forming beryllium-7",
+        "d": "Positron emission, forming boron-11"
+      },
+      "key": "d",
+      "hint": "Compare carbon-11 with its stable isotopes. Is it short of neutrons or short of protons?",
+      "explanation": "Carbon-11 has 6 protons and only 5 neutrons, so its neutron-to-proton ratio is low. Positron emission turns a proton into a neutron, which raises the ratio. The atomic number falls by one and the mass number stays at 11, giving boron-11. β⁻ decay would turn a neutron into a proton and make the shortage worse.",
+      "sources": [
+        "os_chem_21_3"
+      ]
+    },
+    {
+      "id": "4e.q.lighter_than_its_parts",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Mass defect and binding energy",
+      "prompt": "A nucleus has slightly less mass than its protons and neutrons have when they are far apart. Why?",
+      "options": {
+        "a": "Some neutrons turn into lighter protons when the nucleus forms",
+        "b": "The electrons that balance the protons' charge aren't counted",
+        "c": "Energy was released when it formed, and mass was lost with it",
+        "d": "The nucleus stores the energy needed to hold its parts together"
+      },
+      "key": "c",
+      "hint": "Would you have to add or remove energy to pull the nucleus apart? What does that say about its mass?",
+      "explanation": "When nucleons bind, energy is released, and by E = mc² the system loses the matching mass. Pulling the nucleus apart takes that energy back in and restores the mass. Binding energy isn't energy held inside the nucleus. It is the energy that would have to be supplied to separate it.",
+      "sources": [
+        "os_chem_21_1",
+        "os_phys_31_6"
+      ]
+    },
+    {
+      "id": "4e.q.two_isotope_peaks",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Isotopes and atomic mass",
+      "prompt": "A mass spectrum shows that an element has only two isotopes, with masses close to 69 and 71 amu. Its average atomic mass is 69.8 amu. About what percentage of its atoms are the lighter isotope?",
+      "options": {
+        "a": "40%",
+        "b": "50%",
+        "c": "60%",
+        "d": "80%"
+      },
+      "key": "c",
+      "hint": "If the two isotopes were equally common, what would the average be? Which way is the real average shifted?",
+      "explanation": "Let x be the fraction of the lighter isotope: 69x + 71(1 − x) = 69.8, so 2x = 1.2 and x = 0.60. The average lies closer to 69 than to 71, so the lighter isotope must be the more common one. An even mixture would average 70.0.",
+      "sources": [
+        "os_chem_2_3",
+        "os_org_12_1"
+      ]
+    },
+    {
+      "id": "4e.q.allowed_quantum_numbers",
+      "topic": "electronic_structure",
+      "subtopic": "Quantum numbers",
+      "prompt": "Which set of quantum numbers could describe an electron in an atom?",
+      "options": {
+        "a": "n = 1, l = 0, mₗ = +1",
+        "b": "n = 2, l = 2, mₗ = 0",
+        "c": "n = 3, l = 1, mₗ = −2",
+        "d": "n = 3, l = 2, mₗ = −1"
+      },
+      "key": "d",
+      "hint": "Each quantum number limits the next one. What values does n allow for l, and l for mₗ?",
+      "explanation": "For a given n, l runs from 0 to n − 1, and mₗ runs from −l to +l. With n = 3, l can be 2, and then −1 is an allowed mₗ, so this is a 3d electron. With n = 2, l can only be 0 or 1. The other two sets have an mₗ that is too large in size for their l.",
+      "sources": [
+        "os_chem_6_3"
+      ]
+    },
+    {
+      "id": "4e.q.shortest_emitted_wavelength",
+      "topic": "electronic_structure",
+      "subtopic": "Energy levels and spectra",
+      "prompt": "Which change in a hydrogen atom emits the photon with the shortest wavelength?",
+      "options": {
+        "a": "The electron goes from n = 2 to n = 1",
+        "b": "The electron goes from n = 1 to n = 3",
+        "c": "The electron goes from n = 3 to n = 2",
+        "d": "The electron goes from n = 6 to n = 2"
+      },
+      "key": "a",
+      "hint": "First rule on whether light is given out at all. Then ask which gap in energy is widest.",
+      "explanation": "The energy of a level is proportional to −1/n², so the gap from 2 to 1 is 3/4 of the energy needed to ionize the atom, and the gap from 6 to 2 is only 2/9 of it. The largest gap gives the photon of highest energy and shortest wavelength. A bigger change in n doesn't mean a bigger gap, because the levels crowd together as n grows. Going from 1 to 3 absorbs light instead.",
+      "sources": [
+        "os_chem_6_2"
+      ]
+    },
+    {
+      "id": "4e.q.brighter_light_on_metal",
+      "topic": "electronic_structure",
+      "subtopic": "Photoelectric effect",
+      "prompt": "Light with photons of 3.1 eV shines on a metal that needs 2.3 eV to release an electron. The light is then made twice as bright at the same frequency. What happens?",
+      "options": {
+        "a": "Twice as many electrons leave, each with up to 0.8 eV",
+        "b": "The same number leave, each with up to 1.6 eV",
+        "c": "Twice as many electrons leave, each with up to 1.6 eV",
+        "d": "The same number leave, each with up to 3.9 eV"
+      },
+      "key": "a",
+      "hint": "Does brighter light of the same frequency change the photons themselves, or something else about them?",
+      "explanation": "Each photon gives its energy to one electron. Of the 3.1 eV, 2.3 eV frees the electron and up to 0.8 eV is left as kinetic energy. Brighter light means more photons, not photons with more energy, so more electrons leave with the same maximum energy. Doubling the electrons' energy would treat light as a simple wave.",
+      "sources": [
+        "os_phys_29_2"
+      ]
+    },
+    {
+      "id": "4e.q.iron_two_plus",
+      "topic": "electronic_structure",
+      "subtopic": "Electron configurations of ions",
+      "prompt": "A neutral iron atom has the configuration [Ar]4s²3d⁶. What is the configuration of Fe²⁺?",
+      "options": {
+        "a": "[Ar]4s²3d⁴",
+        "b": "[Ar]4s¹3d⁵",
+        "c": "[Ar]3d⁶",
+        "d": "[Ar]4s²3d⁶"
+      },
+      "key": "c",
+      "hint": "Compare the shell numbers of the 4s and 3d electrons. Which electrons are farther out?",
+      "explanation": "Transition metals lose their outer s electrons before their d electrons, so iron loses both 4s electrons and keeps all six 3d electrons. Removing 3d electrons first reverses the order of filling, which works for the main groups but not here.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "4e.q.pull_on_outer_electrons",
+      "topic": "electronic_structure",
+      "subtopic": "Shielding",
+      "prompt": "Going from sodium to magnesium adds one proton and one 3s electron. What happens to the effective nuclear charge felt by a 3s electron?",
+      "options": {
+        "a": "It rises, because the added electron shields it only slightly",
+        "b": "It stays the same, because the added charges cancel",
+        "c": "It falls, because the added electron repels it",
+        "d": "It doubles, because there are twice as many 3s electrons"
+      },
+      "key": "a",
+      "hint": "How well does an electron block the nucleus from another electron in the same shell, compared with one in an inner shell?",
+      "explanation": "Inner electrons shield well, but electrons in the same shell shield each other poorly. The extra proton therefore outweighs the extra 3s electron, and the effective nuclear charge goes up. If the new electron shielded perfectly, the two added charges would cancel, but it doesn't sit between the nucleus and the other 3s electron.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "4e.q.big_jump_in_ionization",
+      "topic": "periodic_table",
+      "subtopic": "Successive ionization energies",
+      "prompt": "The first five ionization energies of a third-period element are 0.58, 1.8, 2.7, 11.6 and 14.8 MJ/mol. In which group is the element?",
+      "options": {
+        "a": "Group 1",
+        "b": "Group 2",
+        "c": "Group 13",
+        "d": "Group 14"
+      },
+      "key": "c",
+      "hint": "Where is the largest jump, and what changes about the electron being removed there?",
+      "explanation": "The big jump comes between the third and fourth values. The first three electrons are valence electrons, and the fourth must come from the core, which is held much more tightly. Three valence electrons put the element in group 13. Choosing group 14 counts the electron after the jump as a valence electron.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "4e.q.same_electrons_different_size",
+      "topic": "periodic_table",
+      "subtopic": "Sizes of ions",
+      "prompt": "S²⁻, Cl⁻, K⁺ and Ca²⁺ each have 18 electrons. Which one has the smallest radius?",
+      "options": {
+        "a": "S²⁻",
+        "b": "Cl⁻",
+        "c": "K⁺",
+        "d": "Ca²⁺"
+      },
+      "key": "d",
+      "hint": "The electrons are the same in all four. What differs, and how does it act on them?",
+      "explanation": "With equal numbers of electrons, the number of protons decides the size. Calcium has 20 protons, the most of the four, so it pulls the same 18 electrons in closest. S²⁻ has only 16 protons and is the largest.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "4e.q.dip_from_nitrogen_to_oxygen",
+      "topic": "periodic_table",
+      "subtopic": "Exceptions in ionization energy",
+      "prompt": "Ionization energy tends to rise across a period, yet oxygen's first ionization energy is lower than nitrogen's. Why?",
+      "options": {
+        "a": "Oxygen has two electrons sharing a 2p orbital, and they repel",
+        "b": "Oxygen's outer electron is in a shell farther from the nucleus",
+        "c": "Oxygen's outer electrons are better shielded by its inner shell",
+        "d": "Oxygen has fewer protons pulling on its outer electrons"
+      },
+      "key": "a",
+      "hint": "Draw the 2p orbitals of both atoms. What does the eighth electron have to do that the seventh didn't?",
+      "explanation": "Nitrogen has one electron in each of its three 2p orbitals. Oxygen's extra electron must pair up in one of them, and the two repel, so one is easier to remove. Oxygen has more protons than nitrogen, and both atoms have the same inner shell and lose a 2p electron, so the other explanations don't fit.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "4e.q.reactivity_down_two_groups",
+      "topic": "periodic_table",
+      "subtopic": "Reactivity within a group",
+      "prompt": "How does reactivity change going down group 1 (alkali metals) and group 17 (halogens)?",
+      "options": {
+        "a": "It rises in both groups",
+        "b": "It falls in both groups",
+        "c": "It rises in group 1 and falls in group 17",
+        "d": "It falls in group 1 and rises in group 17"
+      },
+      "key": "c",
+      "hint": "One of these families reacts by giving up an electron, and the other by taking one. How does atomic size affect each?",
+      "explanation": "Farther down a group, the outer shell is farther from the nucleus. Alkali metals react by losing their outer electron, which gets easier, so they become more reactive. Halogens react by gaining an electron, and the larger ones are weaker oxidizing agents, so iodine is less reactive than chlorine.",
+      "sources": [
+        "os_chem_18_1",
+        "os_chem_18_11"
+      ]
+    },
+    {
+      "id": "4e.q.metal_with_two_hydrogens",
+      "topic": "periodic_table",
+      "subtopic": "Element families",
+      "prompt": "A shiny metal M conducts electricity well and forms the compounds MH₂ and MCl₂, but not MH or MCl. Which element is it most likely to resemble?",
+      "options": {
+        "a": "Rubidium",
+        "b": "Strontium",
+        "c": "Gallium",
+        "d": "Selenium"
+      },
+      "key": "b",
+      "hint": "How many atoms of hydrogen does one atom of M combine with, and which column shows the same pattern?",
+      "explanation": "Elements in a column form compounds with similar formulas. One atom of M combines with two of hydrogen or chlorine, which matches group 2, where strontium belongs. Rubidium is a shiny metal too, but as a group 1 element it combines with only one hydrogen or chlorine atom.",
+      "sources": [
+        "os_chem_2_5"
+      ]
+    },
+    {
+      "id": "4e.q.acid_formula_from_analysis",
+      "topic": "stoichiometry",
+      "subtopic": "Empirical and molecular formulas",
+      "prompt": "An organic acid contains 54.5% C, 9.1% H and 36.4% O by mass. Its molar mass is 88 g/mol. What is its molecular formula? (C = 12.0, H = 1.0, O = 16.0)",
+      "options": {
+        "a": "C₂H₄O",
+        "b": "C₃H₄O₃",
+        "c": "C₅H₁₂O",
+        "d": "C₄H₈O₂"
+      },
+      "key": "d",
+      "hint": "Turn the percentages into moles first. Then ask how many of the simplest units add up to the molar mass.",
+      "explanation": "In 100 g there are 4.54 mol of C, 9.1 mol of H and 2.28 mol of O, a ratio of 2 to 4 to 1. The empirical formula C₂H₄O has a mass of 44, half of 88, so the molecular formula is C₄H₈O₂. C₂H₄O gives only the ratio of atoms. C₃H₄O₃ and C₅H₁₂O also have a mass of 88, but not this composition.",
+      "sources": [
+        "os_chem_3_2"
+      ]
+    },
+    {
+      "id": "4e.q.ammonia_and_oxygen",
+      "topic": "stoichiometry",
+      "subtopic": "Limiting reactant",
+      "prompt": "Ammonia burns by 4NH₃ + 5O₂ → 4NO + 6H₂O. If 2.0 mol of NH₃ and 2.0 mol of O₂ react as fully as they can, how much NO forms?",
+      "options": {
+        "a": "0.4 mol",
+        "b": "1.6 mol",
+        "c": "2.0 mol",
+        "d": "2.5 mol"
+      },
+      "key": "b",
+      "hint": "Equal amounts were supplied, but does the equation use them up equally?",
+      "explanation": "Using all 2.0 mol of NH₃ would take 2.5 mol of O₂, and there is only 2.0 mol, so O₂ runs out first. It gives 2.0 × 4/5 = 1.6 mol of NO. The answer 2.0 mol assumes that NH₃ is used up completely.",
+      "sources": [
+        "os_chem_4_4"
+      ]
+    },
+    {
+      "id": "4e.q.ester_percent_yield",
+      "topic": "stoichiometry",
+      "subtopic": "Percent yield",
+      "prompt": "One mole of an acid gives one mole of ester. A student starts with 0.25 mol of the acid and collects 17.6 g of ester, which has a molar mass of 88 g/mol. What is the percent yield?",
+      "options": {
+        "a": "20%",
+        "b": "70%",
+        "c": "80%",
+        "d": "125%"
+      },
+      "key": "c",
+      "hint": "What mass would the student have collected if nothing were lost?",
+      "explanation": "The theoretical yield is 0.25 mol × 88 g/mol = 22 g, and 17.6 ÷ 22 = 0.80, or 80%. The value 20% comes from the 0.20 mol collected, which still has to be compared with the 0.25 mol expected. A yield of 125% turns that ratio upside down.",
+      "sources": [
+        "os_chem_4_4"
+      ]
+    },
+    {
+      "id": "4e.q.sulfur_from_two_gases",
+      "topic": "stoichiometry",
+      "subtopic": "Oxidation states",
+      "prompt": "In the reaction 2H₂S + SO₂ → 3S + 2H₂O, which substance is the oxidizing agent?",
+      "options": {
+        "a": "SO₂, because its sulfur goes from +4 to 0",
+        "b": "H₂S, because its hydrogen goes from 0 to +1",
+        "c": "H₂S, because its sulfur goes from −2 to 0",
+        "d": "SO₂, because its oxygen goes from 0 to −2"
+      },
+      "key": "a",
+      "hint": "Assign oxidation numbers on both sides. Which reactant contains an atom whose number goes down?",
+      "explanation": "An oxidizing agent is itself reduced, so its oxidation number falls. Sulfur in SO₂ goes from +4 to 0, so SO₂ is the oxidizing agent. Sulfur in H₂S goes up from −2 to 0, so H₂S is oxidized and is the reducing agent. Hydrogen stays at +1 and oxygen at −2 throughout.",
+      "sources": [
+        "os_chem_4_2"
+      ]
+    },
+    {
+      "id": "4e.q.burning_ethanol",
+      "topic": "stoichiometry",
+      "subtopic": "Mass relationships",
+      "prompt": "Ethanol burns by C₂H₆O + 3O₂ → 2CO₂ + 3H₂O. What mass of CO₂ forms when 11.5 g of ethanol (46 g/mol) burns completely? (CO₂ = 44 g/mol)",
+      "options": {
+        "a": "11 g",
+        "b": "22 g",
+        "c": "23 g",
+        "d": "44 g"
+      },
+      "key": "b",
+      "hint": "The equation compares amounts in moles, not grams. What do you convert first?",
+      "explanation": "11.5 g of ethanol is 0.25 mol. Each mole gives two moles of CO₂, so 0.50 mol forms, and that has a mass of 22 g. The value 23 g doubles the 11.5 g directly, but the 2 in the equation counts molecules, not grams. The value 11 g leaves the 2 out, and 44 g is the mass of a whole mole of CO₂.",
+      "sources": [
+        "os_chem_4_3"
+      ]
+    }
+  ]
+}

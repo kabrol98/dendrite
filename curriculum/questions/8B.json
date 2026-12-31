@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "8B",
+  "sources": [
+    {
+      "id": "os_psy_12_1",
+      "title": "Psychology 2e, 12.1 What Is Social Psychology?",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology"
+    },
+    {
+      "id": "os_psy_12_5",
+      "title": "Psychology 2e, 12.5 Prejudice and Discrimination",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-5-prejudice-and-discrimination"
+    },
+    {
+      "id": "os_soc_3_1",
+      "title": "Introduction to Sociology 3e, 3.1 What Is Culture?",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/3-1-what-is-culture"
+    },
+    {
+      "id": "os_soc_19_1",
+      "title": "Introduction to Sociology 3e, 19.1 The Social Construction of Health",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/19-1-the-social-construction-of-health"
+    }
+  ],
+  "questions": [
+    {
+      "id": "8b.q.short_with_a_customer",
+      "topic": "attribution",
+      "subtopic": "Fundamental attribution error",
+      "prompt": "A pharmacist gives a customer a curt answer. The customer thinks, “What a rude person,” without noticing the long line and the ringing phones. Which statement describes the customer's mistake?",
+      "options": {
+        "a": "They gave too much weight to the situation and too little to character",
+        "b": "They gave too much weight to character and too little to the situation",
+        "c": "They blamed the situation for something that they had caused themselves",
+        "d": "They assumed that the pharmacist deserved to have such a hard day"
+      },
+      "key": "b",
+      "hint": "What information was in plain view but left out of the customer's explanation?",
+      "explanation": "The fundamental attribution error is the tendency to explain other people's behavior by their character while underestimating the situation. The line and the phones could easily account for a curt answer. Thinking that people deserve what happens to them is the just-world hypothesis, which isn't what the customer did.",
+      "sources": [
+        "os_psy_12_1"
+      ]
+    },
+    {
+      "id": "8b.q.both_were_late",
+      "topic": "attribution",
+      "subtopic": "Actor-observer bias",
+      "prompt": "Two coworkers arrive late on the same morning. One says, “I was late because of the traffic, but my coworker was late because they are careless.” Which bias does this show most clearly?",
+      "options": {
+        "a": "Just-world hypothesis",
+        "b": "Confirmation bias",
+        "c": "In-group bias",
+        "d": "Actor-observer bias"
+      },
+      "key": "d",
+      "hint": "The same behavior gets two explanations. What decides which one is used?",
+      "explanation": "In the actor-observer bias, people explain their own behavior by the situation and other people's by their character. The speaker does exactly that with one identical event. Confirmation bias would involve noticing only evidence that fits an existing belief about the coworker, and none is mentioned.",
+      "sources": [
+        "os_psy_12_1"
+      ]
+    },
+    {
+      "id": "8b.q.chess_wins_and_losses",
+      "topic": "attribution",
+      "subtopic": "Self-serving bias",
+      "prompt": "After each win, a chess player credits their talent. After each loss, they blame a noisy room. Which pattern in the player's explanations shows a self-serving bias, rather than a general habit of blaming situations for their own behavior?",
+      "options": {
+        "a": "The explanation changes with whether the result was good or bad",
+        "b": "The explanation for each loss refers to something in the room",
+        "c": "The explanations are about the player's own games, not a rival's",
+        "d": "The explanations are given only after each game has ended"
+      },
+      "key": "a",
+      "hint": "If the player always pointed to the situation, what would they say after a win?",
+      "explanation": "A self-serving bias takes credit for success and puts failure down to outside causes, so the explanation switches with the result. Blaming the room for a loss isn't enough by itself, because a person who always blames situations would do that too. The credit claimed after wins makes the difference.",
+      "sources": [
+        "os_psy_12_1"
+      ]
+    },
+    {
+      "id": "8b.q.two_cultures_one_clip",
+      "topic": "attribution",
+      "subtopic": "Culture and attribution",
+      "prompt": "Adults raised in a strongly individualistic culture and adults raised in a strongly collectivistic one watch a video of a stranger dropping a stack of plates. According to research on culture and attribution, how will their average explanations probably differ?",
+      "options": {
+        "a": "The individualistic group will more often mention the slippery floor",
+        "b": "The collectivistic group will more often mention the stranger's clumsiness",
+        "c": "The individualistic group will more often mention the stranger's clumsiness",
+        "d": "The two groups will mention clumsiness and the floor equally often"
+      },
+      "key": "c",
+      "hint": "Which culture's focus makes personal traits the first place to look?",
+      "explanation": "People from individualistic cultures focus on the individual, so on average they are more prone to explain behavior by personal traits. Collectivistic cultures focus more on relationships and context, which brings the situation into view. This is a difference between averages and doesn't predict what any one person will say.",
+      "sources": [
+        "os_psy_12_1"
+      ]
+    },
+    {
+      "id": "8b.q.skipped_practice",
+      "topic": "attribution",
+      "subtopic": "Dimensions of attribution",
+      "prompt": "A violinist plays badly and explains, “I chose not to practice this week, which isn't like me. I'll practice next week.” How would this explanation be classified by locus, stability and controllability?",
+      "options": {
+        "a": "Internal, stable and uncontrollable",
+        "b": "Internal, unstable and controllable",
+        "c": "External, unstable and controllable",
+        "d": "External, stable and uncontrollable"
+      },
+      "key": "b",
+      "hint": "Take one dimension at a time. Is the cause in the person, is it likely to last, and could they have changed it?",
+      "explanation": "The cause lies in the violinist's own action, so it is internal. It was unusual and is expected to change, so it is unstable. It was a choice, so it is controllable. Calling it stable would mean treating one missed week as a lasting trait.",
+      "sources": [
+        "os_psy_12_1"
+      ]
+    },
+    {
+      "id": "8b.q.less_coaching_less_progress",
+      "topic": "prejudice",
+      "subtopic": "Self-fulfilling prophecy",
+      "prompt": "A coach believes that players from a rival school learn slowly. The coach gives them fewer corrections and less playing time. By spring they have improved less than the others, and the coach says, “I was right.” What is the best explanation?",
+      "options": {
+        "a": "The coach's expectation changed the treatment, which then lowered progress",
+        "b": "The coach remembered only the mistakes made by the rival school's players",
+        "c": "The players learned slowly from the start, so the belief was accurate",
+        "d": "The players were blamed for a problem that the coach's own team had"
+      },
+      "key": "a",
+      "hint": "Trace the steps between the coach's belief and the final result. What did the coach do?",
+      "explanation": "This is a self-fulfilling prophecy: an expectation alters behavior in a way that makes it come true. The players improved less because they got less help. In confirmation bias the coach would notice only the evidence that fits, but here the players' actual progress was changed.",
+      "sources": [
+        "os_psy_12_5"
+      ]
+    },
+    {
+      "id": "8b.q.counting_only_the_misses",
+      "topic": "prejudice",
+      "subtopic": "Confirmation bias",
+      "prompt": "A manager believes that young employees are unreliable. When one arrives late, the manager writes it down. When older employees arrive late, or young ones arrive early, the manager doesn't notice. The employees' own behavior never changes. Which process keeps the belief alive?",
+      "options": {
+        "a": "Self-fulfilling prophecy",
+        "b": "Scapegoating",
+        "c": "Confirmation bias",
+        "d": "Institutional discrimination"
+      },
+      "key": "c",
+      "hint": "Did the belief change what the employees did, or only what the manager took in?",
+      "explanation": "The manager attends to evidence that fits the stereotype and overlooks the rest, which is confirmation bias. In a self-fulfilling prophecy the manager's treatment would have made the young employees less reliable, but their behavior didn't change. Nobody is being blamed for another group's frustration, as in scapegoating.",
+      "sources": [
+        "os_psy_12_5"
+      ]
+    },
+    {
+      "id": "8b.q.belief_feeling_action",
+      "topic": "prejudice",
+      "subtopic": "Stereotype, prejudice and discrimination",
+      "prompt": "A landlord says three things about cyclists: “They're all careless,” “I can't stand them,” and “I threw away their rental applications.” In order, what do these statements show?",
+      "options": {
+        "a": "Prejudice, stereotype, discrimination",
+        "b": "Discrimination, prejudice, stereotype",
+        "c": "Stereotype, discrimination, prejudice",
+        "d": "Stereotype, prejudice, discrimination"
+      },
+      "key": "d",
+      "hint": "Label each statement as a belief, a feeling or an action.",
+      "explanation": "“They're all careless” is a generalized belief about a group, which is a stereotype. “I can't stand them” is a negative feeling, which is prejudice. Throwing away the applications is an action against members of the group, which is discrimination. The three often occur together, but a person can hold one without the others.",
+      "sources": [
+        "os_psy_12_5"
+      ]
+    },
+    {
+      "id": "8b.q.late_dinners_abroad",
+      "topic": "prejudice",
+      "subtopic": "Ethnocentrism and cultural relativism",
+      "prompt": "Visitors to another country find that families there eat dinner at ten at night. Which response shows cultural relativism?",
+      "options": {
+        "a": "“Ten is far too late. People should eat at six, as we do.”",
+        "b": "“Dinner at ten makes sense given how the day is organized here.”",
+        "c": "“Their way is better than ours. We do everything wrong at home.”",
+        "d": "“It feels wrong to me, so they must secretly dislike it as well.”"
+      },
+      "key": "b",
+      "hint": "Whose standards is each visitor using to judge the custom?",
+      "explanation": "Cultural relativism means assessing a culture by its own standards, so the late dinner is seen within the local day. Using one's own customs as the measure is ethnocentrism. Treating another culture as superior is xenocentrism, which can look open-minded but still ranks one culture above another.",
+      "sources": [
+        "os_soc_3_1"
+      ]
+    },
+    {
+      "id": "8b.q.hiding_a_skin_condition",
+      "topic": "prejudice",
+      "subtopic": "Stigma",
+      "prompt": "A skin condition is harmless if treated early and isn't contagious, but many people view those who have it as unclean. Patients often hide it for years, and by then it is severe. Which change would address the role of stigma most directly?",
+      "options": {
+        "a": "Developing a cream that works twice as fast on severe cases",
+        "b": "Opening a clinic in a separate building, away from other patients",
+        "c": "Changing public views so that people feel safe seeking care early",
+        "d": "Telling patients that their condition is their own responsibility"
+      },
+      "key": "c",
+      "hint": "Why do patients wait? Look for the change that acts on that reason.",
+      "explanation": "Stigma marks people as undesirable, and fear of it can keep them from seeking help, which makes the illness worse. Changing how others see the condition acts on that cause. A better cream helps after the delay has already happened. A separate clinic may set patients apart even more.",
+      "sources": [
+        "os_soc_19_1"
+      ]
+    }
+  ]
+}

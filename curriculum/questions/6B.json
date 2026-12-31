@@ -4,9 +4,59 @@
   "category": "6B",
   "sources": [
     {
+      "id": "os_ap_16_2",
+      "title": "Anatomy and Physiology 2e, 16.2 The Mental Status Exam",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-2-the-mental-status-exam"
+    },
+    {
       "id": "os_bio_35_2",
       "title": "Biology 2e, 35.2 How Neurons Communicate",
       "url": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"
+    },
+    {
+      "id": "os_bio_35_3",
+      "title": "Biology 2e, 35.3 The Central Nervous System",
+      "url": "https://openstax.org/books/biology-2e/pages/35-3-the-central-nervous-system"
+    },
+    {
+      "id": "os_psy_3_4",
+      "title": "Psychology 2e, 3.4 The Brain and Spinal Cord",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-4-the-brain-and-spinal-cord"
+    },
+    {
+      "id": "os_psy_4_1",
+      "title": "Psychology 2e, 4.1 What Is Consciousness?",
+      "url": "https://openstax.org/books/psychology-2e/pages/4-1-what-is-consciousness"
+    },
+    {
+      "id": "os_psy_4_3",
+      "title": "Psychology 2e, 4.3 Stages of Sleep",
+      "url": "https://openstax.org/books/psychology-2e/pages/4-3-stages-of-sleep"
+    },
+    {
+      "id": "os_psy_4_4",
+      "title": "Psychology 2e, 4.4 Sleep Problems and Disorders",
+      "url": "https://openstax.org/books/psychology-2e/pages/4-4-sleep-problems-and-disorders"
+    },
+    {
+      "id": "os_psy_4_5",
+      "title": "Psychology 2e, 4.5 Substance Use and Abuse",
+      "url": "https://openstax.org/books/psychology-2e/pages/4-5-substance-use-and-abuse"
+    },
+    {
+      "id": "os_psy_7_2",
+      "title": "Psychology 2e, 7.2 Language",
+      "url": "https://openstax.org/books/psychology-2e/pages/7-2-language"
+    },
+    {
+      "id": "os_psy_7_3",
+      "title": "Psychology 2e, 7.3 Problem Solving",
+      "url": "https://openstax.org/books/psychology-2e/pages/7-3-problem-solving"
+    },
+    {
+      "id": "os_psy_7_4",
+      "title": "Psychology 2e, 7.4 What Are Intelligence and Creativity?",
+      "url": "https://openstax.org/books/psychology-2e/pages/7-4-what-are-intelligence-and-creativity"
     },
     {
       "id": "os_psy_8_1",
@@ -17,6 +67,11 @@
       "id": "os_psy_8_3",
       "title": "Psychology 2e, 8.3 Problems with Memory",
       "url": "https://openstax.org/books/psychology-2e/pages/8-3-problems-with-memory"
+    },
+    {
+      "id": "os_psy_9_2",
+      "title": "Psychology 2e, 9.2 Lifespan Theories",
+      "url": "https://openstax.org/books/psychology-2e/pages/9-2-lifespan-theories"
     }
   ],
   "questions": [
@@ -109,6 +164,278 @@
       "explanation": "The officer's question assumed a backpack, and that false detail became part of what the witness remembers. Transience and blocking explain information that is lost or out of reach. They don't explain a new, false detail.",
       "sources": [
         "os_psy_8_3"
+      ]
+    },
+    {
+      "id": "6b.q.tower_to_line",
+      "topic": "cognition",
+      "subtopic": "Cognitive development",
+      "prompt": "A 4-year-old builds a tower from eight blocks. Her brother lays the same eight blocks out in a long line while she watches. She insists that there are more blocks now. Which understanding has she not yet developed?",
+      "options": {
+        "a": "Conservation",
+        "b": "Object permanence",
+        "c": "Abstract reasoning",
+        "d": "Symbolic thinking"
+      },
+      "key": "a",
+      "hint": "Nothing was added or taken away. What would she have to realize about a change that affects only the arrangement?",
+      "explanation": "Conservation is the understanding that an amount stays the same when only its appearance changes. In Piaget's account, children master it in the concrete operational stage, from about age 7. She is judging by the length of the line. Object permanence is a different achievement: knowing that something still exists when it's out of sight. The blocks were in view the whole time.",
+      "sources": [
+        "os_psy_9_2"
+      ]
+    },
+    {
+      "id": "6b.q.not_every_ball",
+      "topic": "cognition",
+      "subtopic": "Cognitive development",
+      "prompt": "A toddler uses the word “ball” for anything round. Which event is the clearest example of accommodation?",
+      "options": {
+        "a": "He sees a marble for the first time and calls it a ball",
+        "b": "He sees a beach ball on television and shouts “ball”",
+        "c": "He bites an orange and starts a new category for fruit",
+        "d": "He rolls a melon across the floor as he does with balls"
+      },
+      "key": "c",
+      "hint": "Piaget described two ways of handling something new: assimilation and accommodation. How do they differ?",
+      "explanation": "Accommodation means changing a schema because of new information. After biting the orange, the child no longer treats every round thing as a ball. Calling a marble a ball is assimilation: something new is taken in, but it's fitted into the category he already has. Rolling the melon like a ball does the same.",
+      "sources": [
+        "os_psy_9_2"
+      ]
+    },
+    {
+      "id": "6b.q.lightning_before_stoves",
+      "topic": "cognition",
+      "subtopic": "Shortcuts and biases",
+      "prompt": "A homeowner sees several dramatic news reports about houses set on fire by lightning. She pays for lightning protection but ignores the stove. Local records show that cooking starts far more house fires. Which kind of thinking best explains her choice?",
+      "options": {
+        "a": "Hindsight bias",
+        "b": "Anchoring bias",
+        "c": "Functional fixedness",
+        "d": "Availability heuristic"
+      },
+      "key": "d",
+      "hint": "Where did her sense of the danger come from, and why would those examples be on her mind?",
+      "explanation": "The availability heuristic bases a judgment on examples that come to mind easily, even when they aren't the best guide. Dramatic recent reports are easy to recall, so lightning seems like the bigger risk. Anchoring may be tempting because she's focused on one danger, but it means fixing on one piece of information, such as a first price. Here, the ease of recalling recent stories explains her choice.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "6b.q.moonlit_tomatoes",
+      "topic": "cognition",
+      "subtopic": "Shortcuts and biases",
+      "prompt": "A gardener is convinced that tomatoes planted at a full moon grow better. Which behavior best shows confirmation bias?",
+      "options": {
+        "a": "After a good harvest, he says he knew that this year would go well",
+        "b": "He remembers the good full-moon crops and overlooks the poor ones",
+        "c": "He judges every seed price against the first price he saw that day",
+        "d": "He keeps using a watering method that worked before but now fails"
+      },
+      "key": "b",
+      "hint": "In this bias, what gets confirmed? Check each behavior against that.",
+      "explanation": "Confirmation bias is the tendency to notice what supports a belief and pass over what doesn't. Counting only the good full-moon crops keeps the idea safe from the poor ones. Saying that he knew it all along is hindsight bias: the outcome feels predictable once it has happened. That isn't the same as filtering evidence about the moon.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "6b.q.same_facts_slower_puzzles",
+      "topic": "cognition",
+      "subtopic": "Intelligence",
+      "prompt": "A retired engineer is tested at 60 and again at 75. His scores for vocabulary and general knowledge haven't changed. His score for working out the rule behind unfamiliar patterns has fallen. Which description fits these results?",
+      "options": {
+        "a": "Both fluid and crystallized intelligence have declined",
+        "b": "Fluid intelligence is steady, but crystallized has declined",
+        "c": "Crystallized intelligence is steady, but fluid has declined",
+        "d": "Practical intelligence is steady, but creative has declined"
+      },
+      "key": "c",
+      "hint": "For each test, ask whether he can answer from what he has already learned.",
+      "explanation": "Crystallized intelligence is learned knowledge and the skill of recalling it, which is what the vocabulary and general knowledge tests draw on. Fluid intelligence is used to see complex relationships and solve problems, as in finding the rule behind a new pattern. The two are easy to swap, but “crystallized” refers to knowledge that's already in place.",
+      "sources": [
+        "os_psy_7_4"
+      ]
+    },
+    {
+      "id": "6b.q.fighting_in_dreams",
+      "topic": "consciousness",
+      "subtopic": "Sleep disorders",
+      "prompt": "A man often kicks and punches in his sleep. When woken, he describes a dream in which he was fighting. A sleep recording shows that this happens during REM sleep. Which change best explains his movements?",
+      "options": {
+        "a": "The muscle paralysis that normally comes with REM sleep is missing",
+        "b": "Bursts of sleep spindles are activating the muscles of his limbs",
+        "c": "Slow-wave sleep has replaced the REM sleep in which people dream",
+        "d": "His brain is less active in REM sleep than in deep sleep"
+      },
+      "key": "a",
+      "hint": "Most people have vivid dreams without acting them out. What usually keeps the body still?",
+      "explanation": "In normal REM sleep, the voluntary muscles are paralyzed while the brain is very active, so dreams aren't acted out. In REM sleep behavior disorder, that paralysis doesn't occur. Slow-wave sleep may seem to fit because sleepwalking most often happens then, but the recording places these movements in REM sleep.",
+      "sources": [
+        "os_psy_4_4",
+        "os_psy_4_3"
+      ]
+    },
+    {
+      "id": "6b.q.woken_from_rem",
+      "topic": "consciousness",
+      "subtopic": "Sleep stages",
+      "prompt": "For three nights, one group is woken each time REM sleep begins. A second group is woken just as often, but only from non-REM sleep. On the fourth night, everyone sleeps undisturbed. What is the most likely result?",
+      "options": {
+        "a": "Both groups spend the night almost entirely in stage 1 sleep",
+        "b": "Both groups have the same rise in REM sleep from being woken",
+        "c": "The first group has less REM sleep because it has lost the habit",
+        "d": "The first group spends more time in REM sleep than the second"
+      },
+      "key": "d",
+      "hint": "Both groups were disturbed equally. What did only one of them miss, and how does the body treat a sleep loss?",
+      "explanation": "After REM sleep is cut short, people spend more time in it when they can sleep freely. This REM rebound suggests that the body regulates REM sleep and makes up for the loss. The second group controls for being woken. Its REM sleep wasn't the target, so waking alone shouldn't produce the same rise.",
+      "sources": [
+        "os_psy_4_3"
+      ]
+    },
+    {
+      "id": "6b.q.dark_glasses_home",
+      "topic": "consciousness",
+      "subtopic": "Circadian rhythms",
+      "prompt": "A nurse finishes a run of night shifts and drives home in bright morning sun. She sleeps better on days when she wears very dark glasses for the drive. What is the best explanation?",
+      "options": {
+        "a": "Less light reaches the pineal gland directly, so it makes less melatonin",
+        "b": "Less light reaches the retina, so the brain's clock gets a weaker day signal",
+        "c": "The glasses raise adenosine, so the clock in the thalamus slows down",
+        "d": "The glasses lower melatonin, so her brain can enter sleep more easily"
+      },
+      "key": "b",
+      "hint": "Trace the path of the light. Which structure detects it, and what does that structure tell the brain?",
+      "explanation": "Light-sensitive neurons in the retina report light to the suprachiasmatic nucleus in the hypothalamus, which sets the brain's clock. Bright light also inhibits melatonin release. Blocking the light weakens the signal that it's day, just when she needs to sleep. Lower melatonin has the direction backward, because darkness is what stimulates its release.",
+      "sources": [
+        "os_psy_4_1"
+      ]
+    },
+    {
+      "id": "6b.q.occupied_not_activated",
+      "topic": "consciousness",
+      "subtopic": "Psychoactive drugs",
+      "prompt": "Adenosine is a neurotransmitter that promotes sleep. A new drug binds to adenosine receptors but doesn't activate them, and it keeps adenosine from binding. What effect should the drug have?",
+      "options": {
+        "a": "More sleepiness, because more of the receptors are occupied",
+        "b": "More sleepiness, because unbound adenosine builds up",
+        "c": "More wakefulness, because adenosine's signal is blocked",
+        "d": "More wakefulness, because the receptors now release dopamine"
+      },
+      "key": "c",
+      "hint": "The drug sits on the receptor. Does the cell receive adenosine's message?",
+      "explanation": "The drug is an antagonist: it takes up the receptor without passing on the signal. With adenosine's sleep-promoting message blocked, the person stays more alert. Caffeine works this way. It's tempting to equate a filled receptor with an active one, but binding alone doesn't produce the effect.",
+      "sources": [
+        "os_psy_4_5"
+      ]
+    },
+    {
+      "id": "6b.q.sedative_runs_out",
+      "topic": "consciousness",
+      "subtopic": "Psychoactive drugs",
+      "prompt": "A person has taken a strong sedative every night for a year and now needs a much larger dose to feel calm. The supply suddenly runs out. Which reaction is most likely over the next few days?",
+      "options": {
+        "a": "Deep calm, because the drug's effect lasts after it's gone",
+        "b": "Agitation, because withdrawal tends to oppose the drug's effect",
+        "c": "Deep calm, because tolerance has replaced the need for the drug",
+        "d": "No change, because tolerance means the drug has stopped acting"
+      },
+      "key": "b",
+      "hint": "The body has adjusted to having the drug there. What happens to that adjustment when the drug disappears?",
+      "explanation": "Needing more drug for the same effect is tolerance, a sign that the body has adapted. When a sedative is stopped, withdrawal symptoms usually run opposite to its effects, so unpleasant arousal and agitation are likely. Tolerance doesn't mean that the drug has stopped acting or that the body can do without it. Stopping suddenly after very high doses can be dangerous.",
+      "sources": [
+        "os_psy_4_5"
+      ]
+    },
+    {
+      "id": "6b.q.cannot_repeat",
+      "topic": "language",
+      "subtopic": "Language areas of the brain",
+      "prompt": "After a small stroke, a patient understands what she hears and speaks fluently. But when asked to repeat a sentence word for word, she can't do it accurately. In the classic model of the brain's language areas, damage to which structure best explains this?",
+      "options": {
+        "a": "Broca's area in the frontal lobe",
+        "b": "Wernicke's area near the auditory cortex",
+        "c": "The corpus callosum between the hemispheres",
+        "d": "The tract joining Wernicke's and Broca's areas"
+      },
+      "key": "d",
+      "hint": "Understanding works and so does speaking. What does repeating a sentence need on top of those two?",
+      "explanation": "To repeat a sentence, the brain has to pass what it understood to the regions that produce speech. White matter connects Wernicke's area with Broca's area, and in the classic model, damage there causes conduction aphasia, in which repetition fails. Newer studies suggest that damage to nearby cortex matters too. Damage to Broca's area would make her own speech halting, and damage to Wernicke's area would impair her understanding.",
+      "sources": [
+        "os_ap_16_2"
+      ]
+    },
+    {
+      "id": "6b.q.cup_and_leaf",
+      "topic": "language",
+      "subtopic": "Split brain",
+      "prompt": "A patient's corpus callosum has been cut, and language is in the left hemisphere. A screen briefly shows a cup in the left visual field and a leaf in the right. In one trial, the patient says what was shown. In a separate trial with the same pictures, the patient draws what was shown with the left hand. What is most likely?",
+      "options": {
+        "a": "The patient says “leaf” and draws a cup",
+        "b": "The patient says “cup” and draws a leaf",
+        "c": "The patient says “leaf” and draws a leaf",
+        "d": "The patient says “cup” and draws a cup"
+      },
+      "key": "a",
+      "hint": "Work out which hemisphere sees each picture. Then ask which one speaks and which one moves the left hand.",
+      "explanation": "Each visual field goes to the opposite hemisphere, so the left hemisphere sees the leaf and can name it. The right hemisphere sees the cup. It can't pass that to the speech areas, but it controls the left hand, which can draw a cup. Saying and drawing the same thing would require the hemispheres to share what they saw, and the cut prevents that.",
+      "sources": [
+        "os_psy_3_4",
+        "os_bio_35_3"
+      ]
+    },
+    {
+      "id": "6b.q.went_to_goed",
+      "topic": "language",
+      "subtopic": "Language development",
+      "prompt": "A child who used to say “went” begins to say “goed,” although nobody around her says it. What is the best explanation?",
+      "options": {
+        "a": "She is copying a mistake that she heard from an adult",
+        "b": "She has lost the ability to tell the two words apart",
+        "c": "She has learned a grammar rule and applies it too widely",
+        "d": "She has passed the critical period for learning grammar"
+      },
+      "key": "c",
+      "hint": "She can't have picked the word up from anyone. What must she know in order to build it herself?",
+      "explanation": "She has worked out that “-ed” marks the past tense and extends it to a verb that breaks the rule. This is overgeneralization. It looks like a step backward because “went” was correct, but it shows that she's now using a rule. Copying can't explain a form that she hasn't heard.",
+      "sources": [
+        "os_psy_7_2"
+      ]
+    },
+    {
+      "id": "6b.q.two_foreign_sounds",
+      "topic": "language",
+      "subtopic": "Language development",
+      "prompt": "Two speech sounds are distinct in one language but are never used in the language that a group of babies hears at home. The babies are tested on telling the sounds apart at 4 months and again at 12 months. Which result is most likely?",
+      "options": {
+        "a": "They fail at 4 months but succeed at 12 months",
+        "b": "They succeed at 4 months but fail at 12 months",
+        "c": "They fail at both ages, having never heard the sounds",
+        "d": "They succeed at both ages, since hearing is mature"
+      },
+      "key": "b",
+      "hint": "Does early experience add the ability to hear these differences, or does it narrow an ability that's already there?",
+      "explanation": "Young babies can tell apart most speech sounds, including many they don't hear at home. By about age 1, they usually do worse with sounds that aren't used in the languages around them. It seems natural that babies would need to hear the sounds first, but experience works the other way here: it narrows a broad early ability.",
+      "sources": [
+        "os_psy_7_2"
+      ]
+    },
+    {
+      "id": "6b.q.unnamed_textures",
+      "topic": "language",
+      "subtopic": "Language and thought",
+      "prompt": "One language has separate words for two kinds of rough bark. Another language uses one word for both. Which finding would most weaken the claim that language determines thought?",
+      "options": {
+        "a": "Speakers of the first language name the two kinds of bark more quickly",
+        "b": "Speakers of the second language often confuse the two kinds in memory",
+        "c": "Children learn the words for bark at the same age in both languages",
+        "d": "Both groups tell the two kinds apart and remember them equally well"
+      },
+      "key": "d",
+      "hint": "If words set the limits of thought, what should be hard for people who lack the words? Look for evidence that it isn't.",
+      "explanation": "If language determined thought, people without separate words should struggle to notice or remember the difference. Equal performance shows that the distinction doesn't depend on having a word for it. Confusing the two kinds in memory would support the claim instead. Faster naming only shows that one group has names to use.",
+      "sources": [
+        "os_psy_7_2"
       ]
     }
   ]

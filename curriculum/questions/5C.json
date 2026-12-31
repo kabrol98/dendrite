@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "5C",
+  "sources": [
+    {
+      "id": "os_bio_17_1",
+      "title": "Biology 2e, 17.1 Biotechnology",
+      "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
+    },
+    {
+      "id": "os_chem_11_4",
+      "title": "Chemistry 2e, 11.4 Colligative Properties",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+    },
+    {
+      "id": "os_org_5_8",
+      "title": "Organic Chemistry, 5.8 Racemic Mixtures and the Resolution of Enantiomers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-8-racemic-mixtures-and-the-resolution-of-enantiomers"
+    },
+    {
+      "id": "os_org_26_5",
+      "title": "Organic Chemistry, 26.5 Amino Acid Analysis of Peptides",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-5-amino-acid-analysis-of-peptides"
+    }
+  ],
+  "questions": [
+    {
+      "id": "5c.q.last_off_the_column",
+      "topic": "separations",
+      "subtopic": "Chromatography",
+      "prompt": "Three compounds are carried through a chromatography column by the same solvent. Compound Y comes out last. What does this suggest about Y?",
+      "options": {
+        "a": "It holds most strongly to the material packed in the column",
+        "b": "It dissolves most readily in the moving solvent",
+        "c": "It was present in the largest amount in the mixture",
+        "d": "It was the last of the three to be put on the column"
+      },
+      "key": "a",
+      "hint": "Each compound spends some time moving and some time held in place. Which of these makes it late?",
+      "explanation": "Compounds move only while they are in the flowing solvent. The more strongly a compound adsorbs to the packing, the more slowly it travels and the later it comes out. A compound that prefers the solvent would come out early. The amount present affects the size of the signal, not when it appears.",
+      "sources": [
+        "os_org_26_5"
+      ]
+    },
+    {
+      "id": "5c.q.reading_an_amino_acid_trace",
+      "topic": "separations",
+      "subtopic": "Identifying and measuring by chromatography",
+      "prompt": "A peptide is broken into its amino acids, which are separated on a column and colored with ninhydrin. A standard with 1 nmol of each amino acid was run the same way, and each one gave its own peak. The peptide's sample gives a peak at the time of the leucine standard, but with twice the total absorbance. What does this peak show?",
+      "options": {
+        "a": "1 nmol of leucine",
+        "b": "2 nmol of leucine",
+        "c": "Two different amino acids, 1 nmol of each",
+        "d": "An amino acid twice as heavy as leucine"
+      },
+      "key": "b",
+      "hint": "The trace gives two readings for each peak: when it appears and how strong it is. What does each one tell you?",
+      "explanation": "On the same column, each amino acid comes out at a repeatable time. In the standard each one had its own peak, so the time identifies this one as leucine. The strength of the color shows how much there is, so twice the absorbance means twice as much, 2 nmol. The color says nothing about the mass of the molecule.",
+      "sources": [
+        "os_org_26_5"
+      ]
+    },
+    {
+      "id": "5c.q.where_is_the_short_piece",
+      "topic": "separations",
+      "subtopic": "Gel electrophoresis",
+      "prompt": "DNA pieces of 300, 900 and 3000 base pairs are loaded at one end of a gel, and a voltage is applied. Where is the 300 base pair piece after an hour?",
+      "options": {
+        "a": "Closest to the positive end",
+        "b": "Closest to the negative end",
+        "c": "In the middle, between the other two",
+        "d": "Beside the others, since all carry the same type of charge"
+      },
+      "key": "a",
+      "hint": "Decide which way DNA is pulled. Then ask what slows some pieces down more than others.",
+      "explanation": "DNA's phosphate groups are negative, so every piece is pulled toward the positive end. The gel works like a mesh, and small pieces slip through its pores faster than large ones, so the shortest piece gets farthest. Larger pieces do carry more charge, but they are held back more by the gel.",
+      "sources": [
+        "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "5c.q.resolving_with_an_amine",
+      "topic": "separations",
+      "subtopic": "Separating enantiomers",
+      "prompt": "A chemist wants to separate a racemic carboxylic acid into its two enantiomers by making salts and crystallizing them. Which amine should be used, and why?",
+      "options": {
+        "a": "A racemic chiral amine, because it reacts with both enantiomers",
+        "b": "One enantiomer of a chiral amine, because the salts are diastereomers",
+        "c": "One enantiomer of a chiral amine, because it reacts with only one acid",
+        "d": "An achiral amine, because the salts are then a pair of enantiomers"
+      },
+      "key": "b",
+      "hint": "The two salts must differ in a property such as solubility. What kind of stereoisomers would do that?",
+      "explanation": "Enantiomers have the same solubility in an achiral solvent, so ordinary crystallization usually can't separate them. With one enantiomer of a chiral amine, the two acids give salts that aren't mirror images. They are diastereomers, with different properties, so one can crystallize first. Both acids do react with the amine. The amine works because its two salts differ, not because it picks one acid.",
+      "sources": [
+        "os_org_5_8"
+      ]
+    },
+    {
+      "id": "5c.q.first_drops_from_the_still",
+      "topic": "separations",
+      "subtopic": "Distillation",
+      "prompt": "An ideal mixture has equal moles of liquids P and Q. At the temperature used, pure P has a vapor pressure of 300 torr and pure Q has one of 100 torr. What is the mole fraction of P in the vapor above the mixture?",
+      "options": {
+        "a": "0.25",
+        "b": "0.50",
+        "c": "0.67",
+        "d": "0.75"
+      },
+      "key": "d",
+      "hint": "How much pressure does each liquid contribute when it makes up only half of the mixture?",
+      "explanation": "By Raoult's law, each liquid contributes its pure vapor pressure times its mole fraction: 150 torr for P and 50 torr for Q. P is therefore 150/200 = 0.75 of the vapor. The vapor is richer than the liquid in the more volatile part, and that is why condensing it separates the two. The value 0.50 describes the liquid, not the vapor.",
+      "sources": [
+        "os_chem_11_4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "7C",
+  "sources": [
+    {
+      "id": "os_bio_45_7",
+      "title": "Biology 2e, 45.7 Behavioral Biology: Proximate and Ultimate Causes of Behavior",
+      "url": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+    },
+    {
+      "id": "os_psy_6_1",
+      "title": "Psychology 2e, 6.1 What Is Learning?",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-1-what-is-learning"
+    },
+    {
+      "id": "os_psy_6_2",
+      "title": "Psychology 2e, 6.2 Classical Conditioning",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-2-classical-conditioning"
+    },
+    {
+      "id": "os_psy_6_3",
+      "title": "Psychology 2e, 6.3 Operant Conditioning",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning"
+    },
+    {
+      "id": "os_psy_6_4",
+      "title": "Psychology 2e, 6.4 Observational Learning (Modeling)",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-4-observational-learning-modeling"
+    },
+    {
+      "id": "os_psy_11_4",
+      "title": "Psychology 2e, 11.4 Learning Approaches",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-4-learning-approaches"
+    },
+    {
+      "id": "os_psy_12_3",
+      "title": "Psychology 2e, 12.3 Attitudes and Persuasion",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-3-attitudes-and-persuasion"
+    }
+  ],
+  "questions": [
+    {
+      "id": "7c.q.still_jumps_at_a_bark",
+      "topic": "habituation",
+      "subtopic": "What habituation looks like",
+      "prompt": "Each time a toy rolls past, a kitten crouches. After 30 harmless passes it no longer reacts to the toy. A dog then barks, and the kitten crouches at once. Why is habituation a better explanation than tired muscles?",
+      "options": {
+        "a": "The response is lost for the toy only, so the kitten can still crouch",
+        "b": "The response faded slowly, and tired muscles would fail all at once",
+        "c": "The toy was harmless, and muscles tire only when there is danger",
+        "d": "The bark was a reward, so it brought the lost response back"
+      },
+      "key": "a",
+      "hint": "If the muscles were worn out, what should have happened when the dog barked?",
+      "explanation": "The kitten's muscles still work, because it crouches at the bark. The change is therefore tied to one repeated, harmless stimulus, which is how habituation works. Tired muscles would weaken the crouch whatever set it off.",
+      "sources": [
+        "os_bio_45_7"
+      ]
+    },
+    {
+      "id": "7c.q.which_animal_habituated",
+      "topic": "habituation",
+      "subtopic": "Telling kinds of learning apart",
+      "prompt": "Which animal shows habituation?",
+      "options": {
+        "a": "A gosling follows the first moving creature that it sees after hatching",
+        "b": "A horse trots to the gate when it hears the bucket that holds its oats",
+        "c": "A snail stops pulling into its shell after many harmless taps",
+        "d": "A parrot says “hello” more often because it earns a nut each time"
+      },
+      "key": "c",
+      "hint": "How does each animal's response change as the same event happens again and again?",
+      "explanation": "The snail's response fades because the taps repeat and nothing follows them. The horse has linked a sound with food, and the parrot has linked an action with a reward, so both show associative learning. The gosling shows imprinting, which forms an attachment and happens at a particular stage of life.",
+      "sources": [
+        "os_bio_45_7"
+      ]
+    },
+    {
+      "id": "7c.q.watching_wild_monkeys",
+      "topic": "habituation",
+      "subtopic": "Using habituation",
+      "prompt": "Wild monkeys flee whenever researchers approach. The team wants the monkeys to ignore them, so that natural behavior can be observed. Which plan relies on habituation?",
+      "options": {
+        "a": "Offer fruit each time a monkey allows the team to come closer",
+        "b": "Sit quietly nearby every day, without feeding or bothering them",
+        "c": "Make a loud noise each time a monkey begins to run away",
+        "d": "Visit once a year, so that each visit is a new experience"
+      },
+      "key": "b",
+      "hint": "Habituation needs a particular kind of exposure. How often should it happen, and what should follow it?",
+      "explanation": "Habituation comes from repeated exposure with no reward or harm attached, so calm daily visits fit. Offering fruit may bring the monkeys closer, but that teaches them to link people with food, which is associative learning and would change their natural behavior. One visit a year isn't repeated exposure in any useful sense.",
+      "sources": [
+        "os_bio_45_7"
+      ]
+    },
+    {
+      "id": "7c.q.shadows_overhead",
+      "topic": "habituation",
+      "subtopic": "Innate and learned parts of behavior",
+      "prompt": "Newly hatched chicks of one species freeze when any shadow passes over them, with no training. After days beneath a tree, they stop freezing at the shadows of its leaves but still freeze at other shadows. Which parts of this behavior are innate, and which are learned?",
+      "options": {
+        "a": "Freezing is learned, and ignoring leaf shadows is innate",
+        "b": "Both freezing and ignoring leaf shadows are innate",
+        "c": "Both freezing and ignoring leaf shadows are learned",
+        "d": "Freezing is innate, and ignoring leaf shadows is learned"
+      },
+      "key": "d",
+      "hint": "For each part, ask whether the chicks needed experience before they showed it.",
+      "explanation": "The chicks freeze at the first shadow without experience, so that response is innate. They stop freezing at leaf shadows only after repeated harmless exposure, which is habituation, a simple form of learning. An innate response can still be modified by experience.",
+      "sources": [
+        "os_bio_45_7"
+      ]
+    },
+    {
+      "id": "7c.q.two_fading_responses",
+      "topic": "habituation",
+      "subtopic": "Habituation and extinction",
+      "prompt": "Rat 1 startles at a new tone. The tone is never paired with anything, and the startle fades as it repeats. Rat 2 has learned that a light signals a puff of air, so it blinks at the light. The light then appears many times without the puff, and the blinking fades. What are these two changes?",
+      "options": {
+        "a": "Rat 1 shows habituation, and rat 2 shows extinction",
+        "b": "Rat 1 shows extinction, and rat 2 shows habituation",
+        "c": "Both rats show habituation, because both responses fade",
+        "d": "Both rats show extinction, because both cues predict nothing"
+      },
+      "key": "a",
+      "hint": "Which rat had a learned link between two events to begin with?",
+      "explanation": "Extinction is the weakening of a conditioned response when the signal no longer comes with what it used to predict. Only rat 2 had such a link. Rat 1's startle was never conditioned. It faded through simple repetition, which is habituation. The two curves could look alike, but the histories differ.",
+      "sources": [
+        "os_bio_45_7",
+        "os_psy_6_2"
+      ]
+    },
+    {
+      "id": "7c.q.perfume_and_needles",
+      "topic": "associative_learning",
+      "subtopic": "Classical conditioning",
+      "prompt": "A clinic nurse always wears the same perfume while giving painful injections, and a patient comes to tense up at the scent alone. The patient then meets the scent daily at work, without pain, until the tension is gone. After two weeks away, one whiff at work makes the patient tense again. What does this last reaction show?",
+      "options": {
+        "a": "Stimulus generalization",
+        "b": "Acquisition of a new response",
+        "c": "Higher-order conditioning",
+        "d": "Spontaneous recovery"
+      },
+      "key": "d",
+      "hint": "Was there any new pairing of the scent with pain during the two weeks?",
+      "explanation": "The conditioned response faded through extinction and then came back after a rest, which is spontaneous recovery. Acquisition would need new pairings of the scent with pain, and there were none. Generalization would be a response to a similar scent, but this is the same one.",
+      "sources": [
+        "os_psy_6_2"
+      ]
+    },
+    {
+      "id": "7c.q.headphones_and_drill",
+      "topic": "associative_learning",
+      "subtopic": "Reinforcement and punishment",
+      "prompt": "A student puts on headphones, and the irritating sound of a drill outside disappears. Over the next few weeks, the student puts them on more and more often when the drill is running. What explains the increase?",
+      "options": {
+        "a": "Positive reinforcement",
+        "b": "Negative reinforcement",
+        "c": "Positive punishment",
+        "d": "Negative punishment"
+      },
+      "key": "b",
+      "hint": "Answer two questions in order. Did the behavior go up or down, and was something added or taken away?",
+      "explanation": "The behavior increased, so this is reinforcement. It increased because something unpleasant was removed, which makes it negative. Punishment, whether positive or negative, would make the behavior less frequent. “Negative” here means taken away, not bad.",
+      "sources": [
+        "os_psy_6_3"
+      ]
+    },
+    {
+      "id": "7c.q.four_trained_dogs",
+      "topic": "associative_learning",
+      "subtopic": "Schedules of reinforcement",
+      "prompt": "Four dogs learn to press a pedal for treats, each on a different schedule. All treats then stop. Which dog will probably keep pressing the longest?",
+      "options": {
+        "a": "One that got a treat after every press",
+        "b": "One that got a treat after every tenth press",
+        "c": "One that got a treat after a changing number of presses",
+        "d": "One that got a treat for the first press in each minute"
+      },
+      "key": "c",
+      "hint": "Which dog would have the hardest time noticing that anything had changed?",
+      "explanation": "On a variable ratio schedule, treats come after an unpredictable number of presses, so a run without a treat is nothing new. That makes it the schedule most resistant to extinction. Rewarding every press teaches a behavior fastest, but then the absence of a treat stands out at once.",
+      "sources": [
+        "os_psy_6_3"
+      ]
+    },
+    {
+      "id": "7c.q.shrimp_at_the_concert",
+      "topic": "associative_learning",
+      "subtopic": "Taste aversion",
+      "prompt": "At a concert with flashing lights, a person tries shrimp for the first time. Six hours later they become violently ill from a virus. What are they most likely to avoid afterward, and why?",
+      "options": {
+        "a": "Shrimp, because tastes are readily linked with illness, even hours later",
+        "b": "Flashing lights, because they were the strongest stimulus that evening",
+        "c": "Shrimp and lights equally, because both came before the illness",
+        "d": "Neither, because the gap was too long and the cause was a virus"
+      },
+      "key": "a",
+      "hint": "Are all pairs of events equally easy to connect? Think about what would help an animal avoid poison.",
+      "explanation": "Taste aversion can form after one experience, even when illness follows hours later. Research on rats found that illness becomes linked with tastes far more readily than with lights or sounds, which suggests a built-in readiness that protects against harmful food. The true cause doesn't matter, because the learning depends on what was paired.",
+      "sources": [
+        "os_psy_6_2"
+      ]
+    },
+    {
+      "id": "7c.q.finding_the_supply_room",
+      "topic": "associative_learning",
+      "subtopic": "Latent learning",
+      "prompt": "A new employee passes the supply room every day for a month but never needs to go in and is never rewarded for noticing it. When first asked to fetch paper, they walk straight there. What does this show?",
+      "options": {
+        "a": "Shaping, because each daily walk came a little closer to the goal",
+        "b": "Classical conditioning, because the hallway became a signal for paper",
+        "c": "Learning can't take place until a behavior has been rewarded",
+        "d": "Learning can happen without reward and stay hidden until it is needed"
+      },
+      "key": "d",
+      "hint": "When did the employee learn where the room was, and when did it first show?",
+      "explanation": "The employee built a mental map of the building without any reward, and used it once there was a reason. That is latent learning. It counts against the idea that reward is needed for learning, though a reason was needed for the learning to show. In shaping, each small step toward a goal is rewarded.",
+      "sources": [
+        "os_psy_6_3"
+      ]
+    },
+    {
+      "id": "7c.q.watching_the_juggler",
+      "topic": "observational_learning",
+      "subtopic": "Steps in modeling",
+      "prompt": "A fan watches every move of a skilled juggler, can later describe the routine exactly, and badly wants to perform it. When the fan tries, the balls fall every time. Which step in modeling is missing?",
+      "options": {
+        "a": "Attention",
+        "b": "Retention",
+        "c": "Reproduction",
+        "d": "Motivation"
+      },
+      "key": "c",
+      "hint": "Match each fact about the fan to a step, and see which step has no match.",
+      "explanation": "Watching closely shows attention, describing the routine shows retention, and wanting to do it shows motivation. The fan can't yet carry out the movements, which is reproduction. A good memory of an action isn't the same as the ability to perform it.",
+      "sources": [
+        "os_psy_6_4"
+      ]
+    },
+    {
+      "id": "7c.q.praised_for_helping",
+      "topic": "observational_learning",
+      "subtopic": "Vicarious reinforcement",
+      "prompt": "Before the shelves in a classroom are tidied, each of four children sees something different. Which child is most likely to start tidying because of vicarious reinforcement?",
+      "options": {
+        "a": "One who sees a classmate being thanked warmly for tidying",
+        "b": "One who was given a sticker for tidying the day before",
+        "c": "One who sees a classmate being scolded for making a mess",
+        "d": "One who is told by the teacher that it is time to tidy up"
+      },
+      "key": "a",
+      "hint": "For each child, ask who received the reward or the scolding.",
+      "explanation": "Vicarious reinforcement happens when seeing someone else rewarded makes an observer more willing to copy them. The child with the sticker was reinforced directly. Seeing a classmate scolded is vicarious punishment, which discourages making a mess but doesn't show tidying being rewarded. Being told what to do is an instruction.",
+      "sources": [
+        "os_psy_6_4"
+      ]
+    },
+    {
+      "id": "7c.q.whistled_tune",
+      "topic": "observational_learning",
+      "subtopic": "Learning and performance",
+      "prompt": "Office workers hear a coworker get told off for whistling a short, unfamiliar tune. None of them whistle it. At a party that evening they are offered a prize for whistling it, and most get every note right. What is the best conclusion?",
+      "options": {
+        "a": "The workers learned the tune only after the prize was offered",
+        "b": "The workers had learned the tune but had a reason not to show it",
+        "c": "Hearing the coworker told off kept the workers from learning the tune",
+        "d": "Hearing the coworker told off made the workers more eager to copy it"
+      },
+      "key": "b",
+      "hint": "To get every note right after the offer, what must they already have had?",
+      "explanation": "The workers couldn't have whistled the tune correctly without having learned it from their coworker. Hearing the coworker told off lowered their motivation to copy, not their knowledge. The prize changed the motivation. Learning and showing what was learned are separate things.",
+      "sources": [
+        "os_psy_6_4",
+        "os_psy_6_3"
+      ]
+    },
+    {
+      "id": "7c.q.first_time_with_the_latch",
+      "topic": "observational_learning",
+      "subtopic": "Evidence for observational learning",
+      "prompt": "A goat opens a gate by lifting its latch. The researchers want to know whether it learned this from watching another goat or from its own rewarded attempts. Which finding would best support learning by watching?",
+      "options": {
+        "a": "It lifts the latch faster each time it is let out as a result",
+        "b": "It lifts the latch only after many failed tries beside another goat",
+        "c": "It lifts the latch more often on days when food is outside",
+        "d": "It lifts the latch on its first try, after seeing it done"
+      },
+      "key": "d",
+      "hint": "Which finding can't be explained by anything that happened to this goat as a result of its own actions?",
+      "explanation": "A correct first attempt comes before the goat's own behavior has been rewarded at all, so watching the other goat is the likely source. Getting faster with reward and succeeding after many attempts both fit operant conditioning. A link with food shows motivation, not how the behavior was learned.",
+      "sources": [
+        "os_psy_11_4",
+        "os_psy_6_1"
+      ]
+    },
+    {
+      "id": "7c.q.violent_shows_survey",
+      "topic": "observational_learning",
+      "subtopic": "Media violence and causation",
+      "prompt": "A survey finds that children who watch more violent shows get into more fights. A reporter writes that the shows cause the fights. Which finding would weaken the reporter's claim most?",
+      "options": {
+        "a": "The children imitate the moves they see in the shows",
+        "b": "The children who fight the most watch the most violent shows",
+        "c": "The link disappears among children with similar home lives",
+        "d": "The link appears in several countries and in several age groups"
+      },
+      "key": "c",
+      "hint": "Could something else lead to both the viewing and the fighting?",
+      "explanation": "If the link vanishes once home life is the same, then home life may explain both the viewing and the fights. Imitation would support the reporter by suggesting a mechanism. Finding that the heaviest viewers fight the most only repeats the link, and finding it elsewhere shows that it is widespread. Neither shows what causes it.",
+      "sources": [
+        "os_psy_6_4"
+      ]
+    },
+    {
+      "id": "7c.q.facts_or_a_singer",
+      "topic": "persuasion",
+      "subtopic": "Central and peripheral routes",
+      "prompt": "One group reads strong evidence for a type of bike helmet and thinks it through. Another group sees a famous singer wearing the helmet. Right afterward, both groups like the helmet equally. What does the elaboration likelihood model predict for six months later?",
+      "options": {
+        "a": "The evidence group will have kept its view better",
+        "b": "The singer group will have kept its view better",
+        "c": "Both views will have lasted equally, because they began equal",
+        "d": "Neither group will remember having seen the helmet at all"
+      },
+      "key": "a",
+      "hint": "The two groups took different paths to the same opinion. Which path took more thought?",
+      "explanation": "Careful thought about strong arguments is the central route, and it tends to produce lasting change. Liking the helmet because of a celebrity is the peripheral route, which usually has a shorter effect. Equal attitudes at the start don't mean equally durable ones.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "7c.q.one_hour_then_every_week",
+      "topic": "persuasion",
+      "subtopic": "Foot-in-the-door technique",
+      "prompt": "An animal shelter wants people to volunteer every Saturday. Which approach uses the foot-in-the-door technique?",
+      "options": {
+        "a": "Ask for every day of the week first, and then for only Saturdays",
+        "b": "Show a well-loved actor who volunteers there on Saturdays",
+        "c": "Explain in detail how Saturday volunteers help the animals",
+        "d": "Ask for one hour of help first, and then for every Saturday"
+      },
+      "key": "d",
+      "hint": "The name suggests getting a small opening. What should come first?",
+      "explanation": "The technique starts with a small request that is easy to accept and follows it with a larger one. People like to stay consistent with what they have already agreed to. Starting with a huge request reverses the order. The actor is a peripheral cue, and the explanation relies on the central route.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "7c.q.tired_commuters",
+      "topic": "persuasion",
+      "subtopic": "Matching a message to its audience",
+      "prompt": "A company will show a poster to tired, distracted commuters who have little interest in its product. According to the elaboration likelihood model, which poster is most likely to win them over?",
+      "options": {
+        "a": "One with a table comparing test results for six brands",
+        "b": "One with an attractive scene and a brand name",
+        "c": "One with a detailed argument for the product's safety",
+        "d": "One with a graph of how long each brand lasts"
+      },
+      "key": "b",
+      "hint": "How much thinking are these commuters willing to do?",
+      "explanation": "The commuters aren't motivated to work through arguments, so the peripheral route suits them. It relies on pleasant associations and takes little effort. Tables, graphs and detailed arguments use the central route, which works best with an audience that is ready to analyze information.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "7c.q.a_week_between_speeches",
+      "topic": "persuasion",
+      "subtopic": "Message order",
+      "prompt": "Two equally good speakers argue opposite sides of a town vote. The second speaks a week after the first, and the vote follows right after the second speech. Which speaker has the advantage, according to research on message order?",
+      "options": {
+        "a": "The first, because the opening message always has more influence",
+        "b": "The first, because the audience had a week to think about it",
+        "c": "The second, because a delay favors the most recent message",
+        "d": "Neither, because order matters only when the arguments are weak"
+      },
+      "key": "c",
+      "hint": "What would a week do to the first speech, compared with hearing both back-to-back?",
+      "explanation": "When messages come back-to-back and the decision comes later, the first tends to have more influence. When there is a delay after the first and the audience decides soon after the last, the last tends to win. The extra week sounds like an advantage for the first speaker, but the research points the other way.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "7c.q.same_script_new_speaker",
+      "topic": "persuasion",
+      "subtopic": "Source, message and audience",
+      "prompt": "Two similar audiences hear the same script about sun protection. One hears it from a trusted skin doctor and the other from an unknown salesperson. The first audience is more convinced. Which feature of persuasion does this test, and what does the result suggest?",
+      "options": {
+        "a": "The source: a credible speaker can persuade more than a less credible one",
+        "b": "The message: a script with strong facts can persuade more than a weak one",
+        "c": "The audience: people with some interest are easier to persuade than others",
+        "d": "The route: a message can persuade only when it is carefully analyzed"
+      },
+      "key": "a",
+      "hint": "List what was the same for both audiences and what was different.",
+      "explanation": "The words and the kind of audience were the same, so only the speaker differed. The Yale approach treats the speaker as the source and finds that credible, trustworthy sources persuade more. The script can't explain the difference, because both audiences heard the same one.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    }
+  ]
+}

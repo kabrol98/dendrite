@@ -72,6 +72,31 @@
       "id": "os_phys_22_9",
       "title": "College Physics 2e, 22.9 Magnetic Fields Produced by Currents: Ampere’s Law",
       "url": "https://openstax.org/books/college-physics-2e/pages/22-9-magnetic-fields-produced-by-currents-amperes-law"
+    },
+    {
+      "id": "os_chem_17_2",
+      "title": "Chemistry 2e, 17.2 Galvanic Cells",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells"
+    },
+    {
+      "id": "os_chem_17_3",
+      "title": "Chemistry 2e, 17.3 Electrode and Cell Potentials",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
+    },
+    {
+      "id": "os_chem_17_4",
+      "title": "Chemistry 2e, 17.4 Potential, Free Energy, and Equilibrium",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium"
+    },
+    {
+      "id": "os_chem_17_5",
+      "title": "Chemistry 2e, 17.5 Batteries and Fuel Cells",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells"
+    },
+    {
+      "id": "os_chem_17_7",
+      "title": "Chemistry 2e, 17.7 Electrolysis",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis"
     }
   ],
   "questions": [
@@ -124,7 +149,7 @@
       },
       "key": "c",
       "hint": "First find the energy each one gains. Mass matters only in the next step.",
-      "explanation": "The energy gained is charge times potential difference, and the two charges have the same size, so each gains 500 eV. Since kinetic energy is ½mv², the lighter electron must move faster to have the same energy. Mass affects the speed, not the energy gained.",
+      "explanation": "The energy each one gains is the size of its charge times the size of the potential difference. The two charges have the same size, so each gains 500 eV. Since kinetic energy is ½mv², the lighter electron must move faster to have the same energy. Mass affects the speed, not the energy gained.",
       "sources": [
         "os_phys_19_1"
       ]
@@ -216,7 +241,7 @@
       },
       "key": "c",
       "hint": "Set the magnetic force equal to the force needed for circular motion, then compare ratios.",
-      "explanation": "The radius is mv/qB. Four times the mass multiplies it by 4, and twice the charge divides it by 2, so Y's radius is twice as large. The answer of eight times multiplies by the charge. A larger charge feels a stronger force and so curves more tightly.",
+      "explanation": "The radius is mv/(|q|B), where |q| is the size of the charge. Four times the mass multiplies it by 4, and twice the charge divides it by 2, so Y's radius is twice as large. The answer of eight times multiplies by the charge. A larger charge feels a stronger force and so curves more tightly.",
       "sources": [
         "os_phys_22_5"
       ]
@@ -349,6 +374,100 @@
       "explanation": "No charge can enter or leave the disconnected plates, so Q is fixed. The material doubles the capacitance, and because V = Q/C, the voltage halves. The charge would double at constant voltage only if the battery were still connected.",
       "sources": [
         "os_phys_19_5"
+      ]
+    },
+    {
+      "id": "4c.q.metals_x_and_y",
+      "topic": "electrochemistry",
+      "subtopic": "Cell potential",
+      "prompt": "Two half-reactions are X²⁺ + 2e⁻ → X, with E° = −0.40 V, and Y⁺ + e⁻ → Y, with E° = +0.80 V. A galvanic cell is built from them. What are its anode and its standard potential?",
+      "options": {
+        "a": "X is the anode, and the potential is 0.40 V",
+        "b": "X is the anode, and the potential is 1.20 V",
+        "c": "X is the anode, and the potential is 2.00 V",
+        "d": "Y is the anode, and the potential is 1.20 V"
+      },
+      "key": "b",
+      "hint": "Which half-reaction must run backward for the cell to work by itself? Then ask whether balancing electrons changes a voltage.",
+      "explanation": "Y⁺ has the higher reduction potential, so it is reduced and X is oxidized, which makes X the anode. The potential is 0.80 − (−0.40) = 1.20 V. The Y half-reaction must happen twice to balance electrons, but its potential isn't doubled, because a voltage is energy per unit of charge. Doubling it gives the wrong value of 2.00 V.",
+      "sources": [
+        "os_chem_17_2",
+        "os_chem_17_3",
+        "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "4c.q.drained_salt_bridge",
+      "topic": "electrochemistry",
+      "subtopic": "Charge balance in a cell",
+      "prompt": "A zinc-copper galvanic cell runs with zinc as the anode. Which way do the salt bridge's negative ions move, and why?",
+      "options": {
+        "a": "Toward the zinc side, because Zn²⁺ builds up there",
+        "b": "Toward the zinc side, because electrons build up there",
+        "c": "Toward the copper side, because Cu²⁺ builds up there",
+        "d": "Toward the copper side, to complete the flow of electrons"
+      },
+      "key": "a",
+      "hint": "As the reaction runs, which solution gains positive ions and which loses them?",
+      "explanation": "Zinc is oxidized, so Zn²⁺ enters its solution. Negative ions move there from the salt bridge and keep the charge balanced. On the other side Cu²⁺ is used up, not built up, so positive ions move there. Electrons don't cross the bridge or build up at the zinc. They leave through the wire.",
+      "sources": [
+        "os_chem_17_2"
+      ]
+    },
+    {
+      "id": "4c.q.negative_cell_potential",
+      "topic": "electrochemistry",
+      "subtopic": "Cell potential and free energy",
+      "prompt": "A redox reaction, as written, has a standard cell potential of −0.25 V. Under standard conditions, which statement about it is correct?",
+      "options": {
+        "a": "ΔG° is negative, and K is less than 1",
+        "b": "ΔG° is negative, and K is greater than 1",
+        "c": "ΔG° is positive, and K is greater than 1",
+        "d": "ΔG° is positive, and K is less than 1"
+      },
+      "key": "d",
+      "hint": "Look for a minus sign in the equation that links cell potential to free energy.",
+      "explanation": "Since ΔG° = −nFE°, a negative potential gives a positive ΔG°, so the reaction isn't spontaneous as written. And since ΔG° = −RT ln K, a positive ΔG° makes ln K negative, so K is less than 1 and reactants are favored. Matching the signs of E° and ΔG° forgets the minus sign between them.",
+      "sources": [
+        "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "4c.q.plating_from_two_salts",
+      "topic": "electrochemistry",
+      "subtopic": "Electrolysis and charge",
+      "prompt": "The same current passes for the same time through molten MgCl₂ and molten NaCl, in separate cells. If 0.30 mol of sodium forms in one cell, how much magnesium forms in the other?",
+      "options": {
+        "a": "0.075 mol",
+        "b": "0.15 mol",
+        "c": "0.30 mol",
+        "d": "0.60 mol"
+      },
+      "key": "b",
+      "hint": "Equal current for equal time means equal amounts of what? Then compare the charges on the two metal ions.",
+      "explanation": "Equal charge means equal moles of electrons, here 0.30 mol, since each Na⁺ takes one. Each Mg²⁺ needs two electrons, so 0.30 ÷ 2 = 0.15 mol of magnesium forms. The value 0.60 mol multiplies by two, as if one electron could reduce two ions.",
+      "sources": [
+        "os_chem_17_7"
+      ]
+    },
+    {
+      "id": "4c.q.recharging_a_cell",
+      "topic": "electrochemistry",
+      "subtopic": "Galvanic and electrolytic cells",
+      "prompt": "A rechargeable cell is connected to a charger that drives its reaction in reverse. What happens at the electrode that was the anode while the cell was powering a device?",
+      "options": {
+        "a": "Oxidation still occurs there, because an electrode's role is fixed",
+        "b": "Oxidation still occurs there, but electrons now flow into it",
+        "c": "Reduction now occurs there, so it acts as the cathode",
+        "d": "Reduction now occurs there, but it is still the anode"
+      },
+      "key": "c",
+      "hint": "What defines an anode: the metal it is made of, its sign, or the kind of reaction taking place there?",
+      "explanation": "The anode is wherever oxidation occurs. Charging runs the cell's reaction backward, so the electrode that lost electrons now gains them. Reduction occurs there, which makes it the cathode during charging. An electrode's name follows the reaction, not the material, so it can change.",
+      "sources": [
+        "os_chem_17_2",
+        "os_chem_17_5",
+        "os_chem_17_7"
       ]
     }
   ]

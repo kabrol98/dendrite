@@ -4,6 +4,41 @@
   "category": "2C",
   "sources": [
     {
+      "id": "os_ap_3_6",
+      "title": "Anatomy and Physiology 2e, 3.6 Cellular Differentiation",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-6-cellular-differentiation"
+    },
+    {
+      "id": "os_ap_27_1",
+      "title": "Anatomy and Physiology 2e, 27.1 Anatomy and Physiology of the Testicular Reproductive System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system"
+    },
+    {
+      "id": "os_ap_27_2",
+      "title": "Anatomy and Physiology 2e, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+    },
+    {
+      "id": "os_ap_28_1",
+      "title": "Anatomy and Physiology 2e, 28.1 Fertilization",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-1-fertilization"
+    },
+    {
+      "id": "os_ap_28_2",
+      "title": "Anatomy and Physiology 2e, 28.2 Embryonic Development",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development"
+    },
+    {
+      "id": "os_ap_28_4",
+      "title": "Anatomy and Physiology 2e, 28.4 Changes During Pregnancy, Labor, and Birth",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-4-changes-during-pregnancy-labor-and-birth"
+    },
+    {
+      "id": "os_bio_9_3",
+      "title": "Biology 2e, 9.3 Response to the Signal",
+      "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal"
+    },
+    {
       "id": "os_bio_10_2",
       "title": "Biology 2e, 10.2 The Cell Cycle",
       "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
@@ -17,6 +52,21 @@
       "id": "os_bio_10_4",
       "title": "Biology 2e, 10.4 Cancer and the Cell Cycle",
       "url": "https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle"
+    },
+    {
+      "id": "os_bio_43_3",
+      "title": "Biology 2e, 43.3 Human Reproductive Anatomy and Gametogenesis",
+      "url": "https://openstax.org/books/biology-2e/pages/43-3-human-reproductive-anatomy-and-gametogenesis"
+    },
+    {
+      "id": "os_bio_43_6",
+      "title": "Biology 2e, 43.6 Fertilization and Early Embryonic Development",
+      "url": "https://openstax.org/books/biology-2e/pages/43-6-fertilization-and-early-embryonic-development"
+    },
+    {
+      "id": "os_bio_43_7",
+      "title": "Biology 2e, 43.7 Organogenesis and Vertebrate Axis Formation",
+      "url": "https://openstax.org/books/biology-2e/pages/43-7-organogenesis-and-vertebrate-axis-formation"
     }
   ],
   "questions": [
@@ -33,7 +83,7 @@
       },
       "key": "b",
       "hint": "One checkpoint inspects exactly the connection this drug prevents. What step does it guard?",
-      "explanation": "The M checkpoint holds the cell until the kinetochores of every chromatid pair are attached to fibers from opposite poles. With no attachment, the cell waits and cohesin keeps the chromatids together. Random sorting would require the cell to enter anaphase anyway, and preventing that is this checkpoint's job.",
+      "explanation": "Kinetochores with no fibers attached keep the M checkpoint switched on, so the cell waits before anaphase and cohesin keeps the sister chromatids together. Random sorting would require the cell to enter anaphase anyway. This checkpoint can miss some faulty attachments, but here there are none at all, so it holds the cell back.",
       "sources": [
         "os_bio_10_3",
         "os_bio_10_2"
@@ -80,7 +130,7 @@
       "id": "2c.q.anaphase_duration",
       "topic": "cell_division",
       "subtopic": "Timing the cell cycle",
-      "prompt": "On a slide of 500 embryo cells dividing out of step with one another, 15 are in anaphase. One full cell cycle takes 24 hours. About how long does anaphase last?",
+      "prompt": "A slide holds 500 embryo cells, and 15 of them are in anaphase. One full cell cycle takes 24 hours. Assume the cells are spread evenly through the cycle. About how long does anaphase last?",
       "options": {
         "a": "About 15 minutes",
         "b": "About 43 minutes",
@@ -88,7 +138,7 @@
         "d": "About 3 hours"
       },
       "key": "b",
-      "hint": "The share of cells caught in a stage matches the share of the cycle that stage takes.",
+      "hint": "If the cells are spread evenly, what does the share of cells in a stage tell you about its length?",
       "explanation": "15 of 500 cells is 3%, and 3% of 24 hours is 0.72 hours. Multiplying by 60 gives about 43 minutes. Reading 0.72 hours as 72 minutes skips that conversion, and 3 hours mistakes the percentage for a time.",
       "sources": [
         "os_bio_10_2"
@@ -98,18 +148,294 @@
       "id": "2c.q.actin_ring_blocked",
       "topic": "cell_division",
       "subtopic": "Cytokinesis",
-      "prompt": "A compound stops actin filaments from contracting but doesn't affect microtubules. What would treated animal cells look like after passing through mitosis?",
+      "prompt": "A compound stops the ring of actin and myosin from tightening but doesn't affect microtubules. What would treated animal cells look like after passing through mitosis?",
       "options": {
         "a": "One nucleus with doubled DNA, because chromatids can't separate",
         "b": "One cell stuck in metaphase, because chromosomes can't line up",
         "c": "Two cells with a nucleus each, because division needs only microtubules",
-        "d": "One cell with two nuclei, because the cleavage furrow can't form"
+        "d": "One cell with two nuclei, because the cleavage furrow can't finish"
       },
       "key": "d",
       "hint": "Separate the job of dividing the nucleus from the job of dividing the cytoplasm.",
-      "explanation": "Microtubules still pull the chromatids apart, so two nuclei form. Splitting the cytoplasm of an animal cell depends on a ring of actin that pinches the membrane inward, and that step fails. Chromatids that couldn't separate would point to a spindle problem, but the spindle is untouched.",
+      "explanation": "Microtubules still pull the chromatids apart, so two nuclei form. Splitting the cytoplasm of an animal cell depends on a ring of actin, which myosin tightens to pinch the membrane inward, and that step fails. Chromatids that couldn't separate would point to a spindle problem, but the spindle is untouched.",
       "sources": [
         "os_bio_10_2"
+      ]
+    },
+    {
+      "id": "2c.q.gene_in_a_neuron",
+      "topic": "development",
+      "subtopic": "Differentiation",
+      "prompt": "A test finds the insulin gene in both pancreatic beta cells and neurons. A second test finds insulin mRNA only in the beta cells. What best explains the results?",
+      "options": {
+        "a": "Neurons lost the gene as they became specialized",
+        "b": "Neurons transcribe the gene but don't translate it",
+        "c": "Neurons have the gene but don't transcribe it",
+        "d": "Beta cells gained the gene as they became specialized"
+      },
+      "key": "c",
+      "hint": "One test looks for DNA and the other for RNA. At which step do the cells differ?",
+      "explanation": "Nearly all body cells have the same DNA. They become different by using different genes, mostly because their transcription factors differ. Neurons have the insulin gene, but no mRNA is made from it. If the problem were in translation, the mRNA would be there.",
+      "sources": [
+        "os_ap_3_6"
+      ]
+    },
+    {
+      "id": "2c.q.marrow_cell_potential",
+      "topic": "development",
+      "subtopic": "Stem cells",
+      "prompt": "A single cell from adult bone marrow is grown in many conditions. It produces platelets and both red and white blood cells, but no other cell types. How should it be described?",
+      "options": {
+        "a": "Multipotent",
+        "b": "Totipotent",
+        "c": "Pluripotent",
+        "d": "Unipotent"
+      },
+      "key": "a",
+      "hint": "How wide is the range of cells it can make: one type, one family or every type?",
+      "explanation": "The cell makes several types, all within the blood family, so it is multipotent. A pluripotent cell could form any type of body tissue. A totipotent cell could form a whole organism. A unipotent cell makes only its own type.",
+      "sources": [
+        "os_ap_3_6"
+      ]
+    },
+    {
+      "id": "2c.q.silent_growth_factors",
+      "topic": "development",
+      "subtopic": "Cell signaling",
+      "prompt": "In a frog embryo, signaling by a growth factor called BMP is normally high at the edges of the ectoderm and blocked in the center. Researchers keep it high everywhere before any neural tissue forms. What should the ectoderm form?",
+      "options": {
+        "a": "Extra epidermis and little neural tissue",
+        "b": "Muscle and bone instead of ectoderm tissues",
+        "c": "No tissue, because all of its cells die",
+        "d": "Extra neural tissue and little epidermis"
+      },
+      "key": "a",
+      "hint": "Two tissues come from this layer. Which one normally forms in the center, where the signal is blocked?",
+      "explanation": "The edges, where BMP signaling is high, normally become epidermis. The center, where it is blocked, normally becomes neural tissue. With the signal high everywhere, the center should follow the epidermis path too. Muscle and bone come from the mesoderm, a different layer.",
+      "sources": [
+        "os_bio_43_7"
+      ]
+    },
+    {
+      "id": "2c.q.webbed_toes",
+      "topic": "development",
+      "subtopic": "Programmed cell death",
+      "prompt": "Mouse embryos are given a drug that blocks the enzymes of apoptosis while their feet are forming. What would you expect at birth?",
+      "options": {
+        "a": "Missing toes",
+        "b": "Toes with no bones",
+        "c": "Toes joined by tissue",
+        "d": "Extra-long toes"
+      },
+      "key": "c",
+      "hint": "Before the toes separate, what lies between them, and how is it normally removed?",
+      "explanation": "Early feet have tissue between the developing toes. These cells normally die by apoptosis, which frees the toes. If apoptosis is blocked, the tissue stays and the toes remain joined. Missing toes would suggest too much cell death.",
+      "sources": [
+        "os_bio_9_3"
+      ]
+    },
+    {
+      "id": "2c.q.patients_own_cells",
+      "topic": "development",
+      "subtopic": "Reprogrammed cells",
+      "prompt": "Doctors want to replace a patient's lost nerve cells. They can use embryonic stem cells from a donor, or skin cells from the patient that are reprogrammed to act like embryonic stem cells. What is the main advantage of the skin cells?",
+      "options": {
+        "a": "They can form more tissue types than embryonic stem cells",
+        "b": "They carry only the genes that nerve cells need",
+        "c": "They are less likely to be attacked by the immune system",
+        "d": "They are already nerve cells and need no further change"
+      },
+      "key": "c",
+      "hint": "Both sources can make nerve cells. What is different about where they come from?",
+      "explanation": "The reprogrammed cells come from the patient, so the immune system is less likely to treat them as foreign. Donor cells may be rejected. The two types have a similar range of possible fates. Reprogramming doesn't remove genes, and the cells must still be guided to become neurons.",
+      "sources": [
+        "os_ap_3_6"
+      ]
+    },
+    {
+      "id": "2c.q.surge_blocked",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Oogenesis",
+      "prompt": "A drug blocks the midcycle surge of LH but not the hormones that make follicles grow. What happens to the oocyte in the largest follicle that month?",
+      "options": {
+        "a": "It stays in meiosis I and isn't released",
+        "b": "It finishes meiosis II and isn't released",
+        "c": "It finishes meiosis I and is released early",
+        "d": "It stays in meiosis II and is released on time"
+      },
+      "key": "a",
+      "hint": "At what stage has this cell been waiting since before birth, and what normally restarts it?",
+      "explanation": "Primary oocytes are paused in meiosis I. The LH surge makes them finish that division and also triggers ovulation. Without it, the oocyte neither continues nor leaves the ovary. Meiosis II is finished only if a sperm enters, which comes later.",
+      "sources": [
+        "os_ap_27_2"
+      ]
+    },
+    {
+      "id": "2c.q.after_a_vasectomy",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Male reproductive tract",
+      "prompt": "Both of a man's vasa deferentia are cut and sealed. A year later, what would you expect?",
+      "options": {
+        "a": "Low testosterone and semen without sperm",
+        "b": "Normal testosterone and no semen at all",
+        "c": "Low testosterone and semen with normal sperm",
+        "d": "Normal testosterone and semen without sperm"
+      },
+      "key": "d",
+      "hint": "How does each product of the testes leave them: through a duct or through the blood?",
+      "explanation": "Sperm travel through the vas deferens, so cutting it keeps them out of the semen. Testosterone enters the blood directly, so its level doesn't change. Most of the fluid in semen comes from glands beyond the cut, so semen is still produced.",
+      "sources": [
+        "os_bio_43_3",
+        "os_ap_27_1"
+      ]
+    },
+    {
+      "id": "2c.q.athlete_on_testosterone",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Hormone feedback",
+      "prompt": "A healthy man injects large doses of testosterone for months. What happens to his LH and to the testosterone made by his own testes?",
+      "options": {
+        "a": "Both fall",
+        "b": "Both rise",
+        "c": "LH falls and his own testosterone rises",
+        "d": "LH rises and his own testosterone falls"
+      },
+      "key": "a",
+      "hint": "What do the hypothalamus and pituitary do when they sense plenty of this hormone?",
+      "explanation": "High testosterone in the blood makes the brain release less GnRH and the pituitary less LH. LH is the signal that tells Leydig cells to make testosterone, so the testes make less of their own. LH would rise only if the body sensed too little testosterone.",
+      "sources": [
+        "os_ap_27_1"
+      ]
+    },
+    {
+      "id": "2c.q.count_the_gametes",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Meiosis in each sex",
+      "prompt": "Twenty primary spermatocytes and twenty primary oocytes complete meiosis. How many sperm and how many eggs form?",
+      "options": {
+        "a": "20 sperm and 20 eggs",
+        "b": "40 sperm and 20 eggs",
+        "c": "80 sperm and 20 eggs",
+        "d": "80 sperm and 80 eggs"
+      },
+      "key": "c",
+      "hint": "Does each division share the cytoplasm equally in both sexes?",
+      "explanation": "Each primary spermatocyte divides twice into four equal cells, which mature into sperm, giving 80. Each primary oocyte also divides, but nearly all the cytoplasm goes to one cell. The others are small polar bodies that break down, so there are only 20 eggs.",
+      "sources": [
+        "os_bio_43_3"
+      ]
+    },
+    {
+      "id": "2c.q.hcg_doesnt_work",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Early pregnancy",
+      "prompt": "An embryo implants, but the hCG it releases can't bind to its receptor in the ovary. What is most likely to follow?",
+      "options": {
+        "a": "Progesterone rises, and the uterine lining thickens",
+        "b": "Estrogen surges, and a second egg is released",
+        "c": "The placenta forms at once and replaces the ovary",
+        "d": "Progesterone falls, and the uterine lining is shed"
+      },
+      "key": "d",
+      "hint": "What does the ovary make after ovulation, and what normally keeps it going past two weeks?",
+      "explanation": "After ovulation, the corpus luteum makes the progesterone that maintains the uterine lining. It breaks down after 10 to 12 days unless hCG signals it to continue. If the signal fails, progesterone falls and the lining is shed. The placenta takes over progesterone production only weeks later.",
+      "sources": [
+        "os_ap_28_2",
+        "os_ap_27_2",
+        "os_ap_28_4"
+      ]
+    },
+    {
+      "id": "2c.q.five_rounds_of_cleavage",
+      "topic": "embryogenesis",
+      "subtopic": "Cleavage",
+      "prompt": "A human zygote goes through five rounds of cleavage. Assume that all the cells divide each time. How does the average cell compare with the zygote?",
+      "options": {
+        "a": "Same volume and same amount of nuclear DNA",
+        "b": "1/32 of the volume and 1/32 of the nuclear DNA",
+        "c": "1/32 of the volume and same amount of nuclear DNA",
+        "d": "1/10 of the volume and same amount of nuclear DNA"
+      },
+      "key": "c",
+      "hint": "Does the embryo as a whole grow during these divisions? What happens to the DNA before each one?",
+      "explanation": "Five rounds give 2⁵ = 32 cells. The embryo doesn't grow in this period, so each cell has about 1/32 of the zygote's volume. DNA is copied before every mitosis, so each cell still has a full set. An answer of 1/10 comes from multiplying 5 by 2 instead of doubling five times.",
+      "sources": [
+        "os_ap_28_2",
+        "os_bio_43_6"
+      ]
+    },
+    {
+      "id": "2c.q.granules_stay_put",
+      "topic": "embryogenesis",
+      "subtopic": "Blocking extra sperm",
+      "prompt": "In a mutant sea urchin egg, the first sperm changes the membrane voltage normally, but the cortical granules can't release their contents. What is most likely?",
+      "options": {
+        "a": "Extra sperm enter at once but are blocked later",
+        "b": "Extra sperm are blocked at first but may enter later",
+        "c": "The first sperm can't bind to the egg",
+        "d": "The first sperm enters but can't deliver its nucleus"
+      },
+      "key": "b",
+      "hint": "Each of these two events guards the egg against extra sperm. When does each one act, and for how long?",
+      "explanation": "The voltage change stops other sperm almost at once, but it soon fades. The granules normally provide the lasting block: their contents help turn the egg's outer coat into a barrier that sperm can't cross. Without them, more sperm can enter once the fast block is gone. The embryo would then have too many chromosome sets.",
+      "sources": [
+        "os_ap_28_1",
+        "os_bio_43_6"
+      ]
+    },
+    {
+      "id": "2c.q.labeled_middle_layer",
+      "topic": "embryogenesis",
+      "subtopic": "Germ layers",
+      "prompt": "During gastrulation, a dye marks only the cells that settle between the other two layers of the embryo. Which set of structures will carry the dye later?",
+      "options": {
+        "a": "Skin epidermis, brain and spinal cord",
+        "b": "Skeletal muscle, kidneys and blood vessels",
+        "c": "Lining of the gut, liver and pancreas",
+        "d": "Skin epidermis, skeletal muscle and liver"
+      },
+      "key": "b",
+      "hint": "Name the marked layer, then ask what it builds.",
+      "explanation": "The middle layer is the mesoderm. It forms muscle, connective tissue, the heart, blood vessels and kidneys. The outer layer forms the epidermis and nervous system. The inner layer forms the lining of the gut and organs that grow from it, such as the liver and pancreas.",
+      "sources": [
+        "os_ap_28_2"
+      ]
+    },
+    {
+      "id": "2c.q.outer_cells_fail",
+      "topic": "embryogenesis",
+      "subtopic": "Blastocyst",
+      "prompt": "In a blastocyst, the inner cell mass is normal but the outer layer of cells doesn't work. What goes wrong first?",
+      "options": {
+        "a": "The blastocyst can't implant in the uterus",
+        "b": "The three germ layers form in the wrong order",
+        "c": "The neural tube doesn't close",
+        "d": "The zygote can't divide by cleavage"
+      },
+      "key": "a",
+      "hint": "What do the outer cells do, and when? Compare that with the timing of each option.",
+      "explanation": "The outer cells, called the trophoblast, attach the blastocyst to the uterine lining and later help form the placenta. If they fail, implantation fails. Cleavage is already over by this stage. Germ layers and the neural tube form after implantation, from the inner cell mass.",
+      "sources": [
+        "os_ap_28_2",
+        "os_bio_43_6"
+      ]
+    },
+    {
+      "id": "2c.q.open_lower_spine",
+      "topic": "embryogenesis",
+      "subtopic": "Neurulation",
+      "prompt": "A newborn has an opening over the lower spine, and some spinal tissue sticks out. Which event in the embryo most likely failed?",
+      "options": {
+        "a": "The mesoderm didn't form during gastrulation",
+        "b": "The trophoblast didn't attach to the uterus",
+        "c": "The neural plate didn't form in the ectoderm",
+        "d": "The neural folds didn't meet and close there"
+      },
+      "key": "d",
+      "hint": "The spinal cord starts out as a flat sheet. How does it become a tube?",
+      "explanation": "The neural plate folds up on both sides, and the folds meet to form the neural tube. If they don't close in one region, the spinal cord stays exposed there. If the neural plate or the mesoderm had never formed, the damage would be far more widespread than one opening.",
+      "sources": [
+        "os_ap_28_2"
       ]
     }
   ]

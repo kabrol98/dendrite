@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "4B",
+  "sources": [
+    {
+      "id": "os_chem_9_2",
+      "title": "Chemistry 2e, 9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+    },
+    {
+      "id": "os_chem_9_3",
+      "title": "Chemistry 2e, 9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions"
+    },
+    {
+      "id": "os_chem_9_5",
+      "title": "Chemistry 2e, 9.5 The Kinetic-Molecular Theory",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-5-the-kinetic-molecular-theory"
+    },
+    {
+      "id": "os_chem_9_6",
+      "title": "Chemistry 2e, 9.6 Non-Ideal Gas Behavior",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-6-non-ideal-gas-behavior"
+    },
+    {
+      "id": "os_phys_11_4",
+      "title": "College Physics 2e, 11.4 Variation of Pressure with Depth in a Fluid",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-4-variation-of-pressure-with-depth-in-a-fluid"
+    },
+    {
+      "id": "os_phys_11_6",
+      "title": "College Physics 2e, 11.6 Gauge Pressure, Absolute Pressure, and Pressure Measurement",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement"
+    },
+    {
+      "id": "os_phys_11_7",
+      "title": "College Physics 2e, 11.7 Archimedes’ Principle",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle"
+    },
+    {
+      "id": "os_phys_11_8",
+      "title": "College Physics 2e, 11.8 Cohesion and Adhesion in Liquids: Surface Tension and Capillary Action",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action"
+    },
+    {
+      "id": "os_phys_12_1",
+      "title": "College Physics 2e, 12.1 Flow Rate and Its Relation to Velocity",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-1-flow-rate-and-its-relation-to-velocity"
+    },
+    {
+      "id": "os_phys_12_2",
+      "title": "College Physics 2e, 12.2 Bernoulli’s Equation",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-2-bernoullis-equation"
+    },
+    {
+      "id": "os_phys_12_4",
+      "title": "College Physics 2e, 12.4 Viscosity and Laminar Flow; Poiseuille’s Law",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law"
+    }
+  ],
+  "questions": [
+    {
+      "id": "4b.q.two_blocks_held_under",
+      "topic": "fluids",
+      "subtopic": "Buoyancy",
+      "prompt": "An aluminum block and a lead block have the same volume. Both rest fully underwater on a wire rack, with water on every side. How do the buoyant forces on them compare?",
+      "options": {
+        "a": "The aluminum block has the larger one, because it is less dense",
+        "b": "The lead block has the larger one, because it is heavier",
+        "c": "They are equal, because each block displaces the same water",
+        "d": "They are both zero, because neither block floats"
+      },
+      "key": "c",
+      "hint": "What sets the size of a buoyant force: something about the object, or something about the fluid it pushes aside?",
+      "explanation": "The buoyant force equals the weight of the fluid displaced. Equal volumes under water displace equal weights of water, so the forces match. The lead block presses harder on the rack because it weighs more, not because it gets less buoyancy. A sunken object still has a buoyant force on it, just less than its weight.",
+      "sources": [
+        "os_phys_11_7"
+      ]
+    },
+    {
+      "id": "4b.q.sensor_in_an_oil_tank",
+      "topic": "fluids",
+      "subtopic": "Pressure and depth",
+      "prompt": "A sensor sits 5.0 m below the surface of oil in an open tank. The oil's density is 800 kg/m³ and atmospheric pressure is 100 kPa. What absolute pressure does the sensor feel? (g = 10 m/s²)",
+      "options": {
+        "a": "40 kPa",
+        "b": "60 kPa",
+        "c": "100 kPa",
+        "d": "140 kPa"
+      },
+      "key": "d",
+      "hint": "The oil isn't the only thing pressing down. What sits on top of it?",
+      "explanation": "The oil adds hρg = 5.0 × 800 × 10 = 40,000 Pa, or 40 kPa. That is the gauge pressure. The tank is open, so the atmosphere presses on the oil too, and the absolute pressure is 40 + 100 = 140 kPa. Answering 40 kPa leaves the atmosphere out.",
+      "sources": [
+        "os_phys_11_4",
+        "os_phys_11_6"
+      ]
+    },
+    {
+      "id": "4b.q.longer_wider_tube",
+      "topic": "fluids",
+      "subtopic": "Flow through a tube",
+      "prompt": "Liquid flows smoothly through a narrow tube. It is replaced by a tube twice as long with twice the radius. The liquid and the pressure difference are unchanged. By what factor does the flow rate change?",
+      "options": {
+        "a": "It doubles",
+        "b": "It increases 4 times",
+        "c": "It increases 8 times",
+        "d": "It increases 16 times"
+      },
+      "key": "c",
+      "hint": "Take the two changes separately. Which one matters far more, and why?",
+      "explanation": "By Poiseuille's law, flow rate rises with the fourth power of the radius and falls in proportion to length. Doubling the radius gives a factor of 16, and doubling the length halves that, leaving 8. The answer of doubling uses radius squared, as if only the cross-sectional area mattered.",
+      "sources": [
+        "os_phys_12_4"
+      ]
+    },
+    {
+      "id": "4b.q.narrow_section_of_pipe",
+      "topic": "fluids",
+      "subtopic": "Bernoulli's principle",
+      "prompt": "Water flows through a level pipe with negligible friction. One section has one third of the cross-sectional area of the rest. How do the speed and pressure in that section compare with those in the wide part?",
+      "options": {
+        "a": "The speed is 3 times as high, and the pressure is lower",
+        "b": "The speed is 3 times as high, and the pressure is higher",
+        "c": "The speed is one third as high, and the pressure is higher",
+        "d": "The speed is the same, and the pressure is 3 times as high"
+      },
+      "key": "a",
+      "hint": "The same volume must pass each point every second. Then ask where the energy to change speed comes from.",
+      "explanation": "Water is nearly incompressible, so one third of the area means three times the speed. By Bernoulli's equation at constant height, more kinetic energy per volume comes with less pressure. It is tempting to think that squeezing the water raises its pressure, but the higher pressure behind the narrow part is what speeds the water up.",
+      "sources": [
+        "os_phys_12_1",
+        "os_phys_12_2"
+      ]
+    },
+    {
+      "id": "4b.q.thinner_glass_tube",
+      "topic": "fluids",
+      "subtopic": "Surface tension and capillary rise",
+      "prompt": "Water climbs 3.0 cm up a clean glass tube that stands in a dish. A second clean glass tube has half the inner radius. How high does the water climb in it?",
+      "options": {
+        "a": "0.75 cm",
+        "b": "1.5 cm",
+        "c": "6.0 cm",
+        "d": "12 cm"
+      },
+      "key": "c",
+      "hint": "The pull acts around the edge of the water, and the weight fills the tube. How does each depend on the radius?",
+      "explanation": "Capillary height is inversely proportional to the tube's radius, so half the radius gives twice the height, 6.0 cm. In a narrower tube there is less water to hold up for each unit of edge that pulls on it. The value 12 cm would need height to depend on 1/r².",
+      "sources": [
+        "os_phys_11_8"
+      ]
+    },
+    {
+      "id": "4b.q.warming_a_sealed_canister",
+      "topic": "gases",
+      "subtopic": "Pressure and temperature",
+      "prompt": "A sealed steel canister holds gas at 27 °C and 1.5 atm. It is warmed to 127 °C, and its volume doesn't change. What is the new pressure?",
+      "options": {
+        "a": "1.5 atm",
+        "b": "2.0 atm",
+        "c": "3.0 atm",
+        "d": "7.1 atm"
+      },
+      "key": "b",
+      "hint": "Before taking a ratio of the temperatures, check that zero on your scale means no thermal motion.",
+      "explanation": "At constant volume, pressure is proportional to kelvin temperature. The temperature goes from 300 K to 400 K, so the pressure is 1.5 × 400/300 = 2.0 atm. The value 7.1 atm comes from the ratio 127/27, but the Celsius scale doesn't start at absolute zero, so its ratios mean nothing here.",
+      "sources": [
+        "os_chem_9_2"
+      ]
+    },
+    {
+      "id": "4b.q.two_balloons_same_size",
+      "topic": "gases",
+      "subtopic": "Equal volumes of gases",
+      "prompt": "One balloon holds methane, CH₄ (16 g/mol). Another holds sulfur dioxide, SO₂ (64 g/mol). Both have the same volume, temperature and pressure and behave ideally. How do their contents compare?",
+      "options": {
+        "a": "Equal numbers of molecules, and 4 times the mass of SO₂",
+        "b": "Equal numbers of molecules, and equal masses",
+        "c": "4 times as many CH₄ molecules, and equal masses",
+        "d": "4 times as many SO₂ molecules, and 4 times the mass of SO₂"
+      },
+      "key": "a",
+      "hint": "Does the kind of gas appear anywhere in PV = nRT?",
+      "explanation": "At the same pressure, volume and temperature, PV = nRT gives the same number of moles whatever the gas is. Each SO₂ molecule has four times the mass, so that balloon holds four times the mass. Equal masses with more CH₄ molecules would need the methane to fill a larger volume.",
+      "sources": [
+        "os_chem_9_2"
+      ]
+    },
+    {
+      "id": "4b.q.helium_and_xenon_together",
+      "topic": "gases",
+      "subtopic": "Kinetic theory",
+      "prompt": "Helium and xenon are mixed in one container at a steady temperature. Xenon atoms have about 33 times the mass of helium atoms. Which statement about the two gases is true on average?",
+      "options": {
+        "a": "Helium atoms move faster and have more kinetic energy",
+        "b": "Helium atoms move just as fast and have the same kinetic energy",
+        "c": "Xenon atoms move just as fast and have more kinetic energy",
+        "d": "Xenon atoms move slower and have the same kinetic energy"
+      },
+      "key": "d",
+      "hint": "Which of these two quantities does temperature measure directly?",
+      "explanation": "Average kinetic energy depends only on kelvin temperature, so the two gases have the same value. Since kinetic energy is ½mv², the heavier xenon atoms must move more slowly to have it. Helium's higher speed doesn't mean more energy, because its mass is much smaller.",
+      "sources": [
+        "os_chem_9_5"
+      ]
+    },
+    {
+      "id": "4b.q.argon_added_to_a_flask",
+      "topic": "gases",
+      "subtopic": "Partial pressures",
+      "prompt": "A rigid flask holds oxygen at a partial pressure of 0.20 atm and nitrogen at 0.80 atm. Argon is pumped in until the total pressure is 2.0 atm, at constant temperature. If the gases behave ideally, what is the partial pressure of oxygen now?",
+      "options": {
+        "a": "0.10 atm",
+        "b": "0.20 atm",
+        "c": "0.40 atm",
+        "d": "1.0 atm"
+      },
+      "key": "b",
+      "hint": "Did anything happen to the oxygen itself: its amount, its volume or its temperature?",
+      "explanation": "Each gas in an ideal mixture exerts the pressure it would have alone. The amount of oxygen, the volume and the temperature haven't changed, so oxygen stays at 0.20 atm. Its mole fraction does fall by half, to 0.10, but the total pressure doubles, and 0.10 × 2.0 atm is still 0.20 atm.",
+      "sources": [
+        "os_chem_9_3"
+      ]
+    },
+    {
+      "id": "4b.q.gas_near_condensing",
+      "topic": "gases",
+      "subtopic": "Real gases",
+      "prompt": "A gas in a rigid tank is cooled and kept at moderately high pressure. The measured pressure is lower than PV = nRT predicts. What explains the difference?",
+      "options": {
+        "a": "The molecules take up some of the tank's volume",
+        "b": "The molecules lose kinetic energy when they hit the walls",
+        "c": "The molecules repel one another, so fewer of them reach the walls",
+        "d": "The molecules pull on one another, softening their hits on the walls"
+      },
+      "key": "d",
+      "hint": "The ideal gas law ignores two things about real molecules. Which of them would lower the pressure?",
+      "explanation": "Attractions pull molecules together, which weakens their collisions with the walls and lowers the pressure. The effect is stronger at low temperature, where molecules have less kinetic energy to overcome the pull. The volume of the molecules is the other correction, but it leaves less free space, so it doesn't explain a pressure that is too low.",
+      "sources": [
+        "os_chem_9_6"
+      ]
+    }
+  ]
+}

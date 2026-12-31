@@ -4,14 +4,104 @@
   "category": "1B",
   "sources": [
     {
+      "id": "os_bio_3_5",
+      "title": "Biology 2e, 3.5 Nucleic Acids",
+      "url": "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids"
+    },
+    {
+      "id": "os_bio_10_1",
+      "title": "Biology 2e, 10.1 Cell Division",
+      "url": "https://openstax.org/books/biology-2e/pages/10-1-cell-division"
+    },
+    {
       "id": "os_bio_14_2",
       "title": "Biology 2e, 14.2 DNA Structure and Sequencing",
       "url": "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
     },
     {
+      "id": "os_bio_14_3",
+      "title": "Biology 2e, 14.3 Basics of DNA Replication",
+      "url": "https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication"
+    },
+    {
+      "id": "os_bio_14_4",
+      "title": "Biology 2e, 14.4 DNA Replication in Prokaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes"
+    },
+    {
+      "id": "os_bio_14_5",
+      "title": "Biology 2e, 14.5 DNA Replication in Eukaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes"
+    },
+    {
       "id": "os_bio_14_6",
       "title": "Biology 2e, 14.6 DNA Repair",
       "url": "https://openstax.org/books/biology-2e/pages/14-6-dna-repair"
+    },
+    {
+      "id": "os_bio_15_1",
+      "title": "Biology 2e, 15.1 The Genetic Code",
+      "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
+    },
+    {
+      "id": "os_bio_15_2",
+      "title": "Biology 2e, 15.2 Prokaryotic Transcription",
+      "url": "https://openstax.org/books/biology-2e/pages/15-2-prokaryotic-transcription"
+    },
+    {
+      "id": "os_bio_15_3",
+      "title": "Biology 2e, 15.3 Eukaryotic Transcription",
+      "url": "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription"
+    },
+    {
+      "id": "os_bio_15_4",
+      "title": "Biology 2e, 15.4 RNA Processing in Eukaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+    },
+    {
+      "id": "os_bio_15_5",
+      "title": "Biology 2e, 15.5 Ribosomes and Protein Synthesis",
+      "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+    },
+    {
+      "id": "os_bio_16_2",
+      "title": "Biology 2e, 16.2 Prokaryotic Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-2-prokaryotic-gene-regulation"
+    },
+    {
+      "id": "os_bio_16_3",
+      "title": "Biology 2e, 16.3 Eukaryotic Epigenetic Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation"
+    },
+    {
+      "id": "os_bio_16_4",
+      "title": "Biology 2e, 16.4 Eukaryotic Transcription Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-4-eukaryotic-transcription-gene-regulation"
+    },
+    {
+      "id": "os_bio_16_5",
+      "title": "Biology 2e, 16.5 Eukaryotic Post-transcriptional Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-5-eukaryotic-post-transcriptional-gene-regulation"
+    },
+    {
+      "id": "os_bio_17_1",
+      "title": "Biology 2e, 17.1 Biotechnology",
+      "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
+    },
+    {
+      "id": "os_bio_17_2",
+      "title": "Biology 2e, 17.2 Mapping Genomes",
+      "url": "https://openstax.org/books/biology-2e/pages/17-2-mapping-genomes"
+    },
+    {
+      "id": "os_org_28_2",
+      "title": "Organic Chemistry, 28.2 Base Pairing in DNA",
+      "url": "https://openstax.org/books/organic-chemistry/pages/28-2-base-pairing-in-dna"
+    },
+    {
+      "id": "os_org_28_8",
+      "title": "Organic Chemistry, 28.8 The Polymerase Chain Reaction",
+      "url": "https://openstax.org/books/organic-chemistry/pages/28-8-the-polymerase-chain-reaction"
     }
   ],
   "questions": [
@@ -104,6 +194,739 @@
       "sources": [
         "os_bio_14_6",
         "os_bio_14_2"
+      ]
+    },
+    {
+      "id": "1b.q.highest_melting_piece",
+      "topic": "nucleic_acids",
+      "subtopic": "Strand separation",
+      "prompt": "Four double-stranded DNA pieces of equal length are warmed slowly in the same solution. One strand of each is shown. Which piece should need the highest temperature to separate into single strands?",
+      "options": {
+        "a": "GGATCCATGACC",
+        "b": "GCGCCATGGCGC",
+        "c": "ATGCATCGATTA",
+        "d": "TTATAAGCATAT"
+      },
+      "key": "b",
+      "hint": "Which feature of a base pair decides how strongly the two strands hold together? Count it in each piece.",
+      "explanation": "G–C pairs have three hydrogen bonds and A–T pairs have two, so a piece richer in G and C is harder to pull apart. GCGCCATGGCGC has 10 G–C pairs out of 12. GGATCCATGACC is next, with 7.",
+      "sources": [
+        "os_bio_14_2",
+        "os_bio_15_3"
+      ]
+    },
+    {
+      "id": "1b.q.mystery_sample_bases",
+      "topic": "nucleic_acids",
+      "subtopic": "Base composition",
+      "prompt": "A purified nucleic acid contains 32% A, 24% U, 18% G and 26% C. What is it most likely to be?",
+      "options": {
+        "a": "Single-stranded RNA",
+        "b": "Double-stranded RNA",
+        "c": "Single-stranded DNA",
+        "d": "Double-stranded DNA"
+      },
+      "key": "a",
+      "hint": "One base tells you which nucleic acid it is. What would the percentages look like if every base had a partner?",
+      "explanation": "Uracil points to RNA. In a fully double-stranded molecule, each base is paired with its partner, so A would equal U and G would equal C. Here 32% isn't 24% and 18% isn't 26%, so the molecule isn't fully paired.",
+      "sources": [
+        "os_org_28_2",
+        "os_bio_3_5"
+      ]
+    },
+    {
+      "id": "1b.q.one_strand_to_duplex",
+      "topic": "nucleic_acids",
+      "subtopic": "Base composition",
+      "prompt": "One strand of a DNA double helix contains 20% A, 36% T, 14% G and 30% C. What percentage of the bases in the whole double helix are A?",
+      "options": {
+        "a": "20%",
+        "b": "22%",
+        "c": "28%",
+        "d": "36%"
+      },
+      "key": "c",
+      "hint": "Work out how much A the other strand must have, then combine the two.",
+      "explanation": "Every T in the first strand faces an A in the other, so the second strand is 36% A. The strands are the same length, so the double helix is the average of 20% and 36%, which is 28%. An answer of 20% describes only the first strand.",
+      "sources": [
+        "os_org_28_2"
+      ]
+    },
+    {
+      "id": "1b.q.two_purines_face_off",
+      "topic": "nucleic_acids",
+      "subtopic": "Double helix",
+      "prompt": "A copying error leaves an A across from a G in a DNA double helix. If both bases stay stacked inside, how is the helix most likely to be affected at that point?",
+      "options": {
+        "a": "It is pulled narrower, because both bases have one ring",
+        "b": "It keeps its width, because A and G are both purines",
+        "c": "It loses its backbone, because A and G can't be joined",
+        "d": "It is pushed wider, because both bases have two rings"
+      },
+      "key": "d",
+      "hint": "Compare the sizes of the two bases with the sizes in a normal pair.",
+      "explanation": "A normal pair matches one two-ring purine with one single-ring pyrimidine, which keeps the helix the same width all along. A and G are both purines, so together they take up more room. Two pyrimidines would be the pair that is too narrow. The backbone runs through the sugars and phosphates, so it stays intact.",
+      "sources": [
+        "os_bio_14_2"
+      ]
+    },
+    {
+      "id": "1b.q.matching_probe",
+      "topic": "nucleic_acids",
+      "subtopic": "Base pairing",
+      "prompt": "A lab wants a short DNA strand that will pair along the full length of 5'-GACTTC-3'. Which strand should it order?",
+      "options": {
+        "a": "5'-CTGAAG-3'",
+        "b": "5'-GAAGTC-3'",
+        "c": "5'-CTTCAG-3'",
+        "d": "5'-GACTTC-3'"
+      },
+      "key": "b",
+      "hint": "Write the partner of each base, then check which end of your new strand is the 5' end.",
+      "explanation": "Pairing base by base gives 3'-CTGAAG-5', because the strands run in opposite directions. Read from its 5' end, that is 5'-GAAGTC-3'. The strand 5'-CTGAAG-3' has the right partners in the right order but runs the same way as the target, so it wouldn't pair along its length.",
+      "sources": [
+        "os_bio_14_2",
+        "os_org_28_2"
+      ]
+    },
+    {
+      "id": "1b.q.label_after_three_rounds",
+      "topic": "dna_replication",
+      "subtopic": "Semiconservative copying",
+      "prompt": "One DNA double helix has a dye on both strands. It is copied three times in a row using building blocks without dye. How many of the resulting eight double helices carry any dye?",
+      "options": {
+        "a": "0",
+        "b": "1",
+        "c": "2",
+        "d": "8"
+      },
+      "key": "c",
+      "hint": "Follow the two original strands. Where can each of them be after every round?",
+      "explanation": "Each original strand stays whole and serves as a template in every round. After three rounds there are eight double helices, but still only two dyed strands, and they are in separate helices. If the original helix stayed together, only one would carry dye. If the old DNA were scattered through every copy, all eight would.",
+      "sources": [
+        "os_bio_14_3"
+      ]
+    },
+    {
+      "id": "1b.q.primase_stopped_midway",
+      "topic": "dna_replication",
+      "subtopic": "Leading and lagging strands",
+      "prompt": "Replication is well under way when a drug suddenly blocks primase but no other protein. What happens next at a replication fork?",
+      "options": {
+        "a": "The leading strand keeps growing, but no new Okazaki fragments start",
+        "b": "Okazaki fragments keep starting, but the leading strand stops growing",
+        "c": "Both strands keep growing, because primers are needed only at the origin",
+        "d": "Both strands stop at once, because each new nucleotide needs its own primer"
+      },
+      "key": "a",
+      "hint": "How many times does each new strand have to be started?",
+      "explanation": "The leading strand already has its primer and can keep growing. The lagging strand is made in short pieces, and each piece needs a fresh primer, so it can't start any more. A primer supplies the first free 3'-OH, and after that the polymerase adds nucleotides to the strand itself.",
+      "sources": [
+        "os_bio_14_4"
+      ]
+    },
+    {
+      "id": "1b.q.topoisomerase_blocked",
+      "topic": "dna_replication",
+      "subtopic": "Replication enzymes",
+      "prompt": "A compound stops topoisomerase but leaves helicase and DNA polymerase intact. What is the most direct problem as replication forks move along a chromosome?",
+      "options": {
+        "a": "DNA behind the fork winds back into its old helix",
+        "b": "DNA at the fork can't be given a starting primer",
+        "c": "DNA in the finished strand keeps nicks between pieces",
+        "d": "DNA ahead of the fork becomes too tightly wound"
+      },
+      "key": "d",
+      "hint": "What happens to the rest of a twisted rope when you pull its strands apart at one end?",
+      "explanation": "Opening the helix pushes extra twist into the DNA ahead of the fork. Topoisomerase relieves the strain by briefly cutting and resealing the DNA. Without it, the strain builds up and makes further unwinding harder. Keeping separated strands apart is the job of single-strand binding proteins, and sealing nicks is the job of ligase.",
+      "sources": [
+        "os_bio_14_4",
+        "os_bio_14_5"
+      ]
+    },
+    {
+      "id": "1b.q.linear_and_circular",
+      "topic": "dna_replication",
+      "subtopic": "Telomeres",
+      "prompt": "Two DNA molecules are copied many times in human cells that lack telomerase. One is linear and the other is a closed circle. What is the expected difference?",
+      "options": {
+        "a": "The circle gets shorter, while the linear one keeps its length",
+        "b": "The linear one gets shorter, while the circle keeps its length",
+        "c": "Both get shorter, because each copy loses its RNA primers",
+        "d": "Neither gets shorter, because DNA ligase fills in the ends"
+      },
+      "key": "b",
+      "hint": "After the last primer on a strand is removed, what does the polymerase need in order to fill the gap?",
+      "explanation": "Primers are normally replaced by extending the DNA next to them. At the end of a linear molecule there is no DNA beyond the last primer, so that stretch can't be filled and the end shrinks with each round. A circle has no ends, so there is always neighboring DNA to extend. Ligase only seals nicks. It doesn't add nucleotides.",
+      "sources": [
+        "os_bio_14_5"
+      ]
+    },
+    {
+      "id": "1b.q.origins_needed",
+      "topic": "dna_replication",
+      "subtopic": "Origins of replication",
+      "prompt": "A chromosome with 150 million base pairs must be copied in 8 hours. Each fork copies 50 base pairs per second. If evenly spaced origins all start together, about how many are needed?",
+      "options": {
+        "a": "26",
+        "b": "52",
+        "c": "104",
+        "d": "208"
+      },
+      "key": "b",
+      "hint": "How many forks leave each origin?",
+      "explanation": "8 hours is 28,800 seconds, so one fork copies 50 × 28,800 = 1.44 million base pairs. Two forks leave each origin in opposite directions, so each origin covers 2.88 million. Then 150 ÷ 2.88 is 52.08, and 52 is the closest choice. An answer of 104 is the number of forks, not origins.",
+      "sources": [
+        "os_bio_14_4",
+        "os_bio_14_5"
+      ]
+    },
+    {
+      "id": "1b.q.insertion_then_deletion",
+      "topic": "genetic_code",
+      "subtopic": "Reading frame",
+      "prompt": "One extra base is inserted early in a gene. In a later mutant, one base is also deleted 15 bases further along. The second mutant's protein works almost normally, but the first mutant's doesn't. Why?",
+      "options": {
+        "a": "The deletion removes the extra base, so no amino acids are changed",
+        "b": "The deletion creates a new stop codon, so the protein ends early",
+        "c": "The deletion makes the code overlap, so each base is read twice",
+        "d": "The deletion restores the reading frame, so few amino acids are changed"
+      },
+      "key": "d",
+      "hint": "Mark off the bases in threes before, between and after the two changes.",
+      "explanation": "An insertion shifts how every later base is grouped. A deletion nearby shifts the grouping back, so only the short stretch between the two changes is misread. The extra base itself is still there, so the protein isn't exactly normal.",
+      "sources": [
+        "os_bio_15_1",
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "1b.q.worst_change_to_tyrosine",
+      "topic": "genetic_code",
+      "subtopic": "Point mutations",
+      "prompt": "Near the start of a coding sequence, the mRNA codon UAC specifies tyrosine. Four mutants each have a different codon in its place. Which mutant most likely makes the shortest protein?",
+      "options": {
+        "a": "The one with UAA",
+        "b": "The one with UAU",
+        "c": "The one with UUC",
+        "d": "The one with CAC"
+      },
+      "key": "a",
+      "hint": "Which of these codons does a tRNA not read?",
+      "explanation": "UAA is a stop codon, so translation ends there and only a short piece is made. UUC and CAC swap in a different amino acid but leave the length unchanged. UAU still specifies tyrosine, because codons that differ only in the third base often mean the same thing.",
+      "sources": [
+        "os_bio_15_5",
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "1b.q.five_letter_code",
+      "topic": "genetic_code",
+      "subtopic": "Codon length",
+      "prompt": "An artificial genetic system uses 5 different bases. It must specify 24 amino acids and at least one stop signal, with every codon the same length. What is the shortest codon length that works?",
+      "options": {
+        "a": "1",
+        "b": "2",
+        "c": "3",
+        "d": "5"
+      },
+      "key": "b",
+      "hint": "How many different codons can you spell with a given number of positions?",
+      "explanation": "The number of codons is 5 raised to the codon length. One position gives 5, which is too few. Two positions give 25, exactly enough for 24 amino acids and one stop. Three is the length in natural cells because their 4 bases give only 16 pairs, too few for 20 amino acids.",
+      "sources": [
+        "os_bio_15_1"
+      ]
+    },
+    {
+      "id": "1b.q.trna_reads_stop",
+      "topic": "genetic_code",
+      "subtopic": "Decoding by tRNA",
+      "prompt": "A mutation changes the anticodon of one tyrosine tRNA so that it pairs with the stop codon UAG. The tRNA is still loaded with tyrosine. What is the most likely effect in the cell?",
+      "options": {
+        "a": "Some proteins lose all of their tyrosines",
+        "b": "Some proteins end earlier than normal",
+        "c": "Some mRNAs lose their UAG codons",
+        "d": "Some proteins become longer than normal"
+      },
+      "key": "d",
+      "hint": "What will the ribosome do now when it arrives at UAG?",
+      "explanation": "The altered tRNA can add tyrosine where translation should stop. The ribosome then reads on past the normal end, giving a longer protein. Early endings would come from a new stop codon in an mRNA. Here the mRNAs haven't changed, only one of the molecules that reads them.",
+      "sources": [
+        "os_bio_15_5",
+        "os_bio_15_1"
+      ]
+    },
+    {
+      "id": "1b.q.count_the_amino_acids",
+      "topic": "genetic_code",
+      "subtopic": "Reading frame",
+      "prompt": "How many amino acids are joined together when 5'-ACGAUGGCUUAUAAGUGACC-3' is translated from its first AUG?",
+      "options": {
+        "a": "3",
+        "b": "4",
+        "c": "5",
+        "d": "6"
+      },
+      "key": "b",
+      "hint": "Group the bases in threes from the start codon. Then decide whether the last codon in the message adds anything.",
+      "explanation": "From the first AUG, the codons are AUG, GCU, UAU, AAG and UGA. The first four each add an amino acid, and UGA is a stop codon, which adds none. That makes four. Counting the stop codon, or starting from the first base of the RNA, gives five.",
+      "sources": [
+        "os_bio_15_1"
+      ]
+    },
+    {
+      "id": "1b.q.low_dose_amanitin",
+      "topic": "transcription",
+      "subtopic": "RNA polymerases",
+      "prompt": "A low dose of the toxin α-amanitin shuts down RNA polymerase II in liver cells but leaves polymerases I and III working. Which molecule will the cells stop making first?",
+      "options": {
+        "a": "New mRNA for albumin",
+        "b": "New 28S rRNA",
+        "c": "New tRNA for leucine",
+        "d": "New 5S rRNA"
+      },
+      "key": "a",
+      "hint": "Match each RNA to the enzyme that copies it from DNA.",
+      "explanation": "RNA polymerase II transcribes the genes that code for proteins, such as albumin. Polymerase I makes 28S rRNA, and polymerase III makes tRNAs and 5S rRNA. Those RNAs all take part in making proteins, but none of them carries a protein's code.",
+      "sources": [
+        "os_bio_15_3"
+      ]
+    },
+    {
+      "id": "1b.q.sigma_left_out",
+      "topic": "transcription",
+      "subtopic": "Promoters",
+      "prompt": "A test tube contains bacterial DNA, nucleotides and RNA polymerase that lacks its σ subunit. RNA is still made. How does this RNA differ from the RNA in a living bacterium?",
+      "options": {
+        "a": "Its bases are joined in the 3' to 5' direction",
+        "b": "Its sequence no longer matches the DNA template",
+        "c": "Its starting points are scattered instead of at promoters",
+        "d": "Its ends are capped and carry a poly-A tail"
+      },
+      "key": "c",
+      "hint": "Which step of transcription needs σ, and which steps go on without it?",
+      "explanation": "The σ subunit recognizes promoter sequences, so without it the core enzyme starts at random sites. The core enzyme still builds RNA by pairing bases with the template in the usual direction. In living cells σ often leaves after the start, and the core enzyme carries on without it.",
+      "sources": [
+        "os_bio_15_2"
+      ]
+    },
+    {
+      "id": "1b.q.longer_mrna_shorter_protein",
+      "topic": "transcription",
+      "subtopic": "Splicing",
+      "prompt": "A single-base mutation inside a human gene gives a mature mRNA that is 123 bases longer than normal but a protein that is shorter. What is the best explanation?",
+      "options": {
+        "a": "An intron stays in the mRNA and brings a stop codon with it",
+        "b": "An exon is left out of the mRNA and takes a stop codon with it",
+        "c": "The poly-A tail grows longer and slows down the ribosome",
+        "d": "The promoter moves upstream and the start codon is lost"
+      },
+      "key": "a",
+      "hint": "Extra bases have appeared in the finished message. Where could they come from, and what could end translation early?",
+      "explanation": "Introns are marked by specific bases at their ends. If one of those bases changes, the intron may not be removed, which lengthens the mRNA. An intron isn't meant to be translated and may contain a stop codon, which cuts the protein short. Leaving out an exon would make the mRNA shorter.",
+      "sources": [
+        "os_bio_15_4",
+        "os_bio_15_1"
+      ]
+    },
+    {
+      "id": "1b.q.human_gene_in_bacteria",
+      "topic": "transcription",
+      "subtopic": "Splicing",
+      "prompt": "A human gene copied straight from a chromosome is placed behind a bacterial promoter in E. coli. It is transcribed, but the protein made is wrong. A DNA copy of the gene's mature mRNA gives the right protein. What does the first version lack in E. coli?",
+      "options": {
+        "a": "The machinery to read human codons",
+        "b": "The machinery to unwind human DNA",
+        "c": "The machinery to make peptide bonds",
+        "d": "The machinery to remove introns"
+      },
+      "key": "d",
+      "hint": "What has already been done to mature mRNA that hasn't been done to the chromosomal gene?",
+      "explanation": "Protein-coding genes in human chromosomes often have introns. Human cells cut them out with spliceosomes, but E. coli has none, and its own coding sequences are normally continuous. The introns therefore stay in the mRNA and spoil the protein. The copy made from mature mRNA has no introns left. Both versions use the same codons, so reading the code isn't the problem.",
+      "sources": [
+        "os_bio_15_4",
+        "os_bio_15_1"
+      ]
+    },
+    {
+      "id": "1b.q.lost_cleavage_signal",
+      "topic": "transcription",
+      "subtopic": "RNA processing",
+      "prompt": "The AAUAAA sequence near the end of a human pre-mRNA is mutated, so the poly-A tail isn't added. The cap and splicing are normal. What is the most likely result?",
+      "options": {
+        "a": "Little of the mRNA is recognized, because its 5' end is bare",
+        "b": "Much more protein is made, because translation can't end",
+        "c": "Little of the mRNA lasts long enough and leaves the nucleus",
+        "d": "The same protein is made, but its last amino acids are changed"
+      },
+      "key": "c",
+      "hint": "What does the tail do for an mRNA after it is made?",
+      "explanation": "The tail protects the RNA from being broken down, and a protein that binds it is needed for export to the cytoplasm. Without a tail, less mRNA survives and reaches the ribosomes. The stop codon ends translation, and it lies before this sequence, so the coding part is unchanged.",
+      "sources": [
+        "os_bio_15_4"
+      ]
+    },
+    {
+      "id": "1b.q.wrongly_loaded_trna",
+      "topic": "translation",
+      "subtopic": "tRNA charging",
+      "prompt": "In a mutant cell, one aminoacyl-tRNA synthetase sometimes attaches serine to the tRNA that reads threonine codons. What will be found in the cell's proteins?",
+      "options": {
+        "a": "Serine in some places where the mRNA calls for threonine",
+        "b": "Threonine in some places where the mRNA calls for serine",
+        "c": "Normal sequences, because the ribosome rejects the serine",
+        "d": "Shorter chains, because translation stops at threonine codons"
+      },
+      "key": "a",
+      "hint": "At the ribosome, which part of the loaded tRNA is matched to the mRNA?",
+      "explanation": "The ribosome matches the tRNA's anticodon to the codon. The amino acid is not what gets checked against the mRNA, so whatever the tRNA carries is added. Here serine arrives at threonine codons. Accuracy at this point depends on the synthetase loading the right amino acid.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "1b.q.translocation_blocked",
+      "topic": "translation",
+      "subtopic": "Elongation",
+      "prompt": "An antibiotic lets charged tRNAs enter the ribosome and lets peptide bonds form, but it stops the ribosome from moving along the mRNA. Where is the growing chain when the ribosome stalls?",
+      "options": {
+        "a": "On the tRNA in the P site",
+        "b": "On the tRNA in the E site",
+        "c": "Released into the cytoplasm",
+        "d": "On the tRNA in the A site"
+      },
+      "key": "d",
+      "hint": "When a peptide bond forms, which tRNA ends up holding the chain?",
+      "explanation": "Making the bond transfers the chain to the amino acid on the A-site tRNA. That tRNA normally shifts to the P site when the ribosome moves. With movement blocked, it stays in the A site and no new tRNA can enter. The P site is where the chain usually waits, but only after the shift.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "1b.q.signal_sequence_deleted",
+      "topic": "translation",
+      "subtopic": "Protein targeting",
+      "prompt": "A gland cell normally secretes a certain protein hormone. The part of the gene that codes for the hormone's signal sequence is deleted, and the rest is unchanged. Where will most of the hormone end up?",
+      "options": {
+        "a": "In the lumen of the rough ER",
+        "b": "In vesicles leaving the Golgi",
+        "c": "In the cytoplasm of the cell",
+        "d": "In the fluid outside the cell"
+      },
+      "key": "c",
+      "hint": "What brings a ribosome to the ER membrane in the first place?",
+      "explanation": "The signal sequence is what sends the ribosome to the ER while the protein is being made. Without it, translation finishes in the cytoplasm and the protein stays there. The Golgi, vesicles and exterior all come after entry into the ER, so the hormone can't reach them by this route.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "1b.q.antibiotic_side_effect",
+      "topic": "translation",
+      "subtopic": "Ribosomes",
+      "prompt": "A drug that binds bacterial ribosomes has no effect on ribosomes in the cytoplasm of human cells. Yet at high doses it reduces the making of some human proteins. Which proteins are most likely affected?",
+      "options": {
+        "a": "Those made on the rough ER",
+        "b": "Those made on free ribosomes",
+        "c": "Those made inside mitochondria",
+        "d": "Those made inside the nucleolus"
+      },
+      "key": "c",
+      "hint": "Human cells have more than one kind of ribosome. Which kind most resembles the drug's target?",
+      "explanation": "Mitochondria have their own ribosomes, which resemble bacterial ones and have similar drug sensitivities. Ribosomes on the rough ER are the same type as those free in the cytoplasm, so the drug spares both. The nucleolus assembles ribosomal parts and isn't a site of translation.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "1b.q.no_release_factor",
+      "topic": "translation",
+      "subtopic": "Termination",
+      "prompt": "A cell-free mixture has everything needed for translation except release factors. An mRNA with a normal stop codon is added. What happens when the ribosome reaches the stop codon?",
+      "options": {
+        "a": "It lets go of the finished chain but keeps hold of the mRNA",
+        "b": "It adds methionine and goes on to the end of the mRNA",
+        "c": "It turns around and reads the mRNA back toward the start",
+        "d": "It pauses with the finished chain still attached to a tRNA"
+      },
+      "key": "d",
+      "hint": "What normally enters the A site at a stop codon, and what does it cause?",
+      "explanation": "No normal tRNA reads a stop codon. A release factor enters the A site instead and causes water to be added, which frees the chain from its tRNA. Without that step the chain stays attached and the ribosome is stuck. Reaching the stop codon isn't enough by itself to release the protein.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "1b.q.uncharged_histone_tails",
+      "topic": "chromosome_organization",
+      "subtopic": "Chromatin",
+      "prompt": "Engineers replace the positively charged amino acids in a cell's histone tails with uncharged ones. How should this most directly affect its chromatin?",
+      "options": {
+        "a": "DNA is held more tightly, and genes are harder to reach",
+        "b": "DNA is held more loosely, and genes are easier to reach",
+        "c": "DNA loses its negative charge, and its strands separate",
+        "d": "DNA gains methyl groups, and its genes are switched off"
+      },
+      "key": "b",
+      "hint": "What attracts DNA to histones in the first place?",
+      "explanation": "DNA is negatively charged and unmodified histones are positively charged, so they attract. With fewer positive charges, the grip loosens and transcription proteins can reach the DNA more easily. Adding acetyl groups to histones works in a similar way. The change is in the protein, so the DNA keeps its own charge.",
+      "sources": [
+        "os_bio_16_3"
+      ]
+    },
+    {
+      "id": "1b.q.protected_dna_pieces",
+      "topic": "chromosome_organization",
+      "subtopic": "Nucleosomes",
+      "prompt": "Loosely packed chromatin is treated with an enzyme that cuts DNA wherever no protein protects it, until cutting stops. The proteins are then removed. About how long are most of the DNA pieces that remain?",
+      "options": {
+        "a": "10 base pairs",
+        "b": "146 base pairs",
+        "c": "5,000 base pairs",
+        "d": "1 million base pairs"
+      },
+      "key": "b",
+      "hint": "Which stretches of DNA would the enzyme be unable to reach?",
+      "explanation": "The enzyme destroys the bare linker DNA between nucleosomes. DNA wound around a histone core is shielded, and each core holds 146 base pairs. A length of 10 base pairs is one turn of the double helix, but each nucleosome protects many turns.",
+      "sources": [
+        "os_bio_15_3",
+        "os_bio_10_1"
+      ]
+    },
+    {
+      "id": "1b.q.gene_moved_near_centromere",
+      "topic": "chromosome_organization",
+      "subtopic": "Heterochromatin",
+      "prompt": "A chromosome rearrangement moves an active gene, with its promoter intact, into a region next to the centromere. The gene's sequence is unchanged, but its RNA nearly disappears. What is the most likely reason?",
+      "options": {
+        "a": "The gene is now packed into tightly coiled chromatin",
+        "b": "The gene is now copied only during S phase",
+        "c": "The gene now has a different reading frame",
+        "d": "The gene now lies outside the cell's nucleus"
+      },
+      "key": "a",
+      "hint": "The sequence is the same, so think about what is different in the gene's new surroundings.",
+      "explanation": "The region around the centromere is heterochromatin, which is tightly packed and usually holds genes that aren't expressed. A gene that ends up there can be packed away too, so RNA polymerase and transcription factors can't easily reach it. A new reading frame would take a change in the gene's sequence, and there isn't one here.",
+      "sources": [
+        "os_bio_14_2",
+        "os_bio_16_3"
+      ]
+    },
+    {
+      "id": "1b.q.repeat_number_pieces",
+      "topic": "chromosome_organization",
+      "subtopic": "Repetitive DNA",
+      "prompt": "A noncoding site holds a 16-base-pair sequence repeated end to end. An enzyme cuts just outside the repeats, leaving 200 base pairs of other DNA on each piece. A person has 10 repeats on one chromosome and 25 on the other. Which pieces will a gel show?",
+      "options": {
+        "a": "160 and 400 base pairs",
+        "b": "216 and 216 base pairs",
+        "c": "360 and 600 base pairs",
+        "d": "560 base pairs only"
+      },
+      "key": "c",
+      "hint": "Work out the length of each chromosome's repeats, then add what comes along with them.",
+      "explanation": "Ten repeats are 160 base pairs and twenty-five are 400. Adding the 200 base pairs of flanking DNA gives 360 and 600. The two chromosomes give separate pieces because the number of repeats can differ between copies. Lengths of 160 and 400 leave out the flanking DNA.",
+      "sources": [
+        "os_bio_17_2"
+      ]
+    },
+    {
+      "id": "1b.q.length_as_fiber",
+      "topic": "chromosome_organization",
+      "subtopic": "DNA packing",
+      "prompt": "A chromosome's DNA has 100 million base pairs, spaced 0.34 nm apart. Coiled into a 30-nm chromatin fiber, it is about 50 times shorter than the bare double helix. How long is the fiber?",
+      "options": {
+        "a": "0.068 mm",
+        "b": "0.68 mm",
+        "c": "34 mm",
+        "d": "1,700 mm"
+      },
+      "key": "b",
+      "hint": "Find the stretched-out length first, and keep track of the units.",
+      "explanation": "100 million × 0.34 nm is 34 million nm, or 34 mm. Dividing by 50 gives 0.68 mm. An answer of 34 mm is the length before packing, and 1,700 mm multiplies by 50 instead of dividing.",
+      "sources": [
+        "os_bio_3_5",
+        "os_bio_10_1"
+      ]
+    },
+    {
+      "id": "1b.q.repressor_ignores_tryptophan",
+      "topic": "gene_regulation",
+      "subtopic": "Bacterial operons",
+      "prompt": "A mutant trp repressor can no longer bind tryptophan but is otherwise unchanged. How will the trp operon behave in these E. coli cells?",
+      "options": {
+        "a": "It is silent even when tryptophan runs out",
+        "b": "It is transcribed only when tryptophan is plentiful",
+        "c": "It is silent until lactose replaces tryptophan",
+        "d": "It is transcribed even when tryptophan is plentiful"
+      },
+      "key": "d",
+      "hint": "What must happen to this repressor before it can sit on the operator?",
+      "explanation": "The trp repressor binds the operator only after tryptophan changes its shape. This mutant never takes that shape, so it can't block RNA polymerase, and transcription can start even when tryptophan is plentiful. An operon stuck off would need a repressor that binds the operator without tryptophan.",
+      "sources": [
+        "os_bio_16_2"
+      ]
+    },
+    {
+      "id": "1b.q.cap_without_camp",
+      "topic": "gene_regulation",
+      "subtopic": "Bacterial operons",
+      "prompt": "An E. coli strain makes a CAP protein that can't bind cAMP. The cells are placed in medium with lactose but no glucose. Compared with normal cells, what happens at the lac operon?",
+      "options": {
+        "a": "Transcription is lower, although the repressor is off the operator",
+        "b": "Transcription is lower, because the repressor stays on the operator",
+        "c": "Transcription is higher, because CAP no longer blocks the promoter",
+        "d": "Transcription is the same, because lactose alone controls the operon"
+      },
+      "key": "a",
+      "hint": "This operon answers two questions, one about each sugar. Which answer is getting lost?",
+      "explanation": "Lactose is present, so the repressor is released. But full transcription also needs CAP, which helps RNA polymerase bind once cAMP has attached to it. This CAP can't respond to the lack of glucose, so transcription stays low. CAP is an activator, so losing it doesn't unblock anything.",
+      "sources": [
+        "os_bio_16_2"
+      ]
+    },
+    {
+      "id": "1b.q.enhancer_moved_downstream",
+      "topic": "gene_regulation",
+      "subtopic": "Eukaryotic transcription",
+      "prompt": "A DNA segment 8,000 bases upstream of a mouse gene boosts its transcription. Researchers move the segment to 3,000 bases downstream of the gene, and the boost remains. How can it still work there?",
+      "options": {
+        "a": "The DNA bends, so proteins on the segment can reach the promoter",
+        "b": "The segment is transcribed first and acts as a second start codon",
+        "c": "The polymerase binds the segment and slides back to the promoter",
+        "d": "The segment travels as RNA to the ribosomes and speeds them up"
+      },
+      "key": "a",
+      "hint": "What is bound to the segment, and what does it need to touch?",
+      "explanation": "The segment behaves as an enhancer. Transcription factors bound to it act on proteins at the promoter, and bending the DNA brings the two together. That is why an enhancer can work from either side of a gene and from far away. RNA polymerase itself is recruited at the promoter.",
+      "sources": [
+        "os_bio_16_4"
+      ]
+    },
+    {
+      "id": "1b.q.dicer_blocked",
+      "topic": "gene_regulation",
+      "subtopic": "RNA-level control",
+      "prompt": "A drug blocks Dicer in human cells. The level of protein P rises, although its gene is transcribed at the same rate as before. What is the best explanation?",
+      "options": {
+        "a": "Fewer introns are being removed from P's pre-mRNA",
+        "b": "More transcription factors are bound to P's promoter",
+        "c": "More acetyl groups are attached to P's histones",
+        "d": "Fewer microRNAs are available to hold back P's mRNA"
+      },
+      "key": "d",
+      "hint": "Transcription hasn't changed. What does Dicer make, and at which later step does that product act?",
+      "explanation": "Dicer cuts longer RNAs into mature microRNAs. These pair with matching mRNAs and block their translation or cause their breakdown. With fewer microRNAs, P's mRNA lasts longer or is translated more. Transcription factors and histone changes act by changing the rate of transcription, which stayed the same.",
+      "sources": [
+        "os_bio_16_5"
+      ]
+    },
+    {
+      "id": "1b.q.silent_tumor_suppressor",
+      "topic": "gene_regulation",
+      "subtopic": "Epigenetics and cancer",
+      "prompt": "A tumor makes none of the protein from a tumor suppressor gene, yet the gene and its promoter have a normal base sequence. A drug that prevents DNA methylation brings the protein back. What had most likely happened to the gene?",
+      "options": {
+        "a": "It was silenced by a stop codon early in its sequence",
+        "b": "It was lost when part of its chromosome was deleted",
+        "c": "It was silenced by methyl groups on its promoter",
+        "d": "It was overactive because extra copies had been made"
+      },
+      "key": "c",
+      "hint": "The sequence is normal and the change could be undone. What kind of change fits both facts?",
+      "explanation": "Methyl groups added to cytosines near a promoter usually silence a gene without altering its sequence, and the silencing can be reversed. An early stop codon or a deletion would be a change in the DNA itself, and preventing methylation wouldn't repair either one.",
+      "sources": [
+        "os_bio_16_3"
+      ]
+    },
+    {
+      "id": "1b.q.one_primer_missing",
+      "topic": "biotechnology",
+      "subtopic": "PCR",
+      "prompt": "A student sets up PCR correctly except that one of the two primers is left out. What happens to the target DNA over 30 cycles?",
+      "options": {
+        "a": "Copies of both strands build up as usual, doubling each cycle",
+        "b": "No copies are made at all, because the DNA never separates",
+        "c": "Copies of one strand build up slowly, by a fixed amount each cycle",
+        "d": "Copies are made only in the first cycle, and then the enzyme fails"
+      },
+      "key": "c",
+      "hint": "Which strands can the enzyme copy in cycle 1, and can the new strands themselves be copied in cycle 2?",
+      "explanation": "Each strand needs its own primer. With one primer, only one original strand can be copied, and the new strands have no matching primer, so they never act as templates. Each cycle adds about the same number of copies. Doubling happens only when the products of one cycle are copied in the next.",
+      "sources": [
+        "os_org_28_8"
+      ]
+    },
+    {
+      "id": "1b.q.all_dideoxy_g",
+      "topic": "biotechnology",
+      "subtopic": "DNA sequencing",
+      "prompt": "In a sequencing reaction for the letter G, a student adds ddGTP but forgets the normal dGTP. The other three normal nucleotides are present. What will the products look like?",
+      "options": {
+        "a": "Every new strand ends at a different G",
+        "b": "Every new strand ends at the first G it needs",
+        "c": "No strand ends until the template runs out",
+        "d": "No strand starts, because the primer can't bind"
+      },
+      "key": "b",
+      "hint": "What happens to a chain once ddGTP has been added? How would normal dGTP change the odds?",
+      "explanation": "A ddNTP has no 3'-OH, so the chain can't grow after it is added. Normally dGTP competes with ddGTP, so chains stop at different Gs and give a range of lengths. With only ddGTP, every chain stops at the first G, and later positions can't be read.",
+      "sources": [
+        "os_bio_14_2"
+      ]
+    },
+    {
+      "id": "1b.q.mismatched_sticky_ends",
+      "topic": "biotechnology",
+      "subtopic": "Cloning",
+      "prompt": "A plasmid is cut with a restriction enzyme that leaves the overhang 5'-AATT. The gene to be inserted is cut with another enzyme that leaves the overhang 5'-GATC. DNA ligase is added. Why do few plasmids pick up the gene?",
+      "options": {
+        "a": "The overhangs can't base-pair with each other",
+        "b": "The overhangs can't be recognized by bacteria",
+        "c": "The ligase joins only pieces without overhangs",
+        "d": "The ligase cuts the plasmid at more places"
+      },
+      "key": "a",
+      "hint": "What holds two cut ends side by side while ligase does its work?",
+      "explanation": "Sticky ends come together by base pairing, and then ligase seals the backbone. AATT pairs with AATT, and GATC pairs with GATC, but they don't pair with each other. Cutting both molecules with the same enzyme would give ends that match. Ligase does join sticky ends, as long as they fit together.",
+      "sources": [
+        "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "1b.q.two_blots_disagree",
+      "topic": "biotechnology",
+      "subtopic": "Blotting",
+      "prompt": "A probe for gene X gives the same band on Southern blots of liver and muscle. On Northern blots, it gives a strong band for liver and none for muscle. What is the best conclusion?",
+      "options": {
+        "a": "Only liver has the gene, but both tissues transcribe it",
+        "b": "Both tissues transcribe the gene, but only liver makes the protein",
+        "c": "Both tissues make the protein, but muscle breaks down the DNA",
+        "d": "Both tissues have the gene, but only liver has detectable RNA from it"
+      },
+      "key": "d",
+      "hint": "Which molecule is on each membrane?",
+      "explanation": "A Southern blot looks at DNA, so the matching bands show that both tissues carry the gene. A Northern blot looks at RNA, so only liver has detectable RNA from it. Neither blot measures protein. That would take a Western blot.",
+      "sources": [
+        "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "1b.q.circular_plasmid_cut",
+      "topic": "biotechnology",
+      "subtopic": "Restriction fragments",
+      "prompt": "A circular plasmid of 6,000 base pairs is numbered around the circle. An enzyme cuts it at positions 500, 2,000 and 4,500. Which piece moves farthest through a gel?",
+      "options": {
+        "a": "500 base pairs",
+        "b": "1,500 base pairs",
+        "c": "2,000 base pairs",
+        "d": "2,500 base pairs"
+      },
+      "key": "b",
+      "hint": "Draw the circle and mark the cuts. How many pieces do three cuts make?",
+      "explanation": "Three cuts in a circle make three pieces: 1,500 from 500 to 2,000, then 2,500 from 2,000 to 4,500, then 2,000 from 4,500 around to 500. The smallest piece, 1,500, travels fastest. A 500-base-pair piece would appear only if the DNA were linear and started at position 0.",
+      "sources": [
+        "os_bio_17_1"
       ]
     }
   ]

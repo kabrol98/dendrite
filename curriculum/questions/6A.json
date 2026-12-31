@@ -1,0 +1,638 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "6A",
+  "sources": [
+    {
+      "id": "os_ap_12_4",
+      "title": "Anatomy and Physiology 2e, 12.4 The Action Potential",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+    },
+    {
+      "id": "os_ap_13_2",
+      "title": "Anatomy and Physiology 2e, 13.2 The Central Nervous System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+    },
+    {
+      "id": "os_ap_14_1",
+      "title": "Anatomy and Physiology 2e, 14.1 Sensory Perception",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+    },
+    {
+      "id": "os_ap_14_2",
+      "title": "Anatomy and Physiology 2e, 14.2 Central Processing",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+    },
+    {
+      "id": "os_bio_36_1",
+      "title": "Biology 2e, 36.1 Sensory Processes",
+      "url": "https://openstax.org/books/biology-2e/pages/36-1-sensory-processes"
+    },
+    {
+      "id": "os_bio_36_2",
+      "title": "Biology 2e, 36.2 Somatosensation",
+      "url": "https://openstax.org/books/biology-2e/pages/36-2-somatosensation"
+    },
+    {
+      "id": "os_bio_36_3",
+      "title": "Biology 2e, 36.3 Taste and Smell",
+      "url": "https://openstax.org/books/biology-2e/pages/36-3-taste-and-smell"
+    },
+    {
+      "id": "os_bio_36_4",
+      "title": "Biology 2e, 36.4 Hearing and Vestibular Sensation",
+      "url": "https://openstax.org/books/biology-2e/pages/36-4-hearing-and-vestibular-sensation"
+    },
+    {
+      "id": "os_bio_36_5",
+      "title": "Biology 2e, 36.5 Vision",
+      "url": "https://openstax.org/books/biology-2e/pages/36-5-vision"
+    },
+    {
+      "id": "os_phys_26_1",
+      "title": "College Physics 2e, 26.1 Physics of the Eye",
+      "url": "https://openstax.org/books/college-physics-2e/pages/26-1-physics-of-the-eye"
+    },
+    {
+      "id": "os_psy_5_1",
+      "title": "Psychology 2e, 5.1 Sensation versus Perception",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"
+    },
+    {
+      "id": "os_psy_5_3",
+      "title": "Psychology 2e, 5.3 Vision",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-3-vision"
+    },
+    {
+      "id": "os_psy_5_4",
+      "title": "Psychology 2e, 5.4 Hearing",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-4-hearing"
+    },
+    {
+      "id": "os_psy_5_5",
+      "title": "Psychology 2e, 5.5 The Other Senses",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"
+    },
+    {
+      "id": "os_psy_5_6",
+      "title": "Psychology 2e, 5.6 Gestalt Principles of Perception",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"
+    },
+    {
+      "id": "os_psy_8_1",
+      "title": "Psychology 2e, 8.1 How Memory Functions",
+      "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions"
+    }
+  ],
+  "questions": [
+    {
+      "id": "6a.q.heavier_load",
+      "topic": "sensation",
+      "subtopic": "Weber's law",
+      "prompt": "A person holding 200 g can just notice when 10 g is added. By Weber's law, how much must be added to a 600 g load for them to just notice?",
+      "options": {
+        "a": "3.3 g",
+        "b": "10 g",
+        "c": "30 g",
+        "d": "60 g"
+      },
+      "key": "c",
+      "hint": "Is it the added weight itself that stays constant, or its relationship to the starting weight?",
+      "explanation": "Weber's law says the just noticeable difference is a constant fraction of the starting stimulus. Here the fraction is 10/200, or 5%, and 5% of 600 g is 30 g. Answering 10 g treats the added weight itself as constant, but a fixed amount is harder to notice against a heavier load.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "6a.q.faint_tone_table",
+      "topic": "sensation",
+      "subtopic": "Absolute threshold",
+      "prompt": "A listener is played each of four faint tones many times. They hear the 5-unit tone on 10% of trials, the 10-unit tone on 50%, the 15-unit tone on 85% and the 20-unit tone on 100%. What is their absolute threshold?",
+      "options": {
+        "a": "5 units",
+        "b": "10 units",
+        "c": "15 units",
+        "d": "20 units"
+      },
+      "key": "b",
+      "hint": "Detection grows gradually from never to always. Which point on that range do researchers agree to call the threshold?",
+      "explanation": "The absolute threshold is defined as the weakest stimulus that is detected half the time, which is 10 units here. The 20-unit tone is the first one heard every time, but the threshold isn't defined by perfect detection. The 5-unit tone is sometimes heard, but far less than half the time.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "6a.q.paid_to_listen",
+      "topic": "sensation",
+      "subtopic": "Signal detection",
+      "prompt": "Volunteers listen for very faint beeps hidden in static. When they start being paid for each beep they catch, they catch more of them. The beeps, the static and their hearing haven't changed. Which idea explains this best?",
+      "options": {
+        "a": "Weber's law, because the payment makes the beeps seem louder",
+        "b": "Sensory adaptation, because the static fades with exposure",
+        "c": "Place theory, because beeps and static reach different hair cells",
+        "d": "Signal detection theory, because motivation affects what is noticed"
+      },
+      "key": "d",
+      "hint": "The sound reaching the ear is the same. What about the listener has changed?",
+      "explanation": "Signal detection theory covers picking out a stimulus from a distracting background, and it allows for the state of the person, including motivation. Payment changed that, not the sound. Adaptation to the static might sound reasonable, but the change came with the payment and not with longer listening.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "6a.q.firm_or_gentle",
+      "topic": "sensation",
+      "subtopic": "Coding intensity",
+      "prompt": "Every action potential in a touch neuron is the same size. How can the nervous system tell a firm press from a gentle one?",
+      "options": {
+        "a": "The firm press makes neurons fire faster and activates more of them",
+        "b": "The firm press makes each neuron's signal travel faster to the brain",
+        "c": "The firm press makes signals go to a different sensory area of the brain",
+        "d": "The firm press makes each neuron release a different neurotransmitter"
+      },
+      "key": "a",
+      "hint": "If the size of each signal can't change, what else about the signals can?",
+      "explanation": "A stronger stimulus raises the rate of action potentials and brings in more receptors, and the brain reads both as intensity. How fast a signal travels depends on the axon, not on the strength of the press. A different brain area would suggest a different kind of sensation, not a stronger one.",
+      "sources": [
+        "os_bio_36_1",
+        "os_ap_12_4"
+      ]
+    },
+    {
+      "id": "6a.q.light_from_pressure",
+      "topic": "sensation",
+      "subtopic": "Sensory pathways",
+      "prompt": "In total darkness, a person presses gently on the side of a closed eye and sees a glowing spot. Why does pressure produce the experience of light?",
+      "options": {
+        "a": "The pressure produces a small amount of light inside the eyeball",
+        "b": "Pressure receptors in the eyelid connect to the visual cortex",
+        "c": "The brain treats any signal arriving from the optic nerve as light",
+        "d": "Touch and vision share one pathway until they reach the cortex"
+      },
+      "key": "c",
+      "hint": "How does the brain know what kind of stimulus caused an action potential, when they all look alike?",
+      "explanation": "Each sense has its own neurons, and the brain interprets a signal by the pathway it arrives on. Pressing on the eye can set off activity in the retina, and signals in the optic nerve are experienced as light whatever caused them. Touch signals from the eyelid travel on a separate pathway and are felt as touch.",
+      "sources": [
+        "os_bio_36_1"
+      ]
+    },
+    {
+      "id": "6a.q.damaged_optic_tract",
+      "topic": "vision",
+      "subtopic": "Visual pathway",
+      "prompt": "A stroke destroys the right optic tract, behind the optic chiasm. Which part of the visual world does the patient lose?",
+      "options": {
+        "a": "Everything seen by the right eye",
+        "b": "Everything seen by the left eye",
+        "c": "The right half of what each eye sees",
+        "d": "The left half of what each eye sees"
+      },
+      "key": "d",
+      "hint": "Behind the chiasm, are the fibers sorted by eye or by side of the visual field?",
+      "explanation": "At the chiasm, fibers from both eyes are sorted by visual field: the left field goes to the right side of the brain. So damage to the right tract removes the left half of the view from both eyes. Losing all of one eye's sight comes from damage in front of the chiasm, in the optic nerve.",
+      "sources": [
+        "os_psy_5_3",
+        "os_ap_14_2"
+      ]
+    },
+    {
+      "id": "6a.q.rods_at_night",
+      "topic": "vision",
+      "subtopic": "Rods and cones",
+      "prompt": "After an hour in a dark room, a person can see the furniture but still can't read a newspaper or tell the colors of the chairs. What explains both limits?",
+      "options": {
+        "a": "Vision now depends on rods, which give little detail and no color",
+        "b": "Vision now depends on cones, which haven't adapted to the dark",
+        "c": "Vision now depends on the fovea, which contains mostly rods",
+        "d": "Vision now depends on the blind spot, which lacks photoreceptors"
+      },
+      "key": "a",
+      "hint": "Which photoreceptors work in dim light, and what can't they do?",
+      "explanation": "In dim light, rods do most of the work. They are sensitive but don't provide fine detail or color. More time in the dark doesn't fix this, because it isn't a matter of adapting. The fovea, which gives the sharpest vision, is packed with cones, and those need bright light.",
+      "sources": [
+        "os_psy_5_3",
+        "os_bio_36_5"
+      ]
+    },
+    {
+      "id": "6a.q.blocked_phosphodiesterase",
+      "topic": "vision",
+      "subtopic": "Phototransduction",
+      "prompt": "A drug blocks phosphodiesterase in rod cells. A light is then switched on. Compared with a normal rod, how does this one respond?",
+      "options": {
+        "a": "It becomes more hyperpolarized and releases less glutamate",
+        "b": "It stays depolarized and keeps releasing glutamate",
+        "c": "It can't absorb light, so its retinal keeps its bent shape",
+        "d": "It fires action potentials instead of a graded response"
+      },
+      "key": "b",
+      "hint": "Follow the chain from light to the sodium channels. What does phosphodiesterase do to the molecule that keeps them open?",
+      "explanation": "Light normally leads phosphodiesterase to break down cGMP, which closes sodium channels, so the rod hyperpolarizes and releases less glutamate. With the enzyme blocked, cGMP stays, the channels stay open, and the rod behaves as if it were still in the dark. Retinal still absorbs light, because that step comes earlier.",
+      "sources": [
+        "os_bio_36_5"
+      ]
+    },
+    {
+      "id": "6a.q.eye_drops",
+      "topic": "vision",
+      "subtopic": "Focusing the eye",
+      "prompt": "Eye drops temporarily paralyze the ciliary muscle in a person with normal vision. What would they notice?",
+      "options": {
+        "a": "Distant objects look blurred, because the lens is stuck in its thick shape",
+        "b": "Everything looks blurred, because the cornea can no longer bend light",
+        "c": "Nearby objects look blurred, because the lens can't become thicker",
+        "d": "Nothing changes, because the ciliary muscle only controls the pupil"
+      },
+      "key": "c",
+      "hint": "For which distance does the eye have to work to focus, and what does the ciliary muscle change?",
+      "explanation": "Light from nearby objects is still spreading out when it reaches the eye, so it takes a stronger lens to focus it. The ciliary muscle makes the lens thicker and stronger. Without it, near vision blurs, while distant vision is fine because the eye is relaxed for that anyway. The cornea bends light without help from this muscle.",
+      "sources": [
+        "os_phys_26_1"
+      ]
+    },
+    {
+      "id": "6a.q.afterimage_evidence",
+      "topic": "vision",
+      "subtopic": "Color vision theories",
+      "prompt": "Which observation is best explained by the opponent-process theory and not by the trichromatic theory alone?",
+      "options": {
+        "a": "A screen can show nearly any color by mixing red, green and blue light",
+        "b": "A person missing one type of cone confuses certain colors",
+        "c": "Colors are hard to tell apart when the light is very dim",
+        "d": "A person who stares at a green square then sees a reddish one"
+      },
+      "key": "d",
+      "hint": "For each finding, ask whether having three kinds of cone is enough to explain it.",
+      "explanation": "In opponent-process theory, some cells are excited by one color of a pair and inhibited by the other. That fits the finding that staring at green is usually followed by a sense of red. Mixing three lights and missing a cone type can both be explained by three kinds of cone, which is the trichromatic theory. Both theories hold, at different stages of the visual system.",
+      "sources": [
+        "os_psy_5_3"
+      ]
+    },
+    {
+      "id": "6a.q.damaged_base",
+      "topic": "hearing",
+      "subtopic": "Pitch and the cochlea",
+      "prompt": "Years of loud noise have damaged hair cells only near the oval window, at the base of the cochlea. Which sounds will be hardest to hear?",
+      "options": {
+        "a": "High-pitched sounds, such as a bird's chirp",
+        "b": "Low-pitched sounds, such as a truck's rumble",
+        "c": "Quiet sounds of every pitch to the same degree",
+        "d": "Sounds that arrive from behind the head"
+      },
+      "key": "a",
+      "hint": "Different parts of the basilar membrane respond to different frequencies. Which frequencies peak near the entrance?",
+      "explanation": "The basilar membrane is narrow and stiff near the oval window, and that part responds best to high frequencies. Low frequencies travel farther along before they have much effect, so they still reach healthy hair cells. An equal loss at every pitch would need damage along the whole length.",
+      "sources": [
+        "os_psy_5_4",
+        "os_bio_36_4"
+      ]
+    },
+    {
+      "id": "6a.q.one_plugged_ear",
+      "topic": "hearing",
+      "subtopic": "Locating sounds",
+      "prompt": "A person with normal hearing wears a tight plug in one ear. Which judgment becomes much harder?",
+      "options": {
+        "a": "Whether a sound is high or low in pitch",
+        "b": "Whether a sound comes from left or right",
+        "c": "Whether a sound comes from above or below",
+        "d": "Whether a sound is speech or music"
+      },
+      "key": "b",
+      "hint": "Which of these judgments depends on comparing what the two ears receive?",
+      "explanation": "Left and right are judged from small differences in loudness and arrival time between the ears. A plug spoils that comparison. Above and below are judged mostly from how the outer ear shapes a sound, and that works with one ear. Pitch doesn't need two ears either.",
+      "sources": [
+        "os_psy_5_4"
+      ]
+    },
+    {
+      "id": "6a.q.skull_vibration",
+      "topic": "hearing",
+      "subtopic": "Types of hearing loss",
+      "prompt": "A patient hears voices faintly. But when a vibrating device is held against the skull, so that it shakes the fluid of the cochlea directly, they hear it normally. Where is the problem most likely to be?",
+      "options": {
+        "a": "In the hair cells of the cochlea",
+        "b": "In the auditory nerve",
+        "c": "In the auditory cortex",
+        "d": "In the bones of the middle ear"
+      },
+      "key": "d",
+      "hint": "Which parts of the ear does the device skip, and which parts must be working for it to be heard?",
+      "explanation": "The device skips the ear canal, eardrum and middle ear bones, and hearing is normal without them. So the cochlea, nerve and brain all work, and the fault is in carrying sound to the cochlea. That is conductive hearing loss. Damage to the hair cells or nerve would make the device sound faint as well.",
+      "sources": [
+        "os_psy_5_4"
+      ]
+    },
+    {
+      "id": "6a.q.limits_of_firing",
+      "topic": "hearing",
+      "subtopic": "Pitch and the cochlea",
+      "prompt": "A listener can tell a 9,000 Hz tone from a 10,000 Hz tone. Why can't matching the firing rate of a neuron to the sound's frequency explain this?",
+      "options": {
+        "a": "Tones this high move the eardrum too little to be detected",
+        "b": "Tones this high bypass the cochlea and reach the brain directly",
+        "c": "Neurons can't fire that many times per second",
+        "d": "Neurons fire only once for each tone, whatever its pitch"
+      },
+      "key": "c",
+      "hint": "What would each neuron have to do, every second, to match a 9,000 Hz tone?",
+      "explanation": "To match the tone, a neuron would need to fire thousands of times per second, and its sodium channels can't reset that fast. Pitch this high has to be coded by which place on the basilar membrane responds the most. At lower frequencies, both firing rate and place contribute.",
+      "sources": [
+        "os_psy_5_4"
+      ]
+    },
+    {
+      "id": "6a.q.who_gets_an_implant",
+      "topic": "hearing",
+      "subtopic": "Types of hearing loss",
+      "prompt": "Two people are deaf. When a small electrical pulse is applied near the auditory nerve, the first person hears a click and the second hears nothing. A cochlear implant turns sound into electrical signals that stimulate this nerve. Who is more likely to be helped by one?",
+      "options": {
+        "a": "The first, because their auditory nerve can still carry signals",
+        "b": "The second, because the implant takes the place of the auditory nerve",
+        "c": "Both equally, because an implant works for any cause of deafness",
+        "d": "Neither, because an implant needs working hair cells"
+      },
+      "key": "a",
+      "hint": "What does the implant replace, and what must still be working after that point?",
+      "explanation": "The implant does the job of the hair cells, turning sound into nerve signals. It helps only if the nerve and the brain can carry and use those signals. Hearing a click shows that this route still works in the first person. The second person's silence suggests that it doesn't, and the implant can't replace the nerve.",
+      "sources": [
+        "os_psy_5_4"
+      ]
+    },
+    {
+      "id": "6a.q.two_points_or_one",
+      "topic": "other_senses",
+      "subtopic": "Touch acuity",
+      "prompt": "A person's fingertip can feel each raised dot in a braille letter. Pressed against their back, the same letter feels like a single bump. What best explains this?",
+      "options": {
+        "a": "The skin of the back has no receptors that respond to light touch",
+        "b": "On the back, each touch neuron covers a larger area of skin",
+        "c": "Signals from the back are lost before they reach the brain",
+        "d": "The skin of the fingertip adapts more quickly to steady touch"
+      },
+      "key": "b",
+      "hint": "What does it take for two nearby dots to be reported as separate?",
+      "explanation": "In the fingertip, touch receptors are packed together and each covers a small area, so neighboring dots affect different receptors. On the back, receptors are sparse and each covers a large area, so the dots are hard to tell apart. The back does respond to touch, or the person wouldn't feel even one bump.",
+      "sources": [
+        "os_bio_36_2"
+      ]
+    },
+    {
+      "id": "6a.q.half_cut_cord",
+      "topic": "other_senses",
+      "subtopic": "Touch and pain pathways",
+      "prompt": "An injury cuts the right half of the spinal cord at chest level. Which pattern of loss would you expect in the legs?",
+      "options": {
+        "a": "Fine touch and pain are both lost in the right leg",
+        "b": "Fine touch and pain are both lost in the left leg",
+        "c": "Fine touch is lost in the right leg, and pain is lost in the left leg",
+        "d": "Fine touch is lost in the left leg, and pain is lost in the right leg"
+      },
+      "key": "c",
+      "hint": "Both pathways cross the midline. Where does each one do it: at the level where it enters the cord, or higher up?",
+      "explanation": "Fibers for fine touch climb on the same side they entered and cross in the brainstem, so cutting the right half blocks touch from the right leg. Fibers for pain cross soon after entering, so by chest level those from the left leg are on the right side. If both crossed at the same place, both losses would be in one leg.",
+      "sources": [
+        "os_ap_14_2"
+      ]
+    },
+    {
+      "id": "6a.q.pinched_nose",
+      "topic": "other_senses",
+      "subtopic": "Taste and smell",
+      "prompt": "With their nose pinched shut, a person can tell that two jellies are sweet but can't say which is strawberry and which is peach. What does this show?",
+      "options": {
+        "a": "Pinching the nose stops the taste buds from sending signals",
+        "b": "Taste buds for fruit flavors are located inside the nose",
+        "c": "Sweetness is detected by smell, and fruitiness by taste",
+        "d": "Much of a food's flavor comes from smell and not from taste"
+      },
+      "key": "d",
+      "hint": "Which piece of information survived with the nose shut, and which one was lost?",
+      "explanation": "Taste buds report a few basic qualities, such as sweet, and that still worked. Telling one fruit from another depends on molecules from the food reaching smell receptors in the nose, and pinching it prevents that. If the taste buds had stopped, sweetness would have been lost too.",
+      "sources": [
+        "os_psy_5_5",
+        "os_bio_36_3",
+        "os_ap_14_1"
+      ]
+    },
+    {
+      "id": "6a.q.rising_elevator",
+      "topic": "other_senses",
+      "subtopic": "Balance",
+      "prompt": "A blindfolded person stands still in an elevator and feels it start to move upward. Which structures detect the motion most directly?",
+      "options": {
+        "a": "The semicircular canals, because the fluid in them swirls as the body rises",
+        "b": "The utricle and saccule, because they respond to straight-line acceleration",
+        "c": "The hair cells of the cochlea, because the pressure of the air changes",
+        "d": "The stretch receptors of the eardrum, because it bends as the body rises"
+      },
+      "key": "b",
+      "hint": "Is this motion a turn or a change of speed in a straight line?",
+      "explanation": "The utricle and saccule contain tiny crystals in a gel that lag behind when the head speeds up or tilts, which bends the hair cells beneath them. The semicircular canals look tempting because they are also balance organs, but they detect rotation, and the head isn't turning here.",
+      "sources": [
+        "os_bio_36_4"
+      ]
+    },
+    {
+      "id": "6a.q.thalamic_stroke",
+      "topic": "other_senses",
+      "subtopic": "Taste and smell",
+      "prompt": "A stroke damages the relay areas of the thalamus on both sides of the brain. Which sense is the most likely to keep reaching its first area of the cortex?",
+      "options": {
+        "a": "Vision",
+        "b": "Hearing",
+        "c": "Touch",
+        "d": "Smell"
+      },
+      "key": "d",
+      "hint": "Trace each sense from its receptors to the cortex. Which one doesn't have to stop at the thalamus first?",
+      "explanation": "Most senses pass through the thalamus on their way to the cortex. Smell signals go from the olfactory bulb straight to the olfactory cortex, so the damage doesn't block that step. Vision, hearing and touch all depend on a thalamic relay.",
+      "sources": [
+        "os_bio_36_3",
+        "os_ap_13_2"
+      ]
+    },
+    {
+      "id": "6a.q.garbled_message",
+      "topic": "perception",
+      "subtopic": "Top-down processing",
+      "prompt": "A distorted radio message sounds like meaningless noise. After reading a transcript, a listener hears the same recording again and the words are clear. What best accounts for the change?",
+      "options": {
+        "a": "Bottom-up processing, because the sound now carries more detail",
+        "b": "Sensory adaptation, because the ears got used to the distortion",
+        "c": "Top-down processing, because knowledge now guides what is heard",
+        "d": "A lower absolute threshold, because the ears are now more sensitive"
+      },
+      "key": "c",
+      "hint": "The recording is identical both times. What does the listener have the second time that they lacked before?",
+      "explanation": "The sound is the same, so the difference comes from what the listener knows and expects. Using that to interpret a stimulus is top-down processing. Bottom-up processing is driven by the stimulus itself, and that didn't change. Adaptation makes people notice a steady stimulus less. It doesn't give the stimulus meaning.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "6a.q.evenly_spaced_tiles",
+      "topic": "perception",
+      "subtopic": "Gestalt principles",
+      "prompt": "Round and square buttons of the same width are laid in a grid with equal gaps in every direction. Every other column is round, and the rest are square. People report seeing vertical stripes. Which principle explains this best?",
+      "options": {
+        "a": "Similarity",
+        "b": "Proximity",
+        "c": "Closure",
+        "d": "Figure and ground"
+      },
+      "key": "a",
+      "hint": "What makes the buttons in one column belong together more than the buttons in one row?",
+      "explanation": "The buttons in a column share a shape, and we tend to group things that look alike. Proximity groups things that are close together, but the gaps here are equal in every direction, so spacing favors neither rows nor columns. Closure would mean filling in missing parts of a shape, and nothing is missing.",
+      "sources": [
+        "os_psy_5_6"
+      ]
+    },
+    {
+      "id": "6a.q.one_eye_covered",
+      "topic": "perception",
+      "subtopic": "Depth cues",
+      "prompt": "A person covers one eye and looks at a landscape. Which depth cue have they lost?",
+      "options": {
+        "a": "Nearer trees partly hide the ones behind them",
+        "b": "Each eye receives a slightly different view",
+        "c": "The edges of a road seem to meet in the distance",
+        "d": "Distant houses take up less space than near ones"
+      },
+      "key": "b",
+      "hint": "Picture the same landscape as a flat photograph. Which of these cues would still be there?",
+      "explanation": "Comparing two slightly different views takes two eyes, so that cue is gone. This is binocular disparity. Overlap, converging lines and relative size all work with one eye, which is also why a flat photograph can show depth.",
+      "sources": [
+        "os_psy_5_3"
+      ]
+    },
+    {
+      "id": "6a.q.hidden_arrow",
+      "topic": "perception",
+      "subtopic": "Gestalt principles",
+      "prompt": "A friend points out that the white gap between two dark letters in a logo is shaped like an arrow. You had never noticed the arrow, but now you see it at once. What has changed in your perception?",
+      "options": {
+        "a": "The light from the logo now falls on a different part of the retina",
+        "b": "The gap now stands out from the letters because of its smaller size",
+        "c": "The letters are now grouped together because they share a dark color",
+        "d": "The gap is now seen as the figure, and the letters as the background"
+      },
+      "key": "d",
+      "hint": "The logo is the same as before. Which part of it are you now treating as the object?",
+      "explanation": "We divide a scene into a figure, which gets our attention, and a ground behind it. At first the letters were the figure and the gap was just background. Now the roles have switched. Nothing about the image or the light from it has changed, only how it's organized.",
+      "sources": [
+        "os_psy_5_6"
+      ]
+    },
+    {
+      "id": "6a.q.unnamed_key",
+      "topic": "perception",
+      "subtopic": "Sensation and perception",
+      "prompt": "After a brain injury, a patient shown a key describes its color, edges and size accurately, but can't tell what it is until they are allowed to touch it. What does this suggest?",
+      "options": {
+        "a": "Visual sensation is impaired, but visual perception is intact",
+        "b": "Both visual sensation and memory of objects are impaired",
+        "c": "Visual sensation is intact, but visual perception is impaired",
+        "d": "Both visual sensation and visual perception are intact"
+      },
+      "key": "c",
+      "hint": "Separate picking up the visual information from making sense of it. Which one is working here?",
+      "explanation": "The patient takes in the color, edges and size, so visual information is being detected. What fails is interpreting it as a meaningful object, which is perception. Knowing the key by touch shows that they still remember what a key is, so the memory itself isn't lost.",
+      "sources": [
+        "os_psy_5_1",
+        "os_bio_36_1"
+      ]
+    },
+    {
+      "id": "6a.q.counting_red_cars",
+      "topic": "attention",
+      "subtopic": "Inattentional blindness",
+      "prompt": "A passenger is counting red cars in traffic. Asked afterward, they never noticed a hot-air balloon that hung low over the road in full view. Which explanation fits best?",
+      "options": {
+        "a": "Sensory adaptation, because the balloon had been in view for so long",
+        "b": "Inattentional blindness, because attention was fixed on the counting",
+        "c": "A subliminal stimulus, because the balloon was below the threshold for sight",
+        "d": "The blind spot, because the image fell where the retina has no receptors"
+      },
+      "key": "b",
+      "hint": "What does noticing something take, besides a clear image of it on the retina?",
+      "explanation": "Attending closely to one thing can make us miss another that is plainly visible. That is inattentional blindness. A subliminal stimulus is too weak to be noticed, and this one wasn't weak. The blind spot is small, and with both eyes open each eye covers the other's.",
+      "sources": [
+        "os_psy_5_1",
+        "os_psy_5_3"
+      ]
+    },
+    {
+      "id": "6a.q.red_hat_and_alarm",
+      "topic": "attention",
+      "subtopic": "What directs attention",
+      "prompt": "You are checking a report for missing commas. Suddenly a light on your desk phone starts to flash, and you look up at it without meaning to. Which describes the two shifts of attention?",
+      "options": {
+        "a": "The search is bottom-up, and the glance at the light is top-down",
+        "b": "Both are top-down, because both depend on your goals",
+        "c": "Both are bottom-up, because both depend on your senses",
+        "d": "The search is top-down, and the glance at the light is bottom-up"
+      },
+      "key": "d",
+      "hint": "For each shift, ask what is in charge: your own goal, or something in the environment?",
+      "explanation": "Looking for missing commas is deliberate and guided by what you know, so it is top-down. The flashing light grabs your attention whatever you were trying to do, so it is bottom-up. Both do use the senses, but the terms describe what drives the process.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "6a.q.practiced_knitter",
+      "topic": "attention",
+      "subtopic": "Effort and practice",
+      "prompt": "A beginner has to stop talking in order to knit a row. After a year of practice, they chat easily while knitting. What best explains the change?",
+      "options": {
+        "a": "Knitting now needs less attention, which leaves more for conversation",
+        "b": "Knitting now needs more attention, which makes conversation automatic",
+        "c": "Their senses are now sharper, so they notice more of what is said",
+        "d": "Their short-term memory now holds an unlimited number of items"
+      },
+      "key": "a",
+      "hint": "Two tasks compete for something limited. How does practice change what one of them demands?",
+      "explanation": "A new skill takes effort and attention. With practice it becomes more automatic and takes up less, so another task can run alongside it. Short-term memory stays limited with practice, so it can't have become unlimited. Nothing here suggests that hearing itself improved.",
+      "sources": [
+        "os_psy_8_1"
+      ]
+    },
+    {
+      "id": "6a.q.control_group_needed",
+      "topic": "attention",
+      "subtopic": "Inattentional blindness",
+      "prompt": "Half the people who count road signs in a driving simulator fail to notice a deer standing beside the road. Which extra result would best show that attention is the cause, and not that the deer is hard to see?",
+      "options": {
+        "a": "People who count signs on a second drive make few errors",
+        "b": "People who missed the deer have normal color vision",
+        "c": "People who take the drive without counting nearly all notice it",
+        "d": "People who saw the deer recall it correctly a week later"
+      },
+      "key": "c",
+      "hint": "Keep the drive the same. Which single thing would you change to test the role of attention?",
+      "explanation": "If people notice the deer once the counting task is removed, it must be easy to see, and the task is what hid it. Normal color vision doesn't show that this deer is easy to see on this drive. Counting accurately shows that people did the task, but it leaves out the comparison with people who weren't occupied.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "6a.q.ignored_and_gone",
+      "topic": "attention",
+      "subtopic": "Attention and memory",
+      "prompt": "While reading, you half hear a voice list six street names, and you ignore it. A minute later you can't recall any of them. In the three-stage model of memory, where were the names most likely lost?",
+      "options": {
+        "a": "In sensory memory, because they weren't attended to and never moved on",
+        "b": "In short-term memory, because six items are far beyond its capacity",
+        "c": "In long-term memory, because newer memories replaced them",
+        "d": "In retrieval, because they are stored but the cue is missing"
+      },
+      "key": "a",
+      "hint": "What has to happen to a sound for it to get past the first stage?",
+      "explanation": "Sounds are held in sensory memory for only a few seconds, and what we don't treat as important is dropped there. Ignored names most likely never reached short-term memory. Six items would be near the usual limit of short-term memory, not far beyond it, and there's no sign that the names were stored long term.",
+      "sources": [
+        "os_psy_8_1"
+      ]
+    }
+  ]
+}
