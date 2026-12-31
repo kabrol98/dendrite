@@ -298,10 +298,10 @@ private struct QuestionPage: View {
         let content = question.content
         return VStack(alignment: .leading, spacing: 14) {
             Text("Question \(model.number) · \(model.isNew ? "New" : "Review")" + (model.session?.coversAllTopics == true ? " · \(model.name(of: question.topicID))" : "") + question.origin.label).eyebrow()
-            Text(verbatim: content.prompt).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
+            StudyText(content.prompt).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
             ForEach(content.options) { option in
                 Button { model.answer(option.id); readsFeedback = true } label: {
-                    Label { Text(verbatim: option.text) } icon: { Image(systemName: icon(option, content, use)) }
+                    Label { StudyText(option.text) } icon: { Image(systemName: icon(option, content, use)) }
                         .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .buttonStyle(.quiet(selected: use.optionID == option.id))
@@ -458,8 +458,8 @@ struct ReportPage: View {
                 row {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(verbatim: (model.session?.coversAllTopics == true ? model.name(of: item.question.topicID) + " · " : "") + content.subtopic + (item.isNew ? "" : " · Review") + item.question.origin.label).font(.body.weight(.semibold))
-                        Text(verbatim: content.prompt)
-                        Text(verbatim: Self.answer(item)).font(.subheadline).foregroundStyle(Color.quiet)
+                        StudyText(content.prompt)
+                        StudyText(Self.answer(item)).font(.subheadline).foregroundStyle(Color.quiet)
                     }
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityElement(children: .combine)

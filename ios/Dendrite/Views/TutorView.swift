@@ -166,7 +166,7 @@ struct Reply: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).fixedSize(horizontal: false, vertical: true)
+        StudyText(text).fixedSize(horizontal: false, vertical: true)
             .padding(17).frame(maxWidth: .infinity, alignment: .leading)
             .background(Color(hex: 0xEBF3E9), in: .rect(cornerRadius: 16))
     }

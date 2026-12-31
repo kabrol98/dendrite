@@ -10,6 +10,41 @@ import UIKit
 
 /// Small things a playtest found.
 @MainActor struct PolishTests {
+    /// The pieces a line can break between, by the system's own rules.
+    private func pieces(_ text: String) -> [String] {
+        let tokenizer = CFStringTokenizerCreate(nil, text as CFString, CFRange(location: 0, length: text.utf16.count), kCFStringTokenizerUnitLineBreak, nil)
+        var pieces: [String] = []
+        while CFStringTokenizerAdvanceToNextToken(tokenizer) != [] {
+            let range = CFStringTokenizerGetCurrentTokenRange(tokenizer)
+            pieces.append((text as NSString).substring(with: NSRange(location: range.location, length: range.length)).trimmingCharacters(in: CharacterSet(charactersIn: " ")))
+        }
+        return pieces.map { $0.replacingOccurrences(of: "\u{2060}", with: "").replacingOccurrences(of: "\u{00A0}", with: " ") }
+    }
+
+    @Test(arguments: [
+        ("needs 45 kJ/mol here", ["needs", "45 kJ/mol", "here"]),
+        ("the C–C bond", ["the", "C–C", "bond"]),
+        ("C−C and O-H", ["C−C", "and", "O-H"]),
+        ("warm 2-butanone gently", ["warm", "2-butanone", "gently"]),
+        ("fructose 1,6-bisphosphate", ["fructose", "1,6-bisphosphate"]),
+        ("sodium-23 at 20 m/s", ["sodium-23", "at", "20 m/s"]),
+        ("a long-term plan", ["a", "long-", "term", "plan"]),
+        ("5 Mice and 3 cells", ["5", "Mice", "and", "3", "cells"]),
+    ]) func aUnitOrFormulaStaysOnOneLine(text: String, expected: [String]) {
+        #expect(pieces(text.keepingFormulasTogether) == expected)
+    }
+
+    @Test func withoutTheJoinersAFormulaBreaks() {
+        #expect(pieces("needs 45 kJ/mol here") != pieces("needs 45 kJ/mol here".keepingFormulasTogether))
+    }
+
+    @Test func keepingFormulasTogetherAddsOnlyInvisibleCharacters() {
+        let text = "−(−20)/10 cm = 2 cm, and CH₃–CBr=CH–CH₃ - then stop."
+        let shown = text.keepingFormulasTogether
+        #expect(shown.replacingOccurrences(of: "\u{2060}", with: "").replacingOccurrences(of: "\u{00A0}", with: " ") == text)
+        #expect(shown.contains(" - then"))
+    }
+
     private func canvas(_ strokes: Int) -> PKCanvasView {
         let canvas = PKCanvasView()
         canvas.drawing = PKDrawing(strokes: (0..<strokes).map { index in
