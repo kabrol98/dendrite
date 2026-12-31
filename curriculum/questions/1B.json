@@ -1110,7 +1110,7 @@
       },
       "key": "a",
       "hint": "What holds two strands together, and what would weaken it when the strands come from different species?",
-      "explanation": "Strands stay together through hydrogen bonds between matching bases. Where the sequences differ, bases can't pair properly, so fewer bonds hold the strands and less heat is needed. X–Z separates at the lowest temperature, so Z has the most mismatches with X. More G and C would hold the strands together more tightly, not less.",
+      "explanation": "Strands stay together through hydrogen bonds between matching bases. Where the sequences differ, bases can't pair properly, so fewer bonds hold the strands and less heat is needed. X–Z separates at the lowest temperature, so Z most likely has more mismatches with X than Y does. More G and C would hold the strands together more tightly, not less.",
       "sources": [
         "os_bio_14_2",
         "os_bio_17_1"
@@ -1192,19 +1192,19 @@
       ]
     },
     {
-      "id": "1b.q.edited_telomerase",
+      "id": "1b.q.fungus_telomere_repeat",
       "topic": "dna_replication",
       "subtopic": "Telomeres",
-      "prompt": "Human telomeres repeat the sequence TTAGGG. Researchers change one base in the stretch of telomerase's RNA that is complementary to this repeat, and the enzyme still works. What happens to the telomeres in these cells?",
+      "prompt": "The telomerase of a newly found fungus carries an RNA with the stretch 3'-AAUGCC-5'. Which repeat would you expect at the 3' ends of this fungus's chromosomes?",
       "options": {
-        "a": "All of the repeats, old and new, take on the changed sequence",
-        "b": "New repeats with a changed sequence are added at the ends",
-        "c": "The normal repeats keep being added, because DNA is the template",
-        "d": "The ends shorten at once, because the RNA can no longer pair"
+        "a": "5'-AATGCC-3'",
+        "b": "5'-TTACGG-3'",
+        "c": "5'-GGCATT-3'",
+        "d": "5'-CCGTAA-3'"
       },
       "key": "b",
-      "hint": "What does the enzyme use this RNA for? Which DNA does it touch?",
-      "explanation": "Telomerase uses its own RNA as the template for the DNA it adds. A change in the template stretch shows up in every repeat made from it. Repeats that were already there aren't rewritten, because the enzyme only adds to the end. The prompt says the enzyme still works, so the ends don't simply shrink.",
+      "hint": "What does the enzyme use this RNA for? Which way must the new DNA run?",
+      "explanation": "Telomerase uses a stretch of its own RNA as the template for the DNA it adds. Pairing each base of 3'-AAUGCC-5' gives 5'-TTACGG-3', because the new strand runs the opposite way. GGCATT has the right partners but is written backwards. CCGTAA is the RNA's own sequence in DNA letters, which belongs on the other strand.",
       "sources": [
         "os_bio_14_5"
       ]
@@ -1414,16 +1414,16 @@
       "id": "1b.q.shorter_outside_the_cell",
       "topic": "translation",
       "subtopic": "Protein targeting",
-      "prompt": "A gland cell's mRNA codes for a protein of 310 amino acids. In a mixture of ribosomes, tRNAs and mRNA without any ER, the product has 310. The protein that the gland secretes has 288, and the missing part is at the amino end. What best explains this?",
+      "prompt": "Ribosomes in a gland cell translate all 310 amino acid codons of an mRNA. The protein that the cell secretes has only 288 amino acids, and the missing part is at the amino end. What best explains this?",
       "options": {
         "a": "A signal sequence is cut off as the chain enters the ER",
         "b": "A signal sequence is left out when the mRNA is spliced",
-        "c": "The ribosomes on the ER start at a later codon in the mRNA",
+        "c": "Sugars take the place of the first amino acids in the Golgi",
         "d": "The ribosomes on the ER stop at an earlier codon in the mRNA"
       },
       "key": "a",
-      "hint": "The mRNA is the same in both cases. What happens in the cell that can't happen in the mixture?",
-      "explanation": "Secreted proteins begin with a signal sequence that brings the ribosome to the ER. This stretch is usually clipped off, often while the rest of the chain is still being made, and that shortens the protein at its amino end. The mixture shows that ribosomes read the whole message. Stopping early would remove amino acids from the other end.",
+      "hint": "Every codon was read. What happens to the chain on its way out of the cell?",
+      "explanation": "Secreted proteins begin with a signal sequence that brings the ribosome to the ER. This stretch is usually clipped off, often while the rest of the chain is still being made, and that shortens the protein at its amino end. All 310 codons were in the mRNA and were read, so splicing and an early stop don't explain the loss. Sugars are attached to a protein's amino acids and don't replace them.",
       "sources": [
         "os_bio_15_5"
       ]
@@ -1590,7 +1590,7 @@
       },
       "key": "a",
       "hint": "How many times can one mRNA be used, and what limits that?",
-      "explanation": "Each mRNA can be translated again and again until it is broken down. A longer life means more protein from each one. The rate of transcription hasn't changed, so that can't be the cause. The coding sequence sets which protein is made, not how much.",
+      "explanation": "Each mRNA can be translated again and again until it is broken down. A longer life means more protein from each one. The rate of transcription hasn't changed, so that can't be the cause. The coding sequence is unchanged, so the protein is the same, but there is more of it.",
       "sources": [
         "os_bio_16_5"
       ]
@@ -1718,7 +1718,7 @@
       },
       "key": "c",
       "hint": "Which piece of DNA lets a cell survive here? Can that piece be complete without the insert?",
-      "explanation": "Ampicillin kills cells that lack the resistance gene, which is on the plasmid. A cut plasmid can close up again without the foreign gene, and that plasmid protects a cell just as well. Growth shows that a plasmid got in, but another test is needed to find the ones that carry the insert.",
+      "explanation": "Ampicillin kills cells that lack the resistance gene, which is on the plasmid. A cut plasmid can close up again without the foreign gene, and that plasmid protects a cell just as well. Resistance through a new mutation is possible but rare, so growth points to a plasmid. Another test is needed to find the ones that carry the insert.",
       "sources": [
         "os_bio_17_1"
       ]

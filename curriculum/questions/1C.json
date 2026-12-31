@@ -4,11 +4,6 @@
   "category": "1C",
   "sources": [
     {
-      "id": "os_ap_3_6",
-      "title": "Anatomy and Physiology 2e, 3.6 Cellular Differentiation",
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-6-cellular-differentiation"
-    },
-    {
       "id": "os_ap_27_2",
       "title": "Anatomy and Physiology 2e, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
@@ -17,11 +12,6 @@
       "id": "os_ap_28_7",
       "title": "Anatomy and Physiology 2e, 28.7 Patterns of Inheritance",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-7-patterns-of-inheritance"
-    },
-    {
-      "id": "os_bio_10_1",
-      "title": "Biology 2e, 10.1 Cell Division",
-      "url": "https://openstax.org/books/biology-2e/pages/10-1-cell-division"
     },
     {
       "id": "os_bio_11_1",
@@ -588,25 +578,6 @@
       ]
     },
     {
-      "id": "1c.q.constant_per_nucleus",
-      "topic": "dna_as_genetic_material",
-      "subtopic": "Amount of DNA",
-      "prompt": "In one animal, nuclei from liver, kidney and brain contain 6.0 pg of DNA each, and sperm contain 3.0 pg. The kinds and amounts of protein differ widely among the four. Why does this support DNA as the genetic material?",
-      "options": {
-        "a": "DNA is halved in gametes, which proves that sperm contain no protein",
-        "b": "DNA is constant in body cells, so it must be what makes tissues differ",
-        "c": "DNA is heavier than protein in every tissue, so it can store more information",
-        "d": "DNA is constant in body cells and halved in gametes, as genes should be"
-      },
-      "key": "d",
-      "hint": "If each parent gives half of the genes, what pattern would you expect from body cells to sperm?",
-      "explanation": "Body cells descend from one fertilized egg and should hold the same full set of genes, while a sperm carries half a set. The DNA measurements follow that pattern and the protein measurements don't. Tissues differ because they use different genes, not because they have different amounts of DNA. The data don't compare the masses of DNA and protein.",
-      "sources": [
-        "os_ap_3_6",
-        "os_bio_10_1"
-      ]
-    },
-    {
       "id": "1c.q.boiled_extract",
       "topic": "dna_as_genetic_material",
       "subtopic": "Transformation",
@@ -637,7 +608,7 @@
       },
       "key": "a",
       "hint": "Breaking the DNA didn't stop either trait from being passed on. What did it change?",
-      "explanation": "A cell takes up only a little DNA. If one long piece holds both genes, they arrive together. Breaking the DNA puts them on separate pieces, and few cells take up both. Each trait is still passed on, so the genes weren't destroyed. If P and Q were one gene, they would never be separated.",
+      "explanation": "A cell takes up only a little DNA. If one long piece holds both genes, they arrive together. Breaking the DNA puts them on separate pieces, and few cells take up both. Each trait is still passed on, so the genes weren't destroyed. If P and Q came from one gene, most cells that gain one trait should still gain the other.",
       "sources": [
         "os_bio_14_1"
       ]
@@ -740,14 +711,14 @@
       "subtopic": "Test cross",
       "prompt": "A test cross can reveal a plant's genotype when its appearance can't. Each cross below is between two true-breeding plants. For which trait would a test cross not be needed, because every genotype can be told by looking?",
       "options": {
-        "a": "Purple × white gives purple",
-        "b": "Red × white gives pink",
-        "c": "Tall × short gives tall",
-        "d": "Round × wrinkled gives round"
+        "a": "Spotted × plain gives spotted",
+        "b": "Broad × narrow gives medium",
+        "c": "Hairy × smooth gives hairy",
+        "d": "Striped × solid gives striped"
       },
       "key": "b",
       "hint": "What does the heterozygote look like in each case?",
-      "explanation": "Crossing true-breeding plants gives heterozygotes. Pink offspring show that the heterozygote looks different from both parents, so red, pink and white each stand for one genotype. In the other three crosses the heterozygote looks just like the dominant parent. Only a cross could tell those two apart.",
+      "explanation": "Crossing true-breeding plants gives heterozygotes. Medium offspring show that the heterozygote looks different from both parents, so broad, medium and narrow each stand for one genotype. In the other three crosses the heterozygote looks just like the dominant parent. Only a cross could tell those two apart.",
       "sources": [
         "os_bio_12_2"
       ]

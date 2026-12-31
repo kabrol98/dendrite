@@ -1116,7 +1116,7 @@
       },
       "key": "c",
       "hint": "What kind of reaction uses PLP? Look for the matching change between start and finish.",
-      "explanation": "PLP is the coenzyme of the aminotransferases, which move amino groups from amino acids to keto acids. Alanine becomes pyruvate this way. Lactate also becomes pyruvate, but that is an oxidation that uses NAD⁺. Pyruvate dehydrogenase uses a different B vitamin, thiamine, for its first step, and succinate passes electrons to FAD.",
+      "explanation": "PLP is the coenzyme of the aminotransferases, which move amino groups from amino acids to keto acids. Alanine becomes pyruvate this way. Lactate also becomes pyruvate, but that is an oxidation that uses NAD⁺. Turning pyruvate into acetyl CoA moves no amino group and uses other coenzymes, and succinate passes electrons to FAD.",
       "sources": [
         "os_org_29_9",
         "os_org_29_6",
@@ -1551,7 +1551,7 @@
       "id": "1d.q.leaky_cells_same_heat",
       "topic": "bioenergetics",
       "subtopic": "Heat and energy",
-      "prompt": "Resting cells burn one mole of a fatty acid and use up their ATP as fast as they make it. In a second group, a drug lets protons leak back into the mitochondria without passing through ATP synthase, so burning one mole of the same fatty acid makes almost no ATP. Neither group does work on its surroundings. How does the total heat released compare?",
+      "prompt": "Resting cells burn one mole of a fatty acid and use up their ATP as fast as they make it. In a second group, a drug lets protons leak back into the mitochondria without passing through ATP synthase, so burning one mole of the same fatty acid makes almost no ATP. Neither group does work on its surroundings or ends up with more stored energy than it started with. How does the total heat released compare?",
       "options": {
         "a": "It is greater with the drug, because no energy is kept in ATP",
         "b": "It is less with the drug, because the leak wastes the energy",
@@ -1560,7 +1560,7 @@
       },
       "key": "d",
       "hint": "Follow the energy in the first group. Where is it once the ATP has been used up?",
-      "explanation": "Both groups turn the same fuel and oxygen into the same products, and the heat released depends only on the start and the end. In the first group some energy passes through ATP, but it is given off as heat when the ATP is used. The drug can make cells burn fuel faster, so they may give off more heat per hour, but not more per mole.",
+      "explanation": "Both groups turn the same fuel and oxygen into the same products, and the heat released depends only on the start and the end. In the first group some energy passes through ATP, but none of it stays stored, so it all ends up as heat. The drug can make cells burn fuel faster, so they may give off more heat per hour, but not more per mole.",
       "sources": [
         "os_chem_5_3",
         "os_bio_7_4"
@@ -1634,7 +1634,7 @@
       },
       "key": "a",
       "hint": "At a branch point, which carbon of the new branch is used to attach it?",
-      "explanation": "Each branch is attached through its own C1, so its anomeric carbon is tied up in a bond. Only the one chain that isn't attached to anything else keeps a free anomeric carbon. There are 41 ends of the other kind, which is why it is tempting to count ends. In cells, glycogen's one free end is usually attached to a protein.",
+      "explanation": "Each branch is attached through its own C1, so its anomeric carbon is tied up in a bond. Only the one chain that isn't attached to anything else keeps a free anomeric carbon. There are 41 ends of the other kind, which is why it is tempting to count ends. In cells, that last anomeric carbon is usually joined to a protein, so it isn't free.",
       "sources": [
         "os_org_25_9"
       ]
