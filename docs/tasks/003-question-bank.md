@@ -1,6 +1,6 @@
 # 003: Question bank and study sessions
 
-Multiple-choice questions stored on the iPad and practiced in sessions on one topic. Everything is local and offline. The shipped bank is empty, so the app shows no way in yet. The file format is in [curriculum/questions.md](../../curriculum/questions.md).
+Multiple-choice questions stored on the iPad and practiced in sessions on one topic. Everything is local and offline. If the shipped bank is empty, the app shows no way in. The file format is in [curriculum/questions.md](../../curriculum/questions.md).
 
 ## Rules
 

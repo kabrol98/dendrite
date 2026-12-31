@@ -1,6 +1,6 @@
 # Starter questions
 
-One JSON file per content category in [`questions/`](questions), such as `1A.json`. The whole folder ships with the app, so put nothing else in it. It is empty for now, and while it is empty the app shows no way into study sessions.
+One JSON file per content category in [`questions/`](questions), such as `1A.json`. The whole folder ships with the app, so put nothing else in it. If it is empty, the app shows no way into study sessions.
 
 Aim for 5 questions per broad topic. A broad topic is one whose `parent` in [`syllabus.json`](syllabus.json) is a category; there are 139.
 

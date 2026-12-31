@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "2C",
+  "sources": [
+    {
+      "id": "os_bio_10_2",
+      "title": "Biology 2e, 10.2 The Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+    },
+    {
+      "id": "os_bio_10_3",
+      "title": "Biology 2e, 10.3 Control of the Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle"
+    },
+    {
+      "id": "os_bio_10_4",
+      "title": "Biology 2e, 10.4 Cancer and the Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle"
+    }
+  ],
+  "questions": [
+    {
+      "id": "2c.q.unattached_kinetochores",
+      "topic": "cell_division",
+      "subtopic": "Cell cycle checkpoints",
+      "prompt": "A drug lets spindle microtubules form but keeps them from attaching to kinetochores. What would you expect to see in cells that enter mitosis with the drug present?",
+      "options": {
+        "a": "Cells stop in G2, before their chromosomes condense",
+        "b": "Cells stop before anaphase, with sister chromatids still joined",
+        "c": "Cells finish anaphase, with chromatids sorted at random",
+        "d": "Cells stop in telophase, with two nuclei in one cytoplasm"
+      },
+      "key": "b",
+      "hint": "One checkpoint inspects exactly the connection this drug prevents. What step does it guard?",
+      "explanation": "The M checkpoint holds the cell until the kinetochores of every chromatid pair are attached to fibers from opposite poles. With no attachment, the cell waits and cohesin keeps the chromatids together. Random sorting would require the cell to enter anaphase anyway, and preventing that is this checkpoint's job.",
+      "sources": [
+        "os_bio_10_3",
+        "os_bio_10_2"
+      ]
+    },
+    {
+      "id": "2c.q.p53_loss",
+      "topic": "cell_division",
+      "subtopic": "Tumor suppressors",
+      "prompt": "Two cell cultures get the same DNA-damaging radiation during G1. Normal cells pause. Cells with no working p53 go straight into S phase. Which missing step best explains the difference?",
+      "options": {
+        "a": "Cyclin isn't made, so Cdks can't be switched on",
+        "b": "p21 isn't made, so Cdk/cyclin complexes stay active",
+        "c": "Rb isn't phosphorylated, so it keeps holding E2F",
+        "d": "Kinetochores aren't checked, so chromatids part early"
+      },
+      "key": "b",
+      "hint": "Think about what p53 normally turns on, and what that product acts on.",
+      "explanation": "Damaged DNA raises p53, which triggers production of p21. p21 inhibits Cdk/cyclin complexes and so enforces the pause. Without p53 that brake is missing. Rb that keeps holding E2F would stop the cell from entering S phase, which is the opposite of what happened.",
+      "sources": [
+        "os_bio_10_3",
+        "os_bio_10_4"
+      ]
+    },
+    {
+      "id": "2c.q.locked_rb",
+      "topic": "cell_division",
+      "subtopic": "Tumor suppressors",
+      "prompt": "A cell's only Rb protein has been engineered so that it binds E2F normally but can't be phosphorylated. What should happen as the cell grows?",
+      "options": {
+        "a": "It stays in G1, because E2F is never released",
+        "b": "It enters S phase early, because E2F is never held",
+        "c": "It finishes S phase but can't enter mitosis",
+        "d": "It cycles normally, because growth alone frees E2F"
+      },
+      "key": "a",
+      "hint": "Decide whether phosphate switches Rb's braking action on or off.",
+      "explanation": "Rb brakes the cycle while it holds E2F. Phosphorylation, which builds up as the cell grows, inactivates Rb and frees E2F to turn on the genes needed for S phase. This Rb can't be switched off, so the brake stays on. Growth has its effect through phosphorylation, not directly.",
+      "sources": [
+        "os_bio_10_3"
+      ]
+    },
+    {
+      "id": "2c.q.anaphase_duration",
+      "topic": "cell_division",
+      "subtopic": "Timing the cell cycle",
+      "prompt": "On a slide of 500 embryo cells dividing out of step with one another, 15 are in anaphase. One full cell cycle takes 24 hours. About how long does anaphase last?",
+      "options": {
+        "a": "About 15 minutes",
+        "b": "About 43 minutes",
+        "c": "About 72 minutes",
+        "d": "About 3 hours"
+      },
+      "key": "b",
+      "hint": "The share of cells caught in a stage matches the share of the cycle that stage takes.",
+      "explanation": "15 of 500 cells is 3%, and 3% of 24 hours is 0.72 hours. Multiplying by 60 gives about 43 minutes. Reading 0.72 hours as 72 minutes skips that conversion, and 3 hours mistakes the percentage for a time.",
+      "sources": [
+        "os_bio_10_2"
+      ]
+    },
+    {
+      "id": "2c.q.actin_ring_blocked",
+      "topic": "cell_division",
+      "subtopic": "Cytokinesis",
+      "prompt": "A compound stops actin filaments from contracting but doesn't affect microtubules. What would treated animal cells look like after passing through mitosis?",
+      "options": {
+        "a": "One nucleus with doubled DNA, because chromatids can't separate",
+        "b": "One cell stuck in metaphase, because chromosomes can't line up",
+        "c": "Two cells with a nucleus each, because division needs only microtubules",
+        "d": "One cell with two nuclei, because the cleavage furrow can't form"
+      },
+      "key": "d",
+      "hint": "Separate the job of dividing the nucleus from the job of dividing the cytoplasm.",
+      "explanation": "Microtubules still pull the chromatids apart, so two nuclei form. Splitting the cytoplasm of an animal cell depends on a ring of actin that pinches the membrane inward, and that step fails. Chromatids that couldn't separate would point to a spindle problem, but the spindle is untouched.",
+      "sources": [
+        "os_bio_10_2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "1D",
+  "sources": [
+    {
+      "id": "os_bio_7_2",
+      "title": "Biology 2e, 7.2 Glycolysis",
+      "url": "https://openstax.org/books/biology-2e/pages/7-2-glycolysis"
+    },
+    {
+      "id": "os_bio_7_3",
+      "title": "Biology 2e, 7.3 Oxidation of Pyruvate and the Citric Acid Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle"
+    },
+    {
+      "id": "os_bio_7_4",
+      "title": "Biology 2e, 7.4 Oxidative Phosphorylation",
+      "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"
+    },
+    {
+      "id": "os_bio_7_5",
+      "title": "Biology 2e, 7.5 Metabolism without Oxygen",
+      "url": "https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen"
+    },
+    {
+      "id": "os_bio_7_7",
+      "title": "Biology 2e, 7.7 Regulation of Cellular Respiration",
+      "url": "https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration"
+    },
+    {
+      "id": "os_bio_9_2",
+      "title": "Biology 2e, 9.2 Propagation of the Signal",
+      "url": "https://openstax.org/books/biology-2e/pages/9-2-propagation-of-the-signal"
+    },
+    {
+      "id": "os_org_25_3",
+      "title": "Organic Chemistry, 25.3 D,L Sugars",
+      "url": "https://openstax.org/books/organic-chemistry/pages/25-3-d-l-sugars"
+    },
+    {
+      "id": "os_org_25_4",
+      "title": "Organic Chemistry, 25.4 Configurations of the Aldoses",
+      "url": "https://openstax.org/books/organic-chemistry/pages/25-4-configurations-of-the-aldoses"
+    },
+    {
+      "id": "os_org_25_5",
+      "title": "Organic Chemistry, 25.5 Cyclic Structures of Monosaccharides: Anomers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/25-5-cyclic-structures-of-monosaccharides-anomers"
+    },
+    {
+      "id": "os_org_25_8",
+      "title": "Organic Chemistry, 25.8 Disaccharides",
+      "url": "https://openstax.org/books/organic-chemistry/pages/25-8-disaccharides"
+    },
+    {
+      "id": "os_org_25_9",
+      "title": "Organic Chemistry, 25.9 Polysaccharides and Their Synthesis",
+      "url": "https://openstax.org/books/organic-chemistry/pages/25-9-polysaccharides-and-their-synthesis"
+    },
+    {
+      "id": "os_org_29_7",
+      "title": "Organic Chemistry, 29.7 The Citric Acid Cycle",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-7-the-citric-acid-cycle"
+    },
+    {
+      "id": "os_org_29_8",
+      "title": "Organic Chemistry, 29.8 Carbohydrate Biosynthesis: Gluconeogenesis",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-8-carbohydrate-biosynthesis-gluconeogenesis"
+    }
+  ],
+  "questions": [
+    {
+      "id": "1d.q.silent_disaccharide",
+      "topic": "carbohydrates",
+      "subtopic": "Reducing sugars",
+      "prompt": "Acid hydrolysis of an unknown disaccharide gives glucose and galactose. The intact disaccharide doesn't react with Benedict's reagent, and its optical rotation in water never drifts. What does this show about the bond between the two sugars?",
+      "options": {
+        "a": "It is an α bond from C1 of one sugar to C4 of the other",
+        "b": "It is a β bond from C1 of one sugar to C4 of the other",
+        "c": "It is an α bond from C1 of one sugar to C6 of the other",
+        "d": "It joins the anomeric carbon of one sugar to that of the other"
+      },
+      "key": "d",
+      "hint": "Both tests depend on a ring that can open. What must be true if neither ring can?",
+      "explanation": "Reducing a metal ion and changing rotation in water both need a free hemiacetal that can open to an aldehyde. If neither happens, both anomeric carbons must be tied up in the bond, as in sucrose. A bond to C4 or C6 leaves one anomeric carbon free, whether the bond is α or β. Lactose is an example of that.",
+      "sources": [
+        "os_org_25_8"
+      ]
+    },
+    {
+      "id": "1d.q.drifting_rotation",
+      "topic": "carbohydrates",
+      "subtopic": "Anomers and mutarotation",
+      "prompt": "The specific rotation of pure α-D-glucopyranose is +112.2°, and that of the pure β form is +18.7°. When the β form is dissolved in water, the reading climbs and levels off at +52.6°. What is happening?",
+      "options": {
+        "a": "Every β ring converts to the α form",
+        "b": "β rings open and reclose until a mixture of both forms is stable",
+        "c": "D-glucose converts to L-glucose until the two are equal",
+        "d": "Glucose units link into a disaccharide with a new rotation"
+      },
+      "key": "b",
+      "hint": "Compare the final reading with the values for the two pure forms.",
+      "explanation": "The final value lies between those of the pure forms, so both are present. Each ring can open to the aldehyde and close again either way until the mixture reaches equilibrium. If every ring became α, the reading would climb all the way to +112.2°.",
+      "sources": [
+        "os_org_25_5"
+      ]
+    },
+    {
+      "id": "1d.q.two_glucose_polymers",
+      "topic": "carbohydrates",
+      "subtopic": "Polysaccharides",
+      "prompt": "Two polymers are unbranched chains of D-glucose of equal length. A human α-glycosidase releases glucose from polymer X but not from polymer Y. Which difference best explains this?",
+      "options": {
+        "a": "X has 1→4-α links, and Y has 1→4-β links",
+        "b": "X has 1→4-β links, and Y has 1→4-α links",
+        "c": "X is a reducing sugar, and Y is a nonreducing sugar",
+        "d": "X has six-membered rings, and Y has open chains"
+      },
+      "key": "a",
+      "hint": "The enzyme's name tells you which kind of link it recognizes.",
+      "explanation": "The enzyme cuts α links and leaves β links alone. That is why people can digest starch but not cellulose, although both are made of glucose. Reversing the two would predict that people could digest cellulose. Reducing ability doesn't separate them, because neither long chain acts as a reducing sugar.",
+      "sources": [
+        "os_org_25_9"
+      ]
+    },
+    {
+      "id": "1d.q.count_aldoheptoses",
+      "topic": "carbohydrates",
+      "subtopic": "Sugar stereoisomers",
+      "prompt": "An aldoheptose is a seven-carbon sugar with an aldehyde at C1 and a CH₂OH group at C7. Counting only open-chain forms, how many different D-aldoheptoses are possible?",
+      "options": {
+        "a": "8",
+        "b": "16",
+        "c": "32",
+        "d": "64"
+      },
+      "key": "b",
+      "hint": "Count the chirality centers first. Then ask what the D label fixes.",
+      "explanation": "C2 through C6 are chirality centers, so there are 2⁵ = 32 stereoisomers. They form 16 mirror-image pairs, with one D sugar in each pair, so 16 are D sugars. Answering 32 counts the L sugars too.",
+      "sources": [
+        "os_org_25_4",
+        "os_org_25_3"
+      ]
+    },
+    {
+      "id": "1d.q.d_sugar_rotating_left",
+      "topic": "carbohydrates",
+      "subtopic": "Sugar stereoisomers",
+      "prompt": "A D-aldotetrose is found to rotate plane-polarized light counterclockwise. In its Fischer projection, C1 is at the top. What must be true of it?",
+      "options": {
+        "a": "It was mislabeled and is really an L sugar",
+        "b": "Its mirror image is also a D sugar",
+        "c": "The OH group on C3 points to the right",
+        "d": "Every OH group points to the left"
+      },
+      "key": "c",
+      "hint": "The D label describes one carbon. Which one is it in a four-carbon aldose?",
+      "explanation": "D means only that the OH on the chirality center farthest from the carbonyl points right. In an aldotetrose, that center is C3. The label doesn't predict which way the sugar rotates light, so a counterclockwise reading is no sign of a mistake.",
+      "sources": [
+        "os_org_25_3"
+      ]
+    },
+    {
+      "id": "1d.q.blocked_lactate_step",
+      "topic": "glucose_pathways",
+      "subtopic": "Fermentation",
+      "prompt": "A muscle fiber is working with almost no oxygen. A drug then blocks lactate dehydrogenase. Why does its ATP production from glucose soon fall?",
+      "options": {
+        "a": "Lactate is no longer available to make pyruvate",
+        "b": "Lactate is no longer burned in the mitochondria",
+        "c": "NAD⁺ runs out, so glyceraldehyde 3-phosphate isn't oxidized",
+        "d": "NADH runs out, so pyruvate kinase can't make ATP"
+      },
+      "key": "c",
+      "hint": "Forming lactate makes no ATP itself. What else does the reaction give back to glycolysis?",
+      "explanation": "Turning pyruvate into lactate also turns NADH back into NAD⁺. Glycolysis needs that NAD⁺ to oxidize glyceraldehyde 3-phosphate, so it stalls without it. The shortage is of NAD⁺, not NADH: with the enzyme blocked, NADH builds up.",
+      "sources": [
+        "os_bio_7_2",
+        "os_bio_7_5"
+      ]
+    },
+    {
+      "id": "1d.q.start_from_g6p",
+      "topic": "glucose_pathways",
+      "subtopic": "ATP bookkeeping",
+      "prompt": "A cell-free extract carries out glycolysis. It is given one molecule of glucose 6-phosphate instead of glucose. What is the net gain of ATP when this is converted to two molecules of pyruvate?",
+      "options": {
+        "a": "1",
+        "b": "2",
+        "c": "3",
+        "d": "4"
+      },
+      "key": "c",
+      "hint": "Decide which of the two early ATP costs has already been paid.",
+      "explanation": "Glycolysis makes 4 ATP and normally spends 2. The first is spent putting a phosphate on glucose, and that phosphate is already there. Only the phosphofructokinase step still costs 1 ATP, so the net gain is 4 − 1 = 3. A net gain of 2 applies when the starting material is free glucose.",
+      "sources": [
+        "os_bio_7_2"
+      ]
+    },
+    {
+      "id": "1d.q.missing_bisphosphatase",
+      "topic": "glucose_pathways",
+      "subtopic": "Gluconeogenesis",
+      "prompt": "Liver cells that lack fructose 1,6-bisphosphatase are given lactate as their only carbon source. Which compound can they no longer make from it?",
+      "options": {
+        "a": "Oxaloacetate",
+        "b": "Phosphoenolpyruvate",
+        "c": "Dihydroxyacetone phosphate",
+        "d": "Fructose 6-phosphate"
+      },
+      "key": "d",
+      "hint": "Trace the route from pyruvate toward glucose and mark where this enzyme acts.",
+      "explanation": "This enzyme removes a phosphate from fructose 1,6-bisphosphate to give fructose 6-phosphate, late in gluconeogenesis. Oxaloacetate, phosphoenolpyruvate and dihydroxyacetone phosphate all form before that point, so the cell can still make them.",
+      "sources": [
+        "os_org_29_8"
+      ]
+    },
+    {
+      "id": "1d.q.citrate_backup",
+      "topic": "glucose_pathways",
+      "subtopic": "Control of glycolysis",
+      "prompt": "The citric acid cycle slows in a cell, and citrate builds up. What is the most likely effect on glycolysis?",
+      "options": {
+        "a": "Phosphofructokinase slows, and glucose 6-phosphate builds up",
+        "b": "Phosphofructokinase speeds up, and glucose 6-phosphate runs low",
+        "c": "Pyruvate kinase speeds up, and phosphoenolpyruvate runs low",
+        "d": "Hexokinase speeds up, and glucose enters the cell faster"
+      },
+      "key": "a",
+      "hint": "Citrate signals that later steps are full. Which glycolytic enzyme responds to that signal?",
+      "explanation": "Citrate lowers the activity of phosphofructokinase, the main control point of glycolysis. Compounds made before that step then pile up, including glucose 6-phosphate, which in turn inhibits hexokinase. A faster phosphofructokinase would send more fuel to a cycle that is already backed up.",
+      "sources": [
+        "os_bio_7_7"
+      ]
+    },
+    {
+      "id": "1d.q.fat_to_glucose",
+      "topic": "glucose_pathways",
+      "subtopic": "Gluconeogenesis",
+      "prompt": "During a long fast, stored triglycerides supply carbon for new glucose through their glycerol but not through most of their fatty acids. Why?",
+      "options": {
+        "a": "Fatty acids can't enter cells, but glycerol can",
+        "b": "Fatty acids give acetyl CoA, which can't be made into glucose",
+        "c": "Fatty acids give pyruvate, which must be burned for ATP",
+        "d": "Fatty acids give lactate, which can't be made into glucose"
+      },
+      "key": "b",
+      "hint": "Compare what each part becomes with the starting materials gluconeogenesis can use.",
+      "explanation": "Burning fats yields acetyl CoA, and people have no net route from acetyl CoA to glucose. Glycerol is a three-carbon precursor that can be used. If fatty acids gave pyruvate or lactate, they could feed gluconeogenesis, because both are starting materials for it.",
+      "sources": [
+        "os_org_29_8"
+      ]
+    },
+    {
+      "id": "1d.q.kinase_blocker",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Control of pyruvate dehydrogenase",
+      "prompt": "A drug blocks the kinase that acts on pyruvate dehydrogenase but not the phosphatase. What happens to the conversion of pyruvate to acetyl CoA?",
+      "options": {
+        "a": "It falls, because the enzyme needs a phosphate to work",
+        "b": "It rises, because more of the enzyme is free of phosphate",
+        "c": "It falls, because the enzyme is left holding its phosphate",
+        "d": "It doesn't change, because only NADH controls the enzyme"
+      },
+      "key": "b",
+      "hint": "Does adding phosphate turn this enzyme on or off?",
+      "explanation": "The kinase turns pyruvate dehydrogenase off by adding phosphate, and the phosphatase turns it back on. With the kinase blocked, the balance shifts to the active form without phosphate. Many enzymes are switched on by phosphate, so it is tempting to expect a fall, but this one is switched off.",
+      "sources": [
+        "os_bio_7_7",
+        "os_bio_9_2"
+      ]
+    },
+    {
+      "id": "1d.q.cycle_needs_oxygen",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Link to electron transport",
+      "prompt": "No step of the citric acid cycle uses O₂, yet the cycle stops soon after a cell runs out of oxygen. What is the best explanation?",
+      "options": {
+        "a": "CO₂ can't leave, so the steps that release it run in reverse",
+        "b": "All acetyl CoA is turned into lactate, so citrate can't form",
+        "c": "ATP builds up quickly, so the first enzyme shuts down",
+        "d": "NADH isn't reoxidized, so the cycle runs short of NAD⁺"
+      },
+      "key": "d",
+      "hint": "Ask what the cycle hands to the electron transport chain and what it needs back.",
+      "explanation": "The cycle needs NAD⁺ and FAD to accept electrons. The electron transport chain regenerates them, and it stops without oxygen. High ATP does slow the first step, but a cell without oxygen makes less ATP, so that can't be the reason.",
+      "sources": [
+        "os_org_29_7",
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "1d.q.one_pyruvate_yield",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Products of the cycle",
+      "prompt": "One molecule of pyruvate enters a mitochondrion and is fully oxidized by pyruvate dehydrogenase and the citric acid cycle. Besides one GTP or ATP, what is produced?",
+      "options": {
+        "a": "2 CO₂, 3 NADH and 1 FADH₂",
+        "b": "3 CO₂, 3 NADH and 2 FADH₂",
+        "c": "3 CO₂, 4 NADH and 1 FADH₂",
+        "d": "6 CO₂, 8 NADH and 2 FADH₂"
+      },
+      "key": "c",
+      "hint": "Add the step before the cycle to one full turn of it.",
+      "explanation": "Pyruvate dehydrogenase gives 1 CO₂ and 1 NADH. One turn of the cycle gives 2 CO₂, 3 NADH and 1 FADH₂. The total is 3 CO₂, 4 NADH and 1 FADH₂. The answer with 2 CO₂ leaves out the first step, and the one with 6 CO₂ is for a whole glucose, which gives two pyruvates.",
+      "sources": [
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "1d.q.washed_membranes",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Where the enzymes sit",
+      "prompt": "Mitochondria are broken open and every soluble matrix protein is washed away. The inner membranes are kept, with oxygen and a working electron transport chain. Which conversion can they still carry out?",
+      "options": {
+        "a": "Succinate to fumarate",
+        "b": "Citrate to isocitrate",
+        "c": "Fumarate to malate",
+        "d": "Isocitrate to α-ketoglutarate"
+      },
+      "key": "a",
+      "hint": "One enzyme of the cycle isn't dissolved in the matrix. Which step also feeds electrons straight to the chain?",
+      "explanation": "Succinate dehydrogenase is the only enzyme of the cycle built into the inner membrane, so it survives the wash. It passes its electrons to the chain through FAD. Fumarate to malate is the very next step, but its enzyme is soluble and was washed away.",
+      "sources": [
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "1d.q.diverted_ketoglutarate",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Control of the cycle",
+      "prompt": "A resting cell has plenty of ATP and NADH, and its succinyl CoA level is rising. What is the most likely result for α-ketoglutarate?",
+      "options": {
+        "a": "It is turned into succinyl CoA faster than before",
+        "b": "It is split into two molecules of acetyl CoA",
+        "c": "It is oxidized by FAD instead of by NAD⁺",
+        "d": "More of it is available to make glutamate"
+      },
+      "key": "d",
+      "hint": "Decide what all three signals do to the enzyme that uses α-ketoglutarate.",
+      "explanation": "ATP, NADH and succinyl CoA all slow α-ketoglutarate dehydrogenase. The α-ketoglutarate it leaves unused can go into making the amino acid glutamate. Faster conversion to succinyl CoA would happen when ADP is rising and the cell needs energy.",
+      "sources": [
+        "os_bio_7_7",
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "1d.q.leaky_membrane",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Proton gradient and ATP synthase",
+      "prompt": "A compound lets protons slip straight through the inner membrane of mitochondria but doesn't affect any protein in it. What happens when it is added to respiring mitochondria?",
+      "options": {
+        "a": "ATP output rises, because protons reach the matrix faster",
+        "b": "ATP output falls, because protons bypass ATP synthase",
+        "c": "Electron flow stops, because protons carry the electrons",
+        "d": "The matrix loses protons, because the leak runs outward"
+      },
+      "key": "b",
+      "hint": "What do protons have to pass through for their flow to do useful work?",
+      "explanation": "ATP synthase makes ATP using protons that flow through it. Protons that leak straight across the membrane still move down their gradient, but they do no work, and the gradient shrinks. Protons reaching the matrix faster doesn't help unless they go through the enzyme.",
+      "sources": [
+        "os_bio_7_4"
+      ]
+    },
+    {
+      "id": "1d.q.complex_one_blocked",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Electron transport chain",
+      "prompt": "Isolated mitochondria are treated with an inhibitor that blocks only complex I. Which added fuel would support the most ATP synthesis?",
+      "options": {
+        "a": "Pyruvate, because its oxidation makes NADH",
+        "b": "Malate, because its oxidation makes NADH",
+        "c": "Succinate, because its electrons enter at complex II",
+        "d": "Isocitrate, because it is used before succinate"
+      },
+      "key": "c",
+      "hint": "Find a fuel whose electrons don't have to pass through the blocked complex.",
+      "explanation": "Electrons from succinate go to FAD and enter at complex II, so they reach oxygen without passing through complex I. Complexes III and IV can still build a gradient. Pyruvate, malate and isocitrate are oxidized by NAD⁺, and NADH delivers its electrons to complex I, which is blocked.",
+      "sources": [
+        "os_bio_7_4",
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "1d.q.vesicle_without_electrons",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Proton gradient and ATP synthase",
+      "prompt": "An artificial vesicle has ATP synthase as its only protein, with ADP and phosphate supplied on the side that normally faces the matrix. There is no oxygen and no NADH. Which condition would let the enzyme make ATP?",
+      "options": {
+        "a": "A lower pH on the side that normally faces outward",
+        "b": "A lower pH on the side that normally faces the matrix",
+        "c": "The same pH on both sides, with oxygen added",
+        "d": "No condition, because the enzyme needs NADH"
+      },
+      "key": "a",
+      "hint": "What does the electron transport chain normally provide that could be set up by hand?",
+      "explanation": "The chain's contribution is a proton gradient, with more H⁺ in the intermembrane space than in the matrix. Setting up that difference directly is enough, because ATP synthase runs on proton flow, not on electrons. If the matrix side were more acidic, the gradient would push protons the wrong way.",
+      "sources": [
+        "os_bio_7_4"
+      ]
+    },
+    {
+      "id": "1d.q.complex_four_blocked",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Poisoning of respiration",
+      "prompt": "Cyanide blocks complex IV. What would you expect in mitochondria soon after they are exposed to it?",
+      "options": {
+        "a": "Cytochrome c loses its electrons, and the proton gradient grows",
+        "b": "Complex II starts passing electrons to oxygen in its place",
+        "c": "ATP synthase speeds up to make up for the lost pumping",
+        "d": "Cytochrome c holds on to its electrons, and ATP synthesis falls"
+      },
+      "key": "d",
+      "hint": "Picture a line of buckets being passed along when the last person stops taking them.",
+      "explanation": "Cytochrome c hands its electrons to complex IV. With that step blocked, the electrons have nowhere to go, the carriers before it back up and proton pumping stops. The gradient that drives ATP synthase then runs down, so the enzyme slows. It can't make up for the loss.",
+      "sources": [
+        "os_bio_7_4"
+      ]
+    },
+    {
+      "id": "1d.q.adp_starts_oxygen_use",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Control of respiration",
+      "prompt": "Isolated mitochondria have oxygen, succinate and phosphate, but they use little oxygen until ADP is added. Then oxygen use jumps. What is the best explanation?",
+      "options": {
+        "a": "ADP donates electrons that are passed along to oxygen",
+        "b": "Electron transport speeds up when ADP is there to be used",
+        "c": "ADP makes the inner membrane leaky to protons",
+        "d": "ADP carries oxygen across the inner membrane to complex IV"
+      },
+      "key": "b",
+      "hint": "Think about what a high or low ADP level tells the chain about demand for ATP.",
+      "explanation": "The pace of electron transport follows the balance of ADP and ATP. Plenty of ADP signals that ATP is being used, so the chain runs faster and uses more oxygen. The electrons come from succinate. ADP is what gets phosphorylated, not a source of electrons.",
+      "sources": [
+        "os_bio_7_7",
+        "os_bio_7_4"
+      ]
+    }
+  ]
+}

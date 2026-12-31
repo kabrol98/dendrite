@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "5D",
+  "sources": [
+    {
+      "id": "os_org_17_2",
+      "title": "Organic Chemistry, 17.2 Properties of Alcohols and Phenols",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-2-properties-of-alcohols-and-phenols"
+    },
+    {
+      "id": "os_org_17_4",
+      "title": "Organic Chemistry, 17.4 Alcohols from Carbonyl Compounds: Reduction",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-4-alcohols-from-carbonyl-compounds-reduction"
+    },
+    {
+      "id": "os_org_17_6",
+      "title": "Organic Chemistry, 17.6 Reactions of Alcohols",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-6-reactions-of-alcohols"
+    },
+    {
+      "id": "os_org_17_7",
+      "title": "Organic Chemistry, 17.7 Oxidation of Alcohols",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-7-oxidation-of-alcohols"
+    },
+    {
+      "id": "os_org_19_10",
+      "title": "Organic Chemistry, 19.10 Nucleophilic Addition of Alcohols: Acetal Formation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-10-nucleophilic-addition-of-alcohols-acetal-formation"
+    },
+    {
+      "id": "os_org_19_4",
+      "title": "Organic Chemistry, 19.4 Nucleophilic Addition Reactions of Aldehydes and Ketones",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-4-nucleophilic-addition-reactions-of-aldehydes-and-ketones"
+    },
+    {
+      "id": "os_org_19_8",
+      "title": "Organic Chemistry, 19.8 Nucleophilic Addition of Amines: Imine and Enamine Formation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-8-nucleophilic-addition-of-amines-imine-and-enamine-formation"
+    },
+    {
+      "id": "os_org_20_2",
+      "title": "Organic Chemistry, 20.2 Structure and Properties of Carboxylic Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-2-structure-and-properties-of-carboxylic-acids"
+    },
+    {
+      "id": "os_org_20_3",
+      "title": "Organic Chemistry, 20.3 Biological Acids and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-3-biological-acids-and-the-henderson-hasselbalch-equation"
+    },
+    {
+      "id": "os_org_20_4",
+      "title": "Organic Chemistry, 20.4 Substituent Effects on Acidity",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-4-substituent-effects-on-acidity"
+    },
+    {
+      "id": "os_org_21_3",
+      "title": "Organic Chemistry, 21.3 Reactions of Carboxylic Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-3-reactions-of-carboxylic-acids"
+    },
+    {
+      "id": "os_org_22_1",
+      "title": "Organic Chemistry, 22.1 Keto–Enol Tautomerism",
+      "url": "https://openstax.org/books/organic-chemistry/pages/22-1-keto-enol-tautomerism"
+    },
+    {
+      "id": "os_org_22_5",
+      "title": "Organic Chemistry, 22.5 Acidity of Alpha Hydrogen Atoms: Enolate Ion Formation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/22-5-acidity-of-alpha-hydrogen-atoms-enolate-ion-formation"
+    },
+    {
+      "id": "os_org_22_7",
+      "title": "Organic Chemistry, 22.7 Alkylation of Enolate Ions",
+      "url": "https://openstax.org/books/organic-chemistry/pages/22-7-alkylation-of-enolate-ions"
+    },
+    {
+      "id": "os_org_23_1",
+      "title": "Organic Chemistry, 23.1 Carbonyl Condensations: The Aldol Reaction",
+      "url": "https://openstax.org/books/organic-chemistry/pages/23-1-carbonyl-condensations-the-aldol-reaction"
+    }
+  ],
+  "questions": [
+    {
+      "id": "5d.q.diol_oxidation",
+      "topic": "alcohols",
+      "subtopic": "Oxidizing alcohols",
+      "prompt": "A molecule has one primary OH group and one tertiary OH group, far apart from each other. It is treated with Dess–Martin periodinane in dichloromethane. What is the main result?",
+      "options": {
+        "a": "The primary OH becomes a carboxylic acid; the tertiary OH is unchanged",
+        "b": "The primary OH becomes an aldehyde; the tertiary OH is unchanged",
+        "c": "The tertiary OH becomes a ketone; the primary OH is unchanged",
+        "d": "The primary OH becomes an aldehyde; the tertiary OH becomes a ketone"
+      },
+      "key": "b",
+      "hint": "Check whether each carbon has a hydrogen to lose, then recall how far this reagent goes.",
+      "explanation": "This reagent takes a primary alcohol to the aldehyde and stops there. Tertiary alcohols don't normally react with oxidizing agents. Going on to the carboxylic acid takes different conditions, such as heating with KMnO₄ in basic solution.",
+      "sources": [
+        "os_org_17_7"
+      ]
+    },
+    {
+      "id": "5d.q.tosylate_or_bromide",
+      "topic": "alcohols",
+      "subtopic": "Stereochemistry of substitution",
+      "prompt": "(S)-2-Butanol is converted to a product by two routes. Route 1 makes the tosylate first. Route 2 makes the bromide first, using PBr₃. Each route then ends with SN2 attack by the same nucleophile. How are the two products related?",
+      "options": {
+        "a": "Identical, because both routes invert the carbon once",
+        "b": "Identical, because both routes invert the carbon twice",
+        "c": "Both racemic, because each route forms a carbocation",
+        "d": "Mirror images, because one route inverts the carbon once more"
+      },
+      "key": "d",
+      "hint": "For each step, ask whether the bond between carbon and oxygen is broken.",
+      "explanation": "Making the tosylate breaks only the O–H bond, so the carbon keeps its arrangement and is inverted once, in the last step. Making the bromide with PBr₃ is itself an SN2 reaction, so route 2 inverts the carbon twice. One inversion and two inversions give opposite arrangements.",
+      "sources": [
+        "os_org_17_6"
+      ]
+    },
+    {
+      "id": "5d.q.phenol_extraction",
+      "topic": "alcohols",
+      "subtopic": "Acidity of alcohols and phenols",
+      "prompt": "Phenol and cyclohexanol are dissolved in ether and shaken with dilute aqueous NaOH. Which one moves mostly into the water layer, and why?",
+      "options": {
+        "a": "Phenol, because its anion spreads the charge into the ring",
+        "b": "Cyclohexanol, because its anion keeps the charge on oxygen",
+        "c": "Both, because NaOH removes the proton from any OH group",
+        "d": "Neither, because NaOH is too weak to act on any OH group"
+      },
+      "key": "a",
+      "hint": "The compound that moves is the one that becomes an ion. Compare how stable the two ions are.",
+      "explanation": "Phenol is about a million times more acidic than an ordinary alcohol, because the ring shares the negative charge of its anion. Dilute NaOH therefore turns it into a water-soluble ion. An alcohol such as cyclohexanol reacts with NaOH only to a limited extent, so it stays in the ether.",
+      "sources": [
+        "os_org_17_2"
+      ]
+    },
+    {
+      "id": "5d.q.fastest_dehydration",
+      "topic": "alcohols",
+      "subtopic": "Dehydrating alcohols",
+      "prompt": "Four alcohols with the formula C₅H₁₂O are each warmed with aqueous sulfuric acid. Which one loses water to form an alkene fastest?",
+      "options": {
+        "a": "1-Pentanol",
+        "b": "3-Methyl-1-butanol",
+        "c": "2-Methyl-2-butanol",
+        "d": "3-Methyl-2-butanol"
+      },
+      "key": "c",
+      "hint": "The slow part leaves a positive charge on carbon. Where would that charge be most stable?",
+      "explanation": "Under these conditions the protonated OH group leaves as water and a carbocation forms. 2-Methyl-2-butanol is tertiary, so it gives the most stable carbocation and reacts fastest. 3-Methyl-2-butanol has a branch next door, but its OH is on a secondary carbon, and secondary alcohols need harsher conditions.",
+      "sources": [
+        "os_org_17_6"
+      ]
+    },
+    {
+      "id": "5d.q.selective_borohydride",
+      "topic": "alcohols",
+      "subtopic": "Making alcohols by reduction",
+      "prompt": "6-Oxoheptanoic acid has a ketone and a carboxylic acid. It is treated with NaBH₄, and then acid is added. What is the main result?",
+      "options": {
+        "a": "Only the acid is reduced, giving a primary alcohol",
+        "b": "Only the ketone is reduced, giving a secondary alcohol",
+        "c": "Both groups are reduced, giving a diol",
+        "d": "Neither group is reduced, because NaBH₄ acts only on esters"
+      },
+      "key": "b",
+      "hint": "Compare the strength of this reagent with that of LiAlH₄.",
+      "explanation": "NaBH₄ reduces ketones, which gives secondary alcohols, but it doesn't reduce carboxylic acids. Getting the diol would take a stronger reagent such as LiAlH₄, which reduces every kind of carbonyl group.",
+      "sources": [
+        "os_org_17_4"
+      ]
+    },
+    {
+      "id": "5d.q.most_reactive_carbonyl",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Nucleophilic addition",
+      "prompt": "Four carbonyl compounds are each mixed with the same nucleophile under the same conditions. Which one should undergo addition fastest?",
+      "options": {
+        "a": "Acetone",
+        "b": "Benzaldehyde",
+        "c": "3-Pentanone",
+        "d": "Acetaldehyde"
+      },
+      "key": "d",
+      "hint": "Compare the crowding around each carbonyl carbon, and how positive that carbon is.",
+      "explanation": "Acetaldehyde has only one carbon group on its carbonyl, so it is less crowded than the ketones and its carbonyl carbon is more positive. Benzaldehyde is also an aldehyde, but its ring donates electrons to the carbonyl and makes it less reactive.",
+      "sources": [
+        "os_org_19_4"
+      ]
+    },
+    {
+      "id": "5d.q.imine_at_low_ph",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Imine formation",
+      "prompt": "Acetone reacts with a primary amine to form an imine fastest at a pH of about 4.5. Why is the reaction much slower at pH 1?",
+      "options": {
+        "a": "The amine is protonated, so it can't attack the carbonyl carbon",
+        "b": "The carbonyl oxygen can't be protonated, so it stays unreactive",
+        "c": "The intermediate's OH can't be protonated, so it can't leave",
+        "d": "Hydroxide attacks the carbonyl carbon before the amine can"
+      },
+      "key": "a",
+      "hint": "At pH 1 there is plenty of acid. Which partner in the reaction would that disable?",
+      "explanation": "The amine attacks with its lone pair. In strong acid that lone pair is taken up by a proton, so the first step fails. An OH group that can't be protonated explains the slow rate at high pH, where there is too little acid to help water leave.",
+      "sources": [
+        "os_org_19_8"
+      ]
+    },
+    {
+      "id": "5d.q.removing_an_acetal",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Acetals as protecting groups",
+      "prompt": "The dimethyl acetal of cyclohexanone sits unchanged in aqueous NaOH overnight. Which treatment would turn it back into cyclohexanone?",
+      "options": {
+        "a": "Raising the concentration of the NaOH",
+        "b": "Adding sodium borohydride in cold ethanol",
+        "c": "Adding a large excess of dilute aqueous acid",
+        "d": "Adding acidic methanol and distilling off water"
+      },
+      "key": "c",
+      "hint": "Forming an acetal is reversible. What catalyst does it need, and which product must be put back?",
+      "explanation": "Acetals are cleaved by acid but don't react with bases or hydride reagents. A large excess of aqueous acid supplies the catalyst and the water that pushes the equilibrium back to the ketone. Acidic methanol with water removed is how the acetal is made, so it favors the acetal.",
+      "sources": [
+        "os_org_19_10"
+      ]
+    },
+    {
+      "id": "5d.q.diketone_acidity",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Acidity of α hydrogens",
+      "prompt": "2,4-Pentanedione has a pKa of about 9, while the pKa of acetone is about 19. Why does the diketone give up a proton so much more easily?",
+      "options": {
+        "a": "It has more hydrogens for a base to remove",
+        "b": "Its anion shares the charge with two carbonyl oxygens",
+        "c": "Its anion holds the charge on the central carbon alone",
+        "d": "Its carbonyl groups push electrons toward the central carbon"
+      },
+      "key": "b",
+      "hint": "Compare the ions left behind, not the starting molecules.",
+      "explanation": "The proton is lost from the carbon between the two carbonyl groups. The charge left behind can spread to both oxygens, which makes the ion much more stable. A charge held on one carbon would be less stable and would make the diketone a weaker acid.",
+      "sources": [
+        "os_org_22_5"
+      ]
+    },
+    {
+      "id": "5d.q.no_self_aldol",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Aldol reaction",
+      "prompt": "Each of these aldehydes is treated on its own with dilute NaOH. Which one can't undergo an aldol reaction with itself?",
+      "options": {
+        "a": "Propanal",
+        "b": "Butanal",
+        "c": "3-Methylbutanal",
+        "d": "2,2-Dimethylpropanal"
+      },
+      "key": "d",
+      "hint": "One partner has to become an enolate. What must its α carbon have?",
+      "explanation": "To form an enolate, the carbon next to the carbonyl must carry a hydrogen. In 2,2-dimethylpropanal that carbon holds three methyl groups and no hydrogen. 3-Methylbutanal is branched too, but its branch is one carbon farther away, so its α carbon still has two hydrogens.",
+      "sources": [
+        "os_org_23_1",
+        "os_org_22_1"
+      ]
+    },
+    {
+      "id": "5d.q.strongest_acid",
+      "topic": "carboxylic_acids",
+      "subtopic": "Substituent effects on acidity",
+      "prompt": "Which of these is the strongest acid?",
+      "options": {
+        "a": "Propanoic acid",
+        "b": "2-Chloropropanoic acid",
+        "c": "3-Chloropropanoic acid",
+        "d": "3-Chloro-1-propanol"
+      },
+      "key": "b",
+      "hint": "First compare the two kinds of functional group. Then look at how far chlorine is from the charge.",
+      "explanation": "Chlorine pulls electron density away and steadies the negative charge on the carboxylate ion. The effect fades with distance, so chlorine on C2 helps more than chlorine on C3. The alcohol is far weaker than any of the acids, because its anion holds the charge on a single oxygen.",
+      "sources": [
+        "os_org_20_4",
+        "os_org_20_2"
+      ]
+    },
+    {
+      "id": "5d.q.drug_at_blood_ph",
+      "topic": "carboxylic_acids",
+      "subtopic": "Ionization and pH",
+      "prompt": "A drug has one carboxylic acid group with a pKa of 4.4 and no other ionizable groups. In blood at pH 7.4, about what share of the drug has no charge?",
+      "options": {
+        "a": "0.1%",
+        "b": "3%",
+        "c": "97%",
+        "d": "99.9%"
+      },
+      "key": "a",
+      "hint": "Find the ratio of the two forms from the gap between pH and pKa, then decide which form is neutral.",
+      "explanation": "The pH is 3 units above the pKa, so the ratio of anion to neutral acid is 10³, or 1,000 to 1. The neutral form is 1 part in 1,001, or about 0.1%. The answer 99.9% is the share with a charge. A carboxylic acid is neutral when it holds its proton.",
+      "sources": [
+        "os_org_20_3"
+      ]
+    },
+    {
+      "id": "5d.q.excess_ethanol",
+      "topic": "carboxylic_acids",
+      "subtopic": "Fischer esterification",
+      "prompt": "Acetic acid and ethanol form an ester and water with an equilibrium constant of 1.0. You start with 1 mol of acid and no water. If you use 10 mol of ethanol instead of 1 mol, how does the share of acid converted at equilibrium change?",
+      "options": {
+        "a": "It stays at 50%, because K doesn't change",
+        "b": "It rises from 10% to 100%",
+        "c": "It rises from 50% to about 91%",
+        "d": "It rises from 50% to 100%"
+      },
+      "key": "c",
+      "hint": "Let x be the moles of ester formed, and write K for each case.",
+      "explanation": "With 1 mol of each, x²/(1 − x)² = 1, so x = 0.50. With 10 mol of ethanol, x² = (1 − x)(10 − x), which gives 11x = 10 and x = 0.91. K stays the same, but the extra alcohol moves the balance toward the ester. It can't reach 100%, because the reaction is reversible.",
+      "sources": [
+        "os_org_21_3"
+      ]
+    },
+    {
+      "id": "5d.q.why_use_dcc",
+      "topic": "carboxylic_acids",
+      "subtopic": "Making amides",
+      "prompt": "Stirring a carboxylic acid with an amine at room temperature gives almost no amide. Adding dicyclohexylcarbodiimide (DCC) gives a good yield. What does DCC do?",
+      "options": {
+        "a": "It is a base that makes the amine a stronger nucleophile",
+        "b": "It reduces the acid to a more reactive aldehyde",
+        "c": "It supplies the nitrogen that ends up in the amide",
+        "d": "It turns the acid's OH into part of a better leaving group"
+      },
+      "key": "d",
+      "hint": "On its own, the amine just takes a proton from the acid. What would the acid need for substitution to occur?",
+      "explanation": "An amine turns a carboxylic acid into its carboxylate ion, which doesn't react further. DCC first bonds to the acid and replaces the OH with a group that leaves easily, so the amine can then substitute. DCC does contain nitrogen, but the amide's nitrogen comes from the amine.",
+      "sources": [
+        "os_org_21_3"
+      ]
+    },
+    {
+      "id": "5d.q.loses_co2_on_heating",
+      "topic": "carboxylic_acids",
+      "subtopic": "Decarboxylation",
+      "prompt": "Which of these acids loses CO₂ most readily when heated?",
+      "options": {
+        "a": "Butanoic acid",
+        "b": "2-Methylbutanoic acid",
+        "c": "3-Oxobutanoic acid",
+        "d": "4-Oxopentanoic acid"
+      },
+      "key": "c",
+      "hint": "The carboxyl group needs help from a second carbonyl at just the right distance.",
+      "explanation": "Losing CO₂ takes a second carbonyl whose carbon sits two positions from the carboxyl carbon, because the reaction goes through a ring and forms an enol. 3-Oxobutanoic acid has that arrangement. In 4-oxopentanoic acid the ketone is one carbon too far away.",
+      "sources": [
+        "os_org_22_7"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "1B",
+  "sources": [
+    {
+      "id": "os_bio_14_2",
+      "title": "Biology 2e, 14.2 DNA Structure and Sequencing",
+      "url": "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
+    },
+    {
+      "id": "os_bio_14_6",
+      "title": "Biology 2e, 14.6 DNA Repair",
+      "url": "https://openstax.org/books/biology-2e/pages/14-6-dna-repair"
+    }
+  ],
+  "questions": [
+    {
+      "id": "1b.q.uv_lesions_persist",
+      "topic": "dna_repair",
+      "subtopic": "Excision repair",
+      "prompt": "A patient's cells copy undamaged DNA as accurately as normal cells do. After UV exposure, though, their pyrimidine dimers remain for days, while normal cells remove them within hours. Which process is most likely defective?",
+      "options": {
+        "a": "Proofreading by DNA polymerase",
+        "b": "Mismatch repair after replication",
+        "c": "Nucleotide excision repair",
+        "d": "Joining of new DNA fragments"
+      },
+      "key": "c",
+      "hint": "Ask whether the problem is a wrongly paired base or a damaged one.",
+      "explanation": "Dimers are damaged bases, and nucleotide excision repair cuts out the stretch that holds them. Proofreading and mismatch repair deal with wrongly paired bases left by replication. This patient copies DNA accurately, so those are working.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "1b.q.no_methyl_marks",
+      "topic": "dna_repair",
+      "subtopic": "Mismatch repair",
+      "prompt": "A strain of E. coli can't add methyl groups to adenine, but its mismatch repair proteins work. What is the most likely outcome when DNA polymerase leaves a wrong base behind?",
+      "options": {
+        "a": "The mismatch is missed, because methyl groups mark wrong bases",
+        "b": "The new strand is always fixed, because it has no methyl groups",
+        "c": "Replication stops for good, because the template must be methylated",
+        "d": "The mismatch is found, but either strand may be the one corrected"
+      },
+      "key": "d",
+      "hint": "In normal cells, what do methyl groups tell the repair enzymes about each strand?",
+      "explanation": "Methyl groups mark the parental strand, so the enzymes know to correct the unmarked new one. In this strain neither strand is marked. The mispaired bases can still be recognized, but the enzymes can't tell which one is wrong. Lacking methyl groups singles out the new strand only when the old strand has them.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "1b.q.repair_without_ligase",
+      "topic": "dna_repair",
+      "subtopic": "Excision repair",
+      "prompt": "A cell extract can carry out nucleotide excision repair, but its DNA ligase has been removed. A piece of DNA with one thymine dimer is added. What does the DNA look like when the extract has done all it can?",
+      "options": {
+        "a": "The dimer is still there, with a cut on each side of it",
+        "b": "The dimer is gone, and a stretch of bases is missing",
+        "c": "The dimer is gone and the bases are replaced, but a nick remains",
+        "d": "The dimer is still there, but its two thymines are separated"
+      },
+      "key": "c",
+      "hint": "List the steps of this repair in order, then find the one ligase performs.",
+      "explanation": "The damaged stretch is cut out and DNA polymerase fills in new nucleotides. Ligase acts last, sealing the final break in the backbone, so without it only that nick is left. A stretch of missing bases would mean the polymerase had failed.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "1b.q.lost_exonuclease",
+      "topic": "dna_repair",
+      "subtopic": "Proofreading",
+      "prompt": "A mutant DNA polymerase adds nucleotides normally but has lost its 3' exonuclease activity. Mismatch repair still works. How would these cells differ from normal cells?",
+      "options": {
+        "a": "More wrong bases are left for repair after replication",
+        "b": "Replication ends for good at the first wrong base",
+        "c": "Thymine dimers build up even without UV light",
+        "d": "New DNA fragments can no longer be joined together"
+      },
+      "key": "a",
+      "hint": "That activity lets the enzyme step back and remove what it just added.",
+      "explanation": "The 3' exonuclease activity is how the polymerase proofreads. Without it, more wrong bases stay in the new strand, and mismatch repair has more to fix after replication. Thymine dimers come from UV damage, not from copying errors, so losing proofreading wouldn't create them.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "1b.q.mismatch_copied_again",
+      "topic": "dna_repair",
+      "subtopic": "Fate of an unrepaired mismatch",
+      "prompt": "While copying a G–C base pair, DNA polymerase places T opposite G. The mismatch is never repaired. That DNA molecule is then copied once more without error. What is found at this position in the two resulting molecules?",
+      "options": {
+        "a": "Both have G–C",
+        "b": "One has G–C and the other has A–T",
+        "c": "Both have A–T",
+        "d": "Both have a G–T mismatch"
+      },
+      "key": "b",
+      "hint": "Separate the two strands and use each one as a template.",
+      "explanation": "The strand with G directs a C, which restores G–C. The strand with T directs an A, giving A–T. One molecule is normal and the other now carries a permanent change, in which a purine (G) has been replaced by another purine (A). A mismatch can't persist in both, because error-free copying pairs every base correctly.",
+      "sources": [
+        "os_bio_14_6",
+        "os_bio_14_2"
+      ]
+    }
+  ]
+}
