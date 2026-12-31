@@ -519,6 +519,11 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         // Articles and a final period.
         ("NADPH.", "NADPH"), ("30.5.", "30.5"), ("a zwitterion", "Zwitterion"), ("an amide", "Amide"), ("The cytosol.", "Cytosol"), ("in the cytosol", "Cytosol"), ("12 m.u.", "12 m.u"),
         ("the A site", "A site"), ("A site", "a site"), ("A band", "A band"),
+        // The same number and unit.
+        (".2", "0.2"), ("0.20", "0.2"), ("20.0%", "20%"), ("42.0 percent", "42%"), ("-70.0", "-70"), ("4.0", "4"), ("500.0 N", "500 N"), ("4,200.0 J", "4,200 J"), ("0.4", "0.40"), ("-.5", "-0.5"),
+        ("2.00 × 10⁸", "2 × 10⁸"), ("4.2 liter/min", "4.2 L/min"), ("4.2 litres per minute", "4.2 L/min"), ("5.7 kilojoules per mole", "5.7 kJ/mol"), ("-30.5 kj mol^-1", "-30.5 kJ/mol"),
+        ("-30.5 kJ mol⁻¹", "-30.5 kJ/mol"), ("-30.5 kJ mol-1", "-30.5 kJ/mol"), ("-3.4 electron volts", "-3.4 eV"), ("2×10^8 meters per second", "2 × 10⁸ m/s"), ("0 m s⁻¹", "0 m/s"),
+        ("about -30.5", "-30.5"), ("~2.5", "2.5"), ("approximately 7 rounds", "7 rounds"), ("—30.5", "-30.5"), ("— 1", "-1"), ("2 uF", "2 µF"), ("109.5 degrees", "109.5°"),
     ]) func theSameAnswerWrittenAnotherWayIsRight(_ typed: String, _ answer: String) throws {
         #expect(try read(typed, answer) == .right(spelling: nil))
     }
@@ -535,10 +540,118 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         ("demulsification", "Emulsification"), ("hemiketals", "Hemiacetal"), ("hemiketal", "Hemiacetal"), ("transamidation", "Transamination"), ("methanol", "Ethanol"), ("propanal", "Propanol"),
         ("hyperkalemia", "Hypercalcemia"), ("repression", "Regression"), ("conductance", "Inductance"), ("isotonic", "Isotopic"), ("translocation", "Translation"),
         ("translocations", "Translation"), ("methanol", "Ethanols"),
+        // Codes, amounts, unit prefixes and chemical groups.
+        ("AUGCGU", "AUGCCU"), ("AUGCCA", "AUGCCU"), ("AUCCCU", "AUGCCU"), ("AUGCC", "AUGCCU"), ("CUGCCU", "AUGCCU"), ("GATTAC", "GATTACA"), ("5'-AUGCCA-3'", "5'-AUGCCU-3'"), ("HCOOH", "RCOOH"),
+        ("fifteenfold", "sixteenfold"), ("sixtyfold", "sixteenfold"), ("ninetyfold", "ninefold"), ("fourteen", "fifteen"), ("sixty", "sixteen"), ("seventeen", "seventy"), ("sixth", "sixty"),
+        ("phosphotriester", "phosphodiester"), ("phosphoester", "phosphodiester"), ("phosphotriester bond", "phosphodiester bond"), ("phosphomonoester", "phosphodiester"),
+        ("hexadecenoic acid", "hexadecanoic acid"), ("heptadecanoic acid", "hexadecanoic acid"), ("tetradecanoic acid", "hexadecanoic acid"), ("trisaccharide", "disaccharide"), ("triploid", "diploid"),
+        ("2 picofarads", "2 microfarads"), ("2 nanofarads", "2 microfarads"), ("15 decimeters", "15 centimeters"), ("5 megajoules", "5 kilojoules"), ("5 joules", "5 kilojoules"),
+        ("isotype", "isotope"), ("fluorene", "fluorine"), ("fluoride", "fluorine"), ("chloride", "chlorine"), ("x-4", "x4"), ("x -4", "x4"), ("biliary", "ciliary"), ("glucosidic", "glycosidic"),
+        // Numbers and units again.
+        ("0.02", "0.2"), ("20", "2.0"), ("4.05", "4.5"), ("40", "4.0"), ("4.01", "4"), ("—30.5", "30.5"), ("about 31", "30.5"), ("about -4", "4"), ("0.4 meters", "0.4 M"), ("2 newtons", "2 N"), ("12 centimeters", "12 cM"),
+        ("2 days", "2 D"), ("5.7 joules", "5.7 kJ"), ("4.2 mL/min", "4.2 L/min"), ("4.2 liters per second", "4.2 L/min"), ("2 × 10⁸ m", "2 × 10⁸ m/s"), ("2 millivolts", "2 V"), ("10^-7.0", "10^7"),
     ]) func lookAlikesStayDifferent(_ typed: String, _ answer: String) throws {
         #expect(try read(typed, answer) == .wrong)
         // Both ways round, except where only the answer has an article to lose.
         if !answer.hasPrefix("The"), !typed.hasPrefix("in the") { #expect(try read(answer, typed) == .wrong) }
+    }
+
+    /// An everyday word in place of an answer is more likely the keyboard's than hers, so it asks again.
+    @Test func everydayWordsAskAgain() throws {
+        for (typed, answer) in [("barge", "large"), ("spice", "space"), ("tendons and tender", "tendons and gender"), ("clays", "class")] { #expect(try read(typed, answer) == .unclear, "\(typed)") }
+    }
+
+    /// Every number in the deck with one character changed, and every unit exchanged for another, is wrong unless the value is one the card accepts.
+    @Test(arguments: 0..<8) func anotherNumberOrUnitIsNeverRight(_ part: Int) {
+        /// "−3.4 eV" as its value and "ev".
+        func split(_ text: String) -> (value: Double, unit: String)? {
+            let plain = text.lowercased().replacingOccurrences(of: "−", with: "-").replacingOccurrences(of: "–", with: "-").replacingOccurrences(of: ",", with: "")
+            guard let number = plain.range(of: #"^[+-]?(\d+\.?\d*|\.\d+)"#, options: .regularExpression), let value = Double(plain[number]) else { return nil }
+            return (value, plain[number.upperBound...].trimmingCharacters(in: .whitespaces))
+        }
+        let units = ["mm", "cm", "m", "km", "nm", "mg", "g", "kg", "j", "kj", "kcal", "ev", "mv", "v", "ml", "l", "atm", "pa", "torr", "n", "ω", "μf", "nf", "d", "m/s", "km/s", "l/min", "kj/mol", "j/mol", "kcal/mol", "%", "°", "s", "molar", "grams", "volts", "joules", "liters"]
+        var tried = 0
+        for (index, item) in library.cards.compactMap(\.typedItem).enumerated() where index % 8 == part {
+            let accepted = item.acceptedAnswers.compactMap(split), read = answers.reader(for: item)
+            for answer in Set(item.acceptedAnswers.map { $0.lowercased().replacingOccurrences(of: " ", with: "").replacingOccurrences(of: "−", with: "-") }) {
+                guard let (value, unit) = split(answer), unit.allSatisfy({ $0.isLetter || "/%° ".contains($0) }) else { continue }
+                let number = Array(answer.lowercased().replacingOccurrences(of: "−", with: "-").replacingOccurrences(of: "–", with: "-").prefix { "+-0123456789.,".contains($0) })
+                var changed: Set<String> = []
+                for index in 0...number.count {
+                    for character in "0123456789.-" {
+                        changed.insert(String(number[..<index] + [character] + number[index...]))
+                        if index < number.count { changed.insert(String(number[..<index] + [character] + number[(index + 1)...])) }
+                    }
+                    if index < number.count { changed.insert(String(number[..<index] + number[(index + 1)...])) }
+                }
+                for text in changed {
+                    guard let (other, rest) = split("\(text) \(unit)"), rest == unit, !accepted.contains(where: { $0.value == other }) else { continue }
+                    tried += 1
+                    if case .right = read(TypedAnswers.Typed("\(text) \(unit)")) { Issue.record("\(item.id) takes “\(text) \(unit)” for \(answer)") }
+                }
+                guard !unit.isEmpty else { continue }
+                let short = ["grams": "g", "volts": "v", "volt": "v", "joules": "j", "liters": "l", "molar": "m", "µf": "μf"]
+                for other in units where !accepted.contains(where: { $0.value == value && (short[$0.unit] ?? $0.unit) == (short[other] ?? other) }) {
+                    tried += 1
+                    if case .right = read(TypedAnswers.Typed("\(value) \(other)")) { Issue.record("\(item.id) takes “\(value) \(other)” for \(answer)") }
+                }
+            }
+        }
+        #expect(tried > 1000)
+    }
+
+    /// Exchanging one amount, unit prefix, chemical group or root for another never passes as a slip.
+    private static let starts: [[String]] = [
+        ["mono", "di", "tri", "tetra", "penta", "hexa", "hepta", "octa", "nona", "deca"], ["pico", "nano", "micro", "milli", "centi", "deci", "kilo", "mega"],
+        ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "fifteen", "sixteen", "sixty", "seventy", "hundred"],
+        ["hypo", "hyper"], ["inter", "intra", "extra"], ["endo", "exo", "ecto"], ["gluco", "glyco", "galacto", "fructo"], ["hemi", "homo", "hemo", "hetero"], ["poly", "oligo"], ["osteo", "chondro"],
+    ]
+    private static let insides: [[String]] = [
+        ["amide", "amine", "imide", "imine"], ["methyl", "ethyl", "propyl", "butyl"], ["anoic", "enoic"], ["fluor", "chlor", "brom"], ["hydroxy", "hydro", "carboxy", "carbonyl"], ["phospho", "sulfo"],
+        ["blast", "clast", "cyte"], ["genesis", "lysis"],
+    ]
+    private static let endings: [[String]] = [["ase", "ose"], ["ate", "ite", "ide"], ["ane", "ene", "yne"], ["uria", "emia"]]
+    @Test func partsOfTheSameKindAreNeverTyposOfEachOther() throws {
+        let targets = Set(library.cards.compactMap(\.typedItem).flatMap { $0.acceptedAnswers.flatMap(TypedAnswers.words(in:)) })
+        for target in targets {
+            let read = answers.reader(for: try TypedItem(id: "q", skill: "s", format: "typed", acceptedAnswers: [target]))
+            let places: [(kinds: [[String]], options: String.CompareOptions)] = [(Self.starts, .anchored), (Self.insides, []), (Self.endings, [.anchored, .backwards])]
+            for (kinds, options) in places {
+                for kind in kinds {
+                    for part in kind {
+                        guard let place = target.range(of: part, options: options) else { continue }
+                        for other in kind where other != part {
+                            let word = target.replacingCharacters(in: place, with: other)
+                            if case .right = read(TypedAnswers.Typed(word)) { Issue.record("“\(word)” is taken for \(target)") }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /// Every base sequence with one or two letters changed.
+    @Test func aBaseSequenceMustBeExact() {
+        for item in library.cards.compactMap(\.typedItem) {
+            let read = answers.reader(for: item)
+            for answer in item.acceptedAnswers where answer.count > 4 && answer.lowercased().allSatisfy({ "acgtu".contains($0) }) {
+                let bases = Array(answer.uppercased())
+                for first in bases.indices {
+                    for second in first..<bases.count {
+                        for a in "ACGU" {
+                            for b in "ACGU" {
+                                var changed = bases
+                                (changed[first], changed[second]) = (a, b)
+                                if changed != bases { #expect(read(TypedAnswers.Typed(String(changed))) == .wrong) }
+                            }
+                        }
+                    }
+                    var shorter = bases
+                    shorter.remove(at: first)
+                    #expect(read(TypedAnswers.Typed(String(shorter))) == .wrong)
+                }
+            }
+        }
     }
 
     /// An answer with its abbreviation is right only when the card accepts both.
@@ -571,6 +684,12 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         ("1d.obesity_bmi_cutoff", ["BMI 30", "30 or more", "30kg/m^2"], ["BMI 25", "30 kg", "25 or more"]),
         ("1d.palmitate_rounds", ["7"], ["7 or more", "BMI 7", "+7 charge"]), ("1d.atp_hydrolysis_value", ["minus 30.5"], ["-30.5 or more"]),
         ("4d.index_speed_calc", ["2·10⁸ m/s", "2E8m/s", "2 × 10⁸m/s"], ["2 × 10⁹ m/s", "2 × 10⁻⁸ m/s", "2 × 108"]), ("1d.aldohexose_stereoisomers", ["2 ^ 4"], ["24", "2^3"]),
+        ("1b.transcribe_a_template", ["AUG CCU", "5'-AUGCCU-3'"], ["AUGCGU", "AUGCCA", "AUCCCU", "AUGCC", "CUGCCU", "AUG CCA", "5'-AUGCCA-3'"]),
+        ("4b.poiseuille_radius", ["16 times greater", "16.0"], ["fifteenfold", "16 times smaller", "1/16", "increases by 15"]), ("1b.nucleotide_link", ["phosphodiester linkage"], ["phosphotriester bond", "phosphoester bond"]),
+        ("4c.series_capacitors_calc", ["2.0 microfarads"], ["2 picofarads", "2 farads"]), ("1d.fatty_acid_synthase_product", ["hexadecanoic acid"], ["hexadecenoic acid", "heptadecanoic acid", "octadecanoic acid"]),
+        ("1b.base_percentages", [".2", "20.0%"], ["2.0%", "0.02", ".20%", "30.0%"]), ("4a.gravity_distance_scaling", ["1/4 as much", "1 out of 4"], ["4 times greater", "4 times as much", "1/2 as much"]),
+        ("4a.second_law_scaling", ["4 times larger", "x4", "x 4"], ["x-4", "1/4 as much", "4 times smaller", "increases by 4%"]), ("4e.permanganate_oxidation_state", ["Mn7+"], ["Mn2+", "Mn7-", "-7"]),
+        ("1a.heme_iron_state", ["iron II"], ["iron III", "iron I"]), ("1a.glycine_charge_high_ph", ["—1", "-1 net charge", "-1.0"], ["1", "+1 net charge"]), ("1c.two_carriers_child", ["1 out of 4", "25.0%"], ["3 out of 4", "1 out of 2"]),
         ("4d.thin_lens_calc", ["15cm"], ["15 m", "15mm", "-15 cm"]), ("5a.dilution_calc", ["0.4M"], ["0.4 mM"]), ("4e.hydrogen_level_energy", ["-3.4eV"], ["3.4 eV", "-3.4 J"]),
     ]
     @Test(arguments: fair) func fairAnswersOnTheShippedCardsAreRight(_ id: String, _ right: [String], _ wrong: [String]) throws {
@@ -618,7 +737,7 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
     /// Split into parts only so that they run side by side. Together they cover every card.
     @Test(arguments: 0..<8) func noAcceptedTypoIsADifferentTerm(_ part: Int) {
         let typed = library.cards.compactMap(\.typedItem)
-        let terms = Set((typed.flatMap(\.acceptedAnswers) + deck.aminoAcids.flatMap(\.names) + TypedAnswers.lookalikes).map { $0.lowercased() })
+        let terms = Set((typed.flatMap(\.acceptedAnswers) + deck.aminoAcids.flatMap(\.names) + TypedAnswers.lookalikes + TypedAnswers.everyday).map { $0.lowercased() })
         #expect(typed.count > 100 && terms.count > 700)
         let prepared = terms.map { (term: $0, typed: TypedAnswers.Typed($0)) }
         for (index, item) in typed.enumerated() where index % 8 == part {
@@ -629,29 +748,21 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         }
     }
 
-    /// Words the check below found and a person need not see again: other forms of the answer, and everyday words nobody would mean.
+    /// Words the check below found and a person need not see again: other forms of the answer, and slips in the texts themselves.
     private static let harmless = Set("""
-        accelerating aerial amnion annual application aristae article assistance backyard barge barger biases birch bites bloody bloom \
-        bodied border bowling brian cable capita carbonated cargo caution cerebellar chang chlor claws collectively communicating \
-        compact compressing compressive conditioner conformed congressional crane crazy creative creativity cultured cycled derive deter \
-        developmental dinner discriminating displayed dissociate doublet doublets doubly draft ducks eanode earned earning ecathode \
-        editing elections electrolyte electromagnet electromagnetism electromagnets enforcement enhance enhanced enhances \
-        environmentally equivalently erectus estate exciting externa facilitate facilitates facilitating factory flaps flies format \
-        foster fought functionally fundamentally generalize generating generative generators generic geographically ginger glassy graded \
-        grain grand grave hairs halic hence henley horizontally howard humane hydrog hypothalamic hypotheses hypothesize identify imaged \
-        implication influenced instantaneously instructive intelligent interferes interfering intermediary invented invested isomerizes \
-        issue kevin krista latest lobed martial massive matric maxima maximus meyer mineralized myocardial nation naught nociception \
-        notation notes ntotal onion osteoblastic paint paints patents penetration perceive perceives petals peter phased pheromonal \
-        phosphor phrase player polyps ponds powder print prior proceeding protecting psychologically ptotal publication qreaction \
-        qsolution quantify racist radium raped ratef realization referenced regents relativistic render reputation respective \
-        restricting restrictive ridge ridges rotator rulers sarcoplasm semen sequenced sought speaks specialization speculation spice \
-        spontaneously steven structurally structured sturdy substantial substituting succession successively sugary tetrahedra thank \
-        thread threads threw timed tinitial transduce transducer transformational transformer transportation transported tubers twitter \
-        union vague valued vehicle violent watery waxed winner winter ψtotal
+        accelerating bodied carbonated cerebellar chang collectively communicating compressing compressive conformed cultured cycled \
+        developmental discriminating dissociate doubly eanode ecathode electromagnet electromagnetism electromagnets enhance enhanced \
+        enhances environmentally equivalently externa facilitate facilitates facilitating functionally fundamentally generalize \
+        generating generative generators geographically glassy graded horizontally hydrog hypothalamic hypotheses hypothesize imaged \
+        influenced instantaneously intelligent interferes interfering intermediary isomerizes krista matric maxima maximus myocardial \
+        nociception ntotal osteoblastic perceive perceives phased pheromonal phosphor psychologically ptotal qreaction qsolution ratef \
+        referenced relativistic restricting sarcoplasm sequenced spontaneously structurally structured substituting successively \
+        tetrahedra tinitial transduce transformational transported ψtotal
         """.split(separator: " ").map(String.init))
 
     /// Prints each word in a folder of science texts that a card would take for a misspelling of its answer. Run it after adding cards:
-    /// `DENDRITE_TEXTS=folder Packages/DendriteCore/test.sh --filter noScienceWordPassesAsATypo`. A real term goes in `lookalikes`, and the rest in `harmless`.
+    /// `DENDRITE_TEXTS=folder Packages/DendriteCore/test.sh --filter noScienceWordPassesAsATypo`. A real term goes in `lookalikes`,
+    /// another real word in `everyday`, and another form of the answer in `harmless`.
     @Test(.enabled(if: ProcessInfo.processInfo.environment["DENDRITE_TEXTS"] != nil), arguments: 0..<8) func noScienceWordPassesAsATypo(_ part: Int) throws {
         let folder = URL(filePath: try #require(ProcessInfo.processInfo.environment["DENDRITE_TEXTS"]))
         let files = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil)?.compactMap { $0 as? URL }.filter { $0.pathExtension == "txt" } ?? []

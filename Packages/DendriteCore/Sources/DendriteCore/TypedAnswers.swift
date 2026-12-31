@@ -55,8 +55,9 @@ public struct TypedAnswers: Sendable {
     }
 
     fileprivate struct Form: Sendable {
-        let text: String, parts: [String], letters: String, isWords: Bool
+        let text: String, parts: [String], letters: String, isWords: Bool, value: String?
         init(_ text: String) {
+            value = TypedAnswers.value(text)
             (self.text, parts) = (text, TypedAnswers.parts(text))
             letters = text.filter { $0 != " " }
             isWords = letters.allSatisfy(\.isLetter)
@@ -83,6 +84,7 @@ public struct TypedAnswers: Sendable {
     private func read(_ typed: Form, _ accepted: [Accepted]) -> Reading {
         if accepted.contains(where: { $0.form.text == typed.text }) { return .right(spelling: nil) }
         guard !typed.parts.isEmpty else { return .wrong }
+        if let value = typed.value, accepted.contains(where: { $0.form.value == value }) { return .right(spelling: nil) }
         // Only spaces and hyphens differ.
         if accepted.contains(where: { $0.form.parts == typed.parts }) { return .right(spelling: nil) }
         if typed.isWords, accepted.contains(where: { $0.form.letters == typed.letters }) { return .right(spelling: nil) }
@@ -119,12 +121,12 @@ public struct TypedAnswers: Sendable {
             guard distance <= allowed else { return nil }
             total += distance
             guard !isKnown(word), !endsInAnotherWord(word, target), !Self.addsOrDropsPrefix(word, target) else { return nil }
-            for opposite in Self.opposites(of: target) {
+            for opposite in opposites(of: target) {
                 let away = edits(word, opposite.word)
                 guard away >= distance, !Self.isPlural(word, opposite.word) else { return nil }
                 isUnclear = isUnclear || (opposite.asksWhenEven && away == distance)
             }
-            isUnclear = isUnclear || hasRival(word, target, distance)
+            isUnclear = isUnclear || Self.isEveryday(word) || hasRival(word, target, distance)
         }
         // Two slips in all, as in one long amino acid name.
         return total <= 2 ? (total, isUnclear) : nil
@@ -133,6 +135,11 @@ public struct TypedAnswers: Sendable {
     /// A real term, in the singular or the plural.
     private func isKnown(_ word: String) -> Bool {
         words.contains(word) || words.contains(word + "s") || (word.last == "s" && words.contains(String(word.dropLast())))
+    }
+
+    /// A word a phone may put in place of a slip, or a term with another meaning that nobody would mix up with the answer.
+    private static func isEveryday(_ word: String) -> Bool {
+        everyday.contains(word) || (word.last == "s" && everyday.contains(String(word.dropLast())))
     }
 
     private static func isPlural(_ a: String, _ b: String) -> Bool {
@@ -153,13 +160,26 @@ public struct TypedAnswers: Sendable {
     private static let opposing: [[String]] = [
         ["hypo", "hyper"], ["inter", "intra", "extra"], ["macro", "micro"], ["oxy", "deoxy"], ["endo", "exo"], ["blast", "clast"],
         ["philic", "phobic"], ["philia", "phobia"], ["phile", "phobe"], ["tropic", "trophic"], ["anabol", "catabol"], ["apo", "holo"],
+        // Chemical groups and bonds between carbons.
+        ["anoic", "enoic", "ynoic"], ["anoate", "enoate"], ["anoyl", "enoyl"], ["amide", "amine", "imide", "imine"], ["amido", "amino", "imido", "imino"],
+        ["methyl", "ethyl"], ["hydroxy", "hydro", "peroxy"], ["carboxy", "carbonyl"], ["gluco", "glyco"], ["hemi", "hemo", "homo"],
     ]
-    private static let opposingPrefixes: [[String]] = [["di", "tri"], ["de", "re"], ["ex", "in"], ["ex", "im"]]
+    private static let opposingPrefixes: [[String]] = [
+        ["de", "re"], ["ex", "in"], ["ex", "im"], ["pico", "nano", "micro", "milli", "centi", "deci", "kilo", "mega", "giga"],
+        [
+            "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+            "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand",
+        ],
+    ]
+    /// How many of a group: "phosphodiester" and "hexadecanoic". They count at the start of a word, or before another word.
+    private static let amounts = ["mono", "di", "bi", "tri", "tetra", "penta", "hexa", "hepta", "octa", "nona", "deca", ""]
     /// An enzyme and its sugar, bonds between carbons, ions, and nucleosides and nucleotides.
-    private static let opposingEndings: [[String]] = [["ase", "ose"], ["ane", "ene", "yne"], ["ate", "ite", "ide"], ["oside", "otide"]]
+    private static let opposingEndings: [[String]] = [
+        ["ase", "ose"], ["ane", "ene", "yne"], ["ate", "ite", "ide"], ["ine", "ide"], ["oside", "otide"], ["anol", "anal", "anone"], ["yl", "ylene"],
+    ]
 
     /// The word with each opposing part exchanged. `asksWhenEven` is for parts whose loss leaves real doubt: "hyptonic".
-    private static func opposites(of word: String) -> [(word: String, asksWhenEven: Bool)] {
+    private func opposites(of word: String) -> [(word: String, asksWhenEven: Bool)] {
         var found: [(String, Bool)] = []
         func exchange(_ groups: [[String]], _ asks: Bool, _ range: (String) -> Range<String.Index>?) {
             for group in groups {
@@ -169,16 +189,20 @@ public struct TypedAnswers: Sendable {
                 }
             }
         }
-        exchange(opposing, true) { word.range(of: $0) }
-        exchange(opposingPrefixes, false) { word.range(of: $0, options: .anchored) }
+        exchange(Self.opposing, true) { word.range(of: $0) }
+        exchange(Self.opposingPrefixes, false) { word.range(of: $0, options: .anchored) }
+        exchange([Self.amounts], false) { amount in
+            guard !amount.isEmpty, let place = word.range(of: amount) else { return nil }
+            return place.lowerBound == word.startIndex || words.contains(String(word[place.upperBound...])) ? place : nil
+        }
         let stem = word.hasSuffix("s") ? word.dropLast() : word[...]
-        exchange(opposingEndings, false) { stem.range(of: $0, options: [.anchored, .backwards]) }
+        exchange(Self.opposingEndings, false) { stem.range(of: $0, options: [.anchored, .backwards]) }
         return found
     }
 
     /// "Unsaturated" and "saturated". A lost first "a" is more often a slip, so words like "asymmetric" are in `lookalikes`.
     private static func addsOrDropsPrefix(_ word: String, _ target: String) -> Bool {
-        ["un", "in", "im", "ir", "an", "de", "co"].contains { word == $0 + target || target == $0 + word } || (!target.hasPrefix("a") && word == "a" + target)
+        ["un", "in", "im", "ir", "an", "de", "co", "re", "non", "pre", "dis", "mis", "sub"].contains { word == $0 + target || target == $0 + word } || (!target.hasPrefix("a") && word == "a" + target)
     }
 
     /// Whether another term is at least as close to what was typed.
@@ -190,9 +214,15 @@ public struct TypedAnswers: Sendable {
         }
     }
 
+    /// Letters that each stand for something: a base sequence, a formula or an abbreviation. One letter off is something else.
+    private static func isCode(_ word: String) -> Bool {
+        word.allSatisfy { "acgtu".contains($0) } || !word.contains { "aeiouyαβγδω".contains($0) }
+            || ["nadph", "gapdh", "hmgcoa", "rcooh", "hcooh", "rconh", "rnapii"].contains(word)
+    }
+
     /// As in the amino acid deck: one mistake, or two in a long word. Short words and anything with a digit or sign have none.
     private static func allowance(_ word: String, _ target: String) -> Int {
-        guard word.allSatisfy(\.isLetter), target.allSatisfy(\.isLetter), min(word.count, target.count) > 4 else { return 0 }
+        guard word.allSatisfy(\.isLetter), target.allSatisfy(\.isLetter), min(word.count, target.count) > 4, !isCode(word), !isCode(target) else { return 0 }
         return min(word.count, target.count) >= 10 ? 2 : 1
     }
 
@@ -214,7 +244,10 @@ public struct TypedAnswers: Sendable {
                 if "+-".contains(last), next.isNumber, out.count == 1 || out[out.count - 2] == " " { continue }
                 if last.isNumber, "+-".contains(next), index + 2 == plain.count { continue }
             }
-            if character == " " || character == "-", next?.isNumber == true, endsInShortWord() { continue }
+            if character == " " || character == "-", next?.isNumber == true, endsInShortWord() {
+                // "x-4" is times −4, not "x4".
+                if character == " " || out != ["x"] { continue }
+            }
             out.append(character)
         }
         var result = String(out)
@@ -224,8 +257,33 @@ public struct TypedAnswers: Sendable {
         return result.replacing(#"(?<![^\s=<>≥≤~(])([+-]?(?:\d[\d.,]*|\.\d+)(?:×10)?(?:\^-?\d+)?)(?=[\p{L}°%])"#, with: "$1 ")
     }
 
+    /// The number in normalized text without what doesn't change it: "about", a zero at either end and a spelled-out unit.
+    /// `nil` for text that isn't a number. Compare two of these only for equality.
+    private static func value(_ text: String) -> String? {
+        let number = text.replacing(#"^(?:about|around|approximately|approx\.?|roughly|~|≈) ?(?=[+-]?\.?\d)"#, with: "")
+        guard number.range(of: #"^[+-]?\.?\d"#, options: .regularExpression) != nil else { return nil }
+        var value = number.replacing(#"(?<![\w.,])\.(?=\d)"#, with: "0.")
+            .replacing(#"(?<![\d.])(\d[\d,]*)\.0+(?![\d.])"#, with: "$1")
+            .replacing(#"(?<![\d.])(\d[\d,]*\.\d*[1-9])0+(?![\d.])"#, with: "$1")
+        // Most units are already symbols.
+        guard value.range(of: #"\p{L}{3}| uf| m s"#, options: .regularExpression) != nil else { return value }
+        for (pattern, symbol) in units { value = value.replacing(pattern, with: symbol) }
+        return value
+    }
+
+    /// Only units whose symbol means nothing else once capitals are gone: "cm" is also centimorgans, "m" molar, "n" normal and "d" days.
+    private static let units: [(pattern: String, symbol: String)] = [
+        ("kilojoules?", "kj"), ("joules?", "j"), ("kilocalories?", "kcal"), ("millivolts?", "mv"), ("electron[ -]?volts?", "ev"), ("volts?", "v"),
+        ("millilit(?:er|re)s?", "ml"), ("lit(?:er|re)s?", "l"), ("kilograms?", "kg"), ("grams?", "g"), ("ohms?", "ω"), ("microfarads?", "μf"), ("uf", "μf"),
+        ("atmospheres?", "atm"), ("per ?cent", "%"), ("degrees?", "°"),
+    ].map { (#"(?<=\d )"# + $0.0 + #"(?!\p{L})"#, $0.1) } + [
+        (#"(?<=\d )(?:meters?|metres?|m)(?: per |/)(?:seconds?|sec|s)$"#, "m/s"), (#"(?<=\d )m s(?:\^-1|-1|1)$"#, "m/s"),
+        (#"(?<=\d )(?:newtons?|n)(?: per |/)(?:coulombs?|c)$"#, "n/c"),
+        (#"(?<= l)(?: per |/)(?:minutes?|min)$"#, "/min"), (#"(?<= kj| kcal)(?: per |/)moles?$"#, "/mol"), (#"(?<= kj| kcal)[ ·]mol(?:\^-1|-1|1)$"#, "/mol"),
+    ]
+
     private static let sameCharacter: [Character: Character] = [
-        "−": "-", "–": "-", "‐": "-", "‑": "-", "’": "'", "′": "'", "∆": "δ", "µ": "μ",
+        "−": "-", "–": "-", "—": "-", "‐": "-", "‑": "-", "’": "'", "′": "'", "∆": "δ", "µ": "μ",
     ]
     private static let superscripts: [Character: Character] = Dictionary(uniqueKeysWithValues: zip("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ", "0123456789+-n"))
     private static let subscripts: [Character: Character] = Dictionary(uniqueKeysWithValues: zip("₀₁₂₃₄₅₆₇₈₉₊₋ₐ", "0123456789+-a"))
@@ -290,6 +348,57 @@ public struct TypedAnswers: Sendable {
         text.lowercased().split { !$0.isLetter }.map(String.init).filter { $0.count > 4 }
     }
 
+    /// Everyday words one or two letters from an answer. Not misspellings, so ask again.
+    package static let everyday: Set<String> = Set("""
+        abject abort acquiescence aerial agonal aired allege altruist amove amplicative anent annal annual anton apace application \
+        applicative argent aristae arriage article assistance baboo backyard bagger banishment barge barger belie bellow bender berth \
+        biases biographic biographical birch bites blandness blips bloody bloom bloop bobble bodier border bowling braid brail brainy \
+        braze brian bridged bridget bridle broiling bruin bruit bubble bugger burnishment cable calor capita capitol caption captivation \
+        cardo cardon carest cargo carlo carnal carob carousal carriage carson cartier carton casing cassation caution cello censer \
+        centralized chaped charnel chinks chore chucking chunky chunter clause claw clays clement clerically clipped clips cloture \
+        cobble cogon colate colorization compact complimentary conclave condemnation conditioner confiscation confiscatory conformist \
+        confutation congressional conjuration consecration conservatoire conservator consternation controller convolute cordon \
+        corrugation cosmically courter coward crane cranes crape crave crazy creative crept croup crusta cubeb cumber currier decree \
+        deferential deformational deformative delia della demotion depravation deprecation derive deter determinist dilection dinner \
+        disgracement displayed distracting diverting dividend doable docker docket dorty doublet douter draft ducks earned earning \
+        editing elative elections elector electorial electrician emption enforcement envelopment eradiation erectus estate exciting \
+        excommunication explicative fable factionalism factive factory falsie fandom farce fasten fatherland feaster federation fender \
+        filate finity fixture flange flaps flies flipper fontal footy foray forby forceps forge forky format formative formlessness \
+        foster fought fractionalism frolic froward fruity furnishment gable gainer gamba gammy gander gemma generalist generic gentes \
+        gibing ginger girth glaad glade gloss gobble grader grain grand grande grate grater grave greaser greeter grift grout gules \
+        gutturally hadden haired hairs haplessness harmlessness hatter headlessness hearty heedlessness hence henley henny henri hinter \
+        hobble hornlessness howard hullock humane hunks iconic identify imager imago implication implicative imprecision impressionist \
+        incense incrimination indiction inferential infirmation influencer infuriation instigative institutionalist instructive \
+        intensify interferer intern intersession interstation invent invented inverter invested investor issue jester jeter jigger \
+        jobble joist justificative kevin lament lance largess largo larker latest lation lawyer leapt leash legion lenten libration \
+        lifter lipped literal livery loaming lobed locum locust looming looping looting lumber lutation lyndon malar malice malik mamma \
+        manal manga manila manna manta mantic martial masher masker massive masted mastery matins matte matted matting mayer medicated \
+        meeter melter melvin menacement mender meteor meteors metier metro meyer midden minter minuet mirrory mirth misorder \
+        misplacement misplay mitigation mitre mohel moralization morganic motatory motel motherland mothery mounter mouther mullion \
+        multure muster mutter mylar mystification nation natter naught neath nester nicety nidal nifty nightward nobility nonattention \
+        norah norman norward notation notelessness notes nougat odium oligarch onion operationist orignal orion orographic ought ouster \
+        outed outre outride outsize paint paints pament partible pastern patents patio patrix patten pelta penetration penten percept \
+        perishment personating pester petals peter petre petrification phrase piercent player podium pointy poker polishment ponds \
+        popularization portor poser poster potation powder preceptor preceptual precess presentational priding prima primp print prints \
+        prior proceeding profanation profess programmer programmers projectional prompter protean protecting proteic prower prowess \
+        pubes pubescence publication publishment punitively putation pyramidale quadrupeds quadruplet quadruplex quantify quinoa rabid \
+        racist radium ranid ransom rapacity raped ratel realization reapplication reformational reformative refutation regents \
+        relationism relationist remittance remotion renascence render repay replay republication reputation resourced respective rester \
+        restrictive retribution revelation revered reverence reverie reversi reverso ridden ridding ridge ridges ridging rifty ringer \
+        rogation rotator rotor rulers saltator salutatory sapid sapor savour savoy scenter sculpturally seduction selflessness semen \
+        sender sensoria sequencer serialization serment sewen shapy shoal shook shree sighty singey sinkage sinker skate slayer sleek \
+        slinger slipped smatter smelt smock smother snape snock solation solitarily somers sought southerland spacer spacy speaks \
+        specialization speculation speedy spewed spice spied spock spoliation stagy stater stationery steed steven stinger stoker strass \
+        stratus stretchy striplet sturdy sublimed substantial substantiate substantival substantive succession sugary sunder supertonic \
+        surfaced swage swale swinger tabla tabled tablet tactic tasted tasty tatter teart tender terebral terror testification thank \
+        theocentric thereat therm thirsty thread threw throe thrombi timed tinner transducer transformer transfused transitive \
+        translucid transmissive transnational transportation tress trifle trink triolet tripe tripel triplication triply trippet trogger \
+        tuber tubers tumescence tunes twicer twigger twitter udder ultraviolent umber uncompleted undoer union upyard vague valor valued \
+        valuer vanishment vapid varietal vehicle veiling vender venerability veneration versicle violability violent vison vocalization \
+        volta volumed vortex votation vulture wabble wager warden watery wavey waxed waxen wealden willock winner winter wobbly womble \
+        wordlessness wrest yearning yester yodel
+        """.split(separator: " ").map(String.init))
+
     /// Real terms a small slip away from others on the exam, for when no card happens to use them.
     package static let lookalikes: [String] = """
         abduction adduction absorption adsorption adenine adenosine afferent efferent aerobic anaerobic aldose aldolase \
@@ -342,7 +451,20 @@ public struct TypedAnswers: Sendable {
         arachidic primase primate prophage prophase epistasis epistaxis hemizygous homozygous matrilineal patrilineal \
         matriarchy patriarchy matrilocal patrilocal isotope isotone hypokalemia hypocalcemia hypernatremia hyponatremia \
         hypercapnia hypocapnia inhibin inhibit aspartate aspartame nitrile nitrite nitride dextran dextrin \
-        plural pleural polyp motional oxide hydra glycal foliate unity
+        plural pleural polyp motional oxide hydra glycal foliate unity \
+        isotype isotypic isotropy fluorene cetyl allopathic allopathy holosteric lamination axion benzine carbinyl hydrogel \
+        hydroquinoline disubstitution digester diploe epitome glycose glycolide glucosidic glycosuria glycosuric gyrate hemodynamic \
+        hydrocyanide hyperbolic hypersonic myoelectric kinematic kinetic ligate megalocyte mesocardium mesothermal nucleate osteoclasis \
+        palpitate pancreatin stricture synoptic synopsis synopses triamine thiophosphate hyponymous homonymous keratogenic hepatogenic \
+        virial biliary cholesteryl contracture atopic hydrophobia hydrophobe electrolyte conductility inductive cytogenesis citrin \
+        venous vesicae fibrous fibrillation filtration titration interjection eternal euploid aneuploid haploid diploid triploid \
+        tetraploid polyploid myoglobinuria hemoglobinuria butyl propyl pentyl hexyl heptyl octyl benzyl sulfonate sulfinate phosphonate \
+        phosphine phosphatide glycinate glutathione gluconate glucuronate galacturonate denitrifying iodic halic chlor cistern amnion \
+        reification mineralized hydroiodic propionyl butyryl decanoic dodecanoic \
+        carbolate ketene coacervation euchromosome karyoplasmic neurin monovular phasmid polysomous theocentrism autokinesis hypokinesis \
+        subluxation oxidate lactid phagocytolysis plasmocyte hydrocyclic atonal azonal imbibition nevus nutation angulation cella tania \
+        amnia transportable tonal rotal sonification salinification reduplication triplicative codium glucine glutose astroblast \
+        hemicircular kinematically croton enantiomeride dioxime cyclane anomia quinoyl medullate chorda subligation sublevation
         """.split(separator: " ").map(String.init)
 }
 

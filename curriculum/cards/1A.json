@@ -145,7 +145,7 @@
       "kind": "typed",
       "prompt": "What is the net charge on most glycine molecules at pH 1? Give the sign and number.",
       "answer": "+1",
-      "accepted_answers": ["+1", "1+", "plus 1", "plus one", "positive 1", "positive one", "+1 charge"],
+      "accepted_answers": ["+1", "1+", "plus 1", "plus one", "positive 1", "positive one", "+1 charge", "+1 net charge"],
       "explanation": "At pH 1 the amino group is protonated (+1) and the carboxyl group is mostly protonated too (0).",
       "sources": ["os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points", "os_26-1-structures-of-amino-acids", "lt_3.01"]
     },
@@ -155,7 +155,7 @@
       "kind": "typed",
       "prompt": "What is the net charge on most glycine molecules at pH 12? Give the sign and number.",
       "answer": "-1",
-      "accepted_answers": ["-1", "−1", "1-", "minus 1", "minus one", "negative 1", "negative one", "1−", "-1 charge"],
+      "accepted_answers": ["-1", "−1", "1-", "minus 1", "minus one", "negative 1", "negative one", "1−", "-1 charge", "-1 net charge"],
       "explanation": "At pH 12 the amino group has lost its proton (0) and the carboxylate is negative (-1).",
       "sources": ["os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points", "os_26-1-structures-of-amino-acids", "lt_3.01"]
     },
@@ -196,7 +196,7 @@
       "kind": "typed",
       "prompt": "Estimate the net charge of the peptide Ala-Lys-Asp-Arg at pH 7, counting both ends. Give the sign and number.",
       "answer": "+1",
-      "accepted_answers": ["+1", "1+", "plus 1", "plus one", "positive 1", "positive one", "+1 charge"],
+      "accepted_answers": ["+1", "1+", "plus 1", "plus one", "positive 1", "positive one", "+1 charge", "+1 net charge"],
       "explanation": "N-terminus +1, Lys +1, Asp -1, Arg +1 and C-terminus -1 add up to +1.",
       "sources": ["os_26-1-structures-of-amino-acids", "os_26-4-peptides-and-proteins", "lt_3.01"],
       "core": true
@@ -506,7 +506,7 @@
       "kind": "typed",
       "prompt": "What is the charge on the heme iron ion that binds oxygen in hemoglobin?",
       "answer": "+2",
-      "accepted_answers": ["+2", "2+", "2", "two", "fe2+", "fe(ii)", "fe 2+", "ferrous", "ii", "iron(ii)", "plus 2", "plus two", "fe+2", "fe²⁺", "2⁺", "iron (ii)", "fe (ii)", "fe++", "ferrous iron", "+2 charge", "2+ charge"],
+      "accepted_answers": ["+2", "2+", "2", "two", "fe2+", "fe(ii)", "fe 2+", "ferrous", "ii", "iron(ii)", "plus 2", "plus two", "fe+2", "fe²⁺", "2⁺", "iron (ii)", "fe (ii)", "fe++", "ferrous iron", "+2 charge", "2+ charge", "iron II", "Fe II", "+2 net charge"],
       "explanation": "Each heme iron binds one O2, so one hemoglobin carries up to four.",
       "sources": ["os_18-3-erythrocytes"]
     },
