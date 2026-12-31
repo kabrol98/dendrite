@@ -1,19 +1,55 @@
 import DendriteCore
 import Foundation
 
-/// The pilot lesson. Its text and answer key are fixed, so it works offline.
-enum GeneExpressionLesson {
-    struct Step: Identifiable {
-        let item: ObjectiveItem
-        let prompt: String
-        let options: [(id: String, text: String)]
-        let hint: String
-        let whenRight: String
-        let whenWrong: String
-        var id: String { item.id }
+/// The lessons on the Tutor screen. The raw value is the setting each one's progress is saved under, so never change it.
+enum Lesson: String, CaseIterable {
+    case geneExpression = "lesson.gene_expression"
+    case operons = "lesson.operons"
+
+    var title: String {
+        switch self {
+        case .geneExpression: "Gene expression"
+        case .operons: "Operon control"
+        }
+    }
+    /// What the tutor is told the lesson covers.
+    var subject: String {
+        switch self {
+        case .geneExpression: title
+        case .operons: "bacterial operon control: negative or positive (repressor or activator), and inducible or repressible (what the small molecule does to transcription)"
+        }
+    }
+    var steps: [LessonStep] {
+        switch self {
+        case .geneExpression: [GeneExpressionLesson.question, GeneExpressionLesson.followUp]
+        case .operons: OperonLesson.steps
+        }
+    }
+}
+
+/// One question. Its text and answer key are fixed, so it works offline.
+struct LessonStep: Identifiable {
+    /// `reply` explains why this option is right or wrong.
+    typealias Option = (id: String, text: String, reply: String)
+    let item: ObjectiveItem
+    /// What to know before the question. Empty when the lesson sets the scene itself.
+    let scenario: String
+    let prompt: String
+    let options: [Option]
+    let hint: String
+    var id: String { item.id }
+
+    init(_ id: String, skill: String, key: String, scenario: String = "", prompt: String, options: [Option], hint: String) {
+        // The key and options are literals; a test builds every item.
+        item = try! ObjectiveItem(id: id, skill: skill, format: "choice", optionIDs: options.map(\.id), keyID: key)
+        (self.scenario, self.prompt, self.options, self.hint) = (scenario, prompt, options, hint)
     }
 
-    static let title = "Gene expression"
+    func reply(to option: String) -> String { options.first { $0.id == option }?.reply ?? "" }
+}
+
+/// The pilot lesson.
+enum GeneExpressionLesson {
     static let question = step(
         "lesson.gene_expression.abundance", skill: "mechanism", key: "no",
         prompt: "Must they have equal amounts of its protein?",
@@ -33,10 +69,9 @@ enum GeneExpressionLesson {
     private static func step(
         _ id: String, skill: String, key: String, prompt: String, options: [(id: String, text: String)], hint: String,
         whenRight: String, whenWrong: String
-    ) -> Step {
-        // The key and options are literals above; a test builds both items.
-        let item = try! ObjectiveItem(id: id, skill: skill, format: "choice", optionIDs: options.map(\.id), keyID: key)
-        return Step(item: item, prompt: prompt, options: options, hint: hint, whenRight: whenRight, whenWrong: whenWrong)
+    ) -> LessonStep {
+        LessonStep(id, skill: skill, key: key, prompt: prompt,
+                   options: options.map { ($0.id, $0.text, $0.id == key ? whenRight : whenWrong) }, hint: hint)
     }
 
     static func opening(_ style: TeachingStyle) -> String {
@@ -48,7 +83,7 @@ enum GeneExpressionLesson {
     }
 }
 
-/// Where the student is in the lesson. Saved after every step.
+/// Where the student is in a lesson. Saved after every step.
 struct LessonProgress: Codable, Equatable {
     /// The option chosen last for each item.
     var answers: [String: String] = [:]

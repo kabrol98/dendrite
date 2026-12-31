@@ -8,13 +8,13 @@ import Observation
     func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws
 }
 
-/// The lesson and its conversation. Every change is saved, so a relaunch resumes in place.
+/// One lesson and its conversation. Every change is saved, so a relaunch resumes in place.
 @MainActor @Observable
 final class TutorModel {
-    private static let progressKey = "lesson.gene_expression"
     static let maximumHistory = 20
     static let maximumDraft = 12_000
 
+    let lesson: Lesson
     private let study: StudyModel
     private let service: any TutorService
     private(set) var progress: LessonProgress
@@ -34,14 +34,15 @@ final class TutorModel {
     private var draftKey: String { "draft.\(progress.conversationID)" }
     var inkKey: String { "ink.lesson.\(progress.conversationID)" }
 
-    init(study: StudyModel, service: any TutorService) {
+    init(_ lesson: Lesson = .geneExpression, study: StudyModel, service: any TutorService) {
+        self.lesson = lesson
         self.study = study
         self.service = service
         generation = study.generation
-        let saved: LessonProgress? = study.load(Self.progressKey)
+        let saved: LessonProgress? = study.load(lesson.rawValue)
         progress = saved ?? LessonProgress()
         draft = ""
-        if saved == nil { study.save(Self.progressKey, progress) }
+        if saved == nil { study.save(lesson.rawValue, progress) }
         draft = study.load(draftKey) ?? ""
         messages = (try? study.store.messages(in: progress.conversationID)) ?? []
     }
@@ -93,10 +94,13 @@ final class TutorModel {
 
     private func change(_ edit: (inout LessonProgress) -> Void) {
         edit(&progress)
-        study.save(Self.progressKey, progress)
+        study.save(lesson.rawValue, progress)
     }
 
-    func answer(_ step: GeneExpressionLesson.Step, _ option: String) {
+    /// Steps answered correctly so far, counted from the first.
+    var solvedCount: Int { lesson.steps.prefix { progress.answers[$0.id] == $0.item.keyID }.count }
+
+    func answer(_ step: LessonStep, _ option: String) {
         let previous = progress.answers[step.id]
         guard previous != step.item.keyID, previous != option else { return }
         // A wrong answer shows the explanation, so a second try is assisted.
@@ -106,7 +110,7 @@ final class TutorModel {
         change { $0.answers[step.id] = option }
     }
 
-    func showHint(_ step: GeneExpressionLesson.Step) { change { $0.hinted.insert(step.id) } }
+    func showHint(_ step: LessonStep) { change { $0.hinted.insert(step.id) } }
 
     func showConnection() {
         change {
@@ -126,7 +130,7 @@ final class TutorModel {
         study.save(inkKey, nil as Data?)
         (messages, notice, screenshot) = ([], nil, nil)
         progress = LessonProgress()
-        study.save(Self.progressKey, progress)
+        study.save(lesson.rawValue, progress)
     }
 
     // MARK: Conversation
@@ -204,7 +208,7 @@ final class TutorModel {
         let preferences = study.preferences
         let notes = contextNotes
         return """
-        You are an MCAT study tutor in the app Dendrite. The current topic is \(GeneExpressionLesson.title).
+        You are an MCAT study tutor in the app Dendrite. The current topic is \(lesson.subject).
         \(preferences.style.modifier)
         Keep answers short, in plain text without Markdown or LaTeX. Give the direct answer at once when asked for it. \
         Offer at most one question to retrieve or apply an idea. If you are unsure, say so. \

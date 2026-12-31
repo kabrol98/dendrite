@@ -12,6 +12,7 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Student app, version 0.1 | Today, Tutor, Recall and Progress work. Runs on both iPads with live ChatGPT. | [App](../ios/README.md), [design notes](design/README.md) |
 | Core logic and storage | Used by the app; tested on macOS and in the simulator | [Package](../Packages/DendriteCore) |
 | Amino acid deck | 20 structures and 40 code cards. Fact-checked, but stays "pending human review" until the student has used it. | [Deck](../curriculum/amino_acids.json), [drawings](../curriculum/amino_acid_structures.json), [review sheet](../curriculum/amino_acids_review.md) |
+| Operon exercise | Six offline questions in Today and Tutor. Fact-checked, but stays "pending human review" until a person has reviewed it. | [Review sheet](operons-review.md) |
 | Backup export and import | Saving and restoring work on an iPad. Restoring after a reinstall has only been tried in the simulator, and restoring under another bundle ID is untested. | [Stored data](../ios/README.md#stored-data) |
 | TestFlight rehearsal | Not started; waiting on Apple Developer enrollment | [Task](tasks/001-release.md) |
 | CI | Runs the tests and an unsigned Release build on every pull request | [Workflow](../.github/workflows/tests.yml) |
@@ -80,7 +81,7 @@ python3 fixtures/check_amino_acids.py
 cd ios && ./test.sh
 ```
 
-Expect both checks to pass, 83 package tests and 94 app tests. No test contacts OpenAI.
+Expect both checks to pass, 83 package tests and 100 app tests. No test contacts OpenAI.
 
 ## Suggested skills
 
