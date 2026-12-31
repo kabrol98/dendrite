@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "2B",
+  "sources": [
+    {
+      "id": "os_bio_4_1",
+      "title": "Biology 2e, 4.1 Studying Cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+    },
+    {
+      "id": "os_bio_4_2",
+      "title": "Biology 2e, 4.2 Prokaryotic Cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
+    },
+    {
+      "id": "os_bio_7_1",
+      "title": "Biology 2e, 7.1 Energy in Living Systems",
+      "url": "https://openstax.org/books/biology-2e/pages/7-1-energy-in-living-systems"
+    },
+    {
+      "id": "os_bio_9_4",
+      "title": "Biology 2e, 9.4 Signaling in Single-Celled Organisms",
+      "url": "https://openstax.org/books/biology-2e/pages/9-4-signaling-in-single-celled-organisms"
+    },
+    {
+      "id": "os_bio_10_5",
+      "title": "Biology 2e, 10.5 Prokaryotic Cell Division",
+      "url": "https://openstax.org/books/biology-2e/pages/10-5-prokaryotic-cell-division"
+    },
+    {
+      "id": "os_bio_17_1",
+      "title": "Biology 2e, 17.1 Biotechnology",
+      "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
+    },
+    {
+      "id": "os_bio_21_1",
+      "title": "Biology 2e, 21.1 Viral Evolution, Morphology, and Classification",
+      "url": "https://openstax.org/books/biology-2e/pages/21-1-viral-evolution-morphology-and-classification"
+    },
+    {
+      "id": "os_bio_21_2",
+      "title": "Biology 2e, 21.2 Virus Infections and Hosts",
+      "url": "https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts"
+    },
+    {
+      "id": "os_bio_21_4",
+      "title": "Biology 2e, 21.4 Other Acellular Entities: Prions and Viroids",
+      "url": "https://openstax.org/books/biology-2e/pages/21-4-other-acellular-entities-prions-and-viroids"
+    },
+    {
+      "id": "os_bio_22_2",
+      "title": "Biology 2e, 22.2 Structure of Prokaryotes: Bacteria and Archaea",
+      "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+    },
+    {
+      "id": "os_bio_22_3",
+      "title": "Biology 2e, 22.3 Prokaryotic Metabolism",
+      "url": "https://openstax.org/books/biology-2e/pages/22-3-prokaryotic-metabolism"
+    },
+    {
+      "id": "os_bio_22_4",
+      "title": "Biology 2e, 22.4 Bacterial Diseases in Humans",
+      "url": "https://openstax.org/books/biology-2e/pages/22-4-bacterial-diseases-in-humans"
+    }
+  ],
+  "questions": [
+    {
+      "id": "2b.q.cells_from_a_mixture",
+      "topic": "cell_theory",
+      "subtopic": "Cells come from cells",
+      "prompt": "A group claims that living cells formed overnight in a sealed, sterile mix of proteins, lipids and DNA. Which idea in the cell theory does this claim challenge most directly?",
+      "options": {
+        "a": "Cells are the basic units of life",
+        "b": "Living things are made of cells",
+        "c": "New cells come from existing cells",
+        "d": "Cells hold DNA inside a nucleus"
+      },
+      "key": "c",
+      "hint": "The claim is about where the cells came from. Which statement deals with that?",
+      "explanation": "The cell theory says that new cells arise from existing ones, but here cells appear where none existed. The claim fits the other two ideas, since the result is still made of cells. A nucleus isn't part of the cell theory, and bacteria don't have one.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "2b.q.evidence_against_theory",
+      "topic": "cell_theory",
+      "subtopic": "Testing the theory",
+      "prompt": "Which discovery would most directly contradict the cell theory?",
+      "options": {
+        "a": "An organism whose whole body is a single cell",
+        "b": "A virus that multiplies only inside living cells",
+        "c": "A tissue in which some cells have two nuclei",
+        "d": "An organism that grows and reproduces but has no cells"
+      },
+      "key": "d",
+      "hint": "What does the theory say about every living thing? Look for a case that breaks it.",
+      "explanation": "The theory says that all living things consist of one or more cells. A living, reproducing organism with no cells would break that rule. A one-celled organism fits it. A virus has no cells, but it depends on a living cell to multiply, so it doesn't show life going on without cells.",
+      "sources": [
+        "os_bio_4_1",
+        "os_bio_21_1",
+        "os_bio_21_2"
+      ]
+    },
+    {
+      "id": "2b.q.watch_it_swim",
+      "topic": "cell_theory",
+      "subtopic": "Choosing a microscope",
+      "prompt": "A student wants to watch a single-celled organism swim and take in food over several minutes. Which microscope should they use?",
+      "options": {
+        "a": "A light microscope, because it shows the finest detail",
+        "b": "A light microscope, because the organism can stay alive",
+        "c": "A scanning electron microscope, because it shows the surface",
+        "d": "A transmission electron microscope, because it shows the inside"
+      },
+      "key": "b",
+      "hint": "What must be true of the organism throughout the observation?",
+      "explanation": "The organism has to be alive to swim and feed. Light microscopes can be used on living cells. Preparing a sample for an electron microscope kills it, and electrons need a vacuum. Electron microscopes show finer detail, but only in dead samples.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "2b.q.bigger_blur",
+      "topic": "cell_theory",
+      "subtopic": "Magnification and resolution",
+      "prompt": "Two particles in a cell lie 80 nm apart. A light microscope that can separate points 200 nm apart shows them as one blur. The image is then enlarged three times. What will be seen?",
+      "options": {
+        "a": "One larger blur",
+        "b": "Two separate particles",
+        "c": "Two particles that touch",
+        "d": "No particles at all"
+      },
+      "key": "a",
+      "hint": "Enlarging changes the size of the image. Does it add detail that the lens didn't capture?",
+      "explanation": "This microscope can't separate points closer than 200 nm, so the two particles merge into one spot. Enlarging makes that spot bigger but adds no detail. Seeing two particles needs better resolving power, such as that of an electron microscope.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "2b.q.folds_inside_mitochondria",
+      "topic": "cell_theory",
+      "subtopic": "Choosing a microscope",
+      "prompt": "A researcher wants to compare the folds of the inner membrane in mitochondria from two preserved tissues. Which method suits this best?",
+      "options": {
+        "a": "Scanning electron microscopy",
+        "b": "Light microscopy of living cells",
+        "c": "Light microscopy of stained cells",
+        "d": "Transmission electron microscopy"
+      },
+      "key": "d",
+      "hint": "Are the folds on the outside of the cell or within it? How fine is the detail?",
+      "explanation": "The folds are tiny and lie deep inside the cell. In transmission electron microscopy, the beam passes through the sample and shows fine internal structure. A scanning electron microscope mainly shows surfaces, and a light microscope can't show such small details clearly.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "2b.q.three_hours_later",
+      "topic": "bacterial_growth",
+      "subtopic": "Binary fission",
+      "prompt": "Fifty bacteria are placed in fresh broth, and each cell divides every 20 minutes. If none die, how many are there after 3 hours?",
+      "options": {
+        "a": "450",
+        "b": "900",
+        "c": "25,600",
+        "d": "51,200"
+      },
+      "key": "c",
+      "hint": "How many rounds of division fit into 3 hours, and what does each round do to the number?",
+      "explanation": "Three hours is 180 minutes, or 9 rounds of division. The number doubles each time, so there are 50 × 2⁹ = 50 × 512 = 25,600 cells. Multiplying 50 by 9 gives 450, but that treats growth as adding the same number each round.",
+      "sources": [
+        "os_bio_22_2",
+        "os_bio_10_5"
+      ]
+    },
+    {
+      "id": "2b.q.toxin_when_crowded",
+      "topic": "bacterial_growth",
+      "subtopic": "Quorum sensing",
+      "prompt": "A bacterium makes a toxin only when its cells are crowded. Sparse cells start making it when they are given filtered fluid from a crowded culture. What is the best explanation?",
+      "options": {
+        "a": "The fluid holds a signal that builds up as cells increase",
+        "b": "The fluid lacks nutrients, and hunger turns the genes on",
+        "c": "The fluid holds the toxin gene, which the cells take up",
+        "d": "The fluid holds cells that crowd the sparse culture"
+      },
+      "key": "a",
+      "hint": "What could the cells release that would tell them how many others are nearby?",
+      "explanation": "Many bacteria release signal molecules. When the cells are crowded, the signal reaches a level that turns certain genes on. Adding it to sparse cells makes them act as if they were crowded. They already have the toxin gene, since they make the toxin when crowded.",
+      "sources": [
+        "os_bio_9_4"
+      ]
+    },
+    {
+      "id": "2b.q.grows_in_the_dark",
+      "topic": "bacterial_growth",
+      "subtopic": "Energy and carbon sources",
+      "prompt": "A bacterium grows in the dark in water that contains only mineral salts, ammonia, oxygen and carbon dioxide. How does it get its energy and carbon?",
+      "options": {
+        "a": "Energy from an organic compound, carbon from CO₂",
+        "b": "Energy from an inorganic compound, carbon from CO₂",
+        "c": "Energy from light, carbon from an organic compound",
+        "d": "Energy and carbon both from an organic compound"
+      },
+      "key": "b",
+      "hint": "Go through what the water contains and rule out the sources that are missing.",
+      "explanation": "There is no light and no organic compound, so the energy must come from an inorganic one such as ammonia. CO₂ is the only carbon source. This way of living is called chemolithoautotrophy. Getting both energy and carbon from organic compounds is what animals do.",
+      "sources": [
+        "os_bio_22_3"
+      ]
+    },
+    {
+      "id": "2b.q.film_on_a_catheter",
+      "topic": "bacterial_growth",
+      "subtopic": "Biofilms",
+      "prompt": "An antibiotic kills a strain of bacteria floating in broth but not the same strain growing as a film on a catheter. When cells from the film are spread out in broth, the drug kills them again. What best explains the survival?",
+      "options": {
+        "a": "The film's cells gained a lasting mutation for resistance",
+        "b": "The film's sticky matrix and slow growth protected the cells",
+        "c": "The film's cells turned into a different species of bacteria",
+        "d": "The film's cells had no cell walls for the drug to act on"
+      },
+      "key": "b",
+      "hint": "The protection disappeared when the cells left the film. What does that rule out?",
+      "explanation": "In a film, a sticky matrix shields the cells, and slow growth makes them less sensitive to drugs that act on growing cells. Both protections are lost in broth. A lasting mutation would have stayed with the cells after they left the film.",
+      "sources": [
+        "os_bio_22_4"
+      ]
+    },
+    {
+      "id": "2b.q.nitrate_instead",
+      "topic": "bacterial_growth",
+      "subtopic": "Growth without oxygen",
+      "prompt": "A soil bacterium grows on a sugar that it can't ferment. Without oxygen, it grows only if nitrate is added, and the nitrate is chemically reduced. What is the nitrate doing?",
+      "options": {
+        "a": "Accepting electrons in place of oxygen",
+        "b": "Donating electrons in place of the sugar",
+        "c": "Supplying carbon in place of the sugar",
+        "d": "Releasing oxygen gas for the cell to breathe"
+      },
+      "key": "a",
+      "hint": "In normal respiration, what does oxygen do at the end of the chain?",
+      "explanation": "Electrons from the sugar must end up somewhere. In aerobic respiration, they go to oxygen. Here the nitrate is reduced, which means it gains electrons and takes that place. This is anaerobic respiration. Nitrate contains no carbon, and the sugar is still the electron donor.",
+      "sources": [
+        "os_bio_22_3",
+        "os_bio_7_1"
+      ]
+    },
+    {
+      "id": "2b.q.passes_a_fine_filter",
+      "topic": "bacterial_genetics",
+      "subtopic": "Gene transfer",
+      "prompt": "Two bacterial strains grow on either side of a filter whose pores are too small for bacteria. A gene still moves from one strain to the other, even with an enzyme present that destroys free DNA. What most likely carried it?",
+      "options": {
+        "a": "A pilus",
+        "b": "Naked DNA",
+        "c": "A dividing cell",
+        "d": "A bacteriophage"
+      },
+      "key": "d",
+      "hint": "Which carrier is small enough for the pores and also shields the DNA inside it?",
+      "explanation": "Phages are much smaller than bacteria, and their protein coat protects the DNA they carry from the enzyme. This kind of transfer is transduction. Naked DNA would have been destroyed. Transfer through a pilus needs the cells to touch, and the filter prevents that.",
+      "sources": [
+        "os_bio_22_2",
+        "os_bio_21_1"
+      ]
+    },
+    {
+      "id": "2b.q.donor_without_pili",
+      "topic": "bacterial_genetics",
+      "subtopic": "Conjugation",
+      "prompt": "A resistant strain passes its plasmid to a sensitive strain when the two are mixed. A mutant of the resistant strain has the same plasmid but can't make pili. What should happen when this mutant is mixed with the sensitive strain?",
+      "options": {
+        "a": "The sensitive strain becomes resistant more quickly",
+        "b": "The mutant loses its plasmid and its resistance",
+        "c": "The sensitive strain stays sensitive",
+        "d": "The mutant passes on its chromosome instead"
+      },
+      "key": "c",
+      "hint": "How do the two cells make contact before the DNA moves?",
+      "explanation": "In conjugation, a pilus brings the two cells together and DNA passes from one to the other. Without pili, the mutant can't make that connection, so its plasmid stays where it is. The mutant itself stays resistant, because it still has the plasmid.",
+      "sources": [
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "2b.q.survivors_from_one_cell",
+      "topic": "bacterial_genetics",
+      "subtopic": "Mutation and selection",
+      "prompt": "A single antibiotic-sensitive bacterium grows into a population of a billion cells. When the drug is added, a few dozen cells survive and multiply. Where did the resistance most likely come from?",
+      "options": {
+        "a": "Changes that each cell made in response to the drug",
+        "b": "Recombination between the two parents of each cell",
+        "c": "Resistance that the first cell had and most cells lost",
+        "d": "Random mutations that arose as the population grew"
+      },
+      "key": "d",
+      "hint": "Division by fission makes clones. What can still make a few cells different?",
+      "explanation": "Copying DNA a billion times makes some errors, and a few of them happen to give resistance. The drug kills the rest, so the resistant cells take over. The drug selects cells that already differ. Bacteria divide by fission, so a cell doesn't have two parents.",
+      "sources": [
+        "os_bio_22_4",
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "2b.q.resistance_fades",
+      "topic": "bacterial_genetics",
+      "subtopic": "Plasmids",
+      "prompt": "A resistant strain is grown for many generations without antibiotic. Most cells become sensitive, but they still grow well and their chromosome is unchanged. What is the best explanation?",
+      "options": {
+        "a": "The resistance gene was on the chromosome and was switched off",
+        "b": "The resistance gene was needed for growth without the drug",
+        "c": "The resistance gene was on a plasmid that many cells lost",
+        "d": "The resistance gene was destroyed by the missing antibiotic"
+      },
+      "key": "c",
+      "hint": "Where else besides the chromosome can a bacterium keep genes?",
+      "explanation": "Plasmids are separate from the chromosome and often carry helpful extra genes, such as those for resistance. Cells can live without one when the drug is absent, so cells that lose it aren't at a disadvantage. If the gene were needed for growth, the sensitive cells would do poorly.",
+      "sources": [
+        "os_bio_22_2",
+        "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "2b.q.toxin_after_infection",
+      "topic": "bacterial_genetics",
+      "subtopic": "Prophages",
+      "prompt": "A harmless bacterium is infected by a phage and survives. From then on, it and all its descendants make a toxin. What most likely happened?",
+      "options": {
+        "a": "The phage's coat proteins stayed in the cell and act as the toxin",
+        "b": "The phage's DNA joined the chromosome and brought a toxin gene",
+        "c": "The phage entered the lytic cycle and released a toxin",
+        "d": "The phage's DNA was destroyed, and the damage made a toxin"
+      },
+      "key": "b",
+      "hint": "The change is passed on at every division, and the cell didn't burst. What does that say about the phage's DNA?",
+      "explanation": "Some phages insert their DNA into the host chromosome instead of killing the cell. The inserted DNA is copied at each division, so all the descendants inherit any gene it carries. Coat proteins would be diluted as the cells divide. In the lytic cycle, the cell would burst.",
+      "sources": [
+        "os_bio_21_2"
+      ]
+    },
+    {
+      "id": "2b.q.rna_alone",
+      "topic": "viruses",
+      "subtopic": "RNA viruses",
+      "prompt": "Purified RNA from virus A, with no protein, makes new viruses when put into a cell. Purified RNA from virus B doesn't. Both are single-stranded RNA viruses that don't use DNA. What best explains the difference?",
+      "options": {
+        "a": "RNA from A can be translated directly, but RNA from B can't",
+        "b": "RNA from A is copied into DNA first, but RNA from B isn't",
+        "c": "RNA from A carries its own ribosomes, but RNA from B doesn't",
+        "d": "RNA from A needs a receptor, but RNA from B doesn't"
+      },
+      "key": "a",
+      "hint": "What must a cell be able to do with the RNA before any viral protein exists?",
+      "explanation": "RNA from A works as mRNA, so ribosomes can make viral proteins from it at once, including the enzyme that copies RNA. RNA from B is complementary to mRNA, so it must be copied first. Cells lack the enzyme for that, and it was removed along with the virus's proteins.",
+      "sources": [
+        "os_bio_21_1"
+      ]
+    },
+    {
+      "id": "2b.q.drug_after_integration",
+      "topic": "viruses",
+      "subtopic": "Retroviruses",
+      "prompt": "A drug blocks reverse transcriptase. It is given to cells that a retrovirus infected several days ago. The viral DNA is already in their chromosomes. What should happen?",
+      "options": {
+        "a": "These cells stop making viruses, but new cells aren't protected",
+        "b": "These cells can still make viruses, but new cells are protected",
+        "c": "These cells stop making viruses, and new cells are protected",
+        "d": "These cells can still make viruses, and new cells aren't protected"
+      },
+      "key": "b",
+      "hint": "At which point in the cycle is the blocked enzyme needed? Have these cells passed it?",
+      "explanation": "Reverse transcriptase copies viral RNA into DNA early in infection. In these cells that step is finished, and the host's own enzymes can transcribe the inserted DNA. A newly entered virus still needs the enzyme, so the drug prevents infection of other cells.",
+      "sources": [
+        "os_bio_21_2",
+        "os_bio_21_1"
+      ]
+    },
+    {
+      "id": "2b.q.soap_and_viruses",
+      "topic": "viruses",
+      "subtopic": "Viral envelopes",
+      "prompt": "Mild soap dissolves lipid membranes but leaves proteins intact. It stops virus X from infecting cells but has no effect on virus Y. What is the best explanation?",
+      "options": {
+        "a": "X has an envelope that it needs to attach, and Y has none",
+        "b": "Y has an envelope that shields it, and X has none",
+        "c": "X has a DNA genome that soap dissolves, and Y has RNA",
+        "d": "Y has its own ribosomes for repair, and X has none"
+      },
+      "key": "a",
+      "hint": "Which part of a virus could be made of lipid, and what is embedded in it?",
+      "explanation": "Some viruses are wrapped in a membrane taken from the host cell, and the proteins they use to attach are embedded in it. Soap removes the membrane along with those proteins. A virus with only a protein coat isn't harmed. An envelope makes a virus more fragile, not less.",
+      "sources": [
+        "os_bio_21_1"
+      ]
+    },
+    {
+      "id": "2b.q.quiet_culture_bursts",
+      "topic": "viruses",
+      "subtopic": "Phage life cycles",
+      "prompt": "A bacterial culture has grown normally for weeks. After brief exposure to a DNA-damaging chemical, many cells burst and release phages. No phages had been added. What is the best explanation?",
+      "options": {
+        "a": "Phages formed from pieces of the damaged bacterial chromosome",
+        "b": "Phages in the broth were triggered to start the lysogenic cycle",
+        "c": "The chemical dissolved the cell walls and let the phages in",
+        "d": "Phage DNA in the chromosome was triggered to start the lytic cycle"
+      },
+      "key": "d",
+      "hint": "Where could phage DNA have been hiding while the cells grew normally?",
+      "explanation": "A phage can insert its DNA into the bacterial chromosome, where it is copied for generations without harm. Stress can make it leave the chromosome and start the lytic cycle, which makes new phages and bursts the cell. In the lysogenic cycle, the cells wouldn't burst.",
+      "sources": [
+        "os_bio_21_2"
+      ]
+    },
+    {
+      "id": "2b.q.enzyme_test_on_agent",
+      "topic": "viruses",
+      "subtopic": "Prions",
+      "prompt": "An agent that causes brain disease can be passed between animals. It stays infectious after its DNA and RNA are destroyed, but not after its proteins are destroyed. How does it most likely spread through the brain?",
+      "options": {
+        "a": "It uses the cell's ribosomes to translate its genes",
+        "b": "It inserts its genes into the chromosomes of brain cells",
+        "c": "It makes normal copies of a protein take on its abnormal shape",
+        "d": "It divides by fission inside the brain cells"
+      },
+      "key": "c",
+      "hint": "Without nucleic acid, the agent has no genes. What could it act on that the brain already makes?",
+      "explanation": "An infectious agent made only of protein is a prion. It is a misfolded form of a protein that brain cells normally make, and it converts normal copies to the abnormal shape. Viruses and bacteria both need nucleic acid, so destroying it would have stopped them.",
+      "sources": [
+        "os_bio_21_4"
+      ]
+    },
+    {
+      "id": "2b.q.drug_spares_archaea",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Cell walls",
+      "prompt": "A drug kills growing bacteria by blocking the cross-links in peptidoglycan. It doesn't harm archaea growing in the same dish. What is the best explanation?",
+      "options": {
+        "a": "Archaeal cells have no plasma membrane",
+        "b": "Archaeal cells keep their DNA in a nucleus",
+        "c": "Archaeal ribosomes don't bind the drug",
+        "d": "Archaeal cell walls don't contain peptidoglycan"
+      },
+      "key": "d",
+      "hint": "Does each group have the structure that the drug attacks?",
+      "explanation": "The drug works only on cells that build peptidoglycan. Bacterial walls contain it, but the walls of archaea are made of other materials. Archaea do have a plasma membrane, and like bacteria they have no nucleus. Ribosomes don't matter here, because the drug acts on the wall.",
+      "sources": [
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "2b.q.outer_membrane_barrier",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Gram-positive and Gram-negative",
+      "prompt": "A large antibiotic that acts on peptidoglycan kills Gram-positive bacteria but not Gram-negative ones. When the outer membrane is damaged, the Gram-negative cells die too. Why did they survive before?",
+      "options": {
+        "a": "Their outer membrane kept the drug from reaching the wall",
+        "b": "Their thick peptidoglycan layer soaked up all of the drug",
+        "c": "Their walls contain no peptidoglycan for the drug to act on",
+        "d": "Their capsule made an enzyme that broke down the drug"
+      },
+      "key": "a",
+      "hint": "What changed when the cells became sensitive, and what lies beneath that structure?",
+      "explanation": "Gram-negative cells have a thin peptidoglycan wall covered by an outer membrane. The drug works once that membrane is damaged, so the wall was a possible target all along and the membrane was blocking the way. The thick peptidoglycan layer is found in Gram-positive cells.",
+      "sources": [
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "2b.q.wider_sphere",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Cell size",
+      "prompt": "A spherical cell grows from 2 µm to 6 µm in diameter without changing shape. What happens to its ratio of surface area to volume?",
+      "options": {
+        "a": "It falls to one third",
+        "b": "It falls to one ninth",
+        "c": "It stays the same",
+        "d": "It rises to three times"
+      },
+      "key": "a",
+      "hint": "Surface area and volume grow with different powers of the radius. Which grows faster?",
+      "explanation": "The radius becomes 3 times larger, so the surface area becomes 9 times larger and the volume 27 times larger. The ratio changes by 9/27 = 1/3. Each part of the cell now has less membrane to supply it, which is one reason cells stay small.",
+      "sources": [
+        "os_bio_4_2"
+      ]
+    },
+    {
+      "id": "2b.q.name_the_domain",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Bacteria and archaea",
+      "prompt": "A newly found microbe has no nucleus and a circular chromosome. Its membrane lipids are joined to glycerol by ether bonds, and it has several kinds of RNA polymerase. Where does it belong?",
+      "options": {
+        "a": "Bacteria",
+        "b": "Eukarya",
+        "c": "Archaea",
+        "d": "None of the three domains"
+      },
+      "key": "c",
+      "hint": "Two of these features only rule out eukaryotes. What do the other two tell you?",
+      "explanation": "Having no nucleus shows that the microbe is a prokaryote. Ether-linked lipids and several RNA polymerases are typical of archaea. Bacteria have ester-linked lipids and a single RNA polymerase. A circular chromosome doesn't help, because it is common in both groups.",
+      "sources": [
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "2b.q.wall_removed",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Cell walls",
+      "prompt": "An enzyme digests the cell walls of living bacteria. The cells burst in pure water but stay whole in a sugar solution about as concentrated as their cytoplasm. What does this show about the wall?",
+      "options": {
+        "a": "It keeps water from crossing the plasma membrane",
+        "b": "It keeps the cell from bursting when water enters",
+        "c": "It pumps extra water out of the cytoplasm",
+        "d": "It supplies sugar that balances the cytoplasm"
+      },
+      "key": "b",
+      "hint": "Which way does water move in each solution, and what normally holds against the pressure?",
+      "explanation": "Cytoplasm has a lot of dissolved material, so water enters cells placed in pure water. A wall normally withstands the pressure. Without it, the membrane stretches until it breaks. In the sugar solution, little net water enters, so the missing wall doesn't matter. Water can cross the wall.",
+      "sources": [
+        "os_bio_22_2"
+      ]
+    }
+  ]
+}

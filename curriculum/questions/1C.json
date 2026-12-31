@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "1C",
+  "sources": [
+    {
+      "id": "os_ap_28_7",
+      "title": "Anatomy and Physiology 2e, 28.7 Patterns of Inheritance",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-7-patterns-of-inheritance"
+    },
+    {
+      "id": "os_bio_11_1",
+      "title": "Biology 2e, 11.1 The Process of Meiosis",
+      "url": "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+    },
+    {
+      "id": "os_bio_12_1",
+      "title": "Biology 2e, 12.1 Mendel’s Experiments and the Laws of Probability",
+      "url": "https://openstax.org/books/biology-2e/pages/12-1-mendels-experiments-and-the-laws-of-probability"
+    },
+    {
+      "id": "os_bio_12_2",
+      "title": "Biology 2e, 12.2 Characteristics and Traits",
+      "url": "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+    },
+    {
+      "id": "os_bio_12_3",
+      "title": "Biology 2e, 12.3 Laws of Inheritance",
+      "url": "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance"
+    },
+    {
+      "id": "os_bio_13_1",
+      "title": "Biology 2e, 13.1 Chromosomal Theory and Genetic Linkage",
+      "url": "https://openstax.org/books/biology-2e/pages/13-1-chromosomal-theory-and-genetic-linkage"
+    },
+    {
+      "id": "os_bio_13_2",
+      "title": "Biology 2e, 13.2 Chromosomal Basis of Inherited Disorders",
+      "url": "https://openstax.org/books/biology-2e/pages/13-2-chromosomal-basis-of-inherited-disorders"
+    },
+    {
+      "id": "os_bio_14_1",
+      "title": "Biology 2e, 14.1 Historical Basis of Modern Understanding",
+      "url": "https://openstax.org/books/biology-2e/pages/14-1-historical-basis-of-modern-understanding"
+    },
+    {
+      "id": "os_bio_14_6",
+      "title": "Biology 2e, 14.6 DNA Repair",
+      "url": "https://openstax.org/books/biology-2e/pages/14-6-dna-repair"
+    },
+    {
+      "id": "os_bio_18_1",
+      "title": "Biology 2e, 18.1 Understanding Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/18-1-understanding-evolution"
+    },
+    {
+      "id": "os_bio_18_2",
+      "title": "Biology 2e, 18.2 Formation of New Species",
+      "url": "https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species"
+    },
+    {
+      "id": "os_bio_19_1",
+      "title": "Biology 2e, 19.1 Population Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/19-1-population-evolution"
+    },
+    {
+      "id": "os_bio_19_2",
+      "title": "Biology 2e, 19.2 Population Genetics",
+      "url": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics"
+    },
+    {
+      "id": "os_bio_19_3",
+      "title": "Biology 2e, 19.3 Adaptive Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution"
+    },
+    {
+      "id": "os_bio_21_2",
+      "title": "Biology 2e, 21.2 Virus Infections and Hosts",
+      "url": "https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts"
+    },
+    {
+      "id": "os_org_26_4",
+      "title": "Organic Chemistry, 26.4 Peptides and Proteins",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-4-peptides-and-proteins"
+    }
+  ],
+  "questions": [
+    {
+      "id": "1c.q.mixed_virus",
+      "topic": "dna_as_genetic_material",
+      "subtopic": "Genetic information",
+      "prompt": "Researchers build a virus with the protein coat of strain X and the nucleic acid of strain Y. It infects cells and new viruses are released. What will the new viruses have?",
+      "options": {
+        "a": "The coat and nucleic acid of strain Y",
+        "b": "The coat and nucleic acid of strain X",
+        "c": "The coat of X and nucleic acid of Y",
+        "d": "The coat of Y and nucleic acid of X"
+      },
+      "key": "a",
+      "hint": "Inside the host cell, what is used as the instructions for building new coats?",
+      "explanation": "Viral nucleic acid is copied in the host and also directs the making of coat proteins. The instructions here all come from strain Y, so both parts of the new viruses are strain Y. The X coat only helps the first virus deliver its contents. It isn't copied.",
+      "sources": [
+        "os_bio_14_1",
+        "os_bio_21_2"
+      ]
+    },
+    {
+      "id": "1c.q.carbon_label",
+      "topic": "dna_as_genetic_material",
+      "subtopic": "Labeling experiments",
+      "prompt": "A student wants to learn whether a bacterial virus passes protein or DNA into its host. The student plans to label the viruses with radioactive carbon and look for radioactivity inside the cells. What is the main flaw?",
+      "options": {
+        "a": "Carbon is in neither molecule, so the cells can't become labeled",
+        "b": "Carbon is only in protein, so labeled DNA would be missed",
+        "c": "Carbon is in both molecules, so the label can't tell them apart",
+        "d": "Carbon is only in DNA, so labeled protein would be missed"
+      },
+      "key": "c",
+      "hint": "If the cells become radioactive, what would the student be able to conclude?",
+      "explanation": "Protein and DNA are both built on carbon, so radioactivity in the cells could have come from either one. A useful label marks only one of them. Phosphorus is found in DNA but not protein, and sulfur is found in some amino acids but not in DNA.",
+      "sources": [
+        "os_bio_14_1",
+        "os_org_26_4"
+      ]
+    },
+    {
+      "id": "1c.q.enzyme_added_late",
+      "topic": "dna_as_genetic_material",
+      "subtopic": "Transformation",
+      "prompt": "DNA from drug-resistant bacteria is mixed with sensitive bacteria. In tube 1, a DNA-destroying enzyme that can't enter cells is added at once. In tube 2, it is added an hour later. Resistant colonies grow only from tube 2. Why?",
+      "options": {
+        "a": "By then, the enzyme had turned into a protein for resistance",
+        "b": "By then, the DNA had been turned into protein in the medium",
+        "c": "By then, the cells had become resistant to the enzyme itself",
+        "d": "By then, some cells had taken up the DNA and were using it"
+      },
+      "key": "d",
+      "hint": "Where was the DNA in each tube when the enzyme arrived?",
+      "explanation": "The enzyme destroys DNA in the medium but can't touch DNA that is already inside a cell. In tube 2, some cells had an hour to take up the resistance gene. Tube 1 shows that the DNA itself was needed, because destroying it right away prevented the change.",
+      "sources": [
+        "os_bio_14_1"
+      ]
+    },
+    {
+      "id": "1c.q.not_a_simple_repeat",
+      "topic": "dna_as_genetic_material",
+      "subtopic": "Base composition",
+      "prompt": "DNA was once thought to be too simple to carry information, as if the same four-base unit were repeated over and over. Which finding argues most directly against that idea?",
+      "options": {
+        "a": "The proportions of the four bases are the same in all tissues of one person",
+        "b": "The proportions of the four bases differ between species",
+        "c": "The amount of phosphorus in DNA is high in every species",
+        "d": "The amount of adenine equals the amount of thymine in every species"
+      },
+      "key": "b",
+      "hint": "If the same four-base unit were repeated, how much of each base would every DNA sample have?",
+      "explanation": "A repeated four-base unit would give every sample 25% of each base. Finding proportions that aren't equal, and that vary from species to species, rules that out. Equal adenine and thymine doesn't help, because a simple repeat would also have equal amounts of them.",
+      "sources": [
+        "os_bio_14_1"
+      ]
+    },
+    {
+      "id": "1c.q.descendants_keep_trait",
+      "topic": "dna_as_genetic_material",
+      "subtopic": "Transformation",
+      "prompt": "Pale bacteria are mixed with an extract of dead, brightly colored bacteria. A few become colored, and their descendants stay colored for hundreds of generations without more extract. Which conclusion is best supported?",
+      "options": {
+        "a": "The cells gained enough pigment to share among their descendants",
+        "b": "The cells were revived from the dead bacteria in the extract",
+        "c": "The cells gained instructions that are copied when they divide",
+        "d": "The cells had their own DNA replaced by protein from the extract"
+      },
+      "key": "c",
+      "hint": "After hundreds of divisions, how much of the original material from the extract would each cell still have?",
+      "explanation": "A fixed supply of pigment would be diluted by half at every division and would soon be gone. For the color to last, the cells must have received something that is copied and passed on. That is how DNA taken up from outside can change a cell and its descendants.",
+      "sources": [
+        "os_bio_14_1"
+      ]
+    },
+    {
+      "id": "1c.q.medium_by_long",
+      "topic": "mendelian_genetics",
+      "subtopic": "Incomplete dominance",
+      "prompt": "In a fish, a cross between long-finned and finless parents gives only medium-finned young. One of these medium-finned fish is crossed with a long-finned fish. What young are expected?",
+      "options": {
+        "a": "All medium-finned, like the first cross",
+        "b": "Three quarters long-finned and one quarter finless",
+        "c": "One quarter long-finned, half medium-finned and one quarter finless",
+        "d": "Half medium-finned and half long-finned"
+      },
+      "key": "d",
+      "hint": "Give the medium fish a genotype. Which alleles can each parent hand on?",
+      "explanation": "The in-between look shows that a medium-finned fish carries one allele of each kind. Its long-finned partner can pass on only the long allele, so half the young get two long alleles and half get one of each. The 1:2:1 pattern would need two medium-finned parents.",
+      "sources": [
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "1c.q.healthy_sibling_carrier",
+      "topic": "mendelian_genetics",
+      "subtopic": "Probability in families",
+      "prompt": "A child has an autosomal recessive disorder. Neither parent has it. The child's older sibling is known to be healthy. What is the probability that this sibling is a carrier?",
+      "options": {
+        "a": "1/4",
+        "b": "1/2",
+        "c": "2/3",
+        "d": "3/4"
+      },
+      "key": "c",
+      "hint": "Knowing that the sibling is healthy removes one genotype. What is left?",
+      "explanation": "Both parents must be carriers, so their children are expected in the ratio 1 AA : 2 Aa : 1 aa. The healthy sibling can't be aa. Of the three remaining equal chances, two are Aa, which gives 2/3. An answer of 1/2 is the chance before we know the sibling is healthy.",
+      "sources": [
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "1c.q.two_to_one_litters",
+      "topic": "mendelian_genetics",
+      "subtopic": "Lethal alleles",
+      "prompt": "Short-tailed mice are crossed with each other many times. About two thirds of the young born are short-tailed and one third are long-tailed. Litters are about a quarter smaller than usual. What best explains this?",
+      "options": {
+        "a": "Embryos with two long-tail alleles die before birth",
+        "b": "Embryos with two short-tail alleles die before birth",
+        "c": "Embryos with one allele of each kind die before birth",
+        "d": "Embryos die at random, whatever alleles they carry"
+      },
+      "key": "b",
+      "hint": "Start with the ratio you would expect from two carriers. Which group would have to be missing?",
+      "explanation": "Two mice with one allele of each kind should give 1 short-short : 2 short-long : 1 long-long. If the short-short embryos die, 2 short-tailed to 1 long-tailed remain and a quarter of the litter is lost. Random deaths would shrink litters without changing the 3:1 ratio of short to long.",
+      "sources": [
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "1c.q.three_gene_cross",
+      "topic": "mendelian_genetics",
+      "subtopic": "Independent assortment",
+      "prompt": "Three genes assort independently, and each has a completely dominant allele. In the cross AaBbCc × aaBbCC, what fraction of offspring should show all three dominant traits?",
+      "options": {
+        "a": "1/8",
+        "b": "9/32",
+        "c": "3/8",
+        "d": "27/64"
+      },
+      "key": "c",
+      "hint": "Treat each gene as its own small cross, then combine the answers.",
+      "explanation": "Aa × aa gives the dominant trait in 1/2 of offspring, Bb × Bb in 3/4, and Cc × CC in all of them. Multiplying gives 1/2 × 3/4 × 1 = 3/8. The value 27/64 would apply if both parents were heterozygous for all three genes.",
+      "sources": [
+        "os_bio_12_1",
+        "os_bio_12_3"
+      ]
+    },
+    {
+      "id": "1c.q.type_o_child",
+      "topic": "mendelian_genetics",
+      "subtopic": "Codominance",
+      "prompt": "A parent with type A blood and a parent with type B blood have a child with type O blood. What is the probability that their next child has type AB blood?",
+      "options": {
+        "a": "0",
+        "b": "1/4",
+        "c": "1/2",
+        "d": "3/4"
+      },
+      "key": "b",
+      "hint": "What does the first child tell you about each parent's second allele?",
+      "explanation": "A type O child has two i alleles, one from each parent, so the parents are Iᴬi and Iᴮi. Each combination has a 1/4 chance, and only Iᴬ with Iᴮ gives type AB. The first child reveals the parents' genotypes but doesn't change the odds for the next one.",
+      "sources": [
+        "os_ap_28_7"
+      ]
+    },
+    {
+      "id": "1c.q.nine_percent_recessive",
+      "topic": "genetic_analysis",
+      "subtopic": "Hardy-Weinberg",
+      "prompt": "In a population at Hardy-Weinberg equilibrium, 9% of people show a recessive trait controlled by one gene with two alleles. What percentage are heterozygous?",
+      "options": {
+        "a": "21%",
+        "b": "42%",
+        "c": "49%",
+        "d": "91%"
+      },
+      "key": "b",
+      "hint": "What does the 9% stand for in the equation: an allele, or a pair of alleles?",
+      "explanation": "People with the recessive trait have two recessive alleles, so q² = 0.09 and q = 0.3. Then p = 0.7, and 2pq = 2 × 0.7 × 0.3 = 0.42. Forgetting the 2 gives 21%. The value 49% is p², the homozygous dominant group.",
+      "sources": [
+        "os_bio_19_1"
+      ]
+    },
+    {
+      "id": "1c.q.order_three_genes",
+      "topic": "genetic_analysis",
+      "subtopic": "Gene mapping",
+      "prompt": "Three genes on one chromosome recombine at these frequencies: A and B, 8%; B and C, 13%; A and C, 5%. What is their order?",
+      "options": {
+        "a": "B – A – C",
+        "b": "A – B – C",
+        "c": "A – C – B",
+        "d": "The order can't be determined"
+      },
+      "key": "a",
+      "hint": "Which two genes must be at the ends?",
+      "explanation": "Recombination frequency reflects distance, so the pair with the largest value, B and C, lies at the ends. A sits between them, and the shorter distances add up: 8 + 5 = 13. If B were in the middle, A and C would recombine the most.",
+      "sources": [
+        "os_bio_13_1"
+      ]
+    },
+    {
+      "id": "1c.q.test_cross_counts",
+      "topic": "genetic_analysis",
+      "subtopic": "Recombination frequency",
+      "prompt": "A plant with AB on one chromosome and ab on the other is crossed with an aabb plant. The offspring are 412 AaBb, 408 aabb, 88 Aabb and 92 aaBb. How far apart are the genes?",
+      "options": {
+        "a": "9 map units",
+        "b": "18 map units",
+        "c": "41 map units",
+        "d": "82 map units"
+      },
+      "key": "b",
+      "hint": "Which offspring carry a combination that wasn't on either of the first plant's chromosomes?",
+      "explanation": "Aabb and aaBb come from recombinant gametes. They number 88 + 92 = 180 out of 1,000, or 18%, which is 18 map units. Using only one recombinant class gives about 9, and using the parental types gives 82.",
+      "sources": [
+        "os_bio_13_1"
+      ]
+    },
+    {
+      "id": "1c.q.too_few_heterozygotes",
+      "topic": "genetic_analysis",
+      "subtopic": "Hardy-Weinberg",
+      "prompt": "Out of 100 plants, 40 are AA, 20 are Aa and 40 are aa. What do these numbers suggest?",
+      "options": {
+        "a": "Heterozygotes are rarer than expected, so mating may not be random",
+        "b": "Heterozygotes are more common than expected, so they may survive better",
+        "c": "The counts match equilibrium, because both alleles are equally common",
+        "d": "The counts match equilibrium, because AA and aa are equally common"
+      },
+      "key": "a",
+      "hint": "Find the allele frequencies, then work out how many heterozygotes they predict.",
+      "explanation": "Both alleles have a frequency of 0.5, because each makes up 100 of the 200 copies. Equilibrium then predicts 25 AA, 50 Aa and 25 aa. Only 20 heterozygotes were found. Plants mating mostly with similar plants is one way to get this pattern. Equal allele frequencies alone don't show equilibrium.",
+      "sources": [
+        "os_bio_19_1",
+        "os_bio_19_2"
+      ]
+    },
+    {
+      "id": "1c.q.fifty_percent_recombinants",
+      "topic": "genetic_analysis",
+      "subtopic": "Gene mapping",
+      "prompt": "A test cross for two genes gives 50% recombinant offspring. Which conclusion is justified?",
+      "options": {
+        "a": "The genes are close together, with one crossover in every meiosis",
+        "b": "The genes are exactly 50 map units apart on the same chromosome",
+        "c": "The genes are two alleles of one gene on homologous chromosomes",
+        "d": "The genes are on different chromosomes or far apart on the same one"
+      },
+      "key": "d",
+      "hint": "What recombinant percentage would you expect if the genes had nothing to do with each other?",
+      "explanation": "Genes on different chromosomes give all four gamete types equally, so half are recombinant. Genes far apart on one chromosome cross over so often that they look the same. The test cross alone can't separate these cases. Genes close together would give far fewer than 50% recombinants.",
+      "sources": [
+        "os_bio_13_1",
+        "os_bio_12_3"
+      ]
+    },
+    {
+      "id": "1c.q.fertilized_tall_plants",
+      "topic": "evolution",
+      "subtopic": "Heritable variation",
+      "prompt": "Genetically identical plants grow in one field, but half get fertilizer and become much taller. A gardener saves seed only from the tall ones and grows it all in ordinary soil. How will the next generation compare with plants grown before in ordinary soil?",
+      "options": {
+        "a": "About the same height, because the parents didn't differ genetically",
+        "b": "Taller, because the tall parents pass on what they gained",
+        "c": "Taller, because choosing tall parents changes allele frequencies",
+        "d": "Shorter, because fertilizer used up the genes for height"
+      },
+      "key": "a",
+      "hint": "For choosing parents to change the next generation, what must the difference between them be based on?",
+      "explanation": "Selection changes a population only when the differences have a genetic basis. These plants differ because of fertilizer, so the seeds of tall and short plants carry the same alleles. Traits gained from the environment aren't generally passed on. Choosing parents works only when they carry different alleles.",
+      "sources": [
+        "os_bio_18_1",
+        "os_bio_19_2"
+      ]
+    },
+    {
+      "id": "1c.q.storm_on_the_island",
+      "topic": "evolution",
+      "subtopic": "Genetic drift",
+      "prompt": "A storm kills 95% of the lizards on an island, regardless of their traits. Before it, 30% of the copies of one gene were allele G. Among the survivors, the figure is 55%. What is the best explanation?",
+      "options": {
+        "a": "Selection, because allele G helped lizards live through the storm",
+        "b": "Mutation, because the storm turned other alleles into allele G",
+        "c": "Gene flow, because new lizards brought allele G to the island",
+        "d": "Chance, because few survivors rarely match the original group"
+      },
+      "key": "d",
+      "hint": "Did carrying allele G affect a lizard's odds of surviving?",
+      "explanation": "The storm killed at random, so G gave no advantage. With so few survivors, their allele frequencies can differ from the original ones by luck. This is genetic drift through a bottleneck. A rise caused by selection would need G carriers to survive more often because of the allele.",
+      "sources": [
+        "os_bio_19_2"
+      ]
+    },
+    {
+      "id": "1c.q.hybrid_that_cannot_breed",
+      "topic": "evolution",
+      "subtopic": "Reproductive isolation",
+      "prompt": "Two bird species sometimes mate in the wild. Their young grow into healthy adults, but the young never produce eggs or sperm that work. What kind of barrier keeps the species apart?",
+      "options": {
+        "a": "Postzygotic, because it acts after fertilization",
+        "b": "Prezygotic, because it prevents fertilization",
+        "c": "Behavioral, because the parents avoid each other",
+        "d": "Geographic, because the parents live far apart"
+      },
+      "key": "a",
+      "hint": "At what point does the exchange of genes between the two species finally fail?",
+      "explanation": "Fertilization happened and the hybrids survived, so the barrier acts later: the hybrids are sterile. That is a postzygotic barrier. A prezygotic barrier would keep a zygote from forming at all, as when species breed in different seasons.",
+      "sources": [
+        "os_bio_18_2"
+      ]
+    },
+    {
+      "id": "1c.q.big_and_small_seeds",
+      "topic": "evolution",
+      "subtopic": "Types of selection",
+      "prompt": "Finches on an island find plenty of large, hard seeds and tiny, soft ones, but almost nothing in between. Birds with medium beaks handle both kinds poorly. If this continues, what should happen to beak size?",
+      "options": {
+        "a": "Medium beaks become more common than large or small",
+        "b": "Large beaks take over, and all the other sizes disappear",
+        "c": "Beak size stays as it is, because food is plentiful",
+        "d": "Large and small beaks both become more common than medium"
+      },
+      "key": "d",
+      "hint": "Which birds leave the most young, and where do they fall in the range of beak sizes?",
+      "explanation": "Birds at both ends of the range feed well and birds in the middle don't, so both extremes are favored. This is diversifying selection. Selection for the middle would need medium beaks to work best, and selection toward one end would need only one kind of seed to be plentiful.",
+      "sources": [
+        "os_bio_19_3"
+      ]
+    },
+    {
+      "id": "1c.q.fins_and_flippers",
+      "topic": "evolution",
+      "subtopic": "Convergent evolution",
+      "prompt": "A shark and a dolphin have similar streamlined bodies and fins. The bones in a dolphin's flipper match those in a human arm, while a shark's fin has a different internal structure. What do these facts suggest?",
+      "options": {
+        "a": "The similar shape came from a recent ancestor with fins",
+        "b": "The dolphin is more closely related to sharks than to humans",
+        "c": "The similar shape evolved separately in similar surroundings",
+        "d": "The dolphin's flipper and the shark's fin are homologous"
+      },
+      "key": "c",
+      "hint": "Which counts for more as evidence of close ancestry: outer shape or the underlying plan?",
+      "explanation": "Matching bones point to shared ancestry between dolphins and humans. The outer likeness of dolphins and sharks fits the shared demands of swimming, so it most likely arose independently. That is convergent evolution. Homologous parts would share the same underlying construction.",
+      "sources": [
+        "os_bio_18_1"
+      ]
+    },
+    {
+      "id": "1c.q.sperm_with_x_and_y",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Nondisjunction",
+      "prompt": "A sperm cell is found to contain both an X and a Y chromosome. During which event did the error most likely happen?",
+      "options": {
+        "a": "Separation of sister chromatids in meiosis II",
+        "b": "Copying of the DNA before meiosis I",
+        "c": "Division of the cytoplasm after meiosis II",
+        "d": "Separation of homologous chromosomes in meiosis I"
+      },
+      "key": "d",
+      "hint": "How are the X and the Y related to each other before the first division?",
+      "explanation": "X and Y pair up like homologs and normally part in meiosis I. If they don't, both go to the same cell and can end up in one sperm. An error in meiosis II would leave two copies of the same chromosome together, giving XX or YY.",
+      "sources": [
+        "os_bio_13_2",
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "1c.q.count_gamete_types",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Independent assortment",
+      "prompt": "An animal has 8 chromosomes in each body cell. Ignoring crossing over, how many different combinations of chromosomes can its gametes have?",
+      "options": {
+        "a": "8",
+        "b": "16",
+        "c": "64",
+        "d": "256"
+      },
+      "key": "b",
+      "hint": "How many pairs line up, and how many ways can each pair face?",
+      "explanation": "Eight chromosomes make four homologous pairs. Each pair can line up in two ways, independently of the others, so there are 2⁴ = 16 combinations. Using 2⁸ counts chromosomes instead of pairs.",
+      "sources": [
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "1c.q.dna_after_meiosis_one",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Stages of meiosis",
+      "prompt": "A cell in G1 has 12 chromosomes and 4 pg of DNA. It copies its DNA and completes meiosis I. What does each of the two resulting cells have?",
+      "options": {
+        "a": "6 chromosomes and 4 pg of DNA",
+        "b": "6 chromosomes and 2 pg of DNA",
+        "c": "12 chromosomes and 4 pg of DNA",
+        "d": "12 chromosomes and 8 pg of DNA"
+      },
+      "key": "a",
+      "hint": "Track two things separately: the number of chromosomes and the number of chromatids in each.",
+      "explanation": "Copying doubles the DNA to 8 pg, but the sister chromatids stay joined, so there are still 12 chromosomes. Meiosis I sends one of each homologous pair to each cell, leaving 6 chromosomes and 4 pg. Each chromosome still has two chromatids. The DNA drops to 2 pg only after meiosis II.",
+      "sources": [
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "1c.q.grandfather_with_hemophilia",
+      "topic": "meiosis_and_variation",
+      "subtopic": "X-linked inheritance",
+      "prompt": "Hemophilia A is X-linked and recessive. A healthy woman's father had it, and her partner doesn't. What is the probability that their first child is a boy with hemophilia?",
+      "options": {
+        "a": "0",
+        "b": "1/4",
+        "c": "1/2",
+        "d": "1"
+      },
+      "key": "b",
+      "hint": "What did the woman receive from her father? Then account for both the sex of the child and the allele.",
+      "explanation": "Her father could give her only his X, which carries the allele, so she is a carrier. The chance of a boy is 1/2, and the chance that he gets her affected X is 1/2, which gives 1/4. An answer of 1/2 is the risk once we already know the child is a boy.",
+      "sources": [
+        "os_bio_12_2",
+        "os_ap_28_7"
+      ]
+    },
+    {
+      "id": "1c.q.mutation_in_skin",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Mutations and inheritance",
+      "prompt": "Sunlight causes a mutation in one skin cell of a young adult. The cell goes on dividing. Who will carry this mutation?",
+      "options": {
+        "a": "All of the person's cells, but not their children's",
+        "b": "The person's future children, but not their other cells",
+        "c": "Only the cells that descend from that skin cell",
+        "d": "All of the person's cells and all of their future children"
+      },
+      "key": "c",
+      "hint": "Which cells receive copies of this cell's DNA? Do any of them become sperm or eggs?",
+      "explanation": "Body cells pass a mutation to the cells they divide into, so it stays in one patch of skin. Children get their DNA from egg and sperm cells, which don't descend from skin cells. A mutation reaches the next generation only if it occurs in the germ line.",
+      "sources": [
+        "os_bio_14_6",
+        "os_bio_18_2"
+      ]
+    }
+  ]
+}
