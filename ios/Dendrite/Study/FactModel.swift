@@ -99,9 +99,17 @@ final class FactModel {
     init(study: StudyModel, exams: ExamPlanModel) {
         (self.study, self.exams) = (study, exams)
         (generation, moment) = (study.generation, study.now())
+        read()
+    }
+
+    /// The saved answers could not be read. They stay as they are, and `refresh` tries again.
+    private(set) var isUnreadable = false
+    static let unreadableNote = "Your fact card answers can’t be read right now, so the cards are not shown. Nothing was changed. Close Dendrite and open it again."
+
+    private func read() {
         guard let library = study.factCards else { return }
-        // Nothing was being saved, so this is no failed save. The cards stay hidden and the answers stay as they are.
-        guard let record = try? study.store.facts() else { return }
+        guard let record = try? study.store.facts() else { isUnreadable = true; return }
+        isUnreadable = false
         schedule = FactSchedule(library: library, record: record)
         extra = study.load(Self.extraKey)
         advance()
@@ -356,6 +364,7 @@ final class FactModel {
     /// Follows the schedule after time has passed, or after an exam or a mark changed. Never replaces a card in progress.
     func refresh() {
         moment = study.now()
+        if isUnreadable, study.generation == generation { read(); return }
         guard schedule != nil, result == nil, !isRevealed, text.isEmpty else { return }
         if let card, isEarly, schedule?.isScheduled(card) == true { explain(); return }
         if card != nil, scheduledNext == card { explain() } else { advance() }

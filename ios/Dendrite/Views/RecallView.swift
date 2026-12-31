@@ -39,6 +39,7 @@ struct RecallView: View {
                             .accessibilityAddTraits(showsFacts ? .isSelected : [])
                     }
                 }
+                if facts.isUnreadable { Text(FactModel.unreadableNote).font(.subheadline) }
                 if showsFacts {
                     FactExercise(model: facts)
                 } else {

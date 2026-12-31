@@ -66,10 +66,12 @@ final class MistakeLogModel {
     /// Erasing or restoring all data ends this model.
     @ObservationIgnored private let generation: Int
     private(set) var log = MistakeLog()
-    /// The whole log could not be read. Nothing is added or deleted until it can be.
+    /// The log or the drafts could not be read. Nothing is added, changed or deleted until both can be.
     private(set) var isUnreadable = false
     /// Unfinished entries by mistake ID, or by exam for a new one. A setting like the tutor's drafts, so backups hold them too.
     private var drafts: [String: MistakeDraft] = [:]
+    /// The drafts as saved. Only the ones that change are written over, so what this version cannot read stays.
+    @ObservationIgnored private var savedDrafts: [String: Any] = [:]
     /// Read once, when a screen first needs a topic.
     @ObservationIgnored private lazy var syllabus = study.starter?.syllabus ?? CardLibrary.bundledSyllabus()
     @ObservationIgnored private lazy var topics = Dictionary(uniqueKeysWithValues: (syllabus?.topics ?? []).map { ($0.id, $0) })
@@ -78,15 +80,23 @@ final class MistakeLogModel {
     init(study: StudyModel) {
         self.study = study
         generation = study.generation
-        drafts = study.load(Self.draftsKey) ?? [:]
         read()
     }
 
     private func read() {
-        do { (log, isUnreadable) = (try study.store.mistakeLog(), false) } catch { isUnreadable = true }
+        do {
+            let (log, setting) = (try study.store.mistakeLog(), try study.store.setting(Self.draftsKey))
+            // Every version writes an object here. Anything else is damage with nothing to recover.
+            savedDrafts = setting.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] } ?? [:]
+            drafts = savedDrafts.compactMapValues { value in
+                guard let value = value as? [String: Any], let data = try? JSONSerialization.data(withJSONObject: value) else { return nil }
+                return try? JSONDecoder().decode(MistakeDraft.self, from: data)
+            }
+            (self.log, isUnreadable) = (log, false)
+        } catch { isUnreadable = true }
     }
 
-    /// Tries again to read a log that could not be read.
+    /// Tries again to read what could not be read.
     func refresh() { if isUnreadable, study.generation == generation { read() } }
 
     // MARK: What the screens show
@@ -147,54 +157,59 @@ final class MistakeLogModel {
             id: old?.id ?? UUID().uuidString, examID: examID, section: section, topicID: draft.topicID, reason: reason,
             note: note, logged: old?.logged ?? study.now())
         let exam = exam.map(Self.logged)
-        guard write({ try study.store.saveMistake(mistake, on: exam) }, then: { $0.save(mistake, on: exam) }) else { return false }
-        keep(nil, for: examID, changing: old)
-        return true
+        return write(clearing: [Self.key(examID, old)]) { try study.store.saveMistake(mistake, on: exam, with: $0) } then: { $0.save(mistake, on: exam) }
     }
 
     @discardableResult
     func delete(_ mistake: ExamMistake) -> Bool {
-        guard write({ try study.store.deleteMistake(mistake.id) }, then: { $0.delete(mistake.id) }) else { return false }
-        keep(nil, for: mistake.examID, changing: mistake)
-        return true
+        write(clearing: [mistake.id]) { try study.store.deleteMistake(mistake.id, with: $0) } then: { $0.delete(mistake.id) }
     }
     @discardableResult
     func deleteLog(of examID: String) -> Bool {
-        let keys = log.mistakes(in: examID).map(\.id) + [Self.newKey(examID)]
-        guard write({ try study.store.deleteMistakes(in: examID) }, then: { $0.deleteAll(in: examID) }) else { return false }
-        saveDrafts(drafts.filter { !keys.contains($0.key) })
-        return true
+        write(clearing: log.mistakes(in: examID).map(\.id) + [Self.key(examID, nil)]) {
+            try study.store.deleteMistakes(in: examID, with: $0)
+        } then: { $0.deleteAll(in: examID) }
     }
 
     // MARK: Drafts
 
-    private static func newKey(_ examID: String) -> String { "new.\(examID)" }
+    private static let newPrefix = "new."
+    private static func key(_ examID: String, _ mistake: ExamMistake?) -> String { mistake?.id ?? newPrefix + examID }
 
-    func draft(for examID: String, changing mistake: ExamMistake? = nil) -> MistakeDraft? { drafts[mistake?.id ?? Self.newKey(examID)] }
+    func draft(for examID: String, changing mistake: ExamMistake? = nil) -> MistakeDraft? { drafts[Self.key(examID, mistake)] }
+    /// A new question was started for some exam.
+    var hasNewDraft: Bool { drafts.keys.contains { $0.hasPrefix(Self.newPrefix) } }
 
     /// Keeps an unfinished entry through a closed app. `nil` clears it.
     @discardableResult
     func keep(_ draft: MistakeDraft?, for examID: String, changing mistake: ExamMistake? = nil) -> Bool {
-        var updated = drafts
-        updated[mistake?.id ?? Self.newKey(examID)] = draft
-        return saveDrafts(updated)
-    }
-
-    func discardNewDraft(for examID: String) { keep(nil, for: examID) }
-
-    @discardableResult
-    private func saveDrafts(_ updated: [String: MistakeDraft]) -> Bool {
-        guard study.generation == generation else { return false }
-        guard updated != drafts else { return true }
-        do { try study.store.saveSetting(Self.draftsKey, updated.isEmpty ? nil : JSONEncoder().encode(updated)) } catch { return false }
-        drafts = updated
+        let key = Self.key(examID, mistake)
+        guard study.generation == generation, !isUnreadable else { return false }
+        guard draft != drafts[key] else { return true }
+        var updated = savedDrafts
+        do {
+            updated[key] = try draft.map { try JSONSerialization.jsonObject(with: JSONEncoder().encode($0)) }
+            try study.store.saveSetting(Self.draftsKey, Self.data(updated))
+        } catch { return false }
+        (savedDrafts, drafts[key]) = (updated, draft)
         return true
     }
 
-    /// Copies a new name or day to the exam's log, so it stays right if the exam is deleted. A failure is not worth an alert:
-    /// the calendar still has the right name, and this is tried again each time the plan is refreshed.
+    private static func data(_ drafts: [String: Any]) throws -> Data? { drafts.isEmpty ? nil : try JSONSerialization.data(withJSONObject: drafts) }
+
+    /// What a new question was started for is gone with its exam. Tried again each time, like the names below.
+    private func clearNewDrafts(except exams: [PracticeExam]) {
+        let kept = Set(exams.map { Self.key($0.id, nil) })
+        let updated = savedDrafts.filter { !$0.key.hasPrefix(Self.newPrefix) || kept.contains($0.key) }
+        guard !isUnreadable, updated.count != savedDrafts.count, (try? study.store.saveSetting(Self.draftsKey, Self.data(updated))) != nil else { return }
+        (savedDrafts, drafts) = (updated, drafts.filter { updated[$0.key] != nil })
+    }
+
+    /// Clears new questions started for exams that are gone, and copies a new name or day to the exam's log, so it stays right
+    /// if the exam is deleted. A failure is not worth an alert: this is tried again each time the plan is refreshed.
     func keepUp(with exams: [PracticeExam]) {
-        guard study.generation == generation, !log.exams.isEmpty else { return }
+        guard study.generation == generation else { return }
+        clearNewDrafts(except: exams)
         for exam in exams.map(Self.logged) where log.exams.contains(where: { $0.id == exam.id && $0 != exam }) {
             if (try? study.store.updateLoggedExam(exam)) != nil { log.update(exam) }
         }
@@ -203,9 +218,12 @@ final class MistakeLogModel {
     private static func logged(_ exam: PracticeExam) -> LoggedExam { LoggedExam(id: exam.id, name: exam.name, day: exam.day) }
 
     /// Changes what is shown only after the store has it. Data that was erased or replaced is never written to.
-    private func write(_ change: () throws -> Void, then update: (inout MistakeLog) -> Void) -> Bool {
+    /// The drafts it settles are cleared in the same transaction.
+    private func write(clearing keys: [String], _ change: (SettingChange?) throws -> Void, then update: (inout MistakeLog) -> Void) -> Bool {
         guard study.generation == generation, !isUnreadable else { return false }
-        do { try change() } catch { return false }
+        let updated = savedDrafts.filter { !keys.contains($0.key) }
+        do { try change(updated.count == savedDrafts.count ? nil : (Self.draftsKey, Self.data(updated))) } catch { return false }
+        (savedDrafts, drafts) = (updated, drafts.filter { updated[$0.key] != nil })
         update(&log)
         return true
     }

@@ -308,17 +308,28 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
     }
 
     public func mistakeLog() -> MistakeLog { lock.withLock { examMistakes } }
-    public func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?) throws {
+    public func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?, with setting: SettingChange?) throws {
         try lock.withLock {
             guard exam?.id == mistake.examID || examMistakes.exams.contains(where: { $0.id == mistake.examID }) else {
                 throw StudyStoreError.unknownExam(mistake.examID)
             }
             examMistakes.save(mistake, on: exam)
+            if let setting { settings[setting.key] = setting.value }
         }
     }
     public func updateLoggedExam(_ exam: LoggedExam) { lock.withLock { examMistakes.update(exam) } }
-    public func deleteMistake(_ id: String) { lock.withLock { examMistakes.delete(id) } }
-    public func deleteMistakes(in examID: String) { lock.withLock { examMistakes.deleteAll(in: examID) } }
+    public func deleteMistake(_ id: String, with setting: SettingChange?) {
+        lock.withLock {
+            examMistakes.delete(id)
+            if let setting { settings[setting.key] = setting.value }
+        }
+    }
+    public func deleteMistakes(in examID: String, with setting: SettingChange?) {
+        lock.withLock {
+            examMistakes.deleteAll(in: examID)
+            if let setting { settings[setting.key] = setting.value }
+        }
+    }
 
     private static func requireTopic(_ id: String, in state: StudySnapshot) throws {
         guard state.curriculum.topics.contains(where: { $0.id == id }) else {

@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Every exam by date, with the next one's goals. This is the app's own calendar and never touches the iPad's.
 struct ExamPlanSheet: View {
-    let plan: ExamPlanModel
+    @Bindable var plan: ExamPlanModel
     let navigation: Navigation
     enum Page: Hashable { case add, exam(String), mistakes(String) }
     @Environment(\.dismiss) private var dismiss
@@ -26,7 +26,13 @@ struct ExamPlanSheet: View {
                 }
             }
         }
-        .onAppear { plan.refresh() }
+        .alert("That could not be saved", isPresented: $plan.saveFailed) {} message: {
+            Text("Anything you typed is still here. Check that the iPad has free storage, then try again.")
+        }
+        .onAppear {
+            plan.saveFailed = false
+            plan.refresh()
+        }
     }
 
     private var unreadable: some View {
@@ -35,7 +41,7 @@ struct ExamPlanSheet: View {
             Button("Start a new plan", role: .destructive) { confirmsNewPlan = true }
                 .confirmationDialog("Replace the plan that can’t be read?", isPresented: $confirmsNewPlan, titleVisibility: .visible) {
                     Button("Start a new plan", role: .destructive) { plan.startNewPlan() }
-                } message: { Text("This deletes the saved exams and goals. Your study history and logged mistakes stay.") }
+                } message: { Text("This deletes the saved exams and goals\(plan.mistakes.hasNewDraft ? ", and any missed question you started" : ""). Your study history and logged mistakes stay.") }
         }
     }
 
@@ -140,28 +146,30 @@ private struct ExamDetail: View {
     let id: String
     let open: (String) -> Void
     @Environment(\.dismiss) private var dismiss
-    @State private var name = ""
+    @State private var editor: ExamEditor
     @State private var confirmsDelete = false
+
+    init(plan: ExamPlanModel, id: String, open: @escaping (String) -> Void) {
+        (self.plan, self.id, self.open) = (plan, id, open)
+        _editor = State(initialValue: ExamEditor(plan, id: id))
+    }
 
     var body: some View {
         Form {
             if let exam = plan.exam(id) {
                 Section {
-                    TextField("Name", text: $name).submitLabel(.done).accessibilityIdentifier("exam-name")
-                        .onChange(of: name) { _, text in
-                            if text.count > ExamPlanModel.maximumName { name = String(text.prefix(ExamPlanModel.maximumName)) }
-                            plan.rename(id, name)
-                        }
-                    DatePicker("Day", selection: Binding(get: { exam.day.noon }, set: { plan.move(id, to: LocalDay(containing: $0, in: .current)) }), displayedComponents: .date)
-                    LabeledContent(exam.day.weekday, value: plan.countdown(to: exam.day) ?? "Past")
-                    Notices(plan.notices(for: exam.day, except: id))
+                    TextField("Name", text: $editor.name).submitLabel(.done).accessibilityIdentifier("exam-name")
+                    DatePicker("Day", selection: Binding(get: { editor.day.noon }, set: { editor.day = LocalDay(containing: $0, in: .current) }), displayedComponents: .date)
+                    LabeledContent(editor.day.weekday, value: plan.countdown(to: editor.day) ?? "Past")
+                    Notices(plan.notices(for: editor.day, except: id))
+                    if !editor.isSaved { Button("Not saved yet. Try again") { editor.save() }.frame(minHeight: 44) }
                 }
                 MistakeSection(plan: plan, exam: exam)
                 GoalSection(plan: plan, exam: exam, open: open)
                 Section {
                     Button("Delete exam", role: .destructive) { confirmsDelete = true }
                         .confirmationDialog("Delete \(exam.name)?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                            Button("Delete exam", role: .destructive) { plan.delete(id); dismiss() }
+                            Button("Delete exam", role: .destructive) { if plan.delete(id) { dismiss() } }
                         } message: { Text("Its goals are deleted too. Your answers stay in your history."
                             + (plan.mistakes.draft(for: id) == nil ? "" : " The missed question you started is deleted.")
                             + (plan.mistakes.count(id) > 0 || plan.mistakes.isUnreadable ? " The mistakes you logged are kept, and stay listed under Practice exams." : "")) }
@@ -169,7 +177,8 @@ private struct ExamDetail: View {
             }
         }
         .navigationTitle("Practice exam").navigationBarTitleDisplayMode(.inline)
-        .onAppear { name = plan.exam(id)?.name ?? "" }
+        // One more try before what was entered goes with the page.
+        .onDisappear { if !editor.isSaved { editor.save() } }
     }
 }
 
@@ -217,8 +226,7 @@ private struct GoalSection: View {
         Button("Add goal", action: add).buttonStyle(.quiet).disabled(newGoal.trimmingCharacters(in: .whitespaces).isEmpty)
     }
     private func add() {
-        plan.addGoal(newGoal, to: exam.id)
-        newGoal = ""
+        if plan.addGoal(newGoal, to: exam.id) { newGoal = "" }
     }
 
     private var footer: String {
@@ -270,7 +278,7 @@ private struct OwnGoal: View {
                     plan.renameGoal(goal.id, in: exam.id, title)
                 }
                 // A blank goal goes back to its last text.
-                .onChange(of: isEditing) { _, editing in if !editing { title = goal.title } }
+                .onChange(of: isEditing) { _, editing in if !editing, plan.renameGoal(goal.id, in: exam.id, title) { title = plan.exam(exam.id)?.goals.first { $0.id == goal.id }?.title ?? goal.title } }
             RowButton("Delete goal: \(goal.title)", icon: "trash") { plan.deleteGoal(goal.id, in: exam.id) }
         }
         .foregroundStyle(Color.ink)

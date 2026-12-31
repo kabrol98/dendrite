@@ -58,7 +58,7 @@ extension SQLiteStudyStore {
         return mistake.isValid ? mistake : nil
     }
 
-    public func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?) throws {
+    public func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?, with setting: SettingChange?) throws {
         try database.write { db in
             if let exam {
                 try db.execute(sql: """
@@ -75,6 +75,7 @@ extension SQLiteStudyStore {
                     mistake.id, mistake.examID, mistake.section.rawValue, mistake.topicID, mistake.reason.rawValue, mistake.note,
                     mistake.logged.millisecondsSince1970, mistake.logged.timeZoneID, mistake.logged.localDay.description,
                 ])
+            if let setting { try Self.save(setting, db) }
         }
     }
 
@@ -84,20 +85,22 @@ extension SQLiteStudyStore {
         }
     }
 
-    public func deleteMistake(_ id: String) throws {
+    public func deleteMistake(_ id: String, with setting: SettingChange?) throws {
         try database.write { db in
             try db.execute(sql: "DELETE FROM mistake_entries WHERE id = ?", arguments: [id])
             // An exam's copy goes with the last of its log.
             try Self.deleteEmptyExams(db)
+            if let setting { try Self.save(setting, db) }
         }
     }
 
-    public func deleteMistakes(in examID: String) throws {
+    public func deleteMistakes(in examID: String, with setting: SettingChange?) throws {
         try database.write { db in
             for row in try Row.fetchAll(db, sql: "SELECT * FROM mistake_entries WHERE exam_id = ?", arguments: [examID]) where Self.mistake(row) != nil {
                 try db.execute(sql: "DELETE FROM mistake_entries WHERE sequence = ?", arguments: [row["sequence"] as Int64])
             }
             try Self.deleteEmptyExams(db)
+            if let setting { try Self.save(setting, db) }
         }
     }
 
