@@ -6,6 +6,7 @@ An open-source MCAT study companion for iPad. The student already has a course. 
 
 ## Project map
 
+- [Current state, decisions and Mac setup](docs/handoff.md)
 - [Interview synthesis, scope and milestones](docs/product.md)
 - [Teaching behavior and worked sessions](docs/tutor.md)
 - [Student model and progress](docs/learning.md)
