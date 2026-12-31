@@ -26,6 +26,18 @@ private func loadLibrary() throws -> CardLibrary {
         #expect(library.cards.count == library.syllabus.categories.map { library.cards(categoryID: $0.id).count }.reduce(0, +))
     }
 
+    @Test func bothWrittenCategoriesHaveCoreCards() throws {
+        let library = try loadLibrary()
+        for category in ["1A", "1D"] { #expect(library.cards(categoryID: category).contains { $0.isCore }) }
+    }
+
+    @Test(arguments: [("", false), (#", "core": null"#, false), (#", "core": false"#, false), (#", "core": true"#, true)])
+    func aCardIsCoreOnlyWhenItsFileSaysSo(_ field: String, _ expected: Bool) throws {
+        let old = #""kind": "reveal""#
+        let library = try CardLibrary(syllabus: syllabusJSON(), cardFiles: [cardsJSON(old, old + field)])
+        #expect(library.cards.map(\.isCore) == [false, expected])
+    }
+
     @Test func everyAcceptedAnswerIsGradedCorrect() throws {
         for card in try loadLibrary().cards {
             guard let item = card.typedItem else { continue }

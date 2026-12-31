@@ -20,12 +20,15 @@ Each card:
 
 | Field | Meaning |
 |---|---|
-| `id` | Category in lower case, a dot, then a slug: `1a.km_name`. Never rename or reuse one, even after deleting its card. |
+| `id` | Category in lower case, a dot, then a slug: `1a.enzyme_lowers`. Never rename or reuse one, even after deleting its card. |
 | `topic` | A topic ID in the same category |
 | `kind` | `typed` or `reveal` |
 | `prompt`, `answer`, `explanation` | Plain text. Write formulas and units with Unicode: ΔG°', Ca²⁺, kJ/mol. |
 | `accepted_answers` | Typed cards only. Must include every fair way to write the answer. |
-| `sources` | One or more source IDs from this file |
+| `sources` | One or more source IDs from this file. The first is the textbook page that supports the card. |
+| `core` | Optional. `true` marks a fact worth reviewing daily. Leave it out otherwise; a missing value means not core. |
+
+**Core** cards are the small set to schedule. The rest stay browsable. 1A and 1D have 99 between them; aim for about 800 across the whole syllabus.
 
 **Typed** cards have one short, definite answer. The app compares exact text and ignores only capital letters and outer spaces, so list plurals, abbreviations, hyphen variants and spelled-out symbols. If a fair answer could be marked wrong, use `reveal`.
 
@@ -34,13 +37,14 @@ Each card:
 ## Writing rules
 
 1. Test one thing per card. The prompt must make sense alone and have one correct answer.
-2. Start from the fact and use your own words. Don't copy or adapt source text. OpenStax's license (CC BY-NC-SA) doesn't fit this repo's MIT license.
-3. Don't use Anki decks, Kaplan, Khan Academy or other prep products, even in paraphrase.
-4. Don't put AAMC text in the repo. The outline is a checklist, and any line-by-line mapping stays private.
-5. Open the cited page and find the claim in it. A page on the right topic isn't enough. Some LibreTexts pages include summaries and learning goals labeled as written by an AI model; don't count those as support.
-6. State conventions and conditions, such as pH, standard state or ATP yield.
-7. Don't put the answer in the prompt, or make two cards ask the same thing.
-8. Stay at MCAT depth. Add cards until the topic is covered, then stop.
+2. Start from a passage in the private reference library, and claim only what it says. If nothing there supports a fact, leave the card out and list it as a gap. Don't fill it from memory.
+3. Use your own words. Don't copy or adapt source text, and share no run of eight or more words with it. OpenStax's license (CC BY-NC-SA) doesn't fit this repo's MIT license.
+4. Don't use Anki decks, Kaplan, Khan Academy or other prep products, even in paraphrase.
+5. Don't put AAMC text in the repo. The outline is a checklist, and any line-by-line mapping stays private.
+6. Record the section ID and exact supporting quote in the private evidence file. Never put a quote in this repo. Wikipedia or LibreTexts can only be a second source. Some LibreTexts pages include summaries and learning goals labeled as written by an AI model; don't count those as support.
+7. State conventions and conditions, such as pH, standard state or ATP yield.
+8. Don't put the answer in the prompt, or make two cards ask the same thing.
+9. Stay at MCAT depth. Add cards until the topic is covered, then stop.
 
 ## Checks
 
@@ -51,6 +55,12 @@ Packages/DendriteCore/test.sh
 ```
 
 The first checks every file and reports coverage by category. The second breaks a valid file in each way the checker should catch.
+
+With the private library at hand, also check that every card has a real quote. Run this once per category:
+
+```
+python3 -I fixtures/check_evidence.py --library LIBRARY --evidence cards-1A.json --items curriculum/cards/1A.json
+```
 
 ## Writing the other 29 categories
 
@@ -77,9 +87,9 @@ Suggested order: 1B, 3A, 3B, 2A and 5D, which have the most facts to recall. The
 
 ## Expected size
 
-1A and 1D took 387 cards for 76 topics, about 5 per topic. At that rate all 452 topics come to about **2,300 cards**. Expect roughly 2,000 to 3,000.
+1A and 1D have 286 cards for 76 topics, about 4 per topic. At that rate all 452 topics come to about **1,700 cards**. Some topics in 1A and 1D are still thin, so expect more once their gaps are filled.
 
-This is a rough estimate from two dense biochemistry categories. Physics and sociology may need fewer cards per topic. Counting by outline line instead (3 per line) gives about 4,600, which is probably too high, since many lines elsewhere are single terms or headings.
+This is a rough estimate from two dense biochemistry categories. Physics and sociology may need fewer cards per topic.
 
 ## Drawings
 
