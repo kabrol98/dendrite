@@ -32,9 +32,9 @@ struct QuestionTutorSheet: View {
         let answered = chat.answered
         return VStack(alignment: .leading, spacing: 12) {
             Text(answered.topic + answered.origin.label).eyebrow()
-            Text(verbatim: answered.content.prompt).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
-            Text(verbatim: "Your answer\(answered.wasHinted ? ", after a hint" : ""): \(answered.answer)" + (answered.isRight ? "" : "\nCorrect answer: \(answered.key)"))
-            Text(verbatim: answered.content.explanation).foregroundStyle(Color.quiet)
+            StudyText(answered.content.prompt).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
+            StudyText("Your answer\(answered.wasHinted ? ", after a hint" : ""): \(answered.answer)" + (answered.isRight ? "" : "\nCorrect answer: \(answered.key)"))
+            StudyText(answered.content.explanation).foregroundStyle(Color.quiet)
         }
         .fixedSize(horizontal: false, vertical: true)
         .card()

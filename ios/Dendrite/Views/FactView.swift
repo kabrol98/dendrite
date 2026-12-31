@@ -65,7 +65,7 @@ struct FactExercise: View {
         VStack(alignment: .leading, spacing: 6) {
             // Only after the answer: "Zymogens" would give one away.
             if isAnswered { Text(model.name(of: card.topicID)).eyebrow() }
-            Text(verbatim: card.prompt).font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader).accessibilityIdentifier("fact-prompt")
+            StudyText(card.prompt).font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader).accessibilityIdentifier("fact-prompt")
         }
         .fixedSize(horizontal: false, vertical: true)
         if !isAnswered {
@@ -165,8 +165,8 @@ private struct FactAnswer: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             VStack(alignment: .leading, spacing: 10) {
-                Text(verbatim: card.answer).font(.title3.weight(.semibold))
-                Text(verbatim: card.explanation)
+                StudyText(card.answer).font(.title3.weight(.semibold))
+                StudyText(card.explanation)
             }
             .accessibilityElement(children: .combine).accessibilityIdentifier("fact-answer")
             SourceLinks(title: card.sources.count == 1 ? "Source" : "Sources", links: card.sources.map { ($0.title, $0.url) })
@@ -217,7 +217,7 @@ struct HiddenList: View {
                         ForEach(section.rows) { row in
                             HStack(alignment: .top) {
                                 VStack(alignment: .leading, spacing: 3) {
-                                    Text(verbatim: row.text)
+                                    StudyText(row.text)
                                     Text(row.detail).font(.subheadline).foregroundStyle(Color.quiet)
                                 }
                                 Spacer(minLength: 12)
@@ -311,7 +311,7 @@ private struct FactRows: View {
                 .ignoresTapsAtFirst(model.listActions(card).map(\.title))
             } label: {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(verbatim: card.prompt)
+                    StudyText(card.prompt)
                     Text(status(card)).font(.subheadline).foregroundStyle(Color.quiet)
                 }
             }
