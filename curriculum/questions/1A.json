@@ -4,14 +4,44 @@
   "category": "1A",
   "sources": [
     {
+      "id": "os_ap_18_3",
+      "title": "Anatomy and Physiology 2e, 18.3 Erythrocytes",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes"
+    },
+    {
+      "id": "os_ap_21_4",
+      "title": "Anatomy and Physiology 2e, 21.4 The Adaptive Immune Response: B-lymphocytes and Antibodies",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies"
+    },
+    {
+      "id": "os_ap_22_5",
+      "title": "Anatomy and Physiology 2e, 22.5 Transport of Gases",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases"
+    },
+    {
       "id": "os_ap_23_6",
       "title": "Anatomy and Physiology 2e, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"
     },
     {
+      "id": "os_ap_24_4",
+      "title": "Anatomy and Physiology 2e, 24.4 Protein Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-4-protein-metabolism"
+    },
+    {
+      "id": "os_bio_3_1",
+      "title": "Biology 2e, 3.1 Synthesis of Biological Macromolecules",
+      "url": "https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules"
+    },
+    {
       "id": "os_bio_3_4",
       "title": "Biology 2e, 3.4 Proteins",
       "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+    },
+    {
+      "id": "os_bio_5_1",
+      "title": "Biology 2e, 5.1 Components and Structure",
+      "url": "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
     },
     {
       "id": "os_bio_6_2",
@@ -34,6 +64,11 @@
       "url": "https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration"
     },
     {
+      "id": "os_bio_9_2",
+      "title": "Biology 2e, 9.2 Propagation of the Signal",
+      "url": "https://openstax.org/books/biology-2e/pages/9-2-propagation-of-the-signal"
+    },
+    {
       "id": "os_bio_38_4",
       "title": "Biology 2e, 38.4 Muscle Contraction and Locomotion",
       "url": "https://openstax.org/books/biology-2e/pages/38-4-muscle-contraction-and-locomotion"
@@ -47,6 +82,16 @@
       "id": "os_bio_42_3",
       "title": "Biology 2e, 42.3 Antibodies",
       "url": "https://openstax.org/books/biology-2e/pages/42-3-antibodies"
+    },
+    {
+      "id": "os_org_5_5",
+      "title": "Organic Chemistry, 5.5 Sequence Rules for Specifying Configuration",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-5-sequence-rules-for-specifying-configuration"
+    },
+    {
+      "id": "os_org_5_12",
+      "title": "Organic Chemistry, 5.12 Chirality in Nature and Chiral Environments",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-12-chirality-in-nature-and-chiral-environments"
     },
     {
       "id": "os_org_26_1",
@@ -532,6 +577,466 @@
       "sources": [
         "os_bio_7_7",
         "os_bio_7_2"
+      ]
+    },
+    {
+      "id": "1a.q.stretch_for_the_tails",
+      "topic": "amino_acids",
+      "subtopic": "Side-chain classes",
+      "prompt": "A short run of amino acids must lie among the fatty tails in the middle of a membrane. Which run is the best choice?",
+      "options": {
+        "a": "Val-Ala-Met-Val",
+        "b": "Ser-Thr-Ser-Thr",
+        "c": "Lys-Val-Arg-Ala",
+        "d": "Asp-Met-Glu-Val"
+      },
+      "key": "a",
+      "hint": "What are the surroundings like in the middle of a membrane? Check every side chain in the run against them.",
+      "explanation": "The fatty tails are nonpolar. Valine, alanine and methionine all have nonpolar side chains, so they fit there. Serine and threonine are polar. The other two runs mix nonpolar side chains with charged ones, and a charged side chain is badly placed among fatty tails.",
+      "sources": [
+        "os_bio_3_4",
+        "os_bio_5_1",
+        "os_org_26_1"
+      ]
+    },
+    {
+      "id": "1a.q.ring_and_chain",
+      "topic": "amino_acids",
+      "subtopic": "Peptide bonds",
+      "prompt": "One peptide is a straight chain of 8 amino acids. Another is a closed ring of 8 amino acids. Both contain only ordinary peptide bonds. How many water molecules does it take to break each one completely into free amino acids?",
+      "options": {
+        "a": "7 for the chain and 7 for the ring",
+        "b": "7 for the chain and 8 for the ring",
+        "c": "8 for the chain and 7 for the ring",
+        "d": "8 for the chain and 8 for the ring"
+      },
+      "key": "b",
+      "hint": "Draw both and count the links. What does the ring have that the chain doesn't?",
+      "explanation": "Breaking a peptide bond uses one water molecule. A chain of 8 has 7 links, because its two ends are free. In a ring those ends are joined as well, so there are 8 links. Counting amino acids instead of bonds gives 8 for the chain.",
+      "sources": [
+        "os_bio_3_4",
+        "os_bio_3_1"
+      ]
+    },
+    {
+      "id": "1a.q.four_daltons_lighter",
+      "topic": "amino_acids",
+      "subtopic": "Disulfide bonds",
+      "prompt": "A protein has six cysteines, all with free –SH groups. Mild oxidation links some of them in pairs, and nothing else about the protein changes. Its mass falls by 4 Da. How many cysteines still have a free –SH group? (H = 1 Da)",
+      "options": {
+        "a": "0",
+        "b": "2",
+        "c": "4",
+        "d": "5"
+      },
+      "key": "b",
+      "hint": "Which atoms leave when two –SH groups become one –S–S– link?",
+      "explanation": "Each link forms from two –SH groups, which lose one hydrogen each, so the mass drops by 2 Da per link. A loss of 4 Da means two links, which use four of the six cysteines and leave two free. Four is the number that reacted.",
+      "sources": [
+        "os_org_26_4"
+      ]
+    },
+    {
+      "id": "1a.q.serine_s_cysteine_r",
+      "topic": "amino_acids",
+      "subtopic": "Chirality",
+      "prompt": "L-Serine and L-cysteine differ only in that cysteine has a sulfur where serine has an oxygen. Yet the α carbon is labeled S in L-serine and R in L-cysteine. Why?",
+      "options": {
+        "a": "Sulfur moves the side chain to the opposite face of the α carbon",
+        "b": "Sulfur makes L-cysteine the mirror image of the matching D form",
+        "c": "Sulfur rotates polarized light the other way, which flips the label",
+        "d": "Sulfur raises the rank of the side chain, though the layout is the same"
+      },
+      "key": "d",
+      "hint": "What are the R and S labels worked out from? Go through the four groups on each α carbon.",
+      "explanation": "R and S come from ranking the four groups by atomic number and then tracing the order. In serine the carboxylate ranks above the side chain. In cysteine the side chain ranks higher, because sulfur has a higher atomic number than oxygen. Swapping two ranks flips the label while the groups keep the same positions. The labels say nothing about how the molecule rotates light.",
+      "sources": [
+        "os_org_26_1",
+        "os_org_5_5"
+      ]
+    },
+    {
+      "id": "1a.q.one_in_a_hundred",
+      "topic": "amino_acids",
+      "subtopic": "Charge and pH",
+      "prompt": "The side chain of a glutamic acid in a peptide has a pKa of 4.2. At which pH is only about 1 in 100 of these side chains still protonated?",
+      "options": {
+        "a": "2.2",
+        "b": "4.2",
+        "c": "5.2",
+        "d": "6.2"
+      },
+      "key": "d",
+      "hint": "How does the ratio of the two forms change with each step of one pH unit away from the pKa?",
+      "explanation": "The two forms are equal at pH 4.2. Each pH unit above that favors the deprotonated form by another factor of 10, so two units give about 100 to 1, at pH 6.2. At pH 5.2 the ratio is only 10 to 1. At pH 2.2 the ratio is reversed, and nearly all are protonated.",
+      "sources": [
+        "os_org_26_2"
+      ]
+    },
+    {
+      "id": "1a.q.four_chains_part",
+      "topic": "protein_structure",
+      "subtopic": "Levels of structure",
+      "prompt": "An enzyme is built from four identical chains. In a certain salt solution it separates into single chains, and each chain keeps its own folded shape. Which level of structure has been lost?",
+      "options": {
+        "a": "Primary",
+        "b": "Secondary",
+        "c": "Tertiary",
+        "d": "Quaternary"
+      },
+      "key": "d",
+      "hint": "List what stayed the same in each single chain. What is left that could have changed?",
+      "explanation": "Quaternary structure is the way separate chains fit together. Here only that has gone. Each chain keeps its sequence, its helices or sheets, and its overall fold. If the tertiary structure had been lost, the single chains would have unfolded.",
+      "sources": [
+        "os_bio_3_4"
+      ]
+    },
+    {
+      "id": "1a.q.same_face_of_helix",
+      "topic": "protein_structure",
+      "subtopic": "Secondary structure",
+      "prompt": "An α helix, with 3.6 residues per turn, lies on the surface of a soluble protein. One side of it faces water and the other faces the protein's interior. The side chain of residue 5 points toward the interior. Which residue's side chain points most nearly the same way?",
+      "options": {
+        "a": "Residue 7",
+        "b": "Residue 10",
+        "c": "Residue 12",
+        "d": "Residue 14"
+      },
+      "key": "c",
+      "hint": "How many residues must you move along to come back around to the same side?",
+      "explanation": "Side chains stick out around the helix, and the same side comes up again every 3.6 residues. Residue 12 is 7 further on, which is close to two full turns (7.2). Residue 14 is 9 further on, or two and a half turns, so it points the opposite way. Residue 7 is just over half a turn away.",
+      "sources": [
+        "os_bio_3_4"
+      ]
+    },
+    {
+      "id": "1a.q.methyl_on_the_backbone",
+      "topic": "protein_structure",
+      "subtopic": "Secondary structure",
+      "prompt": "A chemist remakes a helical peptide with methyl groups in place of the hydrogens on several backbone nitrogens in the middle of the chain. The side chains are unchanged, but the helix no longer holds together there. Why?",
+      "options": {
+        "a": "Those nitrogens can't donate hydrogen bonds",
+        "b": "Those nitrogens can't form ionic bonds",
+        "c": "Those nitrogens can't join disulfide bonds",
+        "d": "Those nitrogens can't form peptide bonds"
+      },
+      "key": "a",
+      "hint": "Which attraction holds a helix in shape, and which atoms of the chain take part in it?",
+      "explanation": "An α helix is held by hydrogen bonds between backbone groups: the hydrogen on one nitrogen is attracted to the carbonyl oxygen of another residue. With a methyl group there instead, that nitrogen has no hydrogen to share. The peptide bonds still join the residues into one chain. Ionic and disulfide bonds form between side chains, which haven't changed.",
+      "sources": [
+        "os_bio_3_4"
+      ]
+    },
+    {
+      "id": "1a.q.clumps_when_crowded",
+      "topic": "protein_structure",
+      "subtopic": "Folding and denaturation",
+      "prompt": "An unfolded protein is allowed to refold. In a dilute solution nearly all of it folds correctly. In a concentrated solution most of it clumps together, unless a chaperone protein is added. What does the chaperone most likely do?",
+      "options": {
+        "a": "It keeps unfolded chains from sticking to each other",
+        "b": "It gives each chain the sequence it needs to fold",
+        "c": "It stays in the folded protein as an extra subunit",
+        "d": "It rejoins chains whose peptide bonds have broken"
+      },
+      "key": "a",
+      "hint": "The chain can fold alone when dilute. What becomes more likely when many chains are close together?",
+      "explanation": "The dilute sample shows that the sequence is enough for folding. Crowding lets unfolded chains meet and stick before they finish. Chaperones prevent this clumping while a chain folds and then let go, so they aren't part of the final protein. No peptide bonds are broken here.",
+      "sources": [
+        "os_bio_3_4"
+      ]
+    },
+    {
+      "id": "1a.q.slower_variant",
+      "topic": "protein_structure",
+      "subtopic": "Electrophoresis and charge",
+      "prompt": "At pH 8, a protein moves toward the positive electrode in a gel. A variant with one amino acid changed moves the same way but more slowly. The two have the same size and shape. Which change fits?",
+      "options": {
+        "a": "Aspartic acid to glutamic acid",
+        "b": "Leucine to isoleucine",
+        "c": "Aspartic acid to asparagine",
+        "d": "Lysine to threonine"
+      },
+      "key": "c",
+      "hint": "What charge does the original have at this pH? Work out how each swap changes it.",
+      "explanation": "Moving toward the positive electrode means the protein is negative. A slower variant of the same size must be less negative. Aspartic acid carries a negative charge at pH 8 and asparagine is neutral, so that swap removes one negative charge. Losing a positive lysine would make the protein more negative and faster. The other two swaps don't change the charge.",
+      "sources": [
+        "os_org_26_2",
+        "os_org_26_1"
+      ]
+    },
+    {
+      "id": "1a.q.water_taken_out",
+      "topic": "enzymes",
+      "subtopic": "Enzyme classes",
+      "prompt": "An enzyme removes a molecule of water from its only substrate and leaves a carbon–carbon double bond behind. Which class does it belong to?",
+      "options": {
+        "a": "Hydrolase",
+        "b": "Lyase",
+        "c": "Isomerase",
+        "d": "Oxidoreductase"
+      },
+      "key": "b",
+      "hint": "Is water being used to split the substrate, or is it something else here?",
+      "explanation": "Lyases remove a small molecule such as water from a substrate, or add one to it. A hydrolase does something different with water: it uses water to split a bond and give two products. An isomerase would leave all the atoms in place, and an oxidoreductase would move electrons to or from another substance.",
+      "sources": [
+        "os_org_26_10"
+      ]
+    },
+    {
+      "id": "1a.q.barrier_on_the_way_back",
+      "topic": "enzymes",
+      "subtopic": "Enzymes and activation energy",
+      "prompt": "On an energy diagram for S ⇌ P, S is at 50 kJ/mol, P is at 20 kJ/mol and the peak between them is at 130 kJ/mol. An enzyme lowers the peak by 45 kJ/mol. What is the activation energy for turning P back into S with the enzyme present?",
+      "options": {
+        "a": "35 kJ/mol",
+        "b": "65 kJ/mol",
+        "c": "80 kJ/mol",
+        "d": "110 kJ/mol"
+      },
+      "key": "b",
+      "hint": "Find the new height of the peak. Then decide which level the climb starts from.",
+      "explanation": "The enzyme brings the peak down to 130 − 45 = 85 kJ/mol. The reverse reaction starts from P at 20, so the climb is 85 − 20 = 65 kJ/mol. The climb from S with the enzyme is 35. Without the enzyme, the climbs are 80 from S and 110 from P. The levels of S and P don't change.",
+      "sources": [
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "1a.q.half_is_left_over",
+      "topic": "enzymes",
+      "subtopic": "Enzyme specificity",
+      "prompt": "A chemist gives an enzyme 10 mmol of a substrate made of equal amounts of two mirror-image forms. The reaction, which goes essentially to completion, stops after 5 mmol has reacted. Adding more enzyme changes nothing. What best explains this?",
+      "options": {
+        "a": "The active site holds just one substrate molecule at a time",
+        "b": "The enzyme was used up once half of the substrate had reacted",
+        "c": "The active site is chiral and accepts only one of the forms",
+        "d": "The enzyme turned the rest of the substrate into its mirror image"
+      },
+      "key": "c",
+      "hint": "What would fresh enzyme have fixed? Then ask what is different about the molecules that remain.",
+      "explanation": "An active site is built from chiral amino acids, so it has a handedness of its own. One form fits it and the mirror image doesn't, just as a left hand doesn't fit a right glove. The leftover 5 mmol is the form that doesn't fit. Enzymes aren't used up, and adding more would have restarted a reaction that had run out of enzyme.",
+      "sources": [
+        "os_org_5_12",
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "1a.q.two_groups_in_the_site",
+      "topic": "enzymes",
+      "subtopic": "Temperature and pH",
+      "prompt": "An enzyme works only when a carboxyl group in its active site (pKa 4.0) has lost its proton and a histidine side chain (pKa 6.4) still has its proton. Nothing else about the enzyme depends on pH. At which pH should it work best?",
+      "options": {
+        "a": "3.0",
+        "b": "5.2",
+        "c": "6.4",
+        "d": "7.4"
+      },
+      "key": "b",
+      "hint": "For each group, find the side of its pKa that gives the form the enzyme needs.",
+      "explanation": "The carboxyl group is mostly deprotonated above pH 4.0, and the histidine is mostly protonated below pH 6.4. Both conditions are best met between the two values, at 5.2. At 6.4 half of the histidines have already lost their proton. At 3.0 most of the carboxyl groups still have theirs.",
+      "sources": [
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "1a.q.zinc_brings_it_back",
+      "topic": "enzymes",
+      "subtopic": "Cofactors",
+      "prompt": "A compound that grips metal ions is mixed with an enzyme and then washed away with whatever it holds. The enzyme is now inactive. Adding Zn²⁺ restores it, but adding Mg²⁺ or more substrate doesn't. What was the zinc most likely doing?",
+      "options": {
+        "a": "Serving as a cofactor that the protein needs to work",
+        "b": "Serving as a coenzyme made from a dietary vitamin",
+        "c": "Serving as the substrate that the enzyme converts",
+        "d": "Serving as an inhibitor that keeps the enzyme off"
+      },
+      "key": "a",
+      "hint": "Did the wash take away part of the enzyme's protein, or something it was holding?",
+      "explanation": "Many enzymes need a small non-protein partner. When that partner is an inorganic ion, it is a cofactor. Taking the zinc away stopped the enzyme and putting it back restored it, so the protein itself was intact. Coenzymes are organic molecules, many of them made from vitamins. Losing an inhibitor would have raised activity.",
+      "sources": [
+        "os_org_26_10",
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "1a.q.one_armed_antibody",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Antibodies",
+      "prompt": "A whole antibody makes bacteria clump together. An enzyme cuts the antibody into fragments that have one antigen-binding site each. The fragments still bind the bacteria, but no clumps form. Why?",
+      "options": {
+        "a": "Each fragment recognizes a different part of the bacterium",
+        "b": "Each fragment binds only antigens that are free in the fluid",
+        "c": "Each fragment has lost the variable domains it needs",
+        "d": "Each fragment can hold only one bacterium at a time"
+      },
+      "key": "d",
+      "hint": "Picture what must be true of a molecule that holds two bacteria side by side.",
+      "explanation": "A whole antibody has two identical binding sites, so it can bridge two bacteria and tie many into a clump. A fragment with one site can attach but has nothing left to grab a second cell. The fragments still bind, so their variable domains must be intact.",
+      "sources": [
+        "os_ap_21_4",
+        "os_bio_42_3"
+      ]
+    },
+    {
+      "id": "1a.q.hidden_shortage",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Competitive binding",
+      "prompt": "Carbon monoxide has occupied 30% of the heme groups in a blood sample. The amount of hemoglobin is normal, and the partial pressure of oxygen is a normal 100 mm Hg. How does the oxygen in this sample compare with normal blood?",
+      "options": {
+        "a": "The same amount is bound, because the pressure is normal",
+        "b": "The same amount is bound, because each gas has its own site",
+        "c": "Less is bound to hemoglobin, though the pressure is normal",
+        "d": "More is bound, because carbon monoxide frees up more sites"
+      },
+      "key": "c",
+      "hint": "Oxygen pressure and oxygen content are different things. Which one depends on open heme groups?",
+      "explanation": "Carbon monoxide binds to hemoglobin in preference to oxygen, so the heme groups it holds can't carry oxygen. Fewer are left, and less oxygen is bound even though its partial pressure is normal. Looking only at the pressure would miss the problem.",
+      "sources": [
+        "os_bio_39_4"
+      ]
+    },
+    {
+      "id": "1a.q.two_hemoglobins_share",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Binding affinity",
+      "prompt": "Two hemoglobins, F and A, are in separate chambers divided by a membrane that only oxygen can cross. At equilibrium the oxygen pressure is 30 mm Hg on both sides. F is 75% saturated and A is 55% saturated. What do these numbers show?",
+      "options": {
+        "a": "F binds oxygen more tightly than A",
+        "b": "F has more binding sites than A",
+        "c": "F is under a higher oxygen pressure than A",
+        "d": "F lets go of oxygen more easily than A"
+      },
+      "key": "a",
+      "hint": "What is the same on both sides, and what does saturation measure?",
+      "explanation": "Saturation is the share of sites that hold oxygen. At the same oxygen pressure, the protein with more of its sites filled has the higher affinity. A larger number of sites wouldn't raise the percentage by itself. Fetal hemoglobin has this kind of advantage over the adult form, which helps a fetus take oxygen from its mother's blood.",
+      "sources": [
+        "os_ap_22_5",
+        "os_ap_18_3"
+      ]
+    },
+    {
+      "id": "1a.q.overstretched_fiber",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Motor proteins",
+      "prompt": "A muscle fiber is stretched until its thin and thick filaments barely overlap. It is then held at that length and stimulated. Its calcium and ATP are normal. What happens?",
+      "options": {
+        "a": "Little tension develops, because calcium can't reach troponin",
+        "b": "Extra tension develops, because the filaments have further to slide",
+        "c": "Normal tension develops, because every myosin head has ATP",
+        "d": "Little tension develops, because few myosin heads can reach actin"
+      },
+      "key": "d",
+      "hint": "Where along the filaments can a cross-bridge form?",
+      "explanation": "Each myosin head pulls only if there is actin beside it. With little overlap, few cross-bridges form, so tension is low however much calcium and ATP there is. Having ATP lets a head work, but it can't bind actin that is out of reach. A longer distance to slide doesn't add force.",
+      "sources": [
+        "os_bio_38_4"
+      ]
+    },
+    {
+      "id": "1a.q.blood_test_false_match",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Antibodies",
+      "prompt": "A person was never infected with bacterium Q, and none is found in their body. Their blood still contains antibodies that bind it. The antibodies first appeared after an infection with a related bacterium, R. What is the best explanation?",
+      "options": {
+        "a": "Q and R are bound by the antibodies' constant regions",
+        "b": "The antibodies changed their binding sites after R was cleared",
+        "c": "Q and R carry surface structures that are alike",
+        "d": "The antibodies bind any bacterium, whatever its surface"
+      },
+      "key": "c",
+      "hint": "An antibody recognizes a small part of its target, not the whole cell. What does that allow?",
+      "explanation": "An antibody made against one epitope can also bind the same or a similar epitope on another organism. This is cross-reactivity. Related bacteria often share surface structures, so antibodies to R can bind Q. The binding is still specific: a bacterium without that structure wouldn't be bound.",
+      "sources": [
+        "os_bio_42_3"
+      ]
+    },
+    {
+      "id": "1a.q.no_place_for_phosphate",
+      "topic": "enzyme_control",
+      "subtopic": "Covalent modification",
+      "prompt": "A kinase shuts off enzyme E by adding a phosphate to the –OH of one serine. In a mutant, that serine is replaced by alanine, and E's basic activity is unchanged. What happens to the mutant E when the kinase becomes active?",
+      "options": {
+        "a": "It stays on, because a phosphatase removes the phosphate",
+        "b": "It stays on, because the kinase has nothing there to modify",
+        "c": "It shuts off, because the kinase then blocks the active site",
+        "d": "It shuts off, because alanine acts like a phosphate group"
+      },
+      "key": "b",
+      "hint": "Compare the two side chains. What does the kinase attach its phosphate to?",
+      "explanation": "The phosphate takes the place of the hydroxyl group on serine. Alanine's side chain has no hydroxyl group, so the switch is missing and the kinase can't turn this enzyme off. A phosphatase could reverse the change only if a phosphate had been added first.",
+      "sources": [
+        "os_bio_9_2"
+      ]
+    },
+    {
+      "id": "1a.q.trypsin_blocked_later",
+      "topic": "enzyme_control",
+      "subtopic": "Zymogens",
+      "prompt": "Chymotrypsinogen is mixed with a trace of trypsin and becomes active chymotrypsin. An inhibitor that acts only on trypsin is then added. What happens to the chymotrypsin that has already formed?",
+      "options": {
+        "a": "It stays active, because the cut in its chain isn't undone",
+        "b": "It stays active, because it no longer needs an active site",
+        "c": "It turns back into its precursor, because trypsin held it open",
+        "d": "It is digested, because trypsin no longer protects it"
+      },
+      "key": "a",
+      "hint": "How does trypsin switch this protein on: by holding on to it, or by changing it?",
+      "explanation": "Trypsin activates chymotrypsinogen by cutting its chain. Cutting a peptide bond is a lasting covalent change, so trypsin isn't needed afterward. Blocking trypsin stops more chymotrypsin from forming but doesn't switch off what is there. Control by a molecule that only sits on the enzyme would be different, because it ends when that molecule leaves.",
+      "sources": [
+        "os_ap_23_6",
+        "os_ap_24_4"
+      ]
+    },
+    {
+      "id": "1a.q.molecules_per_second",
+      "topic": "enzyme_control",
+      "subtopic": "Enzyme kinetics",
+      "prompt": "With so much substrate that every active site stays busy, 2.0 nmol of an enzyme makes 120 µmol of product per minute. Each enzyme molecule has one active site. About how many substrate molecules does each enzyme molecule convert per second?",
+      "options": {
+        "a": "17",
+        "b": "60",
+        "c": "1,000",
+        "d": "60,000"
+      },
+      "key": "c",
+      "hint": "Put both amounts in the same unit first. Then check the unit of time.",
+      "explanation": "120 µmol is 120,000 nmol. Dividing by 2.0 nmol of enzyme gives 60,000 conversions per enzyme molecule per minute, and dividing by 60 gives 1,000 per second. This is the turnover number. An answer of 60,000 is the rate per minute.",
+      "sources": [
+        "os_org_26_10"
+      ]
+    },
+    {
+      "id": "1a.q.fork_in_the_pathway",
+      "topic": "enzyme_control",
+      "subtopic": "Feedback inhibition",
+      "prompt": "Cells turn A into B at a steady rate. B is then used in two ways: B → C → X or B → D → Y. X inhibits only the enzyme that turns B into C. Cells are given a large supply of X. What happens to the production of Y at first?",
+      "options": {
+        "a": "It falls, because X also slows the step that makes B",
+        "b": "It falls, because B is drained away to make more X",
+        "c": "It stays the same, because X acts only on its own branch",
+        "d": "It rises, because more B is left for the other branch"
+      },
+      "key": "d",
+      "hint": "Mark the blocked step. What happens to the B that would have gone that way?",
+      "explanation": "With B → C inhibited, the cell stops spending B on X. B is still made at the same rate, so more of it can go toward D and Y. X acts directly on only one enzyme, but both branches draw on the same supply, so the other branch feels the effect. X would lower Y only if it blocked the step before the fork.",
+      "sources": [
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "1a.q.one_inhibitor_four_sites",
+      "topic": "enzyme_control",
+      "subtopic": "Allosteric control",
+      "prompt": "An enzyme has four identical subunits, each with its own active site. One inhibitor molecule binds to one subunit, away from its active site, and all four active sites then bind substrate less well. What best explains this?",
+      "options": {
+        "a": "The inhibitor moves quickly from one active site to the next",
+        "b": "The inhibitor uses up substrate that all four sites need",
+        "c": "The subunit with the inhibitor breaks away from the others",
+        "d": "A shape change in one subunit is passed on to the others"
+      },
+      "key": "d",
+      "hint": "How could an event at one place on a protein be felt at another place?",
+      "explanation": "The inhibitor changes the shape of the subunit that holds it. The subunits are in contact, so the others shift slightly too, and every active site loses some of its fit. The inhibitor is bound away from the active sites, so it doesn't block them directly, and nothing suggests that it reacts with substrate.",
+      "sources": [
+        "os_bio_6_5"
       ]
     }
   ]
