@@ -7,7 +7,9 @@ public enum SourcePolicy {
 
     /// The address to compare and show, or nil if it is not an https page on an allowed site.
     /// Search results can carry tracking parameters and fragments that the model leaves out, so both are removed.
-    public static func canonical(_ text: String) -> URL? {
+    public static func canonical(_ text: String) -> URL? { canonical(text, on: domains) }
+
+    static func canonical(_ text: String, on domains: [String]) -> URL? {
         guard var parts = URLComponents(string: text.trimmingCharacters(in: .whitespacesAndNewlines)),
             parts.scheme?.lowercased() == "https", let host = parts.host?.lowercased(),
             domains.contains(where: { host == $0 || host.hasSuffix("." + $0) }),
@@ -160,9 +162,9 @@ public struct SessionScreen: Sendable {
     }
 
     /// Text that stops making sense once the options are shuffled.
-    private static func dependsOnOrder(_ text: String) -> Bool {
+    static func dependsOnOrder(_ text: String) -> Bool {
         text.contains(/\b([Oo]ption|[Cc]hoice|[Aa]nswer)s? \(?[A-D]\b/) || text.contains(/(?i)\b(all|none) of the above\b/)
     }
 
-    private static func collapsed(_ text: String) -> String { text.split(whereSeparator: \.isWhitespace).joined(separator: " ") }
+    static func collapsed(_ text: String) -> String { text.split(whereSeparator: \.isWhitespace).joined(separator: " ") }
 }

@@ -4,12 +4,13 @@ python3 fixtures/check_cards.py              check the real files
 python3 fixtures/check_cards.py --self-test  prove each rule catches a broken file
 """
 import copy
-import json
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urlparse
+
+import strict_json
 
 root = Path(__file__).resolve().parents[1]
 ID = re.compile(r"[0-9a-z]+(?:[._][0-9a-z]+)*")
@@ -220,15 +221,16 @@ def self_test(syllabus):
     twice = copy.deepcopy(syllabus)
     twice["topics"].append(twice["topics"][0])
     assert any("duplicate ID" in p for p in syllabus_problems(twice))
+    strict_json.self_test()
     print("Self-test passed: every broken file was caught")
 
 
 if __name__ == "__main__":
-    syllabus = json.loads((root / "curriculum/syllabus.json").read_text())
+    syllabus = strict_json.load(root / "curriculum/syllabus.json")
     if "--self-test" in sys.argv[1:]:
         self_test(syllabus)
         sys.exit()
-    files = {p.stem: json.loads(p.read_text()) for p in sorted((root / "curriculum/cards").glob("*.json"))}
+    files = {p.stem: strict_json.load(p) for p in sorted((root / "curriculum/cards").glob("*.json"))}
     problems = syllabus_problems(syllabus) + card_problems(syllabus, files)
     if problems:
         sys.exit("\n".join(problems + [f"{len(problems)} problems"]))

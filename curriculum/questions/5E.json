@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "5E",
+  "sources": [
+    {
+      "id": "os_chem_12_3",
+      "title": "Chemistry 2e, 12.3 Rate Laws",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+    },
+    {
+      "id": "os_chem_12_4",
+      "title": "Chemistry 2e, 12.4 Integrated Rate Laws",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
+    },
+    {
+      "id": "os_chem_12_6",
+      "title": "Chemistry 2e, 12.6 Reaction Mechanisms",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-6-reaction-mechanisms"
+    },
+    {
+      "id": "os_chem_12_7",
+      "title": "Chemistry 2e, 12.7 Catalysis",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis"
+    },
+    {
+      "id": "os_chem_16_2",
+      "title": "Chemistry 2e, 16.2 Entropy",
+      "url": "https://openstax.org/books/chemistry-2e/pages/16-2-entropy"
+    },
+    {
+      "id": "os_chem_16_3",
+      "title": "Chemistry 2e, 16.3 The Second and Third Laws of Thermodynamics",
+      "url": "https://openstax.org/books/chemistry-2e/pages/16-3-the-second-and-third-laws-of-thermodynamics"
+    },
+    {
+      "id": "os_chem_7_5",
+      "title": "Chemistry 2e, 7.5 Strengths of Ionic and Covalent Bonds",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds"
+    },
+    {
+      "id": "os_org_14_3",
+      "title": "Organic Chemistry, 14.3 Kinetic versus Thermodynamic Control of Reactions",
+      "url": "https://openstax.org/books/organic-chemistry/pages/14-3-kinetic-versus-thermodynamic-control-of-reactions"
+    },
+    {
+      "id": "os_phys_14_2",
+      "title": "College Physics 2e, 14.2 Temperature Change and Heat Capacity",
+      "url": "https://openstax.org/books/college-physics-2e/pages/14-2-temperature-change-and-heat-capacity"
+    },
+    {
+      "id": "os_phys_14_3",
+      "title": "College Physics 2e, 14.3 Phase Change and Latent Heat",
+      "url": "https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat"
+    },
+    {
+      "id": "os_phys_15_1",
+      "title": "College Physics 2e, 15.1 The First Law of Thermodynamics",
+      "url": "https://openstax.org/books/college-physics-2e/pages/15-1-the-first-law-of-thermodynamics"
+    },
+    {
+      "id": "os_phys_15_2",
+      "title": "College Physics 2e, 15.2 The First Law of Thermodynamics and Some Simple Processes",
+      "url": "https://openstax.org/books/college-physics-2e/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes"
+    }
+  ],
+  "questions": [
+    {
+      "id": "5e.q.melt_then_warm",
+      "topic": "thermodynamics",
+      "subtopic": "Heat and phase changes",
+      "prompt": "How much heat must be added to 10 g of ice at 0 °C to turn it into liquid water at 20 °C? Use 334 J/g for the heat of fusion of ice and 4.18 J/(g·°C) for the specific heat of liquid water.",
+      "options": {
+        "a": "0.84 kJ",
+        "b": "2.5 kJ",
+        "c": "3.3 kJ",
+        "d": "4.2 kJ"
+      },
+      "key": "d",
+      "hint": "There are two stages, and the temperature changes in only one of them.",
+      "explanation": "Melting takes 10 × 334 = 3,340 J. Warming the liquid takes 10 × 4.18 × 20 = 836 J. The total is about 4,180 J, or 4.2 kJ. Stopping at 3.3 kJ leaves water at 0 °C, and 0.84 kJ skips the melting.",
+      "sources": [
+        "os_phys_14_3",
+        "os_phys_14_2"
+      ]
+    },
+    {
+      "id": "5e.q.two_routes_on_pv",
+      "topic": "thermodynamics",
+      "subtopic": "Work on a pressure-volume graph",
+      "prompt": "A gas expands from state 1 to state 2 by two different routes. On a graph of pressure against volume, route A lies above route B the whole way. How do the two routes compare?",
+      "options": {
+        "a": "Route A has a larger change in internal energy and more work",
+        "b": "The internal energy change and the work are the same for both",
+        "c": "The internal energy change is the same, but A does more work",
+        "d": "The internal energy change is the same, but B does more work"
+      },
+      "key": "c",
+      "hint": "One quantity depends only on the end points. The other is an area on the graph.",
+      "explanation": "Internal energy depends only on the state of the gas, and both routes share the same start and end, so its change is the same. Work is the area under the curve, so the higher route does more. Route A must also take in more heat to cover the extra work.",
+      "sources": [
+        "os_phys_15_1",
+        "os_phys_15_2"
+      ]
+    },
+    {
+      "id": "5e.q.freezing_and_entropy",
+      "topic": "thermodynamics",
+      "subtopic": "Entropy and spontaneity",
+      "prompt": "Water in a freezer at −10 °C freezes on its own, although its entropy falls as it does. Why doesn't this break the second law of thermodynamics?",
+      "options": {
+        "a": "The second law applies only to gases and liquids",
+        "b": "The heat given off raises the entropy of the surroundings by more",
+        "c": "Below 0 °C, ice has a higher entropy than liquid water",
+        "d": "The heat absorbed raises the entropy of the water again"
+      },
+      "key": "b",
+      "hint": "The second law makes a claim about more than the water itself.",
+      "explanation": "The second law requires the entropy of the universe to rise, not that of every system. Freezing gives off heat, and at −10 °C this raises the entropy of the surroundings by more than the water's falls. Ice is still the more ordered phase, so its entropy is lower than that of the liquid.",
+      "sources": [
+        "os_chem_16_3",
+        "os_chem_16_2"
+      ]
+    },
+    {
+      "id": "5e.q.bond_energy_estimate",
+      "topic": "thermodynamics",
+      "subtopic": "Bond energies and enthalpy",
+      "prompt": "Estimate ΔH for H₂(g) + F₂(g) → 2 HF(g), using these bond energies in kJ/mol: H–H 436, F–F 160, H–F 569.",
+      "options": {
+        "a": "−542 kJ",
+        "b": "−27 kJ",
+        "c": "+27 kJ",
+        "d": "+542 kJ"
+      },
+      "key": "a",
+      "hint": "Breaking bonds costs energy and forming bonds releases it. Check how many of each there are.",
+      "explanation": "Breaking the bonds in H₂ and F₂ costs 436 + 160 = 596 kJ. Forming two H–F bonds releases 2 × 569 = 1,138 kJ. So ΔH = 596 − 1,138 = −542 kJ. Counting only one H–F bond gives +27, and subtracting in the wrong order gives +542.",
+      "sources": [
+        "os_chem_7_5"
+      ]
+    },
+    {
+      "id": "5e.q.fast_compression",
+      "topic": "thermodynamics",
+      "subtopic": "First law of thermodynamics",
+      "prompt": "Air in a sealed cylinder is compressed so quickly that almost no heat can enter or leave. What happens to its temperature, and why?",
+      "options": {
+        "a": "It stays the same, because no heat is transferred",
+        "b": "It falls, because the gas is doing the work",
+        "c": "It rises, because heat flows in from the cylinder walls",
+        "d": "It rises, because the work done on the gas adds energy"
+      },
+      "key": "d",
+      "hint": "Heat is only one of two ways to change the energy of a gas.",
+      "explanation": "With no heat transfer, the change in internal energy comes entirely from work. Compression does work on the gas, so its internal energy and temperature rise. No heat transfer isn't the same as constant temperature. To hold the temperature constant, heat would have to leave during the compression.",
+      "sources": [
+        "os_phys_15_2",
+        "os_phys_15_1"
+      ]
+    },
+    {
+      "id": "5e.q.initial_rates",
+      "topic": "reaction_kinetics",
+      "subtopic": "Rate laws from data",
+      "prompt": "Three trials of a reaction between A and B give these initial rates. With 0.10 M A and 0.10 M B, the rate is 2.0 × 10⁻³ M/s. With 0.20 M A and 0.10 M B, it is 8.0 × 10⁻³ M/s. With 0.20 M A and 0.30 M B, it is 2.4 × 10⁻² M/s. What is the rate law?",
+      "options": {
+        "a": "Rate = k[A][B]",
+        "b": "Rate = k[A]²[B]",
+        "c": "Rate = k[A][B]²",
+        "d": "Rate = k[A]²[B]³"
+      },
+      "key": "b",
+      "hint": "Compare two trials in which only one concentration changes.",
+      "explanation": "From the first trial to the second, only A doubles and the rate goes up 4 times, so the order in A is 2. From the second to the third, only B triples and the rate also triples, so the order in B is 1. An order of 3 in B would make the rate 27 times as large.",
+      "sources": [
+        "os_chem_12_3"
+      ]
+    },
+    {
+      "id": "5e.q.drug_half_lives",
+      "topic": "reaction_kinetics",
+      "subtopic": "Half-life",
+      "prompt": "A drug breaks down by first-order kinetics. An 80 mg sample falls to 10 mg in 12 hours. How much is left after 4 more hours?",
+      "options": {
+        "a": "0 mg",
+        "b": "2.5 mg",
+        "c": "5 mg",
+        "d": "7.5 mg"
+      },
+      "key": "c",
+      "hint": "Count how many times the amount was cut in half during the first 12 hours.",
+      "explanation": "Going from 80 to 40 to 20 to 10 mg takes three half-lives, so each one is 4 hours. After 4 more hours, 10 mg becomes 5 mg. Expecting nothing to be left assumes that the same number of milligrams is lost every hour. In first-order decay, the same fraction is lost.",
+      "sources": [
+        "os_chem_12_4"
+      ]
+    },
+    {
+      "id": "5e.q.what_a_catalyst_changes",
+      "topic": "reaction_kinetics",
+      "subtopic": "Catalysts and activation energy",
+      "prompt": "A catalyst is added to a reversible, exothermic reaction. How does the energy diagram change?",
+      "options": {
+        "a": "Only the forward activation energy falls, and ΔH is unchanged",
+        "b": "Both activation energies fall, and ΔH becomes more negative",
+        "c": "The reactants start at a higher energy, and ΔH is unchanged",
+        "d": "Both activation energies fall, and ΔH is unchanged"
+      },
+      "key": "d",
+      "hint": "Separate what belongs to the reactants and products from what belongs to the path between them.",
+      "explanation": "A catalyst offers a path with a lower peak. The reactants and products keep the same energies, so ΔH is unchanged. The climb from either side is measured to that same lower peak, so the activation energy falls in both directions, not only forward.",
+      "sources": [
+        "os_chem_12_7"
+      ]
+    },
+    {
+      "id": "5e.q.slow_first_step",
+      "topic": "reaction_kinetics",
+      "subtopic": "Mechanisms and the slow step",
+      "prompt": "A reaction has the overall equation X + Z → W + V. Its proposed mechanism has two steps. Step 1 is slow: 2 X → Y + W. Step 2 is fast: Y + Z → X + V. Which rate law does this mechanism predict?",
+      "options": {
+        "a": "Rate = k[X][Z]",
+        "b": "Rate = k[Y][Z]",
+        "c": "Rate = k[X]²",
+        "d": "Rate = k[X]²[Z]"
+      },
+      "key": "c",
+      "hint": "The overall equation can mislead you. Which step sets the pace?",
+      "explanation": "The slow first step limits the whole reaction, and it involves two X molecules colliding, so the rate is k[X]². Z enters only after the slow step, so adding more of it doesn't help. Rate = k[X][Z] reads the orders from the overall equation, which isn't valid for a reaction with several steps.",
+      "sources": [
+        "os_chem_12_6"
+      ]
+    },
+    {
+      "id": "5e.q.product_switches_on_warming",
+      "topic": "reaction_kinetics",
+      "subtopic": "Kinetic and thermodynamic control",
+      "prompt": "A starting material can form product P or product Q. At low temperature the mixture is mostly P. When that mixture is warmed under the same reaction conditions, it slowly becomes mostly Q. What does this show?",
+      "options": {
+        "a": "P forms faster, but Q is more stable",
+        "b": "P forms faster and is also more stable",
+        "c": "Q forms faster, but P is more stable",
+        "d": "Q forms faster and is also more stable"
+      },
+      "key": "a",
+      "hint": "One temperature shows which product wins a race. The other shows which wins at equilibrium.",
+      "explanation": "At low temperature the reactions don't reverse, so the product that forms faster dominates. Warming makes them reversible, and the mixture shifts toward the more stable product. If P were also more stable, warming wouldn't turn it into Q.",
+      "sources": [
+        "os_org_14_3"
+      ]
+    }
+  ]
+}

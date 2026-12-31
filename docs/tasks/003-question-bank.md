@@ -1,0 +1,34 @@
+# 003: Question bank and study sessions
+
+Multiple-choice questions stored on the iPad and practiced in sessions on one topic. Everything is local and offline. If the shipped bank is empty, the app shows no way in. The file format is in [curriculum/questions.md](../../curriculum/questions.md).
+
+## Rules
+
+| Subject | Rule |
+|---|---|
+| Used | A question is used once it is answered or its hint is opened. Only seeing it leaves it unused. |
+| Answers | The first one counts and cannot be changed. |
+| Missed | A wrong answer, or a hint. It comes back on a later calendar day, not after a number of hours. |
+| Settled | Right without a hint. It does not come back. |
+| New or review | An answer is new only if the question was never used before. The report counts the two separately. |
+| Order | Up to 2 of every 5 questions are reviews, the oldest miss first. The rest are new. A question appears once per session. |
+| No new questions left | The session says so, and offers review if any is due. |
+| Time | Counts only while the session is on screen with no sheet over it, by a clock that changes to the iPad's date do not affect. After it runs out, the question on screen can still be finished. |
+| Looks wrong | Hides the question everywhere and leaves it out of every result until it is brought back. Undo in the notice returns to it. |
+| Next step | One of five, chosen from the answers in `SessionReport.nextStep`. |
+
+An open session is saved at every step, including an opened hint, and continues after a relaunch. Whether an answer was right is worked out from the question's key each time, so correcting a key corrects old results.
+
+## Storage
+
+Migration `v4-question-bank` adds four tables and changes no others: `bank_questions`, `bank_flags`, `bank_sessions` and `bank_uses`. All are in backups. A backup from before them restores with an empty bank, then gets the shipped questions.
+
+A row this version cannot read is left out of sessions but stays in the file, and is replaced if the app ships that question. It never stops the app, a backup or a restore. Before a restore the student sees how many such rows the backup has. Other damage to a backup is still refused.
+
+`topic_id` is a syllabus ID with no link to `topics`, which holds the topics the student edits. For the same reason session answers are not in `study_events`, so Progress, prep goals and the tutor do not see them yet.
+
+`bank_questions.origin` is `starter` or `generated`. Nothing writes `generated` yet. Updating the shipped files never touches those rows.
+
+## Try it
+
+Launch a Debug build with `-demo`. It has 13 made-up sums in three topics. The next normal launch withdraws them. Add `-full-bank` for 695 sums, five for each broad topic.

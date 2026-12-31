@@ -58,6 +58,8 @@ final class StudyModel {
         ])
 
     let deck: AminoAcidDeck
+    /// `nil` if the shipped questions could not be read. The saved bank is then left as it is.
+    let starter: StarterBank?
     let store: any StudyStore
     private(set) var curriculum = Curriculum()
     private(set) var history = StudyHistory([])
@@ -75,9 +77,10 @@ final class StudyModel {
     private(set) var generation = 0
     @ObservationIgnored let now: () -> StudyMoment
 
-    init(store: any StudyStore, deck: AminoAcidDeck, now: @escaping () -> StudyMoment = { StudyMoment(.now, in: .current) }) throws {
+    init(store: any StudyStore, deck: AminoAcidDeck, starter: StarterBank? = nil, now: @escaping () -> StudyMoment = { StudyMoment(.now, in: .current) }) throws {
         self.store = store
         self.deck = deck
+        self.starter = starter
         self.now = now
         try prepare()
     }
@@ -98,17 +101,17 @@ final class StudyModel {
             attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
         try? FileManager.default.removeItem(at: BackupModel.workFolder)
         let path = folder.appending(path: "study.sqlite").path(percentEncoded: false)
-        return try StudyModel(store: SQLiteStudyStore(path: path), deck: bundledDeck())
+        return try StudyModel(store: SQLiteStudyStore(path: path), deck: bundledDeck(), starter: .standard())
     }
 
-    /// Adds topics and cards this version needs and keeps every edit already made.
+    /// Adds topics, cards and questions this version needs and keeps every edit already made.
     private func prepare() throws {
-        try Self.addMissing(to: store, deck)
+        try Self.addMissing(to: store, deck, starter)
         preferences = Self.load("preferences", from: store) ?? Preferences()
         try refresh()
     }
 
-    private static func addMissing(to store: any StudyStore, _ deck: AminoAcidDeck) throws {
+    private static func addMissing(to store: any StudyStore, _ deck: AminoAcidDeck, _ starter: StarterBank?) throws {
         var saved = try store.snapshot().curriculum
         let isNew = saved.topics.isEmpty
         let known = Set(saved.topics.map(\.id))
@@ -122,6 +125,8 @@ final class StudyModel {
         if saved.topics.count != known.count || renamed != nil { try store.saveCurriculum(saved) }
         if !isRenamed { try store.saveSetting(renamedLessonTopic, Data("true".utf8)) }
         try store.saveCards(deck.cards)
+        // Study history, chats and backups must open even if the question bank cannot be updated. The next launch tries again.
+        if let starter { try? store.saveStarterQuestions(starter.questions) }
     }
 
     private func refresh() throws { show(try store.snapshot()) }
@@ -289,7 +294,7 @@ final class StudyModel {
     /// sees the new generation.
     func restore(_ backup: StudyBackup) throws {
         guard let store = store as? SQLiteStudyStore else { throw BackupError.unavailable }
-        try Self.addMissing(to: backup.store, deck)
+        try Self.addMissing(to: backup.store, deck, starter)
         let snapshot = try backup.store.snapshot()
         let restored: Preferences? = Self.load("preferences", from: backup.store)
         try store.replaceEverything(with: backup)

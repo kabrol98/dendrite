@@ -19,6 +19,8 @@ public struct StudySummary: Hashable, Sendable {
     public var drawings = 0
     public var messages = 0
     public var latestActivity: StudyMoment?
+    /// Study session records this version cannot read. They are kept but not shown.
+    public var unreadable = 0
 }
 
 /// A private folder that is deleted with its owner.
@@ -120,8 +122,8 @@ extension SQLiteStudyStore {
     }
 
     public func summary() throws -> StudySummary {
-        let (snapshot, messages) = try database.read { db in
-            (try Self.snapshot(db), try Row.fetchAll(db, sql: "SELECT * FROM messages").map(Self.message))
+        let (snapshot, messages, bank) = try database.read { db in
+            (try Self.snapshot(db), try Row.fetchAll(db, sql: "SELECT * FROM messages").map(Self.message), try Self.bank(db))
         }
         var summary = StudySummary(messages: messages.count)
         for entry in StudyHistory(snapshot.observations).entries {
@@ -132,7 +134,9 @@ extension SQLiteStudyStore {
             case .retraction: break
             }
         }
-        summary.latestActivity = (snapshot.observations.map(\.recorded) + messages.map(\.sent))
+        summary.unreadable = bank.unreadable
+        summary.answers += bank.uses.count { $0.optionID != nil }
+        summary.latestActivity = (snapshot.observations.map(\.recorded) + messages.map(\.sent) + bank.uses.map(\.used) + bank.flags.values)
             .max { $0.millisecondsSince1970 < $1.millisecondsSince1970 }
         return summary
     }
@@ -182,9 +186,13 @@ extension SQLiteStudyStore {
         try db.checkForeignKeys()
     }
 
+    /// The years 1 to 9999, in milliseconds. Date arithmetic can fail outside them.
+    static let years: ClosedRange<Int64> = -62_135_596_800_000...253_402_300_799_999
+
     /// SQLite lets any column hold any type, and reading a record assumes the declared one.
+    /// The question bank is left out: `bank` checks each of its rows, so a bad one cannot cost the student the whole backup.
     private static func checkContents(_ db: Database) throws {
-        for (table, _, _) in Schema.contents {
+        for (table, _, _) in Schema.contents where !table.hasPrefix("bank_") {
             let wrong = try Row.fetchAll(db, sql: "SELECT name, type, \"notnull\" OR pk AS required FROM pragma_table_xinfo(?)", arguments: [table])
                 .map { row in
                     let name: String = row["name"], type: String = row["type"], required: Bool = row["required"]
@@ -194,8 +202,8 @@ extension SQLiteStudyStore {
                 throw BackupError.damaged
             }
         }
-        // Rules the app keeps when writing. Times must fall in the years 1 to 9999.
-        let years = "BETWEEN -62135596800000 AND 253402300799999"
+        // Rules the app keeps when writing.
+        let years = "BETWEEN \(years.lowerBound) AND \(years.upperBound)"
         guard try !Bool.fetchOne(db, sql: """
             SELECT EXISTS(SELECT 1 FROM study_events WHERE kind = 'retraction' AND corrects_id IS NULL)
                 OR EXISTS(SELECT 1 FROM study_events e JOIN study_events target ON target.id = e.corrects_id

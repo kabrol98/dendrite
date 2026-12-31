@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "4C",
+  "sources": [
+    {
+      "id": "os_phys_18_3",
+      "title": "College Physics 2e, 18.3 Coulomb’s Law",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-3-coulombs-law"
+    },
+    {
+      "id": "os_phys_18_4",
+      "title": "College Physics 2e, 18.4 Electric Field: Concept of a Field Revisited",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited"
+    },
+    {
+      "id": "os_phys_19_1",
+      "title": "College Physics 2e, 19.1 Electric Potential Energy: Potential Difference",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-1-electric-potential-energy-potential-difference"
+    },
+    {
+      "id": "os_phys_19_2",
+      "title": "College Physics 2e, 19.2 Electric Potential in a Uniform Electric Field",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-2-electric-potential-in-a-uniform-electric-field"
+    },
+    {
+      "id": "os_phys_19_3",
+      "title": "College Physics 2e, 19.3 Electrical Potential Due to a Point Charge",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-3-electrical-potential-due-to-a-point-charge"
+    },
+    {
+      "id": "os_phys_19_4",
+      "title": "College Physics 2e, 19.4 Equipotential Lines",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-4-equipotential-lines"
+    },
+    {
+      "id": "os_phys_19_5",
+      "title": "College Physics 2e, 19.5 Capacitors and Dielectrics",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics"
+    },
+    {
+      "id": "os_phys_20_3",
+      "title": "College Physics 2e, 20.3 Resistance and Resistivity",
+      "url": "https://openstax.org/books/college-physics-2e/pages/20-3-resistance-and-resistivity"
+    },
+    {
+      "id": "os_phys_20_4",
+      "title": "College Physics 2e, 20.4 Electric Power and Energy",
+      "url": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy"
+    },
+    {
+      "id": "os_phys_21_1",
+      "title": "College Physics 2e, 21.1 Resistors in Series and Parallel",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel"
+    },
+    {
+      "id": "os_phys_21_2",
+      "title": "College Physics 2e, 21.2 Electromotive Force: Terminal Voltage",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-2-electromotive-force-terminal-voltage"
+    },
+    {
+      "id": "os_phys_22_4",
+      "title": "College Physics 2e, 22.4 Magnetic Field Strength: Force on a Moving Charge in a Magnetic Field",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-4-magnetic-field-strength-force-on-a-moving-charge-in-a-magnetic-field"
+    },
+    {
+      "id": "os_phys_22_5",
+      "title": "College Physics 2e, 22.5 Force on a Moving Charge in a Magnetic Field: Examples and Applications",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-5-force-on-a-moving-charge-in-a-magnetic-field-examples-and-applications"
+    },
+    {
+      "id": "os_phys_22_9",
+      "title": "College Physics 2e, 22.9 Magnetic Fields Produced by Currents: Ampere’s Law",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-9-magnetic-fields-produced-by-currents-amperes-law"
+    }
+  ],
+  "questions": [
+    {
+      "id": "4c.q.double_charge_triple_distance",
+      "topic": "electrostatics",
+      "subtopic": "Coulomb's law",
+      "prompt": "Two small charged spheres repel each other with force F. The charge on one sphere is doubled, and the distance between the spheres is tripled. What is the new force?",
+      "options": {
+        "a": "2F/9",
+        "b": "4F/9",
+        "c": "2F/3",
+        "d": "6F"
+      },
+      "key": "a",
+      "hint": "Handle the two changes one at a time, and note which one is squared.",
+      "explanation": "Force is proportional to each charge, so doubling one gives a factor of 2. It falls with the square of distance, so tripling the distance divides by 9. Together that is 2F/9. The answer 2F/3 forgets to square the distance.",
+      "sources": [
+        "os_phys_18_3"
+      ]
+    },
+    {
+      "id": "4c.q.swap_test_charge",
+      "topic": "electrostatics",
+      "subtopic": "Force and field",
+      "prompt": "A small positive test charge placed near a fixed charge feels a force F. It is replaced, at the same point, by a small positive test charge twice as large. What changes?",
+      "options": {
+        "a": "The force and the electric field both double",
+        "b": "The force stays the same, and the electric field halves",
+        "c": "The force doubles, and the electric field halves",
+        "d": "The force doubles, and the electric field stays the same"
+      },
+      "key": "d",
+      "hint": "Which of these two quantities belongs to the fixed charge alone?",
+      "explanation": "The electric field at a point is set by the charge that creates it and the distance from it, so changing the test charge has no effect. The force is that field times the test charge, so it doubles. Saying that both double treats the field as if the test charge created it.",
+      "sources": [
+        "os_phys_18_4"
+      ]
+    },
+    {
+      "id": "4c.q.proton_and_electron",
+      "topic": "electrostatics",
+      "subtopic": "Potential difference and energy",
+      "prompt": "A proton and an electron start from rest in a vacuum. The electric field speeds up each one through a potential difference of the same size, 500 V. How do they compare at the end?",
+      "options": {
+        "a": "The electron has more kinetic energy, because it is lighter",
+        "b": "The proton has more kinetic energy, because it is heavier",
+        "c": "They have equal kinetic energy, but the electron is faster",
+        "d": "They have equal kinetic energy and equal speeds"
+      },
+      "key": "c",
+      "hint": "First find the energy each one gains. Mass matters only in the next step.",
+      "explanation": "The energy gained is charge times potential difference, and the two charges have the same size, so each gains 500 eV. Since kinetic energy is ½mv², the lighter electron must move faster to have the same energy. Mass affects the speed, not the energy gained.",
+      "sources": [
+        "os_phys_19_1"
+      ]
+    },
+    {
+      "id": "4c.q.membrane_field",
+      "topic": "electrostatics",
+      "subtopic": "Uniform fields",
+      "prompt": "The potential difference across a cell membrane is 80 mV, and the membrane is 8.0 nm thick. If the electric field inside the membrane is uniform, what is its strength?",
+      "options": {
+        "a": "6.4 × 10⁻¹⁰ V/m",
+        "b": "1.0 × 10⁴ V/m",
+        "c": "1.0 × 10⁷ V/m",
+        "d": "1.0 × 10¹⁰ V/m"
+      },
+      "key": "c",
+      "hint": "Convert both values to base units, then check the units of the answer to choose the operation.",
+      "explanation": "For a uniform field, E = V/d. That gives 0.080 V ÷ (8.0 × 10⁻⁹ m) = 1.0 × 10⁷ V/m. Leaving the voltage in millivolts gives 10¹⁰, and multiplying instead of dividing gives 6.4 × 10⁻¹⁰.",
+      "sources": [
+        "os_phys_19_2"
+      ]
+    },
+    {
+      "id": "4c.q.midpoint_of_dipole",
+      "topic": "electrostatics",
+      "subtopic": "Potential and field of point charges",
+      "prompt": "Two charges, +Q and −Q, are a fixed distance apart. Taking potential as zero far away, what is true at the point halfway between them?",
+      "options": {
+        "a": "The potential and the electric field are both zero",
+        "b": "The potential is zero, and the field points toward −Q",
+        "c": "The potential is zero, and the field points toward +Q",
+        "d": "The potential is positive, and the field is zero"
+      },
+      "key": "b",
+      "hint": "One of these quantities adds as plain numbers. The other adds as arrows.",
+      "explanation": "Potentials add as signed numbers, and +kQ/r and −kQ/r cancel. Fields add as vectors. The field from +Q points away from it and the field from −Q points toward it, so at the midpoint both point toward −Q and add up. Zero potential doesn't mean zero field.",
+      "sources": [
+        "os_phys_19_3",
+        "os_phys_19_4"
+      ]
+    },
+    {
+      "id": "4c.q.electron_into_field",
+      "topic": "magnetism",
+      "subtopic": "Direction of the magnetic force",
+      "prompt": "A uniform magnetic field points straight into the page. An electron moves across the page to the right. In which direction is the magnetic force on it as it enters the field?",
+      "options": {
+        "a": "Toward the top of the page",
+        "b": "Toward the bottom of the page",
+        "c": "Out of the page",
+        "d": "To the left, against its motion"
+      },
+      "key": "b",
+      "hint": "Use your right hand for a positive charge first, then adjust for the sign.",
+      "explanation": "With the right thumb pointing right and the fingers pointing into the page, the palm pushes toward the top. That is the force on a positive charge. An electron is negative, so its force is the opposite: toward the bottom. The force can't point against the motion, because it is always perpendicular to the velocity.",
+      "sources": [
+        "os_phys_22_4",
+        "os_phys_22_5"
+      ]
+    },
+    {
+      "id": "4c.q.half_a_turn",
+      "topic": "magnetism",
+      "subtopic": "Energy in a magnetic field",
+      "prompt": "An ion circles in a uniform magnetic field in a vacuum. How has its motion changed after half a turn?",
+      "options": {
+        "a": "Its direction has changed, but its kinetic energy hasn't",
+        "b": "Its kinetic energy has grown, because a force acted on it",
+        "c": "Its direction and speed have changed, because it accelerates",
+        "d": "Neither its velocity nor its kinetic energy has changed"
+      },
+      "key": "a",
+      "hint": "A force adds energy only if part of it points along the motion.",
+      "explanation": "The magnetic force is always at right angles to the velocity, so it does no work. Speed and kinetic energy stay constant while the direction keeps turning. The ion does accelerate, but that acceleration changes only its direction.",
+      "sources": [
+        "os_phys_22_5"
+      ]
+    },
+    {
+      "id": "4c.q.heavier_ion_radius",
+      "topic": "magnetism",
+      "subtopic": "Circular paths",
+      "prompt": "Ions X and Y enter the same uniform magnetic field at the same speed, both perpendicular to it. Ion Y has four times the mass and twice the charge of ion X. How does the radius of Y's path compare with that of X?",
+      "options": {
+        "a": "Half as large",
+        "b": "The same",
+        "c": "Twice as large",
+        "d": "Eight times as large"
+      },
+      "key": "c",
+      "hint": "Set the magnetic force equal to the force needed for circular motion, then compare ratios.",
+      "explanation": "The radius is mv/qB. Four times the mass multiplies it by 4, and twice the charge divides it by 2, so Y's radius is twice as large. The answer of eight times multiplies by the charge. A larger charge feels a stronger force and so curves more tightly.",
+      "sources": [
+        "os_phys_22_5"
+      ]
+    },
+    {
+      "id": "4c.q.along_the_field",
+      "topic": "magnetism",
+      "subtopic": "When there is no magnetic force",
+      "prompt": "A proton moves through a vacuum exactly along the lines of a uniform magnetic field. No other forces act on it. What does it do?",
+      "options": {
+        "a": "It speeds up along the field lines",
+        "b": "It slows down as the field opposes it",
+        "c": "It circles around one of the field lines",
+        "d": "It keeps a straight path at constant speed"
+      },
+      "key": "d",
+      "hint": "The size of the force depends on the angle between the velocity and the field.",
+      "explanation": "The force is qvB sin θ. Along the field θ is 0, so the force is zero and nothing changes the proton's motion. Circling requires some velocity across the field, and this proton has none. An electric field could speed up a charge moving along it, but a magnetic field can't.",
+      "sources": [
+        "os_phys_22_5",
+        "os_phys_22_4",
+        "os_phys_19_1"
+      ]
+    },
+    {
+      "id": "4c.q.wire_field_ratio",
+      "topic": "magnetism",
+      "subtopic": "Field around a wire",
+      "prompt": "The magnetic field at distance r from a long straight wire is B. The current in the wire is doubled. What is the field at distance 4r?",
+      "options": {
+        "a": "B/8",
+        "b": "B/2",
+        "c": "2B",
+        "d": "8B"
+      },
+      "key": "b",
+      "hint": "Decide how the field depends on current and on distance, then combine the two factors.",
+      "explanation": "The field of a long straight wire is proportional to current and inversely proportional to distance. Doubling the current gives a factor of 2, and four times the distance divides by 4, so the field is B/2. Answering B/8 uses the square of the distance, which applies to the electric field of a point charge.",
+      "sources": [
+        "os_phys_22_9",
+        "os_phys_19_3"
+      ]
+    },
+    {
+      "id": "4c.q.second_bulb_in_parallel",
+      "topic": "circuits",
+      "subtopic": "Series and parallel resistors",
+      "prompt": "A battery with negligible internal resistance lights one bulb. A second, identical bulb is then connected in parallel with the first. What happens?",
+      "options": {
+        "a": "The first bulb dims, and the battery current stays the same",
+        "b": "The first bulb dims, and the battery current halves",
+        "c": "The first bulb is unchanged, and the battery current doubles",
+        "d": "The first bulb is unchanged, and the battery current stays the same"
+      },
+      "key": "c",
+      "hint": "What voltage does each bulb have across it before and after the change?",
+      "explanation": "In parallel, each bulb gets the full battery voltage, so the first bulb carries the same current as before. The second draws an equal current, so the battery supplies twice as much. A battery doesn't supply a fixed current that the bulbs must share.",
+      "sources": [
+        "os_phys_21_1"
+      ]
+    },
+    {
+      "id": "4c.q.series_power",
+      "topic": "circuits",
+      "subtopic": "Electric power",
+      "prompt": "A 2 Ω resistor and a 6 Ω resistor are connected in series to a battery. Which one dissipates more power?",
+      "options": {
+        "a": "The 2 Ω resistor, because more current flows through it",
+        "b": "The 2 Ω resistor, because power is always larger for smaller R",
+        "c": "Neither, because the same current flows through both",
+        "d": "The 6 Ω resistor, because the same current flows through both"
+      },
+      "key": "d",
+      "hint": "Choose the form of the power equation that uses the quantity these two resistors share.",
+      "explanation": "Resistors in series carry the same current, so use P = I²R. The 6 Ω resistor dissipates three times as much. P = V²/R favors the smaller resistance only when the voltages are equal, as in parallel. In series, the larger resistance takes the larger share of the voltage.",
+      "sources": [
+        "os_phys_21_1",
+        "os_phys_20_4"
+      ]
+    },
+    {
+      "id": "4c.q.longer_thicker_wire",
+      "topic": "circuits",
+      "subtopic": "Resistance and resistivity",
+      "prompt": "A copper wire has resistance R. A second copper wire at the same temperature is twice as long and has twice the diameter. What is its resistance?",
+      "options": {
+        "a": "R/4",
+        "b": "R/2",
+        "c": "R",
+        "d": "2R"
+      },
+      "key": "b",
+      "hint": "Work out what doubling the diameter does to the cross-sectional area.",
+      "explanation": "Resistance is proportional to length and inversely proportional to cross-sectional area. Doubling the diameter makes the area four times as large, so the resistance is 2R/4 = R/2. The answer R treats doubling the diameter as doubling the area.",
+      "sources": [
+        "os_phys_20_3"
+      ]
+    },
+    {
+      "id": "4c.q.internal_resistance",
+      "topic": "circuits",
+      "subtopic": "Batteries with internal resistance",
+      "prompt": "A battery has an emf of 12.0 V and an internal resistance of 0.50 Ω. It is connected to a 5.5 Ω resistor. What is the voltage between the battery's terminals?",
+      "options": {
+        "a": "1.0 V",
+        "b": "6.0 V",
+        "c": "11.0 V",
+        "d": "12.0 V"
+      },
+      "key": "c",
+      "hint": "Find the current through the whole loop first. Some voltage is lost inside the battery.",
+      "explanation": "The current is 12.0 V ÷ (5.5 + 0.50) Ω = 2.0 A. The battery loses 2.0 A × 0.50 Ω = 1.0 V inside itself, which leaves 11.0 V at the terminals. That matches 2.0 A × 5.5 Ω. The terminal voltage equals the full 12.0 V only when no current flows.",
+      "sources": [
+        "os_phys_21_2"
+      ]
+    },
+    {
+      "id": "4c.q.isolated_capacitor",
+      "topic": "circuits",
+      "subtopic": "Capacitors and dielectrics",
+      "prompt": "A parallel-plate capacitor is charged by a battery and then disconnected from it. A material with a dielectric constant of 2 is slid in to fill the gap between the plates. What happens to the charge and the voltage?",
+      "options": {
+        "a": "The charge stays the same, and the voltage halves",
+        "b": "The charge stays the same, and the voltage doubles",
+        "c": "The charge doubles, and the voltage stays the same",
+        "d": "The charge halves, and the voltage stays the same"
+      },
+      "key": "a",
+      "hint": "With the battery gone, which quantity has no way to change?",
+      "explanation": "No charge can enter or leave the disconnected plates, so Q is fixed. The material doubles the capacitance, and because V = Q/C, the voltage halves. The charge would double at constant voltage only if the battery were still connected.",
+      "sources": [
+        "os_phys_19_5"
+      ]
+    }
+  ]
+}

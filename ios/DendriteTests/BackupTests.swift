@@ -184,7 +184,7 @@ import Testing
 }
 
 /// A second connection that keeps the database locked.
-private struct Lock {
+struct Lock {
     let path: String
     init(_ path: String) { self.path = path }
     func hold(_ work: () throws -> Void) throws {

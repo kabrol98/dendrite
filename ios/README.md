@@ -4,7 +4,7 @@ The native SwiftUI app. iPadOS 17 or later, iPad only, Swift 6. Built with Xcode
 
 Every build connects to the student's real ChatGPT account. Each request follows a button tap, and a generation is never retried.
 
-To work on the app without an account, launch a Debug build with the argument `-demo` (Xcode: Product → Scheme → Edit Scheme → Arguments). It uses a fake provider inside the app, labeled "demo", with the real sign-in sheet, loopback listener, ID token checks and Keychain. The two use separate Keychain items. Release builds do not contain the fake.
+To work on the app without an account, launch a Debug build with the argument `-demo` (Xcode: Product → Scheme → Edit Scheme → Arguments). It uses a fake provider inside the app, labeled "demo", and made-up questions for study sessions, with the real sign-in sheet, loopback listener, ID token checks and Keychain. The two use separate Keychain items. Release builds do not contain the fake.
 
 ## Build and test
 
@@ -45,6 +45,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/TutorModel` | One lesson’s answers and its tutor conversation |
 | `Study/ExamPlan`, `Study/PrepGoals` | Practice exams, and the goals suggested before each |
 | `Study/SessionGenerator`, `Study/SessionPrompt` | [Source-checked study sessions](../docs/tasks/002-study-sessions.md). No screens yet |
+| `Study/PracticeModel`, `Study/StarterBank` | [Study sessions on the question bank](../docs/tasks/003-question-bank.md). Hidden while no questions ship |
 | `Views/` | Garden screens. `Theme` has the colors and type, `MoleculeView` draws structures |
 | `SignIn/SignInFlow`, `OAuth`, `IDToken` | Sign-in steps, OAuth requests, ID token verification |
 | `SignIn/CallbackReceiver`, `LoopbackServer` | Sheet and `127.0.0.1` callback |
@@ -53,7 +54,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `SignIn/DiagnosticLog`, `Failure` | Copyable log and error text |
 | `SignIn/MockProvider` | Fake provider for tests and `-demo` |
 
-The amino acid deck and drawings are bundled from [`curriculum/`](../curriculum). To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
+The amino acid deck and drawings are bundled from [`curriculum/`](../curriculum). So are the topic names and the [starter questions](../curriculum/questions.md). To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
 
 ## Stored data
 

@@ -93,6 +93,9 @@ private struct RestoreSheet: View {
                         row("Drawings rated", \.drawings)
                         row("Tutor messages", \.messages)
                     }
+                } footer: {
+                    let count = pending.backup.summary.unreadable
+                    if count > 0 { Text("This version of Dendrite can’t read \(count) study session \(count == 1 ? "record" : "records") in the backup. They’re kept, but not shown.") }
                 }
                 Section {
                     Button("Replace everything on this iPad", role: .destructive) { model.restore() }

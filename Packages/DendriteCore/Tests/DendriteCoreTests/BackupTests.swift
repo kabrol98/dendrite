@@ -29,6 +29,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         try store.saveSetting("ink.draw", ink)
         try store.saveSetting("draft", Data("half a thought".utf8))
         try store.saveMessages(messages)
+        try fillBank(store)
     }
 
     /// Everything a student could notice changing.
@@ -59,11 +60,12 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         do {
             let backup = try read()
             #expect(backup.summary == StudySummary(
-                lessons: 0, answers: 2, drawings: 1, messages: 3, latestActivity: noon(5, 2)))
+                lessons: 0, answers: 4, drawings: 1, messages: 3, latestActivity: noon(6, 5)))
             try clean.replaceEverything(with: backup)
         }
         #expect(try clean.snapshot() == live.snapshot() && clean.setting("ink.draw") == ink)
         #expect(try clean.messages(in: "c") == Array(messages.prefix(2)) && contents(clean) == contents(live))
+        #expect(try clean.bank() == live.bank() && clean.bank().flags.count == 1 && clean.bank().uses.count == 3)
         try clean.append([exposure("next", "translation", noon(6))])
         #expect(try clean.snapshot().observations.last?.id == "next")
         try expectNothingLeftBehind()
@@ -74,6 +76,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         try fill(live)
         try live.replaceEverything(with: read())
         #expect(try live.snapshot() == StudySnapshot() && live.setting("draft") == nil && live.messages(in: "c").isEmpty)
+        #expect(try live.bank() == BankSnapshot())
         #expect(try Data(contentsOf: URL(filePath: folder.path)).range(of: Data("PRIVATE-TEXT".utf8)) == nil)
     }
 
@@ -99,7 +102,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         #expect(try backup.store.setting("draft") != nil)
     }
 
-    @Test(arguments: [Schema.v1, Schema.v2]) func anOlderBackupIsMigrated(_ version: String) throws {
+    @Test(arguments: [Schema.v1, Schema.v2, Schema.v3]) func anOlderBackupIsMigrated(_ version: String) throws {
         let old = try DatabaseQueue(path: file.path(percentEncoded: false))
         try Schema.migrator.migrate(old, upTo: version)
         try old.close()
@@ -116,6 +119,8 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         try fill(live)
         try live.replaceEverything(with: read())
         #expect(try live.snapshot().observations == [attempt("old", wrong, noon(1))] && live.messages(in: "c").isEmpty)
+        #expect(try live.bank() == BankSnapshot(), "it had no bank, so the restored iPad starts one afresh")
+        try fillBank(live)
         #expect(try Data(contentsOf: file) == bytes, "the chosen file is not migrated in place")
     }
 
@@ -170,12 +175,50 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         "UPDATE messages SET role = 'system' WHERE id = 'x'",
         "UPDATE messages SET sent_day = 'today' WHERE id = 'x'",
         "UPDATE messages SET text = x'ff00' WHERE id = 'x'",
+        "UPDATE bank_uses SET question_id = 'nowhere' WHERE question_id = 'q1'",
     ]) func aCraftedFileIsRefused(_ sql: String) throws {
         try fill(live)
         try live.writeBackup(to: file)
         try edit(sql, foreignKeys: false)
         #expect(throws: BackupError.damaged) { try read() }
         try expectNothingLeftBehind()
+    }
+
+    /// One bad row must not cost the student the backup. It is counted, kept and left out.
+    @Test(arguments: [
+        ("UPDATE bank_questions SET origin = 'invented' WHERE id = 'q1'", 1),
+        ("UPDATE bank_questions SET key_id = 'e' WHERE id = 'q1'", 1),
+        ("UPDATE bank_questions SET options = '[]'", 3),
+        ("UPDATE bank_questions SET options = x'ff00' WHERE id = 'q1'", 1),
+        ("UPDATE bank_questions SET sources = '[{\"title\":\"T\",\"url\":\"http://example.org/a\"}]' WHERE id = 'q1'", 1),
+        ("UPDATE bank_questions SET prompt = ' ' WHERE id = 'q1'", 1),
+        ("UPDATE bank_questions SET is_retired = 'maybe' WHERE id = 'q1'", 1),
+        ("UPDATE bank_sessions SET minutes = 7 WHERE id = 's1'", 1),
+        ("UPDATE bank_sessions SET active_ms = -1 WHERE id = 's1'", 1),
+        ("UPDATE bank_sessions SET ended_ms = NULL WHERE id = 's1'", 1),
+        ("UPDATE bank_sessions SET started_ms = 9223372036854775807 WHERE id = 's1'", 1),
+        ("UPDATE bank_uses SET option_id = 'e' WHERE question_id = 'q1'", 1),
+        ("UPDATE bank_uses SET option_id = 5 WHERE question_id = 'q1'", 1),
+        ("UPDATE bank_uses SET used_day = 'today' WHERE question_id = 'q1'", 1),
+        ("UPDATE bank_uses SET used_ms = 253402300800000 WHERE question_id = 'q1'", 1),
+        ("UPDATE bank_uses SET used_ms = -62135596800001 WHERE question_id = 'q1'", 1),
+        ("UPDATE bank_flags SET flagged_ms = 'soon'", 1),
+        ("UPDATE bank_flags SET flagged_ms = 9223372036854775807", 1),
+    ]) func anUnreadableBankRowIsKeptAndCounted(_ sql: String, _ count: Int) throws {
+        try fill(live)
+        let before = try contents(live)
+        try live.database.write { try $0.execute(sql: sql) }
+        let damaged = try contents(live)
+        #expect(damaged != before)
+        let bank = try live.bank()
+        #expect(bank.unreadable == count)
+        try live.writeBackup(to: file)
+        #expect(try read().summary.unreadable == count)
+        try live.replaceEverything(with: read())
+        #expect(try contents(live) == damaged && live.bank() == bank, "nothing is dropped")
+        // Shipping the questions again repairs them, with their answers.
+        try live.saveStarterQuestions([sum("q1"), sum("q2"), sum("q3")])
+        #expect(try live.bank().questions.count == 3)
     }
 
     /// The last message fails after every other row was replaced.

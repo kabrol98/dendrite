@@ -7,6 +7,7 @@ struct TodayView: View {
     let operons: TutorModel
     let drawing: DrawingModel
     let exams: ExamPlanModel
+    let sessions: PracticeModel
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
@@ -87,9 +88,14 @@ struct TodayView: View {
         return "\(prior.when) you studied \(prior.titles.formatted(.list(type: .and))). Now explore how two cells with the same DNA make different proteins."
     }
 
-    private var practice: some View {
+    /// Not private, so a test can measure it.
+    var practice: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Quick practice").font(.display(25)).accessibilityAddTraits(.isHeader)
+            if sessions.hasQuestions {
+                row("Study session", sessions.summary + " · Works offline", "checklist", .sage) { navigation.openPractice() }
+                Color.line.frame(height: 1)
+            }
             let ready = study.readyCount(.structure)
             row("Amino acid recall", ready == 0 ? "Nothing due · Works offline" : "\(ready) ready · Works offline", "flask", .apricot) { navigation.practice(.structure) }
             Color.line.frame(height: 1)

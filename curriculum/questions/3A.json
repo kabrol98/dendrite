@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "3A",
+  "sources": [
+    {
+      "id": "os_ap_12_4",
+      "title": "Anatomy and Physiology 2e, 12.4 The Action Potential",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+    },
+    {
+      "id": "os_ap_12_5",
+      "title": "Anatomy and Physiology 2e, 12.5 Communication Between Neurons",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+    },
+    {
+      "id": "os_bio_37_2",
+      "title": "Biology 2e, 37.2 How Hormones Work",
+      "url": "https://openstax.org/books/biology-2e/pages/37-2-how-hormones-work"
+    },
+    {
+      "id": "os_bio_9_1",
+      "title": "Biology 2e, 9.1 Signaling Molecules and Cellular Receptors",
+      "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors"
+    },
+    {
+      "id": "os_bio_9_2",
+      "title": "Biology 2e, 9.2 Propagation of the Signal",
+      "url": "https://openstax.org/books/biology-2e/pages/9-2-propagation-of-the-signal"
+    }
+  ],
+  "questions": [
+    {
+      "id": "3a.q.unsplittable_gtp",
+      "topic": "receptor_signaling",
+      "subtopic": "G protein signaling",
+      "prompt": "Cells are loaded with a form of GTP that G proteins can bind but can't hydrolyze. A hormone that raises cAMP is added briefly and then washed away. What happens to cAMP?",
+      "options": {
+        "a": "It never rises, because G proteins need to split GTP to switch on",
+        "b": "It rises and then falls as usual, because the hormone is gone",
+        "c": "It stays high, because the G protein's α subunit stays active",
+        "d": "It drops below normal, because the G protein can't release GDP"
+      },
+      "key": "c",
+      "hint": "Work out whether GTP hydrolysis starts the G protein's signal or ends it.",
+      "explanation": "Binding GTP turns the G protein on, and hydrolyzing it to GDP turns it off. With GTP that can't be split, the α subunit keeps stimulating adenylyl cyclase even after the hormone is gone. Washing away the hormone stops new activation but doesn't reset G proteins that are already on.",
+      "sources": [
+        "os_bio_9_1",
+        "os_bio_37_2"
+      ]
+    },
+    {
+      "id": "3a.q.dead_kinase_domain",
+      "topic": "receptor_signaling",
+      "subtopic": "Receptor tyrosine kinases",
+      "prompt": "A mutant receptor tyrosine kinase binds its ligand and pairs with a second mutant receptor as usual, but the kinase domain of both is inactive. Which event is the first to fail?",
+      "options": {
+        "a": "GDP on the receptor isn't exchanged for GTP",
+        "b": "The receptor's channel doesn't open to let ions in",
+        "c": "The receptor doesn't leave the membrane for the nucleus",
+        "d": "Phosphates aren't added to the receptor's own tyrosines"
+      },
+      "key": "d",
+      "hint": "Put the receptor's normal steps in order, then find the first one that needs a working enzyme.",
+      "explanation": "After two receptors pair, each adds phosphates to tyrosines on the inner part of the pair, and those mark the start of signaling inside the cell. That needs kinase activity. Exchanging GDP for GTP is the first step for a G protein, not for this kind of receptor.",
+      "sources": [
+        "os_bio_9_1"
+      ]
+    },
+    {
+      "id": "3a.q.injected_hormones",
+      "topic": "receptor_signaling",
+      "subtopic": "Where receptors sit",
+      "prompt": "Two hormones both work when added to the fluid around their target cells. When each is injected directly into the cytoplasm instead, hormone X still works but hormone Y does nothing. What is the best interpretation?",
+      "options": {
+        "a": "X is a steroid hormone, and Y is a peptide hormone",
+        "b": "X is a peptide hormone, and Y is a steroid hormone",
+        "c": "Both are steroid hormones that bind inside the nucleus",
+        "d": "Both are peptide hormones that bind at the cell surface"
+      },
+      "key": "a",
+      "hint": "Use the injection result to decide where each hormone's receptor must be.",
+      "explanation": "X still works inside the cell, so its receptor is inside, as for steroids that diffuse across the membrane. Y works only from outside, so its receptor faces outward, as for peptides, which can't cross the membrane. Swapping the two would put the peptide's receptor on the wrong side.",
+      "sources": [
+        "os_bio_37_2"
+      ]
+    },
+    {
+      "id": "3a.q.same_messenger_two_tissues",
+      "topic": "receptor_signaling",
+      "subtopic": "Second messengers",
+      "prompt": "One hormone raises cAMP and activates A-kinase in two different tissues, yet the tissues respond in different ways. Which explanation is best supported?",
+      "options": {
+        "a": "cAMP has a different structure in each tissue",
+        "b": "A-kinase meets different target proteins in each tissue",
+        "c": "Only one of the tissues makes cAMP from ATP",
+        "d": "The hormone enters the cells in only one tissue"
+      },
+      "key": "b",
+      "hint": "The first steps are shared by both tissues. Look for the first point where they could differ.",
+      "explanation": "Both tissues use the same messenger and the same kinase. What differs is the set of proteins that A-kinase finds to phosphorylate, so the outcome differs. The hormone doesn't need to enter either tissue, because cAMP is there to carry the message inside.",
+      "sources": [
+        "os_bio_9_2",
+        "os_bio_37_2"
+      ]
+    },
+    {
+      "id": "3a.q.isolated_patch",
+      "topic": "receptor_signaling",
+      "subtopic": "Gated ion channels",
+      "prompt": "A tiny patch of membrane is pulled off a cell, leaving behind the cytoplasm, G proteins, ATP and GTP. The voltage across the patch is held constant. Adding acetylcholine to its outer face still lets sodium through. What kind of receptor is in the patch?",
+      "options": {
+        "a": "A G protein-coupled receptor that raises cAMP",
+        "b": "A receptor tyrosine kinase that acts on a channel",
+        "c": "A ligand-gated channel that acetylcholine opens",
+        "d": "A voltage-gated channel that opens on depolarization"
+      },
+      "key": "c",
+      "hint": "Rule out each receptor type that needs something the patch no longer has.",
+      "explanation": "With no G proteins, ATP or GTP, the receptor must do everything itself. In a ligand-gated channel, binding changes the protein's shape and opens its own pore. A voltage-gated channel would need the voltage to change, but the voltage is held constant here.",
+      "sources": [
+        "os_ap_12_4",
+        "os_ap_12_5"
+      ]
+    }
+  ]
+}

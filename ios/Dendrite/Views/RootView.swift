@@ -18,9 +18,11 @@ enum Destination: String, CaseIterable, Identifiable {
 @MainActor @Observable
 final class Navigation {
     enum Sheet: Identifiable { case log, profile, exams; var id: Self { self } }
-    var destination = Destination.today { didSet { showsTopics = false } }
+    var destination = Destination.today { didSet { (showsTopics, showsPractice) = (false, false) } }
     /// Topic connections, opened from Progress. Choosing any tab closes it.
     private(set) var showsTopics = false
+    /// Study sessions, opened from Today. Choosing any tab closes it.
+    private(set) var showsPractice = false
     var exercise = AminoAcidDeck.Exercise.structure
     var lesson = Lesson.geneExpression
     var sheet: Sheet?
@@ -39,10 +41,15 @@ final class Navigation {
         destination = .progress
         showsTopics = true
     }
+
+    func openPractice() {
+        destination = .today
+        showsPractice = true
+    }
 }
 
 /// The screens' models, each created once on first use. SwiftUI may create `RootView` many times.
-@MainActor private final class ScreenModels {
+@MainActor final class ScreenModels {
     private let study: StudyModel
     private let account: AppModel
     lazy var tutor = TutorModel(study: study, service: account)
@@ -51,6 +58,7 @@ final class Navigation {
     lazy var code = RecallModel(.code, study: study)
     lazy var drawing = DrawingModel(study: study)
     lazy var exams = ExamPlanModel(study: study)
+    lazy var practice = PracticeModel(study: study)
 
     init(study: StudyModel, account: AppModel) {
         self.study = study
@@ -61,16 +69,18 @@ final class Navigation {
 struct RootView: View {
     @Bindable var study: StudyModel
     let account: AppModel
-    @State private var navigation = Navigation()
+    @State private var navigation: Navigation
     @State private var models: ScreenModels
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
     @Environment(\.scenePhase) private var scenePhase
 
-    init(study: StudyModel, account: AppModel) {
+    /// Tests pass the last two, to see what the screens do to them.
+    init(study: StudyModel, account: AppModel, navigation: Navigation = Navigation(), models: ScreenModels? = nil) {
         self.study = study
         self.account = account
-        _models = State(initialValue: ScreenModels(study: study, account: account))
+        _navigation = State(initialValue: navigation)
+        _models = State(initialValue: models ?? ScreenModels(study: study, account: account))
     }
 
     private var tutor: TutorModel { models.tutor }
@@ -79,6 +89,7 @@ struct RootView: View {
     private var code: RecallModel { models.code }
     private var drawing: DrawingModel { models.drawing }
     private var exams: ExamPlanModel { models.exams }
+    private var practice: PracticeModel { models.practice }
 
     private var isCompact: Bool { width == .compact || type.isAccessibilitySize }
 
@@ -114,9 +125,13 @@ struct RootView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             exams.refresh()
             drawing.refresh()
+            practice.refresh()
         }
+        // Session time stops under Profile and the other sheets.
+        .onChange(of: navigation.sheet != nil) { _, isCovered in practice.isCovered = isCovered }
         .onChange(of: scenePhase) { _, phase in
-            guard phase == .active else { return }
+            guard phase == .active else { practice.pause(); return }
+            practice.refresh()
             structure.refresh()
             code.refresh()
             drawing.refresh()
@@ -169,7 +184,12 @@ struct RootView: View {
 
     @ViewBuilder private var screen: some View {
         switch navigation.destination {
-        case .today: TodayView(study: study, tutor: tutor, operons: operons, drawing: drawing, exams: exams)
+        case .today:
+            if navigation.showsPractice {
+                PracticeView(model: practice)
+            } else {
+                TodayView(study: study, tutor: tutor, operons: operons, drawing: drawing, exams: exams, sessions: practice)
+            }
         case .tutor:
             // Each lesson has its own conversation and ink, so nothing on the page carries over.
             TutorView(study: study, account: account, tutor: navigation.lesson == .operons ? operons : tutor).id(navigation.lesson)
