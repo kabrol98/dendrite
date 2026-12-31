@@ -86,8 +86,6 @@ final class FactModel {
     var text = "" { didSet { if text != oldValue { hint = nil } } }
     /// Missed cards the student chose not to wait for, each shown once.
     private var early: [String] = []
-    /// They are due like any others once this day is over.
-    private var earlyDay: LocalDay?
     /// The typed miss on screen.
     private var missID: String?
     private var isEarly = false
@@ -331,7 +329,6 @@ final class FactModel {
 
     private func advance() {
         moment = study.now()
-        endOldRetries()
         if let next = scheduledNext { show(next, isEarly: false); return }
         while !early.isEmpty {
             let id = early.removeFirst()
@@ -340,18 +337,12 @@ final class FactModel {
         show(nil, isEarly: false)
     }
 
-    /// At midnight the missed cards become due, so the ones chosen early would come twice.
-    private func endOldRetries() {
-        guard let earlyDay, earlyDay != moment.localDay else { return }
-        (early, isEarly, self.earlyDay) = ([], false, nil)
-    }
-
     private var scheduledNext: FactCard? { offer.flatMap { schedule?.next(in: $0, at: moment) } }
 
     private func show(_ next: FactCard?, isEarly: Bool) {
         (card, self.isEarly, result, isRevealed, hint, text) = (next, isEarly, nil, false, nil, "")
+        // After midnight the same cards are also due, and must not come twice.
         early.removeAll { $0 == next?.id }
-        if isEarly { earlyDay = earlyDay ?? moment.localDay }
         explain()
     }
 
@@ -366,7 +357,6 @@ final class FactModel {
     /// Follows the schedule after time has passed, or after an exam or a mark changed. Never replaces a card in progress.
     func refresh() {
         moment = study.now()
-        endOldRetries()
         guard schedule != nil, result == nil, !isRevealed, text.isEmpty else { return }
         if let card, isEarly, schedule?.isScheduled(card) == true { explain(); return }
         if card != nil, scheduledNext == card { explain() } else { advance() }
@@ -375,7 +365,7 @@ final class FactModel {
     func retryMissed() {
         guard card == nil else { return }
         moment = study.now()
-        (early, earlyDay) = (schedule?.waitingForRetry.map(\.id) ?? [], moment.localDay)
+        early = schedule?.waitingForRetry.map(\.id) ?? []
         advance()
     }
 
@@ -399,7 +389,7 @@ final class FactModel {
             text: mark == .flagged ? "Hidden, and left out of your results. You can bring it back from Hidden and skipped."
                 : "Skipped. It won’t come up again unless you bring it back from Hidden and skipped.",
             cardID: card.id, mark: mark, wasOpen: wasOpen)
-        if wasEarly, wasOpen, earlyDay != nil { early.insert(card.id, at: 0) }
+        if wasEarly, wasOpen { early.insert(card.id, at: 0) }
     }
 
     /// Takes the mark back, and returns to the card if it had not been answered.

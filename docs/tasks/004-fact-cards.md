@@ -9,10 +9,11 @@ The [syllabus cards](../../curriculum/cards/README.md), beside the amino acid ex
 | Scheduled | Core cards, and any other card the student adds. The rest can be browsed by topic. |
 | Typed cards | Right when due: back after 1, 3, 7, 14, then every 30 days. Wrong or shown: after 3 other fact cards, then the next day. |
 | Cards the student rates | The [drawing rule](../learning.md#self-rated-drawings). Ratings never count as typed answers or towards a milestone. |
+| I was right | After a typed miss. The answer then counts as the student's own "Got it", never as a typed success. |
 | Order | Due cards, then cards she added, then new core cards in file order. |
 | I know this already | Stops scheduling the card. Its results stay. |
 | Looks wrong | Hides the card and leaves it out of every result. |
-| Undo | In the notice, or later from Hidden and skipped. The card returns to where it was. |
+| Undo | In the notice, or later from Hidden and skipped. The card returns to where it was. "I was right" can be undone later from Browse cards. |
 
 Today, Recall and Coming up all count from one `FactSchedule.Offer`, which also picks the next card.
 
@@ -26,11 +27,17 @@ Today, Recall and Coming up all count from one `FactSchedule.Offer`, which also 
 - She can ask for 10 more at a time, on any day. That lasts until midnight and survives a relaunch.
 - Cards she adds herself are offered at once and don't use the limit.
 
+The app says every core card will come in time only when that is so. `NewCardPlan.leftOver` counts the cards that can't come before the last two weeks, even at 40 a day, and the screens name that number. Without an MCAT date ahead there is nothing to count against, so they ask for one.
+
+Today and Recall show a rough time beside the count: 20 seconds for a typed review, 40 for a rated one or a new typed one, and 60 for a new rated one. These are guesses, not measurements. Until the first answer of the day, a line says why there are that many.
+
 ## Typed answers
 
 `TypedAnswers` allows one mistake in a word, or two in a word of ten letters or more, and at most two in all. It then shows the right spelling.
 
-- Words of up to four letters, numbers and signs must be exact: "complex III" is not "complex II".
+- Spacing never matters in "+ 1", "5.7kJ/mol", "ΔG < 0" or "vitamin B-3".
+- Words of up to four letters, numbers and signs must be exact: "complex III" is not "complex II". A plural "s" is always fine.
+- A word part with an opposite, such as hypo and hyper or blast and clast, is never a typo of the other, even if no card uses the word. The pairs are in `TypedAnswers.opposing`.
 - A word that is another real term is wrong, never a typo. The terms are every word in the cards, topics and amino acids, plus `lookalikes`.
 - Text as close to another term as to the answer asks for another try and records nothing.
 
@@ -40,8 +47,19 @@ A package test checks every accepted answer in the deck against every other. Whe
 
 Migration `v5-fact-cards` adds `fact_reviews` and `fact_marks` and changes no other table. Both are in backups, and older backups restore without them. A row this version cannot read is skipped, counted and kept, as in the question bank.
 
+"I was right" sets `is_claimed` on the answer and keeps the typed text and the original mark, so undoing it restores the miss exactly.
+
 The cards are not stored. An answer keeps the card's ID and how it was marked at the time, so correcting a key does not change old answers. Answers for a card that no longer ships stay in the file but are not shown.
 
 As with session answers, these are not in `study_events`. Prep goals and the tutor do not see them yet.
 
 A card file that cannot be read is left out. If none can be read, the app opens without fact cards and keeps the answers.
+
+## Buttons
+
+`FactModel` holds each button's title and action, and the views only draw them. The tests press the same buttons, so a swapped or missing action fails a test.
+
+## Not done
+
+- New cards come in file order. The order of the student's course isn't known to the app.
+- Missing a question in a study session doesn't suggest related fact cards.

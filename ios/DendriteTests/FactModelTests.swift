@@ -216,8 +216,8 @@ import Testing
 
     /// At midnight the chosen retries become due like any others.
     @Test func retriesChosenBeforeMidnightDoNotRepeatAfterIt() throws {
-        for isAnswering in [false, true] {
-            let model = facts(try study(Self.library(typed: 3), at: "midnight \(isAnswering)"))
+        for (isAnswering, right) in [(false, true), (true, true), (false, false), (true, false)] {
+            let model = facts(try study(Self.library(typed: 3), at: "midnight \(isAnswering) \(right)"))
             for _ in 0..<3 { try pass(model, right: false) }
             #expect(model.card == nil && model.waitingForRetry == 3)
             press(model, "Retry missed cards")
@@ -227,8 +227,8 @@ import Testing
             model.refresh()
             #expect(model.card?.id == "1A.t1")
             var shown: [String] = []
-            while let card = model.card, shown.count < 10 { shown.append(card.id); try pass(model) }
-            #expect(shown == ["1A.t1", "1A.t2", "1A.t3"], "answering: \(isAnswering)")
+            while let card = model.card, shown.count < 10 { shown.append(card.id); try pass(model, right: right) }
+            #expect(shown == ["1A.t1", "1A.t2", "1A.t3"], "answering: \(isAnswering), right: \(right)")
         }
     }
 
