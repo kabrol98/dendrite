@@ -72,6 +72,21 @@
       "id": "os_psy_9_2",
       "title": "Psychology 2e, 9.2 Lifespan Theories",
       "url": "https://openstax.org/books/psychology-2e/pages/9-2-lifespan-theories"
+    },
+    {
+      "id": "os_psy_7_6",
+      "title": "Psychology 2e, 7.6 The Source of Intelligence",
+      "url": "https://openstax.org/books/psychology-2e/pages/7-6-the-source-of-intelligence"
+    },
+    {
+      "id": "os_psy_7_5",
+      "title": "Psychology 2e, 7.5 Measures of Intelligence",
+      "url": "https://openstax.org/books/psychology-2e/pages/7-5-measures-of-intelligence"
+    },
+    {
+      "id": "os_psy_8_4",
+      "title": "Psychology 2e, 8.4 Ways to Enhance Memory",
+      "url": "https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory"
     }
   ],
   "questions": [
@@ -167,6 +182,96 @@
       ]
     },
     {
+      "id": "6b.q.blank_line_or_list",
+      "topic": "memory",
+      "subtopic": "Retrieval",
+      "prompt": "After a museum tour, visitors are asked to write down the artists they learned about, and they name 30% of them. Shown a list of names, the same visitors correctly pick out 80%. What best explains the difference?",
+      "options": {
+        "a": "The list gave the visitors time to encode the names again",
+        "b": "Recognition gives a cue to compare with memory, and recall doesn't",
+        "c": "The names were in short-term memory, which lists can refill",
+        "d": "Recall tests implicit memory, and recognition tests explicit memory"
+      },
+      "key": "b",
+      "hint": "What did the visitors have in front of them the second time that they didn't have the first time?",
+      "explanation": "Many names were stored, but the visitors couldn't bring them up without help. Seeing a name lets a person compare it with what they remember, and that is easier than producing it from nothing. Both tasks ask for conscious memories, so both test explicit memory. Seeing the list can't teach which artists were on the tour.",
+      "sources": [
+        "os_psy_8_1"
+      ]
+    },
+    {
+      "id": "6b.q.faster_the_second_time",
+      "topic": "memory",
+      "subtopic": "Retrieval",
+      "prompt": "A man took 20 lessons to learn a set of Morse code signals as a teenager. At 50, he can't recall or recognize any of them. He then relearns them to the same level in 6 lessons. What does this suggest?",
+      "options": {
+        "a": "The signals were never stored in long-term memory",
+        "b": "His short-term memory grew larger as he got older",
+        "c": "Some trace of the signals had stayed in his memory",
+        "d": "His old learning interfered with his new learning"
+      },
+      "key": "c",
+      "hint": "What would you predict for the second time if nothing at all were left from the first?",
+      "explanation": "If nothing had remained, he would probably have needed about 20 lessons again. Taking 6 suggests that something from the first time was still there, even though recall and recognition couldn't find it. Relearning can reveal a memory that other tests miss. If the old learning had interfered, the second time would have been slower.",
+      "sources": [
+        "os_psy_8_1"
+      ]
+    },
+    {
+      "id": "6b.q.word_after_a_farm_story",
+      "topic": "memory",
+      "subtopic": "Priming",
+      "prompt": "People read a short story about a farm. Later, as part of a word puzzle that seems unrelated, they fill in the blank in “_OAT.” They answer “goat” far more often than people who read a story about a harbor, who often answer “boat.” They don't connect the puzzle to the story. What does this show?",
+      "options": {
+        "a": "Priming, in which related ideas become easier to reach",
+        "b": "Recall, in which the story is brought back on purpose",
+        "c": "Proactive interference, in which the story blocks the answer",
+        "d": "Chunking, in which the letters are grouped into one unit"
+      },
+      "key": "a",
+      "hint": "The readers weren't trying to use the story. How could it still have affected their answers?",
+      "explanation": "The story activated ideas linked to farms, and “goat” was then easier to reach than “boat.” An earlier experience changed a later response without any deliberate effort to remember, so this is an implicit form of memory. Recall would mean bringing the story back on purpose. The story helped an answer come to mind and didn't block one.",
+      "sources": [
+        "os_psy_8_1"
+      ]
+    },
+    {
+      "id": "6b.q.twelve_steps_four_moves",
+      "topic": "memory",
+      "subtopic": "Short-term memory",
+      "prompt": "Shown 12 dance steps once, a beginner can repeat about 6. A trained dancer repeats all 12, because the steps form four moves they already know. Shown 12 steps in a random order, the dancer also manages about 6. What explains the dancer's advantage?",
+      "options": {
+        "a": "Training increased the number of items their short-term memory holds",
+        "b": "Training let them skip short-term memory and store the steps for life",
+        "c": "Training made their sensory memory last for several minutes",
+        "d": "Training let them group the steps into fewer, larger units"
+      },
+      "key": "d",
+      "hint": "What changed when the order was random? What does that say about the dancer's memory in general?",
+      "explanation": "The dancer holds four familiar moves and not twelve separate steps. This is chunking. When the steps form no known moves, the advantage disappears, so the dancer's short-term memory doesn't hold more items than anyone else's. If training had simply made it larger, random steps would have been easier as well.",
+      "sources": [
+        "os_psy_8_4"
+      ]
+    },
+    {
+      "id": "6b.q.same_glutamate_weaker_reply",
+      "topic": "memory",
+      "subtopic": "Synaptic plasticity",
+      "prompt": "After a certain pattern of stimulation, a hippocampal synapse releases the same amount of glutamate as before, but the receiving cell responds only half as strongly. The change lasts for hours. Which change best explains this?",
+      "options": {
+        "a": "More magnesium leaves the NMDA receptors at rest",
+        "b": "AMPA receptors are removed from the receiving cell",
+        "c": "AMPA receptors are added to the receiving cell",
+        "d": "Fewer vesicles release glutamate from the sending cell"
+      },
+      "key": "b",
+      "hint": "Which side of the synapse has changed? What does that cell use to detect glutamate?",
+      "explanation": "Glutamate release is the same, so the change is in the receiving cell. With fewer AMPA receptors, the same glutamate lets in fewer positive ions, and the response is weaker. This is long-term depression. Adding AMPA receptors would strengthen the response. Releasing fewer vesicles would mean less glutamate, which wasn't seen.",
+      "sources": [
+        "os_bio_35_2"
+      ]
+    },
+    {
       "id": "6b.q.tower_to_line",
       "topic": "cognition",
       "subtopic": "Cognitive development",
@@ -254,6 +359,96 @@
       "explanation": "Crystallized intelligence is learned knowledge and the skill of recalling it, which is what the vocabulary and general knowledge tests draw on. Fluid intelligence is used to see complex relationships and solve problems, as in finding the rule behind a new pattern. The two are easy to swap, but “crystallized” refers to knowledge that's already in place.",
       "sources": [
         "os_psy_7_4"
+      ]
+    },
+    {
+      "id": "6b.q.picture_over_the_phone",
+      "topic": "cognition",
+      "subtopic": "Cognitive development",
+      "prompt": "On a voice-only phone call, a 3-year-old points to a picture in her book and asks her grandfather, “Do you like this one?” She seems puzzled when he can't answer. Which feature of thinking at this age does this show?",
+      "options": {
+        "a": "Lack of object permanence, because she forgets that he exists",
+        "b": "Lack of conservation, because she misjudges an amount",
+        "c": "Egocentrism, because she assumes that he sees what she sees",
+        "d": "Abstract reasoning, because she imagines him in the room"
+      },
+      "key": "c",
+      "hint": "What would she need to realize about her grandfather before choosing her words?",
+      "explanation": "She acts as if her own view were shared by everyone. In Piaget's account, this difficulty with taking another person's perspective is typical of the preoperational stage, at about 2 to 7 years. She knows that her grandfather still exists, because she's talking to him. Conservation is about amounts staying the same when their appearance changes.",
+      "sources": [
+        "os_psy_9_2"
+      ]
+    },
+    {
+      "id": "6b.q.every_code_in_order",
+      "topic": "cognition",
+      "subtopic": "Problem-solving strategies",
+      "prompt": "Four people have forgotten the three-digit code to a suitcase. Which one is using an algorithm?",
+      "options": {
+        "a": "The one who tries birthdays, since people often use them",
+        "b": "The one who tries numbers at random until one works",
+        "c": "The one who starts with the code to an old suitcase",
+        "d": "The one who tries 000, 001, 002 and so on up to 999"
+      },
+      "key": "d",
+      "hint": "Which method follows fixed steps and is certain to reach the answer?",
+      "explanation": "An algorithm is a set of exact steps that leads to the correct result if they are followed. Going through all the codes in order must reach the right one. Birthdays and an old code are reasonable shortcuts, or heuristics, and they save time but can fail. Trying numbers at random is trial and error, with no fixed procedure.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "6b.q.old_route_new_bridge",
+      "topic": "cognition",
+      "subtopic": "Obstacles to problem solving",
+      "prompt": "A courier has always fixed late deliveries by driving faster. Now the delays come from a closed bridge, but he keeps speeding up to the bridge and arriving late. He never looks for another route. What best describes the obstacle?",
+      "options": {
+        "a": "Mental set",
+        "b": "Anchoring bias",
+        "c": "Hindsight bias",
+        "d": "Representative bias"
+      },
+      "key": "a",
+      "hint": "Where did his method come from, and why does he still use it?",
+      "explanation": "A mental set is sticking with an approach because it worked before, even when it clearly isn't working now. Driving faster used to solve the problem, so he keeps doing it. Anchoring may seem close, but it means giving too much weight to one piece of information when making a judgment, such as the first price you hear.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "6b.q.three_kinds_of_pairs",
+      "topic": "cognition",
+      "subtopic": "Heredity and environment",
+      "prompt": "A study compares test scores within pairs of siblings. The correlation is 0.85 for identical twins raised together, 0.72 for identical twins raised apart, and 0.55 for fraternal twins raised together. Which conclusion fits all three results?",
+      "options": {
+        "a": "Only genes matter, because identical twins are the most alike",
+        "b": "Only the home matters, because twins raised together are alike",
+        "c": "Both matter, because sharing genes and sharing a home each raise it",
+        "d": "Neither matters, because no correlation reaches 1.0"
+      },
+      "key": "c",
+      "hint": "Make two comparisons. Which two groups differ only in the home, and which two differ only in how many genes are shared?",
+      "explanation": "Identical twins raised together are more alike than identical twins raised apart, so sharing a home makes a difference. Among twins raised together, identical pairs are more alike than fraternal pairs, so sharing more genes does too. Looking at only one of these comparisons leads to the answers that name a single cause.",
+      "sources": [
+        "os_psy_7_6"
+      ]
+    },
+    {
+      "id": "6b.q.share_above_115",
+      "topic": "cognition",
+      "subtopic": "Measuring intelligence",
+      "prompt": "Scores on an intelligence test follow a normal distribution with a mean of 100 and a standard deviation of 15. About what share of people score above 115?",
+      "options": {
+        "a": "2%",
+        "b": "16%",
+        "c": "32%",
+        "d": "34%"
+      },
+      "key": "b",
+      "hint": "How many standard deviations above the mean is 115? What share of people lie within that distance on both sides?",
+      "explanation": "A score of 115 is one standard deviation above the mean. About 68% of people score between 85 and 115, which leaves 32% outside. The curve is symmetrical, so half of those, 16%, are above 115. The answer 32% counts both ends, and 34% is the share between 100 and 115.",
+      "sources": [
+        "os_psy_7_5"
       ]
     },
     {
@@ -348,6 +543,96 @@
       ]
     },
     {
+      "id": "6b.q.tall_slow_waves",
+      "topic": "consciousness",
+      "subtopic": "Sleep stages",
+      "prompt": "A sleeper's brain waves are tall and slow, at about 2 per second. The sleeper's breathing is slow, and a loud noise barely disturbs them. Which stage of sleep is this?",
+      "options": {
+        "a": "Stage 1",
+        "b": "Stage 2",
+        "c": "Stage 3",
+        "d": "REM sleep"
+      },
+      "key": "c",
+      "hint": "As people go from wakefulness into deeper sleep, what happens to the height of the waves and to how often they come?",
+      "explanation": "Waves this slow and tall are delta waves, the mark of stage 3, also called slow-wave sleep. It is hard to wake someone from this stage. Stage 1 is light sleep with faster waves, and stage 2 is marked by sleep spindles. In REM sleep the waves are fast and look much like those of an awake person.",
+      "sources": [
+        "os_psy_4_3"
+      ]
+    },
+    {
+      "id": "6b.q.awake_or_rem",
+      "topic": "consciousness",
+      "subtopic": "Sleep stages",
+      "prompt": "A technician sees only a brain wave recording, and it could come from someone who is awake or in REM sleep. Which added measurement would best tell the two apart?",
+      "options": {
+        "a": "Body weight, because it falls during REM sleep",
+        "b": "Muscle tone in the chin, because it is nearly absent in REM sleep",
+        "c": "Sleep spindles, because they fill the recording in REM sleep",
+        "d": "Delta waves, because they are at their largest in REM sleep"
+      },
+      "key": "b",
+      "hint": "In REM sleep the brain looks awake. What about the rest of the body?",
+      "explanation": "In REM sleep, brain waves resemble those of wakefulness, but the voluntary muscles are paralyzed. An awake person has some muscle tone, so measuring it separates the two. Spindles belong to stage 2 and large delta waves to stage 3, so neither one would point to REM sleep.",
+      "sources": [
+        "os_psy_4_3"
+      ]
+    },
+    {
+      "id": "6b.q.effort_without_airflow",
+      "topic": "consciousness",
+      "subtopic": "Sleep disorders",
+      "prompt": "Two people stop breathing many times each night. During these pauses, the first person's chest keeps straining to breathe, but no air moves. The second person's chest doesn't move at all. What is the most likely cause in each?",
+      "options": {
+        "a": "A blocked airway in the first, and missing signals from the brain in the second",
+        "b": "Missing signals from the brain in the first, and a blocked airway in the second",
+        "c": "A blocked airway in both, because no air reaches the lungs of either one",
+        "d": "Missing signals from the brain in both, because both are asleep"
+      },
+      "key": "a",
+      "hint": "What does a straining chest tell you about the messages it is receiving?",
+      "explanation": "The first person's muscles are being told to breathe, but the airway is blocked. This is obstructive sleep apnea. The second person's muscles are getting no signal, so the fault is in how the brain controls breathing. This is central sleep apnea. Air stops in both, so airflow alone can't separate them. Chest movement can.",
+      "sources": [
+        "os_psy_4_4"
+      ]
+    },
+    {
+      "id": "6b.q.silent_dopamine_neurons",
+      "topic": "consciousness",
+      "subtopic": "Stimulants",
+      "prompt": "Drug X only blocks the reuptake of dopamine. Drug Y blocks reuptake and also makes neurons release dopamine. In a dish, some neurons have stopped releasing dopamine on their own, and the synapses are empty. Which drug should raise the dopamine in these synapses?",
+      "options": {
+        "a": "Drug X only",
+        "b": "Drug Y only",
+        "c": "Both drugs equally",
+        "d": "Neither drug"
+      },
+      "key": "b",
+      "hint": "If reuptake is blocked, where does the dopamine in the synapse come from?",
+      "explanation": "Blocking reuptake keeps dopamine in the synapse longer, but only dopamine that has already been released. With no release, Drug X has nothing to act on. Drug Y causes release itself, so it can raise dopamine even here. Cocaine works mainly like Drug X, and amphetamines work like Drug Y.",
+      "sources": [
+        "os_psy_4_5"
+      ]
+    },
+    {
+      "id": "6b.q.painkiller_taken_as_directed",
+      "topic": "consciousness",
+      "subtopic": "Dependence",
+      "prompt": "A patient takes an opioid painkiller exactly as prescribed for two months after surgery. When it is stopped suddenly, they feel as if they have the flu. They don't crave the drug and never took extra. What does this show best?",
+      "options": {
+        "a": "A substance use disorder without physical dependence",
+        "b": "Psychological dependence without physical dependence",
+        "c": "Tolerance, because the drug no longer relieved the pain",
+        "d": "Physical dependence without a substance use disorder"
+      },
+      "key": "d",
+      "hint": "Sort the facts into signs from the body and signs from the patient's behavior. Which kind is present?",
+      "explanation": "Withdrawal symptoms show that the body had adapted to the drug, which is physical dependence. A substance use disorder involves a compulsive pattern, such as taking more than intended or continuing despite harm, and nothing like that happened here. Without craving, there's no sign of psychological dependence. Nothing suggests that the dose had stopped working.",
+      "sources": [
+        "os_psy_4_5"
+      ]
+    },
+    {
       "id": "6b.q.cannot_repeat",
       "topic": "language",
       "subtopic": "Language areas of the brain",
@@ -434,6 +719,96 @@
       "key": "d",
       "hint": "If words set the limits of thought, what should be hard for people who lack the words? Look for evidence that it isn't.",
       "explanation": "If language determined thought, people without separate words should struggle to notice or remember the difference. Equal performance shows that the distinction doesn't depend on having a word for it. Confusing the two kinds in memory would support the claim instead. Faster naming only shows that one group has names to use.",
+      "sources": [
+        "os_psy_7_2"
+      ]
+    },
+    {
+      "id": "6b.q.fluent_without_sense",
+      "topic": "language",
+      "subtopic": "Language areas of the brain",
+      "prompt": "After a stroke, a patient speaks quickly and easily, but what they say makes little sense. They can't follow simple spoken instructions, although their hearing is normal. Which area is most likely damaged?",
+      "options": {
+        "a": "Broca's area in the frontal lobe",
+        "b": "Wernicke's area in the temporal lobe",
+        "c": "The motor cortex for the lips and tongue",
+        "d": "The visual cortex in the occipital lobe"
+      },
+      "key": "b",
+      "hint": "Split language into producing words and understanding them. Which one still works?",
+      "explanation": "The words flow, so the parts of the brain that produce speech still work. What is lost is the understanding of language, both what the patient hears and what they say. That points to Wernicke's area. Damage to Broca's area gives the reverse: slow, broken speech, with understanding better preserved.",
+      "sources": [
+        "os_ap_16_2"
+      ]
+    },
+    {
+      "id": "6b.q.pieces_of_a_word",
+      "topic": "language",
+      "subtopic": "Parts of language",
+      "prompt": "How many morphemes are in the word “replanted”?",
+      "options": {
+        "a": "One",
+        "b": "Two",
+        "c": "Three",
+        "d": "Nine"
+      },
+      "key": "c",
+      "hint": "Break the word into pieces. Does each piece add something to the meaning?",
+      "explanation": "A morpheme is the smallest unit that carries meaning. “Replanted” has three: “re-” (again), “plant” and “-ed” (in the past). Nine is the number of letters, and letters by themselves don't carry meaning. The number of basic sounds, or phonemes, is a different count again.",
+      "sources": [
+        "os_psy_7_2"
+      ]
+    },
+    {
+      "id": "6b.q.sleepy_ladder",
+      "topic": "language",
+      "subtopic": "Parts of language",
+      "prompt": "Consider two word strings: “The sleepy ladder whispered to the soup” and “Ladder the soup to whispered sleepy the.” What is wrong with each?",
+      "options": {
+        "a": "The first breaks rules of syntax, and the second breaks only semantics",
+        "b": "Both follow the rules of syntax, but neither makes sense",
+        "c": "Both break the rules of syntax, but both make sense",
+        "d": "The first follows syntax but makes no sense, and the second breaks syntax"
+      },
+      "key": "d",
+      "hint": "Check two things separately: whether the words are in an order that English allows, and whether the meaning is sensible.",
+      "explanation": "Syntax is how words are arranged into sentences. The first string is a normal English sentence in form. Its problem is semantics, or meaning, because ladders don't get sleepy or whisper. The second uses the same words in an order that English doesn't allow. A sentence can pass one test and fail the other.",
+      "sources": [
+        "os_psy_7_2"
+      ]
+    },
+    {
+      "id": "6b.q.starting_at_three_or_fifteen",
+      "topic": "language",
+      "subtopic": "Critical period",
+      "prompt": "Adults who began learning a language at age 3 do better on a test of its grammar than adults who began at 15. Someone objects that the early starters have simply had more practice. Which extra fact would best answer the objection?",
+      "options": {
+        "a": "The early starters enjoyed learning the language more",
+        "b": "Both groups had used the language for the same number of years",
+        "c": "Both groups took the grammar test on the same day",
+        "d": "The late starters knew more words in their first language"
+      },
+      "key": "b",
+      "hint": "The objection names a second difference between the groups. How could a study remove that difference?",
+      "explanation": "Early starters who are tested at the same age have usually had more years of use. If both groups have had equal years and the early starters still do better, practice can't be the whole explanation, and starting age matters. That is what a critical period predicts. Taking the test on the same day doesn't make their experience equal.",
+      "sources": [
+        "os_psy_7_2"
+      ]
+    },
+    {
+      "id": "6b.q.same_steps_everywhere",
+      "topic": "language",
+      "subtopic": "Theories of language learning",
+      "prompt": "In some communities, adults praise and correct toddlers' speech. In others, they rarely do. In both, children reach two-word sentences at about the same age and in the same order of steps. Which view does this support?",
+      "options": {
+        "a": "Children have a biological readiness to acquire language",
+        "b": "Children acquire language mainly through reinforcement",
+        "c": "Children acquire language only when they are formally taught",
+        "d": "Children's thoughts are fixed by the language they learn"
+      },
+      "key": "a",
+      "hint": "What differed between the communities, and what didn't? What would each view have predicted?",
+      "explanation": "If praise and correction drove language learning, children who got little of either should fall behind or follow a different path. They didn't, which fits the view that people are born prepared to acquire language. The children still need to hear a language. The finding is about how much reward and teaching matter.",
       "sources": [
         "os_psy_7_2"
       ]
