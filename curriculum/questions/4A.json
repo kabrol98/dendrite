@@ -1017,16 +1017,16 @@
       "id": "4a.q.hands_on_a_fishing_rod",
       "topic": "mechanical_equilibrium",
       "subtopic": "Combining force and torque balance",
-      "prompt": "A light fishing rod is held level and at rest. One hand is at the rear end, and the other supports the rod 0.50 m in front of it. A 10 N fish hangs from the tip, 2.0 m from the rear end. What force does the rear hand exert on the rod?",
+      "prompt": "A light rod is held level and at rest by two pegs in a wall. One peg is attached at the rod's left end, and the other 0.30 m to its right. A 20 N plant hangs from the rod's right end, 1.5 m from the left end. What force does the left peg exert on the rod?",
       "options": {
-        "a": "10 N upward",
-        "b": "30 N upward",
-        "c": "40 N downward",
-        "d": "30 N downward"
+        "a": "20 N upward",
+        "b": "80 N upward",
+        "c": "100 N downward",
+        "d": "80 N downward"
       },
       "key": "d",
-      "hint": "Use turning effects to find the force from the front hand. Then make sure that all the vertical forces cancel.",
-      "explanation": "Take torques about the rear hand. The front hand must supply F × 0.50 m = 10 N × 2.0 m, so it pushes up with 40 N. The vertical forces must also add to zero: 40 N up is balanced by the fish's 10 N down and another 30 N down from the rear hand. If both hands pushed up, nothing would stop the tip from dropping.",
+      "hint": "Use turning effects to find the force from the other peg. Then make sure that all the vertical forces cancel.",
+      "explanation": "Take torques about the left peg. The other peg must supply F × 0.30 m = 20 N × 1.5 m, so it pushes up with 100 N. The vertical forces must also add to zero: 100 N up is balanced by the plant's 20 N down and another 80 N down from the left peg. If both pegs pushed up, nothing would stop the right end from dropping.",
       "sources": [
         "os_phys_9_2",
         "os_phys_9_1",
@@ -1186,16 +1186,16 @@
       "id": "4a.q.three_throws_from_a_bridge",
       "topic": "mechanical_energy",
       "subtopic": "Conservation of mechanical energy",
-      "prompt": "Three identical stones are thrown from a bridge at the same speed: one straight up, one horizontally and one straight down. Air resistance is negligible. Which one is moving fastest just before it hits the water?",
+      "prompt": "A spray nozzle at the top of a tall mast sends out identical water drops at the same speed in every direction. Air resistance is negligible. Which drops are moving fastest just before they hit the level ground?",
       "options": {
-        "a": "The one thrown up, because it falls the farthest",
-        "b": "The one thrown horizontally, because it moves in two directions",
-        "c": "The one thrown down, because it starts in gravity's direction",
+        "a": "Those sent straight up, because they fall the farthest",
+        "b": "Those sent sideways, because they move in two directions",
+        "c": "Those sent straight down, because they start in gravity's direction",
         "d": "None of them, because they all lose the same potential energy"
       },
       "key": "d",
-      "hint": "Compare the energy of each stone as it leaves the hand, then compare the heights at which they start and finish.",
-      "explanation": "All three start with the same kinetic energy and end the same distance lower, so they gain the same amount of kinetic energy and hit with the same speed. The stone thrown up does fall farther, but it first slows on the way up and is back to its starting speed when it passes the bridge again. The directions and the times differ, but not the speeds.",
+      "hint": "Compare the energy of the drops as they leave the nozzle, then compare the heights at which they start and finish.",
+      "explanation": "All of the drops start with the same kinetic energy and end the same distance lower, so they gain the same amount of kinetic energy and hit with the same speed. A drop sent straight up does fall farther, but it first slows on the way up and is back to its starting speed when it passes the nozzle again. The directions and the times differ, but not the speeds.",
       "sources": [
         "os_phys_7_3"
       ]
@@ -1261,7 +1261,7 @@
       "id": "4a.q.half_a_cycle_on_a_graph",
       "topic": "waves_basics",
       "subtopic": "Reading period and frequency",
-      "prompt": "On a graph of displacement against time, a buoy's bobbing makes a smooth, regular wave centered on zero. The line crosses zero going up at 0.10 s, and next crosses zero, going down, at 0.50 s. What is the frequency of the motion?",
+      "prompt": "On a graph of displacement against time, a buoy's bobbing makes a sine wave centered on zero. The line crosses zero going up at 0.10 s, and next crosses zero, going down, at 0.50 s. What is the frequency of the motion?",
       "options": {
         "a": "0.80 Hz",
         "b": "1.25 Hz",

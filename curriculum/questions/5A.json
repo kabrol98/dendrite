@@ -102,6 +102,11 @@
       "id": "os_chem_15_2",
       "title": "Chemistry 2e, 15.2 Lewis Acids and Bases",
       "url": "https://openstax.org/books/chemistry-2e/pages/15-2-lewis-acids-and-bases"
+    },
+    {
+      "id": "os_chem_7_1",
+      "title": "Chemistry 2e, 7.1 Ionic Bonding",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding"
     }
   ],
   "questions": [
@@ -493,16 +498,16 @@
       "id": "5a.q.warm_pure_water",
       "topic": "acids_and_bases",
       "subtopic": "Water ionization and temperature",
-      "prompt": "Pure water is heated from 25 °C to 60 °C, and its pH falls from 7.0 to 6.5. Which statement describes the water at 60 °C?",
+      "prompt": "Pure water is cooled from 25 °C to 10 °C, and its pH rises from 7.0 to 7.3. Which statement describes the water at 10 °C?",
       "options": {
         "a": "It is neutral, because H₃O⁺ and OH⁻ are still equal",
-        "b": "It is acidic, because H₃O⁺ is now greater than OH⁻",
-        "c": "It is acidic, because its pH has dropped below 7.0",
+        "b": "It is basic, because OH⁻ is now greater than H₃O⁺",
+        "c": "It is basic, because its pH has risen above 7.0",
         "d": "It is neutral, because Kw has kept the same value"
       },
       "key": "a",
       "hint": "Each time a water molecule ionizes, what two ions appear?",
-      "explanation": "Water ionizes more when it is hot, so Kw rises. Each ionization makes one H₃O⁺ and one OH⁻, so both concentrations rise equally and the water stays neutral. A pH of 7.0 marks neutral only at 25 °C.",
+      "explanation": "Water ionizes less when it is cold, so Kw falls. Each ionization makes one H₃O⁺ and one OH⁻, so both concentrations fall equally and the water stays neutral. A pH of 7.0 marks neutral only at 25 °C.",
       "sources": [
         "os_chem_14_1",
         "os_chem_14_2"
@@ -574,7 +579,7 @@
         "d": "Fe₃(SO₄)₂"
       },
       "key": "c",
-      "hint": "Find the smallest numbers of the two ions whose charges cancel.",
+      "hint": "What charge does each ion carry? What must the charges in a compound add up to?",
       "explanation": "Iron(III) is Fe³⁺ and sulfate is SO₄²⁻. Two Fe³⁺ ions carry 6+ and three SO₄²⁻ ions carry 6−, so the charges cancel. FeSO₄ would need Fe²⁺, which is iron(II).",
       "sources": [
         "os_chem_2_6",
@@ -629,10 +634,10 @@
         "d": "0.080 M"
       },
       "key": "c",
-      "hint": "The solution as a whole is neutral. Count charge, not just ions.",
+      "hint": "What must be true of the total charge in any solution? Does each ion count the same toward it?",
       "explanation": "Positive charge is 0.10 + 2(0.050) = 0.20 mol/L. Chloride supplies 0.12 mol/L of negative charge, so sulfate must supply 0.08 mol/L. Each sulfate carries two charges, so its concentration is 0.040 M. Balancing the numbers of ions instead of their charges would give 0.030 M.",
       "sources": [
-        "os_chem_2_6"
+        "os_chem_7_1"
       ]
     },
     {
@@ -684,7 +689,7 @@
         "d": "Both stay the same, because no sugar is lost"
       },
       "key": "a",
-      "hint": "One of these units divides by a volume and the other by a mass.",
+      "hint": "What does each unit divide by? Which of those quantities changes when the solution is warmed?",
       "explanation": "Molarity is moles per liter of solution, so it falls as the volume grows. Molality is moles per kilogram of solvent. Neither the moles nor the mass changes on warming, so molality stays the same.",
       "sources": [
         "os_chem_11_4"
@@ -748,16 +753,16 @@
       "id": "5a.q.strong_and_weak_same_base",
       "topic": "titration",
       "subtopic": "Base needed for strong and weak acids",
-      "prompt": "One flask holds 25 mL of 0.10 M HCl. Another holds 25 mL of 0.10 M acetic acid. Each is titrated with 0.10 M NaOH. How do the volumes of NaOH needed to reach the equivalence points compare?",
+      "prompt": "One flask holds 35 mL of 0.40 M HBr, a strong acid. Another holds 35 mL of 0.40 M propanoic acid, a weak acid with one acidic proton. Each is titrated with 0.40 M NaOH. How do the volumes of NaOH needed to reach the equivalence points compare?",
       "options": {
-        "a": "HCl needs more, because its pH starts lower",
-        "b": "HCl needs more, because it is fully ionized",
+        "a": "HBr needs more, because its pH starts lower",
+        "b": "HBr needs more, because it is fully ionized",
         "c": "They are equal, because the moles of acid are equal",
-        "d": "Acetic acid needs more, because its end pH is higher"
+        "d": "Propanoic acid needs more, because its end pH is higher"
       },
       "key": "c",
       "hint": "As base removes H₃O⁺, what does the un-ionized part of a weak acid do?",
-      "explanation": "Each flask holds 2.5 mmol of an acid with one proton to give, so each needs 25 mL of base. Little acetic acid is ionized at first, but it keeps ionizing as OH⁻ uses up H₃O⁺ until all of it has reacted. Strength affects the pH along the way, not the amount of base.",
+      "explanation": "Each flask holds 14 mmol of an acid with one proton to give, so each needs 35 mL of base. Little propanoic acid is ionized at first, but it keeps ionizing as OH⁻ uses up H₃O⁺ until all of it has reacted. Strength affects the pH along the way, not the amount of base.",
       "sources": [
         "os_chem_14_7"
       ]
@@ -829,7 +834,7 @@
         "d": "0.80 g"
       },
       "key": "b",
-      "hint": "The NaOH measures the acid that the tablet did not use.",
+      "hint": "Which acid does the NaOH react with? How do you get from there to the acid that the tablet used?",
       "explanation": "The HCl added was 50 mL × 0.20 M = 10 mmol, and the NaOH shows that 2.0 mmol was left. The tablet used 8.0 mmol. Two HCl react with each CaCO₃, so there was 4.0 mmol, or 0.40 g. Forgetting the 2:1 ratio gives 0.80 g, and ignoring the leftover acid gives 0.50 g.",
       "sources": [
         "os_chem_4_2",
