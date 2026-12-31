@@ -25,24 +25,36 @@ extension MistakeReason {
 }
 
 /// A missed question being logged or changed.
-struct MistakeDraft: Equatable {
+struct MistakeDraft: Codable, Equatable {
+    static let maximumNote = 1000
+
     var section: ExamSection? { didSet { if section?.hasTopics == false { topicID = nil } } }
     var topicID: String?
     var reason: MistakeReason?
     var note = ""
 
     init() {}
+    /// A choice this version does not know is left open, and the rest is kept.
+    init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        section = try? values.decode(ExamSection.self, forKey: .section)
+        topicID = try? values.decode(String.self, forKey: .topicID)
+        reason = try? values.decode(MistakeReason.self, forKey: .reason)
+        note = (try? values.decode(String.self, forKey: .note)) ?? ""
+    }
     init(_ mistake: ExamMistake) { (section, topicID, reason, note) = (mistake.section, mistake.topicID, mistake.reason, mistake.note) }
 
-    var isReady: Bool { section != nil && reason != nil && (section?.hasTopics == false || topicID != nil) }
+    var isTooLong: Bool { note.count > Self.maximumNote }
+    var isReady: Bool { !isTooLong && section != nil && reason != nil && (section?.hasTopics == false || topicID != nil) }
     /// More than a section, which is only carried over from the last question.
     var hasContent: Bool { topicID != nil || reason != nil || !note.isEmpty }
 }
 
-/// The questions missed on practice exams. Every change is saved at once.
+/// The questions missed on practice exams. Every change is saved at once. A failed save returns `false` for the open sheet
+/// to show, since the app's own alert would close the sheet and what was typed with it.
 @MainActor @Observable
 final class MistakeLogModel {
-    static let maximumNote = 200
+    static let draftsKey = "mistake.drafts"
 
     struct TopicGroup: Identifiable {
         let id: String
@@ -54,6 +66,10 @@ final class MistakeLogModel {
     /// Erasing or restoring all data ends this model.
     @ObservationIgnored private let generation: Int
     private(set) var log = MistakeLog()
+    /// The whole log could not be read. Nothing is added or deleted until it can be.
+    private(set) var isUnreadable = false
+    /// Unfinished entries by mistake ID, or by exam for a new one. A setting like the tutor's drafts, so backups hold them too.
+    private var drafts: [String: MistakeDraft] = [:]
     /// Read once, when a screen first needs a topic.
     @ObservationIgnored private lazy var syllabus = study.starter?.syllabus ?? CardLibrary.bundledSyllabus()
     @ObservationIgnored private lazy var topics = Dictionary(uniqueKeysWithValues: (syllabus?.topics ?? []).map { ($0.id, $0) })
@@ -62,8 +78,16 @@ final class MistakeLogModel {
     init(study: StudyModel) {
         self.study = study
         generation = study.generation
-        log = (try? study.store.mistakeLog()) ?? MistakeLog()
+        drafts = study.load(Self.draftsKey) ?? [:]
+        read()
     }
+
+    private func read() {
+        do { (log, isUnreadable) = (try study.store.mistakeLog(), false) } catch { isUnreadable = true }
+    }
+
+    /// Tries again to read a log that could not be read.
+    func refresh() { if isUnreadable, study.generation == generation { read() } }
 
     // MARK: What the screens show
 
@@ -117,19 +141,55 @@ final class MistakeLogModel {
     /// Logs a new mistake, or changes one. `exam` is `nil` once the exam has left the calendar.
     @discardableResult
     func save(_ draft: MistakeDraft, to examID: String, on exam: PracticeExam?, changing old: ExamMistake? = nil) -> Bool {
-        guard draft.isReady, let section = draft.section, let reason = draft.reason else { return false }
+        guard draft.isReady, !isUnreadable, let section = draft.section, let reason = draft.reason else { return false }
         let note = draft.note.split(whereSeparator: \.isNewline).joined(separator: " ").trimmingCharacters(in: .whitespaces)
         let mistake = ExamMistake(
             id: old?.id ?? UUID().uuidString, examID: examID, section: section, topicID: draft.topicID, reason: reason,
-            note: String(note.prefix(Self.maximumNote)), logged: old?.logged ?? study.now())
+            note: note, logged: old?.logged ?? study.now())
         let exam = exam.map(Self.logged)
-        return write { try study.store.saveMistake(mistake, on: exam) } then: { $0.save(mistake, on: exam) }
+        guard write({ try study.store.saveMistake(mistake, on: exam) }, then: { $0.save(mistake, on: exam) }) else { return false }
+        keep(nil, for: examID, changing: old)
+        return true
     }
 
     @discardableResult
-    func delete(_ mistake: ExamMistake) -> Bool { write { try study.store.deleteMistake(mistake.id) } then: { $0.delete(mistake.id) } }
+    func delete(_ mistake: ExamMistake) -> Bool {
+        guard write({ try study.store.deleteMistake(mistake.id) }, then: { $0.delete(mistake.id) }) else { return false }
+        keep(nil, for: mistake.examID, changing: mistake)
+        return true
+    }
     @discardableResult
-    func deleteLog(of examID: String) -> Bool { write { try study.store.deleteMistakes(in: examID) } then: { $0.deleteAll(in: examID) } }
+    func deleteLog(of examID: String) -> Bool {
+        let keys = log.mistakes(in: examID).map(\.id) + [Self.newKey(examID)]
+        guard write({ try study.store.deleteMistakes(in: examID) }, then: { $0.deleteAll(in: examID) }) else { return false }
+        saveDrafts(drafts.filter { !keys.contains($0.key) })
+        return true
+    }
+
+    // MARK: Drafts
+
+    private static func newKey(_ examID: String) -> String { "new.\(examID)" }
+
+    func draft(for examID: String, changing mistake: ExamMistake? = nil) -> MistakeDraft? { drafts[mistake?.id ?? Self.newKey(examID)] }
+
+    /// Keeps an unfinished entry through a closed app. `nil` clears it.
+    @discardableResult
+    func keep(_ draft: MistakeDraft?, for examID: String, changing mistake: ExamMistake? = nil) -> Bool {
+        var updated = drafts
+        updated[mistake?.id ?? Self.newKey(examID)] = draft
+        return saveDrafts(updated)
+    }
+
+    func discardNewDraft(for examID: String) { keep(nil, for: examID) }
+
+    @discardableResult
+    private func saveDrafts(_ updated: [String: MistakeDraft]) -> Bool {
+        guard study.generation == generation else { return false }
+        guard updated != drafts else { return true }
+        do { try study.store.saveSetting(Self.draftsKey, updated.isEmpty ? nil : JSONEncoder().encode(updated)) } catch { return false }
+        drafts = updated
+        return true
+    }
 
     /// Copies a new name or day to the exam's log, so it stays right if the exam is deleted. A failure is not worth an alert:
     /// the calendar still has the right name, and this is tried again each time the plan is refreshed.
@@ -144,17 +204,95 @@ final class MistakeLogModel {
 
     /// Changes what is shown only after the store has it. Data that was erased or replaced is never written to.
     private func write(_ change: () throws -> Void, then update: (inout MistakeLog) -> Void) -> Bool {
-        guard study.generation == generation else { return false }
-        do { try change() } catch {
-            study.saveFailed = true
-            return false
-        }
+        guard study.generation == generation, !isUnreadable else { return false }
+        do { try change() } catch { return false }
         update(&log)
         return true
     }
 }
 
+/// One open entry: a new question, or a change to a logged one. What is typed is kept until it is saved or discarded.
+@MainActor @Observable
+final class MistakeEditor: Identifiable {
+    let mistakes: MistakeLogModel
+    let examID: String
+    let exam: PracticeExam?
+    let original: ExamMistake?
+    var draft: MistakeDraft { didSet { if draft != oldValue, !isFinished { isKept = mistakes.keep(hasUnsaved ? draft : nil, for: examID, changing: original) } } }
+    /// False while an unfinished entry could not be kept, so closing the app would lose it.
+    private(set) var isKept = true
+    /// Set when saving or deleting failed. The draft is still there.
+    var problem: Problem?
+    /// The last question logged here, and how many so far.
+    private(set) var last: String?
+    private(set) var savedCount = 0
+    /// A keyboard can still correct a word while the sheet closes. That must not bring the draft back.
+    @ObservationIgnored private var isFinished = false
+
+    enum Problem {
+        case save, delete
+        var title: String { self == .save ? "That could not be saved" : "That could not be deleted" }
+        var message: String {
+            (self == .save ? "What you entered is still here. " : "Nothing changed. ") + "Check that the iPad has free storage, then try again."
+        }
+    }
+
+    init(_ mistakes: MistakeLogModel, examID: String, exam: PracticeExam?, changing original: ExamMistake? = nil) {
+        (self.mistakes, self.examID, self.exam, self.original) = (mistakes, examID, exam, original)
+        draft = mistakes.draft(for: examID, changing: original) ?? original.map(MistakeDraft.init) ?? MistakeDraft()
+    }
+
+    var hasUnsaved: Bool { original.map { MistakeDraft($0) != draft } ?? draft.hasContent }
+    var canSave: Bool { draft.isReady && hasUnsaved }
+
+    /// Shown once a note gets close to its limit.
+    var noteCount: String? {
+        let (count, limit) = (draft.note.count, MistakeDraft.maximumNote)
+        if draft.isTooLong { return "That’s \(count.formatted()) characters. Shorten it to \(limit.formatted()) to save it." }
+        return count >= limit - 100 ? "\(count.formatted()) of \(limit.formatted()) characters" : nil
+    }
+
+    /// True if the sheet is done. After a new question it stays open for the next one, and keeps the section, since missed
+    /// questions are usually gone through in order.
+    func save() -> Bool {
+        guard canSave else { return false }
+        guard mistakes.save(draft, to: examID, on: exam, changing: original) else {
+            problem = .save
+            return false
+        }
+        if original != nil {
+            isFinished = true
+            return true
+        }
+        if let saved = mistakes.log.mistakes.last { last = "\(mistakes.title(of: saved)) · \(saved.reason.title)" }
+        savedCount += 1
+        var next = MistakeDraft()
+        next.section = draft.section
+        draft = next
+        return false
+    }
+
+    /// True if the entry is gone.
+    func delete() -> Bool {
+        guard let original else { return false }
+        guard mistakes.delete(original) else {
+            problem = .delete
+            return false
+        }
+        isFinished = true
+        return true
+    }
+
+    func discard() {
+        isFinished = true
+        mistakes.keep(nil, for: examID, changing: original)
+    }
+}
+
 extension ExamPlanModel {
+    /// While the plan cannot be read, its exams only look removed. Nothing should be deleted because of that.
+    var canDeleteMistakes: Bool { !isUnreadable && !mistakes.isUnreadable }
+
     /// From the exam's own day, since the student may go through it that evening.
     func canLogMistakes(_ exam: PracticeExam) -> Bool { exam.day <= today }
 

@@ -174,7 +174,9 @@ final class ExamPlanModel {
         edit(id) { $0.name = name }
     }
     func move(_ id: String, to day: LocalDay) { edit(id) { $0.day = day } }
-    func delete(_ id: String) { commit { $0.exams.removeAll { $0.id == id } } }
+    func delete(_ id: String) {
+        if commit({ $0.exams.removeAll { $0.id == id } }) { mistakes.discardNewDraft(for: id) }
+    }
 
     func addGoal(_ title: String, to id: String) {
         guard let title = Self.clean(title, Self.maximumGoal) else { return }
@@ -210,7 +212,10 @@ final class ExamPlanModel {
     }
 
     /// Moves on when an exam has passed, and sets the next one's goals.
-    func refresh() { commit { _ in } }
+    func refresh() {
+        mistakes.refresh()
+        commit { _ in }
+    }
 
     /// Saves first, so a failed save changes nothing on screen either.
     @discardableResult

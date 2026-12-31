@@ -7,7 +7,9 @@ struct MistakeSection: View {
     let exam: PracticeExam
 
     var body: some View {
-        if plan.canLogMistakes(exam) || plan.mistakes.count(exam.id) > 0 {
+        if plan.mistakes.isUnreadable {
+            Section("Mistakes") { UnreadableLog() }
+        } else if plan.canLogMistakes(exam) || plan.mistakes.count(exam.id) > 0 {
             Section {
                 NavigationLink(value: ExamPlanSheet.Page.mistakes(exam.id)) {
                     Text(plan.mistakes.countText(exam.id) ?? "Log the questions you missed").frame(minHeight: 44)
@@ -19,14 +21,22 @@ struct MistakeSection: View {
     }
 }
 
+private struct UnreadableLog: View {
+    var body: some View {
+        Text("Your logged mistakes can’t be read right now. Nothing was changed. Close Dendrite and open it again, and check TestFlight for an update.")
+    }
+}
+
 /// Logs whose exam is no longer in the calendar, so deleting an exam never hides them.
 struct RemovedExamLogs: View {
     let plan: ExamPlanModel
 
     var body: some View {
         let exams = plan.removedExams
-        if !exams.isEmpty {
-            Section("Mistakes from exams not in your plan") {
+        if plan.mistakes.isUnreadable {
+            Section("Logged mistakes") { UnreadableLog() }
+        } else if !exams.isEmpty {
+            Section(plan.isUnreadable ? "Logged mistakes" : "Mistakes from exams not in your plan") {
                 ForEach(exams) { exam in
                     NavigationLink(value: ExamPlanSheet.Page.mistakes(exam.id)) {
                         VStack(alignment: .leading, spacing: 4) {
@@ -44,17 +54,14 @@ struct RemovedExamLogs: View {
 
 /// One exam's log: what it adds up to, then each question.
 struct MistakesPage: View {
-    private enum Editor: Identifiable {
-        case new, change(ExamMistake)
-        var id: String { if case .change(let mistake) = self { mistake.id } else { "new" } }
-    }
-
     let plan: ExamPlanModel
     let examID: String
     @Environment(\.dismiss) private var dismiss
-    @State private var editor: Editor?
+    @State private var editor: MistakeEditor?
     @State private var showsAllTopics = false
     @State private var confirmsDelete = false
+    @State private var deleting: ExamMistake?
+    @State private var problem: MistakeEditor.Problem?
     private static let topicLimit = 6
 
     private var mistakes: MistakeLogModel { plan.mistakes }
@@ -71,24 +78,28 @@ struct MistakesPage: View {
                 }
                 .accessibilityElement(children: .combine)
                 if let exam, plan.canLogMistakes(exam) {
-                    Button("Log a missed question") { editor = .new }.buttonStyle(.primary).padding(.vertical, 4)
+                    Button(mistakes.draft(for: examID) == nil ? "Log a missed question" : "Finish the question you started") { edit(nil) }.buttonStyle(.primary).padding(.vertical, 4)
                 }
             }
             if !entries.isEmpty {
                 summary(mistakes.log.summary(of: examID))
                 Section("Questions") {
                     ForEach(entries) { mistake in
-                        Button { editor = .change(mistake) } label: { MistakeRow(mistakes: mistakes, mistake: mistake) }
+                        Button { edit(mistake) } label: { MistakeRow(mistakes: mistakes, mistake: mistake) }
                             .buttonStyle(.plain).accessibilityHint("Opens it to change or delete")
-                            .swipeActions(allowsFullSwipe: false) { Button("Delete", role: .destructive) { mistakes.delete(mistake) } }
+                            // Without the destructive role, which would remove the row before the student confirms.
+                            .swipeActions(allowsFullSwipe: false) { if plan.canDeleteMistakes { Button("Delete") { deleting = mistake }.tint(.red) } }
+                            .confirmationDialog("Delete this logged question?", isPresented: Binding(get: { deleting == mistake }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible) {
+                                Button("Delete", role: .destructive) { if !mistakes.delete(mistake) { problem = .delete } }
+                            } message: { Text("This can’t be undone.") }
                     }
                 }
             }
-            if removed != nil {
+            if removed != nil, plan.canDeleteMistakes {
                 Section {
                     Button("Delete this log", role: .destructive) { confirmsDelete = true }
                         .confirmationDialog("Delete these logged mistakes?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                            Button("Delete log", role: .destructive) { mistakes.deleteLog(of: examID) }
+                            Button("Delete log", role: .destructive) { if !mistakes.deleteLog(of: examID) { problem = .delete } }
                         } message: { Text("This can’t be undone.") }
                 }
             }
@@ -96,15 +107,12 @@ struct MistakesPage: View {
         .navigationTitle("Mistakes").navigationBarTitleDisplayMode(.inline)
         // Nothing is left to show or add once a removed exam's last mistake is deleted.
         .onChange(of: exam == nil && entries.isEmpty) { _, isGone in if isGone { dismiss() } }
-        .sheet(item: $editor) { editor in
-            Group {
-                switch editor {
-                case .new: MistakeSheet(mistakes: mistakes, examID: examID, exam: exam)
-                case .change(let mistake): MistakeSheet(mistakes: mistakes, examID: examID, exam: exam, changing: mistake)
-                }
-            }
-            .preferredColorScheme(.light).tint(.evergreen)
-        }
+        .problemAlert($problem)
+        .sheet(item: $editor) { MistakeSheet(editor: $0, canDelete: plan.canDeleteMistakes).preferredColorScheme(.light).tint(.evergreen) }
+    }
+
+    private func edit(_ mistake: ExamMistake?) {
+        editor = MistakeEditor(mistakes, examID: examID, exam: plan.exam(examID), changing: mistake)
     }
 
     @ViewBuilder private func summary(_ summary: MistakeLog.Summary) -> some View {
@@ -132,6 +140,7 @@ private struct MistakeRow: View {
             Text(verbatim: mistakes.title(of: mistake)).font(.body.weight(.semibold))
             Text([mistake.topicID == nil ? nil : mistake.section.title, mistake.reason.title].compactMap { $0 }.joined(separator: " · "))
                 .font(.subheadline).foregroundStyle(Color.quiet)
+            if mistakes.draft(for: mistake.examID, changing: mistake) != nil { Text("You have unsaved changes").font(.subheadline.weight(.medium)) }
             if !mistake.note.isEmpty { Text(verbatim: mistake.note).font(.subheadline) }
         }
         .foregroundStyle(Color.ink).multilineTextAlignment(.leading)
@@ -142,31 +151,21 @@ private struct MistakeRow: View {
 
 /// Logs one question after another, or changes one.
 private struct MistakeSheet: View {
-    let mistakes: MistakeLogModel
-    let examID: String
-    let exam: PracticeExam?
-    var original: ExamMistake?
+    @Bindable var editor: MistakeEditor
+    let canDelete: Bool
     @Environment(\.dismiss) private var dismiss
-    @State private var draft: MistakeDraft
-    /// The last question logged here, and how many so far.
-    @State private var last: String?
-    @State private var savedCount = 0
     @FocusState private var isWriting: Bool
     @State private var confirmsDiscard = false
     @State private var confirmsDelete = false
 
-    init(mistakes: MistakeLogModel, examID: String, exam: PracticeExam?, changing original: ExamMistake? = nil) {
-        (self.mistakes, self.examID, self.exam, self.original) = (mistakes, examID, exam, original)
-        _draft = State(initialValue: original.map(MistakeDraft.init) ?? MistakeDraft())
-    }
-
-    private var hasUnsaved: Bool { original.map { MistakeDraft($0) != draft } ?? draft.hasContent }
+    private var mistakes: MistakeLogModel { editor.mistakes }
+    private var isNew: Bool { editor.original == nil }
 
     var body: some View {
         NavigationStack {
             ScrollViewReader { scroll in
                 Form {
-                    if let last {
+                    if let last = editor.last {
                         Section {
                             Label {
                                 VStack(alignment: .leading, spacing: 2) {
@@ -178,62 +177,67 @@ private struct MistakeSheet: View {
                         }
                         .id("top")
                     }
-                    choices("Section", ExamSection.allCases, \.title, $draft.section)
-                    if let section = draft.section, section.hasTopics {
+                    choices("Section", ExamSection.allCases, \.title, $editor.draft.section)
+                    if let section = editor.draft.section, section.hasTopics {
                         Section("Topic") {
                             NavigationLink {
-                                TopicPicker(mistakes: mistakes, section: section, examID: examID, topicID: $draft.topicID)
+                                TopicPicker(mistakes: mistakes, section: section, examID: editor.examID, topicID: $editor.draft.topicID)
                             } label: {
-                                Text(verbatim: draft.topicID.map(mistakes.topicName) ?? "Choose a topic")
-                                    .foregroundStyle(draft.topicID == nil ? Color.quiet : Color.ink).frame(minHeight: 44)
+                                Text(verbatim: editor.draft.topicID.map(mistakes.topicName) ?? "Choose a topic")
+                                    .foregroundStyle(editor.draft.topicID == nil ? Color.quiet : Color.ink).frame(minHeight: 44)
                             }
                             .accessibilityIdentifier("mistake-topic")
                         }
                     }
-                    choices("Why did you miss it?", MistakeReason.allCases, \.title, $draft.reason)
+                    choices("Why did you miss it?", MistakeReason.allCases, \.title, $editor.draft.reason)
                     Section {
-                        TextField("What to remember next time", text: $draft.note, axis: .vertical).lineLimit(2...5).focused($isWriting).accessibilityIdentifier("mistake-note")
-                            .onChange(of: draft.note) { _, text in if text.count > MistakeLogModel.maximumNote { draft.note = String(text.prefix(MistakeLogModel.maximumNote)) } }
-                    } header: { Text("Note, if you want one") } footer: {
+                        TextField("What to remember next time", text: $editor.draft.note, axis: .vertical).lineLimit(2...5).focused($isWriting).accessibilityIdentifier("mistake-note")
+                        if !editor.isKept {
+                            Label("This can’t be kept if the app closes. Check that the iPad has free storage.", systemImage: "exclamationmark.circle")
+                                .font(.subheadline).foregroundStyle(Color.sideChain)
+                        }
+                    } header: {
+                        // Above the field, where the keyboard cannot hide why Save is off.
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Note, if you want one")
+                            if let count = editor.noteCount {
+                                Text(count).font(.subheadline).monospacedDigit().foregroundStyle(editor.draft.isTooLong ? Color.sideChain : Color.quiet)
+                                    .accessibilityIdentifier("mistake-note-count")
+                            }
+                        }
+                    } footer: {
                         Text("Use your own words and leave out the question itself. Exam questions are copyrighted.")
                     }
-                    if let original {
+                    if !isNew, canDelete {
                         Section {
                             Button("Delete", role: .destructive) { confirmsDelete = true }
                                 .confirmationDialog("Delete this logged question?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                                    Button("Delete", role: .destructive) { if mistakes.delete(original) { dismiss() } }
-                                }
+                                    Button("Delete", role: .destructive) { if editor.delete() { dismiss() } }
+                                } message: { Text("This can’t be undone.") }
                         }
                     }
                 }
-                .onChange(of: savedCount) { withAnimation { scroll.scrollTo("top", anchor: .top) } }
+                .onChange(of: editor.savedCount) {
+                    isWriting = false
+                    if let last = editor.last { AccessibilityNotification.Announcement("Logged \(last)").post() }
+                    withAnimation { scroll.scrollTo("top", anchor: .top) }
+                }
             }
-            .navigationTitle(original == nil ? "Missed question" : "Change logged question").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(isNew ? "Missed question" : "Change logged question").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(original == nil ? "Done" : "Cancel") { if hasUnsaved { confirmsDiscard = true } else { dismiss() } }
+                    Button(isNew ? "Done" : "Cancel") { if editor.hasUnsaved { confirmsDiscard = true } else { dismiss() } }
                         .confirmationDialog("Leave without saving?", isPresented: $confirmsDiscard, titleVisibility: .visible) {
-                            Button("Leave without saving", role: .destructive) { dismiss() }
+                            Button("Leave without saving", role: .destructive) { editor.discard(); dismiss() }
                         }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { if original == nil { saveNew() } else if mistakes.save(draft, to: examID, on: exam, changing: original) { dismiss() } }
-                        .disabled(!draft.isReady || !hasUnsaved)
+                    Button("Save") { if editor.save() { dismiss() } }.disabled(!editor.canSave)
                 }
             }
+            .problemAlert($editor.problem)
         }
-        .interactiveDismissDisabled(hasUnsaved)
-    }
-
-    /// Keeps the section, since missed questions are usually gone through in order.
-    private func saveNew() {
-        guard mistakes.save(draft, to: examID, on: exam), let saved = mistakes.log.mistakes.last else { return }
-        let title = "\(mistakes.title(of: saved)) · \(saved.reason.title)"
-        (last, savedCount, isWriting) = (title, savedCount + 1, false)
-        AccessibilityNotification.Announcement("Logged \(title)").post()
-        let section = draft.section
-        draft = MistakeDraft()
-        draft.section = section
+        .interactiveDismissDisabled(editor.hasUnsaved)
     }
 
     private func choices<Value: Hashable>(_ title: String, _ values: [Value], _ name: KeyPath<Value, String>, _ choice: Binding<Value?>) -> some View {
@@ -246,6 +250,14 @@ private struct MistakeSheet: View {
                 }
             }
         }
+    }
+}
+
+extension View {
+    /// Shown by the screen it happened on. The app's own alert sits under every sheet and would close them.
+    fileprivate func problemAlert(_ problem: Binding<MistakeEditor.Problem?>) -> some View {
+        alert(problem.wrappedValue?.title ?? "", isPresented: Binding(get: { problem.wrappedValue != nil }, set: { if !$0 { problem.wrappedValue = nil } }), presenting: problem.wrappedValue) { _ in
+        } message: { Text($0.message) }
     }
 }
 

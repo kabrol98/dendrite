@@ -1,4 +1,5 @@
 import DendriteCore
+import DendriteStoreSQLite
 import Foundation
 import SwiftUI
 import Testing
@@ -171,6 +172,39 @@ import UIKit
         UIColor(Color.evergreen).getRed(&red, green: &green, blue: &blue, alpha: nil)
         let color = [red, green, blue].map { Int(($0 * 255).rounded()) }
         return stride(from: 0, to: bytes.count, by: 4).count { start in (0..<3).allSatisfy { abs(Int(bytes[start + $0]) - color[$0]) <= 6 } }
+    }
+
+    /// The app's own alert sits under the sheet and closes it, with what was typed.
+    @Test func aFailedMistakeSaveLeavesTheExamSheetOpen() throws {
+        let models = try showAll(StarterBank(files: []))
+        models.exams.add("Trial", on: clock.now.localDay)
+        navigation.sheet = .exams
+        update()
+        let sheet = try #require(window.rootViewController?.presentedViewController)
+        // The exam is unknown to the store and not given, so it refuses.
+        let editor = MistakeEditor(models.exams.mistakes, examID: "unknown", exam: nil)
+        (editor.draft.section, editor.draft.reason) = (.cars, .misread)
+        #expect(!editor.save() && editor.problem == .save)
+        update()
+        #expect(window.rootViewController?.presentedViewController === sheet && sheet.presentedViewController == nil && navigation.sheet == .exams)
+    }
+
+    @Test func theRestoreButtonStaysInViewBelowTheList() throws {
+        let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let study = try StudyModel(store: SQLiteStudyStore(path: folder.appending(path: "a").path(percentEncoded: false)), deck: StudyModel.bundledDeck())
+        let file = folder.appending(path: "b")
+        try #require(study.store as? SQLiteStudyStore).writeBackup(to: file)
+        let backup = try StudyBackup(reading: file, in: folder)
+        let model = BackupModel(study: study, folder: folder.appending(path: "work"))
+        window.rootViewController = UIHostingController(rootView: RestoreSheet(pending: .init(backup: backup, current: backup.summary), model: model))
+        window.makeKeyAndVisible()
+        update()
+        func lists(_ view: UIView) -> [UICollectionView] { (view as? UICollectionView).map { [$0] } ?? view.subviews.flatMap(lists) }
+        let list = try #require(lists(window).first)
+        // The list ends above a bar tall enough for the button.
+        #expect(list.adjustedContentInset.bottom >= window.safeAreaInsets.bottom + 44)
     }
 
     @Test func aSheetAndTheBackgroundPauseTheSession() throws {

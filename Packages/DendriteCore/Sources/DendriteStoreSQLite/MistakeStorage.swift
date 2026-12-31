@@ -88,14 +88,20 @@ extension SQLiteStudyStore {
         try database.write { db in
             try db.execute(sql: "DELETE FROM mistake_entries WHERE id = ?", arguments: [id])
             // An exam's copy goes with the last of its log.
-            try db.execute(sql: "DELETE FROM mistake_exams WHERE id NOT IN (SELECT exam_id FROM mistake_entries)")
+            try Self.deleteEmptyExams(db)
         }
     }
 
     public func deleteMistakes(in examID: String) throws {
         try database.write { db in
-            try db.execute(sql: "DELETE FROM mistake_entries WHERE exam_id = ?", arguments: [examID])
-            try db.execute(sql: "DELETE FROM mistake_exams WHERE id = ?", arguments: [examID])
+            for row in try Row.fetchAll(db, sql: "SELECT * FROM mistake_entries WHERE exam_id = ?", arguments: [examID]) where Self.mistake(row) != nil {
+                try db.execute(sql: "DELETE FROM mistake_entries WHERE sequence = ?", arguments: [row["sequence"] as Int64])
+            }
+            try Self.deleteEmptyExams(db)
         }
+    }
+
+    private static func deleteEmptyExams(_ db: Database) throws {
+        try db.execute(sql: "DELETE FROM mistake_exams WHERE id NOT IN (SELECT exam_id FROM mistake_entries)")
     }
 }

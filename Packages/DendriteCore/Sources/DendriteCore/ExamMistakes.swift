@@ -1,12 +1,12 @@
 /// The exam's four sections, in test order. Raw values match the syllabus.
-public enum ExamSection: String, CaseIterable, Hashable, Sendable {
+public enum ExamSection: String, Codable, CaseIterable, Hashable, Sendable {
     case chemPhys = "CP", cars = "CARS", bioBiochem = "BB", psychSoc = "PS"
 
     /// CARS tests reading, so the syllabus lists no topics for it.
     public var hasTopics: Bool { self != .cars }
 }
 
-public enum MistakeReason: String, CaseIterable, Hashable, Sendable {
+public enum MistakeReason: String, Codable, CaseIterable, Hashable, Sendable {
     case didNotKnow = "did_not_know", misread, reasoningSlip = "reasoning_slip", ranOutOfTime = "ran_out_of_time"
 
     /// Whether the miss says something about how well the topic is known. The others are about timing or reading the question,
@@ -166,10 +166,11 @@ public protocol MistakeStore: Sendable {
     func mistakeLog() throws -> MistakeLog
     /// Inserts or updates a mistake, together with its exam's name and day. The exam and logging time of a saved mistake never change.
     /// `exam` is `nil` for a change to a log whose exam has left the calendar, which keeps the saved name and day.
+    /// Throws, saving nothing, if the mistake's exam is neither given nor already logged.
     func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?) throws
     /// Keeps the log's copy of a renamed or moved exam current. Does nothing for an exam without a log.
     func updateLoggedExam(_ exam: LoggedExam) throws
     func deleteMistake(_ id: String) throws
-    /// Permanently removes one exam's whole log.
+    /// Permanently removes one exam's log. Records this version cannot read are kept, since the student has never seen them.
     func deleteMistakes(in examID: String) throws
 }

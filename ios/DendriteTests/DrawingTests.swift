@@ -457,7 +457,7 @@ private final class FailingStore: StudyStore, @unchecked Sendable {
     func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws { try store.setClaimed(isClaimed, reviewID) }
     func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) throws { store.setMark(mark, cardID, moment) }
     func mistakeLog() throws -> MistakeLog { store.mistakeLog() }
-    func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?) throws { store.saveMistake(mistake, on: exam) }
+    func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?) throws { try store.saveMistake(mistake, on: exam) }
     func updateLoggedExam(_ exam: LoggedExam) throws { store.updateLoggedExam(exam) }
     func deleteMistake(_ id: String) throws { store.deleteMistake(id) }
     func deleteMistakes(in examID: String) throws { store.deleteMistakes(in: examID) }

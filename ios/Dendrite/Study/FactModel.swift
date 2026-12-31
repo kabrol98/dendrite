@@ -100,10 +100,9 @@ final class FactModel {
         (self.study, self.exams) = (study, exams)
         (generation, moment) = (study.generation, study.now())
         guard let library = study.factCards else { return }
-        do { schedule = FactSchedule(library: library, record: try study.store.facts()) } catch {
-            study.saveFailed = true
-            return
-        }
+        // Nothing was being saved, so this is no failed save. The cards stay hidden and the answers stay as they are.
+        guard let record = try? study.store.facts() else { return }
+        schedule = FactSchedule(library: library, record: record)
         extra = study.load(Self.extraKey)
         advance()
     }

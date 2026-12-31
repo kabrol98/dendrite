@@ -97,6 +97,8 @@ public enum StudyStoreError: Error, Equatable {
     case unknownQuestion(String)
     /// There is no typed miss with this ID.
     case unknownReview(String)
+    /// A mistake names an exam that has no log and was not given.
+    case unknownExam(String)
     case retractionWithoutTarget(String)
     /// The file was written by a newer version of the app.
     case newerSchema
@@ -284,7 +286,14 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
     }
 
     public func mistakeLog() -> MistakeLog { lock.withLock { examMistakes } }
-    public func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?) { lock.withLock { examMistakes.save(mistake, on: exam) } }
+    public func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?) throws {
+        try lock.withLock {
+            guard exam?.id == mistake.examID || examMistakes.exams.contains(where: { $0.id == mistake.examID }) else {
+                throw StudyStoreError.unknownExam(mistake.examID)
+            }
+            examMistakes.save(mistake, on: exam)
+        }
+    }
     public func updateLoggedExam(_ exam: LoggedExam) { lock.withLock { examMistakes.update(exam) } }
     public func deleteMistake(_ id: String) { lock.withLock { examMistakes.delete(id) } }
     public func deleteMistakes(in examID: String) { lock.withLock { examMistakes.deleteAll(in: examID) } }

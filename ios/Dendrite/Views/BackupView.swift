@@ -69,7 +69,8 @@ private struct SavePicker: UIViewControllerRepresentable {
     }
 }
 
-private struct RestoreSheet: View {
+/// The button stays in view below the list, however long that gets.
+struct RestoreSheet: View {
     let pending: BackupModel.Pending
     let model: BackupModel
     @Environment(\.dismiss) private var dismiss
@@ -102,9 +103,11 @@ private struct RestoreSheet: View {
                 } footer: {
                     if let note = BackupModel.unreadableNote(pending.backup.summary.unreadable, "in the backup") { Text(note) }
                 }
-                Section {
-                    Button("Replace everything on this iPad", role: .destructive) { model.restore() }
-                }
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                Button("Replace everything on this iPad", role: .destructive) { model.restore() }
+                    .frame(maxWidth: .infinity, minHeight: 44).padding(.horizontal, 20).padding(.vertical, 8)
+                    .background(.bar).overlay(alignment: .top) { Divider() }
             }
             .navigationTitle("Restore this backup?").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }

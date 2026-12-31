@@ -57,6 +57,30 @@ func fillMistakes(_ store: some StudyStore) throws {
         }
     }
 
+    @Test func aMistakeNeedsAKnownExam() throws {
+        try eachStore { store in
+            #expect(throws: (any Error).self) { try store.saveMistake(mistake("m"), on: nil) }
+            #expect(throws: (any Error).self) { try store.saveMistake(mistake("m"), on: second) }
+            #expect(try store.mistakeLog() == MistakeLog(), "nothing is saved, not even the other exam")
+            try store.saveMistake(mistake("m"), on: first)
+            try store.saveMistake(mistake("n"), on: nil)
+            #expect(try store.mistakeLog().mistakes.count == 2)
+        }
+    }
+
+    @Test func deletingALogKeepsRecordsThatCannotBeRead() throws {
+        let file = try TemporaryDatabase()
+        let store = try SQLiteStudyStore(path: file.path)
+        try fillMistakes(store)
+        try store.saveMistake(mistake("m3"), on: first)
+        try store.database.write { try $0.execute(sql: "UPDATE mistake_entries SET reason = 'from a newer version' WHERE id = 'm3'") }
+        try store.deleteMistakes(in: "e1")
+        #expect(try store.mistakeLog().mistakes.map(\.id) == ["m2"] && store.mistakeLog().unreadable == 1)
+        #expect(try store.mistakeLog().exams == [first, second], "the kept record still has its exam")
+        try store.deleteMistakes(in: "e2")
+        #expect(try store.mistakeLog().exams == [first])
+    }
+
     @Test func aSummaryCountsOneExamByTopicAndReason() {
         var log = MistakeLog()
         for (id, topic, reason) in [

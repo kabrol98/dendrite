@@ -65,4 +65,6 @@ The log is the student's own report. It is not an answer or evidence of recall, 
 - **Expect mixed topic levels.** A topic can be a broad one, a subtopic or one the syllabus no longer lists.
 - **These are misses, not a success rate.** The app does not know how many questions were right.
 
-Each log keeps its own copy of the exam's name and day. If the exam is deleted, the log stays listed under Practice exams until the student deletes it.
+Each log keeps its own copy of the exam's name and day. If the exam is deleted, the log stays listed under Practice exams until the student deletes it. That leaves records this version cannot read. Nothing can be deleted while the log or the exam plan cannot be read.
+
+A note holds up to 1,000 characters. A longer one can't be saved, and is never cut. What is typed is kept as it is typed, for a new question on each exam and for a change to each logged one, until it is saved or discarded. It goes with its exam or entry.

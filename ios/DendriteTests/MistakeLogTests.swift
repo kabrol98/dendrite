@@ -1,6 +1,7 @@
 import DendriteCore
 import DendriteStoreSQLite
 import Foundation
+import SQLite3
 import Testing
 @testable import Dendrite
 
@@ -45,12 +46,12 @@ import Testing
 
         let old = entries[1]
         clock.advance(days: 1)
-        #expect(plan.mistakes.save(draft(.chemPhys, "enzyme_kinetics", .reasoningSlip, note: String(repeating: "a", count: 300)), to: exam.id, on: exam, changing: old))
+        #expect(plan.mistakes.save(draft(.chemPhys, "enzyme_kinetics", .reasoningSlip, note: "New"), to: exam.id, on: exam, changing: old))
         let reopened = ExamPlanModel(study: try study()).mistakes
         #expect(reopened.log == plan.mistakes.log)
         entries = reopened.entries(exam.id)
         #expect(entries.count == 2 && entries[1].id == old.id && entries[1].logged == old.logged && entries[1].reason == .reasoningSlip)
-        #expect(entries[1].note.count == MistakeLogModel.maximumNote)
+        #expect(entries[1].note == "New")
 
         #expect(reopened.delete(entries[0]) && reopened.countText(exam.id) == "1 mistake logged")
         #expect(ExamPlanModel(study: try study()).mistakes.count(exam.id) == 1)
@@ -159,9 +160,9 @@ import Testing
         let id = try logged(study).exam.id
         try study.store.saveSetting(ExamPlanModel.key, Data("not json".utf8))
         let plan = ExamPlanModel(study: try self.study())
-        #expect(plan.isUnreadable && plan.removedExams.map(\.id) == [id])
+        #expect(plan.isUnreadable && plan.removedExams.map(\.id) == [id] && !plan.canDeleteMistakes, "nothing was removed, so no delete is offered")
         plan.startNewPlan()
-        #expect(!plan.isUnreadable && plan.removedExams.map(\.name) == ["Trial"])
+        #expect(!plan.isUnreadable && plan.removedExams.map(\.name) == ["Trial"] && plan.canDeleteMistakes)
     }
 
     // MARK: Storage
@@ -194,13 +195,134 @@ import Testing
         #expect(try study.store.mistakeLog() == MistakeLog() && ExamPlanModel(study: study).removedExams.isEmpty)
     }
 
-    @Test func aFailedSaveChangesNothingAndSaysSo() throws {
+    // MARK: Failures
+
+    private var path: String { folder.appending(path: "live.sqlite").path(percentEncoded: false) }
+
+    private func edit(_ sql: String) throws {
+        var database: OpaquePointer?
+        defer { sqlite3_close(database) }
+        try #require(sqlite3_open(path, &database) == SQLITE_OK)
+        try #require(sqlite3_exec(database, sql, nil, nil, nil) == SQLITE_OK)
+    }
+
+    @Test func aFailedSaveOrDeleteKeepsWhatWasTypedAndSaysSoInTheSheet() throws {
         let study = try study()
         let (plan, exam) = try logged(study)
         let before = plan.mistakes.log
-        try Lock(folder.appending(path: "live.sqlite").path(percentEncoded: false)).hold {
-            #expect(!plan.mistakes.save(draft(), to: exam.id, on: exam))
+        let new = MistakeEditor(plan.mistakes, examID: exam.id, exam: exam)
+        let change = MistakeEditor(plan.mistakes, examID: exam.id, exam: exam, changing: before.mistakes[0])
+        let typed = draft(note: "Long thought")
+        (new.draft, change.draft) = (typed, typed)
+        try Lock(path).hold {
+            #expect(!new.save() && new.problem == .save && new.draft == typed && new.savedCount == 0)
+            #expect(!change.save() && change.problem == .save && change.draft == typed)
+            #expect(!change.delete() && change.problem == .delete)
+            #expect(!plan.mistakes.deleteLog(of: exam.id))
+            new.draft.note = "Longer thought"
+            #expect(!new.isKept)
         }
-        #expect(study.saveFailed && plan.mistakes.log == before && plan.mistakes.save(draft(), to: exam.id, on: exam))
+        // The app's own alert would close the sheets.
+        #expect(!study.saveFailed && plan.mistakes.log == before)
+        #expect(!new.save() && new.savedCount == 1 && plan.mistakes.entries(exam.id)[0].note == "Longer thought" && new.last != nil)
+        #expect(new.draft.section == .bioBiochem && !new.hasUnsaved, "ready for the next one")
+        #expect(change.save() && plan.mistakes.log.mistakes[0].note == "Long thought")
+    }
+
+    @Test func aLogThatCannotBeReadSaysSoAndIsLeftAlone() throws {
+        let study = try study()
+        let exam = try logged(study).exam
+        try edit("ALTER TABLE mistake_entries RENAME TO hidden")
+        let plan = ExamPlanModel(study: study)
+        #expect(plan.mistakes.isUnreadable && !plan.canDeleteMistakes && !study.saveFailed)
+        #expect(!plan.mistakes.save(draft(), to: exam.id, on: exam) && !plan.mistakes.deleteLog(of: exam.id))
+        try edit("ALTER TABLE hidden RENAME TO mistake_entries")
+        plan.refresh()
+        #expect(!plan.mistakes.isUnreadable && plan.canDeleteMistakes && plan.mistakes.count(exam.id) == 1)
+    }
+
+    // MARK: Drafts
+
+    @Test func anUnfinishedEntrySurvivesAClosedAppAndStaysWithItsOwnEntry() throws {
+        let (plan, exam) = try logged(study())
+        plan.add("Other", on: day("2026-12-28"))
+        let other = try #require(plan.exams.first { $0.name == "Other" }), old = plan.mistakes.entries(exam.id)[0]
+        func editor(_ plan: ExamPlanModel, _ exam: PracticeExam, _ old: ExamMistake? = nil) -> MistakeEditor {
+            MistakeEditor(plan.mistakes, examID: exam.id, exam: exam, changing: old)
+        }
+        let first = editor(plan, exam)
+        first.draft.section = .cars
+        #expect(plan.mistakes.draft(for: exam.id) == nil, "a section alone is nothing to lose")
+        first.draft.note = "New one"
+        editor(plan, exam, old).draft.note = "Units again"
+        editor(plan, other).draft.reason = .ranOutOfTime
+
+        var reopened = ExamPlanModel(study: try study())
+        let (new, change, elsewhere) = (editor(reopened, exam), editor(reopened, exam, old), editor(reopened, other))
+        #expect(new.draft.section == .cars && new.draft.note == "New one" && new.hasUnsaved)
+        #expect(change.draft == draft(note: "Units again") && change.hasUnsaved && reopened.mistakes.entries(exam.id) == [old])
+        #expect(elsewhere.draft.reason == .ranOutOfTime && elsewhere.draft.note.isEmpty)
+
+        new.draft.reason = .misread
+        #expect(!new.save() && new.savedCount == 1)
+        change.discard()
+        change.draft.note = "A late correction from the keyboard"
+        elsewhere.draft.reason = nil
+        reopened = ExamPlanModel(study: try study())
+        #expect(!editor(reopened, exam).hasUnsaved && !editor(reopened, exam, old).hasUnsaved && !editor(reopened, other).hasUnsaved)
+        #expect(try study().store.setting(MistakeLogModel.draftsKey) == nil && reopened.mistakes.count(exam.id) == 2)
+    }
+
+    @Test func draftsGoWithTheirEntryLogOrExam() throws {
+        let study = try study()
+        let (plan, exam) = try logged(study)
+        func start() {
+            MistakeEditor(plan.mistakes, examID: exam.id, exam: exam).draft.note = "New"
+            for entry in plan.mistakes.entries(exam.id) { MistakeEditor(plan.mistakes, examID: exam.id, exam: exam, changing: entry).draft.note = "Changed" }
+        }
+        start()
+        #expect(plan.mistakes.delete(plan.mistakes.entries(exam.id)[0]) && plan.mistakes.draft(for: exam.id)?.note == "New")
+        #expect(plan.mistakes.save(draft(), to: exam.id, on: exam))
+        start()
+        plan.delete(exam.id)
+        #expect(plan.mistakes.draft(for: exam.id) == nil && plan.mistakes.draft(for: exam.id, changing: plan.mistakes.entries(exam.id)[0]) != nil)
+        #expect(plan.mistakes.deleteLog(of: exam.id))
+        #expect(try study.store.setting(MistakeLogModel.draftsKey) == nil)
+    }
+
+    @Test func aBackupCarriesDraftsAndADamagedOneIsIgnored() async throws {
+        let (source, target) = (try study("source"), try study("target"))
+        let (plan, exam) = try logged(source)
+        MistakeEditor(plan.mistakes, examID: exam.id, exam: exam).draft = draft(note: "Half")
+        let file = folder.appending(path: "backup")
+        try #require(source.store as? SQLiteStudyStore).writeBackup(to: file)
+        let model = BackupModel(study: target, folder: folder.appending(path: "work"))
+        await model.open(.success(file))
+        model.restore()
+        #expect(ExamPlanModel(study: target).mistakes.draft(for: exam.id) == draft(note: "Half"))
+
+        try target.store.saveSetting(MistakeLogModel.draftsKey, Data(#"{"new.\#(exam.id)":{"section":"XX","reason":"misread","note":"Kept"}}"#.utf8))
+        let partly = try #require(ExamPlanModel(study: target).mistakes.draft(for: exam.id))
+        #expect(partly.section == nil && partly.reason == .misread && partly.note == "Kept")
+        try target.store.saveSetting(MistakeLogModel.draftsKey, Data("not json".utf8))
+        let damaged = ExamPlanModel(study: target).mistakes
+        #expect(damaged.draft(for: exam.id) == nil && damaged.count(exam.id) == 1 && !target.saveFailed)
+    }
+
+    // MARK: Notes
+
+    @Test func aLongNoteIsNeverCut() throws {
+        let (plan, exam) = try logged(study())
+        let editor = MistakeEditor(plan.mistakes, examID: exam.id, exam: exam)
+        editor.draft = draft(note: String(repeating: "a", count: 899))
+        #expect(editor.noteCount == nil)
+        editor.draft.note = String(repeating: "a", count: 997) + "END"
+        #expect(editor.noteCount == "\(1000.formatted()) of \(1000.formatted()) characters" && editor.canSave)
+        editor.draft.note = "x" + editor.draft.note
+        #expect(!editor.canSave && !editor.save() && editor.draft.note.hasSuffix("END") && editor.noteCount?.contains("Shorten it") == true)
+        #expect(!plan.mistakes.save(editor.draft, to: exam.id, on: exam) && plan.mistakes.count(exam.id) == 1)
+        #expect(plan.mistakes.draft(for: exam.id)?.note.count == 1001, "still kept as a draft")
+        editor.draft.note.removeFirst()
+        #expect(!editor.save() && plan.mistakes.entries(exam.id)[0].note.count == 1000 && plan.mistakes.entries(exam.id)[0].note.hasSuffix("END"))
     }
 }

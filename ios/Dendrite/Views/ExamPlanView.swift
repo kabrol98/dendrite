@@ -162,7 +162,9 @@ private struct ExamDetail: View {
                     Button("Delete exam", role: .destructive) { confirmsDelete = true }
                         .confirmationDialog("Delete \(exam.name)?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                             Button("Delete exam", role: .destructive) { plan.delete(id); dismiss() }
-                        } message: { Text("Its goals are deleted too. Your answers stay in your history." + (plan.mistakes.count(id) > 0 ? " The mistakes you logged are kept, and stay listed under Practice exams." : "")) }
+                        } message: { Text("Its goals are deleted too. Your answers stay in your history."
+                            + (plan.mistakes.draft(for: id) == nil ? "" : " The missed question you started is deleted.")
+                            + (plan.mistakes.count(id) > 0 || plan.mistakes.isUnreadable ? " The mistakes you logged are kept, and stay listed under Practice exams." : "")) }
                 }
             }
         }
