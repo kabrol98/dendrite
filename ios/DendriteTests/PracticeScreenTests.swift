@@ -125,10 +125,10 @@ import UIKit
     @Test func comingUpIncludesFactCards() throws {
         func height(_ answered: Int) throws -> CGFloat {
             let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), factCards: #require(CardLibrary.bundled(nil)), now: { [clock] in clock.now })
-            let facts = FactModel(study: study, exams: ExamPlanModel(study: study))
+            let models = ScreenModels(study: study, account: Harness().app()), facts = models.facts
             for _ in 0..<answered { if facts.card?.typedItem == nil { facts.reveal(); facts.rate(.matched) } else { facts.text = "banana"; facts.check(); facts.claim(); facts.next() } }
             #expect(facts.schedule?.pending.count == answered)
-            return size(ProgressScreen(study: study, facts: facts).upcoming)
+            return size(ProgressScreen(study: study, facts: facts, strengths: models.strengths).upcoming)
         }
         #expect(try height(1) >= height(0) + 40)
     }
