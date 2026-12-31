@@ -49,7 +49,8 @@ struct ProgressScreen: View {
         }
     }
 
-    private var upcoming: some View {
+    /// Not private, so a test can measure it.
+    var upcoming: some View {
         VStack(alignment: .leading, spacing: 10) {
             let days = study.upcomingReviews(with: facts.schedule), new = study.newCardCount
             Text("Coming up").font(.display(25)).accessibilityAddTraits(.isHeader)
@@ -115,14 +116,12 @@ struct ProgressScreen: View {
 
     private var factCards: some View {
         VStack(alignment: .leading, spacing: 12) {
-            let results = facts.schedule?.results ?? .init(), rated = results.rated.values.reduce(0, +)
             Text("Fact cards").font(.display(25)).accessibilityAddTraits(.isHeader)
             Text("By your latest answer to each card. Cards you hid are left out.").foregroundStyle(Color.quiet)
-            fact("Core cards started", results.core.correct, results.core.total)
-            fact("Typed right, without help", results.typed.correct, results.typed.total)
+            ForEach(facts.scoredRows) { fact($0.title, $0.count, $0.total) }
             Divider()
             Text("Your own ratings, kept apart from typed answers").font(.subheadline).foregroundStyle(Color.quiet)
-            ForEach([SelfGrade.matched, .partial, .missed], id: \.self) { fact($0.title, results.rated[$0] ?? 0, rated) }
+            ForEach(facts.ratingRows) { fact($0.title, $0.count, $0.total) }
             Button("Practice fact cards") { navigation.practiceFacts() }.buttonStyle(.quiet).padding(.top, 6)
         }
         .frame(maxHeight: .infinity, alignment: .top)

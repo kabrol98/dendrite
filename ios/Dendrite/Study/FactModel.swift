@@ -28,6 +28,19 @@ extension CardLibrary {
     }
 }
 
+/// A button. The screens only draw these, so the tests press the same ones as the student.
+@MainActor struct FactAction: Identifiable {
+    let title: String
+    var icon: String?
+    var label: String?
+    var hint: String?
+    var isPrimary = false
+    var isDefault = false
+    var isEnabled = true
+    let run: @MainActor () -> Void
+    nonisolated var id: String { title }
+}
+
 /// Fact cards: which one is showing, how it was marked, and what is hidden or skipped. The counts on every screen and the
 /// next card come from one `FactSchedule.Offer`, so they always agree.
 @MainActor @Observable
@@ -36,12 +49,22 @@ final class FactModel {
         case typed(isRight: Bool, spelling: String?)
         /// A typed card's answer was shown, which counts as a miss.
         case shown
+        /// Marked wrong, and the student said it was right.
+        case claimed
+    }
+
+    struct ResultRow: Equatable, Identifiable {
+        let title: String
+        let count, total: Int
+        var id: String { title }
     }
 
     struct Notice: Equatable {
         let text: String
         let cardID: String
-        let mark: FactMark
+        /// `nil` when Undo takes back "I was right".
+        let mark: FactMark?
+        var reviewID: String?
         /// The card had not been answered, so Undo returns to it.
         let wasOpen: Bool
     }
@@ -63,6 +86,10 @@ final class FactModel {
     var text = "" { didSet { if text != oldValue { hint = nil } } }
     /// Missed cards the student chose not to wait for, each shown once.
     private var early: [String] = []
+    /// They are due like any others once this day is over.
+    private var earlyDay: LocalDay?
+    /// The typed miss on screen.
+    private var missID: String?
     private var isEarly = false
     private var extra: ExtraNewCards?
     /// What counts and order are worked out for. `refresh` moves it on.
@@ -100,12 +127,57 @@ final class FactModel {
         return parts.isEmpty ? "Nothing due" : parts.joined(separator: ", ")
     }
 
+    /// The count with a rough time: seconds for each card, more for a new one and for one the student explains.
+    var summary: String {
+        guard let schedule, let offer, offer.count > 0 else { return status }
+        func seconds(_ ids: [String], typed: Int, rated: Int) -> Int { ids.reduce(0) { $0 + (schedule.card($1)?.typedItem == nil ? rated : typed) } }
+        let total = seconds(offer.due, typed: 20, rated: 40) + seconds(offer.new, typed: 40, rated: 60)
+        return "\(status) · about \(max(1, (total + 30) / 60)) min"
+    }
+
+    /// Why today has this many, until the first answer of the day.
+    var todayReason: String? {
+        guard let schedule, let offer, !schedule.record.reviews.contains(where: { moment.days(since: $0.moment) == 0 }) else { return nil }
+        let new = offer.new.count - offer.added
+        var parts = offer.due.isEmpty ? [] : ["\(offer.due.count) \(offer.due.count == 1 ? "is" : "are") back for review."]
+        if offer.added > 0 { parts.append("You added \(offer.added).") }
+        if offer.isExtended {
+            parts.append("You asked for more new cards today.")
+        } else if let pauseReason {
+            parts.append(pauseReason)
+        } else if new > 0 {
+            let why = switch (offer.leftOver, offer.later) {
+            case (_, 0): "\(new == 1 ? "This is the last new core card" : "These are the last new core cards")."
+            case (nil, _): "\(new) new a day until you set your MCAT date."
+            case (0?, _): "\(new) new today keeps you on pace to meet every core card before the last two weeks."
+            case (let left?, _): "\(new) new is the most for one day, and \(Self.cards(left)) won’t fit before the MCAT."
+            }
+            parts.append(why)
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: " ")
+    }
+
+    private static func cards(_ count: Int) -> String { "\(count) core \(count == 1 ? "card" : "cards")" }
+
+    /// What asking for more means. Says that every card will come only when the plan reaches them all.
+    var moreNote: String {
+        let pace = switch (offer?.leftOver, offer?.plan.pause) {
+        case (nil, _): "Set your MCAT date to spread new cards so you can meet them all in time."
+        case (0?, _): "If you keep up each day, you’ll meet every core card before the last two weeks."
+        case (let left?, .finalWeeks): "\(Self.cards(left)) won’t come up before the MCAT unless you ask for more."
+        case (let left?, _): "Even at \(NewCardPlan.maximum) a day, \(Self.cards(left)) won’t fit before the MCAT unless you ask for more."
+        }
+        return pace + " Each one you add now comes back for review tomorrow."
+    }
+
     /// The line under "Coming up".
     var newSummary: String? {
         guard let offer, offer.new.count + offer.later > 0 else { return nil }
         let new = "\(offer.new.count) new fact \(offer.new.count == 1 ? "card" : "cards") today"
-        guard offer.later > 0 else { return new + "." }
-        return (offer.new.isEmpty ? "No more new fact cards today" : new) + ", and \(offer.later) for later."
+        let left = offer.leftOver ?? 0, later = offer.later - left
+        let parts = [offer.new.isEmpty ? "No more new fact cards today" : new, later > 0 ? "\(later) for later" : nil, left > 0 ? "\(left) that won’t fit before the MCAT" : nil]
+            .compactMap { $0 }
+        return (parts.count == 1 ? parts[0] : parts.dropLast().joined(separator: ", ") + ", and " + parts.last!) + "."
     }
 
     /// Why today has no new cards.
@@ -123,6 +195,80 @@ final class FactModel {
 
     var waitingForRetry: Int { schedule?.waitingForRetry.count ?? 0 }
     var nextDueDay: LocalDay? { schedule?.pending.map { $0.daysUntilDue(at: moment) }.min().map(moment.localDay.adding) }
+
+    var scoredRows: [ResultRow] {
+        let results = schedule?.results ?? .init()
+        return [
+            ResultRow(title: "Core cards started", count: results.core.correct, total: results.core.total),
+            ResultRow(title: "Typed right, without help", count: results.typed.correct, total: results.typed.total),
+        ]
+    }
+
+    /// The student's own word, kept apart from the typed answers.
+    var ratingRows: [ResultRow] {
+        let rated = schedule?.results.rated ?? [:], total = rated.values.reduce(0, +)
+        return [SelfGrade.matched, .partial, .missed].map { ResultRow(title: $0.title, count: rated[$0] ?? 0, total: total) }
+    }
+
+    // MARK: Buttons
+
+    /// For the card on screen, or for the end of the round.
+    var actions: [FactAction] {
+        guard let card else {
+            return [
+                waitingForRetry > 0 ? FactAction(title: "Retry missed cards", isPrimary: true) { self.retryMissed() } : nil,
+                moreCount > 0 ? FactAction(title: "Learn \(moreCount) more today") { self.askForMore() } : nil,
+            ].compactMap { $0 }
+        }
+        if isRevealed { return [SelfGrade.matched, .partial, .missed].map { grade in FactAction(title: grade.title, isPrimary: grade == .matched) { self.rate(grade) } } }
+        let next = FactAction(title: "Next", isPrimary: true, isDefault: true) { self.next() }
+        switch result {
+        case .typed(isRight: false, _): return [next, FactAction(title: "I was right", hint: "Counts this answer as right, as your own rating.") { self.claim() }]
+        case .claimed: return [next, FactAction(title: "Undo “I was right”", icon: "arrow.uturn.backward") { self.takeBackClaim(on: card.id) }]
+        case .typed, .shown: return [next]
+        case nil: break
+        }
+        let show = FactAction(title: "Show answer", isPrimary: card.typedItem == nil) { self.reveal() }
+        guard card.typedItem != nil else { return [show] }
+        return [FactAction(title: "Check answer", isPrimary: true, isEnabled: !text.trimmingCharacters(in: .whitespaces).isEmpty) { self.check() }, show]
+    }
+
+    var markActions: [FactAction] {
+        [
+            FactAction(title: "I know this already", icon: "checkmark", hint: "Stops scheduling this card. You can bring it back.") { self.mark(.known) },
+            FactAction(title: "Looks wrong", icon: "flag", hint: "Hides this card and leaves it out of your results. You can bring it back.") { self.mark(.flagged) },
+        ]
+    }
+
+    var undoAction: FactAction? {
+        notice.map { notice in
+            let label = switch notice.mark { case .flagged: "Undo hiding the card"; case nil: "Undo “I was right”"; default: "Undo skipping the card" }
+            return FactAction(title: "Undo", icon: "arrow.uturn.backward", label: label) { self.undo() }
+        }
+    }
+
+    /// For a card in the list of all cards.
+    func listActions(_ card: FactCard) -> [FactAction] {
+        guard let schedule else { return [] }
+        func change(_ title: String, _ icon: String?, _ mark: FactMark, _ isOn: Bool) -> FactAction {
+            FactAction(title: title, icon: icon) { self.set(mark, card.id, isOn) }
+        }
+        if schedule.has(.flagged, card.id) { return [change("Bring back", nil, .flagged, false)] }
+        var actions: [FactAction] = []
+        if schedule.has(.known, card.id) {
+            actions.append(change("Bring back", nil, .known, false))
+        } else if card.isCore {
+            actions.append(change("I know this already", "checkmark", .known, true))
+        } else if schedule.has(.added, card.id) {
+            actions.append(change("Remove from my reviews", "minus", .added, false))
+        } else {
+            actions.append(change("Add to my reviews", "plus", .added, true))
+        }
+        if schedule.claim(on: card.id) != nil {
+            actions.append(FactAction(title: "Undo “I was right”", icon: "arrow.uturn.backward") { self.takeBackClaim(on: card.id) })
+        }
+        return actions + [change("Looks wrong", "flag", .flagged, true)]
+    }
 
     func name(of topicID: String) -> String { schedule?.library.syllabus.topics.first { $0.id == topicID }?.name ?? "" }
 
@@ -151,31 +297,61 @@ final class FactModel {
     }
 
     func next() {
-        guard result != nil else { return }
+        guard let result else { return }
+        let claimed = result == .claimed ? card.flatMap { schedule?.claim(on: $0.id) } : nil
         advance()
+        guard let claimed else { return }
+        notice = Notice(text: "Counted as right, as your own rating.", cardID: claimed.cardID, mark: nil, reviewID: claimed.id, wasOpen: false)
+    }
+
+    /// "I was right", after a typed miss. The answer stays as it was typed, and counts as the student's own rating.
+    func claim() {
+        guard result == .typed(isRight: false, spelling: nil), let missID, setClaimed(true, missID) else { return }
+        result = .claimed
+    }
+
+    /// The answer counts as a miss again. Works at any later time, from the list of cards.
+    func takeBackClaim(on cardID: String) {
+        guard let review = schedule?.claim(on: cardID), setClaimed(false, review.id) else { return }
+        if notice?.reviewID == review.id { notice = nil }
+        if result == .claimed, missID == review.id { result = .typed(isRight: false, spelling: nil) } else { refresh() }
+    }
+
+    private func setClaimed(_ isClaimed: Bool, _ reviewID: String) -> Bool {
+        write({ try study.store.setClaimed(isClaimed, reviewID) }, then: { _ = $0.setClaimed(isClaimed, reviewID) })
     }
 
     private func record(_ response: FactReview.Response) -> Bool {
         guard let card else { return false }
         let review = FactReview(id: UUID().uuidString, cardID: card.id, response: response, moment: study.now())
         guard write({ try study.store.append(review) }, then: { $0.reviews.append(review) }) else { return false }
-        notice = nil
+        (notice, missID) = (nil, review.id)
         return true
     }
 
     private func advance() {
         moment = study.now()
+        endOldRetries()
         if let next = scheduledNext { show(next, isEarly: false); return }
         while !early.isEmpty {
-            if let next = schedule?.card(early.removeFirst()), schedule?.isScheduled(next) == true { show(next, isEarly: true); return }
+            let id = early.removeFirst()
+            if let next = schedule?.waitingForRetry.first(where: { $0.id == id }) { show(next, isEarly: true); return }
         }
         show(nil, isEarly: false)
+    }
+
+    /// At midnight the missed cards become due, so the ones chosen early would come twice.
+    private func endOldRetries() {
+        guard let earlyDay, earlyDay != moment.localDay else { return }
+        (early, isEarly, self.earlyDay) = ([], false, nil)
     }
 
     private var scheduledNext: FactCard? { offer.flatMap { schedule?.next(in: $0, at: moment) } }
 
     private func show(_ next: FactCard?, isEarly: Bool) {
         (card, self.isEarly, result, isRevealed, hint, text) = (next, isEarly, nil, false, nil, "")
+        early.removeAll { $0 == next?.id }
+        if isEarly { earlyDay = earlyDay ?? moment.localDay }
         explain()
     }
 
@@ -190,6 +366,7 @@ final class FactModel {
     /// Follows the schedule after time has passed, or after an exam or a mark changed. Never replaces a card in progress.
     func refresh() {
         moment = study.now()
+        endOldRetries()
         guard schedule != nil, result == nil, !isRevealed, text.isEmpty else { return }
         if let card, isEarly, schedule?.isScheduled(card) == true { explain(); return }
         if card != nil, scheduledNext == card { explain() } else { advance() }
@@ -197,7 +374,8 @@ final class FactModel {
 
     func retryMissed() {
         guard card == nil else { return }
-        early = schedule?.waitingForRetry.map(\.id) ?? []
+        moment = study.now()
+        (early, earlyDay) = (schedule?.waitingForRetry.map(\.id) ?? [], moment.localDay)
         advance()
     }
 
@@ -215,38 +393,38 @@ final class FactModel {
     func mark(_ mark: FactMark) {
         guard let card else { return }
         let (wasOpen, wasEarly) = (result == nil, isEarly)
-        guard set(mark, card.id, true) else { return }
+        guard change(mark, card.id, true) else { return }
         advance()
         notice = Notice(
             text: mark == .flagged ? "Hidden, and left out of your results. You can bring it back from Hidden and skipped."
                 : "Skipped. It won’t come up again unless you bring it back from Hidden and skipped.",
             cardID: card.id, mark: mark, wasOpen: wasOpen)
-        if wasEarly, wasOpen { early.insert(card.id, at: 0) }
+        if wasEarly, wasOpen, earlyDay != nil { early.insert(card.id, at: 0) }
     }
 
     /// Takes the mark back, and returns to the card if it had not been answered.
     func undo() {
-        guard let notice, set(notice.mark, notice.cardID, false) else { return }
+        guard let notice else { return }
+        guard let mark = notice.mark else { takeBackClaim(on: notice.cardID); return }
+        guard change(mark, notice.cardID, false) else { return }
         self.notice = nil
         guard notice.wasOpen, result == nil, !isRevealed, text.isEmpty, let schedule, let undone = schedule.card(notice.cardID) else { refresh(); return }
         moment = study.now()
         let isWaiting = offer.map { !($0.due + $0.new).contains(undone.id) } ?? true
         show(undone, isEarly: isWaiting || early.first == undone.id)
-        if early.first == undone.id { early.removeFirst() }
     }
 
-    /// From the lists of cards. `isOn` false takes the mark back.
-    @discardableResult
-    func set(_ mark: FactMark, _ cardID: String, _ isOn: Bool) -> Bool {
+    /// From the lists of cards. `isOn` false takes the mark back. The card on screen may be hidden now, or a new one offered.
+    func set(_ mark: FactMark, _ cardID: String, _ isOn: Bool) {
+        guard change(mark, cardID, isOn) else { return }
+        if let card, schedule?.isScheduled(card) == false { advance() } else { refresh() }
+    }
+
+    private func change(_ mark: FactMark, _ cardID: String, _ isOn: Bool) -> Bool {
         let moment = isOn ? study.now() : nil
         guard write({ try study.store.setMark(mark, cardID, moment) }, then: { $0.set(mark, cardID, moment) }) else { return false }
         if notice?.cardID == cardID { notice = nil }
         return true
-    }
-
-    /// After the lists close: the card on screen may be hidden now, or a new one offered.
-    func listsClosed() {
-        if let card, schedule?.isScheduled(card) == false { advance() } else { refresh() }
     }
 
     // MARK: Saving

@@ -3,7 +3,7 @@ import Foundation
 
 /// Why a card comes back, from the recorded history. The wording never names the card, so it cannot give an answer away.
 enum ReviewReason: Hashable {
-    enum Kind: Hashable { case typed, drawing, ratedCard }
+    enum Kind: Hashable { case typed, drawing, ratedCard, claimed }
     /// What counted as the miss. The last two are the student's own ratings.
     enum Miss: Hashable { case wrong, shown, skipped, helped, ratedPartly, ratedMissed }
 
@@ -34,6 +34,7 @@ enum ReviewReason: Hashable {
     init(_ review: PendingReview, fact: FactReview?, now: StudyMoment) {
         switch fact?.response {
         case .rated(let grade): self.init(review, grade == .partial ? .ratedPartly : .ratedMissed, .ratedCard, occurred: fact?.moment, now: now)
+        case .claimed: self.init(review, .wrong, .claimed, occurred: fact?.moment, now: now)
         case .shown: self.init(review, .shown, .typed, occurred: fact?.moment, now: now)
         default: self.init(review, .wrong, .typed, occurred: fact?.moment, now: now)
         }
@@ -57,6 +58,7 @@ enum ReviewReason: Hashable {
         switch self {
         case .check(let miss, _, let days): "You \(miss.this) \(Self.ago(days)), so it’s back for a check."
         case .retry(let miss, _, let days): "You \(miss.this) \(Self.ago(days)), so here’s another try."
+        case .routine(let days, let interval, .claimed): "You said you had this right \(Self.ago(days)). The next check is due \(Self.after(interval))."
         case .routine(let days, let interval, let kind) where kind != .typed: "You marked this “Got it” \(Self.ago(days)). The next check is due \(Self.after(interval))."
         case .routine(let days, let interval, _): "You got this right \(Self.ago(days)) without help. The next check is due \(Self.after(interval))."
         case .clockMovedBack(let kind): "The iPad’s date has moved back since you \(kind == .drawing ? "drew" : "answered") this, so it’s ready now."
@@ -69,6 +71,7 @@ enum ReviewReason: Hashable {
         return switch self {
         case .check(let miss, let kind, let days): "You \(miss.several(count, kind)) \(Self.ago(days)), so \(back) for a check."
         case .retry(let miss, let kind, let days): "You \(miss.several(count, kind)) \(Self.ago(days)). \(count == 1 ? "It comes" : "They come") back after a few other \(kind == .drawing ? "drawings" : "cards")."
+        case .routine(let days, let interval, .claimed): "You said you had \(Self.items(count, .claimed)) right \(Self.ago(days)). The next check is due \(Self.after(interval))."
         case .routine(let days, let interval, let kind) where kind != .typed: "You marked \(Self.items(count, kind)) “Got it” \(Self.ago(days)). The next check is due \(Self.after(interval))."
         case .routine(let days, let interval, _): "You got \(count) right \(Self.ago(days)) without help. The next check is due \(Self.after(interval))."
         case .clockMovedBack(let kind): "The iPad’s date has moved back since you \(kind == .drawing ? "drew" : "answered") \(count), so \(count == 1 ? "it’s" : "they’re") ready now."

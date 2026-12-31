@@ -25,8 +25,10 @@ import UIKit
 
     isolated deinit { window.isHidden = true }
 
-    private func show(_ starter: StarterBank) throws -> PracticeModel {
-        let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), starter: starter, now: { [clock] in clock.now })
+    private func show(_ starter: StarterBank) throws -> PracticeModel { try showAll(starter).practice }
+
+    private func showAll(_ starter: StarterBank, factCards: CardLibrary? = nil) throws -> ScreenModels {
+        let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), starter: starter, factCards: factCards, now: { [clock] in clock.now })
         let account = Harness().app()
         let models = ScreenModels(study: study, account: account)
         models.practice = PracticeModel(study: study, uptime: { [clock] in clock.uptime })
@@ -34,7 +36,7 @@ import UIKit
             rootView: Host(phase: phase, root: RootView(study: study, account: account, navigation: navigation, models: models)))
         window.makeKeyAndVisible()
         update()
-        return models.practice
+        return models
     }
 
     /// Lets SwiftUI apply changes and run its `onChange` actions.
@@ -66,6 +68,109 @@ import UIKit
         let empty = try StarterBank(files: [])
         let (without, with) = (try practiceHeight(empty), try practiceHeight(empty, factCards: #require(CardLibrary.bundled(nil))))
         #expect(without > 150 && with >= without + 46)
+    }
+
+    // MARK: Fact cards
+
+    private func showFacts() throws -> FactModel {
+        let models = try showAll(StarterBank(files: []), factCards: #require(CardLibrary.bundled(nil)))
+        while let card = models.facts.card {
+            if card.typedItem == nil { models.facts.reveal(); models.facts.rate(.matched) } else { models.facts.text = "banana"; models.facts.check(); models.facts.claim(); models.facts.next() }
+        }
+        #expect(models.facts.offer?.count == 0)
+        return models.facts
+    }
+
+    /// Each way back to the cards counts again, with nothing else happening that would.
+    @Test func openingRecallBringsTheFactCardsUpToDate() throws {
+        let model = try showFacts()
+        clock.advance(days: 1)
+        update()
+        #expect(model.offer?.due.isEmpty == true)
+        navigation.practiceFacts()
+        update()
+        #expect(model.offer?.due.isEmpty == false && model.card != nil)
+    }
+
+    @Test func openingProgressBringsTheFactCardsUpToDate() throws {
+        let model = try showFacts()
+        clock.advance(days: 1)
+        navigation.destination = .progress
+        update()
+        #expect(model.offer?.due.isEmpty == false)
+    }
+
+    @Test func returningAndMidnightBringTheFactCardsUpToDate() throws {
+        let model = try showFacts()
+        phase.value = .inactive
+        update()
+        clock.advance(days: 1)
+        #expect(model.offer?.due.isEmpty == true)
+        phase.value = .active
+        update()
+        let due = try #require(model.offer?.due.count)
+        #expect(due > 0 && model.offer?.introduced == 0)
+        while let card = model.card, model.offer?.due.contains(card.id) == true {
+            if card.typedItem == nil { model.reveal(); model.rate(.matched) } else { model.text = "banana"; model.check(); model.claim(); model.next() }
+        }
+        #expect(model.offer?.due.isEmpty == true)
+        clock.advance(days: 3)
+        NotificationCenter.default.post(name: UIApplication.significantTimeChangeNotification, object: nil)
+        update()
+        #expect(model.offer?.due.isEmpty == false)
+    }
+
+    /// Coming up grows by a row for tomorrow's cards, and by the line about new ones.
+    @Test func comingUpIncludesFactCards() throws {
+        func height(_ answered: Int) throws -> CGFloat {
+            let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), factCards: #require(CardLibrary.bundled(nil)), now: { [clock] in clock.now })
+            let facts = FactModel(study: study, exams: ExamPlanModel(study: study))
+            for _ in 0..<answered { if facts.card?.typedItem == nil { facts.reveal(); facts.rate(.matched) } else { facts.text = "banana"; facts.check(); facts.claim(); facts.next() } }
+            #expect(facts.schedule?.pending.count == answered)
+            return size(ProgressScreen(study: study, facts: facts).upcoming)
+        }
+        #expect(try height(1) >= height(0) + 40)
+    }
+
+    private func size(_ view: some View) -> CGFloat {
+        UIHostingController(rootView: view.fixedSize(horizontal: false, vertical: true).environment(navigation)).sizeThatFits(in: CGSize(width: 600, height: 10_000)).height
+    }
+
+    /// The buttons are tested on the model. This checks that the card draws its main one in every state.
+    @Test func theCardDrawsItsButtons() throws {
+        let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), factCards: #require(CardLibrary.bundled(nil)), now: { [clock] in clock.now })
+        let model = FactModel(study: study, exams: ExamPlanModel(study: study))
+        func expectButton(_ state: String) throws {
+            let filled = try filledPixels(FactExercise(model: model).frame(width: 700))
+            #expect(filled > 1_500, "\(state): \(filled)")
+        }
+        while model.card?.typedItem != nil { model.reveal(); model.next() }
+        try expectButton("open")
+        model.reveal()
+        try expectButton("rating")
+        model.rate(.missed)
+        while let card = model.card, card.typedItem == nil { model.reveal(); model.rate(.missed) }
+        model.text = "banana"
+        try expectButton("typing")
+        model.check()
+        try expectButton("answered")
+        model.next()
+    }
+
+    /// How many points are filled with the main buttons' color.
+    private func filledPixels(_ view: some View) throws -> Int {
+        let renderer = ImageRenderer(content: view.environment(navigation).background(.white))
+        renderer.scale = 1
+        let image = try #require(renderer.cgImage), (width, height) = (image.width, image.height)
+        var bytes = [UInt8](repeating: 0, count: width * height * 4)
+        let context = try #require(CGContext(
+            data: &bytes, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        var (red, green, blue): (CGFloat, CGFloat, CGFloat) = (0, 0, 0)
+        UIColor(Color.evergreen).getRed(&red, green: &green, blue: &blue, alpha: nil)
+        let color = [red, green, blue].map { Int(($0 * 255).rounded()) }
+        return stride(from: 0, to: bytes.count, by: 4).count { start in (0..<3).allSatisfy { abs(Int(bytes[start + $0]) - color[$0]) <= 6 } }
     }
 
     @Test func aSheetAndTheBackgroundPauseTheSession() throws {

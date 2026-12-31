@@ -18,6 +18,8 @@ func fillFacts(_ store: some StudyStore) throws {
     try store.setMark(.added, "c2", noon(7, 5))
 }
 
+private func makeLibrary() throws -> CardLibrary { try library(typed: 1) }
+
 /// `typed` and `rated` core cards named t1, r1 and so on, then `extra` typed cards outside the core named x1 and on.
 private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> CardLibrary {
     func card(_ id: String, isTyped: Bool, isCore: Bool) -> [String: Any] {
@@ -52,6 +54,15 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
             try store.setMark(.flagged, "c1", noon(8))
             record = try store.facts()
             #expect(record.reviews.count == 3 && record.marks == [.flagged: ["c1": noon(8)], .added: ["c2": noon(7, 5)]])
+            try store.append(review("c4", missed, noon(9), id: "f4"))
+            try store.append(review("c5", .claimed("mine"), noon(9, 1), id: "f5"))
+            try store.setClaimed(true, "f4")
+            #expect(try store.facts().reviews.suffix(2).map(\.response) == [.claimed("no"), .claimed("mine")])
+            try store.setClaimed(false, "f4")
+            #expect(try store.facts().reviews.map(\.response) == record.reviews.map(\.response) + [missed, .claimed("mine")])
+            for id in ["f1", "f2", "f3", "none"] {
+                #expect(throws: StudyStoreError.unknownReview(id), "only a typed miss") { try store.setClaimed(true, id) }
+            }
             #expect(try store.snapshot() == before && store.bank() == bank, "the study history and the bank are separate")
             try store.deleteAll()
             #expect(try store.facts() == FactRecord())
@@ -106,7 +117,7 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
     @Test func examDaysAndTheDayAfterHaveNone() {
         let exams = ["2030-05-04", "2030-05-11"]
         #expect(plan(100, "2030-05-03", exams: exams).limit > 0)
-        #expect(plan(100, "2030-05-04", exams: exams) == plan(0 + 100, "2030-05-11", exams: exams))
+        #expect(plan(100, "2030-05-11", exams: exams).pause == .practiceExam && plan(100, "2030-05-11", exams: exams).limit == 0)
         #expect(plan(100, "2030-05-04", exams: exams).pause == .practiceExam && plan(100, "2030-05-04", exams: exams).limit == 0)
         #expect(plan(100, "2030-05-05", exams: exams).pause == .dayAfterPracticeExam && plan(100, "2030-05-05", exams: exams).limit == 0)
         #expect(plan(100, "2030-05-06", exams: exams).pause == nil)
@@ -118,6 +129,21 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         for today in ["2030-06-16", "2030-06-29", "2030-06-30"] { #expect(plan(100, today).limit == 0 && plan(100, today).pause == .finalWeeks) }
         // The date has passed, or was never set.
         #expect(plan(100, "2030-07-01").limit == NewCardPlan.minimum && plan(100, "2030-06-20", mcat: nil).limit == NewCardPlan.minimum)
+    }
+
+    /// Plays out plans of every size: what is left over is exactly what the plan never reaches.
+    @Test(arguments: [0, 1, 39, 40, 41, 400, 2000, 2600, 4000]) func whatWontFitIsCountedExactly(_ deck: Int) throws {
+        let mcat = day("2030-06-30"), exams = ["2030-05-04", "2030-05-18"]
+        for start in ["2030-04-10", "2030-05-04", "2030-06-13", "2030-06-15", "2030-06-16", "2030-06-30"].map(day) {
+            let first = NewCardPlan(unseen: deck, today: start, mcat: mcat, practiceExams: exams.map(day))
+            let promised = try #require(first.leftOver(of: deck - first.limit))
+            var left = deck
+            for offset in 0...mcat.days(since: start) {
+                left -= NewCardPlan(unseen: left, today: start.adding(days: offset), mcat: mcat, practiceExams: exams.map(day)).limit
+            }
+            #expect(left == promised, "\(deck) from \(start)")
+        }
+        #expect(plan(deck, "2030-07-01").leftOver(of: deck) == nil && plan(deck, "2030-05-01", mcat: nil).leftOver(of: deck) == nil)
     }
 
     @Test func theLimitStaysInItsRange() {
@@ -194,6 +220,34 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         // Practicing one of them again introduces nothing.
         answer("t1", known, moment("2026-12-02T04:58:00Z"))
         #expect(offer(schedule(library), moment("2026-12-02T04:59:00Z")).introduced == 4)
+    }
+
+    /// The day's number is set by what was left in the morning, so it does not shrink as cards are learned.
+    @Test mutating func learningTodaysCardsDoesNotChangeTodaysLimit() throws {
+        let library = try library(typed: 40), mcat = noon(1).localDay.adding(days: 17)
+        #expect(schedule(library).offer(at: noon(1), mcat: mcat, practiceExams: []).new.count == 20)
+        for n in 1...10 { answer("t\(n)", known, noon(1, n)) }
+        let offer = schedule(library).offer(at: noon(1, 11), mcat: mcat, practiceExams: [])
+        #expect(offer.introduced == 10 && offer.new.count == 10 && offer.plan.limit == 20)
+    }
+
+    @Test mutating func aClaimedAnswerIsARatingAndCanBeTakenBack() throws {
+        let library = try library(typed: 2)
+        answer("t1", missed, noon(1))
+        let before = record, missedPending = schedule(library).pending
+        #expect(schedule(library).claim(on: "t1") == nil && schedule(library).waitingForRetry.count == 1)
+        let id = "t1 \(noon(1).millisecondsSince1970)"
+        var isDone = record.setClaimed(true, id)
+        #expect(isDone)
+        let claimed = schedule(library)
+        #expect(claimed.waitingForRetry.isEmpty && claimed.claim(on: "t1") != nil && !claimed.pending[0].followsMiss)
+        #expect(claimed.results.typed == Tally() && claimed.results.rated == [.matched: 1] && claimed.results.core.correct == 1)
+        #expect(offer(claimed, noon(1, 1)).due.isEmpty && offer(claimed, noon(2)).due == ["t1"])
+        isDone = record.setClaimed(false, id)
+        #expect(isDone && record == before && schedule(library).pending == missedPending)
+        answer("t2", known, noon(1, 2))
+        isDone = record.setClaimed(true, "t2 \(noon(1, 2).millisecondsSince1970)") || record.setClaimed(true, "none")
+        #expect(!isDone)
     }
 
     @Test mutating func anExamPausesNewCardsButNotDueOnes() throws {
@@ -305,6 +359,63 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         ("intramolecular", "Intermolecular"), ("urea", "Uria"), ("transamination of alanine", "Transamination"), ("banana", "Glycogen"),
         ("inner membrane space", "Intermembrane space"), ("pyruvate decarboxylase", "Pyruvate carboxylase"), ("acyl-coa carboxylase", "Acetyl-CoA carboxylase"),
     ]) func anotherTermIsWrong(_ typed: String, _ answer: String) throws { #expect(try read(typed, answer) == .wrong) }
+
+    /// Different ways to write the same thing.
+    @Test(arguments: [
+        ("+ 1", "+1"), ("1 +", "1+"), ("- 1", "-1"), ("− 30.5 kJ/mol", "-30.5 kj/mol"), ("-30.5kJ/mol", "-30.5 kj/mol"), ("5.7kJ/mol", "5.7 kj/mol"),
+        ("5.7 kJ / mol", "5.7 kj/mol"), ("5.7 kJ per mole", "5.7 kj/mol"), ("B-3", "b3"), ("b 3", "b3"), ("vitamin B-3", "vitamin b3"), ("Vitamin B 6", "Vitamin B6"),
+        ("∆G<0", "ΔG < 0"), ("Δg <0", "ΔG < 0"), ("less than  0", "less than 0"), ("GLUT-4", "GLUT4"), ("30kg/m2", "30 kg/m2"), ("Fe 2+", "fe2+"),
+        ("disulfide bonds", "Disulfide bond"), ("fatty acids", "Fatty acid"), ("catalytic sites", "Catalytic site"), ("hydride ions", "Hydride ion"),
+        ("disulfide bond", "Disulfide bonds"),
+    ]) func theSameAnswerWrittenAnotherWayIsRight(_ typed: String, _ answer: String) throws {
+        #expect(try read(typed, answer) == .right(spelling: nil))
+    }
+
+    /// The shipped cards, as a student would answer them: right, then wrong.
+    private static let fair: [(String, [String], [String])] = [
+        ("1a.peptide_net_charge", ["+ 1"], ["- 1", "1", "+ 2"]),
+        ("1d.atp_hydrolysis_value", ["-30.5kJ/mol", "- 30.5 kJ/mol"], ["30.5kJ/mol", "+30.5kJ/mol", "-30.5 kcal/mol"]),
+        ("1d.tenfold_k_energy", ["5.7kJ/mol"], ["57kJ/mol"]),
+        ("1a.vitamin_for_nad", ["B-3", "vitamin B-3", "Vitamin B 3"], ["B-2", "vitamin B-6"]),
+        ("1d.spontaneous_sign", ["less than 0", "ΔG < 0", "∆G<0", "negative sign"], ["greater than 0", "ΔG > 0", "positive sign", "ΔH < 0", "0"]),
+        ("1d.enthalpy_sign_heat_release", ["less than 0", "ΔH < 0", "negative sign"], ["ΔH > 0", "positive"]),
+        ("1d.sign_from_large_k", ["ΔG°' < 0", "less than 0", "negative sign"], ["ΔG > 0"]), ("1a.charge_above_pi", ["negative sign", "less than 0"], ["positive sign"]),
+        ("1a.active_site_name", ["catalytic sites"], ["allosteric sites"]),
+    ]
+    @Test(arguments: fair) func fairAnswersOnTheShippedCardsAreRight(_ id: String, _ right: [String], _ wrong: [String]) throws {
+        let item = try #require(library.cards.first { $0.id == id }?.typedItem)
+        for text in right { #expect(answers.read(text, for: item) == .right(spelling: nil), "\(text)") }
+        for text in wrong { #expect(answers.read(text, for: item) == .wrong, "\(text)") }
+    }
+
+    /// Made-up cards that use none of these words, so only the word parts can tell them apart.
+    private static let opposites: [(String, String)] = [
+        ("hypotonicity", "hypertonicity"), ("hypopolarized", "hyperpolarized"), ("intercellular", "intracellular"), ("intracellular", "extracellular"),
+        ("macroevolution", "microevolution"), ("oxyhemoglobin", "deoxyhemoglobin"), ("osteoblast", "osteoclast"), ("osteoblasts", "osteoclast"),
+        ("lipophilicity", "lipophobicity"), ("endoskeleton", "exoskeleton"), ("cellulase", "cellulose"), ("propane", "propene"), ("chlorate", "chlorite"),
+        ("dipeptides", "tripeptides"), ("deacetylation", "reacetylation"), ("unsegmented", "segmented"), ("invertebrate", "vertebrate"), ("exhalation", "inhalation"),
+        ("glutarate", "glutamate"), ("ketoglutamate", "ketoglutarate"), ("phosphocreatinine", "phosphocreatine"), ("thiazine", "thiamine"), ("asymmetric", "symmetric"), ("acellular", "cellular"),
+        ("guanoside", "guanotide"), ("arginocreatinine", "arginocreatine"), ("catabolite", "anabolite"),
+    ]
+    @Test(arguments: opposites) func anOppositeIsNeverATypo(_ one: String, _ other: String) throws {
+        let bare = try TypedAnswers(library: makeLibrary(), deck: deck)
+        for (typed, answer) in [(one, other), (other, one)] {
+            for (typed, answer) in [(typed, answer), ("the \(typed) cell", "the \(answer) cell")] {
+                #expect(bare.read(typed, for: try TypedItem(id: "q", skill: "s", format: "typed", acceptedAnswers: [answer])) == .wrong, "\(typed) for \(answer)")
+            }
+        }
+    }
+
+    /// The same words still allow an ordinary slip. Half of an opposite asks again.
+    @Test func wordsWithOppositesStillAllowSlips() throws {
+        for (typed, answer) in [
+            ("hypertonicty", "hypertonicity"), ("osteoclsat", "osteoclast"), ("intracelullar", "intracellular"), ("deoxyribse", "deoxyribose"), ("insuln", "insulin"),
+            ("insulim", "insulin"), ("cellulaze", "cellulase"), ("dehydrogenaze", "dehydrogenase"), ("coenzime", "coenzyme"), ("mylase", "amylase"), ("hydroxilase", "hydroxylase"),
+        ] { #expect(try read(typed, answer) == .right(spelling: answer), "\(typed)") }
+        for (typed, answer) in [("hypetonicity", "hypertonicity"), ("intrcellular", "intracellular"), ("osteolast", "osteoclast")] {
+            #expect(try read(typed, answer) == .unclear, "\(typed)")
+        }
+    }
 
     /// One letter from either word, so neither can be assumed.
     @Test func aTypoBetweenTwoTermsAsksAgain() throws {

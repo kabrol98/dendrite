@@ -12,7 +12,7 @@ struct RecallView: View {
     private var showsFacts: Bool { navigation.showsFacts && facts.hasCards }
 
     private var count: String {
-        if showsFacts { return facts.status }
+        if showsFacts { return facts.summary }
         return switch navigation.exercise {
         case .structure: "\(structure.remaining) remaining"
         case .code: "\(code.remaining) remaining"

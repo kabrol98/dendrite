@@ -7,19 +7,22 @@ public struct FactReview: Hashable, Identifiable, Sendable {
         case shown
         /// The student's own rating of a card without a typed answer. Never scored.
         case rated(SelfGrade)
+        /// A typed answer marked wrong, which the student says was right. That is a rating too, never a typed success.
+        case claimed(String)
 
         public var outcome: ReviewOutcome {
             switch self {
             case .typed(_, let isRight): isRight ? .success : .miss
             case .shown: .miss
             case .rated(let grade): grade.outcome
+            case .claimed: .success
             }
         }
     }
 
     public let id: String
     public let cardID: String
-    public let response: Response
+    public internal(set) var response: Response
     public let moment: StudyMoment
 
     public init(id: String, cardID: String, response: Response, moment: StudyMoment) {
@@ -55,6 +58,16 @@ public struct FactRecord: Hashable, Sendable {
         marks[mark, default: [:]][cardID] = moment
         if marks[mark]?.isEmpty == true { marks[mark] = nil }
     }
+
+    /// Changes how a typed miss counts, or takes that back. False if there is no such answer.
+    public mutating func setClaimed(_ isClaimed: Bool, _ reviewID: String) -> Bool {
+        guard let index = reviews.lastIndex(where: { $0.id == reviewID }) else { return false }
+        switch reviews[index].response {
+        case .typed(let text, isRight: false), .claimed(let text): reviews[index].response = isClaimed ? .claimed(text) : .typed(text, isRight: false)
+        default: return false
+        }
+        return true
+    }
 }
 
 /// How many new core cards to introduce in a day.
@@ -73,6 +86,8 @@ public struct NewCardPlan: Hashable, Sendable {
 
     public let limit: Int
     public let pause: Pause?
+    /// Days after today that can still take new cards. `nil` without an MCAT date ahead.
+    public let daysLeft: Int?
 
     /// - Parameters:
     ///   - unseen: core cards not started when the day began.
@@ -88,15 +103,19 @@ public struct NewCardPlan: Hashable, Sendable {
             return exams.contains(day.adding(days: -1)) ? .dayAfterPracticeExam : nil
         }
         self.pause = pause(on: today)
+        daysLeft = mcat.map { mcat in (0..<mcat.days(since: today)).count { $0 > 0 && pause(on: today.adding(days: $0)) == nil } }
         guard self.pause == nil else { limit = 0; return }
         var wanted = Self.minimum
-        if let mcat {
-            let days = (0..<mcat.days(since: today)).count { pause(on: today.adding(days: $0)) == nil }
-            let planned = max(1, (days * 2 + 2) / 3)
+        if let daysLeft {
+            let planned = max(1, ((daysLeft + 1) * 2 + 2) / 3)
             wanted = max(wanted, (unseen + planned - 1) / planned)
         }
         limit = min(unseen, wanted, Self.maximum)
     }
+
+    /// How many of `later` cards cannot come before the final weeks, even with the most each day. The limits above always
+    /// reach the rest. `nil` without a date, when nothing can be said.
+    public func leftOver(of later: Int) -> Int? { daysLeft.map { max(0, later - $0 * Self.maximum) } }
 }
 
 /// The student asked for more new cards on one day. Saved, so a relaunch keeps it.
@@ -121,13 +140,19 @@ public struct FactSchedule: Sendable {
         public let introduced: Int
         /// Core cards not started and not offered yet.
         public let later: Int
+        /// How many of `new` the student added.
+        public let added: Int
+        /// The student asked for more than the plan today.
+        public let isExtended: Bool
+        /// How many of `later` won't come before the MCAT unless the student asks. `nil` without a date.
+        public var leftOver: Int? { plan.leftOver(of: later) }
         public var count: Int { due.count + new.count }
     }
 
     public struct Results: Hashable, Sendable {
         /// Typed cards, by the latest answer. A shown answer is not right.
         public var typed = Tally()
-        /// Cards without a typed answer, by the student's own latest rating.
+        /// The student's own latest rating of a card, and answers the student says were right.
         public var rated: [SelfGrade: Int] = [:]
         /// Core cards answered at least once, out of all that are not hidden or known already.
         public var core = Tally()
@@ -166,6 +191,12 @@ public struct FactSchedule: Sendable {
             .sorted { marks[$0.id]!.millisecondsSince1970 > marks[$1.id]!.millisecondsSince1970 }
     }
 
+    /// The latest answer to a card, if the student says it was right.
+    public func claim(on cardID: String) -> FactReview? {
+        guard let last = record.reviews.last(where: { $0.cardID == cardID }), case .claimed = last.response else { return nil }
+        return last
+    }
+
     /// Reviews of scheduled cards, due or not.
     public var pending: [PendingReview] {
         let ids = Set(scheduled.map(\.id))
@@ -183,14 +214,15 @@ public struct FactSchedule: Sendable {
         let plan = NewCardPlan(unseen: core.count + introduced, today: now.localDay, mcat: mcat, practiceExams: practiceExams)
         let total = max(plan.limit, extra?.day == now.localDay.description ? extra?.total ?? 0 : 0)
         let today = core.prefix(max(0, total - introduced))
+        let added = unseen.filter { !$0.isCore }.map(\.id)
         return Offer(
-            due: due, new: unseen.filter { !$0.isCore }.map(\.id) + today, plan: plan, introduced: introduced, later: core.count - today.count)
+            due: due, new: added + today, plan: plan, introduced: introduced, later: core.count - today.count, added: added.count,
+            isExtended: total > plan.limit)
     }
 
     /// Adds one step to what is offered now.
     public func more(than offer: Offer, at now: StudyMoment) -> ExtraNewCards {
-        let core = offer.new.count { byID[$0]?.isCore == true }
-        return ExtraNewCards(day: now.localDay.description, total: offer.introduced + core + min(NewCardPlan.step, offer.later))
+        ExtraNewCards(day: now.localDay.description, total: offer.introduced + offer.new.count - offer.added + min(NewCardPlan.step, offer.later))
     }
 
     /// Due cards first, then new ones. `nil` when only misses still waiting for other cards are left, or nothing.
@@ -211,6 +243,7 @@ public struct FactSchedule: Sendable {
             case .typed(_, let isRight): results.typed.total += 1; results.typed.correct += isRight ? 1 : 0
             case .shown: results.typed.total += 1
             case .rated(let grade): results.rated[grade, default: 0] += 1
+            case .claimed: results.rated[.matched, default: 0] += 1
             }
         }
         let core = library.cards.filter { $0.isCore && isScheduled($0) }

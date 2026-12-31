@@ -27,7 +27,7 @@ extension SQLiteStudyStore {
         switch field(row, "kind") as String? {
         case "typed":
             guard let answer: String = field(row, "answer"), let isRight: Bool = field(row, "is_correct") else { return nil }
-            response = .typed(answer, isRight: isRight)
+            response = !isRight && (field(row, "is_claimed") as Bool?) == true ? .claimed(answer) : .typed(answer, isRight: isRight)
         case "shown": response = .shown
         case "rated":
             guard let grade = (field(row, "grade") as String?).flatMap(SelfGrade.init) else { return nil }
@@ -38,21 +38,29 @@ extension SQLiteStudyStore {
     }
 
     public func append(_ review: FactReview) throws {
-        var kind = "shown", answer: String?, isRight: Bool?, grade: String?
+        var kind = "shown", answer: String?, isRight: Bool?, isClaimed = false, grade: String?
         switch review.response {
         case .shown: break
         case .typed(let text, let value): (kind, answer, isRight) = ("typed", text, value)
         case .rated(let value): (kind, grade) = ("rated", value.rawValue)
+        case .claimed(let text): (kind, answer, isRight, isClaimed) = ("typed", text, false, true)
         }
         try database.write { db in
             guard try !Self.exists(db, "fact_reviews", "id", review.id) else { throw StudyStoreError.duplicateID(review.id) }
             try db.execute(sql: """
-                INSERT INTO fact_reviews (id, card_id, kind, answer, is_correct, grade, reviewed_ms, reviewed_zone, reviewed_day)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO fact_reviews (id, card_id, kind, answer, is_correct, is_claimed, grade, reviewed_ms, reviewed_zone, reviewed_day)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, arguments: [
-                    review.id, review.cardID, kind, answer, isRight, grade, review.moment.millisecondsSince1970, review.moment.timeZoneID,
+                    review.id, review.cardID, kind, answer, isRight, isClaimed, grade, review.moment.millisecondsSince1970, review.moment.timeZoneID,
                     review.moment.localDay.description,
                 ])
+        }
+    }
+
+    public func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws {
+        try database.write { db in
+            try db.execute(sql: "UPDATE fact_reviews SET is_claimed = ? WHERE id = ? AND kind = 'typed' AND is_correct = 0", arguments: [isClaimed, reviewID])
+            guard db.changesCount == 1 else { throw StudyStoreError.unknownReview(reviewID) }
         }
     }
 

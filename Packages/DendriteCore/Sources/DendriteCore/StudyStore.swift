@@ -53,6 +53,8 @@ public protocol StudyStore: Sendable {
     /// Answers to fact cards, and the student's marks on them. A card needs no record here first.
     func facts() throws -> FactRecord
     func append(_ review: FactReview) throws
+    /// Marks a typed miss as right by the student's own word, or takes that back.
+    func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws
     /// `nil` removes the mark.
     func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) throws
 }
@@ -92,6 +94,8 @@ public enum StudyStoreError: Error, Equatable {
     case unknownCard(String)
     case unknownObservation(String)
     case unknownQuestion(String)
+    /// There is no typed miss with this ID.
+    case unknownReview(String)
     case retractionWithoutTarget(String)
     /// The file was written by a newer version of the app.
     case newerSchema
@@ -264,6 +268,10 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
             guard !factRecord.reviews.contains(where: { $0.id == review.id }) else { throw StudyStoreError.duplicateID(review.id) }
             factRecord.reviews.append(review)
         }
+    }
+
+    public func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws {
+        guard lock.withLock({ factRecord.setClaimed(isClaimed, reviewID) }) else { throw StudyStoreError.unknownReview(reviewID) }
     }
 
     public func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) {

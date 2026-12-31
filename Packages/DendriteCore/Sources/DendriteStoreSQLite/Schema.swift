@@ -39,7 +39,7 @@ enum Schema {
             "session_id", "question_id", "was_hinted", "option_id", "used_ms", "used_zone", "used_day",
         ], "sequence"),
         ("fact_reviews", [
-            "id", "card_id", "kind", "answer", "is_correct", "grade", "reviewed_ms", "reviewed_zone", "reviewed_day",
+            "id", "card_id", "kind", "answer", "is_correct", "is_claimed", "grade", "reviewed_ms", "reviewed_zone", "reviewed_day",
         ], "sequence"),
         ("fact_marks", ["card_id", "mark", "marked_ms", "marked_zone", "marked_day"], "rowid"),
     ]
@@ -181,6 +181,7 @@ enum Schema {
                     kind TEXT NOT NULL,
                     answer TEXT,
                     is_correct INTEGER,
+                    is_claimed INTEGER NOT NULL DEFAULT 0,
                     grade TEXT,
                     reviewed_ms INTEGER NOT NULL,
                     reviewed_zone TEXT NOT NULL,

@@ -101,7 +101,7 @@ struct TodayView: View {
             row("Amino acid recall", ready == 0 ? "Nothing due · Works offline" : "\(ready) ready · Works offline", "flask", .apricot) { navigation.practice(.structure) }
             Color.line.frame(height: 1)
             if facts.hasCards {
-                row("Fact cards", "\(facts.status) · Works offline", "rectangle.stack", .chosen) { navigation.practiceFacts() }
+                row("Fact cards", [facts.summary + " · Works offline", facts.todayReason].compactMap { $0 }.joined(separator: "\n"), "rectangle.stack", .chosen) { navigation.practiceFacts() }
                 Color.line.frame(height: 1)
             }
             let (solved, total) = (operons.solvedCount, operons.lesson.steps.count)

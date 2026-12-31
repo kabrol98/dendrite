@@ -140,7 +140,7 @@ extension SQLiteStudyStore {
         for review in facts.reviews {
             switch review.response {
             case .typed: summary.answers += 1
-            case .rated: summary.ratings += 1
+            case .rated, .claimed: summary.ratings += 1
             case .shown: break
             }
         }

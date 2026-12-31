@@ -5,6 +5,7 @@ import Foundation
 ///
 /// Words are compared one by one, so "malate dehydrogenase" is never a misspelled "lactate dehydrogenase". Numbers,
 /// signs and words of up to four letters must be exact: "phosphofructokinase-2", "complex III" and "−1" are other answers.
+/// So is a word with an opposite part, such as "hyper" for "hypo", whether or not any card uses it.
 public struct TypedAnswers: Sendable {
     public enum Reading: Hashable, Sendable {
         /// `spelling` is the accepted answer the text stands for, when a small mistake was overlooked.
@@ -41,33 +42,84 @@ public struct TypedAnswers: Sendable {
             misspelling(parts, of: Self.parts(candidate.text)).map { (answer: candidate.answer, $0.edits, $0.isUnclear) }
         }
         guard let best = readings.min(by: { ($0.2 ? 1 : 0, $0.1) < ($1.2 ? 1 : 0, $1.1) }) else { return .wrong }
-        return best.2 ? .unclear : .right(spelling: best.answer)
+        // With no slip at all, only a plural differs.
+        return best.2 ? .unclear : .right(spelling: best.1 == 0 ? nil : best.answer)
     }
 
     /// `nil` when the text is too far off, or is itself another term.
     private func misspelling(_ typed: [String], of answer: [String]) -> (edits: Int, isUnclear: Bool)? {
         guard typed.count == answer.count else { return nil }
         var total = 0, isUnclear = false
-        for (word, target) in zip(typed, answer) where word != target {
+        // A plural is the same term, whether or not the cards use it.
+        for (word, target) in zip(typed, answer) where word != target && !Self.isPlural(word, target) {
             let allowed = Self.allowance(word, target)
             guard allowed > 0, abs(word.count - target.count) <= allowed else { return nil }
             let distance = edits(word, target)
             guard distance <= allowed else { return nil }
             total += distance
-            // A plural is the same term, whether or not the cards use it.
-            if word == target + "s" || word + "s" == target { continue }
-            guard !words.contains(word) else { return nil }
+            guard !words.contains(word), !endsInAnotherWord(word, target), !Self.addsOrDropsPrefix(word, target) else { return nil }
+            for opposite in Self.opposites(of: target) {
+                let away = edits(word, opposite.word)
+                guard away >= distance, !Self.isPlural(word, opposite.word) else { return nil }
+                isUnclear = isUnclear || (opposite.asksWhenEven && away == distance)
+            }
             isUnclear = isUnclear || hasRival(word, target, distance)
         }
         // Two slips in all, as in one long amino acid name.
         return total <= 2 ? (total, isUnclear) : nil
     }
 
+    private static func isPlural(_ a: String, _ b: String) -> Bool {
+        min(a.count, b.count) > 2 && a.allSatisfy(\.isLetter) && b.allSatisfy(\.isLetter) && (a == b + "s" || a + "s" == b)
+    }
+
+    /// Whether both end in different known words after the same start, as "phosphocreatinine" and "phosphocreatine" do.
+    private func endsInAnotherWord(_ word: String, _ target: String) -> Bool {
+        let shared = zip(word, target).prefix { $0 == $1 }.count
+        return (0..<shared).contains { cut in
+            let (a, b) = (String(word.dropFirst(cut + 1)), String(target.dropFirst(cut + 1)))
+            // "intrcellular" ends in "cellular" only because a letter is missing.
+            return words.contains(a) && words.contains(b) && !a.hasSuffix(b) && !b.hasSuffix(a)
+        }
+    }
+
+    /// Word parts that turn a term into its opposite or into a different kind of thing.
+    private static let opposing: [[String]] = [
+        ["hypo", "hyper"], ["inter", "intra", "extra"], ["macro", "micro"], ["oxy", "deoxy"], ["endo", "exo"], ["blast", "clast"],
+        ["philic", "phobic"], ["philia", "phobia"], ["phile", "phobe"], ["tropic", "trophic"], ["anabol", "catabol"], ["apo", "holo"],
+    ]
+    private static let opposingPrefixes: [[String]] = [["di", "tri"], ["de", "re"], ["ex", "in"], ["ex", "im"]]
+    /// An enzyme and its sugar, bonds between carbons, ions, and nucleosides and nucleotides.
+    private static let opposingEndings: [[String]] = [["ase", "ose"], ["ane", "ene", "yne"], ["ate", "ite", "ide"], ["oside", "otide"]]
+
+    /// The word with each opposing part exchanged. `asksWhenEven` is for parts whose loss leaves real doubt: "hyptonic".
+    private static func opposites(of word: String) -> [(word: String, asksWhenEven: Bool)] {
+        var found: [(String, Bool)] = []
+        func exchange(_ groups: [[String]], _ asks: Bool, _ range: (String) -> Range<String.Index>?) {
+            for group in groups {
+                for part in group {
+                    guard let place = range(part) else { continue }
+                    found += group.filter { $0 != part }.map { (word.replacingCharacters(in: place, with: $0), asks) }
+                }
+            }
+        }
+        exchange(opposing, true) { word.range(of: $0) }
+        exchange(opposingPrefixes, false) { word.range(of: $0, options: .anchored) }
+        let stem = word.hasSuffix("s") ? word.dropLast() : word[...]
+        exchange(opposingEndings, false) { stem.range(of: $0, options: [.anchored, .backwards]) }
+        return found
+    }
+
+    /// "Unsaturated" and "saturated". A lost first "a" is more often a slip, so words like "asymmetric" are in `lookalikes`.
+    private static func addsOrDropsPrefix(_ word: String, _ target: String) -> Bool {
+        ["un", "in", "im", "ir", "an", "de", "co"].contains { word == $0 + target || target == $0 + word } || (!target.hasPrefix("a") && word == "a" + target)
+    }
+
     /// Whether another term is at least as close to what was typed.
     private func hasRival(_ word: String, _ target: String, _ distance: Int) -> Bool {
         (word.count - distance...word.count + distance).contains { length in
             (byLength[length] ?? []).contains {
-                $0 != target && $0 != target + "s" && $0 + "s" != target && $0.count > 4 && edits(word, $0) <= distance
+                $0 != target && !Self.isPlural($0, target) && $0.count > 4 && edits(word, $0) <= distance
             }
         }
     }
@@ -78,8 +130,33 @@ public struct TypedAnswers: Sendable {
         return min(word.count, target.count) >= 10 ? 2 : 1
     }
 
+    private static let units = ["kj", "kcal", "kg", "residue", "round"].map(Array.init)
+
+    /// One way to write each answer: "+ 1" is "+1", "5.7kJ / mol" is "5.7 kj/mol", "ΔG < 0" is "δg<0" and "B-3" is "b3".
     static func normalized(_ text: String) -> String {
-        String(text.lowercased().map { "−–‐‑".contains($0) ? "-" : $0 == "’" ? "'" : $0 }).split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        let plain = Array(
+            String(text.lowercased().map { "−–‐‑".contains($0) ? "-" : $0 == "’" ? "'" : $0 == "∆" ? "δ" : $0 })
+                .split(whereSeparator: \.isWhitespace).joined(separator: " "))
+        var out: [Character] = []
+        /// "B", "GLUT" or "Fe", but not a longer word: "glucose 6-phosphate" keeps its space.
+        func endsInShortWord() -> Bool {
+            let letters = out.reversed().prefix(while: \.isLetter).count
+            return (1...4).contains(letters) && (letters == out.count || !out[out.count - letters - 1].isNumber)
+        }
+        for (index, character) in plain.enumerated() {
+            let next = index + 1 < plain.count ? plain[index + 1] : nil
+            if character == " ", let next, let last = out.last {
+                if "<>=/".contains(last) || "<>=/".contains(next) { continue }
+                if "+-".contains(last), next.isNumber, out.count == 1 || out[out.count - 2] == " " { continue }
+                if last.isNumber, "+-".contains(next), index + 2 == plain.count { continue }
+            }
+            if character == " " || character == "-", next?.isNumber == true, endsInShortWord() { continue }
+            if character.isLetter, out.last?.isNumber == true, units.contains(where: { plain[index...].starts(with: $0) }) { out.append(" ") }
+            out.append(character)
+        }
+        var result = String(out)
+        for ending in ["/mole", " per mole", " per mol"] where result.hasSuffix(ending) { result = result.dropLast(ending.count) + "/mol" }
+        return result
     }
 
     /// Splits at spaces, and at hyphens inside a term. The minus in "-30.5" or "h-" belongs to the answer.
@@ -121,7 +198,9 @@ public struct TypedAnswers: Sendable {
         activation inactivation deactivation bipolar dipolar nonpolar acyclic cyclic aldohexose aldoheptose aldopentose azide imide imino \
         glutaric glycolaldehyde glyceryl glucoside glycoside hydrogenase maleic citric nitric cytoplast isoelectric isoelectronic \
         intramembranous lepton proton photon neutron ketose ketone aldehyde ferric ferrous anion cation dehydration hydration rehydration \
-        phosphonic phosphorus demulsify oxidize reduce reduced positive negative
+        phosphonic phosphorus demulsify oxidize reduce reduced positive negative \
+        glutarate ketoglutamate phosphocreatinine thiazine symmetric asymmetric sexual asexual biotic abiotic cellular acellular \
+        absorb adsorb abduct adduct glucogenic glycogenic
         """.split(separator: " ").map(String.init)
 }
 

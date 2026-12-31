@@ -15,8 +15,7 @@ struct FactExercise: View {
             if let notice = model.notice {
                 Flow {
                     Label(notice.text, systemImage: "info.circle").foregroundStyle(Color.sideChain).frame(minHeight: 44).accessibilityIdentifier("fact-notice")
-                    Button("Undo", systemImage: "arrow.uturn.backward") { model.undo() }.buttonStyle(.quiet)
-                        .accessibilityLabel(notice.mark == .flagged ? "Undo hiding the card" : "Undo skipping the card")
+                    if let undo = model.undoAction { FactButton(action: undo) }
                 }
             }
             if let card = model.card { page(card).id(card.id) } else { finished }
@@ -28,7 +27,7 @@ struct FactExercise: View {
         .onChange(of: model.notice) { _, notice in if let notice { AccessibilityNotification.Announcement(notice.text).post() } }
         .onChange(of: model.result) { _, result in if result != nil { readsAnswer = true } }
         .onChange(of: model.isRevealed) { _, isRevealed in if isRevealed { readsAnswer = true } }
-        .sheet(item: $list, onDismiss: model.listsClosed) { list in
+        .sheet(item: $list) { list in
             Group {
                 switch list {
                 case .browse: FactBrowser(model: model)
@@ -50,6 +49,9 @@ struct FactExercise: View {
 
     @ViewBuilder private func page(_ card: FactCard) -> some View {
         let isAnswered = model.result != nil || model.isRevealed
+        if !isAnswered, let today = model.todayReason {
+            Text(today).font(.subheadline).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("today-reason")
+        }
         if !isAnswered, let reason = model.reason {
             Label(reason, systemImage: "calendar").font(.subheadline).foregroundStyle(Color.quiet).accessibilityIdentifier("review-reason")
         }
@@ -62,33 +64,23 @@ struct FactExercise: View {
         if !isAnswered {
             if card.typedItem != nil { entry } else {
                 Text("Say or write your answer, then compare it.").font(.subheadline)
-                Button("Show answer") { model.reveal() }.buttonStyle(.primary)
+                FactButtons(actions: model.actions)
             }
         } else {
             if let result = model.result {
-                Label(verdict(result), systemImage: result.isRight ? "checkmark.circle.fill" : "arrow.counterclockwise.circle.fill")
+                Label(verdict(result), systemImage: result == .claimed ? "person.crop.circle.badge.checkmark" : result.isRight ? "checkmark.circle.fill" : "arrow.counterclockwise.circle.fill")
                     .font(.body.weight(.semibold)).foregroundStyle(result.isRight ? Color.ring : Color.sideChain)
             }
             FactAnswer(card: card).accessibilityFocused($readsAnswer)
             if model.isRevealed {
                 Text("How close were you?").font(.body.weight(.semibold))
-                Flow {
-                    Button(SelfGrade.matched.title) { model.rate(.matched) }.buttonStyle(.primary)
-                    Button(SelfGrade.partial.title) { model.rate(.partial) }.buttonStyle(.quiet)
-                    Button(SelfGrade.missed.title) { model.rate(.missed) }.buttonStyle(.quiet)
-                }
+                FactButtons(actions: model.actions)
                 Text("This is your own rating. It decides when the card comes back, and is kept apart from typed answers.").font(.footnote).foregroundStyle(Color.quiet)
             } else {
-                Button("Next") { model.next() }.buttonStyle(.primary).keyboardShortcut(.defaultAction)
+                FactButtons(actions: model.actions)
             }
         }
-        Flow {
-            Button("I know this already", systemImage: "checkmark") { model.mark(.known) }
-                .accessibilityHint("Stops scheduling this card. You can bring it back.")
-            Button("Looks wrong", systemImage: "flag") { model.mark(.flagged) }
-                .accessibilityHint("Hides this card and leaves it out of your results. You can bring it back.")
-        }
-        .buttonStyle(.quiet)
+        FactButtons(actions: model.markActions)
     }
 
     private var entry: some View {
@@ -102,10 +94,7 @@ struct FactExercise: View {
                 .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(isTyping ? Color.ring : Color(hex: 0xC9D2C6), lineWidth: isTyping ? 2 : 1) }
                 .accessibilityIdentifier("answer")
             if let hint = model.hint { Text(hint).font(.callout).foregroundStyle(Color.sideChain) }
-            Flow {
-                Button("Check answer") { model.check() }.buttonStyle(.primary).disabled(model.text.trimmingCharacters(in: .whitespaces).isEmpty)
-                Button("Show answer") { model.reveal() }.buttonStyle(.quiet)
-            }
+            FactButtons(actions: model.actions)
         }
     }
 
@@ -114,6 +103,7 @@ struct FactExercise: View {
         case .typed(isRight: true, let spelling): spelling.map { "Correct. It’s spelled \($0)." } ?? "Correct"
         case .typed(isRight: false, _): "Not quite. You typed “\(model.text.trimmingCharacters(in: .whitespacesAndNewlines))”. It will come back."
         case .shown: "Shown, so it will come back"
+        case .claimed: "Counted as right. This is your own rating, kept apart from typed answers."
         }
     }
 
@@ -123,12 +113,9 @@ struct FactExercise: View {
             Text(waiting == 0 ? "All caught up. Nice work!" : "\(waiting) to try again").font(.display(30)).accessibilityAddTraits(.isHeader)
             if let day = model.nextDueDay, waiting == 0 { Text("The next review is due \(day.friendly).").foregroundStyle(Color.quiet) }
             if let pause = model.pauseReason { Text(pause) }
-            Flow {
-                if waiting > 0 { Button("Retry missed cards") { model.retryMissed() }.buttonStyle(.primary) }
-                if model.moreCount > 0 { Button("Learn \(model.moreCount) more today") { model.askForMore() }.buttonStyle(.quiet) }
-            }
+            FactButtons(actions: model.actions)
             if model.moreCount > 0 {
-                Text("New cards are spread out so you meet them all well before the MCAT. Each one you add now comes back for review tomorrow.").font(.footnote).foregroundStyle(Color.quiet)
+                Text(model.moreNote).font(.footnote).foregroundStyle(Color.quiet)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -137,7 +124,30 @@ struct FactExercise: View {
 }
 
 private extension FactModel.Result {
-    var isRight: Bool { if case .typed(isRight: true, _) = self { true } else { false } }
+    var isRight: Bool { if case .typed(isRight: true, _) = self { true } else { self == .claimed } }
+}
+
+private struct FactButton: View {
+    let action: FactAction
+
+    var body: some View {
+        Group {
+            if action.isPrimary { button.buttonStyle(.primary) } else { button.buttonStyle(.quiet) }
+        }
+        .disabled(!action.isEnabled)
+        .keyboardShortcut(action.isDefault ? .defaultAction : nil)
+        .accessibilityLabel(action.label ?? action.title)
+        .accessibilityHint(action.hint ?? "")
+    }
+
+    @ViewBuilder private var button: some View {
+        if let icon = action.icon { Button(action.title, systemImage: icon, action: action.run) } else { Button(action.title, action: action.run) }
+    }
+}
+
+private struct FactButtons: View {
+    let actions: [FactAction]
+    var body: some View { Flow { ForEach(actions) { FactButton(action: $0) } } }
 }
 
 /// The answer, why it is right, and where it was checked.
@@ -271,7 +281,7 @@ private struct FactTopic: View {
                 DisclosureGroup {
                     VStack(alignment: .leading, spacing: 14) {
                         FactAnswer(card: card)
-                        actions(card)
+                        FactButtons(actions: model.listActions(card))
                     }
                     .padding(.vertical, 6)
                 } label: {
@@ -289,26 +299,7 @@ private struct FactTopic: View {
         guard let schedule = model.schedule else { return "" }
         if schedule.has(.flagged, card.id) { return "Hidden, because it looks wrong" }
         if schedule.has(.known, card.id) { return "Known already" }
-        return schedule.isScheduled(card) ? "In your reviews" : "Not in your reviews"
-    }
-
-    private func actions(_ card: FactCard) -> some View {
-        Flow {
-            if model.schedule?.has(.flagged, card.id) == true {
-                Button("Bring back") { model.set(.flagged, card.id, false) }
-            } else {
-                if model.schedule?.has(.known, card.id) == true {
-                    Button("Bring back") { model.set(.known, card.id, false) }
-                } else if !card.isCore, model.schedule?.has(.added, card.id) == true {
-                    Button("Remove from my reviews", systemImage: "minus") { model.set(.added, card.id, false) }
-                } else if !card.isCore {
-                    Button("Add to my reviews", systemImage: "plus") { model.set(.added, card.id, true) }
-                } else {
-                    Button("I know this already", systemImage: "checkmark") { model.set(.known, card.id, true) }
-                }
-                Button("Looks wrong", systemImage: "flag") { model.set(.flagged, card.id, true) }
-            }
-        }
-        .buttonStyle(.quiet)
+        guard schedule.isScheduled(card) else { return "Not in your reviews" }
+        return schedule.claim(on: card.id) == nil ? "In your reviews" : "In your reviews. You said your last answer was right"
     }
 }

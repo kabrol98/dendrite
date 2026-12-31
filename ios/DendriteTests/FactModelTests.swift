@@ -214,6 +214,190 @@ import Testing
         }
     }
 
+    /// At midnight the chosen retries become due like any others.
+    @Test func retriesChosenBeforeMidnightDoNotRepeatAfterIt() throws {
+        for isAnswering in [false, true] {
+            let model = facts(try study(Self.library(typed: 3), at: "midnight \(isAnswering)"))
+            for _ in 0..<3 { try pass(model, right: false) }
+            #expect(model.card == nil && model.waitingForRetry == 3)
+            press(model, "Retry missed cards")
+            #expect(model.card?.id == "1A.t1")
+            if isAnswering { model.text = "zymogen" }
+            clock.advance(days: 1)
+            model.refresh()
+            #expect(model.card?.id == "1A.t1")
+            var shown: [String] = []
+            while let card = model.card, shown.count < 10 { shown.append(card.id); try pass(model) }
+            #expect(shown == ["1A.t1", "1A.t2", "1A.t3"], "answering: \(isAnswering)")
+        }
+    }
+
+    // MARK: Buttons
+
+    private func press(_ model: FactModel, _ title: String) {
+        let action = (model.actions + model.markActions + [model.undoAction].compactMap { $0 }).first { $0.title == title }
+        #expect(action?.isEnabled == true, "\(title)")
+        action?.run()
+    }
+
+    /// The screen draws exactly these buttons, so this covers what each one does.
+    @Test func everyButtonDoesWhatItSays() throws {
+        let study = try study(Self.library(typed: 3, rated: 4)), model = facts(study)
+        func last() throws -> FactReview? { try study.store.facts().reviews.last }
+        #expect(model.actions.map(\.title) == ["Check answer", "Show answer"] && model.actions[0].isEnabled == false)
+        model.text = "zymogen"
+        press(model, "Check answer")
+        #expect(try last()?.response == .typed("zymogen", isRight: true))
+        #expect(model.actions.map(\.title) == ["Next"] && model.actions[0].isDefault)
+        press(model, "Next")
+        press(model, "Show answer")
+        #expect(try last()?.response == .shown)
+        #expect(model.actions.map(\.title) == ["Next"], "a shown answer cannot be claimed")
+        press(model, "Next")
+        model.text = "banana"
+        press(model, "Check answer")
+        #expect(model.actions.map(\.title) == ["Next", "I was right"])
+        press(model, "Next")
+        for (title, grade) in [("Got it", SelfGrade.matched), ("Partly", .partial), ("Missed it", .missed)] {
+            while model.card?.typedItem != nil { try pass(model) }
+            let id = try #require(model.card?.id)
+            #expect(model.actions.map(\.title) == ["Show answer"])
+            press(model, "Show answer")
+            #expect(model.actions.map(\.title) == ["Got it", "Partly", "Missed it"])
+            press(model, title)
+            #expect(try last()?.cardID == id && last()?.response == .rated(grade), "\(title)")
+        }
+        while model.card?.typedItem != nil { try pass(model) }
+        let open = try #require(model.card)
+        press(model, "I know this already")
+        #expect(try study.store.facts().marks[.known]?.keys.first == open.id && model.undoAction?.label == "Undo skipping the card")
+        press(model, "Undo")
+        press(model, "Looks wrong")
+        #expect(try study.store.facts().marks[.flagged]?.keys.first == open.id && model.undoAction?.label == "Undo hiding the card")
+        press(model, "Undo")
+        #expect(try study.store.facts().marks.isEmpty && model.card == open)
+    }
+
+    @Test func theListButtonsDoWhatTheySay() throws {
+        let study = try study(Self.library(typed: 1, extra: 1)), model = facts(study), library = try #require(model.schedule?.library)
+        let (core, extra) = (library.cards[0], library.cards[1])
+        func press(_ card: FactCard, _ title: String, then titles: [String]) throws {
+            try #require(model.listActions(card).first { $0.title == title }).run()
+            #expect(model.listActions(card).map(\.title) == titles, "\(title)")
+        }
+        try press(extra, "Add to my reviews", then: ["Remove from my reviews", "Looks wrong"])
+        #expect(model.status == "2 new" && model.card == extra)
+        try press(extra, "Remove from my reviews", then: ["Add to my reviews", "Looks wrong"])
+        #expect(model.status == "1 new" && model.card == core)
+        try press(core, "I know this already", then: ["Bring back", "Looks wrong"])
+        #expect(model.status == "Nothing due" && model.card == nil)
+        try press(core, "Bring back", then: ["I know this already", "Looks wrong"])
+        try press(core, "Looks wrong", then: ["Bring back"])
+        #expect(model.schedule?.has(.flagged, core.id) == true && model.card == nil)
+        try press(core, "Bring back", then: ["I know this already", "Looks wrong"])
+        #expect(model.card == core)
+    }
+
+    @Test func progressKeepsRatingsApartFromTypedAnswers() throws {
+        let model = facts(try study(Self.library(typed: 4, rated: 4)))
+        typealias Row = FactModel.ResultRow
+        for right in [true, true, false, true] { try pass(model, right: right) }
+        while let card = model.card, card.typedItem != nil { try pass(model) }
+        for title in ["Got it", "Got it", "Partly", "Missed it"] {
+            while model.card?.typedItem != nil { try pass(model) }
+            press(model, "Show answer")
+            press(model, title)
+        }
+        #expect(model.scoredRows == [Row(title: "Core cards started", count: 8, total: 8), Row(title: "Typed right, without help", count: 4, total: 4)])
+        #expect(model.ratingRows == [Row(title: "Got it", count: 2, total: 4), Row(title: "Partly", count: 1, total: 4), Row(title: "Missed it", count: 1, total: 4)])
+    }
+
+    // MARK: "I was right"
+
+    @Test func aClaimedAnswerCountsAsHerOwnRatingAndCanBeUndone() throws {
+        let study = try study(Self.library(typed: 3)), model = facts(study)
+        model.claim()
+        model.text = "my wording"
+        press(model, "Check answer")
+        let missed = model.schedule?.record
+        #expect(model.status == "1 due, 2 new")
+        press(model, "I was right")
+        #expect(model.result == .claimed && model.status == "2 new" && model.scoredRows[1].total == 0 && model.ratingRows[0].count == 1)
+        #expect(try study.store.facts().reviews.map(\.response) == [.claimed("my wording")])
+        // On the card.
+        press(model, "Undo “I was right”")
+        #expect(model.result == .typed(isRight: false, spelling: nil) && model.schedule?.record == missed)
+        #expect(try study.store.facts() == missed)
+        // From the notice on the next card.
+        press(model, "I was right")
+        press(model, "Next")
+        #expect(model.notice?.mark == nil && model.undoAction?.label == "Undo “I was right”" && model.card?.id == "1A.t2")
+        press(model, "Undo")
+        #expect(model.notice == nil && model.schedule?.record == missed && model.card?.id == "1A.t2")
+        // After a relaunch, from the list of cards.
+        try study.store.setClaimed(true, #require(missed?.reviews[0].id))
+        let again = facts(try self.study(Self.library(typed: 3))), card = try #require(again.schedule?.card("1A.t1"))
+        #expect(again.status == "2 new" && again.schedule?.claim(on: card.id) != nil)
+        try #require(again.listActions(card).first { $0.title == "Undo “I was right”" }).run()
+        #expect(again.schedule?.record == missed && !again.listActions(card).contains { $0.title.contains("right") })
+        #expect(try study.store.facts() == missed)
+    }
+
+    @Test func aClaimedAnswerComesBackLikeAnyRightOne() throws {
+        let study = try study(Self.library(typed: 1)), model = facts(study)
+        model.text = "my wording"; model.check(); model.claim(); model.next()
+        #expect(model.card == nil && model.waitingForRetry == 0)
+        clock.advance(days: 1)
+        model.refresh()
+        #expect(model.status == "1 due" && model.reason == "You said you had this right yesterday. The next check is due after 1 day.")
+        #expect(study.upcomingReviews(with: model.schedule).first?.reasons == ["You said you had 1 card right yesterday. The next check is due after 1 day."])
+    }
+
+    // MARK: What the plan promises
+
+    @Test func theNotesPromiseOnlyWhatThePlanReaches() throws {
+        let study = try study(Self.library(typed: 100)), exams = ExamPlanModel(study: study), model = FactModel(study: study, exams: exams)
+        func plan(_ days: Int?) { study.update { $0.examDay = days.map { clock.now.localDay.adding(days: $0).description } ?? "" } }
+        plan(120)
+        #expect(model.newSummary == "10 new fact cards today, and 90 for later.")
+        #expect(model.moreNote.contains("you’ll meet every core card") && model.todayReason == "10 new today keeps you on pace to meet every core card before the last two weeks.")
+        // Two days that can take new cards: 40 each.
+        plan(16)
+        #expect(model.newSummary == "40 new fact cards today, 40 for later, and 20 that won’t fit before the MCAT.")
+        #expect(model.moreNote.contains("20 core cards won’t fit") && model.todayReason == "40 new is the most for one day, and 20 core cards won’t fit before the MCAT.")
+        plan(14)
+        #expect(model.newSummary == "No more new fact cards today, and 100 that won’t fit before the MCAT.")
+        #expect(model.moreNote.hasPrefix("100 core cards won’t come up before the MCAT unless you ask") && model.todayReason == model.pauseReason)
+        for days in [-1, nil] as [Int?] {
+            plan(days)
+            #expect(model.newSummary == "10 new fact cards today, and 90 for later.")
+            #expect(model.moreNote.hasPrefix("Set your MCAT date") && model.todayReason == "10 new a day until you set your MCAT date.")
+        }
+        for days in [16, 14, -1, nil] as [Int?] { plan(days); #expect(!model.moreNote.contains("every core card")) }
+    }
+
+    @Test func aRoughTimeAndTheReasonShowBeforeSheStarts() throws {
+        let study = try study(Self.library(typed: 12, rated: 12, extra: 1)), model = facts(study)
+        #expect(model.summary == "10 new · about 7 min")
+        try pass(model)
+        #expect(model.summary == "9 new · about 6 min" && model.todayReason == nil, "she has started")
+        for _ in 0..<9 { try pass(model) }
+        #expect(model.summary == "Nothing due")
+        clock.advance(days: 1)
+        model.refresh()
+        model.set(.added, "1A.x1", true)
+        // 10 typed reviews, 3 new typed ones and 8 new rated ones.
+        #expect(model.summary == "10 due, 11 new · about 13 min")
+        #expect(model.todayReason == "10 are back for review. You added 1. 10 new today keeps you on pace to meet every core card before the last two weeks.")
+        model.askForMore()
+        #expect(model.todayReason == "10 are back for review. You added 1. You asked for more new cards today.")
+    }
+
+    @Test func theLastNewCardsAreCalledThat() throws {
+        #expect(facts(try study(Self.library(typed: 4))).todayReason == "These are the last new core cards.")
+        #expect(facts(try study(Self.library(typed: 1), at: "one")).todayReason == "This is the last new core card.")
+    }
+
     // MARK: Skipping, hiding and adding
 
     @Test(arguments: [FactMark.known, .flagged]) func aMarkCanBeUndoneAndSurvivesARelaunch(_ mark: FactMark) throws {
@@ -236,7 +420,6 @@ import Testing
         let relaunched = facts(try self.study(Self.library(typed: 12)))
         #expect(relaunched.schedule?.cards(marked: mark).map(\.id) == ["1A.t3"] && relaunched.card?.id == "1A.t4" && relaunched.notice == nil)
         relaunched.set(mark, "1A.t3", false)
-        relaunched.listsClosed()
         #expect(relaunched.card?.id == "1A.t3")
         #expect(facts(try self.study(Self.library(typed: 12))).schedule?.record.marks.isEmpty == true)
     }
@@ -257,14 +440,12 @@ import Testing
         try pass(model)
         #expect(model.card == nil && model.moreCount == 0)
         model.set(.added, "1A.x2", true)
-        model.listsClosed()
         #expect(model.card?.id == "1A.x2" && model.status == "1 new")
         try pass(model)
         clock.advance(days: 1)
         #expect(facts(try self.study(Self.library(typed: 1, extra: 2))).status == "2 due")
         model.refresh()
         model.set(.added, "1A.x2", false)
-        model.listsClosed()
         #expect(model.status == "1 due")
     }
 
@@ -273,7 +454,8 @@ import Testing
     @Test func aBackupCarriesAnswersMarksAndExtraCards() async throws {
         let library = try Self.library(typed: 30, extra: 1)
         let old = try study(library), model = facts(old)
-        for _ in 0..<10 { try pass(model) }
+        for _ in 0..<9 { try pass(model) }
+        model.text = "my wording"; model.check(); model.claim(); model.next()
         model.set(.added, "1A.x1", true)
         model.askForMore()
         model.mark(.known)
@@ -287,13 +469,14 @@ import Testing
         try pass(stale)
         let restore = BackupModel(study: new, folder: work)
         await restore.open(.success(saved))
-        #expect(restore.pending?.backup.summary.answers == 10 && restore.pending?.current.answers == 1)
+        #expect(restore.pending?.backup.summary.answers == 9 && restore.pending?.backup.summary.ratings == 1 && restore.pending?.current.answers == 1)
         restore.restore()
         // A screen from before the restore cannot write into the new data.
         stale.text = "zymogen"; stale.check(); stale.mark(.flagged); stale.askForMore()
         #expect(try new.store.facts() == old.store.facts() && !new.saveFailed)
         let restored = facts(new)
         #expect(restored.status == model.status && restored.card == model.card && restored.schedule?.record.marks.count == 3)
+        #expect(restored.schedule?.claim(on: "1A.t10") != nil)
     }
 
     /// A file from the version with the question bank: version 4, made by taking version 5 away.
