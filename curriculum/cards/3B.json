@@ -1,0 +1,1568 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "3B",
+  "conventions": [
+    "Capillary exchange uses the simple textbook model: net filtration near the arterial end and net reabsorption near the venous end. In many tissues, most of the filtered fluid really returns through lymph.",
+    "Values such as tidal volume are for a typical resting adult.",
+    "Reproductive cards name organs and hormones, not people's gender."
+  ],
+  "sources": [
+    {
+      "id": "os_4-3-connective-tissue-supports-and-protects",
+      "title": "Anatomy and Physiology 2e, 4.3 Connective Tissue Supports and Protects (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects"
+    },
+    {
+      "id": "os_5-1-layers-of-the-skin",
+      "title": "Anatomy and Physiology 2e, 5.1 Layers of the Skin (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
+    },
+    {
+      "id": "os_5-3-functions-of-the-integumentary-system",
+      "title": "Anatomy and Physiology 2e, 5.3 Functions of the Integumentary System (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-3-functions-of-the-integumentary-system"
+    },
+    {
+      "id": "os_6-3-bone-structure",
+      "title": "Anatomy and Physiology 2e, 6.3 Bone Structure (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure"
+    },
+    {
+      "id": "os_9-4-synovial-joints",
+      "title": "Anatomy and Physiology 2e, 9.4 Synovial Joints (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints"
+    },
+    {
+      "id": "os_10-3-muscle-fiber-contraction-and-relaxation",
+      "title": "Anatomy and Physiology 2e, 10.3 Muscle Fiber Contraction and Relaxation (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation"
+    },
+    {
+      "id": "os_10-4-nervous-system-control-of-muscle-tension",
+      "title": "Anatomy and Physiology 2e, 10.4 Nervous System Control of Muscle Tension (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension"
+    },
+    {
+      "id": "os_10-5-types-of-muscle-fibers",
+      "title": "Anatomy and Physiology 2e, 10.5 Types of Muscle Fibers (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-5-types-of-muscle-fibers"
+    },
+    {
+      "id": "os_10-7-cardiac-muscle-tissue",
+      "title": "Anatomy and Physiology 2e, 10.7 Cardiac Muscle Tissue (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-7-cardiac-muscle-tissue"
+    },
+    {
+      "id": "os_10-8-smooth-muscle",
+      "title": "Anatomy and Physiology 2e, 10.8 Smooth Muscle (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-8-smooth-muscle"
+    },
+    {
+      "id": "os_17-3-the-pituitary-gland-and-hypothalamus",
+      "title": "Anatomy and Physiology 2e, 17.3 The Pituitary Gland and Hypothalamus (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-3-the-pituitary-gland-and-hypothalamus"
+    },
+    {
+      "id": "os_17-8-gonadal-and-placental-hormones",
+      "title": "Anatomy and Physiology 2e, 17.8 Gonadal and Placental Hormones (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-8-gonadal-and-placental-hormones"
+    },
+    {
+      "id": "os_17-10-organs-with-secondary-endocrine-functions",
+      "title": "Anatomy and Physiology 2e, 17.10 Organs with Secondary Endocrine Functions (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-10-organs-with-secondary-endocrine-functions"
+    },
+    {
+      "id": "os_18-4-leukocytes-and-platelets",
+      "title": "Anatomy and Physiology 2e, 18.4 Leukocytes and Platelets (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets"
+    },
+    {
+      "id": "os_18-5-hemostasis",
+      "title": "Anatomy and Physiology 2e, 18.5 Hemostasis (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-5-hemostasis"
+    },
+    {
+      "id": "os_18-6-blood-typing",
+      "title": "Anatomy and Physiology 2e, 18.6 Blood Typing (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-6-blood-typing"
+    },
+    {
+      "id": "os_19-1-heart-anatomy",
+      "title": "Anatomy and Physiology 2e, 19.1 Heart Anatomy (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy"
+    },
+    {
+      "id": "os_19-2-cardiac-muscle-and-electrical-activity",
+      "title": "Anatomy and Physiology 2e, 19.2 Cardiac Muscle and Electrical Activity (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+    },
+    {
+      "id": "os_19-4-cardiac-physiology",
+      "title": "Anatomy and Physiology 2e, 19.4 Cardiac Physiology (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology"
+    },
+    {
+      "id": "os_20-2-blood-flow-blood-pressure-and-resistance",
+      "title": "Anatomy and Physiology 2e, 20.2 Blood Flow, Blood Pressure, and Resistance (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance"
+    },
+    {
+      "id": "os_20-3-capillary-exchange",
+      "title": "Anatomy and Physiology 2e, 20.3 Capillary Exchange (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-3-capillary-exchange"
+    },
+    {
+      "id": "os_21-1-anatomy-of-the-lymphatic-and-immune-systems",
+      "title": "Anatomy and Physiology 2e, 21.1 Anatomy of the Lymphatic and Immune Systems (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems"
+    },
+    {
+      "id": "os_21-2-barrier-defenses-and-the-innate-immune-response",
+      "title": "Anatomy and Physiology 2e, 21.2 Barrier Defenses and the Innate Immune Response (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-2-barrier-defenses-and-the-innate-immune-response"
+    },
+    {
+      "id": "os_21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types",
+      "title": "Anatomy and Physiology 2e, 21.3 The Adaptive Immune Response: T lymphocytes and Their Functional Types (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types"
+    },
+    {
+      "id": "os_21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies",
+      "title": "Anatomy and Physiology 2e, 21.4 The Adaptive Immune Response: B-lymphocytes and Antibodies (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies"
+    },
+    {
+      "id": "os_21-5-the-immune-response-against-pathogens",
+      "title": "Anatomy and Physiology 2e, 21.5 The Immune Response against Pathogens (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-5-the-immune-response-against-pathogens"
+    },
+    {
+      "id": "os_21-6-diseases-associated-with-depressed-or-overactive-immune-responses",
+      "title": "Anatomy and Physiology 2e, 21.6 Diseases Associated with Depressed or Overactive Immune Responses (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-6-diseases-associated-with-depressed-or-overactive-immune-responses"
+    },
+    {
+      "id": "os_22-1-organs-and-structures-of-the-respiratory-system",
+      "title": "Anatomy and Physiology 2e, 22.1 Organs and Structures of the Respiratory System (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system"
+    },
+    {
+      "id": "os_22-3-the-process-of-breathing",
+      "title": "Anatomy and Physiology 2e, 22.3 The Process of Breathing (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing"
+    },
+    {
+      "id": "os_22-4-gas-exchange",
+      "title": "Anatomy and Physiology 2e, 22.4 Gas Exchange (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange"
+    },
+    {
+      "id": "os_22-5-transport-of-gases",
+      "title": "Anatomy and Physiology 2e, 22.5 Transport of Gases (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases"
+    },
+    {
+      "id": "os_23-4-the-stomach",
+      "title": "Anatomy and Physiology 2e, 23.4 The Stomach (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-4-the-stomach"
+    },
+    {
+      "id": "os_23-5-the-small-and-large-intestines",
+      "title": "Anatomy and Physiology 2e, 23.5 The Small and Large Intestines (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines"
+    },
+    {
+      "id": "os_23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+      "title": "Anatomy and Physiology 2e, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"
+    },
+    {
+      "id": "os_23-7-chemical-digestion-and-absorption-a-closer-look",
+      "title": "Anatomy and Physiology 2e, 23.7 Chemical Digestion and Absorption: A Closer Look (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look"
+    },
+    {
+      "id": "os_25-1-physical-characteristics-of-urine",
+      "title": "Anatomy and Physiology 2e, 25.1 Physical Characteristics of Urine (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-1-physical-characteristics-of-urine"
+    },
+    {
+      "id": "os_25-2-gross-anatomy-of-urine-transport",
+      "title": "Anatomy and Physiology 2e, 25.2 Gross Anatomy of Urine Transport (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport"
+    },
+    {
+      "id": "os_25-6-tubular-reabsorption",
+      "title": "Anatomy and Physiology 2e, 25.6 Tubular Reabsorption (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption"
+    },
+    {
+      "id": "os_26-4-acid-base-balance",
+      "title": "Anatomy and Physiology 2e, 26.4 Acid-Base Balance (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-4-acid-base-balance"
+    },
+    {
+      "id": "os_28-2-embryonic-development",
+      "title": "Anatomy and Physiology 2e, 28.2 Embryonic Development (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development"
+    },
+    {
+      "id": "os_28-3-fetal-development",
+      "title": "Anatomy and Physiology 2e, 28.3 Fetal Development (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-3-fetal-development"
+    },
+    {
+      "id": "os_38-1-types-of-skeletal-systems",
+      "title": "Biology 2e, 38.1 Types of Skeletal Systems (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/38-1-types-of-skeletal-systems"
+    },
+    {
+      "id": "os_38-4-muscle-contraction-and-locomotion",
+      "title": "Biology 2e, 38.4 Muscle Contraction and Locomotion (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/38-4-muscle-contraction-and-locomotion"
+    },
+    {
+      "id": "os_39-4-transport-of-gases-in-human-bodily-fluids",
+      "title": "Biology 2e, 39.4 Transport of Gases in Human Bodily Fluids (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+    },
+    {
+      "id": "os_40-3-mammalian-heart-and-blood-vessels",
+      "title": "Biology 2e, 40.3 Mammalian Heart and Blood Vessels (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels"
+    },
+    {
+      "id": "os_41-2-the-kidneys-and-osmoregulatory-organs",
+      "title": "Biology 2e, 41.2 The Kidneys and Osmoregulatory Organs (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/41-2-the-kidneys-and-osmoregulatory-organs"
+    },
+    {
+      "id": "os_41-5-hormonal-control-of-osmoregulatory-functions",
+      "title": "Biology 2e, 41.5 Hormonal Control of Osmoregulatory Functions (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/41-5-hormonal-control-of-osmoregulatory-functions"
+    },
+    {
+      "id": "os_42-2-adaptive-immune-response",
+      "title": "Biology 2e, 42.2 Adaptive Immune Response (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response"
+    },
+    {
+      "id": "os_42-3-antibodies",
+      "title": "Biology 2e, 42.3 Antibodies (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/42-3-antibodies"
+    },
+    {
+      "id": "os_43-3-human-reproductive-anatomy-and-gametogenesis",
+      "title": "Biology 2e, 43.3 Human Reproductive Anatomy and Gametogenesis (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/43-3-human-reproductive-anatomy-and-gametogenesis"
+    },
+    {
+      "id": "os_43-4-hormonal-control-of-human-reproduction",
+      "title": "Biology 2e, 43.4 Hormonal Control of Human Reproduction (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/43-4-hormonal-control-of-human-reproduction"
+    },
+    {
+      "id": "wp_Lymphatic_vessel",
+      "title": "Lymphatic vessel (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Lymphatic_vessel"
+    }
+  ],
+  "cards": [
+    {
+      "id": "3b.inhalation_mechanism",
+      "topic": "breathing_mechanics",
+      "kind": "reveal",
+      "prompt": "How does contraction of the diaphragm draw air into the lungs?",
+      "answer": "The chest cavity gets larger, so the pressure in the lungs falls below atmospheric pressure. Air flows in from higher to lower pressure.",
+      "explanation": "This is Boyle's law: at constant temperature, a larger volume means a lower pressure.",
+      "sources": [
+        "os_22-3-the-process-of-breathing"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.quiet_exhalation",
+      "topic": "breathing_mechanics",
+      "kind": "reveal",
+      "prompt": "Does quiet exhalation need muscle contraction? What pushes the air out?",
+      "answer": "No. The stretched lungs recoil when the diaphragm relaxes, which raises the pressure inside them.",
+      "explanation": "Forced exhalation is different: the abdominal and internal intercostal muscles contract.",
+      "sources": [
+        "os_22-3-the-process-of-breathing"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.surfactant_name",
+      "topic": "breathing_mechanics",
+      "kind": "typed",
+      "prompt": "Which substance lowers surface tension in the alveoli and keeps them from collapsing?",
+      "answer": "Surfactant",
+      "accepted_answers": [
+        "Surfactant",
+        "pulmonary surfactant",
+        "lung surfactant",
+        "surfactants",
+        "alveolar surfactant"
+      ],
+      "explanation": "Type II alveolar cells secrete it. Babies born very early may not have enough.",
+      "sources": [
+        "os_22-3-the-process-of-breathing",
+        "os_28-3-fetal-development"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.vital_capacity",
+      "topic": "breathing_mechanics",
+      "kind": "typed",
+      "prompt": "What is the name for the most air you can breathe out after breathing in as deeply as you can?",
+      "answer": "Vital capacity",
+      "accepted_answers": [
+        "Vital capacity",
+        "vc",
+        "vital capacity (vc)",
+        "the vital capacity",
+        "forced vital capacity",
+        "fvc",
+        "forced vital capacity (fvc)"
+      ],
+      "explanation": "It leaves out the residual volume, the air that always stays in the lungs. Total lung capacity includes both.",
+      "sources": [
+        "os_22-3-the-process-of-breathing"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.mucus_escalator",
+      "topic": "airway_defense",
+      "kind": "reveal",
+      "prompt": "How do mucus and cilia protect the lungs?",
+      "answer": "Mucus traps dust and microbes. Cilia then sweep it up toward the throat, where it is swallowed.",
+      "explanation": "Goblet cells make the mucus. Particles that still reach the alveoli are eaten by macrophages.",
+      "sources": [
+        "os_22-1-organs-and-structures-of-the-respiratory-system"
+      ]
+    },
+    {
+      "id": "3b.alveolar_gas_direction",
+      "topic": "alveolar_gas_exchange",
+      "kind": "reveal",
+      "prompt": "What determines which way O₂ and CO₂ diffuse between the alveoli and the blood?",
+      "answer": "Each gas moves down its own partial pressure gradient. O₂ goes from alveoli to blood, and CO₂ goes from blood to alveoli.",
+      "explanation": "A larger difference in partial pressure makes the movement faster.",
+      "sources": [
+        "os_22-4-gas-exchange"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.gas_solubility_law",
+      "topic": "alveolar_gas_exchange",
+      "kind": "typed",
+      "prompt": "Which gas law says that the amount of a gas dissolved in blood rises with its partial pressure?",
+      "answer": "Henry's law",
+      "accepted_answers": [
+        "Henry's law",
+        "henrys law",
+        "henry’s law",
+        "henry",
+        "henry's"
+      ],
+      "explanation": "Divers meet this law: high pressure dissolves more nitrogen in their blood.",
+      "sources": [
+        "os_22-4-gas-exchange"
+      ]
+    },
+    {
+      "id": "3b.breathing_drive_gas",
+      "topic": "breathing_control",
+      "kind": "typed",
+      "prompt": "A change in the blood level of which gas is normally the main signal that adjusts breathing rate?",
+      "answer": "Carbon dioxide",
+      "accepted_answers": [
+        "Carbon dioxide",
+        "co2",
+        "co₂",
+        "carbon dioxide (co2)"
+      ],
+      "explanation": "It forms acid in the fluid around the brain, and central chemoreceptors sense the change. Low oxygen matters mostly when it falls a lot.",
+      "sources": [
+        "os_22-3-the-process-of-breathing"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.hyperventilation_ph",
+      "topic": "breathing_control",
+      "kind": "reveal",
+      "prompt": "What happens to blood pH when someone hyperventilates, and why?",
+      "answer": "It rises. Breathing out extra CO₂ lowers carbonic acid, so there is less H⁺ in the blood.",
+      "explanation": "Holding your breath does the opposite. The kidneys can also correct pH, but they take hours to days.",
+      "sources": [
+        "os_26-4-acid-base-balance"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.breathing_center",
+      "topic": "breathing_control",
+      "kind": "typed",
+      "prompt": "Which part of the brainstem contains the main center that sets breathing rate?",
+      "answer": "Medulla oblongata",
+      "accepted_answers": [
+        "Medulla oblongata",
+        "medulla",
+        "the medulla",
+        "the medulla oblongata"
+      ],
+      "explanation": "It takes in signals from chemoreceptors and drives the diaphragm. It also helps control heart rate.",
+      "sources": [
+        "os_22-3-the-process-of-breathing"
+      ]
+    },
+    {
+      "id": "3b.blood_path_through_heart",
+      "topic": "heart_and_circuits",
+      "kind": "reveal",
+      "prompt": "Trace blood from the vena cava to the aorta. Name the chambers and where it picks up oxygen.",
+      "answer": "Right atrium, right ventricle, pulmonary arteries, lungs (oxygen), pulmonary veins, left atrium, left ventricle, aorta.",
+      "explanation": "Pulmonary arteries carry oxygen-poor blood, and pulmonary veins carry oxygen-rich blood.",
+      "sources": [
+        "os_19-1-heart-anatomy"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.heart_pacemaker",
+      "topic": "heart_and_circuits",
+      "kind": "typed",
+      "prompt": "Which structure normally sets the heart's rhythm?",
+      "answer": "Sinoatrial node",
+      "accepted_answers": [
+        "Sinoatrial node",
+        "sa node",
+        "sinoatrial (sa) node",
+        "the sa node",
+        "the sinoatrial node",
+        "sino-atrial node",
+        "sinus node",
+        "sinuatrial node",
+        "san"
+      ],
+      "explanation": "Its cells depolarize on their own, faster than any others. Nerves and hormones only adjust the rate.",
+      "sources": [
+        "os_19-2-cardiac-muscle-and-electrical-activity"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.av_node_delay",
+      "topic": "heart_and_circuits",
+      "kind": "reveal",
+      "prompt": "Why is it useful that the AV node delays the signal before it reaches the ventricles?",
+      "answer": "The atria have time to finish emptying blood into the ventricles before the ventricles contract.",
+      "explanation": "The signal then travels through the bundle of His, its branches and the Purkinje fibers.",
+      "sources": [
+        "os_19-2-cardiac-muscle-and-electrical-activity",
+        "os_40-3-mammalian-heart-and-blood-vessels"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.cardiac_output_calculation",
+      "topic": "heart_and_circuits",
+      "kind": "typed",
+      "prompt": "A heart pumps 70 mL with each beat and beats 60 times per minute. What is its cardiac output, in L/min?",
+      "answer": "4.2",
+      "accepted_answers": [
+        "4.2",
+        "4.2 l/min",
+        "4.2 l",
+        "4.2 liters per minute",
+        "4.2 liters/min",
+        "4.2 l per minute",
+        "4.2 liters",
+        "4.2 litres per minute",
+        "4.2 l/minute",
+        "4.20",
+        "4.2l/min",
+        "4.2l",
+        "4.20 l/min",
+        "4.2 litres/min",
+        "4.2 l per min",
+        "4200 mL/min",
+        "4,200 mL/min"
+      ],
+      "explanation": "Cardiac output = stroke volume × heart rate. 70 mL × 60 per min = 4,200 mL/min.",
+      "sources": [
+        "os_19-4-cardiac-physiology"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.systole_vs_diastole",
+      "topic": "heart_and_circuits",
+      "kind": "reveal",
+      "prompt": "What is the heart doing during systole and during diastole?",
+      "answer": "Systole: contracting and pushing blood out. Diastole: relaxing and filling.",
+      "explanation": "A blood pressure of 120/80 mm Hg lists the systolic pressure first.",
+      "sources": [
+        "os_40-3-mammalian-heart-and-blood-vessels",
+        "os_20-2-blood-flow-blood-pressure-and-resistance"
+      ]
+    },
+    {
+      "id": "3b.highest_resistance_vessel",
+      "topic": "blood_vessels",
+      "kind": "typed",
+      "prompt": "Which type of blood vessel provides the most resistance to flow and causes the largest drop in blood pressure?",
+      "answer": "Arterioles",
+      "accepted_answers": [
+        "Arterioles",
+        "arteriole",
+        "the arterioles",
+        "resistance vessels",
+        "systemic arterioles"
+      ],
+      "explanation": "Smooth muscle in their walls changes their radius, which controls blood pressure and which tissues get blood.",
+      "sources": [
+        "os_20-2-blood-flow-blood-pressure-and-resistance"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.capillary_forces",
+      "topic": "blood_vessels",
+      "kind": "reveal",
+      "prompt": "Which two pressures mainly control fluid movement across a capillary wall, and which way does each push?",
+      "answer": "Blood (hydrostatic) pressure pushes fluid out. Osmotic pressure from plasma proteins pulls fluid in.",
+      "explanation": "Blood pressure falls along the capillary, so fluid tends to leave near the arterial end. Too little plasma protein causes swelling.",
+      "sources": [
+        "os_20-3-capillary-exchange"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.fibrin_making_enzyme",
+      "topic": "blood",
+      "kind": "typed",
+      "prompt": "Which enzyme turns soluble fibrinogen into the insoluble fibrin of a blood clot?",
+      "answer": "Thrombin",
+      "accepted_answers": [
+        "Thrombin",
+        "factor iia",
+        "activated factor ii",
+        "alpha-thrombin",
+        "α-thrombin"
+      ],
+      "explanation": "Thrombin itself is made from inactive prothrombin, so clots don't form until they are needed.",
+      "sources": [
+        "os_18-5-hemostasis"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.universal_donor_type",
+      "topic": "blood",
+      "kind": "typed",
+      "prompt": "Ignoring Rh type, red blood cells of which ABO type can be given to people of any ABO type?",
+      "answer": "O",
+      "accepted_answers": [
+        "O",
+        "type o",
+        "o type",
+        "blood type o",
+        "group o",
+        "o blood",
+        "blood group o",
+        "type o blood",
+        "O negative",
+        "type O negative"
+      ],
+      "explanation": "They carry neither the A nor the B antigen, so anti-A and anti-B antibodies have nothing to attack. Rh and other blood groups still matter.",
+      "sources": [
+        "os_18-6-blood-typing"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.red_cell_hormone",
+      "topic": "blood",
+      "kind": "typed",
+      "prompt": "Which hormone from the kidneys stimulates red blood cell production when oxygen is low?",
+      "answer": "Erythropoietin",
+      "accepted_answers": [
+        "Erythropoietin",
+        "epo",
+        "erythropoietin (epo)"
+      ],
+      "explanation": "It acts on the bone marrow, and the extra red cells raise oxygen delivery.",
+      "sources": [
+        "os_17-10-organs-with-secondary-endocrine-functions"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.rh_pregnancy",
+      "topic": "blood",
+      "kind": "reveal",
+      "prompt": "When can an Rh-negative parent's antibodies harm a fetus?",
+      "answer": "When the fetus is Rh positive and the parent was already exposed to Rh-positive blood, often at an earlier birth. The antibodies cross the placenta and destroy fetal red cells.",
+      "explanation": "Anti-Rh antibodies form only after exposure, unlike antibodies to A and B. An injection of Rh immune globulin can prevent them.",
+      "sources": [
+        "os_18-6-blood-typing"
+      ]
+    },
+    {
+      "id": "3b.main_co2_form",
+      "topic": "blood_gas_transport",
+      "kind": "typed",
+      "prompt": "In what form does blood carry most of its carbon dioxide?",
+      "answer": "Bicarbonate",
+      "accepted_answers": [
+        "Bicarbonate",
+        "hco3-",
+        "hco₃⁻",
+        "hco3−",
+        "hco3",
+        "bicarbonate ion",
+        "bicarbonate ions",
+        "hydrogen carbonate",
+        "hydrogencarbonate",
+        "bicarb",
+        "bicarbonate (hco3-)"
+      ],
+      "explanation": "Carbonic anhydrase in red blood cells speeds its formation. About 70 percent of CO₂ travels this way.",
+      "sources": [
+        "os_22-5-transport-of-gases"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.bohr_effect",
+      "topic": "blood_gas_transport",
+      "kind": "reveal",
+      "prompt": "What is the Bohr effect, and how does it help active tissues?",
+      "answer": "Lower pH and more CO₂ reduce hemoglobin's affinity for O₂. Active tissues make acid and CO₂, so they get more O₂.",
+      "explanation": "On the oxygen curve, this is a shift to the right.",
+      "sources": [
+        "os_22-5-transport-of-gases",
+        "os_39-4-transport-of-gases-in-human-bodily-fluids"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.red_cell_affinity_molecule",
+      "topic": "blood_gas_transport",
+      "kind": "typed",
+      "prompt": "Which small molecule, made in red blood cells from a step in glycolysis, lowers hemoglobin's affinity for O₂?",
+      "answer": "2,3-BPG",
+      "accepted_answers": [
+        "2,3-BPG",
+        "2,3-bisphosphoglycerate",
+        "bpg",
+        "2,3 bpg",
+        "2,3 bisphosphoglycerate",
+        "bisphosphoglycerate",
+        "2,3-dpg",
+        "dpg",
+        "2,3 dpg",
+        "2,3-diphosphoglycerate",
+        "2,3 diphosphoglycerate",
+        "diphosphoglycerate",
+        "2,3-bisphosphoglyceric acid",
+        "23bpg",
+        "2,3bpg",
+        "2,3dpg",
+        "2,3-bisphosphoglycerate (2,3-bpg)",
+        "2,3-bpg (2,3-bisphosphoglycerate)",
+        "2,3-biphosphoglycerate"
+      ],
+      "explanation": "Lower affinity means more O₂ is released to the tissues.",
+      "sources": [
+        "os_22-5-transport-of-gases"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.fetal_hemoglobin",
+      "topic": "blood_gas_transport",
+      "kind": "reveal",
+      "prompt": "How does fetal hemoglobin's affinity for O₂ compare with adult hemoglobin's, and why does it matter?",
+      "answer": "It is higher, so fetal blood can take O₂ from the parent's blood across the placenta.",
+      "explanation": "Two of its four subunits differ from the adult ones.",
+      "sources": [
+        "os_22-5-transport-of-gases"
+      ]
+    },
+    {
+      "id": "3b.carbon_monoxide_effect",
+      "topic": "blood_gas_transport",
+      "kind": "reveal",
+      "prompt": "Why is carbon monoxide poisonous?",
+      "answer": "It binds hemoglobin more tightly than O₂ does, so the blood carries less O₂.",
+      "explanation": "It has no color or smell, so people may not notice it. Breathing pure O₂ helps clear it from hemoglobin.",
+      "sources": [
+        "os_39-4-transport-of-gases-in-human-bodily-fluids"
+      ]
+    },
+    {
+      "id": "3b.lymph_functions",
+      "topic": "lymphatic_system",
+      "kind": "reveal",
+      "prompt": "Name three jobs of the lymphatic system.",
+      "answer": "It returns leaked tissue fluid to the blood, carries absorbed fats from the intestine, and brings antigens and cells to lymph nodes for immune responses.",
+      "explanation": "Blocked lymph vessels cause swelling, because fluid stays in the tissue.",
+      "sources": [
+        "os_20-3-capillary-exchange",
+        "os_21-1-anatomy-of-the-lymphatic-and-immune-systems"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.lymph_flow",
+      "topic": "lymphatic_system",
+      "kind": "reveal",
+      "prompt": "The heart doesn't pump lymph. What squeezes it along, and what keeps it going one way?",
+      "answer": "Muscle movements, breathing and the vessels' own contractions squeeze it along. One-way valves stop lymph from flowing back.",
+      "explanation": "Lymph rejoins the blood at veins near the neck.",
+      "sources": [
+        "os_21-1-anatomy-of-the-lymphatic-and-immune-systems",
+        "wp_Lymphatic_vessel"
+      ]
+    },
+    {
+      "id": "3b.first_phagocyte",
+      "topic": "immune_cells",
+      "kind": "typed",
+      "prompt": "Which white blood cell is the most common and rushes to a new bacterial infection to engulf the microbes?",
+      "answer": "Neutrophil",
+      "accepted_answers": [
+        "Neutrophil",
+        "neutrophils",
+        "polymorphonuclear leukocyte",
+        "polymorphonuclear leukocytes",
+        "pmn",
+        "pmns",
+        "polymorphonuclear neutrophil",
+        "polymorphonuclear neutrophils",
+        "polys"
+      ],
+      "explanation": "Many die at the site, and their remains make up much of pus.",
+      "sources": [
+        "os_18-4-leukocytes-and-platelets"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.innate_vs_adaptive",
+      "topic": "immune_cells",
+      "kind": "reveal",
+      "prompt": "How do innate and adaptive immunity differ in speed, specificity and memory?",
+      "answer": "Innate: fast, recognizes general features of microbes, and has little or no lasting memory. Adaptive: slower the first time, specific to one antigen, and leaves memory cells.",
+      "explanation": "Phagocytes and natural killer cells are innate. B and T cells are adaptive.",
+      "sources": [
+        "os_21-2-barrier-defenses-and-the-innate-immune-response",
+        "os_21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types",
+        "os_42-2-adaptive-immune-response"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.histamine_effect",
+      "topic": "immune_cells",
+      "kind": "reveal",
+      "prompt": "How does histamine from mast cells cause redness and swelling?",
+      "answer": "It widens nearby blood vessels, which brings more blood, and makes capillaries leaky, so fluid enters the tissue.",
+      "explanation": "The leakiness also lets immune cells and proteins reach the injury.",
+      "sources": [
+        "os_21-2-barrier-defenses-and-the-innate-immune-response"
+      ]
+    },
+    {
+      "id": "3b.viral_warning_proteins",
+      "topic": "immune_cells",
+      "kind": "typed",
+      "prompt": "Which proteins does a virus-infected cell release to make its neighbors resist infection?",
+      "answer": "Interferons",
+      "accepted_answers": [
+        "Interferons",
+        "interferon",
+        "ifn",
+        "ifns",
+        "type i interferons",
+        "type i interferon",
+        "type 1 interferon",
+        "type 1 interferons",
+        "type I IFN",
+        "type 1 IFN",
+        "interferons alpha and beta",
+        "interferon alpha and beta",
+        "IFN-alpha and IFN-beta",
+        "IFN-α and IFN-β"
+      ],
+      "explanation": "Neighboring cells respond by making proteins that block viral growth.",
+      "sources": [
+        "os_21-2-barrier-defenses-and-the-innate-immune-response"
+      ]
+    },
+    {
+      "id": "3b.t_cell_maturation_site",
+      "topic": "lymphoid_tissues",
+      "kind": "typed",
+      "prompt": "In which organ do T cells mature?",
+      "answer": "Thymus",
+      "accepted_answers": [
+        "Thymus",
+        "the thymus",
+        "thymus gland",
+        "the thymus gland"
+      ],
+      "explanation": "They start in the bone marrow, where B cells stay to mature.",
+      "sources": [
+        "os_21-1-anatomy-of-the-lymphatic-and-immune-systems"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.antibody_structure",
+      "topic": "antibodies_and_antigens",
+      "kind": "reveal",
+      "prompt": "Describe the chains of a basic antibody. Which part binds antigen?",
+      "answer": "Two matching heavy chains and two matching light chains. The variable regions at the tips of both chain types form two identical binding sites.",
+      "explanation": "Disulfide bonds help hold the chains together. The constant region sets the antibody's class.",
+      "sources": [
+        "os_21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies",
+        "os_42-3-antibodies"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.antibody_secreting_cell",
+      "topic": "antibodies_and_antigens",
+      "kind": "typed",
+      "prompt": "What is the name of the mature B cell that secretes large amounts of antibody?",
+      "answer": "Plasma cell",
+      "accepted_answers": [
+        "Plasma cell",
+        "plasma cells",
+        "plasma b cell",
+        "plasma b cells",
+        "plasmacyte",
+        "plasmacytes",
+        "effector b cell",
+        "effector b cells"
+      ],
+      "explanation": "Its antibodies bind the same antigen as the B cell it came from.",
+      "sources": [
+        "os_21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.first_antibody_class",
+      "topic": "antibodies_and_antigens",
+      "kind": "typed",
+      "prompt": "Which antibody class is usually secreted first in a new infection?",
+      "answer": "IgM",
+      "accepted_answers": [
+        "IgM",
+        "immunoglobulin m",
+        "ig m",
+        "ig-m",
+        "immunoglobulin m (igm)"
+      ],
+      "explanation": "B cells can later switch class to IgG, IgA or IgE. The antigen they bind stays the same.",
+      "sources": [
+        "os_21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.placental_antibody_class",
+      "topic": "antibodies_and_antigens",
+      "kind": "typed",
+      "prompt": "Which antibody class crosses the placenta to protect a fetus?",
+      "answer": "IgG",
+      "accepted_answers": [
+        "IgG",
+        "immunoglobulin g",
+        "ig g",
+        "ig-g",
+        "immunoglobulin g (igg)"
+      ],
+      "explanation": "This is passive immunity: the fetus gets antibodies without making them, so protection fades.",
+      "sources": [
+        "os_21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies"
+      ]
+    },
+    {
+      "id": "3b.antibody_functions",
+      "topic": "antibodies_and_antigens",
+      "kind": "reveal",
+      "prompt": "Name three ways that antibodies help stop a pathogen.",
+      "answer": "They block it from binding to cells (neutralization), mark it for phagocytes (opsonization), and activate complement.",
+      "explanation": "Antibodies work outside cells. A virus already inside a cell is out of their reach.",
+      "sources": [
+        "os_21-5-the-immune-response-against-pathogens",
+        "os_21-2-barrier-defenses-and-the-innate-immune-response",
+        "os_21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.mhc_classes",
+      "topic": "adaptive_responses",
+      "kind": "reveal",
+      "prompt": "Which cells display antigen on MHC class I and on MHC class II, and which T cells respond to each?",
+      "answer": "Class I: nearly all cells with a nucleus, seen by CD8⁺ cytotoxic T cells. Class II: professional antigen-presenting cells, seen by CD4⁺ helper T cells.",
+      "explanation": "Class I mostly shows proteins made inside the cell, such as viral ones. Class II mostly shows proteins taken in from outside.",
+      "sources": [
+        "os_21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types",
+        "os_42-2-adaptive-immune-response"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.helper_t_role",
+      "topic": "adaptive_responses",
+      "kind": "reveal",
+      "prompt": "What do helper T cells do, and why does losing them weaken the whole immune response?",
+      "answer": "They release cytokines that activate other cells, including B cells, cytotoxic T cells and macrophages. Without them, those responses are weak.",
+      "explanation": "HIV infects cells with CD4, so it destroys helper T cells.",
+      "sources": [
+        "os_21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types",
+        "os_21-6-diseases-associated-with-depressed-or-overactive-immune-responses",
+        "os_21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.clonal_selection",
+      "topic": "adaptive_responses",
+      "kind": "reveal",
+      "prompt": "What is clonal selection?",
+      "answer": "An antigen activates only the B or T cells whose receptors already fit it. Those cells then multiply into clones with the same receptor.",
+      "explanation": "The variety of receptors exists before the antigen arrives. Some of the clones become memory cells.",
+      "sources": [
+        "os_21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types",
+        "os_21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.self_tolerance",
+      "topic": "adaptive_responses",
+      "kind": "reveal",
+      "prompt": "How does the body avoid making T cells that attack its own tissues?",
+      "answer": "Most T cells that bind strongly to the body's own antigens are killed by apoptosis in the thymus. This is negative selection.",
+      "explanation": "Backup controls act outside the thymus. When tolerance fails, autoimmune disease can follow.",
+      "sources": [
+        "os_21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types",
+        "os_21-6-diseases-associated-with-depressed-or-overactive-immune-responses"
+      ]
+    },
+    {
+      "id": "3b.stomach_acid_cell",
+      "topic": "mouth_to_stomach",
+      "kind": "typed",
+      "prompt": "Which stomach cells secrete hydrochloric acid and intrinsic factor?",
+      "answer": "Parietal cells",
+      "accepted_answers": [
+        "Parietal cells",
+        "parietal cell",
+        "parietal",
+        "oxyntic cells",
+        "oxyntic cell"
+      ],
+      "explanation": "Chief cells secrete pepsinogen, which the acid turns into pepsin. Intrinsic factor is needed to absorb vitamin B₁₂.",
+      "sources": [
+        "os_23-4-the-stomach"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.bile_role",
+      "topic": "liver_bile_and_pancreas",
+      "kind": "reveal",
+      "prompt": "What does bile do to fat, and why is that not chemical digestion?",
+      "answer": "Bile salts break large fat drops into tiny ones (emulsification). No bonds in the fat are broken; lipase does that.",
+      "explanation": "Small drops give lipase more surface to work on.",
+      "sources": [
+        "os_23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.bile_maker",
+      "topic": "liver_bile_and_pancreas",
+      "kind": "typed",
+      "prompt": "Which organ makes bile?",
+      "answer": "Liver",
+      "accepted_answers": [
+        "Liver",
+        "the liver"
+      ],
+      "explanation": "The gallbladder only stores and concentrates it. If the gallbladder is removed, bile still flows into the small intestine.",
+      "sources": [
+        "os_23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.pancreatic_bicarbonate",
+      "topic": "liver_bile_and_pancreas",
+      "kind": "reveal",
+      "prompt": "Why does the pancreas release bicarbonate into the small intestine?",
+      "answer": "It neutralizes stomach acid, which stops pepsin and gives pancreatic enzymes the pH they need.",
+      "explanation": "Pancreatic enzymes work best near neutral or slightly basic pH.",
+      "sources": [
+        "os_23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"
+      ]
+    },
+    {
+      "id": "3b.fat_absorption_route",
+      "topic": "intestines",
+      "kind": "reveal",
+      "prompt": "How does the route of absorbed long-chain fats differ from that of glucose and amino acids?",
+      "answer": "Long-chain fats are packed into chylomicrons and enter lymph vessels (lacteals). Glucose and amino acids enter blood capillaries that lead to the liver.",
+      "explanation": "Intestinal cells rebuild the fat before packing it. Chylomicrons are too large to enter blood capillaries, so lymph carries them to a large vein near the neck.",
+      "sources": [
+        "os_23-7-chemical-digestion-and-absorption-a-closer-look"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.villi_role",
+      "topic": "intestines",
+      "kind": "reveal",
+      "prompt": "How do villi and microvilli help the small intestine?",
+      "answer": "They greatly increase its surface area, so more nutrients can be absorbed.",
+      "explanation": "Microvilli also hold enzymes that finish digesting sugars and small peptides.",
+      "sources": [
+        "os_23-5-the-small-and-large-intestines"
+      ]
+    },
+    {
+      "id": "3b.secretin_vs_cck",
+      "topic": "digestion_control",
+      "kind": "reveal",
+      "prompt": "What triggers secretin and what triggers CCK, and what does each make the pancreas release?",
+      "answer": "Secretin: triggered by acid, releases bicarbonate. CCK: triggered by fat and protein, releases digestive enzymes.",
+      "explanation": "CCK also makes the gallbladder contract and release bile.",
+      "sources": [
+        "os_23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.stomach_acid_hormone",
+      "topic": "digestion_control",
+      "kind": "typed",
+      "prompt": "Which hormone from the stomach stimulates acid secretion?",
+      "answer": "Gastrin",
+      "accepted_answers": [
+        "Gastrin"
+      ],
+      "explanation": "G cells release it when food, especially protein, reaches the stomach. Very low pH shuts it off.",
+      "sources": [
+        "os_23-4-the-stomach"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.glomerulus_filter",
+      "topic": "nephron",
+      "kind": "reveal",
+      "prompt": "What passes through a healthy glomerulus into the filtrate, and what stays in the blood?",
+      "answer": "Water and small solutes pass, including ions, glucose, amino acids and urea. Blood cells and most proteins stay behind.",
+      "explanation": "Blood pressure drives the filtering. Protein in the urine can be a sign of a damaged filter.",
+      "sources": [
+        "os_25-1-physical-characteristics-of-urine"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.nephron_order",
+      "topic": "nephron",
+      "kind": "reveal",
+      "prompt": "List the parts of the nephron in the order that fluid passes through them, ending at the collecting duct.",
+      "answer": "Bowman's capsule, proximal convoluted tubule, loop of Henle (descending, then ascending limb), distal convoluted tubule, collecting duct.",
+      "explanation": "The loop dips into the medulla. The convoluted tubules stay in the cortex.",
+      "sources": [
+        "os_41-2-the-kidneys-and-osmoregulatory-organs"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.glucose_recovery_site",
+      "topic": "urine_formation",
+      "kind": "typed",
+      "prompt": "In which part of the nephron is almost all of the filtered glucose normally reabsorbed?",
+      "answer": "Proximal convoluted tubule",
+      "accepted_answers": [
+        "Proximal convoluted tubule",
+        "proximal tubule",
+        "pct",
+        "the proximal tubule",
+        "the proximal convoluted tubule",
+        "proximal convoluted tubule (pct)",
+        "proximal tubules",
+        "pt",
+        "proximal tubule (pct)"
+      ],
+      "explanation": "It is carried in with Na⁺. In uncontrolled diabetes the carriers are saturated, so glucose appears in the urine.",
+      "sources": [
+        "os_25-6-tubular-reabsorption"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.water_leaving_limb",
+      "topic": "urine_formation",
+      "kind": "typed",
+      "prompt": "Which limb of the loop of Henle lets water leave but keeps most salt inside?",
+      "answer": "Descending limb",
+      "accepted_answers": [
+        "Descending limb",
+        "descending",
+        "the descending limb",
+        "descending loop of henle",
+        "descending limb of the loop of henle",
+        "thin descending limb",
+        "descending loop",
+        "the descending loop",
+        "descending limb of loop of henle",
+        "descending limb of henle's loop",
+        "thin descending limb of the loop of henle",
+        "descending limb of henle"
+      ],
+      "explanation": "The ascending limb does the reverse: it moves salt out but not water. That salt keeps the medulla concentrated, which draws water out of the descending limb.",
+      "sources": [
+        "os_41-2-the-kidneys-and-osmoregulatory-organs",
+        "os_25-6-tubular-reabsorption"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.adh_mechanism",
+      "topic": "urine_formation",
+      "kind": "reveal",
+      "prompt": "How does ADH make urine more concentrated?",
+      "answer": "It puts water channels (aquaporins) into the collecting duct cells, so more water returns to the blood.",
+      "explanation": "High blood osmolarity triggers its release. Alcohol suppresses it, which increases urine.",
+      "sources": [
+        "os_25-6-tubular-reabsorption",
+        "os_17-3-the-pituitary-gland-and-hypothalamus"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.renin_angiotensin_order",
+      "topic": "urine_formation",
+      "kind": "reveal",
+      "prompt": "Low blood pressure makes the kidneys release renin. What happens next, up to aldosterone?",
+      "answer": "Renin turns angiotensinogen into angiotensin I. ACE turns that into angiotensin II, which narrows blood vessels and triggers aldosterone release.",
+      "explanation": "Aldosterone then makes the kidneys keep Na⁺, and water follows. ACE inhibitors lower blood pressure by blocking the second step.",
+      "sources": [
+        "os_41-5-hormonal-control-of-osmoregulatory-functions"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.atrial_hormone",
+      "topic": "urine_formation",
+      "kind": "typed",
+      "prompt": "Which hormone do the heart's atria release when they are stretched, lowering blood volume?",
+      "answer": "Atrial natriuretic peptide",
+      "accepted_answers": [
+        "Atrial natriuretic peptide",
+        "anp",
+        "atrial natriuretic hormone",
+        "anh",
+        "atrial natriuretic factor",
+        "anf",
+        "atrial natriuretic peptide (anp)"
+      ],
+      "explanation": "It makes the kidneys excrete more Na⁺ and water, the opposite of aldosterone.",
+      "sources": [
+        "os_17-10-organs-with-secondary-endocrine-functions"
+      ]
+    },
+    {
+      "id": "3b.bladder_sphincters",
+      "topic": "urine_storage",
+      "kind": "reveal",
+      "prompt": "Which urinary sphincter is under voluntary control, and what type of muscle is each made of?",
+      "answer": "The external sphincter is voluntary skeletal muscle. The internal sphincter is involuntary smooth muscle.",
+      "explanation": "Parasympathetic signals make the bladder wall contract and the internal sphincter relax.",
+      "sources": [
+        "os_25-2-gross-anatomy-of-urine-transport"
+      ]
+    },
+    {
+      "id": "3b.sperm_maturation_site",
+      "topic": "reproductive_anatomy",
+      "kind": "typed",
+      "prompt": "Sperm are made in the seminiferous tubules. In which structure do they finish maturing?",
+      "answer": "Epididymis",
+      "accepted_answers": [
+        "Epididymis",
+        "the epididymis",
+        "epididymides",
+        "epididymus"
+      ],
+      "explanation": "From there they travel through the vas deferens to the urethra.",
+      "sources": [
+        "os_43-3-human-reproductive-anatomy-and-gametogenesis"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.ovulation_trigger",
+      "topic": "reproductive_hormones",
+      "kind": "typed",
+      "prompt": "A surge of which hormone triggers ovulation?",
+      "answer": "Luteinizing hormone",
+      "accepted_answers": [
+        "Luteinizing hormone",
+        "lh",
+        "luteinising hormone",
+        "luteinizing hormone (lh)",
+        "lutropin"
+      ],
+      "explanation": "High estrogen from the growing follicle sets off the surge. This is a rare case of positive feedback.",
+      "sources": [
+        "os_43-4-hormonal-control-of-human-reproduction"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.corpus_luteum_role",
+      "topic": "reproductive_hormones",
+      "kind": "reveal",
+      "prompt": "What does the corpus luteum do after ovulation, and what happens if there is no pregnancy?",
+      "answer": "It releases progesterone and estrogen, which maintain the lining of the uterus. Without pregnancy it breaks down, those hormones fall, and the lining is shed.",
+      "explanation": "The corpus luteum forms from the follicle that released the egg.",
+      "sources": [
+        "os_43-4-hormonal-control-of-human-reproduction"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.testosterone_cells",
+      "topic": "reproductive_hormones",
+      "kind": "typed",
+      "prompt": "Which cells in the testis make testosterone when LH stimulates them?",
+      "answer": "Leydig cells",
+      "accepted_answers": [
+        "Leydig cells",
+        "leydig cell",
+        "leydig",
+        "interstitial cells",
+        "interstitial cell",
+        "interstitial cells of leydig",
+        "interstitial leydig cells",
+        "cells of leydig",
+        "leydig interstitial cells"
+      ],
+      "explanation": "FSH acts on a different cell, the Sertoli cell, which supports developing sperm.",
+      "sources": [
+        "os_43-4-hormonal-control-of-human-reproduction"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.pregnancy_test_hormone",
+      "topic": "reproductive_hormones",
+      "kind": "typed",
+      "prompt": "Which hormone from the early embryo and placenta keeps the corpus luteum working?",
+      "answer": "Human chorionic gonadotropin",
+      "accepted_answers": [
+        "Human chorionic gonadotropin",
+        "hcg",
+        "chorionic gonadotropin",
+        "human chorionic gonadotrophin",
+        "human chorionic gonadotropin (hcg)",
+        "beta-hcg",
+        "β-hcg",
+        "beta hcg"
+      ],
+      "explanation": "Pregnancy tests detect it. It keeps progesterone high early in pregnancy, so the lining of the uterus stays.",
+      "sources": [
+        "os_17-8-gonadal-and-placental-hormones",
+        "os_28-2-embryonic-development"
+      ]
+    },
+    {
+      "id": "3b.striated_involuntary_muscle",
+      "topic": "muscle_types",
+      "kind": "typed",
+      "prompt": "Which type of muscle is striated but not under voluntary control?",
+      "answer": "Cardiac muscle",
+      "accepted_answers": [
+        "Cardiac muscle",
+        "cardiac",
+        "heart muscle",
+        "heart",
+        "cardiac muscles",
+        "myocardium",
+        "cardiac muscle tissue"
+      ],
+      "explanation": "Skeletal muscle is striated and voluntary. Smooth muscle has no striations and is involuntary.",
+      "sources": [
+        "os_38-4-muscle-contraction-and-locomotion"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.fiber_types",
+      "topic": "muscle_types",
+      "kind": "reveal",
+      "prompt": "How do slow oxidative and fast glycolytic muscle fibers differ in energy source and fatigue?",
+      "answer": "Slow oxidative fibers use aerobic respiration, have many mitochondria and resist fatigue. Fast glycolytic fibers rely on glycolysis and tire quickly.",
+      "explanation": "Slow fibers suit posture and endurance. Fast glycolytic fibers suit short, powerful movements.",
+      "sources": [
+        "os_10-5-types-of-muscle-fibers"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.sarcomere_bands",
+      "topic": "sarcomere_contraction",
+      "kind": "reveal",
+      "prompt": "When a sarcomere shortens, what happens to the A band, the I band and the H zone?",
+      "answer": "The A band stays the same length. The I band and H zone get shorter.",
+      "explanation": "The filaments slide past each other but don't shorten. The A band is as long as the thick filaments.",
+      "sources": [
+        "os_38-4-muscle-contraction-and-locomotion",
+        "os_10-3-muscle-fiber-contraction-and-relaxation"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.calcium_binding_thin_filament",
+      "topic": "sarcomere_contraction",
+      "kind": "typed",
+      "prompt": "Which protein on the thin filament binds Ca²⁺ to start contraction in skeletal muscle?",
+      "answer": "Troponin",
+      "accepted_answers": [
+        "Troponin",
+        "troponin c",
+        "tnc",
+        "troponin complex",
+        "troponin-c",
+        "the troponin complex"
+      ],
+      "explanation": "It then moves tropomyosin, which was covering the myosin-binding sites on actin. Smooth muscle uses calmodulin instead.",
+      "sources": [
+        "os_38-4-muscle-contraction-and-locomotion",
+        "os_10-8-smooth-muscle"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.muscle_calcium_store",
+      "topic": "sarcomere_contraction",
+      "kind": "typed",
+      "prompt": "Which structure in a muscle fiber stores Ca²⁺ and releases it to start contraction?",
+      "answer": "Sarcoplasmic reticulum",
+      "accepted_answers": [
+        "Sarcoplasmic reticulum",
+        "sr",
+        "the sarcoplasmic reticulum",
+        "sarcoplasmic reticulum (sr)",
+        "terminal cisternae",
+        "terminal cisternae of the sarcoplasmic reticulum",
+        "terminal cisternae of the SR"
+      ],
+      "explanation": "The action potential reaches it through the T-tubules. Pumping Ca²⁺ back in lets the muscle relax.",
+      "sources": [
+        "os_10-3-muscle-fiber-contraction-and-relaxation"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.motor_unit_name",
+      "topic": "muscle_control",
+      "kind": "typed",
+      "prompt": "What is the name for one motor neuron together with all the muscle fibers it controls?",
+      "answer": "Motor unit",
+      "accepted_answers": [
+        "Motor unit",
+        "motor units",
+        "a motor unit"
+      ],
+      "explanation": "Small ones allow fine control, as in the eyes. The body gets more force by using more of them.",
+      "sources": [
+        "os_10-4-nervous-system-control-of-muscle-tension"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.heart_cell_junctions",
+      "topic": "muscle_control",
+      "kind": "typed",
+      "prompt": "Which type of cell junction lets an action potential pass directly from one heart muscle cell to the next?",
+      "answer": "Gap junction",
+      "accepted_answers": [
+        "Gap junction",
+        "gap junctions",
+        "gap",
+        "a gap junction",
+        "nexus",
+        "electrical synapse",
+        "electrical synapses"
+      ],
+      "explanation": "These junctions sit in the intercalated discs. They let the heart contract as a unit without a nerve ending on every cell.",
+      "sources": [
+        "os_10-7-cardiac-muscle-tissue"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.muscle_to_bone_tissue",
+      "topic": "cartilage_and_tendons",
+      "kind": "typed",
+      "prompt": "What is the name of the tough band of tissue that joins a muscle to a bone?",
+      "answer": "Tendon",
+      "accepted_answers": [
+        "Tendon",
+        "tendons",
+        "a tendon",
+        "the tendon"
+      ],
+      "explanation": "A ligament attaches bone to bone. Both are mostly collagen, which resists stretching.",
+      "sources": [
+        "os_9-4-synovial-joints"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.cartilage_healing",
+      "topic": "cartilage_and_tendons",
+      "kind": "reveal",
+      "prompt": "Why does cartilage heal slowly?",
+      "answer": "It has no blood vessels of its own, so nutrients reach its cells only by diffusion.",
+      "explanation": "In a joint, synovial fluid brings nutrients to the cartilage.",
+      "sources": [
+        "os_9-4-synovial-joints",
+        "os_4-3-connective-tissue-supports-and-protects"
+      ]
+    },
+    {
+      "id": "3b.skeleton_types",
+      "topic": "bones_and_joints",
+      "kind": "reveal",
+      "prompt": "How do an endoskeleton and an exoskeleton differ? Name an animal with each.",
+      "answer": "An endoskeleton is inside the body, as in humans. An exoskeleton is a hard outer covering, as in insects.",
+      "explanation": "A third type, the hydrostatic skeleton, is a fluid-filled space under pressure, as in earthworms.",
+      "sources": [
+        "os_38-1-types-of-skeletal-systems"
+      ]
+    },
+    {
+      "id": "3b.bone_breakdown_cell",
+      "topic": "bone_tissue",
+      "kind": "typed",
+      "prompt": "Which cells break down bone?",
+      "answer": "Osteoclasts",
+      "accepted_answers": [
+        "Osteoclasts",
+        "osteoclast"
+      ],
+      "explanation": "They release Ca²⁺ into the blood as they work. They come from the same line as macrophages.",
+      "sources": [
+        "os_6-3-bone-structure"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.bone_building_cell",
+      "topic": "bone_tissue",
+      "kind": "typed",
+      "prompt": "Which cells build new bone?",
+      "answer": "Osteoblasts",
+      "accepted_answers": [
+        "Osteoblasts",
+        "osteoblast"
+      ],
+      "explanation": "Some become trapped in the matrix they make and turn into osteocytes.",
+      "sources": [
+        "os_6-3-bone-structure"
+      ],
+      "core": true
+    },
+    {
+      "id": "3b.bone_matrix_parts",
+      "topic": "bone_tissue",
+      "kind": "reveal",
+      "prompt": "What do collagen and hydroxyapatite each give to bone?",
+      "answer": "Collagen gives flexibility. Hydroxyapatite, a calcium phosphate mineral, gives hardness.",
+      "explanation": "Without the mineral, bone would bend. Without collagen, it would be brittle.",
+      "sources": [
+        "os_6-3-bone-structure"
+      ]
+    },
+    {
+      "id": "3b.skin_layers",
+      "topic": "skin_structure",
+      "kind": "reveal",
+      "prompt": "What are the two main layers of skin, and which one has blood vessels?",
+      "answer": "The epidermis is on the outside and has no blood vessels. The dermis is below it and has blood vessels, nerves and sweat glands.",
+      "explanation": "Below both lies the hypodermis, which stores fat.",
+      "sources": [
+        "os_5-1-layers-of-the-skin"
+      ]
+    },
+    {
+      "id": "3b.skin_waterproof_protein",
+      "topic": "skin_structure",
+      "kind": "typed",
+      "prompt": "Which tough, fibrous protein fills the outer cells of the skin, hair and nails?",
+      "answer": "Keratin",
+      "accepted_answers": [
+        "Keratin",
+        "keratins",
+        "alpha-keratin",
+        "α-keratin",
+        "alpha keratin"
+      ],
+      "explanation": "Along with lipids between the cells, it helps make skin a barrier to water and microbes.",
+      "sources": [
+        "os_5-1-layers-of-the-skin"
+      ]
+    },
+    {
+      "id": "3b.skin_pigment_cell",
+      "topic": "skin_structure",
+      "kind": "typed",
+      "prompt": "Which skin cells make the pigment that absorbs ultraviolet light?",
+      "answer": "Melanocytes",
+      "accepted_answers": [
+        "Melanocytes",
+        "melanocyte"
+      ],
+      "explanation": "The pigment, melanin, helps protect the DNA of nearby cells.",
+      "sources": [
+        "os_5-1-layers-of-the-skin"
+      ]
+    },
+    {
+      "id": "3b.skin_cooling",
+      "topic": "skin_homeostasis",
+      "kind": "reveal",
+      "prompt": "Name two ways the skin helps cool an overheated body.",
+      "answer": "Sweat evaporates and carries heat away. Arterioles in the skin widen, so more warm blood reaches the surface.",
+      "explanation": "In the cold those arterioles narrow, which saves heat.",
+      "sources": [
+        "os_5-3-functions-of-the-integumentary-system"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": []
+}

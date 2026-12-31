@@ -1,0 +1,828 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "4A",
+  "conventions": [
+    "Free-fall acceleration g is 9.8 m/s² near Earth's surface, and air resistance is ignored unless a card mentions it.",
+    "Angles for work and torque are measured between the force and the displacement, or between the force and the line from the pivot."
+  ],
+  "sources": [
+    {
+      "id": "os_2-1-displacement",
+      "title": "College Physics 2e, 2.1 Displacement (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-1-displacement"
+    },
+    {
+      "id": "os_2-3-time-velocity-and-speed",
+      "title": "College Physics 2e, 2.3 Time, Velocity, and Speed (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-3-time-velocity-and-speed"
+    },
+    {
+      "id": "os_2-4-acceleration",
+      "title": "College Physics 2e, 2.4 Acceleration (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-4-acceleration"
+    },
+    {
+      "id": "os_2-5-motion-equations-for-constant-acceleration-in-one-dimension",
+      "title": "College Physics 2e, 2.5 Motion Equations for Constant Acceleration in One Dimension (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension"
+    },
+    {
+      "id": "os_2-7-falling-objects",
+      "title": "College Physics 2e, 2.7 Falling Objects (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects"
+    },
+    {
+      "id": "os_2-8-graphical-analysis-of-one-dimensional-motion",
+      "title": "College Physics 2e, 2.8 Graphical Analysis of One-Dimensional Motion (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-8-graphical-analysis-of-one-dimensional-motion"
+    },
+    {
+      "id": "os_3-3-vector-addition-and-subtraction-analytical-methods",
+      "title": "College Physics 2e, 3.3 Vector Addition and Subtraction: Analytical Methods (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/3-3-vector-addition-and-subtraction-analytical-methods"
+    },
+    {
+      "id": "os_3-4-projectile-motion",
+      "title": "College Physics 2e, 3.4 Projectile Motion (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/3-4-projectile-motion"
+    },
+    {
+      "id": "os_4-2-newtons-first-law-of-motion-inertia",
+      "title": "College Physics 2e, 4.2 Newton’s First Law of Motion: Inertia (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/4-2-newtons-first-law-of-motion-inertia"
+    },
+    {
+      "id": "os_4-3-newtons-second-law-of-motion-concept-of-a-system",
+      "title": "College Physics 2e, 4.3 Newton’s Second Law of Motion: Concept of a System (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system"
+    },
+    {
+      "id": "os_4-4-newtons-third-law-of-motion-symmetry-in-forces",
+      "title": "College Physics 2e, 4.4 Newton’s Third Law of Motion: Symmetry in Forces (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/4-4-newtons-third-law-of-motion-symmetry-in-forces"
+    },
+    {
+      "id": "os_4-5-normal-tension-and-other-examples-of-forces",
+      "title": "College Physics 2e, 4.5 Normal, Tension, and Other Examples of Forces (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/4-5-normal-tension-and-other-examples-of-forces"
+    },
+    {
+      "id": "os_5-1-friction",
+      "title": "College Physics 2e, 5.1 Friction (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction"
+    },
+    {
+      "id": "os_6-3-centripetal-force",
+      "title": "College Physics 2e, 6.3 Centripetal Force (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/6-3-centripetal-force"
+    },
+    {
+      "id": "os_6-5-newtons-universal-law-of-gravitation",
+      "title": "College Physics 2e, 6.5 Newton’s Universal Law of Gravitation (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/6-5-newtons-universal-law-of-gravitation"
+    },
+    {
+      "id": "os_7-1-work-the-scientific-definition",
+      "title": "College Physics 2e, 7.1 Work: The Scientific Definition (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition"
+    },
+    {
+      "id": "os_7-2-kinetic-energy-and-the-work-energy-theorem",
+      "title": "College Physics 2e, 7.2 Kinetic Energy and the Work-Energy Theorem (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem"
+    },
+    {
+      "id": "os_7-4-conservative-forces-and-potential-energy",
+      "title": "College Physics 2e, 7.4 Conservative Forces and Potential Energy (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy"
+    },
+    {
+      "id": "os_7-5-nonconservative-forces",
+      "title": "College Physics 2e, 7.5 Nonconservative Forces (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-5-nonconservative-forces"
+    },
+    {
+      "id": "os_9-1-the-first-condition-for-equilibrium",
+      "title": "College Physics 2e, 9.1 The First Condition for Equilibrium (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-1-the-first-condition-for-equilibrium"
+    },
+    {
+      "id": "os_9-2-the-second-condition-for-equilibrium",
+      "title": "College Physics 2e, 9.2 The Second Condition for Equilibrium (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium"
+    },
+    {
+      "id": "os_9-5-simple-machines",
+      "title": "College Physics 2e, 9.5 Simple Machines (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines"
+    },
+    {
+      "id": "os_16-1-hookes-law-stress-and-strain-revisited",
+      "title": "College Physics 2e, 16.1 Hooke’s Law: Stress and Strain Revisited (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-1-hookes-law-stress-and-strain-revisited"
+    },
+    {
+      "id": "os_16-9-waves",
+      "title": "College Physics 2e, 16.9 Waves (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-9-waves"
+    },
+    {
+      "id": "os_16-10-superposition-and-interference",
+      "title": "College Physics 2e, 16.10 Superposition and Interference (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-10-superposition-and-interference"
+    },
+    {
+      "id": "os_16-11-energy-in-waves-intensity",
+      "title": "College Physics 2e, 16.11 Energy in Waves: Intensity (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-11-energy-in-waves-intensity"
+    },
+    {
+      "id": "wp_Velocity",
+      "title": "Velocity (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Velocity"
+    },
+    {
+      "id": "lt_gea_1.2",
+      "title": "University Physics I, 1.2: Position, Displacement, Velocity (LibreTexts)",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_I_-_Classical_Mechanics_(Gea-Banacloche)/01%3A_Reference_Frames_Displacement_and_Velocity/1.02%3A_Position_Displacement_Velocity"
+    },
+    {
+      "id": "web_up1_3.1",
+      "title": "University Physics Volume 1, 3.1 Position, Displacement, and Average Velocity (OpenStax)",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/3-1-position-displacement-and-average-velocity"
+    }
+  ],
+  "cards": [
+    {
+      "id": "4a.vector_components",
+      "topic": "vectors",
+      "kind": "reveal",
+      "prompt": "A vector of size A points at an angle θ above the +x axis. What are its x and y components?",
+      "answer": "x component = A cos θ; y component = A sin θ.",
+      "explanation": "Cosine goes with the axis the angle is measured from. If θ were measured from the y axis, sine and cosine would swap.",
+      "sources": [
+        "os_3-3-vector-addition-and-subtraction-analytical-methods"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.velocity_graph_slope",
+      "topic": "velocity_and_acceleration",
+      "kind": "typed",
+      "prompt": "On a graph of velocity against time, which quantity does the slope show?",
+      "answer": "Acceleration",
+      "accepted_answers": [
+        "Acceleration",
+        "the acceleration",
+        "instantaneous acceleration"
+      ],
+      "explanation": "Slope is change in velocity divided by change in time. On a position-time graph, the slope is velocity instead.",
+      "sources": [
+        "os_2-8-graphical-analysis-of-one-dimensional-motion"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.velocity_graph_area",
+      "topic": "velocity_and_acceleration",
+      "kind": "typed",
+      "prompt": "On a velocity-time graph, what does the area between the line and the time axis give, counting area below the axis as negative?",
+      "answer": "Displacement",
+      "accepted_answers": [
+        "Displacement",
+        "the displacement",
+        "change in position",
+        "the change in position",
+        "net displacement",
+        "Δx",
+        "delta x",
+        "net change in position",
+        "change of position",
+        "position change",
+        "displacement (Δx)"
+      ],
+      "explanation": "Average velocity times elapsed time gives displacement. Counting all the area as positive gives distance traveled instead.",
+      "sources": [
+        "os_2-1-displacement",
+        "wp_Velocity",
+        "lt_gea_1.2",
+        "web_up1_3.1"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.lap_average_velocity",
+      "topic": "velocity_and_acceleration",
+      "kind": "typed",
+      "prompt": "A runner completes one 400 m lap in 100 s and stops at the starting point. What is their average velocity, in m/s?",
+      "answer": "0",
+      "accepted_answers": [
+        "0",
+        "zero",
+        "0 m/s",
+        "0 meters per second",
+        "0.0",
+        "0.0 m/s",
+        "zero m/s"
+      ],
+      "explanation": "Average velocity uses displacement, which is zero for a closed loop. Average speed uses distance: 400 m ÷ 100 s = 4 m/s.",
+      "sources": [
+        "os_2-3-time-velocity-and-speed"
+      ]
+    },
+    {
+      "id": "4a.kinematics_without_time",
+      "topic": "velocity_and_acceleration",
+      "kind": "reveal",
+      "prompt": "With constant acceleration, which equation relates starting velocity, final velocity and displacement when the time is unknown?",
+      "answer": "v² = v₀² + 2aΔx",
+      "explanation": "Here v₀ is the starting velocity, a is the acceleration and Δx is the displacement. When an object slows down, a has the opposite sign to v₀.",
+      "sources": [
+        "os_2-5-motion-equations-for-constant-acceleration-in-one-dimension",
+        "os_2-4-acceleration"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.top_of_flight",
+      "topic": "velocity_and_acceleration",
+      "kind": "reveal",
+      "prompt": "A ball is thrown straight up with no air resistance. What are its velocity and acceleration at the highest point?",
+      "answer": "Velocity is zero. Acceleration is still 9.8 m/s² downward.",
+      "explanation": "Gravity acts the whole time. If acceleration were also zero, the ball would hang in the air.",
+      "sources": [
+        "os_2-7-falling-objects"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.projectile_constant_component",
+      "topic": "velocity_and_acceleration",
+      "kind": "typed",
+      "prompt": "Without air resistance, which component of a projectile's velocity stays constant during its flight?",
+      "answer": "Horizontal",
+      "accepted_answers": [
+        "Horizontal",
+        "the horizontal component",
+        "horizontal component",
+        "horizontal velocity",
+        "the horizontal velocity",
+        "the horizontal",
+        "x",
+        "the x component",
+        "x component",
+        "x-component",
+        "the x-component",
+        "vx",
+        "v_x",
+        "x velocity",
+        "horizontal component of velocity",
+        "the horizontal component of velocity",
+        "x-direction",
+        "the x-direction",
+        "horizontal direction"
+      ],
+      "explanation": "Gravity acts only vertically, so nothing changes the horizontal motion. The vertical motion alone sets the time in the air.",
+      "sources": [
+        "os_3-4-projectile-motion"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.constant_velocity_net_force",
+      "topic": "newtons_laws",
+      "kind": "typed",
+      "prompt": "A car travels in a straight line at a steady 30 m/s. What is the size of the net force on it?",
+      "answer": "Zero",
+      "accepted_answers": [
+        "Zero",
+        "0",
+        "0 N",
+        "zero N",
+        "0 newtons",
+        "zero newtons",
+        "none",
+        "no net force",
+        "there is no net force"
+      ],
+      "explanation": "By Newton's first law, velocity changes only if there is a net external force. The engine's push and the resisting forces balance.",
+      "sources": [
+        "os_4-2-newtons-first-law-of-motion-inertia"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.second_law_scaling",
+      "topic": "newtons_laws",
+      "kind": "typed",
+      "prompt": "The net force on an object doubles while its mass is cut in half. By what factor does its acceleration increase?",
+      "answer": "4",
+      "accepted_answers": [
+        "4",
+        "four",
+        "4x",
+        "4×",
+        "x4",
+        "×4",
+        "4 times",
+        "four times",
+        "factor of 4",
+        "a factor of 4",
+        "factor of four",
+        "a factor of four",
+        "fourfold",
+        "4-fold",
+        "four-fold",
+        "quadruples",
+        "it quadruples",
+        "by a factor of 4",
+        "by a factor of four",
+        "4 times as much",
+        "four times as much",
+        "4 times greater",
+        "four times greater",
+        "4 times larger",
+        "four times larger",
+        "4 times more",
+        "4 times bigger",
+        "four times bigger",
+        "four times more",
+        "increases by a factor of 4",
+        "increases by a factor of four",
+        "quadrupled",
+        "it quadrupled"
+      ],
+      "explanation": "a = F/m, so the change is 2 ÷ ½ = 4. The acceleration points the same way as the net force.",
+      "sources": [
+        "os_4-3-newtons-second-law-of-motion-concept-of-a-system"
+      ]
+    },
+    {
+      "id": "4a.action_reaction_pairs",
+      "topic": "newtons_laws",
+      "kind": "reveal",
+      "prompt": "The forces in a Newton's third law pair are equal and opposite. Why don't they cancel?",
+      "answer": "They act on two different objects.",
+      "explanation": "Only forces on the same object add up to its net force. If you push a wall, your push acts on the wall and its push acts on you.",
+      "sources": [
+        "os_4-4-newtons-third-law-of-motion-symmetry-in-forces"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.circular_force_scaling",
+      "topic": "newtons_laws",
+      "kind": "typed",
+      "prompt": "A car goes around the same curve at twice the speed. By what factor does the centripetal force it needs increase?",
+      "answer": "4",
+      "accepted_answers": [
+        "4",
+        "four",
+        "4x",
+        "4×",
+        "x4",
+        "×4",
+        "4 times",
+        "four times",
+        "factor of 4",
+        "a factor of 4",
+        "factor of four",
+        "a factor of four",
+        "fourfold",
+        "4-fold",
+        "four-fold",
+        "quadruples",
+        "it quadruples",
+        "by a factor of 4",
+        "by a factor of four",
+        "4 times as much",
+        "four times as much",
+        "4 times greater",
+        "four times greater",
+        "4 times larger",
+        "four times larger",
+        "4 times more",
+        "4 times bigger",
+        "four times bigger",
+        "four times more",
+        "increases by a factor of 4",
+        "increases by a factor of four",
+        "quadrupled",
+        "it quadrupled"
+      ],
+      "explanation": "F = mv²/r, so the force grows with the square of the speed. It points toward the center of the curve.",
+      "sources": [
+        "os_6-3-centripetal-force"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.gravity_distance_scaling",
+      "topic": "newtons_laws",
+      "kind": "typed",
+      "prompt": "The distance between the centers of two planets doubles. What fraction of the original gravitational force remains?",
+      "answer": "1/4",
+      "accepted_answers": [
+        "1/4",
+        "¼",
+        "one fourth",
+        "one-fourth",
+        "a fourth",
+        "one quarter",
+        "one-quarter",
+        "a quarter",
+        "quarter",
+        "0.25",
+        "25%",
+        "25 percent",
+        ".25",
+        "1/4 of the original",
+        "one fourth of the original",
+        "one quarter of the original",
+        "a quarter of the original",
+        "1/4th",
+        "1/4 as much",
+        "1/4 as large",
+        "one fourth as much",
+        "one quarter as much",
+        "a quarter as much",
+        "1 out of 4",
+        "decreases by a factor of 4",
+        "decreases by a factor of four"
+      ],
+      "explanation": "F = Gm₁m₂/r², so the force falls with the square of the distance.",
+      "sources": [
+        "os_6-5-newtons-universal-law-of-gravitation"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.incline_components",
+      "topic": "friction_and_center_of_mass",
+      "kind": "reveal",
+      "prompt": "A block of mass m sits on a ramp tilted θ above the horizontal. How much of its weight acts along the ramp, and how much presses into it?",
+      "answer": "Along the ramp: mg sin θ. Into the ramp: mg cos θ.",
+      "explanation": "Check the extremes: on a flat surface θ = 0, so nothing pulls along it and all of mg presses into it.",
+      "sources": [
+        "os_4-5-normal-tension-and-other-examples-of-forces"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.static_vs_kinetic_friction",
+      "topic": "friction_and_center_of_mass",
+      "kind": "reveal",
+      "prompt": "How do the sizes of static and kinetic friction compare, in terms of the normal force N?",
+      "answer": "Static friction adjusts to what is needed, up to a maximum of μsN. Kinetic friction is about constant at μkN, and μk is usually the smaller coefficient.",
+      "explanation": "That is why it usually takes more force to start an object sliding than to keep it sliding.",
+      "sources": [
+        "os_5-1-friction"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.center_of_mass_name",
+      "topic": "friction_and_center_of_mass",
+      "kind": "typed",
+      "prompt": "At what single point can you treat all of an object's mass as located when working out how it moves as a whole?",
+      "answer": "Center of mass",
+      "accepted_answers": [
+        "Center of mass",
+        "the center of mass",
+        "centre of mass",
+        "the centre of mass",
+        "CM",
+        "COM",
+        "the CM",
+        "the COM",
+        "center of mass (CM)",
+        "center of mass (COM)"
+      ],
+      "explanation": "For a uniform, symmetric object it is the geometric center. In a uniform gravitational field it is also the center of gravity.",
+      "sources": [
+        "os_6-5-newtons-universal-law-of-gravitation"
+      ]
+    },
+    {
+      "id": "4a.equilibrium_conditions",
+      "topic": "mechanical_equilibrium",
+      "kind": "reveal",
+      "prompt": "Which two conditions must hold for an object to be in full mechanical equilibrium?",
+      "answer": "The net external force is zero, and the net external torque is zero.",
+      "explanation": "Equilibrium doesn't require rest. An object moving at constant velocity without changing its rotation also qualifies.",
+      "sources": [
+        "os_9-1-the-first-condition-for-equilibrium",
+        "os_9-2-the-second-condition-for-equilibrium"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.torque_equation",
+      "topic": "mechanical_equilibrium",
+      "kind": "reveal",
+      "prompt": "A force F acts at distance r from a pivot, at angle θ to the line from the pivot. What is the size of the torque?",
+      "answer": "τ = rF sin θ",
+      "explanation": "Torque is greatest when the force is perpendicular to that line (θ = 90°), and zero when the force points straight at or away from the pivot.",
+      "sources": [
+        "os_9-2-the-second-condition-for-equilibrium"
+      ]
+    },
+    {
+      "id": "4a.seesaw_balance",
+      "topic": "mechanical_equilibrium",
+      "kind": "typed",
+      "prompt": "A 300 N child sits 2 m from a seesaw's pivot. How many meters from the pivot must a 400 N child sit to balance it?",
+      "answer": "1.5",
+      "accepted_answers": [
+        "1.5",
+        "1.5 m",
+        "1.5 meters",
+        "1.5 metres",
+        "1½",
+        "1 1/2",
+        "3/2",
+        "1.50",
+        "1.50 m",
+        "one and a half",
+        "one and a half meters",
+        "3/2 m",
+        "one and a half metres"
+      ],
+      "explanation": "The torques must match: 300 N × 2 m = 600 N·m = 400 N × 1.5 m. The heavier child sits closer.",
+      "sources": [
+        "os_9-2-the-second-condition-for-equilibrium"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.perpendicular_force_work",
+      "topic": "work",
+      "kind": "typed",
+      "prompt": "You carry a box across a level floor at constant velocity. How much work, in joules, does your upward support force do on the box?",
+      "answer": "0",
+      "accepted_answers": [
+        "0",
+        "zero",
+        "0 J",
+        "zero J",
+        "0 joules",
+        "zero joules",
+        "none",
+        "no work"
+      ],
+      "explanation": "W = Fd cos θ. The upward force makes a 90° angle (θ) with the level displacement, and cos 90° = 0.",
+      "sources": [
+        "os_7-1-work-the-scientific-definition"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.work_energy_theorem",
+      "topic": "work",
+      "kind": "typed",
+      "prompt": "The net work done on an object equals the change in which form of its energy?",
+      "answer": "Kinetic energy",
+      "accepted_answers": [
+        "Kinetic energy",
+        "kinetic",
+        "KE",
+        "the kinetic energy",
+        "its kinetic energy",
+        "K",
+        "translational kinetic energy",
+        "Ek",
+        "kinetic energy (KE)"
+      ],
+      "explanation": "Net work = ½mv² at the end minus ½mv² at the start. Negative net work, such as from friction alone, slows the object.",
+      "sources": [
+        "os_7-2-kinetic-energy-and-the-work-energy-theorem"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.machine_tradeoff",
+      "topic": "work",
+      "kind": "reveal",
+      "prompt": "An ideal lever or pulley system lets you lift a load with less force. What is the cost, and what stays the same?",
+      "answer": "You must apply the force over a longer distance. The work stays the same.",
+      "explanation": "Mechanical advantage is output force divided by input force. In a real machine you put in more work than you get out, because of friction.",
+      "sources": [
+        "os_9-5-simple-machines"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.kinetic_energy_scaling",
+      "topic": "mechanical_energy",
+      "kind": "typed",
+      "prompt": "A cyclist triples their speed. By what factor does their kinetic energy increase?",
+      "answer": "9",
+      "accepted_answers": [
+        "9",
+        "nine",
+        "9x",
+        "9×",
+        "x9",
+        "×9",
+        "9 times",
+        "nine times",
+        "factor of 9",
+        "a factor of 9",
+        "factor of nine",
+        "a factor of nine",
+        "ninefold",
+        "9-fold",
+        "nine-fold",
+        "by a factor of 9",
+        "by a factor of nine",
+        "9 times as much",
+        "nine times as much",
+        "9 times greater",
+        "nine times greater",
+        "9 times larger",
+        "nine times larger",
+        "9 times more",
+        "9 times bigger",
+        "nine times bigger",
+        "nine times more",
+        "increases by a factor of 9",
+        "increases by a factor of nine"
+      ],
+      "explanation": "KE = ½mv², so kinetic energy grows with the square of the speed: 3² = 9.",
+      "sources": [
+        "os_7-2-kinetic-energy-and-the-work-energy-theorem"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.spring_energy_scaling",
+      "topic": "mechanical_energy",
+      "kind": "typed",
+      "prompt": "A spring is compressed twice as far as before. By what factor does its stored energy increase?",
+      "answer": "4",
+      "accepted_answers": [
+        "4",
+        "four",
+        "4x",
+        "4×",
+        "x4",
+        "×4",
+        "4 times",
+        "four times",
+        "factor of 4",
+        "a factor of 4",
+        "factor of four",
+        "a factor of four",
+        "fourfold",
+        "4-fold",
+        "four-fold",
+        "quadruples",
+        "it quadruples",
+        "by a factor of 4",
+        "by a factor of four",
+        "4 times as much",
+        "four times as much",
+        "4 times greater",
+        "four times greater",
+        "4 times larger",
+        "four times larger",
+        "4 times more",
+        "4 times bigger",
+        "four times bigger",
+        "four times more",
+        "increases by a factor of 4",
+        "increases by a factor of four",
+        "quadrupled",
+        "it quadrupled"
+      ],
+      "explanation": "PE = ½kx², where k is the spring constant and x is the distance from the relaxed length. The spring's force, kx, only doubles.",
+      "sources": [
+        "os_16-1-hookes-law-stress-and-strain-revisited",
+        "os_7-4-conservative-forces-and-potential-energy"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.mechanical_energy_conserved",
+      "topic": "mechanical_energy",
+      "kind": "reveal",
+      "prompt": "When does the sum of an object's kinetic and potential energy stay constant?",
+      "answer": "When only conservative forces, such as gravity or an ideal spring, do work on it.",
+      "explanation": "Work by a conservative force depends only on the start and end points. Friction is nonconservative: its work depends on the path, and it turns mechanical energy into thermal energy.",
+      "sources": [
+        "os_7-4-conservative-forces-and-potential-energy",
+        "os_7-5-nonconservative-forces"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.wave_speed_equation",
+      "topic": "waves_basics",
+      "kind": "reveal",
+      "prompt": "Which equation gives a wave's speed v from its frequency f and wavelength λ?",
+      "answer": "v = fλ",
+      "explanation": "The equation holds for every kind of wave. At a fixed speed, higher frequency means shorter wavelength.",
+      "sources": [
+        "os_16-9-waves"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.transverse_vs_longitudinal",
+      "topic": "waves_basics",
+      "kind": "reveal",
+      "prompt": "How do transverse and longitudinal waves differ?",
+      "answer": "A transverse wave moves the medium or field perpendicular to its direction of travel. A longitudinal wave moves the medium back and forth along it.",
+      "explanation": "Light and waves on a string are transverse. Sound in air is longitudinal.",
+      "sources": [
+        "os_16-9-waves"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.amplitude_intensity",
+      "topic": "waves_basics",
+      "kind": "typed",
+      "prompt": "A wave's amplitude doubles and nothing else changes. By what factor does its intensity increase?",
+      "answer": "4",
+      "accepted_answers": [
+        "4",
+        "four",
+        "4x",
+        "4×",
+        "x4",
+        "×4",
+        "4 times",
+        "four times",
+        "factor of 4",
+        "a factor of 4",
+        "factor of four",
+        "a factor of four",
+        "fourfold",
+        "4-fold",
+        "four-fold",
+        "quadruples",
+        "it quadruples",
+        "by a factor of 4",
+        "by a factor of four",
+        "4 times as much",
+        "four times as much",
+        "4 times greater",
+        "four times greater",
+        "4 times larger",
+        "four times larger",
+        "4 times more",
+        "4 times bigger",
+        "four times bigger",
+        "four times more",
+        "increases by a factor of 4",
+        "increases by a factor of four",
+        "quadrupled",
+        "it quadrupled"
+      ],
+      "explanation": "The energy a wave carries, and so its intensity, is proportional to the square of its amplitude.",
+      "sources": [
+        "os_16-11-energy-in-waves-intensity"
+      ],
+      "core": true
+    },
+    {
+      "id": "4a.standing_wave_node",
+      "topic": "waves_basics",
+      "kind": "typed",
+      "prompt": "What do you call a point on a standing wave where there is no motion?",
+      "answer": "Node",
+      "accepted_answers": [
+        "Node",
+        "nodes",
+        "a node",
+        "the node",
+        "nodal point",
+        "a nodal point"
+      ],
+      "explanation": "The two traveling waves cancel there at every moment. Halfway between neighboring nodes is an antinode, where the motion is largest.",
+      "sources": [
+        "os_16-10-superposition-and-interference"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "4a.incline_forces",
+      "topic": "friction_and_center_of_mass",
+      "description": "A block at rest on a ramp, for labeling weight, normal force, friction and the two weight components."
+    },
+    {
+      "id": "4a.motion_graphs",
+      "topic": "velocity_and_acceleration",
+      "description": "Matching position, velocity and acceleration graphs for one motion, for reading slopes and areas."
+    },
+    {
+      "id": "4a.standing_wave",
+      "topic": "waves_basics",
+      "description": "A standing wave on a string, for marking nodes, antinodes, amplitude and wavelength."
+    }
+  ]
+}

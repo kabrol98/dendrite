@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "4B",
+  "conventions": [
+    "Standard temperature and pressure means 0 °C and 1 atm, as in the textbook. IUPAC now uses 1 bar, which gives 22.7 L per mole instead of 22.4 L.",
+    "The \"ideal fluid\" cards assume steady, incompressible flow with no viscosity. The pipe-resistance cards assume laminar flow with viscosity."
+  ],
+  "sources": [
+    {
+      "id": "os_9-1-gas-pressure",
+      "title": "Chemistry 2e, 9.1 Gas Pressure (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-1-gas-pressure"
+    },
+    {
+      "id": "os_9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+      "title": "Chemistry 2e, 9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+    },
+    {
+      "id": "os_9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions",
+      "title": "Chemistry 2e, 9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions"
+    },
+    {
+      "id": "os_9-4-effusion-and-diffusion-of-gases",
+      "title": "Chemistry 2e, 9.4 Effusion and Diffusion of Gases (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-4-effusion-and-diffusion-of-gases"
+    },
+    {
+      "id": "os_9-5-the-kinetic-molecular-theory",
+      "title": "Chemistry 2e, 9.5 The Kinetic-Molecular Theory (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-5-the-kinetic-molecular-theory"
+    },
+    {
+      "id": "os_9-6-non-ideal-gas-behavior",
+      "title": "Chemistry 2e, 9.6 Non-Ideal Gas Behavior (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-6-non-ideal-gas-behavior"
+    },
+    {
+      "id": "os_11-4-variation-of-pressure-with-depth-in-a-fluid",
+      "title": "College Physics 2e, 11.4 Variation of Pressure with Depth in a Fluid (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-4-variation-of-pressure-with-depth-in-a-fluid"
+    },
+    {
+      "id": "os_11-5-pascals-principle",
+      "title": "College Physics 2e, 11.5 Pascal’s Principle (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-5-pascals-principle"
+    },
+    {
+      "id": "os_11-6-gauge-pressure-absolute-pressure-and-pressure-measurement",
+      "title": "College Physics 2e, 11.6 Gauge Pressure, Absolute Pressure, and Pressure Measurement (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement"
+    },
+    {
+      "id": "os_11-7-archimedes-principle",
+      "title": "College Physics 2e, 11.7 Archimedes’ Principle (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle"
+    },
+    {
+      "id": "os_11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action",
+      "title": "College Physics 2e, 11.8 Cohesion and Adhesion in Liquids: Surface Tension and Capillary Action (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action"
+    },
+    {
+      "id": "os_12-1-flow-rate-and-its-relation-to-velocity",
+      "title": "College Physics 2e, 12.1 Flow Rate and Its Relation to Velocity (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-1-flow-rate-and-its-relation-to-velocity"
+    },
+    {
+      "id": "os_12-2-bernoullis-equation",
+      "title": "College Physics 2e, 12.2 Bernoulli’s Equation (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-2-bernoullis-equation"
+    },
+    {
+      "id": "os_12-4-viscosity-and-laminar-flow-poiseuilles-law",
+      "title": "College Physics 2e, 12.4 Viscosity and Laminar Flow; Poiseuille’s Law (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law"
+    },
+    {
+      "id": "os_12-5-the-onset-of-turbulence",
+      "title": "College Physics 2e, 12.5 The Onset of Turbulence (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-5-the-onset-of-turbulence"
+    },
+    {
+      "id": "os_13-3-the-ideal-gas-law",
+      "title": "College Physics 2e, 13.3 The Ideal Gas Law (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/13-3-the-ideal-gas-law"
+    },
+    {
+      "id": "os_13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature",
+      "title": "College Physics 2e, 13.4 Kinetic Theory: Atomic and Molecular Explanation of Pressure and Temperature (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature"
+    },
+    {
+      "id": "os_15-2-the-first-law-of-thermodynamics-and-some-simple-processes",
+      "title": "College Physics 2e, 15.2 The First Law of Thermodynamics and Some Simple Processes (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes"
+    },
+    {
+      "id": "lt_up2_3.6",
+      "title": "University Physics II, 3.6: Heat Capacities of an Ideal Gas (LibreTexts)",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/03%3A_The_First_Law_of_Thermodynamics/3.06%3A_Heat_Capacities_of_an_Ideal_Gas"
+    },
+    {
+      "id": "wp_Heat_capacity",
+      "title": "Heat capacity (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Heat_capacity"
+    }
+  ],
+  "cards": [
+    {
+      "id": "4b.floating_fraction",
+      "topic": "fluid_statics",
+      "kind": "typed",
+      "prompt": "An object with a specific gravity of 0.9 floats in water. What percentage of its volume is underwater?",
+      "answer": "90%",
+      "accepted_answers": [
+        "90%",
+        "90",
+        "90 percent",
+        "90 %",
+        "ninety percent",
+        "ninety"
+      ],
+      "explanation": "For a floating object, fraction submerged = object density ÷ fluid density. Specific gravity is that ratio for water.",
+      "sources": [
+        "os_11-7-archimedes-principle"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.pressure_at_depth",
+      "topic": "fluid_statics",
+      "kind": "reveal",
+      "prompt": "A tank of liquid with density ρ is open to the air. What is the absolute pressure at depth h?",
+      "answer": "P = Patm + ρgh",
+      "explanation": "Patm is the air pressure on the surface, and ρgh comes from the weight of the liquid above. The tank's width and shape don't matter.",
+      "sources": [
+        "os_11-4-variation-of-pressure-with-depth-in-a-fluid",
+        "os_11-6-gauge-pressure-absolute-pressure-and-pressure-measurement"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.hydraulic_lift",
+      "topic": "fluid_statics",
+      "kind": "typed",
+      "prompt": "In a hydraulic lift, the output piston has 10 times the area of the input piston. You push with 50 N. What is the output force, in newtons?",
+      "answer": "500",
+      "accepted_answers": [
+        "500",
+        "500 N",
+        "500 newtons",
+        "five hundred",
+        "five hundred newtons",
+        "5 × 10²",
+        "5 × 10² N"
+      ],
+      "explanation": "By Pascal's principle the added pressure is the same at both pistons, so F₁/A₁ = F₂/A₂. The output piston moves only a tenth as far.",
+      "sources": [
+        "os_11-5-pascals-principle"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.gauge_to_absolute",
+      "topic": "fluid_statics",
+      "kind": "typed",
+      "prompt": "A tire gauge reads 2 atm where the air pressure outside is 1 atm. What is the absolute pressure in the tire, in atm?",
+      "answer": "3",
+      "accepted_answers": [
+        "3",
+        "3 atm",
+        "three",
+        "three atm",
+        "3.0",
+        "3.0 atm",
+        "3 atmospheres",
+        "three atmospheres"
+      ],
+      "explanation": "Absolute pressure = gauge pressure + atmospheric pressure. A flat tire open to the air has a gauge pressure of zero.",
+      "sources": [
+        "os_11-6-gauge-pressure-absolute-pressure-and-pressure-measurement"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.archimedes_principle",
+      "topic": "fluid_statics",
+      "kind": "typed",
+      "prompt": "The buoyant force on an object is equal to the weight of what?",
+      "answer": "The displaced fluid",
+      "accepted_answers": [
+        "The displaced fluid",
+        "displaced fluid",
+        "the fluid displaced",
+        "fluid displaced",
+        "the fluid it displaces",
+        "fluid it displaces",
+        "the fluid that it displaces",
+        "the fluid the object displaces",
+        "the fluid displaced by the object",
+        "fluid displaced by the object",
+        "the displaced liquid",
+        "displaced liquid",
+        "displaced water",
+        "the displaced water",
+        "the liquid it displaces",
+        "the fluid that is displaced",
+        "the liquid displaced",
+        "the water it displaces",
+        "the volume of fluid displaced",
+        "the volume of fluid it displaces",
+        "fluid that it displaces",
+        "fluid the object displaces",
+        "the fluid it displaced",
+        "the displaced volume of fluid",
+        "fluid that is displaced",
+        "the fluid displaced by it",
+        "fluid it displaced",
+        "the water displaced",
+        "water displaced",
+        "liquid displaced",
+        "liquid it displaces",
+        "water it displaces",
+        "the liquid displaced by the object",
+        "the water displaced by the object"
+      ],
+      "explanation": "Buoyant force = fluid density × displaced volume × g. An object sinks if its average density is greater than the fluid's.",
+      "sources": [
+        "os_11-7-archimedes-principle"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.cohesion_name",
+      "topic": "surface_tension",
+      "kind": "typed",
+      "prompt": "What is the name for the attraction of a liquid's molecules to each other, as opposed to their attraction to a different substance such as glass?",
+      "answer": "Cohesion",
+      "accepted_answers": [
+        "Cohesive forces",
+        "cohesion",
+        "cohesive",
+        "cohesive force",
+        "cohesive attractions",
+        "cohesive attraction",
+        "cohesive interactions",
+        "forces of cohesion",
+        "cohesion forces",
+        "the cohesive force",
+        "cohesive intermolecular forces"
+      ],
+      "explanation": "Cohesion gives a liquid its surface tension. Attraction between different substances is adhesion. Water climbs a clean glass tube because of its adhesion to the glass.",
+      "sources": [
+        "os_11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.continuity_scaling",
+      "topic": "fluid_flow",
+      "kind": "typed",
+      "prompt": "Water flows through a pipe that narrows to one third of its cross-sectional area. By what factor does the water's speed increase?",
+      "answer": "3",
+      "accepted_answers": [
+        "3",
+        "three",
+        "3x",
+        "3×",
+        "x3",
+        "×3",
+        "3 times",
+        "three times",
+        "factor of 3",
+        "a factor of 3",
+        "factor of three",
+        "a factor of three",
+        "threefold",
+        "3-fold",
+        "three-fold",
+        "triples",
+        "it triples",
+        "by a factor of 3",
+        "by a factor of three",
+        "3 times as much",
+        "three times as much",
+        "3 times greater",
+        "three times greater",
+        "3 times larger",
+        "three times larger",
+        "3 times more",
+        "3 times bigger",
+        "three times bigger",
+        "three times more",
+        "increases by a factor of 3",
+        "increases by a factor of three",
+        "tripled",
+        "it tripled"
+      ],
+      "explanation": "For an incompressible fluid A₁v₁ = A₂v₂, because the same volume passes every point each second. Be careful if a question gives the radius: area depends on its square.",
+      "sources": [
+        "os_12-1-flow-rate-and-its-relation-to-velocity"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.poiseuille_radius",
+      "topic": "fluid_flow",
+      "kind": "typed",
+      "prompt": "A tube's radius doubles, with the same length, fluid and pressure difference. In laminar flow, by what factor does the flow rate increase?",
+      "answer": "16",
+      "accepted_answers": [
+        "16",
+        "sixteen",
+        "16x",
+        "16×",
+        "x16",
+        "×16",
+        "16 times",
+        "sixteen times",
+        "factor of 16",
+        "a factor of 16",
+        "factor of sixteen",
+        "a factor of sixteen",
+        "16-fold",
+        "sixteenfold",
+        "sixteen-fold",
+        "16 fold",
+        "2⁴",
+        "2^4",
+        "by a factor of 16",
+        "by a factor of sixteen",
+        "16 times as much",
+        "sixteen times as much",
+        "16 times greater",
+        "sixteen times greater",
+        "16 times larger",
+        "sixteen times larger",
+        "16 times more",
+        "16 times bigger",
+        "sixteen times bigger",
+        "sixteen times more",
+        "increases by a factor of 16",
+        "increases by a factor of sixteen"
+      ],
+      "explanation": "By Poiseuille's law, resistance is proportional to viscosity × length ÷ radius⁴, so doubling the radius cuts it by 2⁴ = 16. Small changes in vessel radius change blood flow a lot.",
+      "sources": [
+        "os_12-4-viscosity-and-laminar-flow-poiseuilles-law"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.viscosity_name",
+      "topic": "fluid_flow",
+      "kind": "typed",
+      "prompt": "Which property measures a fluid's internal friction, or its resistance to flowing?",
+      "answer": "Viscosity",
+      "accepted_answers": [
+        "Viscosity",
+        "the viscosity",
+        "viscosity (η)",
+        "η",
+        "dynamic viscosity",
+        "coefficient of viscosity",
+        "fluid viscosity",
+        "μ",
+        "absolute viscosity",
+        "dynamic viscosity (μ)"
+      ],
+      "explanation": "Honey has a higher viscosity than water. Viscosity makes fluid in a tube move slowest at the walls and fastest in the center.",
+      "sources": [
+        "os_12-4-viscosity-and-laminar-flow-poiseuilles-law"
+      ]
+    },
+    {
+      "id": "4b.turbulence_causes",
+      "topic": "fluid_flow",
+      "kind": "reveal",
+      "prompt": "Which changes in fluid density, speed, viscosity and tube radius make flow more likely to become turbulent?",
+      "answer": "Higher density, higher speed, larger radius and lower viscosity.",
+      "explanation": "These raise the Reynolds number, 2ρvr/η. In a tube, flow is laminar below about 2000 and turbulent above about 3000.",
+      "sources": [
+        "os_12-5-the-onset-of-turbulence"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.bernoulli_narrowing",
+      "topic": "bernoulli",
+      "kind": "reveal",
+      "prompt": "An ideal fluid flows through a level pipe into a narrower section. What happens to its pressure there, and why?",
+      "answer": "Pressure falls, because the fluid speeds up and P + ½ρv² stays constant along a level pipe.",
+      "explanation": "The full Bernoulli equation is P + ½ρv² + ρgh = constant. It is conservation of energy per unit volume.",
+      "sources": [
+        "os_12-2-bernoullis-equation"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.stp_molar_volume",
+      "topic": "gas_conditions",
+      "kind": "typed",
+      "prompt": "What volume, in liters, does one mole of an ideal gas fill at 0 °C and 1 atm? Give one decimal place.",
+      "answer": "22.4",
+      "accepted_answers": [
+        "22.4",
+        "22.4 L",
+        "22.4 liters",
+        "22.4 litres",
+        "22.4 l/mol",
+        "22.4 liters per mole",
+        "about 22.4 L",
+        "about 22.4"
+      ],
+      "explanation": "These are the textbook's standard conditions, not room conditions. At 25 °C the same mole fills about 24.5 L.",
+      "sources": [
+        "os_9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.atm_in_torr",
+      "topic": "gas_conditions",
+      "kind": "typed",
+      "prompt": "How many torr are in one standard atmosphere?",
+      "answer": "760",
+      "accepted_answers": [
+        "760",
+        "760 torr",
+        "760 mmHg",
+        "760 mm Hg",
+        "seven hundred sixty",
+        "seven hundred and sixty"
+      ],
+      "explanation": "One torr is essentially 1 mmHg. One atmosphere is also 101,325 Pa, or about 101 kPa.",
+      "sources": [
+        "os_9-1-gas-pressure"
+      ]
+    },
+    {
+      "id": "4b.boyle_scaling",
+      "topic": "gas_laws",
+      "kind": "typed",
+      "prompt": "A sealed gas sample is squeezed to one third of its volume at constant temperature. By what factor does its pressure rise?",
+      "answer": "3",
+      "accepted_answers": [
+        "3",
+        "three",
+        "3x",
+        "3×",
+        "x3",
+        "×3",
+        "3 times",
+        "three times",
+        "factor of 3",
+        "a factor of 3",
+        "factor of three",
+        "a factor of three",
+        "threefold",
+        "3-fold",
+        "three-fold",
+        "triples",
+        "it triples",
+        "by a factor of 3",
+        "by a factor of three",
+        "3 times as much",
+        "three times as much",
+        "3 times greater",
+        "three times greater",
+        "3 times larger",
+        "three times larger",
+        "3 times more",
+        "3 times bigger",
+        "three times bigger",
+        "three times more",
+        "increases by a factor of 3",
+        "increases by a factor of three",
+        "tripled",
+        "it tripled"
+      ],
+      "explanation": "This is Boyle's law: P₁V₁ = P₂V₂ when temperature and the amount of gas are fixed.",
+      "sources": [
+        "os_9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.charles_celsius_trap",
+      "topic": "gas_laws",
+      "kind": "typed",
+      "prompt": "A gas is heated from 27 °C to 327 °C at constant pressure. By what factor does its volume increase?",
+      "answer": "2",
+      "accepted_answers": [
+        "2",
+        "two",
+        "2x",
+        "2×",
+        "x2",
+        "×2",
+        "2 times",
+        "two times",
+        "factor of 2",
+        "a factor of 2",
+        "factor of two",
+        "a factor of two",
+        "twofold",
+        "2-fold",
+        "two-fold",
+        "doubles",
+        "it doubles",
+        "double",
+        "twice",
+        "by a factor of 2",
+        "by a factor of two",
+        "2 times as much",
+        "two times as much",
+        "2 times greater",
+        "two times greater",
+        "2 times larger",
+        "two times larger",
+        "2 times more",
+        "2 times bigger",
+        "two times bigger",
+        "two times more",
+        "increases by a factor of 2",
+        "increases by a factor of two",
+        "doubled",
+        "it doubled"
+      ],
+      "explanation": "Gas laws need kelvins: 300 K to 600 K is a doubling. Charles's law says V is proportional to absolute temperature.",
+      "sources": [
+        "os_9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.ideal_gas_law",
+      "topic": "gas_laws",
+      "kind": "reveal",
+      "prompt": "Which equation links the pressure P, volume V, moles n and absolute temperature T of an ideal gas?",
+      "answer": "PV = nRT",
+      "explanation": "R is the gas constant. Use 0.0821 L·atm/(mol·K) with liters and atmospheres, or 8.31 J/(mol·K) with SI units.",
+      "sources": [
+        "os_13-3-the-ideal-gas-law"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.average_kinetic_energy",
+      "topic": "kinetic_theory",
+      "kind": "typed",
+      "prompt": "The average kinetic energy of ideal gas molecules is directly proportional to which property of the gas?",
+      "answer": "Absolute temperature",
+      "accepted_answers": [
+        "Absolute temperature",
+        "temperature",
+        "the absolute temperature",
+        "the temperature",
+        "its temperature",
+        "its absolute temperature",
+        "kelvin temperature",
+        "the kelvin temperature",
+        "temperature in kelvin",
+        "temperature in kelvins",
+        "T",
+        "thermodynamic temperature",
+        "absolute temperature in kelvin",
+        "temperature on the Kelvin scale",
+        "temperature (K)",
+        "temperature in K",
+        "temperature (Kelvin)",
+        "temperature (in kelvin)",
+        "absolute temperature (K)"
+      ],
+      "explanation": "The average translational kinetic energy per molecule is (3/2)kT, where k is Boltzmann's constant. It doesn't depend on which gas it is.",
+      "sources": [
+        "os_9-5-the-kinetic-molecular-theory",
+        "os_13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.same_temperature_speeds",
+      "topic": "kinetic_theory",
+      "kind": "reveal",
+      "prompt": "Helium and oxygen gas are at the same temperature. How do their particles compare in average translational kinetic energy and in typical speed?",
+      "answer": "Average translational kinetic energy is the same. Helium moves faster because its particles have less mass.",
+      "explanation": "Translational energy is the energy of moving from place to place. With equal ½mv², a smaller m needs a larger v. Typical speed varies as √(T/M), where M is molar mass.",
+      "sources": [
+        "os_9-5-the-kinetic-molecular-theory"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.graham_ratio",
+      "topic": "kinetic_theory",
+      "kind": "typed",
+      "prompt": "At the same temperature and pressure, how many times faster does H₂ (2 g/mol) effuse through a pinhole than O₂ (32 g/mol)?",
+      "answer": "4",
+      "accepted_answers": [
+        "4",
+        "four",
+        "4x",
+        "4×",
+        "x4",
+        "×4",
+        "4 times",
+        "four times",
+        "4 times faster",
+        "four times faster",
+        "factor of 4",
+        "a factor of 4",
+        "factor of four",
+        "a factor of four",
+        "fourfold",
+        "4-fold",
+        "four-fold",
+        "4 times as fast",
+        "four times as fast",
+        "by a factor of 4",
+        "by a factor of four",
+        "4 times greater",
+        "four times greater",
+        "4 times more"
+      ],
+      "explanation": "By Graham's law, rate varies as 1/√M, where M is molar mass: √(32/2) = √16 = 4.",
+      "sources": [
+        "os_9-4-effusion-and-diffusion-of-gases"
+      ]
+    },
+    {
+      "id": "4b.cp_greater_than_cv",
+      "topic": "kinetic_theory",
+      "kind": "reveal",
+      "prompt": "Why does an ideal gas need more heat to warm by one degree at constant pressure than at constant volume?",
+      "answer": "At constant pressure the gas also expands, so some of the heat goes into work on the surroundings.",
+      "explanation": "At constant volume no expansion work is done, so all the heat raises the internal energy. For one mole, the difference in heat capacity is R.",
+      "sources": [
+        "os_15-2-the-first-law-of-thermodynamics-and-some-simple-processes",
+        "wp_Heat_capacity",
+        "lt_up2_3.6"
+      ]
+    },
+    {
+      "id": "4b.ideal_behavior_conditions",
+      "topic": "real_gases",
+      "kind": "reveal",
+      "prompt": "Under what pressure and temperature conditions does a real gas act most like an ideal gas, and why?",
+      "answer": "Low pressure and high temperature. The molecules are far apart and moving fast, so their own volume and attractions matter little.",
+      "explanation": "The ideal model assumes that molecules take up no space and don't attract each other. Both assumptions work worst when a gas is close to condensing.",
+      "sources": [
+        "os_9-6-non-ideal-gas-behavior"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.van_der_waals_constants",
+      "topic": "real_gases",
+      "kind": "reveal",
+      "prompt": "In the van der Waals equation, what does each of the constants a and b correct for?",
+      "answer": "a corrects for attractions between the molecules; b corrects for the volume the molecules take up.",
+      "explanation": "The equation is (P + an²/V²)(V − nb) = nRT. If a and b are both zero, it becomes the ideal gas law.",
+      "sources": [
+        "os_9-6-non-ideal-gas-behavior"
+      ],
+      "core": true
+    },
+    {
+      "id": "4b.partial_pressure_calc",
+      "topic": "partial_pressures",
+      "kind": "typed",
+      "prompt": "A tank holds 2 mol N₂ and 3 mol O₂ at a total pressure of 10 atm. What is the partial pressure of O₂, in atm?",
+      "answer": "6",
+      "accepted_answers": [
+        "6",
+        "6 atm",
+        "six",
+        "six atm",
+        "6.0",
+        "6.0 atm",
+        "6 atmospheres",
+        "six atmospheres"
+      ],
+      "explanation": "Partial pressure = mole fraction × total pressure: 3/5 × 10 atm = 6 atm. By Dalton's law the partial pressures add up to the total.",
+      "sources": [
+        "os_9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "4b.manometer",
+      "topic": "gas_conditions",
+      "description": "An open-end manometer with unequal levels, for finding a gas pressure from atmospheric pressure and the height difference."
+    },
+    {
+      "id": "4b.pipe_flow",
+      "topic": "fluid_flow",
+      "description": "A pipe that narrows and rises, for comparing speed and pressure at two points."
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "5C",
+  "conventions": [
+    "Normal-phase means a polar stationary phase such as silica. Reversed-phase means a nonpolar one.",
+    "Rf is the distance a spot moves divided by the distance the solvent front moves, both measured from the starting line."
+  ],
+  "sources": [
+    {
+      "id": "os_10-2-properties-of-liquids",
+      "title": "Chemistry 2e, 10.2 Properties of Liquids (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-2-properties-of-liquids"
+    },
+    {
+      "id": "os_10-3-phase-transitions",
+      "title": "Chemistry 2e, 10.3 Phase Transitions (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions"
+    },
+    {
+      "id": "os_11-3-solubility",
+      "title": "Chemistry 2e, 11.3 Solubility (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-3-solubility"
+    },
+    {
+      "id": "os_11-4-colligative-properties",
+      "title": "Chemistry 2e, 11.4 Colligative Properties (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+    },
+    {
+      "id": "os_17-1-biotechnology",
+      "title": "Biology 2e, 17.1 Biotechnology (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
+    },
+    {
+      "id": "os_20-2-structure-and-properties-of-carboxylic-acids",
+      "title": "Organic Chemistry, 20.2 Structure and Properties of Carboxylic Acids (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-2-structure-and-properties-of-carboxylic-acids"
+    },
+    {
+      "id": "os_24-3-basicity-of-amines",
+      "title": "Organic Chemistry, 24.3 Basicity of Amines (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-3-basicity-of-amines"
+    },
+    {
+      "id": "os_26-5-amino-acid-analysis-of-peptides",
+      "title": "Organic Chemistry, 26.5 Amino Acid Analysis of Peptides (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-5-amino-acid-analysis-of-peptides"
+    },
+    {
+      "id": "os_5-8-racemic-mixtures-and-the-resolution-of-enantiomers",
+      "title": "Organic Chemistry, 5.8 Racemic Mixtures and the Resolution of Enantiomers (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-8-racemic-mixtures-and-the-resolution-of-enantiomers"
+    },
+    {
+      "id": "lt_2.3C",
+      "title": "Organic Chemistry Lab Techniques (Nichols), 2.3C: The Retention Factor (LibreTexts)",
+      "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_Lab_Techniques_(Nichols)/02%3A_Chromatography/2.03%3A_Thin_Layer_Chromatography_(TLC)/2.3C%3A_The_Retention_Factor"
+    },
+    {
+      "id": "lt_2.3D",
+      "title": "Organic Chemistry Lab Techniques (Nichols), 2.3D: Separation Theory (LibreTexts)",
+      "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_Lab_Techniques_(Nichols)/02%3A_Chromatography/2.03%3A_Thin_Layer_Chromatography_(TLC)/2.3D%3A_Separation_Theory"
+    },
+    {
+      "id": "lt_2.5C",
+      "title": "Organic Chemistry Lab Techniques (Nichols), 2.5C: Separation Theory (LibreTexts)",
+      "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_Lab_Techniques_(Nichols)/02%3A_Chromatography/2.05%3A_Gas_Chromatography_(GC)/2.5C%3A_Separation_Theory"
+    },
+    {
+      "id": "lt_3.03",
+      "title": "Fundamentals of Biochemistry, 3.3: Protein Purification (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/03%3A_Amino_Acids_Peptides_and_Proteins/3.03%3A_Protein_Purification"
+    },
+    {
+      "id": "lt_4.02",
+      "title": "Organic Chemistry Lab Techniques (Nichols), 4.2: Overview of Extraction (LibreTexts)",
+      "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_Lab_Techniques_(Nichols)/04%3A_Extraction/4.02%3A_Overview_of_Extraction"
+    },
+    {
+      "id": "lt_4.08",
+      "title": "Organic Chemistry Lab Techniques (Nichols), 4.8: Acid-Base Extraction (LibreTexts)",
+      "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_Lab_Techniques_(Nichols)/04%3A_Extraction/4.08%3A_Acid-Base_Extraction"
+    },
+    {
+      "id": "lt_5.3C",
+      "title": "Organic Chemistry Lab Techniques (Nichols), 5.3C: Uses of Fractional Distillation (LibreTexts)",
+      "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_Lab_Techniques_(Nichols)/05%3A_Distillation/5.03%3A_Fractional_Distillation/5.3C%3A_Uses_of_Fractional_Distillation"
+    },
+    {
+      "id": "lt_5.4A",
+      "title": "Organic Chemistry Lab Techniques (Nichols), 5.4A: Overview of Vacuum Distillation (LibreTexts)",
+      "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_Lab_Techniques_(Nichols)/05%3A_Distillation/5.04%3A_Vacuum_Distillation/5.4A%3A_Overview_of_Vacuum_Distillation"
+    },
+    {
+      "id": "cg_gc",
+      "title": "Gas-Liquid Chromatography (Chemguide)",
+      "url": "https://www.chemguide.co.uk/analysis/chromatography/gas.html"
+    },
+    {
+      "id": "wp_Affinity_chromatography",
+      "title": "Affinity chromatography (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Affinity_chromatography"
+    },
+    {
+      "id": "wp_Fractional_distillation",
+      "title": "Fractional distillation (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Fractional_distillation"
+    },
+    {
+      "id": "wp_Ion_chromatography",
+      "title": "Ion chromatography (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Ion_chromatography"
+    },
+    {
+      "id": "wp_LLE",
+      "title": "Liquid–liquid extraction (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Liquid%E2%80%93liquid_extraction"
+    },
+    {
+      "id": "wp_Retardation_factor",
+      "title": "Retardation factor (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Retardation_factor"
+    },
+    {
+      "id": "wp_Reversed-phase_chromatography",
+      "title": "Reversed-phase chromatography (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Reversed-phase_chromatography"
+    },
+    {
+      "id": "wp_Size-exclusion_chromatography",
+      "title": "Size-exclusion chromatography (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Size-exclusion_chromatography"
+    },
+    {
+      "id": "wp_Thin-layer_chromatography",
+      "title": "Thin-layer chromatography (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Thin-layer_chromatography"
+    },
+    {
+      "id": "wp_Vacuum_distillation",
+      "title": "Vacuum distillation (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Vacuum_distillation"
+    }
+  ],
+  "cards": [
+    {
+      "id": "5c.distillation_property",
+      "topic": "extraction_and_distillation",
+      "kind": "typed",
+      "prompt": "Simple distillation separates two liquids by a difference in which physical property?",
+      "answer": "Boiling point",
+      "accepted_answers": [
+        "Boiling point",
+        "boiling points",
+        "boiling temperature",
+        "boiling temperatures",
+        "the boiling point",
+        "bp",
+        "b.p.",
+        "volatility",
+        "volatilities",
+        "vapor pressure",
+        "vapor pressures",
+        "vapour pressure",
+        "vapour pressures"
+      ],
+      "explanation": "The more volatile liquid has the higher vapor pressure and the lower boiling point, so its vapor is collected first.",
+      "sources": [
+        "os_11-4-colligative-properties",
+        "wp_Fractional_distillation"
+      ],
+      "core": true
+    },
+    {
+      "id": "5c.when_fractional",
+      "topic": "extraction_and_distillation",
+      "kind": "reveal",
+      "prompt": "When would you choose fractional distillation over simple distillation?",
+      "answer": "When the boiling points are close together, as a guide less than about 25 °C apart.",
+      "explanation": "The column gives the vapor many chances to condense and boil again. Each round enriches it further in the lower-boiling liquid.",
+      "sources": [
+        "os_11-4-colligative-properties",
+        "wp_Fractional_distillation",
+        "lt_5.3C"
+      ]
+    },
+    {
+      "id": "5c.why_vacuum_distillation",
+      "topic": "extraction_and_distillation",
+      "kind": "reveal",
+      "prompt": "Why distill a high-boiling liquid under vacuum?",
+      "answer": "Lower pressure lowers its boiling point, so it can be distilled without getting hot enough to break down.",
+      "explanation": "A liquid boils when its vapor pressure matches the pressure around it. Lower that pressure and less heating is needed.",
+      "sources": [
+        "os_10-3-phase-transitions",
+        "lt_5.4A",
+        "wp_Vacuum_distillation"
+      ],
+      "core": true
+    },
+    {
+      "id": "5c.extraction_layer_choice",
+      "topic": "extraction_and_distillation",
+      "kind": "reveal",
+      "prompt": "You shake a mixture with water and an organic solvent that don't mix. What decides which layer each compound ends up in?",
+      "answer": "Its relative solubility in the two liquids. Ionic and very polar compounds favor the water, and nonpolar ones favor the organic layer.",
+      "explanation": "Like dissolves like. Which layer sits on top depends only on density, so check the solvent before draining the funnel.",
+      "sources": [
+        "os_11-3-solubility",
+        "lt_4.02",
+        "wp_LLE"
+      ],
+      "core": true
+    },
+    {
+      "id": "5c.extract_carboxylic_acid",
+      "topic": "extraction_and_distillation",
+      "kind": "reveal",
+      "prompt": "Benzoic acid is dissolved in ether with a neutral compound. How can you move only the benzoic acid into a water layer?",
+      "answer": "Shake with aqueous base, such as NaOH or NaHCO₃. The acid becomes its charged carboxylate salt, which dissolves in water.",
+      "explanation": "Separate the layers, then add strong acid to the water layer to get neutral benzoic acid back.",
+      "sources": [
+        "os_20-2-structure-and-properties-of-carboxylic-acids",
+        "lt_4.08"
+      ],
+      "core": true
+    },
+    {
+      "id": "5c.amine_extraction_reagent",
+      "topic": "extraction_and_distillation",
+      "kind": "reveal",
+      "prompt": "An amine and a neutral compound are dissolved in ether. Should the water you shake with be acidic, basic or neutral to pull out only the amine? Name a suitable reagent.",
+      "answer": "Acidic, for example dilute HCl.",
+      "explanation": "It protonates the amine to a charged ammonium salt. Adding base later returns the neutral amine.",
+      "sources": [
+        "os_24-3-basicity-of-amines"
+      ]
+    },
+    {
+      "id": "5c.fixed_phase_name",
+      "topic": "chromatography",
+      "kind": "typed",
+      "prompt": "In chromatography, a solvent or gas carries the sample past a material that stays in place. What is that material called?",
+      "answer": "Stationary phase",
+      "accepted_answers": [
+        "Stationary phase",
+        "the stationary phase",
+        "stationary",
+        "stationary phases"
+      ],
+      "explanation": "The moving part is the mobile phase. Compounds that stick more to the fixed material travel more slowly.",
+      "sources": [
+        "os_26-5-amino-acid-analysis-of-peptides"
+      ],
+      "core": true
+    },
+    {
+      "id": "5c.rf_calculation",
+      "topic": "chromatography",
+      "kind": "typed",
+      "prompt": "On a TLC plate, a spot moves 2.0 cm while the solvent front moves 5.0 cm. What is its Rf?",
+      "answer": "0.40",
+      "accepted_answers": [
+        "0.40",
+        "0.4",
+        ".4",
+        ".40",
+        "2/5"
+      ],
+      "explanation": "Rf is spot distance divided by solvent distance, so 2.0 / 5.0 = 0.40. It has no units and can't be more than 1.",
+      "sources": [
+        "os_10-2-properties-of-liquids",
+        "lt_2.3C",
+        "wp_Retardation_factor"
+      ],
+      "core": true
+    },
+    {
+      "id": "5c.silica_polarity_order",
+      "topic": "chromatography",
+      "kind": "reveal",
+      "prompt": "On a silica TLC plate with a fairly nonpolar solvent, which moves farther, a polar or a nonpolar compound? Why?",
+      "answer": "The nonpolar one. Silica is polar, so it holds polar compounds back and they get a lower Rf.",
+      "explanation": "A more polar solvent usually moves spots farther up the plate.",
+      "sources": [
+        "os_26-5-amino-acid-analysis-of-peptides",
+        "lt_2.3D",
+        "wp_Thin-layer_chromatography"
+      ],
+      "core": true
+    },
+    {
+      "id": "5c.reversed_phase_last",
+      "topic": "chromatography",
+      "kind": "typed",
+      "prompt": "What kind of compound leaves a reversed-phase HPLC column last?",
+      "answer": "Nonpolar",
+      "accepted_answers": [
+        "Nonpolar",
+        "non-polar",
+        "non polar",
+        "hydrophobic",
+        "nonpolar compounds",
+        "non-polar compounds",
+        "nonpolar compound",
+        "hydrophobic compounds",
+        "hydrophobic compound",
+        "the most nonpolar",
+        "most nonpolar",
+        "the most hydrophobic",
+        "most hydrophobic",
+        "the least polar",
+        "least polar",
+        "nonpolar ones",
+        "a nonpolar compound",
+        "a hydrophobic compound",
+        "the nonpolar compounds",
+        "the most nonpolar compounds",
+        "most nonpolar compounds",
+        "the most hydrophobic compounds",
+        "most hydrophobic compounds",
+        "the least polar compounds",
+        "least polar compounds",
+        "nonpolar molecules",
+        "hydrophobic molecules"
+      ],
+      "explanation": "The column packing is nonpolar and the solvent is polar, the reverse of silica. Polar compounds stay in the solvent and come out first.",
+      "sources": [
+        "os_26-5-amino-acid-analysis-of-peptides",
+        "wp_Reversed-phase_chromatography",
+        "lt_3.03"
+      ],
+      "core": true
+    },
+    {
+      "id": "5c.gas_chromatography_order",
+      "topic": "chromatography",
+      "kind": "reveal",
+      "prompt": "In gas chromatography, which compounds usually come out first, and what carries them?",
+      "answer": "Those with lower boiling points. An inert gas such as helium carries them through the column.",
+      "explanation": "They spend more time as vapor and less time held by the liquid coating. How strongly a compound is attracted to that coating matters too.",
+      "sources": [
+        "os_26-5-amino-acid-analysis-of-peptides",
+        "lt_2.5C",
+        "cg_gc"
+      ]
+    },
+    {
+      "id": "5c.size_exclusion_first",
+      "topic": "protein_purification",
+      "kind": "typed",
+      "prompt": "In size-exclusion (gel filtration) chromatography, which proteins leave the column first?",
+      "answer": "The largest",
+      "accepted_answers": [
+        "The largest",
+        "largest",
+        "large",
+        "larger",
+        "large proteins",
+        "larger proteins",
+        "largest proteins",
+        "the largest proteins",
+        "the large proteins",
+        "the larger proteins",
+        "the large ones",
+        "the larger ones",
+        "the largest ones",
+        "big",
+        "bigger",
+        "biggest",
+        "big proteins",
+        "bigger proteins",
+        "biggest proteins",
+        "the biggest",
+        "the biggest proteins",
+        "high molecular weight",
+        "highest molecular weight",
+        "large molecules",
+        "larger molecules",
+        "largest molecules",
+        "the largest molecules",
+        "largest ones",
+        "the biggest ones",
+        "the bigger ones",
+        "high molecular weight proteins",
+        "largest hydrodynamic radius",
+        "the largest hydrodynamic radius",
+        "largest hydrodynamic size",
+        "largest stokes radius",
+        "proteins with the largest hydrodynamic radius"
+      ],
+      "explanation": "They can't enter the pores in the beads, so they take the shorter path around them. This is the opposite of a gel in electrophoresis, where small molecules lead.",
+      "sources": [
+        "os_26-5-amino-acid-analysis-of-peptides",
+        "os_17-1-biotechnology",
+        "lt_3.03",
+        "wp_Size-exclusion_chromatography"
+      ],
+      "core": true
+    },
+    {
+      "id": "5c.cation_exchange_binding",
+      "topic": "protein_purification",
+      "kind": "typed",
+      "prompt": "A cation-exchange column holds on to proteins with which sign of net charge?",
+      "answer": "Positive",
+      "accepted_answers": [
+        "Positive",
+        "+",
+        "plus",
+        "positively charged",
+        "positive charge",
+        "net positive",
+        "a positive charge",
+        "positive net charge"
+      ],
+      "explanation": "Its beads are negative. A protein is positive when the pH is below its isoelectric point. Extra salt or a higher pH releases it.",
+      "sources": [
+        "os_26-5-amino-acid-analysis-of-peptides",
+        "lt_3.03",
+        "wp_Ion_chromatography"
+      ],
+      "core": true
+    },
+    {
+      "id": "5c.affinity_method",
+      "topic": "protein_purification",
+      "kind": "reveal",
+      "prompt": "How does affinity chromatography pick one protein out of a mixture, and how do you get it off the column?",
+      "answer": "The beads carry a ligand that the protein binds specifically, and other proteins wash through. Adding free ligand, or changing pH or salt, releases it.",
+      "explanation": "A histidine tag that sticks to nickel beads works this way. Imidazole then competes for the nickel and frees the protein.",
+      "sources": [
+        "os_26-5-amino-acid-analysis-of-peptides",
+        "lt_3.03",
+        "wp_Affinity_chromatography"
+      ],
+      "core": true
+    },
+    {
+      "id": "5c.how_to_resolve",
+      "topic": "resolving_enantiomers",
+      "kind": "reveal",
+      "prompt": "How can you separate the two enantiomers of a chiral acid?",
+      "answer": "React the mixture with one enantiomer of a chiral amine. This gives two diastereomeric salts, which can be separated because their properties differ. Acid then frees each pure enantiomer.",
+      "explanation": "Ordinary methods fail on enantiomers because their physical properties match. Diastereomers don't have that problem. A chiral column works on a similar idea.",
+      "sources": [
+        "os_5-8-racemic-mixtures-and-the-resolution-of-enantiomers"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "5c.read_tlc_plate",
+      "topic": "chromatography",
+      "description": "A developed plate with a starting line, solvent front and several spots, for calculating Rf and ranking polarity."
+    },
+    {
+      "id": "5c.separatory_funnel",
+      "topic": "extraction_and_distillation",
+      "description": "A separatory funnel with two layers and a list of solutes, for deciding which layer holds each one after acid or base is added."
+    },
+    {
+      "id": "5c.distillation_setup",
+      "topic": "extraction_and_distillation",
+      "description": "Simple and fractional distillation setups, for naming the parts and telling the two apart."
+    }
+  ]
+}

@@ -10,38 +10,41 @@ The [syllabus cards](../../curriculum/cards/README.md), beside the amino acid ex
 | Typed cards | Right when due: back after 1, 3, 7, 14, then every 30 days. Wrong or shown: after 3 other fact cards, then the next day. |
 | Cards the student rates | The [drawing rule](../learning.md#self-rated-drawings). Ratings never count as typed answers or towards a milestone. |
 | I was right | After a typed miss. The answer then counts as the student's own "Got it", never as a typed success. |
-| Order | Due cards, then cards she added, then new core cards in file order. |
+| Order | Due cards, then cards she added, then new core cards, in [this order](../learning.md#daily-load-of-fact-cards). |
 | I know this already | Stops scheduling the card. Its results stay. |
 | Looks wrong | Hides the card and leaves it out of every result. |
 | Undo | In the notice, or later from Hidden and skipped. The card returns to where it was. "I was right" can be undone later from Browse cards. |
 
-Today, Recall and Coming up all count from one `FactSchedule.Offer`, which also picks the next card.
+Today, Recall and Coming up all count from one `FactSchedule.Offer`, which also picks the next card. Browse cards lists every card by topic, and can search questions, answers and topic names.
 
 ## New cards
 
-`NewCardPlan` sets the number of new core cards for each day:
+How many come each day, and in what order, is in [the daily load](../learning.md#daily-load-of-fact-cards). `FactSchedule.offer` applies it, `NewCardPlan` holds the limits, `CardOrder` the order, and `FactForecast` the estimate on screen.
 
-- None on a practice exam day, the day after, or in the 14 days before the MCAT.
-- Otherwise it spreads the cards left over two thirds of the usable days left, worked out again each day. They run out before the last two weeks, even after a few missed days.
-- At least 10 a day, because the deck will grow and later categories need the later days. At most 40.
-- She can ask for 10 more at a time, on any day. That lasts until midnight and survives a relaunch.
-- Cards she adds herself are offered at once and don't use the limit.
+She can ask for 10 more at a time, on any day: reviews that are waiting, or else new cards. The request is saved in the `facts.extra` setting, lasts until midnight and survives a relaunch.
 
-The app says every core card will come in time only when that is so. `NewCardPlan.leftOver` counts the cards that can't come before the last two weeks, even at 40 a day, and the screens name that number. Without an MCAT date ahead there is nothing to count against, so they ask for one.
-
-Today and Recall show a rough time beside the count: 20 seconds for a typed review, 40 for a rated one or a new typed one, and 60 for a new rated one. These are guesses, not measurements. Until the first answer of the day, a line says why there are that many.
+Until the first answer of the day, a line says why there are that many.
 
 ## Typed answers
 
 `TypedAnswers` allows one mistake in a word, or two in a word of ten letters or more, and at most two in all. It then shows the right spelling.
 
-- Spacing never matters in "+ 1", "5.7kJ/mol", "ΔG < 0" or "vitamin B-3".
+- Spacing never matters in "+ 1", "5.7kJ/mol", "ΔG < 0" or "vitamin B-3", nor between a number and its unit: "15cm" is "15 cm". Another unit or number is wrong.
+- The same value in another notation is right: "x^2" for "x²", "H2O" for "H₂O", "Ca2+" for "Ca²⁺", "3e8" or "3*10^8" for "3 × 10⁸", "minus 30.5" for "-30.5", "dG" for "ΔG". An exponent keeps its mark, so "2^4" is never "24" and "10^-7" is never "10-7".
+- Capitals never matter, so no card may need them to tell mM from MM. A test checks this.
+- A final period and a leading "a", "an", "the" or "in the" are ignored, except in names such as "A site". An abbreviation in parentheses after the answer is fine if the card accepts both.
 - Words of up to four letters, numbers and signs must be exact: "complex III" is not "complex II". A plural "s" is always fine.
 - A word part with an opposite, such as hypo and hyper or blast and clast, is never a typo of the other, even if no card uses the word. The pairs are in `TypedAnswers.opposing`.
 - A word that is another real term is wrong, never a typo. The terms are every word in the cards, topics and amino acids, plus `lookalikes`.
 - Text as close to another term as to the answer asks for another try and records nothing.
 
-A package test checks every accepted answer in the deck against every other. When a new category has easily confused terms that no card mentions, add them to `lookalikes`.
+A package test checks every accepted answer in the deck against every other. After adding cards, also look for real terms that would pass as typos. This prints them, reading the words from a folder of `.txt` science texts such as the private library:
+
+```
+DENDRITE_TEXTS=FOLDER Packages/DendriteCore/test.sh --filter noScienceWordPassesAsATypo
+```
+
+Add each real term to `lookalikes`, and the others to `harmless` in the test. Without the variable the test is skipped.
 
 ## Storage
 
@@ -61,5 +64,5 @@ A card file that cannot be read is left out. If none can be read, the app opens 
 
 ## Not done
 
-- New cards come in file order. The order of the student's course isn't known to the app.
+- The student's course order isn't known to the app, only the lessons she logs.
 - Missing a question in a study session doesn't suggest related fact cards.

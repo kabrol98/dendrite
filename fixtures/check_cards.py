@@ -36,6 +36,14 @@ def text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def is_records(value):
+    return isinstance(value, list) and all(isinstance(x, dict) for x in value)
+
+
+def is_texts(value):
+    return isinstance(value, list) and all(isinstance(x, str) for x in value)
+
+
 def syllabus_problems(syllabus):
     out = []
     if syllabus.get("schema_version") != 1:
@@ -87,19 +95,29 @@ def card_problems(syllabus, files):
             out.append(f"{name}: unsupported schema_version")
         if file.get("content_status") not in STATUS:
             out.append(f"{name}: unknown content_status")
+        # The app can't read a file without these lists, and one bad file hides every card.
+        missing = [f for f in ("sources", "cards", "drawings_needed") if not is_records(file.get(f))]
+        if missing:
+            out += [f"{name}: {f} must be a list of objects, even if empty" for f in missing]
+            continue
+        wrong = [f"card {c.get('id')}: {f} must be a list of text" for c in file["cards"]
+                 for f in ("sources", "accepted_answers") if f in c and not is_texts(c[f])]
+        if wrong:
+            out += wrong
+            continue
 
-        sources = Counter(s.get("id") for s in file.get("sources", []))
+        sources = Counter(s.get("id") for s in file["sources"])
         out += [f"{name}: source {i} listed twice" for i, n in sources.items() if n > 1]
-        for source in file.get("sources", []):
+        for source in file["sources"]:
             url = urlparse(source.get("url") or "")
             if not text(source.get("id")) or not text(source.get("title")):
                 out.append(f"{name}: source without an ID or title")
             if url.scheme != "https" or not url.netloc:
                 out.append(f"{name}: source {source.get('id')} needs an https URL")
-        used = {s for c in file.get("cards", []) for s in c.get("sources") or []}
+        used = {s for c in file["cards"] for s in c.get("sources") or []}
         out += [f"{name}: source {s} is never used" for s in sources if s not in used]
 
-        for card in file.get("cards", []) + file.get("drawings_needed", []):
+        for card in file["cards"] + file["drawings_needed"]:
             card_id, where = card.get("id"), f"card {card.get('id')}"
             ids[card_id] += 1
             if not text(card_id) or not ID.fullmatch(card_id):
@@ -111,11 +129,11 @@ def card_problems(syllabus, files):
             elif home[card["topic"]] != name:
                 out.append(f"{where}: topic {card['topic']} belongs to {home[card['topic']]}")
 
-        for drawing in file.get("drawings_needed", []):
+        for drawing in file["drawings_needed"]:
             if not text(drawing.get("description")):
                 out.append(f"card {drawing.get('id')}: empty description")
 
-        for card in file.get("cards", []):
+        for card in file["cards"]:
             where = f"card {card.get('id')}"
             out += [f"{where}: empty {f}" for f in ("prompt", "answer", "explanation") if not text(card.get(f))]
             if not card.get("sources"):
@@ -210,6 +228,13 @@ def self_test(syllabus):
     broken("duplicate prompt", lambda f, a, b: b.update(prompt="which gas  is used", answer="oxygen"))
     broken("conflicting prompt", lambda f, a, b: b.update(prompt="Which gas is used?"))
     broken("is in the prompt", lambda f, a, b: a.update(prompt="Is O2 used?"))
+    for field in ("sources", "cards", "drawings_needed"):
+        broken(f"{field} must be a list", lambda f, a, b: f.pop(field))
+        broken(f"{field} must be a list", lambda f, a, b: f.update({field: None}))
+        broken(f"{field} must be a list", lambda f, a, b: f.update({field: ["x"]}))
+    broken("accepted_answers must be a list of text", lambda f, a, b: a.update(accepted_answers="Oxygen"))
+    broken("accepted_answers must be a list of text", lambda f, a, b: a.update(accepted_answers=["Oxygen", 2]))
+    broken("sources must be a list of text", lambda f, a, b: a.update(sources="s"))
     broken("own answer is not accepted", lambda f, a, b: a.update(accepted_answers=["O2"]))
     broken("needs accepted answers", lambda f, a, b: a.update(accepted_answers=[]))
     broken("take no accepted answers", lambda f, a, b: b.update(accepted_answers=["x"]))

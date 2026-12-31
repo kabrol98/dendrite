@@ -1,0 +1,1089 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "5D",
+  "conventions": [
+    "Reactivity orders compare molecules that differ only in the group named.",
+    "Sugar ring chemistry, reducing sugars and ubiquinone are in 1D; amino acid structure is in 1A."
+  ],
+  "sources": [
+    {
+      "id": "os_11-2-the-sn2-reaction",
+      "title": "Organic Chemistry, 11.2 The SN2 Reaction (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/11-2-the-sn2-reaction"
+    },
+    {
+      "id": "os_11-3-characteristics-of-the-sn2-reaction",
+      "title": "Organic Chemistry, 11.3 Characteristics of the SN2 Reaction (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/11-3-characteristics-of-the-sn2-reaction"
+    },
+    {
+      "id": "os_11-4-the-sn1-reaction",
+      "title": "Organic Chemistry, 11.4 The SN1 Reaction (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/11-4-the-sn1-reaction"
+    },
+    {
+      "id": "os_11-5-characteristics-of-the-sn1-reaction",
+      "title": "Organic Chemistry, 11.5 Characteristics of the SN1 Reaction (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/11-5-characteristics-of-the-sn1-reaction"
+    },
+    {
+      "id": "os_15-3-aromaticity-and-the-huckel-4n-2-rule",
+      "title": "Organic Chemistry, 15.3 Aromaticity and the Hückel 4n + 2 Rule (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/15-3-aromaticity-and-the-huckel-4n-2-rule"
+    },
+    {
+      "id": "os_15-5-aromatic-heterocycles-pyridine-and-pyrrole",
+      "title": "Organic Chemistry, 15.5 Aromatic Heterocycles: Pyridine and Pyrrole (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/15-5-aromatic-heterocycles-pyridine-and-pyrrole"
+    },
+    {
+      "id": "os_17-10-reactions-of-phenols",
+      "title": "Organic Chemistry, 17.10 Reactions of Phenols (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-10-reactions-of-phenols"
+    },
+    {
+      "id": "os_17-2-properties-of-alcohols-and-phenols",
+      "title": "Organic Chemistry, 17.2 Properties of Alcohols and Phenols (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-2-properties-of-alcohols-and-phenols"
+    },
+    {
+      "id": "os_17-4-alcohols-from-carbonyl-compounds-reduction",
+      "title": "Organic Chemistry, 17.4 Alcohols from Carbonyl Compounds: Reduction (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-4-alcohols-from-carbonyl-compounds-reduction"
+    },
+    {
+      "id": "os_17-6-reactions-of-alcohols",
+      "title": "Organic Chemistry, 17.6 Reactions of Alcohols (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-6-reactions-of-alcohols"
+    },
+    {
+      "id": "os_17-7-oxidation-of-alcohols",
+      "title": "Organic Chemistry, 17.7 Oxidation of Alcohols (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-7-oxidation-of-alcohols"
+    },
+    {
+      "id": "os_18-5-hemostasis",
+      "title": "Anatomy and Physiology 2e, 18.5 Hemostasis (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-5-hemostasis"
+    },
+    {
+      "id": "os_19-10-nucleophilic-addition-of-alcohols-acetal-formation",
+      "title": "Organic Chemistry, 19.10 Nucleophilic Addition of Alcohols: Acetal Formation (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-10-nucleophilic-addition-of-alcohols-acetal-formation"
+    },
+    {
+      "id": "os_19-4-nucleophilic-addition-reactions-of-aldehydes-and-ketones",
+      "title": "Organic Chemistry, 19.4 Nucleophilic Addition Reactions of Aldehydes and Ketones (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-4-nucleophilic-addition-reactions-of-aldehydes-and-ketones"
+    },
+    {
+      "id": "os_19-6-nucleophilic-addition-of-hcn-cyanohydrin-formation",
+      "title": "Organic Chemistry, 19.6 Nucleophilic Addition of HCN: Cyanohydrin Formation (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-6-nucleophilic-addition-of-hcn-cyanohydrin-formation"
+    },
+    {
+      "id": "os_19-7-nucleophilic-addition-of-hydride-and-grignard-reagents-alcohol-formation",
+      "title": "Organic Chemistry, 19.7 Nucleophilic Addition of Hydride and Grignard Reagents: Alcohol Formation (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-7-nucleophilic-addition-of-hydride-and-grignard-reagents-alcohol-formation"
+    },
+    {
+      "id": "os_19-8-nucleophilic-addition-of-amines-imine-and-enamine-formation",
+      "title": "Organic Chemistry, 19.8 Nucleophilic Addition of Amines: Imine and Enamine Formation (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-8-nucleophilic-addition-of-amines-imine-and-enamine-formation"
+    },
+    {
+      "id": "os_2-5-organic-compounds-essential-to-human-functioning",
+      "title": "Anatomy and Physiology 2e, 2.5 Organic Compounds Essential to Human Functioning (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/2-5-organic-compounds-essential-to-human-functioning"
+    },
+    {
+      "id": "os_20-2-structure-and-properties-of-carboxylic-acids",
+      "title": "Organic Chemistry, 20.2 Structure and Properties of Carboxylic Acids (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-2-structure-and-properties-of-carboxylic-acids"
+    },
+    {
+      "id": "os_20-4-substituent-effects-on-acidity",
+      "title": "Organic Chemistry, 20.4 Substituent Effects on Acidity (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-4-substituent-effects-on-acidity"
+    },
+    {
+      "id": "os_21-2-nucleophilic-acyl-substitution-reactions",
+      "title": "Organic Chemistry, 21.2 Nucleophilic Acyl Substitution Reactions (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-2-nucleophilic-acyl-substitution-reactions"
+    },
+    {
+      "id": "os_21-3-reactions-of-carboxylic-acids",
+      "title": "Organic Chemistry, 21.3 Reactions of Carboxylic Acids (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-3-reactions-of-carboxylic-acids"
+    },
+    {
+      "id": "os_21-6-chemistry-of-esters",
+      "title": "Organic Chemistry, 21.6 Chemistry of Esters (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-6-chemistry-of-esters"
+    },
+    {
+      "id": "os_21-7-chemistry-of-amides",
+      "title": "Organic Chemistry, 21.7 Chemistry of Amides (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-7-chemistry-of-amides"
+    },
+    {
+      "id": "os_21-8-chemistry-of-thioesters-and-acyl-phosphates-biological-carboxylic-acid-derivatives",
+      "title": "Organic Chemistry, 21.8 Chemistry of Thioesters and Acyl Phosphates: Biological Carboxylic Acid Derivatives (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-8-chemistry-of-thioesters-and-acyl-phosphates-biological-carboxylic-acid-derivatives"
+    },
+    {
+      "id": "os_22-1-keto-enol-tautomerism",
+      "title": "Organic Chemistry, 22.1 Keto–Enol Tautomerism (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/22-1-keto-enol-tautomerism"
+    },
+    {
+      "id": "os_22-5-acidity-of-alpha-hydrogen-atoms-enolate-ion-formation",
+      "title": "Organic Chemistry, 22.5 Acidity of Alpha Hydrogen Atoms: Enolate Ion Formation (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/22-5-acidity-of-alpha-hydrogen-atoms-enolate-ion-formation"
+    },
+    {
+      "id": "os_22-7-alkylation-of-enolate-ions",
+      "title": "Organic Chemistry, 22.7 Alkylation of Enolate Ions (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/22-7-alkylation-of-enolate-ions"
+    },
+    {
+      "id": "os_23-1-carbonyl-condensations-the-aldol-reaction",
+      "title": "Organic Chemistry, 23.1 Carbonyl Condensations: The Aldol Reaction (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/23-1-carbonyl-condensations-the-aldol-reaction"
+    },
+    {
+      "id": "os_23-3-dehydration-of-aldol-products-synthesis-of-enones",
+      "title": "Organic Chemistry, 23.3 Dehydration of Aldol Products: Synthesis of Enones (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/23-3-dehydration-of-aldol-products-synthesis-of-enones"
+    },
+    {
+      "id": "os_24-3-basicity-of-amines",
+      "title": "Organic Chemistry, 24.3 Basicity of Amines (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-3-basicity-of-amines"
+    },
+    {
+      "id": "os_24-6-synthesis-of-amines",
+      "title": "Organic Chemistry, 24.6 Synthesis of Amines (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-6-synthesis-of-amines"
+    },
+    {
+      "id": "os_24-9-heterocyclic-amines",
+      "title": "Organic Chemistry, 24.9 Heterocyclic Amines (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-9-heterocyclic-amines"
+    },
+    {
+      "id": "os_25-6-reactions-of-monosaccharides",
+      "title": "Organic Chemistry, 25.6 Reactions of Monosaccharides (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/25-6-reactions-of-monosaccharides"
+    },
+    {
+      "id": "os_26-3-synthesis-of-amino-acids",
+      "title": "Organic Chemistry, 26.3 Synthesis of Amino Acids (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-3-synthesis-of-amino-acids"
+    },
+    {
+      "id": "os_27-1-waxes-fats-and-oils",
+      "title": "Organic Chemistry, 27.1 Waxes, Fats, and Oils (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-1-waxes-fats-and-oils"
+    },
+    {
+      "id": "os_27-2-soap",
+      "title": "Organic Chemistry, 27.2 Soap (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-2-soap"
+    },
+    {
+      "id": "os_27-3-phospholipids",
+      "title": "Organic Chemistry, 27.3 Phospholipids (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-3-phospholipids"
+    },
+    {
+      "id": "os_27-4-prostaglandins-and-other-eicosanoids",
+      "title": "Organic Chemistry, 27.4 Prostaglandins and Other Eicosanoids (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-4-prostaglandins-and-other-eicosanoids"
+    },
+    {
+      "id": "os_29-5-catabolism-of-carbohydrates-glycolysis",
+      "title": "Organic Chemistry, 29.5 Catabolism of Carbohydrates: Glycolysis (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-5-catabolism-of-carbohydrates-glycolysis"
+    },
+    {
+      "id": "os_3-3-lipids",
+      "title": "Biology 2e, 3.3 Lipids (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/3-3-lipids"
+    },
+    {
+      "id": "os_40-2-components-of-the-blood",
+      "title": "Biology 2e, 40.2 Components of the Blood (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/40-2-components-of-the-blood"
+    },
+    {
+      "id": "os_6-4-atp-adenosine-triphosphate",
+      "title": "Biology 2e, 6.4 ATP: Adenosine Triphosphate (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate"
+    },
+    {
+      "id": "os_9-2-propagation-of-the-signal",
+      "title": "Biology 2e, 9.2 Propagation of the Signal (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/9-2-propagation-of-the-signal"
+    },
+    {
+      "id": "lt_12.05",
+      "title": "Organic Chemistry with a Biological Emphasis (Soderberg), 12.5: Kinetic vs. Thermodynamic Alkylation Products (LibreTexts)",
+      "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Book%3A_Organic_Chemistry_with_a_Biological_Emphasis_v2.0_(Soderberg)/12%3A_Reactions_at_the_-Carbon_Part_I/12.05%3A_-Carbon_Reactions_in_the_Synthesis_Lab_-_Kinetic_vs._Thermodynamic_Alkylation_Products"
+    },
+    {
+      "id": "lt_25.06",
+      "title": "Basic Principles of Organic Chemistry (Roberts and Caserio), 25.6: Synthesis of α-Amino Acids (LibreTexts)",
+      "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Basic_Principles_of_Organic_Chemistry_(Roberts_and_Caserio)/25%3A_Amino_Acids_Peptides_and_Proteins/25.06%3A_Synthesis_of_-Amino_Acids"
+    },
+    {
+      "id": "lt_lactam",
+      "title": "Organic Chemistry (OpenStax), 21.11: Chemistry Matters, Lactam Antibiotics (LibreTexts)",
+      "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/21%3A_Carboxylic_Acid_Derivatives-_Nucleophilic_Acyl_Substitution_Reactions/21.11%3A_Chemistry_Matters-Lactam_Antibiotics"
+    },
+    {
+      "id": "lt_pcc",
+      "title": "Oxidation by PCC (LibreTexts)",
+      "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Alcohols/Reactivity_of_Alcohols/The_Oxidation_of_Alcohols/Oxidation_by_PCC_(pyridinium_chlorochromate)"
+    },
+    {
+      "id": "wp_Beta-lactam",
+      "title": "Β-Lactam (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Beta-lactam"
+    },
+    {
+      "id": "wp_Enolate",
+      "title": "Enolate (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Enolate"
+    },
+    {
+      "id": "wp_Gabriel_synthesis",
+      "title": "Gabriel synthesis (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Gabriel_synthesis"
+    },
+    {
+      "id": "wp_Pyridinium_chlorochromate",
+      "title": "Pyridinium chlorochromate (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Pyridinium_chlorochromate"
+    },
+    {
+      "id": "wp_Strecker_amino_acid_synthesis",
+      "title": "Strecker amino acid synthesis (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Strecker_amino_acid_synthesis"
+    },
+    {
+      "id": "web_moc_strecker",
+      "title": "The Strecker Synthesis of Amino Acids (Master Organic Chemistry)",
+      "url": "https://www.masterorganicchemistry.com/2018/11/12/the-strecker-synthesis/"
+    },
+    {
+      "id": "wp_Arachidonic_acid",
+      "title": "Arachidonic acid (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Arachidonic_acid"
+    },
+    {
+      "id": "wp_Vitamin_K",
+      "title": "Vitamin K (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Vitamin_K"
+    },
+    {
+      "id": "web_moc_decarboxylation",
+      "title": "Decarboxylation of beta-keto carboxylic acids (Master Organic Chemistry)",
+      "url": "https://www.masterorganicchemistry.com/reaction-guide/decarboxylation-of-beta-keto-acids/"
+    },
+    {
+      "id": "wp_Peptide_bond",
+      "title": "Peptide bond (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Peptide_bond"
+    },
+    {
+      "id": "wp_Hydroquinone",
+      "title": "Hydroquinone (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Hydroquinone"
+    }
+  ],
+  "cards": [
+    {
+      "id": "5d.strecker_carbon_source",
+      "topic": "amino_acid_synthesis",
+      "kind": "typed",
+      "prompt": "The Strecker synthesis makes an amino acid from an aldehyde, ammonia and one more reagent, followed by hydrolysis. What is that reagent?",
+      "answer": "Cyanide",
+      "accepted_answers": [
+        "Cyanide",
+        "cyanide ion",
+        "hydrogen cyanide",
+        "hcn",
+        "cn-",
+        "cn⁻",
+        "cn^-",
+        "cn",
+        "kcn",
+        "nacn",
+        "potassium cyanide",
+        "sodium cyanide",
+        "a cyanide salt",
+        "cyanide anion",
+        "cyanide salt",
+        "the cyanide ion",
+        "hydrocyanic acid"
+      ],
+      "explanation": "It adds to the imine and becomes the carboxyl carbon when the nitrile is hydrolyzed. Without a chiral reagent or catalyst, the product is usually racemic.",
+      "sources": [
+        "os_19-6-nucleophilic-addition-of-hcn-cyanohydrin-formation",
+        "os_26-3-synthesis-of-amino-acids",
+        "wp_Strecker_amino_acid_synthesis",
+        "lt_25.06",
+        "web_moc_strecker"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.gabriel_nitrogen_source",
+      "topic": "amino_acid_synthesis",
+      "kind": "typed",
+      "prompt": "In the Gabriel synthesis, which cyclic imide supplies the nitrogen of the new amine?",
+      "answer": "Phthalimide",
+      "accepted_answers": [
+        "Phthalimide",
+        "potassium phthalimide",
+        "phthalimide ion",
+        "phthalimide anion"
+      ],
+      "explanation": "Its nitrogen can be alkylated only once, so the product is a clean primary amine. Using a malonic ester that carries this group gives amino acids.",
+      "sources": [
+        "os_24-6-synthesis-of-amines",
+        "wp_Gabriel_synthesis",
+        "lt_25.06"
+      ]
+    },
+    {
+      "id": "5d.nucleotide_jobs",
+      "topic": "nucleotide_roles",
+      "kind": "reveal",
+      "prompt": "Besides forming DNA and RNA, what are three jobs that nucleotides or molecules built from them do in cells?",
+      "answer": "Carry energy (ATP), relay signals inside the cell (cyclic AMP), and form part of coenzymes such as NAD⁺, FAD and coenzyme A.",
+      "explanation": "All of these contain adenosine. Enzymes make cyclic AMP from ATP.",
+      "sources": [
+        "os_6-4-atp-adenosine-triphosphate",
+        "os_9-2-propagation-of-the-signal",
+        "os_21-8-chemistry-of-thioesters-and-acyl-phosphates-biological-carboxylic-acid-derivatives",
+        "os_17-4-alcohols-from-carbonyl-compounds-reduction"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.storage_fat_name",
+      "topic": "storage_lipids",
+      "kind": "typed",
+      "prompt": "What is the chemical name for a storage lipid made of glycerol joined to three fatty acids?",
+      "answer": "Triacylglycerol",
+      "accepted_answers": [
+        "Triacylglycerol",
+        "triacylglycerols",
+        "triglyceride",
+        "triglycerides",
+        "triacylglyceride",
+        "triacylglycerides",
+        "triacyl glycerol",
+        "tri-acylglycerol",
+        "tag",
+        "tags",
+        "tg"
+      ],
+      "explanation": "Three ester bonds join the fatty acids to glycerol. With no polar head group, it doesn't form membranes.",
+      "sources": [
+        "os_27-1-waxes-fats-and-oils",
+        "os_3-3-lipids",
+        "os_2-5-organic-compounds-essential-to-human-functioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.base_ester_hydrolysis_name",
+      "topic": "storage_lipids",
+      "kind": "typed",
+      "prompt": "What is the reaction called when a strong base such as NaOH hydrolyzes the esters in a fat to make soap?",
+      "answer": "Saponification",
+      "accepted_answers": [
+        "Saponification",
+        "saponifying",
+        "saponify",
+        "a saponification",
+        "saponification reaction"
+      ],
+      "explanation": "The products are glycerol and three fatty acid salts. Each salt has a charged head and a greasy tail, which is why it cleans.",
+      "sources": [
+        "os_21-6-chemistry-of-esters",
+        "os_27-2-soap"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.sphingolipid_backbone",
+      "topic": "structural_lipids",
+      "kind": "typed",
+      "prompt": "Which long-chain amino alcohol replaces glycerol as the backbone of sphingomyelin?",
+      "answer": "Sphingosine",
+      "accepted_answers": [
+        "Sphingosine",
+        "a sphingosine"
+      ],
+      "explanation": "Sphingomyelin is common in the myelin around nerve fibers. Most other phospholipids are built on glycerol.",
+      "sources": [
+        "os_27-3-phospholipids"
+      ]
+    },
+    {
+      "id": "5d.long_alcohol_ester",
+      "topic": "structural_lipids",
+      "kind": "typed",
+      "prompt": "Which class of lipid is an ester of a long-chain fatty acid and a long-chain alcohol?",
+      "answer": "Wax",
+      "accepted_answers": [
+        "Wax",
+        "waxes",
+        "a wax",
+        "wax ester",
+        "a wax ester"
+      ],
+      "explanation": "Waxes repel water, which is why they coat leaves, fruit and feathers.",
+      "sources": [
+        "os_27-1-waxes-fats-and-oils",
+        "os_3-3-lipids"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.prostaglandin_precursor",
+      "topic": "signaling_lipids",
+      "kind": "typed",
+      "prompt": "Which 20-carbon omega-6 fatty acid do cells convert into prostaglandins, thromboxanes and leukotrienes?",
+      "answer": "Arachidonic acid",
+      "accepted_answers": [
+        "Arachidonic acid",
+        "arachidonate",
+        "arachidonic",
+        "aa",
+        "20:4 n-6",
+        "20:4 omega-6",
+        "20:4 ω-6"
+      ],
+      "explanation": "The products are called eicosanoids. They act near where they are made, in inflammation, clotting and other processes.",
+      "sources": [
+        "os_27-4-prostaglandins-and-other-eicosanoids",
+        "wp_Arachidonic_acid"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.clotting_vitamin",
+      "topic": "signaling_lipids",
+      "kind": "typed",
+      "prompt": "Which fat-soluble vitamin does the liver need to make several clotting factors?",
+      "answer": "Vitamin K",
+      "accepted_answers": [
+        "Vitamin K",
+        "k",
+        "vit k",
+        "vit. k",
+        "vitamin k1",
+        "vitamin k2",
+        "phylloquinone",
+        "menaquinone"
+      ],
+      "explanation": "Gut bacteria make some of it. A lack of it leads to poor clotting and bleeding.",
+      "sources": [
+        "os_18-5-hemostasis",
+        "os_40-2-components-of-the-blood",
+        "wp_Vitamin_K"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.aldose_ketose_intermediate",
+      "topic": "sugar_tautomerism",
+      "kind": "typed",
+      "prompt": "Glucose and fructose can interconvert through a shared intermediate with an OH on each carbon of a C=C bond. What is it called?",
+      "answer": "Enediol",
+      "accepted_answers": [
+        "Enediol",
+        "an enediol",
+        "ene-diol",
+        "ene diol",
+        "enediols",
+        "cis-enediol",
+        "cis enediol",
+        "enediol intermediate"
+      ],
+      "explanation": "It forms when a proton moves from carbon to oxygen, as in keto-enol tautomerism. Base causes this in the lab, and isomerase enzymes do it in glycolysis.",
+      "sources": [
+        "os_29-5-catabolism-of-carbohydrates-glycolysis",
+        "os_25-6-reactions-of-monosaccharides"
+      ]
+    },
+    {
+      "id": "5d.carbonyl_attack_site",
+      "topic": "aldehydes_and_ketones",
+      "kind": "reveal",
+      "prompt": "Where do nucleophiles attack an aldehyde or ketone, and why there?",
+      "answer": "At the carbonyl carbon. Oxygen pulls electron density away from it, leaving it partly positive.",
+      "explanation": "As the nucleophile bonds, the carbon goes from flat sp² to tetrahedral sp³ and the pi electrons move onto oxygen.",
+      "sources": [
+        "os_19-4-nucleophilic-addition-reactions-of-aldehydes-and-ketones"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.aldehyde_vs_ketone_reactivity",
+      "topic": "aldehydes_and_ketones",
+      "kind": "reveal",
+      "prompt": "Which usually reacts faster with nucleophiles, an aldehyde or a ketone? Give two reasons.",
+      "answer": "The aldehyde. It has only one carbon group, so there is less crowding. It also has less electron donation to its carbonyl carbon, which stays more positive.",
+      "explanation": "One reason is steric and the other is electronic. Both point the same way.",
+      "sources": [
+        "os_19-4-nucleophilic-addition-reactions-of-aldehydes-and-ketones"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.primary_amine_product",
+      "topic": "carbonyl_addition",
+      "kind": "typed",
+      "prompt": "A primary amine reacts with a ketone and water is lost. What functional group, containing a C=N bond, forms?",
+      "answer": "Imine",
+      "accepted_answers": [
+        "Imine",
+        "imines",
+        "an imine",
+        "schiff base",
+        "schiff bases",
+        "a schiff base",
+        "ketimine",
+        "ketimines"
+      ],
+      "explanation": "A secondary amine has no second hydrogen on nitrogen to lose, so it gives an enamine instead. Enzymes that use PLP form this C=N group with amino acids.",
+      "sources": [
+        "os_19-8-nucleophilic-addition-of-amines-imine-and-enamine-formation"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.acetal_as_protection",
+      "topic": "carbonyl_addition",
+      "kind": "reveal",
+      "prompt": "Why would a chemist turn a ketone into an acetal before treating the molecule with LiAlH₄, and how is the ketone recovered?",
+      "answer": "The acetal doesn't react with hydrides or bases, so it protects the carbonyl. Aqueous acid turns it back into the ketone.",
+      "explanation": "Two OR groups on one carbon make an acetal. An alcohol and an acid catalyst form it, and the reaction is reversible.",
+      "sources": [
+        "os_19-10-nucleophilic-addition-of-alcohols-acetal-formation"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.ketone_reduction_product",
+      "topic": "carbonyl_addition",
+      "kind": "typed",
+      "prompt": "NaBH₄ reduces a ketone to which class of alcohol?",
+      "answer": "Secondary",
+      "accepted_answers": [
+        "Secondary",
+        "secondary alcohol",
+        "secondary alcohols",
+        "a secondary alcohol",
+        "2°",
+        "2 °",
+        "2",
+        "2° alcohol",
+        "2° alcohols"
+      ],
+      "explanation": "The reagent delivers hydride to the carbonyl carbon. An aldehyde gives a primary alcohol instead.",
+      "sources": [
+        "os_19-7-nucleophilic-addition-of-hydride-and-grignard-reagents-alcohol-formation"
+      ]
+    },
+    {
+      "id": "5d.hydride_reagent_choice",
+      "topic": "carbonyl_addition",
+      "kind": "reveal",
+      "prompt": "How do NaBH₄ and LiAlH₄ differ in which carbonyl compounds they reduce?",
+      "answer": "NaBH₄ reduces aldehydes and ketones but not carboxylic acids, and esters only very slowly. LiAlH₄ reduces all of them.",
+      "explanation": "LiAlH₄ is far more reactive, and it reacts violently with water. Acids and esters end up as primary alcohols.",
+      "sources": [
+        "os_17-4-alcohols-from-carbonyl-compounds-reduction"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.alpha_hydrogen_acidity",
+      "topic": "enolates",
+      "kind": "reveal",
+      "prompt": "Why is a hydrogen on the carbon next to a carbonyl much more acidic than an ordinary C-H?",
+      "answer": "Losing it leaves an enolate, whose negative charge is shared by resonance between the alpha carbon and the oxygen.",
+      "explanation": "Acetone has a pKa near 19, against about 60 for ethane. The enolate is a good nucleophile.",
+      "sources": [
+        "os_22-5-acidity-of-alpha-hydrogen-atoms-enolate-ion-formation"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.favored_tautomer",
+      "topic": "enolates",
+      "kind": "typed",
+      "prompt": "At equilibrium, which tautomer of a simple carbonyl compound such as acetone is far more common?",
+      "answer": "Keto",
+      "accepted_answers": [
+        "Keto",
+        "keto form",
+        "the keto form",
+        "keto tautomer",
+        "the keto tautomer",
+        "the keto",
+        "ketone",
+        "ketone form"
+      ],
+      "explanation": "The other form, the enol, has an OH on a C=C carbon. Tautomers are different compounds in equilibrium, not resonance forms.",
+      "sources": [
+        "os_22-1-keto-enol-tautomerism"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.aldol_new_group",
+      "topic": "enolates",
+      "kind": "typed",
+      "prompt": "In an aldol addition, two aldehydes join. Besides its carbonyl, what functional group does the product have on its beta carbon?",
+      "answer": "Hydroxyl",
+      "accepted_answers": [
+        "Hydroxyl",
+        "hydroxyl group",
+        "a hydroxyl group",
+        "hydroxy",
+        "hydroxy group",
+        "a hydroxy group",
+        "oh",
+        "-oh",
+        "–oh",
+        "oh group",
+        "an oh group",
+        "alcohol",
+        "an alcohol",
+        "alcohol group"
+      ],
+      "explanation": "One molecule's enolate attacks the other's carbonyl carbon. The reaction can run backward, as when aldolase splits a sugar in glycolysis.",
+      "sources": [
+        "os_23-1-carbonyl-condensations-the-aldol-reaction",
+        "os_29-5-catabolism-of-carbohydrates-glycolysis"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.aldol_condensation_product",
+      "topic": "enolates",
+      "kind": "reveal",
+      "prompt": "What usually happens when an aldol product is heated with acid or base?",
+      "answer": "It loses water and forms an alpha,beta-unsaturated aldehyde or ketone.",
+      "explanation": "The new C=C bond is conjugated with the carbonyl. Losing water is what makes this an aldol condensation.",
+      "sources": [
+        "os_23-3-dehydration-of-aldol-products-synthesis-of-enones"
+      ]
+    },
+    {
+      "id": "5d.kinetic_enolate",
+      "topic": "enolates",
+      "kind": "reveal",
+      "prompt": "2-Butanone, CH₃COCH₂CH₃, is treated with LDA at −78 °C. Which enolate mainly forms, and why?",
+      "answer": "The kinetic one, with the double bond toward the less substituted alpha carbon (the CH₃ side). The bulky base takes the most accessible hydrogen, and the step doesn't reverse.",
+      "explanation": "A smaller base at a higher temperature lets the enolates equilibrate. The more substituted, more stable one then wins.",
+      "sources": [
+        "os_22-7-alkylation-of-enolate-ions",
+        "lt_12.05",
+        "wp_Enolate"
+      ]
+    },
+    {
+      "id": "5d.alcohol_boiling_point",
+      "topic": "alcohols",
+      "kind": "reveal",
+      "prompt": "Why does 1-propanol boil almost 100 °C higher than butane, which has a similar mass?",
+      "answer": "Alcohol molecules hydrogen-bond to each other through their OH groups. Butane has only dispersion forces.",
+      "explanation": "Carboxylic acids boil higher still, because two molecules can pair up through two hydrogen bonds.",
+      "sources": [
+        "os_17-2-properties-of-alcohols-and-phenols",
+        "os_20-2-structure-and-properties-of-carboxylic-acids"
+      ]
+    },
+    {
+      "id": "5d.mild_oxidation_product",
+      "topic": "alcohol_reactions",
+      "kind": "typed",
+      "prompt": "A primary alcohol is treated with a mild oxidant such as PCC or Dess-Martin periodinane. What functional group forms?",
+      "answer": "Aldehyde",
+      "accepted_answers": [
+        "Aldehyde",
+        "aldehydes",
+        "an aldehyde",
+        "cho",
+        "-cho",
+        "–cho",
+        "rcho"
+      ],
+      "explanation": "These reagents stop after one step. A secondary alcohol gives a ketone.",
+      "sources": [
+        "os_17-7-oxidation-of-alcohols",
+        "lt_pcc",
+        "wp_Pyridinium_chlorochromate"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.strong_oxidation_product",
+      "topic": "alcohol_reactions",
+      "kind": "typed",
+      "prompt": "A primary alcohol is heated with a strong oxidant such as aqueous KMnO₄. What functional group is it converted to?",
+      "answer": "Carboxylic acid",
+      "accepted_answers": [
+        "Carboxylic acid",
+        "carboxylic acids",
+        "a carboxylic acid",
+        "carboxyl",
+        "carboxyl group",
+        "carboxylate",
+        "carboxylic acid group",
+        "cooh",
+        "-cooh",
+        "–cooh",
+        "rcooh",
+        "co2h",
+        "-co2h",
+        "rco2h",
+        "carboxylate ion",
+        "carboxylate salt",
+        "rcoo-",
+        "coo-",
+        "-coo-"
+      ],
+      "explanation": "It passes through an aldehyde, which is oxidized too quickly to collect. Under basic conditions the product stays a carboxylate until acid is added.",
+      "sources": [
+        "os_17-7-oxidation-of-alcohols"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.oxidation_resistant_alcohol",
+      "topic": "alcohol_reactions",
+      "kind": "typed",
+      "prompt": "Which class of alcohol does not react with most oxidizing agents?",
+      "answer": "Tertiary",
+      "accepted_answers": [
+        "Tertiary",
+        "3°",
+        "3 °",
+        "3",
+        "tertiary alcohol",
+        "tertiary alcohols",
+        "3° alcohol",
+        "3° alcohols",
+        "a tertiary alcohol"
+      ],
+      "explanation": "Oxidation needs a hydrogen on the carbon that holds the OH, and this carbon has none.",
+      "sources": [
+        "os_17-7-oxidation-of-alcohols",
+        "os_17-10-reactions-of-phenols"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.why_tosylate",
+      "topic": "alcohol_reactions",
+      "kind": "reveal",
+      "prompt": "Why turn an alcohol into a tosylate before a substitution reaction?",
+      "answer": "Hydroxide is a poor leaving group. Tosylate is a good one.",
+      "explanation": "Making the tosylate breaks only the O-H bond, so the carbon keeps its configuration. The later SN2 step then inverts it.",
+      "sources": [
+        "os_17-6-reactions-of-alcohols"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.sn2_stereochemistry",
+      "topic": "alcohol_reactions",
+      "kind": "typed",
+      "prompt": "What happens to the configuration of a stereocenter that is attacked in an SN2 reaction? Answer with one word.",
+      "answer": "Inversion",
+      "accepted_answers": [
+        "Inversion",
+        "inverted",
+        "inverts",
+        "it inverts",
+        "it is inverted",
+        "it's inverted",
+        "inversion of configuration",
+        "walden inversion",
+        "flips",
+        "flipped",
+        "it flips",
+        "reversed",
+        "invert"
+      ],
+      "explanation": "The nucleophile comes in opposite the leaving group, in a single step. Crowding slows this, so methyl and primary carbons react fastest.",
+      "sources": [
+        "os_11-2-the-sn2-reaction",
+        "os_11-3-characteristics-of-the-sn2-reaction"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.sn1_intermediate",
+      "topic": "alcohol_reactions",
+      "kind": "typed",
+      "prompt": "What reactive intermediate forms in the slow step of an SN1 reaction?",
+      "answer": "Carbocation",
+      "accepted_answers": [
+        "Carbocation",
+        "carbocations",
+        "a carbocation",
+        "carbonium ion",
+        "carbenium ion",
+        "carbo-cation",
+        "carbocation intermediate"
+      ],
+      "explanation": "More substituted carbons form it more easily, so tertiary substrates react fastest. It is flat, so attack from both sides gives a mostly racemic product.",
+      "sources": [
+        "os_11-5-characteristics-of-the-sn1-reaction",
+        "os_11-4-the-sn1-reaction"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.acid_vs_alcohol_acidity",
+      "topic": "carboxylic_acids",
+      "kind": "reveal",
+      "prompt": "Why are carboxylic acids much more acidic than alcohols?",
+      "answer": "The carboxylate ion spreads its negative charge over two equal oxygens by resonance. An alkoxide keeps the charge on one oxygen.",
+      "explanation": "A more stable conjugate base means a stronger acid. Typical pKa values are 4 to 5 for carboxylic acids and about 16 for alcohols.",
+      "sources": [
+        "os_20-2-structure-and-properties-of-carboxylic-acids",
+        "os_17-2-properties-of-alcohols-and-phenols"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.withdrawing_group_acidity",
+      "topic": "carboxylic_acids",
+      "kind": "reveal",
+      "prompt": "Why is trifluoroacetic acid a much stronger acid than acetic acid?",
+      "answer": "Its fluorines pull electron density away from the carboxylate, which spreads out and stabilizes the negative charge.",
+      "explanation": "This inductive effect weakens with distance, so groups close to the carboxyl matter most.",
+      "sources": [
+        "os_20-4-substituent-effects-on-acidity"
+      ]
+    },
+    {
+      "id": "5d.acids_that_decarboxylate",
+      "topic": "carboxylic_acid_reactions",
+      "kind": "reveal",
+      "prompt": "What structural feature lets a carboxylic acid lose CO₂ easily when heated?",
+      "answer": "A second carbonyl on the beta carbon, as in a beta-keto acid or a malonic acid.",
+      "explanation": "That carbonyl lets the electrons shift in a six-membered ring, giving an enol that turns into the keto form. Ordinary carboxylic acids don't do this easily.",
+      "sources": [
+        "os_22-7-alkylation-of-enolate-ions",
+        "web_moc_decarboxylation"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.acid_plus_alcohol_product",
+      "topic": "carboxylic_acid_reactions",
+      "kind": "typed",
+      "prompt": "A carboxylic acid is warmed with an alcohol and a strong acid catalyst. What functional group forms?",
+      "answer": "Ester",
+      "accepted_answers": [
+        "Ester",
+        "esters",
+        "an ester",
+        "ester group"
+      ],
+      "explanation": "This is Fischer esterification, and it also makes water. It is reversible, so extra alcohol or removal of water improves the yield.",
+      "sources": [
+        "os_21-3-reactions-of-carboxylic-acids"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.derivative_reactivity_order",
+      "topic": "acyl_reactivity",
+      "kind": "reveal",
+      "prompt": "Rank these from most to least reactive toward nucleophiles: amide, ester, acid chloride, anhydride.",
+      "answer": "Acid chloride, then anhydride, then ester, then amide.",
+      "explanation": "Each can be made from one that is more reactive, but not directly from one that is less reactive. Thioesters fall between anhydrides and esters.",
+      "sources": [
+        "os_21-2-nucleophilic-acyl-substitution-reactions"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.why_amides_unreactive",
+      "topic": "acyl_reactivity",
+      "kind": "reveal",
+      "prompt": "Why are amides the least reactive of the common carboxylic acid derivatives?",
+      "answer": "The nitrogen shares its lone pair with the carbonyl by resonance, so the carbon is less positive. The nitrogen group is also a poor leaving group.",
+      "explanation": "Amides break down very slowly in water, which helps keep proteins stable. Enzymes, or heat with strong acid or base, speed this up.",
+      "sources": [
+        "os_24-3-basicity-of-amines",
+        "os_21-7-chemistry-of-amides",
+        "wp_Peptide_bond"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.beta_lactam_reactivity",
+      "topic": "acyl_reactivity",
+      "kind": "reveal",
+      "prompt": "Why does the beta-lactam ring of penicillin react much more easily than an ordinary amide?",
+      "answer": "Its four-membered ring is strained, and the strain weakens the amide's resonance. Opening the ring relieves it.",
+      "explanation": "The ring reacts with a bacterial enzyme that builds cell walls and shuts it down.",
+      "sources": [
+        "os_21-7-chemistry-of-amides",
+        "lt_lactam",
+        "wp_Beta-lactam"
+      ]
+    },
+    {
+      "id": "5d.substitution_intermediate",
+      "topic": "acyl_substitution",
+      "kind": "typed",
+      "prompt": "A nucleophile adds to an ester's carbonyl carbon. What shape describes the intermediate that forms before the leaving group departs?",
+      "answer": "Tetrahedral",
+      "accepted_answers": [
+        "Tetrahedral",
+        "tetrahedral intermediate",
+        "a tetrahedral intermediate",
+        "tetrahedron",
+        "tetrahedral shape"
+      ],
+      "explanation": "It then rebuilds the C=O bond and pushes out the leaving group. Aldehydes and ketones don't have such a leaving group, so nucleophiles add to them instead of replacing a group.",
+      "sources": [
+        "os_21-2-nucleophilic-acyl-substitution-reactions"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.phenol_vs_alcohol_acidity",
+      "topic": "phenols_and_quinones",
+      "kind": "reveal",
+      "prompt": "Why is phenol about a million times more acidic than an ordinary alcohol such as cyclohexanol?",
+      "answer": "Its conjugate base, phenoxide, spreads the negative charge into the aromatic ring by resonance.",
+      "explanation": "NaOH is strong enough to remove phenol's proton, so phenol dissolves in aqueous NaOH. Most alcohols are not acidic enough for that.",
+      "sources": [
+        "os_17-2-properties-of-alcohols-and-phenols"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.reduced_quinone",
+      "topic": "phenols_and_quinones",
+      "kind": "typed",
+      "prompt": "What compound forms when both C=O groups of 1,4-benzoquinone are reduced to OH groups?",
+      "answer": "Hydroquinone",
+      "accepted_answers": [
+        "Hydroquinone",
+        "hydroquinones",
+        "a hydroquinone",
+        "quinol",
+        "quinols",
+        "hydro-quinone",
+        "hydroquinol",
+        "1,4-benzenediol",
+        "benzene-1,4-diol",
+        "1,4-dihydroxybenzene",
+        "p-dihydroxybenzene",
+        "p-benzenediol",
+        "p-hydroquinone",
+        "para-hydroquinone",
+        "1,4-hydroquinone",
+        "benzoquinol",
+        "para-dihydroxybenzene",
+        "para-benzenediol"
+      ],
+      "explanation": "The change is easily reversed, so quinones can carry electrons. Coenzyme Q uses the same chemistry in mitochondria.",
+      "sources": [
+        "os_17-10-reactions-of-phenols",
+        "wp_Hydroquinone"
+      ]
+    },
+    {
+      "id": "5d.aromatic_electron_rule",
+      "topic": "aromatic_heterocycles",
+      "kind": "typed",
+      "prompt": "In terms of n, how many pi electrons must a flat, fully conjugated ring have to be aromatic?",
+      "answer": "4n + 2",
+      "accepted_answers": [
+        "4n + 2",
+        "4n+2",
+        "4n +2",
+        "4n+ 2",
+        "(4n + 2)",
+        "(4n+2)",
+        "2 + 4n",
+        "2+4n",
+        "4n + 2 electrons",
+        "4n+2 electrons",
+        "4n + 2 pi electrons",
+        "4n+2 pi electrons",
+        "4n plus 2"
+      ],
+      "explanation": "Here n is 0, 1, 2 and so on, giving 2, 6, 10 and up. Benzene has 6. This is Hückel's rule.",
+      "sources": [
+        "os_15-3-aromaticity-and-the-huckel-4n-2-rule"
+      ],
+      "core": true
+    },
+    {
+      "id": "5d.pyridine_vs_pyrrole_basicity",
+      "topic": "aromatic_heterocycles",
+      "kind": "reveal",
+      "prompt": "Why is pyridine much more basic than pyrrole, though both are aromatic rings with one nitrogen?",
+      "answer": "Pyridine's lone pair lies outside the pi system, so it can take a proton. Pyrrole's lone pair is part of the six aromatic electrons.",
+      "explanation": "Protonating pyrrole's nitrogen would destroy its aromaticity. Histidine's ring has one nitrogen of each kind.",
+      "sources": [
+        "os_15-5-aromatic-heterocycles-pyridine-and-pyrrole",
+        "os_24-9-heterocyclic-amines"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "5d.name_functional_groups",
+      "topic": "acid_derivatives",
+      "description": "Drawn ester, amide, anhydride, acid chloride, lactone, lactam and thioester groups, for naming."
+    },
+    {
+      "id": "5d.imine_enamine_acetal",
+      "topic": "carbonyl_addition",
+      "description": "Drawn hemiacetal, acetal, imine, enamine and cyanohydrin, for matching each to its reagents."
+    },
+    {
+      "id": "5d.aldol_carbons",
+      "topic": "enolates",
+      "description": "An aldol product to split back into its two starting carbonyl compounds."
+    },
+    {
+      "id": "5d.acyl_substitution_steps",
+      "topic": "acyl_substitution",
+      "description": "The two-step mechanism of ester hydrolysis in base with curved arrows, for putting in order."
+    },
+    {
+      "id": "5d.heterocycle_lone_pairs",
+      "topic": "aromatic_heterocycles",
+      "description": "Pyridine, pyrrole and imidazole with lone pairs marked, for counting pi electrons and finding the basic nitrogen."
+    },
+    {
+      "id": "5d.phospholipid_and_sphingolipid",
+      "topic": "structural_lipids",
+      "description": "A glycerophospholipid and a sphingomyelin side by side, for finding the backbone, tails and head group."
+    }
+  ]
+}

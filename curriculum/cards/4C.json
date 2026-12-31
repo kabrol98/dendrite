@@ -1,0 +1,811 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "4C",
+  "conventions": [
+    "Current means conventional current, the direction positive charge would move, unless a card says electrons.",
+    "Cell potentials use standard reduction potentials for both electrodes: E°cell = E°cathode − E°anode."
+  ],
+  "sources": [
+    {
+      "id": "os_17-2-galvanic-cells",
+      "title": "Chemistry 2e, 17.2 Galvanic Cells (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells"
+    },
+    {
+      "id": "os_17-3-electrode-and-cell-potentials",
+      "title": "Chemistry 2e, 17.3 Electrode and Cell Potentials (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
+    },
+    {
+      "id": "os_17-4-potential-free-energy-and-equilibrium",
+      "title": "Chemistry 2e, 17.4 Potential, Free Energy, and Equilibrium (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium"
+    },
+    {
+      "id": "os_17-5-batteries-and-fuel-cells",
+      "title": "Chemistry 2e, 17.5 Batteries and Fuel Cells (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells"
+    },
+    {
+      "id": "os_17-7-electrolysis",
+      "title": "Chemistry 2e, 17.7 Electrolysis (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis"
+    },
+    {
+      "id": "os_18-1-static-electricity-and-charge-conservation-of-charge",
+      "title": "College Physics 2e, 18.1 Static Electricity and Charge: Conservation of Charge (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-1-static-electricity-and-charge-conservation-of-charge"
+    },
+    {
+      "id": "os_18-3-coulombs-law",
+      "title": "College Physics 2e, 18.3 Coulomb’s Law (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-3-coulombs-law"
+    },
+    {
+      "id": "os_18-4-electric-field-concept-of-a-field-revisited",
+      "title": "College Physics 2e, 18.4 Electric Field: Concept of a Field Revisited (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited"
+    },
+    {
+      "id": "os_18-5-electric-field-lines-multiple-charges",
+      "title": "College Physics 2e, 18.5 Electric Field Lines: Multiple Charges (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-5-electric-field-lines-multiple-charges"
+    },
+    {
+      "id": "os_18-7-conductors-and-electric-fields-in-static-equilibrium",
+      "title": "College Physics 2e, 18.7 Conductors and Electric Fields in Static Equilibrium (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-7-conductors-and-electric-fields-in-static-equilibrium"
+    },
+    {
+      "id": "os_19-1-electric-potential-energy-potential-difference",
+      "title": "College Physics 2e, 19.1 Electric Potential Energy: Potential Difference (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-1-electric-potential-energy-potential-difference"
+    },
+    {
+      "id": "os_19-3-electrical-potential-due-to-a-point-charge",
+      "title": "College Physics 2e, 19.3 Electrical Potential Due to a Point Charge (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-3-electrical-potential-due-to-a-point-charge"
+    },
+    {
+      "id": "os_19-4-equipotential-lines",
+      "title": "College Physics 2e, 19.4 Equipotential Lines (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-4-equipotential-lines"
+    },
+    {
+      "id": "os_19-5-capacitors-and-dielectrics",
+      "title": "College Physics 2e, 19.5 Capacitors and Dielectrics (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics"
+    },
+    {
+      "id": "os_19-6-capacitors-in-series-and-parallel",
+      "title": "College Physics 2e, 19.6 Capacitors in Series and Parallel (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-6-capacitors-in-series-and-parallel"
+    },
+    {
+      "id": "os_19-7-energy-stored-in-capacitors",
+      "title": "College Physics 2e, 19.7 Energy Stored in Capacitors (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-7-energy-stored-in-capacitors"
+    },
+    {
+      "id": "os_20-1-current",
+      "title": "College Physics 2e, 20.1 Current (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/20-1-current"
+    },
+    {
+      "id": "os_20-3-resistance-and-resistivity",
+      "title": "College Physics 2e, 20.3 Resistance and Resistivity (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/20-3-resistance-and-resistivity"
+    },
+    {
+      "id": "os_20-4-electric-power-and-energy",
+      "title": "College Physics 2e, 20.4 Electric Power and Energy (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy"
+    },
+    {
+      "id": "os_21-1-resistors-in-series-and-parallel",
+      "title": "College Physics 2e, 21.1 Resistors in Series and Parallel (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel"
+    },
+    {
+      "id": "os_21-2-electromotive-force-terminal-voltage",
+      "title": "College Physics 2e, 21.2 Electromotive Force: Terminal Voltage (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-2-electromotive-force-terminal-voltage"
+    },
+    {
+      "id": "os_21-3-kirchhoffs-rules",
+      "title": "College Physics 2e, 21.3 Kirchhoff’s Rules (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-3-kirchhoffs-rules"
+    },
+    {
+      "id": "os_22-4-magnetic-field-strength-force-on-a-moving-charge-in-a-magnetic-field",
+      "title": "College Physics 2e, 22.4 Magnetic Field Strength: Force on a Moving Charge in a Magnetic Field (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-4-magnetic-field-strength-force-on-a-moving-charge-in-a-magnetic-field"
+    },
+    {
+      "id": "os_22-5-force-on-a-moving-charge-in-a-magnetic-field-examples-and-applications",
+      "title": "College Physics 2e, 22.5 Force on a Moving Charge in a Magnetic Field: Examples and Applications (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-5-force-on-a-moving-charge-in-a-magnetic-field-examples-and-applications"
+    },
+    {
+      "id": "wp_Resistivity",
+      "title": "Electrical resistivity and conductivity (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity"
+    },
+    {
+      "id": "lt_cell_conventions",
+      "title": "Electrochemical Cell Conventions (LibreTexts)",
+      "url": "https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Supplemental_Modules_(Analytical_Chemistry)/Electrochemistry/Voltaic_Cells/Electrochemical_Cell_Conventions"
+    },
+    {
+      "id": "lt_electrolytic_cells",
+      "title": "Electrolytic Cells (LibreTexts)",
+      "url": "https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Supplemental_Modules_(Analytical_Chemistry)/Electrochemistry/Electrolytic_Cells"
+    },
+    {
+      "id": "lt_up2_9.4",
+      "title": "University Physics II, 9.4: Resistivity and Resistance (LibreTexts)",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_(OpenStax)/09%3A_Current_and_Resistance/9.04%3A_Resistivity_and_Resistance"
+    },
+    {
+      "id": "wp_Electrolytic_cell",
+      "title": "Electrolytic cell (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Electrolytic_cell"
+    },
+    {
+      "id": "wp_Galvanic_cell",
+      "title": "Galvanic cell (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Galvanic_cell"
+    }
+  ],
+  "cards": [
+    {
+      "id": "4c.coulomb_scaling",
+      "topic": "electrostatics",
+      "kind": "typed",
+      "prompt": "The distance between two point charges is cut in half. By what factor does the electric force between them increase?",
+      "answer": "4",
+      "accepted_answers": [
+        "4",
+        "four",
+        "4x",
+        "4×",
+        "x4",
+        "×4",
+        "4 times",
+        "four times",
+        "factor of 4",
+        "a factor of 4",
+        "factor of four",
+        "a factor of four",
+        "fourfold",
+        "4-fold",
+        "four-fold",
+        "quadruples",
+        "it quadruples",
+        "by a factor of 4",
+        "by a factor of four",
+        "4 times as much",
+        "four times as much",
+        "4 times greater",
+        "four times greater",
+        "4 times larger",
+        "four times larger",
+        "4 times more",
+        "4 times bigger",
+        "four times bigger",
+        "four times more",
+        "increases by a factor of 4",
+        "increases by a factor of four",
+        "quadrupled",
+        "it quadrupled"
+      ],
+      "explanation": "Coulomb's law is F = k|q₁q₂|/r², so halving r multiplies the force by 2² = 4. Like charges repel and unlike charges attract.",
+      "sources": [
+        "os_18-3-coulombs-law",
+        "os_18-1-static-electricity-and-charge-conservation-of-charge"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.field_line_direction",
+      "topic": "electric_fields",
+      "kind": "reveal",
+      "prompt": "Which way do electric field lines point near a positive charge, and near a negative charge?",
+      "answer": "Outward from the positive charge, inward to the negative one.",
+      "explanation": "The field shows the force direction on a positive test charge. Where the lines are closer together, the field is stronger.",
+      "sources": [
+        "os_18-5-electric-field-lines-multiple-charges"
+      ]
+    },
+    {
+      "id": "4c.electron_in_field",
+      "topic": "electric_fields",
+      "kind": "reveal",
+      "prompt": "An electron is released from rest in an electric field. Which way does it accelerate, and does it move to higher or lower potential?",
+      "answer": "Opposite to the field, toward higher potential.",
+      "explanation": "F = qE, and the electron's charge is negative, so the force is opposite to E. The field points from high to low potential, so the electron goes the other way and its potential energy falls.",
+      "sources": [
+        "os_18-4-electric-field-concept-of-a-field-revisited"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.field_inside_conductor",
+      "topic": "electric_fields",
+      "kind": "typed",
+      "prompt": "What is the size of the electric field inside the metal of a charged conductor once its charges have stopped moving?",
+      "answer": "Zero",
+      "accepted_answers": [
+        "Zero",
+        "0",
+        "none",
+        "0 N/C",
+        "zero N/C",
+        "0 V/m",
+        "no field",
+        "there is no field"
+      ],
+      "explanation": "If there were a field, the free charges would still be moving. Any excess charge sits on the surface.",
+      "sources": [
+        "os_18-7-conductors-and-electric-fields-in-static-equilibrium"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.volt_definition",
+      "topic": "electrostatics",
+      "kind": "typed",
+      "prompt": "Which unit equals one joule per coulomb?",
+      "answer": "Volt",
+      "accepted_answers": [
+        "Volt",
+        "volts",
+        "V",
+        "the volt",
+        "a volt",
+        "1 volt",
+        "1 V",
+        "one volt"
+      ],
+      "explanation": "Electric potential is potential energy per unit charge, so moving charge q through a potential difference ΔV changes its energy by qΔV.",
+      "sources": [
+        "os_19-1-electric-potential-energy-potential-difference"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.field_vs_potential_distance",
+      "topic": "electric_fields",
+      "kind": "reveal",
+      "prompt": "For a point charge, how do the electric field and the electric potential change with distance r, and which one is a vector?",
+      "answer": "The field's strength falls as 1/r² and it is a vector. The potential falls in size as 1/r and it is a scalar.",
+      "explanation": "E = k|Q|/r² and V = kQ/r. Fields from several charges add as vectors; potentials add as signed numbers.",
+      "sources": [
+        "os_19-3-electrical-potential-due-to-a-point-charge",
+        "os_18-4-electric-field-concept-of-a-field-revisited"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.equipotential_work",
+      "topic": "electrostatics",
+      "kind": "typed",
+      "prompt": "How much work, in joules, does it take to move a charge at constant speed from one point to another on the same equipotential line?",
+      "answer": "0",
+      "accepted_answers": [
+        "0",
+        "zero",
+        "none",
+        "0 J",
+        "zero J",
+        "0 joules",
+        "zero joules",
+        "no work"
+      ],
+      "explanation": "W = qΔV, and ΔV is zero along the line. Equipotential lines cross electric field lines at right angles.",
+      "sources": [
+        "os_19-4-equipotential-lines"
+      ]
+    },
+    {
+      "id": "4c.conventional_current",
+      "topic": "current_and_voltage",
+      "kind": "typed",
+      "prompt": "Electrons in a horizontal wire drift to the left. In which direction is the conventional current?",
+      "answer": "Right",
+      "accepted_answers": [
+        "Right",
+        "to the right",
+        "the right",
+        "rightward",
+        "rightwards",
+        "toward the right",
+        "towards the right",
+        "right-hand direction",
+        "left to right",
+        "from left to right"
+      ],
+      "explanation": "Conventional current points the way positive charge would move, which is opposite to the electrons. One ampere is one coulomb per second.",
+      "sources": [
+        "os_20-1-current"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.power_current_scaling",
+      "topic": "current_and_voltage",
+      "kind": "typed",
+      "prompt": "The current through a fixed resistor doubles. By what factor does the power it gives off increase?",
+      "answer": "4",
+      "accepted_answers": [
+        "4",
+        "four",
+        "4x",
+        "4×",
+        "x4",
+        "×4",
+        "4 times",
+        "four times",
+        "factor of 4",
+        "a factor of 4",
+        "factor of four",
+        "a factor of four",
+        "fourfold",
+        "4-fold",
+        "four-fold",
+        "quadruples",
+        "it quadruples",
+        "by a factor of 4",
+        "by a factor of four",
+        "4 times as much",
+        "four times as much",
+        "4 times greater",
+        "four times greater",
+        "4 times larger",
+        "four times larger",
+        "4 times more",
+        "4 times bigger",
+        "four times bigger",
+        "four times more",
+        "increases by a factor of 4",
+        "increases by a factor of four",
+        "quadrupled",
+        "it quadrupled"
+      ],
+      "explanation": "P = IV, and Ohm's law is V = IR, so P = I²R = V²/R. Doubling the current also doubles the voltage across the resistor.",
+      "sources": [
+        "os_20-4-electric-power-and-energy"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.terminal_voltage",
+      "topic": "current_and_voltage",
+      "kind": "reveal",
+      "prompt": "Why is a battery's terminal voltage lower than its emf while it is supplying current?",
+      "answer": "Some voltage is lost across the battery's own internal resistance: V = emf − Ir.",
+      "explanation": "Here I is the current and r is the internal resistance. With no current flowing, the terminal voltage equals the emf.",
+      "sources": [
+        "os_21-2-electromotive-force-terminal-voltage"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.kirchhoff_conservation",
+      "topic": "current_and_voltage",
+      "kind": "reveal",
+      "prompt": "Which conservation law is behind each of Kirchhoff's rules, the junction rule and the loop rule?",
+      "answer": "The junction rule: conservation of charge. The loop rule: conservation of energy.",
+      "explanation": "Current into a junction equals current out. Around any closed loop, the voltage gains and drops add to zero.",
+      "sources": [
+        "os_21-3-kirchhoffs-rules"
+      ]
+    },
+    {
+      "id": "4c.wire_radius_resistance",
+      "topic": "resistance",
+      "kind": "typed",
+      "prompt": "A wire is replaced by one of the same metal and length with twice the radius. What fraction of the original resistance does it have?",
+      "answer": "1/4",
+      "accepted_answers": [
+        "1/4",
+        "¼",
+        "one fourth",
+        "one-fourth",
+        "a fourth",
+        "one quarter",
+        "one-quarter",
+        "a quarter",
+        "quarter",
+        "0.25",
+        ".25",
+        "25%",
+        "25 percent",
+        "1/4 of the original",
+        "one fourth of the original",
+        "one quarter of the original",
+        "a quarter of the original",
+        "1/4th",
+        "1/4 as much",
+        "1/4 as large",
+        "one fourth as much",
+        "one quarter as much",
+        "a quarter as much",
+        "1 out of 4",
+        "decreases by a factor of 4",
+        "decreases by a factor of four"
+      ],
+      "explanation": "R = ρL/A, where ρ is resistivity. Doubling the radius makes the cross-sectional area 2² = 4 times as large.",
+      "sources": [
+        "os_20-3-resistance-and-resistivity"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.series_vs_parallel",
+      "topic": "resistance",
+      "kind": "reveal",
+      "prompt": "What is the same for every resistor in a series group, and what is the same for every resistor in a parallel group?",
+      "answer": "Series: the same current. Parallel: the same voltage.",
+      "explanation": "In series the voltages add up. In parallel the currents add up, and the largest current goes through the smallest resistance.",
+      "sources": [
+        "os_21-1-resistors-in-series-and-parallel"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.parallel_resistors_calc",
+      "topic": "resistance",
+      "kind": "typed",
+      "prompt": "A 3 Ω resistor and a 6 Ω resistor are connected in parallel. What is their combined resistance, in ohms?",
+      "answer": "2",
+      "accepted_answers": [
+        "2",
+        "2 Ω",
+        "two",
+        "2 ohms",
+        "two ohms",
+        "2.0",
+        "2.0 Ω",
+        "2Ω",
+        "2 ohm"
+      ],
+      "explanation": "1/R = 1/3 + 1/6 = 1/2, so R = 2 Ω. A parallel group always has less resistance than its smallest resistor. In series they would add to 9 Ω.",
+      "sources": [
+        "os_21-1-resistors-in-series-and-parallel"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.conductivity_name",
+      "topic": "resistance",
+      "kind": "typed",
+      "prompt": "What is the reciprocal of a material's resistivity called?",
+      "answer": "Conductivity",
+      "accepted_answers": [
+        "Conductivity",
+        "electrical conductivity",
+        "the conductivity",
+        "electric conductivity",
+        "σ",
+        "conductivity (σ)",
+        "specific conductance",
+        "its conductivity",
+        "its electrical conductivity"
+      ],
+      "explanation": "Both belong to the material, not to the size or shape of a sample. A metal's resistivity rises as it warms, so its conductivity falls.",
+      "sources": [
+        "os_20-3-resistance-and-resistivity",
+        "wp_Resistivity",
+        "lt_up2_9.4"
+      ]
+    },
+    {
+      "id": "4c.capacitance_changes",
+      "topic": "capacitors",
+      "kind": "reveal",
+      "prompt": "Name three changes to a parallel-plate capacitor that increase its capacitance.",
+      "answer": "Larger plates, a smaller gap between them, or a dielectric (insulator) in the gap.",
+      "explanation": "C = κε₀A/d, where κ is the dielectric constant, A is the plate area and d is the gap. Capacitance is charge stored per volt: C = Q/V.",
+      "sources": [
+        "os_19-5-capacitors-and-dielectrics"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.series_capacitors_calc",
+      "topic": "capacitors",
+      "kind": "typed",
+      "prompt": "A pair of 4 µF capacitors is connected in series. What is their combined capacitance, in µF?",
+      "answer": "2",
+      "accepted_answers": [
+        "2",
+        "2 µF",
+        "two",
+        "2 microfarads",
+        "2.0",
+        "2.0 µF",
+        "2 μF",
+        "2 uF",
+        "two microfarads",
+        "2µF"
+      ],
+      "explanation": "Capacitors combine the opposite way to resistors. In series 1/C = 1/4 + 1/4 = 1/2, so C = 2 µF. In parallel they would add to 8 µF.",
+      "sources": [
+        "os_19-6-capacitors-in-series-and-parallel"
+      ]
+    },
+    {
+      "id": "4c.capacitor_energy_scaling",
+      "topic": "capacitors",
+      "kind": "typed",
+      "prompt": "The voltage across a fixed capacitor doubles. By what factor does its stored energy increase?",
+      "answer": "4",
+      "accepted_answers": [
+        "4",
+        "four",
+        "4x",
+        "4×",
+        "x4",
+        "×4",
+        "4 times",
+        "four times",
+        "factor of 4",
+        "a factor of 4",
+        "factor of four",
+        "a factor of four",
+        "fourfold",
+        "4-fold",
+        "four-fold",
+        "quadruples",
+        "it quadruples",
+        "by a factor of 4",
+        "by a factor of four",
+        "4 times as much",
+        "four times as much",
+        "4 times greater",
+        "four times greater",
+        "4 times larger",
+        "four times larger",
+        "4 times more",
+        "4 times bigger",
+        "four times bigger",
+        "four times more",
+        "increases by a factor of 4",
+        "increases by a factor of four",
+        "quadrupled",
+        "it quadrupled"
+      ],
+      "explanation": "Energy = ½CV², which also equals ½QV and Q²/(2C). Doubling the voltage doubles the charge as well.",
+      "sources": [
+        "os_19-7-energy-stored-in-capacitors"
+      ]
+    },
+    {
+      "id": "4c.parallel_motion_force",
+      "topic": "magnetism",
+      "kind": "typed",
+      "prompt": "A proton moves parallel to a magnetic field. What is the size of the magnetic force on it?",
+      "answer": "Zero",
+      "accepted_answers": [
+        "Zero",
+        "0",
+        "none",
+        "0 N",
+        "zero N",
+        "0 newtons",
+        "zero newtons",
+        "no force",
+        "there is no force"
+      ],
+      "explanation": "F = qvB sin θ. The angle θ is measured from the field to the velocity. The force is greatest at 90° and zero for a charge at rest.",
+      "sources": [
+        "os_22-4-magnetic-field-strength-force-on-a-moving-charge-in-a-magnetic-field"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.magnetic_force_no_work",
+      "topic": "magnetism",
+      "kind": "reveal",
+      "prompt": "A charged particle moves at right angles to a magnetic field with no other forces. Why does its direction change but not its speed?",
+      "answer": "The magnetic force is always perpendicular to its velocity, so it does no work.",
+      "explanation": "With no work done, kinetic energy stays constant. In a uniform field it travels in a circle of radius r = mv/(|q|B).",
+      "sources": [
+        "os_22-5-force-on-a-moving-charge-in-a-magnetic-field-examples-and-applications"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.right_hand_rule_direction",
+      "topic": "magnetism",
+      "kind": "typed",
+      "prompt": "A proton moves to the right across this page, through a magnetic field pointing into the page. In which direction along the page is the magnetic force?",
+      "answer": "Up",
+      "accepted_answers": [
+        "Up",
+        "upward",
+        "upwards",
+        "toward the top",
+        "toward the top of the page",
+        "towards the top of the page",
+        "to the top of the page",
+        "up the page",
+        "+y",
+        "north",
+        "positive y",
+        "upward on the page",
+        "upwards on the page",
+        "to the top",
+        "top of the page",
+        "toward the top of page",
+        "toward the top edge of the page",
+        "+y direction",
+        "positive y direction"
+      ],
+      "explanation": "Point the right thumb along the velocity and the fingers along the field; the palm faces the way the force pushes a positive charge. For an electron, the force would be reversed.",
+      "sources": [
+        "os_22-4-magnetic-field-strength-force-on-a-moving-charge-in-a-magnetic-field"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.oxidation_electrode",
+      "topic": "electrochemistry",
+      "kind": "typed",
+      "prompt": "At which electrode does oxidation occur, in both galvanic and electrolytic cells?",
+      "answer": "Anode",
+      "accepted_answers": [
+        "Anode",
+        "the anode",
+        "at the anode",
+        "anodes",
+        "an anode"
+      ],
+      "explanation": "Reduction occurs at the cathode. These definitions hold for every electrochemical cell, even though the electrodes' signs switch.",
+      "sources": [
+        "os_17-2-galvanic-cells"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.nonspontaneous_cell",
+      "topic": "electrolytic_cells",
+      "kind": "typed",
+      "prompt": "Which type of electrochemical cell uses an outside voltage to drive a nonspontaneous reaction?",
+      "answer": "Electrolytic cell",
+      "accepted_answers": [
+        "Electrolytic cell",
+        "electrolytic",
+        "an electrolytic cell",
+        "electrolytic cells",
+        "electrolysis cell",
+        "an electrolysis cell",
+        "electrolytical cell"
+      ],
+      "explanation": "The reaction has a positive ΔG and a negative cell potential. A galvanic cell is the reverse: its reaction is spontaneous and supplies electrical energy.",
+      "sources": [
+        "os_17-7-electrolysis",
+        "os_17-2-galvanic-cells"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.electrode_signs",
+      "topic": "electrolytic_cells",
+      "kind": "reveal",
+      "prompt": "What is the sign of the anode in a galvanic cell, and in an electrolytic cell?",
+      "answer": "Negative in a galvanic cell; positive in an electrolytic cell.",
+      "explanation": "In a galvanic cell the oxidation leaves electrons on the anode. In an electrolytic cell the outside source pulls electrons away from it. The cathode has the opposite sign in each.",
+      "sources": [
+        "os_17-5-batteries-and-fuel-cells",
+        "wp_Electrolytic_cell",
+        "lt_electrolytic_cells"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.electroplating_amount",
+      "topic": "electrolytic_cells",
+      "kind": "reveal",
+      "prompt": "How do you find the moles of metal plated from a current I flowing for time t, if each ion gains n electrons?",
+      "answer": "Moles of metal = It/(nF), where F is Faraday's constant.",
+      "explanation": "It is the total charge, and dividing by F (about 96,500 C per mole of electrons) gives moles of electrons. Plating 1 mol of Cu from Cu²⁺ takes 2 mol of electrons.",
+      "sources": [
+        "os_17-7-electrolysis",
+        "os_17-4-potential-free-energy-and-equilibrium"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.electron_flow_direction",
+      "topic": "galvanic_cells",
+      "kind": "typed",
+      "prompt": "In the outside circuit of a galvanic cell, electrons flow toward which electrode?",
+      "answer": "Cathode",
+      "accepted_answers": [
+        "Cathode",
+        "the cathode",
+        "to the cathode",
+        "toward the cathode",
+        "towards the cathode",
+        "from anode to cathode",
+        "from the anode to the cathode",
+        "anode to cathode",
+        "positive electrode",
+        "the positive electrode",
+        "the positive cathode",
+        "the cathode (positive)"
+      ],
+      "explanation": "Oxidation at the anode releases electrons, and reduction at the cathode uses them. Conventional current runs the opposite way.",
+      "sources": [
+        "os_17-2-galvanic-cells",
+        "wp_Galvanic_cell",
+        "lt_cell_conventions"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.salt_bridge_job",
+      "topic": "galvanic_cells",
+      "kind": "reveal",
+      "prompt": "What does the salt bridge do in a galvanic cell?",
+      "answer": "It lets ions move between the half-cells, which keeps each solution electrically neutral.",
+      "explanation": "Without it, positive charge would build up at the anode side and negative charge at the cathode side, and the current would stop. Its ions don't take part in the cell reaction.",
+      "sources": [
+        "os_17-2-galvanic-cells"
+      ]
+    },
+    {
+      "id": "4c.cell_potential_calc",
+      "topic": "galvanic_cells",
+      "kind": "typed",
+      "prompt": "Standard reduction potentials are +0.80 V for Ag⁺/Ag and −0.76 V for Zn²⁺/Zn. What is E° for a galvanic cell made from them, in volts?",
+      "answer": "1.56",
+      "accepted_answers": [
+        "1.56",
+        "1.56 V",
+        "+1.56",
+        "+1.56 V",
+        "1.56 volts",
+        "+1.56 volts"
+      ],
+      "explanation": "E°cell = E°cathode − E°anode = 0.80 − (−0.76) = 1.56 V. Don't double the silver value when balancing electrons. A positive result means spontaneous under standard conditions.",
+      "sources": [
+        "os_17-3-electrode-and-cell-potentials"
+      ],
+      "core": true
+    },
+    {
+      "id": "4c.recharging_cell_type",
+      "topic": "batteries",
+      "kind": "reveal",
+      "prompt": "While a rechargeable battery is being charged, is it working as a galvanic cell or the other type, and why?",
+      "answer": "As an electrolytic cell, because an outside source drives its discharge reaction in reverse.",
+      "explanation": "While it supplies current it works as a galvanic cell. Batteries that can be recharged are called secondary cells; those that can't are primary cells.",
+      "sources": [
+        "os_17-7-electrolysis",
+        "os_17-5-batteries-and-fuel-cells"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "4c.circuit_combinations",
+      "topic": "resistance",
+      "description": "A circuit with series and parallel resistors, for finding total resistance, currents and voltage drops."
+    },
+    {
+      "id": "4c.right_hand_rule",
+      "topic": "magnetism",
+      "description": "Velocity, magnetic field and force arrows for a positive and a negative charge."
+    },
+    {
+      "id": "4c.galvanic_cell",
+      "topic": "galvanic_cells",
+      "description": "A zinc-copper cell, for labeling anode, cathode, signs, electron flow and salt bridge."
+    }
+  ]
+}

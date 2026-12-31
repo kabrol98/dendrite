@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "6C",
+  "conventions": [
+    "Theories of emotion are described as their authors proposed them. None is presented as settled fact."
+  ],
+  "sources": [
+    {
+      "id": "os_10-4-emotion",
+      "title": "Psychology 2e, 10.4 Emotion (OpenStax)",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-4-emotion"
+    },
+    {
+      "id": "os_14-1-what-is-stress",
+      "title": "Psychology 2e, 14.1 What Is Stress? (OpenStax)",
+      "url": "https://openstax.org/books/psychology-2e/pages/14-1-what-is-stress"
+    },
+    {
+      "id": "os_14-3-stress-and-illness",
+      "title": "Psychology 2e, 14.3 Stress and Illness (OpenStax)",
+      "url": "https://openstax.org/books/psychology-2e/pages/14-3-stress-and-illness"
+    },
+    {
+      "id": "os_14-4-regulation-of-stress",
+      "title": "Psychology 2e, 14.4 Regulation of Stress (OpenStax)",
+      "url": "https://openstax.org/books/psychology-2e/pages/14-4-regulation-of-stress"
+    },
+    {
+      "id": "os_17-6-the-adrenal-glands",
+      "title": "Anatomy and Physiology 2e, 17.6 The Adrenal Glands (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands"
+    },
+    {
+      "id": "os_3-4-the-brain-and-spinal-cord",
+      "title": "Psychology 2e, 3.4 The Brain and Spinal Cord",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-4-the-brain-and-spinal-cord"
+    }
+  ],
+  "cards": [
+    {
+      "id": "6c.james_lange_order",
+      "topic": "emotion_theories",
+      "kind": "typed",
+      "prompt": "Which theory says you feel afraid because you notice your body's reaction, such as a racing heart?",
+      "answer": "James-Lange",
+      "accepted_answers": [
+        "James-Lange",
+        "james-lange theory",
+        "james lange",
+        "james lange theory",
+        "the james-lange theory",
+        "james-lange theory of emotion",
+        "james–lange",
+        "james–lange theory",
+        "james lange theory of emotion"
+      ],
+      "explanation": "In this theory, each emotion has its own pattern of body changes. Critics replied that the patterns are too much alike.",
+      "sources": [
+        "os_10-4-emotion"
+      ],
+      "core": true
+    },
+    {
+      "id": "6c.cannon_bard_claim",
+      "topic": "emotion_theories",
+      "kind": "reveal",
+      "prompt": "What does the Cannon-Bard theory say about the timing of arousal and the feeling of emotion?",
+      "answer": "They happen at the same time, and neither causes the other.",
+      "explanation": "James-Lange differs: there, the body's reaction comes first and causes the feeling.",
+      "sources": [
+        "os_10-4-emotion"
+      ],
+      "core": true
+    },
+    {
+      "id": "6c.two_factor_theory",
+      "topic": "emotion_theories",
+      "kind": "typed",
+      "prompt": "Which theory says an emotion comes from arousal plus the label you give it based on the situation?",
+      "answer": "Schachter-Singer",
+      "accepted_answers": [
+        "Schachter-Singer",
+        "schachter-singer theory",
+        "schachter singer",
+        "schachter singer theory",
+        "two-factor theory",
+        "two factor theory",
+        "two-factor",
+        "two factor",
+        "schachter–singer",
+        "schachter–singer theory",
+        "schachter-singer two-factor theory",
+        "two-factor theory of emotion",
+        "two factor theory of emotion",
+        "schachter-singer theory of emotion",
+        "the two-factor theory",
+        "schacter-singer",
+        "schacter singer",
+        "schachter and singer",
+        "the schachter-singer theory",
+        "cognitive arousal theory",
+        "cognitive arousal theory of emotion",
+        "Schachter and Singer theory",
+        "Schachter-Singer two-factor theory of emotion"
+      ],
+      "explanation": "The same pounding heart can feel like fear on a cliff or excitement at a concert. People can even mislabel its cause.",
+      "sources": [
+        "os_10-4-emotion"
+      ],
+      "core": true
+    },
+    {
+      "id": "6c.appraisal_theory_emotion",
+      "topic": "emotion_theories",
+      "kind": "reveal",
+      "prompt": "How does appraisal theory explain why two people feel differently about the same event?",
+      "answer": "Each person judges what the event means for them, and that judgment shapes the emotion.",
+      "explanation": "Lazarus is closely linked with this view. LeDoux and others argue that some fear responses need no thinking first.",
+      "sources": [
+        "os_10-4-emotion"
+      ]
+    },
+    {
+      "id": "6c.fear_structure",
+      "topic": "emotion_biology",
+      "kind": "typed",
+      "prompt": "Which structure in the limbic system is most important for processing fear?",
+      "answer": "Amygdala",
+      "accepted_answers": [
+        "Amygdala",
+        "the amygdala",
+        "amygdalae",
+        "amygdaloid complex",
+        "amygdaloid body"
+      ],
+      "explanation": "It also adds emotional meaning to memories. A fast route from the thalamus reaches it before the cortex has worked out the details.",
+      "sources": [
+        "os_10-4-emotion",
+        "os_3-4-the-brain-and-spinal-cord"
+      ],
+      "core": true
+    },
+    {
+      "id": "6c.expressions_and_culture",
+      "topic": "emotion_biology",
+      "kind": "reveal",
+      "prompt": "Which parts of emotional expression seem similar across cultures, and which vary?",
+      "answer": "Some facial expressions, such as a smile for happiness, are recognized across many cultures. Rules about when it is acceptable to show emotions vary.",
+      "explanation": "Those social rules are called display rules. How universal the expressions are is still debated.",
+      "sources": [
+        "os_10-4-emotion"
+      ],
+      "core": true
+    },
+    {
+      "id": "6c.primary_vs_secondary_appraisal",
+      "topic": "stressors_and_appraisal",
+      "kind": "reveal",
+      "prompt": "What question does each step of stress appraisal answer, primary and secondary?",
+      "answer": "Primary: is this a threat or a challenge to me? Secondary: what can I do to cope with it?",
+      "explanation": "Stress is greatest when the threat seems large and your options seem poor. So the same event can stress one person and not another.",
+      "sources": [
+        "os_14-1-what-is-stress"
+      ],
+      "core": true
+    },
+    {
+      "id": "6c.gas_stages",
+      "topic": "stress_responses",
+      "kind": "reveal",
+      "prompt": "Selye's general adaptation syndrome has three stages. Name them in order.",
+      "answer": "Alarm, resistance, exhaustion.",
+      "explanation": "Alarm is like fight or flight. In exhaustion, the body's reserves run down and illness becomes more likely.",
+      "sources": [
+        "os_14-1-what-is-stress"
+      ],
+      "core": true
+    },
+    {
+      "id": "6c.fast_and_slow_stress",
+      "topic": "stress_responses",
+      "kind": "reveal",
+      "prompt": "The body has a fast and a slow response to stress. Which system and hormone drive each?",
+      "answer": "Fast: the sympathetic nervous system, with epinephrine from the adrenal medulla. Slow: the HPA axis, with cortisol from the adrenal cortex.",
+      "explanation": "Epinephrine raises heart rate within seconds. Cortisol keeps fuel available for longer, but high levels over time can weaken immunity.",
+      "sources": [
+        "os_14-1-what-is-stress",
+        "os_17-6-the-adrenal-glands",
+        "os_14-3-stress-and-illness"
+      ],
+      "core": true
+    },
+    {
+      "id": "6c.coping_types",
+      "topic": "stress_responses",
+      "kind": "reveal",
+      "prompt": "How do problem-focused and emotion-focused coping differ, and when does each fit best?",
+      "answer": "Problem-focused coping changes the cause of the stress and fits things you can control. Emotion-focused coping eases the feelings and fits things you can't.",
+      "explanation": "Making a budget for a debt is problem-focused. Talking with friends after a loss is emotion-focused.",
+      "sources": [
+        "os_14-4-regulation-of-stress"
+      ],
+      "core": true
+    },
+    {
+      "id": "6c.learned_helplessness",
+      "topic": "stress_responses",
+      "kind": "typed",
+      "prompt": "After repeated stress they couldn't control, someone stops trying even when they could change things. What is this called?",
+      "answer": "Learned helplessness",
+      "accepted_answers": [
+        "Learned helplessness",
+        "learnt helplessness",
+        "learned-helplessness"
+      ],
+      "explanation": "Seligman proposed it as one path to depression.",
+      "sources": [
+        "os_14-4-regulation-of-stress"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": []
+}

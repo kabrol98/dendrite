@@ -1,0 +1,975 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "7A",
+  "conventions": [
+    "Disorder names and criteria follow the DSM-5 as the cited textbook gives them.",
+    "Theories are credited to their authors. A card saying what Freud, Maslow or another theorist proposed does not say that the theory is correct."
+  ],
+  "sources": [
+    {
+      "id": "os_3-1-human-genetics",
+      "title": "Psychology 2e, 3.1 Human Genetics",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-1-human-genetics"
+    },
+    {
+      "id": "os_3-2-cells-of-the-nervous-system",
+      "title": "Psychology 2e, 3.2 Cells of the Nervous System",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-2-cells-of-the-nervous-system"
+    },
+    {
+      "id": "os_3-3-parts-of-the-nervous-system",
+      "title": "Psychology 2e, 3.3 Parts of the Nervous System",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-3-parts-of-the-nervous-system"
+    },
+    {
+      "id": "os_3-4-the-brain-and-spinal-cord",
+      "title": "Psychology 2e, 3.4 The Brain and Spinal Cord",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-4-the-brain-and-spinal-cord"
+    },
+    {
+      "id": "os_3-5-the-endocrine-system",
+      "title": "Psychology 2e, 3.5 The Endocrine System",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-5-the-endocrine-system"
+    },
+    {
+      "id": "os_9-3-stages-of-development",
+      "title": "Psychology 2e, 9.3 Stages of Development",
+      "url": "https://openstax.org/books/psychology-2e/pages/9-3-stages-of-development"
+    },
+    {
+      "id": "os_10-1-motivation",
+      "title": "Psychology 2e, 10.1 Motivation",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-1-motivation"
+    },
+    {
+      "id": "os_11-2-freud-and-the-psychodynamic-perspective",
+      "title": "Psychology 2e, 11.2 Freud and the Psychodynamic Perspective",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-2-freud-and-the-psychodynamic-perspective"
+    },
+    {
+      "id": "os_11-4-learning-approaches",
+      "title": "Psychology 2e, 11.4 Learning Approaches",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-4-learning-approaches"
+    },
+    {
+      "id": "os_11-5-humanistic-approaches",
+      "title": "Psychology 2e, 11.5 Humanistic Approaches",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-5-humanistic-approaches"
+    },
+    {
+      "id": "os_11-6-biological-approaches",
+      "title": "Psychology 2e, 11.6 Biological Approaches",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-6-biological-approaches"
+    },
+    {
+      "id": "os_11-7-trait-theorists",
+      "title": "Psychology 2e, 11.7 Trait Theorists",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-7-trait-theorists"
+    },
+    {
+      "id": "os_11-9-personality-assessment",
+      "title": "Psychology 2e, 11.9 Personality Assessment",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-9-personality-assessment"
+    },
+    {
+      "id": "os_12-3-attitudes-and-persuasion",
+      "title": "Psychology 2e, 12.3 Attitudes and Persuasion",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-3-attitudes-and-persuasion"
+    },
+    {
+      "id": "os_15-3-perspectives-on-psychological-disorders",
+      "title": "Psychology 2e, 15.3 Perspectives on Psychological Disorders",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-3-perspectives-on-psychological-disorders"
+    },
+    {
+      "id": "os_15-4-anxiety-disorders",
+      "title": "Psychology 2e, 15.4 Anxiety Disorders",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-4-anxiety-disorders"
+    },
+    {
+      "id": "os_15-5-obsessive-compulsive-and-related-disorders",
+      "title": "Psychology 2e, 15.5 Obsessive-Compulsive and Related Disorders",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-5-obsessive-compulsive-and-related-disorders"
+    },
+    {
+      "id": "os_15-6-trauma-and-stressor-related-disorders",
+      "title": "Psychology 2e, 15.6 Trauma- and Stressor-Related Disorders",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-6-trauma-and-stressor-related-disorders"
+    },
+    {
+      "id": "os_15-7-depressive-bipolar-and-related-disorders",
+      "title": "Psychology 2e, 15.7 Depressive, Bipolar, and Related Disorders",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-7-depressive-bipolar-and-related-disorders"
+    },
+    {
+      "id": "os_15-8-schizophrenia",
+      "title": "Psychology 2e, 15.8 Schizophrenia",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-8-schizophrenia"
+    },
+    {
+      "id": "os_15-9-dissociative-disorders",
+      "title": "Psychology 2e, 15.9 Dissociative Disorders",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-9-dissociative-disorders"
+    },
+    {
+      "id": "os_15-11-personality-disorders",
+      "title": "Psychology 2e, 15.11 Personality Disorders",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-11-personality-disorders"
+    },
+    {
+      "id": "os_35-3-the-central-nervous-system",
+      "title": "Biology 2e, 35.3 The Central Nervous System",
+      "url": "https://openstax.org/books/biology-2e/pages/35-3-the-central-nervous-system"
+    },
+    {
+      "id": "os_35-5-nervous-system-disorders",
+      "title": "Biology 2e, 35.5 Nervous System Disorders",
+      "url": "https://openstax.org/books/biology-2e/pages/35-5-nervous-system-disorders"
+    },
+    {
+      "id": "web_Incentive_theory_of_motivation_EBSCO_Research_Starters",
+      "title": "Incentive theory of motivation (EBSCO Research Starters)",
+      "url": "https://www.ebsco.com/research-starters/psychology/incentive-theory-motivation"
+    },
+    {
+      "id": "web_Somatic_Symptom_and_Related_Disorders",
+      "title": "Somatic Symptom and Related Disorders",
+      "url": "https://csi.pressbooks.pub/introtopsychdisorders/chapter/somatic-symptom-and-related-disorders/"
+    },
+    {
+      "id": "wp_Alzheimer_s_disease",
+      "title": "Alzheimer's disease",
+      "url": "https://en.wikipedia.org/wiki/Alzheimer%27s_disease"
+    },
+    {
+      "id": "wp_Biopsychosocial_model",
+      "title": "Biopsychosocial model",
+      "url": "https://en.wikipedia.org/wiki/Biopsychosocial_model"
+    },
+    {
+      "id": "wp_Bipolar_I_disorder",
+      "title": "Bipolar I disorder",
+      "url": "https://en.wikipedia.org/wiki/Bipolar_I_disorder"
+    },
+    {
+      "id": "wp_Expressive_aphasia",
+      "title": "Expressive aphasia",
+      "url": "https://en.wikipedia.org/wiki/Expressive_aphasia"
+    },
+    {
+      "id": "wp_Heritability",
+      "title": "Heritability",
+      "url": "https://en.wikipedia.org/wiki/Heritability"
+    },
+    {
+      "id": "wp_Maslow_s_hierarchy_of_needs",
+      "title": "Maslow's hierarchy of needs",
+      "url": "https://en.wikipedia.org/wiki/Maslow%27s_hierarchy_of_needs"
+    },
+    {
+      "id": "wp_Motivation",
+      "title": "Motivation",
+      "url": "https://en.wikipedia.org/wiki/Motivation"
+    },
+    {
+      "id": "wp_Overjustification_effect",
+      "title": "Overjustification effect",
+      "url": "https://en.wikipedia.org/wiki/Overjustification_effect"
+    },
+    {
+      "id": "wp_Receptive_aphasia",
+      "title": "Receptive aphasia",
+      "url": "https://en.wikipedia.org/wiki/Receptive_aphasia"
+    },
+    {
+      "id": "wp_Schizophrenia",
+      "title": "Schizophrenia",
+      "url": "https://en.wikipedia.org/wiki/Schizophrenia"
+    },
+    {
+      "id": "wp_Somatic_symptom_disorder",
+      "title": "Somatic symptom disorder",
+      "url": "https://en.wikipedia.org/wiki/Somatic_symptom_disorder"
+    },
+    {
+      "id": "wp_Post-traumatic_stress_disorder",
+      "title": "Post-traumatic stress disorder (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Post-traumatic_stress_disorder"
+    },
+    {
+      "id": "wp_Persistent_depressive_disorder",
+      "title": "Persistent depressive disorder (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Persistent_depressive_disorder"
+    },
+    {
+      "id": "wp_SNRI",
+      "title": "Serotonin-norepinephrine reuptake inhibitor (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Serotonin%E2%80%93norepinephrine_reuptake_inhibitor"
+    },
+    {
+      "id": "wp_Dissociative_identity_disorder",
+      "title": "Dissociative identity disorder (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Dissociative_identity_disorder"
+    },
+    {
+      "id": "web_hm_postmortem",
+      "title": "Postmortem examination of patient H.M.'s brain (Nature Communications, 2014)",
+      "url": "https://www.nature.com/articles/ncomms4122"
+    },
+    {
+      "id": "web_va_dsm5_ptsd",
+      "title": "PTSD and DSM-5 (U.S. Department of Veterans Affairs, National Center for PTSD)",
+      "url": "https://www.ptsd.va.gov/professional/treat/essentials/dsm5_ptsd.asp"
+    }
+  ],
+  "cards": [
+    {
+      "id": "7a.agonist_name",
+      "topic": "nervous_system_and_behavior",
+      "kind": "typed",
+      "prompt": "What do you call a drug that binds a neurotransmitter's receptor and produces the same effect as the neurotransmitter?",
+      "answer": "Agonist",
+      "accepted_answers": [
+        "Agonist",
+        "agonists",
+        "an agonist",
+        "receptor agonist"
+      ],
+      "explanation": "An antagonist binds the receptor without activating it, so it blocks the neurotransmitter's effect. Dopamine agonists are used in Parkinson's disease.",
+      "sources": [
+        "os_3-2-cells-of-the-nervous-system"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.reuptake_inhibitor_effect",
+      "topic": "nervous_system_and_behavior",
+      "kind": "reveal",
+      "prompt": "How does a selective serotonin reuptake inhibitor (SSRI) strengthen serotonin signaling?",
+      "answer": "It stops the sending neuron from taking serotonin back up, so serotonin stays in the synapse longer and keeps acting on receptors.",
+      "explanation": "The drug does not bind the receptor as serotonin does. It makes the serotonin already released last longer.",
+      "sources": [
+        "os_3-2-cells-of-the-nervous-system"
+      ]
+    },
+    {
+      "id": "7a.why_reflexes_are_fast",
+      "topic": "nervous_system_and_behavior",
+      "kind": "reveal",
+      "prompt": "Why can you pull your hand off a hot surface before you feel the pain?",
+      "answer": "The withdrawal reflex runs through the spinal cord. The response starts there, without waiting for the brain to process the signal.",
+      "explanation": "A message still travels up to the brain, so you become aware of what happened a moment later.",
+      "sources": [
+        "os_3-4-the-brain-and-spinal-cord",
+        "os_35-3-the-central-nervous-system"
+      ]
+    },
+    {
+      "id": "7a.somatic_vs_autonomic",
+      "topic": "nervous_system_and_behavior",
+      "kind": "reveal",
+      "prompt": "How do the somatic and autonomic nervous systems differ in what they control?",
+      "answer": "The somatic system carries sensory signals and controls voluntary movement. The autonomic system controls internal organs and glands, mostly without conscious control.",
+      "explanation": "Both belong to the peripheral nervous system. The autonomic system is further split into sympathetic and parasympathetic divisions.",
+      "sources": [
+        "os_3-3-parts-of-the-nervous-system"
+      ]
+    },
+    {
+      "id": "7a.hippocampus",
+      "topic": "brain_regions",
+      "kind": "typed",
+      "prompt": "Severe damage to which limbic structure can make it hard to form new long-term memories of facts and events?",
+      "answer": "Hippocampus",
+      "accepted_answers": [
+        "Hippocampus",
+        "the hippocampus",
+        "hippocampi",
+        "hippocampal formation"
+      ],
+      "explanation": "The patient known as H.M. lost this ability after surgery that removed much of the region. He could still learn new physical skills, which depend more on other areas such as the cerebellum.",
+      "sources": [
+        "os_3-4-the-brain-and-spinal-cord",
+        "web_hm_postmortem"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.hypothalamus",
+      "topic": "brain_regions",
+      "kind": "typed",
+      "prompt": "Which brain structure regulates body temperature and appetite and links the nervous system to the endocrine system?",
+      "answer": "Hypothalamus",
+      "accepted_answers": [
+        "Hypothalamus",
+        "the hypothalamus"
+      ],
+      "explanation": "It directs the pituitary gland, which sits just below it. This is how a signal in the brain can become a hormone in the blood.",
+      "sources": [
+        "os_3-4-the-brain-and-spinal-cord",
+        "os_3-5-the-endocrine-system"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.broca_vs_wernicke",
+      "topic": "brain_regions",
+      "kind": "reveal",
+      "prompt": "How do the language problems from damage to Broca's area and to Wernicke's area differ?",
+      "answer": "Broca's area: trouble producing speech, while comprehension is largely spared. Wernicke's area: speech flows, but it often lacks meaning and the person has trouble understanding language.",
+      "explanation": "Broca's area is in the frontal lobe and Wernicke's is in the temporal lobe, usually on the left side.",
+      "sources": [
+        "os_3-4-the-brain-and-spinal-cord",
+        "wp_Receptive_aphasia",
+        "wp_Expressive_aphasia"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.fmri_vs_eeg",
+      "topic": "brain_regions",
+      "kind": "reveal",
+      "prompt": "What does fMRI track, what does EEG record, and which is better at showing where activity occurs?",
+      "answer": "fMRI tracks changes in blood flow and oxygen. EEG records electrical activity through electrodes on the scalp. fMRI is better for location; EEG is better for precise timing.",
+      "explanation": "Blood flow lags behind the neurons that call for it, so fMRI follows timing less closely than EEG does.",
+      "sources": [
+        "os_3-4-the-brain-and-spinal-cord"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.hormones_vs_neurotransmitters",
+      "topic": "hormones_and_behavior",
+      "kind": "reveal",
+      "prompt": "Compared with neurotransmitters, how do hormones differ in route, speed and duration of effect?",
+      "answer": "Hormones travel through the blood to targets around the body. They act more slowly, and their effects tend to last longer.",
+      "explanation": "A neurotransmitter crosses a tiny gap to a nearby cell, so its effect is local. Both work only on cells that have the right receptor.",
+      "sources": [
+        "os_3-5-the-endocrine-system"
+      ]
+    },
+    {
+      "id": "7a.range_of_reaction",
+      "topic": "behavioral_genetics",
+      "kind": "reveal",
+      "prompt": "In behavioral genetics, what does \"range of reaction\" mean?",
+      "answer": "Genes set the limits of what a person could develop, and the environment helps determine where within those limits they end up.",
+      "explanation": "Two people with the same potential for a trait can therefore differ if they grow up in different conditions.",
+      "sources": [
+        "os_3-1-human-genetics"
+      ]
+    },
+    {
+      "id": "7a.identical_vs_fraternal_logic",
+      "topic": "behavioral_genetics",
+      "kind": "reveal",
+      "prompt": "Identical twins match on a trait more often than fraternal twins do. What does that suggest, and why?",
+      "answer": "Genes influence the trait. Identical twins share essentially all their genes and fraternal twins share about half on average, while both kinds usually grow up together.",
+      "explanation": "The match rate is called concordance. It is rarely 100% even in identical twins, so environment matters too. Identical twins may also be treated more alike, which weakens the inference.",
+      "sources": [
+        "os_15-7-depressive-bipolar-and-related-disorders",
+        "os_15-8-schizophrenia"
+      ]
+    },
+    {
+      "id": "7a.heritability_meaning",
+      "topic": "behavioral_genetics",
+      "kind": "reveal",
+      "prompt": "A trait has a heritability of 0.5 in a population. What does this say, and what doesn't it say?",
+      "answer": "About half of the variation between people in that population is linked to genetic differences. It doesn't say that half of any one person's trait comes from genes.",
+      "explanation": "Heritability describes differences within a group under its current conditions. It can change if the environment changes.",
+      "sources": [
+        "os_11-6-biological-approaches",
+        "wp_Heritability"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.epigenetics",
+      "topic": "behavioral_genetics",
+      "kind": "typed",
+      "prompt": "What is the study of changes in gene expression that don't alter the DNA sequence?",
+      "answer": "Epigenetics",
+      "accepted_answers": [
+        "Epigenetics",
+        "epigenetic",
+        "the study of epigenetics"
+      ],
+      "explanation": "This is one reason identical twins can differ. Their DNA is nearly the same, but their genes are not always used in the same way.",
+      "sources": [
+        "os_3-1-human-genetics"
+      ]
+    },
+    {
+      "id": "7a.teratogen",
+      "topic": "physical_development",
+      "kind": "typed",
+      "prompt": "What is the term for an environmental agent, such as alcohol, that can harm a developing embryo or fetus?",
+      "answer": "Teratogen",
+      "accepted_answers": [
+        "Teratogen",
+        "teratogens",
+        "a teratogen",
+        "teratogenic agent"
+      ],
+      "explanation": "The harm depends partly on timing, because each organ has a period when it is most vulnerable.",
+      "sources": [
+        "os_9-3-stages-of-development"
+      ]
+    },
+    {
+      "id": "7a.prefrontal_adolescence",
+      "topic": "physical_development",
+      "kind": "typed",
+      "prompt": "Which part of the brain, important for impulse control and planning, is still maturing through adolescence into early adulthood?",
+      "answer": "Frontal lobe",
+      "accepted_answers": [
+        "Frontal lobe",
+        "frontal lobes",
+        "the frontal lobe",
+        "the frontal lobes",
+        "prefrontal cortex",
+        "the prefrontal cortex",
+        "pfc",
+        "frontal cortex",
+        "prefrontal lobe",
+        "prefrontal area"
+      ],
+      "explanation": "Its late development is one proposed reason for greater risk-taking in the teenage years.",
+      "sources": [
+        "os_9-3-stages-of-development"
+      ]
+    },
+    {
+      "id": "7a.synaptic_pruning",
+      "topic": "physical_development",
+      "kind": "typed",
+      "prompt": "What is the name for the loss of unused neural connections during childhood and adolescence?",
+      "answer": "Pruning",
+      "accepted_answers": [
+        "Pruning",
+        "synaptic pruning",
+        "neural pruning",
+        "synapse pruning",
+        "neuronal pruning"
+      ],
+      "explanation": "It follows a burst of new connections in early life. Pruning is thought to make the brain more efficient.",
+      "sources": [
+        "os_9-3-stages-of-development"
+      ]
+    },
+    {
+      "id": "7a.id_ego_superego",
+      "topic": "personality",
+      "kind": "reveal",
+      "prompt": "In Freud's theory, what does each of these do: id, ego, superego?",
+      "answer": "The id demands immediate pleasure. The superego is the conscience and pushes for moral perfection. The ego balances the two in a realistic way.",
+      "explanation": "Freud thought the id is present from birth and that the ego and superego develop later. These are his theoretical ideas, not physical parts of the brain.",
+      "sources": [
+        "os_11-2-freud-and-the-psychodynamic-perspective"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.reaction_formation",
+      "topic": "personality",
+      "kind": "typed",
+      "prompt": "In Freud's theory, which defense mechanism makes a person act in the opposite way to an unacceptable feeling?",
+      "answer": "Reaction formation",
+      "accepted_answers": [
+        "Reaction formation",
+        "reaction-formation",
+        "reaction formations"
+      ],
+      "explanation": "An example is being overly kind to someone you strongly dislike.",
+      "sources": [
+        "os_11-2-freud-and-the-psychodynamic-perspective"
+      ]
+    },
+    {
+      "id": "7a.projection",
+      "topic": "personality",
+      "kind": "typed",
+      "prompt": "A student who feels hostile insists that everyone else is hostile toward them. Which Freudian defense mechanism is this?",
+      "answer": "Projection",
+      "accepted_answers": [
+        "Projection",
+        "projecting",
+        "psychological projection"
+      ],
+      "explanation": "The person doesn't recognize the feeling as their own and sees it in others instead.",
+      "sources": [
+        "os_11-2-freud-and-the-psychodynamic-perspective"
+      ]
+    },
+    {
+      "id": "7a.big_five",
+      "topic": "personality",
+      "kind": "reveal",
+      "prompt": "What are the five traits in the Five Factor (Big Five) model of personality?",
+      "answer": "Openness, conscientiousness, extraversion, agreeableness and neuroticism.",
+      "explanation": "The initials spell OCEAN. Each trait is a scale from low to high, not a type that a person either is or isn't.",
+      "sources": [
+        "os_11-7-trait-theorists"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.reciprocal_determinism",
+      "topic": "personality",
+      "kind": "typed",
+      "prompt": "Bandura proposed that behavior, thinking and the environment all influence one another. What did he call this?",
+      "answer": "Reciprocal determinism",
+      "accepted_answers": [
+        "Reciprocal determinism",
+        "triadic reciprocal determinism",
+        "reciprocal causation",
+        "triadic reciprocal causation"
+      ],
+      "explanation": "Skinner emphasized how consequences shape behavior. Bandura added that our thoughts and actions shape our surroundings too.",
+      "sources": [
+        "os_11-4-learning-approaches"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.person_situation",
+      "topic": "personality",
+      "kind": "reveal",
+      "prompt": "What did Walter Mischel's review of trait research challenge, and what pattern did he find instead?",
+      "answer": "It challenged the idea that traits make behavior consistent across different situations. He found that behavior was more consistent within similar situations.",
+      "explanation": "This started the person-situation debate. Most psychologists now think traits and situations both matter.",
+      "sources": [
+        "os_11-4-learning-approaches"
+      ]
+    },
+    {
+      "id": "7a.unconditional_positive_regard",
+      "topic": "personality",
+      "kind": "typed",
+      "prompt": "In Carl Rogers's humanistic theory, what is accepting and valuing a person without conditions called?",
+      "answer": "Unconditional positive regard",
+      "accepted_answers": [
+        "Unconditional positive regard",
+        "upr"
+      ],
+      "explanation": "Rogers thought it helps a person's real self and ideal self stay close together, which he called congruence.",
+      "sources": [
+        "os_11-5-humanistic-approaches"
+      ]
+    },
+    {
+      "id": "7a.diathesis_stress",
+      "topic": "psychological_disorders",
+      "kind": "typed",
+      "prompt": "Which model says that a disorder develops when a person with a predisposition also faces enough stress?",
+      "answer": "Diathesis-stress model",
+      "accepted_answers": [
+        "Diathesis-stress model",
+        "diathesis-stress",
+        "diathesis stress theory",
+        "diathesis-stress hypothesis",
+        "vulnerability-stress model",
+        "stress-diathesis model",
+        "stress-vulnerability model",
+        "the diathesis-stress model",
+        "Diathesis stress model",
+        "diathesis stress",
+        "diathesis stress hypothesis",
+        "vulnerability stress model",
+        "stress diathesis model",
+        "stress vulnerability model",
+        "the diathesis stress model",
+        "stress vulnerability",
+        "vulnerability stress",
+        "stress diathesis"
+      ],
+      "explanation": "The predisposition can be biological or psychological. The greater it is, the less stress is needed.",
+      "sources": [
+        "os_15-3-perspectives-on-psychological-disorders"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.biomedical_vs_biopsychosocial",
+      "topic": "psychological_disorders",
+      "kind": "reveal",
+      "prompt": "How do the biomedical and biopsychosocial approaches to psychological disorders differ?",
+      "answer": "The biomedical approach looks for causes in the body, such as genes and brain chemistry. The biopsychosocial approach also includes psychological and social factors.",
+      "explanation": "The two suggest different treatments. The first points mainly to physical ones such as medication; the second adds therapy and social support.",
+      "sources": [
+        "os_15-3-perspectives-on-psychological-disorders",
+        "wp_Biopsychosocial_model"
+      ]
+    },
+    {
+      "id": "7a.obsession_vs_compulsion",
+      "topic": "disorder_types",
+      "kind": "reveal",
+      "prompt": "In obsessive-compulsive disorder, how does an obsession differ from a compulsion?",
+      "answer": "An obsession is an unwanted, intrusive thought or urge. A compulsion is a repeated act, physical or mental, done to ease the distress.",
+      "explanation": "Fear of germs is an obsession; repeated handwashing is a compulsion. The relief is brief, but it reinforces the act.",
+      "sources": [
+        "os_15-5-obsessive-compulsive-and-related-disorders"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.panic_disorder",
+      "topic": "disorder_types",
+      "kind": "typed",
+      "prompt": "Which anxiety disorder involves repeated, unexpected surges of intense fear and ongoing worry about having another?",
+      "answer": "Panic disorder",
+      "accepted_answers": [
+        "Panic disorder",
+        "panic disorders",
+        "pd"
+      ],
+      "explanation": "One isolated panic attack is not a disorder. The diagnosis requires repeated unexpected attacks plus at least a month of worry or changed behavior.",
+      "sources": [
+        "os_15-4-anxiety-disorders"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.gad_duration",
+      "topic": "disorder_types",
+      "kind": "typed",
+      "prompt": "For how many months, at minimum, must excessive worry last for a diagnosis of generalized anxiety disorder?",
+      "answer": "6",
+      "accepted_answers": [
+        "6",
+        "six",
+        "6 months",
+        "six months",
+        "at least 6 months",
+        "at least six months",
+        "6 mo",
+        "half a year"
+      ],
+      "explanation": "The worry must be present on more days than not and cover many areas of life, not one specific fear.",
+      "sources": [
+        "os_15-4-anxiety-disorders"
+      ]
+    },
+    {
+      "id": "7a.ptsd_group",
+      "topic": "disorder_types",
+      "kind": "reveal",
+      "prompt": "What kinds of symptoms define posttraumatic stress disorder (PTSD), and how long must they last?",
+      "answer": "Intrusive symptoms (such as unwanted memories or nightmares), avoidance of reminders, negative changes in mood or thinking, and changes in arousal and reactivity (such as being easily startled or having trouble sleeping). They must last more than a month.",
+      "explanation": "In the DSM-5, PTSD is grouped with trauma- and stressor-related disorders, not anxiety disorders.",
+      "sources": [
+        "os_15-6-trauma-and-stressor-related-disorders",
+        "wp_Post-traumatic_stress_disorder",
+        "web_va_dsm5_ptsd"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.mdd_duration",
+      "topic": "disorder_types",
+      "kind": "typed",
+      "prompt": "For at least how many weeks must symptoms last to diagnose a major depressive episode?",
+      "answer": "2",
+      "accepted_answers": [
+        "2",
+        "two",
+        "2 weeks",
+        "two weeks",
+        "at least 2 weeks",
+        "at least two weeks",
+        "2 wk",
+        "2 wks",
+        "14 days",
+        "fourteen days"
+      ],
+      "explanation": "Depressed mood or loss of interest must be one of the symptoms. Depression that lasts two years or more, whether mild or severe, can be diagnosed as persistent depressive disorder.",
+      "sources": [
+        "os_15-7-depressive-bipolar-and-related-disorders",
+        "wp_Persistent_depressive_disorder"
+      ]
+    },
+    {
+      "id": "7a.bipolar_vs_depression",
+      "topic": "disorder_types",
+      "kind": "typed",
+      "prompt": "Which mood state, when it occurs, points to bipolar I disorder instead of major depressive disorder?",
+      "answer": "Mania",
+      "accepted_answers": [
+        "Mania",
+        "manic",
+        "manic episode",
+        "manic episodes",
+        "a manic episode",
+        "manic state",
+        "manic mood"
+      ],
+      "explanation": "Its signs include elevated or irritable mood, high energy, little need for sleep and reckless behavior.",
+      "sources": [
+        "os_15-7-depressive-bipolar-and-related-disorders",
+        "wp_Bipolar_I_disorder"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.positive_vs_negative_symptoms",
+      "topic": "disorder_types",
+      "kind": "reveal",
+      "prompt": "In schizophrenia, what is the difference between positive and negative symptoms? Give an example of each.",
+      "answer": "Positive symptoms add something unusual, such as hallucinations or delusions. Negative symptoms are a loss of something usual, such as emotional expression, speech or motivation.",
+      "explanation": "\"Positive\" and \"negative\" mean added and missing, not good and bad.",
+      "sources": [
+        "os_15-8-schizophrenia",
+        "wp_Schizophrenia"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.dissociative_identity",
+      "topic": "disorder_types",
+      "kind": "typed",
+      "prompt": "Which disorder involves two or more distinct identities, along with repeated gaps in memory?",
+      "answer": "Dissociative identity disorder",
+      "accepted_answers": [
+        "Dissociative identity disorder",
+        "did"
+      ],
+      "explanation": "It is a dissociative disorder, not a form of schizophrenia. Its older name was multiple personality disorder.",
+      "sources": [
+        "os_15-9-dissociative-disorders",
+        "wp_Dissociative_identity_disorder"
+      ]
+    },
+    {
+      "id": "7a.personality_clusters",
+      "topic": "disorder_types",
+      "kind": "reveal",
+      "prompt": "How does the DSM-5 describe the three clusters of personality disorders (A, B and C)?",
+      "answer": "A: odd or eccentric. B: dramatic, emotional or erratic. C: anxious or fearful.",
+      "explanation": "Schizoid is in cluster A, borderline and antisocial are in B, and avoidant and obsessive-compulsive personality disorder are in C.",
+      "sources": [
+        "os_15-11-personality-disorders"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.somatic_vs_illness_anxiety",
+      "topic": "disorder_types",
+      "kind": "reveal",
+      "prompt": "How does somatic symptom disorder differ from illness anxiety disorder?",
+      "answer": "In somatic symptom disorder, a person has distressing physical symptoms and excessive thoughts or worry about them. In illness anxiety disorder, the fear is of being or becoming seriously ill, with few or no symptoms.",
+      "explanation": "Neither diagnosis means the person is faking. Somatic symptom disorder can be diagnosed alongside a known medical condition.",
+      "sources": [
+        "os_11-9-personality-assessment",
+        "web_Somatic_Symptom_and_Related_Disorders",
+        "wp_Somatic_symptom_disorder"
+      ]
+    },
+    {
+      "id": "7a.dopamine_schizophrenia",
+      "topic": "disorder_biology",
+      "kind": "typed",
+      "prompt": "Overactivity of which neurotransmitter is linked to symptoms of schizophrenia such as hallucinations?",
+      "answer": "Dopamine",
+      "accepted_answers": [
+        "Dopamine",
+        "da"
+      ],
+      "explanation": "Drugs that raise dopamine can produce similar symptoms, and many antipsychotics block its receptors. Other systems, such as glutamate, are probably involved too.",
+      "sources": [
+        "os_15-8-schizophrenia",
+        "os_35-5-nervous-system-disorders"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.parkinson_neurons",
+      "topic": "disorder_biology",
+      "kind": "typed",
+      "prompt": "In Parkinson's disease, neurons that make dopamine die in which midbrain structure?",
+      "answer": "Substantia nigra",
+      "accepted_answers": [
+        "Substantia nigra",
+        "the substantia nigra",
+        "substantia nigra pars compacta",
+        "snpc",
+        "sn",
+        "pars compacta"
+      ],
+      "explanation": "The loss causes tremor, stiffness and slow movement. L-DOPA helps because neurons in the brain can turn it into dopamine.",
+      "sources": [
+        "os_35-5-nervous-system-disorders"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.alzheimer_features",
+      "topic": "disorder_biology",
+      "kind": "reveal",
+      "prompt": "Which two abnormal protein deposits are typical of Alzheimer's disease, and where are they found?",
+      "answer": "Amyloid plaques, made of beta-amyloid outside neurons, and neurofibrillary tangles, made of tau inside neurons.",
+      "explanation": "Neuron loss is severe in the hippocampus, which fits with memory loss being an early sign. Activity of neurons that use acetylcholine also falls.",
+      "sources": [
+        "os_35-5-nervous-system-disorders",
+        "wp_Alzheimer_s_disease"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.depression_neurotransmitters",
+      "topic": "disorder_biology",
+      "kind": "reveal",
+      "prompt": "Which two neurotransmitters do SNRI antidepressants act on, and why doesn't this prove that low levels cause depression?",
+      "answer": "Serotonin and norepinephrine. Boosting their signals can ease symptoms without showing what caused them.",
+      "explanation": "The drugs change these levels within hours, but mood usually takes weeks to improve. High cortisol, genes and stressful events are also linked to depression.",
+      "sources": [
+        "os_15-7-depressive-bipolar-and-related-disorders",
+        "os_35-5-nervous-system-disorders",
+        "wp_SNRI"
+      ]
+    },
+    {
+      "id": "7a.drive_reduction",
+      "topic": "motivation_theories",
+      "kind": "typed",
+      "prompt": "Which theory says that behavior aims to relieve an internal tension, such as hunger, and restore homeostasis?",
+      "answer": "Drive reduction theory",
+      "accepted_answers": [
+        "Drive reduction theory",
+        "drive-reduction theory",
+        "drive reduction",
+        "drive theory",
+        "drive reduction theory of motivation",
+        "drive theory of motivation",
+        "hull's drive theory",
+        "hull's drive reduction theory"
+      ],
+      "explanation": "A need, such as low blood sugar, creates a drive, such as hunger. Eating removes both. This works as negative feedback.",
+      "sources": [
+        "os_10-1-motivation"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.incentive_theory",
+      "topic": "motivation_theories",
+      "kind": "reveal",
+      "prompt": "How does incentive theory explain motivation differently from drive reduction theory?",
+      "answer": "In incentive theory, outside rewards pull a person toward a behavior. In drive reduction theory, an inner need pushes them.",
+      "explanation": "Incentives explain why someone who is already full still eats dessert.",
+      "sources": [
+        "os_10-1-motivation",
+        "web_Incentive_theory_of_motivation_EBSCO_Research_Starters",
+        "wp_Motivation"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.yerkes_dodson",
+      "topic": "motivation_theories",
+      "kind": "reveal",
+      "prompt": "According to the Yerkes-Dodson law, how does the best level of arousal for performance change as a task gets harder?",
+      "answer": "It falls. Difficult tasks go best at lower arousal, and simple tasks go best at higher arousal.",
+      "explanation": "For a difficult task, performance often follows an upside-down U: too little or too much arousal hurts it.",
+      "sources": [
+        "os_10-1-motivation"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.maslow_order",
+      "topic": "motivation_theories",
+      "kind": "reveal",
+      "prompt": "List the five levels of Maslow's hierarchy of needs, from the base to the top.",
+      "answer": "Physiological needs, safety, love and belonging, esteem, self-actualization.",
+      "explanation": "Maslow proposed that lower needs usually come first. Critics note that people don't always follow this order.",
+      "sources": [
+        "os_10-1-motivation",
+        "wp_Maslow_s_hierarchy_of_needs"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.instinct",
+      "topic": "motivation",
+      "kind": "typed",
+      "prompt": "In theories of motivation, what is the general term for a complex, unlearned behavior typical of a whole species?",
+      "answer": "Instinct",
+      "accepted_answers": [
+        "Instinct",
+        "instincts",
+        "an instinct",
+        "instinctive behavior",
+        "instinctual behavior"
+      ],
+      "explanation": "William James proposed that instincts drive much of human behavior, but he and his peers could not agree on which behaviors count.",
+      "sources": [
+        "os_10-1-motivation"
+      ]
+    },
+    {
+      "id": "7a.overjustification",
+      "topic": "motivation",
+      "kind": "typed",
+      "prompt": "A child who loves drawing is promised money for each picture and later draws less for fun. What is this effect called?",
+      "answer": "Overjustification effect",
+      "accepted_answers": [
+        "Overjustification effect",
+        "overjustification",
+        "over-justification effect",
+        "the overjustification effect",
+        "overjustification hypothesis",
+        "over justification effect"
+      ],
+      "explanation": "An expected, tangible reward can weaken intrinsic motivation. Praise or an unexpected reward is less likely to.",
+      "sources": [
+        "os_10-1-motivation",
+        "wp_Overjustification_effect"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.attitude_components",
+      "topic": "attitudes",
+      "kind": "reveal",
+      "prompt": "What are the three components of an attitude?",
+      "answer": "Affective (feelings), behavioral (actions or tendencies to act) and cognitive (beliefs and knowledge).",
+      "explanation": "Remember them as ABC. For spiders: \"they scare me\" is affective, \"I avoid them\" is behavioral, \"they bite\" is cognitive.",
+      "sources": [
+        "os_12-3-attitudes-and-persuasion"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.cognitive_dissonance",
+      "topic": "attitudes",
+      "kind": "typed",
+      "prompt": "What is the discomfort of holding inconsistent beliefs, or of acting against your beliefs, called?",
+      "answer": "Cognitive dissonance",
+      "accepted_answers": [
+        "Cognitive dissonance",
+        "dissonance",
+        "cognitive dissonance theory"
+      ],
+      "explanation": "Festinger proposed that people act to reduce it by changing the behavior, changing the belief or adding a justification.",
+      "sources": [
+        "os_12-3-attitudes-and-persuasion"
+      ],
+      "core": true
+    },
+    {
+      "id": "7a.justification_of_effort",
+      "topic": "attitudes",
+      "kind": "reveal",
+      "prompt": "Why might a group with a harsh initiation end up with more devoted members, according to cognitive dissonance theory?",
+      "answer": "Suffering for something of little worth creates dissonance. Members reduce it by deciding that the group is valuable.",
+      "explanation": "This is called justification of effort. It is one way that behavior can change an attitude, not just the reverse.",
+      "sources": [
+        "os_12-3-attitudes-and-persuasion"
+      ]
+    }
+  ],
+  "drawings_needed": []
+}

@@ -1,0 +1,1221 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "3A",
+  "conventions": [
+    "Membrane voltages are inside relative to outside. A typical neuron rests near -70 mV and has a threshold near -55 mV; real values vary by cell.",
+    "Nernst calculations use 25 °C, where the factor is 0.0592 V for a base-10 logarithm.",
+    "cAMP-dependent protein kinase is called protein kinase A. One cited book calls it A-kinase."
+  ],
+  "sources": [
+    {
+      "id": "os_1-5-homeostasis",
+      "title": "Anatomy and Physiology 2e, 1.5 Homeostasis (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis"
+    },
+    {
+      "id": "os_3-3-lipids",
+      "title": "Biology 2e, 3.3 Lipids (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/3-3-lipids"
+    },
+    {
+      "id": "os_6-6-exercise-nutrition-hormones-and-bone-tissue",
+      "title": "Anatomy and Physiology 2e, 6.6 Exercise, Nutrition, Hormones, and Bone Tissue (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-6-exercise-nutrition-hormones-and-bone-tissue"
+    },
+    {
+      "id": "os_9-1-signaling-molecules-and-cellular-receptors",
+      "title": "Biology 2e, 9.1 Signaling Molecules and Cellular Receptors (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors"
+    },
+    {
+      "id": "os_9-2-propagation-of-the-signal",
+      "title": "Biology 2e, 9.2 Propagation of the Signal (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/9-2-propagation-of-the-signal"
+    },
+    {
+      "id": "os_12-2-nervous-tissue",
+      "title": "Anatomy and Physiology 2e, 12.2 Nervous Tissue (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-2-nervous-tissue"
+    },
+    {
+      "id": "os_12-4-the-action-potential",
+      "title": "Anatomy and Physiology 2e, 12.4 The Action Potential (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+    },
+    {
+      "id": "os_12-5-communication-between-neurons",
+      "title": "Anatomy and Physiology 2e, 12.5 Communication Between Neurons (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+    },
+    {
+      "id": "os_13-2-the-central-nervous-system",
+      "title": "Anatomy and Physiology 2e, 13.2 The Central Nervous System (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+    },
+    {
+      "id": "os_13-4-the-peripheral-nervous-system",
+      "title": "Anatomy and Physiology 2e, 13.4 The Peripheral Nervous System (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+    },
+    {
+      "id": "os_14-3-motor-responses",
+      "title": "Anatomy and Physiology 2e, 14.3 Motor Responses (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses"
+    },
+    {
+      "id": "os_15-1-divisions-of-the-autonomic-nervous-system",
+      "title": "Anatomy and Physiology 2e, 15.1 Divisions of the Autonomic Nervous System (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system"
+    },
+    {
+      "id": "os_15-3-central-control",
+      "title": "Anatomy and Physiology 2e, 15.3 Central Control (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-3-central-control"
+    },
+    {
+      "id": "os_17-2-hormones",
+      "title": "Anatomy and Physiology 2e, 17.2 Hormones (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones"
+    },
+    {
+      "id": "os_17-3-the-pituitary-gland-and-hypothalamus",
+      "title": "Anatomy and Physiology 2e, 17.3 The Pituitary Gland and Hypothalamus (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-3-the-pituitary-gland-and-hypothalamus"
+    },
+    {
+      "id": "os_17-4-potential-free-energy-and-equilibrium",
+      "title": "Chemistry 2e, 17.4 Potential, Free Energy, and Equilibrium (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium"
+    },
+    {
+      "id": "os_17-4-the-thyroid-gland",
+      "title": "Anatomy and Physiology 2e, 17.4 The Thyroid Gland (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-4-the-thyroid-gland"
+    },
+    {
+      "id": "os_17-6-the-adrenal-glands",
+      "title": "Anatomy and Physiology 2e, 17.6 The Adrenal Glands (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands"
+    },
+    {
+      "id": "os_17-7-the-pineal-gland",
+      "title": "Anatomy and Physiology 2e, 17.7 The Pineal Gland (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-7-the-pineal-gland"
+    },
+    {
+      "id": "os_27-5-terpenoids",
+      "title": "Organic Chemistry, 27.5 Terpenoids (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-5-terpenoids"
+    },
+    {
+      "id": "os_27-6-steroids",
+      "title": "Organic Chemistry, 27.6 Steroids (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-6-steroids"
+    },
+    {
+      "id": "os_35-2-how-neurons-communicate",
+      "title": "Biology 2e, 35.2 How Neurons Communicate (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"
+    },
+    {
+      "id": "os_35-3-the-central-nervous-system",
+      "title": "Biology 2e, 35.3 The Central Nervous System (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/35-3-the-central-nervous-system"
+    },
+    {
+      "id": "os_35-4-the-peripheral-nervous-system",
+      "title": "Biology 2e, 35.4 The Peripheral Nervous System (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/35-4-the-peripheral-nervous-system"
+    },
+    {
+      "id": "os_37-2-how-hormones-work",
+      "title": "Biology 2e, 37.2 How Hormones Work (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/37-2-how-hormones-work"
+    },
+    {
+      "id": "os_37-3-regulation-of-body-processes",
+      "title": "Biology 2e, 37.3 Regulation of Body Processes (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/37-3-regulation-of-body-processes"
+    },
+    {
+      "id": "os_3-4-the-brain-and-spinal-cord",
+      "title": "Psychology 2e, 3.4 The Brain and Spinal Cord",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-4-the-brain-and-spinal-cord"
+    },
+    {
+      "id": "os_3-3-parts-of-the-nervous-system",
+      "title": "Psychology 2e, 3.3 Parts of the Nervous System",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-3-parts-of-the-nervous-system"
+    },
+    {
+      "id": "wp_Resting_potential",
+      "title": "Resting potential (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Resting_potential"
+    },
+    {
+      "id": "wp_Axon_hillock",
+      "title": "Axon hillock (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Axon_hillock"
+    }
+  ],
+  "cards": [
+    {
+      "id": "3a.cerebellum_role",
+      "topic": "nervous_system",
+      "kind": "typed",
+      "prompt": "Which brain region compares the movement you intended with feedback from the body and sends corrections?",
+      "answer": "Cerebellum",
+      "accepted_answers": [
+        "Cerebellum",
+        "the cerebellum"
+      ],
+      "explanation": "It gets a copy of each motor command and the sensory report of what really happened, then adjusts the movement. It also coordinates balance.",
+      "sources": [
+        "os_13-2-the-central-nervous-system",
+        "os_3-4-the-brain-and-spinal-cord"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.spinal_roots",
+      "topic": "nervous_system",
+      "kind": "reveal",
+      "prompt": "Which kind of signal does each root of a spinal nerve carry?",
+      "answer": "The dorsal (posterior) root carries sensory signals into the cord. The ventral (anterior) root carries motor signals out.",
+      "explanation": "Cell bodies of the sensory neurons sit in the dorsal root ganglion. Somatic motor neuron cell bodies sit inside the cord, in its anterior horn.",
+      "sources": [
+        "os_13-4-the-peripheral-nervous-system"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.preganglionic_transmitter",
+      "topic": "autonomic_nervous_system",
+      "kind": "typed",
+      "prompt": "Which neurotransmitter do preganglionic neurons release in both the sympathetic and parasympathetic divisions?",
+      "answer": "Acetylcholine",
+      "accepted_answers": [
+        "Acetylcholine",
+        "ach",
+        "acetylcholine (ach)"
+      ],
+      "explanation": "It acts on nicotinic receptors on the next neuron, so a drug that blocks those receptors shuts down both divisions.",
+      "sources": [
+        "os_15-1-divisions-of-the-autonomic-nervous-system"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.postganglionic_transmitters",
+      "topic": "autonomic_nervous_system",
+      "kind": "reveal",
+      "prompt": "What do sympathetic and parasympathetic postganglionic neurons release onto most target organs?",
+      "answer": "Sympathetic neurons release norepinephrine. Parasympathetic neurons release acetylcholine.",
+      "explanation": "Sweat glands are the exception to remember: their sympathetic fibers release acetylcholine.",
+      "sources": [
+        "os_15-1-divisions-of-the-autonomic-nervous-system"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.autonomic_effects",
+      "topic": "autonomic_nervous_system",
+      "kind": "reveal",
+      "prompt": "How do the sympathetic and parasympathetic divisions affect heart rate, airways and digestion?",
+      "answer": "Sympathetic: faster heart rate, wider airways, slower digestion. Parasympathetic: slower heart rate and more digestion, with narrower airways.",
+      "explanation": "Sympathetic activity prepares the body for exertion (\"fight or flight\") and also widens the pupils. Parasympathetic activity supports recovery (\"rest and digest\").",
+      "sources": [
+        "os_35-4-the-peripheral-nervous-system",
+        "os_15-3-central-control",
+        "os_3-3-parts-of-the-nervous-system"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.adrenal_medulla_input",
+      "topic": "autonomic_nervous_system",
+      "kind": "typed",
+      "prompt": "Preganglionic sympathetic fibers directly signal which part of the adrenal gland, making it release epinephrine into the blood?",
+      "answer": "Adrenal medulla",
+      "accepted_answers": [
+        "Adrenal medulla",
+        "the adrenal medulla",
+        "medulla of the adrenal gland",
+        "adrenal medullae",
+        "medulla",
+        "the medulla",
+        "inner adrenal gland"
+      ],
+      "explanation": "Its cells act like postganglionic neurons that release their signal into blood, so the effect reaches the whole body.",
+      "sources": [
+        "os_15-1-divisions-of-the-autonomic-nervous-system"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.parasympathetic_ganglia",
+      "topic": "autonomic_nervous_system",
+      "kind": "reveal",
+      "prompt": "Where are most parasympathetic ganglia, and what does that mean for the lengths of the two neurons?",
+      "answer": "They lie near or inside the target organ. The preganglionic axon is long and the postganglionic axon is short.",
+      "explanation": "Most sympathetic ganglia sit close to the spinal cord instead.",
+      "sources": [
+        "os_15-1-divisions-of-the-autonomic-nervous-system",
+        "os_35-4-the-peripheral-nervous-system"
+      ]
+    },
+    {
+      "id": "3a.knee_jerk_synapse",
+      "topic": "reflexes",
+      "kind": "reveal",
+      "prompt": "Why is the knee-jerk reflex so fast?",
+      "answer": "Its circuit has a single synapse, straight from the sensory neuron to the motor neuron in the spinal cord. The brain isn't needed.",
+      "explanation": "The brain learns about the movement through other branches, after it has started.",
+      "sources": [
+        "os_35-3-the-central-nervous-system"
+      ]
+    },
+    {
+      "id": "3a.reciprocal_inhibition",
+      "topic": "reflexes",
+      "kind": "typed",
+      "prompt": "When a reflex bends your arm, what type of neuron in the spinal cord quiets the motor neuron of the opposing muscle?",
+      "answer": "Interneuron",
+      "accepted_answers": [
+        "Interneuron",
+        "inhibitory interneuron",
+        "interneurons",
+        "inhibitory interneurons",
+        "an interneuron",
+        "an inhibitory interneuron",
+        "association neuron",
+        "relay neuron"
+      ],
+      "explanation": "The sensory neuron excites it, and it inhibits the triceps motor neuron. The triceps relaxes, so it doesn't fight the biceps.",
+      "sources": [
+        "os_14-3-motor-responses"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.feedback_types",
+      "topic": "reflexes",
+      "kind": "reveal",
+      "prompt": "How do negative and positive feedback differ in what they do to a change?",
+      "answer": "Negative feedback reverses the change and brings the value back toward its set point. Positive feedback increases the change.",
+      "explanation": "Most body variables are held steady by negative feedback. Positive feedback suits events that must finish, such as labor.",
+      "sources": [
+        "os_1-5-homeostasis"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.cns_myelin_cell",
+      "topic": "neuron_structure",
+      "kind": "typed",
+      "prompt": "Which glial cell makes myelin in the brain and spinal cord?",
+      "answer": "Oligodendrocyte",
+      "accepted_answers": [
+        "Oligodendrocyte",
+        "oligodendrocytes",
+        "oligodendroglia",
+        "oligodendroglial cell",
+        "oligodendroglial cells",
+        "oligo"
+      ],
+      "explanation": "One of these cells can cover segments of several axons.",
+      "sources": [
+        "os_12-2-nervous-tissue"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.pns_myelin_cell",
+      "topic": "neuron_structure",
+      "kind": "typed",
+      "prompt": "Which glial cell makes myelin in peripheral nerves?",
+      "answer": "Schwann cell",
+      "accepted_answers": [
+        "Schwann cell",
+        "schwann cells",
+        "schwann",
+        "neurolemmocyte",
+        "neurolemmocytes"
+      ],
+      "explanation": "Each one covers a single segment of a single axon.",
+      "sources": [
+        "os_12-2-nervous-tissue"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.saltatory_name",
+      "topic": "neuron_structure",
+      "kind": "typed",
+      "prompt": "What is the name for conduction in which an action potential seems to jump from node to node along a myelinated axon?",
+      "answer": "Saltatory conduction",
+      "accepted_answers": [
+        "Saltatory conduction",
+        "saltatory",
+        "saltatory propagation",
+        "saltatory transmission"
+      ],
+      "explanation": "Current spreads quickly under the myelin, and voltage-gated channels at each node of Ranvier renew the signal.",
+      "sources": [
+        "os_35-2-how-neurons-communicate"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.conduction_speed_factors",
+      "topic": "neuron_structure",
+      "kind": "reveal",
+      "prompt": "Which two features of an axon make action potentials travel faster?",
+      "answer": "Myelin and a larger diameter.",
+      "explanation": "Myelin reduces current leak across the membrane. A wider axon offers less resistance to current flowing along its inside.",
+      "sources": [
+        "os_35-2-how-neurons-communicate",
+        "os_12-4-the-action-potential"
+      ]
+    },
+    {
+      "id": "3a.cns_macrophage",
+      "topic": "neuron_structure",
+      "kind": "typed",
+      "prompt": "Which glial cells act as the resident macrophages of the brain, clearing debris and pathogens?",
+      "answer": "Microglia",
+      "accepted_answers": [
+        "Microglia",
+        "microglial cells",
+        "microglial cell",
+        "microglial",
+        "microglia cells",
+        "microglia cell"
+      ],
+      "explanation": "They engulf and digest damaged cells, as macrophages do elsewhere.",
+      "sources": [
+        "os_12-2-nervous-tissue"
+      ]
+    },
+    {
+      "id": "3a.vesicle_release_ion",
+      "topic": "synapses",
+      "kind": "typed",
+      "prompt": "The entry of which ion into the axon terminal makes synaptic vesicles release their neurotransmitter?",
+      "answer": "Calcium",
+      "accepted_answers": [
+        "Calcium",
+        "ca2+",
+        "ca²⁺",
+        "ca+2",
+        "ca++",
+        "ca 2+",
+        "ca",
+        "calcium ion",
+        "calcium ions",
+        "calcium (ca2+)",
+        "ca2+ ion",
+        "ca2+ ions"
+      ],
+      "explanation": "The action potential opens voltage-gated channels for this ion. It then triggers vesicles to fuse with the membrane.",
+      "sources": [
+        "os_35-2-how-neurons-communicate",
+        "os_12-5-communication-between-neurons"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.epsp_vs_ipsp",
+      "topic": "synapses",
+      "kind": "reveal",
+      "prompt": "How do an EPSP and an IPSP change the chance that a neuron fires?",
+      "answer": "An EPSP depolarizes the membrane toward threshold, so firing is more likely. An IPSP usually hyperpolarizes it, so firing is less likely.",
+      "explanation": "Sodium entry causes a typical EPSP. Chloride entry causes a typical IPSP.",
+      "sources": [
+        "os_12-5-communication-between-neurons",
+        "os_35-2-how-neurons-communicate"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.summation_types",
+      "topic": "synapses",
+      "kind": "reveal",
+      "prompt": "How do temporal and spatial summation differ?",
+      "answer": "Temporal: one input fires repeatedly, and its potentials add up over time. Spatial: inputs at different places on the neuron add together.",
+      "explanation": "Both can bring the neuron to threshold when one small potential would not.",
+      "sources": [
+        "os_12-5-communication-between-neurons"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.transmitter_removal",
+      "topic": "synapses",
+      "kind": "reveal",
+      "prompt": "Name three ways a neurotransmitter is cleared from the synaptic cleft.",
+      "answer": "Breakdown by an enzyme, reuptake into cells, and diffusion away.",
+      "explanation": "Drugs often target this step. Blocking breakdown or reuptake makes the signal last longer.",
+      "sources": [
+        "os_35-2-how-neurons-communicate",
+        "os_12-5-communication-between-neurons"
+      ]
+    },
+    {
+      "id": "3a.ach_breakdown_enzyme",
+      "topic": "synapses",
+      "kind": "typed",
+      "prompt": "Which enzyme in the synaptic cleft breaks down the transmitter used at neuromuscular junctions?",
+      "answer": "Acetylcholinesterase",
+      "accepted_answers": [
+        "Acetylcholinesterase",
+        "ache",
+        "acetylcholine esterase",
+        "acetyl cholinesterase",
+        "acetylcholine-esterase",
+        "cholinesterase",
+        "acetylcholinesterase (ache)"
+      ],
+      "explanation": "Inhibiting it keeps acetylcholine in the cleft, so the muscle keeps being stimulated.",
+      "sources": [
+        "os_35-2-how-neurons-communicate",
+        "os_12-5-communication-between-neurons"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.gaba_name",
+      "topic": "synapses",
+      "kind": "typed",
+      "prompt": "Which inhibitory neurotransmitter is made from glutamate and opens chloride channels?",
+      "answer": "GABA",
+      "accepted_answers": [
+        "GABA",
+        "gamma-aminobutyric acid",
+        "gamma aminobutyric acid",
+        "γ-aminobutyric acid",
+        "γ aminobutyric acid",
+        "gaba (gamma-aminobutyric acid)"
+      ],
+      "explanation": "Chloride entry makes the inside more negative. Glutamate itself is excitatory.",
+      "sources": [
+        "os_12-5-communication-between-neurons",
+        "os_35-2-how-neurons-communicate"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.electrical_synapse_channels",
+      "topic": "synapses",
+      "kind": "typed",
+      "prompt": "Which channels connect the two cells at an electrical synapse?",
+      "answer": "Gap junctions",
+      "accepted_answers": [
+        "Gap junctions",
+        "gap junction",
+        "gap junction channels",
+        "gap junction channel",
+        "connexons",
+        "connexon",
+        "connexin channels",
+        "connexon channels",
+        "paired connexons",
+        "docked connexons",
+        "two connexons"
+      ],
+      "explanation": "Current passes straight through, so there is almost no delay. A chemical synapse takes about a millisecond.",
+      "sources": [
+        "os_35-2-how-neurons-communicate"
+      ]
+    },
+    {
+      "id": "3a.resting_potential_value",
+      "topic": "membrane_and_action_potentials",
+      "kind": "typed",
+      "prompt": "What resting membrane potential do textbooks usually give for a typical neuron, in mV?",
+      "answer": "-70",
+      "accepted_answers": [
+        "-70",
+        "−70",
+        "-70 mv",
+        "−70 mv",
+        "-70mv",
+        "−70mv",
+        "about -70",
+        "about -70 mv",
+        "negative 70",
+        "negative 70 mv",
+        "minus 70",
+        "-70 millivolts",
+        "minus 70 mv",
+        "negative 70 millivolts",
+        "minus 70 millivolts"
+      ],
+      "explanation": "The minus sign means the inside is negative compared with the outside. The exact value varies between cells.",
+      "sources": [
+        "os_12-4-the-action-potential",
+        "os_35-2-how-neurons-communicate"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.resting_potential_cause",
+      "topic": "membrane_and_action_potentials",
+      "kind": "reveal",
+      "prompt": "Why is the inside of a resting neuron negative?",
+      "answer": "Potassium is concentrated inside, and at rest the membrane is far more permeable to K⁺ than to Na⁺. K⁺ leaks out until the negative inside pulls it back about as fast as it leaves.",
+      "explanation": "The Na⁺/K⁺ pump keeps the gradients going. It moves 3 Na⁺ out and 2 K⁺ in for each ATP.",
+      "sources": [
+        "os_35-2-how-neurons-communicate",
+        "wp_Resting_potential"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.rising_phase_ion",
+      "topic": "membrane_and_action_potentials",
+      "kind": "typed",
+      "prompt": "The rush of which ion into the cell causes the rising phase of a neuron's action potential?",
+      "answer": "Sodium",
+      "accepted_answers": [
+        "Sodium",
+        "na+",
+        "na⁺",
+        "na",
+        "sodium ion",
+        "sodium ions",
+        "na 1+",
+        "sodium (na+)",
+        "na+ ion",
+        "na+ ions"
+      ],
+      "explanation": "Voltage-gated channels for it open at threshold. It flows in down both its concentration gradient and its electrical gradient.",
+      "sources": [
+        "os_12-4-the-action-potential"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.falling_phase_ion",
+      "topic": "membrane_and_action_potentials",
+      "kind": "typed",
+      "prompt": "The exit of which ion repolarizes a neuron after the peak of an action potential?",
+      "answer": "Potassium",
+      "accepted_answers": [
+        "Potassium",
+        "k+",
+        "k⁺",
+        "k",
+        "potassium ion",
+        "potassium ions",
+        "k 1+",
+        "potassium (k+)",
+        "k+ ion",
+        "k+ ions"
+      ],
+      "explanation": "Its channels are slow to close, so the voltage briefly dips below the resting value.",
+      "sources": [
+        "os_12-4-the-action-potential"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.trigger_zone",
+      "topic": "membrane_and_action_potentials",
+      "kind": "typed",
+      "prompt": "Where on a typical neuron do incoming potentials add up and start an action potential?",
+      "answer": "Axon hillock",
+      "accepted_answers": [
+        "Axon hillock",
+        "the axon hillock",
+        "hillock",
+        "initial segment",
+        "axon initial segment",
+        "the initial segment",
+        "axon hillock and initial segment",
+        "trigger zone",
+        "the trigger zone",
+        "AIS",
+        "axonal initial segment",
+        "initial segment of the axon",
+        "the axon initial segment"
+      ],
+      "explanation": "This is where the axon leaves the cell body. The action potential starts in the initial segment right beside it, which is packed with voltage-gated Na⁺ channels.",
+      "sources": [
+        "os_35-2-how-neurons-communicate",
+        "os_12-2-nervous-tissue",
+        "os_12-5-communication-between-neurons",
+        "wp_Axon_hillock"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.stimulus_strength_code",
+      "topic": "membrane_and_action_potentials",
+      "kind": "reveal",
+      "prompt": "Action potentials are all-or-none. How, then, does a neuron signal that a stimulus is stronger?",
+      "answer": "It fires more often. Each action potential stays the same size.",
+      "explanation": "Any stimulus that reaches threshold sets off the full response. A stronger one doesn't make it bigger.",
+      "sources": [
+        "os_12-4-the-action-potential"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.refractory_periods",
+      "topic": "membrane_and_action_potentials",
+      "kind": "reveal",
+      "prompt": "How do the absolute and relative refractory periods differ, and what causes each?",
+      "answer": "Absolute: no stimulus can trigger another action potential, because Na⁺ channels are inactivated. Relative: a stronger stimulus can, but K⁺ is still leaving the cell.",
+      "explanation": "Inactivated channels behind the signal also keep it moving one way along the axon.",
+      "sources": [
+        "os_12-4-the-action-potential"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.nernst_equation",
+      "topic": "nernst_and_concentration_cells",
+      "kind": "reveal",
+      "prompt": "Write the Nernst equation for the voltage of an electrochemical cell at 25 °C, using a base-10 logarithm.",
+      "answer": "E = E° − (0.0592 V/n) log Q. n is the moles of electrons transferred and Q is the reaction quotient.",
+      "explanation": "Raising product concentrations raises Q, which lowers E.",
+      "sources": [
+        "os_17-4-potential-free-energy-and-equilibrium"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.concentration_cell_e_standard",
+      "topic": "nernst_and_concentration_cells",
+      "kind": "typed",
+      "prompt": "What is E°, in volts, for a concentration cell?",
+      "answer": "0",
+      "accepted_answers": [
+        "0",
+        "0 v",
+        "0 volts",
+        "zero",
+        "zero volts",
+        "0.0",
+        "0.00",
+        "0.00 v",
+        "0.0 v",
+        "0.000",
+        "0.000 v",
+        "0v",
+        "0.0 volts",
+        "0.00 volts",
+        "0.000 volts"
+      ],
+      "explanation": "Both half-cells use the same half-reaction, so their standard potentials cancel. Any voltage comes from the difference in concentration.",
+      "sources": [
+        "os_17-4-potential-free-energy-and-equilibrium"
+      ]
+    },
+    {
+      "id": "3a.concentration_cell_calculation",
+      "topic": "nernst_and_concentration_cells",
+      "kind": "typed",
+      "prompt": "A copper concentration cell at 25 °C has 1.0 M Cu²⁺ at the cathode and 0.010 M Cu²⁺ at the anode. Find E in volts, to two decimal places.",
+      "answer": "0.06",
+      "accepted_answers": [
+        "0.06",
+        "+0.06",
+        "0.06 v",
+        "+0.06 v",
+        ".06",
+        ".06 v",
+        "0.06 volts",
+        "0.059",
+        "0.059 v",
+        "+0.059",
+        "+0.059 v",
+        "0.0592",
+        "0.0592 v",
+        "+0.0592 v",
+        "+0.0592",
+        ".059",
+        ".0592",
+        "0.06v",
+        "0.059v",
+        "0.0592v",
+        "0.059 volts",
+        "0.0592 volts",
+        ".059 v"
+      ],
+      "explanation": "Each Cu²⁺ gains 2 electrons. E = 0 − (0.0592/2) log(0.010/1.0) = 0.0592 V, which rounds to 0.06 V.",
+      "sources": [
+        "os_17-4-potential-free-energy-and-equilibrium"
+      ]
+    },
+    {
+      "id": "3a.tyrosine_kinase_steps",
+      "topic": "receptor_signaling",
+      "kind": "reveal",
+      "prompt": "What happens to receptor tyrosine kinases after a signal molecule binds outside the cell?",
+      "answer": "Two receptors usually pair up (dimerize) and add phosphate groups to tyrosines on each other. Those phosphates pass the signal on inside the cell.",
+      "explanation": "Insulin uses this type of receptor. When one called HER2 is stuck on, cells divide without control.",
+      "sources": [
+        "os_9-1-signaling-molecules-and-cellular-receptors"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.channel_gating",
+      "topic": "gated_ion_channels",
+      "kind": "reveal",
+      "prompt": "What opens a ligand-gated, a voltage-gated and a mechanically gated ion channel?",
+      "answer": "Ligand-gated: a molecule binds to it. Voltage-gated: the membrane potential changes. Mechanically gated: the membrane is physically stretched or pressed.",
+      "explanation": "Once open, each lets ions flow down their electrochemical gradient. No ATP is used.",
+      "sources": [
+        "os_12-4-the-action-potential"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.nicotinic_vs_muscarinic",
+      "topic": "gated_ion_channels",
+      "kind": "reveal",
+      "prompt": "How do nicotinic and muscarinic acetylcholine receptors differ in the way they work?",
+      "answer": "A nicotinic receptor is itself an ion channel, so it acts fast and depolarizes the cell. A muscarinic receptor works through a G protein and can excite or inhibit.",
+      "explanation": "Skeletal muscle uses nicotinic receptors. The heart and other parasympathetic targets use muscarinic ones.",
+      "sources": [
+        "os_15-1-divisions-of-the-autonomic-nervous-system",
+        "os_12-5-communication-between-neurons"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.gpcr_helices",
+      "topic": "g_protein_receptors",
+      "kind": "typed",
+      "prompt": "How many times does a G protein-coupled receptor cross the membrane?",
+      "answer": "7",
+      "accepted_answers": [
+        "7",
+        "seven",
+        "7 times",
+        "seven times",
+        "7x",
+        "7 helices",
+        "seven helices"
+      ],
+      "explanation": "This shape is shared by the whole family, including the receptors for epinephrine.",
+      "sources": [
+        "os_9-1-signaling-molecules-and-cellular-receptors"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.g_protein_active_nucleotide",
+      "topic": "g_protein_receptors",
+      "kind": "typed",
+      "prompt": "Which nucleotide is bound to a G protein's alpha subunit when it is active?",
+      "answer": "GTP",
+      "accepted_answers": [
+        "GTP",
+        "guanosine triphosphate",
+        "guanosine 5'-triphosphate",
+        "guanosine-triphosphate",
+        "guanosine triphosphate (gtp)",
+        "gtp (guanosine triphosphate)"
+      ],
+      "explanation": "When a signal binds the receptor, the alpha subunit swaps GDP for GTP and separates from the beta and gamma subunits.",
+      "sources": [
+        "os_37-2-how-hormones-work",
+        "os_9-1-signaling-molecules-and-cellular-receptors"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.g_protein_off_switch",
+      "topic": "g_protein_receptors",
+      "kind": "reveal",
+      "prompt": "How does an active G protein turn itself off?",
+      "answer": "Its alpha subunit hydrolyzes GTP to GDP, and the subunits come back together.",
+      "explanation": "Cholera toxin keeps a G protein in intestinal cells active, which causes severe fluid loss.",
+      "sources": [
+        "os_9-1-signaling-molecules-and-cellular-receptors"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.steroid_ring_count",
+      "topic": "steroids_and_terpenes",
+      "kind": "typed",
+      "prompt": "How many fused rings are in the core of a steroid?",
+      "answer": "4",
+      "accepted_answers": [
+        "4",
+        "four",
+        "4 rings",
+        "four rings"
+      ],
+      "explanation": "Three have six carbons and one has five.",
+      "sources": [
+        "os_3-3-lipids",
+        "os_27-6-steroids"
+      ]
+    },
+    {
+      "id": "3a.steroid_hormone_precursor",
+      "topic": "steroids_and_terpenes",
+      "kind": "typed",
+      "prompt": "Which lipid do animals use as the starting material for steroid hormones?",
+      "answer": "Cholesterol",
+      "accepted_answers": [
+        "Cholesterol"
+      ],
+      "explanation": "It is also the starting point for bile salts and vitamin D.",
+      "sources": [
+        "os_3-3-lipids"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.monoterpene_carbons",
+      "topic": "steroids_and_terpenes",
+      "kind": "typed",
+      "prompt": "How many carbon atoms are in the skeleton of a monoterpene?",
+      "answer": "10",
+      "accepted_answers": [
+        "10",
+        "ten",
+        "10 carbons",
+        "ten carbons",
+        "c10",
+        "10 carbon atoms",
+        "10 c"
+      ],
+      "explanation": "Terpenes are built from five-carbon (isoprene) units, and a monoterpene has two of them.",
+      "sources": [
+        "os_27-5-terpenoids"
+      ]
+    },
+    {
+      "id": "3a.pth_actions",
+      "topic": "endocrine_glands",
+      "kind": "reveal",
+      "prompt": "How does parathyroid hormone raise blood calcium? Name its effects on bone, kidney and intestine.",
+      "answer": "Bone: more breakdown by osteoclasts. Kidney: more calcium reabsorbed. Intestine: more calcium absorbed, but indirectly, through calcitriol (active vitamin D).",
+      "explanation": "Low blood calcium triggers its release, and rising calcium shuts it off.",
+      "sources": [
+        "os_37-3-regulation-of-body-processes",
+        "os_6-6-exercise-nutrition-hormones-and-bone-tissue"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.calcium_lowering_hormone",
+      "topic": "endocrine_glands",
+      "kind": "typed",
+      "prompt": "Which thyroid hormone lowers blood calcium?",
+      "answer": "Calcitonin",
+      "accepted_answers": [
+        "Calcitonin",
+        "thyrocalcitonin"
+      ],
+      "explanation": "It opposes parathyroid hormone by inhibiting osteoclasts. In adults its effect on calcium balance is usually small.",
+      "sources": [
+        "os_17-4-the-thyroid-gland",
+        "os_6-6-exercise-nutrition-hormones-and-bone-tissue"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.sodium_retaining_hormone",
+      "topic": "endocrine_glands",
+      "kind": "typed",
+      "prompt": "Which hormone of the adrenal cortex makes the kidneys keep Na⁺ and excrete K⁺?",
+      "answer": "Aldosterone",
+      "accepted_answers": [
+        "Aldosterone"
+      ],
+      "explanation": "Water follows the sodium, so blood volume and pressure rise. Low blood pressure or high blood K⁺ triggers its release.",
+      "sources": [
+        "os_17-6-the-adrenal-glands"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.thyroid_mineral",
+      "topic": "endocrine_glands",
+      "kind": "typed",
+      "prompt": "Which element from the diet does the thyroid need to make T3 and T4?",
+      "answer": "Iodine",
+      "accepted_answers": [
+        "Iodine",
+        "iodide",
+        "i",
+        "i-",
+        "i⁻"
+      ],
+      "explanation": "The number in each name counts the atoms of it per molecule. Without enough of it, the thyroid enlarges into a goiter.",
+      "sources": [
+        "os_17-4-the-thyroid-gland"
+      ]
+    },
+    {
+      "id": "3a.darkness_hormone",
+      "topic": "endocrine_glands",
+      "kind": "typed",
+      "prompt": "Which hormone does the pineal gland release in darkness, promoting sleepiness?",
+      "answer": "Melatonin",
+      "accepted_answers": [
+        "Melatonin"
+      ],
+      "explanation": "Light reaching the retina suppresses it, by way of the hypothalamus.",
+      "sources": [
+        "os_17-7-the-pineal-gland"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.posterior_pituitary",
+      "topic": "neuroendocrine_control",
+      "kind": "reveal",
+      "prompt": "Which two hormones does the posterior pituitary release, and where are they made?",
+      "answer": "Antidiuretic hormone (ADH, or vasopressin) and oxytocin. Neurons of the hypothalamus make them.",
+      "explanation": "They travel down axons and are stored in the terminals until the neurons fire.",
+      "sources": [
+        "os_17-3-the-pituitary-gland-and-hypothalamus"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.tropic_hormones",
+      "topic": "neuroendocrine_control",
+      "kind": "reveal",
+      "prompt": "Name the four anterior pituitary hormones that control other endocrine glands, with their targets.",
+      "answer": "TSH: thyroid. ACTH: adrenal cortex. FSH and LH: ovaries and testes.",
+      "explanation": "These are tropic hormones. Growth hormone and prolactin come from the same lobe.",
+      "sources": [
+        "os_17-3-the-pituitary-gland-and-hypothalamus"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.pituitary_portal_route",
+      "topic": "neuroendocrine_control",
+      "kind": "reveal",
+      "prompt": "How do releasing hormones get from the hypothalamus to the anterior pituitary?",
+      "answer": "Through a short portal system of blood vessels. They don't enter the general circulation first.",
+      "explanation": "The posterior pituitary differs: axons from the hypothalamus run directly into it.",
+      "sources": [
+        "os_17-3-the-pituitary-gland-and-hypothalamus"
+      ]
+    },
+    {
+      "id": "3a.hpa_axis_order",
+      "topic": "neuroendocrine_control",
+      "kind": "reveal",
+      "prompt": "Trace the hormones from the hypothalamus to cortisol release.",
+      "answer": "The hypothalamus releases CRH. CRH makes the anterior pituitary release ACTH. ACTH makes the adrenal cortex release cortisol.",
+      "explanation": "This is the HPA axis, which stress activates.",
+      "sources": [
+        "os_17-3-the-pituitary-gland-and-hypothalamus",
+        "os_17-6-the-adrenal-glands"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.tsh_in_thyroid_failure",
+      "topic": "neuroendocrine_control",
+      "kind": "reveal",
+      "prompt": "The thyroid gland is damaged and makes too little hormone. What happens to TSH, and why?",
+      "answer": "TSH rises. Low T3 and T4 remove the negative feedback on the hypothalamus and pituitary.",
+      "explanation": "If the pituitary were the problem instead, TSH and thyroid hormones would usually both be low.",
+      "sources": [
+        "os_17-4-the-thyroid-gland"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.labor_hormone",
+      "topic": "neuroendocrine_control",
+      "kind": "typed",
+      "prompt": "Which hormone strengthens contractions during labor through positive feedback?",
+      "answer": "Oxytocin",
+      "accepted_answers": [
+        "Oxytocin",
+        "ot"
+      ],
+      "explanation": "Stretching of the cervix triggers more of it, which causes stronger contractions, until birth. It also ejects milk during breastfeeding.",
+      "sources": [
+        "os_17-3-the-pituitary-gland-and-hypothalamus"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.peptide_vs_steroid_receptors",
+      "topic": "hormone_types",
+      "kind": "reveal",
+      "prompt": "Where do peptide and steroid hormones find their receptors, and how does each change the cell?",
+      "answer": "Peptide hormones bind at the cell surface and act through second messengers or other signaling proteins. Steroid hormones enter the cell, bind receptors inside and change gene transcription.",
+      "explanation": "Steroids cross membranes because they are nonpolar. Making new protein takes time, so their effects are usually slower.",
+      "sources": [
+        "os_17-2-hormones",
+        "os_37-2-how-hormones-work"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.steroid_transport",
+      "topic": "hormone_types",
+      "kind": "reveal",
+      "prompt": "How do steroid hormones travel in blood, and how does that affect how long they last?",
+      "answer": "Mostly bound to carrier proteins, because they don't dissolve well in water. Binding makes them last much longer than most water-soluble hormones.",
+      "explanation": "Cortisol has a half-life of about 60 to 90 minutes, compared with about 1 minute for epinephrine.",
+      "sources": [
+        "os_17-2-hormones"
+      ]
+    },
+    {
+      "id": "3a.catecholamine_amino_acid",
+      "topic": "hormone_types",
+      "kind": "typed",
+      "prompt": "Epinephrine and thyroid hormones are both made from which amino acid?",
+      "answer": "Tyrosine",
+      "accepted_answers": [
+        "Tyrosine",
+        "tyr",
+        "y",
+        "l-tyrosine"
+      ],
+      "explanation": "Melatonin is different: it comes from tryptophan.",
+      "sources": [
+        "os_17-2-hormones"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.thyroid_hormone_receptor",
+      "topic": "hormone_types",
+      "kind": "reveal",
+      "prompt": "Thyroid hormones are made from an amino acid. How is their action like a steroid's?",
+      "answer": "They bind receptors inside the cell, in the nucleus, and change gene transcription.",
+      "explanation": "Other hormones made from amino acids, such as epinephrine, bind at the cell surface.",
+      "sources": [
+        "os_17-2-hormones",
+        "os_37-2-how-hormones-work"
+      ]
+    },
+    {
+      "id": "3a.fewer_receptors_term",
+      "topic": "hormone_types",
+      "kind": "typed",
+      "prompt": "A hormone stays high for weeks, and its target cells reduce their number of receptors. What is this called?",
+      "answer": "Downregulation",
+      "accepted_answers": [
+        "Downregulation",
+        "down-regulation",
+        "down regulation",
+        "receptor downregulation",
+        "receptor down-regulation",
+        "down-regulating",
+        "downregulating"
+      ],
+      "explanation": "The cells become less sensitive to the hormone. The opposite happens when the hormone stays low.",
+      "sources": [
+        "os_17-2-hormones"
+      ]
+    },
+    {
+      "id": "3a.camp_enzyme",
+      "topic": "second_messengers",
+      "kind": "typed",
+      "prompt": "Which enzyme makes cyclic AMP from ATP?",
+      "answer": "Adenylyl cyclase",
+      "accepted_answers": [
+        "Adenylyl cyclase",
+        "adenylate cyclase",
+        "adenyl cyclase",
+        "adenylylcyclase",
+        "adenylatecyclase",
+        "adenylyl cyclases"
+      ],
+      "explanation": "A stimulatory G protein switches it on. Other G proteins inhibit it.",
+      "sources": [
+        "os_17-2-hormones"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.camp_target",
+      "topic": "second_messengers",
+      "kind": "typed",
+      "prompt": "Which enzyme does cyclic AMP bind and activate to pass on a hormone's signal?",
+      "answer": "Protein kinase A",
+      "accepted_answers": [
+        "Protein kinase A",
+        "pka",
+        "a-kinase",
+        "a kinase",
+        "camp-dependent protein kinase",
+        "camp dependent protein kinase",
+        "camp-dependent kinase",
+        "camp dependent kinase",
+        "cyclic amp-dependent protein kinase",
+        "cyclic amp dependent protein kinase",
+        "protein kinase a (pka)",
+        "protein kinase-a",
+        "cyclic amp-dependent kinase",
+        "camp-dependent protein kinase a"
+      ],
+      "explanation": "It adds phosphate groups to serine and threonine on many proteins, which changes their activity.",
+      "sources": [
+        "os_9-2-propagation-of-the-signal"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.phospholipase_c_products",
+      "topic": "second_messengers",
+      "kind": "reveal",
+      "prompt": "Phospholipase C splits PIP₂ into which two second messengers, and what does each do?",
+      "answer": "IP₃ releases Ca²⁺ from the endoplasmic reticulum. DAG stays in the membrane and activates protein kinase C.",
+      "explanation": "The released calcium is itself a second messenger.",
+      "sources": [
+        "os_9-2-propagation-of-the-signal"
+      ],
+      "core": true
+    },
+    {
+      "id": "3a.camp_breakdown_enzyme",
+      "topic": "second_messengers",
+      "kind": "typed",
+      "prompt": "Which enzyme ends a cyclic AMP signal by converting it to AMP?",
+      "answer": "Phosphodiesterase",
+      "accepted_answers": [
+        "Phosphodiesterase",
+        "pde",
+        "phosphodiesterases",
+        "camp phosphodiesterase",
+        "cyclic nucleotide phosphodiesterase",
+        "phosphodiesterase (pde)",
+        "cyclic amp phosphodiesterase",
+        "cAMP PDE",
+        "cAMP-specific phosphodiesterase",
+        "cyclic adenosine monophosphate phosphodiesterase"
+      ],
+      "explanation": "Inhibiting it would make the signal last longer.",
+      "sources": [
+        "os_9-2-propagation-of-the-signal"
+      ]
+    },
+    {
+      "id": "3a.signal_amplification",
+      "topic": "second_messengers",
+      "kind": "reveal",
+      "prompt": "Why can a few hormone molecules cause a large response in a cell?",
+      "answer": "Each step activates many copies of the next. One receptor activates many G proteins, and each enzyme they switch on makes many cAMP molecules.",
+      "explanation": "This is amplification.",
+      "sources": [
+        "os_37-2-how-hormones-work"
+      ]
+    }
+  ],
+  "drawings_needed": []
+}

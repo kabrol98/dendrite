@@ -1,0 +1,670 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "5B",
+  "conventions": [
+    "Hybridization is written sp, sp² or sp³. Plain sp2 and sp^2 are accepted.",
+    "Higher priority means higher rank under the Cahn-Ingold-Prelog rules."
+  ],
+  "sources": [
+    {
+      "id": "os_10-1-intermolecular-forces",
+      "title": "Chemistry 2e, 10.1 Intermolecular Forces (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+    },
+    {
+      "id": "os_2-12-noncovalent-interactions-between-molecules",
+      "title": "Organic Chemistry, 2.12 Noncovalent Interactions between Molecules (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/2-12-noncovalent-interactions-between-molecules"
+    },
+    {
+      "id": "os_2-4-resonance",
+      "title": "Organic Chemistry, 2.4 Resonance (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/2-4-resonance"
+    },
+    {
+      "id": "os_20-2-structure-and-properties-of-carboxylic-acids",
+      "title": "Organic Chemistry, 20.2 Structure and Properties of Carboxylic Acids (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-2-structure-and-properties-of-carboxylic-acids"
+    },
+    {
+      "id": "os_3-7-conformations-of-other-alkanes",
+      "title": "Organic Chemistry, 3.7 Conformations of Other Alkanes (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/3-7-conformations-of-other-alkanes"
+    },
+    {
+      "id": "os_4-7-conformations-of-monosubstituted-cyclohexanes",
+      "title": "Organic Chemistry, 4.7 Conformations of Monosubstituted Cyclohexanes (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/4-7-conformations-of-monosubstituted-cyclohexanes"
+    },
+    {
+      "id": "os_5-3-optical-activity",
+      "title": "Organic Chemistry, 5.3 Optical Activity (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-3-optical-activity"
+    },
+    {
+      "id": "os_5-5-sequence-rules-for-specifying-configuration",
+      "title": "Organic Chemistry, 5.5 Sequence Rules for Specifying Configuration (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-5-sequence-rules-for-specifying-configuration"
+    },
+    {
+      "id": "os_5-6-diastereomers",
+      "title": "Organic Chemistry, 5.6 Diastereomers (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-6-diastereomers"
+    },
+    {
+      "id": "os_5-7-meso-compounds",
+      "title": "Organic Chemistry, 5.7 Meso Compounds (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-7-meso-compounds"
+    },
+    {
+      "id": "os_5-8-racemic-mixtures-and-the-resolution-of-enantiomers",
+      "title": "Organic Chemistry, 5.8 Racemic Mixtures and the Resolution of Enantiomers (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-8-racemic-mixtures-and-the-resolution-of-enantiomers"
+    },
+    {
+      "id": "os_5-9-a-review-of-isomerism",
+      "title": "Organic Chemistry, 5.9 A Review of Isomerism (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-9-a-review-of-isomerism"
+    },
+    {
+      "id": "os_7-2-covalent-bonding",
+      "title": "Chemistry 2e, 7.2 Covalent Bonding (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding"
+    },
+    {
+      "id": "os_7-4-formal-charges-and-resonance",
+      "title": "Chemistry 2e, 7.4 Formal Charges and Resonance (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-4-formal-charges-and-resonance"
+    },
+    {
+      "id": "os_7-5-alkene-stereochemistry-and-the-e-z-designation",
+      "title": "Organic Chemistry, 7.5 Alkene Stereochemistry and the E,Z Designation (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/7-5-alkene-stereochemistry-and-the-e-z-designation"
+    },
+    {
+      "id": "os_7-5-strengths-of-ionic-and-covalent-bonds",
+      "title": "Chemistry 2e, 7.5 Strengths of Ionic and Covalent Bonds (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds"
+    },
+    {
+      "id": "os_7-6-molecular-structure-and-polarity",
+      "title": "Chemistry 2e, 7.6 Molecular Structure and Polarity (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+    },
+    {
+      "id": "os_8-1-valence-bond-theory",
+      "title": "Chemistry 2e, 8.1 Valence Bond Theory (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/8-1-valence-bond-theory"
+    },
+    {
+      "id": "os_8-2-hybrid-atomic-orbitals",
+      "title": "Chemistry 2e, 8.2 Hybrid Atomic Orbitals (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/8-2-hybrid-atomic-orbitals"
+    },
+    {
+      "id": "os_8-3-multiple-bonds",
+      "title": "Chemistry 2e, 8.3 Multiple Bonds (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/8-3-multiple-bonds"
+    }
+  ],
+  "cards": [
+    {
+      "id": "5b.sigma_bond_name",
+      "topic": "covalent_bonding",
+      "kind": "typed",
+      "prompt": "What is a covalent bond called when its electron density lies along the line between the two nuclei?",
+      "answer": "Sigma bond",
+      "accepted_answers": [
+        "Sigma bond",
+        "sigma",
+        "sigma bonds",
+        "a sigma bond",
+        "σ",
+        "σ bond",
+        "σ bonds",
+        "a σ bond"
+      ],
+      "explanation": "Orbitals make it by overlapping head-on. Every single bond is one of these.",
+      "sources": [
+        "os_8-1-valence-bond-theory"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.formal_charge_formula",
+      "topic": "lewis_structures",
+      "kind": "reveal",
+      "prompt": "How do you calculate formal charge for one atom in a Lewis structure?",
+      "answer": "Valence electrons of the free atom, minus its nonbonding electrons, minus half of its bonding electrons.",
+      "explanation": "Half the bonding electrons equals the number of bonds. The formal charges must add up to the charge of the whole molecule or ion.",
+      "sources": [
+        "os_7-4-formal-charges-and-resonance"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.best_lewis_structure",
+      "topic": "lewis_structures",
+      "kind": "reveal",
+      "prompt": "Several Lewis structures are possible for one molecule. How do formal charges help you pick the best one?",
+      "answer": "Prefer the structure whose formal charges are zero or as small as possible. If some remain, put the negative ones on the more electronegative atoms.",
+      "explanation": "Formal charge is a bookkeeping tool. It is not the real charge on the atom.",
+      "sources": [
+        "os_7-4-formal-charges-and-resonance"
+      ]
+    },
+    {
+      "id": "5b.resonance_meaning",
+      "topic": "lewis_structures",
+      "kind": "reveal",
+      "prompt": "A molecule can be drawn as two resonance forms. What does the real molecule look like?",
+      "answer": "It has one structure, a blend of the forms, all the time. It does not flip back and forth between them.",
+      "explanation": "The forms differ only in where pi and lone-pair electrons are placed. In acetate this gives two equal carbon-oxygen bonds that share the negative charge.",
+      "sources": [
+        "os_7-4-formal-charges-and-resonance",
+        "os_2-4-resonance",
+        "os_20-2-structure-and-properties-of-carboxylic-acids"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.electronegativity_name",
+      "topic": "bond_polarity",
+      "kind": "typed",
+      "prompt": "What is the name for an atom's tendency to pull shared electrons toward itself?",
+      "answer": "Electronegativity",
+      "accepted_answers": [
+        "Electronegativity",
+        "electronegativities",
+        "electro-negativity",
+        "electro negativity",
+        "en"
+      ],
+      "explanation": "In a polar bond, the atom that pulls harder carries the partial negative charge.",
+      "sources": [
+        "os_7-2-covalent-bonding"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.carbon_dioxide_nonpolar",
+      "topic": "bond_polarity",
+      "kind": "reveal",
+      "prompt": "CO₂ has two polar bonds. Why is the molecule nonpolar, when water is polar?",
+      "answer": "CO₂ is linear, so its two bond dipoles point in opposite directions and cancel. Water is bent, so its dipoles add up.",
+      "explanation": "Molecular polarity depends on both bond polarity and shape.",
+      "sources": [
+        "os_7-6-molecular-structure-and-polarity"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.tetrahedral_angle",
+      "topic": "hybridization_and_shape",
+      "kind": "typed",
+      "prompt": "What is the ideal bond angle, in degrees, around an atom with four equivalent single bonds and no lone pairs? Give one decimal place.",
+      "answer": "109.5",
+      "accepted_answers": [
+        "109.5",
+        "109.5°",
+        "109.5 °",
+        "109.5 degrees",
+        "109.5 deg",
+        "109.5 degree"
+      ],
+      "explanation": "Four regions of electron density point to the corners of a tetrahedron. Lone pairs take more room, so the angle shrinks to 104.5° in water.",
+      "sources": [
+        "os_8-2-hybrid-atomic-orbitals",
+        "os_7-6-molecular-structure-and-polarity"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.three_region_hybridization",
+      "topic": "hybridization_and_shape",
+      "kind": "typed",
+      "prompt": "What is the hybridization of a carbon atom with three regions of electron density, such as a carbonyl carbon?",
+      "answer": "sp²",
+      "accepted_answers": [
+        "sp²",
+        "sp2",
+        "sp^2",
+        "sp 2",
+        "sp2 hybridized",
+        "sp² hybridized",
+        "sp2 hybridization",
+        "sp² hybridization",
+        "sp2 hybrid",
+        "sp² hybrid"
+      ],
+      "explanation": "One s and two p orbitals mix into three hybrids in a flat triangle, about 120° apart. The p orbital left over forms the pi bond.",
+      "sources": [
+        "os_8-2-hybrid-atomic-orbitals",
+        "os_20-2-structure-and-properties-of-carboxylic-acids"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.alkyne_hybridization",
+      "topic": "hybridization_and_shape",
+      "kind": "typed",
+      "prompt": "What is the hybridization of each carbon in acetylene, HC≡CH?",
+      "answer": "sp",
+      "accepted_answers": [
+        "sp",
+        "sp hybridized",
+        "sp-hybridized",
+        "sp hybridization",
+        "sp hybrid",
+        "sp1",
+        "sp¹",
+        "sp^1"
+      ],
+      "explanation": "Each carbon has two regions of electron density, so the molecule is linear. The two unmixed p orbitals on each carbon form the pi bonds.",
+      "sources": [
+        "os_8-3-multiple-bonds"
+      ]
+    },
+    {
+      "id": "5b.ammonia_shape",
+      "topic": "hybridization_and_shape",
+      "kind": "typed",
+      "prompt": "Counting atoms only, not lone pairs, what is the molecular shape of ammonia, NH₃?",
+      "answer": "Trigonal pyramidal",
+      "accepted_answers": [
+        "Trigonal pyramidal",
+        "trigonal pyramid",
+        "trigonal-pyramidal",
+        "trigonal-pyramid",
+        "pyramidal",
+        "pyramid"
+      ],
+      "explanation": "Four regions of electron density give nitrogen a tetrahedral electron arrangement, but one is a lone pair.",
+      "sources": [
+        "os_7-6-molecular-structure-and-polarity"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.water_shape",
+      "topic": "hybridization_and_shape",
+      "kind": "typed",
+      "prompt": "Counting atoms only, not lone pairs, what is the molecular shape of water?",
+      "answer": "Bent",
+      "accepted_answers": [
+        "Bent",
+        "angular",
+        "v-shaped",
+        "v shaped",
+        "v-shape",
+        "v shape",
+        "bent shape",
+        "nonlinear",
+        "non-linear"
+      ],
+      "explanation": "Oxygen has four regions of electron density in a tetrahedral arrangement, but two of them are lone pairs.",
+      "sources": [
+        "os_7-6-molecular-structure-and-polarity"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.triple_bond_pi_count",
+      "topic": "multiple_bonds",
+      "kind": "typed",
+      "prompt": "How many pi bonds are in one triple bond? Answer with a number.",
+      "answer": "2",
+      "accepted_answers": [
+        "2",
+        "two",
+        "2 pi bonds",
+        "two pi bonds",
+        "2 π bonds"
+      ],
+      "explanation": "A triple bond is one sigma bond plus two pi bonds. A double bond has one of each.",
+      "sources": [
+        "os_8-3-multiple-bonds"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.bond_order_trend",
+      "topic": "multiple_bonds",
+      "kind": "reveal",
+      "prompt": "Between the same two atoms, how do length and strength change from a single to a double to a triple bond?",
+      "answer": "The bond gets shorter and stronger at each step.",
+      "explanation": "More shared electron pairs hold the nuclei closer. This compares bonds between the same pair of elements only.",
+      "sources": [
+        "os_7-5-strengths-of-ionic-and-covalent-bonds"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.double_bond_rotation",
+      "topic": "multiple_bonds",
+      "kind": "reveal",
+      "prompt": "Why can groups rotate freely around a C-C single bond but not around a C=C double bond?",
+      "answer": "Turning a double bond pulls its side-by-side p orbitals out of line, which breaks the pi bond. A sigma bond keeps its overlap at any angle.",
+      "explanation": "This is why cis and trans alkenes are separate compounds that don't readily interconvert.",
+      "sources": [
+        "os_8-3-multiple-bonds"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.different_connectivity_isomers",
+      "topic": "isomers",
+      "kind": "typed",
+      "prompt": "Two compounds share a molecular formula, but their atoms are connected in a different order. What type of isomers are they?",
+      "answer": "Constitutional isomers",
+      "accepted_answers": [
+        "Constitutional isomers",
+        "constitutional isomer",
+        "constitutional",
+        "structural isomers",
+        "structural isomer",
+        "structural"
+      ],
+      "explanation": "Stereoisomers, in contrast, have the same connections but a different arrangement in space.",
+      "sources": [
+        "os_5-9-a-review-of-isomerism"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.non_mirror_stereoisomers",
+      "topic": "isomers",
+      "kind": "typed",
+      "prompt": "What are stereoisomers called when they are not mirror images of each other?",
+      "answer": "Diastereomers",
+      "accepted_answers": [
+        "Diastereomers",
+        "diastereomer",
+        "diastereoisomers",
+        "diastereoisomer"
+      ],
+      "explanation": "They differ at some stereocenters but not all, and cis-trans pairs count too. Unlike enantiomers, they usually have different physical properties.",
+      "sources": [
+        "os_5-6-diastereomers",
+        "os_5-9-a-review-of-isomerism"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.enantiomer_properties",
+      "topic": "isomers",
+      "kind": "reveal",
+      "prompt": "Which properties do two enantiomers share, and how can you tell them apart?",
+      "answer": "They share melting point, density and solubility in ordinary solvents. They turn polarized light in opposite directions, and they react differently with other chiral molecules.",
+      "explanation": "The rotations are equal in size. The differences with chiral partners explain why enzymes and receptors often accept only one of the two.",
+      "sources": [
+        "os_5-7-meso-compounds",
+        "os_5-3-optical-activity",
+        "os_5-8-racemic-mixtures-and-the-resolution-of-enantiomers"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.achiral_with_stereocenters",
+      "topic": "isomers",
+      "kind": "typed",
+      "prompt": "What is a compound called when it contains stereocenters but is achiral because of an internal mirror plane?",
+      "answer": "Meso compound",
+      "accepted_answers": [
+        "Meso compound",
+        "meso",
+        "meso compounds",
+        "a meso compound",
+        "meso form",
+        "meso isomer",
+        "meso-compound"
+      ],
+      "explanation": "Its two halves mirror each other, so it does not rotate polarized light. One form of tartaric acid is the classic example.",
+      "sources": [
+        "os_5-7-meso-compounds"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.chair_bulky_group",
+      "topic": "isomers",
+      "kind": "typed",
+      "prompt": "In the chair form of cyclohexane, which type of position does a single large substituent prefer?",
+      "answer": "Equatorial",
+      "accepted_answers": [
+        "Equatorial",
+        "equatorial position",
+        "equatorial positions",
+        "the equatorial position",
+        "eq"
+      ],
+      "explanation": "In the other position, called axial, it bumps into two axial hydrogens on that face of the ring. This steric strain raises the energy.",
+      "sources": [
+        "os_4-7-conformations-of-monosubstituted-cyclohexanes"
+      ]
+    },
+    {
+      "id": "5b.butane_lowest_energy",
+      "topic": "isomers",
+      "kind": "typed",
+      "prompt": "Which staggered conformation of butane is lowest in energy, with its two methyl groups 180° apart?",
+      "answer": "Anti",
+      "accepted_answers": [
+        "Anti",
+        "anti conformation",
+        "the anti conformation",
+        "anti conformer",
+        "antiperiplanar",
+        "anti-periplanar",
+        "anti periplanar",
+        "anti staggered",
+        "staggered anti",
+        "staggered anti conformation",
+        "anti staggered conformation"
+      ],
+      "explanation": "The other staggered form, gauche, puts the methyl groups 60° apart. It is slightly higher in energy because they crowd each other.",
+      "sources": [
+        "os_3-7-conformations-of-other-alkanes"
+      ]
+    },
+    {
+      "id": "5b.equal_enantiomer_mix",
+      "topic": "optical_activity",
+      "kind": "typed",
+      "prompt": "What is a 50:50 mixture of two enantiomers called?",
+      "answer": "Racemic mixture",
+      "accepted_answers": [
+        "Racemic mixture",
+        "racemate",
+        "racemic",
+        "racemic mixtures",
+        "racemates",
+        "a racemic mixture",
+        "a racemate",
+        "racemic mix"
+      ],
+      "explanation": "It shows no net optical rotation, because the two opposite rotations cancel.",
+      "sources": [
+        "os_5-8-racemic-mixtures-and-the-resolution-of-enantiomers"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.clockwise_rotation_word",
+      "topic": "optical_activity",
+      "kind": "typed",
+      "prompt": "What word describes a compound that turns plane-polarized light clockwise, as seen by the observer?",
+      "answer": "Dextrorotatory",
+      "accepted_answers": [
+        "Dextrorotatory",
+        "dextrorotary",
+        "dextro-rotatory",
+        "dextro rotatory",
+        "dextro",
+        "(+)",
+        "+",
+        "plus",
+        "positive"
+      ],
+      "explanation": "It is marked (+). The opposite is levorotatory, marked (-). R and S don't predict which way a compound rotates light.",
+      "sources": [
+        "os_5-3-optical-activity",
+        "os_5-5-sequence-rules-for-specifying-configuration"
+      ]
+    },
+    {
+      "id": "5b.priority_property",
+      "topic": "stereochemical_naming",
+      "kind": "typed",
+      "prompt": "To rank groups on a stereocenter by the Cahn-Ingold-Prelog rules, which property of the directly attached atoms do you compare first?",
+      "answer": "Atomic number",
+      "accepted_answers": [
+        "Atomic number",
+        "atomic numbers",
+        "the atomic number",
+        "atomic no.",
+        "atomic no",
+        "their atomic number",
+        "their atomic numbers",
+        "proton number",
+        "number of protons"
+      ],
+      "explanation": "The larger number ranks higher. If two atoms tie, move outward along each group to the first difference.",
+      "sources": [
+        "os_5-5-sequence-rules-for-specifying-configuration"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.clockwise_configuration",
+      "topic": "stereochemical_naming",
+      "kind": "typed",
+      "prompt": "The lowest-priority group on a stereocenter points away from you, and 1 → 2 → 3 runs clockwise. Which letter names the configuration?",
+      "answer": "R",
+      "accepted_answers": [
+        "R",
+        "(r)",
+        "r configuration",
+        "the letter r",
+        "rectus"
+      ],
+      "explanation": "Counterclockwise is S. If the lowest-priority group points toward you instead, reverse the answer you see.",
+      "sources": [
+        "os_5-5-sequence-rules-for-specifying-configuration"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.alkene_same_side_letter",
+      "topic": "stereochemical_naming",
+      "kind": "typed",
+      "prompt": "In an alkene, the higher-priority groups of both carbons sit on one side of the double bond. Which letter labels it?",
+      "answer": "Z",
+      "accepted_answers": [
+        "Z",
+        "(z)",
+        "z configuration",
+        "z isomer",
+        "the letter z",
+        "zusammen"
+      ],
+      "explanation": "E means opposite sides. E and Z still work when cis and trans are unclear, as with three or four different groups.",
+      "sources": [
+        "os_7-5-alkene-stereochemistry-and-the-e-z-designation"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.universal_attraction",
+      "topic": "intermolecular_forces",
+      "kind": "typed",
+      "prompt": "Which attractive force acts between all molecules, and is the main one between nonpolar molecules?",
+      "answer": "London dispersion forces",
+      "accepted_answers": [
+        "London dispersion forces",
+        "london dispersion force",
+        "london dispersion",
+        "dispersion forces",
+        "dispersion force",
+        "dispersion",
+        "london forces",
+        "london force",
+        "ldf",
+        "ldfs",
+        "london",
+        "instantaneous dipole-induced dipole",
+        "induced dipole-induced dipole"
+      ],
+      "explanation": "Moving electrons create brief dipoles, which then induce dipoles in neighboring molecules.",
+      "sources": [
+        "os_10-1-intermolecular-forces"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.hydrogen_bond_donor_atoms",
+      "topic": "intermolecular_forces",
+      "kind": "reveal",
+      "prompt": "To act as a hydrogen bond donor, a hydrogen usually has to be bonded to one of which three atoms?",
+      "answer": "Nitrogen, oxygen or fluorine.",
+      "explanation": "These atoms are small and strongly electronegative, so they leave the hydrogen with a large partial positive charge. The acceptor is a lone pair on another such atom.",
+      "sources": [
+        "os_10-1-intermolecular-forces",
+        "os_2-12-noncovalent-interactions-between-molecules"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.force_strength_order",
+      "topic": "intermolecular_forces",
+      "kind": "reveal",
+      "prompt": "For molecules of similar size, rank these forces from strongest to weakest: dispersion, hydrogen bonding, ordinary dipole-dipole.",
+      "answer": "Hydrogen bonding, then dipole-dipole, then dispersion.",
+      "explanation": "Size matters too. Dispersion grows with molecular size, so a large nonpolar molecule can still boil higher than a small polar one.",
+      "sources": [
+        "os_10-1-intermolecular-forces"
+      ],
+      "core": true
+    },
+    {
+      "id": "5b.size_and_boiling_point",
+      "topic": "intermolecular_forces",
+      "kind": "reveal",
+      "prompt": "Why does the boiling point rise from F₂ to Cl₂ to Br₂ to I₂?",
+      "answer": "Larger molecules have electron clouds that distort more easily, so the dispersion forces between them are stronger.",
+      "explanation": "How easily a cloud distorts is called polarizability. Molecules that touch over a larger area also attract more strongly, so straight chains boil higher than branched isomers.",
+      "sources": [
+        "os_10-1-intermolecular-forces"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "5b.resonance_arrows",
+      "topic": "lewis_structures",
+      "description": "The two resonance forms of a carboxylate ion with curved arrows, for spotting valid electron movement."
+    },
+    {
+      "id": "5b.shape_gallery",
+      "topic": "hybridization_and_shape",
+      "description": "Ball-and-stick drawings of common molecular shapes with lone pairs hidden, for naming the shape."
+    },
+    {
+      "id": "5b.assign_r_s",
+      "topic": "stereochemical_naming",
+      "description": "Wedge-and-dash and Fischer drawings of stereocenters, for assigning R or S."
+    },
+    {
+      "id": "5b.compare_two_isomers",
+      "topic": "isomers",
+      "description": "Pairs of drawn molecules to sort into identical, enantiomers, diastereomers or constitutional isomers."
+    },
+    {
+      "id": "5b.butane_newman",
+      "topic": "isomers",
+      "description": "Newman projections of butane in its staggered and eclipsed forms, for naming and ranking by energy."
+    }
+  ]
+}

@@ -1,0 +1,693 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "2C",
+  "conventions": [
+    "Stages and times describe human development unless the card says otherwise."
+  ],
+  "sources": [
+    {
+      "id": "os_10-2-the-cell-cycle",
+      "title": "Biology 2e, 10.2 The Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+    },
+    {
+      "id": "os_10-3-control-of-the-cell-cycle",
+      "title": "Biology 2e, 10.3 Control of the Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle"
+    },
+    {
+      "id": "os_27-1-testicular-reproductive-system",
+      "title": "Anatomy and Physiology 2e, 27.1 Anatomy and Physiology of the Testicular Reproductive System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system"
+    },
+    {
+      "id": "os_27-2-ovarian-reproductive-system",
+      "title": "Anatomy and Physiology 2e, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+    },
+    {
+      "id": "os_28-1-fertilization",
+      "title": "Anatomy and Physiology 2e, 28.1 Fertilization",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-1-fertilization"
+    },
+    {
+      "id": "wp_oogenesis",
+      "title": "Oogenesis (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Oogenesis"
+    },
+    {
+      "id": "os_28-2-embryonic-development",
+      "title": "Anatomy and Physiology 2e, 28.2 Embryonic Development",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development"
+    },
+    {
+      "id": "os_43-7-organogenesis-and-vertebrate-axis-formation",
+      "title": "Biology 2e, 43.7 Organogenesis and Vertebrate Axis Formation",
+      "url": "https://openstax.org/books/biology-2e/pages/43-7-organogenesis-and-vertebrate-axis-formation"
+    },
+    {
+      "id": "os_13-1-the-embryologic-perspective",
+      "title": "Anatomy and Physiology 2e, 13.1 The Embryologic Perspective",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-1-the-embryologic-perspective"
+    },
+    {
+      "id": "wp_neural_crest",
+      "title": "Neural crest (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Neural_crest"
+    },
+    {
+      "id": "wp_notochord",
+      "title": "Notochord (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Notochord"
+    },
+    {
+      "id": "os_3-6-cellular-differentiation",
+      "title": "Anatomy and Physiology 2e, 3.6 Cellular Differentiation",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-6-cellular-differentiation"
+    },
+    {
+      "id": "wp_inner_cell_mass",
+      "title": "Inner cell mass (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Inner_cell_mass"
+    },
+    {
+      "id": "wp_cell_potency",
+      "title": "Cell potency (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Cell_potency"
+    },
+    {
+      "id": "os_9-1-signaling-molecules-and-cellular-receptors",
+      "title": "Biology 2e, 9.1 Signaling Molecules and Cellular Receptors",
+      "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors"
+    },
+    {
+      "id": "os_9-3-response-to-the-signal",
+      "title": "Biology 2e, 9.3 Response to the Signal",
+      "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal"
+    },
+    {
+      "id": "wp_necrosis",
+      "title": "Necrosis (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Necrosis"
+    },
+    {
+      "id": "wp_apoptosis",
+      "title": "Apoptosis (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Apoptosis"
+    },
+    {
+      "id": "os_4-6-tissue-injury-and-aging",
+      "title": "Anatomy and Physiology 2e, 4.6 Tissue Injury and Aging",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-6-tissue-injury-and-aging"
+    },
+    {
+      "id": "wp_cellular_senescence",
+      "title": "Cellular senescence (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Cellular_senescence"
+    },
+    {
+      "id": "web_lancaster_induction",
+      "title": "Induction (embryology) (Lancaster Glossary of Child Development)",
+      "url": "https://www.lancaster.ac.uk/fas/psych/glossary/induction_-embryology/"
+    },
+    {
+      "id": "web_kenyon_determination",
+      "title": "Chapter 11, Development: Differentiation and Determination (Kenyon College)",
+      "url": "https://biology.kenyon.edu/courses/biol114/Chap11/Chapter_11.html"
+    },
+    {
+      "id": "web_nhs_folic_acid",
+      "title": "About folic acid (NHS)",
+      "url": "https://www.nhs.uk/medicines/folic-acid/about-folic-acid/"
+    }
+  ],
+  "cards": [
+    {
+      "id": "2c.metaphase_name",
+      "topic": "mitosis",
+      "kind": "typed",
+      "prompt": "In which stage of mitosis are the chromosomes lined up along the middle of the cell?",
+      "answer": "Metaphase",
+      "accepted_answers": [
+        "Metaphase",
+        "meta-phase",
+        "metaphase of mitosis",
+        "mitotic metaphase"
+      ],
+      "explanation": "Spindle fibers from both poles pull on each chromosome and hold it at the middle. This sets up an even split between the two new cells.",
+      "sources": [
+        "os_10-2-the-cell-cycle"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.chromatids_part",
+      "topic": "mitosis",
+      "kind": "typed",
+      "prompt": "In which stage of mitosis do sister chromatids separate and move to opposite poles?",
+      "answer": "Anaphase",
+      "accepted_answers": [
+        "Anaphase",
+        "ana-phase",
+        "anaphase of mitosis",
+        "mitotic anaphase"
+      ],
+      "explanation": "The cohesin holding them together is broken down. From then on, each chromatid counts as its own chromosome.",
+      "sources": [
+        "os_10-2-the-cell-cycle"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.prophase_events",
+      "topic": "mitosis",
+      "kind": "reveal",
+      "prompt": "What happens to the chromosomes, the spindle and the nuclear envelope as mitosis begins?",
+      "answer": "Chromosomes condense, the spindle forms and the nuclear envelope breaks down.",
+      "explanation": "Tight packing lets chromosomes move without tangling. Some books place the end of the envelope's breakdown in a separate stage, prometaphase.",
+      "sources": [
+        "os_10-2-the-cell-cycle"
+      ]
+    },
+    {
+      "id": "2c.spindle_attachment_site",
+      "topic": "mitosis",
+      "kind": "typed",
+      "prompt": "What is the protein structure on each chromatid called that spindle microtubules attach to?",
+      "answer": "Kinetochore",
+      "accepted_answers": [
+        "Kinetochore",
+        "kinetochores",
+        "the kinetochore"
+      ],
+      "explanation": "It forms at the centromere, which is a region of the chromosome rather than this protein structure.",
+      "sources": [
+        "os_10-2-the-cell-cycle"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.cytoplasm_split",
+      "topic": "mitosis",
+      "kind": "typed",
+      "prompt": "What is the division of the cytoplasm called that usually follows the division of the nucleus?",
+      "answer": "Cytokinesis",
+      "accepted_answers": [
+        "Cytokinesis",
+        "cyto-kinesis"
+      ],
+      "explanation": "In animal cells, a ring of actin filaments pinches the cell in two.",
+      "sources": [
+        "os_10-2-the-cell-cycle"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.dna_copying_phase",
+      "topic": "cell_cycle",
+      "kind": "typed",
+      "prompt": "In which phase of the cell cycle is nuclear DNA copied?",
+      "answer": "S phase",
+      "accepted_answers": [
+        "S phase",
+        "s",
+        "s-phase",
+        "synthesis phase",
+        "synthesis",
+        "the s phase",
+        "s phase of interphase",
+        "dna synthesis phase"
+      ],
+      "explanation": "Each chromosome then has two sister chromatids. The chromosome number doesn't change, because the pair still shares a centromere.",
+      "sources": [
+        "os_10-2-the-cell-cycle"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.nondividing_state",
+      "topic": "cell_cycle",
+      "kind": "typed",
+      "prompt": "What is the resting state called in which a cell has left the cell cycle and isn't preparing to divide?",
+      "answer": "G0",
+      "accepted_answers": [
+        "G0",
+        "g0 phase",
+        "g-zero",
+        "g zero",
+        "g₀",
+        "g₀ phase",
+        "g 0",
+        "g-0",
+        "gap 0",
+        "quiescence",
+        "quiescent",
+        "quiescent state",
+        "g nought",
+        "quiescent phase",
+        "G0 quiescence"
+      ],
+      "explanation": "Some cells return to the cycle when signaled. Others, such as most mature neurons, normally stay out for good.",
+      "sources": [
+        "os_10-2-the-cell-cycle"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.three_checkpoints",
+      "topic": "cell_cycle",
+      "kind": "reveal",
+      "prompt": "What does a cell mainly check at each of the three cell cycle checkpoints: G1, G2 and M?",
+      "answer": "G1: enough size and resources, and undamaged DNA. G2: DNA fully and correctly copied. M: every chromatid attached to the spindle.",
+      "explanation": "Stopping gives the cell time to fix a problem. If it can't, the cell may destroy itself.",
+      "sources": [
+        "os_10-3-control-of-the-cell-cycle"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.cycle_enzyme_partner",
+      "topic": "cell_cycle",
+      "kind": "typed",
+      "prompt": "Which proteins must bind to Cdks to switch them on, and rise and fall in amount during the cell cycle?",
+      "answer": "Cyclins",
+      "accepted_answers": [
+        "Cyclins",
+        "cyclin",
+        "cyclin proteins",
+        "cyclin protein"
+      ],
+      "explanation": "Cdk levels stay fairly steady, so the changing cyclin levels set the timing. The active pair phosphorylates proteins that move the cycle forward.",
+      "sources": [
+        "os_10-3-control-of-the-cell-cycle"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.sperm_vs_egg_yield",
+      "topic": "gametogenesis",
+      "kind": "reveal",
+      "prompt": "How many working gametes come from one primary spermatocyte, and how many from one primary oocyte?",
+      "answer": "Four sperm, but only one egg.",
+      "explanation": "The oocyte divides unevenly, so one cell keeps nearly all the cytoplasm. The small leftover cells are polar bodies, which break down.",
+      "sources": [
+        "os_27-1-testicular-reproductive-system",
+        "os_27-2-ovarian-reproductive-system"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.oocyte_pauses",
+      "topic": "gametogenesis",
+      "kind": "reveal",
+      "prompt": "Human egg development pauses twice in meiosis. At which stage is each pause, and what ends it?",
+      "answer": "First in prophase I, until the hormone surge before ovulation. Then in metaphase II, until fertilization.",
+      "explanation": "The first pause begins before birth and can last decades. An egg that isn't fertilized never finishes meiosis.",
+      "sources": [
+        "os_27-2-ovarian-reproductive-system",
+        "os_28-1-fertilization",
+        "wp_oogenesis"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.sperm_enzyme_cap",
+      "topic": "gametogenesis",
+      "kind": "typed",
+      "prompt": "What is the cap on a sperm's head called that holds enzymes for getting through the egg's coat?",
+      "answer": "Acrosome",
+      "accepted_answers": [
+        "Acrosome",
+        "the acrosome",
+        "acrosomes",
+        "acrosomal cap",
+        "acrosomal vesicle"
+      ],
+      "explanation": "The enzymes are released when sperm meet the zona pellucida, the glycoprotein layer around the egg.",
+      "sources": [
+        "os_27-1-testicular-reproductive-system",
+        "os_28-1-fertilization"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.fertilization_site",
+      "topic": "reproductive_sequence",
+      "kind": "typed",
+      "prompt": "Where in the female reproductive tract does fertilization normally happen?",
+      "answer": "Fallopian tube",
+      "accepted_answers": [
+        "Fallopian tube",
+        "uterine tube",
+        "oviduct",
+        "fallopian tubes",
+        "uterine tubes",
+        "oviducts",
+        "ampulla",
+        "ampulla of the fallopian tube",
+        "ampulla of the uterine tube",
+        "the fallopian tube",
+        "the uterine tube",
+        "ampulla of the oviduct",
+        "ampulla of oviduct",
+        "ampullary region",
+        "ampullary region of the fallopian tube",
+        "the oviduct",
+        "salpinx",
+        "tubal ampulla"
+      ],
+      "explanation": "The embryo then travels to the uterus and starts to implant about a week after fertilization.",
+      "sources": [
+        "os_28-1-fertilization",
+        "os_28-2-embryonic-development"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.one_sperm_only",
+      "topic": "reproductive_sequence",
+      "kind": "reveal",
+      "prompt": "What does a human egg do after one sperm fuses with it to keep other sperm out?",
+      "answer": "It releases granules whose contents change the zona pellucida, so other sperm can't bind to it or get through.",
+      "explanation": "This is the cortical reaction, or slow block. An extra sperm would add a whole extra set of chromosomes, which embryos rarely survive.",
+      "sources": [
+        "os_28-1-fertilization"
+      ]
+    },
+    {
+      "id": "2c.solid_vs_hollow_ball",
+      "topic": "early_embryo",
+      "kind": "reveal",
+      "prompt": "How does a morula differ from a blastocyst?",
+      "answer": "A morula is a solid ball of cells. A blastocyst is hollow, with an outer layer and an inner cell mass.",
+      "explanation": "The morula comes first. The divisions that make it add cells without making the embryo larger.",
+      "sources": [
+        "os_28-2-embryonic-development"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.blastocyst_fates",
+      "topic": "early_embryo",
+      "kind": "reveal",
+      "prompt": "What does each part of the blastocyst go on to form: the inner cell mass and the trophoblast?",
+      "answer": "The inner cell mass forms the embryo. The trophoblast forms much of the embryo's side of the placenta.",
+      "explanation": "The trophoblast also attaches the blastocyst to the uterus. It makes hCG, the hormone that pregnancy tests detect.",
+      "sources": [
+        "os_28-2-embryonic-development"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.placental_exchange",
+      "topic": "early_embryo",
+      "kind": "reveal",
+      "prompt": "Do a mother's blood and her fetus's blood mix in the placenta?",
+      "answer": "Normally no. They flow close together, and gases, nutrients and wastes cross the thin tissue between them.",
+      "explanation": "The umbilical vein brings oxygen-rich blood to the fetus, and the umbilical arteries carry oxygen-poor blood away.",
+      "sources": [
+        "os_28-2-embryonic-development"
+      ]
+    },
+    {
+      "id": "2c.three_layer_stage",
+      "topic": "gastrulation_and_germ_layers",
+      "kind": "typed",
+      "prompt": "What is the process called in which an embryo's cells move to form three germ layers?",
+      "answer": "Gastrulation",
+      "accepted_answers": [
+        "Gastrulation",
+        "gastrulate",
+        "gastrulating"
+      ],
+      "explanation": "In humans it happens in the third week. The layers are ectoderm, mesoderm and endoderm.",
+      "sources": [
+        "os_43-7-organogenesis-and-vertebrate-axis-formation",
+        "os_28-2-embryonic-development"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.skin_and_nerve_layer",
+      "topic": "gastrulation_and_germ_layers",
+      "kind": "typed",
+      "prompt": "Which germ layer gives rise to both the epidermis and the nervous system?",
+      "answer": "Ectoderm",
+      "accepted_answers": [
+        "Ectoderm",
+        "the ectoderm",
+        "ectodermal",
+        "ectodermal layer",
+        "ecto-derm"
+      ],
+      "explanation": "It is the outermost layer. Part of it folds inward to become the brain and spinal cord.",
+      "sources": [
+        "os_28-2-embryonic-development"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.muscle_and_blood_layer",
+      "topic": "gastrulation_and_germ_layers",
+      "kind": "typed",
+      "prompt": "Which germ layer gives rise to muscle, most bone, blood and the heart?",
+      "answer": "Mesoderm",
+      "accepted_answers": [
+        "Mesoderm",
+        "the mesoderm",
+        "mesodermal",
+        "mesodermal layer",
+        "meso-derm"
+      ],
+      "explanation": "It lies between the other two layers. The kidneys and most connective tissue also come from it. Many facial bones come from neural crest instead.",
+      "sources": [
+        "os_28-2-embryonic-development",
+        "os_13-1-the-embryologic-perspective"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.gut_lining_layer",
+      "topic": "gastrulation_and_germ_layers",
+      "kind": "typed",
+      "prompt": "Which germ layer gives rise to the lining of the gut and lungs, and to the liver and pancreas?",
+      "answer": "Endoderm",
+      "accepted_answers": [
+        "Endoderm",
+        "the endoderm",
+        "endodermal",
+        "endodermal layer",
+        "endo-derm",
+        "entoderm"
+      ],
+      "explanation": "It is the innermost layer. It forms the lining of the gut, while the muscle around the gut comes from mesoderm.",
+      "sources": [
+        "os_28-2-embryonic-development"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.neural_tube_fate",
+      "topic": "neurulation",
+      "kind": "reveal",
+      "prompt": "What does the neural tube become?",
+      "answer": "The brain and spinal cord.",
+      "explanation": "If the tube doesn't close fully, the result can be spina bifida. Getting enough folic acid before and early in pregnancy lowers this risk.",
+      "sources": [
+        "os_13-1-the-embryologic-perspective",
+        "os_28-2-embryonic-development",
+        "web_nhs_folic_acid"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.migrating_neural_cells",
+      "topic": "neurulation",
+      "kind": "typed",
+      "prompt": "Which embryonic cells leave the edges of the closing neural tube and form peripheral neurons and melanocytes?",
+      "answer": "Neural crest cells",
+      "accepted_answers": [
+        "Neural crest cells",
+        "neural crest",
+        "neural crest cell",
+        "the neural crest",
+        "neural-crest cells",
+        "crest cells",
+        "neural-crest"
+      ],
+      "explanation": "They travel widely. They also form Schwann cells and much of the bone and cartilage of the face.",
+      "sources": [
+        "os_13-1-the-embryologic-perspective",
+        "wp_neural_crest"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.notochord_role",
+      "topic": "neurulation",
+      "kind": "typed",
+      "prompt": "Which rod of mesoderm signals the tissue above it to form the neural plate?",
+      "answer": "Notochord",
+      "accepted_answers": [
+        "Notochord",
+        "the notochord",
+        "noto-chord",
+        "notocord"
+      ],
+      "explanation": "Little of it remains in adults, only the soft centers of the discs between the vertebrae.",
+      "sources": [
+        "os_43-7-organogenesis-and-vertebrate-axis-formation",
+        "os_28-2-embryonic-development",
+        "wp_notochord"
+      ]
+    },
+    {
+      "id": "2c.totipotent_vs_pluripotent",
+      "topic": "cell_specialization",
+      "kind": "reveal",
+      "prompt": "How do totipotent, pluripotent and multipotent stem cells differ in what they can become?",
+      "answer": "Totipotent: any cell type, including those of the placenta. Pluripotent: any cell type of the body, but not a whole organism. Multipotent: a limited family of related types.",
+      "explanation": "Potential narrows as cells specialize. Examples, in order, are the zygote, the inner cell mass and blood-forming stem cells.",
+      "sources": [
+        "os_3-6-cellular-differentiation",
+        "wp_inner_cell_mass",
+        "wp_cell_potency"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.same_genes_different_cells",
+      "topic": "cell_specialization",
+      "kind": "reveal",
+      "prompt": "Nearly all cells in a body have the same DNA. How can a neuron and a liver cell be so different?",
+      "answer": "They express different sets of genes.",
+      "explanation": "Each cell type has its own mix of transcription factors, which turn some genes on and others off.",
+      "sources": [
+        "os_3-6-cellular-differentiation"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.determined_vs_differentiated",
+      "topic": "cell_specialization",
+      "kind": "reveal",
+      "prompt": "In an embryo, how does a determined cell differ from a differentiated one?",
+      "answer": "A determined cell's fate is fixed, but it may not look different yet. A differentiated cell has taken on its specialized form and job.",
+      "explanation": "Determination comes first. A determined cell keeps its fate even if it is moved elsewhere in the embryo.",
+      "sources": [
+        "os_3-6-cellular-differentiation",
+        "web_kenyon_determination"
+      ]
+    },
+    {
+      "id": "2c.nearby_signal",
+      "topic": "developmental_signaling",
+      "kind": "typed",
+      "prompt": "What is signaling called when a cell releases a molecule that acts on nearby cells?",
+      "answer": "Paracrine",
+      "accepted_answers": [
+        "Paracrine",
+        "paracrine signaling",
+        "paracrine signalling",
+        "paracrine signal",
+        "paracrine signals",
+        "paracrine communication"
+      ],
+      "explanation": "Many signals that guide an embryo work this way. Endocrine signals travel in the blood, and autocrine signals act on the cell that made them.",
+      "sources": [
+        "os_9-1-signaling-molecules-and-cellular-receptors"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.neighbor_directs_fate",
+      "topic": "developmental_signaling",
+      "kind": "typed",
+      "prompt": "What is it called when one group of embryonic cells signals a neighboring group and changes what it becomes?",
+      "answer": "Induction",
+      "accepted_answers": [
+        "Induction",
+        "embryonic induction",
+        "inductive signaling",
+        "inductive signalling",
+        "tissue induction"
+      ],
+      "explanation": "For example, signals from the notochord lead the ectoderm above it to form the neural plate.",
+      "sources": [
+        "os_43-7-organogenesis-and-vertebrate-axis-formation",
+        "web_lancaster_induction"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.programmed_death",
+      "topic": "cell_death_and_aging",
+      "kind": "typed",
+      "prompt": "What is it called when a cell dies in an orderly way, taken apart by its own enzymes?",
+      "answer": "Apoptosis",
+      "accepted_answers": [
+        "Apoptosis",
+        "programmed cell death",
+        "apoptotic cell death",
+        "apoptotic",
+        "pcd"
+      ],
+      "explanation": "The cell breaks up without spilling its contents, so it causes little inflammation. In the embryo, it removes the webbing between fingers.",
+      "sources": [
+        "os_9-3-response-to-the-signal"
+      ],
+      "core": true
+    },
+    {
+      "id": "2c.apoptosis_vs_necrosis",
+      "topic": "cell_death_and_aging",
+      "kind": "reveal",
+      "prompt": "How do apoptosis and necrosis differ?",
+      "answer": "In apoptosis, the cell dies in a controlled way and its contents stay enclosed. In necrosis, injury makes the cell burst, which triggers inflammation.",
+      "explanation": "Apoptosis is a normal part of development and tissue upkeep. Enzymes called caspases carry it out.",
+      "sources": [
+        "os_9-3-response-to-the-signal",
+        "wp_necrosis",
+        "wp_apoptosis"
+      ]
+    },
+    {
+      "id": "2c.permanent_division_stop",
+      "topic": "cell_death_and_aging",
+      "kind": "typed",
+      "prompt": "What is the state called in which an aging cell stays alive but has permanently stopped dividing?",
+      "answer": "Senescence",
+      "accepted_answers": [
+        "Senescence",
+        "cellular senescence",
+        "cell senescence",
+        "senescent",
+        "replicative senescence"
+      ],
+      "explanation": "Shortened telomeres are one cause, because the cell treats them as DNA damage.",
+      "sources": [
+        "os_4-6-tissue-injury-and-aging",
+        "wp_cellular_senescence"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "2c.mitosis_stages",
+      "topic": "mitosis",
+      "description": "A cell at each stage of mitosis, for putting the stages in order."
+    },
+    {
+      "id": "2c.blastocyst",
+      "topic": "early_embryo",
+      "description": "A blastocyst in cross-section, for labeling the inner cell mass, trophoblast and cavity."
+    },
+    {
+      "id": "2c.neurulation_steps",
+      "topic": "neurulation",
+      "description": "The neural plate folding into a tube, for labeling the notochord, neural crest and somites."
+    }
+  ]
+}

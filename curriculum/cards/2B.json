@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "2B",
+  "conventions": [],
+  "sources": [
+    {
+      "id": "os_4-1-studying-cells",
+      "title": "Biology 2e, 4.1 Studying Cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+    },
+    {
+      "id": "os_21-1-viral-evolution-morphology-and-classification",
+      "title": "Biology 2e, 21.1 Viral Evolution, Morphology, and Classification",
+      "url": "https://openstax.org/books/biology-2e/pages/21-1-viral-evolution-morphology-and-classification"
+    },
+    {
+      "id": "os_22-2-structure-of-prokaryotes",
+      "title": "Biology 2e, 22.2 Structure of Prokaryotes: Bacteria and Archaea",
+      "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+    },
+    {
+      "id": "os_4-3-eukaryotic-cells",
+      "title": "Biology 2e, 4.3 Eukaryotic Cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+    },
+    {
+      "id": "wp_penicillin",
+      "title": "Penicillin (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Penicillin"
+    },
+    {
+      "id": "wp_gram_stain",
+      "title": "Gram stain (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Gram_stain"
+    },
+    {
+      "id": "os_10-5-prokaryotic-cell-division",
+      "title": "Biology 2e, 10.5 Prokaryotic Cell Division",
+      "url": "https://openstax.org/books/biology-2e/pages/10-5-prokaryotic-cell-division"
+    },
+    {
+      "id": "web_microbial_growth",
+      "title": "Microbial Growth, General Microbiology (Oregon State University)",
+      "url": "https://open.oregonstate.education/generalmicrobiology/chapter/microbial-growth/"
+    },
+    {
+      "id": "wp_bacterial_growth",
+      "title": "Bacterial growth (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Bacterial_growth"
+    },
+    {
+      "id": "os_22-4-bacterial-diseases-in-humans",
+      "title": "Biology 2e, 22.4 Bacterial Diseases in Humans",
+      "url": "https://openstax.org/books/biology-2e/pages/22-4-bacterial-diseases-in-humans"
+    },
+    {
+      "id": "os_22-3-prokaryotic-metabolism",
+      "title": "Biology 2e, 22.3 Prokaryotic Metabolism",
+      "url": "https://openstax.org/books/biology-2e/pages/22-3-prokaryotic-metabolism"
+    },
+    {
+      "id": "wp_facultative_anaerobic_organism",
+      "title": "Facultative anaerobic organism (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Facultative_anaerobic_organism"
+    },
+    {
+      "id": "web_environmental_factors",
+      "title": "Environmental Factors, General Microbiology (Oregon State University)",
+      "url": "https://open.oregonstate.education/generalmicrobiology/chapter/environmental-factors/"
+    },
+    {
+      "id": "os_22-1-prokaryotic-diversity",
+      "title": "Biology 2e, 22.1 Prokaryotic Diversity",
+      "url": "https://openstax.org/books/biology-2e/pages/22-1-prokaryotic-diversity"
+    },
+    {
+      "id": "os_17-1-biotechnology",
+      "title": "Biology 2e, 17.1 Biotechnology",
+      "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
+    },
+    {
+      "id": "wp_transposable_element",
+      "title": "Transposable element (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Transposable_element"
+    },
+    {
+      "id": "web_transposons_the_jumping_genes_518",
+      "title": "Transposons: The Jumping Genes (Nature Education, Scitable)",
+      "url": "https://www.nature.com/scitable/topicpage/transposons-the-jumping-genes-518/"
+    },
+    {
+      "id": "os_21-2-virus-infections-and-hosts",
+      "title": "Biology 2e, 21.2 Virus Infections and Hosts",
+      "url": "https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts"
+    },
+    {
+      "id": "os_21-4-other-acellular-entities-prions-and-viroids",
+      "title": "Biology 2e, 21.4 Other Acellular Entities: Prions and Viroids",
+      "url": "https://openstax.org/books/biology-2e/pages/21-4-other-acellular-entities-prions-and-viroids"
+    }
+  ],
+  "cards": [
+    {
+      "id": "2b.cell_theory_points",
+      "topic": "cell_theory",
+      "kind": "reveal",
+      "prompt": "What are the three main points of cell theory?",
+      "answer": "All living things are made of one or more cells. The cell is life's basic unit. New cells come only from existing cells.",
+      "explanation": "Viruses don't fit: they aren't made of cells and can't reproduce on their own.",
+      "sources": [
+        "os_4-1-studying-cells",
+        "os_21-1-viral-evolution-morphology-and-classification"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.prokaryotic_domains",
+      "topic": "prokaryote_domains_and_shapes",
+      "kind": "reveal",
+      "prompt": "Which two of the three domains of life are made up of prokaryotes?",
+      "answer": "Bacteria and Archaea.",
+      "explanation": "Archaea look like bacteria but copy and read their DNA more like eukaryotes do. The third domain is Eukarya.",
+      "sources": [
+        "os_22-2-structure-of-prokaryotes"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.rod_shape_name",
+      "topic": "prokaryote_domains_and_shapes",
+      "kind": "typed",
+      "prompt": "What is a rod-shaped bacterium called?",
+      "answer": "Bacillus",
+      "accepted_answers": [
+        "Bacillus",
+        "bacilli",
+        "a bacillus",
+        "bacillus (plural bacilli)"
+      ],
+      "explanation": "Round bacteria are cocci, and spiral forms include spirilla. Shape alone doesn't show how closely two species are related.",
+      "sources": [
+        "os_22-2-structure-of-prokaryotes"
+      ]
+    },
+    {
+      "id": "2b.prokaryote_vs_eukaryote",
+      "topic": "prokaryotic_cells",
+      "kind": "reveal",
+      "prompt": "Name three things a eukaryotic cell has that a typical bacterium lacks.",
+      "answer": "A nucleus, membrane-bound organelles such as mitochondria, and several linear chromosomes.",
+      "explanation": "A typical bacterium keeps one circular chromosome in a region called the nucleoid. Both kinds of cell have ribosomes, though of different sizes.",
+      "sources": [
+        "os_4-3-eukaryotic-cells",
+        "os_22-2-structure-of-prokaryotes"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.bacterial_wall_material",
+      "topic": "prokaryote_structure",
+      "kind": "typed",
+      "prompt": "What material gives bacterial cell walls their strength?",
+      "answer": "Peptidoglycan",
+      "accepted_answers": [
+        "Peptidoglycan",
+        "murein",
+        "peptidoglycans",
+        "peptido-glycan",
+        "peptidoglycan mesh"
+      ],
+      "explanation": "It is made of sugar chains cross-linked by short peptides. Penicillin blocks the cross-linking, and human cells are spared because they have no such wall.",
+      "sources": [
+        "os_22-2-structure-of-prokaryotes",
+        "wp_penicillin"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.gram_positive_vs_negative",
+      "topic": "prokaryote_structure",
+      "kind": "reveal",
+      "prompt": "How do the cell walls of Gram-positive and Gram-negative bacteria differ?",
+      "answer": "Gram-positive bacteria have a thick peptidoglycan wall and no outer membrane. Gram-negative bacteria have a thin one plus an outer membrane.",
+      "explanation": "The outer membrane contains lipopolysaccharide. After Gram staining, Gram-positive cells look purple and Gram-negative cells look pink.",
+      "sources": [
+        "os_22-2-structure-of-prokaryotes",
+        "wp_gram_stain"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.bacterial_division",
+      "topic": "bacterial_reproduction",
+      "kind": "typed",
+      "prompt": "By what process does a bacterium divide to reproduce?",
+      "answer": "Binary fission",
+      "accepted_answers": [
+        "Binary fission",
+        "fission",
+        "prokaryotic fission",
+        "binary division"
+      ],
+      "explanation": "The chromosome is copied, the copies move apart and the cell pinches in two. The daughter cells are clones, apart from new mutations.",
+      "sources": [
+        "os_10-5-prokaryotic-cell-division",
+        "os_22-2-structure-of-prokaryotes"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.doubling_time_count",
+      "topic": "bacterial_reproduction",
+      "kind": "typed",
+      "prompt": "A culture starts with 100 bacteria and doubles every 20 minutes. How many are there after 2 hours of steady growth?",
+      "answer": "6,400",
+      "accepted_answers": [
+        "6,400",
+        "6400",
+        "6.4 x 10^3",
+        "6.4 × 10^3",
+        "6.4 × 10³",
+        "6.4x10^3",
+        "6400 bacteria",
+        "6400 cells",
+        "6,400 bacteria",
+        "6,400 cells"
+      ],
+      "explanation": "Two hours is six doublings, and 100 × 2^6 = 6,400.",
+      "sources": [
+        "os_22-2-structure-of-prokaryotes",
+        "os_10-5-prokaryotic-cell-division",
+        "web_microbial_growth"
+      ]
+    },
+    {
+      "id": "2b.growth_curve_phases",
+      "topic": "bacterial_reproduction",
+      "kind": "reveal",
+      "prompt": "Bacteria are put in a fresh flask of broth. What happens in the lag, log and stationary phases?",
+      "answer": "In lag, cells adjust and barely divide. In log, they double at a steady rate. In stationary, the count levels off as food runs out and waste builds up.",
+      "explanation": "If nothing changes, a death phase follows. The log phase is also called the exponential phase.",
+      "sources": [
+        "os_10-5-prokaryotic-cell-division",
+        "web_microbial_growth",
+        "wp_bacterial_growth"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.resistance_by_selection",
+      "topic": "bacterial_adaptation",
+      "kind": "reveal",
+      "prompt": "How does heavy use of an antibiotic lead to a mostly resistant bacterial population?",
+      "answer": "It kills the sensitive cells. The few resistant cells already present survive and multiply.",
+      "explanation": "This is natural selection. The drug favors resistant cells; it doesn't create the resistance on purpose.",
+      "sources": [
+        "os_22-4-bacterial-diseases-in-humans"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.oxygen_needs",
+      "topic": "bacterial_adaptation",
+      "kind": "reveal",
+      "prompt": "How do obligate aerobes, obligate anaerobes and facultative anaerobes differ in their response to oxygen?",
+      "answer": "Obligate aerobes need it. Obligate anaerobes are harmed by it. Facultative anaerobes use it when it is there but can live without it.",
+      "explanation": "E. coli is a facultative anaerobe. Clostridium species, such as the one that causes botulism, are generally obligate anaerobes.",
+      "sources": [
+        "os_22-3-prokaryotic-metabolism",
+        "os_22-4-bacterial-diseases-in-humans",
+        "wp_facultative_anaerobic_organism",
+        "web_environmental_factors"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.survival_structure",
+      "topic": "bacterial_adaptation",
+      "kind": "typed",
+      "prompt": "What is the tough, dormant structure called that lets some bacteria survive heat and drying?",
+      "answer": "Endospore",
+      "accepted_answers": [
+        "Endospore",
+        "endospores",
+        "spore",
+        "spores",
+        "an endospore",
+        "bacterial spore",
+        "bacterial endospore"
+      ],
+      "explanation": "It isn't a way of reproducing: one cell makes one, and it later grows back into one cell.",
+      "sources": [
+        "os_22-1-prokaryotic-diversity"
+      ]
+    },
+    {
+      "id": "2b.small_dna_ring",
+      "topic": "bacterial_genetics",
+      "kind": "typed",
+      "prompt": "What is a small DNA circle called that a bacterium copies separately from its chromosome?",
+      "answer": "Plasmid",
+      "accepted_answers": [
+        "Plasmid",
+        "plasmids",
+        "a plasmid",
+        "plasmid dna",
+        "bacterial plasmid"
+      ],
+      "explanation": "Plasmids often carry helpful extra genes, such as ones for antibiotic resistance. They can pass between cells.",
+      "sources": [
+        "os_17-1-biotechnology",
+        "os_22-4-bacterial-diseases-in-humans"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.uptake_of_loose_dna",
+      "topic": "bacterial_genetics",
+      "kind": "typed",
+      "prompt": "A bacterium takes up free DNA from its surroundings. What is this type of gene transfer called?",
+      "answer": "Transformation",
+      "accepted_answers": [
+        "Transformation",
+        "bacterial transformation",
+        "natural transformation",
+        "transform",
+        "transformed"
+      ],
+      "explanation": "Labs use it to put plasmids into bacteria.",
+      "sources": [
+        "os_22-2-structure-of-prokaryotes"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.phage_carried_dna",
+      "topic": "bacterial_genetics",
+      "kind": "typed",
+      "prompt": "A bacteriophage carries DNA from one bacterium to another. What is this type of gene transfer called?",
+      "answer": "Transduction",
+      "accepted_answers": [
+        "Transduction",
+        "bacterial transduction",
+        "generalized transduction",
+        "specialized transduction",
+        "transduced",
+        "phage transduction"
+      ],
+      "explanation": "It happens when a phage packages some of its host's DNA by mistake.",
+      "sources": [
+        "os_22-2-structure-of-prokaryotes"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.contact_dna_transfer",
+      "topic": "bacterial_genetics",
+      "kind": "typed",
+      "prompt": "Two bacteria connect through a pilus, and one passes DNA to the other. What is this type of gene transfer called?",
+      "answer": "Conjugation",
+      "accepted_answers": [
+        "Conjugation",
+        "bacterial conjugation",
+        "conjugate",
+        "conjugating",
+        "bacterial mating"
+      ],
+      "explanation": "The donor often has a plasmid carrying the genes for making the pilus. No new cells are formed, so this isn't reproduction.",
+      "sources": [
+        "os_22-2-structure-of-prokaryotes"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.jumping_genes",
+      "topic": "bacterial_genetics",
+      "kind": "typed",
+      "prompt": "What are DNA segments called that can move from one place in a genome to another?",
+      "answer": "Transposons",
+      "accepted_answers": [
+        "Transposons",
+        "transposon",
+        "transposable elements",
+        "transposable element",
+        "jumping genes",
+        "jumping gene",
+        "mobile genetic elements",
+        "mobile genetic element"
+      ],
+      "explanation": "One that lands inside a gene can disable it. In bacteria, some also carry antibiotic resistance genes.",
+      "sources": [
+        "os_21-1-viral-evolution-morphology-and-classification",
+        "wp_transposable_element",
+        "web_transposons_the_jumping_genes_518"
+      ]
+    },
+    {
+      "id": "2b.virus_protein_shell",
+      "topic": "virus_structure",
+      "kind": "typed",
+      "prompt": "What is the protein shell that surrounds a virus's genome called?",
+      "answer": "Capsid",
+      "accepted_answers": [
+        "Capsid",
+        "capsids",
+        "the capsid",
+        "viral capsid",
+        "protein capsid"
+      ],
+      "explanation": "Its subunits are called capsomeres. The genome inside may be DNA or RNA.",
+      "sources": [
+        "os_21-1-viral-evolution-morphology-and-classification"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.envelope_origin",
+      "topic": "virus_structure",
+      "kind": "reveal",
+      "prompt": "Where does an enveloped virus get its lipid envelope?",
+      "answer": "From a membrane of the host cell, taken as the virus buds out.",
+      "explanation": "Viral proteins in the envelope then help it attach to the next cell. Envelopes are fragile, so these viruses are usually easier to destroy with soap or heat.",
+      "sources": [
+        "os_21-2-virus-infections-and-hosts",
+        "os_21-1-viral-evolution-morphology-and-classification"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.why_viruses_need_hosts",
+      "topic": "viruses",
+      "kind": "reveal",
+      "prompt": "Why can't a virus reproduce outside a living cell?",
+      "answer": "It has no ribosomes or energy supply of its own, so it must use the host cell's to make its parts.",
+      "explanation": "Viruses are called obligate intracellular parasites for this reason.",
+      "sources": [
+        "os_21-1-viral-evolution-morphology-and-classification",
+        "os_21-2-virus-infections-and-hosts"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.host_specificity",
+      "topic": "viral_replication",
+      "kind": "reveal",
+      "prompt": "What mainly decides which cells a virus can infect?",
+      "answer": "Whether the cell has the surface receptor that the virus's proteins bind.",
+      "explanation": "HIV, for example, binds CD4 on helper T cells. The cell must also be able to support the virus once it is inside.",
+      "sources": [
+        "os_21-2-virus-infections-and-hosts",
+        "os_21-1-viral-evolution-morphology-and-classification"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.lytic_vs_lysogenic",
+      "topic": "viral_replication",
+      "kind": "reveal",
+      "prompt": "How do the lytic and lysogenic cycles of a bacteriophage differ?",
+      "answer": "In the lytic cycle, the phage makes new copies and bursts the cell. In the lysogenic cycle, its DNA joins the host's chromosome and is copied along with it.",
+      "explanation": "The inserted phage DNA is called a prophage. Stress such as DNA damage can make it switch to the lytic cycle.",
+      "sources": [
+        "os_21-2-virus-infections-and-hosts"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.plus_vs_minus_rna",
+      "topic": "viral_replication",
+      "kind": "reveal",
+      "prompt": "How does a positive-strand RNA genome differ from a negative-strand one when it enters a cell?",
+      "answer": "A positive strand can usually be translated right away as mRNA. A negative strand must first be copied into mRNA by a viral enzyme.",
+      "explanation": "Host cells can't copy RNA into RNA in this way, so negative-strand viruses must carry the enzyme in with them.",
+      "sources": [
+        "os_21-1-viral-evolution-morphology-and-classification"
+      ]
+    },
+    {
+      "id": "2b.rna_to_dna_enzyme",
+      "topic": "retroviruses",
+      "kind": "typed",
+      "prompt": "Which enzyme lets HIV make DNA from its RNA genome?",
+      "answer": "Reverse transcriptase",
+      "accepted_answers": [
+        "Reverse transcriptase",
+        "rt",
+        "reverse-transcriptase",
+        "rna-dependent dna polymerase",
+        "hiv reverse transcriptase",
+        "reverse transcriptases",
+        "rna dependent dna polymerase"
+      ],
+      "explanation": "Several HIV drugs block it. It often makes mistakes, so HIV changes quickly.",
+      "sources": [
+        "os_21-2-virus-infections-and-hosts"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.retrovirus_integration",
+      "topic": "retroviruses",
+      "kind": "reveal",
+      "prompt": "After a retrovirus makes DNA from its RNA, what happens to that DNA?",
+      "answer": "It is inserted into the host cell's genome, where the cell transcribes it like one of its own genes.",
+      "explanation": "The inserted DNA is passed on when the cell divides. This is one reason HIV is so hard to cure.",
+      "sources": [
+        "os_21-1-viral-evolution-morphology-and-classification"
+      ],
+      "core": true
+    },
+    {
+      "id": "2b.infectious_protein",
+      "topic": "subviral_particles",
+      "kind": "typed",
+      "prompt": "What is an infectious particle called that is made only of misfolded protein, with no DNA or RNA?",
+      "answer": "Prion",
+      "accepted_answers": [
+        "Prion",
+        "prions",
+        "a prion",
+        "prpsc",
+        "prp-sc",
+        "infectious prion protein",
+        "infectious protein particle",
+        "proteinaceous infectious particle"
+      ],
+      "explanation": "It makes normal copies of the same protein misfold too. Prions cause mad cow disease in cattle and Creutzfeldt-Jakob disease in people.",
+      "sources": [
+        "os_21-4-other-acellular-entities-prions-and-viroids"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "2b.growth_curve",
+      "topic": "bacterial_reproduction",
+      "description": "A bacterial growth curve on a log scale, for naming each phase."
+    },
+    {
+      "id": "2b.cell_wall_types",
+      "topic": "prokaryote_structure",
+      "description": "Gram-positive and Gram-negative cell walls side by side, for labeling the layers."
+    },
+    {
+      "id": "2b.bacteriophage",
+      "topic": "virus_structure",
+      "description": "A bacteriophage, for labeling the head, tail and DNA."
+    }
+  ]
+}

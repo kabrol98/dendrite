@@ -1,0 +1,716 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "1C",
+  "conventions": [
+    "Crosses assume complete dominance and unlinked genes unless the card says otherwise.",
+    "Map distances treat 1% recombination as one centimorgan, which holds only over short distances."
+  ],
+  "sources": [
+    {
+      "id": "os_14-1-historical-basis-of-modern-understanding",
+      "title": "Biology 2e, 14.1 Historical Basis of Modern Understanding",
+      "url": "https://openstax.org/books/biology-2e/pages/14-1-historical-basis-of-modern-understanding"
+    },
+    {
+      "id": "os_12-2-characteristics-and-traits",
+      "title": "Biology 2e, 12.2 Characteristics and Traits",
+      "url": "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+    },
+    {
+      "id": "wp_penetrance",
+      "title": "Penetrance (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Penetrance"
+    },
+    {
+      "id": "web_penetranceexpressivity",
+      "title": "What are reduced penetrance and variable expressivity? (MedlinePlus Genetics)",
+      "url": "https://medlineplus.gov/genetics/understanding/inheritance/penetranceexpressivity/"
+    },
+    {
+      "id": "os_18-2-formation-of-new-species",
+      "title": "Biology 2e, 18.2 Formation of New Species",
+      "url": "https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species"
+    },
+    {
+      "id": "os_11-1-the-process-of-meiosis",
+      "title": "Biology 2e, 11.1 The Process of Meiosis",
+      "url": "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+    },
+    {
+      "id": "os_13-2-chromosomal-basis-of-inherited-disorders",
+      "title": "Biology 2e, 13.2 Chromosomal Basis of Inherited Disorders",
+      "url": "https://openstax.org/books/biology-2e/pages/13-2-chromosomal-basis-of-inherited-disorders"
+    },
+    {
+      "id": "os_28-7-patterns-of-inheritance",
+      "title": "Anatomy and Physiology 2e, 28.7 Patterns of Inheritance",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-7-patterns-of-inheritance"
+    },
+    {
+      "id": "os_13-1-chromosomal-theory-and-genetic-linkage",
+      "title": "Biology 2e, 13.1 Chromosomal Theory and Genetic Linkage",
+      "url": "https://openstax.org/books/biology-2e/pages/13-1-chromosomal-theory-and-genetic-linkage"
+    },
+    {
+      "id": "os_12-3-laws-of-inheritance",
+      "title": "Biology 2e, 12.3 Laws of Inheritance",
+      "url": "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance"
+    },
+    {
+      "id": "os_27-2-ovarian-reproductive-system",
+      "title": "Anatomy and Physiology 2e, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+    },
+    {
+      "id": "os_14-6-dna-repair",
+      "title": "Biology 2e, 14.6 DNA Repair",
+      "url": "https://openstax.org/books/biology-2e/pages/14-6-dna-repair"
+    },
+    {
+      "id": "wp_inborn_errors_of_metabolism",
+      "title": "Inborn errors of metabolism (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Inborn_errors_of_metabolism"
+    },
+    {
+      "id": "web_phenylketonuria",
+      "title": "About Phenylketonuria (National Human Genome Research Institute)",
+      "url": "https://www.genome.gov/Genetic-Disorders/Phenylketonuria"
+    },
+    {
+      "id": "web_mutagen",
+      "title": "Mutagen, Talking Glossary (National Human Genome Research Institute)",
+      "url": "https://www.genome.gov/genetics-glossary/Mutagen"
+    },
+    {
+      "id": "web_carcinogen",
+      "title": "Carcinogen, Talking Glossary (National Human Genome Research Institute)",
+      "url": "https://www.genome.gov/genetics-glossary/Carcinogen"
+    },
+    {
+      "id": "wp_mutagen",
+      "title": "Mutagen (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Mutagen"
+    },
+    {
+      "id": "os_19-2-population-genetics",
+      "title": "Biology 2e, 19.2 Population Genetics",
+      "url": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics"
+    },
+    {
+      "id": "os_19-1-population-evolution",
+      "title": "Biology 2e, 19.1 Population Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/19-1-population-evolution"
+    },
+    {
+      "id": "os_19-3-adaptive-evolution",
+      "title": "Biology 2e, 19.3 Adaptive Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution"
+    },
+    {
+      "id": "os_22-2-structure-of-prokaryotes",
+      "title": "Biology 2e, 22.2 Structure of Prokaryotes: Bacteria and Archaea",
+      "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+    },
+    {
+      "id": "web_molecular_clocks",
+      "title": "Molecular clocks (Understanding Evolution, University of California Museum of Paleontology)",
+      "url": "https://evolution.berkeley.edu/molecular-clocks/"
+    },
+    {
+      "id": "wp_molecular_clock",
+      "title": "Molecular clock (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Molecular_clock"
+    }
+  ],
+  "cards": [
+    {
+      "id": "1c.phage_labeling_experiment",
+      "topic": "dna_as_genetic_material",
+      "kind": "reveal",
+      "prompt": "Hershey and Chase labeled phage protein with radioactive sulfur and phage DNA with radioactive phosphorus. Which label entered the bacteria, and what did it show?",
+      "answer": "The phosphorus label. It showed that DNA, not protein, is the genetic material.",
+      "explanation": "Sulfur is found in protein but not in DNA, and phosphorus is plentiful in DNA, so each label marks one molecule.",
+      "sources": [
+        "os_14-1-historical-basis-of-modern-understanding"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.transforming_substance",
+      "topic": "dna_as_genetic_material",
+      "kind": "typed",
+      "prompt": "An extract of dead, disease-causing bacteria could change harmless ones into the harmful type. Destroying which molecule in the extract stopped this?",
+      "answer": "DNA",
+      "accepted_answers": [
+        "DNA",
+        "deoxyribonucleic acid",
+        "the dna"
+      ],
+      "explanation": "Avery, MacLeod and McCarty found that destroying protein or RNA made no difference.",
+      "sources": [
+        "os_14-1-historical-basis-of-modern-understanding"
+      ]
+    },
+    {
+      "id": "1c.genotype_vs_phenotype",
+      "topic": "genetics_vocabulary",
+      "kind": "reveal",
+      "prompt": "What is the difference between genotype and phenotype?",
+      "answer": "Genotype is the set of alleles an organism has. Phenotype is the traits it shows.",
+      "explanation": "Different genotypes can give the same phenotype. With a dominant allele A, both AA and Aa look alike.",
+      "sources": [
+        "os_12-2-characteristics-and-traits"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.penetrance_vs_expressivity",
+      "topic": "genetics_vocabulary",
+      "kind": "reveal",
+      "prompt": "What is the difference between penetrance and expressivity?",
+      "answer": "Penetrance is the share of people with a genotype who show the trait at all. Expressivity is how strongly it shows in those who do.",
+      "explanation": "If 80% of people with a variant develop the condition, its penetrance is 80%. Those people may still range from mild to severe.",
+      "sources": [
+        "os_12-2-characteristics-and-traits",
+        "wp_penetrance",
+        "web_penetranceexpressivity"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.blended_heterozygote",
+      "topic": "dominance_patterns",
+      "kind": "typed",
+      "prompt": "A red flower crossed with a white one gives only pink offspring. What is this pattern of inheritance called?",
+      "answer": "Incomplete dominance",
+      "accepted_answers": [
+        "Incomplete dominance",
+        "incomplete dominant",
+        "incompletely dominant",
+        "partial dominance",
+        "semidominance",
+        "semi-dominance",
+        "semi dominance",
+        "incomplete dominance pattern"
+      ],
+      "explanation": "The heterozygote falls between the two parents. Crossing two pink plants gives red, pink and white in a 1:2:1 ratio, so the alleles have not blended.",
+      "sources": [
+        "os_12-2-characteristics-and-traits"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.both_alleles_shown",
+      "topic": "dominance_patterns",
+      "kind": "typed",
+      "prompt": "A person with one M allele and one N allele has both M and N antigens on their red blood cells. What is this pattern of inheritance called?",
+      "answer": "Codominance",
+      "accepted_answers": [
+        "Codominance",
+        "codominant",
+        "co-dominance",
+        "co-dominant",
+        "codominant inheritance",
+        "co dominance"
+      ],
+      "explanation": "Both alleles show fully, rather than giving something in between. The A and B alleles of the ABO blood group behave the same way.",
+      "sources": [
+        "os_12-2-characteristics-and-traits"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.hybrid_barriers",
+      "topic": "hybrid_viability",
+      "kind": "reveal",
+      "prompt": "Two species mate and an egg is fertilized. What are two ways the hybrid can still fail to pass on genes?",
+      "answer": "It may die before it can reproduce (hybrid inviability), or it may live but be sterile.",
+      "explanation": "These are postzygotic barriers because they act after a zygote forms. A mule, for example, is healthy but usually sterile.",
+      "sources": [
+        "os_18-2-formation-of-new-species"
+      ]
+    },
+    {
+      "id": "1c.mitosis_vs_meiosis",
+      "topic": "meiosis",
+      "kind": "reveal",
+      "prompt": "Starting from one diploid cell, how do the products of mitosis and meiosis differ?",
+      "answer": "Mitosis gives two diploid cells that are genetically identical. Meiosis gives four haploid cells that are genetically different.",
+      "explanation": "Meiosis copies the DNA once but divides twice. In human egg formation, only one of the four products becomes an egg.",
+      "sources": [
+        "os_11-1-the-process-of-meiosis"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.meiosis_separations",
+      "topic": "meiosis",
+      "kind": "reveal",
+      "prompt": "What separates in meiosis I, and what separates in meiosis II?",
+      "answer": "Homologous chromosomes separate in meiosis I. Sister chromatids separate in meiosis II.",
+      "explanation": "Meiosis I is the step that halves the number of chromosomes, so cells are already haploid when it ends.",
+      "sources": [
+        "os_11-1-the-process-of-meiosis"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.chromosome_separation_failure",
+      "topic": "meiosis",
+      "kind": "typed",
+      "prompt": "What is it called when chromosomes fail to separate properly during meiosis?",
+      "answer": "Nondisjunction",
+      "accepted_answers": [
+        "Nondisjunction",
+        "non-disjunction",
+        "non disjunction",
+        "nondisjunction event",
+        "chromosomal nondisjunction",
+        "meiotic nondisjunction"
+      ],
+      "explanation": "Some gametes end up with an extra chromosome and others lack one. It is the most common cause of Down syndrome, which is trisomy 21.",
+      "sources": [
+        "os_13-2-chromosomal-basis-of-inherited-disorders",
+        "os_28-7-patterns-of-inheritance"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.variation_from_meiosis",
+      "topic": "meiosis_and_variation",
+      "kind": "reveal",
+      "prompt": "Which two events in meiosis make gametes genetically different from each other?",
+      "answer": "Crossing over in prophase I, and the random lining up of homologous pairs in metaphase I.",
+      "explanation": "In humans, random lining up alone allows more than 8 million combinations (2^23). Random fertilization then adds more variety.",
+      "sources": [
+        "os_11-1-the-process-of-meiosis"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.crossing_over_stage",
+      "topic": "linkage_and_crossing_over",
+      "kind": "typed",
+      "prompt": "In which stage of meiosis do homologous chromosomes exchange segments?",
+      "answer": "Prophase I",
+      "accepted_answers": [
+        "Prophase I",
+        "prophase 1",
+        "prophase one",
+        "prophase of meiosis i",
+        "prophase of meiosis 1",
+        "meiosis i prophase",
+        "pachytene",
+        "pachytene of prophase i",
+        "prophase I of meiosis",
+        "prophase 1 of meiosis"
+      ],
+      "explanation": "They are paired tightly at this point, which is called synapsis. The exchange is between nonsister chromatids, and the visible crossing points are chiasmata.",
+      "sources": [
+        "os_11-1-the-process-of-meiosis"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.linked_genes",
+      "topic": "linkage_and_crossing_over",
+      "kind": "reveal",
+      "prompt": "Why do two genes close together on one chromosome usually fail to assort independently?",
+      "answer": "They travel together on the same chromosome, and crossing over rarely falls between them.",
+      "explanation": "Such genes are said to be linked. Genes far apart on one chromosome cross over so often that they behave almost as if unlinked.",
+      "sources": [
+        "os_13-1-chromosomal-theory-and-genetic-linkage",
+        "os_12-3-laws-of-inheritance"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.x_linked_in_males",
+      "topic": "sex_linkage",
+      "kind": "reveal",
+      "prompt": "Why are X-linked recessive conditions, such as hemophilia, more common in XY males than in XX females?",
+      "answer": "A male has one X, so a single recessive allele causes the condition. A female normally needs it on both X chromosomes.",
+      "explanation": "Males are called hemizygous for these genes. A female with one copy is a carrier and is usually unaffected.",
+      "sources": [
+        "os_12-2-characteristics-and-traits"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.carrier_mother_sons",
+      "topic": "sex_linkage",
+      "kind": "typed",
+      "prompt": "A woman carries an X-linked recessive disorder and her partner is unaffected. What is the chance that any one of their sons is affected?",
+      "answer": "50%",
+      "accepted_answers": [
+        "50%",
+        "50",
+        "50 percent",
+        "50 per cent",
+        "half",
+        "one half",
+        "one-half",
+        "1/2",
+        "0.5",
+        ".5",
+        "1 in 2",
+        "one in two",
+        "fifty percent",
+        "50 %",
+        "fifty",
+        "1 out of 2",
+        "one out of two"
+      ],
+      "explanation": "A son gets his only X from his mother, and half of her eggs carry the allele. Daughters get a normal X from their father, so they are usually unaffected, though half are carriers on average.",
+      "sources": [
+        "os_12-2-characteristics-and-traits",
+        "os_28-7-patterns-of-inheritance"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.mitochondrial_inheritance",
+      "topic": "extranuclear_inheritance",
+      "kind": "typed",
+      "prompt": "From which parent do children inherit their mitochondrial DNA?",
+      "answer": "Mother",
+      "accepted_answers": [
+        "Mother",
+        "the mother",
+        "mom",
+        "mum",
+        "their mother",
+        "maternal",
+        "maternal parent",
+        "female parent",
+        "female",
+        "egg parent",
+        "the egg",
+        "mothers"
+      ],
+      "explanation": "The egg supplies the embryo's cytoplasm and organelles. An affected father does not pass on a mitochondrial DNA disorder, but an affected mother can pass it to all her children.",
+      "sources": [
+        "os_27-2-ovarian-reproductive-system"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.somatic_vs_germline",
+      "topic": "mutation",
+      "kind": "reveal",
+      "prompt": "Can a mutation be passed on to a person's children if it arises in a skin cell? What if it arises in a cell that forms eggs or sperm?",
+      "answer": "Not from a skin cell. A mutation in the cells that form eggs or sperm can be passed on.",
+      "explanation": "The first is a somatic mutation. It affects only that cell's descendants, though enough of them can lead to cancer.",
+      "sources": [
+        "os_14-6-dna-repair"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.moved_chromosome_segment",
+      "topic": "mutation",
+      "kind": "typed",
+      "prompt": "A piece of one chromosome breaks off and joins a different chromosome. What is this rearrangement called?",
+      "answer": "Translocation",
+      "accepted_answers": [
+        "Translocation",
+        "chromosomal translocation",
+        "a translocation",
+        "translocations",
+        "chromosome translocation"
+      ],
+      "explanation": "In an inversion, by contrast, the piece flips around and stays in the same chromosome.",
+      "sources": [
+        "os_14-6-dna-repair"
+      ]
+    },
+    {
+      "id": "1c.inborn_error_of_metabolism",
+      "topic": "inborn_errors_and_mutagens",
+      "kind": "reveal",
+      "prompt": "What is an inborn error of metabolism?",
+      "answer": "An inherited defect, usually in one enzyme, that blocks a metabolic step. The substance before the block builds up, or the product runs short.",
+      "explanation": "In phenylketonuria, phenylalanine builds up and can harm the brain. A low-phenylalanine diet started early prevents most of the damage.",
+      "sources": [
+        "os_28-7-patterns-of-inheritance",
+        "os_12-2-characteristics-and-traits",
+        "wp_inborn_errors_of_metabolism",
+        "web_phenylketonuria"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.mutagen_vs_carcinogen",
+      "topic": "inborn_errors_and_mutagens",
+      "kind": "reveal",
+      "prompt": "What is the difference between a mutagen and a carcinogen?",
+      "answer": "A mutagen causes changes in DNA. A carcinogen causes cancer.",
+      "explanation": "Many agents are both, because mutations can lead to cancer. Ultraviolet light and tobacco smoke are examples.",
+      "sources": [
+        "os_14-6-dna-repair",
+        "web_mutagen",
+        "web_carcinogen",
+        "wp_mutagen"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.chance_allele_change",
+      "topic": "genetic_drift",
+      "kind": "typed",
+      "prompt": "What is a change in a population's allele frequencies caused by chance alone called?",
+      "answer": "Genetic drift",
+      "accepted_answers": [
+        "Genetic drift",
+        "drift",
+        "random genetic drift",
+        "random drift",
+        "allelic drift"
+      ],
+      "explanation": "It is strongest in small populations, where a few random deaths or births can remove an allele entirely.",
+      "sources": [
+        "os_19-2-population-genetics"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.bottleneck_vs_founder",
+      "topic": "genetic_drift",
+      "kind": "reveal",
+      "prompt": "How do the bottleneck effect and the founder effect differ?",
+      "answer": "In a bottleneck, a disaster randomly wipes out most of a population. In a founder effect, a few individuals leave and start a new one.",
+      "explanation": "Both are strong cases of genetic drift. The small group that remains or leaves may not carry the original mix of alleles.",
+      "sources": [
+        "os_19-2-population-genetics"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.hardy_weinberg_conditions",
+      "topic": "hardy_weinberg",
+      "kind": "reveal",
+      "prompt": "Which conditions keep a population in Hardy-Weinberg equilibrium?",
+      "answer": "A very large population, random mating, no mutation, no migration and no natural selection.",
+      "explanation": "No real population meets all of these. The model gives a baseline, so a departure from it suggests that something is acting on the population.",
+      "sources": [
+        "os_19-1-population-evolution",
+        "os_19-2-population-genetics"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.carrier_frequency",
+      "topic": "hardy_weinberg",
+      "kind": "typed",
+      "prompt": "In a population at Hardy-Weinberg equilibrium, 9% of people show a recessive trait. What percentage are heterozygous?",
+      "answer": "42%",
+      "accepted_answers": [
+        "42%",
+        "42",
+        "42 percent",
+        "42 per cent",
+        "0.42",
+        ".42",
+        "forty-two percent",
+        "42 %"
+      ],
+      "explanation": "q² = 0.09, so q = 0.3 and p = 0.7. Heterozygotes are 2pq = 2 × 0.7 × 0.3.",
+      "sources": [
+        "os_19-1-population-evolution"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.two_carriers_child",
+      "topic": "crosses_and_mapping",
+      "kind": "typed",
+      "prompt": "Both parents are carriers of an autosomal recessive disorder. What is the chance that their next child is affected?",
+      "answer": "25%",
+      "accepted_answers": [
+        "25%",
+        "25",
+        "25 percent",
+        "25 per cent",
+        "1/4",
+        "one quarter",
+        "a quarter",
+        "one-quarter",
+        "one fourth",
+        "one-fourth",
+        "0.25",
+        ".25",
+        "1 in 4",
+        "one in four",
+        "25 %",
+        "twenty-five percent",
+        "twenty-five",
+        "1 out of 4",
+        "one out of four"
+      ],
+      "explanation": "Each parent passes on the recessive allele half the time, and 1/2 × 1/2 = 1/4. Earlier children don't change the odds.",
+      "sources": [
+        "os_28-7-patterns-of-inheritance"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.two_gene_cross_ratio",
+      "topic": "crosses_and_mapping",
+      "kind": "typed",
+      "prompt": "Two AaBb parents are crossed. Each unlinked gene controls a separate trait with complete dominance. What phenotype ratio is expected?",
+      "answer": "9:3:3:1",
+      "accepted_answers": [
+        "9:3:3:1",
+        "9-3-3-1",
+        "9 3 3 1",
+        "9 : 3 : 3 : 1",
+        "9/3/3/1",
+        "9,3,3,1",
+        "9, 3, 3, 1",
+        "9 to 3 to 3 to 1",
+        "9:3:3:1 ratio"
+      ],
+      "explanation": "Each gene alone gives 3:1. Multiplying the two gives 9/16 showing both dominant traits and 1/16 showing neither.",
+      "sources": [
+        "os_12-3-laws-of-inheritance"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.unknown_genotype_cross",
+      "topic": "crosses_and_mapping",
+      "kind": "typed",
+      "prompt": "To find out whether an organism is AA or Aa, you mate it with an aa partner. What is this kind of cross called?",
+      "answer": "Test cross",
+      "accepted_answers": [
+        "Test cross",
+        "testcross",
+        "test-cross",
+        "a test cross",
+        "test crosses"
+      ],
+      "explanation": "An AA parent gives only offspring with the dominant trait. An Aa parent gives about half with the recessive trait.",
+      "sources": [
+        "os_12-2-characteristics-and-traits"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.map_distance",
+      "topic": "crosses_and_mapping",
+      "kind": "typed",
+      "prompt": "In a test cross for two linked genes, 24 of 200 offspring are recombinant. How far apart are the genes on a map, in centimorgans?",
+      "answer": "12",
+      "accepted_answers": [
+        "12",
+        "12 cm",
+        "12 centimorgans",
+        "12 centimorgan",
+        "twelve",
+        "12 map units",
+        "12 m.u.",
+        "12 mu",
+        "twelve centimorgans"
+      ],
+      "explanation": "The recombination frequency is 24/200, and 1% equals one centimorgan over short distances. The frequency can't rise above 50%, which is what unlinked genes show.",
+      "sources": [
+        "os_13-1-chromosomal-theory-and-genetic-linkage"
+      ]
+    },
+    {
+      "id": "1c.three_selection_types",
+      "topic": "natural_selection",
+      "kind": "reveal",
+      "prompt": "How do stabilizing, directional and disruptive selection differ in which phenotypes they favor?",
+      "answer": "Stabilizing favors the average. Directional favors one extreme. Disruptive favors both extremes over the average.",
+      "explanation": "Disruptive selection is also called diversifying selection. It tends to raise variation, while stabilizing selection lowers it.",
+      "sources": [
+        "os_19-3-adaptive-evolution"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.fitness_meaning",
+      "topic": "natural_selection",
+      "kind": "reveal",
+      "prompt": "In evolution, what does it mean to say one individual is fitter than another?",
+      "answer": "It contributes more offspring, and so more of its genes, to the next generation.",
+      "explanation": "Strength or a long life counts only if it leads to more surviving offspring.",
+      "sources": [
+        "os_19-3-adaptive-evolution"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.allele_movement",
+      "topic": "evolution",
+      "kind": "typed",
+      "prompt": "What is the movement of alleles between populations through migration called?",
+      "answer": "Gene flow",
+      "accepted_answers": [
+        "Gene flow",
+        "gene migration",
+        "geneflow",
+        "allele flow",
+        "gene-flow"
+      ],
+      "explanation": "It tends to make populations more alike. When it stops, they can drift apart and may become separate species.",
+      "sources": [
+        "os_19-2-population-genetics"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.speciation_by_separation",
+      "topic": "speciation",
+      "kind": "typed",
+      "prompt": "A river splits a population, and the two halves evolve into separate species. What type of speciation is this?",
+      "answer": "Allopatric speciation",
+      "accepted_answers": [
+        "Allopatric speciation",
+        "allopatric",
+        "allopatry",
+        "geographic speciation",
+        "vicariant speciation",
+        "geographical speciation"
+      ],
+      "explanation": "Speciation without a physical barrier is sympatric. Under the biological definition, the two groups count as species once they can no longer interbreed and leave fertile offspring.",
+      "sources": [
+        "os_18-2-formation-of-new-species"
+      ],
+      "core": true
+    },
+    {
+      "id": "1c.molecular_clock_idea",
+      "topic": "molecular_clock",
+      "kind": "reveal",
+      "prompt": "How can DNA differences between two species be used to estimate when they split?",
+      "answer": "If mutations build up at a fairly steady rate, more differences mean an older common ancestor.",
+      "explanation": "The rate must be set using dated events, such as fossils. Rates vary between genes and groups, so the dates are estimates.",
+      "sources": [
+        "os_22-2-structure-of-prokaryotes",
+        "web_molecular_clocks",
+        "wp_molecular_clock"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "1c.meiosis_stages",
+      "topic": "meiosis",
+      "description": "A cell with two pairs of chromosomes at each stage of meiosis, for naming the stage and counting chromosomes."
+    },
+    {
+      "id": "1c.pedigrees",
+      "topic": "sex_linkage",
+      "description": "Small family trees, for telling autosomal, X-linked and mitochondrial inheritance apart."
+    },
+    {
+      "id": "1c.selection_curves",
+      "topic": "natural_selection",
+      "description": "Trait distributions before and after selection, for naming the type of selection."
+    }
+  ]
+}

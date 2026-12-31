@@ -1,0 +1,688 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "4E",
+  "conventions": [
+    "Electron configurations are for free (gas-phase) atoms and ions in the ground state.",
+    "The energy needed to free an electron from a metal is called the work function. The textbook mostly calls it binding energy."
+  ],
+  "sources": [
+    {
+      "id": "os_2-4-chemical-formulas",
+      "title": "Chemistry 2e, 2.4 Chemical Formulas (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas"
+    },
+    {
+      "id": "os_2-5-the-periodic-table",
+      "title": "Chemistry 2e, 2.5 The Periodic Table (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table"
+    },
+    {
+      "id": "os_4-2-classifying-chemical-reactions",
+      "title": "Chemistry 2e, 4.2 Classifying Chemical Reactions (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+    },
+    {
+      "id": "os_4-4-reaction-yields",
+      "title": "Chemistry 2e, 4.4 Reaction Yields (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields"
+    },
+    {
+      "id": "os_6-2-the-bohr-model",
+      "title": "Chemistry 2e, 6.2 The Bohr Model (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model"
+    },
+    {
+      "id": "os_6-3-development-of-quantum-theory",
+      "title": "Chemistry 2e, 6.3 Development of Quantum Theory (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory"
+    },
+    {
+      "id": "os_6-4-electronic-structure-of-atoms-electron-configurations",
+      "title": "Chemistry 2e, 6.4 Electronic Structure of Atoms (Electron Configurations) (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+    },
+    {
+      "id": "os_6-5-periodic-variations-in-element-properties",
+      "title": "Chemistry 2e, 6.5 Periodic Variations in Element Properties (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    },
+    {
+      "id": "os_7-2-covalent-bonding",
+      "title": "Chemistry 2e, 7.2 Covalent Bonding (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding"
+    },
+    {
+      "id": "os_8-4-molecular-orbital-theory",
+      "title": "Chemistry 2e, 8.4 Molecular Orbital Theory (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory"
+    },
+    {
+      "id": "os_12-1-mass-spectrometry-of-small-molecules-magnetic-sector-instruments",
+      "title": "Organic Chemistry, 12.1 Mass Spectrometry of Small Molecules: Magnetic-Sector Instruments (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/12-1-mass-spectrometry-of-small-molecules-magnetic-sector-instruments"
+    },
+    {
+      "id": "os_12-3-mass-spectrometry-of-some-common-functional-groups",
+      "title": "Organic Chemistry, 12.3 Mass Spectrometry of Some Common Functional Groups (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/12-3-mass-spectrometry-of-some-common-functional-groups"
+    },
+    {
+      "id": "os_18-1-periodicity",
+      "title": "Chemistry 2e, 18.1 Periodicity (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/18-1-periodicity"
+    },
+    {
+      "id": "os_21-1-nuclear-structure-and-stability",
+      "title": "Chemistry 2e, 21.1 Nuclear Structure and Stability (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/21-1-nuclear-structure-and-stability"
+    },
+    {
+      "id": "os_21-2-nuclear-equations",
+      "title": "Chemistry 2e, 21.2 Nuclear Equations (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/21-2-nuclear-equations"
+    },
+    {
+      "id": "os_21-3-radioactive-decay",
+      "title": "Chemistry 2e, 21.3 Radioactive Decay (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
+    },
+    {
+      "id": "os_29-2-the-photoelectric-effect",
+      "title": "College Physics 2e, 29.2 The Photoelectric Effect (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/29-2-the-photoelectric-effect"
+    },
+    {
+      "id": "os_30-3-bohrs-theory-of-the-hydrogen-atom",
+      "title": "College Physics 2e, 30.3 Bohr’s Theory of the Hydrogen Atom (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/30-3-bohrs-theory-of-the-hydrogen-atom"
+    },
+    {
+      "id": "wp_Paramagnetism",
+      "title": "Paramagnetism (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Paramagnetism"
+    }
+  ],
+  "cards": [
+    {
+      "id": "4e.isotope_name",
+      "topic": "nuclear_composition",
+      "kind": "typed",
+      "prompt": "What do you call atoms of the same element that have different numbers of neutrons?",
+      "answer": "Isotopes",
+      "accepted_answers": [
+        "Isotopes",
+        "isotope",
+        "an isotope",
+        "isotopic atoms"
+      ],
+      "explanation": "They have the same atomic number (protons) but different mass numbers (protons plus neutrons), and nearly the same chemistry.",
+      "sources": [
+        "os_21-1-nuclear-structure-and-stability"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.mass_defect",
+      "topic": "nuclear_composition",
+      "kind": "reveal",
+      "prompt": "A nucleus has less mass than its separate protons and neutrons. What does the missing mass correspond to?",
+      "answer": "The nuclear binding energy, E = mc², given off when the nucleus forms.",
+      "explanation": "The same amount of energy is needed to pull the nucleus apart. The strong nuclear force holds it together against the protons' repulsion.",
+      "sources": [
+        "os_21-1-nuclear-structure-and-stability"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.alpha_decay_product",
+      "topic": "radioactive_decay",
+      "kind": "typed",
+      "prompt": "Uranium-238 (atomic number 92) undergoes alpha decay. Which nuclide is left? Give the element and mass number.",
+      "answer": "Thorium-234",
+      "accepted_answers": [
+        "Thorium-234",
+        "thorium 234",
+        "Th-234",
+        "²³⁴Th",
+        "234Th",
+        "Th 234",
+        "²³⁴₉₀Th",
+        "^234Th",
+        "thorium234",
+        "Th234",
+        "234-Th",
+        "234 Th",
+        "234 thorium",
+        "thorium (234)",
+        "thorium, 234",
+        "thorium-234 (Th-234)",
+        "thorium with mass number 234",
+        "thorium, mass number 234",
+        "Th, 234"
+      ],
+      "explanation": "An alpha particle is a helium-4 nucleus, so mass number falls by 4 and atomic number by 2. Element 90 is thorium.",
+      "sources": [
+        "os_21-3-radioactive-decay",
+        "os_21-2-nuclear-equations"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.beta_minus_change",
+      "topic": "radioactive_decay",
+      "kind": "reveal",
+      "prompt": "How do a nucleus's atomic number and mass number change in beta-minus decay?",
+      "answer": "Atomic number goes up by 1. Mass number stays the same.",
+      "explanation": "A neutron becomes a proton, and the nucleus gives off an electron and an antineutrino. Carbon-14 becomes nitrogen-14 this way.",
+      "sources": [
+        "os_21-3-radioactive-decay"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.proton_to_neutron_decays",
+      "topic": "radioactive_decay",
+      "kind": "reveal",
+      "prompt": "Which two types of decay lower the atomic number by 1 without changing the mass number?",
+      "answer": "Positron emission (beta-plus decay) and electron capture.",
+      "explanation": "Both turn a proton into a neutron, which suits nuclei with too few neutrons. Gamma emission changes neither number.",
+      "sources": [
+        "os_21-3-radioactive-decay"
+      ]
+    },
+    {
+      "id": "4e.half_life_fraction",
+      "topic": "radioactive_decay",
+      "kind": "typed",
+      "prompt": "What fraction of a radioactive sample is left after three half-lives?",
+      "answer": "1/8",
+      "accepted_answers": [
+        "1/8",
+        "⅛",
+        "one eighth",
+        "one-eighth",
+        "an eighth",
+        "0.125",
+        ".125",
+        "12.5%",
+        "12.5 percent",
+        "(1/2)³",
+        "(1/2)^3",
+        "(½)³",
+        "1/8th",
+        "1/8 of the original",
+        "one eighth of the original",
+        "an eighth of the original",
+        "1 out of 8",
+        "one out of eight"
+      ],
+      "explanation": "Half remains after each one: ½ × ½ × ½. Decay is first order, so the half-life doesn't depend on how much you start with.",
+      "sources": [
+        "os_21-3-radioactive-decay"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.mass_spec_ratio",
+      "topic": "mass_spectrometry",
+      "kind": "typed",
+      "prompt": "A mass spectrometer separates ions according to which ratio?",
+      "answer": "Mass-to-charge ratio",
+      "accepted_answers": [
+        "Mass-to-charge ratio",
+        "mass to charge ratio",
+        "mass-to-charge",
+        "mass to charge",
+        "m/z",
+        "m/z ratio",
+        "the mass-to-charge ratio",
+        "the mass to charge ratio",
+        "m/q",
+        "mass/charge",
+        "mass over charge",
+        "mass:charge",
+        "mass/charge ratio",
+        "mass divided by charge",
+        "mass-charge ratio",
+        "m:z",
+        "mass-to-charge ratio (m/z)",
+        "ratio of mass to charge",
+        "the ratio of mass to charge",
+        "mass per unit charge",
+        "m/q ratio",
+        "mass to charge (m/z)"
+      ],
+      "explanation": "In a magnetic field, ions with a larger m/z curve less at the same speed. When each ion has a charge of +1, m/z is just its mass.",
+      "sources": [
+        "os_12-1-mass-spectrometry-of-small-molecules-magnetic-sector-instruments"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.halogen_isotope_peaks",
+      "topic": "mass_spectrometry",
+      "kind": "typed",
+      "prompt": "In a mass spectrum, the M and M + 2 peaks are in a ratio of about 3 to 1. Which halogen does the molecule contain?",
+      "answer": "Chlorine",
+      "accepted_answers": [
+        "Chlorine",
+        "Cl",
+        "one chlorine",
+        "one chlorine atom",
+        "a chlorine",
+        "a chlorine atom",
+        "chlorine (Cl)"
+      ],
+      "explanation": "The ratio reflects the natural mix of ³⁵Cl and ³⁷Cl. One bromine atom gives nearly equal peaks, from ⁷⁹Br and ⁸¹Br.",
+      "sources": [
+        "os_12-3-mass-spectrometry-of-some-common-functional-groups"
+      ]
+    },
+    {
+      "id": "4e.quantum_number_meanings",
+      "topic": "quantum_numbers",
+      "kind": "reveal",
+      "prompt": "An electron in an atom has quantum numbers n, l, ml and ms. What does each one describe?",
+      "answer": "n: the shell (energy and size). l: the subshell (orbital shape). ml: the orbital's orientation. ms: the electron's spin.",
+      "explanation": "l runs from 0 to n − 1, and ml from −l to +l. ms is +½ or −½. The values l = 0, 1, 2 and 3 are the s, p, d and f subshells.",
+      "sources": [
+        "os_6-3-development-of-quantum-theory"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.d_subshell_capacity",
+      "topic": "quantum_numbers",
+      "kind": "typed",
+      "prompt": "What is the greatest number of electrons that one d subshell can hold?",
+      "answer": "10",
+      "accepted_answers": [
+        "10",
+        "ten",
+        "10 electrons",
+        "ten electrons"
+      ],
+      "explanation": "A d subshell has five orbitals, and each holds two electrons with opposite spins. The Pauli exclusion principle sets that limit of two: electrons in one atom can't share all four quantum numbers.",
+      "sources": [
+        "os_6-3-development-of-quantum-theory"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.hunds_rule",
+      "topic": "quantum_numbers",
+      "kind": "reveal",
+      "prompt": "How do electrons fill a set of orbitals that have equal energy, such as the three 2p orbitals?",
+      "answer": "One goes into each orbital, all with the same spin, before any orbital gets a second electron.",
+      "explanation": "This is Hund's rule. It explains why a nitrogen atom, 2p³, has three unpaired electrons.",
+      "sources": [
+        "os_6-4-electronic-structure-of-atoms-electron-configurations"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.iron_ion_configuration",
+      "topic": "quantum_numbers",
+      "kind": "typed",
+      "prompt": "Iron atoms are [Ar]4s²3d⁶. What is the ground-state electron configuration of Fe²⁺? Use the noble gas shorthand.",
+      "answer": "[Ar]3d⁶",
+      "accepted_answers": [
+        "[Ar]3d⁶",
+        "[Ar] 3d⁶",
+        "[Ar]3d6",
+        "[Ar] 3d6",
+        "[Ar]3d^6",
+        "[Ar] 3d^6",
+        "[Ar]4s⁰3d⁶",
+        "[Ar]3d⁶4s⁰",
+        "[Ar] 4s⁰ 3d⁶",
+        "[Ar] 3d⁶ 4s⁰",
+        "Ar 3d6",
+        "Ar 3d⁶",
+        "[Ar]4s03d6",
+        "[Ar]3d64s0",
+        "[Ar] 4s0 3d6",
+        "[Ar] 3d6 4s0",
+        "(Ar)3d6",
+        "(Ar) 3d6",
+        "[Ar] 4s^0 3d^6",
+        "[Ar] 3d^6 4s^0"
+      ],
+      "explanation": "Transition metals lose their outer s electrons before their d electrons, even though the s orbital fills first.",
+      "sources": [
+        "os_6-5-periodic-variations-in-element-properties"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.paramagnetic_name",
+      "topic": "quantum_numbers",
+      "kind": "typed",
+      "prompt": "What word describes a substance that has unpaired electrons and is weakly attracted to a magnetic field?",
+      "answer": "Paramagnetic",
+      "accepted_answers": [
+        "Paramagnetic",
+        "paramagnetism",
+        "paramagnet",
+        "a paramagnet",
+        "it is paramagnetic",
+        "para-magnetic"
+      ],
+      "explanation": "If all the electrons are paired, the substance is diamagnetic and is weakly pushed away.",
+      "sources": [
+        "os_8-4-molecular-orbital-theory",
+        "wp_Paramagnetism"
+      ]
+    },
+    {
+      "id": "4e.emission_photon",
+      "topic": "atomic_spectra",
+      "kind": "reveal",
+      "prompt": "Why does a heated gas of one element give off light only at certain wavelengths?",
+      "answer": "Its electrons can have only certain energies, so each drop to a lower level gives off a photon with one of a few fixed energies.",
+      "explanation": "The photon's energy equals the gap between the levels: ΔE = hf = hc/λ. Absorption lines appear when electrons jump up across the same gaps.",
+      "sources": [
+        "os_6-2-the-bohr-model"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.hydrogen_level_energy",
+      "topic": "atomic_spectra",
+      "kind": "typed",
+      "prompt": "The electron in hydrogen's lowest level (n = 1) has an energy of −13.6 eV. What is its energy in the n = 2 level, in eV?",
+      "answer": "−3.4",
+      "accepted_answers": [
+        "−3.4",
+        "-3.4",
+        "–3.4",
+        "−3.4 eV",
+        "-3.4 eV",
+        "–3.4 eV",
+        "−3.40",
+        "-3.40",
+        "−3.40 eV",
+        "-3.40 eV",
+        "negative 3.4",
+        "minus 3.4",
+        "negative 3.4 eV",
+        "minus 3.4 eV",
+        "negative three point four",
+        "minus three point four"
+      ],
+      "explanation": "E = −13.6 eV/n², and 13.6/4 = 3.4. The value is negative because the electron is bound; zero means it is free.",
+      "sources": [
+        "os_30-3-bohrs-theory-of-the-hydrogen-atom"
+      ]
+    },
+    {
+      "id": "4e.zeff_across_period",
+      "topic": "effective_nuclear_charge",
+      "kind": "reveal",
+      "prompt": "Among main-group elements, why does effective nuclear charge increase from left to right across a period?",
+      "answer": "Each step adds a proton, but the added electron goes into the same shell and shields the others poorly.",
+      "explanation": "Core electrons do most of the shielding. The stronger pull makes atoms smaller.",
+      "sources": [
+        "os_6-5-periodic-variations-in-element-properties"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.threshold_frequency",
+      "topic": "photoelectric_effect",
+      "kind": "typed",
+      "prompt": "Light below a metal's threshold frequency is made 10 times brighter. How many electrons does it eject?",
+      "answer": "None",
+      "accepted_answers": [
+        "None",
+        "0",
+        "zero",
+        "no electrons",
+        "0 electrons",
+        "zero electrons",
+        "none at all",
+        "it ejects none"
+      ],
+      "explanation": "Each photon must have enough energy on its own. Brighter light means more photons, not more energetic ones. Above the threshold, it ejects more electrons.",
+      "sources": [
+        "os_29-2-the-photoelectric-effect"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.photoelectron_energy",
+      "topic": "photoelectric_effect",
+      "kind": "reveal",
+      "prompt": "In the photoelectric effect, what is the maximum kinetic energy of an ejected electron, in terms of the light's frequency f?",
+      "answer": "KE = hf − φ, where h is Planck's constant and φ is the metal's work function.",
+      "explanation": "The work function is the least energy needed to free an electron, so it equals h times the threshold frequency. Brightness doesn't affect this maximum energy.",
+      "sources": [
+        "os_29-2-the-photoelectric-effect"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.one_plus_family",
+      "topic": "element_families",
+      "kind": "typed",
+      "prompt": "Which family of elements, in group 1, easily loses one electron to form 1+ ions?",
+      "answer": "Alkali metals",
+      "accepted_answers": [
+        "Alkali metals",
+        "alkali metal",
+        "the alkali metals",
+        "alkali",
+        "the alkalis",
+        "alkalis",
+        "alkali elements",
+        "alkali metals (group 1)"
+      ],
+      "explanation": "They have one valence electron and low first ionization energies. Hydrogen is in the same column but isn't one of them.",
+      "sources": [
+        "os_2-5-the-periodic-table",
+        "os_18-1-periodicity"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.halogens_name",
+      "topic": "element_families",
+      "kind": "typed",
+      "prompt": "What is the family name of the group 17 elements, such as chlorine and iodine?",
+      "answer": "Halogens",
+      "accepted_answers": [
+        "Halogens",
+        "halogen",
+        "the halogens",
+        "halogen family",
+        "the halogen family",
+        "halogen group"
+      ],
+      "explanation": "They have seven valence electrons and tend to gain one, forming 1− ions. Group 2 elements are the alkaline earth metals, and group 18 are the noble gases.",
+      "sources": [
+        "os_2-5-the-periodic-table"
+      ]
+    },
+    {
+      "id": "4e.radius_and_ionization_trends",
+      "topic": "periodic_trends",
+      "kind": "reveal",
+      "prompt": "Moving left to right across a period, how do atomic radius and first ionization energy generally change? What about down a group?",
+      "answer": "Across: radius falls and ionization energy rises. Down: radius rises and ionization energy falls.",
+      "explanation": "Across a period, a rising effective nuclear charge pulls electrons in. Down a group, the outer electrons are in larger shells. There are small exceptions, such as oxygen's first ionization energy being below nitrogen's.",
+      "sources": [
+        "os_6-5-periodic-variations-in-element-properties"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.most_electronegative",
+      "topic": "periodic_trends",
+      "kind": "typed",
+      "prompt": "Which element is the most electronegative?",
+      "answer": "Fluorine",
+      "accepted_answers": [
+        "Fluorine",
+        "F",
+        "fluorine (F)",
+        "flourine"
+      ],
+      "explanation": "Electronegativity is the pull an atom has on shared electrons. It generally rises across a period and falls down a group. Electron affinity is different: chlorine's is larger than this element's.",
+      "sources": [
+        "os_7-2-covalent-bonding"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.ion_size",
+      "topic": "periodic_trends",
+      "kind": "reveal",
+      "prompt": "How does the size of a cation, and of an anion, compare with the neutral atom it came from?",
+      "answer": "A cation is smaller; an anion is larger.",
+      "explanation": "Losing electrons cuts repulsion and often empties the outer shell. Gaining them adds repulsion. Among ions with the same number of electrons, the one with the most protons is smallest.",
+      "sources": [
+        "os_6-5-periodic-variations-in-element-properties"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.ionization_jump",
+      "topic": "periodic_trends",
+      "kind": "typed",
+      "prompt": "A main-group element's third ionization energy is far larger than its first and second. How many valence electrons does it have?",
+      "answer": "2",
+      "accepted_answers": [
+        "2",
+        "two",
+        "2 electrons",
+        "two electrons",
+        "2 valence electrons",
+        "two valence electrons"
+      ],
+      "explanation": "The third electron must come from the core, which is held much more tightly. This pattern fits a group 2 element such as magnesium.",
+      "sources": [
+        "os_6-5-periodic-variations-in-element-properties"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.empirical_formula",
+      "topic": "moles_and_formulas",
+      "kind": "typed",
+      "prompt": "What is the empirical formula of glucose, C₆H₁₂O₆?",
+      "answer": "CH₂O",
+      "accepted_answers": [
+        "CH₂O",
+        "CH2O",
+        "C1H2O1",
+        "C₁H₂O₁"
+      ],
+      "explanation": "An empirical formula shows the atoms in their lowest whole-number ratio. Dividing molar mass by empirical formula mass, 180/30 = 6, tells you how to get back to the molecular formula.",
+      "sources": [
+        "os_2-4-chemical-formulas"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.permanganate_oxidation_state",
+      "topic": "oxidation_states",
+      "kind": "typed",
+      "prompt": "What is the oxidation number of manganese in the permanganate ion, MnO₄⁻?",
+      "answer": "+7",
+      "accepted_answers": [
+        "+7",
+        "7",
+        "7+",
+        "VII",
+        "plus 7",
+        "positive 7",
+        "seven",
+        "plus seven",
+        "+VII",
+        "Mn(VII)",
+        "positive seven",
+        "Mn7+",
+        "Mn⁷⁺",
+        "Mn VII",
+        "+7 charge"
+      ],
+      "explanation": "Oxygen is usually −2, and the oxidation numbers must add up to the ion's charge: x + 4(−2) = −1, so x = +7.",
+      "sources": [
+        "os_4-2-classifying-chemical-reactions"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.reducing_agent_fate",
+      "topic": "oxidation_states",
+      "kind": "reveal",
+      "prompt": "In a redox reaction, what happens to the reducing agent itself, and does it gain or lose electrons?",
+      "answer": "It is oxidized: it loses electrons.",
+      "explanation": "It gives those electrons to the other reactant, which is reduced. The oxidizing agent does the opposite: it gains electrons and is reduced.",
+      "sources": [
+        "os_4-2-classifying-chemical-reactions"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.limiting_reactant_name",
+      "topic": "balancing_and_yields",
+      "kind": "typed",
+      "prompt": "What do you call the reactant that is used up first and so sets the most product you can make?",
+      "answer": "Limiting reactant",
+      "accepted_answers": [
+        "Limiting reactant",
+        "limiting reagent",
+        "the limiting reagent",
+        "the limiting reactant",
+        "limiting",
+        "LR",
+        "a limiting reagent",
+        "a limiting reactant",
+        "limiting reactants",
+        "limiting reagents"
+      ],
+      "explanation": "Compare moles divided by the coefficient in the balanced equation, not grams. The smallest value marks this reactant.",
+      "sources": [
+        "os_4-4-reaction-yields"
+      ],
+      "core": true
+    },
+    {
+      "id": "4e.percent_yield_calc",
+      "topic": "balancing_and_yields",
+      "kind": "typed",
+      "prompt": "A reaction could make 50 g of product at most, but you collect 40 g. What is the percent yield?",
+      "answer": "80%",
+      "accepted_answers": [
+        "80%",
+        "80",
+        "80 percent",
+        "80 %",
+        "eighty percent",
+        "eighty",
+        "80.0%",
+        "80.0",
+        "0.8"
+      ],
+      "explanation": "Percent yield = actual yield ÷ theoretical yield × 100%. The theoretical yield is set by the limiting reactant.",
+      "sources": [
+        "os_4-4-reaction-yields"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "4e.hydrogen_levels",
+      "topic": "atomic_spectra",
+      "description": "An energy-level diagram for hydrogen, for finding the photon emitted or absorbed in a transition."
+    },
+    {
+      "id": "4e.mass_spectrum",
+      "topic": "mass_spectrometry",
+      "description": "A mass spectrum with a base peak, a molecular ion peak and an M + 2 peak to label."
+    }
+  ]
+}

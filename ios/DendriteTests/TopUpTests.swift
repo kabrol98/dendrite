@@ -26,11 +26,11 @@ import UIKit
     }
 
     /// Opens the same file and sign-in again, as a relaunch does.
-    private func launch(_ file: String = "study", signedIn: Bool = true, account other: AppModel? = nil) async throws -> Screens {
+    private func launch(_ file: String = "study", signedIn: Bool = true, account other: AppModel? = nil, cards: CardLibrary? = .bundled(nil)) async throws -> Screens {
         try FileManager.default.createDirectory(at: limits(file), withIntermediateDirectories: true)
         let ledger = TopUpLedger(file: limits(file).appending(path: "topups.json"))
         let path = folder.appending(path: file + ".sqlite").path(percentEncoded: false)
-        let study = try StudyModel(store: SQLiteStudyStore(path: path), deck: StudyModel.bundledDeck(), starter: .demo(), factCards: .bundled(nil), topUps: ledger, now: { [clock] in clock.now })
+        let study = try StudyModel(store: SQLiteStudyStore(path: path), deck: StudyModel.bundledDeck(), starter: .demo(), factCards: cards, topUps: ledger, now: { [clock] in clock.now })
         let practice = PracticeModel(study: study, uptime: { [clock] in clock.uptime }), account = other ?? harness.app()
         await account.load()
         if signedIn, account.connection != .signedIn(plan: true) { account.signIn(); await account.task?.value }
@@ -54,8 +54,8 @@ import UIKit
     }
 
     /// Signed in, on, and with one batch finished.
-    private func ready() async throws -> Screens {
-        let s = try await launch()
+    private func ready(cards: CardLibrary? = .bundled(nil)) async throws -> Screens {
+        let s = try await launch(cards: cards)
         try use(s)
         s.topUps.setOn(true)
         await s.topUps.task?.value
@@ -208,7 +208,9 @@ import UIKit
     }
 
     @Test func aTopicWithoutCardsStillWorks() async throws {
-        let s = try await ready()
+        // Every topic has cards now, so this deck has only another category.
+        let file = try Data(contentsOf: #require(Bundle.main.url(forResource: "1A", withExtension: "json")))
+        let s = try await ready(cards: CardLibrary.load(#require(CardLibrary.bundledSyllabus()), [file]))
         #expect(try #require(s.study.factCards).cards(topicID: "transcription").isEmpty && s.generated.count == 5)
     }
 

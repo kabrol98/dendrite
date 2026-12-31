@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "8B",
+  "conventions": [
+    "Findings about groups describe averages and social conditions, not fixed traits of any group."
+  ],
+  "sources": [
+    {
+      "id": "os_3-1-what-is-culture",
+      "title": "Introduction to Sociology 3e, 3.1 What Is Culture?",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/3-1-what-is-culture"
+    },
+    {
+      "id": "os_11-1-racial-ethnic-and-minority-groups",
+      "title": "Introduction to Sociology 3e, 11.1 Racial, Ethnic, and Minority Groups",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/11-1-racial-ethnic-and-minority-groups"
+    },
+    {
+      "id": "os_12-1-what-is-social-psychology",
+      "title": "Psychology 2e, 12.1 What Is Social Psychology?",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology"
+    },
+    {
+      "id": "os_12-5-prejudice-and-discrimination",
+      "title": "Psychology 2e, 12.5 Prejudice and Discrimination",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-5-prejudice-and-discrimination"
+    },
+    {
+      "id": "os_19-1-the-social-construction-of-health",
+      "title": "Introduction to Sociology 3e, 19.1 The Social Construction of Health",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/19-1-the-social-construction-of-health"
+    },
+    {
+      "id": "web_Principles_of_Social_Psychology_Stereotypes_Prejudice_and_Discrimination",
+      "title": "Principles of Social Psychology, Stereotypes, Prejudice, and Discrimination",
+      "url": "https://open.lib.umn.edu/socialpsychology/part/chapter-12-stereotypes-prejudice-and-discrimination/"
+    },
+    {
+      "id": "wp_Stereotype_threat",
+      "title": "Stereotype threat",
+      "url": "https://en.wikipedia.org/wiki/Stereotype_threat"
+    },
+    {
+      "id": "wp_Actor-observer_asymmetry",
+      "title": "Actor-observer asymmetry (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Actor%E2%80%93observer_asymmetry"
+    }
+  ],
+  "cards": [
+    {
+      "id": "8b.fundamental_attribution_error",
+      "topic": "attribution",
+      "kind": "typed",
+      "prompt": "What is the tendency to explain other people's behavior by personality and overlook the situation?",
+      "answer": "Fundamental attribution error",
+      "accepted_answers": [
+        "Fundamental attribution error",
+        "fae",
+        "correspondence bias",
+        "the fundamental attribution error",
+        "overattribution effect"
+      ],
+      "explanation": "For example, you decide that a late classmate is lazy without considering traffic. It is less common in collectivistic cultures.",
+      "sources": [
+        "os_12-1-what-is-social-psychology"
+      ],
+      "core": true
+    },
+    {
+      "id": "8b.actor_observer",
+      "topic": "attribution",
+      "kind": "reveal",
+      "prompt": "How does the actor-observer bias go beyond the fundamental attribution error?",
+      "answer": "It adds how we explain ourselves: we blame the situation for our own behavior but personality for other people's.",
+      "explanation": "We know more about our own circumstances than about anyone else's. Studies don't consistently find this bias.",
+      "sources": [
+        "os_12-1-what-is-social-psychology",
+        "wp_Actor-observer_asymmetry"
+      ],
+      "core": true
+    },
+    {
+      "id": "8b.self_serving_bias",
+      "topic": "attribution",
+      "kind": "typed",
+      "prompt": "A student credits an A to their talent and blames a D on an unfair test. Which bias is this?",
+      "answer": "Self-serving bias",
+      "accepted_answers": [
+        "Self-serving bias",
+        "self-serving attribution bias",
+        "self-serving attributional bias",
+        "self-serving",
+        "self-serving attribution",
+        "Self serving bias",
+        "self serving attribution bias",
+        "self serving attributional bias",
+        "self serving",
+        "self serving attribution"
+      ],
+      "explanation": "Success gets an internal explanation and failure an external one, which protects self-esteem.",
+      "sources": [
+        "os_12-1-what-is-social-psychology"
+      ],
+      "core": true
+    },
+    {
+      "id": "8b.just_world",
+      "topic": "attribution",
+      "kind": "typed",
+      "prompt": "Which belief leads people to assume that victims of misfortune must have done something to deserve it?",
+      "answer": "Just-world hypothesis",
+      "accepted_answers": [
+        "Just-world hypothesis",
+        "just-world belief",
+        "just-world phenomenon",
+        "just-world theory",
+        "just-world fallacy",
+        "belief in a just world",
+        "just world",
+        "just-world bias",
+        "Just world hypothesis",
+        "just world belief",
+        "just world phenomenon",
+        "just world theory",
+        "just world fallacy",
+        "just world bias"
+      ],
+      "explanation": "It lets people feel that the world is fair, at the cost of blaming victims.",
+      "sources": [
+        "os_12-1-what-is-social-psychology"
+      ]
+    },
+    {
+      "id": "8b.halo_effect",
+      "topic": "attribution",
+      "kind": "typed",
+      "prompt": "What is it called when one good overall impression makes us assume a person's other traits are good too?",
+      "answer": "Halo effect",
+      "accepted_answers": [
+        "Halo effect",
+        "halo",
+        "halo error",
+        "the halo effect"
+      ],
+      "explanation": "A common example is assuming that an attractive person is also kind or honest.",
+      "sources": [
+        "os_12-1-what-is-social-psychology"
+      ],
+      "core": true
+    },
+    {
+      "id": "8b.stereotype_prejudice_discrimination",
+      "topic": "prejudice",
+      "kind": "reveal",
+      "prompt": "How do stereotype, prejudice and discrimination differ?",
+      "answer": "A stereotype is a belief about a group. Prejudice is an attitude or feeling toward its members. Discrimination is an action against them.",
+      "explanation": "They match the cognitive, affective and behavioral parts of an attitude.",
+      "sources": [
+        "os_12-5-prejudice-and-discrimination"
+      ],
+      "core": true
+    },
+    {
+      "id": "8b.scapegoating",
+      "topic": "prejudice",
+      "kind": "typed",
+      "prompt": "What is it called when a frustrated group blames its problems on another group with less power?",
+      "answer": "Scapegoating",
+      "accepted_answers": [
+        "Scapegoating",
+        "scapegoat",
+        "scapegoat theory",
+        "scapegoating theory",
+        "scapegoatism"
+      ],
+      "explanation": "It is one account of how emotion feeds prejudice. The blamed group did not cause the problem.",
+      "sources": [
+        "os_12-5-prejudice-and-discrimination",
+        "os_11-1-racial-ethnic-and-minority-groups"
+      ]
+    },
+    {
+      "id": "8b.self_fulfilling_prophecy",
+      "topic": "stereotypes",
+      "kind": "typed",
+      "prompt": "What is an expectation that changes how people act so that it comes true?",
+      "answer": "Self-fulfilling prophecy",
+      "accepted_answers": [
+        "Self-fulfilling prophecy",
+        "self-fulfilling prophecies",
+        "a self-fulfilling prophecy",
+        "self-fulfilling",
+        "self-fulfilling prophesy",
+        "Self fulfilling prophecy",
+        "self fulfilling prophecies",
+        "a self fulfilling prophecy",
+        "self fulfilling",
+        "self fulfilling prophesy"
+      ],
+      "explanation": "A teacher who expects little of a student may offer less help, and the student then does worse.",
+      "sources": [
+        "os_12-5-prejudice-and-discrimination"
+      ],
+      "core": true
+    },
+    {
+      "id": "8b.stereotype_threat",
+      "topic": "stereotypes",
+      "kind": "typed",
+      "prompt": "What is it called when worry about confirming a negative stereotype about one's own group affects performance?",
+      "answer": "Stereotype threat",
+      "accepted_answers": [
+        "Stereotype threat",
+        "stereotype threats",
+        "the stereotype threat"
+      ],
+      "explanation": "It comes from the situation, not from ability. The evidence is mixed: some large later studies found no effect.",
+      "sources": [
+        "os_12-5-prejudice-and-discrimination",
+        "wp_Stereotype_threat",
+        "web_Principles_of_Social_Psychology_Stereotypes_Prejudice_and_Discrimination"
+      ],
+      "core": true
+    },
+    {
+      "id": "8b.ethnocentrism",
+      "topic": "stigma_and_ethnocentrism",
+      "kind": "typed",
+      "prompt": "What is it called to judge another culture by the standards of your own?",
+      "answer": "Ethnocentrism",
+      "accepted_answers": [
+        "Ethnocentrism",
+        "ethnocentricity",
+        "ethnocentric",
+        "ethnocentricism",
+        "cultural ethnocentrism"
+      ],
+      "explanation": "It often includes the belief that one's own culture is better.",
+      "sources": [
+        "os_3-1-what-is-culture"
+      ],
+      "core": true
+    },
+    {
+      "id": "8b.cultural_relativism",
+      "topic": "stigma_and_ethnocentrism",
+      "kind": "typed",
+      "prompt": "What is the practice of understanding a culture by its own standards?",
+      "answer": "Cultural relativism",
+      "accepted_answers": [
+        "Cultural relativism",
+        "cultural relativity",
+        "culture relativism",
+        "culturally relativist",
+        "relativism"
+      ],
+      "explanation": "It means trying to understand a practice in context. It doesn't require approving of it.",
+      "sources": [
+        "os_3-1-what-is-culture"
+      ],
+      "core": true
+    },
+    {
+      "id": "8b.stigma",
+      "topic": "stigma_and_ethnocentrism",
+      "kind": "typed",
+      "prompt": "What did Erving Goffman call a mark of social disapproval that keeps a person from full acceptance?",
+      "answer": "Stigma",
+      "accepted_answers": [
+        "Stigma",
+        "stigmas",
+        "social stigma",
+        "stigmata"
+      ],
+      "explanation": "It comes from how others respond, not from the trait itself. Stigma around an illness can keep people from seeking care.",
+      "sources": [
+        "os_19-1-the-social-construction-of-health"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": []
+}

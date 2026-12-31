@@ -1,0 +1,557 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "8C",
+  "conventions": [
+    "Game theory, kin selection and similar ideas are offered as explanations of animal behavior. They don't imply that animals plan or calculate."
+  ],
+  "sources": [
+    {
+      "id": "os_4-3-social-constructions-of-reality",
+      "title": "Introduction to Sociology 3e, 4.3 Social Constructions of Reality",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/4-3-social-constructions-of-reality"
+    },
+    {
+      "id": "os_5-4-socialization-across-the-life-course",
+      "title": "Introduction to Sociology 3e, 5.4 Socialization Across the Life Course",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/5-4-socialization-across-the-life-course"
+    },
+    {
+      "id": "os_6-1-types-of-groups",
+      "title": "Introduction to Sociology 3e, 6.1 Types of Groups",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/6-1-types-of-groups"
+    },
+    {
+      "id": "os_6-2-group-size-and-structure",
+      "title": "Introduction to Sociology 3e, 6.2 Group Size and Structure",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/6-2-group-size-and-structure"
+    },
+    {
+      "id": "os_6-3-formal-organizations",
+      "title": "Introduction to Sociology 3e, 6.3 Formal Organizations",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/6-3-formal-organizations"
+    },
+    {
+      "id": "os_7-2-theoretical-perspectives-on-deviance-and",
+      "title": "Introduction to Sociology 3e, 7.2 Theoretical Perspectives on Deviance and Crime",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/7-2-theoretical-perspectives-on-deviance-and-crime"
+    },
+    {
+      "id": "os_9-3-stages-of-development",
+      "title": "Psychology 2e, 9.3 Stages of Development",
+      "url": "https://openstax.org/books/psychology-2e/pages/9-3-stages-of-development"
+    },
+    {
+      "id": "os_10-4-emotion",
+      "title": "Psychology 2e, 10.4 Emotion",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-4-emotion"
+    },
+    {
+      "id": "os_11-3-prejudice-discrimination-and-racism",
+      "title": "Introduction to Sociology 3e, 11.3 Prejudice, Discrimination, and Racism",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/11-3-prejudice-discrimination-and-racism"
+    },
+    {
+      "id": "os_12-1-sex-gender-identity-and-expression",
+      "title": "Introduction to Sociology 3e, 12.1 Sex, Gender, Identity, and Expression",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/12-1-sex-gender-identity-and-expression"
+    },
+    {
+      "id": "os_12-5-prejudice-and-discrimination",
+      "title": "Psychology 2e, 12.5 Prejudice and Discrimination",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-5-prejudice-and-discrimination"
+    },
+    {
+      "id": "os_12-6-aggression",
+      "title": "Psychology 2e, 12.6 Aggression",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-6-aggression"
+    },
+    {
+      "id": "os_12-7-prosocial-behavior",
+      "title": "Psychology 2e, 12.7 Prosocial Behavior",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-7-prosocial-behavior"
+    },
+    {
+      "id": "os_14-4-regulation-of-stress",
+      "title": "Psychology 2e, 14.4 Regulation of Stress",
+      "url": "https://openstax.org/books/psychology-2e/pages/14-4-regulation-of-stress"
+    },
+    {
+      "id": "os_45-7-behavioral-biology-proximate-and-ultimate",
+      "title": "Biology 2e, 45.7 Behavioral Biology: Proximate and Ultimate Causes of Behavior",
+      "url": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+    },
+    {
+      "id": "web_Becoming_an_Ex_The_Process_of_Role_Exit_publisher_s_page",
+      "title": "Becoming an Ex: The Process of Role Exit (publisher's page)",
+      "url": "https://press.uchicago.edu/ucp/books/book/chicago/B/bo5952245.html"
+    },
+    {
+      "id": "web_Evolutionary_Game_Theory_Open_Yale_Courses",
+      "title": "Evolutionary Game Theory (Open Yale Courses)",
+      "url": "https://oyc.yale.edu/node/958"
+    },
+    {
+      "id": "web_Role_theory_EBSCO_Research_Starters",
+      "title": "Role theory (EBSCO Research Starters)",
+      "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/role-theory"
+    },
+    {
+      "id": "web_Sociology_Group_Dynamics_and_Behavior",
+      "title": "Sociology, Group Dynamics and Behavior",
+      "url": "https://saylordotorg.github.io/text_sociology-understanding-and-changing-the-social-world-comprehensive-edition/s09-02-group-dynamics-and-behavior.html"
+    },
+    {
+      "id": "web_Sociology_in_Everyday_Life_Theories_of_Self_and_Identity",
+      "title": "Sociology in Everyday Life, Theories of Self and Identity",
+      "url": "https://openoregon.pressbooks.pub/soceveryday/chapter/4-3-theories-of-self-and-identity/"
+    },
+    {
+      "id": "wp_Dramaturgy_sociology",
+      "title": "Dramaturgy (sociology)",
+      "url": "https://en.wikipedia.org/wiki/Dramaturgy_(sociology)"
+    },
+    {
+      "id": "wp_Evolutionarily_stable_strategy",
+      "title": "Evolutionarily stable strategy",
+      "url": "https://en.wikipedia.org/wiki/Evolutionarily_stable_strategy"
+    },
+    {
+      "id": "wp_Iron_law_of_oligarchy",
+      "title": "Iron law of oligarchy",
+      "url": "https://en.wikipedia.org/wiki/Iron_law_of_oligarchy"
+    },
+    {
+      "id": "wp_Master_status",
+      "title": "Master status",
+      "url": "https://en.wikipedia.org/wiki/Master_status"
+    },
+    {
+      "id": "wp_Mere_exposure_effect",
+      "title": "Mere-exposure effect",
+      "url": "https://en.wikipedia.org/wiki/Mere-exposure_effect"
+    },
+    {
+      "id": "wp_Reciprocal_altruism",
+      "title": "Reciprocal altruism",
+      "url": "https://en.wikipedia.org/wiki/Reciprocal_altruism"
+    },
+    {
+      "id": "wp_Social_support",
+      "title": "Social support",
+      "url": "https://en.wikipedia.org/wiki/Social_support"
+    },
+    {
+      "id": "wp_Inclusive_fitness",
+      "title": "Inclusive fitness (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Inclusive_fitness"
+    }
+  ],
+  "cards": [
+    {
+      "id": "8c.ascribed_status",
+      "topic": "status_and_roles",
+      "kind": "typed",
+      "prompt": "What kind of status is assigned at birth or involuntarily, such as being someone's daughter?",
+      "answer": "Ascribed",
+      "accepted_answers": [
+        "Ascribed",
+        "ascribed status",
+        "ascribed statuses",
+        "an ascribed status"
+      ],
+      "explanation": "An achieved status, such as nurse or college graduate, comes at least partly from a person's own choices and actions.",
+      "sources": [
+        "os_4-3-social-constructions-of-reality"
+      ],
+      "core": true
+    },
+    {
+      "id": "8c.role_strain_vs_conflict",
+      "topic": "status_and_roles",
+      "kind": "reveal",
+      "prompt": "How do role strain and role conflict differ?",
+      "answer": "Role strain comes from too many demands within one role. Role conflict comes from demands of two or more roles that clash.",
+      "explanation": "A parent stretched thin by parenting alone has role strain. A parent whose job deadline falls on a child's sick day has role conflict.",
+      "sources": [
+        "os_4-3-social-constructions-of-reality"
+      ],
+      "core": true
+    },
+    {
+      "id": "8c.role_exit",
+      "topic": "status_and_roles",
+      "kind": "typed",
+      "prompt": "What is the term for leaving a role that was central to your identity, such as retiring from a long career?",
+      "answer": "Role exit",
+      "accepted_answers": [
+        "Role exit",
+        "role-exit",
+        "role exiting",
+        "exiting a role"
+      ],
+      "explanation": "Helen Ebaugh studied it. She described people going from first doubts, through weighing alternatives and a turning point, to building an identity as an \"ex.\"",
+      "sources": [
+        "os_5-4-socialization-across-the-life-course",
+        "web_Role_theory_EBSCO_Research_Starters",
+        "web_Becoming_an_Ex_The_Process_of_Role_Exit_publisher_s_page"
+      ]
+    },
+    {
+      "id": "8c.master_status",
+      "topic": "status_and_roles",
+      "kind": "typed",
+      "prompt": "What is a status that dominates how others see a person, whatever else they are?",
+      "answer": "Master status",
+      "accepted_answers": [
+        "Master status",
+        "a master status",
+        "master statuses"
+      ],
+      "explanation": "A serious illness, a disability or a criminal record can work this way, often because of stigma.",
+      "sources": [
+        "os_7-2-theoretical-perspectives-on-deviance-and",
+        "wp_Master_status"
+      ]
+    },
+    {
+      "id": "8c.primary_vs_secondary_group",
+      "topic": "groups_and_networks",
+      "kind": "reveal",
+      "prompt": "How do primary and secondary groups differ?",
+      "answer": "Primary groups are small, close and lasting, such as family. Secondary groups are more impersonal and form around a goal, such as a class or an office.",
+      "explanation": "Primary groups mainly meet emotional needs. A secondary group can become primary if its members grow close.",
+      "sources": [
+        "os_6-1-types-of-groups"
+      ],
+      "core": true
+    },
+    {
+      "id": "8c.dyad_vs_triad",
+      "topic": "groups_and_networks",
+      "kind": "reveal",
+      "prompt": "According to Georg Simmel, why is a triad more stable than a dyad?",
+      "answer": "A dyad ends if one person leaves. A triad can survive the loss, and its third member can also mediate or form a majority.",
+      "explanation": "Dyads are usually more intimate. As groups grow, they tend to become more stable and less intimate.",
+      "sources": [
+        "os_6-2-group-size-and-structure",
+        "web_Sociology_Group_Dynamics_and_Behavior"
+      ],
+      "core": true
+    },
+    {
+      "id": "8c.in_group",
+      "topic": "groups_and_networks",
+      "kind": "typed",
+      "prompt": "What is the term for a group that a person feels they belong to and identifies with?",
+      "answer": "In-group",
+      "accepted_answers": [
+        "In-group",
+        "ingroup",
+        "in-groups",
+        "ingroups",
+        "an in-group",
+        "In group",
+        "in groups",
+        "an in group"
+      ],
+      "explanation": "People tend to favor it over an out-group. That can happen without any hostility toward outsiders.",
+      "sources": [
+        "os_6-1-types-of-groups"
+      ]
+    },
+    {
+      "id": "8c.weber_bureaucracy",
+      "topic": "bureaucracy",
+      "kind": "reveal",
+      "prompt": "What are the main features of Max Weber's ideal bureaucracy?",
+      "answer": "A hierarchy of authority, division of labor, written rules, impersonality, and hiring and promotion by merit.",
+      "explanation": "\"Ideal\" means a model for comparison, not the best possible organization.",
+      "sources": [
+        "os_6-3-formal-organizations"
+      ],
+      "core": true
+    },
+    {
+      "id": "8c.iron_law",
+      "topic": "bureaucracy",
+      "kind": "typed",
+      "prompt": "Robert Michels claimed that any large organization ends up run by a small elite. What is this claim called?",
+      "answer": "Iron law of oligarchy",
+      "accepted_answers": [
+        "Iron law of oligarchy",
+        "iron rule of oligarchy",
+        "the iron law of oligarchy",
+        "the iron rule of oligarchy",
+        "iron law",
+        "law of oligarchy"
+      ],
+      "explanation": "Michels saw this even in groups founded on democratic ideals. Critics point to organizations that have stayed democratic.",
+      "sources": [
+        "os_6-3-formal-organizations",
+        "wp_Iron_law_of_oligarchy"
+      ],
+      "core": true
+    },
+    {
+      "id": "8c.mcdonaldization",
+      "topic": "bureaucracy",
+      "kind": "typed",
+      "prompt": "What did George Ritzer call the spread of fast-food principles, such as efficiency and predictability, to other parts of society?",
+      "answer": "McDonaldization",
+      "accepted_answers": [
+        "McDonaldization",
+        "mcdonaldisation",
+        "mcdonaldization of society",
+        "the mcdonaldization of society"
+      ],
+      "explanation": "His four principles are efficiency, calculability, predictability and control.",
+      "sources": [
+        "os_6-3-formal-organizations"
+      ]
+    },
+    {
+      "id": "8c.front_stage",
+      "topic": "self_presentation",
+      "kind": "reveal",
+      "prompt": "In Goffman's dramaturgical approach, how do the front stage and back stage differ?",
+      "answer": "Front stage: we perform for an audience and follow the expected role. Back stage: no audience is present, so we can drop the act.",
+      "explanation": "A server is polite in the dining room and complains in the kitchen. Goffman compared social life to theater.",
+      "sources": [
+        "os_4-3-social-constructions-of-reality",
+        "wp_Dramaturgy_sociology",
+        "web_Sociology_in_Everyday_Life_Theories_of_Self_and_Identity"
+      ],
+      "core": true
+    },
+    {
+      "id": "8c.impression_management",
+      "topic": "self_presentation",
+      "kind": "typed",
+      "prompt": "What did Goffman call the ways people try to control how others see them?",
+      "answer": "Impression management",
+      "accepted_answers": [
+        "Impression management",
+        "impression-management",
+        "managing impressions",
+        "self-presentation",
+        "presentation of self",
+        "the presentation of self"
+      ],
+      "explanation": "Clothes, tone and carefully chosen photos can all be part of it. It isn't always deceptive.",
+      "sources": [
+        "os_4-3-social-constructions-of-reality"
+      ],
+      "core": true
+    },
+    {
+      "id": "8c.display_rules",
+      "topic": "expressing_emotion",
+      "kind": "typed",
+      "prompt": "What are a culture's standards for which emotions may be shown, and when?",
+      "answer": "Display rules",
+      "accepted_answers": [
+        "Display rules",
+        "display rule",
+        "cultural display rules",
+        "cultural display rule",
+        "emotional display rules",
+        "emotion display rules"
+      ],
+      "explanation": "They affect what people show, not necessarily what they feel. Many cultures share similar facial expressions for basic emotions.",
+      "sources": [
+        "os_10-4-emotion"
+      ],
+      "core": true
+    },
+    {
+      "id": "8c.gender_and_emotion",
+      "topic": "expressing_emotion",
+      "kind": "reveal",
+      "prompt": "How can gender roles affect the way people express emotion?",
+      "answer": "People learn which emotions their culture sees as suitable for their gender. These norms can shape what they show more than what they feel.",
+      "explanation": "Studies find small average differences that depend on age and setting, so they say little about any one person.",
+      "sources": [
+        "os_10-4-emotion",
+        "os_12-1-sex-gender-identity-and-expression"
+      ]
+    },
+    {
+      "id": "8c.pheromone",
+      "topic": "communication",
+      "kind": "typed",
+      "prompt": "What is a chemical signal that an animal releases to affect others of its own species?",
+      "answer": "Pheromone",
+      "accepted_answers": [
+        "Pheromone",
+        "pheromones",
+        "a pheromone"
+      ],
+      "explanation": "Ants use them to mark food trails, and moths use them to attract mates.",
+      "sources": [
+        "os_45-7-behavioral-biology-proximate-and-ultimate"
+      ]
+    },
+    {
+      "id": "8c.attraction_factors",
+      "topic": "relationships_and_aggression",
+      "kind": "reveal",
+      "prompt": "Which social factors make two people more likely to become attracted or close?",
+      "answer": "Being near each other often (proximity), being similar, and liking each other in return. Physical attractiveness also matters.",
+      "explanation": "Regular contact breeds familiarity, which often increases liking. Evidence for \"opposites attract\" is weak.",
+      "sources": [
+        "os_12-7-prosocial-behavior",
+        "wp_Mere_exposure_effect"
+      ]
+    },
+    {
+      "id": "8c.hostile_vs_instrumental",
+      "topic": "relationships_and_aggression",
+      "kind": "reveal",
+      "prompt": "How do hostile and instrumental aggression differ?",
+      "answer": "Hostile aggression comes from anger, and its aim is to cause harm. Instrumental aggression uses harm as a way to reach another goal.",
+      "explanation": "A bar fight is usually hostile. Hurting someone to steal their wallet is instrumental.",
+      "sources": [
+        "os_12-6-aggression"
+      ]
+    },
+    {
+      "id": "8c.strange_situation",
+      "topic": "relationships_and_aggression",
+      "kind": "reveal",
+      "prompt": "In Ainsworth's Strange Situation, how does a securely attached toddler act when the parent leaves and returns?",
+      "answer": "The toddler may be upset at the separation, then seeks the parent and is easily comforted on return. The parent serves as a safe base for exploring.",
+      "explanation": "An avoidant child shows little reaction to either event. A resistant child is very upset and hard to soothe. Culture and temperament also affect these patterns.",
+      "sources": [
+        "os_9-3-stages-of-development"
+      ],
+      "core": true
+    },
+    {
+      "id": "8c.harlow",
+      "topic": "relationships_and_aggression",
+      "kind": "reveal",
+      "prompt": "What did Harlow's studies of infant monkeys suggest about why infants become attached?",
+      "answer": "Comfort from soft contact mattered more than food. The monkeys clung to a cloth \"mother\" even when a wire one fed them.",
+      "explanation": "Many now consider these studies cruel and unethical.",
+      "sources": [
+        "os_9-3-stages-of-development"
+      ]
+    },
+    {
+      "id": "8c.social_support",
+      "topic": "relationships_and_aggression",
+      "kind": "reveal",
+      "prompt": "How is strong social support related to health?",
+      "answer": "It is linked to better health and longer life, partly because it buffers the effects of stress.",
+      "explanation": "Most of the evidence is correlational. Good health may also make relationships easier to keep.",
+      "sources": [
+        "os_14-4-regulation-of-stress",
+        "wp_Social_support"
+      ]
+    },
+    {
+      "id": "8c.kin_selection",
+      "topic": "animal_social_behavior",
+      "kind": "typed",
+      "prompt": "What is the evolutionary process that favors helping relatives reproduce, even at a cost to oneself?",
+      "answer": "Kin selection",
+      "accepted_answers": [
+        "Kin selection",
+        "kin-selection",
+        "kin selection theory"
+      ],
+      "explanation": "Relatives share genes, so the help can pass on copies of the helper's own. Inclusive fitness counts your own offspring plus the extra ones you help relatives have, weighted by how closely related you are.",
+      "sources": [
+        "os_45-7-behavioral-biology-proximate-and-ultimate",
+        "wp_Inclusive_fitness"
+      ],
+      "core": true
+    },
+    {
+      "id": "8c.reciprocal_altruism",
+      "topic": "animal_social_behavior",
+      "kind": "typed",
+      "prompt": "What is it called when unrelated animals help each other because the favor is likely to be returned?",
+      "answer": "Reciprocal altruism",
+      "accepted_answers": [
+        "Reciprocal altruism",
+        "reciprocity",
+        "direct reciprocity",
+        "reciprocal helping"
+      ],
+      "explanation": "Primates that groom each other are an example. It works best when the same animals meet again and can remember who helped.",
+      "sources": [
+        "os_45-7-behavioral-biology-proximate-and-ultimate",
+        "wp_Reciprocal_altruism"
+      ]
+    },
+    {
+      "id": "8c.game_theory",
+      "topic": "animal_social_behavior",
+      "kind": "reveal",
+      "prompt": "What does game theory add to the study of animal behavior?",
+      "answer": "It shows that the best strategy for an animal depends on what others are doing. This can explain why contests are often settled by displays instead of fights.",
+      "explanation": "A strategy is evolutionarily stable if, once common, it resists invasion by a rare alternative.",
+      "sources": [
+        "os_45-7-behavioral-biology-proximate-and-ultimate",
+        "wp_Evolutionarily_stable_strategy",
+        "web_Evolutionary_Game_Theory_Open_Yale_Courses"
+      ]
+    },
+    {
+      "id": "8c.optimal_foraging",
+      "topic": "animal_social_behavior",
+      "kind": "typed",
+      "prompt": "Which theory says natural selection favors food searching that gains the most energy for the least cost?",
+      "answer": "Optimal foraging theory",
+      "accepted_answers": [
+        "Optimal foraging theory",
+        "optimal foraging",
+        "optimal foraging model",
+        "optimal foraging behavior",
+        "optimal foraging behaviour"
+      ],
+      "explanation": "Costs include time and risk as well as energy. This is why an animal may ignore a food that takes too much effort to open.",
+      "sources": [
+        "os_45-7-behavioral-biology-proximate-and-ultimate"
+      ]
+    },
+    {
+      "id": "8c.institutional_discrimination",
+      "topic": "discrimination",
+      "kind": "typed",
+      "prompt": "What kind of discrimination is built into the policies or practices of organizations, not just one person's actions?",
+      "answer": "Institutional discrimination",
+      "accepted_answers": [
+        "Institutional discrimination",
+        "institutional",
+        "institutionalized discrimination",
+        "institutionalized",
+        "institutionalised discrimination",
+        "systemic discrimination",
+        "systemic",
+        "structural discrimination",
+        "structural"
+      ],
+      "explanation": "It can go on without anyone intending harm. Past redlining is an example: lending rules shut many Black families out of home loans.",
+      "sources": [
+        "os_11-3-prejudice-discrimination-and-racism"
+      ],
+      "core": true
+    },
+    {
+      "id": "8c.prejudice_without_discrimination",
+      "topic": "discrimination",
+      "kind": "reveal",
+      "prompt": "Can prejudice exist without discrimination, and discrimination without prejudice?",
+      "answer": "Yes, both. A person may hide a prejudice and treat people fairly. Someone without prejudice may follow a rule that treats a group unfairly.",
+      "explanation": "Prejudice is an attitude and discrimination is an action, so one doesn't guarantee the other.",
+      "sources": [
+        "os_12-5-prejudice-and-discrimination",
+        "os_11-3-prejudice-discrimination-and-racism"
+      ]
+    }
+  ],
+  "drawings_needed": []
+}

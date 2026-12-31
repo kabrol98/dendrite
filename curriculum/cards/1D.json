@@ -5,7 +5,7 @@
   "conventions": [
     "A negative free energy change means spontaneous as written. A prime (ΔG°') means pH 7, 25 °C and other solutes at 1 M.",
     "ATP hydrolysis is -30.5 kJ/mol (-7.3 kcal/mol) under those conditions.",
-    "No card states a total ATP yield. The textbook gives 36 per glucose, and many current sources give 30 to 32.",
+    "ATP yields use current estimates: about 2.5 per NADH, 1.5 per FADH2 and 30 to 32 per glucose. The textbook uses 3, 2 and 36.",
     "Cell reaction potentials are the acceptor's reduction potential minus the donor's."
   ],
   "sources": [
@@ -15,7 +15,6 @@
     {"id": "lt_13.01", "title": "Fundamentals of Biochemistry, 13.1: Glycolysis (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/13%3A_Glycolysis_Gluconeogenesis_and_the_Pentose_Phosphate_Pathway/13.01%3A_Glycolysis"},
     {"id": "lt_16.02", "title": "Fundamentals of Biochemistry, 16.2: Reactions of the Citric Acid Cycle (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/16%3A_The_Citric_Acid_Cycle/16.02%3A__Reactions_of_the_Citric_Acid_Cycle"},
     {"id": "lt_16.03", "title": "Fundamentals of Biochemistry, 16.3: Regulation of the Citric Acid Cycle (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/16%3A_The_Citric_Acid_Cycle/16.03%3A_Regulation_of_the_Citric_Acid_Cycle"},
-    {"id": "lt_17.01", "title": "Fundamentals of Biochemistry, 17.1: Digestion, Mobilization, and Transport of Fats (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/17%3A_Fatty_Acid_Catabolism/17.01%3A_Digestion_Mobilization_and_Transport_of_Fats"},
     {"id": "lt_18.02", "title": "Fundamentals of Biochemistry, 18.2: Metabolic Fates of Amino Groups (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/18%3A_Nitrogen_-_Amino_Acid_Catabolism/18.02%3A_Metabolic_Fates_of_Amino_Groups"},
     {"id": "lt_18.03", "title": "Fundamentals of Biochemistry, 18.3: Nitrogen Excretion and the Urea Cycle (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/18%3A_Nitrogen_-_Amino_Acid_Catabolism/18.03%3A_Nitrogen_Excretion_and_the_Urea_Cycle"},
     {"id": "lt_19.01", "title": "Fundamentals of Biochemistry, 19.1: Electron-Transfer Reactions in Mitochondria (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/19%3A_Oxidative_Phosphorylation/19.01%3A_Electron-Transfer_Reactions_in_Mitochondria"},
@@ -134,7 +133,10 @@
     {"id": "wp_Reducing_sugar", "title": "Reducing sugar (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Reducing_sugar"},
     {"id": "wp_Sucrose", "title": "Sucrose (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sucrose"},
     {"id": "wp_Triosephosphate_isomerase", "title": "Triosephosphate isomerase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Triosephosphate_isomerase"},
-    {"id": "wp_Urea_cycle", "title": "Urea cycle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Urea_cycle"}
+    {"id": "wp_Urea_cycle", "title": "Urea cycle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Urea_cycle"},
+    {"id": "web_iu_cellular_respiration", "title": "Cellular Respiration, Human Physiology (Indiana University)", "url": "https://iu.pressbooks.pub/humanphys/chapter/cellular-respiration/"},
+    {"id": "wp_Cellular_respiration", "title": "Cellular respiration (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cellular_respiration"},
+    {"id": "web_lt_glucose_energy_yield", "title": "8.7: Energy yield by complete oxidation of glucose (LibreTexts)", "url": "https://chem.libretexts.org/Courses/Brevard_College/CHE_301_Biochemistry/08%3A_Metabolism_of_carbohydrates/8.07%3A_Energy_yield_by_complete_oxidation_of_glucose"}
   ],
   "cards": [
     {
@@ -800,7 +802,7 @@
       "kind": "typed",
       "prompt": "Which enzyme is the main control point of glycolysis?",
       "answer": "Phosphofructokinase-1",
-      "accepted_answers": ["Phosphofructokinase-1", "phosphofructokinase", "phosphofructokinase 1", "pfk-1", "pfk1", "pfk", "pfk 1", "6-phosphofructokinase", "6-phosphofructo-1-kinase", "phosphofructokinase-1 (pfk-1)", "phosphofructokinase (pfk)"],
+      "accepted_answers": ["Phosphofructokinase-1", "phosphofructokinase", "phosphofructokinase 1", "pfk-1", "pfk1", "pfk", "pfk 1", "6-phosphofructokinase", "6-phosphofructo-1-kinase", "phosphofructokinase-1 (pfk-1)", "phosphofructokinase (pfk)", "phosphofructokinase I"],
       "explanation": "It uses ATP to add a second phosphate to fructose 6-phosphate.",
       "sources": ["os_7-7-regulation-of-cellular-respiration", "os_24-2-carbohydrate-metabolism"],
       "core": true
@@ -811,7 +813,7 @@
       "kind": "typed",
       "prompt": "What does phosphofructokinase-1 make from fructose 6-phosphate?",
       "answer": "Fructose 1,6-bisphosphate",
-      "accepted_answers": ["Fructose 1,6-bisphosphate", "fructose-1,6-bisphosphate", "f1,6bp", "f-1,6-bp", "fbp", "f16bp", "fructose 1,6 bisphosphate", "fructose-1,6-diphosphate", "fructose 1,6-diphosphate", "f1,6-bp", "f-1,6-bisphosphate", "fructose-1-6-bisphosphate", "fructose-1,6 bisphosphate", "fructose 1-6-bisphosphate", "f-1,6bp"],
+      "accepted_answers": ["Fructose 1,6-bisphosphate", "fructose-1,6-bisphosphate", "f1,6bp", "f-1,6-bp", "fbp", "f16bp", "fructose 1,6 bisphosphate", "fructose-1,6-diphosphate", "fructose 1,6-diphosphate", "f1,6-bp", "f-1,6-bisphosphate", "fructose-1-6-bisphosphate", "fructose-1,6 bisphosphate", "fructose 1-6-bisphosphate", "f-1,6bp", "d-fructose 1,6-bisphosphate", "fructose 1,6-biphosphate"],
       "explanation": "The next enzyme, aldolase, splits it into two three-carbon sugars.",
       "sources": ["os_24-2-carbohydrate-metabolism", "wp_Phosphofructokinase_1"]
     },
@@ -910,7 +912,7 @@
       "kind": "typed",
       "prompt": "When muscle lacks oxygen, what is pyruvate converted to?",
       "answer": "Lactate",
-      "accepted_answers": ["Lactate", "lactic acid", "l-lactate", "l lactate"],
+      "accepted_answers": ["Lactate", "lactic acid", "l-lactate", "l lactate", "l-lactic acid"],
       "explanation": "The reaction uses the NADH made in glycolysis.",
       "sources": ["os_7-5-metabolism-without-oxygen", "wp_Lactic_acid_fermentation"]
     },
@@ -1085,7 +1087,7 @@
       "kind": "typed",
       "prompt": "Which molecule, its own product, inhibits hexokinase?",
       "answer": "Glucose 6-phosphate",
-      "accepted_answers": ["Glucose 6-phosphate", "glucose-6-phosphate", "g6p", "g-6-p", "glucose 6 phosphate", "glucose-6 phosphate", "glucose-6-p", "glucose 6-p"],
+      "accepted_answers": ["Glucose 6-phosphate", "glucose-6-phosphate", "g6p", "g-6-p", "glucose 6 phosphate", "glucose-6 phosphate", "glucose-6-p", "glucose 6-p", "d-glucose 6-phosphate"],
       "explanation": "It builds up when phosphofructokinase is inhibited, so the first step slows too.",
       "sources": ["os_7-7-regulation-of-cellular-respiration"]
     },
@@ -1105,7 +1107,7 @@
       "kind": "typed",
       "prompt": "Which phosphorylated sugar is released first when glycogen is broken down?",
       "answer": "Glucose 1-phosphate",
-      "accepted_answers": ["Glucose 1-phosphate", "glucose-1-phosphate", "g1p", "g-1-p", "glucose 1 phosphate", "glucose-1 phosphate", "glucose-1-p", "glucose 1-p"],
+      "accepted_answers": ["Glucose 1-phosphate", "glucose-1-phosphate", "g1p", "g-1-p", "glucose 1 phosphate", "glucose-1 phosphate", "glucose-1-p", "glucose 1-p", "d-glucose 1-phosphate"],
       "explanation": "It is then converted to glucose 6-phosphate, which enters glycolysis.",
       "sources": ["os_7-6-connections-of-carbohydrate-protein-and-lipid-metabolic-pathways"]
     },
@@ -1203,7 +1205,7 @@
       "kind": "typed",
       "prompt": "In the citric acid cycle, citrate is rearranged by aconitase into which molecule?",
       "answer": "Isocitrate",
-      "accepted_answers": ["Isocitrate", "isocitric acid", "d-isocitrate", "d isocitrate"],
+      "accepted_answers": ["Isocitrate", "isocitric acid", "d-isocitrate", "d isocitrate", "d-isocitric acid"],
       "explanation": "The two are isomers. Isocitrate is the one oxidized in the next step.",
       "sources": ["os_24-2-carbohydrate-metabolism", "os_29-7-the-citric-acid-cycle", "wp_Citric_acid_cycle"]
     },
@@ -1213,7 +1215,7 @@
       "kind": "typed",
       "prompt": "In the citric acid cycle, isocitrate loses CO2 and electrons to become which five-carbon molecule?",
       "answer": "Alpha-ketoglutarate",
-      "accepted_answers": ["Alpha-ketoglutarate", "α-ketoglutarate", "alpha ketoglutarate", "α ketoglutarate", "a-ketoglutarate", "α-kg", "akg", "alpha-kg", "ketoglutarate", "2-oxoglutarate", "alpha-ketoglutaric acid", "α-ketoglutaric acid", "2-ketoglutarate", "alpha-oxoglutarate", "α-oxoglutarate", "oxoglutarate", "alpha kg", "a-kg", "α kg", "a ketoglutarate", "a kg", "alpha ketoglutaric acid"],
+      "accepted_answers": ["Alpha-ketoglutarate", "α-ketoglutarate", "alpha ketoglutarate", "α ketoglutarate", "a-ketoglutarate", "α-kg", "akg", "alpha-kg", "ketoglutarate", "2-oxoglutarate", "alpha-ketoglutaric acid", "α-ketoglutaric acid", "2-ketoglutarate", "alpha-oxoglutarate", "α-oxoglutarate", "oxoglutarate", "alpha kg", "a-kg", "α kg", "a ketoglutarate", "a kg", "alpha ketoglutaric acid", "2-oxoglutaric acid", "2-ketoglutaric acid"],
       "explanation": "This is the first of the cycle's two CO2-releasing steps and it makes NADH.",
       "sources": ["os_7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle", "wp_Citric_acid_cycle"]
     },
@@ -1253,7 +1255,7 @@
       "kind": "typed",
       "prompt": "In the citric acid cycle, water adds across the double bond of fumarate to make which molecule?",
       "answer": "Malate",
-      "accepted_answers": ["Malate", "l-malate", "malic acid", "l malate"],
+      "accepted_answers": ["Malate", "l-malate", "malic acid", "l malate", "l-malic acid"],
       "explanation": "The enzyme is fumarase.",
       "sources": ["os_29-7-the-citric-acid-cycle", "wp_Citric_acid_cycle"]
     },
@@ -1400,25 +1402,6 @@
       "accepted_answers": ["Amphipathic", "amphiphilic", "amphiphile", "amphipathic molecule"],
       "explanation": "In water, phospholipids can group into micelles. In cell membranes, they form a bilayer.",
       "sources": ["os_3-3-lipids"]
-    },
-    {
-      "id": "1d.bile_salt_action",
-      "topic": "fat_transport",
-      "kind": "typed",
-      "prompt": "Bile salts prepare fat for digestion by lipase. What is this process called?",
-      "answer": "Emulsification",
-      "accepted_answers": ["Emulsification", "emulsifying", "emulsify", "emulsification of fat"],
-      "explanation": "Pancreatic lipase then breaks the fat down.",
-      "sources": ["os_24-3-lipid-metabolism", "os_23-7-chemical-digestion-and-absorption-a-closer-look"]
-    },
-    {
-      "id": "1d.fat_absorption_route",
-      "topic": "fat_transport",
-      "kind": "reveal",
-      "prompt": "How does fat from a meal get from the intestine into the blood?",
-      "answer": "Lipase frees fatty acids and monoacylglycerols, which enter intestinal cells and are rebuilt into triacylglycerols. These leave in chylomicrons through the lymph, which drains into the blood.",
-      "explanation": "Short-chain fatty acids are different: they pass straight into the blood capillaries.",
-      "sources": ["os_23-7-chemical-digestion-and-absorption-a-closer-look", "lt_17.01"]
     },
     {
       "id": "1d.dietary_fat_lipoprotein",
@@ -1633,7 +1616,7 @@
       "kind": "typed",
       "prompt": "When alpha-ketoglutarate accepts an amino group from an amino acid, which amino acid does it become?",
       "answer": "Glutamate",
-      "accepted_answers": ["Glutamate", "glutamic acid", "glu", "l-glutamate", "l glutamate", "e"],
+      "accepted_answers": ["Glutamate", "glutamic acid", "glu", "l-glutamate", "l glutamate", "e", "l-glutamic acid"],
       "explanation": "The amino acid that gave up the group becomes an alpha-keto acid.",
       "sources": ["os_29-9-catabolism-of-proteins-deamination"]
     },
@@ -1683,7 +1666,7 @@
       "kind": "typed",
       "prompt": "In which membrane is the mitochondrial electron transport chain?",
       "answer": "Inner mitochondrial membrane",
-      "accepted_answers": ["Inner mitochondrial membrane", "inner membrane", "the inner membrane", "inner mitochondrial", "the inner mitochondrial membrane", "mitochondrial inner membrane", "inner", "cristae", "imm", "the imm"],
+      "accepted_answers": ["Inner mitochondrial membrane", "inner membrane", "the inner membrane", "inner mitochondrial", "the inner mitochondrial membrane", "mitochondrial inner membrane", "inner", "cristae", "imm", "the imm", "inner membrane of the mitochondria", "inner membrane of the mitochondrion"],
       "explanation": "Its folds, the cristae, increase the surface area.",
       "sources": ["os_7-4-oxidative-phosphorylation", "os_4-3-eukaryotic-cells"]
     },
@@ -1881,7 +1864,7 @@
       "kind": "typed",
       "prompt": "Which glucose transporter does insulin move to the surface of muscle and fat cells?",
       "answer": "GLUT4",
-      "accepted_answers": ["GLUT4", "glut-4", "glut 4", "slc2a4", "glucose transporter 4", "glucose transporter type 4"],
+      "accepted_answers": ["GLUT4", "glut-4", "glut 4", "slc2a4", "glucose transporter 4", "glucose transporter type 4", "GLUT4 transporter"],
       "explanation": "It waits in vesicles inside the cell. Insulin makes these fuse with the plasma membrane.",
       "sources": ["os_7-7-regulation-of-cellular-respiration", "os_17-9-the-endocrine-pancreas", "wp_GLUT4"],
       "core": true
@@ -1973,16 +1956,6 @@
       "sources": ["os_23-4-the-stomach"]
     },
     {
-      "id": "1d.appetite_brain_region",
-      "topic": "body_mass_regulation",
-      "kind": "typed",
-      "prompt": "Which brain region is especially important for combining hunger and satiety signals?",
-      "answer": "Hypothalamus",
-      "accepted_answers": ["Hypothalamus", "the hypothalamus"],
-      "explanation": "Areas of the hindbrain take part too.",
-      "sources": ["os_10-2-hunger-and-eating"]
-    },
-    {
       "id": "1d.bmi_definition",
       "topic": "body_mass_regulation",
       "kind": "reveal",
@@ -1997,7 +1970,7 @@
       "kind": "typed",
       "prompt": "In the usual adult classification, obesity starts at what BMI?",
       "answer": "30",
-      "accepted_answers": ["30", "thirty", "30 kg/m2", "30 kg/m^2", "30.0", "30 kg/m²", "30kg/m²", "30kg/m2", "30kg/m^2", "≥30", "≥ 30", "30 or higher"],
+      "accepted_answers": ["30", "thirty", "30 kg/m2", "30 kg/m^2", "30.0", "30 kg/m²", "30kg/m²", "30kg/m2", "30kg/m^2", "≥30", "≥ 30", "30 or higher", "BMI 30", "BMI of 30", "30 or more", "30 or above"],
       "explanation": "A BMI from 25 up to that value is called overweight.",
       "sources": ["os_10-2-hunger-and-eating", "wp_Obesity"]
     },
@@ -2009,6 +1982,38 @@
       "answer": "Cells respond weakly to insulin. The pancreas releases more to compensate, but over time its beta cells wear out and blood glucose stays high.",
       "explanation": "Most people with type 2 diabetes are overweight. In type 1 diabetes, the immune system destroys beta cells, so the body makes little or no insulin.",
       "sources": ["os_17-9-the-endocrine-pancreas", "niddk_type_1"]
+    },
+    {
+      "id": "1d.atp_per_nadh",
+      "topic": "respiration_energy_yield",
+      "kind": "typed",
+      "prompt": "By current estimates, about how many ATP does a mitochondrial NADH yield through oxidative phosphorylation?",
+      "answer": "2.5",
+      "accepted_answers": ["2.5", "2.5 ATP", "two and a half", "2 1/2", "2½"],
+      "explanation": "Its electrons enter at complex I, so they pump more protons than those from FADH2. Older books use an estimate of 3 ATP.",
+      "sources": ["os_7-4-oxidative-phosphorylation", "wp_Cellular_respiration", "web_iu_cellular_respiration"],
+      "core": true
+    },
+    {
+      "id": "1d.atp_per_fadh2",
+      "topic": "respiration_energy_yield",
+      "kind": "typed",
+      "prompt": "By current estimates, about how many ATP does one FADH2 yield through oxidative phosphorylation?",
+      "answer": "1.5",
+      "accepted_answers": ["1.5", "1.5 ATP", "one and a half", "1 1/2", "1½"],
+      "explanation": "Its electrons skip complex I, so fewer protons are pumped. Older books use an estimate of 2 ATP.",
+      "sources": ["os_7-4-oxidative-phosphorylation", "wp_Cellular_respiration", "web_iu_cellular_respiration"],
+      "core": true
+    },
+    {
+      "id": "1d.glucose_atp_range",
+      "topic": "respiration_energy_yield",
+      "kind": "reveal",
+      "prompt": "By current estimates, about how many ATP does a eukaryotic cell get from fully breaking down one glucose?",
+      "answer": "About 30 to 32.",
+      "explanation": "It is 32 if electrons from glycolysis's NADH pass to NAD+ in the mitochondria, and 30 if they pass to FAD. Older books give 36 to 38.",
+      "sources": ["os_7-4-oxidative-phosphorylation", "wp_Cellular_respiration", "web_lt_glucose_energy_yield"],
+      "core": true
     }
   ],
   "drawings_needed": [
