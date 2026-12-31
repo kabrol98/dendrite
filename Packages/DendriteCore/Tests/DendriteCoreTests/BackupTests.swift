@@ -29,6 +29,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         try store.saveSetting("ink.draw", ink)
         try store.saveSetting("draft", Data("half a thought".utf8))
         try store.saveMessages(messages)
+        try fillBank(store)
     }
 
     /// Everything a student could notice changing.
@@ -59,11 +60,12 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         do {
             let backup = try read()
             #expect(backup.summary == StudySummary(
-                lessons: 0, answers: 2, drawings: 1, messages: 3, latestActivity: noon(5, 2)))
+                lessons: 0, answers: 4, drawings: 1, messages: 3, latestActivity: noon(6, 5)))
             try clean.replaceEverything(with: backup)
         }
         #expect(try clean.snapshot() == live.snapshot() && clean.setting("ink.draw") == ink)
         #expect(try clean.messages(in: "c") == Array(messages.prefix(2)) && contents(clean) == contents(live))
+        #expect(try clean.bank() == live.bank() && clean.bank().flags.count == 1 && clean.bank().uses.count == 3)
         try clean.append([exposure("next", "translation", noon(6))])
         #expect(try clean.snapshot().observations.last?.id == "next")
         try expectNothingLeftBehind()
@@ -74,6 +76,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         try fill(live)
         try live.replaceEverything(with: read())
         #expect(try live.snapshot() == StudySnapshot() && live.setting("draft") == nil && live.messages(in: "c").isEmpty)
+        #expect(try live.bank() == BankSnapshot())
         #expect(try Data(contentsOf: URL(filePath: folder.path)).range(of: Data("PRIVATE-TEXT".utf8)) == nil)
     }
 
@@ -99,7 +102,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         #expect(try backup.store.setting("draft") != nil)
     }
 
-    @Test(arguments: [Schema.v1, Schema.v2]) func anOlderBackupIsMigrated(_ version: String) throws {
+    @Test(arguments: [Schema.v1, Schema.v2, Schema.v3]) func anOlderBackupIsMigrated(_ version: String) throws {
         let old = try DatabaseQueue(path: file.path(percentEncoded: false))
         try Schema.migrator.migrate(old, upTo: version)
         try old.close()
@@ -116,6 +119,8 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         try fill(live)
         try live.replaceEverything(with: read())
         #expect(try live.snapshot().observations == [attempt("old", wrong, noon(1))] && live.messages(in: "c").isEmpty)
+        #expect(try live.bank() == BankSnapshot(), "it had no bank, so the restored iPad starts one afresh")
+        try fillBank(live)
         #expect(try Data(contentsOf: file) == bytes, "the chosen file is not migrated in place")
     }
 
@@ -170,6 +175,19 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         "UPDATE messages SET role = 'system' WHERE id = 'x'",
         "UPDATE messages SET sent_day = 'today' WHERE id = 'x'",
         "UPDATE messages SET text = x'ff00' WHERE id = 'x'",
+        "UPDATE bank_questions SET origin = 'invented'",
+        "UPDATE bank_questions SET key_id = 'e'",
+        "UPDATE bank_questions SET options = '[]'",
+        "UPDATE bank_questions SET sources = '[{\"title\":\"T\",\"url\":\"http://example.org/a\"}]'",
+        "UPDATE bank_questions SET prompt = ' '",
+        "UPDATE bank_sessions SET minutes = 7",
+        "UPDATE bank_sessions SET active_ms = -1",
+        "UPDATE bank_sessions SET ended_ms = NULL WHERE id = 's1'",
+        "UPDATE bank_sessions SET started_ms = 9223372036854775807",
+        "UPDATE bank_uses SET option_id = 'e'",
+        "UPDATE bank_uses SET used_day = 'today'",
+        "UPDATE bank_uses SET question_id = 'nowhere' WHERE question_id = 'q1'",
+        "UPDATE bank_flags SET flagged_ms = 'soon'",
     ]) func aCraftedFileIsRefused(_ sql: String) throws {
         try fill(live)
         try live.writeBackup(to: file)

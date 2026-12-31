@@ -120,8 +120,8 @@ extension SQLiteStudyStore {
     }
 
     public func summary() throws -> StudySummary {
-        let (snapshot, messages) = try database.read { db in
-            (try Self.snapshot(db), try Row.fetchAll(db, sql: "SELECT * FROM messages").map(Self.message))
+        let (snapshot, messages, bank) = try database.read { db in
+            (try Self.snapshot(db), try Row.fetchAll(db, sql: "SELECT * FROM messages").map(Self.message), try Self.bank(db))
         }
         var summary = StudySummary(messages: messages.count)
         for entry in StudyHistory(snapshot.observations).entries {
@@ -132,7 +132,8 @@ extension SQLiteStudyStore {
             case .retraction: break
             }
         }
-        summary.latestActivity = (snapshot.observations.map(\.recorded) + messages.map(\.sent))
+        summary.answers += bank.uses.count { $0.optionID != nil }
+        summary.latestActivity = (snapshot.observations.map(\.recorded) + messages.map(\.sent) + bank.uses.map(\.used) + bank.flags.values)
             .max { $0.millisecondsSince1970 < $1.millisecondsSince1970 }
         return summary
     }
@@ -202,6 +203,10 @@ extension SQLiteStudyStore {
                     WHERE target.sequence >= e.sequence)
                 OR EXISTS(SELECT 1 FROM study_events WHERE occurred_ms NOT \(years) OR recorded_ms NOT \(years))
                 OR EXISTS(SELECT 1 FROM messages WHERE sent_ms NOT \(years))
+                OR EXISTS(SELECT 1 FROM bank_flags WHERE flagged_ms NOT \(years))
+                OR EXISTS(SELECT 1 FROM bank_uses WHERE used_ms NOT \(years))
+                OR EXISTS(SELECT 1 FROM bank_sessions WHERE started_ms NOT \(years) OR ended_ms NOT \(years)
+                    OR active_ms NOT BETWEEN 0 AND 253402300799999)
             """)! else { throw BackupError.damaged }
     }
 }

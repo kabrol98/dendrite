@@ -5,6 +5,7 @@ enum Schema {
     static let v1 = "v1-history"
     static let v2 = "v2-review-cards"
     static let v3 = "v3-settings-messages"
+    static let v4 = "v4-question-bank"
 
     /// Every table a restore copies, parents first, with the order its rows must keep.
     /// `sequence` is left out: the live file numbers the rows again.
@@ -23,6 +24,18 @@ enum Schema {
         ("settings", ["key", "value"], "rowid"),
         ("messages", [
             "id", "conversation_id", "role", "text", "status", "sent_ms", "sent_zone", "sent_day",
+        ], "sequence"),
+        ("bank_questions", [
+            "id", "topic_id", "origin", "is_retired", "subtopic", "prompt", "options", "key_id", "hint", "explanation",
+            "sources",
+        ], "rowid"),
+        ("bank_flags", ["question_id", "flagged_ms", "flagged_zone", "flagged_day"], "rowid"),
+        ("bank_sessions", [
+            "id", "topic_id", "minutes", "is_review_only", "active_ms", "started_ms", "started_zone", "started_day",
+            "ended_ms", "ended_zone", "ended_day",
+        ], "rowid"),
+        ("bank_uses", [
+            "session_id", "question_id", "was_hinted", "option_id", "used_ms", "used_zone", "used_day",
         ], "sequence"),
     ]
 
@@ -101,6 +114,56 @@ enum Schema {
                     sent_day TEXT NOT NULL
                 );
                 CREATE INDEX messages_conversation ON messages(conversation_id);
+                """)
+        }
+        // `topic_id` is a syllabus ID here, not a row in `topics`, which holds the topics the student can edit.
+        // Whether an answer was right is worked out from `key_id`, so a corrected key corrects old results too.
+        migrator.registerMigration(v4) { db in
+            try db.execute(sql: """
+                CREATE TABLE bank_questions (
+                    id TEXT PRIMARY KEY NOT NULL,
+                    topic_id TEXT NOT NULL,
+                    origin TEXT NOT NULL,
+                    is_retired INTEGER NOT NULL,
+                    subtopic TEXT NOT NULL,
+                    prompt TEXT NOT NULL,
+                    options TEXT NOT NULL,
+                    key_id TEXT NOT NULL,
+                    hint TEXT NOT NULL,
+                    explanation TEXT NOT NULL,
+                    sources TEXT NOT NULL
+                );
+                CREATE TABLE bank_flags (
+                    question_id TEXT PRIMARY KEY NOT NULL REFERENCES bank_questions(id),
+                    flagged_ms INTEGER NOT NULL,
+                    flagged_zone TEXT NOT NULL,
+                    flagged_day TEXT NOT NULL
+                );
+                CREATE TABLE bank_sessions (
+                    id TEXT PRIMARY KEY NOT NULL,
+                    topic_id TEXT NOT NULL,
+                    minutes INTEGER NOT NULL,
+                    is_review_only INTEGER NOT NULL,
+                    active_ms INTEGER NOT NULL,
+                    started_ms INTEGER NOT NULL,
+                    started_zone TEXT NOT NULL,
+                    started_day TEXT NOT NULL,
+                    ended_ms INTEGER,
+                    ended_zone TEXT,
+                    ended_day TEXT
+                );
+                CREATE TABLE bank_uses (
+                    sequence INTEGER PRIMARY KEY,
+                    session_id TEXT NOT NULL REFERENCES bank_sessions(id),
+                    question_id TEXT NOT NULL REFERENCES bank_questions(id),
+                    was_hinted INTEGER NOT NULL,
+                    option_id TEXT,
+                    used_ms INTEGER NOT NULL,
+                    used_zone TEXT NOT NULL,
+                    used_day TEXT NOT NULL,
+                    UNIQUE (session_id, question_id)
+                );
+                CREATE INDEX bank_uses_question ON bank_uses(question_id);
                 """)
         }
         return migrator

@@ -1,0 +1,170 @@
+"""Check the starter question files, then report how many questions each topic has.
+
+python3 fixtures/check_questions.py              check the real files
+python3 fixtures/check_questions.py --self-test  prove each rule catches a broken file
+
+The app applies the structural rules too. The rules about wording and answer positions are only here.
+"""
+import copy
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urlparse
+
+root = Path(__file__).resolve().parents[1]
+TRUSTED = ("openstax.org", "ncbi.nlm.nih.gov", "aamc.org")
+SUPPORTING = ("libretexts.org", "wikipedia.org")
+TARGET = 5
+FILE = {"schema_version", "content_status", "category", "sources", "questions"}
+QUESTION = {"id", "topic", "subtopic", "prompt", "options", "key", "hint", "explanation", "sources"}
+BY_LETTER = re.compile(r"\b([Oo]ption|[Cc]hoice|[Aa]nswer)s? \(?[A-D]\b|(?i:\b(all|none) of the above\b)")
+
+
+def fold(text):
+    return " ".join(str(text).split())
+
+
+def usable(value):
+    """Trimmed plain text without a link."""
+    return (isinstance(value, str) and value == value.strip() and 0 < len(value) <= 4000
+            and "://" not in value and "www." not in value.lower())
+
+
+def on(url, sites):
+    parts = urlparse(url if isinstance(url, str) else "")
+    host = (parts.hostname or "").lower()
+    return parts.scheme == "https" and any(host == s or host.endswith("." + s) for s in sites) and bool(parts.path.strip("/") or parts.query)
+
+
+def problems(syllabus, files):
+    """`files` maps a category ID, taken from the file name, to that file's content."""
+    out, ids, prompts = [], Counter(), {}
+    categories = {c["id"] for c in syllabus["categories"]}
+    broad = {t["id"]: t["category"] for t in syllabus["topics"] if t["parent"] in categories}
+    for name, file in files.items():
+        if set(file) != FILE:
+            out.append(f"{name}: missing or unknown fields {sorted(set(file) ^ FILE)}")
+            continue
+        if name not in categories or file["category"] != name:
+            out.append(f"{name}: file name and category must match a syllabus category")
+        if file["schema_version"] != 1:
+            out.append(f"{name}: unsupported schema_version")
+        if file["content_status"] != "source-checked":
+            out.append(f"{name}: only source-checked files can ship")
+
+        sources = {}
+        for source in file["sources"]:
+            if source.get("id") in sources:
+                out.append(f"{name}: source {source.get('id')} listed twice")
+            if not usable(source.get("title")):
+                out.append(f"{name}: source {source.get('id')} needs a title")
+            if not on(source.get("url"), TRUSTED + SUPPORTING):
+                out.append(f"{name}: source {source.get('id')} needs an https page on an allowed site")
+            sources[source.get("id")] = source.get("url")
+        used = {s for q in file["questions"] for s in q.get("sources", [])}
+        out += [f"{name}: source {s} is never used" for s in sources if s not in used]
+
+        keys = Counter()
+        for question in file["questions"]:
+            where = f"question {question.get('id')}"
+            if set(question) != QUESTION:
+                out.append(f"{where}: missing or unknown fields {sorted(set(question) ^ QUESTION)}")
+                continue
+            ids[question["id"]] += 1
+            if not re.fullmatch(re.escape(name.lower()) + r"\.q\.[0-9a-z]+(_[0-9a-z]+)*", str(question["id"])):
+                out.append(f"{where}: ID must look like {name.lower()}.q.short_name")
+            if broad.get(question["topic"]) != name:
+                out.append(f"{where}: {question['topic']} is not a broad topic of {name}")
+
+            options, key = question["options"], question["key"]
+            if sorted(options) != list("abcd") or key not in options:
+                out.append(f"{where}: needs options a to d and a key among them")
+                continue
+            if len({fold(o) for o in options.values()}) != 4:
+                out.append(f"{where}: two options read the same")
+            texts = [question[f] for f in ("subtopic", "prompt", "hint", "explanation")] + list(options.values())
+            if not all(map(usable, texts)):
+                out.append(f"{where}: blank, untrimmed or oversized text, or a link in the text")
+            elif any(map(BY_LETTER.search, texts)):
+                out.append(f"{where}: name an option by its content, not its letter")
+            answer = re.escape(fold(options[key]).lower())
+            if re.search(r"(?<!\w)" + answer + r"(?!\w)", fold(question["hint"]).lower()):
+                out.append(f"{where}: the hint gives the answer away")
+            keys[key] += 1
+
+            cited = question["sources"]
+            if not cited or len(set(cited)) != len(cited) or not set(cited) <= set(sources):
+                out.append(f"{where}: missing, repeated or undefined source")
+            elif not any(on(sources[s], TRUSTED) for s in cited):
+                out.append(f"{where}: needs a source from {', '.join(TRUSTED)}")
+            prompt = fold(question["prompt"]).lower()
+            if prompt in prompts:
+                out.append(f"{where}: same prompt as {prompts[prompt]}")
+            prompts[prompt] = question["id"]
+        if keys.total() >= 12 and max(keys.values()) > keys.total() / 2:
+            out.append(f"{name}: over half the answers are {keys.most_common(1)[0][0]}. Spread them out")
+    return out + [f"question ID {i} used {n} times" for i, n in ids.items() if n > 1]
+
+
+def self_test(syllabus):
+    categories = {c["id"] for c in syllabus["categories"]}
+    topic = next(t["id"] for t in syllabus["topics"] if t["parent"] == "1D")
+    narrow = next(t["id"] for t in syllabus["topics"] if t["category"] == "1D" and t["parent"] not in categories)
+    question = dict(id="1d.q.sum", topic=topic, subtopic="Adding", prompt="What is 3 + 4?", key="c",
+                    options=dict(a="5", b="6", c="7", d="8"), hint="Count up.", explanation="3 + 4 = 7.", sources=["s", "w"])
+    second = dict(question, id="1d.q.more", prompt="What is 4 + 4?", key="d", sources=["s"])
+    good = dict(schema_version=1, content_status="source-checked", category="1D", questions=[question, second], sources=[
+        dict(id="s", title="Made up", url="https://openstax.org/books/made-up/pages/1"),
+        dict(id="w", title="Addition", url="https://en.wikipedia.org/wiki/Addition")])
+    assert problems(syllabus, {}) == [] and problems(syllabus, {"1D": good}) == []
+
+    def broken(expected, change):
+        file = copy.deepcopy(good)
+        change(file, file["questions"][0])
+        found = problems(syllabus, {"1D": file})
+        assert any(expected in p for p in found), (expected, found)
+
+    broken("must match", lambda f, q: f.update(category="1A"))
+    broken("schema_version", lambda f, q: f.update(schema_version=2))
+    broken("only source-checked", lambda f, q: f.update(content_status="draft"))
+    broken("unknown fields", lambda f, q: f.update(note="x"))
+    broken("unknown fields", lambda f, q: q.pop("hint"))
+    broken("listed twice", lambda f, q: f["sources"].append(f["sources"][0]))
+    broken("never used", lambda f, q: q.update(sources=["s"]))
+    broken("allowed site", lambda f, q: f["sources"][0].update(url="https://example.org/a"))
+    broken("allowed site", lambda f, q: f["sources"][0].update(url="https://openstax.org/"))
+    broken("needs a title", lambda f, q: f["sources"][0].update(title=" "))
+    broken("used 2 times", lambda f, q: q.update(id="1d.q.more"))
+    broken("must look like", lambda f, q: q.update(id="1d.sum"))
+    broken("not a broad topic", lambda f, q: q.update(topic=narrow))
+    broken("not a broad topic", lambda f, q: q.update(topic="enzymes"))
+    broken("options a to d", lambda f, q: q["options"].pop("d"))
+    broken("options a to d", lambda f, q: q.update(key="e"))
+    broken("read the same", lambda f, q: q["options"].update(a="7"))
+    broken("blank", lambda f, q: q.update(explanation=" "))
+    broken("link in the text", lambda f, q: q.update(explanation="See https://example.org."))
+    broken("not its letter", lambda f, q: q.update(explanation="Option A is too low."))
+    broken("not its letter", lambda f, q: q["options"].update(d="None of the above"))
+    broken("gives the answer away", lambda f, q: q.update(hint="It is 7."))
+    broken("undefined source", lambda f, q: q.update(sources=["x"]))
+    broken("needs a source from", lambda f, q: q.update(sources=["w"]))
+    broken("same prompt", lambda f, q: q.update(prompt="what is  4 + 4?"))
+    broken("over half", lambda f, q: f["questions"].extend(dict(q, id=f"1d.q.n{n}", prompt=f"{n}?") for n in range(12)))
+    print("Self-test passed: every broken file was caught")
+
+
+if __name__ == "__main__":
+    syllabus = json.loads((root / "curriculum/syllabus.json").read_text())
+    if "--self-test" in sys.argv[1:]:
+        self_test(syllabus)
+        sys.exit()
+    files = {p.stem: json.loads(p.read_text()) for p in sorted((root / "curriculum/questions").glob("*.json"))}
+    found = problems(syllabus, files)
+    if found:
+        sys.exit("\n".join(found + [f"{len(found)} problems"]))
+    counts = Counter(q["topic"] for f in files.values() for q in f["questions"])
+    for topic, count in sorted(counts.items()):
+        print(f"{topic}: {count}" + (f" (aim for {TARGET})" if count < TARGET else ""))
+    print(f"Starter question checks passed: {counts.total()} questions, {len(counts)} topics")

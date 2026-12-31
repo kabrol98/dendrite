@@ -27,7 +27,7 @@ public protocol StudyStore: Sendable {
     func append(_ observations: [StudyObservation]) throws
     /// Permanently removes an observation with everything it corrects or that corrects it.
     func deleteObservation(id: String) throws
-    /// Permanently removes everything: history, edited topic mappings, settings and messages.
+    /// Permanently removes everything: history, edited topic mappings, settings, messages and the question bank.
     func deleteAll() throws
 
     /// Preferences and unfinished work, such as a draft. Study evidence belongs in observations.
@@ -40,6 +40,15 @@ public protocol StudyStore: Sendable {
     func saveMessages(_ messages: [ChatMessage]) throws
     /// Permanently removes one conversation.
     func deleteMessages(in conversationID: String) throws
+
+    func bank() throws -> BankSnapshot
+    /// Makes the starter questions exactly these. One left out is retired rather than deleted, so its answers stay
+    /// and it can return. Questions from elsewhere, flags and answers are not touched.
+    func saveStarterQuestions(_ questions: [BankQuestion]) throws
+    /// Inserts or updates a session, together with one question's use when given.
+    func saveSession(_ session: PracticeSession, use: QuestionUse?) throws
+    /// Hides a question, or brings it back when `flagged` is `nil`.
+    func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws
 }
 
 public struct ChatMessage: Hashable, Sendable, Identifiable {
@@ -72,6 +81,7 @@ public enum StudyStoreError: Error, Equatable {
     case topicInUse(String)
     case unknownCard(String)
     case unknownObservation(String)
+    case unknownQuestion(String)
     case retractionWithoutTarget(String)
     /// The file was written by a newer version of the app.
     case newerSchema
@@ -83,6 +93,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
     private var state = StudySnapshot()
     private var settings: [String: Data] = [:]
     private var messages: [ChatMessage] = []
+    private var questionBank = BankSnapshot()
 
     public init() {}
 
@@ -172,7 +183,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
     }
 
     public func deleteAll() {
-        lock.withLock { (state, settings, messages) = (StudySnapshot(), [:], []) }
+        lock.withLock { (state, settings, messages, questionBank) = (StudySnapshot(), [:], [], BankSnapshot()) }
     }
 
     public func setting(_ key: String) -> Data? { lock.withLock { settings[key] } }
@@ -197,6 +208,42 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
 
     public func deleteMessages(in conversationID: String) {
         lock.withLock { messages.removeAll { $0.conversationID == conversationID } }
+    }
+
+    public func bank() -> BankSnapshot { lock.withLock { questionBank } }
+
+    public func saveStarterQuestions(_ questions: [BankQuestion]) {
+        lock.withLock {
+            let current = Set(questions.map(\.id))
+            for index in questionBank.questions.indices where questionBank.questions[index].origin == .starter {
+                questionBank.questions[index].isRetired = !current.contains(questionBank.questions[index].id)
+            }
+            for question in questions {
+                if let index = questionBank.questions.firstIndex(where: { $0.id == question.id }) {
+                    questionBank.questions[index] = question
+                } else {
+                    questionBank.questions.append(question)
+                }
+            }
+        }
+    }
+
+    public func saveSession(_ session: PracticeSession, use: QuestionUse?) throws {
+        try lock.withLock {
+            if let use, !questionBank.questions.contains(where: { $0.id == use.questionID }) {
+                throw StudyStoreError.unknownQuestion(use.questionID)
+            }
+            questionBank.save(session, use: use)
+        }
+    }
+
+    public func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws {
+        try lock.withLock {
+            guard questionBank.questions.contains(where: { $0.id == questionID }) else {
+                throw StudyStoreError.unknownQuestion(questionID)
+            }
+            questionBank.flags[questionID] = flagged
+        }
     }
 
     private static func requireTopic(_ id: String, in state: StudySnapshot) throws {

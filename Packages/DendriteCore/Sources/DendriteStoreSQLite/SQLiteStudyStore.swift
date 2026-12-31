@@ -85,13 +85,13 @@ public final class SQLiteStudyStore: StudyStore {
             body: body, corrects: row["corrects_id"])
     }
 
-    private static func moment(_ row: Row, _ prefix: String, in id: String) throws -> StudyMoment {
+    static func moment(_ row: Row, _ prefix: String, in id: String) throws -> StudyMoment {
         guard let day = LocalDay(row["\(prefix)_day"] as String) else { throw StudyStoreError.corruptRecord(id) }
         return StudyMoment(
             millisecondsSince1970: row["\(prefix)_ms"], timeZoneID: row["\(prefix)_zone"], localDay: day)
     }
 
-    private static func value<T: RawRepresentable<String>>(_ raw: String?, in id: String) throws -> T {
+    static func value<T: RawRepresentable<String>>(_ raw: String?, in id: String) throws -> T {
         guard let value = raw.flatMap(T.init(rawValue:)) else { throw StudyStoreError.corruptRecord(id) }
         return value
     }
@@ -312,7 +312,7 @@ public final class SQLiteStudyStore: StudyStore {
     }
 
     /// `table` and `column` are always literals from this file.
-    private static func exists(_ db: Database, _ table: String, _ column: String, _ id: String) throws -> Bool {
+    static func exists(_ db: Database, _ table: String, _ column: String, _ id: String) throws -> Bool {
         try Bool.fetchOne(
             db, sql: "SELECT EXISTS(SELECT 1 FROM \(table) WHERE \(column) = ?)", arguments: [id])!
     }
