@@ -2,7 +2,7 @@
 
 An open-source MCAT study companion for iPad. The student already has a course. Dendrite helps her connect today's lesson to yesterday's, retrieve what she learned and apply it to a new problem.
 
-**Status** Version 0.1 of the [iPad app](ios/README.md) runs in the simulator, with recall, one tutor lesson and progress. It has not been used by the student or released. ChatGPT sign-in worked live in an earlier test app; see the [results](docs/tasks/000-results.md). Agents start with [AGENTS.md](AGENTS.md). The visual design is [Garden](docs/design/README.md).
+**Status** Version 0.1 of the [iPad app](ios/README.md) runs on the owner's iPad, with recall, one tutor lesson, progress and live ChatGPT. It has not been used by the student or released; see the [results](docs/tasks/000-results.md). Agents start with [AGENTS.md](AGENTS.md). The visual design is [Garden](docs/design/README.md).
 
 ## Project map
 
