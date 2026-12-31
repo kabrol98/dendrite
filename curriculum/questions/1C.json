@@ -4,6 +4,11 @@
   "category": "1C",
   "sources": [
     {
+      "id": "os_ap_27_2",
+      "title": "Anatomy and Physiology 2e, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+    },
+    {
       "id": "os_ap_28_7",
       "title": "Anatomy and Physiology 2e, 28.7 Patterns of Inheritance",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-7-patterns-of-inheritance"
@@ -44,6 +49,11 @@
       "url": "https://openstax.org/books/biology-2e/pages/14-1-historical-basis-of-modern-understanding"
     },
     {
+      "id": "os_bio_14_3",
+      "title": "Biology 2e, 14.3 Basics of DNA Replication",
+      "url": "https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication"
+    },
+    {
       "id": "os_bio_14_6",
       "title": "Biology 2e, 14.6 DNA Repair",
       "url": "https://openstax.org/books/biology-2e/pages/14-6-dna-repair"
@@ -77,6 +87,11 @@
       "id": "os_bio_21_2",
       "title": "Biology 2e, 21.2 Virus Infections and Hosts",
       "url": "https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts"
+    },
+    {
+      "id": "os_bio_22_2",
+      "title": "Biology 2e, 22.2 Structure of Prokaryotes: Bacteria and Archaea",
+      "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
     },
     {
       "id": "os_org_26_4",
@@ -542,6 +557,425 @@
       "sources": [
         "os_bio_14_6",
         "os_bio_18_2"
+      ]
+    },
+    {
+      "id": "1c.q.units_that_do_not_pair",
+      "topic": "dna_as_genetic_material",
+      "subtopic": "Copying genetic material",
+      "prompt": "A chemist makes a long polymer from four different units. The order of the units can store a message, but no unit pairs with any other. What would this polymer most clearly lack as genetic material?",
+      "options": {
+        "a": "A way for one strand to hold more than four different messages",
+        "b": "A way for one strand to differ in order from another strand",
+        "c": "A way for one strand to direct the making of a matching strand",
+        "d": "A way for one strand to be longer than the units it is made of"
+      },
+      "key": "c",
+      "hint": "Storing a message is one job of genetic material. What else must happen to it before a cell divides?",
+      "explanation": "DNA is copied because each base pairs with one partner, so an old strand can act as the pattern for a new one. Without pairing, the message could be stored but not passed on accurately in this way. Four units in a long chain can be ordered in a huge number of ways, so the number of messages isn't the problem.",
+      "sources": [
+        "os_bio_14_3"
+      ]
+    },
+    {
+      "id": "1c.q.boiled_extract",
+      "topic": "dna_as_genetic_material",
+      "subtopic": "Transformation",
+      "prompt": "An extract from bacteria that can use sugar S is heated until all of its proteins are permanently unfolded. Its nucleic acids survive. When mixed with bacteria that can't use S, it still gives some of them that ability, and their descendants keep it. What does the result show?",
+      "options": {
+        "a": "The ability is carried by an enzyme that works without its shape",
+        "b": "The ability isn't carried by a protein that needs its folded shape",
+        "c": "The ability must be carried by DNA, because RNA would not survive",
+        "d": "The ability comes from sugar S that was left over in the heated extract"
+      },
+      "key": "b",
+      "hint": "What did the heat remove from the list of suspects? Which suspects are still there?",
+      "explanation": "Heating ruined the proteins but not the extract's power to change the cells, so a working protein isn't what was passed on. That alone doesn't prove it was DNA, because both kinds of nucleic acid survived. Another test, such as destroying only the DNA, would be needed. Leftover sugar would be used up and couldn't be inherited.",
+      "sources": [
+        "os_bio_14_1"
+      ]
+    },
+    {
+      "id": "1c.q.two_traits_travel_together",
+      "topic": "dna_as_genetic_material",
+      "subtopic": "Transformation",
+      "prompt": "DNA from bacteria with traits P and Q is given to cells that have neither. With long DNA pieces, most cells that gain P also gain Q. When the DNA is first broken into short pieces, cells gain P or Q but rarely both. What is the best explanation?",
+      "options": {
+        "a": "The genes for P and Q are near each other on one DNA molecule",
+        "b": "The genes for P and Q are the same gene, read in two ways",
+        "c": "The gene for P must be active before the gene for Q can be taken up",
+        "d": "The genes for P and Q are destroyed when the DNA is broken"
+      },
+      "key": "a",
+      "hint": "Breaking the DNA didn't stop either trait from being passed on. What did it change?",
+      "explanation": "A cell takes up only a little DNA. If one long piece holds both genes, they arrive together. Breaking the DNA puts them on separate pieces, and few cells take up both. Each trait is still passed on, so the genes weren't destroyed. If P and Q came from one gene, most cells that gain one trait should still gain the other.",
+      "sources": [
+        "os_bio_14_1"
+      ]
+    },
+    {
+      "id": "1c.q.same_look_different_seed",
+      "topic": "mendelian_genetics",
+      "subtopic": "Genotype and phenotype",
+      "prompt": "Two bean plants both have purple flowers, and flower color depends on one gene. When plant 1 fertilizes itself, all 200 of its offspring have purple flowers. When plant 2 fertilizes itself, about 50 of its 200 offspring have white flowers. How do the two plants compare?",
+      "options": {
+        "a": "Same genotype, different phenotypes",
+        "b": "Same phenotype and same genotype",
+        "c": "Different phenotypes and different genotypes",
+        "d": "Same phenotype, different genotypes"
+      },
+      "key": "d",
+      "hint": "Separate what you can see from what each plant can pass on.",
+      "explanation": "Both plants look purple, so their phenotype is the same. Plant 2 must carry a hidden white allele, because white offspring appear. Plant 1 shows no sign of one, even in 200 offspring. Their genotypes are therefore different: one is homozygous and the other is heterozygous.",
+      "sources": [
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "1c.q.healthy_child_of_two",
+      "topic": "mendelian_genetics",
+      "subtopic": "Pedigrees",
+      "prompt": "In a family, two parents both have a rare inherited disorder that is controlled by one gene that isn't on a sex chromosome and always shows when the genotype for it is present. Their first child doesn't have it. How is the disorder inherited?",
+      "options": {
+        "a": "Recessive, because the parents must each carry a hidden normal allele",
+        "b": "Dominant, because the child must carry one allele for the disorder",
+        "c": "Dominant, because the parents must each carry a hidden normal allele",
+        "d": "Recessive, because the child must carry two alleles for the disorder"
+      },
+      "key": "c",
+      "hint": "Where did the healthy child's alleles come from? Test each pattern against the parents.",
+      "explanation": "If the disorder were recessive, both parents would have two disorder alleles and could pass on nothing else, so every child would be affected. A healthy child shows that the parents have normal alleles that don't show in them. The allele for the disorder is hiding the normal one, so it is dominant. The healthy child must have two normal alleles.",
+      "sources": [
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "1c.q.enough_black_young",
+      "topic": "mendelian_genetics",
+      "subtopic": "Test cross",
+      "prompt": "A black rabbit of unknown genotype is mated with white rabbits. Black is completely dominant over white. What is the smallest number of young that would give a heterozygous black rabbit less than a 1% chance of having no white young?",
+      "options": {
+        "a": "6",
+        "b": "7",
+        "c": "17",
+        "d": "100"
+      },
+      "key": "b",
+      "hint": "What is the chance that a single young rabbit is black if the parent is heterozygous? How does the chance change with each birth?",
+      "explanation": "A heterozygous black rabbit passes on the white allele half of the time, and its white mate always does. The chance that every one of n young is black is (1/2)ⁿ. Six young give 1/64, about 1.6%, and seven give 1/128, about 0.8%. The value 17 comes from using 3/4, which would apply if both parents were heterozygous.",
+      "sources": [
+        "os_bio_12_2",
+        "os_bio_12_1"
+      ]
+    },
+    {
+      "id": "1c.q.two_step_pigment",
+      "topic": "mendelian_genetics",
+      "subtopic": "Gene interaction",
+      "prompt": "A flower makes red pigment in two steps. Gene D codes for the enzyme of step 1 and gene E for that of step 2. A plant needs at least one working allele of each gene, D and E, to be red. Otherwise it is white. The genes assort independently. In the cross DdEe × DdEe, what fraction of offspring should be white?",
+      "options": {
+        "a": "1/16",
+        "b": "3/16",
+        "c": "7/16",
+        "d": "9/16"
+      },
+      "key": "c",
+      "hint": "It may be quicker to find the fraction that can complete both steps.",
+      "explanation": "The chance of having at least one D is 3/4, and the same goes for E, so 3/4 × 3/4 = 9/16 are red. The other 7/16 are missing one step or both and are white. An answer of 1/16 counts only the ddee plants and forgets that losing either enzyme is enough.",
+      "sources": [
+        "os_bio_12_3"
+      ]
+    },
+    {
+      "id": "1c.q.at_least_one_of_three",
+      "topic": "mendelian_genetics",
+      "subtopic": "Probability in families",
+      "prompt": "Two people are both carriers of the same autosomal recessive disorder. They plan to have three children. What is the probability that at least one child will have the disorder?",
+      "options": {
+        "a": "1/64",
+        "b": "27/64",
+        "c": "37/64",
+        "d": "3/4"
+      },
+      "key": "c",
+      "hint": "Which single outcome is the opposite of at least one?",
+      "explanation": "Each child has a 3/4 chance of not having the disorder, so the chance that none of the three has it is (3/4)³ = 27/64. The chance of at least one is 1 − 27/64 = 37/64. Adding 1/4 three times gives 3/4, but that counts families with more than one affected child more than once. The value 1/64 is the chance that all three are affected.",
+      "sources": [
+        "os_ap_28_7",
+        "os_bio_12_1"
+      ]
+    },
+    {
+      "id": "1c.q.no_test_cross_needed",
+      "topic": "genetic_analysis",
+      "subtopic": "Test cross",
+      "prompt": "A test cross can reveal a plant's genotype when its appearance can't. Each cross below is between two true-breeding plants. For which trait would a test cross not be needed, because every genotype can be told by looking?",
+      "options": {
+        "a": "Spotted × plain gives spotted",
+        "b": "Broad × narrow gives medium",
+        "c": "Hairy × smooth gives hairy",
+        "d": "Striped × solid gives striped"
+      },
+      "key": "b",
+      "hint": "What does the heterozygote look like in each case?",
+      "explanation": "Crossing true-breeding plants gives heterozygotes. Medium offspring show that the heterozygote looks different from both parents, so broad, medium and narrow each stand for one genotype. In the other three crosses the heterozygote looks just like the dominant parent. Only a cross could tell those two apart.",
+      "sources": [
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "1c.q.one_round_of_mixing",
+      "topic": "genetic_analysis",
+      "subtopic": "Hardy-Weinberg",
+      "prompt": "A large new population is founded with 60% AA plants and 40% aa plants. They mate at random, and all genotypes survive equally well. What percentage of the next generation should be Aa?",
+      "options": {
+        "a": "0%",
+        "b": "24%",
+        "c": "48%",
+        "d": "50%"
+      },
+      "key": "c",
+      "hint": "What share of the gametes carries each allele?",
+      "explanation": "AA plants make only A gametes and aa plants only a gametes, so p = 0.6 and q = 0.4. Random mating gives 2pq = 2 × 0.6 × 0.4 = 0.48. There were no heterozygotes at the start, but one round of random mating is enough to produce them. Leaving out the 2 gives 24%, and 50% would need equal allele frequencies.",
+      "sources": [
+        "os_bio_19_1"
+      ]
+    },
+    {
+      "id": "1c.q.x_linked_frequencies",
+      "topic": "genetic_analysis",
+      "subtopic": "Hardy-Weinberg",
+      "prompt": "A recessive X-linked trait shows in 10% of the men in a population at equilibrium. What percentage of the women should show it?",
+      "options": {
+        "a": "1%",
+        "b": "5%",
+        "c": "10%",
+        "d": "18%"
+      },
+      "key": "a",
+      "hint": "How many copies of the gene does a man have? What does his phenotype say about the allele's frequency?",
+      "explanation": "Men have one X, so the 10% who show the trait give the allele's frequency directly: q = 0.10. A woman shows it only if both of her X chromosomes carry the allele, so q² = 0.01, or 1%. The value 18% is 2pq, the share of women who are carriers.",
+      "sources": [
+        "os_bio_12_2",
+        "os_ap_28_7",
+        "os_bio_19_1"
+      ]
+    },
+    {
+      "id": "1c.q.alleles_on_opposite_partners",
+      "topic": "genetic_analysis",
+      "subtopic": "Gene mapping",
+      "prompt": "Genes A and B are 10 map units apart. A plant has Ab on one chromosome and aB on the other. It is crossed with an aabb plant, giving 400 offspring. About how many should show both dominant traits?",
+      "options": {
+        "a": "20",
+        "b": "40",
+        "c": "100",
+        "d": "180"
+      },
+      "key": "a",
+      "hint": "Which kind of gamete would give such an offspring? Does the plant have that combination already, or must it be made?",
+      "explanation": "Offspring with both dominant traits need an AB gamete. The plant's own chromosomes are Ab and aB, so AB arises only by crossing over. Ten map units means 10% recombinant gametes, shared equally between AB and ab. That makes 5% of 400, or 20. The value 40 counts both recombinant types, and 180 is each parental type.",
+      "sources": [
+        "os_bio_13_1"
+      ]
+    },
+    {
+      "id": "1c.q.where_the_copies_hide",
+      "topic": "genetic_analysis",
+      "subtopic": "Hardy-Weinberg",
+      "prompt": "In a large population at equilibrium, a recessive allele has a frequency of 0.01. About what share of all copies of this allele are found in heterozygous people?",
+      "options": {
+        "a": "1%",
+        "b": "2%",
+        "c": "50%",
+        "d": "99%"
+      },
+      "key": "d",
+      "hint": "Pick one copy of the allele. What is the chance that its partner is the same allele?",
+      "explanation": "A given copy is paired with another copy of the same allele with a chance of only 0.01. In the other 99% of cases its partner is the dominant allele, so it is in a heterozygote. This is why selection against affected people removes a rare recessive allele so slowly. The value 2% is about the share of people who are heterozygous, which is a different question.",
+      "sources": [
+        "os_bio_19_1",
+        "os_bio_19_2"
+      ]
+    },
+    {
+      "id": "1c.q.who_is_fittest",
+      "topic": "evolution",
+      "subtopic": "Fitness",
+      "prompt": "Four beetles from one population are followed through life. Which has the highest evolutionary fitness?",
+      "options": {
+        "a": "One that lives 14 months and leaves 4 young that survive to breed",
+        "b": "One that wins every fight and leaves 2 young that survive to breed",
+        "c": "One that lays 200 eggs and leaves 1 young that survives to breed",
+        "d": "One that lives 3 months and leaves 9 young that survive to breed"
+      },
+      "key": "d",
+      "hint": "Fitness in evolution isn't the same as strength or health. What does it count?",
+      "explanation": "Fitness is measured by how many of the next generation's genes come from an individual, compared with others in the population. Nine breeding young beats the rest, however short the beetle's life. Long life, strength and many eggs matter only if they lead to more young that go on to breed.",
+      "sources": [
+        "os_bio_19_3"
+      ]
+    },
+    {
+      "id": "1c.q.ticking_differences",
+      "topic": "evolution",
+      "subtopic": "Molecular clock",
+      "prompt": "Two related species differ at 6% of the positions in a stretch of DNA. Fossils of other pairs in the group suggest that each lineage changes at 0.2% of these positions per million years. About how long ago did the two species share an ancestor?",
+      "options": {
+        "a": "3 million years",
+        "b": "15 million years",
+        "c": "30 million years",
+        "d": "60 million years"
+      },
+      "key": "b",
+      "hint": "How many lineages have been changing since the split?",
+      "explanation": "After the split, both lineages collect changes on their own, so the gap between them grows by 0.2% + 0.2% = 0.4% per million years. Then 6 ÷ 0.4 = 15 million years. Dividing by 0.2 gives 30, which forgets that both lineages change. This method assumes that the rate has stayed steady.",
+      "sources": [
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "1c.q.rare_pattern_wins",
+      "topic": "evolution",
+      "subtopic": "Types of selection",
+      "prompt": "A butterfly comes in two wing patterns. Birds learn to hunt whichever pattern is more common and overlook the rarer one. What should happen to the two patterns over many generations?",
+      "options": {
+        "a": "Both persist, because birds eat the two equally often",
+        "b": "Both persist, because each does better when it is rare",
+        "c": "One disappears, because the birds prefer to eat it",
+        "d": "One replaces both, because in-between patterns do best"
+      },
+      "key": "b",
+      "hint": "Suppose one pattern becomes very common. What happens to its advantage then?",
+      "explanation": "As a pattern spreads, birds switch to it and its survival falls, so the other pattern gains. Neither can take over completely. This is negative frequency-dependent selection, and it keeps variety in a population. If birds always preferred the same pattern, that one could be lost, but here the target changes with the numbers.",
+      "sources": [
+        "os_bio_19_3"
+      ]
+    },
+    {
+      "id": "1c.q.new_species_in_one_step",
+      "topic": "evolution",
+      "subtopic": "Speciation",
+      "prompt": "A plant species has 14 chromosomes. An error produces a plant with 28, which can fertilize itself. When it is crossed with ordinary plants nearby, the offspring have 21 chromosomes and are sterile. Why might the 28-chromosome line count as a new species?",
+      "options": {
+        "a": "It is cut off from its parent species because it can't make seeds",
+        "b": "It has twice the DNA, so it must have twice as many kinds of genes",
+        "c": "It has kept the same alleles, so natural selection can no longer act on it",
+        "d": "It is cut off from its parent species by reproduction, not distance"
+      },
+      "key": "d",
+      "hint": "What does it take for genes to stop passing between two groups?",
+      "explanation": "Plants with 28 chromosomes can breed among themselves, but crosses with the parent species give sterile young. No genes pass between the groups, even though they grow side by side. The new line isn't sterile, since it fertilizes itself. Extra chromosome sets are extra copies of genes the species already had.",
+      "sources": [
+        "os_bio_18_2"
+      ]
+    },
+    {
+      "id": "1c.q.newcomers_from_the_mainland",
+      "topic": "evolution",
+      "subtopic": "Gene flow",
+      "prompt": "On an island, 20% of the copies of a gene in a snail population are allele T. A raft of mainland snails arrives, in which 70% of the copies are T. The newcomers make up one tenth of the combined population. What is the frequency of T now?",
+      "options": {
+        "a": "7%",
+        "b": "25%",
+        "c": "27%",
+        "d": "45%"
+      },
+      "key": "b",
+      "hint": "Would you give the two groups equal weight?",
+      "explanation": "Nine tenths of the snails are islanders and one tenth are newcomers, so the frequency is 0.9 × 20% + 0.1 × 70% = 18% + 7% = 25%. Taking a plain average gives 45%, which treats the groups as equal in size. Adding 7% to the original 20% gives 27%, but that forgets that the islanders are now only part of the whole.",
+      "sources": [
+        "os_bio_19_2"
+      ]
+    },
+    {
+      "id": "1c.q.passed_on_by_mothers",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Mitochondrial inheritance",
+      "prompt": "A muscle disorder runs in a family. All of the children of affected mothers have it. None of the children of affected fathers with unaffected partners have it. Sons and daughters are affected equally. Where is the mutation most likely located?",
+      "options": {
+        "a": "On the X chromosome",
+        "b": "On the Y chromosome",
+        "c": "On an autosome",
+        "d": "In mitochondrial DNA"
+      },
+      "key": "d",
+      "hint": "What does an egg give to the zygote that a sperm doesn't?",
+      "explanation": "Mitochondria have their own DNA, and a child's mitochondria come from the egg. An affected mother can therefore pass the mutation to every child, while an affected father passes it to none. With an X-linked mutation, a father would still give his X to every daughter. A Y-linked one would go from fathers to sons.",
+      "sources": [
+        "os_ap_27_2"
+      ]
+    },
+    {
+      "id": "1c.q.swap_between_sisters",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Crossing over",
+      "prompt": "During meiosis, two sister chromatids swap matching segments with each other. No other exchange takes place on that chromosome. How does the swap affect the combinations of alleles in the gametes?",
+      "options": {
+        "a": "It has no effect, because the segments were identical copies",
+        "b": "It has no effect, because gametes get only one allele per gene",
+        "c": "It makes new combinations, because any exchange mixes alleles",
+        "d": "It makes new combinations, because sisters come from two parents"
+      },
+      "key": "a",
+      "hint": "Where did each of the two chromatids come from? Compare the alleles on them.",
+      "explanation": "Sister chromatids are made by copying one chromosome, so they carry the same alleles. Swapping matching segments between them changes nothing. New combinations arise when nonsister chromatids of a homologous pair exchange segments, because one homolog came from each parent and their alleles can differ.",
+      "sources": [
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "1c.q.reciprocal_crosses_differ",
+      "topic": "meiosis_and_variation",
+      "subtopic": "X-linked inheritance",
+      "prompt": "In a beetle with XX females and XY males, pale-bodied females crossed with true-breeding dark males give dark daughters and pale sons. True-breeding dark females crossed with pale males give only dark offspring. Which explanation fits both crosses?",
+      "options": {
+        "a": "Pale is dominant, and the gene is on the X chromosome",
+        "b": "Pale is recessive, and the gene is on an autosome",
+        "c": "Pale is recessive, and the gene is on the X chromosome",
+        "d": "Pale is recessive, and the gene is on the Y chromosome"
+      },
+      "key": "c",
+      "hint": "Follow each parent's sex chromosomes into the sons and the daughters.",
+      "explanation": "Sons get their only X from their mother. Pale mothers give pale sons, while their daughters also get an X with the dark allele from their father and are dark, so pale is recessive. In the second cross every offspring gets a dark X from its mother. An autosomal gene would give the same result whichever parent was pale.",
+      "sources": [
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "1c.q.low_p_diet",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Inborn errors of metabolism",
+      "prompt": "A child is born without a working enzyme that turns substance P, which comes from food, into substance Q. A diet low in P prevents the symptoms. Extra Q added to a normal diet doesn't help. What most likely causes the symptoms?",
+      "options": {
+        "a": "A shortage of Q that can't be made",
+        "b": "A shortage of P that the diet can't replace",
+        "c": "A buildup of Q that can't be removed",
+        "d": "A buildup of P that can't be converted"
+      },
+      "key": "d",
+      "hint": "A missing enzyme changes the levels on both sides of its step. Which of the two changes does each treatment correct?",
+      "explanation": "Without the enzyme, P collects and Q runs low. Eating less P corrects only the first problem, and it works. Supplying Q corrects only the second, and it doesn't help. So the harm comes from too much P. Phenylketonuria is a real recessive disorder that is managed in a similar way.",
+      "sources": [
+        "os_ap_28_7"
+      ]
+    },
+    {
+      "id": "1c.q.healthy_with_a_swap",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Chromosome rearrangements",
+      "prompt": "A healthy person has one chromosome 5 and one chromosome 9 that have traded end pieces. The other 5 and 9 are normal, and no genes were lost or broken. Why might some of this person's children have a serious disorder?",
+      "options": {
+        "a": "A gamete can get both swapped chromosomes and so lack some genes",
+        "b": "A gamete can get one of the swapped chromosomes without the other",
+        "c": "The swapped pieces go back to their old places after fertilization",
+        "d": "The swapped pieces can't be copied when the zygote starts dividing"
+      },
+      "key": "b",
+      "hint": "This person has every gene in the right amount. Is that sure to be true of each egg or sperm?",
+      "explanation": "The person is healthy because the two altered chromosomes together hold all of the genes. They can separate in meiosis. A gamete with the altered 5 and a normal 9 has too much of one end piece and too little of the other. A gamete that gets both altered chromosomes is balanced, like the parent.",
+      "sources": [
+        "os_bio_13_2"
       ]
     }
   ]

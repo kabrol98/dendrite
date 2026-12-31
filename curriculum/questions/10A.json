@@ -4,9 +4,19 @@
   "category": "10A",
   "sources": [
     {
+      "id": "os_psy_16_1",
+      "title": "Psychology 2e, 16.1 Mental Health Treatment: Past and Present",
+      "url": "https://openstax.org/books/psychology-2e/pages/16-1-mental-health-treatment-past-and-present"
+    },
+    {
       "id": "os_soc_4_2",
       "title": "Introduction to Sociology 3e, 4.2 Theoretical Perspectives on Society",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/4-2-theoretical-perspectives-on-society"
+    },
+    {
+      "id": "os_soc_6_3",
+      "title": "Introduction to Sociology 3e, 6.3 Formal Organizations",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/6-3-formal-organizations"
     },
     {
       "id": "os_soc_9_1",
@@ -29,6 +39,11 @@
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/10-1-global-stratification-and-classification"
     },
     {
+      "id": "os_soc_10_3",
+      "title": "Introduction to Sociology 3e, 10.3 Theoretical Perspectives on Global Stratification",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/10-3-theoretical-perspectives-on-global-stratification"
+    },
+    {
       "id": "os_soc_11_4",
       "title": "Introduction to Sociology 3e, 11.4 Intergroup Relationships",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/11-4-intergroup-relationships"
@@ -37,6 +52,11 @@
       "id": "os_soc_12_1",
       "title": "Introduction to Sociology 3e, 12.1 Sex, Gender, Identity, and Expression",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/12-1-sex-gender-identity-and-expression"
+    },
+    {
+      "id": "os_soc_18_3",
+      "title": "Introduction to Sociology 3e, 18.3 Work in the United States",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/18-3-work-in-the-united-states"
     },
     {
       "id": "os_soc_19_2",
@@ -333,6 +353,295 @@
       "explanation": "People who have met discrimination in health care may delay or avoid it, and delay lets illness advance. Cost and distance are common barriers elsewhere, but insurance and distance were the same here. Nothing suggests a biological difference in how the illnesses progress.",
       "sources": [
         "os_soc_12_1"
+      ]
+    },
+    {
+      "id": "10a.q.steelworks_moves_abroad",
+      "topic": "spatial_inequality",
+      "subtopic": "Capital flight and deindustrialization",
+      "prompt": "Investors move their money from a region's shipyards to yards in a country with lower wages, and the region's yards close. Which later development would do most to keep the region from deindustrializing?",
+      "options": {
+        "a": "New turbine plants open and hire as many as the yards did",
+        "b": "The empty yards become a museum with shops and cafés",
+        "c": "The former shipyard workers find jobs in another region",
+        "d": "The investors earn higher profits from the yards abroad"
+      },
+      "key": "a",
+      "hint": "What has the region lost, and which development puts something similar in its place?",
+      "explanation": "The move abroad is capital flight. Deindustrialization follows when no new industry replaces the jobs that left, and turbine plants would replace them. A museum with shops and cafés brings some work, but it isn't industry. Workers finding jobs elsewhere, or investors doing well abroad, would leave the region without its industry.",
+      "sources": [
+        "os_soc_10_1"
+      ]
+    },
+    {
+      "id": "10a.q.edge_of_two_cities",
+      "topic": "spatial_inequality",
+      "subtopic": "Cities and suburbs",
+      "prompt": "In city 1, poverty is most common in the center, and the outer suburbs are wealthy. In city 2, the center is wealthy, and poverty is most common in the outer suburbs. Which conclusion do the two cities support?",
+      "options": {
+        "a": "Poverty becomes more common farther from the center in both cities",
+        "b": "Living in a suburb lowers incomes in city 2 but raises them in city 1",
+        "c": "Suburbs are found around city 1, and city 2 must not have any of them",
+        "d": "How poverty varies with distance from the center depends on the city"
+      },
+      "key": "d",
+      "hint": "Moving outward from the center, what happens to poverty in each city?",
+      "explanation": "Poverty is more common near the center in city 1 and farther out in city 2, so the pattern differs between them. A suburb is a community around a city, and it can be rich or poor. The comparison doesn't show why the cities differ, or that living in a suburb changes anyone's income.",
+      "sources": [
+        "os_soc_20_2"
+      ]
+    },
+    {
+      "id": "10a.q.why_country_m_is_poor",
+      "topic": "spatial_inequality",
+      "subtopic": "Theories of global inequality",
+      "prompt": "Two economists discuss a low-income country. The first says it is poor because it hasn't yet built up industry. The second says it is poor because wealthier countries buy its raw materials cheaply and keep it reliant on them. Which theories do they hold, in order?",
+      "options": {
+        "a": "Dependency theory, then modernization theory",
+        "b": "Modernization theory, then dependency theory",
+        "c": "World systems theory, then dependency theory",
+        "d": "Modernization theory, then Malthusian theory"
+      },
+      "key": "b",
+      "hint": "Which economist looks inside the country for the cause, and which looks at its ties to others?",
+      "explanation": "Modernization theory traces a country's poverty to a lack of industry and expects industry to raise its standing. Dependency theory traces it to exploitation by wealthier countries. World systems theory also looks at ties between countries, so it wouldn't fit the first view.",
+      "sources": [
+        "os_soc_10_3"
+      ]
+    },
+    {
+      "id": "10a.q.same_average_two_valleys",
+      "topic": "spatial_inequality",
+      "subtopic": "Measuring inequality between places",
+      "prompt": "Two valleys have ten households each. In valley P, every household earns $50,000. In valley Q, nine households earn $20,000 and one earns $320,000. How do the valleys compare?",
+      "options": {
+        "a": "Q has a higher average income and a higher Gini coefficient",
+        "b": "P has a higher average income and a lower Gini coefficient",
+        "c": "They have equal average incomes, and Q has a higher Gini coefficient",
+        "d": "They have equal average incomes, and P has a higher Gini coefficient"
+      },
+      "key": "c",
+      "hint": "What does an average hide about how money is shared out?",
+      "explanation": "Valley P's average is $50,000. Valley Q's is (9 × 20,000 + 320,000) ÷ 10 = $50,000. The Gini coefficient is 0 when everyone earns the same, as in P, and nearer to 1 when most of the income goes to a few. Equal averages can hide very different lives.",
+      "sources": [
+        "os_soc_10_1"
+      ]
+    },
+    {
+      "id": "10a.q.nearest_therapist_two_hours",
+      "topic": "spatial_inequality",
+      "subtopic": "Rural access to care",
+      "prompt": "Rural and city residents of a state have the same insurance, and it pays for therapy in full. A survey finds similar rates of depression and similar interest in therapy. Even so, rural residents get therapy far less often. Which fact would explain this best?",
+      "options": {
+        "a": "Therapy works less well for people who live in rural areas",
+        "b": "Most rural counties have no therapist within a two-hour drive",
+        "c": "Most rural residents don't believe that depression can be treated",
+        "d": "Therapy costs rural residents more than it costs city residents"
+      },
+      "key": "b",
+      "hint": "Which explanations has the survey already made unlikely?",
+      "explanation": "Need, interest and cost are matched, so the likeliest difference is whether anyone nearby provides the care. Areas with too few mental health professionals are mostly rural. Place can limit health care even when people have insurance.",
+      "sources": [
+        "os_psy_16_1"
+      ]
+    },
+    {
+      "id": "10a.q.born_a_potter",
+      "topic": "social_class",
+      "subtopic": "Open and closed systems",
+      "prompt": "In a society, a potter's child becomes a potter and may marry only another potter's child, whatever their talent. How would sociologists describe this system?",
+      "options": {
+        "a": "As a closed caste system",
+        "b": "As a meritocracy",
+        "c": "As an open class system",
+        "d": "As structural mobility"
+      },
+      "key": "a",
+      "hint": "Can anything a person does change their position?",
+      "explanation": "In a caste system, birth fixes a person's work, marriage partners and rank, so there is little or no movement. A class system is open, since people can move up or down. In a meritocracy, position would depend on effort and ability, which make no difference here.",
+      "sources": [
+        "os_soc_9_1"
+      ]
+    },
+    {
+      "id": "10a.q.which_records_to_use",
+      "topic": "social_class",
+      "subtopic": "Measuring social mobility",
+      "prompt": "A researcher wants to measure intragenerational mobility in a city. Which comparison should they make?",
+      "options": {
+        "a": "Each person's job at 50 and their parent's job at 50",
+        "b": "The jobs of 25-year-olds and 50-year-olds this year",
+        "c": "The number of high-paid jobs in 1995 and in 2020",
+        "d": "Each person's job at 25 and the same person's job at 50"
+      },
+      "key": "d",
+      "hint": "Does the change happen within one life or between parent and child?",
+      "explanation": "Intragenerational mobility is a change in one person's position during their own life, so the same people must be followed over time. Comparing people with their parents measures intergenerational mobility. Comparing two age groups in a single year looks at different people. Counting jobs shows a change in the economy, not in anyone's position.",
+      "sources": [
+        "os_soc_9_2"
+      ]
+    },
+    {
+      "id": "10a.q.watch_that_tells_same_time",
+      "topic": "social_class",
+      "subtopic": "Conspicuous consumption",
+      "prompt": "A new manager buys a very expensive watch. It keeps time no better than their old one, and they push up their sleeve in meetings so that people will see it. Which idea describes this best?",
+      "options": {
+        "a": "False consciousness",
+        "b": "Status inconsistency",
+        "c": "Conspicuous consumption",
+        "d": "Downward mobility"
+      },
+      "key": "c",
+      "hint": "What does the watch do for the manager, apart from telling the time?",
+      "explanation": "Conspicuous consumption is buying and using things to signal social standing. The watch adds little in practical use, and the manager makes sure it is seen. Nothing shows that the manager holds beliefs against their own interests, or that their ranks conflict.",
+      "sources": [
+        "os_soc_9_4"
+      ]
+    },
+    {
+      "id": "10a.q.six_months_without_pay",
+      "topic": "social_class",
+      "subtopic": "Income and wealth",
+      "prompt": "Two families each earn $60,000 a year. One owns its home and has $200,000 in savings. The other rents and has $300 in savings. Both lose their jobs for six months. What does this example show best?",
+      "options": {
+        "a": "Income matters more than wealth, because both families lost their pay",
+        "b": "The families belong to one class, because they earned the same pay",
+        "c": "The families have equal wealth, because they had the same income",
+        "d": "Wealth can protect a family in ways that equal income doesn't show"
+      },
+      "key": "d",
+      "hint": "What can the first family draw on when the pay stops?",
+      "explanation": "Income is money coming in, and wealth is what a family owns minus what it owes. The incomes match, but only one family has assets to live on when the pay stops. That is why researchers often look at both when they describe social class.",
+      "sources": [
+        "os_soc_9_1"
+      ]
+    },
+    {
+      "id": "10a.q.hired_through_a_roommate",
+      "topic": "social_class",
+      "subtopic": "Social capital",
+      "prompt": "Two graduates have the same degree and grades. One learns of an unadvertised job from a former roommate's mother and gets it. The other never hears of it. Which resource did the first graduate have more of?",
+      "options": {
+        "a": "Cultural capital",
+        "b": "Educational credentials",
+        "c": "Social capital",
+        "d": "Status consistency"
+      },
+      "key": "c",
+      "hint": "Was it something the graduate knew, something they had earned, or someone they knew?",
+      "explanation": "Social capital is the value found in a person's network of relationships, such as hearing about a job. Cultural capital is familiarity with the knowledge and tastes that a society rewards. The degrees are equal, so credentials can't explain the difference.",
+      "sources": [
+        "os_soc_18_3"
+      ]
+    },
+    {
+      "id": "10a.q.blind_scored_entrance_exam",
+      "topic": "social_class",
+      "subtopic": "Limits of meritocracy",
+      "prompt": "A university admits students only by scores on an exam that is graded without names. It calls the system a pure meritocracy. Which finding would challenge this claim most?",
+      "options": {
+        "a": "Students whose parents pay for years of coaching score far higher",
+        "b": "Students with higher scores go on to earn higher grades",
+        "c": "Some admitted students come from low-income families",
+        "d": "Students who are turned down often feel that the exam was unfair"
+      },
+      "key": "a",
+      "hint": "In a pure meritocracy, what would a person's position depend on?",
+      "explanation": "In a meritocracy, position depends on personal effort and ability. If scores rise with what parents can pay for, then family resources also decide who gets in, even when the grading is fair. High scorers doing well fits the claim. A feeling of unfairness isn't evidence about what decides the scores.",
+      "sources": [
+        "os_soc_9_1",
+        "os_soc_6_3"
+      ]
+    },
+    {
+      "id": "10a.q.question_for_epidemiologist",
+      "topic": "health_inequality",
+      "subtopic": "Social epidemiology",
+      "prompt": "Four researchers study asthma. Whose question belongs to social epidemiology?",
+      "options": {
+        "a": "“Which cells in the airway release histamine during an attack?”",
+        "b": "“Why is asthma more common in some neighborhoods than others?”",
+        "c": "“Which inhaler opens the airways fastest in a clinical trial?”",
+        "d": "“Which gene variants change how the airway muscle contracts?”"
+      },
+      "key": "b",
+      "hint": "Which question is about how an illness is spread across groups of people?",
+      "explanation": "Social epidemiology studies how diseases are distributed across a population and why, including the part played by social conditions. The other questions look inside the body or test a treatment. They matter for asthma, but they don't ask who gets it or where.",
+      "sources": [
+        "os_soc_19_2"
+      ]
+    },
+    {
+      "id": "10a.q.four_income_quarters",
+      "topic": "health_inequality",
+      "subtopic": "The link between status and health",
+      "prompt": "A city divides its residents into four income groups. Average life expectancy, from the lowest-income group to the highest, is 74, 77, 80 and 83 years. Which claim do these data contradict?",
+      "options": {
+        "a": "Higher income goes along with a longer life in this city",
+        "b": "The highest-income group lives the longest on average",
+        "c": "Income and life expectancy are related in this city",
+        "d": "Only the lowest-income group has a health disadvantage"
+      },
+      "key": "d",
+      "hint": "How does the third group compare with the fourth?",
+      "explanation": "Life expectancy rises by 3 years at each step, so even the second-highest group lives less long on average than the highest. The disadvantage is spread along the whole range and isn't found only at the bottom. The data show a link between income and length of life but not its cause.",
+      "sources": [
+        "os_soc_19_3"
+      ]
+    },
+    {
+      "id": "10a.q.identical_notes_two_names",
+      "topic": "health_inequality",
+      "subtopic": "Gender bias in diagnosis",
+      "prompt": "Clinicians read identical case notes about a patient with stormy relationships and quick changes of mood. Half of the copies have a man's name and half a woman's. With the woman's name, clinicians diagnose a personality disorder twice as often. What does this suggest?",
+      "options": {
+        "a": "Beliefs about gender can affect which diagnosis is made",
+        "b": "Women have the disorder twice as often as men in the population",
+        "c": "Women describe their symptoms more fully than men do",
+        "d": "Men with the disorder are less likely to visit a clinic"
+      },
+      "key": "a",
+      "hint": "What differed between the two sets of notes?",
+      "explanation": "The notes were the same except for the name, so symptoms, reporting and visits can't explain the difference. The clinicians must have read the same facts differently depending on gender. If this happens in practice, diagnosis rates would partly reflect bias, and they couldn't be taken as a plain count of who has the disorder.",
+      "sources": [
+        "os_soc_19_3"
+      ]
+    },
+    {
+      "id": "10a.q.car_parked_outside",
+      "topic": "health_inequality",
+      "subtopic": "Stigma as a barrier to care",
+      "prompt": "A free counseling center opens on a small town's main street, with evening hours and no waiting list. Few people come. Many say, “Everyone would recognize my car outside.” Which change is most likely to raise its use?",
+      "options": {
+        "a": "Hiring more counselors to see people sooner",
+        "b": "Giving out vouchers to cover the cost of a visit",
+        "c": "Offering the sessions by phone from people's homes",
+        "d": "Staying open for more hours on weekday evenings"
+      },
+      "key": "c",
+      "hint": "Which barrier do the residents describe?",
+      "explanation": "The center is free, nearby, open in the evening and has no waiting list, so cost and access aren't the problem. Residents fear being judged for seeking help, which is stigma. Sessions at home would remove the risk of being seen, though they wouldn't change the town's attitudes.",
+      "sources": [
+        "os_psy_16_1"
+      ]
+    },
+    {
+      "id": "10a.q.gap_smaller_or_larger",
+      "topic": "health_inequality",
+      "subtopic": "Two ways to measure a gap",
+      "prompt": "Over 30 years, infant deaths per 1,000 births fell from 12 to 6 in group X and from 4 to 1.5 in group Y. How did the gap between the groups change?",
+      "options": {
+        "a": "It got smaller as a difference and smaller as a ratio",
+        "b": "It got smaller as a difference and larger as a ratio",
+        "c": "It got larger as a difference and smaller as a ratio",
+        "d": "It got larger as a difference and larger as a ratio"
+      },
+      "key": "b",
+      "hint": "What do you get if you subtract the rates, and what if you divide them?",
+      "explanation": "The difference fell from 12 − 4 = 8 to 6 − 1.5 = 4.5 deaths per 1,000. The ratio rose from 12 ÷ 4 = 3 to 6 ÷ 1.5 = 4. Both groups improved, but group Y's rate fell by a larger share. A report on inequality should say which measure it uses, because the two can point in opposite directions.",
+      "sources": [
+        "os_soc_19_3"
       ]
     }
   ]

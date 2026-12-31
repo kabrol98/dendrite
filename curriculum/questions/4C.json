@@ -97,6 +97,56 @@
       "id": "os_chem_17_7",
       "title": "Chemistry 2e, 17.7 Electrolysis",
       "url": "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis"
+    },
+    {
+      "id": "os_phys_18_1",
+      "title": "College Physics 2e, 18.1 Static Electricity and Charge: Conservation of Charge",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-1-static-electricity-and-charge-conservation-of-charge"
+    },
+    {
+      "id": "os_phys_18_2",
+      "title": "College Physics 2e, 18.2 Conductors and Insulators",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-2-conductors-and-insulators"
+    },
+    {
+      "id": "os_phys_18_5",
+      "title": "College Physics 2e, 18.5 Electric Field Lines: Multiple Charges",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-5-electric-field-lines-multiple-charges"
+    },
+    {
+      "id": "os_phys_20_1",
+      "title": "College Physics 2e, 20.1 Current",
+      "url": "https://openstax.org/books/college-physics-2e/pages/20-1-current"
+    },
+    {
+      "id": "os_phys_21_4",
+      "title": "College Physics 2e, 21.4 DC Voltmeters and Ammeters",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-4-dc-voltmeters-and-ammeters"
+    },
+    {
+      "id": "os_phys_19_6",
+      "title": "College Physics 2e, 19.6 Capacitors in Series and Parallel",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-6-capacitors-in-series-and-parallel"
+    },
+    {
+      "id": "os_phys_19_7",
+      "title": "College Physics 2e, 19.7 Energy Stored in Capacitors",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-7-energy-stored-in-capacitors"
+    },
+    {
+      "id": "os_phys_21_3",
+      "title": "College Physics 2e, 21.3 Kirchhoff’s Rules",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-3-kirchhoffs-rules"
+    },
+    {
+      "id": "os_phys_22_7",
+      "title": "College Physics 2e, 22.7 Magnetic Force on a Current-Carrying Conductor",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-7-magnetic-force-on-a-current-carrying-conductor"
+    },
+    {
+      "id": "os_phys_22_11",
+      "title": "College Physics 2e, 22.11 More Applications of Magnetism",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-11-more-applications-of-magnetism"
     }
   ],
   "questions": [
@@ -468,6 +518,372 @@
         "os_chem_17_2",
         "os_chem_17_5",
         "os_chem_17_7"
+      ]
+    },
+    {
+      "id": "4c.q.spheres_that_touch",
+      "topic": "electrostatics",
+      "subtopic": "Sharing charge by contact",
+      "prompt": "Two identical metal spheres stand on insulating bases. One carries +6.0 nC and the other −2.0 nC. They are touched together and then separated. What charge does each one have now?",
+      "options": {
+        "a": "0 nC",
+        "b": "+2.0 nC",
+        "c": "+4.0 nC",
+        "d": "+6.0 nC on one and −2.0 nC on the other"
+      },
+      "key": "b",
+      "hint": "What total can't change? Why would identical spheres end up sharing it in a particular way?",
+      "explanation": "The total charge, +4.0 nC, is conserved. Charge moves freely through metal, and identical spheres share it equally, so each ends with +2.0 nC. The value +4.0 nC is the total for both. The unlike charges do attract each other, but there isn't enough negative charge to cancel all of the positive charge.",
+      "sources": [
+        "os_phys_18_1",
+        "os_phys_18_2"
+      ]
+    },
+    {
+      "id": "4c.q.foil_ball_near_a_rod",
+      "topic": "electrostatics",
+      "subtopic": "Polarization of a neutral object",
+      "prompt": "A neutral ball of metal foil hangs from an insulating thread. A negatively charged rod is brought close without touching it, and the ball swings toward the rod. Why?",
+      "options": {
+        "a": "The rod's electrons jump to the ball and give it a net charge",
+        "b": "The ball's electrons shift away, so its near side is positive",
+        "c": "The ball's electrons shift closer, so its near side is negative",
+        "d": "The ball has no net charge, so nothing in it is repelled by the rod"
+      },
+      "key": "b",
+      "hint": "The ball's total charge stays zero. Can the charges inside it still move, and which way would they go?",
+      "explanation": "The rod repels electrons in the foil toward the far side, which leaves the near side positive. The attraction to the near side is stronger than the repulsion of the far side, because the near side is closer. The ball is still neutral overall. Its electrons are repelled too, so the reason isn't that nothing is repelled.",
+      "sources": [
+        "os_phys_18_2"
+      ]
+    },
+    {
+      "id": "4c.q.counting_field_lines",
+      "topic": "electrostatics",
+      "subtopic": "Electric field lines",
+      "prompt": "A drawing shows the electric field around two small charged spheres, X and Y. Twelve field lines leave X. Four of them end on Y, and the other eight run off the page. No other lines touch Y. How does the charge on Y compare with the charge on X?",
+      "options": {
+        "a": "The same sign, and one third as large",
+        "b": "The opposite sign, and half as large",
+        "c": "The opposite sign, and one third as large",
+        "d": "The opposite sign, and 3 times as large"
+      },
+      "key": "c",
+      "hint": "What kind of charge do lines start on, and what kind do they end on? What does the number of lines stand for?",
+      "explanation": "Lines start on positive charge and end on negative charge, so X is positive and Y is negative. The number of lines is proportional to the size of the charge, so Y has 4/12, or one third, of X's. Half comes from comparing Y's four lines with the eight that leave the page, but those eight belong to X as well.",
+      "sources": [
+        "os_phys_18_5"
+      ]
+    },
+    {
+      "id": "4c.q.electron_changes_potential",
+      "topic": "electrostatics",
+      "subtopic": "Potential energy of a negative charge",
+      "prompt": "An electron moves from a point where the potential is −20 V to a point where it is +30 V. What is the change in its electric potential energy?",
+      "options": {
+        "a": "−50 eV",
+        "b": "−10 eV",
+        "c": "+10 eV",
+        "d": "+50 eV"
+      },
+      "key": "a",
+      "hint": "Find the change in potential, final minus initial. Then think about which way an electron would go if it were let go.",
+      "explanation": "The potential rises by 30 − (−20) = 50 V. Multiplying by the electron's charge of −e gives −50 eV. A negative charge loses potential energy as it moves to a higher potential, just as a positive charge does when it moves to a lower one. The answer +50 eV leaves out the sign of the charge.",
+      "sources": [
+        "os_phys_19_1"
+      ]
+    },
+    {
+      "id": "4c.q.where_the_field_is_zero",
+      "topic": "electrostatics",
+      "subtopic": "Adding electric fields",
+      "prompt": "A charge of +q and a charge of +4q are held 30 cm apart. At what distance from the +q charge, along the line between them, is the electric field zero?",
+      "options": {
+        "a": "6.0 cm",
+        "b": "10 cm",
+        "c": "15 cm",
+        "d": "20 cm"
+      },
+      "key": "b",
+      "hint": "Between two positive charges, how do their fields point? How much farther from the larger charge must you be for the sizes to match?",
+      "explanation": "Between the charges the two fields point in opposite directions, so they cancel where their sizes match. Field falls with the square of distance, so the point must be twice as far from +4q as from +q. That splits 30 cm into 10 cm and 20 cm. The value 6.0 cm uses a distance 4 times as large, as if the field fell in proportion to distance.",
+      "sources": [
+        "os_phys_18_4",
+        "os_phys_18_5"
+      ]
+    },
+    {
+      "id": "4c.q.charge_in_two_minutes",
+      "topic": "circuits",
+      "subtopic": "Current and charge",
+      "prompt": "A total charge of 30 C passes through a small motor in 2.0 minutes. What is the average current?",
+      "options": {
+        "a": "0.25 A",
+        "b": "4.0 A",
+        "c": "15 A",
+        "d": "60 A"
+      },
+      "key": "a",
+      "hint": "What does one ampere mean in terms of charge and time?",
+      "explanation": "One ampere is one coulomb each second, and 2.0 minutes is 120 s, so the current is 30 ÷ 120 = 0.25 A. The value 15 A divides by minutes instead of seconds, 60 A multiplies instead of dividing, and 4.0 turns the ratio upside down.",
+      "sources": [
+        "os_phys_20_1"
+      ]
+    },
+    {
+      "id": "4c.q.lamp_current_table",
+      "topic": "circuits",
+      "subtopic": "Resistance and temperature",
+      "prompt": "A student measures the current in a lamp's metal filament. It is 0.50 A at 2.0 V, 1.0 A at 6.0 V and 1.5 A at 12 V. What happens to the filament's resistance as the voltage goes up, and why?",
+      "options": {
+        "a": "It falls, because a hotter metal lets electrons move more freely",
+        "b": "It falls, because more current flows at each higher voltage",
+        "c": "It stays the same, because the current rises with the voltage",
+        "d": "It rises, because a hotter metal makes electrons collide more often"
+      },
+      "key": "d",
+      "hint": "Work out the resistance for each row before choosing a reason.",
+      "explanation": "Voltage divided by current gives 4.0, 6.0 and 8.0 Ω, so the resistance rises. More current heats the filament, its atoms vibrate more, and the electrons collide with them more often. The current does go up with voltage, but not in proportion. A constant resistance would have given 3.0 A at 12 V.",
+      "sources": [
+        "os_phys_20_3"
+      ]
+    },
+    {
+      "id": "4c.q.misplaced_voltmeter",
+      "topic": "circuits",
+      "subtopic": "Meters in a circuit",
+      "prompt": "A bulb glows brightly when it is connected to a battery. A student who wants to measure the bulb's voltage breaks the circuit and puts a good voltmeter into the gap, so that it is in series with the bulb. What happens?",
+      "options": {
+        "a": "The bulb glows as before, because a good meter doesn't affect a circuit",
+        "b": "The bulb gets brighter, because the meter adds its own voltage",
+        "c": "The bulb goes dark, because the meter has a very large resistance",
+        "d": "The bulb burns out, because the meter has almost no resistance"
+      },
+      "key": "c",
+      "hint": "A voltmeter is meant to sit beside a device without drawing much current. How must it be built, and what does that do to a single loop?",
+      "explanation": "A voltmeter has a very large resistance, so that it draws very little current when it is connected in parallel. In series, all of the bulb's current must pass through that resistance, so almost none flows. It is an ammeter, which does belong in series, that has a very small resistance. A good voltmeter leaves a circuit undisturbed only when it is connected correctly.",
+      "sources": [
+        "os_phys_21_4"
+      ]
+    },
+    {
+      "id": "4c.q.two_capacitors_two_ways",
+      "topic": "circuits",
+      "subtopic": "Capacitor combinations and energy",
+      "prompt": "Two identical capacitors are connected in series to a battery. Later the same two are connected in parallel to the same battery. How does the total energy stored in parallel compare with the total in series?",
+      "options": {
+        "a": "It is one fourth as large",
+        "b": "It is the same",
+        "c": "It is twice as large",
+        "d": "It is 4 times as large"
+      },
+      "key": "d",
+      "hint": "Compare the combined capacitance of the pair each way. Which form of the energy equation uses the quantity that the battery fixes?",
+      "explanation": "If each capacitance is C, the pair is C/2 in series and 2C in parallel, 4 times as much. The battery keeps the voltage the same, and the energy is ½CV², so it is 4 times as large too. Seen another way, each capacitor gets the full voltage in parallel but only half of it in series, and energy depends on voltage squared.",
+      "sources": [
+        "os_phys_19_6",
+        "os_phys_19_7"
+      ]
+    },
+    {
+      "id": "4c.q.current_in_one_branch",
+      "topic": "circuits",
+      "subtopic": "Mixed resistor circuits",
+      "prompt": "A 24 V battery with negligible internal resistance is connected to a 4.0 Ω resistor in series with a parallel pair, 6.0 Ω and 12 Ω. How much current flows through the 12 Ω resistor?",
+      "options": {
+        "a": "1.0 A",
+        "b": "1.5 A",
+        "c": "2.0 A",
+        "d": "3.0 A"
+      },
+      "key": "a",
+      "hint": "Replace the pair with one equivalent resistor first. Then find how much voltage is left for the pair.",
+      "explanation": "The pair is equivalent to 6.0 × 12 ÷ (6.0 + 12) = 4.0 Ω, so the total is 8.0 Ω and the battery supplies 3.0 A. The 4.0 Ω resistor uses 12 V, which leaves 12 V across the pair, and 12 V ÷ 12 Ω = 1.0 A. The value 2.0 A gives the 12 Ω resistor the full 24 V, and 1.5 A splits the current equally between unequal branches.",
+      "sources": [
+        "os_phys_21_3",
+        "os_phys_21_1"
+      ]
+    },
+    {
+      "id": "4c.q.bead_let_go_between_poles",
+      "topic": "magnetism",
+      "subtopic": "Charges at rest in a magnetic field",
+      "prompt": "A positively charged bead is held still in the gap of a strong magnet and then let go. Ignoring gravity and any electric field, what does the bead do?",
+      "options": {
+        "a": "It moves along the field toward the south pole",
+        "b": "It moves along the field toward the north pole",
+        "c": "It stays at rest",
+        "d": "It moves in a circle around a field line"
+      },
+      "key": "c",
+      "hint": "What does the size of the magnetic force on a charge depend on? Is any of those quantities zero here?",
+      "explanation": "The magnetic force is proportional to the charge's speed, so a bead at rest feels none and stays where it is. Moving off along the field is what a positive charge would do in an electric field. Circling needs a velocity across the field to begin with.",
+      "sources": [
+        "os_phys_22_4"
+      ]
+    },
+    {
+      "id": "4c.q.wire_at_an_angle",
+      "topic": "magnetism",
+      "subtopic": "Force on a current-carrying wire",
+      "prompt": "A straight wire carries 3.0 A. A 0.20 m length of it lies in a uniform 0.50 T magnetic field, and the angle between the wire and the field is 30°. How large is the magnetic force on that length? (sin 30° = 0.50, cos 30° = 0.87)",
+      "options": {
+        "a": "0 N",
+        "b": "0.15 N",
+        "c": "0.26 N",
+        "d": "0.30 N"
+      },
+      "key": "b",
+      "hint": "At what angle would the force be greatest, and at what angle would it vanish? Which function of the angle behaves that way?",
+      "explanation": "The force is IlB sin θ = 3.0 × 0.20 × 0.50 × 0.50 = 0.15 N. Only current that runs across the field feels a force. The value 0.30 N would need the wire to be perpendicular to the field. The cosine gives 0.26 N, but it would make the force greatest for a wire along the field, where the force is really zero.",
+      "sources": [
+        "os_phys_22_7"
+      ]
+    },
+    {
+      "id": "4c.q.between_two_wires",
+      "topic": "magnetism",
+      "subtopic": "Adding magnetic fields",
+      "prompt": "Two long, parallel wires carry equal currents in the same direction. Halfway between them, each wire on its own would make a magnetic field of size B. What is the size of the total field there?",
+      "options": {
+        "a": "0",
+        "b": "B/2",
+        "c": "B",
+        "d": "2B"
+      },
+      "key": "a",
+      "hint": "Point your right thumb along each current in turn. Which way do your fingers curl at the midpoint?",
+      "explanation": "The field circles each wire in the same sense, but the midpoint lies on opposite sides of the two wires. The two fields there point in opposite directions, and since they are equal in size they cancel. If the currents ran in opposite directions, the fields would point the same way at the midpoint and add up to 2B.",
+      "sources": [
+        "os_phys_22_9"
+      ]
+    },
+    {
+      "id": "4c.q.tracks_that_part",
+      "topic": "magnetism",
+      "subtopic": "Reading particle tracks",
+      "prompt": "A magnetic field points straight into the page. Particles X and Y enter it at the same speed, moving toward the top of the page. Their charges are equal in size. X curves to the left along a wide circle, and Y curves to the right along a tight circle. What are they?",
+      "options": {
+        "a": "X is positive, Y is negative, and X has less mass",
+        "b": "X is positive, Y is negative, and X has more mass",
+        "c": "X is negative, Y is positive, and X has less mass",
+        "d": "X is negative, Y is positive, and X has more mass"
+      },
+      "key": "b",
+      "hint": "Find the direction of the force on a positive particle first. Then ask what makes a path hard to bend.",
+      "explanation": "With the right thumb pointing up the page and the fingers pointing into it, the palm pushes to the left. That is the force on a positive charge, so X is positive and Y is negative. The radius is mv/(|q|B). Speed, field and size of charge are the same for both, so the wider path belongs to the particle with more mass.",
+      "sources": [
+        "os_phys_22_4",
+        "os_phys_22_5"
+      ]
+    },
+    {
+      "id": "4c.q.straight_through_crossed_fields",
+      "topic": "magnetism",
+      "subtopic": "Crossed electric and magnetic fields",
+      "prompt": "In a chamber, an electric field and a magnetic field are at right angles to each other and to a beam of ions. An ion with charge +e and speed v goes straight through, because the two forces on it cancel. Which of these other ions also goes straight through?",
+      "options": {
+        "a": "Charge +e and speed 2v",
+        "b": "Charge +2e and speed v/2",
+        "c": "Charge +2e and speed v",
+        "d": "Charge +2e and speed 2v"
+      },
+      "key": "c",
+      "hint": "Set the two forces equal to each other. Which property of the ion drops out?",
+      "explanation": "The forces cancel when qE = qvB. The charge drops out, leaving v = E/B, so any ion with speed v goes straight through whatever its charge. Doubling the charge doubles both forces. Changing the speed changes only the magnetic force, so faster or slower ions are deflected. An ion with charge +2e at v/2 has the same magnetic force as before, but twice the electric force.",
+      "sources": [
+        "os_phys_22_11"
+      ]
+    },
+    {
+      "id": "4c.q.melted_calcium_bromide",
+      "topic": "electrochemistry",
+      "subtopic": "Products of electrolysis",
+      "prompt": "A battery drives a current through molten CaBr₂. What forms at the electrode that is connected to the battery's negative terminal?",
+      "options": {
+        "a": "Bromine, because Br⁻ ions lose electrons there",
+        "b": "Bromine, because Br⁻ ions gain electrons there",
+        "c": "Calcium, because Ca²⁺ ions lose electrons there",
+        "d": "Calcium, because Ca²⁺ ions gain electrons there"
+      },
+      "key": "d",
+      "hint": "Which ions are drawn to that electrode, and does the battery push electrons into it or pull them out?",
+      "explanation": "The negative terminal pushes electrons into this electrode, so it attracts the positive ions, and each Ca²⁺ gains two electrons to become calcium metal. Bromide ions do lose electrons and form bromine, but at the other electrode, where the battery takes electrons away.",
+      "sources": [
+        "os_chem_17_7"
+      ]
+    },
+    {
+      "id": "4c.q.copper_from_current",
+      "topic": "electrochemistry",
+      "subtopic": "Current, charge and moles",
+      "prompt": "A current of 9.65 A passes for 1000 s through a solution of Cu²⁺, and copper is the only product at the cathode. What mass of copper forms? (Faraday's constant = 96,500 C/mol, Cu = 64 g/mol)",
+      "options": {
+        "a": "1.6 g",
+        "b": "3.2 g",
+        "c": "6.4 g",
+        "d": "12.8 g"
+      },
+      "key": "b",
+      "hint": "Go from current to charge, then to moles of electrons. How many electrons does each copper ion need?",
+      "explanation": "The charge is 9.65 × 1000 = 9650 C, or 0.100 mol of electrons. Each Cu²⁺ needs two, so 0.0500 mol of copper forms, with a mass of 3.2 g. The value 6.4 g uses one electron for each ion, and 12.8 g multiplies by two instead of dividing.",
+      "sources": [
+        "os_chem_17_7"
+      ]
+    },
+    {
+      "id": "4c.q.three_metal_strips",
+      "topic": "electrochemistry",
+      "subtopic": "Ranking reducing agents",
+      "prompt": "Metals P, Q and R form the ions P²⁺, Q²⁺ and R²⁺. A strip of P in a solution of Q²⁺ becomes coated with Q. A strip of Q in a solution of R²⁺ becomes coated with R. All solutions are 1 M. Which pair makes the galvanic cell with the highest voltage, and which metal is its anode?",
+      "options": {
+        "a": "Q and R, with R as the anode",
+        "b": "P and Q, with P as the anode",
+        "c": "P and R, with R as the anode",
+        "d": "P and R, with P as the anode"
+      },
+      "key": "d",
+      "hint": "When one metal coats another, which of the two gave up electrons? Use that to put all three in order.",
+      "explanation": "P gives electrons to Q²⁺, and Q gives electrons to R²⁺, so P loses electrons most easily and R least. The two metals farthest apart in this order, P and R, give the highest voltage. P is oxidized, which makes it the anode. The R electrode is where R²⁺ gains electrons, so it is the cathode.",
+      "sources": [
+        "os_chem_17_3",
+        "os_chem_17_2"
+      ]
+    },
+    {
+      "id": "4c.q.car_battery_running_down",
+      "topic": "electrochemistry",
+      "subtopic": "Lead-acid batteries",
+      "prompt": "As a car battery supplies current, its overall reaction is Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O. What is oxidized, and what happens to the acid solution?",
+      "options": {
+        "a": "PbO₂ is oxidized, and the acid becomes more concentrated",
+        "b": "PbO₂ is oxidized, and the acid becomes more dilute",
+        "c": "Pb is oxidized, and the acid becomes more concentrated",
+        "d": "Pb is oxidized, and the acid becomes more dilute"
+      },
+      "key": "d",
+      "hint": "Find the oxidation number of lead in each of the three solids. Then see which side of the equation water is on.",
+      "explanation": "Lead is 0 in Pb, +4 in PbO₂ and +2 in PbSO₄. So Pb loses electrons and is oxidized, while PbO₂ gains them and is reduced. The reaction uses up sulfuric acid and makes water, so the acid becomes more dilute. Both electrodes end up as PbSO₄, but they reach +2 from opposite sides.",
+      "sources": [
+        "os_chem_17_5"
+      ]
+    },
+    {
+      "id": "4c.q.same_metal_both_sides",
+      "topic": "electrochemistry",
+      "subtopic": "Concentration cells",
+      "prompt": "Two half-cells each have a large nickel electrode. One holds 0.010 M Ni²⁺ and the other 1.0 M Ni²⁺. They are joined by a wire and a salt bridge at 25 °C. What happens?",
+      "options": {
+        "a": "No current flows, because both electrodes are the same metal",
+        "b": "Electrons flow through the wire toward the 1.0 M side until the concentrations match",
+        "c": "Electrons flow through the wire toward the 0.010 M side until the concentrations match",
+        "d": "Electrons flow through the wire toward the 1.0 M side until one electrode is used up"
+      },
+      "key": "b",
+      "hint": "Which change would bring the two solutions closer to being the same? What must each electrode do to cause it?",
+      "explanation": "The system moves toward equal concentrations. Nickel dissolves on the dilute side, adding Ni²⁺ and releasing electrons. The electrons travel to the concentrated side, where Ni²⁺ gains them and leaves the solution. The standard potential is zero because the electrodes match, but the voltage also depends on concentration. It reaches zero when the concentrations match.",
+      "sources": [
+        "os_chem_17_4"
       ]
     }
   ]

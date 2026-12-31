@@ -22,6 +22,21 @@
       "id": "os_org_26_5",
       "title": "Organic Chemistry, 26.5 Amino Acid Analysis of Peptides",
       "url": "https://openstax.org/books/organic-chemistry/pages/26-5-amino-acid-analysis-of-peptides"
+    },
+    {
+      "id": "os_org_24_3",
+      "title": "Organic Chemistry, 24.3 Basicity of Amines",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-3-basicity-of-amines"
+    },
+    {
+      "id": "os_org_20_2",
+      "title": "Organic Chemistry, 20.2 Structure and Properties of Carboxylic Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-2-structure-and-properties-of-carboxylic-acids"
+    },
+    {
+      "id": "os_org_26_2",
+      "title": "Organic Chemistry, 26.2 Amino Acids and the Henderson–Hasselbalch Equation: Isoelectric Points",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points"
     }
   ],
   "questions": [
@@ -111,6 +126,97 @@
       "key": "d",
       "hint": "How much pressure does each liquid contribute when it makes up only half of the mixture?",
       "explanation": "By Raoult's law, each liquid contributes its pure vapor pressure times its mole fraction: 150 torr for P and 50 torr for Q. P is therefore 150/200 = 0.75 of the vapor. The vapor is richer than the liquid in the more volatile part, and that is why condensing it separates the two. The value 0.50 describes the liquid, not the vapor.",
+      "sources": [
+        "os_chem_11_4"
+      ]
+    },
+    {
+      "id": "5c.q.amine_acid_and_ketone",
+      "topic": "separations",
+      "subtopic": "Extraction with acid and base",
+      "prompt": "Ether holds an amine, a ten-carbon carboxylic acid and a ketone. Uncharged, each of them strongly favors ether, and the salts strongly favor water. The ether is washed with excess dilute HCl and then with excess dilute NaOH, and each water layer is drawn off. Where does most of each compound end up?",
+      "options": {
+        "a": "Acid in the HCl layer, amine in the NaOH layer, ketone in the ether",
+        "b": "Amine in the HCl layer, acid in the NaOH layer, ketone in the ether",
+        "c": "Ketone in the HCl layer, acid in the NaOH layer, amine in the ether",
+        "d": "Amine and acid in the HCl layer, ketone in the NaOH layer"
+      },
+      "key": "b",
+      "hint": "Which compounds become ions when they meet HCl, and which when they meet NaOH? Where do ions prefer to be?",
+      "explanation": "HCl gives the amine a proton, and the charged salt dissolves in water. NaOH takes a proton from the carboxylic acid, and that salt dissolves in water too. The ketone is neutral in both washes, so most of it stays in the ether. It's tempting to send the acid to the acidic layer, but acid keeps it uncharged, and an uncharged molecule of this size barely dissolves in water.",
+      "sources": [
+        "os_org_24_3",
+        "os_org_20_2"
+      ]
+    },
+    {
+      "id": "5c.q.getting_the_amine_back",
+      "topic": "separations",
+      "subtopic": "Extraction with acid and base",
+      "prompt": "An amine has been washed out of ether into dilute HCl. A student now wants the neutral amine back in fresh ether. What should they do to the water layer?",
+      "options": {
+        "a": "Make it more acidic with HCl, then shake it with ether",
+        "b": "Make it basic with NaOH, then shake it with ether",
+        "c": "Add nothing, and shake it with several lots of ether",
+        "d": "Dilute it with plain water, then shake it with ether"
+      },
+      "key": "b",
+      "hint": "What form is the amine in now, and what has to change before it prefers ether to water?",
+      "explanation": "In HCl the amine is a charged salt, which stays in the water however much ether is added. NaOH takes the extra proton away, and the neutral amine then moves into the ether. More HCl would only keep it charged. Diluting the layer doesn't remove the charge.",
+      "sources": [
+        "os_org_24_3"
+      ]
+    },
+    {
+      "id": "5c.q.after_the_salts_part",
+      "topic": "separations",
+      "subtopic": "Separating enantiomers",
+      "prompt": "A racemic acid was treated with one enantiomer of a chiral amine, and the two salts were separated by crystallizing them. One salt is now pure. What is the best way to get one enantiomer of the acid from it?",
+      "options": {
+        "a": "Crystallize the salt again from a different solvent",
+        "b": "Heat the salt until the acid and amine form an amide",
+        "c": "Add more of the same amine, which pushes the acid out",
+        "d": "Add a strong acid, which protonates the carboxylate"
+      },
+      "key": "d",
+      "hint": "In what form is the carboxylic acid inside the salt, and what does it need to become neutral again?",
+      "explanation": "The salt is made of a carboxylate ion and an ammonium ion. A strong acid protonates the carboxylate, which frees the carboxylic acid as a single enantiomer. The amine stays behind as its own salt and can be recovered and used again. Another crystallization would only give the same salt back.",
+      "sources": [
+        "os_org_5_8"
+      ]
+    },
+    {
+      "id": "5c.q.three_proteins_on_a_strip",
+      "topic": "separations",
+      "subtopic": "Electrophoresis by charge",
+      "prompt": "Three proteins are placed in the middle of a wet paper strip buffered at pH 7.0, and a voltage is applied. Their isoelectric points are 4.8 for X, 7.0 for Y and 9.6 for Z. Where does each one go?",
+      "options": {
+        "a": "X toward the positive end, Z toward the negative end, Y stays",
+        "b": "X toward the negative end, Z toward the positive end, Y stays",
+        "c": "All three toward the positive end, with X in the lead",
+        "d": "Y toward the positive end, while X and Z stay"
+      },
+      "key": "a",
+      "hint": "For each protein, is the buffer more acidic or more basic than the pH at which it has no net charge?",
+      "explanation": "The buffer is above X's isoelectric point, so X has lost protons and is negative, and it moves toward the positive end. The buffer is below Z's, so Z is positive and goes the other way. Y has no net charge at this pH. All moving one way would be right for DNA, which is always negative here, but proteins can have either charge.",
+      "sources": [
+        "os_org_26_2"
+      ]
+    },
+    {
+      "id": "5c.q.second_distillation",
+      "topic": "separations",
+      "subtopic": "Repeated distillation",
+      "prompt": "An ideal liquid mixture is 60% R and 40% S by moles. At the temperature used, pure R has four times the vapor pressure of pure S. The vapor above the mixture is condensed, and the vapor above that new liquid is condensed too. What percentage of the final liquid is R?",
+      "options": {
+        "a": "60%",
+        "b": "86%",
+        "c": "96%",
+        "d": "100%"
+      },
+      "key": "c",
+      "hint": "How does the ratio of R to S change each time the mixture goes from liquid to vapor?",
+      "explanation": "Each liquid adds to the vapor in proportion to its mole fraction and its own vapor pressure, so every round multiplies the ratio of R to S by 4. It starts at 60 to 40, or 1.5 to 1. One round makes it 6 to 1, which is 86% R, and the second makes it 24 to 1, which is 24/25 = 96%. More rounds would get closer to pure R, but S always adds a little vapor.",
       "sources": [
         "os_chem_11_4"
       ]

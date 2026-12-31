@@ -87,6 +87,51 @@
       "id": "os_phys_31_6",
       "title": "College Physics 2e, 31.6 Binding Energy",
       "url": "https://openstax.org/books/college-physics-2e/pages/31-6-binding-energy"
+    },
+    {
+      "id": "os_phys_31_4",
+      "title": "College Physics 2e, 31.4 Nuclear Decay and Conservation Laws",
+      "url": "https://openstax.org/books/college-physics-2e/pages/31-4-nuclear-decay-and-conservation-laws"
+    },
+    {
+      "id": "os_phys_32_5",
+      "title": "College Physics 2e, 32.5 Fusion",
+      "url": "https://openstax.org/books/college-physics-2e/pages/32-5-fusion"
+    },
+    {
+      "id": "os_chem_6_4",
+      "title": "Chemistry 2e, 6.4 Electronic Structure of Atoms (Electron Configurations)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+    },
+    {
+      "id": "os_chem_19_1",
+      "title": "Chemistry 2e, 19.1 Occurrence, Preparation, and Properties of Transition Metals and Their Compounds",
+      "url": "https://openstax.org/books/chemistry-2e/pages/19-1-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds"
+    },
+    {
+      "id": "os_chem_19_2",
+      "title": "Chemistry 2e, 19.2 Coordination Chemistry of Transition Metals",
+      "url": "https://openstax.org/books/chemistry-2e/pages/19-2-coordination-chemistry-of-transition-metals"
+    },
+    {
+      "id": "os_chem_2_6",
+      "title": "Chemistry 2e, 2.6 Ionic and Molecular Compounds",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-6-ionic-and-molecular-compounds"
+    },
+    {
+      "id": "os_chem_4_1",
+      "title": "Chemistry 2e, 4.1 Writing and Balancing Chemical Equations",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations"
+    },
+    {
+      "id": "os_chem_3_1",
+      "title": "Chemistry 2e, 3.1 Formula Mass and the Mole Concept",
+      "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"
+    },
+    {
+      "id": "os_chem_4_5",
+      "title": "Chemistry 2e, 4.5 Quantitative Chemical Analysis",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-5-quantitative-chemical-analysis"
     }
   ],
   "questions": [
@@ -451,6 +496,372 @@
       "explanation": "11.5 g of ethanol is 0.25 mol. Each mole gives two moles of CO₂, so 0.50 mol forms, and that has a mass of 22 g. The value 23 g doubles the 11.5 g directly, but the 2 in the equation counts molecules, not grams. The value 11 g leaves the 2 out, and 44 g is the mass of a whole mole of CO₂.",
       "sources": [
         "os_chem_4_3"
+      ]
+    },
+    {
+      "id": "4e.q.particles_in_chloride",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Particles in an ion",
+      "prompt": "Chlorine has atomic number 17. How many protons, neutrons and electrons are in one ³⁷Cl⁻ ion, in that order?",
+      "options": {
+        "a": "17, 20 and 16",
+        "b": "17, 20 and 17",
+        "c": "17, 20 and 18",
+        "d": "18, 19 and 18"
+      },
+      "key": "c",
+      "hint": "Which of the three numbers does the charge change? Which one does the mass number help you find?",
+      "explanation": "The atomic number fixes 17 protons, and 37 − 17 = 20 neutrons. A neutral atom would have 17 electrons, and a charge of 1− means one extra, for 18. Taking one away would give a positive ion. A new proton would change the element, so ions form by gaining or losing electrons.",
+      "sources": [
+        "os_chem_2_3"
+      ]
+    },
+    {
+      "id": "4e.q.argon_peak_at_twenty",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Mass-to-charge ratio",
+      "prompt": "A mass spectrometer turns the atoms of a pure sample of argon-40 into positive ions. The spectrum has a large peak at m/z = 40 and a small one at m/z = 20. What most likely causes the small peak?",
+      "options": {
+        "a": "Argon atoms that split into two equal halves",
+        "b": "Argon atoms that lost two electrons",
+        "c": "Argon atoms that lost half of their neutrons",
+        "d": "Argon atoms that reached the detector without a charge"
+      },
+      "key": "b",
+      "hint": "The horizontal axis isn't mass alone. What else could make the value half as large?",
+      "explanation": "The instrument sorts ions by mass divided by charge. An atom that has lost two electrons has a mass of 40 and a charge of 2, so it appears at 40 ÷ 2 = 20. Removing electrons doesn't break up a nucleus or take neutrons from it. An atom with no charge isn't deflected, so it wouldn't make a peak.",
+      "sources": [
+        "os_org_12_1"
+      ]
+    },
+    {
+      "id": "4e.q.beryllium_takes_an_electron",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Electron capture",
+      "prompt": "A chromium-51 nucleus, with atomic number 24, captures one of the atom's inner electrons. Which nucleus is left?",
+      "options": {
+        "a": "Manganese-51, with atomic number 25",
+        "b": "Vanadium-50, with atomic number 23",
+        "c": "Vanadium-51, with atomic number 23",
+        "d": "Chromium-52, with atomic number 24"
+      },
+      "key": "c",
+      "hint": "What does the electron combine with inside the nucleus? Does the total number of protons and neutrons change?",
+      "explanation": "The captured electron combines with a proton to make a neutron. The nucleus has one proton fewer, so the atomic number falls to 23, which is vanadium. One nucleon has turned into another, so the mass number stays at 51. The electron isn't a nucleon, so capturing it doesn't raise the mass number.",
+      "sources": [
+        "os_chem_21_3",
+        "os_phys_31_4"
+      ]
+    },
+    {
+      "id": "4e.q.equal_activity_unequal_numbers",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Activity and half-life",
+      "prompt": "At one moment, two samples have the same activity: on average, the same number of nuclei decay in each one per second. Isotope A has a half-life of 2 hours, and isotope B has a half-life of 8 hours. How do the numbers of undecayed nuclei compare?",
+      "options": {
+        "a": "B has one fourth as many as A",
+        "b": "B has as many as A",
+        "c": "B has twice as many as A",
+        "d": "B has 4 times as many as A"
+      },
+      "key": "d",
+      "hint": "In which isotope is any one nucleus less likely to decay in the next second? How can the totals still match?",
+      "explanation": "Activity is proportional to the number of nuclei and inversely proportional to the half-life. Each B nucleus is only one fourth as likely to decay in the next second, so it takes 4 times as many of them to give the same number of decays. Equal activity would mean equal numbers only if the half-lives were the same.",
+      "sources": [
+        "os_phys_31_5"
+      ]
+    },
+    {
+      "id": "4e.q.joining_two_deuterium_nuclei",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Binding energy and fusion",
+      "prompt": "The binding energy per nucleon is 1.1 MeV in hydrogen-2 and 7.1 MeV in helium-4. About how much energy is released when two hydrogen-2 nuclei fuse into one helium-4 nucleus?",
+      "options": {
+        "a": "6.0 MeV",
+        "b": "24 MeV",
+        "c": "26 MeV",
+        "d": "33 MeV"
+      },
+      "key": "b",
+      "hint": "Turn each value per nucleon into a total. Then compare the totals before and after.",
+      "explanation": "Helium-4 has 4 nucleons, for a total binding energy of 28.4 MeV. Two hydrogen-2 nuclei also have 4 nucleons, for 4.4 MeV. Fusion releases the difference, 28.4 − 4.4 = 24.0 MeV. The value 6.0 MeV is the gain for each nucleon, not for all four, and 26 MeV counts only one of the hydrogen-2 nuclei.",
+      "sources": [
+        "os_chem_21_1",
+        "os_phys_32_5"
+      ]
+    },
+    {
+      "id": "4e.q.unpaired_in_sulfur",
+      "topic": "electronic_structure",
+      "subtopic": "Hund's rule",
+      "prompt": "How many unpaired electrons does a sulfur atom (atomic number 16) have in its ground state?",
+      "options": {
+        "a": "0",
+        "b": "2",
+        "c": "4",
+        "d": "6"
+      },
+      "key": "b",
+      "hint": "How many electrons go into sulfur's last subshell, and how do they spread out over its orbitals?",
+      "explanation": "Sulfur is [Ne]3s²3p⁴. Three of the 3p electrons go into separate orbitals, and the fourth must pair with one of them, which leaves two unpaired. The value 0 pairs up the four electrons in two orbitals and leaves the third one empty, but electrons in orbitals of equal energy spread out first. There are 6 valence electrons, but most of them are paired.",
+      "sources": [
+        "os_chem_6_4"
+      ]
+    },
+    {
+      "id": "4e.q.dark_lines_in_white_light",
+      "topic": "electronic_structure",
+      "subtopic": "Absorption and emission lines",
+      "prompt": "White light passes through a cool gas, and the spectrum of the light that comes straight through has narrow dark lines. When the same gas is heated until it glows, it gives out bright lines at those same wavelengths. Why do they match?",
+      "options": {
+        "a": "The electrons move between the same energy levels in both cases",
+        "b": "The gas stores the white light and gives it back when it is heated",
+        "c": "The bright lines are the parts of white light that the gas can't absorb",
+        "d": "The electrons leave the atoms in both cases, which takes a fixed energy"
+      },
+      "key": "a",
+      "hint": "What happens to an electron when light is absorbed, and what happens when light is given out?",
+      "explanation": "A dark line forms where a photon's energy matches the gap between two levels, so an atom absorbs it and an electron moves up. When the electron drops back over the same gap, it gives out a photon of the same energy and wavelength. The gaps belong to the atom, so the lines match whether light is taken in or given out. The heated gas gets its energy from heating, not from light that was stored earlier.",
+      "sources": [
+        "os_chem_6_2"
+      ]
+    },
+    {
+      "id": "4e.q.why_two_s_is_lower",
+      "topic": "electronic_structure",
+      "subtopic": "Penetration and shielding",
+      "prompt": "In a hydrogen atom, the 2s and 2p levels have nearly the same energy. In a carbon atom, 2s is clearly lower than 2p. What makes the difference in carbon?",
+      "options": {
+        "a": "A 2s electron is in a smaller shell than a 2p electron",
+        "b": "A 2s electron shields the 1s electrons from the nucleus",
+        "c": "A 2s electron has no other electron in its orbital to repel it",
+        "d": "A 2s electron gets closer to the nucleus, inside the 1s electrons"
+      },
+      "key": "d",
+      "hint": "What does carbon have between its outer electrons and its nucleus that hydrogen lacks? Which electron can slip past it more easily?",
+      "explanation": "In carbon, the 1s electrons shield the outer electrons from the nucleus. A 2s electron spends more of its time close to the nucleus than a 2p electron does, so it is shielded less, feels a stronger pull and has a lower energy. Hydrogen has only one electron, so nothing shields it. Both orbitals belong to the second shell, and carbon's 2s orbital holds a pair.",
+      "sources": [
+        "os_chem_6_4"
+      ]
+    },
+    {
+      "id": "4e.q.two_metals_one_graph",
+      "topic": "electronic_structure",
+      "subtopic": "Photoelectric graphs",
+      "prompt": "Light of different frequencies shines on metals P and Q. For each metal, the maximum kinetic energy of the ejected electrons is plotted against frequency. It takes more energy to free an electron from Q than from P. How does Q's line compare with P's?",
+      "options": {
+        "a": "It starts at a higher frequency and is just as steep",
+        "b": "It starts at a higher frequency and is less steep",
+        "c": "It starts at the same frequency and is less steep",
+        "d": "It starts at a lower frequency and is just as steep"
+      },
+      "key": "a",
+      "hint": "Write the electron's energy as what the photon brings minus what it costs to escape. Which part of that sets the slope?",
+      "explanation": "The maximum kinetic energy is hf minus the energy needed to escape. The slope is h, which is the same for every metal, so the lines are parallel. Electrons leave Q only when hf passes a higher threshold, so its line starts at a higher frequency and lies below P's from there on. The metal changes where the line starts, not how fast it climbs.",
+      "sources": [
+        "os_phys_29_2"
+      ]
+    },
+    {
+      "id": "4e.q.light_on_excited_hydrogen",
+      "topic": "electronic_structure",
+      "subtopic": "Ionizing an excited atom",
+      "prompt": "The energy of an electron in hydrogen is −13.6 eV divided by n². A hydrogen atom whose electron is in the n = 2 level absorbs a photon of 5.0 eV. What happens to the electron?",
+      "options": {
+        "a": "It leaves the atom with 1.6 eV of kinetic energy",
+        "b": "It stays in the atom, because 5.0 eV is less than 13.6 eV",
+        "c": "It moves up to the n = 3 level and keeps the rest of the energy",
+        "d": "It leaves the atom with 5.0 eV of kinetic energy"
+      },
+      "key": "a",
+      "hint": "How far is this electron from the energy at which it would be free? Is it starting from the ground state?",
+      "explanation": "At n = 2 the electron's energy is −13.6 ÷ 4 = −3.4 eV, so it takes only 3.4 eV to free it. The photon brings 5.0 eV, and the other 1.6 eV becomes kinetic energy. The value 13.6 eV applies to an electron starting from n = 1. Moving to n = 3 would take only about 1.9 eV, and an atom doesn't absorb part of a photon and keep the rest.",
+      "sources": [
+        "os_chem_6_2",
+        "os_phys_29_2"
+      ]
+    },
+    {
+      "id": "4e.q.largest_of_four_metals",
+      "topic": "periodic_table",
+      "subtopic": "Atomic size",
+      "prompt": "Which of these atoms has the largest radius?",
+      "options": {
+        "a": "Sodium, Na",
+        "b": "Magnesium, Mg",
+        "c": "Potassium, K",
+        "d": "Calcium, Ca"
+      },
+      "key": "c",
+      "hint": "Find the four on the periodic table. How does size change down a column, and how does it change across a row?",
+      "explanation": "Potassium and calcium have an outer electron in the fourth shell, farther out than the third shell of sodium and magnesium. Between those two, calcium has one more proton, which pulls its electrons in more strongly, so potassium is larger. Calcium has more electrons than potassium, but the extra one goes into the same shell and doesn't make the atom larger.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "4e.q.sodium_shrinks",
+      "topic": "periodic_table",
+      "subtopic": "Sizes of atoms and their ions",
+      "prompt": "When a sodium atom becomes Na⁺, its radius falls by almost half. What is the main reason?",
+      "options": {
+        "a": "The nucleus gains a proton and pulls the electrons in harder",
+        "b": "The only electron in its outermost shell is gone",
+        "c": "The lost electron takes most of the atom's mass with it",
+        "d": "The electrons left behind stop repelling one another"
+      },
+      "key": "b",
+      "hint": "Write the electron configuration before and after. What is the highest shell in each?",
+      "explanation": "Sodium's single 3s electron is the only one in the third shell. Without it, the ion's outermost electrons are in the second shell, much closer to the nucleus. The nucleus hasn't changed: it still has 11 protons. The remaining 10 electrons still repel one another, though each feels the nucleus more strongly.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "4e.q.metal_with_two_chlorides",
+      "topic": "periodic_table",
+      "subtopic": "Transition metals",
+      "prompt": "A hard metal with a high melting point forms two chlorides, MCl₂ and MCl₃. Its M²⁺ and M³⁺ ions both have a color in water. Which element is M most likely to be?",
+      "options": {
+        "a": "Aluminum",
+        "b": "Calcium",
+        "c": "Chromium",
+        "d": "Potassium"
+      },
+      "key": "c",
+      "hint": "Which part of the periodic table holds metals that can form ions with more than one charge?",
+      "explanation": "More than one common ion charge, along with colored ions, is typical of transition metals, which have partly filled d orbitals. Chromium is the only one listed. Aluminum forms a chloride with the formula MCl₃, but main-group metals like the other three usually form ions of one charge, and those ions are colorless in water.",
+      "sources": [
+        "os_chem_19_1",
+        "os_chem_19_2"
+      ]
+    },
+    {
+      "id": "4e.q.bromine_added_to_salts",
+      "topic": "periodic_table",
+      "subtopic": "Halogens as oxidizing agents",
+      "prompt": "Bromine, Br₂, is added to three separate solutions: NaF, NaCl and NaI. In which of them does it take electrons from the halide ion?",
+      "options": {
+        "a": "NaF only",
+        "b": "NaI only",
+        "c": "NaF and NaCl only",
+        "d": "NaCl and NaI only"
+      },
+      "key": "b",
+      "hint": "For bromine to take electrons, the other element must hold them less tightly than bromine does. Where do the three sit relative to bromine?",
+      "explanation": "Halogens become weaker oxidizing agents going down the group, so bromine can take electrons from iodide, which is below it, but not from fluoride or chloride, which are above it. The products are Br⁻ and I₂. Fluoride looks reactive because fluorine is, but the ion has already gained the electron that fluorine attracts so strongly, and it is the hardest halide to oxidize.",
+      "sources": [
+        "os_chem_18_11"
+      ]
+    },
+    {
+      "id": "4e.q.three_elements_in_a_row",
+      "topic": "periodic_table",
+      "subtopic": "Ionization energy across a noble gas",
+      "prompt": "Elements X, Y and W have consecutive atomic numbers, in that order. Their first ionization energies are 1.68, 2.08 and 0.50 MJ/mol. What is the most likely formula of a compound of W and X?",
+      "options": {
+        "a": "WX",
+        "b": "WX₂",
+        "c": "W₂X",
+        "d": "They form no compound"
+      },
+      "key": "a",
+      "hint": "Where on the periodic table does the ionization energy peak and then drop sharply? Name the groups on both sides of the peak.",
+      "explanation": "A peak followed by a steep drop marks the end of a row. Y is a noble gas, X is the halogen just before it, and W is the alkali metal that starts the next row. W easily loses one electron and X gains one, so they combine one to one. The values match fluorine, neon and sodium, which gives NaF. It is Y, not X, that rarely forms compounds.",
+      "sources": [
+        "os_chem_6_5",
+        "os_chem_2_6"
+      ]
+    },
+    {
+      "id": "4e.q.nitrogen_in_four_forms",
+      "topic": "stoichiometry",
+      "subtopic": "Oxidation states",
+      "prompt": "In which of these does nitrogen have the highest oxidation state?",
+      "options": {
+        "a": "Ammonium, NH₄⁺",
+        "b": "Nitrogen gas, N₂",
+        "c": "Nitrite, NO₂⁻",
+        "d": "Nitrate, NO₃⁻"
+      },
+      "key": "d",
+      "hint": "Assign the usual values to hydrogen and oxygen, then make each total equal the charge.",
+      "explanation": "Oxygen counts as −2 each. In NO₃⁻, N − 6 = −1, so nitrogen is +5. In NO₂⁻, N − 4 = −1 gives +3. Nitrogen is 0 in N₂, and in NH₄⁺, N + 4 = +1 gives −3. The ion with a positive charge has the lowest value, because an ion's charge isn't the same thing as the oxidation state of one of its atoms.",
+      "sources": [
+        "os_chem_4_2"
+      ]
+    },
+    {
+      "id": "4e.q.ammonia_over_copper_oxide",
+      "topic": "stoichiometry",
+      "subtopic": "Balancing equations",
+      "prompt": "Hot copper(II) oxide reacts with ammonia: NH₃ + CuO → N₂ + Cu + H₂O. When this is balanced with the smallest whole numbers, how many CuO are used for each N₂ that forms?",
+      "options": {
+        "a": "1",
+        "b": "2",
+        "c": "3",
+        "d": "6"
+      },
+      "key": "c",
+      "hint": "Start with nitrogen. What does that force on hydrogen, and then on oxygen?",
+      "explanation": "Each N₂ needs 2NH₃, which bring 6 hydrogen atoms, enough for 3H₂O. The 3 oxygen atoms in that water must come from 3CuO, which leave 3Cu: 2NH₃ + 3CuO → N₂ + 3Cu + 3H₂O. The value 2 is the number of NH₃, and 6 counts hydrogen atoms instead of water molecules.",
+      "sources": [
+        "os_chem_4_1"
+      ]
+    },
+    {
+      "id": "4e.q.sample_with_most_atoms",
+      "topic": "stoichiometry",
+      "subtopic": "Moles and numbers of atoms",
+      "prompt": "Which sample contains the most atoms? (Molar masses in g/mol: CH₄ = 16, H₂O = 18, O₂ = 32, CO₂ = 44)",
+      "options": {
+        "a": "16 g of CH₄",
+        "b": "36 g of H₂O",
+        "c": "64 g of O₂",
+        "d": "44 g of CO₂"
+      },
+      "key": "b",
+      "hint": "Convert each mass to moles of molecules. Is that the final count you need?",
+      "explanation": "The 36 g of water is 2.0 mol of molecules with 3 atoms each, or 6.0 mol of atoms. The methane has 1.0 × 5 = 5.0 mol, the oxygen 2.0 × 2 = 4.0 mol and the carbon dioxide 1.0 × 3 = 3.0 mol. The oxygen has the largest mass, but its atoms are heavy, so there are fewer of them. Methane has the most atoms per molecule, but only half as many molecules as the water.",
+      "sources": [
+        "os_chem_3_1"
+      ]
+    },
+    {
+      "id": "4e.q.copper_oxide_in_acid",
+      "topic": "stoichiometry",
+      "subtopic": "Disproportionation",
+      "prompt": "When copper(I) oxide is added to dilute acid, this reaction takes place: Cu₂O + 2H⁺ → Cu + Cu²⁺ + H₂O. What is oxidized, and what is reduced?",
+      "options": {
+        "a": "Copper is both oxidized and reduced",
+        "b": "Copper is oxidized, and hydrogen is reduced",
+        "c": "Copper is oxidized, and oxygen is reduced",
+        "d": "Nothing is, because it is only an acid-base reaction"
+      },
+      "key": "a",
+      "hint": "Assign oxidation numbers to every element on both sides. Does each element have a single value among the products?",
+      "explanation": "Copper is +1 in Cu₂O. One copper atom goes up to +2 in Cu²⁺, and the other goes down to 0 in the metal, so the same element is oxidized and reduced. Hydrogen stays at +1 and oxygen at −2. Acid is needed for the reaction, but H⁺ ends up in water without gaining electrons.",
+      "sources": [
+        "os_chem_4_2"
+      ]
+    },
+    {
+      "id": "4e.q.burning_an_unknown",
+      "topic": "stoichiometry",
+      "subtopic": "Combustion analysis",
+      "prompt": "A 4.6 g sample of a compound of C, H and O burns completely and gives 8.8 g of CO₂ and 5.4 g of H₂O. What is its empirical formula? (Molar masses in g/mol: C = 12, H = 1.0, O = 16, CO₂ = 44, H₂O = 18)",
+      "options": {
+        "a": "CH₃",
+        "b": "CH₃O",
+        "c": "C₂H₃O",
+        "d": "C₂H₆O"
+      },
+      "key": "d",
+      "hint": "The products tell you about C and H. Can they tell you how much O was in the sample, or do you need another route?",
+      "explanation": "The CO₂ is 0.20 mol, so there was 0.20 mol of C (2.4 g). The H₂O is 0.30 mol, with 0.60 mol of H (0.60 g). The rest of the sample, 4.6 − 2.4 − 0.60 = 1.6 g, is 0.10 mol of O. The ratio is 2 to 6 to 1. C₂H₃O forgets that each water holds two hydrogen atoms. The oxygen in the products can't be used directly, because much of it came from the air.",
+      "sources": [
+        "os_chem_4_5",
+        "os_chem_3_2"
       ]
     }
   ]

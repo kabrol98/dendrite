@@ -4,9 +4,19 @@
   "category": "2A",
   "sources": [
     {
+      "id": "os_ap_3_1",
+      "title": "Anatomy and Physiology 2e, 3.1 The Cell Membrane",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-1-the-cell-membrane"
+    },
+    {
       "id": "os_ap_3_2",
       "title": "Anatomy and Physiology 2e, 3.2 The Cytoplasm and Cellular Organelles",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-2-the-cytoplasm-and-cellular-organelles"
+    },
+    {
+      "id": "os_ap_3_3",
+      "title": "Anatomy and Physiology 2e, 3.3 The Nucleus and DNA Replication",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-3-the-nucleus-and-dna-replication"
     },
     {
       "id": "os_ap_4_2",
@@ -24,6 +34,11 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints"
     },
     {
+      "id": "os_bio_4_3",
+      "title": "Biology 2e, 4.3 Eukaryotic Cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+    },
+    {
       "id": "os_bio_4_4",
       "title": "Biology 2e, 4.4 The Endomembrane System and Proteins",
       "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
@@ -39,6 +54,11 @@
       "url": "https://openstax.org/books/biology-2e/pages/4-6-connections-between-cells-and-cellular-activities"
     },
     {
+      "id": "os_bio_5_1",
+      "title": "Biology 2e, 5.1 Components and Structure",
+      "url": "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+    },
+    {
       "id": "os_bio_5_2",
       "title": "Biology 2e, 5.2 Passive Transport",
       "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
@@ -47,6 +67,11 @@
       "id": "os_bio_5_3",
       "title": "Biology 2e, 5.3 Active Transport",
       "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+    },
+    {
+      "id": "os_bio_5_4",
+      "title": "Biology 2e, 5.4 Bulk Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-4-bulk-transport"
     },
     {
       "id": "os_bio_10_2",
@@ -443,6 +468,375 @@
       "explanation": "An epithelium is one layer if every cell rests on the basal lamina, however uneven it looks. Here, cells of different heights only give the impression of layers. In a stratified epithelium, only the bottom cells touch the basal lamina.",
       "sources": [
         "os_ap_4_2"
+      ]
+    },
+    {
+      "id": "2a.q.steadier_membrane",
+      "topic": "plasma_membrane",
+      "subtopic": "Membrane fluidity",
+      "prompt": "Two artificial membranes contain the same phospholipids, but one also contains substance S. On a fluidity scale from 0 (solid) to 20 (very loose), the membrane without S scores 2 at 10 °C and 18 at 40 °C. The membrane with S scores 7 at 10 °C and 12 at 40 °C. What is S most likely to be?",
+      "options": {
+        "a": "A saturated fatty acid",
+        "b": "Cholesterol",
+        "c": "An unsaturated fatty acid",
+        "d": "A peripheral protein"
+      },
+      "key": "b",
+      "hint": "Compare how far the two scores are apart in each membrane. Did S shift both in the same direction?",
+      "explanation": "S made the membrane looser in the cold but firmer in the heat. Cholesterol works this way: it lies beside the phospholipids and reduces the effect of temperature in both directions. Extra unsaturated tails would loosen the membrane in the cold, but they wouldn't make it firmer in the heat.",
+      "sources": [
+        "os_bio_5_1"
+      ]
+    },
+    {
+      "id": "2a.q.labeled_from_outside",
+      "topic": "plasma_membrane",
+      "subtopic": "Membrane proteins",
+      "prompt": "A dye attaches to proteins but can't cross membranes. When it is added to whole cells, protein 1 is labeled and protein 2 isn't. When the cells are broken open first, protein 2 is labeled, and protein 1 is labeled in more places than before. How do the two proteins most likely sit in the plasma membrane?",
+      "options": {
+        "a": "Protein 1 spans the membrane, and protein 2 lies on the inner surface",
+        "b": "Protein 1 lies on the outer surface, and protein 2 spans the membrane",
+        "c": "Protein 1 lies on the inner surface, and protein 2 lies on the outer surface",
+        "d": "Protein 1 spans the membrane, and protein 2 lies on the outer surface"
+      },
+      "key": "a",
+      "hint": "For each protein, list the sides of the membrane where the dye was able to reach it.",
+      "explanation": "The dye reached protein 1 from outside, and then reached new parts of it once the inside was open. So protein 1 is exposed on both sides and must pass through. Protein 2 could be reached only from inside. If protein 1 lay only on the outer surface, breaking the cells open wouldn't have exposed more of it.",
+      "sources": [
+        "os_bio_5_1"
+      ]
+    },
+    {
+      "id": "2a.q.charge_per_atp",
+      "topic": "plasma_membrane",
+      "subtopic": "Active transport",
+      "prompt": "A nerve cell's Na⁺/K⁺ pumps use 200 molecules of ATP. Counting only the ions that the pumps move, what is the net movement of charge across the membrane?",
+      "options": {
+        "a": "200 positive charges into the cell",
+        "b": "No net movement of charge",
+        "c": "200 positive charges out of the cell",
+        "d": "1,000 positive charges out of the cell"
+      },
+      "key": "c",
+      "hint": "Work out what one turn of the pump does first. How many ions go each way?",
+      "explanation": "Each ATP moves three Na⁺ out and two K⁺ in. Both ions carry one positive charge, so each cycle moves one net positive charge out, and 200 cycles move 200. This makes the inside slightly more negative. Adding the ions instead of subtracting gives 5 × 200 = 1,000, but the two kinds move in opposite directions.",
+      "sources": [
+        "os_ap_3_1",
+        "os_bio_5_3"
+      ]
+    },
+    {
+      "id": "2a.q.two_ways_in",
+      "topic": "plasma_membrane",
+      "subtopic": "Endocytosis",
+      "prompt": "Cells are given a labeled protein and a labeled sugar that both enter in vesicles. When the outside concentration goes from 10 to 100 units, protein uptake rises from 40 to 48, and sugar uptake rises from 5 to 50. Adding extra unlabeled protein cuts uptake of the labeled protein but not of the sugar. How does each one enter?",
+      "options": {
+        "a": "The protein by phagocytosis, and the sugar by receptor-mediated endocytosis",
+        "b": "The protein by pinocytosis, and the sugar by receptor-mediated endocytosis",
+        "c": "Both by pinocytosis, but the protein is too large to enter quickly",
+        "d": "The protein by receptor-mediated endocytosis, and the sugar by pinocytosis"
+      },
+      "key": "d",
+      "hint": "Which of the two seems to be competing for a limited number of places?",
+      "explanation": "Protein uptake barely rises when the concentration goes up tenfold, and unlabeled copies compete with labeled ones. Both point to a limited number of receptors that bind this protein. The sugar rises in step with its concentration, as expected if vesicles simply trap whatever is dissolved in the fluid. Size alone wouldn't explain why unlabeled protein gets in the way.",
+      "sources": [
+        "os_ap_3_1",
+        "os_bio_5_4"
+      ]
+    },
+    {
+      "id": "2a.q.solute_that_leaks_in",
+      "topic": "plasma_membrane",
+      "subtopic": "Osmosis",
+      "prompt": "A cell's contents add up to 300 mOsm, and none of these solutes can cross its membrane. The cell is placed in a large volume of 300 mOsm solution of substance X. Water and X can both cross the membrane freely. What happens to the cell over the next hour?",
+      "options": {
+        "a": "It swells, because X enters and water follows it in",
+        "b": "Its volume stays the same, because both sides start at 300 mOsm",
+        "c": "It shrinks, because X outside keeps drawing water out",
+        "d": "It shrinks at first, then goes back to its first volume"
+      },
+      "key": "a",
+      "hint": "Which way will X move, and what does that do to the total amount of solute inside?",
+      "explanation": "X is absent from the cell at first, so it diffuses in. The cell's own solutes can't leave, so the total inside rises above the total outside, and water follows. Equal totals at the start don't settle the matter. Only solutes that can't cross the membrane keep holding water on their side.",
+      "sources": [
+        "os_ap_3_1",
+        "os_bio_5_2"
+      ]
+    },
+    {
+      "id": "2a.q.ribosomal_protein_trip",
+      "topic": "organelles",
+      "subtopic": "Nucleus and ribosomes",
+      "prompt": "Growing cells are given labeled amino acids for a few minutes. Researchers then follow a protein that becomes part of the ribosomes in the cytosol. In what order should the label appear in this protein's locations?",
+      "options": {
+        "a": "Nucleus, then cytosol",
+        "b": "Cytosol only",
+        "c": "Cytosol, then nucleus, then cytosol",
+        "d": "Rough ER, then Golgi, then cytosol"
+      },
+      "key": "c",
+      "hint": "Two things happen before a ribosome can work: its proteins are made, and its subunits are put together. Where does each one happen?",
+      "explanation": "Ribosomes in the cytosol make the protein. It then enters the nucleus through the pores and is joined with ribosomal RNA in the nucleolus. The finished subunit goes back out. Starting in the nucleus is tempting because subunits are put together there, but proteins aren't made there.",
+      "sources": [
+        "os_bio_4_3",
+        "os_ap_3_3"
+      ]
+    },
+    {
+      "id": "2a.q.more_folds_inside",
+      "topic": "organelles",
+      "subtopic": "Mitochondria",
+      "prompt": "Two muscles have the same number of mitochondria, and the mitochondria are the same size. In muscle 1, the inner membrane has twice as many folds as in muscle 2. What does this most likely allow muscle 1 to do?",
+      "options": {
+        "a": "Break down more worn-out organelles",
+        "b": "Make more ATP per minute with oxygen",
+        "c": "Store more genes in each mitochondrion",
+        "d": "Make more lactic acid per minute"
+      },
+      "key": "b",
+      "hint": "What is attached to the inner membrane, and what do more folds give it?",
+      "explanation": "The folds, called cristae, give the inner membrane more area. The proteins that carry out the oxygen-using steps of respiration sit along that membrane, so more area leaves room for more of them. Lactic acid is made in the cytosol, not on these folds, and it can form even when oxygen is present.",
+      "sources": [
+        "os_ap_3_2",
+        "os_bio_4_3"
+      ]
+    },
+    {
+      "id": "2a.q.neutral_lysosomes",
+      "topic": "organelles",
+      "subtopic": "Lysosomes",
+      "prompt": "A drug raises the pH inside a white blood cell's lysosomes until it matches the pH of the cytosol. The lysosomes' enzymes and membranes aren't damaged. The cell then engulfs bacteria. What is most likely?",
+      "options": {
+        "a": "The vesicles holding the bacteria can't pinch off from the plasma membrane",
+        "b": "The bacteria are broken down faster, because the enzymes prefer a neutral pH",
+        "c": "The enzymes leak out and digest the cell's own cytosol",
+        "d": "The bacteria reach the lysosomes but are broken down slowly"
+      },
+      "key": "d",
+      "hint": "Follow a bacterium from the cell surface to its breakdown. Which step depends on conditions inside the lysosome?",
+      "explanation": "The enzymes in lysosomes work best at a pH well below that of the cytosol. Without the acid, they are present but work poorly, so engulfed bacteria last longer. Engulfing happens at the plasma membrane and doesn't use these enzymes. The lysosomes' membranes are intact, so nothing leaks out.",
+      "sources": [
+        "os_bio_4_3",
+        "os_bio_4_4"
+      ]
+    },
+    {
+      "id": "2a.q.liver_without_smooth_er",
+      "topic": "organelles",
+      "subtopic": "Endoplasmic reticulum",
+      "prompt": "An animal's liver normally clears a sedative from its body. A toxin destroys the smooth ER of the liver cells but leaves their other organelles working. The animal is then given its usual dose of the sedative. What should happen?",
+      "options": {
+        "a": "It wakes sooner, because the drug can't enter the liver cells",
+        "b": "It sleeps as long as usual, because lysosomes digest the drug",
+        "c": "It sleeps as long as usual, because ribosomes aren't affected",
+        "d": "It sleeps longer, because the drug is broken down more slowly"
+      },
+      "key": "d",
+      "hint": "What work does smooth ER do besides making lipids?",
+      "explanation": "Enzymes of the smooth ER break down many medicines and poisons. Without it, the sedative stays in the body longer. Lysosomes are tempting because they break things down too, but their enzymes digest large molecules and worn-out cell parts.",
+      "sources": [
+        "os_bio_4_4",
+        "os_bio_4_3"
+      ]
+    },
+    {
+      "id": "2a.q.antibodies_from_outside",
+      "topic": "organelles",
+      "subtopic": "Golgi apparatus",
+      "prompt": "Antibodies can't cross membranes. Added to living cells, they bind membrane protein V only after vesicles from the Golgi have fused with the plasma membrane. While V was still in a vesicle, where was the part that the antibodies bind?",
+      "options": {
+        "a": "Facing the cytosol, on the vesicle's outer surface",
+        "b": "Buried among the lipid tails of the vesicle's membrane",
+        "c": "Facing the space inside the vesicle",
+        "d": "Attached to a ribosome in the cytosol"
+      },
+      "key": "c",
+      "hint": "Sketch a vesicle opening onto the cell surface. Which side of its membrane do the antibodies reach?",
+      "explanation": "When a vesicle fuses, its membrane becomes part of the plasma membrane, and the side that faced the space inside now faces out. The antibodies reach only that outer side, so their target must have faced the inside of the vesicle. The side that faced the cytosol still faces the cytosol after fusion, where antibodies can't go.",
+      "sources": [
+        "os_bio_4_4",
+        "os_bio_5_2"
+      ]
+    },
+    {
+      "id": "2a.q.flattened_cell",
+      "topic": "cytoskeleton",
+      "subtopic": "Comparing filaments",
+      "prompt": "Under a light weight, a mutant cell flattens much more than a normal cell does. When both cells are pulled from two sides, they resist equally well. Which part of the mutant's cytoskeleton is most likely faulty?",
+      "options": {
+        "a": "Intermediate filaments",
+        "b": "Microtubules",
+        "c": "Microfilaments",
+        "d": "Myosin motors"
+      },
+      "key": "b",
+      "hint": "Pressing and pulling are different forces. Which one can the mutant not handle?",
+      "explanation": "Microtubules are stiff tubes that help a cell resist being squeezed. Intermediate filaments and microfilaments resist pulling, and the mutant handles pulling as well as a normal cell does, so those filaments seem to work.",
+      "sources": [
+        "os_bio_4_5"
+      ]
+    },
+    {
+      "id": "2a.q.trapped_tubulin",
+      "topic": "cytoskeleton",
+      "subtopic": "Microtubules",
+      "prompt": "A drug binds to free tubulin so that it can't join a microtubule. It doesn't touch tubulin that is already part of one. Even so, many of the cell's existing microtubules are gone within an hour. What best explains this?",
+      "options": {
+        "a": "Microtubules keep coming apart and need free tubulin to rebuild",
+        "b": "Microtubules are used up as fuel each time a vesicle moves",
+        "c": "Microtubules are cut into pieces that become microfilaments",
+        "d": "Microtubules last only until the cell finishes copying its DNA"
+      },
+      "key": "a",
+      "hint": "Is a microtubule a permanent structure, or does it change while the cell lives?",
+      "explanation": "Microtubules take themselves apart and form again quickly. The drug blocks only the forming, so the taking apart goes on without being balanced and the tubes disappear. Moving vesicles uses energy from the cell, not from the track itself. Microfilaments are made of actin, so tubulin can't turn into them.",
+      "sources": [
+        "os_bio_4_5",
+        "os_ap_3_2"
+      ]
+    },
+    {
+      "id": "2a.q.single_centrosome",
+      "topic": "cytoskeleton",
+      "subtopic": "Centrosomes and the spindle",
+      "prompt": "In one kind of animal cell, a spindle pole forms only where there is a centrosome. One of these cells copies its DNA but fails to copy its centrosome. It then enters mitosis with just one. What is the most direct problem?",
+      "options": {
+        "a": "The chromosomes can't condense into visible bodies",
+        "b": "The spindle can't form with two opposite poles",
+        "c": "The nuclear envelope can't come apart in prophase",
+        "d": "The sister chromatids have no centromere joining them"
+      },
+      "key": "b",
+      "hint": "What does each centrosome become once mitosis starts?",
+      "explanation": "A cell normally enters mitosis with two centrosomes. They move apart and become the two ends of the spindle, so sister chromatids can be pulled in opposite directions. With only one, these cells can't form a normal two-ended spindle. Some other cells can build a pole without a centrosome. Condensing the chromosomes and taking apart the nuclear envelope don't depend on having two poles.",
+      "sources": [
+        "os_bio_10_2"
+      ]
+    },
+    {
+      "id": "2a.q.three_filament_drugs",
+      "topic": "cytoskeleton",
+      "subtopic": "Comparing filaments",
+      "prompt": "Each of three drugs breaks down one kind of cytoskeletal filament. With drug 1, cells tear when stretched but still crawl. With drug 2, chromosomes no longer separate. With drug 3, cells can't crawl, but their chromosomes separate. Which drug should also stop a muscle cell from contracting?",
+      "options": {
+        "a": "Drug 3",
+        "b": "Drug 1",
+        "c": "Drug 2",
+        "d": "Drugs 1 and 2 equally"
+      },
+      "key": "a",
+      "hint": "Name the filament that each drug breaks down before you think about the muscle.",
+      "explanation": "Crawling depends on microfilaments, so drug 3 breaks down actin. Muscle shortens when myosin pulls actin filaments along, so it needs actin too. Drug 1 breaks down intermediate filaments, which help cells withstand tension. Drug 2 breaks down microtubules, which move chromosomes but aren't what shortens a muscle.",
+      "sources": [
+        "os_bio_4_5"
+      ]
+    },
+    {
+      "id": "2a.q.bacteria_keep_swimming",
+      "topic": "cytoskeleton",
+      "subtopic": "Cilia and flagella",
+      "prompt": "A drug prevents tubulin from forming microtubules. Swimming single-celled eukaryotes that lose their flagella in the drug can't grow new ones. Bacteria that lose their flagella in the same drug grow them back. The drug enters both kinds of cell. What does this suggest?",
+      "options": {
+        "a": "Bacterial flagella are thicker, so the drug can't break them",
+        "b": "Bacteria use actin and myosin to swim",
+        "c": "Bacterial flagella aren't built from microtubules",
+        "d": "Bacteria swim with cilia when flagella are missing"
+      },
+      "key": "c",
+      "hint": "Compare what each kind of cell needs in order to build the same-named part.",
+      "explanation": "Flagella in eukaryotes are built around microtubules, so blocking microtubules stops new ones from growing. Bacterial flagella share the name but have a different structure, so the drug has no effect on them. Thickness wouldn't matter here, because the drug stops new parts from forming and doesn't break old ones.",
+      "sources": [
+        "os_bio_4_5"
+      ]
+    },
+    {
+      "id": "2a.q.snaps_back_slowly",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Elastic fibers",
+      "prompt": "A strip of ligament is treated with an enzyme that digests only elastin. The strip is pulled gently and then let go. How will it differ from an untreated strip?",
+      "options": {
+        "a": "It tears at once, because elastin gives it most of its strength",
+        "b": "It can't be pulled longer at all, because its fibers are locked",
+        "c": "It dries out, because elastin holds water in the matrix",
+        "d": "It stays longer, because it returns poorly to its first length"
+      },
+      "key": "d",
+      "hint": "What does each kind of fiber in the matrix do, and which kind is still there?",
+      "explanation": "After being stretched, elastin goes back to its original shape and pulls the tissue back with it. Without it, the strip stays stretched. The collagen is untouched, and collagen is what gives a ligament its tensile strength, so the strip shouldn't tear under a gentle pull.",
+      "sources": [
+        "os_ap_4_3"
+      ]
+    },
+    {
+      "id": "2a.q.full_and_empty",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Classifying epithelium",
+      "prompt": "Two slides come from the same place in one organ. On slide 1, the epithelium looks thick, with many layers and rounded surface cells. On slide 2, it looks thin, with fewer layers and flat surface cells. No cells were lost between the two. Which organ is this, and what changed?",
+      "options": {
+        "a": "The skin, which dried out before slide 2 was made",
+        "b": "The intestine, which was absorbing food on slide 2",
+        "c": "The bladder, which was stretched by urine on slide 2",
+        "d": "The lungs, which were filled with air on slide 1"
+      },
+      "key": "c",
+      "hint": "What could flatten the same set of cells without removing any of them?",
+      "explanation": "The bladder is lined with transitional epithelium. As the organ fills, the surface cells flatten and the lining looks thinner. When it empties, the cells become rounded and seem to pile up again. The lungs' air sacs and the intestine have a single layer of cells, so they wouldn't show many layers on slide 1.",
+      "sources": [
+        "os_ap_4_2"
+      ]
+    },
+    {
+      "id": "2a.q.burst_to_release",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Glands",
+      "prompt": "A drug stops cells in the skin from dividing. Over the next weeks, the sebaceous glands release less and less oil, while the eccrine sweat glands release a normal amount of sweat. Which difference between the glands best explains this?",
+      "options": {
+        "a": "Oil cells burst to release their product, but sweat cells stay whole",
+        "b": "Oil cells release their product into the blood, but sweat cells use a duct",
+        "c": "Oil cells make a protein, but sweat cells release only water and salt",
+        "d": "Oil cells need a nerve signal to work, but sweat cells need a hormone"
+      },
+      "key": "a",
+      "hint": "Which gland would keep needing new cells just to go on working?",
+      "explanation": "Each oil cell fills up, bursts and is lost as it releases its oil, so the gland depends on new cells to take its place. With division stopped, the supply runs out. Eccrine sweat cells move ions into the gland, and water follows by osmosis. The cells survive, so they can keep going. Both kinds of gland release their product through ducts, not into the blood.",
+      "sources": [
+        "os_ap_4_2"
+      ]
+    },
+    {
+      "id": "2a.q.lighter_cartilage",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Ground substance",
+      "prompt": "A slice of cartilage is treated with an enzyme that removes the polysaccharide branches from its proteoglycans. The collagen isn't changed and the cells stay alive. The slice soon weighs much less. What most likely left it?",
+      "options": {
+        "a": "Fat",
+        "b": "Water",
+        "c": "Calcium salts",
+        "d": "Red blood cells"
+      },
+      "key": "b",
+      "hint": "What does a proteoglycan do for the matrix around it?",
+      "explanation": "Proteoglycans are proteins with polysaccharide branches, and they attract and trap water. Without the branches, the matrix can't hold as much water, so the slice gets lighter. Calcium salts make up the hard matrix of bone, and cartilage has no blood vessels to hold red blood cells.",
+      "sources": [
+        "os_ap_4_3"
+      ]
+    },
+    {
+      "id": "2a.q.warm_fat",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Adipose tissue",
+      "prompt": "Fat cells of two types are given the same fuel and kept at 20 °C. Type 1 cells break down fat at a rate of 100 units, make 10 units of ATP, and warm their dish by 2 °C. Type 2 cells break down fat at a rate of 10 units, make 9 units of ATP, and don't warm their dish. What would you expect to see inside type 1 cells?",
+      "options": {
+        "a": "One large fat droplet and few mitochondria",
+        "b": "One large fat droplet and no nucleus",
+        "c": "Many small fat droplets and few mitochondria",
+        "d": "Many small fat droplets and many mitochondria"
+      },
+      "key": "d",
+      "hint": "Compare ATP made with fat used. Where did the rest of the energy go in type 1 cells?",
+      "explanation": "Type 1 cells burn a lot of fat but make little ATP for it, and the energy comes out as heat. That describes brown fat, which keeps its lipid in many droplets and is rich in mitochondria. White fat, like type 2, stores lipid in one large droplet and is much less active. Few mitochondria wouldn't fit such fast fat use.",
+      "sources": [
+        "os_ap_4_3"
       ]
     }
   ]

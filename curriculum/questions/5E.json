@@ -77,6 +77,46 @@
       "id": "os_chem_16_4",
       "title": "Chemistry 2e, 16.4 Free Energy",
       "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
+    },
+    {
+      "id": "os_chem_10_4",
+      "title": "Chemistry 2e, 10.4 Phase Diagrams",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams"
+    },
+    {
+      "id": "os_chem_5_2",
+      "title": "Chemistry 2e, 5.2 Calorimetry",
+      "url": "https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry"
+    },
+    {
+      "id": "os_phys_14_7",
+      "title": "College Physics 2e, 14.7 Radiation",
+      "url": "https://openstax.org/books/college-physics-2e/pages/14-7-radiation"
+    },
+    {
+      "id": "os_phys_15_6",
+      "title": "College Physics 2e, 15.6 Entropy and the Second Law of Thermodynamics: Disorder and the Unavailability of Energy",
+      "url": "https://openstax.org/books/college-physics-2e/pages/15-6-entropy-and-the-second-law-of-thermodynamics-disorder-and-the-unavailability-of-energy"
+    },
+    {
+      "id": "os_chem_12_1",
+      "title": "Chemistry 2e, 12.1 Chemical Reaction Rates",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-1-chemical-reaction-rates"
+    },
+    {
+      "id": "os_chem_12_5",
+      "title": "Chemistry 2e, 12.5 Collision Theory",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory"
+    },
+    {
+      "id": "os_chem_13_1",
+      "title": "Chemistry 2e, 13.1 Chemical Equilibria",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-1-chemical-equilibria"
+    },
+    {
+      "id": "os_chem_13_4",
+      "title": "Chemistry 2e, 13.4 Equilibrium Calculations",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-4-equilibrium-calculations"
     }
   ],
   "questions": [
@@ -175,6 +215,96 @@
       ]
     },
     {
+      "id": "5e.q.solid_warmed_at_low_pressure",
+      "topic": "thermodynamics",
+      "subtopic": "Phase diagrams",
+      "prompt": "A compound's triple point is at −20 °C and 3.0 atm. Solid compound at −60 °C is warmed slowly to room temperature at a pressure of 1.0 atm. What happens to it?",
+      "options": {
+        "a": "It melts at −20 °C and boils at a higher temperature",
+        "b": "It melts below −20 °C, because the pressure is low",
+        "c": "It turns straight into a gas without melting",
+        "d": "It stays solid until the pressure is raised to 3.0 atm"
+      },
+      "key": "c",
+      "hint": "At which pressures can the liquid exist at all?",
+      "explanation": "The triple point is the lowest pressure at which the liquid can exist. At 1.0 atm, below 3.0 atm, there is no liquid region to pass through, so warming takes the solid directly to gas. This is sublimation, which dry ice shows in ordinary air. Melting at −20 °C would need the pressure to be at the triple point.",
+      "sources": [
+        "os_chem_10_4"
+      ]
+    },
+    {
+      "id": "5e.q.metal_against_water",
+      "topic": "thermodynamics",
+      "subtopic": "Calorimetry",
+      "prompt": "Equal masses of a metal at 90 °C and water at 20 °C are put together in an insulated cup. Both settle at 30 °C. How does the metal's specific heat compare with that of water?",
+      "options": {
+        "a": "It is one-sixth as large",
+        "b": "It is one-seventh as large",
+        "c": "It is one-ninth as large",
+        "d": "It is six times as large"
+      },
+      "key": "a",
+      "hint": "The heat the water gains equals the heat the metal loses. By how many degrees does each one change?",
+      "explanation": "The water warms by 10 °C and the metal cools by 60 °C, and the heat that moves is the same for both. With equal masses, the metal changes six times as much in temperature, so its specific heat is one-sixth of water's. One-ninth comes from using the metal's starting temperature, 90 °C, in place of its change. One-seventh uses the 70 °C gap between the two at the start.",
+      "sources": [
+        "os_chem_5_2"
+      ]
+    },
+    {
+      "id": "5e.q.around_the_triangle",
+      "topic": "thermodynamics",
+      "subtopic": "Work on a pressure-volume graph",
+      "prompt": "On a graph of pressure against volume, a gas follows a triangle. It expands from 2.0 L to 6.0 L at 300 kPa, then cools at constant volume to 100 kPa. It returns to its starting state along a straight line. What is the net work done by the gas in one cycle? (1 kPa·L = 1 J)",
+      "options": {
+        "a": "400 J",
+        "b": "800 J",
+        "c": "1,200 J",
+        "d": "2,000 J"
+      },
+      "key": "a",
+      "hint": "On which sides of the triangle does the volume change? What is the average pressure along the sloping side?",
+      "explanation": "The expansion does 300 × 4.0 = 1,200 J of work. On the way back the pressure averages 200 kPa, so 200 × 4.0 = 800 J of work is done on the gas. The vertical side involves no work, because the volume doesn't change. The net is 1,200 − 800 = 400 J, the area inside the triangle. Adding the two gives 2,000 J, but the second has the opposite sign.",
+      "sources": [
+        "os_phys_15_2"
+      ]
+    },
+    {
+      "id": "5e.q.glowing_twice_as_hot",
+      "topic": "thermodynamics",
+      "subtopic": "Heat transfer by radiation",
+      "prompt": "A metal plate is heated from 27 °C to 327 °C. Its surface area and emissivity don't change. By what factor does the power it radiates increase?",
+      "options": {
+        "a": "2",
+        "b": "12",
+        "c": "16",
+        "d": "21,000"
+      },
+      "key": "c",
+      "hint": "Which temperature scale does the radiation law use, and how strongly does the power depend on temperature?",
+      "explanation": "Radiated power depends on T⁴, with T in kelvins. The plate goes from 300 K to 600 K, which doubles T, so the power rises by 2⁴ = 16 times. The factor 12 compares the Celsius numbers, and raising that to the fourth power gives about 21,000. Celsius ratios have no physical meaning here.",
+      "sources": [
+        "os_phys_14_7"
+      ]
+    },
+    {
+      "id": "5e.q.how_cold_is_the_second_block",
+      "topic": "thermodynamics",
+      "subtopic": "Entropy and heat flow",
+      "prompt": "A block at 400 K passes 1,200 J of heat to a second block. Both are so large that their temperatures hardly change. Together, the entropy of the two blocks rises by 1.0 J/K. What is the temperature of the second block?",
+      "options": {
+        "a": "100 K",
+        "b": "200 K",
+        "c": "300 K",
+        "d": "350 K"
+      },
+      "key": "c",
+      "hint": "Work out the entropy change of the 400 K block first. What must the second block gain to give the stated total?",
+      "explanation": "The first block loses 1,200/400 = 3.0 J/K. For the total to rise by 1.0 J/K, the second block must gain 4.0 J/K, so its temperature is 1,200/4.0 = 300 K. The same heat counts for more entropy at a lower temperature, which is why heat flows from hot to cold on its own. At 200 K the second block would gain 6.0 J/K, and the total would rise by 3.0 J/K.",
+      "sources": [
+        "os_phys_15_6"
+      ]
+    },
+    {
       "id": "5e.q.initial_rates",
       "topic": "reaction_kinetics",
       "subtopic": "Rate laws from data",
@@ -262,6 +392,98 @@
       "explanation": "At low temperature the reactions hardly reverse, so the product that forms faster dominates. Warming lets the mixture reach equilibrium, where the more stable product dominates. If P were also more stable under the warm conditions, warming wouldn't turn it into Q.",
       "sources": [
         "os_org_14_3"
+      ]
+    },
+    {
+      "id": "5e.q.product_forms_faster",
+      "topic": "reaction_kinetics",
+      "subtopic": "Rates and coefficients",
+      "prompt": "In the reaction 2 X + Y → 3 Z, X is being used up at 0.040 M/s. How fast is Z forming at that moment?",
+      "options": {
+        "a": "0.013 M/s",
+        "b": "0.027 M/s",
+        "c": "0.040 M/s",
+        "d": "0.060 M/s"
+      },
+      "key": "d",
+      "hint": "For every 2 mol of X that disappear, how much Z appears?",
+      "explanation": "The equation makes 3 mol of Z for every 2 mol of X, so Z forms at 0.040 × 3/2 = 0.060 M/s. Turning the ratio over gives 0.027. The coefficients tell how the rates compare with one another. They don't give the orders in the rate law.",
+      "sources": [
+        "os_chem_12_1"
+      ]
+    },
+    {
+      "id": "5e.q.half_life_that_grows",
+      "topic": "reaction_kinetics",
+      "subtopic": "Finding the order from data",
+      "prompt": "The concentration of a single reactant is 0.80 M at the start, 0.40 M after 10 minutes and 0.20 M after 30 minutes. What is the order of the reaction?",
+      "options": {
+        "a": "Zero order, because the same amount is lost every minute",
+        "b": "First order, because the concentration halves each time",
+        "c": "Second order, because halving again took twice as long",
+        "d": "Third order, because the reaction takes 30 minutes"
+      },
+      "key": "c",
+      "hint": "Read off the first two half-lives from the data. How does the half-life depend on concentration for each order?",
+      "explanation": "The first halving took 10 minutes and the second took 20. In a first-order reaction every halving takes the same time, so that is ruled out. In a second-order reaction the half-life is inversely proportional to the starting concentration, so it doubles when the concentration is halved. In a zero-order reaction the half-life would get shorter.",
+      "sources": [
+        "os_chem_12_4"
+      ]
+    },
+    {
+      "id": "5e.q.small_warming_big_effect",
+      "topic": "reaction_kinetics",
+      "subtopic": "Temperature and collisions",
+      "prompt": "Warming a reaction from 300 K to 310 K raises the average kinetic energy of the molecules by about 3%, but the rate doubles. What best explains the size of the effect?",
+      "options": {
+        "a": "Many more molecules now have energy above the barrier",
+        "b": "The molecules collide twice as often at 310 K",
+        "c": "The activation energy falls to half its value at 310 K",
+        "d": "The products become much more stable at 310 K"
+      },
+      "key": "a",
+      "hint": "Only some collisions lead to reaction. Which molecules are they, and where do they sit in the spread of energies?",
+      "explanation": "Only collisions with at least the activation energy can react, and those come from the small group of fastest molecules. A slight shift in the whole spread of energies greatly enlarges that group. Molecules do move a little faster and collide more often, but only by a few percent. Warming doesn't change the activation energy.",
+      "sources": [
+        "os_chem_12_5"
+      ]
+    },
+    {
+      "id": "5e.q.made_or_returned",
+      "topic": "reaction_kinetics",
+      "subtopic": "Intermediates and catalysts",
+      "prompt": "A mechanism has two steps. Step 1: A + M → AM. Step 2: AM + B → AB + M. What roles do M and AM play?",
+      "options": {
+        "a": "M is a catalyst, and AM is an intermediate",
+        "b": "M is an intermediate, and AM is a catalyst",
+        "c": "Both are intermediates, since neither is in the overall equation",
+        "d": "Both are catalysts, since neither is in the overall equation"
+      },
+      "key": "a",
+      "hint": "For each one, ask whether it is there at the start, and whether it is there at the end.",
+      "explanation": "M is present before the reaction, is used in the first step and is given back in the second, so it is a catalyst. AM is made in the first step and used up in the second, so it is an intermediate. Neither appears in the overall equation, A + B → AB, so the overall equation alone can't tell them apart. The order in which each is made and used can.",
+      "sources": [
+        "os_chem_12_6",
+        "os_chem_12_7"
+      ]
+    },
+    {
+      "id": "5e.q.two_peaks_on_the_diagram",
+      "topic": "reaction_kinetics",
+      "subtopic": "Reading an energy diagram",
+      "prompt": "A reaction has two steps. On its energy diagram the reactants are at 20 kJ/mol, the first peak at 95, the intermediate at 60, the second peak at 80 and the products at 50. Which step is slow in the forward direction, and what is ΔH?",
+      "options": {
+        "a": "Step 1, and ΔH = +75 kJ/mol",
+        "b": "Step 1, and ΔH = +30 kJ/mol",
+        "c": "Step 2, and ΔH = +30 kJ/mol",
+        "d": "Step 2, and ΔH = −10 kJ/mol"
+      },
+      "key": "b",
+      "hint": "How high is the climb at the start of each step? Which two levels does ΔH compare?",
+      "explanation": "The first step climbs from 20 to 95, which is 75 kJ/mol. The second climbs from 60 to 80, only 20 kJ/mol, so step 1 is slow. ΔH compares the products with the reactants, 50 − 20 = +30 kJ/mol, and doesn't depend on the peaks. The value +75 is the activation energy, and −10 compares the products with the intermediate.",
+      "sources": [
+        "os_chem_12_7",
+        "os_chem_12_6"
       ]
     },
     {
@@ -354,6 +576,96 @@
       "explanation": "ΔG = ΔG° + RT ln Q. Since Q is 10⁻², RT ln Q = −2 × 5.7 = −11.4 kJ/mol, and ΔG = 5.7 − 11.4 = −5.7 kJ/mol. The reaction runs forward in the cell even though ΔG° is positive, because the product is kept so low. The value +5.7 would apply only if the ratio were 1.",
       "sources": [
         "os_chem_16_4"
+      ]
+    },
+    {
+      "id": "5e.q.labeled_molecules_at_equilibrium",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Dynamic equilibrium",
+      "prompt": "A sealed flask of X ⇌ Y is at equilibrium with similar amounts of X and Y. On average, a molecule of X turns into Y within a minute. Some of the X is swapped for X that carries a heavy isotope, which doesn't affect the reaction. Where is the isotope an hour later?",
+      "options": {
+        "a": "In both X and Y, because both reactions are still going",
+        "b": "Only in Y, because X keeps on turning into Y for the hour",
+        "c": "Only in X, because the reaction stopped at equilibrium",
+        "d": "In both X and Y, because the flask left equilibrium"
+      },
+      "key": "a",
+      "hint": "The amounts of X and Y don't change at equilibrium. Does that mean that individual molecules don't?",
+      "explanation": "At equilibrium the forward and reverse reactions keep running at equal rates. Some labeled X therefore becomes Y, and some of that turns back, until the label is spread between the two. The concentrations never changed, so the flask is still at equilibrium. The amounts stay constant, but the molecules don't stay put.",
+      "sources": [
+        "os_chem_13_1"
+      ]
+    },
+    {
+      "id": "5e.q.finding_k_from_one_reading",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Working with K",
+      "prompt": "A flask starts with 1.00 M A and no B. The reaction A ⇌ 2 B reaches equilibrium when B is 0.40 M. What is Kc?",
+      "options": {
+        "a": "0.16",
+        "b": "0.20",
+        "c": "0.27",
+        "d": "0.50"
+      },
+      "key": "b",
+      "hint": "How much A had to react to make that much B? How much A is left?",
+      "explanation": "Making 0.40 M of B uses 0.20 M of A, which leaves 0.80 M. So Kc = (0.40)²/0.80 = 0.20. Taking away 0.40 instead of 0.20 leaves 0.60 M and gives 0.27. Forgetting to square B gives 0.50, and using the starting 1.00 M gives 0.16.",
+      "sources": [
+        "os_chem_13_4"
+      ]
+    },
+    {
+      "id": "5e.q.more_of_one_reactant",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Adding a reactant",
+      "prompt": "A + B ⇌ C is at equilibrium in solution. Extra A is added, and the mixture settles again at the same temperature. Compared with the first equilibrium, how have [B], [C] and K changed?",
+      "options": {
+        "a": "[B] is lower, [C] is higher, and K is larger",
+        "b": "[B] is lower, [C] is higher, and K is the same",
+        "c": "[B] is the same, [C] is higher, and K is larger",
+        "d": "[B] is higher, [C] is lower, and K is the same"
+      },
+      "key": "b",
+      "hint": "Just after A is added, is Q above or below K? What must react for the mixture to get back?",
+      "explanation": "Adding A makes Q smaller than K, so A and B react to form more C. That uses up some B, so [B] falls and [C] rises. The ratio [C]/([A][B]) returns to the same K, because K depends only on temperature. Having more product doesn't mean a larger K: [A] is also higher than before, which balances the ratio.",
+      "sources": [
+        "os_chem_13_3"
+      ]
+    },
+    {
+      "id": "5e.q.free_energy_from_k",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Free energy and K",
+      "prompt": "A reaction has K = 1.0 × 10⁻³ at 25 °C. What is ΔG° for it? Use RT ln 10 = 5.7 kJ/mol.",
+      "options": {
+        "a": "−17 kJ/mol",
+        "b": "−1.9 kJ/mol",
+        "c": "+1.9 kJ/mol",
+        "d": "+17 kJ/mol"
+      },
+      "key": "d",
+      "hint": "With K below 1, which side is favored under standard conditions? What sign does that give ΔG°?",
+      "explanation": "ΔG° = −RT ln K. Since K is 10⁻³, ln K is −3 × ln 10, so ΔG° = +3 × 5.7 = +17 kJ/mol. A K below 1 means that reactants are favored when everything starts at standard concentrations, which matches a positive sign. Losing track of the two minus signs gives −17, and dividing by 3 gives 1.9.",
+      "sources": [
+        "os_chem_16_4"
+      ]
+    },
+    {
+      "id": "5e.q.four_times_as_concentrated",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Reactions that barely proceed",
+      "prompt": "X ⇌ Y + Z has a very small K, 4.0 × 10⁻⁸. One flask starts with 0.010 M X, and a second starts with 0.040 M X. How does [Y] at equilibrium in the second flask compare with the first?",
+      "options": {
+        "a": "The same, because K is the same",
+        "b": "2 times as large",
+        "c": "4 times as large",
+        "d": "16 times as large"
+      },
+      "key": "b",
+      "hint": "Call the amount of Y that forms x. What can you ignore when K is this small, and where does x appear in the expression for K?",
+      "explanation": "So little X reacts that [X] stays near its starting value C. With [Y] = [Z] = x, K = x²/C, so x = √(KC). Four times the starting concentration gives √4 = 2 times as much Y: 2.0 × 10⁻⁵ M in the first flask and 4.0 × 10⁻⁵ M in the second. K is the same in both, but that fixes a ratio and not [Y] itself.",
+      "sources": [
+        "os_chem_13_4"
       ]
     }
   ]

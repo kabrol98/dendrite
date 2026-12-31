@@ -127,6 +127,66 @@
       "id": "os_phys_29_3",
       "title": "College Physics 2e, 29.3 Photon Energies and the Electromagnetic Spectrum",
       "url": "https://openstax.org/books/college-physics-2e/pages/29-3-photon-energies-and-the-electromagnetic-spectrum"
+    },
+    {
+      "id": "os_phys_16_8",
+      "title": "College Physics 2e, 16.8 Forced Oscillations and Resonance",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-8-forced-oscillations-and-resonance"
+    },
+    {
+      "id": "os_phys_18_5",
+      "title": "College Physics 2e, 18.5 Electric Field Lines: Multiple Charges",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-5-electric-field-lines-multiple-charges"
+    },
+    {
+      "id": "os_phys_26_3",
+      "title": "College Physics 2e, 26.3 Color and Color Vision",
+      "url": "https://openstax.org/books/college-physics-2e/pages/26-3-color-and-color-vision"
+    },
+    {
+      "id": "os_phys_27_4",
+      "title": "College Physics 2e, 27.4 Multiple Slit Diffraction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/27-4-multiple-slit-diffraction"
+    },
+    {
+      "id": "os_phys_27_7",
+      "title": "College Physics 2e, 27.7 Thin Film Interference",
+      "url": "https://openstax.org/books/college-physics-2e/pages/27-7-thin-film-interference"
+    },
+    {
+      "id": "os_org_14_7",
+      "title": "Organic Chemistry, 14.7 Ultraviolet Spectroscopy",
+      "url": "https://openstax.org/books/organic-chemistry/pages/14-7-ultraviolet-spectroscopy"
+    },
+    {
+      "id": "os_org_14_9",
+      "title": "Organic Chemistry, 14.9 Conjugation, Color, and the Chemistry of Vision",
+      "url": "https://openstax.org/books/organic-chemistry/pages/14-9-conjugation-color-and-the-chemistry-of-vision"
+    },
+    {
+      "id": "os_phys_25_2",
+      "title": "College Physics 2e, 25.2 The Law of Reflection",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-2-the-law-of-reflection"
+    },
+    {
+      "id": "os_phys_26_6",
+      "title": "College Physics 2e, 26.6 Aberrations",
+      "url": "https://openstax.org/books/college-physics-2e/pages/26-6-aberrations"
+    },
+    {
+      "id": "os_phys_25_5",
+      "title": "College Physics 2e, 25.5 Dispersion: The Rainbow and Prisms",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-5-dispersion-the-rainbow-and-prisms"
+    },
+    {
+      "id": "os_phys_26_1",
+      "title": "College Physics 2e, 26.1 Physics of the Eye",
+      "url": "https://openstax.org/books/college-physics-2e/pages/26-1-physics-of-the-eye"
+    },
+    {
+      "id": "os_phys_26_4",
+      "title": "College Physics 2e, 26.4 Microscopes",
+      "url": "https://openstax.org/books/college-physics-2e/pages/26-4-microscopes"
     }
   ],
   "questions": [
@@ -497,6 +557,373 @@
       "explanation": "This eye is nearsighted: it focuses distant light in front of the retina, so it needs a diverging lens. The lens must make a distant object appear at 50 cm, which takes a focal length of −0.50 m and a power of 1/(−0.50 m) = −2.0 D. The value −0.50 is the focal length in meters, not the power. A converging lens would focus the light even farther in front.",
       "sources": [
         "os_phys_26_2",
+        "os_phys_25_6"
+      ]
+    },
+    {
+      "id": "4d.q.echo_time_to_depth",
+      "topic": "sound",
+      "subtopic": "Echo timing",
+      "prompt": "An ultrasound probe on the skin sends out a pulse, and an echo from an organ's surface returns 40 μs later. Sound travels at 1500 m/s in the tissue. How deep is the surface?",
+      "options": {
+        "a": "1.5 cm",
+        "b": "3.0 cm",
+        "c": "6.0 cm",
+        "d": "12 cm"
+      },
+      "key": "b",
+      "hint": "What path does the sound follow during those 40 μs?",
+      "explanation": "In 40 μs the sound travels 1500 × 40 × 10⁻⁶ = 0.060 m. That distance covers the way down and the way back, so the surface is half as deep, 0.030 m or 3.0 cm. The value 6.0 cm is the whole round trip.",
+      "sources": [
+        "os_phys_17_7"
+      ]
+    },
+    {
+      "id": "4d.q.jet_over_two_hikers",
+      "topic": "sound",
+      "subtopic": "Shock waves",
+      "prompt": "A jet flies level at a steady speed well above the speed of sound. It passes over one hiker, and later over a second hiker several kilometers farther on. Who hears a sonic boom?",
+      "options": {
+        "a": "Neither hiker, because the jet's speed isn't changing",
+        "b": "Only the hiker nearest to where the jet broke the sound barrier",
+        "c": "Both hikers, each just before the jet is overhead",
+        "d": "Both hikers, each soon after the jet is overhead"
+      },
+      "key": "d",
+      "hint": "Is the shock wave a single event, or does it travel along with the jet? Where is it relative to the jet?",
+      "explanation": "While a jet moves faster than sound, its sound waves keep piling up into a cone that trails behind it. The cone sweeps along the ground with the jet, so each hiker hears a boom when it arrives, after the jet has gone by. The boom isn't a one-time event at the moment the jet passes the speed of sound. No sound can arrive ahead of the jet, because the jet outruns it.",
+      "sources": [
+        "os_phys_17_4"
+      ]
+    },
+    {
+      "id": "4d.q.next_note_from_a_bottle",
+      "topic": "sound",
+      "subtopic": "Harmonics of a closed tube",
+      "prompt": "A tube closed at one end and open at the other has a lowest resonant frequency of 170 Hz. What is the next higher frequency at which the air in it resonates?",
+      "options": {
+        "a": "255 Hz",
+        "b": "340 Hz",
+        "c": "510 Hz",
+        "d": "680 Hz"
+      },
+      "key": "c",
+      "hint": "Sketch the lowest pattern: still air at the closed end, most motion at the open end. What is the next pattern that fits those ends?",
+      "explanation": "The lowest pattern fits one quarter of a wavelength in the tube. The next one that is still at the closed end and moves most at the open end fits three quarters. Its wavelength is one third as long, so its frequency is 3 × 170 = 510 Hz. The value 340 Hz would fit half a wavelength, which needs both ends to be alike.",
+      "sources": [
+        "os_phys_17_5"
+      ]
+    },
+    {
+      "id": "4d.q.two_resonance_curves",
+      "topic": "sound",
+      "subtopic": "Damping and resonance",
+      "prompt": "Oscillators J and K have the same natural frequency and are driven by equal forces at many different frequencies. On a graph of amplitude against driving frequency, J makes a tall, narrow peak, and K makes a low, wide one. How do they differ?",
+      "options": {
+        "a": "J is more heavily damped, so more energy builds up in it",
+        "b": "J is more heavily damped, so it responds to more frequencies",
+        "c": "K is more heavily damped, so less energy builds up in it",
+        "d": "K is more heavily damped, so it responds to fewer frequencies"
+      },
+      "key": "c",
+      "hint": "What does damping do to the energy of an oscillator? What would that do to the largest swing it can reach?",
+      "explanation": "Damping removes energy from an oscillator, so a heavily damped one can't build up a large amplitude, even at its natural frequency. Its peak is low. It is also wide, which means that it responds, though weakly, over a broader range of frequencies. A tall, narrow peak is the sign of light damping.",
+      "sources": [
+        "os_phys_16_8"
+      ]
+    },
+    {
+      "id": "4d.q.ten_times_farther_from_a_horn",
+      "topic": "sound",
+      "subtopic": "Sound level and distance",
+      "prompt": "A small horn in an open field sends sound out equally in all directions, with no echoes or absorption. The sound level is 80 dB at 5.0 m. What is it at 50 m?",
+      "options": {
+        "a": "8 dB",
+        "b": "60 dB",
+        "c": "70 dB",
+        "d": "78 dB"
+      },
+      "key": "b",
+      "hint": "By what factor does the intensity change over that distance? Turn the factor into decibels as a separate step.",
+      "explanation": "The sound spreads over a sphere whose area grows with the square of distance. At 10 times the distance, the intensity is 1/100 as large. Each factor of 10 is 10 dB, so the level drops by 20 dB, to 60 dB. The value 70 dB has the intensity falling in proportion to distance, and 8 dB divides the level itself by 10.",
+      "sources": [
+        "os_phys_17_4",
+        "os_phys_18_5",
+        "os_phys_17_3"
+      ]
+    },
+    {
+      "id": "4d.q.red_letters_in_red_light",
+      "topic": "light",
+      "subtopic": "Color of objects",
+      "prompt": "Letters in bright, pure red ink are printed on a white page. In a room lit only by pure red light, how is the page most likely to look?",
+      "options": {
+        "a": "The letters can hardly be seen, because letters and page both reflect red",
+        "b": "The letters look black on a red page, because red ink absorbs red light",
+        "c": "The letters look red on a white page, because each keeps its own color",
+        "d": "The letters look white on a red page, because red ink reflects the most light"
+      },
+      "key": "a",
+      "hint": "What does red ink do to red light? What does white paper do to it?",
+      "explanation": "Bright red ink looks red because it reflects most red light and absorbs the other colors. White paper reflects every color that reaches it, and here only red does. Both send red light to the eye, so there is little contrast between them. Letters in pure blue ink would look black, because they would absorb the red light.",
+      "sources": [
+        "os_phys_26_3"
+      ]
+    },
+    {
+      "id": "4d.q.counting_laser_photons",
+      "topic": "light",
+      "subtopic": "Photon energy and power",
+      "prompt": "A red laser (660 nm) and a violet laser (440 nm) each give out 1.0 mW of light. How does the number of photons that the red laser emits each second compare with the violet laser's?",
+      "options": {
+        "a": "0.67 times as many",
+        "b": "The same number",
+        "c": "1.5 times as many",
+        "d": "2.25 times as many"
+      },
+      "key": "c",
+      "hint": "Both beams deliver energy at the same rate. Which one delivers it in smaller packets?",
+      "explanation": "Photon energy is hc/λ, so a red photon carries 440/660, or two thirds, of the energy of a violet photon. To deliver the same energy each second, the red laser must emit 660/440 = 1.5 times as many photons. The value 0.67 is the ratio of the photon energies. Equal power doesn't mean equal numbers of photons.",
+      "sources": [
+        "os_phys_29_3"
+      ]
+    },
+    {
+      "id": "4d.q.many_slits_for_two",
+      "topic": "light",
+      "subtopic": "Diffraction gratings",
+      "prompt": "Light of one color passes through two narrow slits and makes bright lines on a distant screen. The pair is replaced by hundreds of slits with the same spacing between neighbors. What happens to the bright lines?",
+      "options": {
+        "a": "They move farther apart and become wider",
+        "b": "They move closer together and become narrower",
+        "c": "They stay in the same places and become wider",
+        "d": "They stay in the same places and become narrower"
+      },
+      "key": "d",
+      "hint": "What has to be true of neighboring slits at a bright line? Now ask what the extra slits do just beside that line.",
+      "explanation": "A bright line appears where light from neighboring slits differs in path by a whole number of wavelengths. The spacing and the wavelength haven't changed, so the lines stay where they were. With many slits, a tiny step to either side is enough for light from the different slits to cancel, so each line is narrower. Only a new spacing or wavelength would move the lines.",
+      "sources": [
+        "os_phys_27_4"
+      ]
+    },
+    {
+      "id": "4d.q.head_tilted_at_the_lake",
+      "topic": "light",
+      "subtopic": "Polarization by reflection",
+      "prompt": "A person at a lake wears polarizing sunglasses that cut most of the glare from the water. When the person tips their head 90° to one side, the glare comes back. Which is the best explanation?",
+      "options": {
+        "a": "Glare is unpolarized, and the filters' axis is vertical when the head is upright",
+        "b": "Glare is mostly vertically polarized, and the filters' axis is horizontal when the head is upright",
+        "c": "Glare is mostly horizontally polarized, and the filters' axis is vertical when the head is upright",
+        "d": "Glare is mostly horizontally polarized, and the filters' axis is horizontal when the head is upright"
+      },
+      "key": "c",
+      "hint": "Would turning a filter change anything if the light had no preferred direction? Which way does light reflected from a level surface tend to be polarized?",
+      "explanation": "Light reflected from a level surface is mostly horizontally polarized. An upright filter with a vertical axis blocks most of it. Tipping the head turns the axis to horizontal, in line with the glare, so the glare gets through. If the glare were unpolarized, turning the filter would make no difference to its brightness.",
+      "sources": [
+        "os_phys_27_8"
+      ]
+    },
+    {
+      "id": "4d.q.film_moved_onto_glass",
+      "topic": "light",
+      "subtopic": "Thin-film interference",
+      "prompt": "A thin clear film in air strongly reflects 560 nm light that hits it straight on. The same film, with the same thickness, is then laid on glass that has a higher index of refraction than the film. There, the waves reflected from the film's two surfaces are about equally strong. How well is 560 nm light reflected from the film now?",
+      "options": {
+        "a": "Weakly, because reflection at the back of the film now inverts the wave",
+        "b": "Strongly, because the light travels just as far in the film",
+        "c": "Strongly, because the glass reflects extra light",
+        "d": "Weakly, because reflection at the front of the film now inverts the wave"
+      },
+      "key": "a",
+      "hint": "At each surface, ask whether the light is meeting a higher or a lower index. Which surface has changed?",
+      "explanation": "A wave is inverted when it reflects from a material with a higher index. In air, that happens only at the front of the film, and the extra path through the film brings the two reflections back into step. On glass, the back reflection is inverted as well. The path is the same as before, but the extra flip puts the two waves out of step, so they mostly cancel. The front surface still inverts the light, as it did in air.",
+      "sources": [
+        "os_phys_27_7"
+      ]
+    },
+    {
+      "id": "4d.q.two_alcohol_samples",
+      "topic": "spectroscopy",
+      "subtopic": "Fingerprint region",
+      "prompt": "Two pure liquids both show a broad infrared band near 3400 cm⁻¹ and the same bands just below 3000 cm⁻¹. Between 1500 and 400 cm⁻¹, their many small bands don't match. What is the best conclusion?",
+      "options": {
+        "a": "They are the same alcohol, because the main bands match",
+        "b": "They are different alcohols, because the detailed patterns differ",
+        "c": "One is an alcohol and the other is a ketone, because the low bands differ",
+        "d": "They are the same alcohol at different concentrations, because the small bands differ"
+      },
+      "key": "b",
+      "hint": "Which part of the spectrum tells you what kind of group is present, and which part is special to one compound?",
+      "explanation": "The band near 3400 cm⁻¹ shows that both have an O–H group. The region below 1500 cm⁻¹ depends on the whole molecule and works like a fingerprint, so different patterns there mean different compounds. A ketone would need a strong band near 1700 cm⁻¹. A change in concentration would change how strong the bands are, not where they are.",
+      "sources": [
+        "os_org_12_7",
+        "os_org_12_8"
+      ]
+    },
+    {
+      "id": "4d.q.diluted_before_measuring",
+      "topic": "spectroscopy",
+      "subtopic": "Absorbance and concentration",
+      "prompt": "A dye has a molar absorptivity of 15,000 L/(mol·cm). A solution is too dark to measure, so it is diluted tenfold. The diluted sample has an absorbance of 0.60 in a 1.0 cm cell. What was the concentration of the original solution?",
+      "options": {
+        "a": "4.0 × 10⁻⁶ M",
+        "b": "4.0 × 10⁻⁵ M",
+        "c": "4.0 × 10⁻⁴ M",
+        "d": "4.0 × 10⁻³ M"
+      },
+      "key": "c",
+      "hint": "Absorbance gives the concentration of whatever is in the cell. Which solution was in the cell?",
+      "explanation": "From A = εlc, the solution in the cell had c = 0.60 ÷ (15,000 × 1.0) = 4.0 × 10⁻⁵ M. It had been diluted tenfold, so the original was 10 times as concentrated, 4.0 × 10⁻⁴ M. Stopping at 4.0 × 10⁻⁵ M gives the diluted sample instead.",
+      "sources": [
+        "os_org_14_7"
+      ]
+    },
+    {
+      "id": "4d.q.absorbs_but_colorless",
+      "topic": "spectroscopy",
+      "subtopic": "Absorption and color",
+      "prompt": "A compound absorbs light strongly near 280 nm and hardly at all at longer wavelengths. What color is a solution of it in white light?",
+      "options": {
+        "a": "Colorless, because all of the visible light passes through",
+        "b": "Violet, because it absorbs light close to violet",
+        "c": "Yellow, because the violet light has been removed",
+        "d": "Black, because it absorbs light so strongly"
+      },
+      "key": "a",
+      "hint": "Where does 280 nm lie compared with the range that the eye can see?",
+      "explanation": "Visible light runs from about 400 to 800 nm, so 280 nm is in the ultraviolet. The compound removes light that the eye can't see and lets all of the visible light through, so the solution looks colorless. It would look yellow if it absorbed violet and blue light, between 400 and 500 nm. That usually takes a longer conjugated system.",
+      "sources": [
+        "os_org_14_9"
+      ]
+    },
+    {
+      "id": "4d.q.two_singlets_three_to_two",
+      "topic": "spectroscopy",
+      "subtopic": "Integration",
+      "prompt": "A compound's proton NMR spectrum has only two signals. Both are singlets, and their areas are in the ratio 3 to 2. Which compound is it?",
+      "options": {
+        "a": "Methyl acetate, CH₃COOCH₃",
+        "b": "Dimethoxymethane, CH₃OCH₂OCH₃",
+        "c": "Methyl tert-butyl ether, CH₃OC(CH₃)₃",
+        "d": "1,2-Dimethoxyethane, CH₃OCH₂CH₂OCH₃"
+      },
+      "key": "d",
+      "hint": "Group the protons that are equivalent in each molecule and count them. Does an area ratio give the actual numbers?",
+      "explanation": "Areas show relative numbers of protons. In 1,2-dimethoxyethane, two equivalent CH₃ groups give 6 H and two equivalent CH₂ groups give 4 H, a ratio of 6 to 4, or 3 to 2. Equivalent neighbors don't split each other, so both signals are singlets. Dimethoxymethane looks right because it has a CH₃ and a CH₂, but it has two CH₃ groups for one CH₂, a ratio of 3 to 1.",
+      "sources": [
+        "os_org_13_5",
+        "os_org_13_2"
+      ]
+    },
+    {
+      "id": "4d.q.infrared_and_nmr_together",
+      "topic": "spectroscopy",
+      "subtopic": "Combining spectra",
+      "prompt": "A compound with the formula C₄H₈O has a strong infrared band at 1715 cm⁻¹ and no band near 3400 cm⁻¹. Its proton NMR spectrum shows a singlet for 3 H, a quartet for 2 H and a triplet for 3 H. What is it?",
+      "options": {
+        "a": "2-Butanone",
+        "b": "Butanal",
+        "c": "2-Methylpropanal",
+        "d": "3-Buten-2-ol"
+      },
+      "key": "a",
+      "hint": "What group does the infrared spectrum reveal? Then use the singlet to decide what sits beside that group.",
+      "explanation": "The band at 1715 cm⁻¹ shows a C=O group, and with no O–H band the compound isn't an alcohol. The quartet and triplet together show an ethyl group. The 3 H singlet is a CH₃ with no neighboring protons, so it is attached to the C=O carbon, giving CH₃COCH₂CH₃. Both aldehydes have a C=O too, but each would show a signal for one proton on the C=O carbon and no 3 H singlet.",
+      "sources": [
+        "os_org_12_8",
+        "os_org_13_6"
+      ]
+    },
+    {
+      "id": "4d.q.ray_close_to_the_mirror",
+      "topic": "optics",
+      "subtopic": "Law of reflection",
+      "prompt": "A light ray strikes a flat mirror. The angle between the ray and the surface of the mirror is 25°. The incoming ray and the reflected ray form a V whose point is on the mirror. What is the angle inside the V?",
+      "options": {
+        "a": "25°",
+        "b": "50°",
+        "c": "65°",
+        "d": "130°"
+      },
+      "key": "d",
+      "hint": "From which line are the angles in the law of reflection measured?",
+      "explanation": "Angles of incidence and reflection are measured from the perpendicular to the surface. Here each is 90° − 25° = 65°. The perpendicular runs up the middle of the V, so the angle inside it is 65° + 65° = 130°. The value 50° is twice the angle with the surface. It tells how far the light is turned from its first direction, not the angle inside the V.",
+      "sources": [
+        "os_phys_25_2"
+      ]
+    },
+    {
+      "id": "4d.q.mirror_at_a_blind_corner",
+      "topic": "optics",
+      "subtopic": "Convex mirrors",
+      "prompt": "A sign stands 20 m in front of a convex mirror with a focal length of −20 m. What kind of image does the mirror form?",
+      "options": {
+        "a": "Virtual, 10 m behind the mirror, half as tall as the sign",
+        "b": "Virtual, 20 m behind the mirror, as tall as the sign",
+        "c": "Real, 10 m in front of the mirror, half as tall as the sign",
+        "d": "No image, because the sign is at the focal length"
+      },
+      "key": "a",
+      "hint": "Where is the focal point of a mirror that spreads light out? Keep its sign as you solve for the image distance.",
+      "explanation": "From 1/20 + 1/dᵢ = −1/20, dᵢ = −10 m. The negative sign puts a virtual image behind the mirror, and the magnification −(−10)/20 = +0.5 makes it upright and half as tall. A concave mirror would send out parallel rays from an object at its focal point, but a convex mirror's focal point is behind it, so this sign isn't there.",
+      "sources": [
+        "os_phys_25_7"
+      ]
+    },
+    {
+      "id": "4d.q.colored_edges_through_a_lens",
+      "topic": "optics",
+      "subtopic": "Dispersion in a lens",
+      "prompt": "The glass of a converging lens has an index of refraction of 1.51 for red light and 1.53 for blue light. A beam of white light travels along the axis of the lens, parallel to it. Where do the two colors come to a focus?",
+      "options": {
+        "a": "At the same point, because both start out parallel to the axis",
+        "b": "Blue closer to the lens, because it bends more in the glass",
+        "c": "Red closer to the lens, because it bends more in the glass",
+        "d": "Red closer to the lens, because it travels faster in the glass"
+      },
+      "key": "b",
+      "hint": "Which color slows down more on entering the glass? What does that do to how sharply it bends?",
+      "explanation": "The higher index means that blue light slows more and bends more at each surface, so it crosses the axis closer to the lens. This spreads the colors and leaves fringes around an image. Red light does travel faster in the glass, but that makes it bend less. A curved mirror doesn't have this problem, because the angle of reflection is the same for every color.",
+      "sources": [
+        "os_phys_26_6",
+        "os_phys_25_5"
+      ]
+    },
+    {
+      "id": "4d.q.from_hilltop_to_book",
+      "topic": "optics",
+      "subtopic": "Accommodation",
+      "prompt": "A person looks at a distant hilltop and then down at a book held close to the face. What must happen in the eye to keep the image sharp?",
+      "options": {
+        "a": "The lens gets a longer focal length, and the image distance stays the same",
+        "b": "The lens gets a shorter focal length, and the image distance stays the same",
+        "c": "The focal length stays the same, and the image distance gets longer",
+        "d": "The focal length stays the same, and the image distance gets shorter"
+      },
+      "key": "b",
+      "hint": "Where does the image have to land, and can that place move? Which part of the lens equation is then free to change?",
+      "explanation": "The image must fall on the retina, which is at a fixed distance from the lens, so the image distance can't change. The object distance is now smaller, and 1/f = 1/dₒ + 1/dᵢ is larger, so the focal length must be shorter. Light from a nearby object spreads out more as it enters the eye, and it takes a stronger lens to focus it.",
+      "sources": [
+        "os_phys_26_1"
+      ]
+    },
+    {
+      "id": "4d.q.image_becomes_an_object",
+      "topic": "optics",
+      "subtopic": "Two-lens systems",
+      "prompt": "A pin stands 20 cm in front of a converging lens with a focal length of 10 cm. A second converging lens, with a focal length of 20 cm, is 30 cm behind the first. Compared with the pin, what is the final image seen through both lenses like?",
+      "options": {
+        "a": "Upright and the same size",
+        "b": "Upright and twice as tall",
+        "c": "Inverted and the same size",
+        "d": "Inverted and twice as tall"
+      },
+      "key": "d",
+      "hint": "Find the first lens's image. How far is it from the second lens, and is that inside or outside the second focal length?",
+      "explanation": "The first lens forms a real, inverted image of the same size, 20 cm behind it. That is 10 cm in front of the second lens and inside its focal length, so the second lens acts as a magnifier: 1/10 + 1/dᵢ = 1/20 gives dᵢ = −20 cm and a magnification of +2. The magnifications multiply, −1 × 2 = −2, so the final image is still inverted and is twice as tall. A magnifier keeps its object upright, but here its object is already upside down.",
+      "sources": [
+        "os_phys_26_4",
         "os_phys_25_6"
       ]
     }

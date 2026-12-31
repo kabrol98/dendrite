@@ -82,6 +82,11 @@
       "id": "os_psy_8_1",
       "title": "Psychology 2e, 8.1 How Memory Functions",
       "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions"
+    },
+    {
+      "id": "os_phys_17_6",
+      "title": "College Physics 2e, 17.6 Hearing",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-6-hearing"
     }
   ],
   "questions": [
@@ -177,6 +182,97 @@
       ]
     },
     {
+      "id": "6a.q.where_transduction_happens",
+      "topic": "sensation",
+      "subtopic": "Transduction",
+      "prompt": "Which of these events is an example of sensory transduction?",
+      "options": {
+        "a": "Light bends as it passes through the cornea",
+        "b": "Pressure opens ion channels in a nerve ending",
+        "c": "An action potential travels along a touch neuron",
+        "d": "The thalamus passes a signal on to the cortex"
+      },
+      "key": "b",
+      "hint": "What goes in, and what comes out? Look for the step where one form of signal becomes another.",
+      "explanation": "Transduction turns the energy of a stimulus into an electrical change in a sensory cell. Pressure opening ion channels does this, because it changes the neuron's voltage. Bending light leaves it as light. The nerve impulse and the relay in the thalamus come later, when the signal is already electrical.",
+      "sources": [
+        "os_bio_36_1"
+      ]
+    },
+    {
+      "id": "6a.q.strong_smell_fades",
+      "topic": "sensation",
+      "subtopic": "Sensory adaptation",
+      "prompt": "A worker finds the glue smell in a workshop very strong at 9:00 but has stopped noticing it by 9:20. Which extra finding would best support sensory adaptation as the cause?",
+      "options": {
+        "a": "The glue was sealed and the room was aired out at 9:10",
+        "b": "The worker had been told about the smell before arriving",
+        "c": "A meter shows a steady level, and new arrivals smell it at once",
+        "d": "The worker can still name the smell when asked about it later"
+      },
+      "key": "c",
+      "hint": "Two things could have changed: the smell or the worker. Which finding separates them?",
+      "explanation": "In sensory adaptation, a stimulus that stays fairly constant is perceived less and less. The steady reading and the reaction of new arrivals show that the smell was still there and could be noticed, so the change was in the worker. Losing interest in a familiar smell could also play a part, and this finding doesn't rule that out. It does rule out the idea that the smell itself had faded.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "6a.q.potential_without_a_spike",
+      "topic": "sensation",
+      "subtopic": "Receptor potentials",
+      "prompt": "A light touch to a skin receptor changes its voltage by 4 mV, and no action potential follows. A firmer touch changes it by 9 mV, and action potentials follow. What does this show?",
+      "options": {
+        "a": "Action potentials grow larger as the touch gets firmer",
+        "b": "The light touch wasn't detected by the receptor",
+        "c": "The receptor responds to firm touch but not to light touch",
+        "d": "The voltage change is graded and must reach a threshold"
+      },
+      "key": "d",
+      "hint": "Compare the two kinds of signal. Which one comes in different sizes, and which one either happens or doesn't?",
+      "explanation": "The receptor potential gets larger with a stronger stimulus: 4 mV, then 9 mV. Action potentials follow only if the change is big enough to reach threshold. The light touch did affect the receptor, but the change was too small to be passed on. The data don't show action potentials of different sizes, only whether they occurred.",
+      "sources": [
+        "os_bio_36_1"
+      ]
+    },
+    {
+      "id": "6a.q.receptor_in_the_stomach",
+      "topic": "sensation",
+      "subtopic": "Types of receptor",
+      "prompt": "Receptors in the wall of the stomach respond when a large meal stretches them. How are they best classified?",
+      "options": {
+        "a": "As interoceptors by location, and mechanoreceptors by stimulus",
+        "b": "As interoceptors by location, and chemoreceptors by stimulus",
+        "c": "As exteroceptors by location, and mechanoreceptors by stimulus",
+        "d": "As proprioceptors by location, and chemoreceptors by stimulus"
+      },
+      "key": "a",
+      "hint": "Answer two separate questions. Is the source of the signal inside or outside the body? What physical or chemical change sets the receptor off?",
+      "explanation": "They report on the state of an internal organ, so they are interoceptors. Stretching sets them off, which is a mechanical stimulus, so they are also mechanoreceptors. The two labels answer different questions, and one receptor can have both. A proprioceptor would report the position of a moving part, such as a muscle.",
+      "sources": [
+        "os_ap_14_1",
+        "os_bio_36_2"
+      ]
+    },
+    {
+      "id": "6a.q.word_flashed_too_briefly",
+      "topic": "sensation",
+      "subtopic": "Subliminal stimuli",
+      "prompt": "In a laboratory, a word is flashed so briefly that people say they saw nothing. Then they pick out a related word slightly faster than an unrelated one. Which conclusion is best supported?",
+      "options": {
+        "a": "The flash was above the absolute threshold for awareness",
+        "b": "Some information can be processed without awareness",
+        "c": "Hidden messages in advertisements can control what people buy",
+        "d": "The flash didn't reach the receptors in the retina"
+      },
+      "key": "b",
+      "hint": "What do people's reports tell you? What does their speed tell you? Which conclusion goes no further than both?",
+      "explanation": "People weren't aware of the word, yet it affected how fast they responded, so some processing took place without awareness. If the flash hadn't reached the retina, it couldn't have had an effect. A small change in speed in a laboratory is far from controlling what people buy, and research finds that hidden messages have little effect on everyday behavior.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
       "id": "6a.q.damaged_optic_tract",
       "topic": "vision",
       "subtopic": "Visual pathway",
@@ -269,6 +365,96 @@
       ]
     },
     {
+      "id": "6a.q.growing_eyeball",
+      "topic": "vision",
+      "subtopic": "Focusing problems",
+      "prompt": "Over two years, a child's eyeballs grow longer from front to back than normal. What is the child most likely to notice?",
+      "options": {
+        "a": "Nearby print is blurred, because images form behind the retina",
+        "b": "Nearby print is blurred, because the lens has become stiff",
+        "c": "Distant signs are blurred, because images form in front of the retina",
+        "d": "Distant signs are blurred, because the retina has too few cones in its center"
+      },
+      "key": "c",
+      "hint": "The cornea and lens focus as before, but the retina has moved. Which way, and what does that do to parallel light from far away?",
+      "explanation": "In a long eyeball, the retina lies farther back than the point where light from distant objects comes to a focus. The image forms in front of the retina and is blurred. This is nearsightedness, and nearby things stay clear. An image that forms behind the retina goes with a short eyeball or a stiff lens, and then near vision suffers.",
+      "sources": [
+        "os_bio_36_5"
+      ]
+    },
+    {
+      "id": "6a.q.names_it_but_misses_it",
+      "topic": "vision",
+      "subtopic": "Two visual pathways",
+      "prompt": "After a brain injury, a patient can name a mug and describe its color. But when they reach for it, their hand goes to the wrong place. Their strength and eyesight test as normal. What is most likely damaged?",
+      "options": {
+        "a": "The visual pathway that identifies what objects are",
+        "b": "The visual pathway that handles location and action",
+        "c": "The optic nerve that leaves the retina",
+        "d": "The cones that are packed into the fovea"
+      },
+      "key": "b",
+      "hint": "Sort the tasks into what the patient can still do and what they can't. Which kind of visual information does each task need?",
+      "explanation": "Visual information is processed along two broad routes. One identifies what an object is, and that still works here. The other deals with where it is and how to interact with it, and that is what fails. Damage to the optic nerve or the cones would also make it harder to see and name the mug.",
+      "sources": [
+        "os_psy_5_3"
+      ]
+    },
+    {
+      "id": "6a.q.two_lights_one_yellow",
+      "topic": "vision",
+      "subtopic": "Color vision",
+      "prompt": "A patch lit by a single yellow wavelength looks identical to a patch lit by a mixture of red and green light. What best explains this?",
+      "options": {
+        "a": "Both patches affect the three cone types in the same proportions",
+        "b": "Both patches send light of the same wavelength to the retina",
+        "c": "Both patches are detected by a cone that responds only to yellow",
+        "d": "Both patches affect the rods, which can't tell colors apart"
+      },
+      "key": "a",
+      "hint": "The light from the two patches is physically different. At what stage could the two become the same?",
+      "explanation": "The color we see depends on how active the three cone types are relative to one another. A mixture of red and green light can produce the same balance as pure yellow light, so the brain receives the same information. The wavelengths reaching the eye really are different. No type of cone is reserved for yellow.",
+      "sources": [
+        "os_bio_36_5"
+      ]
+    },
+    {
+      "id": "6a.q.horizontal_cells_silenced",
+      "topic": "vision",
+      "subtopic": "Processing in the retina",
+      "prompt": "A toxin silences the horizontal cells of the retina and leaves the other cells unharmed. Which change in vision would you expect first?",
+      "options": {
+        "a": "Light no longer changes the shape of retinal",
+        "b": "Signals no longer leave the eye through the optic nerve",
+        "c": "Colors are lost, and only shades of gray are seen",
+        "d": "Edges between light and dark areas look less sharp"
+      },
+      "key": "d",
+      "hint": "Horizontal cells connect sideways. What could one part of the retina do to its neighbors through them?",
+      "explanation": "Horizontal cells let an active photoreceptor inhibit its more distant neighbors. This lateral inhibition exaggerates the difference between bright and dim regions, so edges stand out. Without it, contrast at edges falls. Light still acts on retinal, and the direct route through bipolar and ganglion cells to the optic nerve still works.",
+      "sources": [
+        "os_bio_36_5"
+      ]
+    },
+    {
+      "id": "6a.q.closest_clear_distance",
+      "topic": "vision",
+      "subtopic": "Accommodation",
+      "prompt": "A person's eye focuses distant objects clearly with a power of 50 diopters. By thickening the lens, it can reach at most 53 diopters. About how close can an object be and still look sharp?",
+      "options": {
+        "a": "2 cm",
+        "b": "19 cm",
+        "c": "33 cm",
+        "d": "3 m"
+      },
+      "key": "c",
+      "hint": "The distance from lens to retina doesn't change. In the thin-lens equation, what do the extra diopters have to make up for when an object is near?",
+      "explanation": "Power equals 1/(object distance) + 1/(image distance). For a distant object the first term is about zero, so 1/(image distance) is 50. The image distance is fixed, so at 53 diopters, 1/(object distance) = 3 and the distance is 1/3 m, or 33 cm. Using the full 53 gives about 2 cm, which is close to the depth of the eye itself.",
+      "sources": [
+        "os_phys_26_1"
+      ]
+    },
+    {
       "id": "6a.q.damaged_base",
       "topic": "hearing",
       "subtopic": "Pitch and the cochlea",
@@ -357,6 +543,96 @@
       "explanation": "The implant does the job of the hair cells, turning sound into nerve signals. It helps only if the nerve and the brain can carry and use those signals. Hearing a click shows that this route still works in the first person. The second person's silence suggests that it doesn't, and the implant can't replace the nerve.",
       "sources": [
         "os_psy_5_4"
+      ]
+    },
+    {
+      "id": "6a.q.same_decibels_one_silent",
+      "topic": "hearing",
+      "subtopic": "Loudness and frequency",
+      "prompt": "Two tones have the same intensity level, 35 dB. A listener with normal hearing hears the 3,000 Hz tone easily but can't hear the 50 Hz tone at all. Why?",
+      "options": {
+        "a": "The 50 Hz tone carries less power to the ear",
+        "b": "The 50 Hz tone is outside the range of human hearing",
+        "c": "The 50 Hz tone moves too slowly through the air to reach the ear",
+        "d": "The ear is much less sensitive at 50 Hz than at 3,000 Hz"
+      },
+      "key": "d",
+      "hint": "Decibels measure the sound itself. What else decides whether a person hears it?",
+      "explanation": "Loudness depends on frequency as well as intensity. The ear is most sensitive between about 2,000 and 5,000 Hz, and a low tone has to be far more intense to be heard. Humans can hear 50 Hz if it is loud enough, so the tone isn't outside our range. The same decibel level means the same intensity, which is power per unit area, so the 50 Hz tone doesn't bring less power to the ear.",
+      "sources": [
+        "os_phys_17_6"
+      ]
+    },
+    {
+      "id": "6a.q.notch_in_the_hearing_test",
+      "topic": "hearing",
+      "subtopic": "Hearing tests",
+      "prompt": "A hearing test gives a 30-year-old's hearing loss at four frequencies: 0 dB at 500 Hz, 5 dB at 2,000 Hz, 45 dB at 4,000 Hz and 10 dB at 8,000 Hz. Which history fits this pattern best?",
+      "options": {
+        "a": "Gradual hearing loss that comes with normal aging",
+        "b": "Years of using loud power tools without ear protection",
+        "c": "Fluid that muffles all sounds equally in the middle ear",
+        "d": "Loss of the auditory nerve since birth"
+      },
+      "key": "b",
+      "hint": "Describe the shape of the loss across the four frequencies. Does it keep rising, stay level, or do something else?",
+      "explanation": "The loss is worst at 4,000 Hz and much smaller at 8,000 Hz. A dip near this pitch is common after years of loud noise, so the power tools fit best, although a dip alone doesn't prove the cause. Loss from aging usually gets worse toward the highest frequencies, so 8,000 Hz would be expected to be the worst. A loss that was equal at all pitches would show no dip.",
+      "sources": [
+        "os_phys_17_6"
+      ]
+    },
+    {
+      "id": "6a.q.bang_or_rising_roar",
+      "topic": "hearing",
+      "subtopic": "The middle ear",
+      "prompt": "In intense sound, a small muscle in the middle ear tightens by reflex and reduces the force that reaches the cochlea. Why does this protect better against a roar that builds up over seconds than against a sudden bang?",
+      "options": {
+        "a": "It takes a moment to act, and by then the bang has arrived",
+        "b": "It responds only to low sounds, and a bang has no low frequencies",
+        "c": "It tightens the eardrum, and a bang doesn't make the eardrum move",
+        "d": "It acts on the hair cells, and a bang reaches the nerve directly"
+      },
+      "key": "a",
+      "hint": "What does any reflex need between the stimulus and the response?",
+      "explanation": "The muscle acts only after an intense sound has been detected. The delay is a small fraction of a second, but the first peak of a bang gets through in that time. With a rising roar, the muscle can already be working before the sound becomes most intense. A bang does move the eardrum, and it reaches the cochlea by the usual route.",
+      "sources": [
+        "os_phys_17_6"
+      ]
+    },
+    {
+      "id": "6a.q.blocked_hair_cell_channels",
+      "topic": "hearing",
+      "subtopic": "Hair cells",
+      "prompt": "A drug blocks the ion channels at the tips of the hair cells' stereocilia. A tone is played. Which step is the first to fail?",
+      "options": {
+        "a": "The bones of the middle ear move",
+        "b": "The basilar membrane vibrates",
+        "c": "The stereocilia bend",
+        "d": "The hair cells depolarize"
+      },
+      "key": "d",
+      "hint": "Put the four events in order. Which are purely mechanical, and which needs ions to move?",
+      "explanation": "The sound still moves the bones, the cochlear fluid and the basilar membrane, and the stereocilia still bend. Those steps are mechanical. Bending normally opens ion channels, and the ions that flow depolarize the hair cell. With the channels blocked, that electrical step fails, and no signal is passed to the cochlear nerve.",
+      "sources": [
+        "os_bio_36_4"
+      ]
+    },
+    {
+      "id": "6a.q.stiff_round_window",
+      "topic": "hearing",
+      "subtopic": "Movement of cochlear fluid",
+      "prompt": "The round window is a flexible membrane at the far end of the fluid path that starts at the oval window. If it became rigid, why would hearing get worse?",
+      "options": {
+        "a": "Sound could no longer pass from the ear canal to the eardrum",
+        "b": "The fluid couldn't move freely when the stapes pushed on it",
+        "c": "The hair cells would lose the nerve fibers that serve them",
+        "d": "Low sounds would be heard as high, and high sounds as low"
+      },
+      "key": "b",
+      "hint": "Liquids barely compress. If something pushes in at one end of a closed, filled tube, what has to happen for the liquid to move?",
+      "explanation": "The cochlear fluid can hardly be compressed. When the stapes pushes the oval window in, the round window bulges out, and that lets the fluid move. If the round window were rigid, the fluid would have little room to move, and the basilar membrane would vibrate less. The eardrum and the nerve fibers wouldn't be affected directly.",
+      "sources": [
+        "os_ap_14_1"
       ]
     },
     {
@@ -453,6 +729,96 @@
       ]
     },
     {
+      "id": "6a.q.burning_without_heat",
+      "topic": "other_senses",
+      "subtopic": "Temperature and pain",
+      "prompt": "A chili pepper at room temperature makes the mouth feel as if it is burning. What best explains this?",
+      "options": {
+        "a": "The pepper raises the temperature of the mouth by several degrees",
+        "b": "The pepper activates sweet and bitter taste buds together",
+        "c": "The pepper contains a molecule that acts on a heat-sensitive channel",
+        "d": "The pepper blocks the nerve endings that detect cold"
+      },
+      "key": "c",
+      "hint": "The feeling is of heat, but nothing is hot. What must be active for the brain to receive that message?",
+      "explanation": "Capsaicin, from hot peppers, binds to an ion channel in pain-sensing nerve endings that also responds to high temperatures. The brain gets the message it would get from real heat. The mouth itself needn't get any warmer. This signal comes from pain and temperature endings, not from taste buds.",
+      "sources": [
+        "os_ap_14_1"
+      ]
+    },
+    {
+      "id": "6a.q.on_off_receptor",
+      "topic": "other_senses",
+      "subtopic": "Touch receptors",
+      "prompt": "A probe presses on the skin and is held still for five seconds. One touch neuron fires as the probe goes in, is silent while it stays, and fires again as it lifts off. Which job does this neuron suit best?",
+      "options": {
+        "a": "Reporting how long a steady grip has lasted",
+        "b": "Reporting the constant pressure of a chair",
+        "c": "Reporting skin that stays stretched over a bent joint",
+        "d": "Reporting the fast vibration of a phone"
+      },
+      "key": "d",
+      "hint": "Is the neuron responding to pressure, or to something about how the pressure behaves over time?",
+      "explanation": "The neuron responds when pressure changes and stops when it is steady, so it is rapidly adapting. Vibration is a constant series of changes, and it would keep the neuron firing. Pacinian corpuscles behave this way. A steady grip, a chair and stretched skin all call for slowly adapting receptors, which keep responding.",
+      "sources": [
+        "os_bio_36_2"
+      ]
+    },
+    {
+      "id": "6a.q.tastes_that_survive",
+      "topic": "other_senses",
+      "subtopic": "Taste",
+      "prompt": "A chemical stops G proteins from working inside taste cells. Which tastes should a person still detect?",
+      "options": {
+        "a": "Sweet and bitter",
+        "b": "Salty and sour",
+        "c": "Sweet and umami",
+        "d": "Bitter and salty"
+      },
+      "key": "b",
+      "hint": "Some tastes come from ions, and others from larger molecules. How might each one get its message into the cell?",
+      "explanation": "Salty and sour tastes come from sodium and hydrogen ions. These enter the taste cell and depolarize it directly, so no G protein is needed. Sweet, bitter and umami molecules bind to receptors that work through G proteins, so those tastes would be lost. An answer that includes any of those three can't be right.",
+      "sources": [
+        "os_ap_14_1"
+      ]
+    },
+    {
+      "id": "6a.q.same_length_more_load",
+      "topic": "other_senses",
+      "subtopic": "Muscle sense",
+      "prompt": "A person holds their elbow at a fixed angle while weight is slowly added to their hand. The biceps works harder but stays the same length. Which receptors report the change most directly?",
+      "options": {
+        "a": "Muscle spindles, because the muscle is being stretched",
+        "b": "Semicircular canals, because the body must keep its balance",
+        "c": "Golgi tendon organs, because the tension is increasing",
+        "d": "Merkel's disks, because the joint is changing position"
+      },
+      "key": "c",
+      "hint": "Two things about a muscle can be measured, its length and its force. Which one is changing?",
+      "explanation": "Golgi tendon organs respond to the force of a muscle's contraction, and that force is rising. Muscle spindles respond to stretch, but here the length stays the same. Merkel's disks are touch receptors in the skin, and they don't measure the position of a joint. The head isn't moving, so the canals have nothing to report.",
+      "sources": [
+        "os_bio_36_2"
+      ]
+    },
+    {
+      "id": "6a.q.chair_stops_spinning",
+      "topic": "other_senses",
+      "subtopic": "Balance",
+      "prompt": "A person with their eyes closed is spun to the right for a minute, and the chair is then stopped. For several seconds they feel that they are turning to the left. What best explains this?",
+      "options": {
+        "a": "Fluid in the semicircular canals keeps moving after the head stops",
+        "b": "Crystals in the utricle stay tilted after the head stops",
+        "c": "Muscles in the neck keep turning the head after the chair stops",
+        "d": "The visual cortex keeps replaying the movement of the room"
+      },
+      "key": "a",
+      "hint": "What is inside the organ that senses turning? What does it do when its container suddenly stops?",
+      "explanation": "When the head starts to turn, the fluid in the canals lags behind and bends the hair cells one way. After a minute the fluid has caught up. When the chair stops, the fluid keeps going and bends the hair cells the opposite way, which feels like turning left. The utricle's crystals respond to tilt and straight-line motion.",
+      "sources": [
+        "os_ap_14_1"
+      ]
+    },
+    {
       "id": "6a.q.garbled_message",
       "topic": "perception",
       "subtopic": "Top-down processing",
@@ -544,6 +910,97 @@
       ]
     },
     {
+      "id": "6a.q.crossed_hoses",
+      "topic": "perception",
+      "subtopic": "Gestalt principles",
+      "prompt": "Two garden hoses of the same color cross on a lawn in the shape of an X. Almost everyone sees two smooth hoses, one lying over the other. Few people see two bent hoses whose corners touch in the middle. Which principle explains this best?",
+      "options": {
+        "a": "Proximity",
+        "b": "Similarity",
+        "c": "Good continuation",
+        "d": "Figure and ground"
+      },
+      "key": "c",
+      "hint": "Follow one hose through the crossing with your eyes. Why does your gaze go where it does?",
+      "explanation": "At the crossing, we tend to follow the path that carries on smoothly and not one that turns a sharp corner. This is good continuation, also called continuity. Similarity can't decide it, because all four arms look alike. Proximity can't either, because all four arms meet at the same point.",
+      "sources": [
+        "os_psy_5_6"
+      ]
+    },
+    {
+      "id": "6a.q.worn_road_sign",
+      "topic": "perception",
+      "subtopic": "Gestalt principles",
+      "prompt": "The paint on a road sign has worn away, leaving short, separate straight marks along three sides. Drivers still report seeing a triangle. What does this show about perception?",
+      "options": {
+        "a": "The eye detects the missing paint as very faint marks",
+        "b": "Each mark is seen as a triangle before they are combined",
+        "c": "The marks are seen as one because each has a different shape",
+        "d": "The mind fills in gaps to form a complete object"
+      },
+      "key": "d",
+      "hint": "Compare what is on the sign with what the drivers report. Where does the difference come from?",
+      "explanation": "Only separate marks reach the eye, but we tend to organize them into a whole object. This is closure. The missing paint isn't there to be detected, faintly or otherwise. The triangle belongs to the arrangement, and no single mark is a triangle by itself.",
+      "sources": [
+        "os_psy_5_6"
+      ]
+    },
+    {
+      "id": "6a.q.one_drink_two_names",
+      "topic": "perception",
+      "subtopic": "Perceptual set",
+      "prompt": "Two groups taste the same pale pink drink. One group has been told that it is strawberry, and most of them say it tastes of strawberry. The other has been told that it is watermelon, and most of them say it tastes of watermelon. What explains the difference best?",
+      "options": {
+        "a": "The groups have different absolute thresholds for sweetness",
+        "b": "The groups had different expectations about the flavor",
+        "c": "The groups adapted to the drink at different speeds",
+        "d": "The groups have different numbers of taste buds"
+      },
+      "key": "b",
+      "hint": "List what was the same for both groups and what was different.",
+      "explanation": "The drink was the same, and only the name differed. The name led people to expect a certain flavor, and they interpreted a mild taste to fit. This readiness to perceive in a certain way is called a perceptual set. Nothing suggests that one group could detect less sugar or got used to the drink sooner.",
+      "sources": [
+        "os_psy_5_6"
+      ]
+    },
+    {
+      "id": "6a.q.lights_that_seem_to_move",
+      "topic": "perception",
+      "subtopic": "The whole and its parts",
+      "prompt": "Lamps along a path switch on and off one after another. People see a single spot of light gliding along, though no lamp moves. Which idea does this support best?",
+      "options": {
+        "a": "Perception is more than the sum of the separate sensations",
+        "b": "Perception is an exact copy of what reaches the eye",
+        "c": "Perception of movement requires an object that moves",
+        "d": "Perception of movement happens inside each photoreceptor"
+      },
+      "key": "a",
+      "hint": "Is there any movement in the light that reaches the eye? If not, what is adding it?",
+      "explanation": "Each lamp gives only a flash in a fixed place, but the brain organizes the flashes into one moving light. This is the central idea of Gestalt psychology: the whole we perceive is different from the parts. An exact copy would be a row of separate flashes. No single photoreceptor has enough information, because the pattern spreads across the retina.",
+      "sources": [
+        "os_psy_5_6"
+      ]
+    },
+    {
+      "id": "6a.q.crossed_eyes_in_childhood",
+      "topic": "perception",
+      "subtopic": "Depth and experience",
+      "prompt": "A child's eyes pointed in different directions from birth until surgery at age 12. Each eye now sees clearly by itself, and they point the same way. Which task is most likely to remain difficult?",
+      "options": {
+        "a": "Telling that a fence hides part of a house behind it",
+        "b": "Telling that a road narrows as it gets farther away",
+        "c": "Reading small letters with either eye covered",
+        "d": "Judging depth by comparing the two eyes' views"
+      },
+      "key": "d",
+      "hint": "Which of these tasks could someone do with one eye closed? What might the brain have missed during those twelve years?",
+      "explanation": "Using the difference between the two eyes' views relies on brain cells that normally need matching input from both eyes early in life. The child missed that, so this kind of depth perception may not develop even after the eyes are straight. Overlap and converging lines are cues that work with one eye. Each eye sees clearly, so reading isn't the problem.",
+      "sources": [
+        "os_psy_5_1",
+        "os_psy_5_3"
+      ]
+    },
+    {
       "id": "6a.q.counting_red_cars",
       "topic": "attention",
       "subtopic": "Inattentional blindness",
@@ -630,6 +1087,61 @@
       "key": "a",
       "hint": "What has to happen to a sound for it to get past the first stage?",
       "explanation": "Sounds are held in sensory memory for only a few seconds, and what we don't treat as important is dropped there. Ignored names most likely never reached short-term memory. Six items would be near the usual limit of short-term memory, not far beyond it, and there's no sign that the names were stored long term.",
+      "sources": [
+        "os_psy_8_1"
+      ]
+    },
+    {
+      "id": "6a.q.unheard_and_faded_hum",
+      "topic": "attention",
+      "subtopic": "Inattention and adaptation",
+      "prompt": "A fan starts to hum. People absorbed in a hard puzzle don't notice it at all. People sitting idle notice it at once, but after ten minutes they no longer do. What best explains each group?",
+      "options": {
+        "a": "Sensory adaptation in both groups",
+        "b": "Attention elsewhere in the puzzle group, adaptation in the idle group",
+        "c": "Adaptation in the puzzle group, attention elsewhere in the idle group",
+        "d": "A sound below the absolute threshold in both groups"
+      },
+      "key": "b",
+      "hint": "For each group, ask when the hum went unnoticed: from the very start, or only after a while?",
+      "explanation": "The puzzle group missed the hum from the first moment, before there was time to get used to it, so attention to the puzzle explains it best. The idle group heard it and later stopped noticing it, although it stayed the same. Adaptation fits that timing, though losing interest in the sound could add to it. The idle group heard it at once, so it wasn't too faint to hear.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "6a.q.looked_right_at_it",
+      "topic": "attention",
+      "subtopic": "Looking without noticing",
+      "prompt": "People search a photo of a kitchen for spoons. An eye tracker shows that many of them looked straight at a toy dinosaur on the counter, yet they say there wasn't one. What do these results suggest?",
+      "options": {
+        "a": "The image of the dinosaur fell on the blind spot",
+        "b": "The dinosaur was too small for anyone to see",
+        "c": "We can look at a thing and still not perceive it",
+        "d": "The people saw the dinosaur but chose to deny it"
+      },
+      "key": "c",
+      "hint": "Someone might say that they never looked at it. What does the tracker say about that idea?",
+      "explanation": "One simple explanation is that their eyes never landed on the dinosaur, and the tracker rules that out. Its image reached the part of the retina with the sharpest vision, but attention was on spoons and it wasn't perceived. When we look straight at something, its image doesn't fall on the blind spot. The tracker records gaze, so it can't show that anyone was lying.",
+      "sources": [
+        "os_psy_5_1",
+        "os_phys_26_1"
+      ]
+    },
+    {
+      "id": "6a.q.sorting_coins_while_learning",
+      "topic": "attention",
+      "subtopic": "Automatic and effortful processing",
+      "prompt": "People hear a list of new words with their meanings. Some words are repeated. Half the people also sort coins while they listen. Later, the coin sorters recall far fewer meanings, but they judge how often each word was repeated as well as the others do. What does this suggest?",
+      "options": {
+        "a": "Learning meanings took attention, and tracking frequency took little",
+        "b": "Learning meanings was automatic, and tracking frequency took effort",
+        "c": "Sorting coins kept the words from reaching the ears",
+        "d": "Sorting coins improved attention to the repeated words"
+      },
+      "key": "a",
+      "hint": "Which of the two results suffered when attention was split? What does that say about how much attention each one needed?",
+      "explanation": "Splitting attention harmed memory for meanings, so that learning needed effort. The sense of how often something happened survived, which fits automatic processing: we encode details such as frequency without trying. If the words hadn't reached the ears, both results would have suffered. The meanings of words you already know come to mind automatically, but linking new words to their meanings takes effort.",
       "sources": [
         "os_psy_8_1"
       ]
