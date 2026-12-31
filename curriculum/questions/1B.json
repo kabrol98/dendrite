@@ -375,7 +375,7 @@
       },
       "key": "b",
       "hint": "How many forks leave each origin?",
-      "explanation": "8 hours is 28,800 seconds, so one fork copies 50 × 28,800 = 1.44 million base pairs. Two forks leave each origin in opposite directions, so each origin covers 2.88 million. Then 150 ÷ 2.88 is about 52. An answer of 104 is the number of forks, not origins.",
+      "explanation": "8 hours is 28,800 seconds, so one fork copies 50 × 28,800 = 1.44 million base pairs. Two forks leave each origin in opposite directions, so each origin covers 2.88 million. Then 150 ÷ 2.88 is 52.08, and 52 is the closest choice. An answer of 104 is the number of forks, not origins.",
       "sources": [
         "os_bio_14_4",
         "os_bio_14_5"
@@ -505,7 +505,7 @@
       },
       "key": "c",
       "hint": "Which step of transcription needs σ, and which steps go on without it?",
-      "explanation": "The σ subunit recognizes promoter sequences, so without it the core enzyme starts at random sites. The core enzyme still builds RNA by pairing bases with the template in the usual direction. In normal cells σ leaves soon after the start, which shows that elongation doesn't depend on it.",
+      "explanation": "The σ subunit recognizes promoter sequences, so without it the core enzyme starts at random sites. The core enzyme still builds RNA by pairing bases with the template in the usual direction. In living cells σ often leaves after the start, and the core enzyme carries on without it.",
       "sources": [
         "os_bio_15_2"
       ]
@@ -706,7 +706,7 @@
       },
       "key": "a",
       "hint": "The sequence is the same, so think about what is different in the gene's new surroundings.",
-      "explanation": "The region around the centromere is heterochromatin, which is tightly packed and usually holds genes that aren't expressed. A gene that ends up there can be packed away too, so RNA polymerase and transcription factors can't reach it. A changed reading frame would alter the protein, not the amount of RNA, and would need a change in sequence.",
+      "explanation": "The region around the centromere is heterochromatin, which is tightly packed and usually holds genes that aren't expressed. A gene that ends up there can be packed away too, so RNA polymerase and transcription factors can't easily reach it. A new reading frame would take a change in the gene's sequence, and there isn't one here.",
       "sources": [
         "os_bio_14_2",
         "os_bio_16_3"
@@ -762,7 +762,7 @@
       },
       "key": "d",
       "hint": "What must happen to this repressor before it can sit on the operator?",
-      "explanation": "The trp repressor binds the operator only after tryptophan changes its shape. This mutant never takes that shape, so nothing blocks RNA polymerase and the genes stay on. An operon stuck off would need a repressor that binds the operator without tryptophan.",
+      "explanation": "The trp repressor binds the operator only after tryptophan changes its shape. This mutant never takes that shape, so it can't block RNA polymerase, and transcription can start even when tryptophan is plentiful. An operon stuck off would need a repressor that binds the operator without tryptophan.",
       "sources": [
         "os_bio_16_2"
       ]
@@ -902,7 +902,7 @@
         "a": "Only liver has the gene, but both tissues transcribe it",
         "b": "Both tissues transcribe the gene, but only liver makes the protein",
         "c": "Both tissues make the protein, but muscle breaks down the DNA",
-        "d": "Both tissues have the gene, but only liver transcribes it"
+        "d": "Both tissues have the gene, but only liver has detectable RNA from it"
       },
       "key": "d",
       "hint": "Which molecule is on each membrane?",

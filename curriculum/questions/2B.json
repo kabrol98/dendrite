@@ -180,7 +180,7 @@
       "id": "2b.q.toxin_when_crowded",
       "topic": "bacterial_growth",
       "subtopic": "Quorum sensing",
-      "prompt": "A bacterium makes a toxin only when its cells are crowded. Sparse cells start making it when they are given filtered fluid from a crowded culture. What is the best explanation?",
+      "prompt": "A bacterium makes a toxin only when its cells are crowded. Sparse cells start making it when they are given filtered fluid from a crowded culture, even with fresh nutrients added. What is the best explanation?",
       "options": {
         "a": "The fluid holds a signal that builds up as cells increase",
         "b": "The fluid lacks nutrients, and hunger turns the genes on",
@@ -189,7 +189,7 @@
       },
       "key": "a",
       "hint": "What could still be in the fluid after filtering, and why would the number of cells matter?",
-      "explanation": "Many bacteria release signal molecules. When the cells are crowded, the signal reaches a level that turns certain genes on. Adding it to sparse cells makes them act as if they were crowded. They already have the toxin gene, since they make the toxin when crowded.",
+      "explanation": "Many bacteria release signal molecules. When the cells are crowded, the signal reaches a level that turns certain genes on. Adding it to sparse cells makes them act as if they were crowded. Hunger isn't the reason, because fresh nutrients were added. The cells already have the toxin gene, since they make the toxin when crowded.",
       "sources": [
         "os_bio_9_4"
       ]
@@ -364,16 +364,16 @@
       "id": "2b.q.drug_after_integration",
       "topic": "viruses",
       "subtopic": "Retroviruses",
-      "prompt": "A drug blocks reverse transcriptase. It is given to cells that a retrovirus infected several days ago. The viral DNA is already in their chromosomes. What should happen?",
+      "prompt": "In one dish, some cells already have a retrovirus's DNA in their chromosomes, and the rest are uninfected. A drug that blocks reverse transcriptase is added to the whole dish. What should happen?",
       "options": {
-        "a": "These cells stop making viruses, but new cells aren't protected",
-        "b": "These cells can still make viruses, but new cells are protected",
-        "c": "These cells stop making viruses, and new cells are protected",
-        "d": "These cells can still make viruses, and new cells aren't protected"
+        "a": "Infected cells stop making viruses, but the rest aren't protected",
+        "b": "Infected cells can still make viruses, but the rest are protected",
+        "c": "Infected cells stop making viruses, and the rest are protected",
+        "d": "Infected cells can still make viruses, and the rest aren't protected"
       },
       "key": "b",
-      "hint": "At which point in the cycle is the blocked enzyme needed? Have these cells passed it?",
-      "explanation": "Reverse transcriptase copies viral RNA into DNA early in infection. In these cells that step is finished, and the host's own enzymes can transcribe the inserted DNA. A newly entered virus still needs the enzyme, so the drug prevents infection of other cells.",
+      "hint": "At which point in the cycle is the blocked enzyme needed? Which cells have passed it?",
+      "explanation": "Reverse transcriptase copies viral RNA into DNA early in infection. In the infected cells that step is finished, and the host's own enzymes can transcribe the inserted DNA. A virus that enters one of the other cells still needs the enzyme, so the drug prevents new infections.",
       "sources": [
         "os_bio_21_2",
         "os_bio_21_1"

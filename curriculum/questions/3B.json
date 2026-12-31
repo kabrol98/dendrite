@@ -306,14 +306,14 @@
       "subtopic": "Capillary exchange",
       "prompt": "Blood pressure in a capillary falls from 35 mm Hg at the arterial end to 18 mm Hg at the venous end. Liver disease has lowered the pull of plasma proteins from its usual 25 mm Hg to 16 mm Hg, and it is the same at both ends. If pressures in the tissue are negligible, what happens?",
       "options": {
-        "a": "Fluid leaves the capillary at both ends, and the tissue swells",
-        "b": "Fluid enters the capillary at both ends, and the tissue shrinks",
+        "a": "Fluid leaves the capillary at both ends, and the tissue may swell",
+        "b": "Fluid enters the capillary at both ends, and the tissue may shrink",
         "c": "Fluid leaves at the arterial end and returns at the venous end, as usual",
         "d": "Fluid enters at the arterial end and leaves at the venous end"
       },
       "key": "a",
       "hint": "At each end, compare the pressure pushing water out with the pull drawing it in.",
-      "explanation": "Net pressure is blood pressure minus the pull of the proteins. That is 35 − 16 = +19 mm Hg at the arterial end and 18 − 16 = +2 at the venous end, so fluid leaves all the way along. With normal proteins, the venous end would be 18 − 25 = −7, and fluid would return there.",
+      "explanation": "Net pressure is blood pressure minus the pull of the proteins. That is 35 − 16 = +19 mm Hg at the arterial end and 18 − 16 = +2 at the venous end, so fluid leaves all the way along. The tissue swells if lymph vessels can't keep up. With normal proteins, this simple model gives 18 − 25 = −7 at the venous end, so fluid would return there.",
       "sources": [
         "os_ap_20_3",
         "os_ap_20_2"
@@ -326,13 +326,13 @@
       "prompt": "On a patient's ECG, P waves come steadily at 80 per minute. QRS complexes come steadily at 35 per minute, with no fixed relation to the P waves. What is the best explanation?",
       "options": {
         "a": "The SA node has stopped, so the atria no longer contract",
-        "b": "The AV node isn't passing signals, so the ventricles set their own pace",
+        "b": "The atria's signal isn't getting through, so the ventricles set their own pace",
         "c": "The Purkinje fibers fire too fast, so the atria can't keep up",
         "d": "The ventricles repolarize too slowly, so half of the P waves are hidden"
       },
       "key": "b",
-      "hint": "Match each wave to the chambers it comes from. Then find the one place where the signal passes between them.",
-      "explanation": "P waves show the atria being driven at a normal rate, so the SA node works. The QRS complexes are slower and unrelated, so the signal isn't getting through the AV node. Conducting cells below it fire on their own, but more slowly. If the SA node had stopped, there wouldn't be a steady 80 P waves per minute.",
+      "hint": "Match each wave to the chambers it comes from. What does it mean if the two are no longer in step?",
+      "explanation": "P waves show the atria being driven at a normal rate, so the SA node works. The QRS complexes are slower and unrelated, so the signal isn't getting from the atria to the ventricles. A block at the AV node can do this. Conducting cells below the block fire on their own, but more slowly. If the SA node had stopped, there wouldn't be a steady 80 P waves per minute.",
       "sources": [
         "os_ap_19_2"
       ]
@@ -385,8 +385,8 @@
         "d": "The liver sends extra plasma protein to the arm to help it heal after surgery"
       },
       "key": "b",
-      "hint": "Water can go back into the capillaries. What route is left for large molecules that have leaked out?",
-      "explanation": "Capillaries lose some fluid and a little protein to the tissue. Much of the water returns directly to the blood, but large proteins don't easily pass back through the capillary wall, so they leave with the lymph. When that drainage is lost, protein and fluid collect. Nothing here suggests that cells are breaking down.",
+      "hint": "How do large molecules that have leaked out of a capillary normally get back to the blood?",
+      "explanation": "Capillaries lose some fluid and a little protein to the tissue. Large proteins don't easily pass back through the capillary wall, so they leave with the lymph, along with extra fluid. When that drainage is lost, protein and fluid collect. Nothing here suggests that cells are breaking down.",
       "sources": [
         "os_ap_21_1",
         "os_bio_40_4"
@@ -509,10 +509,10 @@
       "subtopic": "Helper T cells",
       "prompt": "A child's immune cells can't make MHC class II molecules, though class I is normal. Which ability is lost most directly?",
       "options": {
-        "a": "Activating helper T cells, which weakens antibody responses to proteins",
-        "b": "Activating complement, which prevents the lysis of bacteria in the blood",
-        "c": "Engulfing bacteria, which prevents macrophages from clearing them",
-        "d": "Displaying viral pieces to cytotoxic T cells, which protects infected cells"
+        "a": "Activating helper T cells, which support antibody responses to proteins",
+        "b": "Activating complement proteins, which break open bacteria in the blood",
+        "c": "Engulfing bacteria with macrophages, which clear them from the tissues",
+        "d": "Displaying viral pieces to cytotoxic T cells, which kill infected cells"
       },
       "key": "a",
       "hint": "Which kind of T cell binds MHC class II, and which other cells depend on its signals?",
@@ -535,7 +535,7 @@
       },
       "key": "b",
       "hint": "Whose cells made the antibodies, and what would the hiker need for protection a year on?",
-      "explanation": "Being given antibodies is passive immunity. It works at once, but the protection is temporary, because the hiker's own B cells haven't mounted a full response and left memory cells. A vaccine works more slowly, but it makes the body build that memory. Antibodies act on toxins outside cells, so the last claim gets their role wrong.",
+      "explanation": "Being given antibodies is passive immunity. It works at once, but the protection is temporary, because the hiker's own B cells haven't mounted a full response and left memory cells. A vaccine works more slowly, but it makes the body build that memory. Antibodies bind toxins outside cells, so they don't need the toxin to be inside.",
       "sources": [
         "os_ap_21_4"
       ]
@@ -553,7 +553,7 @@
       },
       "key": "c",
       "hint": "What normally happens in the thymus to a T cell that binds strongly to one of the body's own proteins?",
-      "explanation": "In negative selection, T cells that bind the body's own proteins are killed in the thymus. If the eye protein is never shown there, the T cells that bind it aren't removed. They can leave and may later attack the eye. Only this one group is missed, so T cells in general still mature and work.",
+      "explanation": "In negative selection, many T cells that bind strongly to the body's own proteins are killed in the thymus. If the eye protein is never shown there, T cells that react to it can escape and may later attack the eye. Only this one group is missed, so T cells in general still mature and work.",
       "sources": [
         "os_ap_21_3"
       ]
@@ -590,7 +590,7 @@
       },
       "key": "d",
       "hint": "Parietal cells make two products. What does each one do, and where is its effect felt?",
-      "explanation": "Parietal cells make hydrochloric acid and intrinsic factor. Vitamin B₁₂ can't be absorbed in the intestine without intrinsic factor, so a shortage develops. Stomach acid does help activate a protein-digesting enzyme, but that one is pepsin. Trypsin is activated in the small intestine.",
+      "explanation": "Parietal cells make hydrochloric acid and intrinsic factor. Without intrinsic factor, the intestine absorbs very little vitamin B₁₂, so a shortage develops. Stomach acid does help activate a protein-digesting enzyme, but that one is pepsin. Trypsin is activated in the small intestine.",
       "sources": [
         "os_ap_23_4"
       ]
@@ -1069,7 +1069,7 @@
       },
       "key": "a",
       "hint": "List the organs that vitamin D passes through on its way to the active form. Which step hasn't happened?",
-      "explanation": "The skin makes the first form in sunlight, the liver turns it into calcidiol, and the kidneys turn that into calcitriol. Normal calcidiol means the skin and liver have done their part, so the missing step is in the kidneys. The intestine is where calcitriol acts, not where it's made.",
+      "explanation": "The skin makes the first form in sunlight, the liver turns it into calcidiol, and the kidneys turn that into most of the calcitriol in the blood. Normal calcidiol means the skin and liver have done their part, so the missing step is most likely in the kidneys. The intestine is mainly where calcitriol acts.",
       "sources": [
         "os_ap_5_3"
       ]
