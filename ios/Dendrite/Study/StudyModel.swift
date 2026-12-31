@@ -80,6 +80,8 @@ final class StudyModel {
     /// must compare it before saving.
     private(set) var generation = 0
     @ObservationIgnored let now: () -> StudyMoment
+    /// Runs after an answer or a mark is saved, so a goal it finishes is saved as finished.
+    @ObservationIgnored var onAnswer: () -> Void = {}
 
     init(store: any StudyStore, deck: AminoAcidDeck, starter: StarterBank? = nil, factCards: CardLibrary? = nil, topUps: TopUpLedger = TopUpLedger(), now: @escaping () -> StudyMoment = { StudyMoment(.now, in: .current) }) throws {
         self.store = store
@@ -237,10 +239,12 @@ final class StudyModel {
 
     @discardableResult
     func record(_ attempt: DendriteCore.Attempt, topicID: String, source: ObservationSource = .practice) -> Bool {
-        write {
+        let isSaved = write {
             try store.append([StudyObservation(
                 id: UUID().uuidString, topicID: topicID, source: source, occurred: now(), body: .attempt(attempt))])
         }
+        if isSaved { onAnswer() }
+        return isSaved
     }
 
     @discardableResult

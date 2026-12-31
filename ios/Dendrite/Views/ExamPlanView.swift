@@ -259,7 +259,7 @@ private struct GoalSection: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(verbatim: goal.title).font(.body.weight(.semibold))
                         Text(verbatim: goal.why).font(.subheadline).foregroundStyle(Color.quiet)
-                        if !progress.isClosed { Text(status(progress)).font(.subheadline.weight(.medium)) }
+                        if !progress.isClosed, progress.isDone || !progress.isUnreadable { Text(status(progress)).font(.subheadline.weight(.medium)) }
                         if let note = step.note { Text(verbatim: note).font(.subheadline) }
                     }
                     // Without this the largest text is cut to one line.
@@ -278,7 +278,7 @@ private struct GoalSection: View {
     }
 
     private func status(_ progress: StudyModel.GoalProgress) -> String {
-        if progress.isDone { return progress.done < progress.needed ? "Done, with \(progress.done) of \(progress.needed)" : "Done" }
+        if progress.isDone { return (1..<progress.needed).contains(progress.done) ? "Done, with \(progress.done) of \(progress.needed)" : "Done" }
         return "\(progress.done) of \(progress.needed) so far"
     }
 }

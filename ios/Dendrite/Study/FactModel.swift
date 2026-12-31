@@ -151,21 +151,33 @@ final class FactModel {
     /// Reading the inputs each time also keeps the screens up to date.
     private var plan: Plan? {
         guard let schedule else { return nil }
-        let lessons = Dictionary(study.lessons.map { ($0.topicID, study.title(of: $0.topicID)) }) { first, _ in first }
+        let lessons = Self.lessons(study)
         let inputs = Inputs(
             moment: moment, mcat: LocalDay(study.preferences.examDay), exams: exams.exams.map(\.day), extra: extra, lessons: lessons, changes: changes)
         if let saved, saved.inputs == inputs { return saved }
-        var (order, watchesLessons) = (schedule.library.order, false)
-        if let saved, saved.inputs.lessons == lessons {
-            (order, watchesLessons) = (saved.order, saved.watchesLessons)
-        } else if !lessons.isEmpty {
-            let topics = lessons.reduce(into: Set<String>()) { $0.formUnion(schedule.library.syllabus.topics(forLesson: $1.key, title: $1.value)) }
-            order = CardOrder(schedule.library, watched: topics)
-            watchesLessons = schedule.library.cards.contains { $0.isCore && topics.contains($0.topicID) }
-        }
+        let (order, watchesLessons) = if let saved, saved.inputs.lessons == lessons { (saved.order, saved.watchesLessons) } else { Self.order(schedule.library, lessons) }
         let offer = schedule.offer(at: moment, mcat: inputs.mcat, practiceExams: inputs.exams, extra: extra, order: order)
         saved = Plan(inputs: inputs, order: order, watchesLessons: watchesLessons, offer: offer)
         return saved
+    }
+
+    /// Logged lessons, by topic and title.
+    private static func lessons(_ study: StudyModel) -> [String: String] {
+        Dictionary(study.lessons.map { ($0.topicID, study.title(of: $0.topicID)) }) { first, _ in first }
+    }
+
+    /// Cards from logged lessons first. Also says whether there are any.
+    private static func order(_ library: CardLibrary, _ lessons: [String: String]) -> (CardOrder, Bool) {
+        guard !lessons.isEmpty else { return (library.order, false) }
+        let topics = lessons.reduce(into: Set<String>()) { $0.formUnion(library.syllabus.topics(forLesson: $1.key, title: $1.value)) }
+        return (CardOrder(library, watched: topics), library.cards.contains { $0.isCore && topics.contains($0.topicID) })
+    }
+
+    /// `reviewDays` for a plan of exams that is not saved yet, without a model.
+    static func reviewDays(_ schedule: FactSchedule, _ study: StudyModel, exams: [LocalDay]) -> [String: Int] {
+        let (now, order) = (study.now(), order(schedule.library, lessons(study)).0)
+        let offer = schedule.offer(at: now, mcat: LocalDay(study.preferences.examDay), practiceExams: exams, extra: study.load(extraKey), order: order)
+        return schedule.reviewDays(offer, at: now, order: order)
     }
 
     /// In how many days each review is expected. Coming up counts from this, so it agrees with Today.
@@ -521,6 +533,7 @@ final class FactModel {
         update(&record)
         self.schedule = FactSchedule(library: schedule.library, record: record)
         changes += 1
+        study.onAnswer()
         return true
     }
 }

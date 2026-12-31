@@ -28,7 +28,7 @@ struct PrepGoal: Codable, Equatable, Identifiable {
     struct Check: Codable, Equatable {
         /// Only answers from this moment on count.
         var since: Int64
-        /// Card or question IDs. Empty for a topic, where every question new at `since` counts.
+        /// Card or question IDs. For a topic, those new at `since`. Ones added later count too.
         var items: [String]
         /// How many different items need a right answer.
         var needed: Int
@@ -42,6 +42,7 @@ struct PrepGoal: Codable, Equatable, Identifiable {
     var why = ""
     /// `nil` for the student's own goals, which are ticked by hand.
     var check: Check?
+    /// For a suggested goal, that it was finished once. It then stays finished, whatever is hidden, corrected or moved later.
     var isTicked = false
     var isDismissed = false
 }
@@ -105,6 +106,7 @@ final class ExamPlanModel {
         } catch {
             isUnreadable = true
         }
+        study.onAnswer = { [weak self] in self?.noteFinished() }
         refresh()
     }
 
@@ -247,7 +249,10 @@ final class ExamPlanModel {
         if today != study.now().localDay { today = study.now().localDay }
         guard !isUnreadable else { return false }
         var updated = plan
+        // Before the change too, since moving the exam can leave answers out.
+        finishGoals(in: &updated)
         change(&updated)
+        finishGoals(in: &updated)
         setGoals(in: &updated)
         defer { mistakes.keepUp(with: plan.exams) }
         guard always || updated != plan else { return true }
@@ -265,10 +270,29 @@ final class ExamPlanModel {
     var isRestDay: Bool { Self.isRestDay(today, plan.exams) }
     private static func isRestDay(_ day: LocalDay, _ exams: [PracticeExam]) -> Bool { exams.contains { (0...1).contains(day.days(since: $0.day)) } }
 
-    /// The answers on screen, or else the saved ones. `nil` if those cannot be read.
-    private var record: GoalRecord? {
+    /// The answers on screen, or else the saved ones.
+    var record: GoalRecord {
         guard let sessions, let facts, !sessions.isUnreadable, !facts.isUnreadable else { return study.goalRecord() }
-        return GoalRecord(bank: sessions.bank, facts: facts.schedule)
+        return GoalRecord(bank: sessions.bank, facts: facts.schedule.map { .schedule($0) } ?? .none)
+    }
+
+    /// Notes each goal that is finished now.
+    private func finishGoals(in plan: inout ExamPlan) {
+        for index in plan.exams.indices where plan.exams[index].day >= today && plan.exams[index].goals.contains(where: { $0.check != nil && !$0.isTicked }) {
+            let (day, record) = (plan.exams[index].day, record)
+            for goal in plan.exams[index].goals.indices where plan.exams[index].goals[goal].check != nil && !plan.exams[index].goals[goal].isTicked {
+                plan.exams[index].goals[goal].isTicked = study.progress(of: plan.exams[index].goals[goal], before: day, in: record).isDone
+            }
+        }
+    }
+
+    /// After each answer. If it cannot be saved, the next answer or `refresh` tries again.
+    private func noteFinished() {
+        guard study.generation == generation, !isUnreadable else { return }
+        var updated = plan
+        finishGoals(in: &updated)
+        guard updated != plan, let data = try? JSONEncoder().encode(updated), (try? study.store.saveSetting(Self.key, data)) != nil else { return }
+        plan = updated
     }
 
     /// Suggests goals for the next exam once. They then stay as they are, whatever the history does.
@@ -278,24 +302,25 @@ final class ExamPlanModel {
         // An earlier exam was added or moved in front. Goals nobody has touched are set again when this one's turn comes.
         for index in upcoming where index != next && plan.exams[index].hasSuggestions {
             let suggested = plan.exams[index].goals.filter { $0.check != nil }
+            guard !suggested.contains(where: { $0.isDismissed || $0.isTicked }) else { continue }
+            let progress = suggested.map { study.progress(of: $0, before: plan.exams[index].day, in: record) }
             // Without the answers nobody can tell.
-            guard !suggested.contains(where: \.isDismissed), let record else { continue }
-            if suggested.allSatisfy({ study.progress(of: $0, before: plan.exams[index].day, in: record).done == 0 }) {
+            if progress.allSatisfy({ $0.done == 0 && !$0.isUnreadable }) {
                 plan.exams[index].goals.removeAll { $0.check != nil }
             }
         }
         guard let next, !plan.exams[next].hasSuggestions, plan.exams[next].day.days(since: today) <= Self.goalWindow,
-              !Self.isRestDay(today, plan.exams), let record else { return }
-        plan.exams[next].goals = study.suggestedGoals(from: record) + plan.exams[next].goals
+              !Self.isRestDay(today, plan.exams) else { return }
+        plan.exams[next].goals = study.suggestedGoals(from: record, before: plan.exams[next].day, exams: plan.exams.map(\.day)) + plan.exams[next].goals
     }
 
     func progress(of goal: PrepGoal, in exam: PracticeExam) -> StudyModel.GoalProgress {
         goal.check == nil ? study.progress(of: goal, before: exam.day) : study.progress(of: goal, before: exam.day, in: record)
     }
 
-    /// Leaves out goals with nothing left to answer.
+    /// Leaves out goals with nothing left to answer, and those that cannot be counted now.
     func goalCount(_ exam: PracticeExam) -> (done: Int, total: Int) {
-        let goals = exam.activeGoals.map { progress(of: $0, in: exam) }.filter { !$0.isClosed }
+        let goals = exam.activeGoals.map { progress(of: $0, in: exam) }.filter { !$0.isClosed && ($0.isDone || !$0.isUnreadable) }
         return (goals.count(where: \.isDone), goals.count)
     }
 }

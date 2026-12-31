@@ -334,6 +334,7 @@ final class PracticeModel {
         var record = bank.record
         update(&record)
         bank = QuestionBank(record)
+        study.onAnswer()
         return true
     }
 }

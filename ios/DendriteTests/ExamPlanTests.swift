@@ -233,7 +233,7 @@ import Testing
         clock.advance(days: 2)
         let reopened = ExamPlanModel(study: try self.study())
         let next = try #require(reopened.next)
-        #expect(next.goals == goals)
+        #expect(next.goals.map(\.title) == goals.map(\.title) && next.goals.map(\.check) == goals.map(\.check) && next.goals.map(\.isTicked) == [true, false])
         #expect(reopened.goalCount(next) == (1, 2))
     }
 
