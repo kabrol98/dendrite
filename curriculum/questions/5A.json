@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "category": "5A",
+  "sources": [
+    {
+      "id": "os_chem_2_6",
+      "title": "Chemistry 2e, 2.6 Ionic and Molecular Compounds",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-6-ionic-and-molecular-compounds"
+    },
+    {
+      "id": "os_chem_3_3",
+      "title": "Chemistry 2e, 3.3 Molarity",
+      "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+    },
+    {
+      "id": "os_chem_4_2",
+      "title": "Chemistry 2e, 4.2 Classifying Chemical Reactions",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+    },
+    {
+      "id": "os_chem_4_5",
+      "title": "Chemistry 2e, 4.5 Quantitative Chemical Analysis",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-5-quantitative-chemical-analysis"
+    },
+    {
+      "id": "os_chem_11_2",
+      "title": "Chemistry 2e, 11.2 Electrolytes",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-2-electrolytes"
+    },
+    {
+      "id": "os_chem_11_3",
+      "title": "Chemistry 2e, 11.3 Solubility",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-3-solubility"
+    },
+    {
+      "id": "os_chem_14_2",
+      "title": "Chemistry 2e, 14.2 pH and pOH",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+    },
+    {
+      "id": "os_chem_14_3",
+      "title": "Chemistry 2e, 14.3 Relative Strengths of Acids and Bases",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+    },
+    {
+      "id": "os_chem_14_4",
+      "title": "Chemistry 2e, 14.4 Hydrolysis of Salts",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-4-hydrolysis-of-salts"
+    },
+    {
+      "id": "os_chem_14_5",
+      "title": "Chemistry 2e, 14.5 Polyprotic Acids",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-5-polyprotic-acids"
+    },
+    {
+      "id": "os_chem_14_6",
+      "title": "Chemistry 2e, 14.6 Buffers",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+    },
+    {
+      "id": "os_chem_14_7",
+      "title": "Chemistry 2e, 14.7 Acid-Base Titrations",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations"
+    },
+    {
+      "id": "os_chem_15_1",
+      "title": "Chemistry 2e, 15.1 Precipitation and Dissolution",
+      "url": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution"
+    },
+    {
+      "id": "os_chem_15_3",
+      "title": "Chemistry 2e, 15.3 Coupled Equilibria",
+      "url": "https://openstax.org/books/chemistry-2e/pages/15-3-coupled-equilibria"
+    },
+    {
+      "id": "os_org_20_3",
+      "title": "Organic Chemistry, 20.3 Biological Acids and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-3-biological-acids-and-the-henderson-hasselbalch-equation"
+    }
+  ],
+  "questions": [
+    {
+      "id": "5a.q.hundredfold_dilution",
+      "topic": "acids_and_bases",
+      "subtopic": "pH and dilution",
+      "prompt": "A hydrochloric acid solution has a pH of 2.0. A 1.0 mL sample is diluted with water to 100 mL. What is the new pH?",
+      "options": {
+        "a": "0.02",
+        "b": "2.0",
+        "c": "4.0",
+        "d": "7.0"
+      },
+      "key": "c",
+      "hint": "How does each tenfold change in hydronium concentration show up on the pH scale?",
+      "explanation": "HCl is a strong acid, so it is fully ionized before and after. The hydronium concentration falls from 10⁻² M to 10⁻⁴ M, which gives pH 4.0. Each tenfold dilution raises the pH by one unit. Dividing the pH by 100 gives 0.02, but pH is a logarithm, and that value would mean a more acidic solution.",
+      "sources": [
+        "os_chem_14_3",
+        "os_chem_14_2"
+      ]
+    },
+    {
+      "id": "5a.q.most_basic_salt",
+      "topic": "acids_and_bases",
+      "subtopic": "pH of salt solutions",
+      "prompt": "Four salts are each dissolved in water at 0.10 M. HF is a weak acid (Ka = 6 × 10⁻⁴), and HCl and HNO₃ are strong acids. Which solution has the highest pH?",
+      "options": {
+        "a": "NaCl",
+        "b": "NaF",
+        "c": "NH₄Cl",
+        "d": "KNO₃"
+      },
+      "key": "b",
+      "hint": "For each ion, name the acid or base it came from. Is that parent weak enough to leave a reactive partner?",
+      "explanation": "Fluoride is the conjugate base of a weak acid, so it takes some protons from water and leaves extra hydroxide. Chloride and nitrate come from strong acids and don't react with water to any real extent, and neither do Na⁺ and K⁺, so those salts are neutral. NH₄Cl is acidic, because ammonium can donate a proton.",
+      "sources": [
+        "os_chem_14_4"
+      ]
+    },
+    {
+      "id": "5a.q.stronger_conjugate_base",
+      "topic": "acids_and_bases",
+      "subtopic": "Conjugate acids and bases",
+      "prompt": "Acid HX has Ka = 1.0 × 10⁻⁴, and acid HY has Ka = 1.0 × 10⁻⁹. Which conjugate base is stronger, and what is its Kb at 25 °C?",
+      "options": {
+        "a": "X⁻, with Kb = 1.0 × 10⁻¹⁰",
+        "b": "X⁻, with Kb = 1.0 × 10⁴",
+        "c": "Y⁻, with Kb = 1.0 × 10⁻⁵",
+        "d": "Y⁻, with Kb = 1.0 × 10⁹"
+      },
+      "key": "c",
+      "hint": "Which acid holds its proton more tightly? Then recall what the product of Ka and Kb must equal.",
+      "explanation": "HY is the weaker acid, so its conjugate base Y⁻ holds a proton more strongly and is the stronger base. Since Ka × Kb = 1.0 × 10⁻¹⁴, Kb for Y⁻ is 10⁻¹⁴ ÷ 10⁻⁹ = 10⁻⁵. The value 10⁹ is 1/Ka, which leaves out Kw.",
+      "sources": [
+        "os_chem_14_3"
+      ]
+    },
+    {
+      "id": "5a.q.drug_in_the_intestine",
+      "topic": "acids_and_bases",
+      "subtopic": "Ionization at a given pH",
+      "prompt": "A drug is a weak acid, HA, with a pKa of 4.4. In a fluid at pH 6.4, what is the ratio of A⁻ to HA?",
+      "options": {
+        "a": "1 to 100",
+        "b": "1 to 2",
+        "c": "2 to 1",
+        "d": "100 to 1"
+      },
+      "key": "d",
+      "hint": "Is the pH above or below the pKa? Which form does that favor, and does the gap count as a sum or a power of ten?",
+      "explanation": "By the Henderson-Hasselbalch equation, log([A⁻]/[HA]) = pH − pKa = 2.0, so the ratio is 10² = 100 to 1. When the pH is above the pKa, the proton is mostly lost. The ratio 2 to 1 uses the difference itself instead of raising 10 to that power.",
+      "sources": [
+        "os_org_20_3"
+      ]
+    },
+    {
+      "id": "5a.q.watered_down_buffer",
+      "topic": "acids_and_bases",
+      "subtopic": "Buffer capacity",
+      "prompt": "A buffer contains 0.50 M acetic acid and 0.50 M sodium acetate. Part of it is diluted tenfold with water. How does the diluted buffer compare with the original?",
+      "options": {
+        "a": "About the same pH, and it neutralizes as much added acid per liter",
+        "b": "About the same pH, and it neutralizes less added acid per liter",
+        "c": "A pH one unit higher, and it neutralizes as much added acid per liter",
+        "d": "A pH one unit higher, and it neutralizes less added acid per liter"
+      },
+      "key": "b",
+      "hint": "One property depends on the ratio of the two components. The other depends on how much of them there is.",
+      "explanation": "The pH of a buffer depends on the pKa and on the ratio of acetate to acetic acid, and dilution leaves that ratio the same. Capacity depends on how much of each is present, and each liter now holds a tenth as much. A pH rise of one unit is what a strong acid without a buffer would show.",
+      "sources": [
+        "os_chem_14_6"
+      ]
+    },
+    {
+      "id": "5a.q.best_conducting_solution",
+      "topic": "ions_in_water",
+      "subtopic": "Electrolytes",
+      "prompt": "Each of these is dissolved in water at 0.10 M. Which solution has the highest total concentration of ions?",
+      "options": {
+        "a": "Acetic acid, CH₃COOH",
+        "b": "Ethanol, C₂H₅OH",
+        "c": "Sodium chloride, NaCl",
+        "d": "Magnesium chloride, MgCl₂"
+      },
+      "key": "d",
+      "hint": "Ask two things of each solute: how much of it comes apart, and into how many pieces?",
+      "explanation": "Ionic compounds that dissolve come apart almost completely. Each MgCl₂ gives three ions, for a total of 0.30 M, while each NaCl gives two, for 0.20 M. Acetic acid has the same number of molecules, but only a small fraction of them ionize. Ethanol gives no ions at all.",
+      "sources": [
+        "os_chem_11_2"
+      ]
+    },
+    {
+      "id": "5a.q.water_around_bromide",
+      "topic": "ions_in_water",
+      "subtopic": "Hydration of ions",
+      "prompt": "How are the nearest water molecules arranged around a bromide ion, Br⁻, in solution?",
+      "options": {
+        "a": "With their hydrogens toward the ion",
+        "b": "With their oxygens toward the ion",
+        "c": "With their hydrogens and oxygens equally close to the ion",
+        "d": "In no preferred direction, because water has no net charge"
+      },
+      "key": "a",
+      "hint": "Water is neutral overall, but its charge isn't spread evenly. Which end would a negative ion attract?",
+      "explanation": "Water is polar, with its hydrogens slightly positive and its oxygen slightly negative. A negative ion attracts the hydrogens, so they point toward it. The oxygens point toward positive ions such as K⁺. Water's lack of net charge doesn't matter here, because the pull acts on its partly charged ends.",
+      "sources": [
+        "os_chem_11_2"
+      ]
+    },
+    {
+      "id": "5a.q.ions_from_a_fertilizer",
+      "topic": "ions_in_water",
+      "subtopic": "Polyatomic ions",
+      "prompt": "How many moles of ions form when 0.20 mol of ammonium sulfate, (NH₄)₂SO₄, dissolves completely in water?",
+      "options": {
+        "a": "0.20 mol",
+        "b": "0.40 mol",
+        "c": "0.60 mol",
+        "d": "3.0 mol"
+      },
+      "key": "c",
+      "hint": "Which groups of atoms stay together in water, and which come apart?",
+      "explanation": "Each formula unit gives two NH₄⁺ ions and one SO₄²⁻ ion, so 0.20 mol gives 0.60 mol of ions. The atoms inside each polyatomic ion are bonded together and move as one unit. The value 3.0 mol counts all 15 atoms separately.",
+      "sources": [
+        "os_chem_2_6",
+        "os_chem_11_2"
+      ]
+    },
+    {
+      "id": "5a.q.mixing_two_clear_solutions",
+      "topic": "ions_in_water",
+      "subtopic": "Net ionic equations",
+      "prompt": "Solutions of silver nitrate and potassium bromide are mixed, and a solid forms. Nitrates are soluble, and so are potassium salts. What is the net ionic equation?",
+      "options": {
+        "a": "Ag⁺ + Br⁻ → AgBr",
+        "b": "K⁺ + NO₃⁻ → KNO₃",
+        "c": "AgNO₃ + KBr → AgBr + KNO₃",
+        "d": "Ag⁺ + K⁺ → AgK"
+      },
+      "key": "a",
+      "hint": "Write every dissolved salt as separate ions. Which of those ions are changed by the reaction?",
+      "explanation": "The two new pairings are AgBr and KNO₃. KNO₃ is soluble, so the solid is AgBr, formed from Ag⁺ and Br⁻. K⁺ and NO₃⁻ stay dissolved before and after, so they are left out. The equation with all four compounds shows the same reaction, but it includes the ions that don't take part.",
+      "sources": [
+        "os_chem_4_2"
+      ]
+    },
+    {
+      "id": "5a.q.soluble_but_poor_conductor",
+      "topic": "ions_in_water",
+      "subtopic": "Strong and weak electrolytes",
+      "prompt": "Acetic acid mixes with water in any proportion, yet a 0.10 M solution of it conducts electricity far less well than 0.10 M HCl. Why?",
+      "options": {
+        "a": "Only a small fraction of the acetic acid molecules form ions",
+        "b": "Acetic acid molecules stay clumped together in water",
+        "c": "The ions from acetic acid carry smaller charges than those from HCl",
+        "d": "Most of the acetic acid settles out before it can ionize"
+      },
+      "key": "a",
+      "hint": "Dissolving and forming ions are two different steps. Which one does conduction depend on?",
+      "explanation": "Conduction depends on the concentration of ions. HCl ionizes almost completely in water, but acetic acid is a weak acid, and most of its molecules stay whole even though they are fully dissolved. The ions it does form, H₃O⁺ and acetate, have charges of the same size as H₃O⁺ and Cl⁻. High solubility doesn't by itself make a strong electrolyte.",
+      "sources": [
+        "os_chem_11_2"
+      ]
+    },
+    {
+      "id": "5a.q.ksp_from_solubility",
+      "topic": "solubility",
+      "subtopic": "Solubility product",
+      "prompt": "A salt MX₂ dissolves in water until the solution holds 1.0 × 10⁻³ mol/L of the salt. What is its Ksp?",
+      "options": {
+        "a": "1.0 × 10⁻⁹",
+        "b": "2.0 × 10⁻⁹",
+        "c": "4.0 × 10⁻⁹",
+        "d": "1.0 × 10⁻⁶"
+      },
+      "key": "c",
+      "hint": "Write the concentration of each ion first. How many X⁻ ions come from each unit of the salt?",
+      "explanation": "Each MX₂ gives one M²⁺ and two X⁻, so [M²⁺] = 1.0 × 10⁻³ M and [X⁻] = 2.0 × 10⁻³ M. Then Ksp = [M²⁺][X⁻]² = (1.0 × 10⁻³)(2.0 × 10⁻³)² = 4.0 × 10⁻⁹. The value 2.0 × 10⁻⁹ doubles [X⁻] but forgets to square the 2.",
+      "sources": [
+        "os_chem_15_1"
+      ]
+    },
+    {
+      "id": "5a.q.sulfate_already_present",
+      "topic": "solubility",
+      "subtopic": "Common ion effect",
+      "prompt": "Barium sulfate, BaSO₄, is added to water and to 0.10 M Na₂SO₄ at the same temperature. How do its solubility and its Ksp in the Na₂SO₄ solution compare with those in water?",
+      "options": {
+        "a": "Its solubility is lower, and its Ksp is lower",
+        "b": "Its solubility is higher, and its Ksp is the same",
+        "c": "Its solubility is the same, and its Ksp is lower",
+        "d": "Its solubility is lower, and its Ksp is the same"
+      },
+      "key": "d",
+      "hint": "What does the sulfate already in solution do to the dissolving equilibrium? What does it take to change an equilibrium constant?",
+      "explanation": "Extra sulfate pushes the equilibrium BaSO₄ ⇌ Ba²⁺ + SO₄²⁻ back toward the solid, so less barium sulfate dissolves. Ksp is an equilibrium constant, so it stays the same at a given temperature. With more sulfate present, less Ba²⁺ is needed for the product of the two concentrations to reach it.",
+      "sources": [
+        "os_chem_15_1"
+      ]
+    },
+    {
+      "id": "5a.q.more_soluble_in_acid",
+      "topic": "solubility",
+      "subtopic": "Solubility and pH",
+      "prompt": "A few drops of nitric acid are added to a saturated solution of each salt, with excess solid present. HF and carbonic acid are weak acids, and HBr, HCl and HI are strong. Which salt dissolves noticeably more?",
+      "options": {
+        "a": "Silver bromide, AgBr",
+        "b": "Silver chloride, AgCl",
+        "c": "Lead(II) iodide, PbI₂",
+        "d": "Strontium fluoride, SrF₂"
+      },
+      "key": "d",
+      "hint": "What could added acid react with in these solutions? Look at each negative ion as a possible base.",
+      "explanation": "Fluoride is the conjugate base of a weak acid, so added H₃O⁺ turns some of it into HF. That removes a product of the dissolving equilibrium, and more SrF₂ dissolves to replace it. Bromide, chloride and iodide come from strong acids. They are such weak bases that acid barely affects them.",
+      "sources": [
+        "os_chem_15_3"
+      ]
+    },
+    {
+      "id": "5a.q.most_dissolved_oxygen",
+      "topic": "solubility",
+      "subtopic": "Solubility of gases",
+      "prompt": "Under which conditions does the most oxygen dissolve in a liter of water?",
+      "options": {
+        "a": "5 °C, under oxygen at 0.2 atm",
+        "b": "5 °C, under oxygen at 1 atm",
+        "c": "35 °C, under oxygen at 0.2 atm",
+        "d": "35 °C, under oxygen at 1 atm"
+      },
+      "key": "b",
+      "hint": "Treat the two conditions separately. Think about what happens to a cold fizzy drink when it warms up, and when it is opened.",
+      "explanation": "Gases become less soluble as water warms, and more soluble as the pressure of the gas above it rises. Cold water under 1 atm of oxygen has both advantages. Many solids dissolve better in warm water, but gases usually do the opposite.",
+      "sources": [
+        "os_chem_11_3"
+      ]
+    },
+    {
+      "id": "5a.q.equal_volumes_mixed",
+      "topic": "solubility",
+      "subtopic": "Predicting precipitation",
+      "prompt": "Equal volumes of 1.0 × 10⁻⁴ M M²⁺ and 1.0 × 10⁻⁴ M A²⁻ are mixed. The salt MA has Ksp = 5.0 × 10⁻⁹. Does MA precipitate?",
+      "options": {
+        "a": "No, because Q is 2.5 × 10⁻⁹, which is below Ksp",
+        "b": "No, because Q is 1.0 × 10⁻⁸, which is above Ksp",
+        "c": "Yes, because Q is 2.5 × 10⁻⁹, which is below Ksp",
+        "d": "Yes, because Q is 1.0 × 10⁻⁸, which is above Ksp"
+      },
+      "key": "a",
+      "hint": "What happens to each concentration at the moment the two solutions are combined?",
+      "explanation": "Mixing equal volumes halves each concentration to 5.0 × 10⁻⁵ M, so Q = (5.0 × 10⁻⁵)² = 2.5 × 10⁻⁹. That is below Ksp, so the solution isn't saturated and no solid forms. Using the original concentrations gives 1.0 × 10⁻⁸ and wrongly predicts a precipitate.",
+      "sources": [
+        "os_chem_15_1",
+        "os_chem_3_3"
+      ]
+    },
+    {
+      "id": "5a.q.reading_pka_off_a_curve",
+      "topic": "titration",
+      "subtopic": "Half-equivalence point",
+      "prompt": "A weak acid is titrated with NaOH. The pH is 3.1 at the start, 5.0 after 15 mL of base, 5.6 after 24 mL and 8.9 at the equivalence point, which comes at 30 mL. What is the pKa of the acid?",
+      "options": {
+        "a": "3.1",
+        "b": "5.0",
+        "c": "5.6",
+        "d": "8.9"
+      },
+      "key": "b",
+      "hint": "At what point in the titration would there be equal amounts of the acid and its conjugate base?",
+      "explanation": "Halfway to the equivalence point, at 15 mL, half of the acid has become its conjugate base. The two concentrations are then equal, the log term in the Henderson-Hasselbalch equation is zero, and pH = pKa. At the equivalence point the acid has all been converted, so the pH there reflects its conjugate base.",
+      "sources": [
+        "os_chem_14_7"
+      ]
+    },
+    {
+      "id": "5a.q.above_seven_at_equivalence",
+      "topic": "titration",
+      "subtopic": "pH at the equivalence point",
+      "prompt": "When formic acid, a weak acid, is titrated with NaOH, the pH at the equivalence point is above 7. Why?",
+      "options": {
+        "a": "Some of the formic acid is still left to react",
+        "b": "More moles of NaOH than of formic acid have been added",
+        "c": "The sodium ion releases hydroxide into the water",
+        "d": "The formate ion takes protons from some of the water"
+      },
+      "key": "d",
+      "hint": "All the acid has just been used up. What is left in the flask, and can any of it react with water?",
+      "explanation": "At the equivalence point, equal moles of acid and base have reacted, and the flask holds sodium formate. Formate is the conjugate base of a weak acid, so it takes protons from some water molecules and leaves hydroxide. There is no excess NaOH yet. That comes only after the equivalence point.",
+      "sources": [
+        "os_chem_14_7"
+      ]
+    },
+    {
+      "id": "5a.q.two_protons_to_neutralize",
+      "topic": "titration",
+      "subtopic": "Titration calculations",
+      "prompt": "A 25.0 mL sample of sulfuric acid, H₂SO₄, needs 40.0 mL of 0.100 M NaOH to neutralize both of its protons. What is the concentration of the acid?",
+      "options": {
+        "a": "0.0400 M",
+        "b": "0.0800 M",
+        "c": "0.160 M",
+        "d": "0.320 M"
+      },
+      "key": "b",
+      "hint": "How many moles of base were used, and how many does each mole of this acid need?",
+      "explanation": "The base supplied 0.0400 L × 0.100 M = 0.00400 mol of OH⁻. Each H₂SO₄ gives two protons, so there were 0.00200 mol of acid in 0.0250 L, or 0.0800 M. The value 0.160 M assumes that one mole of base neutralizes one mole of acid.",
+      "sources": [
+        "os_chem_4_5",
+        "os_chem_14_5"
+      ]
+    },
+    {
+      "id": "5a.q.indicator_for_ammonia",
+      "topic": "titration",
+      "subtopic": "Choosing an indicator",
+      "prompt": "Ammonia is titrated with HCl, and the pH at the equivalence point is about 5.3. Which indicator would mark that point best? The pH range of each one's color change is given.",
+      "options": {
+        "a": "Thymol blue, 1.2 to 2.8",
+        "b": "Methyl red, 4.4 to 6.2",
+        "c": "Phenol red, 6.8 to 8.4",
+        "d": "Phenolphthalein, 8.3 to 10.0"
+      },
+      "key": "b",
+      "hint": "When should the color change, compared with the steep part of the curve?",
+      "explanation": "An indicator should change color over a range that includes the pH at the equivalence point, and only methyl red's range includes 5.3. Phenolphthalein suits a weak acid titrated with a strong base, where the equivalence point is above 7. Here it would lose its color too early, before all the ammonia had reacted.",
+      "sources": [
+        "os_chem_14_7"
+      ]
+    },
+    {
+      "id": "5a.q.iron_and_permanganate",
+      "topic": "titration",
+      "subtopic": "Redox titrations",
+      "prompt": "Fe²⁺ is titrated with permanganate by 5Fe²⁺ + MnO₄⁻ + 8H⁺ → 5Fe³⁺ + Mn²⁺ + 4H₂O. A sample needs 12.0 mL of 0.0200 M MnO₄⁻. How many moles of Fe²⁺ were in it?",
+      "options": {
+        "a": "4.80 × 10⁻⁵ mol",
+        "b": "2.40 × 10⁻⁴ mol",
+        "c": "1.20 × 10⁻³ mol",
+        "d": "1.20 × 10⁻² mol"
+      },
+      "key": "c",
+      "hint": "Find the moles of titrant. Then ask how many electrons each permanganate takes, and how many each iron gives.",
+      "explanation": "The titrant supplied 0.0120 L × 0.0200 M = 2.40 × 10⁻⁴ mol of MnO₄⁻. Each one takes five electrons and each Fe²⁺ gives one, so five times as much iron reacted: 1.20 × 10⁻³ mol. Dividing by five instead gives 4.80 × 10⁻⁵ mol, which reverses the ratio.",
+      "sources": [
+        "os_chem_4_5"
+      ]
+    }
+  ]
+}
