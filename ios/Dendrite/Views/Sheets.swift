@@ -61,7 +61,7 @@ enum EraseWarning {
         ("practice exams, goals, drafts and settings", ["settings"]),
     ]
     static var text: String {
-        "This removes from this iPad your \(contents.map(\.name).joined(separator: ", ")). It can’t be undone. “Add new questions automatically” turns off. ChatGPT stays connected."
+        "This can’t be undone. It removes from this iPad your \(contents.map(\.name).joined(separator: ", ")). “Add new questions automatically” turns off. ChatGPT stays connected."
     }
 }
 

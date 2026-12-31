@@ -13,6 +13,7 @@ private let shared = Result { try loadLibrary().syllabus }
         ("michaelis menten", "enzyme_kinetics"), ("β-oxidation", "fatty_acid_oxidation"), ("le châtelier", "chemical_equilibrium"), ("PV=nRT", "gas_laws"),
         ("na/k pump", "active_transport"), ("ETC", "electron_transport_chain"), ("kinematics", "motion"),
         ("natural selection", "natural_selection"), ("mitosis", "mitosis"), ("autonomic", "autonomic_nervous_system"), ("calorimetry", "heat_and_calorimetry"),
+        ("attenuation", "bacterial_gene_control"), ("cofactor", "cofactors_and_vitamins"), ("ΔG", "free_energy_and_equilibrium"), ("species", "speciation"),
     ])
     func everydayNamesFindTheirTopic(_ text: String, _ id: String) throws {
         #expect(try shared.get().search(text).first?.id == id, "\(text)")
@@ -47,6 +48,8 @@ private let shared = Result { try loadLibrary().syllabus }
         ("piaget", "cognition"), ("freud", "personality"), ("glycolysis", "glucose_pathways"), ("glycolysis gluconeogenesis", "glucose_pathways"),
         ("mitosis", "cell_division"), ("bones", "skeletal_system"), ("blood", "circulatory_system"), ("hormones", "endocrine_system"), ("alcohol", "alcohols"),
         ("Arrhenius", "reaction_kinetics"), ("natural selection", "evolution"), ("biochem amino", "amino_acids"),
+        ("antibody", "immune_system"), ("antibodies", "immune_system"), ("artery", "circulatory_system"), ("ovary", "reproductive_system"),
+        ("prokaryote", "prokaryotic_cells"), ("ΔG", "bioenergetics"), ("ΔH", "thermodynamics"), ("carbs", "carbohydrates"), ("gas", "gases"),
     ])
     func everydayNamesFindTheirBroadTopic(_ text: String, _ id: String) throws {
         #expect(try shared.get().search(text, broadOnly: true).first?.id == id, "\(text)")

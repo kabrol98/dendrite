@@ -8,6 +8,8 @@ struct RecallView: View {
     let drawing: DrawingModel
     let facts: FactModel
     @Environment(Navigation.self) private var navigation
+    /// The height of the page above the keyboard.
+    @State private var room = CGFloat.infinity
 
     private var showsFacts: Bool { navigation.showsFacts && facts.hasCards }
 
@@ -48,8 +50,8 @@ struct RecallView: View {
                     FactExercise(model: facts, scroll: scroll)
                 } else {
                     switch navigation.exercise {
-                    case .structure: TypedExercise(model: structure, scroll: scroll).id("structure")
-                    case .code: TypedExercise(model: code, scroll: scroll).id("code")
+                    case .structure: TypedExercise(model: structure, scroll: scroll, room: room).id("structure")
+                    case .code: TypedExercise(model: code, scroll: scroll, room: room).id("code")
                     case .drawing: DrawingExercise(study: study, model: drawing)
                     }
                 }
@@ -58,6 +60,7 @@ struct RecallView: View {
             .frame(maxWidth: 780)
             .frame(maxWidth: .infinity)
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { room = $0 }
     }
 
     private var title: some View { Text("Active recall").font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader) }
@@ -77,8 +80,20 @@ extension AminoAcidDeck.Exercise {
 private struct TypedExercise: View {
     @Bindable var model: RecallModel
     let scroll: ScrollViewProxy
+    let room: CGFloat
     @FocusState private var isTyping: Bool
     @AccessibilityFocusState private var readsResult: Bool
+    @Environment(\.horizontalSizeClass) private var width
+    @Environment(\.dynamicTypeSize) private var textSize
+
+    /// The keyboard leaves too little height for a structure with its answer below. Tyrosine without its top is phenylalanine,
+    /// so the whole structure has to stay in view.
+    private var isCramped: Bool { isTyping && room < 560 && model.question?.prompt == .structure }
+    private var isSideBySide: Bool { isCramped && width == .regular }
+    /// Then only the structure and the field fit. Return checks the answer, and closing the keyboard brings back the rest.
+    private var showsOnlyEssentials: Bool { isCramped && textSize.isAccessibilitySize }
+    /// Leaves room for the caption, and for the field unless that is beside it.
+    private var structureHeight: CGFloat { isCramped ? max(100, room - (isSideBySide ? showsOnlyEssentials ? 24 : 80 : 200)) : .infinity }
 
     var body: some View {
         if let question = model.question, let aminoAcid = model.aminoAcid {
@@ -87,12 +102,16 @@ private struct TypedExercise: View {
                     Label(reason, systemImage: "calendar").font(.subheadline).foregroundStyle(Color.quiet)
                         .frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("review-reason")
                 }
-                prompt(question, aminoAcid)
-                if let result = model.result {
-                    answer(result, question, aminoAcid)
-                } else {
-                    entry(question)
+                // One layout that changes keeps the keyboard up, where two views would close it.
+                (isSideBySide ? AnyLayout(HStackLayout(alignment: showsOnlyEssentials ? .top : .center, spacing: 24)) : AnyLayout(VStackLayout(spacing: 18))) {
+                    VStack(spacing: isCramped ? 8 : 18) { prompt(question, aminoAcid) }
+                    if let result = model.result {
+                        answer(result, question, aminoAcid)
+                    } else {
+                        entry(question)
+                    }
                 }
+                .keptAboveKeyboard(isTyping: isCramped, hint: model.hint, scroll, id: "whole-question", anchor: isSideBySide && !showsOnlyEssentials ? .center : .top)
             }
             .frame(maxWidth: .infinity)
         } else {
@@ -103,8 +122,8 @@ private struct TypedExercise: View {
     @ViewBuilder private func prompt(_ question: AminoAcidDeck.Question, _ aminoAcid: AminoAcidDeck.AminoAcid) -> some View {
         switch question.prompt {
         case .structure:
-            caption("Which amino acid is this?")
-            MoleculeView(structure: aminoAcid.structure, description: aminoAcid.sideChain)
+            if !showsOnlyEssentials { caption("Which amino acid is this?") }
+            MoleculeView(structure: aminoAcid.structure, description: aminoAcid.sideChain).frame(maxHeight: structureHeight)
         case .code(let code):
             caption("Which amino acid has this code?")
             // Georgia has serifs, so I and l cannot be confused.
@@ -132,13 +151,13 @@ private struct TypedExercise: View {
                 .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(isTyping ? Color.ring : Color(hex: 0xC9D2C6), lineWidth: isTyping ? 2 : 1) }
                 .accessibilityIdentifier("answer")
             if let hint = model.hint { Text(hint).font(.callout).foregroundStyle(Color.sideChain).multilineTextAlignment(.center) }
-            Flow {
+            if !showsOnlyEssentials { Flow {
                 Button("Check answer") { model.check() }.buttonStyle(.primary).disabled(model.text.trimmingCharacters(in: .whitespaces).isEmpty)
                 Button("Show answer") { model.reveal() }.buttonStyle(.quiet)
             }
-            .fixedSize(horizontal: true, vertical: false)
+            .fixedSize(horizontal: true, vertical: false) }
         }
-        .keptAboveKeyboard(isTyping: isTyping, hint: model.hint, scroll)
+        .keptAboveKeyboard(isTyping: isTyping && !isCramped, hint: model.hint, scroll)
         .onChange(of: model.result) { _, result in if result != nil { readsResult = true } }
     }
 

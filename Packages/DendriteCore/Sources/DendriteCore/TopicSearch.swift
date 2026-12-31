@@ -10,7 +10,7 @@ extension Syllabus {
     public func search(_ text: String, broadOnly: Bool = false) -> [Entry] {
         let typed = Self.plain(text).split(separator: " ").map(String.init)
         let telling = typed.filter { !Self.fillers.contains($0) }
-        let words = (telling.isEmpty ? typed : telling).map(Self.singular)
+        let words = (telling.isEmpty ? typed : telling).map(Self.stem)
         guard !words.isEmpty else { return [] }
 
         let whole = Self.phrase(text)
@@ -72,12 +72,18 @@ extension Syllabus {
 
     private static func plain(_ text: String) -> String {
         var text = text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
-        for (letter, name) in greek { text = text.replacing(letter, with: name) }
+        for (letter, name) in greek { text = text.replacing(letter, with: " \(name) ") }
         text.removeAll { "'’‘`".contains($0) }
         return text.split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
     }
 
     private static func phrase(_ text: String) -> String { plain(text).split(separator: " ").map { " " + singular(String($0)) }.joined() }
+
+    /// For a typed word, which only has to start a word of the text: "artery" also finds "arteries", and the other way round.
+    private static func stem(_ word: String) -> String {
+        if word.count > 5, word.hasSuffix("ies") { return String(word.dropLast(3)) }
+        return word.count > 4 && word.hasSuffix("y") ? String(word.dropLast()) : singular(word)
+    }
 
     /// "Enzymes" also finds "enzyme".
     private static func singular(_ word: String) -> String {
@@ -106,7 +112,7 @@ extension Syllabus {
         "enzyme_classes": ["oxidoreductase", "transferase", "hydrolase", "lyase", "isomerase", "ligase", "kinase", "phosphatase"],
         "enzyme_energetics": ["enzyme catalysis", "enzyme activation energy", "transition state"],
         "enzyme_specificity": ["lock and key", "induced fit", "active site"],
-        "cofactors_and_vitamins": ["coenzymes", "vitamin B", "vitamin C", "prosthetic group", "holoenzyme", "apoenzyme"],
+        "cofactors_and_vitamins": ["cofactors", "coenzymes", "vitamin B", "vitamin C", "prosthetic group", "holoenzyme", "apoenzyme"],
         "enzyme_kinetics": ["Km", "Vmax", "kcat", "Lineweaver-Burk plot", "turnover number", "catalytic efficiency"],
         "cooperativity": ["Hill coefficient", "sigmoidal curve"],
         "enzyme_inhibition": ["competitive inhibitor", "noncompetitive inhibitor", "uncompetitive inhibitor", "mixed inhibition", "suicide inhibitor"],
@@ -136,7 +142,7 @@ extension Syllabus {
         "protein_modification": ["post-translational modification", "glycosylation", "ubiquitin"],
         "chromatin": ["histones", "nucleosome", "euchromatin", "heterochromatin"],
         "gene_regulation": ["gene expression", "control of gene expression"],
-        "bacterial_gene_control": ["lac operon", "trp operon", "Jacob-Monod", "operator", "repressor", "inducible and repressible"],
+        "bacterial_gene_control": ["lac operon", "trp operon", "attenuation", "Jacob-Monod", "operator", "repressor", "inducible and repressible"],
         "eukaryotic_transcription_control": ["enhancer", "silencer", "transcription factor"],
         "gene_dosage": ["gene amplification", "gene duplication"],
         "rna_level_control": ["alternative splicing", "microRNA", "miRNA", "siRNA", "RNA interference"],
@@ -172,7 +178,7 @@ extension Syllabus {
         "atp_and_phosphoryl_transfer": ["ATP hydrolysis", "phosphate group transfer"],
         "biological_redox": ["redox", "oxidation and reduction", "half-reactions"],
         "electron_carriers": ["NADH", "NAD+", "FADH2", "FAD", "NADPH", "flavoproteins"],
-        "carbohydrates": ["sugars"],
+        "carbohydrates": ["sugars", "carbs"],
         "monosaccharides": ["glucose", "fructose", "galactose", "aldose", "ketose", "hexose", "pentose"],
         "sugar_stereochemistry": ["epimers", "anomers", "D and L sugars", "Fischer projection"],
         "sugar_rings": ["Haworth projection", "hemiacetal", "mutarotation", "pyranose", "furanose", "anomeric carbon"],
@@ -219,7 +225,7 @@ extension Syllabus {
         "cytoskeletal_filaments": ["microtubules", "microfilaments", "intermediate filaments", "actin"],
         "cilia_and_centrioles": ["centrosome", "9+2"],
         "epithelial_and_connective_tissue": ["epithelial cells", "simple squamous", "columnar", "tissue types"],
-        "prokaryotic_cells": ["bacteria"],
+        "prokaryotic_cells": ["bacteria", "prokaryotes"],
         "prokaryote_domains_and_shapes": ["archaea", "cocci", "bacilli", "spirilli"],
         "prokaryote_structure": ["Gram stain", "Gram positive and negative", "peptidoglycan", "flagellum"],
         "bacterial_reproduction": ["binary fission", "lag phase", "log phase", "exponential growth"],
@@ -270,7 +276,7 @@ extension Syllabus {
         "lymphatic_system": ["lymph nodes"],
         "immune_cells": ["B cells and T cells", "T cells", "B cells", "macrophages", "neutrophils", "white blood cells", "leukocytes", "lymphocytes", "innate immunity"],
         "lymphoid_tissues": ["thymus", "spleen", "bone marrow"],
-        "antibodies_and_antigens": ["antibodies", "immunoglobulins", "epitope"],
+        "antibodies_and_antigens": ["antibodies", "antibody", "immunoglobulins", "epitope"],
         "adaptive_responses": ["MHC", "adaptive immunity", "clonal selection", "autoimmune disease", "memory cells", "vaccines"],
         "digestive_system": ["gastrointestinal", "GI tract", "digestion"],
         "mouth_to_stomach": ["saliva", "amylase", "peristalsis", "gastric acid", "pepsin", "parietal cells", "chief cells"],
@@ -305,6 +311,7 @@ extension Syllabus {
         "fluid_statics": ["Archimedes' principle", "Pascal's law", "hydrostatic pressure", "specific gravity", "buoyant force"],
         "fluid_flow": ["Poiseuille's law", "continuity equation", "Reynolds number", "laminar flow"],
         "bernoulli": ["Venturi effect", "Pitot tube", "Bernoulli's equation"],
+        "gases": ["gas"],
         "gas_conditions": ["STP", "standard temperature and pressure", "Kelvin", "barometer"],
         "gas_laws": ["ideal gas", "ideal gas law", "PV = nRT", "Boyle's law", "Charles's law", "Avogadro's law", "Gay-Lussac's law", "combined gas law"],
         "kinetic_theory": ["kinetic molecular theory", "ideal gas", "Graham's law", "effusion", "Boltzmann constant", "root mean square speed"],
