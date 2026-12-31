@@ -117,8 +117,11 @@ final class DrawingModel {
     private static let extraKey = "draw.extra"
     /// Up to version 0.1.1: everything left in the round, whatever its rating.
     private static let oldRoundKey = "draw.round"
-    /// Changes with every rating, so the pad starts blank even when the same amino acid comes back at once.
+    /// Changes with every new drawing, so the pad starts blank even when the same amino acid comes back at once.
+    /// A pad from an earlier attempt must not save: its drawing was rated, or left blank.
     private(set) var attempt = 0
+    /// What the pad last reported. Saved ink can be missing during the first stroke, or if saving it failed.
+    @ObservationIgnored var padHasInk = false
 
     init(study: StudyModel) {
         self.study = study
@@ -135,9 +138,8 @@ final class DrawingModel {
         }
         // Ink is erased by the rating, so what still has some was being drawn. It goes first, whatever became due since.
         if let unfinished = study.deck.aminoAcids.first(where: { (study.load(Self.inkKey($0)) as Data?) != nil }) {
-            if !offered.contains(unfinished), !extra.contains(unfinished) { extra.insert(unfinished, at: 0) }
             aminoAcid = unfinished
-            explain()
+            keepCurrent()
         } else {
             advance()
         }
@@ -173,26 +175,45 @@ final class DrawingModel {
         guard isRevealed, let current = aminoAcid, study.recordDrawing(current, grade: grade) else { return }
         study.save(Self.inkKey(current), nil as Data?)
         extra = extra.filter { $0 != current }
-        attempt += 1
         advance()
     }
 
     private func advance() {
         moment = study.now()
-        isRevealed = false
+        show(next)
+    }
+
+    private func show(_ next: AminoAcidDeck.AminoAcid?) {
+        attempt += 1
+        (aminoAcid, isRevealed, padHasInk) = (next, false, false)
+        explain()
+    }
+
+    private var next: AminoAcidDeck.AminoAcid? {
         let next = study.drawingQueue.nextCard(at: moment, from: study.deck.aminoAcids.map(\.drawingItemID))
         // A missed drawing keeps waiting for three others while there are any.
         let waiting = waitingForRetry
-        aminoAcid = study.deck.aminoAcids.first { $0.drawingItemID == next } ?? extra.first { !waiting.contains($0) } ?? extra.first
-        explain()
+        return study.deck.aminoAcids.first { $0.drawingItemID == next } ?? extra.first { !waiting.contains($0) } ?? extra.first
+    }
+
+    /// Counts the drawing in progress as extra when it is not due, as after travel to an earlier day.
+    private func keepCurrent() {
+        if let aminoAcid, !offered.contains(aminoAcid), !extra.contains(aminoAcid) { extra.insert(aminoAcid, at: 0) }
+        if !isRevealed { explain() }
+    }
+
+    private var isInProgress: Bool {
+        isRevealed || padHasInk || inkKey.flatMap { study.load($0) as Data? } != nil
     }
 
     private func explain() { reason = aminoAcid.map { study.reviewReason(forDrawing: $0) } }
 
-    /// Picks up drawings that became due since. Never replaces one in progress.
+    /// Follows the schedule after time has passed or the time zone changed. Never replaces a drawing in progress.
     func refresh() {
         moment = study.now()
-        if aminoAcid == nil { advance() } else if !isRevealed { explain() }
+        let next = next
+        // The same drawing keeps its pad, so cleared ink can still be brought back with Undo.
+        if isInProgress || next == aminoAcid { keepCurrent() } else { show(next) }
     }
 
     func retryMissed() { practice(waitingForRetry) }

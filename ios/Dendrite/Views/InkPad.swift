@@ -6,11 +6,15 @@ struct InkPad: View {
     let study: StudyModel
     let key: String
     var height = 240.0
+    /// Whether the ink still belongs to this pad's work. PencilKit can report changes after the pad has been replaced.
+    var isCurrent: () -> Bool = { true }
+    /// Hears `true` as soon as a stroke starts, then whether there is ink after every change.
+    var onInk: (Bool) -> Void = { _ in }
     @State private var ink = InkController()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            InkCanvas(controller: ink, study: study, key: key)
+            InkCanvas(controller: ink, study: study, key: key, isCurrent: isCurrent, onInk: onInk)
                 .id(key)
                 .frame(height: height)
                 .background {
@@ -84,12 +88,14 @@ private final class FittingCanvas: PKCanvasView {
     }
 }
 
-private struct InkCanvas: UIViewRepresentable {
+struct InkCanvas: UIViewRepresentable {
     let controller: InkController
     let study: StudyModel
     let key: String
+    let isCurrent: () -> Bool
+    let onInk: (Bool) -> Void
 
-    func makeCoordinator() -> Coordinator { Coordinator(controller, study, key) }
+    func makeCoordinator() -> Coordinator { Coordinator(controller, study, key, isCurrent, onInk) }
 
     func makeUIView(context: Context) -> PKCanvasView {
         let canvas = FittingCanvas()
@@ -101,6 +107,7 @@ private struct InkCanvas: UIViewRepresentable {
         canvas.tool = PKInkingTool(.pen, color: UIColor(Color.evergreen), width: 4)
         if let data: Data = study.load(key), let saved = try? PKDrawing(data: data) { canvas.drawing = saved }
         canvas.delegate = context.coordinator
+        if isCurrent() { onInk(!canvas.drawing.strokes.isEmpty) }
         let controller = controller
         Task { @MainActor in
             controller.canvas = canvas
@@ -117,16 +124,25 @@ private struct InkCanvas: UIViewRepresentable {
         private let study: StudyModel
         private let key: String
         private let generation: Int
+        private let isCurrent: () -> Bool
+        private let onInk: (Bool) -> Void
 
-        init(_ controller: InkController, _ study: StudyModel, _ key: String) {
+        init(_ controller: InkController, _ study: StudyModel, _ key: String, _ isCurrent: @escaping () -> Bool, _ onInk: @escaping (Bool) -> Void) {
             self.controller = controller
             self.study = study
             self.key = key
+            self.isCurrent = isCurrent
+            self.onInk = onInk
             generation = study.generation
         }
 
+        func canvasViewDidBeginUsingTool(_ canvas: PKCanvasView) { if isCurrent() { onInk(true) } }
+
         func canvasViewDrawingDidChange(_ canvas: PKCanvasView) {
+            // PencilKit reports a stroke a moment after the pen lifts, which can be just after a rating cleared the ink.
+            guard isCurrent() else { return }
             let empty = canvas.drawing.strokes.isEmpty
+            onInk(!empty)
             // PencilKit can report a stroke late, after all data was erased or restored.
             if study.generation == generation { study.save(key, empty ? nil : canvas.drawing.dataRepresentation()) }
             controller.isEmpty = empty
