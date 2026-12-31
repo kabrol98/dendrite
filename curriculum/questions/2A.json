@@ -595,7 +595,7 @@
       },
       "key": "b",
       "hint": "What is attached to the inner membrane, and what do more folds give it?",
-      "explanation": "The folds, called cristae, give the inner membrane more area. The proteins that carry out the oxygen-using steps of respiration sit along that membrane, so more area leaves room for more of them. Lactic acid is made when cells lack oxygen, and not on these folds.",
+      "explanation": "The folds, called cristae, give the inner membrane more area. The proteins that carry out the oxygen-using steps of respiration sit along that membrane, so more area leaves room for more of them. Lactic acid is made in the cytosol, not on these folds, and it can form even when oxygen is present.",
       "sources": [
         "os_ap_3_2",
         "os_bio_4_3"
@@ -640,22 +640,21 @@
       ]
     },
     {
-      "id": "2a.q.sugar_faces_out",
+      "id": "2a.q.antibodies_from_outside",
       "topic": "organelles",
       "subtopic": "Golgi apparatus",
-      "prompt": "Enzymes inside the Golgi add sugar chains to membrane proteins. The proteins then travel in vesicles to the plasma membrane, and their sugars always end up on the outside of the cell. What best explains this?",
+      "prompt": "Antibodies can't cross membranes. Added to living cells, they bind membrane protein V only after vesicles from the Golgi have fused with the plasma membrane. While V was still in a vesicle, where was the part that the antibodies bind?",
       "options": {
-        "a": "Enzymes on the cell surface turn each protein over once it arrives",
-        "b": "Sugars that end up on the inner side are digested by lysosomes",
-        "c": "The inside of a vesicle becomes the outer side when it fuses",
-        "d": "The sugars cross the membrane because they dissolve in lipid"
+        "a": "Facing the cytosol, on the vesicle's outer surface",
+        "b": "Buried among the lipid tails of the vesicle's membrane",
+        "c": "Facing the space inside the vesicle",
+        "d": "Attached to a ribosome in the cytosol"
       },
       "key": "c",
-      "hint": "Sketch a vesicle joining the plasma membrane. Where does its inner surface end up?",
-      "explanation": "The sugars are added on the side of the membrane that faces the space inside the Golgi. That side stays inside the vesicle. When the vesicle fuses, its membrane opens and becomes part of the plasma membrane, so its inner side now faces out. The protein never has to turn over. Sugars don't dissolve in lipid, so they can't slip through.",
+      "hint": "Sketch a vesicle opening onto the cell surface. Which side of its membrane do the antibodies reach?",
+      "explanation": "When a vesicle fuses, its membrane becomes part of the plasma membrane, and the side that faced the space inside now faces out. The antibodies reach only that outer side, so their target must have faced the inside of the vesicle. The side that faced the cytosol still faces the cytosol after fusion, where antibodies can't go.",
       "sources": [
         "os_bio_4_4",
-        "os_bio_5_1",
         "os_bio_5_2"
       ]
     },
@@ -700,7 +699,7 @@
       "id": "2a.q.single_centrosome",
       "topic": "cytoskeleton",
       "subtopic": "Centrosomes and the spindle",
-      "prompt": "An animal cell copies its DNA but fails to copy its centrosome. It then enters mitosis with just one. What is the most direct problem?",
+      "prompt": "In one kind of animal cell, a spindle pole forms only where there is a centrosome. One of these cells copies its DNA but fails to copy its centrosome. It then enters mitosis with just one. What is the most direct problem?",
       "options": {
         "a": "The chromosomes can't condense into visible bodies",
         "b": "The spindle can't form with two opposite poles",
@@ -709,7 +708,7 @@
       },
       "key": "b",
       "hint": "What does each centrosome become once mitosis starts?",
-      "explanation": "A cell normally enters mitosis with two centrosomes. They move apart and become the two ends of the spindle, so sister chromatids can be pulled in opposite directions. With only one, a normal two-ended spindle can't form around them. Condensing the chromosomes and taking apart the nuclear envelope don't depend on having two poles.",
+      "explanation": "A cell normally enters mitosis with two centrosomes. They move apart and become the two ends of the spindle, so sister chromatids can be pulled in opposite directions. With only one, these cells can't form a normal two-ended spindle. Some other cells can build a pole without a centrosome. Condensing the chromosomes and taking apart the nuclear envelope don't depend on having two poles.",
       "sources": [
         "os_bio_10_2"
       ]
@@ -727,7 +726,7 @@
       },
       "key": "a",
       "hint": "Name the filament that each drug breaks down before you think about the muscle.",
-      "explanation": "Crawling depends on microfilaments, so drug 3 breaks down actin. Muscle shortens when myosin pulls actin filaments along, so it needs actin too. Drug 1 breaks down intermediate filaments, which only bear tension. Drug 2 breaks down microtubules, which move chromosomes but aren't what shortens a muscle.",
+      "explanation": "Crawling depends on microfilaments, so drug 3 breaks down actin. Muscle shortens when myosin pulls actin filaments along, so it needs actin too. Drug 1 breaks down intermediate filaments, which help cells withstand tension. Drug 2 breaks down microtubules, which move chromosomes but aren't what shortens a muscle.",
       "sources": [
         "os_bio_4_5"
       ]
@@ -799,7 +798,7 @@
       },
       "key": "a",
       "hint": "Which gland would keep needing new cells just to go on working?",
-      "explanation": "Each oil cell fills up, bursts and is lost as it releases its oil, so the gland depends on new cells to take its place. With division stopped, the supply runs out. Eccrine sweat cells release their product from vesicles and survive, so they can keep going. Both kinds of gland release their product through ducts, not into the blood.",
+      "explanation": "Each oil cell fills up, bursts and is lost as it releases its oil, so the gland depends on new cells to take its place. With division stopped, the supply runs out. Eccrine sweat cells move ions into the gland, and water follows by osmosis. The cells survive, so they can keep going. Both kinds of gland release their product through ducts, not into the blood.",
       "sources": [
         "os_ap_4_2"
       ]

@@ -608,11 +608,11 @@
         "a": "The stain enlarged the nuclei until the cells couldn't move",
         "b": "The stain improved the resolution but slowed the light",
         "c": "The stain made the cells transparent but left them alive",
-        "d": "The stain added contrast to parts of the cells but killed them"
+        "d": "The stain added contrast to the cells but killed them"
       },
       "key": "d",
       "hint": "Why were the nuclei hard to see at first, and what else did the stain change?",
-      "explanation": "Most cells are nearly transparent, so their parts are hard to tell apart until a stain colors them. But staining usually kills cells, which is why these stopped moving. A stain adds contrast. It doesn't change the microscope's resolution, and it doesn't make anything bigger.",
+      "explanation": "Most cells are nearly transparent, so their parts are hard to tell apart until a stain adds contrast. Staining usually kills cells, which is the best explanation for why these stopped moving, though a separate test would be needed to be sure. A stain doesn't change the microscope's resolution, and it doesn't make anything bigger.",
       "sources": [
         "os_bio_4_1"
       ]
@@ -630,7 +630,7 @@
       },
       "key": "a",
       "hint": "For each item, ask whether some virus could also carry it.",
-      "explanation": "Every cell has ribosomes to make its proteins, but viruses lack them and use those of the host. The other three don't settle the question. Many viruses carry DNA, all have a protein coat, and some are wrapped in a phospholipid membrane taken from a host cell.",
+      "explanation": "Cells use ribosomes to make their proteins, but viruses lack them and use those of the host. The other three don't settle the question. Many viruses carry DNA, all have a protein coat, and some are wrapped in a phospholipid membrane taken from a host cell.",
       "sources": [
         "os_bio_4_2",
         "os_bio_21_1"
@@ -716,7 +716,7 @@
       "options": {
         "a": "Bacterial genes are made of RNA, so ribosomes read them directly",
         "b": "Yeast has no ribosomes of its own, so it has to wait for new ones to form",
-        "c": "Bacterial ribosomes can reach mRNA while it's being made, with no nucleus between",
+        "c": "Bacterial ribosomes can reach mRNA as it's made, with no nucleus between",
         "d": "Bacterial ribosomes can start in the middle of a gene and work backward"
       },
       "key": "c",
@@ -785,7 +785,7 @@
       "id": "2b.q.where_in_the_tube",
       "topic": "bacterial_growth",
       "subtopic": "Oxygen and growth",
-      "prompt": "A tall tube of nutrient gel has plenty of oxygen at the top and none at the bottom. Species 1 grows only at the bottom. Species 2 grows all the way down but most thickly at the top. Species 3 grows only at the top. Which one can switch between aerobic respiration and fermentation?",
+      "prompt": "A tall tube of nutrient gel has plenty of oxygen at the top and none at the bottom. Species 1 grows only at the bottom. Species 2 grows all the way down but most thickly at the top. Species 3 grows only at the top. In this gel, cells can get energy only by aerobic respiration or by fermentation. Which species can switch between the two?",
       "options": {
         "a": "Species 1",
         "b": "Species 2",
@@ -827,11 +827,11 @@
         "a": "The drug gave the pathogen a gene that made it more harmful",
         "b": "The drug stayed in the gut and fed the pathogen as it grew",
         "c": "The drug killed the mice's own cells that make stomach acid",
-        "d": "The drug removed gut bacteria that had been holding the pathogen back"
+        "d": "The drug removed gut bacteria that had held the pathogen back"
       },
       "key": "d",
       "hint": "What else lives in the gut that an antibiotic could affect?",
-      "explanation": "The bacteria that normally live in the gut help protect against pathogens. Once the drug has killed many of them, far fewer pathogen cells are enough to cause disease. The drug was gone by then, so it couldn't feed the pathogen. An antibiotic acts on bacteria, not on the mice's own cells.",
+      "explanation": "The bacteria that normally live in the gut help protect against pathogens. Once the drug has killed many of them, far fewer pathogen cells are enough to cause disease. The drug was gone by then, so it couldn't feed the pathogen. Nothing in the results suggests that the mice's own cells were harmed.",
       "sources": [
         "os_bio_22_5"
       ]
@@ -840,7 +840,7 @@
       "id": "2b.q.linear_piece",
       "topic": "bacterial_genetics",
       "subtopic": "Transformation",
-      "prompt": "A bacterium takes up a short, linear piece of DNA that carries a gene for using a sugar. The piece has no origin of replication, so it can't be copied by itself. Yet millions of descendants later, all of them can use the sugar. What must have happened?",
+      "prompt": "A bacterium whose only DNA is one chromosome takes up a short, linear piece of DNA that carries a gene for using a sugar. The piece has no origin of replication, so it can't be copied by itself. Yet millions of descendants later, all of them can use the sugar. What must have happened?",
       "options": {
         "a": "The piece was translated into a protein that is copied at each division",
         "b": "The piece closed into a circle and was copied as a plasmid",
@@ -898,7 +898,7 @@
       "subtopic": "Plasmids and resistance",
       "prompt": "A farm uses only drug A. Later, bacteria from the farm resist not only drug A but also drugs B and C, which were never used there and work in different ways. When these bacteria are mixed with a sensitive strain, it gains all three resistances at once. What is the best explanation?",
       "options": {
-        "a": "One plasmid carries the genes for all three, so using drug A favors them all",
+        "a": "One plasmid carries genes for all three, so drug A favors them all",
         "b": "Drug A changed into drugs B and C, so the cells met all three",
         "c": "The cells sensed that drugs B and C might be used later and prepared",
         "d": "The three drugs share one target, so resisting one means resisting all"
@@ -909,24 +909,6 @@
       "sources": [
         "os_bio_17_1",
         "os_bio_22_4"
-      ]
-    },
-    {
-      "id": "2b.q.sealed_off_strain",
-      "topic": "bacterial_genetics",
-      "subtopic": "Sources of variation",
-      "prompt": "A strain of bacteria can't take up free DNA or make pili, and no phage can infect it. It starts from one cell and grows for thousands of generations. What is the source of any new traits that appear?",
-      "options": {
-        "a": "Crossing over during meiosis",
-        "b": "Errors made when DNA is copied",
-        "c": "Mixing of parents' genes at fission",
-        "d": "Plasmids received from neighbors"
-      },
-      "key": "b",
-      "hint": "Cross out each way that DNA could arrive from another cell. What is left?",
-      "explanation": "The three ways of getting genes from other cells are closed to this strain. That leaves mutations, such as mistakes in copying DNA, as the source of new versions of genes. Bacteria divide by binary fission from a single parent, so there is no meiosis and no mixing of parents' genes.",
-      "sources": [
-        "os_bio_22_2"
       ]
     },
     {
@@ -966,10 +948,10 @@
       ]
     },
     {
-      "id": "2b.q.just_a_ring_of_rna",
+      "id": "2b.q.scarred_apples",
       "topic": "viruses",
       "subtopic": "Viroids",
-      "prompt": "An agent that stunts tomato plants is destroyed by an enzyme that breaks down RNA. An enzyme that breaks down protein has no effect on it. The agent codes for no proteins, and it multiplies only inside plant cells. What is it?",
+      "prompt": "An infectious agent scars the skin of apples. The purified agent contains RNA but no protein. Inside apple cells it is copied many times, yet none of the proteins made there are coded by its RNA. What is it?",
       "options": {
         "a": "A prion",
         "b": "A viroid",
@@ -1007,7 +989,7 @@
       "subtopic": "Steps of infection",
       "prompt": "Cells infected with an animal virus are given a drug. Microscope images show normal, complete viruses crowded on the outside of the infected cells, but neighboring cells stay healthy. Fluid from the dish has almost no viruses in it. Which step does the drug block?",
       "options": {
-        "a": "Release from the infected cell",
+        "a": "Release from the host cell",
         "b": "Attachment to a new cell",
         "c": "Copying of the viral genome",
         "d": "Assembly of new viruses"

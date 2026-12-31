@@ -568,7 +568,7 @@
       },
       "key": "b",
       "hint": "What did one group of sperm go through that the other group didn't?",
-      "explanation": "Newly formed sperm can't move themselves when they leave the testis. They are pushed into the epididymis, and over about 12 days there they mature and become able to swim. Meiosis is over before sperm leave the testis, and they carry their DNA from the start.",
+      "explanation": "Newly formed sperm can't move themselves when they leave the testis. They are pushed into the epididymis, and as they move through it they mature and become able to swim. Meiosis is over before sperm leave the testis, and they carry their DNA from the start.",
       "sources": [
         "os_ap_27_1"
       ]
@@ -648,19 +648,19 @@
       ]
     },
     {
-      "id": "2c.q.two_sperm_one_egg",
+      "id": "2c.q.three_sperm_one_egg",
       "topic": "embryogenesis",
       "subtopic": "Blocking extra sperm",
-      "prompt": "Every step that keeps out extra sperm fails, and two sperm fuse with one human egg cell. The egg cell finishes meiosis as usual. How many chromosomes does the zygote have?",
+      "prompt": "A horse's body cells have 64 chromosomes. In a dish, three normal horse sperm fuse with one horse egg cell, which then finishes meiosis as usual. How many chromosomes does the fertilized egg have?",
       "options": {
-        "a": "46",
-        "b": "69",
-        "c": "92",
-        "d": "138"
+        "a": "64",
+        "b": "128",
+        "c": "192",
+        "d": "256"
       },
       "key": "b",
       "hint": "Count the sets of chromosomes. How many does each cell bring?",
-      "explanation": "The egg cell and each sperm bring one set of 23, so the zygote has 3 × 23 = 69 chromosomes. A normal zygote has two sets, or 46. Such an embryo doesn't survive, which is why the egg cell has more than one way to block extra sperm. An answer of 92 would need a fourth set.",
+      "explanation": "Eggs and sperm each carry one set of chromosomes, which is half of 64, or 32. One egg cell and three sperm bring four sets, so the total is 4 × 32 = 128. A normal fertilized egg has two sets, or 64. An answer of 256 comes from giving every egg and sperm the full 64.",
       "sources": [
         "os_ap_28_1",
         "os_bio_10_1"
@@ -670,7 +670,7 @@
       "id": "2c.q.slow_journey",
       "topic": "embryogenesis",
       "subtopic": "Implantation",
-      "prompt": "A smoker's uterine tubes have few working cilia. Fertilization takes place normally, and the embryo divides at its usual pace, but it moves along the tube very slowly. What is the most likely problem?",
+      "prompt": "A person who smokes has few working cilia in the uterine tubes. Fertilization takes place normally, and the embryo divides at its usual pace, but it moves along the tube very slowly. What is the most likely problem?",
       "options": {
         "a": "The embryo stays a single cell until it reaches the uterus",
         "b": "The embryo is fertilized again by sperm that arrive later",
@@ -688,7 +688,7 @@
       "id": "2c.q.no_way_through",
       "topic": "embryogenesis",
       "subtopic": "Gastrulation",
-      "prompt": "In a two-layered embryo, a drug keeps cells of the upper layer from moving in through the primitive streak. The cells stay alive where they are. Which tissues would you expect the embryo to be able to form?",
+      "prompt": "In a two-layered embryo, a drug keeps cells of the upper layer from moving in through the primitive streak. The cells stay alive where they are, and every cell still gets its normal signals. Which tissues would you expect the embryo to be able to form?",
       "options": {
         "a": "Muscle and gut lining, but no epidermis or nervous tissue",
         "b": "Epidermis and muscle, but no nervous tissue or gut lining",
@@ -729,16 +729,17 @@
       "prompt": "Researchers remove a few somites from the left side of a chick embryo, near the middle of its back. The neural tube is left intact. What is most likely missing when the chick hatches?",
       "options": {
         "a": "Some ribs and back muscle on its left side",
-        "b": "Feathers and epidermis on the left side of its back",
+        "b": "The epidermis and spinal cord on its left side",
         "c": "The left half of its brain and its left eye",
         "d": "The left half of its liver and its pancreas"
       },
       "key": "a",
       "hint": "What germ layer are somites made of, and what do these blocks grow into?",
-      "explanation": "Somites are blocks of mesoderm on both sides of the neural tube. They form the vertebrae, the ribs and the muscles of the back, so losing a few leaves gaps at that level on that side. The epidermis and the brain come from the ectoderm. The liver and pancreas come from the endoderm.",
+      "explanation": "Somites are blocks of mesoderm on both sides of the neural tube. They form the vertebrae, the ribs and the muscles of the back, so losing a few leaves gaps at that level on that side. The epidermis, the spinal cord and the brain come from the ectoderm. The liver and pancreas come from the endoderm.",
       "sources": [
         "os_bio_43_7",
-        "os_ap_28_2"
+        "os_ap_28_2",
+        "os_bio_43_6"
       ]
     },
     {
@@ -754,7 +755,7 @@
       },
       "key": "d",
       "hint": "What makes one kind of cell death set off an immune response, while the other kind doesn't?",
-      "explanation": "Necrosis is accidental death, as after an injury, and it causes inflammation. In apoptosis, the cell takes itself apart in a controlled way that keeps harmful molecules from leaking out, and the tissue around it stays calm. Swapping the two would give the controlled process the messy result.",
+      "explanation": "In necrosis, the cell's membrane breaks and its contents spill out, which often causes inflammation. In apoptosis, the cell takes itself apart in a controlled way that keeps harmful molecules from leaking out, and the tissue around it stays calm. Swapping the two would give the controlled process the messy result.",
       "sources": [
         "os_ap_4_6",
         "os_bio_9_3"
@@ -785,7 +786,7 @@
       "prompt": "Normal human cells in a dish divide about 50 times and then stop. Matching cells that are given an enzyme that rebuilds the ends of chromosomes go on dividing past 100. What does this suggest about the normal cells?",
       "options": {
         "a": "Each division removes one chromosome until too few are left to divide",
-        "b": "Each division shortens the ends of their chromosomes until they can't divide",
+        "b": "Each division shortens their chromosomes' ends until they can't divide",
         "c": "Each division uses up nutrients until none are left in the dish",
         "d": "Each division lowers their stock of ribosomes until protein synthesis ends"
       },
@@ -820,7 +821,7 @@
       "subtopic": "How cells commit",
       "prompt": "In a fish embryo, cells that would normally line the gut are moved to a region that forms muscle. If they are moved early, they become muscle. If they are moved a day later, they form a patch of gut lining inside the muscle. What changed during that day?",
       "options": {
-        "a": "The cells' fate was set and no longer depended on their neighbors",
+        "a": "The cells' fate was set and no longer relied on neighbors",
         "b": "The cells lost all of the genes needed to make muscle proteins",
         "c": "The cells finished dividing and could no longer make proteins",
         "d": "The cells' neighbors stopped sending signals of any kind"

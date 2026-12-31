@@ -69,6 +69,11 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-3-the-pituitary-gland-and-hypothalamus"
     },
     {
+      "id": "os_ap_18_1",
+      "title": "Anatomy and Physiology 2e, 18.1 An Overview of Blood",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood"
+    },
+    {
       "id": "os_ap_18_3",
       "title": "Anatomy and Physiology 2e, 18.3 Erythrocytes",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes"
@@ -1224,24 +1229,6 @@
       ]
     },
     {
-      "id": "3b.q.cilia_that_cannot_beat",
-      "topic": "respiratory_system",
-      "subtopic": "Warming and filtering air",
-      "prompt": "In a rare inherited condition, the cilia that line the airways are present but can't beat. The cells that make mucus work normally. What problem in the lungs should be expected first?",
-      "options": {
-        "a": "Alveoli collapse because their surface tension rises",
-        "b": "Mucus with trapped microbes stays in the airways",
-        "c": "Dust passes through because no mucus is there to trap it",
-        "d": "Air can't enter because the airway muscles stay tight"
-      },
-      "key": "b",
-      "hint": "Mucus catches particles. What normally happens to that mucus next?",
-      "explanation": "Beating cilia sweep mucus and whatever it has caught up toward the throat, where it is swallowed. When they stop, the mucus still traps particles but stays where it is, so infections are more likely. Surface tension in the alveoli depends on surfactant, which cilia don't make.",
-      "sources": [
-        "os_ap_22_1"
-      ]
-    },
-    {
       "id": "3b.q.halfway_up_the_sky",
       "topic": "respiratory_system",
       "subtopic": "Gas exchange in alveoli",
@@ -1304,8 +1291,8 @@
       "options": {
         "a": "Extra vitamin K",
         "b": "Extra bile salts",
-        "c": "Injections of erythropoietin",
-        "d": "Injections of aldosterone"
+        "c": "Extra erythropoietin",
+        "d": "Extra aldosterone"
       },
       "key": "c",
       "hint": "What signal do healthy kidneys send to the bone marrow?",
@@ -1322,12 +1309,12 @@
       "options": {
         "a": "The narrowing of the injured blood vessel",
         "b": "The sticking of platelets to exposed collagen",
-        "c": "The breakdown of the clot by plasmin",
+        "c": "The removal of the clot after healing",
         "d": "The clotting steps that produce fibrin"
       },
       "key": "d",
       "hint": "What seals the hole in the first few minutes, and what is supposed to make that seal last?",
-      "explanation": "Platelets quickly plug a small hole, and here that seems to work. The plug is only temporary, though. A mesh of fibrin normally strengthens it, and without enough of a clotting factor the mesh forms poorly and the plug gives way. If platelets couldn't stick to collagen, the first stop would have failed.",
+      "explanation": "Platelets quickly plug a small hole, and here that seems to work. The plug is only temporary, though. A mesh of fibrin normally strengthens it, and without enough of a clotting factor the mesh forms poorly and the plug gives way. Removing the clot comes later, once the vessel has healed. If platelets couldn't stick to collagen, the first stop would have failed.",
       "sources": [
         "os_ap_18_5"
       ]
@@ -1339,7 +1326,7 @@
       "prompt": "For several weeks, a stone has kept a patient's bile from reaching the intestine. The liver cells are still healthy, but the blood now clots slowly. An injection of one vitamin corrects the clotting within days. What best explains the problem?",
       "options": {
         "a": "Bile normally carries clotting factors from the liver to the blood",
-        "b": "Without bile, too little vitamin K is absorbed to make clotting factors",
+        "b": "Too little vitamin K is absorbed to make clotting factors",
         "c": "The liver needs iron from bile to make its clotting factors",
         "d": "Bile that backs up in the blood breaks down the platelets"
       },
@@ -1352,21 +1339,22 @@
       ]
     },
     {
-      "id": "3b.q.slow_conversion_of_co2",
+      "id": "3b.q.co2_in_blood_and_plasma",
       "topic": "circulatory_system",
       "subtopic": "Carbon dioxide in blood",
-      "prompt": "A drug enters red blood cells and blocks carbonic anhydrase. Which form of CO₂ transport from the tissues to the lungs should fall the most?",
+      "prompt": "The same amount of CO₂ is bubbled through whole blood and through plasma with no cells. Bicarbonate forms much faster in the whole blood. What best explains the difference?",
       "options": {
-        "a": "CO₂ attached to the iron of hemoglobin",
-        "b": "CO₂ dissolved in the plasma as a gas",
-        "c": "CO₂ carried as bicarbonate ions",
-        "d": "CO₂ attached to amino groups of hemoglobin"
+        "a": "Hemoglobin turns CO₂ into bicarbonate at its iron atoms",
+        "b": "Platelets release bicarbonate that they had stored",
+        "c": "An enzyme in red blood cells joins CO₂ with water",
+        "d": "Plasma has too little water to react with the CO₂"
       },
       "key": "c",
-      "hint": "What reaction does this enzyme speed up?",
-      "explanation": "Carbonic anhydrase helps CO₂ and water form carbonic acid, which splits into H⁺ and bicarbonate. About 70% of CO₂ normally travels as bicarbonate, so blocking the enzyme hits this route hardest. CO₂ can still dissolve or bind to hemoglobin without the enzyme. It binds to the protein chains there, not to the iron.",
+      "hint": "What do red blood cells contain that speeds up a reaction of CO₂?",
+      "explanation": "Red blood cells contain carbonic anhydrase, which speeds the reaction of CO₂ with water. The product, carbonic acid, splits into H⁺ and bicarbonate. Plasma is mostly water, so the reaction can happen there, but slowly. Hemoglobin carries some CO₂ on its protein chains, not on its iron, and doesn't turn it into bicarbonate.",
       "sources": [
-        "os_ap_22_5"
+        "os_ap_22_5",
+        "os_ap_18_1"
       ]
     },
     {
@@ -1442,25 +1430,6 @@
       ]
     },
     {
-      "id": "3b.q.large_drug_under_the_skin",
-      "topic": "lymphatic_system",
-      "subtopic": "Uptake of large molecules",
-      "prompt": "Two drugs are injected under the skin of a sheep. Drug A is a small molecule, and drug B is a very large protein. Researchers collect the lymph that drains the site. They find almost no A in it but a large share of B. What best explains the difference?",
-      "options": {
-        "a": "A enters blood capillaries easily, but B is too large to do so",
-        "b": "B enters blood capillaries easily, but A is too small to stay there",
-        "c": "A is pumped into the lymph, but B can only diffuse into it",
-        "d": "B is made by lymph nodes, but A is made only in the liver"
-      },
-      "key": "a",
-      "hint": "Which vessels near the injection have walls that a large protein can get through?",
-      "explanation": "Small molecules pass readily through the walls of blood capillaries, and fast-moving blood carries them off. Large proteins can't cross that wall easily, but lymph capillaries have gaps between overlapping cells that let them in with the fluid. Nothing in the results suggests that lymph vessels pump either drug.",
-      "sources": [
-        "os_ap_20_3",
-        "os_ap_21_1"
-      ]
-    },
-    {
       "id": "3b.q.cut_off_from_the_node",
       "topic": "lymphatic_system",
       "subtopic": "Lymph vessels and immune cells",
@@ -1469,7 +1438,7 @@
         "a": "Release of T cells from the thymus into the blood",
         "b": "Entry of oxygen and nutrients into the patch of skin",
         "c": "Making of antibodies by plasma cells in the patch",
-        "d": "Travel of dendritic cells from the skin to a lymph node"
+        "d": "Travel of dendritic cells from skin to a lymph node"
       },
       "key": "d",
       "hint": "Where do most T cells first meet an antigen from the tissues, and how does it get there?",
@@ -1545,7 +1514,7 @@
       },
       "key": "d",
       "hint": "Which class of antibody is carried out of the body's tissues and into secretions?",
-      "explanation": "IgA is made as a pair of joined units that passes into mucus, tears and saliva, so it can bind the virus before it reaches a cell. Meeting the antigen in the nose favors this kind of response. IgG in the blood helps once the virus is inside, but it isn't the main antibody in mucus.",
+      "explanation": "The IgA in secretions is usually two joined units. It passes into mucus, tears and saliva, so it can bind the virus before it reaches a cell. Meeting the antigen in the nose favors this kind of response. IgG in the blood helps once the virus is inside, but it isn't the main antibody in mucus.",
       "sources": [
         "os_ap_21_4",
         "os_ap_21_5"
@@ -1757,24 +1726,6 @@
       ]
     },
     {
-      "id": "3b.q.after_a_vasectomy",
-      "topic": "reproductive_system",
-      "subtopic": "Reproductive anatomy",
-      "prompt": "In a vasectomy, a surgeon cuts and seals each ductus deferens. Several months later, how do the semen and the blood most likely compare with before?",
-      "options": {
-        "a": "About as much semen but no sperm, and the same testosterone",
-        "b": "Much less semen, and less testosterone in the blood",
-        "c": "Much less semen, and the same testosterone in the blood",
-        "d": "About as much semen but no sperm, and less testosterone"
-      },
-      "key": "a",
-      "hint": "Where does most of the fluid in semen come from, and how does testosterone leave the testes?",
-      "explanation": "Sperm make up only about 5% of semen. Most of the fluid comes from glands farther along the tract, such as the seminal vesicles and prostate, so the volume hardly changes. Testosterone leaves the testes in the blood, not through the ductus deferens, so its level stays about the same.",
-      "sources": [
-        "os_ap_27_1"
-      ]
-    },
-    {
       "id": "3b.q.high_and_steady_estrogen",
       "topic": "reproductive_system",
       "subtopic": "Hormones of the ovarian cycle",
@@ -1806,24 +1757,6 @@
       "key": "d",
       "hint": "Which hormone does inhibin hold back?",
       "explanation": "Sertoli cells release inhibin, which holds back FSH from the pituitary. Removing it takes off that brake, so FSH rises. A fall in FSH would be expected if inhibin were added instead. Leydig cells respond to LH, and nothing here interferes with that.",
-      "sources": [
-        "os_ap_27_1"
-      ]
-    },
-    {
-      "id": "3b.q.sperm_from_two_places",
-      "topic": "reproductive_system",
-      "subtopic": "Sperm maturation",
-      "prompt": "Researchers take sperm from two places in a mouse: inside the tubules of the testis and the far end of the epididymis. Both samples have complete heads and tails, but only the second sample swims well. What best explains the difference?",
-      "options": {
-        "a": "The first sample hasn't finished meiosis",
-        "b": "The first sample hasn't matured in the epididymis",
-        "c": "The first sample hasn't been cooled by the scrotum",
-        "d": "The first sample hasn't mixed with fluid from the prostate"
-      },
-      "key": "b",
-      "hint": "Both samples have a full set of parts. What happened to the second sample that hadn't happened to the first?",
-      "explanation": "Sperm leave the testis looking complete but unable to swim. They gain that ability as they spend days moving through the epididymis. Meiosis comes earlier, before the head and tail take shape, so the first sample has already finished it.",
       "sources": [
         "os_ap_27_1"
       ]
@@ -1948,7 +1881,7 @@
         "d": "Its fluid carried the signals that make muscles contract"
       },
       "key": "c",
-      "hint": "An earthworm has no bones and no shell. What gives its body shape and lets its muscles do work?",
+      "hint": "What gives an earthworm's body its firm shape, and how would the leak change that?",
       "explanation": "An earthworm has a hydrostatic skeleton, a cavity filled with fluid under pressure. Its muscles squeeze that fluid to change the worm's shape. When the fluid leaks out, the pressure falls and the muscles have nothing firm to act on. A hard outer covering is found in animals such as crabs and insects.",
       "sources": [
         "os_bio_38_1"
@@ -1973,19 +1906,19 @@
       ]
     },
     {
-      "id": "3b.q.blocked_tiny_channels",
+      "id": "3b.q.narrowed_tiny_channels",
       "topic": "skeletal_system",
       "subtopic": "Structure of compact bone",
-      "prompt": "In a model of compact bone, a material fills the tiny channels that link the osteocytes in each ring of an osteon. Blood still flows in the central canal. Which cells should die first?",
+      "prompt": "In a model osteon, nutrients come only from the blood in the central canal. A material narrows the tiny channels that link the osteocytes in each ring, so nutrients move through them very slowly. Blood still flows in the canal. Which cells should die first?",
       "options": {
-        "a": "Osteocytes farthest from the central canal, which get no nutrients",
+        "a": "Osteocytes farthest from the central canal, which get few nutrients",
         "b": "Osteoclasts on the bone's surface, which rely on the channels",
         "c": "Osteocytes closest to the central canal, which use the most oxygen",
         "d": "Bone marrow cells in the shaft, which feed through the osteons"
       },
       "key": "a",
       "hint": "How do nutrients travel from the blood to a cell buried in hard matrix?",
-      "explanation": "Hard matrix doesn't let nutrients diffuse through it easily, so osteocytes depend on tiny channels (canaliculi) that lead back to the central canal. Block these, and the outer rings are cut off first. Cells next to the canal are close enough to its vessels to last longer. Osteoclasts sit on surfaces and don't depend on the channels.",
+      "explanation": "Hard matrix doesn't let nutrients diffuse through it easily, so osteocytes depend on tiny channels (canaliculi) that lead back to the central canal. Narrow these, and the outer rings run short first. Cells next to the canal are close enough to its vessels to last longer. Osteoclasts sit on surfaces and don't depend on the channels.",
       "sources": [
         "os_ap_6_3"
       ]
@@ -2024,24 +1957,6 @@
       "explanation": "Osteoblasts build bone but don't divide. As they become trapped in matrix, they turn into osteocytes, so new osteoblasts must come from osteogenic cells. When those stop dividing, the present osteoblasts keep going for a while and then run out. Osteocytes don't divide either, so they can't fill the gap.",
       "sources": [
         "os_ap_6_3"
-      ]
-    },
-    {
-      "id": "3b.q.scrape_without_blood",
-      "topic": "skin",
-      "subtopic": "Skin layers",
-      "prompt": "A person lightly scrapes a knuckle. A thin sheet of skin comes off, but there is no bleeding at all. What does this suggest about the depth of the scrape?",
-      "options": {
-        "a": "It stayed within the epidermis",
-        "b": "It went through the dermis but not the fat below it",
-        "c": "It reached the dermis but closed the vessels there",
-        "d": "It reached the fat below the dermis"
-      },
-      "key": "a",
-      "hint": "Which layers of the skin contain blood vessels?",
-      "explanation": "The epidermis has no blood vessels, so a scrape that stays within it doesn't bleed. The dermis below has many vessels, and damage there would be expected to bleed.",
-      "sources": [
-        "os_ap_5_1"
       ]
     },
     {
@@ -2086,16 +2001,16 @@
       "id": "3b.q.cells_that_come_apart",
       "topic": "skin",
       "subtopic": "How skin cells hold together",
-      "prompt": "In one disease, antibodies attack desmosomes in the skin. Light rubbing makes fluid-filled gaps open up within the epidermis. The bottom layer of cells stays attached to the dermis. What do desmosomes normally do?",
+      "prompt": "In one disease, antibodies destroy the desmosomes in the skin. The structure that fixes the deepest skin cells to the dermis is unharmed. When the skin is rubbed, where are fluid-filled gaps most likely to open?",
       "options": {
-        "a": "They join the epidermis to the dermis",
-        "b": "They hold neighboring skin cells together",
-        "c": "They seal lipids into the outer layer",
-        "d": "They pass pigment from cell to cell"
+        "a": "Between the epidermis and the dermis",
+        "b": "Between cells within the epidermis",
+        "c": "Between the dermis and the fat below",
+        "d": "Between fibers within the dermis"
       },
       "key": "b",
-      "hint": "Where exactly do the gaps open: between two layers of tissue, or between cells of one layer?",
-      "explanation": "The gaps form between cells of the epidermis, so the links between those cells must have failed. Desmosomes are strong junctions that join neighboring cells. The epidermis is tied to the dermis by a separate structure, the basement membrane, which is intact here because the bottom cells are still attached.",
+      "hint": "What does a desmosome connect, and which connection is still sound?",
+      "explanation": "Desmosomes are strong junctions that join neighboring cells of the epidermis. Without them, rubbing pulls those cells apart, and fluid fills the gaps. The epidermis stays attached to the dermis because a separate structure, the basement membrane, holds them together. The dermis gets its strength from collagen fibers, not from desmosomes.",
       "sources": [
         "os_ap_5_1"
       ]

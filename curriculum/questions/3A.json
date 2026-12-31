@@ -875,10 +875,10 @@
       "subtopic": "Blood pressure reflex",
       "prompt": "Pressure sensors in the carotid sinus fire faster when the artery wall is stretched. In a lab animal, both carotid arteries are briefly squeezed below the sinus, on the side nearer the heart. What happens to the animal's heart rate?",
       "options": {
-        "a": "It rises, because the sensors fire more slowly and sympathetic activity increases",
+        "a": "It rises, because the sensors fire more slowly and sympathetic activity rises",
         "b": "It falls, because the sensors fire faster and vagus activity rises",
         "c": "It falls, because the sensors fire more slowly and sympathetic activity drops",
-        "d": "It rises, because the sensors fire faster and sympathetic activity increases"
+        "d": "It rises, because the sensors fire faster and sympathetic activity rises"
       },
       "key": "a",
       "hint": "What happens to the pressure at the sensors themselves, and how would the brain read that?",
@@ -930,7 +930,7 @@
       "subtopic": "Myelin-making cells",
       "prompt": "A person's antibodies destroy Schwann cells but leave oligodendrocytes unharmed. In which axons would signals slow down the most?",
       "options": {
-        "a": "Myelinated axons that run from the arm to the spinal cord",
+        "a": "Myelinated axons from the arm to the spinal cord",
         "b": "Myelinated axons that link the two halves of the brain",
         "c": "Myelinated axons that run down inside the spinal cord",
         "d": "Unmyelinated axons in the gray matter of the brain"
@@ -963,19 +963,19 @@
       ]
     },
     {
-      "id": "3a.q.enzyme_in_the_cleft",
+      "id": "3a.q.glutamate_pumps_blocked",
       "topic": "neurons",
       "subtopic": "Ending a synaptic signal",
-      "prompt": "A chemical blocks acetylcholinesterase at the junctions between motor neurons and skeletal muscle. A single action potential then arrives at one junction. What is the most likely effect at first?",
+      "prompt": "A chemical blocks the pumps that carry glutamate out of the synaptic gap and into cells. A single action potential then makes one neuron release glutamate onto another. What is the most likely effect at first?",
       "options": {
-        "a": "Less acetylcholine leaves the neuron, so the muscle responds weakly",
-        "b": "Acetylcholine can't bind its receptor, so the muscle doesn't respond",
-        "c": "Acetylcholine is taken up faster, so the muscle's response is cut short",
-        "d": "Acetylcholine stays longer, so the muscle is stimulated for longer"
+        "a": "Less glutamate is released, so the second neuron responds weakly",
+        "b": "Glutamate can't bind its receptors, so the second neuron stays at rest",
+        "c": "An enzyme in the gap destroys glutamate, so the signal ends on time",
+        "d": "Glutamate stays in the gap, so its receptors are active for longer"
       },
       "key": "d",
-      "hint": "What does this enzyme do to the transmitter, and when does it do it?",
-      "explanation": "Acetylcholinesterase breaks down acetylcholine in the gap and so ends the signal. With the enzyme blocked, the transmitter lingers and keeps activating receptors on the muscle. The enzyme isn't needed for release or for binding, so those steps go on as usual.",
+      "hint": "What do these pumps normally do to the signal once glutamate has been released?",
+      "explanation": "Pumps in neurons and nearby glial cells take glutamate back up, and this is the main way its signal ends. With the pumps blocked, glutamate lingers and keeps activating its receptors. The pumps aren't needed for release or for binding, so those steps go on as usual. Enzymes in the gap end the signal of acetylcholine, not of glutamate.",
       "sources": [
         "os_ap_12_5",
         "os_bio_35_2"
@@ -987,7 +987,7 @@
       "subtopic": "Transmitter release",
       "prompt": "A nerve and its muscle are kept in a dish. Researchers replace the fluid with one that has no Ca²⁺. Stimulating the nerve still sends action potentials to the axon terminals, but the muscle cell no longer depolarizes. Acetylcholine dripped onto the muscle still depolarizes it. Which step has failed?",
       "options": {
-        "a": "Fusion of vesicles with the terminal membrane",
+        "a": "Fusion of vesicles at the axon terminal",
         "b": "Opening of Na⁺ channels along the axon",
         "c": "Binding of acetylcholine to its receptors",
         "d": "Breakdown of acetylcholine in the gap"
@@ -1036,19 +1036,19 @@
       ]
     },
     {
-      "id": "3a.q.voltage_at_the_end",
+      "id": "3a.q.fresh_solutions",
       "topic": "nernst_and_concentration_cells",
       "subtopic": "Cell voltage and equilibrium",
-      "prompt": "A galvanic cell made from two different metals has a standard voltage of +0.46 V at 25 °C. It is left running until it can't push any more current. Which statement describes the cell now?",
+      "prompt": "A galvanic cell has a standard voltage of +0.59 V at 25 °C. Kept at that temperature, it lights a small lamp until its voltage reaches 0. Plenty of both metals is left. A student then replaces both solutions with fresh 1 M solutions. What voltage should the cell give now?",
       "options": {
-        "a": "Its voltage is 0, and its standard voltage has also fallen to 0",
-        "b": "Its voltage is +0.46 V, but its standard voltage has fallen to 0",
-        "c": "Its voltage is 0, but its standard voltage is still +0.46 V",
-        "d": "Its voltage is 0, and the two ion concentrations must be equal"
+        "a": "0 V, because its standard voltage has been used up",
+        "b": "−0.59 V, because the reaction now has to run backward",
+        "c": "+0.59 V, because its standard voltage never changed",
+        "d": "+0.30 V, because half of its energy has been spent"
       },
       "key": "c",
-      "hint": "Which of the two voltages depends on what is in the beakers at this moment?",
-      "explanation": "The cell stops when the reaction reaches equilibrium. The actual voltage is then zero, because the change in Q has canceled the standard voltage. The standard voltage is a fixed value for 1 M solutions, so it doesn't run down. Equal concentrations at zero voltage are what you would expect in a concentration cell, where the standard voltage is 0.",
+      "hint": "What changed inside the beakers while the cell ran, and what does the student put back?",
+      "explanation": "As the cell runs, the ion concentrations change until the reaction reaches equilibrium and the voltage is 0. The standard voltage is the value for 1 M solutions at 25 °C. It depends on the two metals and doesn't run down. Fresh 1 M solutions bring back standard conditions, so the cell gives +0.59 V again.",
       "sources": [
         "os_chem_17_3",
         "os_chem_17_4"
@@ -1100,7 +1100,7 @@
         "a": "G protein to adenylyl cyclase",
         "b": "Receptor to G protein",
         "c": "Adenylyl cyclase to cAMP",
-        "d": "Kinase to target proteins"
+        "d": "Kinase to its target proteins"
       },
       "key": "a",
       "hint": "For each step, ask how many molecules of the next kind come from one molecule of the last kind.",
@@ -1114,19 +1114,20 @@
       "id": "3a.q.mushroom_compound",
       "topic": "receptor_signaling",
       "subtopic": "Receptor types for one ligand",
-      "prompt": "A compound from a mushroom activates muscarinic acetylcholine receptors but not nicotinic ones. Muscarinic receptors are found on heart muscle, and nicotinic receptors are found on skeletal muscle. When the compound is applied to both tissues, only the heart cells respond. What best explains this?",
+      "prompt": "Acetylcholine slows the heart and makes skeletal muscle contract. A compound from a mushroom also slows the heart, but even a very high dose has no effect on skeletal muscle. The compound stays intact in the fluid around both tissues. What best explains this?",
       "options": {
         "a": "Acetylcholine acts on the heart but not on skeletal muscle",
         "b": "One natural ligand can have receptors that differ in shape between tissues",
-        "c": "Skeletal muscle cells destroy the compound before it can enter them",
+        "c": "Skeletal muscle cells destroy the compound before it can reach them",
         "d": "Heart cells have more copies of the same receptor than skeletal muscle has"
       },
       "key": "b",
       "hint": "Both tissues respond to acetylcholine. What must differ between them for this compound to tell them apart?",
-      "explanation": "Acetylcholine fits both receptors, but they are different proteins, so another molecule can fit one and not the other. Skeletal muscle does respond to acetylcholine, through its nicotinic receptors. If the two tissues had the same receptor in different amounts, skeletal muscle would still respond, only less.",
+      "explanation": "Acetylcholine fits the receptors of both tissues, but they are different proteins, so another molecule can fit one and not the other. The heart has muscarinic receptors, and skeletal muscle has nicotinic ones. If the two tissues had the same receptor in different amounts, a very high dose would still have some effect on skeletal muscle.",
       "sources": [
         "os_ap_12_5",
-        "os_ap_15_1"
+        "os_ap_15_1",
+        "os_ap_19_4"
       ]
     },
     {
@@ -1151,7 +1152,7 @@
       "id": "3a.q.diacylglycerol_copy",
       "topic": "receptor_signaling",
       "subtopic": "Second messengers from phospholipids",
-      "prompt": "A hormone normally makes phospholipase C split a membrane lipid into diacylglycerol (DAG) and IP₃. Researchers add a stable molecule that acts just like DAG to cells that have no hormone. What should they see?",
+      "prompt": "A hormone normally makes phospholipase C split a membrane lipid into diacylglycerol (DAG) and IP₃. These cells have a form of protein kinase C that works at resting Ca²⁺ levels. Researchers add a stable molecule that acts just like DAG to cells that have no hormone. What should they see?",
       "options": {
         "a": "Ca²⁺ leaves the ER, but protein kinase C stays inactive",
         "b": "Protein kinase C turns on, and phospholipase C turns on too",
@@ -1206,7 +1207,7 @@
       "id": "3a.q.stuck_at_five",
       "topic": "steroids_and_terpenes",
       "subtopic": "Terpenoid building blocks",
-      "prompt": "Cells start each terpenoid by joining isopentenyl diphosphate to its isomer, dimethylallyl diphosphate. A mutant yeast lacks the enzyme that turns the first compound into the second. Which change is most likely in the mutant?",
+      "prompt": "Yeast cells make geranyl diphosphate by joining isopentenyl diphosphate to its isomer, dimethylallyl diphosphate. A mutant yeast lacks the enzyme that turns the first compound into the second. Which change is most likely in the mutant?",
       "options": {
         "a": "Geranyl diphosphate builds up, and squalene runs short",
         "b": "Isopentenyl diphosphate builds up, and squalene runs short",
@@ -1226,7 +1227,7 @@
       "subtopic": "Steroid synthesis",
       "prompt": "Yeast cells grown with no oxygen stop making sterols, and squalene builds up inside them. The cells recover soon after air is let in. Which explanation fits best?",
       "options": {
-        "a": "O₂ supplies an atom that squalene needs before it forms rings",
+        "a": "O₂ supplies an atom that squalene needs to form rings",
         "b": "O₂ is needed to join two farnesyl units into squalene",
         "c": "O₂ is needed to make acetyl CoA into mevalonate",
         "d": "O₂ is released when squalene folds into its four rings"
@@ -1242,7 +1243,7 @@
       "id": "3a.q.hormone_that_survives",
       "topic": "steroids_and_terpenes",
       "subtopic": "Hormones made from cholesterol",
-      "prompt": "A rare defect stops the adrenal glands and the gonads from using cholesterol to make any other compound. Which hormone could these organs still make normally?",
+      "prompt": "A rare defect stops the adrenal glands and the gonads from using cholesterol to make any other compound. Which hormone could these organs still make from its usual starting material?",
       "options": {
         "a": "Aldosterone",
         "b": "Testosterone",
@@ -1251,7 +1252,7 @@
       },
       "key": "c",
       "hint": "Which of these hormones starts from something other than cholesterol?",
-      "explanation": "Aldosterone, cortisol and testosterone are steroids, and all of them are made from cholesterol. Epinephrine comes from the amino acid tyrosine, so the defect doesn't touch its starting material. Cortisol also comes from the adrenal gland, but sharing a gland doesn't mean sharing a starting compound.",
+      "explanation": "Aldosterone, cortisol and testosterone are steroids, and all of them are made from cholesterol. Epinephrine comes from the amino acid tyrosine, so its starting material is still there. The adrenal gland may make less epinephrine than usual, because cortisol helps switch on the enzyme for its last step.",
       "sources": [
         "os_org_27_7",
         "os_ap_17_2"
@@ -1264,22 +1265,22 @@
       "prompt": "Two steroids have the same atoms joined in the same order. In one, the groups at the junction of rings A and B are on the same side. In the other, they are on opposite sides. What would it take to turn one steroid into the other?",
       "options": {
         "a": "Flipping ring A from one chair form to the other",
-        "b": "Breaking a bond at the ring junction and forming it again",
+        "b": "Breaking and re-forming a bond at the ring junction",
         "c": "Rotating the side chain around its single bond",
         "d": "Moving a double bond from one ring to the next"
       },
       "key": "b",
       "hint": "Are these two shapes of one molecule, or two different molecules?",
-      "explanation": "The same-side (cis) and opposite-side (trans) forms are stereoisomers, which are different molecules. To change one into the other, a bond at the junction has to break and form again on the other face. A ring flip changes the shape of a ring without changing which face a group is attached to, and the fused rings can't flip anyway.",
+      "explanation": "The same-side (cis) and opposite-side (trans) forms are stereoisomers, which are different molecules. To change one into the other, a bond at the junction has to break and form again on the other face. Even where a ring can flip, the flip changes only its shape. Groups that were on the same side stay on the same side.",
       "sources": [
         "os_org_27_6"
       ]
     },
     {
-      "id": "3a.q.adrenal_nerves_cut",
+      "id": "3a.q.adrenal_nerves_stimulated",
       "topic": "endocrine_system",
       "subtopic": "Adrenal cortex and medulla",
-      "prompt": "Researchers cut the nerves to an animal's adrenal glands but leave the blood supply intact. They then expose the animal to a stress. Which response should be weakened the most?",
+      "prompt": "In an anesthetized animal, researchers use a weak current to stimulate the nerve fibers that run from the spinal cord to the adrenal glands. Within seconds, the level of one hormone in the blood rises sharply. Which event best explains this?",
       "options": {
         "a": "Release of cortisol from the cortex",
         "b": "Release of ACTH from the pituitary",
@@ -1287,8 +1288,8 @@
         "d": "Release of aldosterone from the cortex"
       },
       "key": "c",
-      "hint": "Which part of the adrenal gland gets its orders through nerves, and which through the blood?",
-      "explanation": "The adrenal medulla acts like part of the sympathetic nervous system, and nerve signals from the spinal cord make it release epinephrine. The cortex releases cortisol when ACTH reaches it through the blood, so that response can still happen. ACTH comes from the pituitary, which wasn't touched.",
+      "hint": "Which part of the adrenal gland is wired like part of the nervous system?",
+      "explanation": "The adrenal medulla acts like part of the sympathetic nervous system. Nerve signals from the spinal cord make it release epinephrine within seconds. The cortex takes its main orders from the blood: ACTH for cortisol, and angiotensin II and K⁺ for aldosterone. ACTH comes from the pituitary, which these fibers don't reach.",
       "sources": [
         "os_ap_17_6"
       ]
@@ -1297,16 +1298,16 @@
       "id": "3a.q.lost_hypothalamic_cells",
       "topic": "endocrine_system",
       "subtopic": "Posterior pituitary",
-      "prompt": "An injury destroys the cell bodies of the neurons in the supraoptic nuclei of the hypothalamus. The pituitary gland isn't damaged. Which change is most likely over the next few weeks?",
+      "prompt": "An injury destroys the cell bodies of the neurons in the supraoptic and paraventricular nuclei of the hypothalamus. The pituitary gland isn't damaged. Which change is most likely over the next few weeks?",
       "options": {
         "a": "Too little growth hormone, because the anterior pituitary shrinks",
         "b": "Too much ADH, because the hypothalamus can't hold back its release",
         "c": "No change in ADH, because the posterior pituitary makes its own",
-        "d": "Too little ADH, because the posterior pituitary has none to release"
+        "d": "Too little ADH, because the posterior pituitary gets little of it"
       },
       "key": "d",
       "hint": "Where is the hormone that leaves the posterior pituitary first made?",
-      "explanation": "The posterior pituitary stores and releases hormones, but it doesn't make them. Neurons with cell bodies in the hypothalamus make ADH and send it down their axons to the gland. Once those cells are gone, any stored ADH runs out and isn't replaced. An undamaged gland can't make up for this on its own.",
+      "explanation": "The posterior pituitary stores and releases hormones, but it doesn't make them. Neurons in these two nuclei make ADH and send it down their axons to the gland. Once those cells are gone, stored ADH runs down and little arrives to replace it. An undamaged gland can't make up for this on its own.",
       "sources": [
         "os_ap_17_3"
       ]
@@ -1425,14 +1426,14 @@
       "subtopic": "How hormones enter cells",
       "prompt": "Cells in a dish respond to both cortisol and thyroxine (T₄). When Na⁺ is removed from the fluid, they still respond to cortisol, but their response to T₄ almost disappears. What best explains the difference?",
       "options": {
-        "a": "T₄ enters by a carrier that needs Na⁺, but cortisol diffuses in",
+        "a": "T₄ needs a carrier that uses Na⁺, but cortisol diffuses in",
         "b": "T₄ binds a receptor on the surface that lets Na⁺ in",
         "c": "Cortisol is carried in by a pump that uses ATP instead",
         "d": "Cortisol acts at the surface, while T₄ acts in the nucleus"
       },
       "key": "a",
       "hint": "Both hormones act inside the cell. How might each one get there?",
-      "explanation": "Cortisol is a steroid and can diffuse straight through the membrane. Thyroid hormones cross with the help of a carrier that depends on Na⁺, so removing Na⁺ keeps T₄ out. T₄ doesn't act through a surface receptor. Its receptor is in the nucleus.",
+      "explanation": "Cortisol is a steroid and can diffuse straight through the membrane. T₄ needs a carrier to cross. In these cells the carrier seems to depend on Na⁺, so removing Na⁺ keeps most of the T₄ out. Some other carriers for thyroid hormones work without Na⁺. A surface receptor is a poorer fit, because the main receptors for thyroid hormones are in the nucleus.",
       "sources": [
         "os_ap_17_2",
         "os_bio_37_2"
