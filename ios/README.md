@@ -2,7 +2,7 @@
 
 The native SwiftUI app. iPadOS 17 or later, iPad only, Swift 6. Built with Xcode 27.3. Its only third-party package is GRDB, through [DendriteCore](../Packages/DendriteCore). It works offline except for questions to the tutor, which use the student's ChatGPT plan.
 
-Every build connects to the student's real ChatGPT account. Each request follows a button tap, and a generation is never retried.
+Every build connects to the student's real ChatGPT account. Each request follows a button tap, except [question top-ups](../docs/tasks/007-question-top-ups.md), which run by themselves once the student turns them on. A generation is never retried.
 
 To work on the app without an account, launch a Debug build with the argument `-demo` (Xcode: Product → Scheme → Edit Scheme → Arguments). It uses a fake provider inside the app, labeled "demo", and made-up questions for study sessions, with the real sign-in sheet, loopback listener, ID token checks and Keychain. The two use separate Keychain items. Release builds do not contain the fake.
 
@@ -48,7 +48,9 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/ExamPlan`, `Study/PrepGoals` | Practice exams, and the goals suggested before each |
 | `Study/FactModel` | [Fact cards in Recall](../docs/tasks/004-fact-cards.md) |
 | `Study/MistakeLogModel` | [Questions missed on practice exams](../docs/learning.md#mistakes-on-a-practice-exam) |
-| `Study/SessionGenerator`, `Study/SessionPrompt` | [Source-checked study sessions](../docs/tasks/002-study-sessions.md). No screens yet |
+| `Study/SessionGenerator`, `Study/SessionPrompt` | [Makes source-checked questions](../docs/tasks/002-study-sessions.md) |
+| `Study/TopUpModel` | [Adds those questions to the bank](../docs/tasks/007-question-top-ups.md), within a limit |
+| `Study/TopUpLedger` | The switch and the limits, in a file outside the study data |
 | `Study/PracticeModel`, `Study/StarterBank` | [Study sessions on the question bank](../docs/tasks/003-question-bank.md). Hidden while no questions ship |
 | `Views/` | Garden screens. `Theme` has the colors and type, `MoleculeView` draws structures |
 | `SignIn/SignInFlow`, `OAuth`, `IDToken` | Sign-in steps, OAuth requests, ID token verification |
@@ -70,6 +72,8 @@ Practice exams and their goals are one setting, `exam.plan`, with a version numb
 
 The Keychain holds the tokens, granted scopes, host ID, issued client ID and account subject. Items are device-only and do not sync. The email and name claims are not stored separately, but the retained ID token contains them. **Disconnect** removes the tokens and keeps the identifiers, so the next sign-in reuses the registration. iPadOS may keep Keychain items after the app is deleted, so disconnect first.
 
-A tutor question sends the conversation, the lesson's subject, the tutor's name and style, any attached screenshot and up to three notes from the study history. From a study session it sends the practice question, its topic, options, answer and explanation, the student's answer and whether they used a hint instead of the notes. Ink is never sent.
+The switch and limits for question top-ups are in a separate file, `TopUps/topups.json`, that no backup includes. Restoring leaves it alone, and erasing or signing out only turns the switch off.
+
+A question top-up sends the topic, Dendrite's own cards on it and prompts already in the bank, then the new questions to be checked. A tutor question sends the conversation, the lesson's subject, the tutor's name and style, any attached screenshot and up to three notes from the study history. From a study session it sends the practice question, its topic, options, answer and explanation, the student's answer and whether they used a hint instead of the notes. Ink is never sent.
 
 The log takes only fixed text, numbers, and codes whose shape was checked. An unfamiliar provider code can therefore show as `unrecognized`.

@@ -109,6 +109,9 @@ final class PracticeModel {
     /// `nil` when the session has no limit.
     var millisecondsLeft: Int? { timed(at: uptime())?.millisecondsLeft }
 
+    /// Neither a session nor a report is open, so new questions cannot change what the student is in the middle of.
+    var isIdle: Bool { session == nil }
+
     // MARK: Time
 
     /// The session including the time since it was last saved.
@@ -257,6 +260,17 @@ final class PracticeModel {
             let use = bank.uses(in: session.id).first(where: { $0.questionID == id })
         else { return }
         (current, screen) = (use, .question)
+    }
+
+    /// Adds questions written with ChatGPT. Returns how many, or throws and changes nothing. The caller reports a failure,
+    /// because the student did not ask for this just now.
+    func add(_ questions: [SessionQuestion], topicID: String) throws -> Int {
+        guard study.generation == generation else { return 0 }
+        let new = try study.store.addGeneratedQuestions(questions, topicID: topicID)
+        var record = bank.record
+        record.questions += new
+        bank = QuestionBank(record)
+        return new.count
     }
 
     private func setFlag(_ questionID: String, _ moment: StudyMoment?) -> Bool {

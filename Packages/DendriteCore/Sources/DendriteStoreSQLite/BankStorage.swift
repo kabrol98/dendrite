@@ -84,27 +84,43 @@ extension SQLiteStudyStore {
         try database.write { db in
             let saved = try Self.bank(db).questions
             let (known, current) = (Set(saved), Set(questions.map(\.id)))
-            let encoder = JSONEncoder()
             // Usually nothing changed since the last launch.
             for question in questions where !known.contains(question) {
-                let content = question.content
-                try db.execute(sql: """
-                    INSERT INTO bank_questions (id, topic_id, origin, is_retired, subtopic, prompt, options, key_id, hint,
-                        explanation, sources) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                try Self.insert(db, question, """
                     ON CONFLICT (id) DO UPDATE SET topic_id = excluded.topic_id, origin = excluded.origin,
                         is_retired = excluded.is_retired, subtopic = excluded.subtopic, prompt = excluded.prompt,
                         options = excluded.options, key_id = excluded.key_id, hint = excluded.hint,
                         explanation = excluded.explanation, sources = excluded.sources
-                    """, arguments: [
-                        question.id, question.topicID, question.origin.rawValue, question.isRetired, content.subtopic,
-                        content.prompt, String(decoding: try encoder.encode(content.options), as: UTF8.self), content.keyID,
-                        content.hint, content.explanation, String(decoding: try encoder.encode(content.sources), as: UTF8.self),
-                    ])
+                    """)
             }
             for question in saved where question.origin == .starter && !question.isRetired && !current.contains(question.id) {
                 try db.execute(sql: "UPDATE bank_questions SET is_retired = 1 WHERE id = ?", arguments: [question.id])
             }
         }
+    }
+
+    public func addGeneratedQuestions(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion] {
+        let new = try generated(questions, topicID: topicID)
+        try database.write { db in
+            for question in new {
+                guard try !Self.exists(db, "bank_questions", "id", question.id) else { throw StudyStoreError.duplicateID(question.id) }
+                try Self.insert(db, question)
+            }
+        }
+        return new
+    }
+
+    private static func insert(_ db: Database, _ question: BankQuestion, _ onConflict: String = "") throws {
+        let content = question.content, encoder = JSONEncoder()
+        try db.execute(sql: """
+            INSERT INTO bank_questions (id, topic_id, origin, is_retired, subtopic, prompt, options, key_id, hint,
+                explanation, sources) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            \(onConflict)
+            """, arguments: [
+                question.id, question.topicID, question.origin.rawValue, question.isRetired, content.subtopic,
+                content.prompt, String(decoding: try encoder.encode(content.options), as: UTF8.self), content.keyID,
+                content.hint, content.explanation, String(decoding: try encoder.encode(content.sources), as: UTF8.self),
+            ])
     }
 
     public func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {

@@ -63,6 +63,8 @@ final class StudyModel {
     /// `nil` if no fact card file could be read. The saved answers are then left as they are.
     let factCards: CardLibrary?
     let store: any StudyStore
+    /// The switch and limits of question top-ups. Not study data: erasing only turns it off, and restoring leaves it alone.
+    let topUps: TopUpLedger
     private(set) var curriculum = Curriculum()
     private(set) var history = StudyHistory([])
     /// Typed cards only.
@@ -79,11 +81,12 @@ final class StudyModel {
     private(set) var generation = 0
     @ObservationIgnored let now: () -> StudyMoment
 
-    init(store: any StudyStore, deck: AminoAcidDeck, starter: StarterBank? = nil, factCards: CardLibrary? = nil, now: @escaping () -> StudyMoment = { StudyMoment(.now, in: .current) }) throws {
+    init(store: any StudyStore, deck: AminoAcidDeck, starter: StarterBank? = nil, factCards: CardLibrary? = nil, topUps: TopUpLedger = TopUpLedger(), now: @escaping () -> StudyMoment = { StudyMoment(.now, in: .current) }) throws {
         self.store = store
         self.deck = deck
         self.starter = starter
         self.factCards = factCards
+        self.topUps = topUps
         self.now = now
         try prepare()
     }
@@ -105,7 +108,7 @@ final class StudyModel {
         try? FileManager.default.removeItem(at: BackupModel.workFolder)
         let path = folder.appending(path: "study.sqlite").path(percentEncoded: false)
         let starter = StarterBank.standard()
-        return try StudyModel(store: SQLiteStudyStore(path: path), deck: bundledDeck(), starter: starter, factCards: .bundled(starter?.syllabus))
+        return try StudyModel(store: SQLiteStudyStore(path: path), deck: bundledDeck(), starter: starter, factCards: .bundled(starter?.syllabus), topUps: .standard())
     }
 
     /// Adds topics, cards and questions this version needs and keeps every edit already made.
@@ -289,7 +292,10 @@ final class StudyModel {
     // MARK: Erasing and restoring
 
     func eraseEverything() {
-        guard write({ try store.deleteAll(); try prepare() }) else { return }
+        // Off first, so new questions never start arriving again after an erase.
+        let before = topUps.record
+        guard topUps.save({ $0.turnOff() }) else { saveFailed = true; return }
+        guard write({ try store.deleteAll(); try prepare() }) else { topUps.save { $0 = before }; return }
         generation += 1
     }
 
@@ -303,6 +309,8 @@ final class StudyModel {
         let restored: Preferences? = Self.load("preferences", from: backup.store)
         try store.replaceEverything(with: backup)
         generation += 1
+        // Questions still waiting were meant for the data that was just replaced.
+        topUps.note { $0.held = nil }
         preferences = restored ?? Preferences()
         // The file may have been edited, so the name follows the same rules as typing it.
         preferences.rename(preferences.tutorName)

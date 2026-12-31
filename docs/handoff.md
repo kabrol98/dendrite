@@ -17,7 +17,7 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Exam mistake log | From an exam’s own day, the student logs each missed question: section, topic, reason and an optional note. Tried in the simulator only. | [Rules](learning.md#mistakes-on-a-practice-exam) |
 | Topic connections and review reasons | The student can rename and connect topics, and sees why each recall card is showing and what is coming up. Tried in the simulator only. | [App](../ios/README.md#code-map) |
 | Topic map and fact cards | 452 topics and 285 cards for two of 31 categories, pending human review. Each card is tied to an OpenStax passage, and 102 are marked core. A blind check found 34 to fix, and 33 fixes are in. Recall schedules the core cards and lets the student browse the rest. Tried in the simulator only. | [Cards](../curriculum/cards/README.md), [app](tasks/004-fact-cards.md) |
-| Study session generator | Makes source-checked questions in two ChatGPT requests. No screen uses it yet, and it has only run against a fake provider. | [Task](tasks/002-study-sessions.md) |
+| Question top-ups | Off until the student turns them on. Adds source-checked questions made in three ChatGPT requests. Has only run against a fake provider. | [Top-ups](tasks/007-question-top-ups.md), [generator](tasks/002-study-sessions.md) |
 | Backup export and import | Saving and restoring work on an iPad. Restoring after a reinstall has only been tried in the simulator, and restoring under another bundle ID is untested. | [Stored data](../ios/README.md#stored-data) |
 | TestFlight rehearsal | Not started; waiting on Apple Developer enrollment | [Task](tasks/001-release.md) |
 | CI | Runs the tests and an unsigned Release build on every pull request | [Workflow](../.github/workflows/tests.yml) |
@@ -89,7 +89,7 @@ python3 fixtures/check_cards.py
 cd ios && ./test.sh
 ```
 
-Expect all three checks to pass, 172 package tests and 266 app tests. No test contacts OpenAI.
+Expect all three checks and every package and app test to pass. No test contacts OpenAI.
 
 ## Suggested skills
 

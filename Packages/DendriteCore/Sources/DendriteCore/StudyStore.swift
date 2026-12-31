@@ -46,6 +46,10 @@ public protocol StudyStore: MistakeStore {
     /// Makes the starter questions exactly these. One left out is retired rather than deleted, so its answers stay
     /// and it can return. Questions from elsewhere, flags and answers are not touched.
     func saveStarterQuestions(_ questions: [BankQuestion]) throws
+    /// Adds questions made with the student's ChatGPT plan, all of them or none. Throws if an ID is taken or a question
+    /// cannot be shown and graded.
+    @discardableResult
+    func addGeneratedQuestions(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion]
     /// Inserts or updates a session, together with one question's use and one flag when given. All of it is saved or none.
     func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws
     /// Hides a question, or brings it back when `flagged` is `nil`.
@@ -62,6 +66,14 @@ public protocol StudyStore: MistakeStore {
 
 extension StudyStore {
     public func saveSession(_ session: PracticeSession, use: QuestionUse?) throws { try saveSession(session, use: use, hiding: nil) }
+
+    /// Checked before anything is written.
+    package func generated(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion] {
+        try questions.map {
+            guard let question = BankQuestion(topicID: topicID, origin: .generated, content: $0) else { throw StudyStoreError.corruptRecord($0.id) }
+            return question
+        }
+    }
 }
 
 public struct ChatMessage: Hashable, Sendable, Identifiable {
@@ -248,6 +260,16 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
                 }
             }
         }
+    }
+
+    public func addGeneratedQuestions(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion] {
+        let new = try generated(questions, topicID: topicID)
+        try lock.withLock {
+            var ids = Set(questionBank.questions.map(\.id))
+            for question in new where !ids.insert(question.id).inserted { throw StudyStoreError.duplicateID(question.id) }
+            questionBank.questions += new
+        }
+        return new
     }
 
     public func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {

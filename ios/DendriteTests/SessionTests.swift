@@ -5,7 +5,12 @@ import Testing
 
 /// Everything here runs against the fake provider.
 @MainActor struct SessionTests {
-    private let request = try! SessionRequest(topic: "Demo sums", focus: "missed: carrying", length: .ten)
+    private let request = SessionTests.request(.five)
+
+    private static func request(_ length: SessionLength) -> SessionRequest {
+        let syllabus = try! StarterBank.demo().syllabus
+        return SessionRequest(topicID: "transcription", syllabus: syllabus, existing: ["Demo prompt?"], length: length)!
+    }
 
     private func signedIn() async -> (Harness, AppModel) {
         let h = Harness()
@@ -31,22 +36,22 @@ import Testing
         }
     }
 
-    @Test func aSessionTakesExactlyTwoRequests() async throws {
+    @Test func aSessionTakesExactlyThreeRequests() async throws {
         let (h, app) = await signedIn()
         for length in SessionLength.allCases {
             let before = h.requests("/responses").count
             var stages: [SessionStage] = []
-            let session = try await app.makeSession(SessionRequest(topic: "Demo sums", length: length)) { stages.append($0) }
+            let session = try await app.makeSession(Self.request(length)) { stages.append($0) }
             #expect(session.questions.count == length.questions && !session.isShort && session.dropped.isEmpty)
-            #expect(session.primer != nil && Set(session.questions.map(\.id)).count == length.questions)
+            #expect(Set(session.questions.map(\.id)).count == length.questions)
             #expect(session.questions.allSatisfy { $0.sources.map(\.url.absoluteString) == [MockProvider.sessionPage] })
-            #expect(stages == [.drafting, .checking])
-            #expect(h.requests("/responses").count == before + 2)
+            #expect(stages == [.drafting, .checking, .reviewing])
+            #expect(h.requests("/responses").count == before + 3)
         }
-        #expect(app.activity == nil)
+        #expect(app.activity == nil && !app.isMakingSession)
     }
 
-    @Test func requestsSearchAllowedSitesAndSendOnlyTheTopicAndFocus() async throws {
+    @Test func requestsSearchAllowedSitesAndSendOnlyTheTopic() async throws {
         let (h, app) = await signedIn()
         _ = try await app.makeSession(request) { _ in }
         let bodies = try h.requests("/responses").map(body)
@@ -62,8 +67,13 @@ import Testing
             try checkStrict(#require(format["schema"] as? [String: Any]))
         }
         let inputs = bodies.compactMap { ($0["input"] as? [[String: String]])?.first?["content"] }
-        #expect(inputs.first == #"{"focus":"missed: carrying","question_count":8,"topic":"Demo sums"}"#)
-        for hidden in ["correct", "explanation", "hint", "Add the tens first", "sources", "carrying"] { #expect(!inputs[1].contains(hidden)) }
+        let draft = try #require(JSONSerialization.jsonObject(with: Data(inputs[0].utf8)) as? [String: Any])
+        #expect(Set(draft.keys) == ["topic_id", "topic", "subtopics", "facts", "existing", "question_count"])
+        #expect(draft["topic_id"] as? String == "transcription" && draft["question_count"] as? Int == 8 && draft["existing"] as? [String] == ["Demo prompt?"])
+        for hidden in ["correct", "explanation", "hint", "Add the tens first", "sources", "transcription", "Demo prompt?"] { #expect(!inputs[1].contains(hidden)) }
+        // The third request comes after the blind answer, so it may hold the key.
+        let review = try #require(JSONSerialization.jsonObject(with: Data(inputs[2].utf8)) as? [String: [[String: Any]]])["questions"]
+        #expect(review?.count == 8 && review?.allSatisfy { Set($0.keys) == ["id", "question", "options", "answer", "hint", "explanation"] } == true)
     }
 
     /// Strict mode needs every property required and no others allowed, at every level.
@@ -83,6 +93,15 @@ import Testing
         #expect(session.questions.count == 5 && session.dropped == [.wrongKey, .wrongKey, .flagged])
     }
 
+    @Test func unapprovedHintsAndExplanationsAreDropped() async throws {
+        let (h, app) = await signedIn()
+        h.provider.editReview = edit("results", first: 3) { $0[$0["id"] as? String == "q1" ? "hint" : "explanation"] = "rejected" }
+        let session = try await app.makeSession(request) { _ in }
+        #expect(session.questions.count == 5 && session.dropped == [.badHint, .badExplanation, .badExplanation])
+        h.provider.editReview = edit("results", first: 6) { $0["hint"] = "rejected" }
+        #expect(await failure(app) == .tooFewQuestions(kept: 2, needed: 3))
+    }
+
     @Test func badSourcesAndRepeatsAreDroppedAndTheSessionIsShort() async throws {
         let (h, app) = await signedIn()
         var number = 0
@@ -91,7 +110,7 @@ import Testing
             switch number {
             case 1: $0["sources"] = [["title": "Off the list", "url": "https://example.invalid/a"]]
             case 2: $0["sources"] = [["title": "Invented", "url": "https://openstax.org/invented"]]
-            default: $0["question"] = "Demo question 5: what is 5 plus 10?"
+            default: $0["question"] = "Demo question 6: what is 6 plus 10?"
             }
         }
         h.provider.editPages = { $0.append("https://example.invalid/a") }
@@ -100,6 +119,15 @@ import Testing
         #expect(session.isShort && session.questions.count == 3)
         #expect(session.dropped == [.badSource, .badSource, .duplicateQuestion, .duplicateQuestion, .wrongKey])
         #expect(!session.questions.flatMap(\.sources).contains { $0.url.absoluteString.contains("invented") || $0.url.host() == "example.invalid" })
+    }
+
+    /// The fake starts at question 2 here, because the bank holds one prompt.
+    @Test func aQuestionTheBankHasIsLeftOut() async throws {
+        let (_, app) = await signedIn()
+        let repeated = SessionRequest(
+            topicID: "transcription", syllabus: try StarterBank.demo().syllabus, existing: ["demo question 2: what is 2 plus 10?"], length: .five)!
+        let session = try await app.makeSession(repeated) { _ in }
+        #expect(session.dropped == [.duplicateQuestion] && session.questions.count == 5 && !session.questions.contains { $0.prompt.contains("question 2:") })
     }
 
     @Test func tooFewLeftIsAFailureAndIsNotRetried() async {
@@ -124,7 +152,7 @@ import Testing
         #expect(h.requests("/responses").count == 2)
     }
 
-    @Test func providerProblemsHaveDistinctErrorsInBothSteps() async {
+    @Test func providerProblemsHaveDistinctErrorsInEveryStep() async {
         let unsupported = { (param: String) in
             (400, MockProvider.json(["error": ["code": "subscription_sharing_unsupported_capability", "param": param]]))
         }
@@ -148,13 +176,13 @@ import Testing
                      ["type": "response.completed"]]), .malformed),
             (events([["type": "response.output_item.done", "item": message], ["type": "response.completed"]]), .noSources),
         ]
-        for failingStep in [SessionPrompt.draftName, SessionPrompt.checkName] {
+        for (step, failingStep) in [SessionPrompt.draftName, SessionPrompt.checkName, SessionPrompt.reviewName].enumerated() {
             let (h, app) = await signedIn()
             for (index, (response, expected)) in cases.enumerated() {
                 let before = h.requests("/responses").count
                 h.provider.respond = { String(decoding: $0.httpBody ?? Data(), as: UTF8.self).contains(failingStep) ? response : nil }
                 #expect(await failure(app) == expected, "case \(index)")
-                #expect(h.requests("/responses").count == before + (failingStep == SessionPrompt.draftName ? 1 : 2))
+                #expect(h.requests("/responses").count == before + step + 1)
             }
         }
         // Another unsupported part, such as the answer format, is not reported as missing search.
@@ -174,7 +202,7 @@ import Testing
     }
 
     @Test func cancellingEitherStepStopsWithoutAnotherRequest() async throws {
-        for (stage, sent) in [(SessionStage.drafting, 1), (.checking, 2)] {
+        for (stage, sent) in [(SessionStage.drafting, 1), (.checking, 2), (.reviewing, 3)] {
             let (h, app) = await signedIn()
             h.provider.streamDelay = .milliseconds(50)
             let task = Task { try await app.makeSession(request) { _ in } }
@@ -185,13 +213,24 @@ import Testing
         }
     }
 
-    @Test func aSessionAndAChatDoNotOverlap() async throws {
+    @Test func onlyOneBatchRunsAtATimeAndChatDoesNotWait() async throws {
         let (h, app) = await signedIn()
+        // The first draft waits until the tutor has answered.
+        var isHeld = true
+        h.provider.respond = { request in
+            while isHeld, String(decoding: request.httpBody ?? Data(), as: UTF8.self).contains(SessionPrompt.draftName) { try await Task.sleep(for: .milliseconds(5)) }
+            return nil
+        }
         async let first = app.makeSession(request) { _ in }
-        while app.activity == nil { await Task.yield() }
+        while h.requests("/responses").isEmpty { try await Task.sleep(for: .milliseconds(2)) }
         #expect(await failure(app) == .request(Failure(.app, .busy)))
+        #expect(app.isMakingSession && app.activity == nil)
+        var answer = ""
+        try await app.reply(to: ChatPrompt(instructions: "", turns: [.init(isStudent: true, text: "Hi")], jpeg: nil)) { answer += $0 }
+        #expect(!answer.isEmpty && app.isMakingSession, "the tutor answered first")
+        isHeld = false
         _ = try await first
-        #expect(h.requests("/responses").count == 2)
+        #expect(h.requests("/responses").count == 4)
     }
 
     @Test func theLogHasNoStudyContent() async throws {
@@ -199,7 +238,7 @@ import Testing
         _ = try await app.makeSession(request) { _ in }
         h.provider.editPages = { $0 = [] }
         _ = await failure(app)
-        for text in ["Demo", "sums", "carrying", "openstax"] { #expect(!h.log.text.contains(text)) }
+        for text in ["Demo", "sums", "ranscription", "openstax"] { #expect(!h.log.text.contains(text)) }
     }
 
     /// Pages the model chose to open prove nothing, because it writes those addresses itself.

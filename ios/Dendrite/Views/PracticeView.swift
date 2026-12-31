@@ -4,13 +4,14 @@ import SwiftUI
 /// A study session from choosing a topic to the report.
 struct PracticeView: View {
     let model: PracticeModel
+    let topUps: TopUpModel
     @Environment(Navigation.self) private var navigation
 
     var body: some View {
         Group {
             // Each step starts at the top of the page.
             switch model.screen {
-            case .choosing: PracticeChooser(model: model)
+            case .choosing: PracticeChooser(model: model, topUps: topUps)
             case .question: QuestionPage(model: model).id(model.current?.questionID)
             case .outOfQuestions(let reviews): OutOfQuestions(model: model, reviews: reviews)
             case .report: ReportPage(model: model)
@@ -49,6 +50,7 @@ private func questions(_ count: Int) -> String { "\(count) \(count == 1 ? "quest
 
 private struct PracticeChooser: View {
     let model: PracticeModel
+    let topUps: TopUpModel
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
@@ -65,6 +67,7 @@ private struct PracticeChooser: View {
             Button("Today", systemImage: "chevron.left") { navigation.destination = .today }.buttonStyle(.quiet).accessibilityLabel("Back to Today")
             Title("Study session")
             Notice(model: model)
+            TopUpNote(model: topUps)
             if width == .compact || type.isAccessibilitySize {
                 // One column. Below the topics, Start would be more than a hundred rows down.
                 time(selected)
@@ -186,7 +189,7 @@ private struct QuestionPage: View {
                         VStack(alignment: .leading, spacing: 12) { heading(session); stop }
                     }
                     Notice(model: model)
-                    card(question.content, use)
+                    card(question, use)
                 }
                 // Feedback can open below the edge of the screen.
                 .onChange(of: use) { withAnimation { scroll.scrollTo(Self.feedbackID, anchor: .bottom) } }
@@ -208,9 +211,10 @@ private struct QuestionPage: View {
 
     private var stop: some View { Button("Finish now", systemImage: "stop.circle") { model.finish() }.buttonStyle(.quiet) }
 
-    private func card(_ content: SessionQuestion, _ use: QuestionUse) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("Question \(model.number) · \(model.isNew ? "New" : "Review")").eyebrow()
+    private func card(_ question: BankQuestion, _ use: QuestionUse) -> some View {
+        let content = question.content
+        return VStack(alignment: .leading, spacing: 14) {
+            Text("Question \(model.number) · \(model.isNew ? "New" : "Review")" + question.origin.label).eyebrow()
             Text(verbatim: content.prompt).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
             ForEach(content.options) { option in
                 Button { model.answer(option.id); readsFeedback = true } label: {
@@ -241,6 +245,7 @@ private struct QuestionPage: View {
                 }
             }
             .id(Self.feedbackID)
+            if question.origin == .generated, use.optionID != nil { GeneratedNote() }
         }
         .fixedSize(horizontal: false, vertical: true)
         .card()
@@ -367,7 +372,7 @@ struct ReportPage: View {
                 let row = stacks ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .top, spacing: 20))
                 row {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(verbatim: content.subtopic + (item.isNew ? "" : " · Review")).font(.body.weight(.semibold))
+                        Text(verbatim: content.subtopic + (item.isNew ? "" : " · Review") + item.question.origin.label).font(.body.weight(.semibold))
                         Text(verbatim: content.prompt)
                         Text(verbatim: Self.answer(item)).font(.subheadline).foregroundStyle(Color.quiet)
                     }

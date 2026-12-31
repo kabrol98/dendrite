@@ -28,7 +28,7 @@ A row this version cannot read is left out of sessions but stays in the file, an
 
 `topic_id` is a syllabus ID with no link to `topics`, which holds the topics the student edits. For the same reason session answers are not in `study_events`, so Progress, prep goals and the tutor’s notes do not include them yet. The tutor gets one answer when the student asks about that question.
 
-`bank_questions.origin` is `starter` or `generated`. Nothing writes `generated` yet. Updating the shipped files never touches those rows.
+`bank_questions.origin` is `starter` or `generated`. [Question top-ups](007-question-top-ups.md) write `generated`. Updating the shipped files never touches those rows.
 
 ## Try it
 

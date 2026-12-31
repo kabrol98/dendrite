@@ -31,9 +31,10 @@ final class MockProvider: Transport {
     /// Tests use these to break one thing at a time.
     var editClaims: (inout [String: Any]) -> Void = { _ in }
     var editTokens: (inout [String: Any]) -> Void = { _ in }
-    /// The same for study sessions: the drafted answer, the check's answer, and the URLs each search reports.
+    /// The same for study sessions: the drafted answer, the check's and the review's answers, and the URLs each search reports.
     var editDraft: (inout [String: Any]) -> Void = { _ in }
     var editCheck: (inout [String: Any]) -> Void = { _ in }
+    var editReview: (inout [String: Any]) -> Void = { _ in }
     var editPages: (inout [String]) -> Void = { _ in }
     var respond: (URLRequest) async throws -> (Int, Data)? = { _ in nil }
     private(set) var requests: [URLRequest] = []
@@ -163,12 +164,13 @@ final class MockProvider: Transport {
               let name = ((body["text"] as? [String: Any])?["format"] as? [String: Any])?["name"] as? String,
               let content = (body["input"] as? [[String: Any]])?.first?["content"] as? String,
               let input = (try? JSONSerialization.jsonObject(with: Data(content.utf8))) as? [String: Any] else { return nil }
-        let sources = [["title": "Demo page", "url": Self.sessionPage]]
+        let sources = [["url": Self.sessionPage]]
         var answer: [String: Any]
         switch name {
         case SessionPrompt.draftName:
-            answer = ["primer": ["text": "Demo primer. The demo questions are simple sums.", "sources": sources] as [String: Any],
-                      "questions": (1...(input["question_count"] as? Int ?? 1)).map { number -> [String: Any] in
+            // Counts on from the questions the student has, so that a second batch is new.
+            let first = (input["existing"] as? [String] ?? []).count + 1
+            answer = ["questions": (first..<first + (input["question_count"] as? Int ?? 1)).map { number -> [String: Any] in
                           let (question, options) = Self.demoQuestion(number)
                           return ["subtopic": number.isMultiple(of: 2) ? "Even sums" : "Odd sums", "question": question, "options": options,
                                   "correct_index": 0, "hint": "Add the tens first.", "explanation": "\(number) plus 10 is \(number + 10).", "sources": sources]
@@ -182,6 +184,11 @@ final class MockProvider: Transport {
             }
             answer = ["results": results]
             editCheck(&answer)
+        case SessionPrompt.reviewName:
+            answer = ["results": (input["questions"] as? [[String: Any]] ?? []).map {
+                ["id": $0["id"] ?? "", "hint": "approved", "explanation": "approved", "sources": sources]
+            }]
+            editReview(&answer)
         default: return nil
         }
         var pages = [Self.sessionPage + "?utm_source=openai"]

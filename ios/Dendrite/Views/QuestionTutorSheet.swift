@@ -4,6 +4,7 @@ import SwiftUI
 struct QuestionTutorSheet: View {
     let study: StudyModel
     let account: AppModel
+    let topUps: TopUpModel
     let chat: QuestionChat
     @Environment(\.dismiss) private var dismiss
     @State private var showsProfile = false
@@ -24,13 +25,13 @@ struct QuestionTutorSheet: View {
         }
         .modifier(RoomForTyping())
         // Over this sheet rather than in its place, so connecting leads back to the question.
-        .sheet(isPresented: $showsProfile) { ProfileSheet(study: study, account: account).preferredColorScheme(.light).tint(.evergreen) }
+        .sheet(isPresented: $showsProfile) { ProfileSheet(study: study, account: account, topUps: topUps).preferredColorScheme(.light).tint(.evergreen) }
     }
 
     private var question: some View {
         let answered = chat.answered
         return VStack(alignment: .leading, spacing: 12) {
-            Text(answered.topic).eyebrow()
+            Text(answered.topic + answered.origin.label).eyebrow()
             Text(verbatim: answered.content.prompt).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
             Text(verbatim: "Your answer\(answered.wasHinted ? ", after a hint" : ""): \(answered.answer)" + (answered.isRight ? "" : "\nCorrect answer: \(answered.key)"))
             Text(verbatim: answered.content.explanation).foregroundStyle(Color.quiet)

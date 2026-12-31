@@ -1,5 +1,6 @@
 import DendriteCore
 import Observation
+import os
 import UIKit
 
 @MainActor @Observable
@@ -16,9 +17,12 @@ final class AppModel {
         let signIn: SignInFlow
         let inference: InferenceClient
         let log: StepLog
+        fileprivate let answers: AnswerCount
 
         init(config: ProviderConfig, transport: any Transport, store: any SecretStore, browser: any AuthBrowser, log: StepLog,
              authorizePage: (@MainActor () async throws -> URL)? = nil) {
+            let transport = AnsweredTransport(transport)
+            answers = transport.answers
             let oauth = OAuthClient(config: config, transport: transport, log: log)
             self.log = log
             vault = TokenVault(store: store, oauth: oauth)
@@ -30,11 +34,19 @@ final class AppModel {
 
     private(set) var connection = Connection.signedOut(registered: false)
     private(set) var activity: Activity?
+    /// Questions are being written in the background. Chat, signing out and studying go on as usual.
+    private(set) var isMakingSession = false
     private var model: Model?
     private(set) var notice = ""
     let mode: Mode
 
     @ObservationIgnored private(set) var task: Task<Void, Never>?
+    /// The questions being written, so that Disconnect can stop them at once.
+    @ObservationIgnored private var writing: Task<StudySession, any Error>?
+    /// Called when any request meets the plan's usage limit, from the tutor or from writing questions.
+    @ObservationIgnored var onUsageLimit: @MainActor () -> Void = {}
+    /// Called when the account goes: at the tap on Disconnect, or when access turns out to be gone.
+    @ObservationIgnored var onSignOut: @MainActor () -> Void = {}
     @ObservationIgnored private let log: DiagnosticLog
     @ObservationIgnored private let backend: Backend
 
@@ -67,6 +79,8 @@ final class AppModel {
 
     func signIn() {
         let askForConsent = connection == .signedIn(plan: false)
+        // The account that could not be read may not be the one that signs in now.
+        if connection == .unreadable { onSignOut() }
         run(.signIn, .callback) { [self] in
             let credentials = try await backend.signIn.signIn(askForConsent: askForConsent)
             model = nil
@@ -80,22 +94,35 @@ final class AppModel {
     }
 
     func makeSession(_ request: SessionRequest, onStage: @escaping @MainActor (SessionStage) -> Void) async throws -> StudySession {
+        guard activity == nil, !isMakingSession else { throw SessionFailure(Failure(.app, .busy)) }
+        isMakingSession = true
+        defer { (isMakingSession, writing) = (false, nil) }
+        let work = Task {
+            try await asking { try await SessionGenerator(inference: backend.inference).make(request, model: $0, onStage: onStage) }
+        }
+        writing = work
         do {
-            return try await generating { try await SessionGenerator(inference: backend.inference).make(request, model: $0, onStage: onStage) }
+            return try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
         } catch let failure as Failure { throw SessionFailure(failure) }
     }
 
-    /// Runs one user action with the first model the provider lists. Only one runs at a time.
+    /// How many responses of any kind have arrived, errors included.
+    var responseCount: Int { backend.answers.value }
+
+    /// Runs one user action. Only one runs at a time.
     @discardableResult
     private func generating<T>(_ work: @MainActor (String) async throws -> T) async throws -> T {
         guard activity == nil else { throw Failure(.app, .busy) }
         activity = .generation
         notice = ""
+        defer { activity = nil }
+        return try await asking(work)
+    }
+
+    /// Uses the first model the provider lists.
+    private func asking<T>(_ work: @MainActor (String) async throws -> T) async throws -> T {
         let background = BackgroundTime()
-        defer {
-            activity = nil
-            background.end()
-        }
+        defer { background.end() }
         let result: T
         do {
             if model == nil { model = try await backend.inference.models().first }
@@ -103,6 +130,10 @@ final class AppModel {
             result = try await work(model.slug)
         } catch {
             if let failure = error as? Failure { backend.log.fail(failure) } else if error is CancellationError { backend.log.cancelled(.stream) }
+            if (error as? SessionFailure ?? (error as? Failure).map(SessionFailure.init)) == .usageLimit {
+                onUsageLimit()
+                writing?.cancel()
+            }
             await refreshConnection()
             throw error
         }
@@ -111,6 +142,10 @@ final class AppModel {
     }
 
     func disconnect() {
+        guard activity == nil else { return }
+        // Revoking can take a while, and no request may go out after the tap.
+        writing?.cancel()
+        onSignOut()
         run(.disconnect, .revoke) { [self] in
             let result = try await backend.vault.disconnect()
             backend.log.ok(.storage, "tokens removed from this iPad")
@@ -175,6 +210,8 @@ final class AppModel {
     }
 
     private func refreshConnection() async {
+        let before = connection
+        defer { if case .signedIn = before, case .signedOut = connection { onSignOut() } }
         do {
             if let credentials = try await backend.vault.credentials() {
                 connection = .signedIn(plan: credentials.hasPlan)
@@ -186,6 +223,32 @@ final class AppModel {
 }
 
 extension AppModel: TutorService, SessionService {}
+
+private final class AnswerCount: Sendable {
+    private let count = OSAllocatedUnfairLock(initialState: 0)
+    var value: Int { count.withLock { $0 } }
+    func add() { count.withLock { $0 += 1 } }
+}
+
+/// Counts the responses that arrive. Without one, nothing can have used the plan.
+private struct AnsweredTransport: Transport {
+    let base: any Transport
+    let answers = AnswerCount()
+
+    init(_ base: any Transport) { self.base = base }
+
+    func send(_ request: URLRequest) async throws -> (HTTPURLResponse, Data) {
+        let answer = try await base.send(request)
+        answers.add()
+        return answer
+    }
+
+    func stream(_ request: URLRequest) async throws -> (HTTPURLResponse, AsyncThrowingStream<Data, any Error>) {
+        let answer = try await base.stream(request)
+        answers.add()
+        return answer
+    }
+}
 
 /// Extra time to run after leaving the app. It must be given back when it runs out, or iPadOS ends the app,
 /// which would lose a sign-in while the user fetches a two-factor code.

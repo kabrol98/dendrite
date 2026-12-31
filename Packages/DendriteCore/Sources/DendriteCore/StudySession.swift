@@ -1,36 +1,41 @@
 import Foundation
 
-/// How long the student has. The numbers are explained in docs/tasks/002-study-sessions.md.
-public enum SessionLength: Int, Codable, CaseIterable, Sendable {
-    case ten = 10, twenty = 20, thirty = 30
+/// How many questions to make. The numbers are explained in docs/tasks/002-study-sessions.md.
+public enum SessionLength: Int, CaseIterable, Sendable {
+    case five = 5, fifteen = 15, thirty = 30
 
-    /// Questions in a full session: about two minutes each, including the primer and reading explanations.
-    public var questions: Int { rawValue / 2 }
+    /// Questions in a full session.
+    public var questions: Int { rawValue }
     /// Asked for in the draft, so that a few can fail the checks.
     public var drafted: Int { questions + 2 + questions / 5 }
     /// Fewer than this is a failure, not a session.
     public var minimum: Int { (questions + 1) / 2 }
 }
 
-/// Everything a session is generated from. Only these values are sent to the provider.
-public struct SessionRequest: Codable, Hashable, Sendable {
-    public static let maximumTopic = 200
-    public static let maximumFocus = 1_000
+/// Everything a session is generated from. Only these values are sent to the provider, and there is no place in it for
+/// anything about the student.
+public struct SessionRequest: Hashable, Sendable {
+    /// One of the app's own fact cards, sent as background.
+    public struct Fact: Codable, Hashable, Sendable { public let question, answer, explanation: String }
 
-    public enum Problem: Error, Equatable, Sendable { case emptyTopic, topicTooLong, focusTooLong }
+    public static let maximumFacts = 40
 
-    public let topic: String
-    /// What to concentrate on, for example "missed: repressor vs corepressor". Empty when there is nothing.
-    public let focus: String
+    /// A broad topic's ID and name in the syllabus.
+    public let topicID, topic: String
+    /// The names of the narrower topics under it.
+    public let subtopics: [String]
+    public let facts: [Fact]
+    /// Prompts already in the bank, whether or not the student has seen them. Newest last.
+    public let existing: [String]
     public let length: SessionLength
 
-    public init(topic: String, focus: String = "", length: SessionLength) throws {
-        self.topic = topic.trimmingCharacters(in: .whitespacesAndNewlines)
-        self.focus = focus.trimmingCharacters(in: .whitespacesAndNewlines)
-        self.length = length
-        guard !self.topic.isEmpty else { throw Problem.emptyTopic }
-        guard self.topic.count <= Self.maximumTopic else { throw Problem.topicTooLong }
-        guard self.focus.count <= Self.maximumFocus else { throw Problem.focusTooLong }
+    /// `nil` unless `topicID` is a broad topic. Cards without a page on an allowed site are left out.
+    public init?(topicID: String, syllabus: Syllabus, cards: [FactCard] = [], existing: [String] = [], length: SessionLength) {
+        guard let entry = syllabus.topics.first(where: { $0.id == topicID && $0.parentID == nil }) else { return nil }
+        (self.topicID, topic, self.existing, self.length) = (topicID, entry.name, existing, length)
+        subtopics = syllabus.topics.filter { $0.id != topicID && syllabus.broadTopic(of: $0.id)?.id == topicID }.map(\.name)
+        facts = cards.filter { $0.sources.contains { SourcePolicy.canonical($0.url.absoluteString) != nil } }
+            .prefix(Self.maximumFacts).map { Fact(question: $0.prompt, answer: $0.answer, explanation: $0.explanation) }
     }
 }
 
@@ -42,17 +47,6 @@ public struct SessionSource: Codable, Hashable, Sendable {
     public init(title: String, url: URL) {
         self.title = title
         self.url = url
-    }
-}
-
-/// A short introduction. It has sources, but the second pass does not check it.
-public struct SessionPrimer: Codable, Hashable, Sendable {
-    public let text: String
-    public let sources: [SessionSource]
-
-    public init(text: String, sources: [SessionSource]) {
-        self.text = text
-        self.sources = sources
     }
 }
 
@@ -95,36 +89,24 @@ public struct SessionQuestion: Codable, Hashable, Identifiable, Sendable {
 }
 
 /// A generated session. Call it "source-checked" and nothing stronger: a second model pass agreed with each answer
-/// and cited a page, which reduces mistakes but does not rule them out.
-public struct StudySession: Codable, Hashable, Identifiable, Sendable {
+/// and a third with its hint and explanation, which reduces mistakes but does not rule them out.
+public struct StudySession: Hashable, Sendable {
     public static let label = "Source-checked"
 
-    public let id: String
-    public let created: Date
     public let request: SessionRequest
-    /// Missing when the drafted primer was unusable or its sources failed the check.
-    public let primer: SessionPrimer?
     public let questions: [SessionQuestion]
     /// Why drafted questions were left out, one entry each.
     public let dropped: [SessionDrop]
 
-    public init(
-        id: String, created: Date, request: SessionRequest, primer: SessionPrimer?,
-        questions: [SessionQuestion], dropped: [SessionDrop]
-    ) {
-        self.id = id
-        self.created = created
-        self.request = request
-        self.primer = primer
-        self.questions = questions
-        self.dropped = dropped
+    public init(request: SessionRequest, questions: [SessionQuestion], dropped: [SessionDrop]) {
+        (self.request, self.questions, self.dropped) = (request, questions, dropped)
     }
 
-    /// Fewer questions survived than the length asks for. Tell the student.
+    /// Fewer questions survived than were asked for.
     public var isShort: Bool { questions.count < request.length.questions }
 }
 
 public enum SessionDrop: String, Codable, Hashable, Sendable {
     case malformed, duplicateOptions, duplicateQuestion, badSource
-    case unchecked, wrongKey, flagged
+    case unchecked, wrongKey, flagged, badHint, badExplanation
 }
