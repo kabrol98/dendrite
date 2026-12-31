@@ -56,7 +56,7 @@ import Testing
         clock.advance(days: 1)
         #expect(tutor.priorLessons?.titles == ["transcription", "translation"])
         #expect(tutor.priorLessons?.when == "Yesterday")
-        #expect(tutor.instructions.contains("Yesterday, studied Translation (exposure only)"))
+        #expect(tutor.instructions.contains("Yesterday, studied Translation\n") && tutor.instructions.contains("does not show they learned it"))
 
         study.lessons.forEach(study.removeLesson)
         #expect(study.lessons.isEmpty && tutor.priorLessons == nil)
@@ -332,7 +332,7 @@ import Testing
         operons.send()
         await operons.task?.value
         #expect(service.prompts.last?.instructions.contains("The current topic is bacterial operon control") == true)
-        #expect(gene.messages.isEmpty && gene.instructions.contains("The current topic is Gene expression."))
+        #expect(gene.messages.isEmpty && gene.instructions.contains("The current topic is Gene regulation."))
     }
 
     // MARK: Conversation

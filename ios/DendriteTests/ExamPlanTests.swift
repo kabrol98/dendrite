@@ -125,7 +125,7 @@ import Testing
 
     @Test func anEmptyHistorySuggestsAStartAndClaimsNothing() throws {
         let goals = try study().suggestedGoals()
-        #expect(goals.map(\.title) == ["Recall 5 amino acid structures", "Work through the Gene expression lesson"])
+        #expect(goals.map(\.title) == ["Recall 5 amino acid structures", "Work through the Gene regulation lesson"])
         #expect(goals.map(\.why) == ["None of the 20 had been recalled when this was set.", "You had not answered its 2 questions when this was set. Hints are fine."])
     }
 

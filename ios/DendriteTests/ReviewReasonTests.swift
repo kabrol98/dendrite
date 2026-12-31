@@ -60,14 +60,14 @@ import Testing
         pass(study, card)
         #expect(study.reviewReason(for: card.id) == "Extra practice. This isn’t due until tomorrow.")
         clock.advance(days: 1)
-        #expect(study.reviewReason(for: card.id) == "You got this right yesterday without help. The next check is due after 1 day.")
+        #expect(study.reviewReason(for: card.id) == "You got this right yesterday without help, so it’s due for a check.")
         pass(study, card)
         clock.advance(days: 1)
         #expect(study.reviewReason(for: card.id) == "Extra practice. This isn’t due until January 3.")
         // Extra practice moves neither the due day nor the day the wait is counted from.
         pass(study, card)
         clock.advance(days: 2)
-        #expect(study.reviewReason(for: card.id) == "You got this right 3 days ago without help. The next check is due after 3 days.")
+        #expect(study.reviewReason(for: card.id) == "You got this right 3 days ago without help, so it’s due for a check.")
     }
 
     @Test func aClockMovedBackSaysSo() throws {
@@ -93,7 +93,7 @@ import Testing
         // Left open overnight, the card has become due.
         clock.advance(days: 1)
         recall.refresh()
-        #expect(recall.reason == "You got this right yesterday without help. The next check is due after 1 day.")
+        #expect(recall.reason == "You got this right yesterday without help, so it’s due for a check.")
     }
 
     @Test func aReasonNeverNamesTheCard() throws {
@@ -123,7 +123,7 @@ import Testing
         pass(study, cards[5])
         #expect(study.upcomingReviews.map(\.title) == ["Tomorrow"] && study.newCardCount == 50)
         #expect(study.upcomingReviews[0].reasons == [
-            "You got 9 right earlier today without help. The next check is due after 1 day.",
+            "You got 9 right earlier today without help. The next check is 1 day later.",
             "You missed 1 earlier today, so it will be back for a check.",
         ])
         clock.advance(days: 1)

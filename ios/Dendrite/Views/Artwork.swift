@@ -23,11 +23,14 @@ struct Logo: View {
 
 /// Garden's botanical DNA illustration. Decorative only, never a scientific figure.
 struct HeroArt: View {
+    /// How far the left plant's leaves reach past the drawing's edge, and a little more.
+    private static let inset = 18.0
+
     var body: some View {
         Canvas { context, size in
-            // Fills the space like the design's "slice".
+            // Fills the space like the design's "slice", but keeps the left side whole: only the card's own edges may cut the art.
             let scale = max(size.width / 420, size.height / 280)
-            context.translateBy(x: (size.width - 420 * scale) / 2, y: (size.height - 280 * scale) / 2)
+            context.translateBy(x: Self.inset * scale, y: (size.height - 280 * scale) / 2)
             context.scaleBy(x: scale, y: scale)
             context.fill(Path(ellipseIn: CGRect(x: 97, y: 15, width: 250, height: 250)), with: .color(Color(hex: 0xF7F2D9).opacity(0.7)))
 

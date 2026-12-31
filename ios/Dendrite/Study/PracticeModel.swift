@@ -2,7 +2,7 @@ import DendriteCore
 import Foundation
 import Observation
 
-/// Study sessions on one topic: choosing, answering and the report. Every step is saved as it happens, so a relaunch
+/// Study sessions on one topic, or on every missed question: choosing, answering and the report. Every step is saved as it happens, so a relaunch
 /// continues where the student was.
 @MainActor @Observable
 final class PracticeModel {
@@ -18,6 +18,8 @@ final class PracticeModel {
             let standing: QuestionBank.Standing
         }
         let id, name: String
+        /// The exam section it belongs to.
+        let section: String
         let topics: [Row]
     }
 
@@ -30,7 +32,7 @@ final class PracticeModel {
     /// Where to continue after a relaunch when it is not the question shown last, as after Undo.
     private struct Place: Codable, Equatable { let session, question: String }
 
-    private let study: StudyModel
+    let study: StudyModel
     private let generation: Int
     private(set) var bank: QuestionBank
     private(set) var screen = Screen.choosing
@@ -83,7 +85,11 @@ final class PracticeModel {
 
     var tutorName: String { study.preferences.tutorName }
 
-    func name(of topicID: String) -> String { study.starter?.syllabus.topics.first { $0.id == topicID }?.name ?? "This topic" }
+    /// How many missed questions can come back now, in every topic.
+    var dueCount: Int { bank.reviews(at: now).count(where: \.isDue) }
+
+    /// Reads well inside a sentence. A review across topics has no topic name.
+    func name(of topicID: String) -> String { topicID == PracticeSession.allTopics ? "missed questions" : study.starter?.syllabus.topics.first { $0.id == topicID }?.name ?? "This topic" }
 
     /// Topics with questions, by exam category. Goes through the whole bank, so read it once per screen update.
     var groups: [TopicGroup] {
@@ -92,7 +98,7 @@ final class PracticeModel {
         let topics = Dictionary(grouping: syllabus.topics.filter { standings[$0.id] != nil }, by: \.categoryID)
         return syllabus.categories.compactMap { category in
             topics[category.id].map { topics in
-                TopicGroup(id: category.id, name: category.name, topics: topics.map { .init(id: $0.id, name: $0.name, standing: standings[$0.id]!) })
+                TopicGroup(id: category.id, name: category.name, section: ExamSection(rawValue: category.section)?.title ?? "", topics: topics.map { .init(id: $0.id, name: $0.name, standing: standings[$0.id]!) })
             }
         }
     }
@@ -156,9 +162,21 @@ final class PracticeModel {
     func start(_ topicID: String, _ length: PracticeLength) {
         now = study.now()
         let standing = bank.standing(topicID, at: now)
-        guard session == nil || session?.ended != nil, standing.unused + standing.due > 0 else { return }
+        guard standing.unused + standing.due > 0 else { return }
+        begin(PracticeSession(id: UUID().uuidString, topicID: topicID, length: length, isReviewOnly: standing.unused == 0, started: now))
+    }
+
+    /// Reviews every missed question that is due, whatever its topic, the oldest miss first.
+    func startReview() {
+        now = study.now()
+        guard dueCount > 0 else { return }
+        begin(PracticeSession(id: UUID().uuidString, topicID: PracticeSession.allTopics, length: .freestyle, isReviewOnly: true, started: now))
+    }
+
+    private func begin(_ new: PracticeSession) {
+        guard session == nil || session?.ended != nil else { return }
         let previous = (session, runningSince)
-        session = PracticeSession(id: UUID().uuidString, topicID: topicID, length: length, isReviewOnly: standing.unused == 0, started: now)
+        session = new
         (runningSince, notice) = (isOnScreen && !isCovered ? uptime() : nil, nil)
         if !advance() { (session, runningSince) = previous }
     }

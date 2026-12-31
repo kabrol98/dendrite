@@ -60,7 +60,7 @@ struct TopicsScreen: View {
             let used = study.curriculum.edges.filter(study.tutorCanUse), others = study.curriculum.edges.filter { !study.tutorCanUse($0) }
             let (tutor, lesson, notes) = (study.preferences.tutorName, study.title(of: StudyModel.lessonTopic), study.tutorNotes)
             Text("\(tutor) can use these").font(.display(25)).accessibilityAddTraits(.isHeader)
-            Text("Your lessons are about \(lesson), so \(tutor) follows connections that start there. \(tutor) sees what you studied and when, not the wording of a connection.")
+            Text("Your lessons are about \(lesson), so \(tutor) looks at the topics connected from it. \(tutor) sees what you studied and answered there, not how you worded the connection.")
                 .foregroundStyle(Color.quiet)
             if used.isEmpty { Text("None yet. Add one that starts with \(lesson).") }
             ForEach(used, id: \.self, content: row)
@@ -73,7 +73,7 @@ struct TopicsScreen: View {
             .background(Color(hex: 0xEBF3E9), in: .rect(cornerRadius: 16))
             if !others.isEmpty {
                 Text("Other connections").font(.display(25)).accessibilityAddTraits(.isHeader).padding(.top, 10)
-                Text("These are for you. \(tutor) doesn’t follow them.").foregroundStyle(Color.quiet)
+                Text("These are for you. \(tutor) doesn’t use them.").foregroundStyle(Color.quiet)
                 ForEach(others, id: \.self, content: row)
             }
         }

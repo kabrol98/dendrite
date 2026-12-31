@@ -1,6 +1,6 @@
 # 003: Question bank and study sessions
 
-Multiple-choice questions stored on the iPad and practiced in sessions on one topic. Everything is local and offline. If the shipped bank is empty, the app shows no way in. The file format is in [curriculum/questions.md](../../curriculum/questions.md).
+Multiple-choice questions stored on the iPad and practiced in sessions on one topic, or in one review of every missed question that is due. Everything is local and offline. If the shipped bank is empty, the app shows no way in. The file format is in [curriculum/questions.md](../../curriculum/questions.md).
 
 ## Rules
 
@@ -12,6 +12,7 @@ Multiple-choice questions stored on the iPad and practiced in sessions on one to
 | Settled | Right without a hint. It does not come back. |
 | New or review | An answer is new only if the question was never used before. The report counts the two separately. |
 | Order | Up to 2 of every 5 questions are reviews, the oldest miss first. The rest are new. A question appears once per session. |
+| Review all | Asks every due question, whatever its topic, the oldest miss first. It has no time limit and nothing new. Each answer counts for its question's own topic. |
 | No new questions left | The session says so, and offers review if any is due. |
 | Time | Counts only while the session is on screen with no sheet over it, by a clock that changes to the iPad's date do not affect. After it runs out, the question on screen can still be finished. |
 | Looks wrong | Hides the question everywhere and leaves it out of every result until it is brought back. Undo in the notice returns to it. |
@@ -20,11 +21,17 @@ Multiple-choice questions stored on the iPad and practiced in sessions on one to
 
 An open session is saved at every step, including an opened hint, and continues after a relaunch on the question she was on. Whether an answer was right is worked out from the question's key each time, so correcting a key corrects old results.
 
+## Choosing a topic
+
+Topics with due questions come first, then up to two suggestions with new questions left, then the rest by exam section. A topic is listed once. Suggestions are the topic a lesson or Progress led here for, then lessons logged in the last 14 days, then topics practiced in the last 14 days. Search also knows everyday names, such as "Krebs" (`Syllabus.everydayNames`). The topic, length and Start stay in a bar below the list, which hides while she types.
+
 ## Storage
 
 Migration `v4-question-bank` adds four tables and changes no others: `bank_questions`, `bank_flags`, `bank_sessions` and `bank_uses`. All are in backups. A backup from before them restores with an empty bank, then gets the shipped questions.
 
 A row this version cannot read is left out of sessions but stays in the file, and is replaced if the app ships that question. An answer like that is never asked again in its own session, which would overwrite it, and a question marked as looking wrong stays hidden even if the time of the mark cannot be read. Back up and restore says how many rows this iPad has. Such a row never stops the app, a backup or a restore. Before a restore the student sees how many such rows the backup has. Other damage to a backup is still refused.
+
+A review across topics is an ordinary row in `bank_sessions`, with `review.all` in place of a topic ID (`PracticeSession.allTopics`). It needs no migration. The version just before this one keeps the answers and offers any question left unanswered, but adds no more.
 
 `topic_id` is a syllabus ID with no link to `topics`, which holds the topics the student edits. For the same reason session answers are not in `study_events`, so prep goals and the tutor’s notes do not include them yet. The tutor gets one answer when the student asks about that question. Progress reads them all for [topic labels](../learning.md#stronger-and-weaker-topics).
 

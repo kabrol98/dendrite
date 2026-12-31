@@ -28,6 +28,8 @@ jobs:
           fetch-depth: 0
       - run: python3 fixtures/check.py && python3 fixtures/check_amino_acids.py && python3 fixtures/check_cards.py && python3 fixtures/check_questions.py && python3 fixtures/check_questions.py --self-test
       - run: ios/test.sh "iPad Air 11-inch (M4)"
+        # Under the job's limit, so a hang fails here and the logs still show.
+        timeout-minutes: 32
       - name: Show logs
         if: failure()
         run: tail -n 60 ios/DerivedData/*.log

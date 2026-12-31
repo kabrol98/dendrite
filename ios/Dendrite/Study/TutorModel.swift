@@ -103,6 +103,6 @@ final class TutorModel: TutorChat {
         let notes = contextNotes
         return instructions(subject: lesson.subject, record: notes.isEmpty
             ? "You have no record of what the student studied before. Do not claim or imply any. Ask what they know or give a short primer."
-            : "What the app has recorded about the student:\n" + notes.map { "- \($0)" }.joined(separator: "\n") + "\nThese are the only claims you may make about their past. Say \"you studied\" for exposure; it does not show they learned it.")
+            : "What the app has recorded about the student:\n" + notes.map { "- \($0)" }.joined(separator: "\n") + "\nThese are the only claims you may make about their past. \"Studied\" means they covered it. It does not show they learned it, so say \"you studied\", never \"you know\".")
     }
 }

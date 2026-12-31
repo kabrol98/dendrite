@@ -171,7 +171,7 @@ import Testing
         clock.advance(days: 1)
         drawing.refresh()
         #expect(blank?.code1 == (isExtra ? "D" : "N") && drawing.aminoAcid?.code1 == (isExtra ? "N" : "D"))
-        #expect(drawing.reason == "You marked this “Got it” yesterday. The next check is due after 1 day." && drawing.status == "20 to draw")
+        #expect(drawing.reason == "You marked this “Got it” yesterday, so it’s due for a check." && drawing.status == "20 to draw")
     }
 
     @Test func workInProgressIsKeptOvernight() throws {
@@ -419,7 +419,7 @@ import Testing
         #expect(study.upcomingReviews.map(\.title) == ["Today", "Tomorrow"] && study.upcomingReviews.map(\.count) == [1, 3])
         #expect(study.upcomingReviews[0].reasons == ["You marked 1 drawing “Missed it” earlier today. It comes back after a few other drawings."])
         #expect(study.upcomingReviews[1].reasons == [
-            "You marked 2 drawings “Got it” earlier today. The next check is due after 1 day.",
+            "You marked 2 drawings “Got it” earlier today. The next check is 1 day later.",
             "You marked 1 drawing “Partly” earlier today, so it will be back for a check.",
         ])
         clock.advance(days: -40)

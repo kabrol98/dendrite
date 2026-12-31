@@ -7,8 +7,14 @@ struct ExamPlanSheet: View {
     let navigation: Navigation
     enum Page: Hashable { case add, exam(String), mistakes(String) }
     @Environment(\.dismiss) private var dismiss
-    @State private var path: [Page] = []
+    @State private var path: [Page]
     @State private var confirmsNewPlan = false
+
+    /// `path` is the page to open on, with the list of exams behind it.
+    init(plan: ExamPlanModel, navigation: Navigation, path: [Page] = []) {
+        (self.plan, self.navigation) = (plan, navigation)
+        _path = State(initialValue: path)
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -22,7 +28,9 @@ struct ExamPlanSheet: View {
                 switch page {
                 case .add: AddExams(plan: plan)
                 case .exam(let id): ExamDetail(plan: plan, id: id, open: open)
-                case .mistakes(let id): MistakesPage(plan: plan, examID: id)
+                case .mistakes(let id):
+                    // Today opens this page directly, so it needs its own way out.
+                    MistakesPage(plan: plan, examID: id).toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
                 }
             }
         }

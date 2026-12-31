@@ -31,8 +31,11 @@ public enum PracticeLength: Int, CaseIterable, Hashable, Sendable {
     case freestyle = 0
 }
 
-/// A sitting on one topic. At most one is open at a time.
+/// A sitting on one topic, or on the missed questions of every topic. At most one is open at a time.
 public struct PracticeSession: Hashable, Identifiable, Sendable {
+    /// Stands in for `topicID` in a review across topics. It is stored, so never change it. No syllabus ID has a dot.
+    public static let allTopics = "review.all"
+
     public let id: String
     public let topicID: String
     public let length: PracticeLength
@@ -50,6 +53,9 @@ public struct PracticeSession: Hashable, Identifiable, Sendable {
         (self.id, self.topicID, self.length, self.isReviewOnly) = (id, topicID, length, isReviewOnly)
         (self.activeMilliseconds, self.started, self.ended) = (activeMilliseconds, started, ended)
     }
+
+    /// Asks the missed questions of every topic, and nothing new.
+    public var coversAllTopics: Bool { topicID == Self.allTopics }
 
     /// `nil` when there is no limit. The question on screen may always be finished.
     public var millisecondsLeft: Int? {
@@ -128,6 +134,14 @@ public struct QuestionBank: Sendable {
         }
     }
 
+    /// A missed question that comes back, now or on a later day.
+    public struct Review: Hashable, Sendable {
+        public let question: BankQuestion
+        /// The answer or opened hint it comes back for.
+        public let missed: QuestionUse
+        public let isDue: Bool
+    }
+
     public enum Next: Hashable, Sendable {
         case question(BankQuestion)
         /// No unused question is left, but this many missed ones can come back.
@@ -135,7 +149,7 @@ public struct QuestionBank: Sendable {
         case nothingLeft
     }
 
-    private enum Status { case unused, missed(StudyMoment), done }
+    private enum Status { case unused, missed(QuestionUse), done }
 
     /// Missed questions come first in each batch of this size, up to `reviewsPerBatch`.
     static let batch = 5, reviewsPerBatch = 2
@@ -180,13 +194,28 @@ public struct QuestionBank: Sendable {
             var standing = standings[question.topicID] ?? Standing()
             switch status(question) {
             case .unused: standing.unused += 1
-            case .missed(let moment) where Self.isDue(moment, at: now): standing.due += 1
+            case .missed(let use) where Self.isDue(use.used, at: now): standing.due += 1
             case .missed: standing.waiting += 1
             case .done: break
             }
             standings[question.topicID] = standing
         }
         return standings
+    }
+
+    /// Every missed question that is not settled yet, whatever its topic.
+    public func reviews(at now: StudyMoment) -> [Review] {
+        questions.compactMap { question in
+            guard case .missed(let use) = status(question) else { return nil }
+            return Review(question: question, missed: use, isDue: Self.isDue(use.used, at: now))
+        }
+    }
+
+    /// What is left for a session. A review across topics never asks anything new, so it counts only misses.
+    private func left(for session: PracticeSession, at now: StudyMoment) -> Standing {
+        guard session.coversAllTopics else { return standing(session.topicID, at: now) }
+        let reviews = reviews(at: now), due = reviews.count(where: \.isDue)
+        return Standing(due: due, waiting: reviews.count - due)
     }
 
     /// Topics with a question not yet answered right without help, whether it can be asked now or later.
@@ -199,15 +228,15 @@ public struct QuestionBank: Sendable {
         if let passed = uses(in: session.id).first(where: { $0.optionID == nil }) { return .question(byID[passed.questionID]!) }
         let shown = Set(record.uses.filter { $0.sessionID == session.id }.map(\.questionID)).union(record.unreadableUses[session.id] ?? [])
         var unused: [BankQuestion] = [], due: [(question: BankQuestion, missed: Int64)] = []
-        for question in questions where question.topicID == session.topicID && !shown.contains(question.id) {
+        for question in questions where (session.coversAllTopics || question.topicID == session.topicID) && !shown.contains(question.id) {
             switch status(question) {
             case .unused: unused.append(question)
-            case .missed(let moment) where Self.isDue(moment, at: now): due.append((question, moment.millisecondsSince1970))
+            case .missed(let use) where Self.isDue(use.used, at: now): due.append((question, use.used.millisecondsSince1970))
             case .missed, .done: break
             }
         }
         let oldestMiss = due.min { $0.missed < $1.missed }?.question
-        if session.isReviewOnly { return oldestMiss.map(Next.question) ?? .nothingLeft }
+        if session.isReviewOnly || session.coversAllTopics { return oldestMiss.map(Next.question) ?? .nothingLeft }
         guard let first = unused.first else { return due.isEmpty ? .nothingLeft : .offerReview(due.count) }
         return .question(shown.count % Self.batch < Self.reviewsPerBatch ? oldestMiss ?? first : first)
     }
@@ -215,7 +244,7 @@ public struct QuestionBank: Sendable {
     /// An answer that was right without help settles a question. Anything else brings it back.
     private func status(_ question: BankQuestion) -> Status {
         guard let last = spent[question.id]?.last else { return .unused }
-        return last.optionID == question.content.keyID && !last.wasHinted ? .done : .missed(last.used)
+        return last.optionID == question.content.keyID && !last.wasHinted ? .done : .missed(last)
     }
 
     /// A negative count means the clock was ahead at the time. Waiting could take months.
@@ -238,7 +267,7 @@ public struct QuestionBank: Sendable {
         }
         return SessionReport(
             items: items, onlyHinted: uses(in: session.id).filter { $0.wasHinted && $0.optionID == nil },
-            left: standing(session.topicID, at: items.last?.answered ?? session.started))
+            left: left(for: session, at: items.last?.answered ?? session.started))
     }
 }
 
@@ -271,7 +300,7 @@ public struct SessionReport: Hashable, Sendable {
     public let items: [Item]
     /// Not answered after the hint was opened. These are not results, but they come back like a miss.
     public let onlyHinted: [QuestionUse]
-    /// What was left in the topic at the last answer.
+    /// What was left in the topic, or in every topic of a review across them, at the last answer.
     public let left: QuestionBank.Standing
 
     public var wentWell: [Item] { items.filter { $0.result == .right } }

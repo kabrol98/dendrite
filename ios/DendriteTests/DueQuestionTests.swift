@@ -1,0 +1,393 @@
+import DendriteCore
+import DendriteStoreSQLite
+import Foundation
+import SwiftUI
+import Testing
+import UIKit
+@testable import Dendrite
+
+/// Missed questions that come back across topics, and what Today and the session page do with them. Made-up sums on real files.
+@MainActor final class DueQuestionTests {
+    let clock = StudyClock()
+    let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
+
+    init() throws { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
+    deinit { try? FileManager.default.removeItem(at: folder) }
+
+    /// Every model the screens use, on the same file, as after a relaunch.
+    private func launch(_ file: String = "study", _ starter: StarterBank? = try? .demo()) throws -> ScreenModels {
+        let study = try StudyModel(
+            store: SQLiteStudyStore(path: folder.appending(path: file).path(percentEncoded: false)), deck: StudyModel.bundledDeck(), starter: starter, now: { [clock] in clock.now })
+        return models(study)
+    }
+
+    private func models(_ study: StudyModel) -> ScreenModels {
+        let models = ScreenModels(study: study, account: Harness().app())
+        models.practice = PracticeModel(study: study, uptime: { [clock] in clock.uptime })
+        return models
+    }
+
+    private func step(_ models: ScreenModels) -> TodayStep {
+        .next(lessons: [models.tutor, models.operons], sessions: models.practice, facts: models.facts, examLog: models.examLog)
+    }
+
+    private func answer(_ model: PracticeModel, right: Bool = true) throws {
+        let content = try #require(model.question).content
+        model.answer(right ? content.keyID : content.options.first { $0.id != content.keyID }!.id)
+    }
+
+    /// Misses this many new questions and closes the report. Returns their IDs.
+    @discardableResult
+    private func miss(_ model: PracticeModel, _ topic: String, _ count: Int = 1) throws -> [String] {
+        model.start(topic, .freestyle)
+        var missed: [String] = []
+        for index in 0..<count {
+            if index > 0 { model.next() }
+            missed.append(try #require(model.current?.questionID))
+            try answer(model, right: false)
+        }
+        model.finish()
+        model.closeReport()
+        clock.advance(minutes: 1)
+        return missed
+    }
+
+    private func finish(_ tutor: TutorModel) { for step in tutor.lesson.steps { tutor.answer(step, step.item.keyID) } }
+
+    // MARK: The review
+
+    @Test func oneReviewAsksEveryDueQuestionAcrossTopicsAndResumes() throws {
+        var models = try launch()
+        let missed = try miss(models.practice, "transcription") + miss(models.practice, "enzymes", 2)
+        #expect(models.practice.dueCount == 0)
+        models.practice.startReview()
+        #expect(models.practice.session == nil, "nothing is due on the same day")
+
+        clock.advance(days: 1)
+        models.practice.refresh()
+        #expect(models.practice.dueCount == 3 && step(models) == .reviewMissed(3))
+        models.practice.startReview()
+        #expect(models.practice.current?.questionID == missed[0] && !models.practice.isNew && models.practice.millisecondsLeft == nil)
+        try answer(models.practice)
+        models.practice.next()
+
+        models = try launch()
+        #expect(models.practice.screen == .question && models.practice.current?.questionID == missed[1] && models.practice.number == 2)
+        #expect(step(models) == .resumeSession(topicID: PracticeSession.allTopics) && models.practice.summary == "Resume missed questions")
+        #expect(models.strengths.overview?.openSession == "missed questions")
+        try answer(models.practice, right: false)
+        models.practice.next()
+        #expect(models.practice.current?.questionID == missed[2])
+        try answer(models.practice)
+        models.practice.next()
+        #expect(models.practice.screen == .outOfQuestions(reviews: 0), "a new miss waits for a later day")
+        models.practice.finish()
+        let report = try #require(models.practice.report)
+        #expect(report.items.map(\.question.id) == missed && report.review == Tally(correct: 2, total: 3) && report.new.total == 0)
+        #expect(report.left == .init(waiting: 1))
+        guard case .revisit(_, 1, _) = report.nextStep else { Issue.record("\(report.nextStep)"); return }
+
+        models = try launch()
+        models.practice.showLastReport()
+        #expect(models.practice.report == report)
+        clock.advance(days: 1)
+        models.practice.closeReport()
+        models.practice.startReview()
+        try answer(models.practice)
+        models.practice.finish()
+        #expect(models.practice.report?.nextStep == .anotherTopic && models.practice.dueCount == 0)
+    }
+
+    @Test func eachAnswerCountsForItsOwnTopic() throws {
+        let models = try launch()
+        try miss(models.practice, "transcription")
+        try miss(models.practice, "enzymes")
+        clock.advance(days: 1)
+        models.practice.startReview()
+        try answer(models.practice)
+        models.practice.next()
+        try answer(models.practice, right: false)
+        models.practice.finish()
+        let overview = try #require(models.strengths.overview)
+        let rows = Dictionary(uniqueKeysWithValues: (overview.unlabeled.flatMap(\.rows) + overview.labeled.values.joined()).map { ($0.id, $0.standing.questions) })
+        #expect(rows["transcription"] == Tally(correct: 1, total: 1) && rows["enzymes"] == Tally(correct: 0, total: 1))
+        #expect(overview.sessionQuestions.total == 2)
+    }
+
+    @Test func hidingInAReviewCanBeUndone() throws {
+        let model = try launch().practice
+        let missed = try miss(model, "transcription") + miss(model, "enzymes")
+        clock.advance(days: 1)
+        model.startReview()
+        model.hide(missed[0])
+        #expect(model.current?.questionID == missed[1] && model.dueCount == 1)
+        model.undoHide()
+        #expect(model.current?.questionID == missed[0] && model.dueCount == 2)
+        #expect(try launch().practice.current?.questionID == missed[0])
+    }
+
+    @Test func aBackupCarriesAnOpenReviewAndADismissedExam() async throws {
+        let old = try launch()
+        try miss(old.practice, "transcription")
+        try miss(old.practice, "enzymes")
+        old.exams.add("Trial", on: clock.now.localDay)
+        old.examLog.dismiss(try #require(old.examLog.exam))
+        clock.advance(days: 1)
+        old.practice.startReview()
+        try answer(old.practice)
+        let backup = BackupModel(study: old.practice.study, folder: folder.appending(path: "work")), saved = folder.appending(path: "saved")
+        await backup.prepare()
+        try FileManager.default.copyItem(at: try #require(backup.document).url, to: saved)
+
+        let new = try launch("new"), restore = BackupModel(study: new.practice.study, folder: folder.appending(path: "work2"))
+        await restore.open(.success(saved))
+        #expect(restore.pending?.backup.summary.unreadable == 0)
+        restore.restore()
+        let restored = models(new.practice.study)
+        #expect(restored.practice.session == old.practice.session && restored.practice.current == old.practice.current && old.practice.session?.coversAllTopics == true)
+        #expect(restored.exams.exams.count == 1 && restored.examLog.exam == nil)
+        restored.practice.next()
+        #expect(restored.practice.question?.topicID == "enzymes")
+    }
+
+    @Test func aReviewDoesNotReplaceAnOpenSession() throws {
+        let model = try launch().practice
+        try miss(model, "transcription")
+        clock.advance(days: 1)
+        model.start("enzymes", .five)
+        let open = model.session
+        model.startReview()
+        #expect(model.session?.id == open?.id && model.session?.topicID == "enzymes")
+    }
+
+    // MARK: Coming up
+
+    @Test func comingUpCountsMissedQuestions() throws {
+        let models = try launch(), study = models.practice.study
+        func days() -> [ReviewDay] { study.upcomingReviews(with: models.facts, questions: models.practice.bank.reviews(at: clock.now)) }
+        #expect(days().isEmpty)
+        try miss(models.practice, "transcription")
+        try miss(models.practice, "enzymes")
+        models.practice.start("enzymes", .five)
+        models.practice.showHint()
+        #expect(days().map(\.title) == ["Tomorrow"] && days()[0].count == 3)
+        #expect(days()[0].reasons == ["You missed 2 questions earlier today, so they’ll be back for a check.", "You used a hint on 1 question earlier today, so it will be back for a check."])
+        clock.advance(days: 1)
+        #expect(days().map(\.title) == ["Today"] && days()[0].reasons.first == "You missed 2 questions yesterday, so they’re back for a check.")
+        models.practice.refresh()
+        #expect(days()[0].count == models.practice.dueCount)
+        clock.date -= 3 * 86_400
+        #expect(days()[0].reasons.contains("The iPad’s date has moved back since you answered 3 questions, so they’re ready now."))
+    }
+
+    // MARK: Today's order
+
+    @Test func todaySuggestsOneThingInOrder() throws {
+        let models = try launch()
+        #expect(step(models) == .lesson(.geneExpression, hasStarted: false))
+        let first = models.tutor.lesson.steps[0]
+        models.tutor.showHint(first)
+        #expect(step(models) == .lesson(.geneExpression, hasStarted: true))
+        try miss(models.practice, "enzymes")
+        clock.advance(days: 1)
+        models.practice.refresh()
+        models.exams.refresh()
+        #expect(step(models) == .reviewMissed(1))
+        models.exams.add("Trial", on: clock.now.localDay)
+        let exam = try #require(models.exams.exams.first)
+        #expect(step(models) == .logExam(exam))
+        models.practice.start("enzymes", .five)
+        #expect(step(models) == .resumeSession(topicID: "enzymes"))
+        models.practice.finish()
+        models.practice.closeReport()
+        models.examLog.dismiss(exam)
+        #expect(step(models) == .reviewMissed(1))
+    }
+
+    @Test func aFinishedLessonLeadsOnInsteadOfResuming() throws {
+        let models = try launch()
+        finish(models.tutor)
+        #expect(step(models) == .practice(topicID: "transcription"))
+        models.practice.start("transcription", .freestyle)
+        while models.practice.screen == .question { try answer(models.practice); models.practice.next() }
+        models.practice.finish()
+        #expect(step(models) == .lesson(.operons, hasStarted: false))
+        finish(models.operons)
+        #expect(step(models) == .chooseTopic)
+        #expect(step(try launch()) == .chooseTopic)
+        #expect(step(try launch("study", StarterBank(files: []))) == .recall)
+    }
+
+    @Test func dueFactCardsComeAfterALessonInProgress() throws {
+        let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), factCards: #require(CardLibrary.bundled(nil)), now: { [clock] in clock.now })
+        let models = models(study)
+        if models.facts.card?.typedItem == nil { models.facts.reveal(); models.facts.rate(.missed) } else { models.facts.reveal(); models.facts.next() }
+        clock.advance(days: 1)
+        models.facts.refresh()
+        let due = try #require(models.facts.offer?.due.count)
+        #expect(due > 0 && step(models) == .factCards(due: due))
+        models.tutor.showHint(models.tutor.lesson.steps[0])
+        #expect(step(models) == .lesson(.geneExpression, hasStarted: true))
+    }
+
+    // MARK: After a practice exam
+
+    @Test func todayAsksAboutAnExamUntilOneIsLoggedOrItIsDismissed() throws {
+        var models = try launch()
+        let today = clock.now.localDay
+        models.exams.add("First", on: today.adding(days: -10))
+        models.exams.add("Second", on: today.adding(days: 1))
+        #expect(models.examLog.exam?.name == "First")
+        // 3 PM in New York. Nine hours later the second exam's day begins.
+        clock.advance(minutes: 9 * 60 - 1)
+        models.exams.refresh()
+        #expect(models.examLog.exam?.name == "First")
+        clock.advance(minutes: 1)
+        models.exams.refresh()
+        let second = try #require(models.examLog.exam)
+        #expect(second.name == "Second")
+
+        models.examLog.dismiss(second)
+        #expect(models.examLog.exam == nil, "an older exam never takes its place")
+        models = try launch()
+        #expect(models.examLog.exam == nil, "a dismissal outlives a relaunch")
+        models.exams.move(second.id, to: today.adding(days: 3))
+        let first = try #require(models.examLog.exam), editor = MistakeEditor(models.exams.mistakes, examID: first.id, exam: first)
+        (editor.draft.section, editor.draft.reason) = (.cars, .misread)
+        #expect(editor.save() || editor.problem == nil)
+        #expect(models.exams.mistakes.count(first.id) == 1 && models.examLog.exam == nil)
+
+        clock.advance(days: 3)
+        models.exams.refresh()
+        #expect(models.examLog.exam?.id == second.id, "it was taken on another day after all")
+        #expect(models.exams.canLogMistakes(second))
+    }
+
+    @Test func oldExamsDoNotHoldUpWhatIsDue() throws {
+        let models = try launch(), today = clock.now.localDay
+        for days in [150, 90, 60, 14] { models.exams.add("Exam \(days)", on: today.adding(days: -days)) }
+        #expect(models.examLog.exam?.name == "Exam 14")
+        clock.advance(days: 1)
+        models.exams.refresh()
+        #expect(models.examLog.exam == nil)
+    }
+
+    @Test func aDismissalThatCannotBeSavedKeepsAsking() throws {
+        let models = try launch(), study = models.practice.study
+        models.exams.add("Trial", on: clock.now.localDay)
+        let exam = try #require(models.examLog.exam)
+        try Lock(folder.appending(path: "study").path(percentEncoded: false)).hold { models.examLog.dismiss(exam) }
+        #expect(study.saveFailed && models.examLog.exam == exam)
+    }
+
+    // MARK: Choosing a topic
+
+    @Test func dueTopicsComeFirstThenSuggestionsThenTheRestOnce() throws {
+        let models = try launch("full", .fullDemo()), model = models.practice, study = model.study
+        #expect(PracticeChoices(model).due.isEmpty && PracticeChoices(model).suggested.isEmpty && PracticeChoices(model).selected(nil)?.id == "amino_acids")
+        try miss(model, "optics", 2)
+        try miss(model, "circuits", 3)
+        try miss(model, "enzymes")
+        clock.advance(days: 1)
+        study.logLesson("Mitosis")
+        study.logLesson("Cell division")
+        model.start("fluids", .five)
+        try answer(model)
+        model.finish()
+        model.closeReport()
+        let choices = PracticeChoices(model)
+        #expect(choices.due.map(\.id) == ["circuits", "optics", "enzymes"])
+        #expect(choices.suggested.map(\.id) == ["cell_division", "fluids"])
+        #expect(choices.suggested.map(\.reason) == ["You logged this earlier today", "You practiced this earlier today"])
+        #expect(choices.sections.map(\.name) == ["Bio/Biochem", "Chem/Phys", "Psych/Soc"])
+        let all = choices.due.map(\.id) + choices.suggested.map(\.id) + choices.sections.flatMap(\.groups).flatMap(\.topics).map(\.id)
+        #expect(all.count == 139 && Set(all).count == 139)
+        #expect(choices.selected(nil)?.id == "circuits" && choices.selected("skin")?.id == "skin")
+
+        model.suggest("skin")
+        #expect(PracticeChoices(model).suggested.map(\.id) == ["skin", "cell_division"])
+        clock.advance(days: 30)
+        model.disappeared()
+        model.refresh()
+        #expect(PracticeChoices(model).suggested.isEmpty, "a month ago is not lately")
+    }
+
+    @Test(arguments: [
+        ("krebs", "citric_acid_cycle"), ("TCA", "citric_acid_cycle"), ("dna replication", "dna_replication"), ("lac operon", "gene_regulation"), ("SN2", "alcohols"),
+        ("Snell’s law", "optics"), ("ohm", "circuits"), ("ohm's", "circuits"), ("ideal gas", "gases"), ("piaget", "cognition"), ("freud", "personality"), ("Citric", "citric_acid_cycle"),
+        ("glycolysis", "glucose_pathways"), ("Bernoulli", "fluids"),
+        ("Hess’s law", "thermodynamics"), ("Coulomb's law", "electrostatics"), ("Boyle's law", "gases"), ("Charles’s law", "gases"), ("Dalton's law", "gases"),
+        ("Pascal's law", "fluids"), ("Bernoulli's equation", "fluids"), ("Le Chatelier's principle", "chemical_equilibrium"), ("Kirchhoff's laws", "circuits"),
+        ("Erikson's stages", "identity_formation"), ("Piaget's stages", "cognition"), ("Maslow's hierarchy", "motivation"), ("Punnett squares", "mendelian_genetics"),
+        ("kidneys", "excretory_system"), ("muscles", "muscle_system"), ("Faraday", "electrochemistry"), ("Henry's law", "respiratory_system"), ("Weber's law", "sensation"),
+    ]) func searchKnowsEverydayNames(text: String, id: String) throws {
+        #expect(try launch("full", .fullDemo()).practice.search(text).first?.id == id)
+    }
+
+    @Test func searchFindsNothingForNonsenseAndEveryTopicByItsName() throws {
+        let model = try launch("full", .fullDemo()).practice
+        #expect(model.search("zzz").isEmpty && model.search("  ").isEmpty && model.search("krebs optics").isEmpty)
+        for row in model.groups.flatMap(\.topics) { #expect(model.search(row.name).contains { $0.id == row.id }, "\(row.name)") }
+    }
+
+    // MARK: On screen
+
+    private func show(_ view: some View, size: CGSize) throws -> UIWindow {
+        let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        window.frame = CGRect(origin: .zero, size: size)
+        window.rootViewController = UIHostingController(rootView: view)
+        window.makeKeyAndVisible()
+        update(window)
+        return window
+    }
+
+    private func update(_ window: UIWindow) {
+        for _ in 0..<12 {
+            window.layoutIfNeeded()
+            RunLoop.main.run(until: .now + 0.05)
+        }
+    }
+
+    private func scrollView(_ window: UIWindow) throws -> UIScrollView {
+        func find(_ view: UIView) -> [UIScrollView] { ((view as? UIScrollView).map { [$0] } ?? []) + view.subviews.flatMap(find) }
+        return try #require(find(window).max { $0.contentSize.height < $1.contentSize.height })
+    }
+
+    /// Start is in a bar below the list, which leaves most of the screen to the topics.
+    @Test(arguments: [CGSize(width: 820, height: 1000), CGSize(width: 1180, height: 680)], [DynamicTypeSize.large, .accessibility5])
+    func startStaysBelowTheTopics(size: CGSize, type: DynamicTypeSize) throws {
+        let models = try launch("full", .fullDemo())
+        let window = try show(PracticeView(model: models.practice, topUps: models.topUps).environment(Navigation()).dynamicTypeSize(type), size: size)
+        defer { window.isHidden = true }
+        let bar = try scrollView(window).adjustedContentInset.bottom - window.safeAreaInsets.bottom
+        #expect(bar >= 60 && bar < size.height * 0.35, "\(bar)")
+    }
+
+    @Test func atTheLargestTextTheVerdictShowsFirst() throws {
+        var file = try JSONSerialization.jsonObject(with: StarterBank.demoFile("1A", ["enzymes": 1])) as! [String: Any], questions = file["questions"] as! [[String: Any]]
+        questions[0]["explanation"] = String(repeating: "This made-up sum has a long explanation. ", count: 20)
+        file["questions"] = questions
+        let models = try launch("long", StarterBank(files: [JSONSerialization.data(withJSONObject: file)])), model = models.practice
+        model.start("enzymes", .five)
+        let window = try show(PracticeView(model: model, topUps: models.topUps).environment(Navigation()).dynamicTypeSize(.accessibility5), size: CGSize(width: 1180, height: 680))
+        defer { window.isHidden = true }
+        let scroll = try scrollView(window), before = scroll.contentSize.height
+        try answer(model)
+        update(window)
+        update(window)
+        // The feedback starts near where the page ended before, so that is what the top of the screen shows.
+        #expect(scroll.contentSize.height > before + 680 && scroll.contentOffset.y > 0 && scroll.contentOffset.y < before, "\(scroll.contentOffset.y) of \(before)")
+    }
+
+    @Test func theExamPromptOpensThatExamsLog() throws {
+        let models = try launch(), navigation = Navigation(), study = models.practice.study
+        models.exams.add("Trial", on: clock.now.localDay)
+        navigation.sheet = .examLog(try #require(models.examLog.exam).id)
+        let window = try show(RootView(study: study, account: Harness().app(), navigation: navigation, models: models), size: CGSize(width: 820, height: 1180))
+        defer { window.isHidden = true }
+        update(window)
+        func bars(_ view: UIView) -> [UINavigationBar] { ((view as? UINavigationBar).map { [$0] } ?? []) + view.subviews.flatMap(bars) }
+        let sheet = try #require(window.rootViewController?.presentedViewController)
+        #expect(bars(sheet.view).first?.topItem?.title == "Mistakes")
+    }
+}

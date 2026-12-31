@@ -24,6 +24,8 @@ public struct Syllabus: Sendable {
     public let topics: [Entry]
     /// The same topics and links in the form the rest of the package uses.
     public let curriculum: Curriculum
+    /// What `search` compares with, in the order of `topics`.
+    let searchTexts: [SearchText]
 
     public init(_ data: Data) throws {
         let file = try decoder.decode(SyllabusFile.self, from: data)
@@ -57,6 +59,7 @@ public struct Syllabus: Sendable {
                 id: $0.id, name: $0.name, categoryID: $0.category, parentID: $0.parent == $0.category ? nil : $0.parent,
                 disciplines: $0.disciplines, alsoIn: $0.alsoIn ?? [])
         }
+        searchTexts = Self.searchTexts(topics, categories, sections: Dictionary(uniqueKeysWithValues: file.sections.map { ($0.id, $0.name ?? "") }))
         curriculum = Curriculum(
             topics: file.topics.map { Topic(id: $0.id, sectionTags: [sectionOf[$0.category]!]) },
             edges: file.edges.map { TopicEdge(from: $0[0], predicate: $0[1], to: $0[2]) })
@@ -271,7 +274,7 @@ private func requireUnique(_ ids: [String]) throws {
 }
 
 private struct SyllabusFile: Decodable {
-    struct Section: Decodable { let id: String }
+    struct Section: Decodable { let id: String; let name: String? }
     struct Category: Decodable { let id, section, name: String }
     struct Topic: Decodable {
         let id, name, category, parent: String
