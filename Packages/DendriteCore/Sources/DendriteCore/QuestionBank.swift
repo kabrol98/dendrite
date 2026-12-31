@@ -218,9 +218,18 @@ public struct QuestionBank: Sendable {
         return Standing(due: due, waiting: reviews.count - due)
     }
 
-    /// Topics with a question not yet answered right without help, whether it can be asked now or later.
-    var unsettledTopics: Set<String> {
-        Set(questions.filter { if case .done = status($0) { false } else { true } }.map(\.topicID))
+    /// Questions not yet answered right without help, whether they can be asked now or later.
+    public var unsettled: [BankQuestion] { questions.filter { if case .done = status($0) { false } else { true } } }
+    var unsettledTopics: Set<String> { Set(unsettled.map(\.topicID)) }
+
+    /// Questions used up at such a moment, by an answer or an opened hint.
+    public func used(where counts: (StudyMoment) -> Bool) -> Set<String> { Set(record.uses.filter { $0.isSpent && counts($0.used) }.map(\.questionID)) }
+
+    /// Questions answered right without a hint at such a moment, by today's key. Hidden and withdrawn ones are left out.
+    public func answeredRight(where counts: (StudyMoment) -> Bool) -> Set<String> {
+        Set(record.uses.filter { use in
+            !use.wasHinted && use.optionID != nil && use.optionID == byID[use.questionID]?.content.keyID && counts(use.used)
+        }.map(\.questionID))
     }
 
     public func next(in session: PracticeSession, at now: StudyMoment) -> Next {

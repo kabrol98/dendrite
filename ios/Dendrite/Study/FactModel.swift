@@ -124,6 +124,7 @@ final class FactModel {
         (self.study, self.exams) = (study, exams)
         (generation, moment) = (study.generation, study.now())
         read()
+        exams.facts = self
     }
 
     /// The saved answers could not be read. They stay as they are, and `refresh` tries again.

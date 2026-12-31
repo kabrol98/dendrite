@@ -85,9 +85,9 @@ struct ExamPlanSheet: View {
         }
     }
 
-    private func open(_ place: String) {
+    private func open(_ step: ExamPlanModel.GoalStep) {
         dismiss()
-        if let lesson = Lesson(rawValue: place) { navigation.open(lesson) } else if let exercise = AminoAcidDeck.Exercise(rawValue: place) { navigation.practice(exercise) }
+        step.run(navigation)
     }
 }
 
@@ -152,12 +152,12 @@ private struct AddExams: View {
 private struct ExamDetail: View {
     let plan: ExamPlanModel
     let id: String
-    let open: (String) -> Void
+    let open: (ExamPlanModel.GoalStep) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var editor: ExamEditor
     @State private var confirmsDelete = false
 
-    init(plan: ExamPlanModel, id: String, open: @escaping (String) -> Void) {
+    init(plan: ExamPlanModel, id: String, open: @escaping (ExamPlanModel.GoalStep) -> Void) {
         (self.plan, self.id, self.open) = (plan, id, open)
         _editor = State(initialValue: ExamEditor(plan, id: id))
     }
@@ -194,7 +194,7 @@ private struct ExamDetail: View {
 private struct GoalSection: View {
     let plan: ExamPlanModel
     let exam: PracticeExam
-    let open: (String) -> Void
+    let open: (ExamPlanModel.GoalStep) -> Void
     @State private var newGoal = ""
 
     private var isPast: Bool { exam.day < plan.today }
@@ -238,32 +238,48 @@ private struct GoalSection: View {
     }
 
     private var footer: String {
-        if exam.hasSuggestions { return "Suggested goals come from your saved answers and check themselves off as you practice. Shown answers don’t count." }
-        return isNext && exam.day.days(since: plan.today) <= ExamPlanModel.goalWindow
-            ? "Nothing to suggest from your saved answers right now."
-            : "Suggested goals appear when this is your next exam and it is \(ExamPlanModel.goalWindow) days away or less."
+        if exam.hasSuggestions {
+            return "Suggested goals come from your saved answers and check themselves off as you practice. Shown answers don’t count. Hints count only for finishing a lesson."
+        }
+        guard isNext, exam.day.days(since: plan.today) <= ExamPlanModel.goalWindow else {
+            return "Suggested goals appear when this is your next exam and it is \(ExamPlanModel.goalWindow) days away or less."
+        }
+        if exam.day == plan.today { return "No goals are suggested on the day of an exam." }
+        guard plan.isRestDay else { return "Nothing to suggest from your saved answers right now." }
+        return "No goals are suggested on the day after an exam, so you can go over it."
+            + (exam.day.days(since: plan.today) > 1 ? " They can appear tomorrow." : "")
     }
 
     private func suggested(_ goal: PrepGoal) -> some View {
-        let progress = plan.progress(of: goal, in: exam)
+        let progress = plan.progress(of: goal, in: exam), step = plan.step(for: goal, in: exam)
         return HStack(alignment: .top, spacing: 8) {
-            Button { if let check = goal.check { open(check.place) } } label: {
-                HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    GoalMark(isDone: progress.isDone)
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                GoalMark(isDone: progress.isDone).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 10) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(verbatim: goal.title).font(.body.weight(.semibold))
                         Text(verbatim: goal.why).font(.subheadline).foregroundStyle(Color.quiet)
-                        Text(progress.isDone ? "Done" : "\(progress.done) of \(progress.needed) so far").font(.subheadline.weight(.medium))
+                        if !progress.isClosed { Text(status(progress)).font(.subheadline.weight(.medium)) }
+                        if let note = step.note { Text(verbatim: note).font(.subheadline) }
                     }
-                    Spacer(minLength: 0)
+                    // Without this the largest text is cut to one line.
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityElement(children: .combine)
+                    if let title = step.title {
+                        Button(title) { open(step) }.buttonStyle(.quiet).accessibilityLabel("\(title): \(goal.title)")
+                    }
                 }
-                .multilineTextAlignment(.leading).contentShape(.rect)
+                Spacer(minLength: 0)
             }
-            .buttonStyle(.plain).hoverEffect().accessibilityElement(children: .combine)
-            .accessibilityHint(goal.check.flatMap { Lesson(rawValue: $0.place) } == nil ? "Opens Recall" : "Opens the lesson")
+            .multilineTextAlignment(.leading)
             RowButton("Dismiss goal: \(goal.title)", icon: "xmark") { plan.dismissGoal(goal.id, in: exam.id) }
         }
         .foregroundStyle(Color.ink).padding(.vertical, 4)
+    }
+
+    private func status(_ progress: StudyModel.GoalProgress) -> String {
+        if progress.isDone { return progress.done < progress.needed ? "Done, with \(progress.done) of \(progress.needed)" : "Done" }
+        return "\(progress.done) of \(progress.needed) so far"
     }
 }
 

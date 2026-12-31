@@ -35,6 +35,8 @@ final class PracticeModel {
     let study: StudyModel
     private let generation: Int
     private(set) var bank: QuestionBank
+    /// The saved questions could not be read, so `bank` is empty.
+    let isUnreadable: Bool
     private(set) var screen = Screen.choosing
     /// The one in progress, or the one being reported.
     private(set) var session: PracticeSession?
@@ -57,8 +59,8 @@ final class PracticeModel {
         self.study = study
         self.uptime = uptime
         (generation, now) = (study.generation, study.now())
-        do { bank = QuestionBank(try study.store.bank()) } catch {
-            bank = QuestionBank(BankSnapshot())
+        do { (bank, isUnreadable) = (QuestionBank(try study.store.bank()), false) } catch {
+            (bank, isUnreadable) = (QuestionBank(BankSnapshot()), true)
             study.saveFailed = true
         }
         place = study.load(Self.placeKey)
