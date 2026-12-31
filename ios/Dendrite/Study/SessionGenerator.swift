@@ -1,14 +1,14 @@
 import DendriteCore
 import Foundation
 
-/// What the session screens need from the sign-in and inference code.
+/// What question top-ups need from the sign-in and inference code.
 @MainActor protocol SessionService: AnyObject {
-    /// Makes one source-checked session with two generation requests, or one if the draft is already unusable.
+    /// Makes one source-checked session with three generation requests, or fewer if too few questions are left before the last.
     /// Never retries. Cancel the calling task to stop. Throws `SessionFailure`, or `CancellationError` when cancelled.
     func makeSession(_ request: SessionRequest, onStage: @escaping @MainActor (SessionStage) -> Void) async throws -> StudySession
 }
 
-enum SessionStage: Equatable, Sendable { case drafting, checking }
+enum SessionStage: Equatable, Sendable { case drafting, checking, reviewing }
 
 enum SessionFailure: Error, Equatable {
     case usageLimit
@@ -33,41 +33,30 @@ enum SessionFailure: Error, Equatable {
         default: .request(failure)
         }
     }
-
-    var message: String {
-        switch self {
-        case .usageLimit: "A plan or app usage limit was reached. Check Manage usage. There is no paid fallback."
-        case .searchUnavailable: "Web search is not available with this account or model, so no session was made. Sessions are never made without sources."
-        case .noSources: "The search returned no usable sources, so no session was made."
-        case .refused: "The model declined to write this session. Try a different topic."
-        case .incomplete: "The provider ended the response before the session was complete. Nothing was retried."
-        case .interrupted: "The response stopped early, so no session was made. Nothing was retried."
-        case .malformed: "The response was not in the expected format, so no session was made."
-        case .tooFewQuestions(let kept, let needed): "Only \(kept) questions passed the checks, and this length needs at least \(needed). No session was made."
-        case .request(let failure): failure.message
-        }
-    }
 }
 
 struct SessionGenerator: Sendable {
     let inference: InferenceClient
-    var now: @Sendable () -> Date = { .now }
 
     func make(_ request: SessionRequest, model: String, onStage: @MainActor (SessionStage) -> Void) async throws -> StudySession {
         await onStage(.drafting)
         let (draft, draftPages): (SessionDraft, _) = try await send(.draft(request), model: model)
         var random = SystemRandomNumberGenerator()
-        let screen = SessionScreen(draft, returned: draftPages, using: &random)
+        let screen = SessionScreen(draft, for: request, returned: draftPages, using: &random)
         // Too few already, so a second request would only use up the plan.
         try require(screen.candidates.count, for: request.length)
 
         await onStage(.checking)
         let (check, checkPages): (SessionCheck, _) = try await send(.check(screen.checkQuestions), model: model)
-        let (questions, dropped) = screen.confirmed(by: check, returned: checkPages)
+        let (agreed, dropped) = screen.confirmed(by: check, returned: checkPages)
+        try require(agreed.count, for: request.length)
+
+        // Only now, so the second pass had to find the answers by itself.
+        await onStage(.reviewing)
+        let (review, reviewPages): (SessionReview, _) = try await send(.review(SessionScreen.reviewQuestions(agreed)), model: model)
+        let (questions, rejected) = SessionScreen.approved(agreed, by: review, returned: reviewPages)
         try require(questions.count, for: request.length)
-        return StudySession(
-            id: UUID().uuidString, created: now(), request: request, primer: screen.primer,
-            questions: Array(questions.prefix(request.length.questions)), dropped: dropped)
+        return StudySession(request: request, questions: Array(questions.prefix(request.length.questions)), dropped: dropped + rejected)
     }
 
     private func require(_ kept: Int, for length: SessionLength) throws {

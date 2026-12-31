@@ -448,6 +448,7 @@ private final class FailingStore: StudyStore, @unchecked Sendable {
     func deleteMessages(in conversationID: String) throws { store.deleteMessages(in: conversationID) }
     func bank() throws -> BankSnapshot { store.bank() }
     func saveStarterQuestions(_ questions: [BankQuestion]) throws { store.saveStarterQuestions(questions) }
+    func addGeneratedQuestions(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion] { try store.addGeneratedQuestions(questions, topicID: topicID) }
     func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
         try store.saveSession(session, use: use, hiding: flag)
     }

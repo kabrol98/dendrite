@@ -7,12 +7,13 @@ struct AnsweredQuestion: Hashable {
     let sessionID: String
     let topic: String
     let content: SessionQuestion
+    let origin: BankQuestion.Origin
     let optionID: String
     let wasHinted: Bool
 
     init?(_ question: BankQuestion, _ use: QuestionUse, topic: String) {
         guard use.questionID == question.id, let optionID = use.optionID, question.content.options.contains(where: { $0.id == optionID }) else { return nil }
-        (sessionID, self.topic, content, self.optionID, wasHinted) = (use.sessionID, topic, question.content, optionID, use.wasHinted)
+        (sessionID, self.topic, content, origin, self.optionID, wasHinted) = (use.sessionID, topic, question.content, question.origin, optionID, use.wasHinted)
     }
 
     /// Saved with the messages, so never change it. Each time a question is answered has its own conversation.

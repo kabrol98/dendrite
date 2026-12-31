@@ -31,7 +31,7 @@ struct ChatPrompt: Equatable, Sendable {
     }
 }
 
-/// The tutor's request, a study session's two, and the three fixed diagnostic ones. Diagnostic content is synthetic and shown before it is sent.
+/// The tutor's request, a study session's three, and the three fixed diagnostic ones. Diagnostic content is synthetic and shown before it is sent.
 enum Prompt: Sendable {
     case text, image(png: Data), structured, chat(ChatPrompt), session(SessionPrompt)
 

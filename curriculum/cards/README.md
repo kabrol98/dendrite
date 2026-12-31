@@ -1,6 +1,6 @@
 # Fact cards
 
-One JSON file per content category, such as `1A.json`. Topics come from [`../syllabus.json`](../syllabus.json). Every file is `pending human review`; [`review.md`](review.md) records what has been checked and what was wrong. Every JSON file here ships with the app, which shows them in [Recall](../../docs/tasks/004-fact-cards.md).
+One JSON file per content category, such as `1A.json`. Topics come from [`../syllabus.json`](../syllabus.json). Every file is `pending human review`; [`review.md`](review.md) records what has been checked and what was wrong. Every JSON file here ships with the app, which shows them in [Recall](../../docs/tasks/004-fact-cards.md) and sends the ones that cite an allowed site as background for [question top-ups](../../docs/tasks/007-question-top-ups.md).
 
 So far 1A and 1D are written. Amino acid names, codes, structures and side-chain pKa values stay in the amino acid deck and are not repeated here.
 

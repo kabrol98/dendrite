@@ -72,12 +72,12 @@ public struct StarterQuestions: Sendable {
     }
 
     /// Without sentence punctuation. Signs, decimal points and primes stay, because they change the answer.
-    private static func unpunctuated(_ text: String) -> String {
+    static func unpunctuated(_ text: String) -> String {
         SessionScreen.collapsed(text.replacing(/[.,;:?"“”](?!\w)/, with: ""))
     }
 
     /// "The answer is C", but not "The answer is B cells".
-    private static func namesLetter(_ text: String) -> Bool {
+    static func namesLetter(_ text: String) -> Bool {
         text.contains(/\b(?i:(answer|option|choice)s?( is| are|:)) (["“(]?[A-D]|\([a-d])(?=\s*($|[.,;:!?)"”]|because\b|since\b))/)
     }
 

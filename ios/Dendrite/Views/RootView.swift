@@ -68,6 +68,7 @@ final class Navigation {
     lazy var exams = ExamPlanModel(study: study)
     lazy var practice = PracticeModel(study: study)
     lazy var facts = FactModel(study: study, exams: exams)
+    lazy var topUps = TopUpModel(study: study, practice: practice, account: account)
 
     private var chats: [String: QuestionChat] = [:]
 
@@ -116,6 +117,7 @@ struct RootView: View {
     private var exams: ExamPlanModel { models.exams }
     private var practice: PracticeModel { models.practice }
     private var facts: FactModel { models.facts }
+    private var topUps: TopUpModel { models.topUps }
 
     private var isCompact: Bool { width == .compact || type.isAccessibilitySize }
 
@@ -134,9 +136,9 @@ struct RootView: View {
             Group {
                 switch sheet {
                 case .log: LogLessonSheet(study: study)
-                case .profile: ProfileSheet(study: study, account: account)
+                case .profile: ProfileSheet(study: study, account: account, topUps: topUps)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
-                case .question(let answered): QuestionTutorSheet(study: study, account: account, chat: models.chat(about: answered)).environment(navigation)
+                case .question(let answered): QuestionTutorSheet(study: study, account: account, topUps: topUps, chat: models.chat(about: answered)).environment(navigation)
                 }
             }
             .preferredColorScheme(.light).tint(.evergreen)
@@ -145,15 +147,25 @@ struct RootView: View {
             Text("Nothing changed. Check that the iPad has free storage, then try again.")
         }
         .alert("Backup restored", isPresented: $study.wasRestored) {} message: { Text("Everything on this iPad now comes from the backup.") }
-        .task { await account.load() }
+        .task {
+            // Made before anything is sent, so a limit the tutor meets is noted.
+            _ = topUps
+            await account.load()
+        }
         // Erasing or restoring all data replaces this view, so stop any answer still arriving.
-        .onDisappear { models.cancelReplies() }
+        .onDisappear { models.cancelReplies(); topUps.cancel() }
+        // Launching, signing in or out, and finishing a session are the moments to add questions.
+        .onChange(of: account.connection) { topUps.run() }
+        .onChange(of: practice.screen) { _, screen in
+            if screen == .report { topUps.run() } else { topUps.addHeld() }
+        }
         // Midnight, or a new time zone.
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             exams.refresh()
             drawing.refresh()
             practice.refresh()
             facts.refresh()
+            topUps.run()
         }
         // Session time stops under Profile and the other sheets.
         .onChange(of: navigation.sheet != nil) { _, isCovered in practice.isCovered = isCovered }
@@ -165,6 +177,7 @@ struct RootView: View {
             drawing.refresh()
             exams.refresh()
             facts.refresh()
+            topUps.run()
             Task { await account.returnedToForeground() }
         }
     }
@@ -215,7 +228,7 @@ struct RootView: View {
         switch navigation.destination {
         case .today:
             if navigation.showsPractice {
-                PracticeView(model: practice)
+                PracticeView(model: practice, topUps: topUps)
             } else {
                 TodayView(study: study, tutor: tutor, operons: operons, drawing: drawing, exams: exams, sessions: practice, facts: facts)
             }

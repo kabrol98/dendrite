@@ -50,15 +50,17 @@ struct LogLessonSheet: View {
 struct ProfileSheet: View {
     let study: StudyModel
     let account: AppModel
+    let topUps: TopUpModel
     @Environment(\.dismiss) private var dismiss
     @State private var name: String
     @State private var examDate: Date
     @State private var confirmsErase = false
     @State private var confirmsForget = false
 
-    init(study: StudyModel, account: AppModel) {
+    init(study: StudyModel, account: AppModel, topUps: TopUpModel) {
         self.study = study
         self.account = account
+        self.topUps = topUps
         _name = State(initialValue: study.preferences.tutorName)
         _examDate = State(initialValue: Self.calendarDate(study.preferences.examDay))
     }
@@ -87,6 +89,7 @@ struct ProfileSheet: View {
                         }
                 } header: { Text("Your tutor") } footer: { Text("Style changes tone only. Scoring and history stay the same.") }
                 connection
+                TopUpSection(model: topUps)
                 Section {
                     NavigationLink("Back up and restore") { BackupView(study: study) }
                     Button("Copy diagnostic log") { UIPasteboard.general.string = account.logForCopying }
@@ -134,7 +137,7 @@ struct ProfileSheet: View {
                 Button("Disconnect", role: .destructive) { account.disconnect() }.disabled(!isIdle)
             }
         } header: { Text(account.mode == .mock ? "Connection (demo)" : "Connection") } footer: {
-            Text("Questions to your tutor use your ChatGPT plan and its limits. Dendrite never switches to paid use. Dendrite is not made or endorsed by OpenAI.")
+            Text("Questions to your tutor use your ChatGPT plan and its limits. Dendrite never turns on paid use. Dendrite is not made or endorsed by OpenAI.")
         }
     }
 
