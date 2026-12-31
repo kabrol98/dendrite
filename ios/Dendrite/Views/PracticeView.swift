@@ -137,29 +137,12 @@ private struct PracticeChooser: View {
 
 private struct HiddenQuestions: View {
     let model: PracticeModel
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    ForEach(model.bank.hidden) { question in
-                        HStack(alignment: .top) {
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(verbatim: question.content.prompt)
-                                Text(model.name(of: question.topicID)).font(.subheadline).foregroundStyle(Color.quiet)
-                            }
-                            Spacer(minLength: 12)
-                            Button("Bring back") { model.bringBack(question.id) }.buttonStyle(.quiet).accessibilityLabel("Bring back: \(question.content.prompt)")
-                        }
-                    }
-                } footer: {
-                    Text(model.bank.hidden.isEmpty ? "Nothing is hidden." : "You said these look wrong. Bringing one back also brings back any answer you gave.")
-                }
-            }
-            .navigationTitle("Hidden questions").navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
-        }
+        HiddenList(title: "Hidden questions", sections: [.init(
+            rows: model.bank.hidden.map { .init(id: $0.id, text: $0.content.prompt, detail: model.name(of: $0.topicID)) },
+            footer: model.bank.hidden.isEmpty ? "Nothing is hidden." : "You said these look wrong. Bringing one back also brings back any answer you gave.",
+            bringBack: { model.bringBack($0) })])
     }
 }
 
@@ -218,7 +201,7 @@ private struct QuestionPage: View {
             VStack(alignment: .leading, spacing: 14) {
                 if use.optionID != nil {
                     Reply(feedback(content, use) + " " + content.explanation).accessibilityFocused($readsFeedback)
-                    sources(content.sources)
+                    SourceLinks(title: StudySession.label, links: content.sources.map { ($0.title, $0.url) })
                 } else if use.wasHinted {
                     Reply(content.hint)
                 }
@@ -252,16 +235,6 @@ private struct QuestionPage: View {
     private func feedback(_ content: SessionQuestion, _ use: QuestionUse) -> String {
         guard use.optionID == content.keyID else { return "Not quite. This one comes back on a later day." }
         return use.wasHinted ? "Right, with a hint. This one comes back on a later day." : "Right."
-    }
-
-    private func sources(_ sources: [SessionSource]) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(StudySession.label).font(.footnote.weight(.semibold)).foregroundStyle(Color.quiet)
-            ForEach(sources, id: \.self) { source in
-                Link(destination: source.url) { Label(source.title, systemImage: "arrow.up.right").multilineTextAlignment(.leading) }
-                    .font(.subheadline).frame(minHeight: 44)
-            }
-        }
     }
 }
 

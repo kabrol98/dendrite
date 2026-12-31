@@ -27,7 +27,7 @@ public protocol StudyStore: Sendable {
     func append(_ observations: [StudyObservation]) throws
     /// Permanently removes an observation with everything it corrects or that corrects it.
     func deleteObservation(id: String) throws
-    /// Permanently removes everything: history, edited topic mappings, settings, messages and the question bank.
+    /// Permanently removes everything: history, edited topic mappings, settings, messages, the question bank and fact card reviews.
     func deleteAll() throws
 
     /// Preferences and unfinished work, such as a draft. Study evidence belongs in observations.
@@ -49,6 +49,12 @@ public protocol StudyStore: Sendable {
     func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws
     /// Hides a question, or brings it back when `flagged` is `nil`.
     func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws
+
+    /// Answers to fact cards, and the student's marks on them. A card needs no record here first.
+    func facts() throws -> FactRecord
+    func append(_ review: FactReview) throws
+    /// `nil` removes the mark.
+    func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) throws
 }
 
 extension StudyStore {
@@ -98,6 +104,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
     private var settings: [String: Data] = [:]
     private var messages: [ChatMessage] = []
     private var questionBank = BankSnapshot()
+    private var factRecord = FactRecord()
 
     public init() {}
 
@@ -187,7 +194,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
     }
 
     public func deleteAll() {
-        lock.withLock { (state, settings, messages, questionBank) = (StudySnapshot(), [:], [], BankSnapshot()) }
+        lock.withLock { (state, settings, messages, questionBank, factRecord) = (StudySnapshot(), [:], [], BankSnapshot(), FactRecord()) }
     }
 
     public func setting(_ key: String) -> Data? { lock.withLock { settings[key] } }
@@ -248,6 +255,19 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
             }
             questionBank.flags[questionID] = flagged
         }
+    }
+
+    public func facts() -> FactRecord { lock.withLock { factRecord } }
+
+    public func append(_ review: FactReview) throws {
+        try lock.withLock {
+            guard !factRecord.reviews.contains(where: { $0.id == review.id }) else { throw StudyStoreError.duplicateID(review.id) }
+            factRecord.reviews.append(review)
+        }
+    }
+
+    public func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) {
+        lock.withLock { factRecord.set(mark, cardID, moment) }
     }
 
     private static func requireTopic(_ id: String, in state: StudySnapshot) throws {

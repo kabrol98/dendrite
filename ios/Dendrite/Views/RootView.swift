@@ -24,11 +24,19 @@ final class Navigation {
     /// Study sessions, opened from Today. Choosing any tab closes it.
     private(set) var showsPractice = false
     var exercise = AminoAcidDeck.Exercise.structure
+    /// Recall shows the fact cards instead of `exercise`.
+    var showsFacts = false
     var lesson = Lesson.geneExpression
     var sheet: Sheet?
 
     func practice(_ exercise: AminoAcidDeck.Exercise) {
         self.exercise = exercise
+        showsFacts = false
+        destination = .recall
+    }
+
+    func practiceFacts() {
+        showsFacts = true
         destination = .recall
     }
 
@@ -59,6 +67,7 @@ final class Navigation {
     lazy var drawing = DrawingModel(study: study)
     lazy var exams = ExamPlanModel(study: study)
     lazy var practice = PracticeModel(study: study)
+    lazy var facts = FactModel(study: study, exams: exams)
 
     init(study: StudyModel, account: AppModel) {
         self.study = study
@@ -90,6 +99,7 @@ struct RootView: View {
     private var drawing: DrawingModel { models.drawing }
     private var exams: ExamPlanModel { models.exams }
     private var practice: PracticeModel { models.practice }
+    private var facts: FactModel { models.facts }
 
     private var isCompact: Bool { width == .compact || type.isAccessibilitySize }
 
@@ -126,6 +136,7 @@ struct RootView: View {
             exams.refresh()
             drawing.refresh()
             practice.refresh()
+            facts.refresh()
         }
         // Session time stops under Profile and the other sheets.
         .onChange(of: navigation.sheet != nil) { _, isCovered in practice.isCovered = isCovered }
@@ -136,6 +147,7 @@ struct RootView: View {
             code.refresh()
             drawing.refresh()
             exams.refresh()
+            facts.refresh()
             Task { await account.returnedToForeground() }
         }
     }
@@ -188,13 +200,13 @@ struct RootView: View {
             if navigation.showsPractice {
                 PracticeView(model: practice)
             } else {
-                TodayView(study: study, tutor: tutor, operons: operons, drawing: drawing, exams: exams, sessions: practice)
+                TodayView(study: study, tutor: tutor, operons: operons, drawing: drawing, exams: exams, sessions: practice, facts: facts)
             }
         case .tutor:
             // Each lesson has its own conversation and ink, so nothing on the page carries over.
             TutorView(study: study, account: account, tutor: navigation.lesson == .operons ? operons : tutor).id(navigation.lesson)
-        case .recall: RecallView(study: study, structure: structure, code: code, drawing: drawing)
-        case .progress: if navigation.showsTopics { TopicsScreen(study: study) } else { ProgressScreen(study: study) }
+        case .recall: RecallView(study: study, structure: structure, code: code, drawing: drawing, facts: facts)
+        case .progress: if navigation.showsTopics { TopicsScreen(study: study) } else { ProgressScreen(study: study, facts: facts) }
         }
     }
 }

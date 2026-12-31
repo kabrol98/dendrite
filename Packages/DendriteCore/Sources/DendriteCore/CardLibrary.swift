@@ -108,7 +108,10 @@ public struct CardLibrary: Sendable {
 
     /// `cardFiles` holds one file per category. Categories that have no file yet have no cards.
     public init(syllabus data: Data, cardFiles: [Data]) throws {
-        let syllabus = try Syllabus(data)
+        try self.init(syllabus: Syllabus(data), cardFiles: cardFiles)
+    }
+
+    public init(syllabus: Syllabus, cardFiles: [Data]) throws {
         let files = try cardFiles.map { try decoder.decode(CardFile.self, from: $0) }
         let categoryOf = Dictionary(uniqueKeysWithValues: syllabus.topics.map { ($0.id, $0.categoryID) })
         let categories = Set(syllabus.categories.map(\.id))

@@ -3,6 +3,7 @@ import SwiftUI
 
 struct ProgressScreen: View {
     let study: StudyModel
+    let facts: FactModel
     @Environment(Navigation.self) private var navigation
     /// A lesson whose removal would also delete connections, waiting for a yes.
     @State private var removing: StudyObservation?
@@ -12,8 +13,10 @@ struct ProgressScreen: View {
             Text("Progress").font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
             Columns { lessons } trailing: { recall }
             Columns { drawings } trailing: { upcoming }
-            topics
+            if facts.hasCards { Columns { factCards } trailing: { topics } } else { topics }
         }
+        // Cards can become due while another screen is open.
+        .onAppear { facts.refresh() }
     }
 
     private var lessons: some View {
@@ -48,7 +51,7 @@ struct ProgressScreen: View {
 
     private var upcoming: some View {
         VStack(alignment: .leading, spacing: 10) {
-            let days = study.upcomingReviews, new = study.newCardCount
+            let days = study.upcomingReviews(with: facts.schedule), new = study.newCardCount
             Text("Coming up").font(.display(25)).accessibilityAddTraits(.isHeader)
             Text(days.isEmpty ? "No reviews yet. Cards come back on their own once you’ve practiced them." : "Reviews come back on their own. Open a day to see why.").foregroundStyle(Color.quiet)
             ForEach(days.prefix(Self.daysShown)) { day in
@@ -65,7 +68,8 @@ struct ProgressScreen: View {
                 }
             }
             if days.count > Self.daysShown { Text("\(Self.reviews(days.dropFirst(Self.daysShown).map(\.count).reduce(0, +))) after that.").foregroundStyle(Color.quiet) }
-            if new > 0 { Text("\(new) new \(new == 1 ? "card" : "cards") whenever you like.").font(.footnote).foregroundStyle(Color.quiet) }
+            if let newFacts = facts.newSummary { Text(newFacts).font(.footnote).foregroundStyle(Color.quiet).accessibilityIdentifier("new-facts") }
+            if new > 0 { Text("\(new) new amino acid \(new == 1 ? "card" : "cards") whenever you like.").font(.footnote).foregroundStyle(Color.quiet) }
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .card()
@@ -103,6 +107,23 @@ struct ProgressScreen: View {
                 Text("\(Text("To redo:").bold()) \(redo.map(\.name).formatted(.list(type: .and)))").fixedSize(horizontal: false, vertical: true)
             }
             Button("Draw") { navigation.practice(.drawing) }.buttonStyle(.quiet).padding(.top, 6)
+        }
+        .frame(maxHeight: .infinity, alignment: .top)
+        .card()
+        .accessibilityElement(children: .contain)
+    }
+
+    private var factCards: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            let results = facts.schedule?.results ?? .init(), rated = results.rated.values.reduce(0, +)
+            Text("Fact cards").font(.display(25)).accessibilityAddTraits(.isHeader)
+            Text("By your latest answer to each card. Cards you hid are left out.").foregroundStyle(Color.quiet)
+            fact("Core cards started", results.core.correct, results.core.total)
+            fact("Typed right, without help", results.typed.correct, results.typed.total)
+            Divider()
+            Text("Your own ratings, kept apart from typed answers").font(.subheadline).foregroundStyle(Color.quiet)
+            ForEach([SelfGrade.matched, .partial, .missed], id: \.self) { fact($0.title, results.rated[$0] ?? 0, rated) }
+            Button("Practice fact cards") { navigation.practiceFacts() }.buttonStyle(.quiet).padding(.top, 6)
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .card()

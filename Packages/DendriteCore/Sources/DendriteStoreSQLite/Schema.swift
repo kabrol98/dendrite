@@ -6,6 +6,7 @@ enum Schema {
     static let v2 = "v2-review-cards"
     static let v3 = "v3-settings-messages"
     static let v4 = "v4-question-bank"
+    static let v5 = "v5-fact-cards"
 
     /// Every table a restore copies, parents first, with the order its rows must keep.
     /// `sequence` is left out: the live file numbers the rows again.
@@ -37,6 +38,10 @@ enum Schema {
         ("bank_uses", [
             "session_id", "question_id", "was_hinted", "option_id", "used_ms", "used_zone", "used_day",
         ], "sequence"),
+        ("fact_reviews", [
+            "id", "card_id", "kind", "answer", "is_correct", "grade", "reviewed_ms", "reviewed_zone", "reviewed_day",
+        ], "sequence"),
+        ("fact_marks", ["card_id", "mark", "marked_ms", "marked_zone", "marked_day"], "rowid"),
     ]
 
     static let migrator: DatabaseMigrator = {
@@ -164,6 +169,31 @@ enum Schema {
                     UNIQUE (session_id, question_id)
                 );
                 CREATE INDEX bank_uses_question ON bank_uses(question_id);
+                """)
+        }
+        // `card_id` is a card that ships with the app, so there is no table to refer to.
+        migrator.registerMigration(v5) { db in
+            try db.execute(sql: """
+                CREATE TABLE fact_reviews (
+                    sequence INTEGER PRIMARY KEY,
+                    id TEXT NOT NULL UNIQUE,
+                    card_id TEXT NOT NULL,
+                    kind TEXT NOT NULL,
+                    answer TEXT,
+                    is_correct INTEGER,
+                    grade TEXT,
+                    reviewed_ms INTEGER NOT NULL,
+                    reviewed_zone TEXT NOT NULL,
+                    reviewed_day TEXT NOT NULL
+                );
+                CREATE TABLE fact_marks (
+                    card_id TEXT NOT NULL,
+                    mark TEXT NOT NULL,
+                    marked_ms INTEGER NOT NULL,
+                    marked_zone TEXT NOT NULL,
+                    marked_day TEXT NOT NULL,
+                    PRIMARY KEY (card_id, mark)
+                );
                 """)
         }
         return migrator

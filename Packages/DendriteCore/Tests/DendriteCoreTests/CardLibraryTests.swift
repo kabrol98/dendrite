@@ -5,7 +5,7 @@ import Testing
 private let curriculum = URL(filePath: #filePath)
     .deletingLastPathComponent().appending(path: "../../../../curriculum").standardized
 
-private func loadLibrary() throws -> CardLibrary {
+func loadLibrary() throws -> CardLibrary {
     let files = try FileManager.default
         .contentsOfDirectory(at: curriculum.appending(path: "cards"), includingPropertiesForKeys: nil)
         .filter { $0.pathExtension == "json" }
@@ -113,7 +113,7 @@ private func loadLibrary() throws -> CardLibrary {
 }
 
 /// `old` is replaced by `new` to break the file in one way.
-private func syllabusJSON(_ old: String = "", _ new: String = "") -> Data {
+func syllabusJSON(_ old: String = "", _ new: String = "") -> Data {
     edited(#"""
     {"schema_version": 1, "sections": [{"id": "BB", "name": "B"}],
      "categories": [{"id": "1A", "section": "BB", "name": "Proteins"}, {"id": "2A", "section": "BB", "name": "Cells"}],

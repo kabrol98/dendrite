@@ -60,6 +60,8 @@ final class StudyModel {
     let deck: AminoAcidDeck
     /// `nil` if the shipped questions could not be read. The saved bank is then left as it is.
     let starter: StarterBank?
+    /// `nil` if no fact card file could be read. The saved answers are then left as they are.
+    let factCards: CardLibrary?
     let store: any StudyStore
     private(set) var curriculum = Curriculum()
     private(set) var history = StudyHistory([])
@@ -77,10 +79,11 @@ final class StudyModel {
     private(set) var generation = 0
     @ObservationIgnored let now: () -> StudyMoment
 
-    init(store: any StudyStore, deck: AminoAcidDeck, starter: StarterBank? = nil, now: @escaping () -> StudyMoment = { StudyMoment(.now, in: .current) }) throws {
+    init(store: any StudyStore, deck: AminoAcidDeck, starter: StarterBank? = nil, factCards: CardLibrary? = nil, now: @escaping () -> StudyMoment = { StudyMoment(.now, in: .current) }) throws {
         self.store = store
         self.deck = deck
         self.starter = starter
+        self.factCards = factCards
         self.now = now
         try prepare()
     }
@@ -101,7 +104,8 @@ final class StudyModel {
             attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
         try? FileManager.default.removeItem(at: BackupModel.workFolder)
         let path = folder.appending(path: "study.sqlite").path(percentEncoded: false)
-        return try StudyModel(store: SQLiteStudyStore(path: path), deck: bundledDeck(), starter: .standard())
+        let starter = StarterBank.standard()
+        return try StudyModel(store: SQLiteStudyStore(path: path), deck: bundledDeck(), starter: starter, factCards: .bundled(starter?.syllabus))
     }
 
     /// Adds topics, cards and questions this version needs and keeps every edit already made.

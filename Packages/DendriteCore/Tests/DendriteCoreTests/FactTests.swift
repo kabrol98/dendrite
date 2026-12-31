@@ -1,0 +1,336 @@
+import DendriteCore
+import Foundation
+import GRDB
+import Testing
+@testable import DendriteStoreSQLite
+
+private func review(_ card: String, _ response: FactReview.Response, _ at: StudyMoment, id: String? = nil) -> FactReview {
+    FactReview(id: id ?? "\(card) \(at.millisecondsSince1970)", cardID: card, response: response, moment: at)
+}
+private let known = FactReview.Response.typed("yes", isRight: true), missed = FactReview.Response.typed("no", isRight: false)
+
+func fillFacts(_ store: some StudyStore) throws {
+    try store.append(review("c1", .typed("Glycogen ", isRight: true), noon(7), id: "f1"))
+    try store.append(review("c2", .rated(.partial), noon(7, 1), id: "f2"))
+    try store.append(review("c3", .shown, noon(7, 2), id: "f3"))
+    try store.setMark(.known, "c1", noon(7, 3))
+    try store.setMark(.flagged, "c1", noon(7, 4))
+    try store.setMark(.added, "c2", noon(7, 5))
+}
+
+/// `typed` and `rated` core cards named t1, r1 and so on, then `extra` typed cards outside the core named x1 and on.
+private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> CardLibrary {
+    func card(_ id: String, isTyped: Bool, isCore: Bool) -> [String: Any] {
+        var card: [String: Any] = [
+            "id": id, "topic": "enzymes", "kind": isTyped ? "typed" : "reveal", "prompt": "Prompt \(id)?", "answer": "yes",
+            "explanation": "E", "sources": ["s"], "core": isCore,
+        ]
+        if isTyped { card["accepted_answers"] = ["yes"] }
+        return card
+    }
+    func ids(_ prefix: String, _ count: Int) -> [String] { count == 0 ? [] : (1...count).map { "\(prefix)\($0)" } }
+    let cards = ids("t", typed).map { card($0, isTyped: true, isCore: true) } + ids("r", rated).map { card($0, isTyped: false, isCore: true) }
+        + ids("x", extra).map { card($0, isTyped: true, isCore: false) }
+    let file = try JSONSerialization.data(withJSONObject: [
+        "schema_version": 1, "category": "1A", "sources": [["id": "s", "title": "T", "url": "https://example.org/a"]], "cards": cards,
+        "drawings_needed": [],
+    ] as [String: Any])
+    return try CardLibrary(syllabus: syllabusJSON(), cardFiles: [file])
+}
+
+@Suite struct FactStoreTests {
+    @Test(arguments: StoreContractTests.Kind.allCases) func everythingRoundTrips(_ kind: StoreContractTests.Kind) throws {
+        try StoreContractTests().withStore(kind) { store in
+            let (before, bank) = (try store.snapshot(), try store.bank())
+            try fillFacts(store)
+            var record = try store.facts()
+            #expect(record.reviews.map(\.response) == [.typed("Glycogen ", isRight: true), .rated(.partial), .shown])
+            #expect(record.reviews.map(\.moment) == [noon(7), noon(7, 1), noon(7, 2)] && record.unreadable == 0)
+            #expect(record.marks == [.known: ["c1": noon(7, 3)], .flagged: ["c1": noon(7, 4)], .added: ["c2": noon(7, 5)]])
+            #expect(throws: StudyStoreError.duplicateID("f1")) { try store.append(review("c9", .shown, noon(8), id: "f1")) }
+            try store.setMark(.known, "c1", nil)
+            try store.setMark(.flagged, "c1", noon(8))
+            record = try store.facts()
+            #expect(record.reviews.count == 3 && record.marks == [.flagged: ["c1": noon(8)], .added: ["c2": noon(7, 5)]])
+            #expect(try store.snapshot() == before && store.bank() == bank, "the study history and the bank are separate")
+            try store.deleteAll()
+            #expect(try store.facts() == FactRecord())
+        }
+    }
+
+    /// The update from the version with the question bank only adds tables.
+    @Test func theMigrationKeepsVersion4() throws {
+        let file = try TemporaryDatabase()
+        let old = try DatabaseQueue(path: file.path)
+        try Schema.migrator.migrate(old, upTo: Schema.v4)
+        try old.write { db in
+            try db.execute(sql: "INSERT INTO settings VALUES ('draft', x'01'); INSERT INTO topics VALUES ('a', 0, '[]', '[]')")
+        }
+        let shape = "SELECT name, sql FROM sqlite_master WHERE name NOT LIKE '%fact_%'"
+        let before = try old.read { try Row.fetchSet($0, sql: shape) }
+        try old.close()
+        let store = try SQLiteStudyStore(path: file.path)
+        #expect(try store.database.read { try Row.fetchSet($0, sql: shape) } == before)
+        #expect(try store.setting("draft") == Data([1]) && store.snapshot().curriculum.topics.count == 1 && store.facts() == FactRecord())
+    }
+
+    @Test func unreadableRowsAreCountedAndKeptInABackup() throws {
+        let file = try TemporaryDatabase(), store = try SQLiteStudyStore(path: file.path)
+        try fillFacts(store)
+        try store.database.write { db in
+            try db.execute(sql: """
+                UPDATE fact_reviews SET kind = 'sung' WHERE id = 'f2';
+                UPDATE fact_reviews SET reviewed_ms = 'soon' WHERE id = 'f3';
+                UPDATE fact_marks SET mark = 'loved' WHERE card_id = 'c2';
+                """)
+        }
+        let record = try store.facts()
+        #expect(record.unreadable == 3 && record.reviews.map(\.id) == ["f1"] && record.marks.count == 2)
+        let saved = file.directory.appending(path: "saved")
+        try store.writeBackup(to: saved)
+        let backup = try StudyBackup(reading: saved, in: file.directory.appending(path: "work"))
+        #expect(backup.summary.unreadable == 3 && backup.summary.answers == 1 && backup.summary.latestActivity == noon(7, 4))
+        try store.deleteAll()
+        try store.replaceEverything(with: backup)
+        #expect(try store.facts() == record)
+        #expect(try store.database.read { try Int.fetchOne($0, sql: "SELECT count(*) FROM fact_reviews") } == 3)
+    }
+}
+
+@Suite struct NewCardPlanTests {
+    private func day(_ text: String) -> LocalDay { LocalDay(text)! }
+    private func plan(_ unseen: Int, _ today: String, mcat: String? = "2030-06-30", exams: [String] = []) -> NewCardPlan {
+        NewCardPlan(unseen: unseen, today: day(today), mcat: mcat.map(day), practiceExams: exams.map(day))
+    }
+
+    @Test func examDaysAndTheDayAfterHaveNone() {
+        let exams = ["2030-05-04", "2030-05-11"]
+        #expect(plan(100, "2030-05-03", exams: exams).limit > 0)
+        #expect(plan(100, "2030-05-04", exams: exams) == plan(0 + 100, "2030-05-11", exams: exams))
+        #expect(plan(100, "2030-05-04", exams: exams).pause == .practiceExam && plan(100, "2030-05-04", exams: exams).limit == 0)
+        #expect(plan(100, "2030-05-05", exams: exams).pause == .dayAfterPracticeExam && plan(100, "2030-05-05", exams: exams).limit == 0)
+        #expect(plan(100, "2030-05-06", exams: exams).pause == nil)
+        #expect(plan(100, "2030-05-05", exams: ["2030-05-04", "2030-05-05"]).pause == .practiceExam)
+    }
+
+    @Test func theLastTwoWeeksHaveNone() {
+        #expect(plan(100, "2030-06-15").limit > 0)
+        for today in ["2030-06-16", "2030-06-29", "2030-06-30"] { #expect(plan(100, today).limit == 0 && plan(100, today).pause == .finalWeeks) }
+        // The date has passed, or was never set.
+        #expect(plan(100, "2030-07-01").limit == NewCardPlan.minimum && plan(100, "2030-06-20", mcat: nil).limit == NewCardPlan.minimum)
+    }
+
+    @Test func theLimitStaysInItsRange() {
+        #expect(plan(4, "2030-04-01").limit == 4 && plan(0, "2030-04-01").limit == 0)
+        #expect(plan(30, "2030-04-01").limit == NewCardPlan.minimum && plan(5000, "2030-04-01").limit == NewCardPlan.maximum)
+    }
+
+    /// Plays every day until the MCAT, with an exam each second week, and some days missed.
+    @Test(arguments: [(102, []), (800, []), (800, Array(20..<27))]) func everyCardIsIntroducedWithTimeToSpare(_ deck: Int, _ missedDays: [Int]) {
+        let start = day("2030-04-10"), mcat = day("2030-06-30"), exams = [12, 26, 40, 54, 61].map { start.adding(days: $0) }
+        var (left, last, most) = (deck, start, 0)
+        for offset in 0..<mcat.days(since: start) where left > 0 && !missedDays.contains(offset) {
+            let today = start.adding(days: offset)
+            let limit = NewCardPlan(unseen: left, today: today, mcat: mcat, practiceExams: exams).limit
+            if limit > 0 { last = today }
+            (left, most) = (left - limit, max(most, limit))
+        }
+        #expect(left == 0 && most <= 25)
+        #expect(mcat.days(since: last) >= NewCardPlan.finalDays + (missedDays.isEmpty ? 7 : 3), "\(last)")
+    }
+}
+
+@Suite struct FactScheduleTests {
+    private var record = FactRecord()
+    private let exams: [LocalDay] = []
+
+    private func schedule(_ library: CardLibrary) -> FactSchedule { FactSchedule(library: library, record: record) }
+    private func offer(_ schedule: FactSchedule, _ at: StudyMoment, exams: [LocalDay] = [], extra: ExtraNewCards? = nil) -> FactSchedule.Offer {
+        schedule.offer(at: at, mcat: nil, practiceExams: exams, extra: extra)
+    }
+    private mutating func answer(_ id: String, _ response: FactReview.Response, _ at: StudyMoment) { record.reviews.append(review(id, response, at)) }
+
+    @Test mutating func typedAndRatedCardsFollowTheSameIntervals() throws {
+        let library = try library(typed: 1, rated: 1)
+        for (id, response) in [("t1", known), ("r1", .rated(.matched))] {
+            for day in [1, 2, 5, 12, 26] {
+                #expect(offer(schedule(library), noon(day)).due.contains(id) == (day > 1))
+                answer(id, response, noon(day))
+                #expect(!offer(schedule(library), noon(day, 1)).due.contains(id))
+            }
+        }
+        #expect(schedule(library).pending.map(\.intervalDays) == [30, 30])
+        // An early success moves nothing.
+        answer("r1", .rated(.matched), noon(27))
+        #expect(schedule(library).pending.map(\.dueDay) == [noon(26).localDay.adding(days: 30), noon(26).localDay.adding(days: 30)])
+    }
+
+    @Test mutating func aMissReturnsAfterThreeOthersAndPartlyTheNextDay() throws {
+        let library = try library(typed: 2, rated: 6)
+        answer("r1", .rated(.missed), noon(1))
+        answer("t1", .shown, noon(1, 1))
+        answer("r2", .rated(.partial), noon(1, 2))
+        #expect(schedule(library).next(in: offer(schedule(library), noon(1, 3)), at: noon(1, 3))?.id == "t2", "one more card first")
+        answer("t2", known, noon(1, 3))
+        #expect(schedule(library).next(in: offer(schedule(library), noon(1, 4)), at: noon(1, 4))?.id == "r1", "ahead of new cards")
+        #expect(Set(offer(schedule(library), noon(1, 4)).due) == ["r1", "t1"] && schedule(library).waitingForRetry.map(\.id) == ["r1", "t1"])
+        #expect(Set(offer(schedule(library), noon(2)).due) == ["r1", "t1", "r2", "t2"])
+    }
+
+    @Test mutating func dueCardsComeFirstAndDoNotUseTheLimit() throws {
+        let library = try library(typed: 40)
+        for n in 1...12 { answer("t\(n)", known, noon(1, n)) }
+        let schedule = schedule(library), offer = offer(schedule, noon(2))
+        #expect(offer.due.count == 12 && offer.new == (13...22).map { "t\($0)" } && offer.later == 18 && offer.count == 22)
+        #expect(schedule.next(in: offer, at: noon(2))?.id == "t1")
+    }
+
+    @Test mutating func theLimitCountsTodayOnlyAndStartsAgainAtMidnight() throws {
+        let library = try library(typed: 40)
+        for n in 1...4 { answer("t\(n)", n == 2 ? missed : known, moment("2026-12-02T04:5\(n):00Z")) }
+        // 11:58 pm in New York, then a minute past midnight.
+        #expect(offer(schedule(library), moment("2026-12-02T04:58:00Z")).new.count == 6)
+        #expect(offer(schedule(library), moment("2026-12-02T05:01:00Z")).new.count == 10)
+        // Practicing one of them again introduces nothing.
+        answer("t1", known, moment("2026-12-02T04:58:00Z"))
+        #expect(offer(schedule(library), moment("2026-12-02T04:59:00Z")).introduced == 4)
+    }
+
+    @Test mutating func anExamPausesNewCardsButNotDueOnes() throws {
+        let library = try library(typed: 40)
+        answer("t1", known, noon(1))
+        let exams = [noon(2).localDay]
+        for (now, pause) in [(moment("2026-12-02T05:01:00Z"), NewCardPlan.Pause.practiceExam), (moment("2026-12-04T04:59:00Z"), .dayAfterPracticeExam)] {
+            let offer = offer(schedule(library), now, exams: exams)
+            #expect(offer.new.isEmpty && offer.due == ["t1"] && offer.plan.pause == pause)
+        }
+        #expect(offer(schedule(library), moment("2026-12-02T04:59:00Z"), exams: exams).new.count == 9)
+        #expect(offer(schedule(library), moment("2026-12-04T05:01:00Z"), exams: exams).new.count == 10)
+    }
+
+    @Test mutating func askingForMoreWorksOnAnyDayUntilMidnight() throws {
+        let library = try library(typed: 25)
+        for n in 1...10 { answer("t\(n)", known, noon(1, n)) }
+        var schedule = schedule(library), now = noon(1, 20)
+        #expect(offer(schedule, now).new.isEmpty)
+        var extra = schedule.more(than: offer(schedule, now), at: now)
+        #expect(offer(schedule, now, extra: extra).new.count == 10)
+        answer("t11", known, noon(1, 21))
+        schedule = self.schedule(library)
+        now = noon(1, 22)
+        #expect(offer(schedule, now, extra: extra).new.count == 9)
+        extra = schedule.more(than: offer(schedule, now, extra: extra), at: now)
+        #expect(offer(schedule, now, extra: extra).new.count == 14 && offer(schedule, now, extra: extra).later == 0)
+        #expect(offer(schedule, noon(2), extra: extra).new.count == 10, "back to the plan the next day")
+        let exam = offer(schedule, noon(3), exams: [noon(3).localDay])
+        #expect(offer(schedule, noon(3), exams: [noon(3).localDay], extra: schedule.more(than: exam, at: noon(3))).new.count == 10)
+    }
+
+    @Test mutating func onlyCoreAndAddedCardsAreScheduled() throws {
+        let library = try library(typed: 1, extra: 3)
+        #expect(offer(schedule(library), noon(1)).new == ["t1"])
+        record.set(.added, "x2", noon(1))
+        #expect(offer(schedule(library), noon(1)).new == ["x2", "t1"])
+        #expect(offer(schedule(library), noon(1), exams: [noon(1).localDay]).new == ["x2"], "she asked for that one")
+        answer("x2", known, noon(1))
+        #expect(offer(schedule(library), noon(1, 1)).introduced == 0 && offer(schedule(library), noon(2)).due == ["x2"])
+        record.set(.added, "x2", nil)
+        #expect(offer(schedule(library), noon(2)).due.isEmpty && schedule(library).pending.isEmpty)
+    }
+
+    @Test mutating func skippingAndHidingLeaveTheScheduleUntilUndone() throws {
+        let library = try library(typed: 12, rated: 2)
+        answer("t1", known, noon(1))
+        answer("r1", .rated(.partial), noon(1, 1))
+        answer("t2", missed, noon(1, 2))
+        let before = offer(schedule(library), noon(2)), results = schedule(library).results
+        #expect(results.typed == Tally(correct: 1, total: 2) && results.rated == [.partial: 1] && results.core == Tally(correct: 3, total: 14))
+
+        record.set(.known, "t1", noon(2))
+        record.set(.known, "t3", noon(2, 1))
+        var offer = offer(schedule(library), noon(2, 2))
+        #expect(!offer.due.contains("t1") && !offer.new.contains("t3") && offer.new.count == 10, "another card takes its place")
+        #expect(schedule(library).results.typed == results.typed, "a skipped card keeps its results")
+        #expect(schedule(library).cards(marked: .known).map(\.id) == ["t3", "t1"])
+
+        record.set(.flagged, "t1", noon(2, 3))
+        record.set(.flagged, "r1", noon(2, 4))
+        offer = self.offer(schedule(library), noon(2, 5))
+        #expect(offer.due == ["t2"] && schedule(library).pending.map(\.cardID) == ["t2"])
+        #expect(schedule(library).results.typed == Tally(correct: 0, total: 1) && schedule(library).results.rated.isEmpty)
+        #expect(schedule(library).cards(marked: .known).map(\.id) == ["t3"] && schedule(library).cards(marked: .flagged).map(\.id) == ["r1", "t1"])
+
+        for (mark, id) in [(FactMark.known, "t1"), (.known, "t3"), (.flagged, "t1"), (.flagged, "r1")] { record.set(mark, id, nil) }
+        #expect(self.offer(schedule(library), noon(2)) == before && schedule(library).results == results && record.marks.isEmpty)
+    }
+
+    @Test mutating func recordsForCardsThatNoLongerShipAreIgnored() throws {
+        let library = try library(typed: 1)
+        answer("gone", missed, noon(1))
+        record.set(.added, "gone", noon(1))
+        record.set(.flagged, "gone too", noon(1))
+        let schedule = schedule(library)
+        #expect(offer(schedule, noon(2)).due.isEmpty && schedule.pending.isEmpty && schedule.cards(marked: .flagged).isEmpty)
+        #expect(schedule.results.typed.total == 0 && offer(schedule, noon(1)).introduced == 0)
+    }
+}
+
+@Suite struct TypedAnswerTests {
+    private let library: CardLibrary, deck: AminoAcidDeck, answers: TypedAnswers
+
+    init() throws {
+        (library, deck) = (try loadLibrary(), try loadDeck())
+        answers = TypedAnswers(library: library, deck: deck)
+    }
+
+    private func read(_ text: String, _ accepted: String...) throws -> TypedAnswers.Reading {
+        answers.read(text, for: try TypedItem(id: "q", skill: "s", format: "typed", acceptedAnswers: accepted))
+    }
+
+    @Test(arguments: [
+        ("glycogin", "Glycogen"), ("glycogne", "Glycogen"), ("zwiterion", "Zwitterion"), ("Phosphofructokinse-1", "Phosphofructokinase-1"),
+        ("hydrogn bond", "Hydrogen bond"), ("lactate dehydrogenasse", "Lactate dehydrogenase"),
+        ("emulsificaton", "Emulsification"), ("oxaloacetat", "Oxaloacetate"), ("succinyl coa", "Succinyl-CoA"), ("active  site", "Active site"),
+        ("activesite", "Active site"), ("−30.5", "-30.5"), ("transferases", "Transferase"), ("riboflavinn", "Riboflavin"),
+    ]) func smallMistakesAreRight(_ typed: String, _ answer: String) throws {
+        guard case .right = try read(typed, answer) else { Issue.record("\(typed) for \(answer)"); return }
+    }
+
+    @Test(arguments: [
+        ("glucagon", "Glycogen"), ("glycogen", "Glucagon"), ("glycerol", "Glyceral"), ("lactase", "Lactose"), ("lactose", "Lactate"),
+        ("malate dehydrogenase", "Lactate dehydrogenase"), ("phosphofructokinase-2", "Phosphofructokinase-1"), ("complex iii", "Complex II"),
+        ("uncompetitive", "Competitive"), ("uncompetitive", "Noncompetitive"), ("glucose 1-phosphate", "Glucose 6-phosphate"),
+        ("+1", "-1"), ("30.5", "-30.5"), ("lyase", "Lipase"), ("lipase", "Ligase"), ("amylose", "Amylase"), ("GLUT2", "GLUT4"), ("vitamin b2", "Vitamin B6"),
+        ("vitamin d", "Vitamin C"), ("cytochrome b", "Cytochrome c"), ("alpha-amylose", "alpha-amylase"), ("exothermic", "Endothermic"),
+        ("intramolecular", "Intermolecular"), ("urea", "Uria"), ("transamination of alanine", "Transamination"), ("banana", "Glycogen"),
+        ("inner membrane space", "Intermembrane space"), ("pyruvate decarboxylase", "Pyruvate carboxylase"), ("acyl-coa carboxylase", "Acetyl-CoA carboxylase"),
+    ]) func anotherTermIsWrong(_ typed: String, _ answer: String) throws { #expect(try read(typed, answer) == .wrong) }
+
+    /// One letter from either word, so neither can be assumed.
+    @Test func aTypoBetweenTwoTermsAsksAgain() throws {
+        #expect(try read("lactese", "Lactose") == .unclear && read("amylise", "Amylase") == .unclear)
+        #expect(try read("lactosse", "Lactose") == .right(spelling: "Lactose"))
+    }
+
+    /// The whole deck: no card takes a term that belongs to another card, an amino acid or a lookalike for a misspelling.
+    /// Split into parts only so that they run side by side. Together they cover every card.
+    @Test(arguments: 0..<8) func noAcceptedTypoIsADifferentTerm(_ part: Int) {
+        let typed = library.cards.compactMap(\.typedItem)
+        let terms = Set((typed.flatMap(\.acceptedAnswers) + deck.aminoAcids.flatMap(\.names) + TypedAnswers.lookalikes).map { $0.lowercased() })
+        #expect(typed.count > 100 && terms.count > 700)
+        for (index, item) in typed.enumerated() where index % 8 == part {
+            let own = item.acceptedAnswers.map { $0.lowercased() }
+            for term in terms where !own.contains(term) && !own.contains(where: { $0 + "s" == term || term + "s" == $0 }) {
+                if case .right(let spelling?) = answers.read(term, for: item) { Issue.record("\(item.id) takes “\(term)” for \(spelling)") }
+            }
+        }
+    }
+
+    @Test func everyAcceptedAnswerIsReadAsWritten() {
+        for card in library.cards {
+            guard let item = card.typedItem else { continue }
+            for answer in item.acceptedAnswers + [card.answer] { #expect(answers.read(" \(answer.uppercased()) ", for: item) == .right(spelling: nil) || answers.read(answer, for: item) == .right(spelling: nil)) }
+            #expect(answers.read("", for: item) == .wrong)
+        }
+    }
+}

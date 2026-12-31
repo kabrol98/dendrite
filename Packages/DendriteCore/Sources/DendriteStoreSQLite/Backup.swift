@@ -17,9 +17,11 @@ public struct StudySummary: Hashable, Sendable {
     /// Scored answers, with or without help. Skips and reveals are not answers.
     public var answers = 0
     public var drawings = 0
+    /// Fact cards the student rated.
+    public var ratings = 0
     public var messages = 0
     public var latestActivity: StudyMoment?
-    /// Study session records this version cannot read. They are kept but not shown.
+    /// Study session and fact card records this version cannot read. They are kept but not shown.
     public var unreadable = 0
 }
 
@@ -122,8 +124,8 @@ extension SQLiteStudyStore {
     }
 
     public func summary() throws -> StudySummary {
-        let (snapshot, messages, bank) = try database.read { db in
-            (try Self.snapshot(db), try Row.fetchAll(db, sql: "SELECT * FROM messages").map(Self.message), try Self.bank(db))
+        let (snapshot, messages, bank, facts) = try database.read { db in
+            (try Self.snapshot(db), try Row.fetchAll(db, sql: "SELECT * FROM messages").map(Self.message), try Self.bank(db), try Self.facts(db))
         }
         var summary = StudySummary(messages: messages.count)
         for entry in StudyHistory(snapshot.observations).entries {
@@ -134,9 +136,17 @@ extension SQLiteStudyStore {
             case .retraction: break
             }
         }
-        summary.unreadable = bank.unreadable
+        summary.unreadable = bank.unreadable + facts.unreadable
+        for review in facts.reviews {
+            switch review.response {
+            case .typed: summary.answers += 1
+            case .rated: summary.ratings += 1
+            case .shown: break
+            }
+        }
         summary.answers += bank.uses.count { $0.optionID != nil }
-        summary.latestActivity = (snapshot.observations.map(\.recorded) + messages.map(\.sent) + bank.uses.map(\.used) + bank.flags.values.filter { $0 != BankSnapshot.unknownTime })
+        summary.latestActivity = (snapshot.observations.map(\.recorded) + messages.map(\.sent) + bank.uses.map(\.used) + bank.flags.values.filter { $0 != BankSnapshot.unknownTime }
+            + facts.reviews.map(\.moment) + facts.marks.values.flatMap(\.values))
             .max { $0.millisecondsSince1970 < $1.millisecondsSince1970 }
         return summary
     }
@@ -190,9 +200,9 @@ extension SQLiteStudyStore {
     static let years: ClosedRange<Int64> = -62_135_596_800_000...253_402_300_799_999
 
     /// SQLite lets any column hold any type, and reading a record assumes the declared one.
-    /// The question bank is left out: `bank` checks each of its rows, so a bad one cannot cost the student the whole backup.
+    /// The question bank and fact cards are left out: `bank` and `facts` check each row, so a bad one cannot cost the student the whole backup.
     private static func checkContents(_ db: Database) throws {
-        for (table, _, _) in Schema.contents where !table.hasPrefix("bank_") {
+        for (table, _, _) in Schema.contents where !table.hasPrefix("bank_") && !table.hasPrefix("fact_") {
             let wrong = try Row.fetchAll(db, sql: "SELECT name, type, \"notnull\" OR pk AS required FROM pragma_table_xinfo(?)", arguments: [table])
                 .map { row in
                     let name: String = row["name"], type: String = row["type"], required: Bool = row["required"]

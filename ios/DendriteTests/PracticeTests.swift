@@ -489,7 +489,7 @@ import Testing
         #expect(restored.screen == .question && restored.current == model.current && restored.bank.hidden.count == 1)
     }
 
-    /// A file from before the question bank: version 3, made by taking version 4 away.
+    /// A file from before the question bank: version 3, made by taking versions 4 and 5 away.
     @Test func aBackupFromBeforeTheBankRestoresAndGetsTheQuestions() async throws {
         let file = folder.appending(path: "old backup")
         do {
@@ -499,8 +499,8 @@ import Testing
             defer { sqlite3_close(database) }
             try #require(sqlite3_open(file.path(percentEncoded: false), &database) == SQLITE_OK)
             try #require(sqlite3_exec(database, """
-                DROP TABLE bank_uses; DROP TABLE bank_flags; DROP TABLE bank_sessions; DROP TABLE bank_questions;
-                DELETE FROM grdb_migrations WHERE identifier = 'v4-question-bank';
+                DROP TABLE fact_reviews; DROP TABLE fact_marks; DROP TABLE bank_uses; DROP TABLE bank_flags; DROP TABLE bank_sessions; DROP TABLE bank_questions;
+                DELETE FROM grdb_migrations WHERE identifier IN ('v4-question-bank', 'v5-fact-cards');
                 """, nil, nil, nil) == SQLITE_OK)
         }
         let study = try study()

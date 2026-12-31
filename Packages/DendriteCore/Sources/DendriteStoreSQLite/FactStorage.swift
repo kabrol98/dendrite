@@ -1,0 +1,68 @@
+import DendriteCore
+import Foundation
+import GRDB
+
+extension SQLiteStudyStore {
+    public func facts() throws -> FactRecord { try database.read(Self.facts) }
+
+    /// A row that cannot be read is counted and left out, so it never stops the app, a backup or a restore.
+    static func facts(_ db: Database) throws -> FactRecord {
+        var record = FactRecord()
+        for row in try Row.fetchAll(db, sql: "SELECT * FROM fact_reviews ORDER BY sequence") {
+            if let review = review(row) { record.reviews.append(review) } else { record.unreadable += 1 }
+        }
+        for row in try Row.fetchAll(db, sql: "SELECT * FROM fact_marks ORDER BY rowid") {
+            if let id: String = field(row, "card_id"), let mark = (field(row, "mark") as String?).flatMap(FactMark.init), let moment = time(row, "marked") {
+                record.set(mark, id, moment)
+            } else {
+                record.unreadable += 1
+            }
+        }
+        return record
+    }
+
+    private static func review(_ row: Row) -> FactReview? {
+        guard let id: String = field(row, "id"), let cardID: String = field(row, "card_id"), let moment = time(row, "reviewed") else { return nil }
+        let response: FactReview.Response
+        switch field(row, "kind") as String? {
+        case "typed":
+            guard let answer: String = field(row, "answer"), let isRight: Bool = field(row, "is_correct") else { return nil }
+            response = .typed(answer, isRight: isRight)
+        case "shown": response = .shown
+        case "rated":
+            guard let grade = (field(row, "grade") as String?).flatMap(SelfGrade.init) else { return nil }
+            response = .rated(grade)
+        default: return nil
+        }
+        return FactReview(id: id, cardID: cardID, response: response, moment: moment)
+    }
+
+    public func append(_ review: FactReview) throws {
+        var kind = "shown", answer: String?, isRight: Bool?, grade: String?
+        switch review.response {
+        case .shown: break
+        case .typed(let text, let value): (kind, answer, isRight) = ("typed", text, value)
+        case .rated(let value): (kind, grade) = ("rated", value.rawValue)
+        }
+        try database.write { db in
+            guard try !Self.exists(db, "fact_reviews", "id", review.id) else { throw StudyStoreError.duplicateID(review.id) }
+            try db.execute(sql: """
+                INSERT INTO fact_reviews (id, card_id, kind, answer, is_correct, grade, reviewed_ms, reviewed_zone, reviewed_day)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, arguments: [
+                    review.id, review.cardID, kind, answer, isRight, grade, review.moment.millisecondsSince1970, review.moment.timeZoneID,
+                    review.moment.localDay.description,
+                ])
+        }
+    }
+
+    public func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) throws {
+        try database.write { db in
+            try db.execute(sql: "DELETE FROM fact_marks WHERE card_id = ? AND mark = ?", arguments: [cardID, mark.rawValue])
+            guard let moment else { return }
+            try db.execute(
+                sql: "INSERT INTO fact_marks (card_id, mark, marked_ms, marked_zone, marked_day) VALUES (?, ?, ?, ?, ?)",
+                arguments: [cardID, mark.rawValue, moment.millisecondsSince1970, moment.timeZoneID, moment.localDay.description])
+        }
+    }
+}
