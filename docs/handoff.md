@@ -9,12 +9,14 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Area | State | Read |
 |---|---|---|
 | ChatGPT sign-in | Works live on the owner's iPad (Pro) and the student's iPad (Plus). | [Results](tasks/000-results.md), [contract](tasks/000-contract.md) |
-| Student app, version 0.1 | Today, Tutor, Recall and Progress work. Runs on both iPads with live ChatGPT. | [App](../ios/README.md), [design notes](design/README.md) |
+| Student app, version 0.1.1 | Today, Tutor, Recall and Progress work. Runs on both iPads with live ChatGPT. | [App](../ios/README.md), [design notes](design/README.md) |
 | Core logic and storage | Used by the app; tested on macOS and in the simulator | [Package](../Packages/DendriteCore) |
 | Amino acid deck | 20 structures and 40 code cards. Fact-checked, but stays "pending human review" until the student has used it. | [Deck](../curriculum/amino_acids.json), [drawings](../curriculum/amino_acid_structures.json), [review sheet](../curriculum/amino_acids_review.md) |
 | Operon exercise | Six offline questions in Today and Tutor. Fact-checked, but stays "pending human review" until a person has reviewed it. | [Review sheet](operons-review.md) |
 | Practice exam calendar | The student adds exams, and gets up to three goals before the next one. Opens from Today. Tried in the simulator only. | [Goal rules](learning.md#goals-before-a-practice-exam) |
 | Topic connections and review reasons | The student can rename and connect topics, and sees why each recall card is showing and what is coming up. Tried in the simulator only. | [App](../ios/README.md#code-map) |
+| Topic map and fact cards | 452 topics and 387 cards for two of 31 categories, pending human review. No screen uses them yet. | [Cards](../curriculum/cards/README.md) |
+| Study session generator | Makes source-checked questions in two ChatGPT requests. No screen uses it yet, and it has only run against a fake provider. | [Task](tasks/002-study-sessions.md) |
 | Backup export and import | Saving and restoring work on an iPad. Restoring after a reinstall has only been tried in the simulator, and restoring under another bundle ID is untested. | [Stored data](../ios/README.md#stored-data) |
 | TestFlight rehearsal | Not started; waiting on Apple Developer enrollment | [Task](tasks/001-release.md) |
 | CI | Runs the tests and an unsigned Release build on every pull request | [Workflow](../.github/workflows/tests.yml) |
@@ -82,10 +84,11 @@ Then check that everything runs, from the repo root:
 ```sh
 python3 fixtures/check.py
 python3 fixtures/check_amino_acids.py
+python3 fixtures/check_cards.py
 cd ios && ./test.sh
 ```
 
-Expect both checks to pass, 85 package tests and 138 app tests. No test contacts OpenAI.
+Expect all three checks to pass, 104 package tests and 150 app tests. No test contacts OpenAI.
 
 ## Suggested skills
 

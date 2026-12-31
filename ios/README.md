@@ -44,6 +44,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/Lesson`, `Study/OperonLesson` | The lessons’ fixed text, answer keys and saved progress |
 | `Study/TutorModel` | One lesson’s answers and its tutor conversation |
 | `Study/ExamPlan`, `Study/PrepGoals` | Practice exams, and the goals suggested before each |
+| `Study/SessionGenerator`, `Study/SessionPrompt` | [Source-checked study sessions](../docs/tasks/002-study-sessions.md). No screens yet |
 | `Views/` | Garden screens. `Theme` has the colors and type, `MoleculeView` draws structures |
 | `SignIn/SignInFlow`, `OAuth`, `IDToken` | Sign-in steps, OAuth requests, ID token verification |
 | `SignIn/CallbackReceiver`, `LoopbackServer` | Sheet and `127.0.0.1` callback |
