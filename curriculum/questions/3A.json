@@ -4,6 +4,11 @@
   "category": "3A",
   "sources": [
     {
+      "id": "os_ap_12_2",
+      "title": "Anatomy and Physiology 2e, 12.2 Nervous Tissue",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-2-nervous-tissue"
+    },
+    {
       "id": "os_ap_12_4",
       "title": "Anatomy and Physiology 2e, 12.4 The Action Potential",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
@@ -19,6 +24,11 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
     },
     {
+      "id": "os_ap_13_4",
+      "title": "Anatomy and Physiology 2e, 13.4 The Peripheral Nervous System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+    },
+    {
       "id": "os_ap_14_3",
       "title": "Anatomy and Physiology 2e, 14.3 Motor Responses",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses"
@@ -27,6 +37,11 @@
       "id": "os_ap_15_1",
       "title": "Anatomy and Physiology 2e, 15.1 Divisions of the Autonomic Nervous System",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system"
+    },
+    {
+      "id": "os_ap_15_2",
+      "title": "Anatomy and Physiology 2e, 15.2 Autonomic Reflexes and Homeostasis",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-2-autonomic-reflexes-and-homeostasis"
     },
     {
       "id": "os_ap_17_2",
@@ -49,9 +64,19 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-5-the-parathyroid-glands"
     },
     {
+      "id": "os_ap_17_6",
+      "title": "Anatomy and Physiology 2e, 17.6 The Adrenal Glands",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands"
+    },
+    {
       "id": "os_ap_17_9",
       "title": "Anatomy and Physiology 2e, 17.9 The Endocrine Pancreas",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas"
+    },
+    {
+      "id": "os_ap_17_10",
+      "title": "Anatomy and Physiology 2e, 17.10 Organs with Secondary Endocrine Functions",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-10-organs-with-secondary-endocrine-functions"
     },
     {
       "id": "os_ap_19_4",
@@ -102,6 +127,11 @@
       "id": "os_bio_37_4",
       "title": "Biology 2e, 37.4 Regulation of Hormone Production",
       "url": "https://openstax.org/books/biology-2e/pages/37-4-regulation-of-hormone-production"
+    },
+    {
+      "id": "os_chem_15_1",
+      "title": "Chemistry 2e, 15.1 Precipitation and Dissolution",
+      "url": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution"
     },
     {
       "id": "os_chem_17_3",
@@ -781,6 +811,647 @@
       "key": "b",
       "hint": "Compare what B does alone with what A does when B is there.",
       "explanation": "B has no effect by itself but makes A far more effective, so it is permissive. An antagonist would work against A and shrink the response. If the effects simply added, A and B together would give 2 units, not 14.",
+      "sources": [
+        "os_ap_17_2"
+      ]
+    },
+    {
+      "id": "3a.q.blocked_in_the_dark",
+      "topic": "nervous_system",
+      "subtopic": "Autonomic control of the pupil",
+      "prompt": "Eye drops block the receptors for norepinephrine on the smooth muscle of the iris. The person goes from a bright room into a dark one and then back again. What is most likely?",
+      "options": {
+        "a": "The pupil widens normally in the dark but can't narrow in the light",
+        "b": "The pupil neither widens in the dark nor narrows in the light",
+        "c": "The pupil narrows in the dark and widens once the light returns",
+        "d": "The pupil widens poorly in the dark but still narrows in the light"
+      },
+      "key": "d",
+      "hint": "Which division of the autonomic nervous system uses norepinephrine here, and what does it make the pupil do?",
+      "explanation": "In dim light, sympathetic fibers release norepinephrine onto the radial muscle of the iris, which pulls the pupil open. The drops block that signal. In bright light, parasympathetic fibers release acetylcholine onto the circular muscle, and that signal still works. The pupil would lose both responses only if both transmitters were blocked.",
+      "sources": [
+        "os_ap_15_2"
+      ]
+    },
+    {
+      "id": "3a.q.feeling_without_moving",
+      "topic": "nervous_system",
+      "subtopic": "Spinal nerve roots",
+      "prompt": "After an accident, a person can feel a light touch on one strip of the leg but can't contract the muscles served by the same spinal nerve. The muscles themselves are healthy. Which single injury fits best?",
+      "options": {
+        "a": "The dorsal root of that spinal nerve is cut",
+        "b": "The dorsal root ganglion of that nerve is crushed",
+        "c": "The ventral root of that spinal nerve is cut",
+        "d": "The spinal nerve is cut just past the point where its roots join"
+      },
+      "key": "c",
+      "hint": "Where do the sensory and motor fibers of a spinal nerve travel apart from each other?",
+      "explanation": "Sensory fibers enter the cord through the dorsal root, and motor fibers leave it through the ventral root. Cutting the ventral root alone stops movement and leaves touch intact. Past the point where the roots join, the two kinds of fiber run together, so a cut there would take away feeling as well.",
+      "sources": [
+        "os_ap_13_4"
+      ]
+    },
+    {
+      "id": "3a.q.stomach_on_its_own",
+      "topic": "nervous_system",
+      "subtopic": "Short and long reflexes",
+      "prompt": "In an anesthetized animal, researchers cut every nerve that links the stomach to the brain and spinal cord. When they inflate a balloon inside the stomach, the stomach wall still contracts more strongly. What best explains this?",
+      "options": {
+        "a": "Stretch sends a signal to the spinal cord, which signals back",
+        "b": "Stretch activates neurons in the stomach wall that act on its muscle",
+        "c": "Stretch opens the cut nerves again, so the brain can respond",
+        "d": "Stretch makes skeletal muscle in the wall shorten by a somatic reflex"
+      },
+      "key": "b",
+      "hint": "Which parts of a reflex could still be present once the brain and spinal cord are out of the picture?",
+      "explanation": "The wall of the gut has its own network of neurons. Stretch receptors can activate neurons in the wall that make the smooth muscle contract, which is a short reflex. A path through the spinal cord would be a long reflex, and it needs the nerves that were cut.",
+      "sources": [
+        "os_ap_15_2"
+      ]
+    },
+    {
+      "id": "3a.q.pinched_below_the_sensor",
+      "topic": "nervous_system",
+      "subtopic": "Blood pressure reflex",
+      "prompt": "Pressure sensors in the carotid sinus fire faster when the artery wall is stretched. In a lab animal, both carotid arteries are briefly squeezed below the sinus, on the side nearer the heart. What happens to the animal's heart rate?",
+      "options": {
+        "a": "It rises, because the sensors fire more slowly and sympathetic activity increases",
+        "b": "It falls, because the sensors fire faster and vagus activity rises",
+        "c": "It falls, because the sensors fire more slowly and sympathetic activity drops",
+        "d": "It rises, because the sensors fire faster and sympathetic activity increases"
+      },
+      "key": "a",
+      "hint": "What happens to the pressure at the sensors themselves, and how would the brain read that?",
+      "explanation": "The squeeze lowers the pressure inside the sinus, so the wall is stretched less and the sensors fire more slowly. The brain reads this as low blood pressure. It increases sympathetic output and reduces parasympathetic output, so the heart speeds up. Faster firing would come from more stretch, and it would slow the heart.",
+      "sources": [
+        "os_ap_15_2",
+        "os_ap_19_4"
+      ]
+    },
+    {
+      "id": "3a.q.tracer_in_the_bladder",
+      "topic": "nervous_system",
+      "subtopic": "Autonomic pathways",
+      "prompt": "A dye is taken up by the ends of axons and carried back to their cell bodies. Researchers inject it into the smooth muscle of an organ. One group of labeled cell bodies lies within the wall of that same organ. Another group lies in ganglia beside the spine. Which neurons are in the first group?",
+      "options": {
+        "a": "Preganglionic parasympathetic neurons",
+        "b": "Postganglionic parasympathetic neurons",
+        "c": "Postganglionic sympathetic neurons",
+        "d": "Preganglionic sympathetic neurons"
+      },
+      "key": "b",
+      "hint": "The dye marks neurons that end on the muscle itself. Which division keeps those cell bodies close to the target?",
+      "explanation": "Axons that end on the organ's muscle belong to postganglionic neurons. Parasympathetic ganglia sit near or inside the target organ, so those cell bodies are in its wall. The labeled cells beside the spine are postganglionic sympathetic neurons. Preganglionic cell bodies are in the brain stem or spinal cord.",
+      "sources": [
+        "os_ap_15_1"
+      ]
+    },
+    {
+      "id": "3a.q.pressing_harder",
+      "topic": "neurons",
+      "subtopic": "All-or-none signals",
+      "prompt": "An electrode records from one touch neuron as a probe presses on the skin. A light press produces 4 action potentials per second, each peaking at +30 mV. What would a much firmer press most likely produce?",
+      "options": {
+        "a": "4 per second, each peaking above +30 mV",
+        "b": "4 per second, each lasting much longer",
+        "c": "More than 4 per second, each peaking at +30 mV",
+        "d": "More than 4 per second, each peaking above +30 mV"
+      },
+      "key": "c",
+      "hint": "Once a neuron reaches threshold, which part of its signal can still change with the strength of the stimulus?",
+      "explanation": "Action potentials are all or none, so a stronger stimulus doesn't make each one taller. It makes the neuron fire more often. The idea that the peak grows with the stimulus fits graded potentials, not action potentials.",
+      "sources": [
+        "os_ap_12_4"
+      ]
+    },
+    {
+      "id": "3a.q.antibodies_against_schwann",
+      "topic": "neurons",
+      "subtopic": "Myelin-making cells",
+      "prompt": "A person's antibodies destroy Schwann cells but leave oligodendrocytes unharmed. In which axons would signals slow down the most?",
+      "options": {
+        "a": "Myelinated axons that run from the arm to the spinal cord",
+        "b": "Myelinated axons that link the two halves of the brain",
+        "c": "Myelinated axons that run down inside the spinal cord",
+        "d": "Unmyelinated axons in the gray matter of the brain"
+      },
+      "key": "a",
+      "hint": "Which part of the nervous system does each of these two cell types serve?",
+      "explanation": "Schwann cells make myelin in the peripheral nervous system, so axons in the nerves of the arm lose their insulation. Axons inside the brain and spinal cord get their myelin from oligodendrocytes, which are unharmed. Axons without myelin had no wrapping to lose.",
+      "sources": [
+        "os_ap_12_2",
+        "os_ap_12_4"
+      ]
+    },
+    {
+      "id": "3a.q.longer_chloride_opening",
+      "topic": "neurons",
+      "subtopic": "Inhibitory synapses",
+      "prompt": "A drug has no effect on its own. When GABA is bound to its receptor, though, the drug makes the receptor's chloride channel stay open longer. In a resting neuron, Cl⁻ tends to flow in. How does the drug change the neuron's response to GABA?",
+      "options": {
+        "a": "The inside becomes more negative, so firing is more likely",
+        "b": "The inside becomes less negative, so firing is less likely",
+        "c": "The inside becomes less negative, so firing is more likely",
+        "d": "The inside becomes more negative, so firing is less likely"
+      },
+      "key": "d",
+      "hint": "What does a negative ion do to the inside voltage as it enters, and is that toward threshold or away from it?",
+      "explanation": "Extra Cl⁻ entry carries more negative charge into the cell. The membrane moves further from threshold, so excitatory inputs have more to overcome and firing is less likely. A less negative inside would need positive ions to enter or negative ions to leave.",
+      "sources": [
+        "os_bio_35_2",
+        "os_ap_12_5"
+      ]
+    },
+    {
+      "id": "3a.q.enzyme_in_the_cleft",
+      "topic": "neurons",
+      "subtopic": "Ending a synaptic signal",
+      "prompt": "A chemical blocks acetylcholinesterase at the junctions between motor neurons and skeletal muscle. A single action potential then arrives at one junction. What is the most likely effect at first?",
+      "options": {
+        "a": "Less acetylcholine leaves the neuron, so the muscle responds weakly",
+        "b": "Acetylcholine can't bind its receptor, so the muscle doesn't respond",
+        "c": "Acetylcholine is taken up faster, so the muscle's response is cut short",
+        "d": "Acetylcholine stays longer, so the muscle is stimulated for longer"
+      },
+      "key": "d",
+      "hint": "What does this enzyme do to the transmitter, and when does it do it?",
+      "explanation": "Acetylcholinesterase breaks down acetylcholine in the gap and so ends the signal. With the enzyme blocked, the transmitter lingers and keeps activating receptors on the muscle. The enzyme isn't needed for release or for binding, so those steps go on as usual.",
+      "sources": [
+        "os_ap_12_5",
+        "os_bio_35_2"
+      ]
+    },
+    {
+      "id": "3a.q.bath_without_calcium",
+      "topic": "neurons",
+      "subtopic": "Transmitter release",
+      "prompt": "A nerve and its muscle are kept in a dish. Researchers replace the fluid with one that has no Ca²⁺. Stimulating the nerve still sends action potentials to the axon terminals, but the muscle cell no longer depolarizes. Acetylcholine dripped onto the muscle still depolarizes it. Which step has failed?",
+      "options": {
+        "a": "Fusion of vesicles with the terminal membrane",
+        "b": "Opening of Na⁺ channels along the axon",
+        "c": "Binding of acetylcholine to its receptors",
+        "d": "Breakdown of acetylcholine in the gap"
+      },
+      "key": "a",
+      "hint": "List the steps between the action potential and the muscle. Which ones do the two tests show to be working?",
+      "explanation": "When an action potential reaches the terminal, Ca²⁺ normally enters and makes vesicles fuse with the membrane and release acetylcholine. Without Ca²⁺ outside, this step fails. The recordings show that the axon still conducts, and the dripped acetylcholine shows that the receptors still work.",
+      "sources": [
+        "os_ap_12_5"
+      ]
+    },
+    {
+      "id": "3a.q.unequal_beakers",
+      "topic": "nernst_and_concentration_cells",
+      "subtopic": "Concentration cells at equilibrium",
+      "prompt": "Two copper electrodes form a concentration cell. One beaker holds 100 mL of 0.90 M Cu²⁺ and the other holds 200 mL of 0.30 M Cu²⁺. The cell runs until its voltage is zero, and the volumes don't change. What is the Cu²⁺ concentration in each beaker at the end?",
+      "options": {
+        "a": "0.30 M in both",
+        "b": "0.50 M in both",
+        "c": "0.60 M in both",
+        "d": "0.30 M in one and 0.90 M in the other"
+      },
+      "key": "b",
+      "hint": "What must be true of the two concentrations when the voltage is zero? Then count the moles of Cu²⁺.",
+      "explanation": "The voltage reaches zero when the two concentrations are equal. Each Cu²⁺ ion that plates out on one side is replaced by one that dissolves on the other, so the total stays at 0.090 + 0.060 = 0.150 mol. Spread over 0.300 L, that is 0.50 M. Averaging 0.90 and 0.30 gives 0.60 M, but that ignores the different volumes.",
+      "sources": [
+        "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "3a.q.charge_from_voltage",
+      "topic": "nernst_and_concentration_cells",
+      "subtopic": "Nernst equation",
+      "prompt": "A concentration cell uses two electrodes of the same unknown metal at 25 °C. The ion is 100 times more concentrated on one side, and the cell reads about 0.039 V. For this cell, E = −(0.0592 V/n) log Q. What is the charge on the metal ion?",
+      "options": {
+        "a": "+1",
+        "b": "+2",
+        "c": "+3",
+        "d": "+4"
+      },
+      "key": "c",
+      "hint": "What is the log of a 100-fold ratio? Then ask which value of n makes the voltage fit.",
+      "explanation": "For a 100-fold ratio, log Q = −2, so E = 0.118 V/n. A reading of 0.039 V gives n = 3, so each ion takes up three electrons and has a charge of +3. An ion with a charge of +1 would give 0.118 V, and one with +2 would give 0.059 V.",
+      "sources": [
+        "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "3a.q.voltage_at_the_end",
+      "topic": "nernst_and_concentration_cells",
+      "subtopic": "Cell voltage and equilibrium",
+      "prompt": "A galvanic cell made from two different metals has a standard voltage of +0.46 V at 25 °C. It is left running until it can't push any more current. Which statement describes the cell now?",
+      "options": {
+        "a": "Its voltage is 0, and its standard voltage has also fallen to 0",
+        "b": "Its voltage is +0.46 V, but its standard voltage has fallen to 0",
+        "c": "Its voltage is 0, but its standard voltage is still +0.46 V",
+        "d": "Its voltage is 0, and the two ion concentrations must be equal"
+      },
+      "key": "c",
+      "hint": "Which of the two voltages depends on what is in the beakers at this moment?",
+      "explanation": "The cell stops when the reaction reaches equilibrium. The actual voltage is then zero, because the change in Q has canceled the standard voltage. The standard voltage is a fixed value for 1 M solutions, so it doesn't run down. Equal concentrations at zero voltage are what you would expect in a concentration cell, where the standard voltage is 0.",
+      "sources": [
+        "os_chem_17_3",
+        "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "3a.q.half_the_sodium",
+      "topic": "nernst_and_concentration_cells",
+      "subtopic": "Ion gradients and the action potential",
+      "prompt": "Researchers replace half of the Na⁺ outside a neuron with a positive ion that can't cross the membrane. They then stimulate the neuron strongly enough to reach threshold. How does the peak of the action potential compare with the normal peak?",
+      "options": {
+        "a": "It is higher, because less Na⁺ outside repels less positive charge",
+        "b": "It is the same, because action potentials are all or none",
+        "c": "It is lower, because Na⁺ now flows out through the open channels",
+        "d": "It is lower, because the gradient driving Na⁺ inward is smaller"
+      },
+      "key": "d",
+      "hint": "What drives the voltage up toward its peak, and has that been changed?",
+      "explanation": "The upswing comes from Na⁺ rushing in down its gradient, toward the voltage at which Na⁺ would be at equilibrium. A smaller ratio of outside to inside Na⁺ makes that voltage less positive, so the peak is lower. \"All or none\" means that a stronger stimulus doesn't raise the peak. It doesn't mean the peak ignores the ion concentrations.",
+      "sources": [
+        "os_ap_12_4"
+      ]
+    },
+    {
+      "id": "3a.q.silver_taken_away",
+      "topic": "nernst_and_concentration_cells",
+      "subtopic": "Direction of a concentration cell",
+      "prompt": "Two silver electrodes dip into 1.0 M Ag⁺ (beaker X) and 0.10 M Ag⁺ (beaker Y), and electrons flow through the wire from Y to X. Enough NaCl is then stirred into beaker X to turn nearly all of its Ag⁺ into solid AgCl. What happens to the electron flow?",
+      "options": {
+        "a": "It continues from Y to X at a higher voltage",
+        "b": "It reverses and runs from X to Y",
+        "c": "It continues from Y to X at a lower voltage",
+        "d": "It stops, because X no longer has any silver"
+      },
+      "key": "b",
+      "hint": "Electrons flow toward the side where Ag⁺ is reduced. Which beaker is that after the salt is added?",
+      "explanation": "In a concentration cell, reduction takes place where the ion is more concentrated. Once most of the Ag⁺ in X is locked up in solid AgCl, Y has the higher concentration of free Ag⁺. Reduction now happens in Y, so electrons flow from X to Y. The current doesn't simply stop, because the two sides still differ and X still has a silver electrode to oxidize.",
+      "sources": [
+        "os_chem_17_4",
+        "os_chem_15_1"
+      ]
+    },
+    {
+      "id": "3a.q.no_gain_step",
+      "topic": "receptor_signaling",
+      "subtopic": "Signal amplification",
+      "prompt": "In a model of one pathway, a bound receptor activates 20 G proteins. Each G protein switches on 1 adenylyl cyclase. Each cyclase makes 300 cAMP, and each kinase that cAMP turns on adds phosphate to 50 target proteins. Which step does not amplify the signal?",
+      "options": {
+        "a": "G protein to adenylyl cyclase",
+        "b": "Receptor to G protein",
+        "c": "Adenylyl cyclase to cAMP",
+        "d": "Kinase to target proteins"
+      },
+      "key": "a",
+      "hint": "For each step, ask how many molecules of the next kind come from one molecule of the last kind.",
+      "explanation": "A step amplifies a signal when one molecule leads to many. Here each G protein turns on only one cyclase, so that step passes the signal on without increasing it. The enzymes and the receptor each act on many molecules, which is why a few hormone molecules can have a large effect.",
+      "sources": [
+        "os_bio_9_2",
+        "os_ap_17_2"
+      ]
+    },
+    {
+      "id": "3a.q.mushroom_compound",
+      "topic": "receptor_signaling",
+      "subtopic": "Receptor types for one ligand",
+      "prompt": "A compound from a mushroom activates muscarinic acetylcholine receptors but not nicotinic ones. Muscarinic receptors are found on heart muscle, and nicotinic receptors are found on skeletal muscle. When the compound is applied to both tissues, only the heart cells respond. What best explains this?",
+      "options": {
+        "a": "Acetylcholine acts on the heart but not on skeletal muscle",
+        "b": "One natural ligand can have receptors that differ in shape between tissues",
+        "c": "Skeletal muscle cells destroy the compound before it can enter them",
+        "d": "Heart cells have more copies of the same receptor than skeletal muscle has"
+      },
+      "key": "b",
+      "hint": "Both tissues respond to acetylcholine. What must differ between them for this compound to tell them apart?",
+      "explanation": "Acetylcholine fits both receptors, but they are different proteins, so another molecule can fit one and not the other. Skeletal muscle does respond to acetylcholine, through its nicotinic receptors. If the two tissues had the same receptor in different amounts, skeletal muscle would still respond, only less.",
+      "sources": [
+        "os_ap_12_5",
+        "os_ap_15_1"
+      ]
+    },
+    {
+      "id": "3a.q.three_channel_tests",
+      "topic": "receptor_signaling",
+      "subtopic": "Gated ion channels",
+      "prompt": "Researchers test a channel in a patch of membrane. At −70 mV it stays closed, even when they add neurotransmitters or stretch the patch. When they change the voltage to −40 mV with nothing added, it opens. Where would you expect this kind of channel to be most important?",
+      "options": {
+        "a": "In a muscle membrane where acetylcholine binds",
+        "b": "In a skin nerve ending that detects pressure",
+        "c": "In a membrane that leaks K⁺ at rest",
+        "d": "Along an axon that carries action potentials"
+      },
+      "key": "d",
+      "hint": "What single change opened the channel, and which part of a neuron depends on that kind of opening?",
+      "explanation": "The channel opens in response to voltage alone, so it is voltage-gated. Such channels let an action potential renew itself along an axon. A channel that responds to acetylcholine is opened by a ligand, a pressure sensor is opened by stretch, and a leak channel would already let ions through at rest.",
+      "sources": [
+        "os_ap_12_4"
+      ]
+    },
+    {
+      "id": "3a.q.diacylglycerol_copy",
+      "topic": "receptor_signaling",
+      "subtopic": "Second messengers from phospholipids",
+      "prompt": "A hormone normally makes phospholipase C split a membrane lipid into diacylglycerol (DAG) and IP₃. Researchers add a stable molecule that acts just like DAG to cells that have no hormone. What should they see?",
+      "options": {
+        "a": "Ca²⁺ leaves the ER, but protein kinase C stays inactive",
+        "b": "Protein kinase C turns on, and phospholipase C turns on too",
+        "c": "Protein kinase C turns on, but no IP₃ is made",
+        "d": "Ca²⁺ leaves the ER, and protein kinase C turns on"
+      },
+      "key": "c",
+      "hint": "The added molecule stands in for one product. What makes the other product?",
+      "explanation": "DAG stays in the membrane and turns on protein kinase C, so the copy can do the same. IP₃ comes from the splitting of the lipid, and phospholipase C is still idle because there is no hormone. Release of Ca²⁺ from the ER depends on IP₃, so it isn't the expected result of adding a DAG copy.",
+      "sources": [
+        "os_bio_9_2",
+        "os_ap_17_2"
+      ]
+    },
+    {
+      "id": "3a.q.phosphate_left_on",
+      "topic": "receptor_signaling",
+      "subtopic": "Turning a signal off",
+      "prompt": "A hormone turns on a kinase, which switches on enzyme E by adding a phosphate. When the hormone is washed away, the kinase turns off within a minute and E normally turns off soon after. In cells given drug D, the kinase still turns off on time, but E stays on. What does D most likely block?",
+      "options": {
+        "a": "A phosphatase that acts on E",
+        "b": "The receptor's binding of the hormone",
+        "c": "The kinase's binding of ATP",
+        "d": "The breakdown of cAMP by its enzyme"
+      },
+      "key": "a",
+      "hint": "The kinase has stopped working. What still has to happen to E before it can switch off?",
+      "explanation": "Turning off the kinase stops new phosphates from being added, but the ones already on E have to be removed. A phosphatase does that, so blocking it leaves E switched on. If the breakdown of cAMP were blocked, the kinase itself would be expected to stay on, and it didn't.",
+      "sources": [
+        "os_bio_9_2"
+      ]
+    },
+    {
+      "id": "3a.q.acetyl_groups_needed",
+      "topic": "steroids_and_terpenes",
+      "subtopic": "Terpenoid building blocks",
+      "prompt": "A cell makes isopentenyl diphosphate, a 5-carbon unit, by joining three acetyl CoA molecules and later losing one carbon as CO₂. It then builds geranyl diphosphate, a 10-carbon terpenoid. How many acetyl CoA molecules does one geranyl diphosphate need?",
+      "options": {
+        "a": "2",
+        "b": "3",
+        "c": "5",
+        "d": "6"
+      },
+      "key": "d",
+      "hint": "How many 5-carbon units are in the product, and what does each one cost?",
+      "explanation": "Geranyl diphosphate is made from two 5-carbon units, and each unit uses three acetyl CoA, so it takes six. Dividing 10 carbons by the 2 in each acetyl group gives 5, but that leaves out the carbon lost as CO₂ from each unit.",
+      "sources": [
+        "os_org_27_5"
+      ]
+    },
+    {
+      "id": "3a.q.stuck_at_five",
+      "topic": "steroids_and_terpenes",
+      "subtopic": "Terpenoid building blocks",
+      "prompt": "Cells start each terpenoid by joining isopentenyl diphosphate to its isomer, dimethylallyl diphosphate. A mutant yeast lacks the enzyme that turns the first compound into the second. Which change is most likely in the mutant?",
+      "options": {
+        "a": "Geranyl diphosphate builds up, and squalene runs short",
+        "b": "Isopentenyl diphosphate builds up, and squalene runs short",
+        "c": "Acetyl CoA runs short, and squalene builds up",
+        "d": "Dimethylallyl diphosphate builds up, and geranyl diphosphate runs short"
+      },
+      "key": "b",
+      "hint": "Find the blocked step. What is just before it, and what comes after it?",
+      "explanation": "The blocked enzyme uses isopentenyl diphosphate, so that compound builds up. Without its isomer, the 5-carbon units can't start joining, and everything made later runs short, including geranyl diphosphate and squalene. Dimethylallyl diphosphate is the product of the missing enzyme, so it would run short too.",
+      "sources": [
+        "os_org_27_5"
+      ]
+    },
+    {
+      "id": "3a.q.yeast_without_air",
+      "topic": "steroids_and_terpenes",
+      "subtopic": "Steroid synthesis",
+      "prompt": "Yeast cells grown with no oxygen stop making sterols, and squalene builds up inside them. The cells recover soon after air is let in. Which explanation fits best?",
+      "options": {
+        "a": "O₂ supplies an atom that squalene needs before it forms rings",
+        "b": "O₂ is needed to join two farnesyl units into squalene",
+        "c": "O₂ is needed to make acetyl CoA into mevalonate",
+        "d": "O₂ is released when squalene folds into its four rings"
+      },
+      "key": "a",
+      "hint": "Squalene is made but not used. What has to happen to it on the way to the ring system?",
+      "explanation": "Before the rings can form, an enzyme adds an oxygen atom from O₂ to squalene and makes an epoxide. Without O₂ this step stops, and squalene collects. If O₂ were needed to make mevalonate or to join the farnesyl units, squalene would run short instead of building up.",
+      "sources": [
+        "os_org_27_7"
+      ]
+    },
+    {
+      "id": "3a.q.hormone_that_survives",
+      "topic": "steroids_and_terpenes",
+      "subtopic": "Hormones made from cholesterol",
+      "prompt": "A rare defect stops the adrenal glands and the gonads from using cholesterol to make any other compound. Which hormone could these organs still make normally?",
+      "options": {
+        "a": "Aldosterone",
+        "b": "Testosterone",
+        "c": "Epinephrine",
+        "d": "Cortisol"
+      },
+      "key": "c",
+      "hint": "Which of these hormones starts from something other than cholesterol?",
+      "explanation": "Aldosterone, cortisol and testosterone are steroids, and all of them are made from cholesterol. Epinephrine comes from the amino acid tyrosine, so the defect doesn't touch its starting material. Cortisol also comes from the adrenal gland, but sharing a gland doesn't mean sharing a starting compound.",
+      "sources": [
+        "os_org_27_7",
+        "os_ap_17_2"
+      ]
+    },
+    {
+      "id": "3a.q.bent_and_flat",
+      "topic": "steroids_and_terpenes",
+      "subtopic": "Steroid ring shape",
+      "prompt": "Two steroids have the same atoms joined in the same order. In one, the groups at the junction of rings A and B are on the same side. In the other, they are on opposite sides. What would it take to turn one steroid into the other?",
+      "options": {
+        "a": "Flipping ring A from one chair form to the other",
+        "b": "Breaking a bond at the ring junction and forming it again",
+        "c": "Rotating the side chain around its single bond",
+        "d": "Moving a double bond from one ring to the next"
+      },
+      "key": "b",
+      "hint": "Are these two shapes of one molecule, or two different molecules?",
+      "explanation": "The same-side (cis) and opposite-side (trans) forms are stereoisomers, which are different molecules. To change one into the other, a bond at the junction has to break and form again on the other face. A ring flip changes the shape of a ring without changing which face a group is attached to, and the fused rings can't flip anyway.",
+      "sources": [
+        "os_org_27_6"
+      ]
+    },
+    {
+      "id": "3a.q.adrenal_nerves_cut",
+      "topic": "endocrine_system",
+      "subtopic": "Adrenal cortex and medulla",
+      "prompt": "Researchers cut the nerves to an animal's adrenal glands but leave the blood supply intact. They then expose the animal to a stress. Which response should be weakened the most?",
+      "options": {
+        "a": "Release of cortisol from the cortex",
+        "b": "Release of ACTH from the pituitary",
+        "c": "Release of epinephrine from the medulla",
+        "d": "Release of aldosterone from the cortex"
+      },
+      "key": "c",
+      "hint": "Which part of the adrenal gland gets its orders through nerves, and which through the blood?",
+      "explanation": "The adrenal medulla acts like part of the sympathetic nervous system, and nerve signals from the spinal cord make it release epinephrine. The cortex releases cortisol when ACTH reaches it through the blood, so that response can still happen. ACTH comes from the pituitary, which wasn't touched.",
+      "sources": [
+        "os_ap_17_6"
+      ]
+    },
+    {
+      "id": "3a.q.lost_hypothalamic_cells",
+      "topic": "endocrine_system",
+      "subtopic": "Posterior pituitary",
+      "prompt": "An injury destroys the cell bodies of the neurons in the supraoptic nuclei of the hypothalamus. The pituitary gland isn't damaged. Which change is most likely over the next few weeks?",
+      "options": {
+        "a": "Too little growth hormone, because the anterior pituitary shrinks",
+        "b": "Too much ADH, because the hypothalamus can't hold back its release",
+        "c": "No change in ADH, because the posterior pituitary makes its own",
+        "d": "Too little ADH, because the posterior pituitary has none to release"
+      },
+      "key": "d",
+      "hint": "Where is the hormone that leaves the posterior pituitary first made?",
+      "explanation": "The posterior pituitary stores and releases hormones, but it doesn't make them. Neurons with cell bodies in the hypothalamus make ADH and send it down their axons to the gland. Once those cells are gone, any stored ADH runs out and isn't replaced. An undamaged gland can't make up for this on its own.",
+      "sources": [
+        "os_ap_17_3"
+      ]
+    },
+    {
+      "id": "3a.q.extract_from_the_atria",
+      "topic": "endocrine_system",
+      "subtopic": "Hormones from the heart",
+      "prompt": "Researchers grind up tissue from the atria of rat hearts and inject the extract into other rats. The rats soon pass more Na⁺ and more water in their urine. In a healthy animal, what would most likely trigger release of the substance in the extract?",
+      "options": {
+        "a": "A large rise in blood volume",
+        "b": "A large loss of blood",
+        "c": "A sudden fall in blood pressure",
+        "d": "A diet with very little salt"
+      },
+      "key": "a",
+      "hint": "The substance makes the body lose salt and water. In what situation would that be useful?",
+      "explanation": "Atrial cells release a hormone, ANP, when a high blood volume or pressure stretches them. ANP makes the kidneys keep less Na⁺, so less water is kept and blood volume falls. After blood loss or a drop in pressure, losing more salt and water would make the problem worse.",
+      "sources": [
+        "os_ap_17_10"
+      ]
+    },
+    {
+      "id": "3a.q.high_insulin_high_glucose",
+      "topic": "endocrine_system",
+      "subtopic": "Blood glucose control",
+      "prompt": "After an overnight fast, an adult has a high blood glucose level and an insulin level well above normal. Which explanation fits both results best?",
+      "options": {
+        "a": "The beta cells have been destroyed by the immune system",
+        "b": "The body's cells respond poorly to insulin",
+        "c": "The alpha cells have stopped releasing glucagon",
+        "d": "The kidneys are removing too much glucose from the blood"
+      },
+      "key": "b",
+      "hint": "If insulin is plentiful, why might glucose still be high?",
+      "explanation": "Insulin normally makes cells take up glucose. When cells resist insulin, glucose stays high and the pancreas releases more insulin in response, as in early type 2 diabetes. If the beta cells had been destroyed, as in type 1 diabetes, glucose would be high but insulin would be very low.",
+      "sources": [
+        "os_ap_17_9"
+      ]
+    },
+    {
+      "id": "3a.q.cramps_after_surgery",
+      "topic": "endocrine_system",
+      "subtopic": "Calcium regulation",
+      "prompt": "A few days after an operation on the thyroid gland, a patient has muscle cramps and twitching. The levels of T₃ and T₄ are normal. What is the most likely cause?",
+      "options": {
+        "a": "Loss of parathyroid tissue, which let blood calcium fall",
+        "b": "Loss of calcitonin, which let blood calcium rise too high",
+        "c": "Extra parathyroid hormone, which drew calcium into bone",
+        "d": "Extra thyroid hormone, which made the muscles overactive"
+      },
+      "key": "a",
+      "hint": "Which other glands sit close to the thyroid, and what do they control?",
+      "explanation": "The parathyroid glands lie next to the thyroid and can be damaged in this operation. Without enough of their hormone, blood calcium falls. Low calcium lets Na⁺ cross nerve and muscle membranes more easily, which causes twitching and cramps. High calcium has the opposite effect and makes the nervous system less responsive.",
+      "sources": [
+        "os_ap_17_5"
+      ]
+    },
+    {
+      "id": "3a.q.one_eighth_left",
+      "topic": "hormone_action",
+      "subtopic": "Hormone half-life",
+      "prompt": "A volunteer is given one dose each of epinephrine and cortisol at the same moment. Suppose the half-life of epinephrine is 1 minute and that of cortisol is 60 minutes. When only one eighth of the epinephrine is left, about how much of the cortisol is left?",
+      "options": {
+        "a": "5%",
+        "b": "12.5%",
+        "c": "50%",
+        "d": "97%"
+      },
+      "key": "d",
+      "hint": "How many minutes does it take epinephrine to reach one eighth? What fraction of cortisol's half-life is that?",
+      "explanation": "Epinephrine falls to one eighth after three half-lives, which is 3 minutes. That is only one twentieth of cortisol's half-life, so hardly any cortisol has gone, and about 97% is left. An answer of 12.5% gives cortisol the same number of half-lives as epinephrine rather than the same number of minutes.",
+      "sources": [
+        "os_ap_17_2"
+      ]
+    },
+    {
+      "id": "3a.q.already_on_the_dna",
+      "topic": "hormone_action",
+      "subtopic": "Receptors inside the cell",
+      "prompt": "Researchers attach a glowing tag to the receptor for hormone Q. In cells that have never met Q, the glow is already in the nucleus, bound to DNA. Adding Q switches on certain genes but doesn't move the glow. Which hormone is Q most likely to be?",
+      "options": {
+        "a": "Insulin",
+        "b": "Epinephrine",
+        "c": "Thyroxine",
+        "d": "Glucagon"
+      },
+      "key": "c",
+      "hint": "Which hormones have receptors inside the cell at all?",
+      "explanation": "Thyroid hormone receptors sit in the nucleus on DNA before the hormone arrives, and binding of the hormone then switches on transcription. Insulin, glucagon and epinephrine can't cross the membrane by themselves, so their receptors are on the cell surface, and the glow would be there.",
+      "sources": [
+        "os_ap_17_2"
+      ]
+    },
+    {
+      "id": "3a.q.falling_messenger",
+      "topic": "hormone_action",
+      "subtopic": "Inhibitory G proteins",
+      "prompt": "Pituitary cells release growth hormone when their cAMP rises. Hormone S binds a surface receptor on these cells, their cAMP falls, and less growth hormone is released. A form of cAMP that can cross the membrane restores the release, even with S present. Where does S most likely act?",
+      "options": {
+        "a": "It blocks the kinase that cAMP turns on",
+        "b": "It lowers the making of cAMP through a G protein",
+        "c": "It enters the nucleus and shuts off the growth hormone gene",
+        "d": "It blocks the vesicles from fusing with the membrane"
+      },
+      "key": "b",
+      "hint": "The added cAMP gets around the block. Is the block before or after cAMP in the pathway?",
+      "explanation": "Added cAMP restores release, so everything after cAMP still works, including the kinase and the vesicles. S must act earlier. Some G proteins lower cAMP when a hormone binds its receptor, which matches the fall that was measured. The receptor for S is on the surface, so S doesn't need to enter the nucleus.",
+      "sources": [
+        "os_ap_17_2"
+      ]
+    },
+    {
+      "id": "3a.q.sodium_free_dish",
+      "topic": "hormone_action",
+      "subtopic": "How hormones enter cells",
+      "prompt": "Cells in a dish respond to both cortisol and thyroxine (T₄). When Na⁺ is removed from the fluid, they still respond to cortisol, but their response to T₄ almost disappears. What best explains the difference?",
+      "options": {
+        "a": "T₄ enters by a carrier that needs Na⁺, but cortisol diffuses in",
+        "b": "T₄ binds a receptor on the surface that lets Na⁺ in",
+        "c": "Cortisol is carried in by a pump that uses ATP instead",
+        "d": "Cortisol acts at the surface, while T₄ acts in the nucleus"
+      },
+      "key": "a",
+      "hint": "Both hormones act inside the cell. How might each one get there?",
+      "explanation": "Cortisol is a steroid and can diffuse straight through the membrane. Thyroid hormones cross with the help of a carrier that depends on Na⁺, so removing Na⁺ keeps T₄ out. T₄ doesn't act through a surface receptor. Its receptor is in the nucleus.",
+      "sources": [
+        "os_ap_17_2",
+        "os_bio_37_2"
+      ]
+    },
+    {
+      "id": "3a.q.more_than_the_sum",
+      "topic": "hormone_action",
+      "subtopic": "Hormone interactions",
+      "prompt": "Hormone F alone raises the output of a gland by 10 units, and hormone G alone raises it by 15 units. Given together at the same doses, they raise it by 70 units. Which term describes how F and G interact?",
+      "options": {
+        "a": "Antagonistic",
+        "b": "Permissive",
+        "c": "Additive",
+        "d": "Synergistic"
+      },
+      "key": "d",
+      "hint": "What rise would you expect if each hormone simply did its own work? Compare that with the result.",
+      "explanation": "If the two effects simply added up, the rise would be 25 units. A rise of 70 is much larger, so the hormones amplify each other, which is a synergistic effect. In a permissive effect, one hormone is needed so that another can act, but here each hormone works on its own.",
       "sources": [
         "os_ap_17_2"
       ]
