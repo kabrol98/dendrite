@@ -28,7 +28,7 @@ The student draws a side chain, compares it with the reference, then marks it. T
 
 Due and missed drawings come first, then ones never drawn. When nothing is due, the student can practice all 20. Typed cards and drawings have separate queues, so neither counts towards the other's "3 others". Progress shows the latest rating of each drawing and labels it as the student's own.
 
-Any other self-rated card must use the same rule: `SelfGrade.outcome` in DendriteCore, with `ReviewQueue(reviews:)`.
+Any other self-rated card must use the same rule: `SelfGrade.outcome` in DendriteCore, with `ReviewQueue(reviews:)`. [Fact cards](tasks/004-fact-cards.md) do.
 
 ## Amino acid deck and progress
 

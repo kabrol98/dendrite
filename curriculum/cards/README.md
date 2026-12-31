@@ -1,6 +1,6 @@
 # Fact cards
 
-One JSON file per content category, such as `1A.json`. Topics come from [`../syllabus.json`](../syllabus.json). Every file is `pending human review`; [`review.md`](review.md) records what has been checked and what was wrong. No app screen uses these cards yet.
+One JSON file per content category, such as `1A.json`. Topics come from [`../syllabus.json`](../syllabus.json). Every file is `pending human review`; [`review.md`](review.md) records what has been checked and what was wrong. Every JSON file here ships with the app, which shows them in [Recall](../../docs/tasks/004-fact-cards.md).
 
 So far 1A and 1D are written. Amino acid names, codes, structures and side-chain pKa values stay in the amino acid deck and are not repeated here.
 
@@ -30,9 +30,9 @@ Each card:
 
 **Core** cards are the small set to schedule. The rest stay browsable. 1A and 1D have 102 between them; aim for about 800 across the whole syllabus.
 
-**Typed** cards have one short, definite answer. The app compares exact text and ignores only capital letters and outer spaces, so list plurals, abbreviations, hyphen variants and spelled-out symbols. If a fair answer could be marked wrong, use `reveal`.
+**Typed** cards have one short, definite answer. The app ignores capital letters, spaces, hyphens inside a term and [small spelling mistakes](../../docs/tasks/004-fact-cards.md#typed-answers). List abbreviations, synonyms, unusual plurals and spelled-out symbols. If a fair answer could be marked wrong, use `reveal`.
 
-**Reveal** cards are for explanations, lists and comparisons. The student thinks, reveals the answer and rates themselves. Those ratings must stay separate from scored answers. The current scheduler counts a revealed answer as a miss, so reveal cards can't be scheduled until the app has a rule for self-ratings. The loader gives them no `ReviewCard` for that reason.
+**Reveal** cards are for explanations, lists and comparisons. The student thinks, reveals the answer and rates themselves. Those ratings must stay separate from scored answers. The loader gives them no `ReviewCard`, so a rating can't become a scored answer.
 
 ## Writing rules
 

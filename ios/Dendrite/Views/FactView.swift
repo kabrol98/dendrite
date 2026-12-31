@@ -54,7 +54,8 @@ struct FactExercise: View {
             Label(reason, systemImage: "calendar").font(.subheadline).foregroundStyle(Color.quiet).accessibilityIdentifier("review-reason")
         }
         VStack(alignment: .leading, spacing: 6) {
-            Text(model.name(of: card.topicID)).eyebrow()
+            // Only after the answer: "Zymogens" would give one away.
+            if isAnswered { Text(model.name(of: card.topicID)).eyebrow() }
             Text(verbatim: card.prompt).font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader).accessibilityIdentifier("fact-prompt")
         }
         .fixedSize(horizontal: false, vertical: true)

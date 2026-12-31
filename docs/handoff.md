@@ -15,7 +15,7 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Operon exercise | Six offline questions in Today and Tutor. Fact-checked, but stays "pending human review" until a person has reviewed it. | [Review sheet](operons-review.md) |
 | Practice exam calendar | The student adds exams, and gets up to three goals before the next one. Opens from Today. Tried in the simulator only. | [Goal rules](learning.md#goals-before-a-practice-exam) |
 | Topic connections and review reasons | The student can rename and connect topics, and sees why each recall card is showing and what is coming up. Tried in the simulator only. | [App](../ios/README.md#code-map) |
-| Topic map and fact cards | 452 topics and 286 cards for two of 31 categories, pending human review. Each card is tied to an OpenStax passage, and 102 are marked core. A blind check found 34 to fix, and 33 fixes are in. No screen uses them yet. | [Cards](../curriculum/cards/README.md) |
+| Topic map and fact cards | 452 topics and 286 cards for two of 31 categories, pending human review. Each card is tied to an OpenStax passage, and 102 are marked core. A blind check found 34 to fix, and 33 fixes are in. Recall schedules the core cards and lets the student browse the rest. Tried in the simulator only. | [Cards](../curriculum/cards/README.md), [app](tasks/004-fact-cards.md) |
 | Study session generator | Makes source-checked questions in two ChatGPT requests. No screen uses it yet, and it has only run against a fake provider. | [Task](tasks/002-study-sessions.md) |
 | Backup export and import | Saving and restoring work on an iPad. Restoring after a reinstall has only been tried in the simulator, and restoring under another bundle ID is untested. | [Stored data](../ios/README.md#stored-data) |
 | TestFlight rehearsal | Not started; waiting on Apple Developer enrollment | [Task](tasks/001-release.md) |
@@ -38,7 +38,7 @@ Done on both iPads. [The results](tasks/000-results.md) list what is still unkno
 - **Way of working:** one lead thread plans, briefs, reviews and merges. Larger work goes to sub-agents, each in its own worktree. Small review fixes are made directly.
 - **Policy:** sign-in works technically, so treat it as permitted. Do not contact OpenAI or reopen this without new evidence.
 - **Accepted sign-in limits:** no paid fallback, shared plan usage limits, regional refusals, history resent with each request, no output-length parameter, and signing in again after 30 idle days.
-- **Recall:** crossing midnight counts as delayed. Correct cards return after 1, 3, 7 and 14 days, then every 30. There is no daily limit; add one if the load is too much.
+- **Recall:** crossing midnight counts as delayed. Correct cards return after 1, 3, 7 and 14 days, then every 30. Amino acid cards have no daily limit. New fact cards do: see [the rules](tasks/004-fact-cards.md#new-cards).
 - **Tutor context:** incoming topic links stay off. Suggest turning on `followsIncomingEdges` after some real sessions.
 - **Topic names:** renaming keeps the old name as an alias, so logging it still finds the topic. The tutor is not told how a connection is worded.
 - **Recall answers:** Structure and Code are typed and scored. Drawings are self-rated and kept apart from scores. Since 2026-12-30 the ratings bring drawings back [on the typed cards' intervals](learning.md#self-rated-drawings).

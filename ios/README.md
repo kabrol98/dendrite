@@ -44,6 +44,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/Lesson`, `Study/OperonLesson` | The lessons’ fixed text, answer keys and saved progress |
 | `Study/TutorModel` | One lesson’s answers and its tutor conversation |
 | `Study/ExamPlan`, `Study/PrepGoals` | Practice exams, and the goals suggested before each |
+| `Study/FactModel` | [Fact cards in Recall](../docs/tasks/004-fact-cards.md) |
 | `Study/SessionGenerator`, `Study/SessionPrompt` | [Source-checked study sessions](../docs/tasks/002-study-sessions.md). No screens yet |
 | `Study/PracticeModel`, `Study/StarterBank` | [Study sessions on the question bank](../docs/tasks/003-question-bank.md). Hidden while no questions ship |
 | `Views/` | Garden screens. `Theme` has the colors and type, `MoleculeView` draws structures |
@@ -54,7 +55,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `SignIn/DiagnosticLog`, `Failure` | Copyable log and error text |
 | `SignIn/MockProvider` | Fake provider for tests and `-demo` |
 
-The amino acid deck and drawings are bundled from [`curriculum/`](../curriculum). So are the topic names and the [starter questions](../curriculum/questions.md). To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
+The amino acid deck and drawings are bundled from [`curriculum/`](../curriculum). So are the topic names, the [starter questions](../curriculum/questions.md) and the [fact cards](../curriculum/cards/README.md). To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
 
 ## Stored data
 

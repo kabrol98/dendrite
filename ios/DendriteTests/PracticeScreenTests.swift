@@ -46,11 +46,12 @@ import UIKit
     }
 
     /// The height of Today's list of things to practice. Each row makes it taller.
-    private func practiceHeight(_ starter: StarterBank) throws -> CGFloat {
-        let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), starter: starter, now: { [clock] in clock.now })
+    private func practiceHeight(_ starter: StarterBank, factCards: CardLibrary? = nil) throws -> CGFloat {
+        let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), starter: starter, factCards: factCards, now: { [clock] in clock.now })
         let models = ScreenModels(study: study, account: Harness().app())
         let today = TodayView(
-            study: study, tutor: models.tutor, operons: models.operons, drawing: models.drawing, exams: models.exams, sessions: models.practice)
+            study: study, tutor: models.tutor, operons: models.operons, drawing: models.drawing, exams: models.exams, sessions: models.practice,
+            facts: models.facts)
         let card = today.practice.fixedSize(horizontal: false, vertical: true).environment(navigation)
         return UIHostingController(rootView: card).sizeThatFits(in: CGSize(width: 600, height: 10_000)).height
     }
@@ -58,6 +59,12 @@ import UIKit
     @Test func todayOffersSessionsOnlyWhenThereAreQuestions() throws {
         let (without, with) = (try practiceHeight(StarterBank(files: [])), try practiceHeight(.demo()))
         // Three rows and a title without sessions. One more row is at least 46 points.
+        #expect(without > 150 && with >= without + 46)
+    }
+
+    @Test func todayOffersFactCardsOnlyWhenTheyLoaded() throws {
+        let empty = try StarterBank(files: [])
+        let (without, with) = (try practiceHeight(empty), try practiceHeight(empty, factCards: #require(CardLibrary.bundled(nil))))
         #expect(without > 150 && with >= without + 46)
     }
 
