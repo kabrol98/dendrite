@@ -1,11 +1,11 @@
 /// How many core cards she would meet before the last two weeks if she carries on as she has been. An estimate, not a promise.
 public struct FactForecast: Hashable, Sendable {
     public enum Basis: Hashable, Sendable {
-        /// A first guess: fewer than three days of answers, so it assumes the full daily time.
+        /// A first guess: fewer than three days of answers, so it also counts on days of the full daily time.
         case assumed
         /// Her own average, days without practice included.
         case recent
-        /// Fewer than three days of answers since a break, so it assumes the full daily time again.
+        /// Away for longer than usual, or just back. The number is what her usual rhythm would give.
         case restarting
     }
 
@@ -18,15 +18,13 @@ public struct FactForecast: Hashable, Sendable {
 
 extension FactSchedule {
     /// Days of answers that `forecast` looks back over.
-    static let recentDays = 14
-    /// Days in a row without practice that make a break.
-    static let breakDays = 4
+    static let recentDays = 21
 
     /// Plays the days ahead with the rules in `offer`. `nil` without an MCAT date ahead, when there is nothing to count against.
     public func forecast(at now: StudyMoment, mcat: LocalDay?, practiceExams: [LocalDay], order: CardOrder? = nil) -> FactForecast? {
         guard let mcat, mcat >= now.localDay else { return nil }
         let order = order ?? library.order, today = now.localDay, intervals = IntervalScheduler().intervalDays
-        let (pace, basis) = recentPace(at: now, mcat: mcat, practiceExams: practiceExams)
+        let rhythm = recentRhythm(at: now, mcat: mcat, practiceExams: practiceExams)
         let started = Set(record.reviews.map(\.cardID)), core = scheduled.filter(\.isCore)
         let unseen = order.sorted(core.filter { !started.contains($0.id) })
         let cards = pending.map { review in
@@ -55,7 +53,9 @@ extension FactSchedule {
                 return total
             }
             for (day, date) in days.enumerated() where !unseen.isEmpty {
-                var left = pace - (day == 0 ? current.spent : 0)
+                // Spreads her days with practice evenly.
+                guard Int(Double(day + 1) * rhythm.share + 0.5) > Int(Double(day) * rhythm.share + 0.5) else { continue }
+                var left = rhythm.session - (day == 0 ? current.spent : 0)
                 let introduced = day == 0 ? current.introduced : 0
                 let due = cards.indices.filter { day - cards[$0].day >= intervals[cards[$0].step] }
                     .map { (index: $0, lateness: Double(day - cards[$0].day) / Double(intervals[cards[$0].step])) }
@@ -82,38 +82,53 @@ extension FactSchedule {
         }
         // The seeds are fixed, so the same answers always give the same number. One run alone would jump about.
         let runs = 5, left = unseen.isEmpty ? 0 : (1...runs).reduce(0) { $0 + play(UInt64($1)) } / runs
-        return FactForecast(met: core.count - left, total: core.count, minutesPerDay: max(1, (pace + 30) / 60), basis: basis)
+        return FactForecast(
+            met: core.count - left, total: core.count, minutesPerDay: max(1, Int((Double(rhythm.session) * rhythm.share / 60).rounded())), basis: rhythm.basis)
     }
 
     private struct Card { var step: Int, day: Int; let seconds: Int }
 
-    /// Seconds a day over the last two weeks, or since she began or came back from a break. Today isn't over, and exam days
-    /// have few cards, so neither counts. Days without practice count as zero, but a break as a whole says nothing about the
-    /// days after it.
-    ///
-    /// A full day never lowers this: days close to the daily time, and days when she met every new card on offer, count as full.
-    private func recentPace(at now: StudyMoment, mcat: LocalDay, practiceExams: [LocalDay]) -> (seconds: Int, basis: FactForecast.Basis) {
+    private struct Rhythm {
+        /// Seconds on a day with practice, and the share of days that have any.
+        let session: Int, share: Double
+        let basis: FactForecast.Basis
+    }
+
+    /// Her last three weeks, without today, which isn't over. The longest gap counts only as long as the second longest. So one
+    /// break changes nothing, however long it is, and gaps that keep coming back count in full.
+    private func recentRhythm(at now: StudyMoment, mcat: LocalDay, practiceExams: [LocalDay]) -> Rhythm {
         var (known, spent, introduced): (Set<String>, [Int: Int], [Int: Int]) = ([], [:], [:])
         for review in record.reviews {
             let isNew = known.insert(review.cardID).inserted, card = card(review.cardID), ago = now.days(since: review.moment)
             spent[ago, default: 0] += Self.seconds(card, isNew: isNew)
             if isNew, card?.isCore == true { introduced[ago, default: 0] += 1 }
         }
-        var (unseen, total, days, practiced, missed) = (scheduled.count { $0.isCore && !known.contains($0.id) } + introduced[0, default: 0], 0, 0, 0, 0)
-        // Zeros wait here until an earlier day with practice shows that they are not a break.
-        var zeros = 0
+        var unseen = scheduled.count { $0.isCore && !known.contains($0.id) } + introduced[0, default: 0]
+        var (sessions, practiced, gaps, sinceLongest): ([Int], Int, [Int], Int) = ([], 0, [0], 0)
         for ago in stride(from: 1, through: min(Self.recentDays, spent.keys.max() ?? 0), by: 1) {
             unseen += introduced[ago, default: 0]
-            missed = spent[ago] == nil ? missed + 1 : 0
-            if missed >= Self.breakDays { zeros = 0; break }
+            guard let seconds = spent[ago] else {
+                gaps[gaps.count - 1] += 1
+                if gaps.last == gaps.max() { sinceLongest = practiced }
+                continue
+            }
+            practiced += 1
+            gaps.append(0)
             let plan = NewCardPlan(unseen: unseen, today: now.localDay.adding(days: -ago), mcat: mcat, practiceExams: practiceExams)
+            // Exam days have few cards, so they say nothing about her time.
             guard plan.pause == nil else { continue }
-            guard let seconds = spent[ago] else { zeros += 1; continue }
+            // A day when she met every new card on offer is a full one: she ran out of cards, not of time.
             let isFull = seconds >= Self.dailySeconds - 60 || (plan.limit > 0 && introduced[ago, default: 0] >= plan.limit)
-            total += isFull ? max(seconds, Self.dailySeconds) : seconds
-            (days, practiced, zeros) = (days + zeros + 1, practiced + 1, 0)
+            sessions.append(isFull ? max(seconds, Self.dailySeconds) : seconds)
         }
-        guard practiced >= 3 else { return (Self.dailySeconds, missed >= Self.breakDays ? .restarting : .assumed) }
-        return (total / (days + zeros), .recent)
+        gaps.sort(by: >)
+        let longest = gaps[0], usual = gaps.count > 1 ? gaps[1] : 0
+        let days = practiced + gaps.reduce(0, +) - longest + usual
+        // Until there are three days with practice, full days make up for the missing ones.
+        let assumed = max(0, 3 - practiced), assumedSessions = max(0, 3 - sessions.count)
+        return Rhythm(
+            session: (sessions.reduce(0, +) + assumedSessions * Self.dailySeconds) / (sessions.count + assumedSessions),
+            share: Double(practiced + assumed) / Double(days + assumed),
+            basis: longest - usual >= 4 && sinceLongest < 3 ? .restarting : assumed > 0 ? .assumed : .recent)
     }
 }

@@ -33,13 +33,14 @@ struct Student {
         }
         for day in 0..<Self.days {
             var time = 0
+            // On a day off she only opens the app.
+            if notes.contains(day) {
+                outcome.forecasts[day] = FactSchedule(library: library, record: record).forecast(at: Self.noon(day), mcat: Self.mcat, practiceExams: Self.exams)
+            }
             studying: while !missed.contains(day) {
                 let now = Self.noon(day, time), schedule = FactSchedule(library: library, record: record)
                 let offer = schedule.offer(at: now, mcat: Self.mcat, practiceExams: Self.exams)
-                if time == 0 {
-                    outcome.mostDue = max(outcome.mostDue, offer.due.count)
-                    if notes.contains(day) { outcome.forecasts[day] = schedule.forecast(at: now, mcat: Self.mcat, practiceExams: Self.exams) }
-                }
+                if time == 0 { outcome.mostDue = max(outcome.mostDue, offer.due.count) }
                 let batch = (offer.due + offer.new).prefix(15)
                 if batch.isEmpty { break }
                 for id in batch {
@@ -103,14 +104,37 @@ struct Student {
 
 /// The forecast against what she actually meets. The numbers are printed for docs/learning.md.
 @Suite struct ForecastTests {
-    /// She stops on day 20. The app must not take the break as her pace, or count a full day back against her.
-    @Test(arguments: [5, 10, 13, 14]) func aBreakDoesNotDecideTheForecast(_ length: Int) throws {
-        let back = 20 + length, outcome = Student(library: try loadLibrary(), missed: Set(20..<back), notes: Set(back...(back + 4))).play()
-        let forecasts = (back...(back + 4)).compactMap { outcome.forecasts[$0] }
-        print("\(length) days off: \(forecasts.map(\.met)), met \(outcome.met)")
-        #expect(forecasts.prefix(3).allSatisfy { $0.basis == .restarting && $0.minutesPerDay == 30 })
-        #expect(forecasts.count == 5 && forecasts.allSatisfy { $0.minutesPerDay >= 30 })
-        for forecast in forecasts { #expect(abs(forecast.met - outcome.met) * 100 <= outcome.met * 12, "\(forecast.met)") }
+    struct Habit: CustomTestStringConvertible, Sendable {
+        let testDescription: String
+        let studies: @Sendable (Int) -> Bool
+    }
+    static let habits = [
+        Habit(testDescription: "weekdays") { $0 % 7 < 5 }, Habit(testDescription: "weekends") { $0 % 7 < 2 },
+        Habit(testDescription: "every other day") { $0 % 2 == 0 }, Habit(testDescription: "every fifth day") { $0 % 5 == 0 },
+    ]
+
+    /// Gaps that keep coming back are how she studies, not breaks.
+    @Test(arguments: habits) func aHabitCountsInFull(_ habit: Habit) throws {
+        let days = [28, 35, 42, 49, 62], missed = Set((0..<Student.days).filter { !habit.studies($0) })
+        let outcome = Student(library: try loadLibrary(), missed: missed, notes: Set(days)).play()
+        print("\(habit.testDescription): \(days.map { outcome.forecasts[$0]!.met }), met \(outcome.met)")
+        for day in days {
+            let forecast = outcome.forecasts[day]!
+            #expect(abs(forecast.met - outcome.met) * 100 <= outcome.met * 25 && forecast.basis == .recent, "day \(day): \(forecast.met)")
+        }
+    }
+
+    /// One break says nothing about the days after it, and the number moves gently while she is away.
+    @Test(arguments: [(3, 5), (20, 3), (20, 7), (20, 14), (45, 7)]) func aBreakDoesNotDecideTheForecast(_ start: Int, _ length: Int) throws {
+        let back = start + length, days = Array(start...(back + 4))
+        let outcome = Student(library: try loadLibrary(), missed: Set(start..<back), notes: Set(days)).play()
+        let forecasts = days.map { outcome.forecasts[$0]! }
+        print("\(length) days off from day \(start): \(forecasts.map(\.met)), met \(outcome.met)")
+        for (one, next) in zip(forecasts, forecasts.dropFirst()) where start > 7 { #expect(abs(next.met - one.met) * 100 <= one.met * 10, "\(one.met) then \(next.met)") }
+        for forecast in forecasts.dropFirst(length) {
+            #expect(abs(forecast.met - outcome.met) * 100 <= outcome.met * 20 && forecast.minutesPerDay >= 29, "\(forecast.met)")
+        }
+        #expect((forecasts[length].basis == .restarting) == (length >= 4) && forecasts.last?.basis == .recent)
     }
 
     @Test(arguments: [0.7, 0.95]) func theForecastLearnsHowOftenSheIsRight(_ right: Double) throws {

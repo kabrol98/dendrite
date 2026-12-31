@@ -397,7 +397,7 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
         // Five new cards a day, a little over three minutes, on three days of the last six.
         for day in 1...3 { for n in 1...5 { answer("t\(day * 5 + n)", known, noon(day)) } }
         let slow = try #require(forecast(7, mcat))
-        #expect(slow.basis == .recent && slow.minutesPerDay == 2 && slow.met < start.met / 2 && slow.met > 15)
+        #expect(slow.basis == .recent && slow.minutesPerDay == 3 && slow.met < start.met / 2 && slow.met > 15)
         #expect(forecast(25, mcat)?.basis == .restarting)
         #expect(forecast(1, noon(1).localDay.adding(days: 300))?.meetsAll == true)
     }
@@ -405,17 +405,31 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0) throws -> C
     @Test mutating func workAfterABreakNeverLowersThePace() throws {
         let library = try library(typed: 400), mcat = noon(1).localDay.adding(days: 90)
         func forecast(_ day: Int) -> FactForecast { schedule(library).forecast(at: noon(day), mcat: mcat, practiceExams: [])! }
-        for n in 1...50 { answer("t\(n)", known, noon(1)); answer("t\(n + 50)", known, noon(2)); answer("t\(n + 100)", known, noon(3)) }
-        // Three days off are part of her pace. Four are a break.
-        #expect(forecast(4).basis == .recent && forecast(7).basis == .recent && forecast(7).minutesPerDay < 30 && forecast(8).basis == .restarting)
+        for n in 1...45 { answer("t\(n)", known, noon(1)); answer("t\(n + 45)", known, noon(2)); answer("t\(n + 90)", known, noon(3)) }
+        // The first gap never counts. From four days on, the wording says that she was away.
+        #expect(forecast(7).basis == .recent && forecast(8).basis == .restarting && [4, 7, 8].allSatisfy { forecast($0).minutesPerDay == 30 })
         let back = forecast(12)
-        #expect(back.basis == .restarting && back.minutesPerDay == 30 && back.met > 150)
+        #expect(back.basis == .restarting && back.minutesPerDay == 30 && back.met > 135)
         for day in 12...16 {
             // 29 minutes, since another card would not fit.
             for n in 1...87 { answer("t\(n)", known, noon(day, n / 2)) }
             let next = forecast(day + 1)
-            #expect(next.basis == (day < 14 ? .restarting : .recent) && next.minutesPerDay == 30 && next.met >= 150, "day \(day)")
+            #expect(next.basis == (day < 14 ? .restarting : .recent) && next.minutesPerDay == 30 && next.met >= 135, "day \(day)")
         }
+    }
+
+    /// A second gap of two days makes the first one part of her rhythm.
+    @Test mutating func theLongestGapCountsLikeTheSecondLongest() throws {
+        let library = try library(typed: 400), mcat = noon(1).localDay.adding(days: 90)
+        func minutes(_ day: Int) -> Int { schedule(library).forecast(at: noon(day), mcat: mcat, practiceExams: [])!.minutesPerDay }
+        var n = 0
+        for day in [1, 2, 3, 9, 10, 11] { for _ in 1...25 { n += 1; answer("t\(n)", known, noon(day)) } }
+        #expect(minutes(12) == 30, "one gap doesn’t count")
+        #expect(minutes(13) == 23 && minutes(14) == 18, "six days of practice, and two gaps as long as the one she is in")
+        for _ in 1...25 { n += 1; answer("t\(n)", known, noon(14)) }
+        #expect(minutes(15) == 19, "seven days of practice, and two gaps of 2")
+        // Off for 6 days, after 5 before: longer than usual, but not a break.
+        #expect(schedule(library).forecast(at: noon(21), mcat: mcat, practiceExams: [])?.basis == .recent)
     }
 
     /// She ran out of cards, not of time.

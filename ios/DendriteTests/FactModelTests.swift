@@ -435,14 +435,16 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         #expect(model.planNote.hasPrefix("At your recent pace of about \(later.minutesPerDay) min a day, you’d meet about"))
         clock.advance(days: 20)
         model.refresh()
-        #expect(model.planNote.hasPrefix("If you pick this up again at about 30 min a day, you’d meet about"))
-        // Three full days back, and the estimate never drops below what she has met.
+        #expect(model.planNote.hasPrefix("If you pick this up again at about \(model.forecast?.minutesPerDay ?? 0) min a day, you’d meet about"))
+        var pace = try #require(model.forecast?.minutesPerDay)
+        // Three full days back. Her pace never falls, and the estimate never drops below what she has met.
         for _ in 0..<3 {
             while model.card != nil { try pass(model) }
             clock.advance(days: 1)
             model.refresh()
             let met = try #require(model.schedule?.results.core.correct), text = try #require(model.planNote.firstMatch(of: /about (\d+) of/)?.1)
-            #expect(try #require(Int(text)) >= met && model.forecast?.minutesPerDay == 30, "\(model.planNote)")
+            #expect(try #require(Int(text)) >= met && model.forecast!.minutesPerDay >= pace, "\(model.planNote)")
+            pace = model.forecast!.minutesPerDay
         }
         #expect(model.forecast?.basis == .recent)
     }

@@ -45,7 +45,14 @@ Reviews that don't fit wait for the next days, and Coming up shows them there. T
 
 **Order of new core cards.** Lessons she has logged come first, with their narrower topics, matched by topic or by the words in the title. The rest follow. Both parts are spread so that every content category, and so every exam section, is about equally far along whenever she stops. Within a category, topics take turns.
 
-**What the app promises.** `FactForecast` plays the days ahead with these rules, at her average time over the last 14 days (days without practice count as zero, exam days are left out) and her own success rate, which starts at 85% and is fully her own after 40 answers. Until there are three days with practice it assumes 30 minutes and calls the number a first guess. The screens give the number she would meet and what comes first, and say "every core card" only when the forecast reaches them all. Without an MCAT date they ask for one. Four or more days off are a break: they don't count towards her pace, and until there are three new days with practice it says "If you pick this up again at about 30 min a day". The number is never below the cards she has met.
+**What the app promises.** `FactForecast` plays the days ahead with these rules and her rhythm over the last three weeks: how long she practices on a day, and on what share of days. It gives the number of core cards she would meet and what comes first, never fewer than she has met, and says "every core card" only when it reaches them all. Without an MCAT date the screens ask for one.
+
+- **Gaps:** the longest gap counts only as long as the second longest. One break changes nothing, however long, and gaps that keep coming back, such as weekdays without practice, count in full.
+- **Little data:** until there are three days with practice, full 30-minute days make up the missing ones, and the number is called a first guess.
+- **Being right:** her own rate, which starts at 85% and is fully hers after 40 answers.
+- **Wording after a break:** when a gap is four or more days longer than usual, the text says "If you pick this up again" until she has practiced on three days. This doesn't change the number.
+
+After the first week, the forecast was within 20% of what a made-up student met from the first day back after any break of 1 to 21 days, at 60% to 95% right. It is too high in three cases: a pattern whose gap has not come back yet (weekends only, for about three weeks), the start of a long break that the app cannot see coming, and weekends that are also practice exam days (by about 20%).
 
 **Does it fit?** Not all of it. `FactLoadTests` plays a made-up student through 77 days with the 783 core cards, 7 practice exams and 85% right:
 
