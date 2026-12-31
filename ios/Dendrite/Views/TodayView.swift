@@ -9,17 +9,19 @@ struct TodayView: View {
     let exams: ExamPlanModel
     let sessions: PracticeModel
     let facts: FactModel
+    let examLog: ExamLogPrompt
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
 
     var body: some View {
+        let step = step
         Page {
             ViewThatFits(in: .horizontal) {
                 HStack { title; Spacer(minLength: 16); logButton }
                 VStack(alignment: .leading, spacing: 14) { title; logButton }
             }
-            hero
+            hero(step)
             Columns { practice } trailing: { milestone }
             NextExamCard(plan: exams)
             ViewThatFits(in: .horizontal) {
@@ -50,8 +52,12 @@ struct TodayView: View {
 
     private var stacksArt: Bool { width == .compact || type.isAccessibilitySize }
 
-    private var hero: some View {
-        Group {
+    /// Works through every question and card, so read it once per screen update.
+    private var step: TodayStep { .next(lessons: [tutor, operons], sessions: sessions, facts: facts, examLog: examLog) }
+
+    private func hero(_ step: TodayStep) -> some View {
+        let heroText = heroText(step)
+        return Group {
             if stacksArt {
                 heroText.padding(22)
             } else {
@@ -67,18 +73,69 @@ struct TodayView: View {
         .clipShape(.rect(cornerRadius: 24))
     }
 
-    private var heroText: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Bio / Biochem  ·  5 min").eyebrow()
-            Text("What controls gene expression?").font(.display(38, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
-            Text(introduction).font(.body).fixedSize(horizontal: false, vertical: true)
-            Button { navigation.open(.geneExpression) } label: {
-                Label("\(tutor.progress.hasStarted ? "Resume" : "Start") lesson with \(study.preferences.tutorName)", systemImage: "arrow.right")
-                    .labelStyle(TrailingIcon())
+    private func heroText(_ step: TodayStep) -> some View {
+        let text = words(for: step)
+        return VStack(alignment: .leading, spacing: 12) {
+            Text(text.eyebrow).eyebrow()
+            Text(verbatim: text.title).font(.display(38, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
+            Text(verbatim: text.detail).font(.body).fixedSize(horizontal: false, vertical: true)
+            Flow {
+                Button { follow(step) } label: { Label(text.button, systemImage: "arrow.right").labelStyle(TrailingIcon()) }.buttonStyle(.primary)
+                if case .logExam(let exam) = step {
+                    Button("No thanks") { examLog.dismiss(exam) }.buttonStyle(.quiet).accessibilityHint("Stops asking about this exam. You can still log questions from Practice exams.")
+                }
             }
-            .buttonStyle(.primary).padding(.top, 6)
+            .padding(.top, 6)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain).accessibilityIdentifier("today-suggestion")
+    }
+
+    private func words(for step: TodayStep) -> (eyebrow: String, title: String, detail: String, button: String) {
+        switch step {
+        case .resumeSession(let topicID):
+            let isReview = topicID == PracticeSession.allTopics
+            return ("Study session", isReview ? "Finish your review" : "Finish your session", "You have a session open on \(sessions.name(of: topicID)).", "Resume session")
+        case .logExam(let exam):
+            let when = exam.day == exams.today ? "When you’re done, it" : "It"
+            return ("Practice exam", "Log what you missed on \(exam.name)?", "\(when) takes a few taps for each question: the topic, and why you missed it.", "Log missed questions")
+        case .reviewMissed(let count):
+            return ("Due today", "\(count) missed \(count == 1 ? "question is" : "questions are") back", "Try \(count == 1 ? "it" : "them") again. An answer without a hint settles a question.",
+                    count == 1 ? "Review 1 question" : "Review all \(count) questions")
+        case .lesson(.geneExpression, let hasStarted):
+            return ("Bio / Biochem  ·  5 min", "What controls gene expression?", introduction, "\(hasStarted ? "Resume" : "Start") lesson with \(study.preferences.tutorName)")
+        case .lesson(let lesson, let hasStarted):
+            return ("Bio / Biochem", lesson.title, hasStarted ? "You’ve started this lesson but not finished it." : "\(lesson.steps.count) questions on how bacteria switch genes on and off.", "\(hasStarted ? "Resume" : "Start") lesson")
+        case .factCards(let due):
+            return ("Due today", "\(due) fact \(due == 1 ? "card is" : "cards are") back", facts.summary + ".", "Practice fact cards")
+        case .practice(let topicID):
+            return ("After your lesson", "Practice \(sessions.name(of: topicID).lowercasedFirst)", "You’ve finished the lesson. Now try some questions on it.", "Practice this topic")
+        case .chooseTopic: return ("Study session", "Practice a topic", "Nothing is due. Pick a topic and a time.", "Choose a topic")
+        case .recall: return ("Recall", "Practice amino acids", "Name each one from its structure.", "Start recall")
+        }
+    }
+
+    private func follow(_ step: TodayStep) {
+        switch step {
+        case .resumeSession: navigation.openPractice()
+        case .logExam(let exam): navigation.sheet = .examLog(exam.id)
+        case .reviewMissed:
+            sessions.startReview()
+            navigation.openPractice()
+        case .lesson(let lesson, _): navigation.open(lesson)
+        case .factCards: navigation.practiceFacts()
+        case .practice(let topicID):
+            sessions.suggest(topicID)
+            navigation.openPractice()
+        case .chooseTopic: chooseTopic()
+        case .recall: navigation.practice(.structure)
+        }
+    }
+
+    /// Never an old report, even if one was left open.
+    private func chooseTopic() {
+        sessions.closeReport()
+        navigation.openPractice()
     }
 
     /// Mentions earlier study only when it was logged.
@@ -89,32 +146,53 @@ struct TodayView: View {
         return "\(prior.when) you studied \(prior.titles.formatted(.list(type: .and))). Now explore how two cells with the same DNA make different proteins."
     }
 
-    /// Not private, so a test can measure it.
+    /// Everything the suggestion above leaves out. Not private, so a test can measure it.
     var practice: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        let step = step, missed = sessions.dueCount
+        return VStack(alignment: .leading, spacing: 6) {
             Text("Quick practice").font(.display(25)).accessibilityAddTraits(.isHeader)
-            if sessions.hasQuestions {
-                row("Study session", sessions.summary + " · Works offline", "checklist", .sage) { navigation.openPractice() }
-                Color.line.frame(height: 1)
+            if case .resumeSession = step {
+                // No other session can start until the open one is finished, so only the exam's log is offered.
+                if let exam = examLog.exam {
+                    row("Log what you missed", exam.name, "square.and.pencil", .apricot) { navigation.sheet = .examLog(exam.id) }
+                    line
+                }
+            } else {
+                if missed > 0, step != .reviewMissed(missed) {
+                    row("Review missed questions", "\(missed) due · Works offline", "arrow.counterclockwise", .apricot) { follow(.reviewMissed(missed)) }
+                    line
+                }
+                if sessions.hasQuestions, step != .chooseTopic {
+                    row("Study session", "Pick a topic and a time · Works offline", "checklist", .sage, action: chooseTopic)
+                    line
+                }
             }
-            let ready = study.readyCount(.structure)
-            row("Amino acid recall", ready == 0 ? "Nothing due · Works offline" : "\(ready) ready · Works offline", "flask", .apricot) { navigation.practice(.structure) }
-            Color.line.frame(height: 1)
-            if facts.hasCards {
+            if step != .recall {
+                let ready = study.readyCount(.structure)
+                row("Amino acid recall", ready == 0 ? "Nothing due · Works offline" : "\(ready) ready · Works offline", "flask", .apricot) { navigation.practice(.structure) }
+                line
+            }
+            if case .factCards = step {} else if facts.hasCards {
                 row("Fact cards", [facts.summary + " · Works offline", facts.todayReason].compactMap { $0 }.joined(separator: "\n"), "rectangle.stack", .chosen) { navigation.practiceFacts() }
-                Color.line.frame(height: 1)
+                line
             } else if facts.isUnreadable {
                 Text(FactModel.unreadableNote).font(.subheadline).padding(.vertical, 10)
-                Color.line.frame(height: 1)
+                line
             }
-            let (solved, total) = (operons.solvedCount, operons.lesson.steps.count)
-            row(operons.lesson.title, (solved == 0 ? "\(total) questions" : "\(solved) of \(total) done") + " · Works offline", "switch.2", .mint) { navigation.open(.operons) }
-            Color.line.frame(height: 1)
+            ForEach([tutor, operons].filter { !isSuggested($0.lesson, step) }, id: \.lesson) { model in
+                let (solved, total) = (model.solvedCount, model.lesson.steps.count)
+                row(model.lesson.title, (model.isAtEnd ? "Lesson finished" : solved == 0 ? "\(total) questions" : "\(solved) of \(total) done") + " · Works offline", "switch.2", .mint) { navigation.open(model.lesson) }
+                line
+            }
             row("Draw a side chain", "\(drawing.status) · Apple Pencil or touch", "scribble.variable", .lilac) { navigation.practice(.drawing) }
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .card()
     }
+
+    private var line: some View { Color.line.frame(height: 1) }
+
+    private func isSuggested(_ lesson: Lesson, _ step: TodayStep) -> Bool { if case .lesson(lesson, _) = step { true } else { false } }
 
     private func row(_ title: String, _ detail: String, _ icon: String, _ color: Color, action: @escaping () -> Void) -> some View {
         Button(action: action) {
@@ -181,4 +259,9 @@ struct StructureMilestone: View {
 
 struct TrailingIcon: LabelStyle {
     func makeBody(configuration: Configuration) -> some View { HStack(spacing: 10) { configuration.title; configuration.icon } }
+}
+
+private extension String {
+    /// "Gene regulation" inside a heading.
+    var lowercasedFirst: String { prefix(1).lowercased() + dropFirst() }
 }

@@ -44,6 +44,11 @@ private struct Title: View {
     var body: some View { Text(text).font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader) }
 }
 
+extension PracticeModel {
+    /// A session's name as a heading.
+    fileprivate func title(of session: PracticeSession) -> String { session.coversAllTopics ? "Missed questions" : name(of: session.topicID) }
+}
+
 private func questions(_ count: Int) -> String { "\(count) \(count == 1 ? "question" : "questions")" }
 
 // MARK: Choosing
@@ -57,96 +62,164 @@ private struct PracticeChooser: View {
     @State private var topicID: String?
     @State private var length = PracticeLength.fifteen
     @State private var showsHidden = false
+    @State private var text = ""
+    @FocusState private var isSearching: Bool
 
     var body: some View {
         // Worked out once, because a full bank has 139 topics.
-        let groups = model.groups, rows = groups.flatMap(\.topics)
-        // The student's choice, or the first topic with something to do.
-        let selected = rows.first { $0.id == topicID ?? model.suggestedTopicID } ?? rows.first { $0.standing.unused + $0.standing.due > 0 } ?? rows.first
+        let choices = PracticeChoices(model), selected = choices.selected(topicID ?? model.suggestedTopicID)
         Page {
             Button("Today", systemImage: "chevron.left") { navigation.destination = .today }.buttonStyle(.quiet).accessibilityLabel("Back to Today")
             Title("Study session")
             Notice(model: model)
             TopUpNote(model: topUps)
-            if width == .compact || type.isAccessibilitySize {
-                // One column. Below the topics, Start would be more than a hundred rows down.
-                time(selected)
-                topics(groups, selected?.id)
-            } else {
-                Columns(ratio: 1.2) { topics(groups, selected?.id) } trailing: { time(selected) }
+            if model.lastReported != nil || !model.bank.hidden.isEmpty {
+                Flow {
+                    if model.lastReported != nil { Button("Last report", systemImage: "list.bullet.clipboard") { model.showLastReport() } }
+                    if !model.bank.hidden.isEmpty { Button("Hidden questions (\(model.bank.hidden.count))", systemImage: "eye.slash") { showsHidden = true } }
+                }
+                .buttonStyle(.quiet)
             }
-            Flow {
-                if model.lastReported != nil { Button("Last report", systemImage: "list.bullet.clipboard") { model.showLastReport() } }
-                if !model.bank.hidden.isEmpty { Button("Hidden questions (\(model.bank.hidden.count))", systemImage: "eye.slash") { showsHidden = true } }
+            VStack(alignment: .leading, spacing: 12) {
+                heading("Pick a topic")
+                if choices.rows.isEmpty { Text("Every question is hidden. Bring one back to practice again.") } else { search }
+                if text.allSatisfy(\.isWhitespace) { all(choices, selected?.id) } else { results(selected?.id) }
             }
-            .buttonStyle(.quiet)
+            .card()
+            .accessibilityElement(children: .contain)
         }
+        // Stays in reach however far down the topic is. The keyboard needs the room while typing.
+        .safeAreaInset(edge: .bottom, spacing: 0) { if let selected, !isSearching { StartBar(model: model, topic: selected, length: $length) } }
         .sheet(isPresented: $showsHidden) { HiddenQuestions(model: model).preferredColorScheme(.light).tint(.evergreen) }
     }
 
-    private func topics(_ groups: [PracticeModel.TopicGroup], _ selectedID: String?) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Pick a topic").font(.display(25)).accessibilityAddTraits(.isHeader)
-            if groups.isEmpty { Text("Every question is hidden. Bring one back to practice again.") }
-            ForEach(groups) { group in
-                Text(group.name).font(.subheadline.weight(.semibold)).foregroundStyle(Color.quiet).padding(.top, 6).accessibilityAddTraits(.isHeader)
-                ForEach(group.topics) { row in
-                    let isSelected = row.id == selectedID
-                    Button { topicID = row.id } label: {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(row.name)
-                            Text(Self.detail(row.standing)).font(.subheadline).foregroundStyle(Color.quiet)
-                        }
-                        .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .buttonStyle(.quiet(selected: isSelected)).accessibilityAddTraits(isSelected ? .isSelected : [])
-                }
+    private var search: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "magnifyingglass").foregroundStyle(Color.quiet).accessibilityHidden(true)
+            TextField("Search topics", text: $text).focused($isSearching).autocorrectionDisabled().textInputAutocapitalization(.never).submitLabel(.search)
+                .accessibilityIdentifier("topic-search")
+            if !text.isEmpty {
+                Button("Clear search", systemImage: "xmark.circle.fill") { text = "" }.labelStyle(.iconOnly).buttonStyle(.plain).foregroundStyle(Color.quiet)
+                    .frame(minWidth: 44, minHeight: 44).contentShape(.rect).hoverEffect()
             }
         }
-        .frame(maxHeight: .infinity, alignment: .top)
-        .card()
-        .accessibilityElement(children: .contain)
+        .padding(.leading, 15).padding(.trailing, text.isEmpty ? 15 : 2).frame(minHeight: 48)
+        .background(Color.canvas, in: .rect(cornerRadius: 14))
+        .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color.line) }
     }
 
-    private static func detail(_ standing: QuestionBank.Standing) -> String {
+    @ViewBuilder private func all(_ choices: PracticeChoices, _ selectedID: String?) -> some View {
+        if !choices.due.isEmpty {
+            let count = choices.due.map(\.standing.due).reduce(0, +)
+            heading("Due for review", isSmall: true)
+            Button("Review all \(questions(count))", systemImage: "arrow.counterclockwise") { model.startReview() }.buttonStyle(.quiet)
+            grid { ForEach(choices.due) { button($0, selectedID) } }
+        }
+        if !choices.suggested.isEmpty {
+            heading("Suggested", isSmall: true)
+            grid { ForEach(choices.suggested) { button($0.row, selectedID, reason: $0.reason) } }
+        }
+        ForEach(choices.sections) { section in
+            heading(section.name, isSmall: true)
+            ForEach(section.groups) { group in
+                Text(group.name).font(.subheadline.weight(.semibold)).foregroundStyle(Color.quiet).padding(.top, 4).accessibilityAddTraits(.isHeader)
+                grid { ForEach(group.topics) { button($0, selectedID) } }
+            }
+        }
+    }
+
+    @ViewBuilder private func results(_ selectedID: String?) -> some View {
+        let found = model.search(text)
+        if found.isEmpty { Text("No topic matches. Try another word for it, or a broader one.").foregroundStyle(Color.quiet) }
+        grid { ForEach(found) { button($0, selectedID) } }
+    }
+
+    private func heading(_ text: String, isSmall: Bool = false) -> some View {
+        Text(text).font(.display(isSmall ? 21 : 25)).padding(.top, isSmall ? 12 : 0).accessibilityAddTraits(.isHeader)
+    }
+
+    private func grid(@ViewBuilder _ content: () -> some View) -> some View {
+        let count = width == .compact || type.isAccessibilitySize ? 1 : 2
+        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: count), spacing: 10, content: content)
+    }
+
+    private func button(_ row: PracticeModel.TopicGroup.Row, _ selectedID: String?, reason: String? = nil) -> some View {
+        let isSelected = row.id == selectedID
+        return Button { topicID = row.id; isSearching = false } label: {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(row.name)
+                Text(([Self.detail(row.standing)] + [reason].compactMap { $0 }).joined(separator: " · ")).font(.subheadline).foregroundStyle(Color.quiet)
+            }
+            .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .buttonStyle(.quiet(selected: isSelected)).accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    static func detail(_ standing: QuestionBank.Standing) -> String {
         if standing == .init() { return "All done" }
         var parts = [standing.unused > 0 ? "\(standing.unused) new" : "No new questions"]
         if standing.due > 0 { parts.append("\(standing.due) to review") }
         if standing.waiting > 0 { parts.append("\(standing.waiting) back tomorrow") }
         return parts.joined(separator: " · ")
     }
+}
 
-    private func time(_ selected: PracticeModel.TopicGroup.Row?) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("How long?").font(.display(25)).accessibilityAddTraits(.isHeader)
-            ForEach(PracticeLength.allCases, id: \.self) { option in
-                let isSelected = option == length
-                Button { length = option } label: {
-                    Text(option == .freestyle ? "Until I stop" : "\(option.rawValue) minutes").frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .buttonStyle(.quiet(selected: isSelected)).accessibilityAddTraits(isSelected ? .isSelected : [])
-            }
-            Text("Time pauses when you leave, and you can always finish the question you’re on.").font(.footnote).foregroundStyle(Color.quiet)
-            if let selected {
-                let standing = selected.standing
-                if standing.unused > 0 {
-                    // The selected topic can be far down the list.
-                    Text(selected.name).font(.body.weight(.semibold)).padding(.top, 4)
-                } else {
-                    Text(standing.due > 0
-                        ? "You’ve used every new question in \(selected.name). You can review \(questions(standing.due)) you missed."
-                        : "You’ve used every new question in \(selected.name)." + (standing.waiting > 0 ? " \(questions(standing.waiting)) you missed can be reviewed tomorrow." : " Nothing needs review."))
-                        .padding(.top, 4)
-                }
-                Button(standing.unused == 0 && standing.due > 0 ? "Review \(questions(standing.due))" : "Start") { model.start(selected.id, length) }
-                    .buttonStyle(.primary).disabled(standing.unused + standing.due == 0).padding(.top, 4)
-            }
+/// The chosen topic, how long, and Start, below the list.
+private struct StartBar: View {
+    let model: PracticeModel
+    let topic: PracticeModel.TopicGroup.Row
+    @Binding var length: PracticeLength
+    @Environment(\.horizontalSizeClass) private var width
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 16) { name.frame(minWidth: 220, alignment: .leading); Spacer(minLength: 0); lengths; start }
+            VStack(alignment: .leading, spacing: 10) { name; HStack(spacing: 10) { lengths; Spacer(minLength: 0); start } }
+            VStack(alignment: .leading, spacing: 10) { name; HStack(spacing: 10) { menu; Spacer(minLength: 0); start } }
+            VStack(alignment: .leading, spacing: 10) { name; menu; start }
         }
-        .fixedSize(horizontal: false, vertical: true)
-        .frame(maxHeight: .infinity, alignment: .top)
-        .card()
+        .frame(maxWidth: 1120)
+        .padding(.horizontal, width == .compact ? 18 : 40).padding(.vertical, 12)
+        .frame(maxWidth: .infinity)
+        .background(Color.paper)
+        .overlay(alignment: .top) { Color.line.frame(height: 1) }
+        // Larger than this, the bar would cover the topics in landscape.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .accessibilityElement(children: .contain)
     }
+
+    private var name: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(topic.name).font(.body.weight(.semibold)).lineLimit(2)
+            Text(PracticeChooser.detail(topic.standing)).font(.subheadline).foregroundStyle(Color.quiet).lineLimit(2)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var lengths: some View {
+        HStack(spacing: 8) {
+            ForEach(PracticeLength.allCases, id: \.self) { option in
+                Button(Self.title(option)) { length = option }.buttonStyle(.quiet(selected: option == length)).fixedSize()
+                    .accessibilityAddTraits(option == length ? .isSelected : [])
+            }
+        }
+        .accessibilityElement(children: .contain).accessibilityLabel("How long?")
+    }
+
+    private var menu: some View {
+        Menu {
+            Picker("How long?", selection: $length) { ForEach(PracticeLength.allCases, id: \.self) { Text(Self.title($0)).tag($0) } }
+        } label: { Label(Self.title(length), systemImage: "clock") }
+            .buttonStyle(.quiet).fixedSize().accessibilityLabel("How long? \(Self.title(length))")
+    }
+
+    private var start: some View {
+        let standing = topic.standing
+        return Button(standing.unused == 0 && standing.due > 0 ? "Review \(questions(standing.due))" : "Start") { model.start(topic.id, length) }
+            .buttonStyle(.primary).fixedSize().disabled(standing.unused + standing.due == 0)
+    }
+
+    private static func title(_ length: PracticeLength) -> String { length == .freestyle ? "Until I stop" : "\(length.rawValue) min" }
 }
 
 private struct HiddenQuestions: View {
@@ -177,6 +250,8 @@ private struct AskButton: View {
 
 private struct QuestionPage: View {
     let model: PracticeModel
+    @Environment(\.horizontalSizeClass) private var width
+    @Environment(\.dynamicTypeSize) private var type
     @AccessibilityFocusState private var readsFeedback: Bool
     private static let feedbackID = "feedback"
 
@@ -191,15 +266,16 @@ private struct QuestionPage: View {
                     Notice(model: model)
                     card(question, use)
                 }
-                // Feedback can open below the edge of the screen.
-                .onChange(of: use) { withAnimation { scroll.scrollTo(Self.feedbackID, anchor: .bottom) } }
+                // Feedback can open below the edge of the screen. Large text can make it taller than the screen, so then
+                // its start matters, where it says right or wrong.
+                .onChange(of: use) { withAnimation { scroll.scrollTo(Self.feedbackID, anchor: type.isAccessibilitySize || width == .compact ? .top : .bottom) } }
             }
         }
     }
 
     private func heading(_ session: PracticeSession) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(model.name(of: session.topicID)).font(.display(32, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
+            Text(model.title(of: session)).font(.display(32, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
             TimelineView(.periodic(from: .now, by: 10)) { _ in Text(timeLeft).font(.subheadline).foregroundStyle(Color.quiet) }
         }
     }
@@ -214,7 +290,7 @@ private struct QuestionPage: View {
     private func card(_ question: BankQuestion, _ use: QuestionUse) -> some View {
         let content = question.content
         return VStack(alignment: .leading, spacing: 14) {
-            Text("Question \(model.number) · \(model.isNew ? "New" : "Review")" + question.origin.label).eyebrow()
+            Text("Question \(model.number) · \(model.isNew ? "New" : "Review")" + (model.session?.coversAllTopics == true ? " · \(model.name(of: question.topicID))" : "") + question.origin.label).eyebrow()
             Text(verbatim: content.prompt).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
             ForEach(content.options) { option in
                 Button { model.answer(option.id); readsFeedback = true } label: {
@@ -274,11 +350,11 @@ private struct OutOfQuestions: View {
 
     var body: some View {
         Page {
-            let topic = model.session.map { model.name(of: $0.topicID) } ?? "", isReview = model.session?.isReviewOnly == true
+            let topic = model.session.map { $0.coversAllTopics ? "" : " in \(model.name(of: $0.topicID))" } ?? "", isReview = model.session?.isReviewOnly == true
             Title(isReview ? "Review finished" : "No new questions left")
             Notice(model: model)
             VStack(alignment: .leading, spacing: 16) {
-                Text(isReview ? "That’s every question you can review in \(topic) for now." : "You’ve used every new question in \(topic).")
+                Text(isReview ? "That’s every question you can review\(topic) for now." : "You’ve used every new question\(topic).")
                 if reviews > 0 { Text("You can still review \(questions(reviews)) you missed before. Reviews are counted separately from new questions.") }
                 Flow {
                     if reviews > 0 { Button("Review \(questions(reviews))") { model.acceptReview() }.buttonStyle(.primary) }
@@ -305,7 +381,7 @@ struct ReportPage: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(session.started.localDay.friendly).eyebrow()
                     Title("Your report")
-                    Text(model.name(of: session.topicID)).font(.title3)
+                    Text(model.title(of: session)).font(.title3)
                 }
                 Notice(model: model)
                 if report.items.isEmpty {
@@ -323,7 +399,7 @@ struct ReportPage: View {
     private func summary(_ report: SessionReport) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("One next step").font(.display(25)).accessibilityAddTraits(.isHeader)
-            Text(nextStep(report)).accessibilityIdentifier("next-step")
+            Text(nextStep(report, coversAllTopics: model.session?.coversAllTopics == true)).accessibilityIdentifier("next-step")
             Divider().padding(.vertical, 2)
             if report.new.total > 0 { fact("New questions right without help", report.new) }
             if report.review.total > 0 { fact("Review questions right without help", report.review) }
@@ -347,7 +423,7 @@ struct ReportPage: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func nextStep(_ report: SessionReport) -> String {
+    private func nextStep(_ report: SessionReport, coversAllTopics: Bool) -> String {
         func back(_ count: Int, _ day: LocalDay) -> String {
             "\(questions(count)) \(count == 1 ? "comes" : "come") back as review from \(day.friendly)."
         }
@@ -355,6 +431,8 @@ struct ReportPage: View {
         case .revisit(let subtopic, let count, let day): "Go over “\(subtopic)” in your course notes. \(back(count, day))"
         case .tryWithoutHints(let count, let day): "Try again without the hint. \(back(count, day))"
         case .moreNewQuestions(let count): "Do another session on this topic. It has \(questions(count)) you haven’t used."
+        case .review(let count) where coversAllTopics: "Come back to review \(questions(count)) you missed before."
+        case .anotherTopic where coversAllTopics: "Start a session on any topic. You’ve settled every question you missed."
         case .review(let count): "Come back to review \(questions(count)) you missed before in this topic."
         case .anotherTopic: "Pick another topic. You’ve used every question here and nothing needs review."
         }
@@ -372,7 +450,7 @@ struct ReportPage: View {
                 let row = stacks ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .top, spacing: 20))
                 row {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(verbatim: content.subtopic + (item.isNew ? "" : " · Review") + item.question.origin.label).font(.body.weight(.semibold))
+                        Text(verbatim: (model.session?.coversAllTopics == true ? model.name(of: item.question.topicID) + " · " : "") + content.subtopic + (item.isNew ? "" : " · Review") + item.question.origin.label).font(.body.weight(.semibold))
                         Text(verbatim: content.prompt)
                         Text(verbatim: Self.answer(item)).font(.subheadline).foregroundStyle(Color.quiet)
                     }

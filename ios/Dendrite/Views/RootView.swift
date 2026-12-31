@@ -17,7 +17,7 @@ enum Destination: String, CaseIterable, Identifiable {
 /// Which screen and sheet are showing.
 @MainActor @Observable
 final class Navigation {
-    enum Sheet: Hashable, Identifiable { case log, profile, exams, question(AnsweredQuestion); var id: Self { self } }
+    enum Sheet: Hashable, Identifiable { case log, profile, exams, examLog(String), question(AnsweredQuestion); var id: Self { self } }
     var destination = Destination.today { didSet { (showsTopics, showsPractice) = (false, false) } }
     /// Topic connections, opened from Progress. Choosing any tab closes it.
     private(set) var showsTopics = false
@@ -69,6 +69,7 @@ final class Navigation {
     lazy var practice = PracticeModel(study: study)
     lazy var facts = FactModel(study: study, exams: exams)
     lazy var topUps = TopUpModel(study: study, practice: practice, account: account)
+    lazy var examLog = ExamLogPrompt(study: study, exams: exams)
     lazy var strengths = TopicStrengthModel(study: study, sessions: practice, facts: facts, exams: exams)
 
     private var chats: [String: QuestionChat] = [:]
@@ -139,6 +140,7 @@ struct RootView: View {
                 case .log: LogLessonSheet(study: study)
                 case .profile: ProfileSheet(study: study, account: account, topUps: topUps)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
+                case .examLog(let id): ExamPlanSheet(plan: exams, navigation: navigation, path: [.mistakes(id)])
                 case .question(let answered): QuestionTutorSheet(study: study, account: account, topUps: topUps, chat: models.chat(about: answered)).environment(navigation)
                 }
             }
@@ -231,14 +233,14 @@ struct RootView: View {
             if navigation.showsPractice {
                 PracticeView(model: practice, topUps: topUps)
             } else {
-                TodayView(study: study, tutor: tutor, operons: operons, drawing: drawing, exams: exams, sessions: practice, facts: facts)
+                TodayView(study: study, tutor: tutor, operons: operons, drawing: drawing, exams: exams, sessions: practice, facts: facts, examLog: models.examLog)
             }
         case .tutor:
             // Each lesson has its own conversation and ink, so nothing on the page carries over.
             TutorView(study: study, account: account, tutor: navigation.lesson == .operons ? operons : tutor, lessons: [tutor, operons], sessions: practice)
                 .id(navigation.lesson)
         case .recall: RecallView(study: study, structure: structure, code: code, drawing: drawing, facts: facts)
-        case .progress: if navigation.showsTopics { TopicsScreen(study: study) } else { ProgressScreen(study: study, facts: facts, strengths: models.strengths) }
+        case .progress: if navigation.showsTopics { TopicsScreen(study: study) } else { ProgressScreen(study: study, facts: facts, sessions: practice, strengths: models.strengths) }
         }
     }
 }

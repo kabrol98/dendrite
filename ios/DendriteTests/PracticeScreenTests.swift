@@ -54,7 +54,7 @@ import UIKit
         let models = ScreenModels(study: study, account: Harness().app())
         let today = TodayView(
             study: study, tutor: models.tutor, operons: models.operons, drawing: models.drawing, exams: models.exams, sessions: models.practice,
-            facts: models.facts)
+            facts: models.facts, examLog: models.examLog)
         let card = today.practice.fixedSize(horizontal: false, vertical: true).environment(navigation)
         return UIHostingController(rootView: card).sizeThatFits(in: CGSize(width: 600, height: 10_000)).height
     }
@@ -128,7 +128,7 @@ import UIKit
             let models = ScreenModels(study: study, account: Harness().app()), facts = models.facts
             for _ in 0..<answered { if facts.card?.typedItem == nil { facts.reveal(); facts.rate(.matched) } else { facts.text = "banana"; facts.check(); facts.claim(); facts.next() } }
             #expect(facts.schedule?.pending.count == answered)
-            return size(ProgressScreen(study: study, facts: facts, strengths: models.strengths).upcoming)
+            return size(ProgressScreen(study: study, facts: facts, sessions: models.practice, strengths: models.strengths).upcoming)
         }
         #expect(try height(1) >= height(0) + 40)
     }

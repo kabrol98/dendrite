@@ -4,6 +4,7 @@ import SwiftUI
 struct ProgressScreen: View {
     let study: StudyModel
     let facts: FactModel
+    let sessions: PracticeModel
     let strengths: TopicStrengthModel
     @Environment(Navigation.self) private var navigation
     /// A lesson whose removal would also delete connections, waiting for a yes.
@@ -54,9 +55,9 @@ struct ProgressScreen: View {
     /// Not private, so a test can measure it.
     var upcoming: some View {
         VStack(alignment: .leading, spacing: 10) {
-            let days = study.upcomingReviews(with: facts), new = study.newCardCount
+            let days = study.upcomingReviews(with: facts, questions: sessions.bank.reviews(at: sessions.now)), new = study.newCardCount
             Text("Coming up").font(.display(25)).accessibilityAddTraits(.isHeader)
-            Text(days.isEmpty ? "No reviews yet. Cards come back on their own once you’ve practiced them." : "Reviews come back on their own. Open a day to see why.").foregroundStyle(Color.quiet)
+            Text(days.isEmpty ? "No reviews yet. Cards you’ve practiced and questions you’ve missed come back on their own." : "Reviews come back on their own. Open a day to see why.").foregroundStyle(Color.quiet)
             ForEach(days.prefix(Self.daysShown)) { day in
                 DisclosureGroup {
                     VStack(alignment: .leading, spacing: 6) { ForEach(day.reasons, id: \.self) { Text($0) } }

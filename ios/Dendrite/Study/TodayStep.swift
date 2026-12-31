@@ -1,0 +1,66 @@
+import DendriteCore
+import Foundation
+import Observation
+
+/// The one thing Today suggests. The order is written down in docs/learning.md.
+enum TodayStep: Equatable {
+    /// A session is open, and only one can be.
+    case resumeSession(topicID: String)
+    case logExam(PracticeExam)
+    case reviewMissed(Int)
+    case lesson(Lesson, hasStarted: Bool)
+    case factCards(due: Int)
+    case practice(topicID: String)
+    case chooseTopic
+    case recall
+
+    /// The first lesson is the one to start with, and the one whose next step counts once it is finished.
+    @MainActor static func next(lessons: [TutorModel], sessions: PracticeModel, facts: FactModel, examLog: ExamLogPrompt) -> TodayStep {
+        if let open = sessions.session, open.ended == nil { return .resumeSession(topicID: open.topicID) }
+        if let exam = examLog.exam { return .logExam(exam) }
+        let missed = sessions.dueCount
+        if missed > 0 { return .reviewMissed(missed) }
+        if let begun = lessons.first(where: { $0.progress.hasStarted && !$0.isAtEnd }) { return .lesson(begun.lesson, hasStarted: true) }
+        if let due = facts.offer?.due.count, due > 0 { return .factCards(due: due) }
+        guard let first = lessons.first else { return .recall }
+        guard first.isAtEnd else { return .lesson(first.lesson, hasStarted: false) }
+        switch LessonNextStep.after(first.lesson, lessons: lessons, sessions: sessions) {
+        case .resumeSession(let topicID): return .resumeSession(topicID: topicID)
+        case .practice(let topicID): return .practice(topicID: topicID)
+        case .lesson(let lesson, let hasStarted): return .lesson(lesson, hasStarted: hasStarted)
+        case .today: return sessions.bank.standings(at: sessions.now).values.contains { $0.unused > 0 } ? .chooseTopic : .recall
+        }
+    }
+}
+
+/// Asks about the questions missed on a practice exam, from its own day until one is logged or the student says no.
+@MainActor @Observable
+final class ExamLogPrompt {
+    static let key = "today.examLogDismissed"
+    private let study: StudyModel
+    private let exams: ExamPlanModel
+    /// The day each exam had when it was dismissed, as `yyyy-MM-dd`. An exam moved to another day asks again.
+    private var dismissed: [String: String]
+
+    init(study: StudyModel, exams: ExamPlanModel) {
+        (self.study, self.exams) = (study, exams)
+        dismissed = study.load(Self.key) ?? [:]
+    }
+
+    /// The latest one still to ask about.
+    var exam: PracticeExam? {
+        guard !exams.mistakes.isUnreadable else { return nil }
+        return exams.exams.last { exams.canLogMistakes($0) && exams.mistakes.count($0.id) == 0 && dismissed[$0.id] != $0.day.description }
+    }
+
+    /// Only the question goes away. The log stays open under Practice exams.
+    func dismiss(_ exam: PracticeExam) {
+        var updated = dismissed.filter { exams.exam($0.key) != nil }
+        updated[exam.id] = exam.day.description
+        do { try study.store.saveSetting(Self.key, JSONEncoder().encode(updated)) } catch {
+            study.saveFailed = true
+            return
+        }
+        dismissed = updated
+    }
+}

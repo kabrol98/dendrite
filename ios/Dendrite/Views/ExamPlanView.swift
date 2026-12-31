@@ -7,8 +7,14 @@ struct ExamPlanSheet: View {
     let navigation: Navigation
     enum Page: Hashable { case add, exam(String), mistakes(String) }
     @Environment(\.dismiss) private var dismiss
-    @State private var path: [Page] = []
+    @State private var path: [Page]
     @State private var confirmsNewPlan = false
+
+    /// `path` is the page to open on, with the list of exams behind it.
+    init(plan: ExamPlanModel, navigation: Navigation, path: [Page] = []) {
+        (self.plan, self.navigation) = (plan, navigation)
+        _path = State(initialValue: path)
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
