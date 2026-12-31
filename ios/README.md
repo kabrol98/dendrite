@@ -1,51 +1,61 @@
-# Sign-in test app
+# Dendrite for iPad
 
-`DendriteAuthSpike` is the disposable iPad app for [spike 000](../docs/tasks/000-auth.md). It answers one question: can an open-source iPad app use the student's ChatGPT plan? It is not the Dendrite app.
+The native SwiftUI app. iPadOS 17 or later, iPad only, Swift 6. Built with Xcode 27.3. Its only third-party package is GRDB, through [DendriteCore](../Packages/DendriteCore). It works offline except for questions to the tutor, which use the student's ChatGPT plan.
 
-- iPadOS 17 or later, iPad only. Built with Xcode 26.6 in Swift 6 mode. No third-party packages.
-- **Mock** is the default at every launch. A fake provider runs inside the app, but the sign-in sheet, loopback listener, ID token checks and Keychain are the real ones. **Mock behavior** picks a failure to try.
-- **Live** has a red banner and sends requests to OpenAI. Switching to it sends nothing. Each request follows a button tap, and a generation is never retried.
-- Mock and Live use separate Keychain items.
+- **Debug** builds start with a fake provider inside the app, labeled "demo". The sign-in sheet, loopback listener, ID token checks and Keychain are the real ones. Profile → Sign-in diagnostics switches to **Live**, which sends requests to OpenAI. Each request follows a button tap, and a generation is never retried.
+- **Release** builds, including TestFlight, are always Live and have no diagnostics screen.
+- Fake and Live use separate Keychain items.
 
 ## Build and test
 
-Run from `ios/`. Any iPad simulator works; `xcrun simctl list devices available` lists them.
+Run from `ios/`:
 
 ```sh
-# Unit tests, all against local fakes
-xcodebuild test -project DendriteAuthSpike.xcodeproj -scheme DendriteAuthSpike \
-  -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5)' -derivedDataPath DerivedData
+# Package and app tests, all against local fakes. Pass a simulator name to use another iPad.
+./test.sh
 
 # Compile for a physical iPad without signing
-xcodebuild build -project DendriteAuthSpike.xcodeproj -scheme DendriteAuthSpike -configuration Release \
-  -destination 'generic/platform=iOS' -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO
+xcodebuild build -project Dendrite.xcodeproj -scheme Dendrite -configuration Release \
+  -destination 'generic/platform=iOS' -derivedDataPath DerivedData/release CODE_SIGNING_ALLOWED=NO
 ```
 
 Keep simulator signing on for the tests. Without it, the Keychain test fails.
 
 ## Run on an iPad
 
-The signing team is not in git. Create `ios/Signing.local.xcconfig`, which git ignores, with one line:
+Signing details are not in git. Create `ios/Signing.local.xcconfig`, which git ignores:
 
 ```
 DEVELOPMENT_TEAM = YOURTEAMID
+DENDRITE_BUNDLE_ID = your.registered.bundle.id
 ```
 
-Then open the project, choose the iPad and run. Setting the team in Xcode's Signing tab instead changes the project file; do not commit that.
+Then open the project, choose the iPad and run. Setting the team in Xcode's Signing tab instead changes the project file; do not commit that. Settle the bundle ID before anyone studies with the app: a different ID is a different app, with its own empty history and sign-in.
 
 ## Code map
 
-| File | Role |
+| Folder or file | Role |
 |---|---|
-| `SignInFlow`, `OAuth`, `IDToken` | Sign-in steps, OAuth requests, ID token verification |
-| `CallbackReceiver`, `LoopbackServer` | Sheet and `127.0.0.1` callback |
-| `TokenVault`, `SecretStore` | Refresh, disconnect, Keychain |
-| `Inference`, `Transport` | Models, streaming, network access |
-| `DiagnosticLog`, `Failure` | Copyable log and error text |
-| `MockProvider` | Fake provider for Mock mode and tests |
+| `Study/StudyModel` | Saved history, settings, lessons and milestones |
+| `Study/RecallModel` | Typed recall and self-rated drawing |
+| `Study/Lesson`, `Study/TutorModel` | The gene expression lesson and tutor conversation |
+| `Views/` | Garden screens. `Theme` has the colors and type, `MoleculeView` draws structures |
+| `SignIn/SignInFlow`, `OAuth`, `IDToken` | Sign-in steps, OAuth requests, ID token verification |
+| `SignIn/CallbackReceiver`, `LoopbackServer` | Sheet and `127.0.0.1` callback |
+| `SignIn/TokenVault`, `SecretStore` | Refresh, disconnect, Keychain |
+| `SignIn/Inference`, `Transport` | Models, streaming, network access |
+| `SignIn/DiagnosticLog`, `Failure` | Copyable log and error text |
+| `SignIn/MockProvider` | Fake provider for Debug builds and tests |
+| `Diagnostics/` | Sign-in test screen, Debug builds only |
+
+The amino acid deck and drawings are bundled from [`curriculum/`](../curriculum). To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
 
 ## Stored data
 
+Study history, settings, drafts, ink and conversations are in one SQLite file in the app's Application Support folder. They are included in the iPad's own backups. Deleting the app erases them, and there is no backup export yet. **Erase all study data** clears them and keeps the ChatGPT connection.
+
 The Keychain holds the tokens, granted scopes, host ID, issued client ID and account subject. Items are device-only and do not sync. The email and name claims are not stored separately, but the retained ID token contains them. **Disconnect** removes the tokens and keeps the identifiers, so the next sign-in reuses the registration. iPadOS may keep Keychain items after the app is deleted, so disconnect first.
+
+A tutor question sends the conversation, the tutor's name, any attached screenshot and up to three notes from the study history. Ink is never sent.
 
 The log takes only fixed text, numbers, and codes whose shape was checked. An unfamiliar provider code can therefore show as `unrecognized`.

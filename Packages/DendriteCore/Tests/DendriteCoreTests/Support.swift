@@ -20,15 +20,15 @@ let wrong = AttemptResponse.answered(optionID: "no", isCorrect: false, assistanc
 let hinted = AttemptResponse.answered(optionID: "yes", isCorrect: true, assistance: .hint)
 let afterReveal = AttemptResponse.answered(optionID: "yes", isCorrect: true, assistance: .afterReveal)
 
-func exposure(_ id: String, _ topic: String, _ at: StudyMoment) -> Observation {
-    Observation(id: id, topicID: topic, source: .studentLog, occurred: at, body: .exposure)
+func exposure(_ id: String, _ topic: String, _ at: StudyMoment) -> StudyObservation {
+    StudyObservation(id: id, topicID: topic, source: .studentLog, occurred: at, body: .exposure)
 }
 
 func attempt(
     _ id: String, topic: String = "amino_acids", item: String = "q", card: String? = nil,
     _ response: AttemptResponse, _ at: StudyMoment, confidence: Confidence? = nil, corrects: String? = nil
-) -> Observation {
-    Observation(
+) -> StudyObservation {
+    StudyObservation(
         id: id, topicID: topic, source: .practice, occurred: at,
         body: .attempt(Attempt(
             itemID: item, cardID: card, skill: "recall", format: "choice", response: response,

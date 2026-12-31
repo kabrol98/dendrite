@@ -101,7 +101,7 @@ public struct Attempt: Hashable, Sendable {
 public enum SelfGrade: String, Hashable, Sendable { case missed, partial, matched }
 public enum ObservationSource: String, Hashable, Sendable { case studentLog, practice, tutor, progressImport }
 
-public struct Observation: Hashable, Sendable, Identifiable {
+public struct StudyObservation: Hashable, Sendable, Identifiable {
     public enum Body: Hashable, Sendable {
         case exposure
         case attempt(Attempt)

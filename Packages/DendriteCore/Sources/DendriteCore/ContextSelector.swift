@@ -45,7 +45,7 @@ public struct ContextSelector: Sendable {
             topic == topicID ? includesStartingTopic : edges[topic] != nil
         }
         /// `nil` outside the window or in the future.
-        func daysAgo(_ observation: Observation) -> Int? {
+        func daysAgo(_ observation: StudyObservation) -> Int? {
             guard observation.occurred.millisecondsSince1970 <= now.millisecondsSince1970 else { return nil }
             // Stored days can run backwards after travel west, if the zone is unknown.
             let days = max(0, now.days(since: observation.occurred))
@@ -76,7 +76,7 @@ public struct ContextSelector: Sendable {
         }
 
         // Lessons can be backdated, so exposures follow the time they occurred.
-        var exposures: [String: (observation: Observation, reason: ContextItem.Reason)] = [:]
+        var exposures: [String: (observation: StudyObservation, reason: ContextItem.Reason)] = [:]
         for observation in history.entries.map(\.observation)
         where observation.body == .exposure && isRelevant(observation.topicID) {
             guard let days = daysAgo(observation) else { continue }
@@ -102,7 +102,7 @@ public struct ContextSelector: Sendable {
     private struct Candidate {
         /// Where the attempt stands in the log.
         let position: Int
-        let observation: Observation
+        let observation: StudyObservation
         let reason: ContextItem.Reason
         let isError: Bool
     }

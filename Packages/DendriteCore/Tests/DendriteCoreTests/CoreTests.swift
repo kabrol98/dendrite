@@ -42,7 +42,7 @@ import Testing
             let item = try ObjectiveItem(
                 id: prompt, cardID: prompt, skill: "code_to_name", format: "choice",
                 optionIDs: [answer, key], keyID: key)
-            try store.append([Observation(
+            try store.append([StudyObservation(
                 id: event.id, topicID: event.topic, source: .practice, occurred: at,
                 body: .attempt(try item.grade(.answer(answer))))])
         }
@@ -152,7 +152,7 @@ import Testing
             attempt("7", item: "helped", afterReveal, noon(2, 2)),
             attempt("8", item: "shown", .revealed, noon(2, 3)),
             attempt("9", item: "shown", right, noon(2, 4)),
-            Observation(
+            StudyObservation(
                 id: "10", topicID: "amino_acids", source: .practice, occurred: noon(3),
                 body: .drawingSelfGrade(itemID: "asp", grade: .matched)),
         ])
@@ -231,7 +231,7 @@ import Testing
         #expect(StudyHistory(log).estimates["amino_acids"]?.independent == Tally(correct: 1, total: 1))
 
         // Correcting a correction. With the first answer gone, "2" becomes the first answer.
-        log.append(Observation(
+        log.append(StudyObservation(
             id: "4", topicID: "amino_acids", source: .studentLog, occurred: noon(3), body: .retraction,
             corrects: "3"))
         #expect(StudyHistory(log).entries.map(\.observation.id) == ["2"])
@@ -241,7 +241,7 @@ import Testing
 
 @Suite struct ContextTests {
     func select(
-        _ log: [Observation], from topic: String = "translation", now: StudyMoment = noon(30),
+        _ log: [StudyObservation], from topic: String = "translation", now: StudyMoment = noon(30),
         _ configure: (inout ContextSelector) -> Void = { _ in }
     ) -> [ContextItem] {
         var selector = ContextSelector()
@@ -357,8 +357,8 @@ import Testing
 }
 
 @Suite struct QueueTests {
-    func queue(_ log: [Observation]) -> ReviewQueue { ReviewQueue(history: StudyHistory(log)) }
-    func card(_ id: String, _ response: AttemptResponse, _ at: StudyMoment) -> Observation {
+    func queue(_ log: [StudyObservation]) -> ReviewQueue { ReviewQueue(history: StudyHistory(log)) }
+    func card(_ id: String, _ response: AttemptResponse, _ at: StudyMoment) -> StudyObservation {
         attempt("\(id)@\(at.millisecondsSince1970)", card: id, response, at)
     }
     let deck = ["f", "r", "x", "y", "z"]
@@ -496,16 +496,16 @@ import Testing
         let date = calendar.date(byAdding: .day, value: days, to: start.instant)!
         return StudyMoment(date.addingTimeInterval(Double(minute) * 60), in: newYork)
     }
-    func card(_ id: String, _ response: AttemptResponse, _ at: StudyMoment) -> Observation {
+    func card(_ id: String, _ response: AttemptResponse, _ at: StudyMoment) -> StudyObservation {
         attempt("\(id)@\(at.millisecondsSince1970)", card: id, response, at)
     }
-    func queue(_ log: [Observation]) -> ReviewQueue { ReviewQueue(history: StudyHistory(log)) }
+    func queue(_ log: [StudyObservation]) -> ReviewQueue { ReviewQueue(history: StudyHistory(log)) }
     /// Days after 1 December that the only card in the log is due.
-    func due(_ log: [Observation]) -> Int? { queue(log).pending.first?.dueDay.days(since: start.localDay) }
-    func successes(_ days: Int...) -> [Observation] { days.map { card("f", right, day($0)) } }
+    func due(_ log: [StudyObservation]) -> Int? { queue(log).pending.first?.dueDay.days(since: start.localDay) }
+    func successes(_ days: Int...) -> [StudyObservation] { days.map { card("f", right, day($0)) } }
 
     @Test func successesWhenDueWalkTheIntervalsThenRepeatTheLast() {
-        var log: [Observation] = [], today = 0
+        var log: [StudyObservation] = [], today = 0
         for interval in [1, 3, 7, 14, 30, 30, 30, 30] {
             log.append(card("f", right, day(today)))
             let review = queue(log).pending[0]
@@ -594,7 +594,7 @@ import Testing
         let deck: Deck = try FixtureTests.load("curriculum/amino_acids.json")
         let ids = deck.cards.map(\.id)
         #expect(ids.count == 40)
-        var log: [Observation] = []
+        var log: [StudyObservation] = []
         for today in [0, 1] {
             var seen: [String] = []
             while seen.count <= ids.count, let next = queue(log).nextCard(at: day(today, seen.count), from: ids) {
@@ -612,7 +612,7 @@ import Testing
         // Correcting the middle answer to a miss leaves day 4 as the passed next-day check.
         let correction = attempt("fix", card: "f", wrong, day(1), corrects: log[1].id)
         #expect(due(log + [correction]) == 7)
-        let retraction = Observation(
+        let retraction = StudyObservation(
             id: "gone", topicID: "amino_acids", source: .practice, occurred: day(4), body: .retraction,
             corrects: log[2].id)
         #expect(due(log + [retraction]) == 4)
@@ -662,7 +662,7 @@ import Testing
     }
 
     @Test func intervalsAreConfigurable() {
-        func due(_ intervals: [Int], _ log: [Observation]) -> LocalDay? {
+        func due(_ intervals: [Int], _ log: [StudyObservation]) -> LocalDay? {
             ReviewQueue(history: StudyHistory(log), scheduler: IntervalScheduler(intervalDays: intervals))
                 .pending.first?.dueDay
         }

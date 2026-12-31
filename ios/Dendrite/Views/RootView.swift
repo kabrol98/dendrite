@@ -1,0 +1,168 @@
+import DendriteCore
+import SwiftUI
+
+enum Destination: String, CaseIterable, Identifiable {
+    case today = "Today", tutor = "Tutor", recall = "Recall", progress = "Progress"
+    var id: Self { self }
+    var icon: String {
+        switch self {
+        case .today: "house"
+        case .tutor: "text.bubble"
+        case .recall: "rectangle.on.rectangle"
+        case .progress: "chart.bar"
+        }
+    }
+}
+
+/// Which screen and sheet are showing.
+@MainActor @Observable
+final class Navigation {
+    enum Sheet: Identifiable { case log, profile; var id: Self { self } }
+    var destination = Destination.today
+    var exercise = AminoAcidDeck.Exercise.structure
+    var sheet: Sheet?
+
+    func practice(_ exercise: AminoAcidDeck.Exercise) {
+        self.exercise = exercise
+        destination = .recall
+    }
+}
+
+/// The screens' models, each created once on first use. SwiftUI may create `RootView` many times.
+@MainActor private final class ScreenModels {
+    private let study: StudyModel
+    private let account: AppModel
+    lazy var tutor = TutorModel(study: study, service: account)
+    lazy var structure = RecallModel(.structure, study: study)
+    lazy var code = RecallModel(.code, study: study)
+    lazy var drawing = DrawingModel(study: study)
+
+    init(study: StudyModel, account: AppModel) {
+        self.study = study
+        self.account = account
+    }
+}
+
+struct RootView: View {
+    @Bindable var study: StudyModel
+    let account: AppModel
+    @State private var navigation = Navigation()
+    @State private var models: ScreenModels
+    @Environment(\.horizontalSizeClass) private var width
+    @Environment(\.dynamicTypeSize) private var type
+    @Environment(\.scenePhase) private var scenePhase
+
+    init(study: StudyModel, account: AppModel) {
+        self.study = study
+        self.account = account
+        _models = State(initialValue: ScreenModels(study: study, account: account))
+    }
+
+    private var tutor: TutorModel { models.tutor }
+    private var structure: RecallModel { models.structure }
+    private var code: RecallModel { models.code }
+    private var drawing: DrawingModel { models.drawing }
+
+    private var isCompact: Bool { width == .compact || type.isAccessibilitySize }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+            screen.frame(maxWidth: .infinity, maxHeight: .infinity)
+            if isCompact { tabs.padding(.vertical, 6).frame(maxWidth: .infinity).background(Color.paper).overlay(alignment: .top) { Color.line.frame(height: 1) } }
+        }
+        .background(Color.canvas)
+        .foregroundStyle(Color.ink)
+        .tint(.evergreen)
+        .preferredColorScheme(.light)
+        .environment(navigation)
+        .sheet(item: $navigation.sheet) { sheet in
+            Group {
+                switch sheet {
+                case .log: LogLessonSheet(study: study)
+                case .profile: ProfileSheet(study: study, account: account)
+                }
+            }
+            .preferredColorScheme(.light).tint(.evergreen)
+        }
+        .alert("That could not be saved", isPresented: $study.saveFailed) {} message: {
+            Text("Nothing changed. Check that the iPad has free storage, then try again.")
+        }
+        .task { await account.load() }
+        // Erasing all data replaces this view, so stop any answer still arriving.
+        .onDisappear { tutor.cancel() }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active else { return }
+            structure.refresh()
+            code.refresh()
+            Task { await account.returnedToForeground() }
+        }
+    }
+
+    private var header: some View {
+        HStack(spacing: 12) {
+            HStack(spacing: 7) {
+                Logo()
+                Text("Dendrite").font(.display(28)).lineLimit(1).minimumScaleFactor(0.6)
+            }
+            .accessibilityElement(children: .combine).accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 8)
+            if !isCompact { tabs; Spacer(minLength: 8) }
+            Button { navigation.sheet = .profile } label: {
+                Image(systemName: "person").font(.title3).frame(width: 46, height: 46).background(Color(hex: 0xF5DFCC), in: .circle)
+            }
+            .buttonStyle(.plain).hoverEffect().accessibilityLabel("Profile and tutor settings")
+        }
+        .padding(.horizontal, isCompact ? 18 : 40)
+        .frame(minHeight: isCompact ? 65 : 82)
+        .overlay(alignment: .bottom) { Color(hex: 0xDEDFD5).frame(height: 1) }
+    }
+
+    private var tabs: some View {
+        HStack(spacing: 4) {
+            ForEach(Array(Destination.allCases.enumerated()), id: \.element) { index, item in
+                let isSelected = navigation.destination == item
+                Button { navigation.destination = item } label: {
+                    Group {
+                        if isCompact {
+                            VStack(spacing: 3) { Image(systemName: item.icon); Text(item.rawValue).font(.caption).lineLimit(1).minimumScaleFactor(0.5) }
+                                .frame(maxWidth: .infinity)
+                        } else {
+                            Label(item.rawValue, systemImage: item.icon).font(.callout.weight(.semibold))
+                        }
+                    }
+                    .padding(.horizontal, isCompact ? 4 : 16).frame(minHeight: 46)
+                    .background(isSelected ? Color.chosen : .clear, in: .capsule).contentShape(.capsule)
+                }
+                .buttonStyle(.plain).hoverEffect()
+                .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")))
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
+            }
+        }
+    }
+
+    @ViewBuilder private var screen: some View {
+        switch navigation.destination {
+        case .today: TodayView(study: study, tutor: tutor, drawing: drawing)
+        case .tutor: TutorView(study: study, account: account, tutor: tutor)
+        case .recall: RecallView(study: study, structure: structure, code: code, drawing: drawing)
+        case .progress: ProgressScreen(study: study)
+        }
+    }
+}
+
+/// The scrolling page every screen uses.
+struct Page<Content: View>: View {
+    @Environment(\.horizontalSizeClass) private var width
+    @ViewBuilder var content: Content
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) { content }
+                .frame(maxWidth: 1120)
+                .padding(.horizontal, width == .compact ? 18 : 40)
+                .padding(.vertical, width == .compact ? 22 : 34)
+                .frame(maxWidth: .infinity)
+        }
+        .scrollDismissesKeyboard(.interactively)
+    }
+}

@@ -1,7 +1,7 @@
 import CryptoKit
 import Foundation
 import Testing
-@testable import DendriteAuthSpike
+@testable import Dendrite
 
 @MainActor struct SignInTests {
     @Test func successSavesVerifiedAccessAndClosesTheSheet() async throws {

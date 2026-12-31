@@ -89,7 +89,7 @@ struct Failure: Error, Equatable {
         case storage(Int)
         case provider(ProviderError)
         case network(Int)
-        case malformed, interrupted, refused
+        case malformed, interrupted, refused, busy
         case incomplete(SafeText?)
     }
     let step: Step
@@ -131,6 +131,7 @@ struct Failure: Error, Equatable {
         case .malformed: "response was not in the documented format"
         case .interrupted: "ended before response.completed"
         case .refused: "model refused"
+        case .busy: "another request was running"
         case .incomplete: "response.incomplete"
         }
     }
@@ -165,6 +166,7 @@ struct Failure: Error, Equatable {
         case .malformed: return "The response was not in the documented format."
         case .interrupted: return "The response stopped early, so it is incomplete. Nothing was retried."
         case .refused: return "The model declined to answer."
+        case .busy: return "Another request is still running. Try again when it finishes."
         case .incomplete: return "The provider ended the response before it was complete."
         case .provider(let error):
             switch error.rawCode {

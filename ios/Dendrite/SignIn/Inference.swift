@@ -6,9 +6,34 @@ struct Model: Equatable, Identifiable, Sendable {
     var id: String { slug }
 }
 
-/// The three fixed requests. All content is synthetic and shown on screen before it is sent.
+/// One tutor request: fixed instructions, the conversation so far and an optional screenshot.
+struct ChatPrompt: Equatable, Sendable {
+    struct Turn: Equatable, Sendable {
+        let isStudent: Bool
+        let text: String
+    }
+    let instructions: String
+    /// Oldest first. The last turn is the student's new message.
+    let turns: [Turn]
+    let jpeg: Data?
+
+    /// The provider keeps nothing between requests, so the history is sent again each time.
+    var input: [[String: Any]] {
+        turns.enumerated().map { index, turn in
+            guard index == turns.count - 1, let jpeg else {
+                return ["role": turn.isStudent ? "user" : "assistant", "content": turn.text]
+            }
+            return ["role": "user", "content": [
+                ["type": "input_text", "text": turn.text],
+                ["type": "input_image", "image_url": "data:image/jpeg;base64," + jpeg.base64EncodedString(), "detail": "auto"],
+            ]]
+        }
+    }
+}
+
+/// The tutor's request, and the three fixed diagnostic ones. Diagnostic content is synthetic and shown before it is sent.
 enum Prompt: Sendable {
-    case text, image(png: Data), structured
+    case text, image(png: Data), structured, chat(ChatPrompt)
 
     static let explanation = "In two short sentences, explain how translation turns mRNA into a protein."
     static let imageQuestion = "This is a simple labeled diagram. In one sentence, say which labeled part reads the mRNA."
@@ -24,6 +49,9 @@ enum Prompt: Sendable {
                 ["type": "input_text", "text": Self.imageQuestion],
                 ["type": "input_image", "image_url": "data:image/png;base64," + png.base64EncodedString(), "detail": "auto"],
             ]]]
+        case .chat(let chat):
+            body["instructions"] = chat.instructions
+            body["input"] = chat.input
         case .structured:
             body["input"] = [["role": "user", "content": Self.question]]
             body["text"] = ["format": ["type": "json_schema", "name": "two_option_question", "strict": true, "schema": [

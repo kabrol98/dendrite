@@ -1,5 +1,5 @@
 import Foundation
-@testable import DendriteAuthSpike
+@testable import Dendrite
 
 /// In-memory store that can fail on demand.
 final class MemoryStore: SecretStore, @unchecked Sendable {

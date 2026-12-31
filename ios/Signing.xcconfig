@@ -1,3 +1,5 @@
-// Signing stays unset in git. To run on an iPad, create Signing.local.xcconfig (ignored by git) with:
+// Neither value is set in git. To run on an iPad, create Signing.local.xcconfig (ignored by git) with:
 // DEVELOPMENT_TEAM = your team ID
+// DENDRITE_BUNDLE_ID = your registered bundle ID (only needed for TestFlight)
+DENDRITE_BUNDLE_ID = local.dendrite.app
 #include? "Signing.local.xcconfig"

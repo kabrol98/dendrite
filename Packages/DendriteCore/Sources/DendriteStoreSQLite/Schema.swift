@@ -4,6 +4,7 @@ import GRDB
 enum Schema {
     static let v1 = "v1-history"
     static let v2 = "v2-review-cards"
+    static let v3 = "v3-settings-messages"
 
     static let migrator: DatabaseMigrator = {
         var migrator = DatabaseMigrator()
@@ -63,6 +64,23 @@ enum Schema {
                 );
                 ALTER TABLE attempts ADD COLUMN card_id TEXT REFERENCES review_cards(id);
                 CREATE INDEX attempts_card ON attempts(card_id);
+                """)
+        }
+        migrator.registerMigration(v3) { db in
+            try db.execute(sql: """
+                CREATE TABLE settings (key TEXT PRIMARY KEY NOT NULL, value BLOB NOT NULL);
+                CREATE TABLE messages (
+                    sequence INTEGER PRIMARY KEY,
+                    id TEXT NOT NULL UNIQUE,
+                    conversation_id TEXT NOT NULL,
+                    role TEXT NOT NULL,
+                    text TEXT NOT NULL,
+                    status TEXT NOT NULL,
+                    sent_ms INTEGER NOT NULL,
+                    sent_zone TEXT NOT NULL,
+                    sent_day TEXT NOT NULL
+                );
+                CREATE INDEX messages_conversation ON messages(conversation_id);
                 """)
         }
         return migrator

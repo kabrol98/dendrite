@@ -4,9 +4,9 @@ public struct StudySnapshot: Hashable, Sendable {
     public var curriculum: Curriculum
     public var cards: [ReviewCard]
     /// Append order, including corrected originals.
-    public var observations: [Observation]
+    public var observations: [StudyObservation]
 
-    public init(curriculum: Curriculum = .init(), cards: [ReviewCard] = [], observations: [Observation] = []) {
+    public init(curriculum: Curriculum = .init(), cards: [ReviewCard] = [], observations: [StudyObservation] = []) {
         self.curriculum = curriculum
         self.cards = cards
         self.observations = observations
@@ -24,11 +24,46 @@ public protocol StudyStore: Sendable {
     /// Inserts cards, or updates those whose ID exists. Changing a card's topic does not move
     /// its past observations.
     func saveCards(_ cards: [ReviewCard]) throws
-    func append(_ observations: [Observation]) throws
+    func append(_ observations: [StudyObservation]) throws
     /// Permanently removes an observation with everything it corrects or that corrects it.
     func deleteObservation(id: String) throws
-    /// Permanently removes everything, including edited topic mappings.
+    /// Permanently removes everything: history, edited topic mappings, settings and messages.
     func deleteAll() throws
+
+    /// Preferences and unfinished work, such as a draft. Study evidence belongs in observations.
+    func setting(_ key: String) throws -> Data?
+    /// `nil` removes the setting.
+    func saveSetting(_ key: String, _ value: Data?) throws
+    /// One conversation, oldest first.
+    func messages(in conversationID: String) throws -> [ChatMessage]
+    /// Appends messages, or replaces the text and status of those whose ID exists.
+    func saveMessages(_ messages: [ChatMessage]) throws
+    /// Permanently removes one conversation.
+    func deleteMessages(in conversationID: String) throws
+}
+
+public struct ChatMessage: Hashable, Sendable, Identifiable {
+    public enum Role: String, Hashable, Sendable { case student, tutor }
+    /// Only `complete` messages are sent back to the tutor as history.
+    public enum Status: String, Hashable, Sendable { case complete, incomplete }
+
+    public var id: String
+    public var conversationID: String
+    public var role: Role
+    public var text: String
+    public var status: Status
+    public var sent: StudyMoment
+
+    public init(
+        id: String, conversationID: String, role: Role, text: String, status: Status = .complete, sent: StudyMoment
+    ) {
+        self.id = id
+        self.conversationID = conversationID
+        self.role = role
+        self.text = text
+        self.status = status
+        self.sent = sent
+    }
 }
 
 public enum StudyStoreError: Error, Equatable {
@@ -46,6 +81,8 @@ public enum StudyStoreError: Error, Equatable {
 public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
     private let lock = NSLock()
     private var state = StudySnapshot()
+    private var settings: [String: Data] = [:]
+    private var messages: [ChatMessage] = []
 
     public init() {}
 
@@ -94,7 +131,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
         }
     }
 
-    public func append(_ observations: [Observation]) throws {
+    public func append(_ observations: [StudyObservation]) throws {
         try write { state in
             for observation in observations {
                 if state.observations.contains(where: { $0.id == observation.id }) {
@@ -134,7 +171,33 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
         }
     }
 
-    public func deleteAll() { write { $0 = StudySnapshot() } }
+    public func deleteAll() {
+        lock.withLock { (state, settings, messages) = (StudySnapshot(), [:], []) }
+    }
+
+    public func setting(_ key: String) -> Data? { lock.withLock { settings[key] } }
+    public func saveSetting(_ key: String, _ value: Data?) { lock.withLock { settings[key] = value } }
+
+    public func messages(in conversationID: String) -> [ChatMessage] {
+        lock.withLock { messages.filter { $0.conversationID == conversationID } }
+    }
+
+    public func saveMessages(_ new: [ChatMessage]) {
+        lock.withLock {
+            for message in new {
+                if let index = messages.firstIndex(where: { $0.id == message.id }) {
+                    messages[index].text = message.text
+                    messages[index].status = message.status
+                } else {
+                    messages.append(message)
+                }
+            }
+        }
+    }
+
+    public func deleteMessages(in conversationID: String) {
+        lock.withLock { messages.removeAll { $0.conversationID == conversationID } }
+    }
 
     private static func requireTopic(_ id: String, in state: StudySnapshot) throws {
         guard state.curriculum.topics.contains(where: { $0.id == id }) else {
