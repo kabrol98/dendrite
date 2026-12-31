@@ -17,7 +17,7 @@ enum Destination: String, CaseIterable, Identifiable {
 /// Which screen and sheet are showing.
 @MainActor @Observable
 final class Navigation {
-    enum Sheet: Identifiable { case log, profile, exams; var id: Self { self } }
+    enum Sheet: Hashable, Identifiable { case log, profile, exams, question(AnsweredQuestion); var id: Self { self } }
     var destination = Destination.today { didSet { (showsTopics, showsPractice) = (false, false) } }
     /// Topic connections, opened from Progress. Choosing any tab closes it.
     private(set) var showsTopics = false
@@ -69,9 +69,25 @@ final class Navigation {
     lazy var practice = PracticeModel(study: study)
     lazy var facts = FactModel(study: study, exams: exams)
 
+    private var chats: [String: QuestionChat] = [:]
+
     init(study: StudyModel, account: AppModel) {
         self.study = study
         self.account = account
+    }
+
+    /// The same one each time, so an answer still arriving when its sheet closes is there on the way back.
+    func chat(about answered: AnsweredQuestion) -> QuestionChat {
+        if let chat = chats[answered.conversationID] { return chat }
+        let chat = QuestionChat(answered, study: study, service: account)
+        chats[answered.conversationID] = chat
+        return chat
+    }
+
+    func cancelReplies() {
+        tutor.cancel()
+        operons.cancel()
+        chats.values.forEach { $0.cancel() }
     }
 }
 
@@ -120,6 +136,7 @@ struct RootView: View {
                 case .log: LogLessonSheet(study: study)
                 case .profile: ProfileSheet(study: study, account: account)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
+                case .question(let answered): QuestionTutorSheet(study: study, account: account, chat: models.chat(about: answered)).environment(navigation)
                 }
             }
             .preferredColorScheme(.light).tint(.evergreen)
@@ -130,7 +147,7 @@ struct RootView: View {
         .alert("Backup restored", isPresented: $study.wasRestored) {} message: { Text("Everything on this iPad now comes from the backup.") }
         .task { await account.load() }
         // Erasing or restoring all data replaces this view, so stop any answer still arriving.
-        .onDisappear { tutor.cancel(); operons.cancel() }
+        .onDisappear { models.cancelReplies() }
         // Midnight, or a new time zone.
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             exams.refresh()
@@ -204,7 +221,8 @@ struct RootView: View {
             }
         case .tutor:
             // Each lesson has its own conversation and ink, so nothing on the page carries over.
-            TutorView(study: study, account: account, tutor: navigation.lesson == .operons ? operons : tutor).id(navigation.lesson)
+            TutorView(study: study, account: account, tutor: navigation.lesson == .operons ? operons : tutor, lessons: [tutor, operons], sessions: practice)
+                .id(navigation.lesson)
         case .recall: RecallView(study: study, structure: structure, code: code, drawing: drawing, facts: facts)
         case .progress: if navigation.showsTopics { TopicsScreen(study: study) } else { ProgressScreen(study: study, facts: facts) }
         }

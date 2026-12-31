@@ -58,7 +58,7 @@ private struct PracticeChooser: View {
         // Worked out once, because a full bank has 139 topics.
         let groups = model.groups, rows = groups.flatMap(\.topics)
         // The student's choice, or the first topic with something to do.
-        let selected = rows.first { $0.id == topicID } ?? rows.first { $0.standing.unused + $0.standing.due > 0 } ?? rows.first
+        let selected = rows.first { $0.id == topicID ?? model.suggestedTopicID } ?? rows.first { $0.standing.unused + $0.standing.due > 0 } ?? rows.first
         Page {
             Button("Today", systemImage: "chevron.left") { navigation.destination = .today }.buttonStyle(.quiet).accessibilityLabel("Back to Today")
             Title("Study session")
@@ -118,7 +118,10 @@ private struct PracticeChooser: View {
             Text("Time pauses when you leave, and you can always finish the question you’re on.").font(.footnote).foregroundStyle(Color.quiet)
             if let selected {
                 let standing = selected.standing
-                if standing.unused == 0 {
+                if standing.unused > 0 {
+                    // The selected topic can be far down the list.
+                    Text(selected.name).font(.body.weight(.semibold)).padding(.top, 4)
+                } else {
                     Text(standing.due > 0
                         ? "You’ve used every new question in \(selected.name). You can review \(questions(standing.due)) you missed."
                         : "You’ve used every new question in \(selected.name)." + (standing.waiting > 0 ? " \(questions(standing.waiting)) you missed can be reviewed tomorrow." : " Nothing needs review."))
@@ -147,6 +150,19 @@ private struct HiddenQuestions: View {
 }
 
 // MARK: Answering
+
+/// Opens the tutor on one answered question. Shows nothing until it has been answered.
+private struct AskButton: View {
+    let model: PracticeModel
+    let questionID: String
+    @Environment(Navigation.self) private var navigation
+
+    var body: some View {
+        if let answered = model.answered(questionID) {
+            Button("Ask \(model.tutorName)", systemImage: "text.bubble") { navigation.sheet = .question(answered) }.buttonStyle(.quiet)
+        }
+    }
+}
 
 private struct QuestionPage: View {
     let model: PracticeModel
@@ -211,6 +227,7 @@ private struct QuestionPage: View {
                     } else if !use.wasHinted {
                         Button("Hint", systemImage: "lightbulb") { model.showHint() }.buttonStyle(.quiet)
                     }
+                    AskButton(model: model, questionID: content.id)
                     Button("Looks wrong", systemImage: "flag") { model.hide(content.id) }.buttonStyle(.quiet)
                         .accessibilityHint("Hides this question and leaves it out of your results. You can bring it back.")
                 }
@@ -345,8 +362,12 @@ struct ReportPage: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityElement(children: .combine)
                     Spacer(minLength: 12)
-                    Button("Looks wrong", systemImage: "flag") { model.hide(item.id) }.buttonStyle(.quiet).fixedSize()
-                        .accessibilityLabel("Looks wrong: \(content.prompt)")
+                    VStack(alignment: .trailing, spacing: 10) {
+                        AskButton(model: model, questionID: item.id).accessibilityLabel("Ask \(model.tutorName): \(content.prompt)")
+                        Button("Looks wrong", systemImage: "flag") { model.hide(item.id) }.buttonStyle(.quiet)
+                            .accessibilityLabel("Looks wrong: \(content.prompt)")
+                    }
+                    .fixedSize()
                 }
             }
         }

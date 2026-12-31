@@ -38,6 +38,8 @@ final class PracticeModel {
     private(set) var session: PracticeSession?
     private(set) var current: QuestionUse? { didSet { rememberPlace() } }
     private(set) var notice: Notice?
+    /// The topic a finished lesson led here for, selected until the student picks another or leaves.
+    private(set) var suggestedTopicID: String?
     /// Moves on when the app returns, so topics show what is due today.
     private(set) var now: StudyMoment
     /// When the time still to be added started. `nil` while the session is off screen.
@@ -78,6 +80,8 @@ final class PracticeModel {
         if let session, session.ended == nil { return "Resume \(name(of: session.topicID))" }
         return "Pick a topic and a time"
     }
+
+    var tutorName: String { study.preferences.tutorName }
 
     func name(of topicID: String) -> String { study.starter?.syllabus.topics.first { $0.id == topicID }?.name ?? "This topic" }
 
@@ -121,6 +125,7 @@ final class PracticeModel {
 
     func disappeared() {
         pause()
+        suggestedTopicID = nil
         isOnScreen = false
     }
 
@@ -138,6 +143,12 @@ final class PracticeModel {
     }
 
     // MARK: Practicing
+
+    /// Opens on the chooser with this topic selected. An open session stays as it is.
+    func suggest(_ topicID: String) {
+        closeReport()
+        if screen == .choosing { suggestedTopicID = topicID }
+    }
 
     func start(_ topicID: String, _ length: PracticeLength) {
         now = study.now()
