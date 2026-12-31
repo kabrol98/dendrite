@@ -16,7 +16,13 @@ extension SQLiteStudyStore {
         bank.questions = try read("bank_questions", question)
         for (id, moment) in try read("bank_flags", flag) { bank.flags[id] = moment }
         bank.sessions = try read("bank_sessions", session)
-        bank.uses = try read("bank_uses", by: "sequence", use)
+        bank.uses = try read("bank_uses", by: "sequence") { row in
+            if let use = use(row) { return use }
+            if let session: String = field(row, "session_id"), let id: String = field(row, "question_id") {
+                bank.unreadableUses[session, default: []].insert(id)
+            }
+            return nil
+        }
         return bank
     }
 
@@ -49,8 +55,9 @@ extension SQLiteStudyStore {
     }
 
     private static func flag(_ row: Row) -> (String, StudyMoment)? {
-        guard let id: String = field(row, "question_id"), let moment = time(row, "flagged") else { return nil }
-        return (id, moment)
+        guard let id: String = field(row, "question_id") else { return nil }
+        // Hiding matters more than when, so a bad time does not bring the question back.
+        return (id, time(row, "flagged") ?? BankSnapshot.unknownTime)
     }
 
     private static func session(_ row: Row) -> PracticeSession? {

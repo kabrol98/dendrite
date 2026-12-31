@@ -27,19 +27,23 @@ final class PracticeModel {
         var hidden: String?
     }
 
+    /// Where to continue after a relaunch when it is not the question shown last, as after Undo.
+    private struct Place: Codable, Equatable { let session, question: String }
+
     private let study: StudyModel
     private let generation: Int
     private(set) var bank: QuestionBank
     private(set) var screen = Screen.choosing
     /// The one in progress, or the one being reported.
     private(set) var session: PracticeSession?
-    private(set) var current: QuestionUse?
+    private(set) var current: QuestionUse? { didSet { rememberPlace() } }
     private(set) var notice: Notice?
     /// Moves on when the app returns, so topics show what is due today.
     private(set) var now: StudyMoment
     /// When the time still to be added started. `nil` while the session is off screen.
     @ObservationIgnored private var runningSince: ContinuousClock.Instant?
     @ObservationIgnored private var isOnScreen = false
+    @ObservationIgnored private var place: Place?
     /// A sheet hides the session, such as Profile.
     @ObservationIgnored var isCovered = false { didSet { if isCovered { pause() } else { refresh() } } }
     /// Measures session time, which a change to the iPad's date or time must not affect.
@@ -53,9 +57,12 @@ final class PracticeModel {
             bank = QuestionBank(BankSnapshot())
             study.saveFailed = true
         }
+        place = study.load(Self.placeKey)
         guard let open = bank.openSession else { return }
         session = open
-        if let last = bank.record.uses.last(where: { $0.sessionID == open.id }), bank.question(last.questionID) != nil {
+        if let use = bank.uses(in: open.id).first(where: { place == Place(session: open.id, question: $0.questionID) }) {
+            (current, screen) = (use, .question)
+        } else if let last = bank.record.uses.last(where: { $0.sessionID == open.id }), bank.question(last.questionID) != nil {
             (current, screen) = (last, .question)
         } else {
             advance()
@@ -246,6 +253,17 @@ final class PracticeModel {
     }
 
     // MARK: Saving
+
+    private static let placeKey = "practice.place"
+
+    /// Not worth an alert if it fails: every answer is saved already, and a relaunch then opens the question shown last.
+    private func rememberPlace() {
+        guard study.generation == generation else { return }
+        let last = bank.record.uses.last { $0.sessionID == session?.id }
+        let new = current.flatMap { $0.questionID == last?.questionID ? nil : Place(session: $0.sessionID, question: $0.questionID) }
+        guard new != place, (try? study.store.saveSetting(Self.placeKey, new.map { try JSONEncoder().encode($0) })) != nil else { return }
+        place = new
+    }
 
     /// Saves the session with its time so far, with one question's use and one to hide when given.
     @discardableResult

@@ -36,7 +36,11 @@ struct BackupView: View {
             } header: { Text("Restore") } footer: {
                 Text("Replaces everything on this iPad with the backup. You can check what’s in it first.")
             }
+            if let note = BackupModel.unreadableNote(model.unreadable, "on this iPad") {
+                Section { Text(note).foregroundStyle(Color.quiet).accessibilityIdentifier("unreadable-records") }
+            }
         }
+        .onAppear { model.countUnreadable() }
         .navigationTitle("Back up and restore").navigationBarTitleDisplayMode(.inline)
         .sheet(item: $model.pending) { RestoreSheet(pending: $0, model: model).tint(.evergreen).preferredColorScheme(.light) }
     }
@@ -94,8 +98,7 @@ private struct RestoreSheet: View {
                         row("Tutor messages", \.messages)
                     }
                 } footer: {
-                    let count = pending.backup.summary.unreadable
-                    if count > 0 { Text("This version of Dendrite can’t read \(count) study session \(count == 1 ? "record" : "records") in the backup. They’re kept, but not shown.") }
+                    if let note = BackupModel.unreadableNote(pending.backup.summary.unreadable, "in the backup") { Text(note) }
                 }
                 Section {
                     Button("Replace everything on this iPad", role: .destructive) { model.restore() }

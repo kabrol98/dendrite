@@ -87,6 +87,11 @@ public struct BankSnapshot: Hashable, Sendable {
     public var uses: [QuestionUse]
     /// Rows left out of the above because this version cannot read them. They stay in the file, and in backups.
     public var unreadable = 0
+    /// Questions by session where that row holds how the question was used. Asking one again there would overwrite the row.
+    public var unreadableUses: [String: Set<String>] = [:]
+
+    /// Stands in for the time of a flag whose own cannot be read. The question stays hidden.
+    public static let unknownTime = StudyMoment(millisecondsSince1970: 0, timeZoneID: "GMT", localDay: LocalDay("1970-01-01")!)
 
     public init(
         questions: [BankQuestion] = [], flags: [String: StudyMoment] = [:], sessions: [PracticeSession] = [],
@@ -187,7 +192,7 @@ public struct QuestionBank: Sendable {
     public func next(in session: PracticeSession, at now: StudyMoment) -> Next {
         // Hiding a question and then undoing it can leave one that was shown and passed over.
         if let passed = uses(in: session.id).first(where: { $0.optionID == nil }) { return .question(byID[passed.questionID]!) }
-        let shown = Set(record.uses.filter { $0.sessionID == session.id }.map(\.questionID))
+        let shown = Set(record.uses.filter { $0.sessionID == session.id }.map(\.questionID)).union(record.unreadableUses[session.id] ?? [])
         var unused: [BankQuestion] = [], due: [(question: BankQuestion, missed: Int64)] = []
         for question in questions where question.topicID == session.topicID && !shown.contains(question.id) {
             switch status(question) {

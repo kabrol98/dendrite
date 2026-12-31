@@ -202,8 +202,9 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         ("UPDATE bank_uses SET used_day = 'today' WHERE question_id = 'q1'", 1),
         ("UPDATE bank_uses SET used_ms = 253402300800000 WHERE question_id = 'q1'", 1),
         ("UPDATE bank_uses SET used_ms = -62135596800001 WHERE question_id = 'q1'", 1),
-        ("UPDATE bank_flags SET flagged_ms = 'soon'", 1),
-        ("UPDATE bank_flags SET flagged_ms = 9223372036854775807", 1),
+        // The question can still be told, so it stays hidden and nothing is missing.
+        ("UPDATE bank_flags SET flagged_ms = 'soon'", 0),
+        ("UPDATE bank_flags SET flagged_ms = 9223372036854775807, flagged_day = 'today'", 0),
     ]) func anUnreadableBankRowIsKeptAndCounted(_ sql: String, _ count: Int) throws {
         try fill(live)
         let before = try contents(live)
@@ -211,7 +212,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         let damaged = try contents(live)
         #expect(damaged != before)
         let bank = try live.bank()
-        #expect(bank.unreadable == count)
+        #expect(bank.unreadable == count && bank.flags.keys.sorted() == ["q2"])
         try live.writeBackup(to: file)
         #expect(try read().summary.unreadable == count)
         try live.replaceEverything(with: read())
