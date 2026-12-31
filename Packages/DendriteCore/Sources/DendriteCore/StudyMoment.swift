@@ -19,7 +19,8 @@ public struct LocalDay: Hashable, Comparable, Sendable, CustomStringConvertible 
     /// Parses `yyyy-MM-dd`, rejecting dates that do not exist.
     public init?(_ text: String) {
         let parts = text.split(separator: "-", omittingEmptySubsequences: false).compactMap { Int($0) }
-        guard parts.count == 3,
+        // A longer year could overflow below.
+        guard text.utf8.count == 10, parts.count == 3,
               let date = Self.utcCalendar.date(
                 from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
         else { return nil }

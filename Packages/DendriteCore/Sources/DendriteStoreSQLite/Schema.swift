@@ -6,6 +6,26 @@ enum Schema {
     static let v2 = "v2-review-cards"
     static let v3 = "v3-settings-messages"
 
+    /// Every table a restore copies, parents first, with the order its rows must keep.
+    /// `sequence` is left out: the live file numbers the rows again.
+    static let contents: [(table: String, columns: [String], order: String)] = [
+        ("topics", ["id", "position", "aliases", "section_tags"], "position"),
+        ("edges", ["from_id", "predicate", "to_id", "position"], "position"),
+        ("review_cards", ["id", "topic_id", "direction", "skill"], "rowid"),
+        ("study_events", [
+            "id", "topic_id", "source", "kind", "occurred_ms", "occurred_zone", "occurred_day", "recorded_ms",
+            "recorded_zone", "recorded_day", "corrects_id", "drawing_item_id", "drawing_grade",
+        ], "sequence"),
+        ("attempts", [
+            "event_id", "item_id", "card_id", "skill", "format", "response", "option_id", "is_correct", "assistance",
+            "confidence",
+        ], "rowid"),
+        ("settings", ["key", "value"], "rowid"),
+        ("messages", [
+            "id", "conversation_id", "role", "text", "status", "sent_ms", "sent_zone", "sent_day",
+        ], "sequence"),
+    ]
+
     static let migrator: DatabaseMigrator = {
         var migrator = DatabaseMigrator()
         migrator.registerMigration(v1) { db in

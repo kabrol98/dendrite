@@ -116,16 +116,19 @@ private struct InkCanvas: UIViewRepresentable {
         private let controller: InkController
         private let study: StudyModel
         private let key: String
+        private let generation: Int
 
         init(_ controller: InkController, _ study: StudyModel, _ key: String) {
             self.controller = controller
             self.study = study
             self.key = key
+            generation = study.generation
         }
 
         func canvasViewDrawingDidChange(_ canvas: PKCanvasView) {
             let empty = canvas.drawing.strokes.isEmpty
-            study.save(key, empty ? nil : canvas.drawing.dataRepresentation())
+            // PencilKit can report a stroke late, after all data was erased or restored.
+            if study.generation == generation { study.save(key, empty ? nil : canvas.drawing.dataRepresentation()) }
             controller.isEmpty = empty
             controller.canUndo = canvas.undoManager?.canUndo ?? false
         }

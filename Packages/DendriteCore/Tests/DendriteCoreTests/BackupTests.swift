@@ -1,0 +1,222 @@
+import DendriteCore
+import Foundation
+import GRDB
+import Testing
+@testable import DendriteStoreSQLite
+
+private let messages = [
+    ChatMessage(id: "z", conversationID: "c", role: .student, text: "Why? 🧬", sent: noon(5)),
+    ChatMessage(id: "y", conversationID: "c", role: .tutor, text: "Because", status: .incomplete, sent: noon(5, 1)),
+    ChatMessage(id: "x", conversationID: "d", role: .student, text: "PRIVATE-TEXT", sent: noon(5, 2)),
+]
+private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
+
+@Suite struct BackupTests {
+    let folder: TemporaryDatabase
+    let live: SQLiteStudyStore
+    var file: URL { folder.directory.appending(path: "saved.backup") }
+    var work: URL { folder.directory.appending(path: "work") }
+
+    init() throws {
+        folder = try TemporaryDatabase()
+        live = try SQLiteStudyStore(path: folder.path)
+    }
+
+    private func fill(_ store: SQLiteStudyStore) throws {
+        try seed(store)
+        try store.append(everyKind)
+        try store.append([attempt("c2", card: "f", hinted, noon(3), corrects: "c")])
+        try store.saveSetting("ink.draw", ink)
+        try store.saveSetting("draft", Data("half a thought".utf8))
+        try store.saveMessages(messages)
+    }
+
+    /// Everything a student could notice changing.
+    private func contents(_ store: SQLiteStudyStore) throws -> [[Row]] {
+        try store.database.read { db in
+            try Schema.contents.map { try Row.fetchAll(db, sql: "SELECT \($0.columns.joined(separator: ", ")) FROM \($0.table) ORDER BY \($0.order)") }
+        }
+    }
+
+    private func read() throws -> StudyBackup { try StudyBackup(reading: file, in: work) }
+
+    private func edit(_ sql: String, foreignKeys: Bool = true) throws {
+        var configuration = Configuration()
+        configuration.foreignKeysEnabled = foreignKeys
+        let queue = try DatabaseQueue(path: file.path(percentEncoded: false), configuration: configuration)
+        try queue.write { try $0.execute(sql: sql) }
+        try queue.close()
+    }
+
+    private func expectNothingLeftBehind() throws {
+        #expect(try FileManager.default.contentsOfDirectory(atPath: work.path(percentEncoded: false)).isEmpty)
+    }
+
+    @Test func aRoundTripKeepsEverythingInOrder() throws {
+        try fill(live)
+        try live.writeBackup(to: file)
+        let clean = try SQLiteStudyStore(path: folder.directory.appending(path: "clean.sqlite").path(percentEncoded: false))
+        do {
+            let backup = try read()
+            #expect(backup.summary == StudySummary(
+                lessons: 0, answers: 2, drawings: 1, messages: 3, latestActivity: noon(5, 2)))
+            try clean.replaceEverything(with: backup)
+        }
+        #expect(try clean.snapshot() == live.snapshot() && clean.setting("ink.draw") == ink)
+        #expect(try clean.messages(in: "c") == Array(messages.prefix(2)) && contents(clean) == contents(live))
+        try clean.append([exposure("next", "translation", noon(6))])
+        #expect(try clean.snapshot().observations.last?.id == "next")
+        try expectNothingLeftBehind()
+    }
+
+    @Test func aRestoreReplacesAndNeverMerges() throws {
+        try live.writeBackup(to: file)
+        try fill(live)
+        try live.replaceEverything(with: read())
+        #expect(try live.snapshot() == StudySnapshot() && live.setting("draft") == nil && live.messages(in: "c").isEmpty)
+        #expect(try Data(contentsOf: URL(filePath: folder.path)).range(of: Data("PRIVATE-TEXT".utf8)) == nil)
+    }
+
+    @Test func laterChangesDoNotReachTheFile() throws {
+        try fill(live)
+        try live.deleteMessages(in: "d")
+        try live.writeBackup(to: file)
+        let (bytes, before) = (try Data(contentsOf: file), try contents(live))
+        #expect(bytes.range(of: Data("PRIVATE-TEXT".utf8)) == nil, "deleted text is not in the backup")
+        try live.append([exposure("later", "translation", noon(6))])
+        try live.saveSetting("draft", nil)
+        #expect(try Data(contentsOf: file) == bytes)
+        let backup = try read()
+        #expect(try contents(backup.store) == before && Data(contentsOf: file) == bytes)
+    }
+
+    @Test func conversationsCanBeLeftOut() throws {
+        try fill(live)
+        try live.writeBackup(to: file, includingConversations: false)
+        let backup = try read()
+        #expect(try backup.summary.messages == 0 && live.messages(in: "c").count == 2)
+        #expect(try Data(contentsOf: file).range(of: Data("PRIVATE-TEXT".utf8)) == nil)
+        #expect(try backup.store.setting("draft") != nil)
+    }
+
+    @Test(arguments: [Schema.v1, Schema.v2]) func anOlderBackupIsMigrated(_ version: String) throws {
+        let old = try DatabaseQueue(path: file.path(percentEncoded: false))
+        try Schema.migrator.migrate(old, upTo: version)
+        try old.close()
+        try edit("""
+            INSERT INTO topics VALUES ('amino_acids', 0, '["AAs"]', '[]');
+            INSERT INTO study_events (id, topic_id, source, kind, occurred_ms, occurred_zone, occurred_day,
+                recorded_ms, recorded_zone, recorded_day)
+            VALUES ('old', 'amino_acids', 'practice', 'attempt', 1796144400000, 'America/New_York', '2026-12-01',
+                1796144400000, 'America/New_York', '2026-12-01');
+            INSERT INTO attempts (event_id, item_id, skill, format, response, option_id, is_correct, assistance)
+            VALUES ('old', 'q', 'recall', 'choice', 'answered', 'no', 0, 'none');
+            """)
+        let bytes = try Data(contentsOf: file)
+        try fill(live)
+        try live.replaceEverything(with: read())
+        #expect(try live.snapshot().observations == [attempt("old", wrong, noon(1))] && live.messages(in: "c").isEmpty)
+        #expect(try Data(contentsOf: file) == bytes, "the chosen file is not migrated in place")
+    }
+
+    @Test func aNewerBackupIsRefused() throws {
+        try live.writeBackup(to: file)
+        try edit("INSERT INTO grdb_migrations VALUES ('v99-future'); CREATE TABLE future (id TEXT)")
+        #expect(throws: BackupError.newerVersion) { try read() }
+        try expectNothingLeftBehind()
+    }
+
+    @Test func otherAndBrokenFilesAreRefused() throws {
+        try fill(live)
+        try live.writeBackup(to: file)
+        let whole = try Data(contentsOf: file)
+        var broken = [Data(), Data("not a database".utf8), Data((0..<9000).map { _ in UInt8.random(in: 0...255) })]
+        broken += [50, 1000, 4096, whole.count / 2, whole.count - 4096, whole.count - 1].map { Data(whole.prefix($0)) }
+        for data in broken {
+            try data.write(to: file)
+            #expect(throws: BackupError.damaged, "\(data.count) bytes") { try read() }
+        }
+        try FileManager.default.removeItem(at: file)
+        #expect(throws: BackupError.unavailable) { try read() }
+        try edit("CREATE TABLE topics (id TEXT)")
+        #expect(throws: BackupError.damaged) { try read() }
+        try edit("CREATE TABLE grdb_migrations (identifier TEXT NOT NULL PRIMARY KEY); INSERT INTO grdb_migrations VALUES ('other')")
+        #expect(throws: BackupError.damaged) { try read() }
+        try whole.write(to: file)
+        #expect(throws: BackupError.tooLarge) { try StudyBackup(reading: file, in: work, maximumBytes: whole.count - 1) }
+        try expectNothingLeftBehind()
+    }
+
+    @Test(arguments: [
+        "CREATE TRIGGER t AFTER INSERT ON study_events BEGIN DELETE FROM settings; END",
+        "CREATE VIEW extra AS SELECT 1",
+        "CREATE TABLE extra (id TEXT)",
+        "DROP TABLE edges; CREATE VIEW edges AS SELECT 'a' AS from_id, 'b' AS predicate, 'c' AS to_id, 0 AS position",
+        "ALTER TABLE settings ADD COLUMN extra TEXT AS (hex(value))",
+        "DELETE FROM grdb_migrations WHERE identifier = 'v2-review-cards'",
+        "UPDATE study_events SET source = 'invented' WHERE id = 'h'",
+        "UPDATE study_events SET occurred_day = '9223372036854775807-01-01' WHERE id = 'h'",
+        "UPDATE study_events SET occurred_ms = 'soon' WHERE id = 'h'",
+        "UPDATE study_events SET occurred_ms = 9223372036854775807 WHERE id = 'h'",
+        "UPDATE study_events SET topic_id = 'nowhere' WHERE id = 'h'",
+        "UPDATE study_events SET corrects_id = NULL WHERE id = 'x'",
+        "UPDATE study_events SET corrects_id = 'c2' WHERE id = 'a'",
+        "DELETE FROM attempts WHERE event_id = 'h'",
+        "UPDATE attempts SET is_correct = 'maybe'",
+        "UPDATE attempts SET confidence = 'total' WHERE event_id = 'a'",
+        "UPDATE topics SET aliases = '{'",
+        "UPDATE review_cards SET direction = 'sideways'",
+        "UPDATE settings SET value = 'text'",
+        "UPDATE messages SET role = 'system' WHERE id = 'x'",
+        "UPDATE messages SET sent_day = 'today' WHERE id = 'x'",
+        "UPDATE messages SET text = x'ff00' WHERE id = 'x'",
+    ]) func aCraftedFileIsRefused(_ sql: String) throws {
+        try fill(live)
+        try live.writeBackup(to: file)
+        try edit(sql, foreignKeys: false)
+        #expect(throws: BackupError.damaged) { try read() }
+        try expectNothingLeftBehind()
+    }
+
+    /// The last message fails after every other row was replaced.
+    @Test func aFailurePartwayLeavesTheLiveDataIntact() throws {
+        try fill(live)
+        try live.writeBackup(to: file)
+        try live.deleteAll()
+        try seed(live)
+        try live.append([exposure("mine", "translation", noon(7))])
+        try live.saveSetting("draft", Data("mine".utf8))
+        try live.database.write {
+            try $0.execute(sql: "CREATE TRIGGER fail BEFORE INSERT ON messages WHEN NEW.id = 'x' BEGIN SELECT RAISE(ABORT, 'boom'); END")
+        }
+        let before = try contents(live)
+        #expect(throws: DatabaseError.self) { try live.replaceEverything(with: read()) }
+        #expect(try contents(live) == before)
+        try live.append([exposure("still works", "translation", noon(8))])
+    }
+
+    /// A migration that adds a table or column must also add it to `Schema.contents`.
+    @Test func aRestoreCopiesEveryColumn() throws {
+        try live.database.read { db in
+            let tables = try String.fetchSet(db, sql: "SELECT name FROM sqlite_master WHERE type = 'table' AND name != 'grdb_migrations'")
+            #expect(tables == Set(Schema.contents.map(\.table)))
+            for (table, columns, _) in Schema.contents {
+                #expect(try Set(db.columns(in: table).map(\.name)).subtracting(["sequence"]) == Set(columns))
+            }
+        }
+    }
+
+    /// The swap runs on the main thread, so it must stay short after a year of heavy use.
+    @Test func aLargeHistoryIsSwappedQuickly() throws {
+        try seed(live)
+        try live.append((0..<20_000).map { attempt("n\($0)", item: "item \($0)", card: "f", right, noon(1)) })
+        try live.saveMessages((0..<5_000).map {
+            ChatMessage(id: "m\($0)", conversationID: "c", role: .tutor, text: String(repeating: "word ", count: 200), sent: noon(2))
+        })
+        try live.writeBackup(to: file)
+        let backup = try read()
+        let time = try ContinuousClock().measure { try live.replaceEverything(with: backup) }
+        print("Swapped 25,000 records in \(time)")
+        #expect(time < .seconds(5) && backup.summary.answers == 20_000)
+    }
+}

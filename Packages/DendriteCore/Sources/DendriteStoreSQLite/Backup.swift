@@ -1,0 +1,207 @@
+import DendriteCore
+import Foundation
+import GRDB
+
+public enum BackupError: Error, Equatable {
+    /// Not a Dendrite backup, or not a whole one.
+    case damaged
+    case newerVersion
+    case tooLarge
+    /// The file could not be read, or there was no room to work on it.
+    case unavailable
+}
+
+/// What a store holds, for the student to compare before replacing it.
+public struct StudySummary: Hashable, Sendable {
+    public var lessons = 0
+    /// Scored answers, with or without help. Skips and reveals are not answers.
+    public var answers = 0
+    public var drawings = 0
+    public var messages = 0
+    public var latestActivity: StudyMoment?
+}
+
+/// A private folder that is deleted with its owner.
+public final class TemporaryFolder: Sendable {
+    public let url: URL
+
+    public init(in parent: URL) throws {
+        url = parent.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(
+            at: url, withIntermediateDirectories: true,
+            attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
+    }
+
+    deinit { try? FileManager.default.removeItem(at: url) }
+}
+
+/// A checked and migrated private copy of a backup file. The chosen file is only read.
+public final class StudyBackup: Sendable {
+    /// Whether a backup holds tutor conversations. Drafts are always kept.
+    public static let includesConversations = true
+    public static let maximumBytes = 200 << 20
+
+    /// Closed when the backup is released.
+    public let store: SQLiteStudyStore
+    public let summary: StudySummary
+    private let folder: TemporaryFolder
+
+    public init(reading file: URL, in parent: URL, maximumBytes: Int = maximumBytes) throws(BackupError) {
+        do {
+            folder = try TemporaryFolder(in: parent)
+            let copy = folder.url.appending(path: "backup.sqlite")
+            let bytes = try Self.copy(file, to: copy, maximumBytes: maximumBytes)
+            store = try SQLiteStudyStore(untrusted: copy.path(percentEncoded: false), bytes: bytes)
+            summary = try store.summary()
+        } catch let error as BackupError {
+            throw error
+        } catch StudyStoreError.newerSchema {
+            throw .newerVersion
+        } catch let error as DatabaseError where [.SQLITE_FULL, .SQLITE_CANTOPEN].contains(error.resultCode) {
+            throw .unavailable
+        } catch is CocoaError {
+            throw .unavailable
+        } catch {
+            throw .damaged
+        }
+    }
+
+    // SQLite complains if a file is deleted while open.
+    deinit { store.close() }
+
+    /// Copies bytes only, so the original's permissions and attributes stay behind and the limit always holds.
+    private static func copy(_ file: URL, to copy: URL, maximumBytes: Int) throws -> Int {
+        let input = try FileHandle(forReadingFrom: file)
+        defer { try? input.close() }
+        try Data().write(to: copy)
+        let output = try FileHandle(forWritingTo: copy)
+        defer { try? output.close() }
+        var total = 0
+        while let data = try input.read(upToCount: 1 << 20), !data.isEmpty {
+            total += data.count
+            guard total <= maximumBytes else { throw BackupError.tooLarge }
+            try output.write(contentsOf: data)
+        }
+        return total
+    }
+}
+
+extension SQLiteStudyStore {
+    /// Writes a compact copy without deleted content, then checks that it can be restored.
+    public func writeBackup(to file: URL, includingConversations: Bool = StudyBackup.includesConversations) throws {
+        let path = file.path(percentEncoded: false)
+        try database.vacuum(into: path)
+        if !includingConversations {
+            let copy = try DatabaseQueue(path: path)
+            try copy.write { try $0.execute(sql: "DELETE FROM messages") }
+            try copy.vacuum()
+            try copy.close()
+        }
+        _ = try StudyBackup(reading: file, in: file.deletingLastPathComponent())
+    }
+
+    /// Replaces everything in one transaction. Only known columns are copied, so nothing else in the file gets in.
+    public func replaceEverything(with backup: StudyBackup) throws {
+        try database.write { db in
+            try Self.deleteEverything(db)
+            try backup.store.database.read { source in
+                for (table, columns, order) in Schema.contents {
+                    let names = columns.joined(separator: ", ")
+                    let insert = try db.makeStatement(sql: """
+                        INSERT INTO \(table) (\(names)) VALUES (\(columns.map { _ in "?" }.joined(separator: ", ")))
+                        """)
+                    let rows = try Row.fetchCursor(source, sql: "SELECT \(names) FROM \(table) ORDER BY \(order)")
+                    while let row = try rows.next() {
+                        try insert.execute(arguments: StatementArguments(row.databaseValues))
+                    }
+                }
+            }
+        }
+    }
+
+    public func summary() throws -> StudySummary {
+        let (snapshot, messages) = try database.read { db in
+            (try Self.snapshot(db), try Row.fetchAll(db, sql: "SELECT * FROM messages").map(Self.message))
+        }
+        var summary = StudySummary(messages: messages.count)
+        for entry in StudyHistory(snapshot.observations).entries {
+            switch entry.observation.body {
+            case .exposure: summary.lessons += 1
+            case .drawingSelfGrade: summary.drawings += 1
+            case .attempt(let attempt): if case .answered = attempt.response { summary.answers += 1 }
+            case .retraction: break
+            }
+        }
+        summary.latestActivity = (snapshot.observations.map(\.recorded) + messages.map(\.sent))
+            .max { $0.millisecondsSince1970 < $1.millisecondsSince1970 }
+        return summary
+    }
+
+    /// Opens a file that anyone may have made. Its structure is checked before its contents are used.
+    fileprivate convenience init(untrusted path: String, bytes: Int) throws {
+        var configuration = Configuration()
+        configuration.prepareDatabase { db in
+            try db.execute(sql: "PRAGMA trusted_schema = OFF; PRAGMA cell_size_check = ON; PRAGMA mmap_size = 0")
+        }
+        let database = try DatabaseQueue(path: path, configuration: configuration)
+        do {
+            // SQLite can overlook a few bytes missing from the end.
+            guard try database.read({ try Int.fetchOne($0, sql: "SELECT page_count * page_size FROM pragma_page_count, pragma_page_size") }) == bytes else {
+                throw BackupError.damaged
+            }
+            try database.read(Self.checkStructure)
+            try self.init(migrating: database)
+            try database.read(Self.checkContents)
+        } catch {
+            try? database.close()
+            throw error
+        }
+    }
+
+    private static func checkStructure(_ db: Database) throws {
+        guard try Int.fetchOne(db, sql: """
+            SELECT count(*) FROM sqlite_master WHERE name = 'grdb_migrations' AND type = 'table' AND rootpage > 0
+            """) == 1 else { throw BackupError.damaged }
+        let applied = try Schema.migrator.appliedIdentifiers(db)
+        guard applied.contains(Schema.v1) else { throw BackupError.damaged }
+        guard try !Schema.migrator.hasBeenSuperseded(db) else { throw BackupError.newerVersion }
+
+        // It must have exactly the tables and columns this app makes: no views, triggers or computed columns.
+        let expected = try DatabaseQueue()
+        try Schema.migrator.migrate(expected, upTo: Schema.migrator.migrations.last(where: applied.contains)!)
+        let tables = try expected.read { try String.fetchAll($0, sql: "SELECT name FROM sqlite_master WHERE type = 'table'") }
+        let checks = ["SELECT type, name, tbl_name, rootpage > 0 FROM sqlite_master"] + tables.map {
+            "SELECT name, type, \"notnull\", pk, hidden FROM pragma_table_xinfo('\($0)')"
+        }
+        for sql in checks {
+            guard try Row.fetchSet(db, sql: sql) == expected.read({ try Row.fetchSet($0, sql: sql) }) else {
+                throw BackupError.damaged
+            }
+        }
+        guard try String.fetchAll(db, sql: "PRAGMA integrity_check(1)") == ["ok"] else { throw BackupError.damaged }
+        try db.checkForeignKeys()
+    }
+
+    /// SQLite lets any column hold any type, and reading a record assumes the declared one.
+    private static func checkContents(_ db: Database) throws {
+        for (table, _, _) in Schema.contents {
+            let wrong = try Row.fetchAll(db, sql: "SELECT name, type, \"notnull\" OR pk AS required FROM pragma_table_xinfo(?)", arguments: [table])
+                .map { row in
+                    let name: String = row["name"], type: String = row["type"], required: Bool = row["required"]
+                    return "typeof(\(name)) NOT IN ('\(type.lowercased())'\(required ? "" : ", 'null'"))"
+                }
+            guard try !Bool.fetchOne(db, sql: "SELECT EXISTS(SELECT 1 FROM \(table) WHERE \(wrong.joined(separator: " OR ")))")! else {
+                throw BackupError.damaged
+            }
+        }
+        // Rules the app keeps when writing. Times must fall in the years 1 to 9999.
+        let years = "BETWEEN -62135596800000 AND 253402300799999"
+        guard try !Bool.fetchOne(db, sql: """
+            SELECT EXISTS(SELECT 1 FROM study_events WHERE kind = 'retraction' AND corrects_id IS NULL)
+                OR EXISTS(SELECT 1 FROM study_events e JOIN study_events target ON target.id = e.corrects_id
+                    WHERE target.sequence >= e.sequence)
+                OR EXISTS(SELECT 1 FROM study_events WHERE occurred_ms NOT \(years) OR recorded_ms NOT \(years))
+                OR EXISTS(SELECT 1 FROM messages WHERE sent_ms NOT \(years))
+            """)! else { throw BackupError.damaged }
+    }
+}

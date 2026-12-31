@@ -27,7 +27,7 @@ final class TutorModel {
     /// JPEG chosen for the next message. Held in memory only and discarded after sending.
     var screenshot: Data?
     @ObservationIgnored private(set) var task: Task<Void, Never>?
-    /// Erasing all data ends this model. Anything still arriving must not be saved again.
+    /// Erasing or restoring all data ends this model. Anything still arriving must not be saved again.
     @ObservationIgnored private let generation: Int
     private var wasErased: Bool { study.generation != generation }
 

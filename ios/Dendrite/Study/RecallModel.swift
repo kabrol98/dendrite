@@ -95,13 +95,17 @@ final class DrawingModel {
     private(set) var aminoAcid: AminoAcidDeck.AminoAcid?
     private(set) var isRevealed = false
     /// What is left in this round, saved so a relaunch resumes it.
-    private var queue: [AminoAcidDeck.AminoAcid] { didSet { study.save(Self.roundKey, queue.map(\.id)) } }
+    private var queue: [AminoAcidDeck.AminoAcid] {
+        didSet { if study.generation == generation { study.save(Self.roundKey, queue.map(\.id)) } }
+    }
+    private let generation: Int
     private static let roundKey = "draw.round"
     /// Changes with every rating, so the pad starts blank even when the same amino acid comes back at once.
     private(set) var attempt = 0
 
     init(study: StudyModel) {
         self.study = study
+        generation = study.generation
         if let saved: [String] = study.load(Self.roundKey) {
             queue = saved.compactMap(study.deck.aminoAcid)
         } else {
