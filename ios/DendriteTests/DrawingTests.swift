@@ -452,4 +452,8 @@ private final class FailingStore: StudyStore, @unchecked Sendable {
         try store.saveSession(session, use: use, hiding: flag)
     }
     func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws { try store.setFlag(questionID, flagged) }
+    func facts() throws -> FactRecord { store.facts() }
+    func append(_ review: FactReview) throws { try store.append(review) }
+    func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws { try store.setClaimed(isClaimed, reviewID) }
+    func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) throws { store.setMark(mark, cardID, moment) }
 }

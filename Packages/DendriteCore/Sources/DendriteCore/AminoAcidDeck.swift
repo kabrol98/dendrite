@@ -139,7 +139,7 @@ public struct AminoAcidDeck: Sendable {
                 let name = answer.lowercased()
                 let isAcid = name.hasSuffix(suffix)
                 if saysAcid, !isAcid { continue }
-                let distance = Self.edits(word, isAcid ? String(name.dropLast(suffix.count)) : name)
+                let distance = edits(word, isAcid ? String(name.dropLast(suffix.count)) : name)
                 if distance < closest?.distance ?? .max {
                     (closest, isTied) = ((acid, answer, distance), false)
                 } else if distance == closest?.distance, acid.id != closest?.acid.id {
@@ -154,23 +154,6 @@ public struct AminoAcidDeck: Sendable {
 
     /// Real molecules whose names are a small typo away from an amino acid's.
     private static let otherMolecules: Set = ["cystine", "phenylamine"]
-
-    /// Letters to add, remove, change or swap with a neighbor to turn one word into the other.
-    private static func edits(_ a: String, _ b: String) -> Int {
-        let (a, b) = (Array(a), Array(b))
-        guard !a.isEmpty, !b.isEmpty else { return max(a.count, b.count) }
-        var rows = [Array(0...b.count)]
-        for i in 1...a.count {
-            var row = [i]
-            for j in 1...b.count {
-                var best = min(rows[i - 1][j] + 1, row[j - 1] + 1, rows[i - 1][j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1))
-                if i > 1, j > 1, a[i - 1] == b[j - 2], a[i - 2] == b[j - 1] { best = min(best, rows[i - 2][j - 2] + 1) }
-                row.append(best)
-            }
-            rows.append(row)
-        }
-        return rows[a.count][b.count]
-    }
 
     /// The note comparing two amino acids, or any note about `id` if there is none for the pair.
     public func contrast(for id: String, confusedWith other: String? = nil) -> String? {

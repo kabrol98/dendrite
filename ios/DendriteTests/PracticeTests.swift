@@ -373,8 +373,8 @@ import Testing
         try edit("UPDATE bank_uses SET option_id = 'e'")
         backup.countUnreadable()
         #expect(backup.unreadable == 1 && !study.saveFailed)
-        #expect(BackupModel.unreadableNote(1, "on this iPad") == "This version of Dendrite can’t read 1 study session record on this iPad. It’s kept, but not shown. Everything else works as usual.")
-        #expect(BackupModel.unreadableNote(2, "in the backup")?.contains("2 study session records in the backup. They’re kept") == true)
+        #expect(BackupModel.unreadableNote(1, "on this iPad") == "This version of Dendrite can’t read 1 study record on this iPad. It’s kept, but not shown. Everything else works as usual.")
+        #expect(BackupModel.unreadableNote(2, "in the backup")?.contains("2 study records in the backup. They’re kept") == true)
 
         // Going on with the open session leaves that row as it was.
         let resumed = try launch()
@@ -489,7 +489,7 @@ import Testing
         #expect(restored.screen == .question && restored.current == model.current && restored.bank.hidden.count == 1)
     }
 
-    /// A file from before the question bank: version 3, made by taking version 4 away.
+    /// A file from before the question bank: version 3, made by taking versions 4 and 5 away.
     @Test func aBackupFromBeforeTheBankRestoresAndGetsTheQuestions() async throws {
         let file = folder.appending(path: "old backup")
         do {
@@ -499,8 +499,8 @@ import Testing
             defer { sqlite3_close(database) }
             try #require(sqlite3_open(file.path(percentEncoded: false), &database) == SQLITE_OK)
             try #require(sqlite3_exec(database, """
-                DROP TABLE bank_uses; DROP TABLE bank_flags; DROP TABLE bank_sessions; DROP TABLE bank_questions;
-                DELETE FROM grdb_migrations WHERE identifier = 'v4-question-bank';
+                DROP TABLE fact_reviews; DROP TABLE fact_marks; DROP TABLE bank_uses; DROP TABLE bank_flags; DROP TABLE bank_sessions; DROP TABLE bank_questions;
+                DELETE FROM grdb_migrations WHERE identifier IN ('v4-question-bank', 'v5-fact-cards');
                 """, nil, nil, nil) == SQLITE_OK)
         }
         let study = try study()

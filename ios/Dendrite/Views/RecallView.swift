@@ -6,10 +6,14 @@ struct RecallView: View {
     let structure: RecallModel
     let code: RecallModel
     let drawing: DrawingModel
+    let facts: FactModel
     @Environment(Navigation.self) private var navigation
 
+    private var showsFacts: Bool { navigation.showsFacts && facts.hasCards }
+
     private var count: String {
-        switch navigation.exercise {
+        if showsFacts { return facts.summary }
+        return switch navigation.exercise {
         case .structure: "\(structure.remaining) remaining"
         case .code: "\(code.remaining) remaining"
         case .drawing: drawing.status
@@ -25,16 +29,24 @@ struct RecallView: View {
             VStack(alignment: .leading, spacing: 20) {
                 Flow(spacing: 8) {
                     ForEach(AminoAcidDeck.Exercise.allCases, id: \.self) { exercise in
-                        let isSelected = navigation.exercise == exercise
-                        Button(exercise.title) { navigation.exercise = exercise }
+                        let isSelected = !showsFacts && navigation.exercise == exercise
+                        Button(exercise.title) { navigation.practice(exercise) }
                             .buttonStyle(.quiet(selected: isSelected))
                             .accessibilityAddTraits(isSelected ? .isSelected : [])
                     }
+                    if facts.hasCards {
+                        Button("Fact cards") { navigation.practiceFacts() }.buttonStyle(.quiet(selected: showsFacts))
+                            .accessibilityAddTraits(showsFacts ? .isSelected : [])
+                    }
                 }
-                switch navigation.exercise {
-                case .structure: TypedExercise(model: structure).id("structure")
-                case .code: TypedExercise(model: code).id("code")
-                case .drawing: DrawingExercise(study: study, model: drawing)
+                if showsFacts {
+                    FactExercise(model: facts)
+                } else {
+                    switch navigation.exercise {
+                    case .structure: TypedExercise(model: structure).id("structure")
+                    case .code: TypedExercise(model: code).id("code")
+                    case .drawing: DrawingExercise(study: study, model: drawing)
+                    }
                 }
             }
             .card()

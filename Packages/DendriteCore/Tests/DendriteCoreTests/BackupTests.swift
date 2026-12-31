@@ -30,6 +30,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         try store.saveSetting("draft", Data("half a thought".utf8))
         try store.saveMessages(messages)
         try fillBank(store)
+        try fillFacts(store)
     }
 
     /// Everything a student could notice changing.
@@ -60,12 +61,13 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         do {
             let backup = try read()
             #expect(backup.summary == StudySummary(
-                lessons: 0, answers: 4, drawings: 1, messages: 3, latestActivity: noon(6, 5)))
+                lessons: 0, answers: 5, drawings: 1, ratings: 1, messages: 3, latestActivity: noon(7, 5)))
             try clean.replaceEverything(with: backup)
         }
         #expect(try clean.snapshot() == live.snapshot() && clean.setting("ink.draw") == ink)
         #expect(try clean.messages(in: "c") == Array(messages.prefix(2)) && contents(clean) == contents(live))
         #expect(try clean.bank() == live.bank() && clean.bank().flags.count == 1 && clean.bank().uses.count == 3)
+        #expect(try clean.facts() == live.facts() && clean.facts().reviews.count == 3)
         try clean.append([exposure("next", "translation", noon(6))])
         #expect(try clean.snapshot().observations.last?.id == "next")
         try expectNothingLeftBehind()
@@ -102,7 +104,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         #expect(try backup.store.setting("draft") != nil)
     }
 
-    @Test(arguments: [Schema.v1, Schema.v2, Schema.v3]) func anOlderBackupIsMigrated(_ version: String) throws {
+    @Test(arguments: [Schema.v1, Schema.v2, Schema.v3, Schema.v4]) func anOlderBackupIsMigrated(_ version: String) throws {
         let old = try DatabaseQueue(path: file.path(percentEncoded: false))
         try Schema.migrator.migrate(old, upTo: version)
         try old.close()
@@ -120,7 +122,9 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         try live.replaceEverything(with: read())
         #expect(try live.snapshot().observations == [attempt("old", wrong, noon(1))] && live.messages(in: "c").isEmpty)
         #expect(try live.bank() == BankSnapshot(), "it had no bank, so the restored iPad starts one afresh")
+        #expect(try live.facts() == FactRecord())
         try fillBank(live)
+        try fillFacts(live)
         #expect(try Data(contentsOf: file) == bytes, "the chosen file is not migrated in place")
     }
 

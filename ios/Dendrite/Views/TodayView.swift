@@ -8,6 +8,7 @@ struct TodayView: View {
     let drawing: DrawingModel
     let exams: ExamPlanModel
     let sessions: PracticeModel
+    let facts: FactModel
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
@@ -99,6 +100,10 @@ struct TodayView: View {
             let ready = study.readyCount(.structure)
             row("Amino acid recall", ready == 0 ? "Nothing due · Works offline" : "\(ready) ready · Works offline", "flask", .apricot) { navigation.practice(.structure) }
             Color.line.frame(height: 1)
+            if facts.hasCards {
+                row("Fact cards", [facts.summary + " · Works offline", facts.todayReason].compactMap { $0 }.joined(separator: "\n"), "rectangle.stack", .chosen) { navigation.practiceFacts() }
+                Color.line.frame(height: 1)
+            }
             let (solved, total) = (operons.solvedCount, operons.lesson.steps.count)
             row(operons.lesson.title, (solved == 0 ? "\(total) questions" : "\(solved) of \(total) done") + " · Works offline", "switch.2", .mint) { navigation.open(.operons) }
             Color.line.frame(height: 1)

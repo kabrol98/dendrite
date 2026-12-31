@@ -4,94 +4,71 @@
   "category": "1A",
   "conventions": [
     "Side-chain charge and pKa follow the amino acid deck: free amino acid values, with charge given at pH 7.4 unless the card states another pH.",
-    "Noncompetitive inhibition means equal affinity for the free enzyme and the enzyme-substrate complex, so Km is unchanged. Unequal affinities are called mixed inhibition.",
-    "Enzyme classes follow the current list of seven, which includes translocases."
+    "Enzyme classes are the six in the cited table. A seventh class, translocases, was added later and has no card."
   ],
   "sources": [
-    {"id": "lt_13.01", "title": "Fundamentals of Biochemistry, 13.1: Glycolysis (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/13%3A_Glycolysis_Gluconeogenesis_and_the_Pentose_Phosphate_Pathway/13.01%3A_Glycolysis"},
-    {"id": "lt_14.01", "title": "Fundamentals of Biochemistry, 14.1: Regulation of Metabolic Pathways (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/14%3A_Principles_of_Metabolic_Regulation/14.01%3A_Regulation_of_Metabolic_Pathways"},
-    {"id": "lt_15.04", "title": "Fundamentals of Biochemistry, 15.4: Regulation of Glycolysis (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/15%3A_Glucose_Glycogen_and_Their_Metabolic_Regulation/15.04%3A_Regulation_of_Glycolysis"},
     {"id": "lt_3.01", "title": "Fundamentals of Biochemistry, 3.1: Amino Acids and Peptides (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/03%3A_Amino_Acids_Peptides_and_Proteins/3.01%3A_Amino_Acids_and_Peptides"},
-    {"id": "lt_3.04", "title": "Fundamentals of Biochemistry, 3.4: Analyses of Protein Structure (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/03%3A_Amino_Acids_Peptides_and_Proteins/3.04%3A_Analyses_of_Protein_Structure"},
-    {"id": "lt_4.01", "title": "Fundamentals of Biochemistry, 4.1: Main Chain Conformations (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/04%3A_The_Three-Dimensional_Structure_of_Proteins/4.01%3A_Main_Chain_Conformations"},
     {"id": "lt_4.02", "title": "Fundamentals of Biochemistry, 4.2: Secondary Structure and Loops (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/04%3A_The_Three-Dimensional_Structure_of_Proteins/4.02%3A_Secondary_Structure_and_Loops"},
-    {"id": "lt_4.03", "title": "Fundamentals of Biochemistry, 4.3: Tertiary, Quaternary, and Symmetrical Structures (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/04%3A_The_Three-Dimensional_Structure_of_Proteins/4.03%3A_Tertiary_and_Quaternary_Structures"},
-    {"id": "lt_4.04", "title": "Fundamentals of Biochemistry, 4.4: Secondary Structural Motifs and Domains (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/04%3A_The_Three-Dimensional_Structure_of_Proteins/4.04%3A_Secondary_Structural_Motifs_and_Domains"},
-    {"id": "lt_4.07", "title": "Fundamentals of Biochemistry, 4.7: Fibrillar Proteins (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/04%3A_The_Three-Dimensional_Structure_of_Proteins/4.07%3A_Fibrillar_Proteins"},
-    {"id": "lt_4.08", "title": "Fundamentals of Biochemistry, 4.8: Protein Folding and Unfolding (Denaturation) - Dynamics (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/04%3A_The_Three-Dimensional_Structure_of_Proteins/4.08%3A_Protein_Folding_and_Unfolding_(Denaturation)_-_Dynamics"},
     {"id": "lt_4.09", "title": "Fundamentals of Biochemistry, 4.9: Protein Stability - Thermodynamics (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/04%3A_The_Three-Dimensional_Structure_of_Proteins/4.09%3A_Protein_Stability_-_Thermodynamics"},
-    {"id": "lt_4.10", "title": "Fundamentals of Biochemistry, 4.10: Protein Aggregates - Amyloids, Prions and Intracellular Granules (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/04%3A_The_Three-Dimensional_Structure_of_Proteins/4.10%3A_Protein_Aggregates_-_Amyloids_Prions_and_Intracellular_Granules"},
-    {"id": "lt_5.01", "title": "Fundamentals of Biochemistry, 5.1: Binding - The First Step Towards Protein Function (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/05%3A_Protein_Function/5.01%3A_Binding_-_The_First_Step_Towards_Protein_Function"},
     {"id": "lt_5.03", "title": "Fundamentals of Biochemistry, 5.3: Oxygen-Binding Proteins and Allosterism (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/05%3A_Protein_Function/5.03%3A_Oxygen-Binding_Proteins_and_Allosterism"},
-    {"id": "lt_5.04", "title": "Fundamentals of Biochemistry, 5.4: Other Allosteric Proteins (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/05%3A_Protein_Function/5.04%3A_Other_Allosteric_Proteins"},
-    {"id": "lt_5.05", "title": "Fundamentals of Biochemistry, 5.5: The Immune System - Antibodies, B- cells, T-cell receptors and T-cells (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/05%3A_Protein_Function/5.05%3A_The_Immune_System_-_Antibodies_B-_cells_T-cell_receptors_and_T-cells"},
-    {"id": "lt_5.07", "title": "Fundamentals of Biochemistry, 5.7: Protein Interactions Modulated by Chemical Energy- Actin, Myosin, and Molecular Motors (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/05%3A_Protein_Function/5.07%3A_Protein_Interactions_Modulated_by_Chemical_Energy-_Actin_Myosin_and_Molecular_Motors"},
-    {"id": "lt_6.01", "title": "Fundamentals of Biochemistry, 6.1: How Enzymes Work (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/06%3A_Enzyme_Activity/6.01%3A_How_Enzymes_Work"},
-    {"id": "lt_6.03", "title": "Fundamentals of Biochemistry, 6.3: Kinetics with Enzymes (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/06%3A_Enzyme_Activity/6.03%3A_Kinetics_with_Enzymes"},
-    {"id": "lt_6.04", "title": "Fundamentals of Biochemistry, 6.4: Enzyme Inhibition (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/06%3A_Enzyme_Activity/6.04%3A_Enzyme_Inhibition"},
-    {"id": "lt_6.05", "title": "Fundamentals of Biochemistry, 6.5: Enzyme Reaction Mechanisms - Arrow Pushing (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/06%3A_Enzyme_Activity/6.05%3A_Enzyme_Reaction_Mechanisms_-_Arrow_Pushing"},
-    {"id": "lt_6.06", "title": "Fundamentals of Biochemistry, 6.6: Enzyme Reaction Mechanisms - Quantiative Analyses of Serine Protease Catalysis (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/06%3A_Enzyme_Activity/6.06%3A_Enzyme_Reaction_Mechanisms_-_Quantiative_Analyses_of_Serine_Protease_Catalysis"},
-    {"id": "lt_6.07", "title": "Fundamentals of Biochemistry, 6.7: Enzymes and Protein Regulation (LibreTexts)", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/06%3A_Enzyme_Activity/6.07%3A_Enzymes_and_Protein_Regulation"},
-    {"id": "oa_24-7-nutrition-and-diet", "title": "Anatomy and Physiology 2e, 24.7 Nutrition and Diet (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-7-nutrition-and-diet"},
-    {"id": "oo_26-1-structures-of-amino-acids", "title": "Organic Chemistry, 26.1 Structures of Amino Acids (OpenStax)", "url": "https://openstax.org/books/organic-chemistry/pages/26-1-structures-of-amino-acids"},
-    {"id": "oo_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points", "title": "Organic Chemistry, 26.2 Amino Acids and the Henderson–Hasselbalch Equation: Isoelectric Points (OpenStax)", "url": "https://openstax.org/books/organic-chemistry/pages/26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points"},
+    {"id": "os_10-3-muscle-fiber-contraction-and-relaxation", "title": "Anatomy and Physiology 2e, 10.3 Muscle Fiber Contraction and Relaxation (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation"},
+    {"id": "os_12-7-catalysis", "title": "Chemistry 2e, 12.7 Catalysis (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis"},
+    {"id": "os_16-6-eukaryotic-translational-and-post-translational-gene-regulation", "title": "Biology 2e, 16.6 Eukaryotic Translational and Post-translational Gene Regulation (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/16-6-eukaryotic-translational-and-post-translational-gene-regulation"},
+    {"id": "os_18-3-erythrocytes", "title": "Anatomy and Physiology 2e, 18.3 Erythrocytes (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes"},
+    {"id": "os_2-5-organic-compounds-essential-to-human-functioning", "title": "Anatomy and Physiology 2e, 2.5 Organic Compounds Essential to Human Functioning (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/2-5-organic-compounds-essential-to-human-functioning"},
+    {"id": "os_21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types", "title": "Anatomy and Physiology 2e, 21.3 The Adaptive Immune Response: T lymphocytes and Their Functional Types (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types"},
+    {"id": "os_23-4-the-stomach", "title": "Anatomy and Physiology 2e, 23.4 The Stomach (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-4-the-stomach"},
+    {"id": "os_23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder", "title": "Anatomy and Physiology 2e, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"},
+    {"id": "os_24-4-protein-metabolism", "title": "Anatomy and Physiology 2e, 24.4 Protein Metabolism (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-4-protein-metabolism"},
+    {"id": "os_24-7-nutrition-and-diet", "title": "Anatomy and Physiology 2e, 24.7 Nutrition and Diet (OpenStax)", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-7-nutrition-and-diet"},
+    {"id": "os_26-1-structures-of-amino-acids", "title": "Organic Chemistry, 26.1 Structures of Amino Acids (OpenStax)", "url": "https://openstax.org/books/organic-chemistry/pages/26-1-structures-of-amino-acids"},
+    {"id": "os_26-10-enzymes-and-coenzymes", "title": "Organic Chemistry, 26.10 Enzymes and Coenzymes (OpenStax)", "url": "https://openstax.org/books/organic-chemistry/pages/26-10-enzymes-and-coenzymes"},
+    {"id": "os_26-11-how-do-enzymes-work-citrate-synthase", "title": "Organic Chemistry, 26.11 How Do Enzymes Work? Citrate Synthase (OpenStax)", "url": "https://openstax.org/books/organic-chemistry/pages/26-11-how-do-enzymes-work-citrate-synthase"},
+    {"id": "os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points", "title": "Organic Chemistry, 26.2 Amino Acids and the Henderson–Hasselbalch Equation: Isoelectric Points (OpenStax)", "url": "https://openstax.org/books/organic-chemistry/pages/26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points"},
+    {"id": "os_26-4-peptides-and-proteins", "title": "Organic Chemistry, 26.4 Peptides and Proteins (OpenStax)", "url": "https://openstax.org/books/organic-chemistry/pages/26-4-peptides-and-proteins"},
+    {"id": "os_26-9-protein-structure", "title": "Organic Chemistry, 26.9 Protein Structure (OpenStax)", "url": "https://openstax.org/books/organic-chemistry/pages/26-9-protein-structure"},
+    {"id": "os_29-1-an-overview-of-metabolism-and-biochemical-energy", "title": "Organic Chemistry, 29.1 An Overview of Metabolism and Biochemical Energy (OpenStax)", "url": "https://openstax.org/books/organic-chemistry/pages/29-1-an-overview-of-metabolism-and-biochemical-energy"},
+    {"id": "os_29-2-catabolism-of-triacylglycerols-the-fate-of-glycerol", "title": "Organic Chemistry, 29.2 Catabolism of Triacylglycerols: The Fate of Glycerol (OpenStax)", "url": "https://openstax.org/books/organic-chemistry/pages/29-2-catabolism-of-triacylglycerols-the-fate-of-glycerol"},
+    {"id": "os_29-4-biosynthesis-of-fatty-acids", "title": "Organic Chemistry, 29.4 Biosynthesis of Fatty Acids (OpenStax)", "url": "https://openstax.org/books/organic-chemistry/pages/29-4-biosynthesis-of-fatty-acids"},
+    {"id": "os_29-6-conversion-of-pyruvate-to-acetyl-coa", "title": "Organic Chemistry, 29.6 Conversion of Pyruvate to Acetyl CoA (OpenStax)", "url": "https://openstax.org/books/organic-chemistry/pages/29-6-conversion-of-pyruvate-to-acetyl-coa"},
+    {"id": "os_29-8-carbohydrate-biosynthesis-gluconeogenesis", "title": "Organic Chemistry, 29.8 Carbohydrate Biosynthesis: Gluconeogenesis (OpenStax)", "url": "https://openstax.org/books/organic-chemistry/pages/29-8-carbohydrate-biosynthesis-gluconeogenesis"},
     {"id": "os_3-4-proteins", "title": "Biology 2e, 3.4 Proteins (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins"},
+    {"id": "os_34-2-nutrition-and-energy-production", "title": "Biology 2e, 34.2 Nutrition and Energy Production (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/34-2-nutrition-and-energy-production"},
+    {"id": "os_38-4-muscle-contraction-and-locomotion", "title": "Biology 2e, 38.4 Muscle Contraction and Locomotion (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/38-4-muscle-contraction-and-locomotion"},
+    {"id": "os_39-4-transport-of-gases-in-human-bodily-fluids", "title": "Biology 2e, 39.4 Transport of Gases in Human Bodily Fluids (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"},
+    {"id": "os_4-5-the-cytoskeleton", "title": "Biology 2e, 4.5 The Cytoskeleton (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/4-5-the-cytoskeleton"},
+    {"id": "os_42-3-antibodies", "title": "Biology 2e, 42.3 Antibodies (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/42-3-antibodies"},
+    {"id": "os_6-2-potential-kinetic-free-and-activation-energy", "title": "Biology 2e, 6.2 Potential, Kinetic, Free, and Activation Energy (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/6-2-potential-kinetic-free-and-activation-energy"},
     {"id": "os_6-5-enzymes", "title": "Biology 2e, 6.5 Enzymes (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"},
+    {"id": "os_7-7-regulation-of-cellular-respiration", "title": "Biology 2e, 7.7 Regulation of Cellular Respiration (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration"},
+    {"id": "os_9-3-response-to-the-signal", "title": "Biology 2e, 9.3 Response to the Signal (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal"},
+    {"id": "wp_Adenosine_triphosphate", "title": "Adenosine triphosphate (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Adenosine_triphosphate"},
     {"id": "wp_Allosteric_regulation", "title": "Allosteric regulation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Allosteric_regulation"},
     {"id": "wp_Antibody", "title": "Antibody (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Antibody"},
     {"id": "wp_B_vitamins", "title": "B vitamins (Wikipedia)", "url": "https://en.wikipedia.org/wiki/B_vitamins"},
-    {"id": "wp_Beta_turn", "title": "Beta turn (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Beta_turn"},
     {"id": "wp_Biotin", "title": "Biotin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Biotin"},
     {"id": "wp_Chaperone_(protein)", "title": "Molecular chaperones (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Chaperone_(protein)"},
-    {"id": "wp_Chymotrypsinogen", "title": "Chymotrypsinogen (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Chymotrypsinogen"},
-    {"id": "wp_Cofactor_(biochemistry)", "title": "Cofactor (biochemistry) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cofactor_(biochemistry)"},
-    {"id": "wp_Collagen", "title": "Collagen (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Collagen"},
+    {"id": "wp_Chaperonin", "title": "Chaperonin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Chaperonin"},
     {"id": "wp_Competitive_inhibition", "title": "Competitive inhibition (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Competitive_inhibition"},
+    {"id": "wp_Cooperative_binding", "title": "Cooperative binding (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cooperative_binding"},
+    {"id": "wp_Dehydratase", "title": "Dehydratase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Dehydratase"},
     {"id": "wp_Disulfide", "title": "Disulfide (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Disulfide"},
-    {"id": "wp_Dynein", "title": "Dynein (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Dynein"},
     {"id": "wp_Enteropeptidase", "title": "Enteropeptidase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Enteropeptidase"},
     {"id": "wp_Enzyme_Commission_number", "title": "Enzyme Commission number (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Enzyme_Commission_number"},
-    {"id": "wp_Enzyme_inhibitor", "title": "Enzyme inhibitor (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Enzyme_inhibitor"},
+    {"id": "wp_Enzyme_activator", "title": "Enzyme activator (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Enzyme_activator"},
     {"id": "wp_Feedback_inhibition", "title": "Enzyme inhibitor (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Feedback_inhibition"},
-    {"id": "wp_Folate", "title": "Folate (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Folate"},
-    {"id": "wp_Gel_electrophoresis_of_proteins", "title": "Gel electrophoresis of proteins (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Gel_electrophoresis_of_proteins"},
-    {"id": "wp_Glycogen_phosphorylase", "title": "Glycogen phosphorylase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycogen_phosphorylase"},
-    {"id": "wp_Glycogen_synthase", "title": "Glycogen synthase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycogen_synthase"},
     {"id": "wp_Hexokinase", "title": "Hexokinase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hexokinase"},
-    {"id": "wp_Hill_equation_(biochemistry)", "title": "Hill equation (biochemistry) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hill_equation_(biochemistry)"},
-    {"id": "wp_Hydrophobic_effect", "title": "Hydrophobic effect (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hydrophobic_effect"},
-    {"id": "wp_Irreversible_inhibitor", "title": "Enzyme inhibitor (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Irreversible_inhibitor"},
-    {"id": "wp_Isoelectric_focusing", "title": "Isoelectric focusing (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Isoelectric_focusing"},
     {"id": "wp_Isoelectric_point", "title": "Isoelectric point (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Isoelectric_point"},
-    {"id": "wp_Kinesin", "title": "Kinesin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kinesin"},
-    {"id": "wp_Lineweaver–Burk_plot", "title": "Lineweaver–Burk plot (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lineweaver–Burk_plot"},
-    {"id": "wp_Methemoglobin", "title": "Methemoglobin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Methemoglobin"},
-    {"id": "wp_Michaelis–Menten_kinetics", "title": "Michaelis–Menten kinetics (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Michaelis–Menten_kinetics"},
-    {"id": "wp_Mixed_inhibition", "title": "Mixed inhibition (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mixed_inhibition"},
     {"id": "wp_Myoglobin", "title": "Myoglobin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Myoglobin"},
     {"id": "wp_Myosin", "title": "Myosin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Myosin"},
-    {"id": "wp_Nicotinamide_adenine_dinucleotide", "title": "Nicotinamide adenine dinucleotide (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Nicotinamide_adenine_dinucleotide"},
     {"id": "wp_Non-competitive_inhibition", "title": "Non-competitive inhibition (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Non-competitive_inhibition"},
     {"id": "wp_Pantothenic_acid", "title": "Pantothenic acid (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Pantothenic_acid"},
     {"id": "wp_Peptide_bond", "title": "Peptide bond (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Peptide_bond"},
-    {"id": "wp_Polyacrylamide_gel_electrophoresis", "title": "Polyacrylamide gel electrophoresis (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Polyacrylamide_gel_electrophoresis"},
-    {"id": "wp_Proline", "title": "Proline (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Proline"},
-    {"id": "wp_Proteasome", "title": "Proteasome (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Proteasome"},
-    {"id": "wp_Protein_disulfide-isomerase", "title": "Protein disulfide-isomerase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Protein_disulfide-isomerase"},
     {"id": "wp_Protein_phosphatase", "title": "Protein phosphatase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Protein_phosphatase"},
-    {"id": "wp_Protein_phosphorylation", "title": "Protein phosphorylation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Protein_phosphorylation"},
-    {"id": "wp_Pyridoxal_phosphate", "title": "Pyridoxal phosphate (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Pyridoxal_phosphate"},
     {"id": "wp_Pyruvate_kinase", "title": "Pyruvate kinase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Pyruvate_kinase"},
     {"id": "wp_Riboflavin", "title": "Riboflavin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Riboflavin"},
-    {"id": "wp_SDS-PAGE", "title": "SDS-PAGE (Wikipedia)", "url": "https://en.wikipedia.org/wiki/SDS-PAGE"},
-    {"id": "wp_Serine_protease", "title": "Serine protease (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Serine_protease"},
-    {"id": "wp_Thiamine", "title": "Thiamine (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Thiamine"},
-    {"id": "wp_Transmembrane_protein", "title": "Transmembrane protein (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Transmembrane_protein"},
     {"id": "wp_Turnover_number", "title": "Turnover number (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Turnover_number"},
     {"id": "wp_Ubiquitin", "title": "Ubiquitin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ubiquitin"},
-    {"id": "wp_Uncompetitive_inhibition", "title": "Uncompetitive inhibition (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Uncompetitive_inhibition"},
-    {"id": "wp_Vitamin_B12", "title": "Vitamin B12 (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Vitamin_B12"},
-    {"id": "wp_Vitamin_C", "title": "Vitamin C (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Vitamin_C"},
     {"id": "wp_Zymogen", "title": "Zymogen (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Zymogen"}
   ],
   "cards": [
@@ -100,9 +77,10 @@
       "topic": "amino_acids",
       "kind": "reveal",
       "prompt": "Which four groups are attached to the alpha carbon of a typical amino acid?",
-      "answer": "An amino group, a carboxyl group, a hydrogen atom and a side chain (R group).",
+      "answer": "A hydrogen atom, a side chain (R group), an amino group and a carboxyl group.",
       "explanation": "Only the side chain differs from one amino acid to the next. Proline is a partial exception, because its side chain loops back to bond with its own amino nitrogen.",
-      "sources": ["lt_3.01"]
+      "sources": ["os_3-4-proteins", "os_26-1-structures-of-amino-acids"],
+      "core": true
     },
     {
       "id": "1a.achiral_amino_acid",
@@ -112,36 +90,28 @@
       "answer": "Glycine",
       "accepted_answers": ["Glycine", "gly", "g"],
       "explanation": "Its side chain is a hydrogen, so the alpha carbon carries two identical groups.",
-      "sources": ["lt_3.01"]
+      "sources": ["os_26-1-structures-of-amino-acids", "os_3-4-proteins", "lt_3.01"],
+      "core": true
     },
     {
       "id": "1a.protein_amino_acid_series",
       "topic": "amino_acid_chirality",
       "kind": "typed",
-      "prompt": "Ribosomes build proteins from chiral amino acids of which stereochemical series? Answer with one letter.",
+      "prompt": "Proteins are built from chiral amino acids of which stereochemical series? Answer with one letter.",
       "answer": "L",
       "accepted_answers": ["L", "l-amino acids", "l amino acids", "l series", "l-series"],
-      "explanation": "The D and L labels describe configuration relative to glyceraldehyde. They do not say which way the molecule rotates light.",
-      "sources": ["lt_3.01"]
+      "explanation": "The name comes from their resemblance to L sugars in a Fischer projection. The mirror-image forms are the D series.",
+      "sources": ["os_26-1-structures-of-amino-acids"]
     },
     {
       "id": "1a.r_configured_amino_acid",
       "topic": "amino_acid_chirality",
       "kind": "typed",
-      "prompt": "Nearly every chiral amino acid in proteins is S at the alpha carbon. Which one is R?",
+      "prompt": "L-Serine and L-alanine are S at the alpha carbon. Which L-amino acid, with a thiol side chain, is R?",
       "answer": "Cysteine",
       "accepted_answers": ["Cysteine", "cys", "c"],
-      "explanation": "The spatial arrangement is the same as in the others. Only the priority ranking changes, because the side chain contains sulfur.",
-      "sources": ["oo_26-1-structures-of-amino-acids", "lt_3.01"]
-    },
-    {
-      "id": "1a.why_cysteine_is_r",
-      "topic": "amino_acid_chirality",
-      "kind": "reveal",
-      "prompt": "L-Cysteine and L-serine have the same arrangement in space. Why is one labeled R and the other S?",
-      "answer": "Sulfur has a higher atomic number than oxygen. In cysteine the CH2SH group outranks the carboxyl group, but in serine the carboxyl group outranks CH2OH. Swapping two priorities flips the label.",
-      "explanation": "R and S come from priority rules based on atomic number, so the label can change when the shape does not.",
-      "sources": ["lt_3.01"]
+      "explanation": "L and S are separate labels, so an L-amino acid is not always S.",
+      "sources": ["os_26-1-structures-of-amino-acids"]
     },
     {
       "id": "1a.dipolar_ion_name",
@@ -151,7 +121,8 @@
       "answer": "Zwitterion",
       "accepted_answers": ["Zwitterion", "zwitterions", "zwitter ion", "dipolar ion"],
       "explanation": "Free amino acids with uncharged side chains exist mostly in this form near neutral pH: ammonium at one end and carboxylate at the other.",
-      "sources": ["oo_26-1-structures-of-amino-acids"]
+      "sources": ["os_26-1-structures-of-amino-acids", "os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points"],
+      "core": true
     },
     {
       "id": "1a.protonation_from_pka",
@@ -160,7 +131,8 @@
       "prompt": "How do you use pH and pKa to tell whether an ionizable group is mostly protonated?",
       "answer": "If pH is below the pKa, the group is mostly protonated. If pH is above the pKa, it is mostly deprotonated. At pH = pKa it is half and half.",
       "explanation": "Protonated carboxyl groups are neutral and protonated amines are positive, so the same rule gives a different charge for each.",
-      "sources": ["lt_3.01"]
+      "sources": ["os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points", "os_26-1-structures-of-amino-acids", "lt_3.01"],
+      "core": true
     },
     {
       "id": "1a.glycine_charge_low_ph",
@@ -170,7 +142,7 @@
       "answer": "+1",
       "accepted_answers": ["+1", "1+", "plus 1", "plus one", "positive 1", "positive one"],
       "explanation": "At pH 1 the amino group is protonated (+1) and the carboxyl group is mostly protonated too (0).",
-      "sources": ["lt_3.01"]
+      "sources": ["os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points", "os_26-1-structures-of-amino-acids", "lt_3.01"]
     },
     {
       "id": "1a.glycine_charge_high_ph",
@@ -178,9 +150,9 @@
       "kind": "typed",
       "prompt": "What is the net charge on most glycine molecules at pH 12? Give the sign and number.",
       "answer": "-1",
-      "accepted_answers": ["-1", "−1", "1-", "minus 1", "minus one", "negative 1", "negative one"],
+      "accepted_answers": ["-1", "−1", "1-", "minus 1", "minus one", "negative 1", "negative one", "1−"],
       "explanation": "At pH 12 the amino group has lost its proton (0) and the carboxylate is negative (-1).",
-      "sources": ["lt_3.01"]
+      "sources": ["os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points", "os_26-1-structures-of-amino-acids", "lt_3.01"]
     },
     {
       "id": "1a.isoelectric_point_name",
@@ -188,9 +160,10 @@
       "kind": "typed",
       "prompt": "What is the name for the pH at which a molecule's average net charge is zero?",
       "answer": "Isoelectric point",
-      "accepted_answers": ["Isoelectric point", "pi", "isoelectric ph", "the isoelectric point", "iep"],
+      "accepted_answers": ["Isoelectric point", "pi", "isoelectric ph", "the isoelectric point", "iep", "isoelectric point (pi)"],
       "explanation": "Below this pH the molecule is positive on average. Above it, the molecule is negative on average.",
-      "sources": ["wp_Isoelectric_point"]
+      "sources": ["os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points", "wp_Isoelectric_point"],
+      "core": true
     },
     {
       "id": "1a.glycine_pi",
@@ -198,9 +171,9 @@
       "kind": "typed",
       "prompt": "Glycine's two pKa values are 2.34 and 9.60. Calculate its isoelectric point to two decimal places.",
       "answer": "5.97",
-      "accepted_answers": ["5.97", "ph 5.97"],
+      "accepted_answers": ["5.97", "ph 5.97", "pi 5.97", "pi = 5.97"],
       "explanation": "With no ionizable side chain, average the two pKa values: (2.34 + 9.60) / 2 = 5.97.",
-      "sources": ["oo_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points"]
+      "sources": ["os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points", "os_26-1-structures-of-amino-acids"]
     },
     {
       "id": "1a.pi_charged_side_chains",
@@ -209,7 +182,8 @@
       "prompt": "Which two pKa values do you average to estimate the pI of an acidic amino acid, and of a basic one?",
       "answer": "Acidic, such as aspartate: the two lowest pKa values. Basic, such as lysine: the two highest.",
       "explanation": "Average the pKa values on either side of the neutral form. An extra acidic group puts that form at low pH, and an extra basic group puts it at high pH.",
-      "sources": ["oo_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points"]
+      "sources": ["os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points"],
+      "core": true
     },
     {
       "id": "1a.peptide_net_charge",
@@ -219,17 +193,19 @@
       "answer": "+1",
       "accepted_answers": ["+1", "1+", "plus 1", "plus one", "positive 1", "positive one"],
       "explanation": "N-terminus +1, Lys +1, Asp -1, Arg +1 and C-terminus -1 add up to +1.",
-      "sources": ["lt_3.01"]
+      "sources": ["os_26-1-structures-of-amino-acids", "os_26-4-peptides-and-proteins", "lt_3.01"],
+      "core": true
     },
     {
       "id": "1a.histidine_proton_shuttle",
       "topic": "amino_acid_ionization",
       "kind": "typed",
-      "prompt": "Which amino acid, with a side-chain pKa near 6, often both donates and accepts protons in active sites near neutral pH?",
+      "prompt": "Which amino acid has a side-chain pKa of about 6, so its side chain is mostly uncharged at pH 7.3?",
       "answer": "Histidine",
       "accepted_answers": ["Histidine", "his", "h"],
-      "explanation": "Its imidazole ring can switch between forms with small pH changes. The exact pKa depends on the protein around it.",
-      "sources": ["lt_3.01"]
+      "explanation": "Its imidazole ring is a weak base. In citrate synthase, histidine side chains both donate and accept protons during catalysis.",
+      "sources": ["os_26-1-structures-of-amino-acids", "os_26-11-how-do-enzymes-work-citrate-synthase"],
+      "core": true
     },
     {
       "id": "1a.negative_side_chains",
@@ -238,7 +214,8 @@
       "prompt": "Which two standard amino acids have side chains that are mostly negative at pH 7.4?",
       "answer": "Aspartate (Asp) and glutamate (Glu).",
       "explanation": "Both side chains end in a carboxyl group with a pKa near 4, so they have lost a proton at pH 7.4.",
-      "sources": ["lt_3.01"]
+      "sources": ["os_26-1-structures-of-amino-acids", "lt_3.01"],
+      "core": true
     },
     {
       "id": "1a.positive_side_chains",
@@ -246,36 +223,30 @@
       "kind": "reveal",
       "prompt": "Which side chains are mostly positive at pH 7.4, and why is histidine often left out?",
       "answer": "Lysine and arginine are positive. Histidine is basic, but with a side-chain pKa near 6 it is mostly neutral at pH 7.4.",
-      "explanation": "Many tables still list histidine as positively charged because it is a base. Its local environment in a protein can also raise its pKa.",
-      "sources": ["lt_3.01"]
+      "explanation": "Histidine still counts as a basic amino acid, because its imidazole ring can accept a proton.",
+      "sources": ["os_26-1-structures-of-amino-acids", "lt_3.01"],
+      "core": true
     },
     {
       "id": "1a.side_chain_location",
       "topic": "amino_acid_classes",
       "kind": "reveal",
-      "prompt": "Where do hydrophobic side chains usually sit in a water-soluble protein, and where in a membrane-spanning segment?",
-      "answer": "In a soluble protein, mostly in the interior away from water. In a membrane-spanning segment, mostly on the outside, facing the lipid tails.",
-      "explanation": "In both cases nonpolar groups face a nonpolar environment.",
-      "sources": ["lt_4.03", "lt_4.09", "wp_Transmembrane_protein"]
-    },
-    {
-      "id": "1a.absorbance_280",
-      "topic": "amino_acid_classes",
-      "kind": "reveal",
-      "prompt": "Which two amino acids give proteins most of their absorbance at 280 nm?",
-      "answer": "Tryptophan and tyrosine.",
-      "explanation": "Their aromatic rings absorb ultraviolet light, which is why absorbance at 280 nm can estimate protein concentration. Phenylalanine absorbs only weakly there.",
-      "sources": ["lt_3.01"]
+      "prompt": "In a water-soluble globular protein, where do nonpolar side chains usually sit, and where do charged ones sit?",
+      "answer": "Nonpolar side chains sit mostly in the interior, away from water. Charged side chains sit mostly on the surface, facing water.",
+      "explanation": "The nonpolar side chains cluster through hydrophobic interactions, which help set the tertiary structure.",
+      "sources": ["os_26-9-protein-structure", "os_3-4-proteins"],
+      "core": true
     },
     {
       "id": "1a.peptide_bond_reaction",
       "topic": "peptide_bonds",
       "kind": "typed",
       "prompt": "Two amino acids join and a water molecule is released. What type of reaction is this?",
-      "answer": "Condensation",
-      "accepted_answers": ["Condensation", "dehydration", "dehydration synthesis", "condensation reaction", "dehydration reaction", "dehydration condensation"],
-      "explanation": "The carboxyl group of one amino acid reacts with the amino group of the next.",
-      "sources": ["os_3-4-proteins", "wp_Peptide_bond"]
+      "answer": "Dehydration synthesis",
+      "accepted_answers": ["Condensation", "dehydration", "dehydration synthesis", "condensation reaction", "dehydration reaction", "dehydration condensation", "dehydration synthesis reaction"],
+      "explanation": "The carboxyl group of the first amino acid joins the amino group of the second. It is also called a condensation.",
+      "sources": ["os_3-4-proteins"],
+      "core": true
     },
     {
       "id": "1a.peptide_bond_functional_group",
@@ -283,9 +254,9 @@
       "kind": "typed",
       "prompt": "What functional group does a peptide bond belong to?",
       "answer": "Amide",
-      "accepted_answers": ["Amide", "amides", "an amide", "amide group", "amide bond", "amide linkage"],
+      "accepted_answers": ["Amide", "amides", "an amide", "amide group", "amide bond", "amide linkage", "carboxamide"],
       "explanation": "It is a carbonyl carbon bonded to a nitrogen.",
-      "sources": ["wp_Peptide_bond"]
+      "sources": ["os_26-4-peptides-and-proteins", "wp_Peptide_bond"]
     },
     {
       "id": "1a.peptide_bond_planarity",
@@ -293,18 +264,9 @@
       "kind": "reveal",
       "prompt": "Why is there little rotation around the C-N bond of a peptide bond?",
       "answer": "Resonance shares the nitrogen's lone pair with the carbonyl, giving the C-N bond partial double-bond character. The peptide group is therefore rigid and planar.",
-      "explanation": "Backbone flexibility comes from the two single bonds beside each alpha carbon instead.",
-      "sources": ["wp_Peptide_bond", "lt_4.01"]
-    },
-    {
-      "id": "1a.peptide_bond_geometry",
-      "topic": "peptide_bonds",
-      "kind": "typed",
-      "prompt": "In most peptide bonds, the neighboring alpha carbons lie on opposite sides of the C-N bond. What is this arrangement called?",
-      "answer": "Trans",
-      "accepted_answers": ["Trans", "trans configuration", "trans isomer", "trans arrangement", "trans conformation"],
-      "explanation": "It keeps bulky groups apart. Bonds just before proline are the most common exceptions.",
-      "sources": ["wp_Peptide_bond"]
+      "explanation": "The same resonance makes the amide nitrogen nonbasic.",
+      "sources": ["os_26-4-peptides-and-proteins", "wp_Peptide_bond"],
+      "core": true
     },
     {
       "id": "1a.sequence_first_end",
@@ -312,18 +274,18 @@
       "kind": "typed",
       "prompt": "By convention, a peptide sequence is written starting from which end?",
       "answer": "N-terminus",
-      "accepted_answers": ["N-terminus", "n-terminal", "n-terminal end", "n", "n end", "amino terminus", "amino end", "amino-terminus", "amino terminal", "amino terminal end", "the n-terminus"],
-      "explanation": "Ribosomes also build proteins in this direction, ending at the carboxyl end.",
-      "sources": ["lt_3.01", "os_3-4-proteins"]
+      "accepted_answers": ["N-terminus", "n-terminal", "n-terminal end", "n", "n end", "amino terminus", "amino end", "amino-terminus", "amino terminal", "amino terminal end", "the n-terminus", "n terminus", "n terminal", "amino-terminal", "amino-terminal end", "n-terminal amino acid", "the n terminus", "the amino terminus", "the amino end"],
+      "explanation": "This is the end with the free amino group. The free carboxyl group comes last, on the right.",
+      "sources": ["os_26-4-peptides-and-proteins", "lt_3.01"]
     },
     {
       "id": "1a.peptide_bond_hydrolysis",
       "topic": "peptide_bonds",
       "kind": "reveal",
-      "prompt": "Peptide bond hydrolysis is favorable in water, so why do proteins last, and how can the bonds be broken?",
-      "answer": "The uncatalyzed reaction has a high activation energy, so it is extremely slow. Proteases speed it up, or it can be forced with strong acid and heat.",
-      "explanation": "Favorable means a negative free energy change. It says nothing about speed.",
-      "sources": ["wp_Peptide_bond"]
+      "prompt": "Breaking down a protein is exergonic, so why do proteins last in cells, and what speeds up peptide bond hydrolysis?",
+      "answer": "The reaction has a high activation energy, so it is very slow at body temperature. Enzymes called proteases speed it up.",
+      "explanation": "Exergonic means a negative free energy change. It says nothing about speed.",
+      "sources": ["os_6-2-potential-kinetic-free-and-activation-energy", "os_26-10-enzymes-and-coenzymes"]
     },
     {
       "id": "1a.peptide_bond_count",
@@ -331,28 +293,9 @@
       "kind": "typed",
       "prompt": "How many peptide bonds are in a linear chain of 12 amino acids? Answer with a number.",
       "answer": "11",
-      "accepted_answers": ["11", "eleven"],
-      "explanation": "A linear chain has one fewer peptide bond than it has residues, so 11 water molecules were released.",
-      "sources": ["lt_3.01"]
-    },
-    {
-      "id": "1a.trypsin_specificity",
-      "topic": "peptide_bonds",
-      "kind": "reveal",
-      "prompt": "After which residues does trypsin cut a protein?",
-      "answer": "On the carboxyl side of lysine and arginine.",
-      "explanation": "Trypsin's binding pocket holds a negative charge that attracts these positive side chains. It cuts poorly when the next residue is proline.",
-      "sources": ["lt_6.06", "lt_3.04"]
-    },
-    {
-      "id": "1a.cystine_name",
-      "topic": "disulfide_bonds",
-      "kind": "typed",
-      "prompt": "What is the name of the molecule formed when two cysteines are joined by a disulfide bond?",
-      "answer": "Cystine",
-      "accepted_answers": ["Cystine", "cystines"],
-      "explanation": "One letter apart from cysteine: the name without the first E is the oxidized, paired form.",
-      "sources": ["wp_Disulfide", "lt_3.01"]
+      "accepted_answers": ["11", "eleven", "11 bonds", "11 peptide bonds"],
+      "explanation": "A linear chain always has one fewer peptide bond than it has residues.",
+      "sources": ["os_26-4-peptides-and-proteins", "os_3-4-proteins", "lt_3.01"]
     },
     {
       "id": "1a.disulfide_redox",
@@ -360,28 +303,10 @@
       "kind": "typed",
       "prompt": "What kind of redox change do two thiol groups undergo when they form a disulfide bond?",
       "answer": "Oxidation",
-      "accepted_answers": ["Oxidation", "oxidized", "they are oxidized", "oxidised", "oxidisation"],
-      "explanation": "They lose two hydrogen atoms (two electrons and two protons) in total. Breaking the bond is the reverse.",
-      "sources": ["wp_Disulfide"]
-    },
-    {
-      "id": "1a.disulfide_breaking_reagent",
-      "topic": "disulfide_bonds",
-      "kind": "typed",
-      "prompt": "Name a chemical used in the lab to break a protein's disulfide bonds.",
-      "answer": "Beta-mercaptoethanol",
-      "accepted_answers": ["Beta-mercaptoethanol", "β-mercaptoethanol", "2-mercaptoethanol", "mercaptoethanol", "bme", "b-me", "dithiothreitol", "dtt", "tcep"],
-      "explanation": "Any reducing agent of this kind is a correct answer. DTT and TCEP are other common ones.",
-      "sources": ["lt_3.01", "wp_Disulfide"]
-    },
-    {
-      "id": "1a.disulfide_location",
-      "topic": "disulfide_bonds",
-      "kind": "reveal",
-      "prompt": "Why are disulfide bonds common in secreted proteins but rare in proteins of the cytosol?",
-      "answer": "The endoplasmic reticulum is oxidizing enough for them to form. The cytosol is kept reducing, largely by glutathione, so cysteines stay as free thiols.",
-      "explanation": "Proteins outside the cell also benefit from the extra covalent support.",
-      "sources": ["lt_3.01", "wp_Protein_disulfide-isomerase"]
+      "accepted_answers": ["Oxidation", "oxidized", "they are oxidized", "oxidised", "oxidisation", "they are oxidised"],
+      "explanation": "Each thiol (RSH) gives up its hydrogen as the S-S bond forms. Mild reduction breaks the bond again.",
+      "sources": ["os_26-4-peptides-and-proteins", "wp_Disulfide"],
+      "core": true
     },
     {
       "id": "1a.myoglobin_vs_hemoglobin_structure",
@@ -390,7 +315,7 @@
       "prompt": "Which has quaternary structure, myoglobin or adult hemoglobin, and why?",
       "answer": "Hemoglobin. It is a tetramer of two alpha and two beta chains. Myoglobin is a single chain, so its highest level is tertiary structure.",
       "explanation": "Quaternary structure requires more than one polypeptide chain.",
-      "sources": ["lt_5.03"]
+      "sources": ["os_26-9-protein-structure", "os_3-4-proteins", "lt_5.03"]
     },
     {
       "id": "1a.sequence_structure_level",
@@ -398,9 +323,9 @@
       "kind": "typed",
       "prompt": "Which level of protein structure is the order of amino acids in the chain?",
       "answer": "Primary",
-      "accepted_answers": ["Primary", "primary structure", "1", "one", "1°", "first", "1st", "the primary structure"],
+      "accepted_answers": ["Primary", "primary structure", "1", "one", "1°", "first", "1st", "the primary structure", "primary (1°)", "1° structure"],
       "explanation": "It is held together by covalent peptide bonds and is set by the gene.",
-      "sources": ["os_3-4-proteins"]
+      "sources": ["os_26-9-protein-structure", "os_3-4-proteins"]
     },
     {
       "id": "1a.subunit_structure_level",
@@ -408,7 +333,7 @@
       "kind": "typed",
       "prompt": "Which level of protein structure describes how separate polypeptide chains fit together?",
       "answer": "Quaternary",
-      "accepted_answers": ["Quaternary", "quaternary structure", "4", "four", "4°", "fourth", "4th", "the quaternary structure"],
+      "accepted_answers": ["Quaternary", "quaternary structure", "4", "four", "4°", "fourth", "4th", "the quaternary structure", "quaternary (4°)", "4° structure"],
       "explanation": "A protein made of a single chain does not have this level.",
       "sources": ["os_3-4-proteins"]
     },
@@ -417,28 +342,21 @@
       "topic": "protein_structure_levels",
       "kind": "reveal",
       "prompt": "What mainly holds together each of the four levels of protein structure?",
-      "answer": "Primary: peptide bonds. Secondary: hydrogen bonds between backbone groups. Tertiary: interactions between side chains, led by the hydrophobic effect. Quaternary: the same kinds of interactions, but between chains.",
-      "explanation": "Disulfide bonds are covalent and can support tertiary or quaternary structure.",
-      "sources": ["os_3-4-proteins", "lt_4.03"]
+      "answer": "Primary: peptide bonds. Secondary: hydrogen bonds between backbone groups. Tertiary: interactions between side chains. Quaternary: mostly weak interactions between subunits.",
+      "explanation": "Disulfide bonds are covalent. They can link two parts of one chain or join separate chains.",
+      "sources": ["os_3-4-proteins", "os_26-4-peptides-and-proteins"],
+      "core": true
     },
     {
       "id": "1a.level_kept_after_denaturing",
       "topic": "protein_structure_levels",
       "kind": "typed",
-      "prompt": "Heat or urea unfolds a protein. Which level of its structure stays intact?",
+      "prompt": "A change in temperature or pH denatures a protein. Which level of its structure stays intact?",
       "answer": "Primary",
-      "accepted_answers": ["Primary", "primary structure", "1", "one", "1°", "first", "1st", "the primary structure"],
-      "explanation": "Denaturing disrupts the weaker interactions. It does not break peptide bonds.",
-      "sources": ["os_3-4-proteins"]
-    },
-    {
-      "id": "1a.domain_vs_subunit",
-      "topic": "protein_structure_levels",
-      "kind": "reveal",
-      "prompt": "What is the difference between a protein domain and a subunit?",
-      "answer": "A domain is a part of one chain that folds into its own compact unit. A subunit is a separate polypeptide chain in a larger complex.",
-      "explanation": "One chain can have several domains, and each subunit can have domains of its own.",
-      "sources": ["lt_4.04", "lt_4.03"]
+      "accepted_answers": ["Primary", "primary structure", "1", "one", "1°", "first", "1st", "the primary structure", "primary (1°)", "1° structure"],
+      "explanation": "Denaturing disrupts the weak attractions that hold the fold together. The amino acid sequence does not change.",
+      "sources": ["os_26-9-protein-structure"],
+      "core": true
     },
     {
       "id": "1a.secondary_structure_interaction",
@@ -446,8 +364,8 @@
       "kind": "typed",
       "prompt": "Which type of interaction between backbone groups holds alpha helices and beta sheets together?",
       "answer": "Hydrogen bonds",
-      "accepted_answers": ["Hydrogen bonds", "hydrogen bond", "hydrogen bonding", "h-bonds", "h-bond", "h bonding", "h-bonding"],
-      "explanation": "They form between backbone N-H and C=O groups. Side chains are not involved.",
+      "accepted_answers": ["Hydrogen bonds", "hydrogen bond", "hydrogen bonding", "h-bonds", "h-bond", "h bonding", "h-bonding", "h bond", "h bonds", "hydrogen-bonding", "hydrogen-bonds"],
+      "explanation": "They form between backbone N-H and C=O groups.",
       "sources": ["os_3-4-proteins", "lt_4.02"]
     },
     {
@@ -456,8 +374,9 @@
       "kind": "reveal",
       "prompt": "In an alpha helix, which residues hydrogen-bond to each other, and where do the side chains point?",
       "answer": "The C=O of each residue bonds to the N-H of the residue four positions later. Side chains point outward from the helix axis.",
-      "explanation": "This gives a right-handed coil in proteins, with the hydrogen bonds running nearly parallel to its axis.",
-      "sources": ["lt_4.02"]
+      "explanation": "The backbone coils to the right, like a spiral staircase.",
+      "sources": ["os_3-4-proteins", "os_26-9-protein-structure", "lt_4.02"],
+      "core": true
     },
     {
       "id": "1a.residues_per_helix_turn",
@@ -465,54 +384,28 @@
       "kind": "typed",
       "prompt": "About how many residues are in one full turn of an alpha helix? Give one decimal place.",
       "answer": "3.6",
-      "accepted_answers": ["3.6", "3.6 residues", "about 3.6"],
-      "explanation": "Residues three or four positions apart therefore end up on the same face of the helix.",
-      "sources": ["lt_4.02"]
+      "accepted_answers": ["3.6", "3.6 residues", "about 3.6", "3.6 amino acids", "3.6 residues per turn", "~3.6"],
+      "explanation": "One full turn covers about 5.4 Å along the helix.",
+      "sources": ["os_26-9-protein-structure", "lt_4.02"]
     },
     {
       "id": "1a.parallel_vs_antiparallel",
       "topic": "secondary_structure",
       "kind": "reveal",
       "prompt": "How do parallel and antiparallel beta sheets differ?",
-      "answer": "In antiparallel sheets, neighboring strands run in opposite directions and their hydrogen bonds are nearly straight. In parallel sheets, strands run the same way and the hydrogen bonds are slanted.",
-      "explanation": "Straighter hydrogen bonds are stronger, so antiparallel sheets are generally considered slightly more stable.",
-      "sources": ["lt_4.02"]
-    },
-    {
-      "id": "1a.proline_breaks_helices",
-      "topic": "secondary_structure",
-      "kind": "reveal",
-      "prompt": "Why does proline usually disrupt an alpha helix?",
-      "answer": "Its side chain forms a ring with the backbone nitrogen. That limits rotation and leaves no N-H to donate a hydrogen bond.",
-      "explanation": "Proline can still appear in the first turn of a helix, where that hydrogen bond is not needed.",
-      "sources": ["lt_4.02", "wp_Proline"]
-    },
-    {
-      "id": "1a.turns_glycine_proline",
-      "topic": "secondary_structure",
-      "kind": "reveal",
-      "prompt": "Glycine and proline are both common in tight turns. What does each contribute?",
-      "answer": "Glycine is flexible because its side chain is only a hydrogen. Proline is rigid, and its ring holds the backbone in a bend.",
-      "explanation": "Turns connect helices and strands and are often on the protein surface.",
-      "sources": ["wp_Beta_turn", "lt_4.02"]
-    },
-    {
-      "id": "1a.collagen_glycine",
-      "topic": "secondary_structure",
-      "kind": "reveal",
-      "prompt": "Why does collagen need glycine at every third position?",
-      "answer": "Three chains wind tightly around one another, and every third residue faces the crowded center. Only glycine's hydrogen fits there.",
-      "explanation": "Replacing one of these glycines can weaken the triple helix, as in many cases of brittle bone disease.",
-      "sources": ["wp_Collagen", "lt_4.07"]
+      "answer": "In antiparallel sheets, neighboring strands run in opposite directions. In parallel sheets, they run the same way.",
+      "explanation": "Antiparallel sheets are more common and somewhat more stable.",
+      "sources": ["os_26-9-protein-structure"]
     },
     {
       "id": "1a.tertiary_interactions",
       "topic": "tertiary_structure",
       "kind": "reveal",
       "prompt": "Which side-chain interactions stabilize tertiary structure, and which one is covalent?",
-      "answer": "Hydrophobic interactions, hydrogen bonds, ionic attractions (salt bridges), van der Waals contacts and disulfide bonds. Only the disulfide bond is covalent.",
+      "answer": "Hydrophobic interactions, hydrogen bonds, ionic attractions (salt bridges) and disulfide bonds. Only the disulfide bond is covalent.",
       "explanation": "Residues that are far apart in the sequence can be brought together by these interactions.",
-      "sources": ["os_3-4-proteins", "lt_4.03"]
+      "sources": ["os_3-4-proteins", "os_26-9-protein-structure", "os_2-5-organic-compounds-essential-to-human-functioning"],
+      "core": true
     },
     {
       "id": "1a.salt_bridge_name",
@@ -520,45 +413,36 @@
       "kind": "typed",
       "prompt": "What is the attraction between a lysine side chain and a nearby aspartate side chain called?",
       "answer": "Salt bridge",
-      "accepted_answers": ["Salt bridge", "ionic bond", "ionic interaction", "ion pair", "electrostatic interaction", "electrostatic attraction", "salt bridges", "ionic bonds", "ionic"],
-      "explanation": "Lysine is positive and aspartate is negative at physiological pH. A large pH change can remove one of the charges and break it.",
-      "sources": ["os_3-4-proteins", "lt_4.09"]
-    },
-    {
-      "id": "1a.hydrophobic_effect",
-      "topic": "protein_folding",
-      "kind": "reveal",
-      "prompt": "How does burying nonpolar side chains increase entropy, even though the chain itself becomes more ordered?",
-      "answer": "Water around an exposed nonpolar group is more ordered. Burying the group releases that water, and the water's gain in entropy helps drive folding.",
-      "explanation": "This is the hydrophobic effect. It is about water's freedom to move, not a strong attraction between nonpolar groups.",
-      "sources": ["lt_4.09", "wp_Hydrophobic_effect"]
+      "accepted_answers": ["Salt bridge", "ionic bond", "ionic interaction", "ion pair", "electrostatic interaction", "electrostatic attraction", "salt bridges", "ionic bonds", "ionic", "ionic attraction", "ionic attractions", "ionic interactions", "electrostatic interactions", "salt-bridge", "ion pairs", "ion-pair", "ionic bonding"],
+      "explanation": "At physiological pH, lysine's side chain is positive and aspartate's is negative.",
+      "sources": ["os_26-9-protein-structure", "os_26-1-structures-of-amino-acids", "lt_4.09"]
     },
     {
       "id": "1a.what_denaturing_means",
       "topic": "protein_folding",
       "kind": "reveal",
       "prompt": "What does a protein lose when it is denatured, and what does it keep?",
-      "answer": "It loses its folded shape and usually its function. It keeps its amino acid sequence, because the peptide bonds stay intact.",
-      "explanation": "Some small proteins refold when normal conditions return. Many others clump together instead.",
-      "sources": ["os_3-4-proteins", "lt_4.08"]
+      "answer": "It loses its folded shape and usually its function. It keeps its amino acid sequence.",
+      "explanation": "Some proteins refold once the cause is removed. Others, such as egg white in a hot pan, do not.",
+      "sources": ["os_3-4-proteins"]
     },
     {
       "id": "1a.denaturing_agents",
       "topic": "protein_folding",
       "kind": "reveal",
-      "prompt": "How do heat, extreme pH, urea and a reducing agent each destabilize a folded protein?",
-      "answer": "Heat: more motion overcomes weak interactions. Extreme pH: changes side-chain charges. Urea: stabilizes the unfolded chain and weakens the hydrophobic effect. Reducing agent: breaks disulfide bonds.",
-      "explanation": "None of these normally breaks peptide bonds.",
-      "sources": ["lt_4.08", "lt_4.09", "os_3-4-proteins"]
+      "prompt": "Name three kinds of change that can denature a protein. What do they disrupt?",
+      "answer": "Changes in temperature, changes in pH and exposure to certain chemicals. They disrupt the weak attractions that hold the folded shape.",
+      "explanation": "The amino acid sequence survives all three.",
+      "sources": ["os_3-4-proteins", "os_26-9-protein-structure"]
     },
     {
       "id": "1a.anfinsen_conclusion",
       "topic": "protein_folding",
       "kind": "reveal",
-      "prompt": "Unfolded ribonuclease regained its activity once urea and the reducing agent were removed. What did this show?",
-      "answer": "The amino acid sequence holds the information needed to reach the folded shape.",
-      "explanation": "This was Anfinsen's experiment. In cells, many proteins still need help to avoid clumping.",
-      "sources": ["lt_4.08"]
+      "prompt": "Some unfolded proteins refold on their own and work again. What does this suggest about their amino acid sequence?",
+      "answer": "The sequence is what mainly determines the folded shape.",
+      "explanation": "Many proteins still get help from chaperones as they fold.",
+      "sources": ["os_26-9-protein-structure", "os_2-5-organic-compounds-essential-to-human-functioning", "os_3-4-proteins"]
     },
     {
       "id": "1a.folding_helpers",
@@ -566,19 +450,9 @@
       "kind": "typed",
       "prompt": "What are proteins that help other proteins fold without becoming part of the final structure called?",
       "answer": "Chaperones",
-      "accepted_answers": ["Chaperones", "chaperone", "molecular chaperones", "molecular chaperone", "chaperonins", "chaperonin", "chaperone proteins", "heat shock proteins", "heat-shock proteins"],
-      "explanation": "They mainly prevent clumping by shielding exposed hydrophobic regions. Many are made in larger amounts after heat stress.",
-      "sources": ["wp_Chaperone_(protein)"]
-    },
-    {
-      "id": "1a.amyloid_secondary_structure",
-      "topic": "protein_folding",
-      "kind": "typed",
-      "prompt": "Which type of secondary structure dominates amyloid fibrils?",
-      "answer": "Beta sheet",
-      "accepted_answers": ["Beta sheet", "β sheet", "beta sheets", "β sheets", "beta-sheet", "β-sheet", "beta-sheets", "β-sheets", "b sheet", "b-sheet", "beta strands", "β strands", "cross-beta", "beta"],
-      "explanation": "Misfolded proteins stack into these fibrils in several diseases, including Alzheimer's disease.",
-      "sources": ["lt_4.10"]
+      "accepted_answers": ["Chaperones", "chaperone", "molecular chaperones", "molecular chaperone", "chaperone proteins"],
+      "explanation": "They keep chains from clumping together, then let go once the protein has folded. Chaperonins are one family of chaperones.",
+      "sources": ["os_3-4-proteins", "wp_Chaperone_(protein)", "wp_Chaperonin"]
     },
     {
       "id": "1a.charge_above_pi",
@@ -586,93 +460,30 @@
       "kind": "typed",
       "prompt": "A protein has a pI of 5. What is the sign of its net charge at pH 8?",
       "answer": "Negative",
-      "accepted_answers": ["Negative", "minus", "-", "net negative"],
+      "accepted_answers": ["Negative", "minus", "-", "net negative", "−", "negative sign", "a negative sign", "minus sign", "less than 0", "below 0", "less than zero", "below zero", "negative charge", "negatively charged"],
       "explanation": "When pH is above the pI, more groups have lost protons, so the protein is negative.",
-      "sources": ["wp_Isoelectric_point"]
+      "sources": ["os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points", "wp_Isoelectric_point"],
+      "core": true
     },
     {
       "id": "1a.electrophoresis_destination",
       "topic": "protein_electrophoresis",
       "kind": "typed",
-      "prompt": "In gel electrophoresis, a negatively charged molecule moves toward which electrode? Give its name.",
-      "answer": "Anode",
-      "accepted_answers": ["Anode", "the anode", "positive electrode", "the positive electrode", "positive", "positive anode"],
-      "explanation": "Electrophoresis uses an outside power source, so this electrode is the positive one, as in an electrolytic cell.",
-      "sources": ["wp_SDS-PAGE"]
-    },
-    {
-      "id": "1a.sds_page_principle",
-      "topic": "protein_electrophoresis",
-      "kind": "reveal",
-      "prompt": "Why does SDS-PAGE separate proteins by mass rather than by shape or natural charge?",
-      "answer": "SDS unfolds proteins and coats them with negative charge roughly in proportion to their length. All of them move the same way, and smaller ones pass through the gel faster.",
-      "explanation": "It is a denaturing method, so it reports the mass of individual chains, not the folded protein.",
-      "sources": ["wp_SDS-PAGE", "wp_Gel_electrophoresis_of_proteins"]
-    },
-    {
-      "id": "1a.reducing_gel_result",
-      "topic": "protein_electrophoresis",
-      "kind": "reveal",
-      "prompt": "A protein runs at 100 kDa on SDS-PAGE. With a reducing agent added, it gives one band at 50 kDa. What does this suggest?",
-      "answer": "Two chains of about 50 kDa each were held together by disulfide bonds.",
-      "explanation": "SDS separates chains held by weak interactions, but breaking disulfide bonds takes a reducing agent.",
-      "sources": ["wp_SDS-PAGE"]
-    },
-    {
-      "id": "1a.native_vs_sds",
-      "topic": "protein_electrophoresis",
-      "kind": "reveal",
-      "prompt": "What can native gel electrophoresis show that SDS-PAGE cannot?",
-      "answer": "Native gels keep proteins folded, so they can show intact complexes and even activity. Movement depends on charge, size and shape together.",
-      "explanation": "Because three factors matter at once, a native gel does not give mass directly.",
-      "sources": ["wp_Gel_electrophoresis_of_proteins", "wp_Polyacrylamide_gel_electrophoresis"]
-    },
-    {
-      "id": "1a.isoelectric_focusing",
-      "topic": "protein_electrophoresis",
-      "kind": "reveal",
-      "prompt": "How does isoelectric focusing separate proteins?",
-      "answer": "Proteins move through a pH gradient in an electric field until each reaches the pH equal to its pI. With no net charge there, it stops.",
-      "explanation": "Combining it with SDS-PAGE separates a mixture by pI and then by mass.",
-      "sources": ["wp_Isoelectric_focusing"]
+      "prompt": "In gel electrophoresis, a negatively charged molecule moves toward which electrode?",
+      "answer": "Positive electrode",
+      "accepted_answers": ["Anode", "the anode", "positive electrode", "the positive electrode", "positive", "positive anode", "anode (positive)", "positive (anode)", "anode (+)", "+", "positive pole"],
+      "explanation": "Positively charged molecules move the other way, toward the negative electrode.",
+      "sources": ["os_26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points"],
+      "core": true
     },
     {
       "id": "1a.noncatalytic_roles",
       "topic": "nonenzymatic_proteins",
       "kind": "reveal",
-      "prompt": "Give an example of a protein that does each job without catalyzing a reaction: oxygen storage, tensile support, defense, signaling.",
-      "answer": "Oxygen storage: myoglobin. Tensile support: collagen. Defense: antibodies. Signaling: insulin.",
-      "explanation": "These proteins work by binding or by providing structure. Many other examples are correct.",
-      "sources": ["os_3-4-proteins", "wp_Myoglobin", "wp_Antibody"]
-    },
-    {
-      "id": "1a.most_abundant_mammal_protein",
-      "topic": "nonenzymatic_proteins",
-      "kind": "typed",
-      "prompt": "What is the most abundant protein in mammals, the main fiber of tendon and skin?",
-      "answer": "Collagen",
-      "accepted_answers": ["Collagen", "collagens", "type i collagen"],
-      "explanation": "Its rope-like triple helix resists pulling.",
-      "sources": ["wp_Collagen"]
-    },
-    {
-      "id": "1a.kd_name",
-      "topic": "ligand_binding",
-      "kind": "typed",
-      "prompt": "A protein has one binding site. Which constant equals the free ligand concentration at which half of the sites are filled?",
-      "answer": "Dissociation constant",
-      "accepted_answers": ["Dissociation constant", "kd", "k_d", "the dissociation constant", "equilibrium dissociation constant"],
-      "explanation": "It has units of concentration, usually M.",
-      "sources": ["lt_5.01"]
-    },
-    {
-      "id": "1a.kd_and_affinity",
-      "topic": "ligand_binding",
-      "kind": "reveal",
-      "prompt": "Protein X binds a ligand with Kd = 1 nM and protein Y binds it with Kd = 1 µM. Which binds more tightly?",
-      "answer": "Protein X. A lower Kd means higher affinity.",
-      "explanation": "X is half-filled at one-thousandth of the ligand concentration Y needs.",
-      "sources": ["lt_5.01"]
+      "prompt": "Give an example of a protein that does each job without catalyzing a reaction: oxygen transport, structural support, defense, signaling.",
+      "answer": "Oxygen transport: hemoglobin. Structural support: collagen. Defense: antibodies. Signaling: insulin.",
+      "explanation": "Other examples are also correct, such as keratin for structure.",
+      "sources": ["os_3-4-proteins", "os_26-9-protein-structure"]
     },
     {
       "id": "1a.muscle_oxygen_store",
@@ -681,27 +492,27 @@
       "prompt": "Which single-chain protein stores oxygen in muscle?",
       "answer": "Myoglobin",
       "accepted_answers": ["Myoglobin", "mb"],
-      "explanation": "It holds oxygen tightly at tissue oxygen levels and releases it when levels in working muscle fall very low.",
-      "sources": ["wp_Myoglobin", "lt_5.03"]
+      "explanation": "The stored oxygen supports aerobic respiration, so muscle tires less quickly.",
+      "sources": ["os_10-3-muscle-fiber-contraction-and-relaxation", "os_26-9-protein-structure", "wp_Myoglobin"]
     },
     {
       "id": "1a.heme_iron_state",
       "topic": "ligand_binding",
       "kind": "typed",
-      "prompt": "What oxidation state must heme iron be in to bind oxygen reversibly in hemoglobin?",
+      "prompt": "What is the charge on the heme iron ion that binds oxygen in hemoglobin?",
       "answer": "+2",
-      "accepted_answers": ["+2", "2+", "2", "two", "fe2+", "fe(ii)", "fe 2+", "ferrous", "ii", "iron(ii)", "plus 2", "plus two", "fe+2"],
-      "explanation": "If the iron is oxidized to Fe3+, the protein is methemoglobin, which cannot carry oxygen at that heme.",
-      "sources": ["wp_Methemoglobin", "lt_5.03"]
+      "accepted_answers": ["+2", "2+", "2", "two", "fe2+", "fe(ii)", "fe 2+", "ferrous", "ii", "iron(ii)", "plus 2", "plus two", "fe+2", "fe²⁺", "2⁺", "iron (ii)", "fe (ii)", "fe++", "ferrous iron"],
+      "explanation": "Each heme iron binds one O2, so one hemoglobin carries up to four.",
+      "sources": ["os_18-3-erythrocytes"]
     },
     {
       "id": "1a.antibody_binding",
       "topic": "antibody_proteins",
       "kind": "reveal",
-      "prompt": "How does an antibody recognize one specific target without changing it chemically?",
-      "answer": "The variable regions at its tips form a surface that matches the target in shape and charge. Binding uses many weak, noncovalent interactions, so it is reversible.",
-      "explanation": "Compare an enzyme, which binds its substrate and then converts it to product.",
-      "sources": ["lt_5.05", "wp_Antibody"]
+      "prompt": "How does an antibody recognize one specific target?",
+      "answer": "The variable domains of its heavy and light chains form a binding site that fits a particular part of the antigen. A closer fit gives tighter binding.",
+      "explanation": "The constant domains do a different job: those of the heavy chain decide how that antibody class acts.",
+      "sources": ["os_42-3-antibodies"]
     },
     {
       "id": "1a.epitope_name",
@@ -710,8 +521,8 @@
       "prompt": "What is the specific part of an antigen that an antibody binds called?",
       "answer": "Epitope",
       "accepted_answers": ["Epitope", "epitopes", "antigenic determinant", "an epitope"],
-      "explanation": "One antigen can have several of these, each recognized by a different antibody.",
-      "sources": ["wp_Antibody", "lt_5.05"]
+      "explanation": "It is small, so different antigens can share a similar one. It can be part of a protein or of another molecule, such as a carbohydrate.",
+      "sources": ["os_42-3-antibodies", "wp_Antibody", "os_21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types"]
     },
     {
       "id": "1a.myosin_track",
@@ -719,65 +530,58 @@
       "kind": "typed",
       "prompt": "Myosin moves along which type of filament?",
       "answer": "Actin",
-      "accepted_answers": ["Actin", "actin filaments", "actin filament", "microfilaments", "microfilament", "f-actin", "thin filaments", "thin filament"],
-      "explanation": "Kinesin and dynein move along microtubules instead.",
-      "sources": ["wp_Myosin", "lt_5.07"]
-    },
-    {
-      "id": "1a.kinesin_vs_dynein",
-      "topic": "motor_proteins",
-      "kind": "reveal",
-      "prompt": "In which directions do kinesin and cytoplasmic dynein usually carry cargo?",
-      "answer": "Most kinesins move toward the plus end of a microtubule, usually outward from the cell center. Dynein moves toward the minus end, usually inward.",
-      "explanation": "In an axon, this means kinesin carries cargo toward the terminal and dynein carries it back to the cell body.",
-      "sources": ["wp_Kinesin", "wp_Dynein"]
+      "accepted_answers": ["Actin", "actin filaments", "actin filament", "microfilaments", "microfilament", "f-actin", "thin filaments", "thin filament", "f actin"],
+      "explanation": "In muscle, the two kinds of filament slide past each other and the muscle contracts.",
+      "sources": ["os_4-5-the-cytoskeleton", "wp_Myosin"]
     },
     {
       "id": "1a.motor_energy_conversion",
       "topic": "motor_proteins",
       "kind": "reveal",
-      "prompt": "How does a motor protein turn ATP into movement?",
-      "answer": "ATP binding, its hydrolysis and the release of ADP and phosphate each change the protein's shape. Linked to gripping and releasing the track, these changes make steps in one direction.",
+      "prompt": "How does myosin turn ATP into movement along actin?",
+      "answer": "Splitting ATP cocks the myosin head. The head binds actin, releases phosphate and swings, pulling the filament. A new ATP then makes it let go.",
       "explanation": "Without ATP, myosin stays bound to actin, which explains rigor mortis.",
-      "sources": ["lt_5.07", "wp_Myosin"]
+      "sources": ["os_38-4-muscle-contraction-and-locomotion", "os_10-3-muscle-fiber-contraction-and-relaxation"]
     },
     {
       "id": "1a.catalytic_strategies",
       "topic": "enzymes",
       "kind": "reveal",
       "prompt": "Name four ways an active site can speed up a reaction.",
-      "answer": "Any four: holding substrates close and correctly aligned, donating or accepting protons (acid-base), forming a temporary covalent bond, using a metal ion, stabilizing the transition state.",
-      "explanation": "Most enzymes combine several of these.",
-      "sources": ["lt_6.01"]
+      "answer": "Any four: holding substrates close and correctly aligned, donating or accepting protons (acid-base), forming a temporary covalent bond, straining bonds in the substrate, giving the reaction a suitable environment, stabilizing the transition state.",
+      "explanation": "Enzymes combine several of these. Stabilizing the transition state may matter most.",
+      "sources": ["os_6-5-enzymes", "os_26-11-how-do-enzymes-work-citrate-synthase", "os_26-10-enzymes-and-coenzymes"],
+      "core": true
     },
     {
       "id": "1a.catalytic_triad_roles",
       "topic": "enzymes",
       "kind": "reveal",
-      "prompt": "In chymotrypsin's catalytic triad, what do serine, histidine and aspartate each do?",
-      "answer": "Serine attacks the peptide carbonyl as a nucleophile. Histidine takes serine's proton, making it a better nucleophile. Aspartate stabilizes the positively charged histidine.",
-      "explanation": "Serine forms a temporary covalent bond with part of the substrate, which water then breaks.",
-      "sources": ["lt_6.05", "wp_Serine_protease"]
+      "prompt": "In a lipase's catalytic triad, what do serine, histidine and aspartate each do?",
+      "answer": "Serine attacks the substrate's carbonyl carbon as a nucleophile. Histidine takes serine's proton, making it a better nucleophile. Aspartate stabilizes the positively charged histidine.",
+      "explanation": "The fatty acid is briefly bonded to serine, then water releases it.",
+      "sources": ["os_29-2-catabolism-of-triacylglycerols-the-fate-of-glycerol"]
     },
     {
       "id": "1a.class_oxidoreductase",
       "topic": "enzyme_classes",
       "kind": "typed",
-      "prompt": "Which enzyme class moves electrons from one molecule to another?",
+      "prompt": "Which enzyme class catalyzes redox reactions, moving electrons from one molecule to another?",
       "answer": "Oxidoreductase",
-      "accepted_answers": ["Oxidoreductase", "oxidoreductases", "ec 1", "oxido-reductase"],
+      "accepted_answers": ["Oxidoreductase", "oxidoreductases", "ec 1", "oxido-reductase", "ec1", "oxido reductase"],
       "explanation": "Dehydrogenases and oxidases belong here.",
-      "sources": ["wp_Enzyme_Commission_number"]
+      "sources": ["os_26-10-enzymes-and-coenzymes"]
     },
     {
       "id": "1a.class_transferase",
       "topic": "enzyme_classes",
       "kind": "typed",
-      "prompt": "Which enzyme class moves a functional group, such as phosphate or methyl, from one molecule to another?",
+      "prompt": "Which enzyme class moves a functional group, such as a phosphate or amino group, from one molecule to another?",
       "answer": "Transferase",
-      "accepted_answers": ["Transferase", "transferases", "ec 2"],
-      "explanation": "Kinases belong here because they move a phosphoryl group, usually from ATP.",
-      "sources": ["wp_Enzyme_Commission_number"]
+      "accepted_answers": ["Transferase", "transferases", "ec 2", "ec2"],
+      "explanation": "Kinases and transaminases belong here. Kinases move a phosphate group, often from ATP.",
+      "sources": ["os_26-10-enzymes-and-coenzymes"],
+      "core": true
     },
     {
       "id": "1a.class_hydrolase",
@@ -785,19 +589,21 @@
       "kind": "typed",
       "prompt": "Which enzyme class breaks bonds by adding water?",
       "answer": "Hydrolase",
-      "accepted_answers": ["Hydrolase", "hydrolases", "ec 3"],
-      "explanation": "Proteases, lipases and phosphatases belong here.",
-      "sources": ["wp_Enzyme_Commission_number"]
+      "accepted_answers": ["Hydrolase", "hydrolases", "ec 3", "ec3"],
+      "explanation": "Proteases, lipases and nucleases belong here.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "wp_Enzyme_Commission_number"],
+      "core": true
     },
     {
       "id": "1a.class_lyase",
       "topic": "enzyme_classes",
       "kind": "typed",
-      "prompt": "Which enzyme class breaks bonds without water or redox chemistry, often leaving a double bond or ring?",
+      "prompt": "Which enzyme class adds or removes a small molecule, as when a decarboxylase takes CO2 off a substrate?",
       "answer": "Lyase",
-      "accepted_answers": ["Lyase", "lyases", "ec 4"],
-      "explanation": "The reverse reaction adds a group to a double bond, and enzymes that do this without ATP are often called synthases.",
-      "sources": ["wp_Enzyme_Commission_number"]
+      "accepted_answers": ["Lyase", "lyases", "ec 4", "ec4"],
+      "explanation": "Enzymes that remove water, called dehydratases, belong here too.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "wp_Dehydratase"],
+      "core": true
     },
     {
       "id": "1a.class_isomerase",
@@ -805,38 +611,29 @@
       "kind": "typed",
       "prompt": "Which enzyme class rearranges atoms within one molecule?",
       "answer": "Isomerase",
-      "accepted_answers": ["Isomerase", "isomerases", "ec 5"],
-      "explanation": "Mutases, which move a group to another position in the same molecule, belong here.",
-      "sources": ["wp_Enzyme_Commission_number"]
+      "accepted_answers": ["Isomerase", "isomerases", "ec 5", "ec5"],
+      "explanation": "Epimerases, which flip one chirality center, belong here.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "wp_Enzyme_Commission_number"]
     },
     {
       "id": "1a.class_ligase",
       "topic": "enzyme_classes",
       "kind": "typed",
-      "prompt": "Which enzyme class joins two molecules using energy from ATP or a similar compound?",
+      "prompt": "Which enzyme class joins two molecules, often using energy from ATP?",
       "answer": "Ligase",
-      "accepted_answers": ["Ligase", "ligases", "ec 6", "synthetase", "synthetases"],
-      "explanation": "DNA ligase and the enzymes that load tRNA belong here.",
-      "sources": ["wp_Enzyme_Commission_number"]
-    },
-    {
-      "id": "1a.class_translocase",
-      "topic": "enzyme_classes",
-      "kind": "typed",
-      "prompt": "Which enzyme class, the seventh and newest, moves ions or molecules across a membrane?",
-      "answer": "Translocase",
-      "accepted_answers": ["Translocase", "translocases", "ec 7"],
-      "explanation": "It was added in 2018, so older books list only six classes.",
-      "sources": ["wp_Enzyme_Commission_number"]
+      "accepted_answers": ["Ligase", "ligases", "ec 6", "synthetase", "synthetases", "ec6"],
+      "explanation": "Synthetases and carboxylases belong here.",
+      "sources": ["os_26-10-enzymes-and-coenzymes"]
     },
     {
       "id": "1a.kinase_phosphatase_phosphorylase",
       "topic": "enzyme_classes",
       "kind": "reveal",
-      "prompt": "What do a kinase, a phosphatase and a phosphorylase each do with phosphate?",
-      "answer": "Kinase: moves a phosphoryl group from ATP (usually) to a substrate. Phosphatase: removes one using water. Phosphorylase: breaks a bond by adding inorganic phosphate.",
-      "explanation": "Kinases and phosphorylases are transferases. Phosphatases are hydrolases.",
-      "sources": ["wp_Glycogen_phosphorylase", "wp_Protein_phosphatase"]
+      "prompt": "What do a kinase and a phosphatase each do with phosphate?",
+      "answer": "A kinase adds a phosphate group to its target, often taking it from ATP. A phosphatase removes a phosphate group.",
+      "explanation": "Together they work as a switch. Liver pyruvate kinase, for example, is less active with its phosphate on.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "os_7-7-regulation-of-cellular-respiration", "wp_Pyruvate_kinase"],
+      "core": true
     },
     {
       "id": "1a.enzyme_lowers",
@@ -844,28 +641,31 @@
       "kind": "typed",
       "prompt": "Which energy quantity does an enzyme lower to speed up a reaction?",
       "answer": "Activation energy",
-      "accepted_answers": ["Activation energy", "the activation energy", "ea", "energy of activation", "activation barrier", "free energy of activation", "activation free energy", "activation energy barrier"],
-      "explanation": "More molecules then have enough energy to reach the transition state at any moment.",
-      "sources": ["os_6-5-enzymes"]
+      "accepted_answers": ["Activation energy", "the activation energy", "ea", "energy of activation", "activation barrier", "free energy of activation", "activation free energy", "activation energy barrier", "activation energy (ea)", "ΔG‡"],
+      "explanation": "Reactants then need less energy to reach the transition state.",
+      "sources": ["os_6-5-enzymes"],
+      "core": true
     },
     {
       "id": "1a.tightest_bound_state",
       "topic": "enzyme_energetics",
       "kind": "typed",
-      "prompt": "An active site binds most tightly to which short-lived, highest-energy form of the reacting molecule?",
+      "prompt": "An active site binds most tightly to which short-lived, high-energy form of the reacting molecule?",
       "answer": "Transition state",
       "accepted_answers": ["Transition state", "the transition state", "transition-state", "activated complex"],
       "explanation": "Stabilizing this form more than the substrate is what lowers the barrier.",
-      "sources": ["lt_6.01"]
+      "sources": ["os_26-10-enzymes-and-coenzymes", "os_6-2-potential-kinetic-free-and-activation-energy"],
+      "core": true
     },
     {
       "id": "1a.enzyme_does_not_change",
       "topic": "enzyme_energetics",
       "kind": "reveal",
       "prompt": "Which properties of a reaction does an enzyme leave unchanged?",
-      "answer": "The overall free energy change, the enthalpy change, the equilibrium constant and the final equilibrium amounts.",
-      "explanation": "Forward and reverse reactions speed up by the same factor, so equilibrium is reached sooner but does not move.",
-      "sources": ["os_6-5-enzymes"]
+      "answer": "The overall free energy change (ΔG), the equilibrium constant, and whether the reaction is favorable.",
+      "explanation": "An enzyme lowers only the activation energy. Equilibrium is reached sooner but does not move.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "os_6-5-enzymes"],
+      "core": true
     },
     {
       "id": "1a.active_site_name",
@@ -874,7 +674,7 @@
       "prompt": "What is the region of an enzyme where the substrate binds and reacts called?",
       "answer": "Active site",
       "accepted_answers": ["Active site", "the active site", "active sites", "catalytic site"],
-      "explanation": "It is usually a small pocket lined by residues that may be far apart in the sequence.",
+      "explanation": "Its amino acid side chains create conditions that suit a particular substrate.",
       "sources": ["os_6-5-enzymes"]
     },
     {
@@ -883,66 +683,39 @@
       "kind": "typed",
       "prompt": "Which model says the enzyme changes shape as the substrate binds, improving the match?",
       "answer": "Induced fit",
-      "accepted_answers": ["Induced fit", "induced-fit model", "induced fit model", "the induced fit model"],
+      "accepted_answers": ["Induced fit", "induced-fit model", "induced fit model", "the induced fit model", "induced-fit", "the induced-fit model", "induced fit hypothesis", "induced fit theory"],
       "explanation": "The older lock-and-key model treats the enzyme as already having the right rigid shape.",
-      "sources": ["os_6-5-enzymes"]
+      "sources": ["os_6-5-enzymes"],
+      "core": true
     },
     {
       "id": "1a.lock_key_vs_induced_fit",
       "topic": "enzyme_specificity",
       "kind": "reveal",
-      "prompt": "How do the lock-and-key and induced-fit models differ, and which better fits most enzymes?",
-      "answer": "Lock and key: a rigid site already matches the substrate. Induced fit: binding makes the enzyme, and often the substrate, change shape. Induced fit better describes most enzymes.",
-      "explanation": "Hexokinase closes around glucose when it binds, which is a classic example.",
-      "sources": ["os_6-5-enzymes", "lt_13.01"]
-    },
-    {
-      "id": "1a.enzyme_stereospecificity",
-      "topic": "enzyme_specificity",
-      "kind": "reveal",
-      "prompt": "Why can an enzyme act on one enantiomer of a molecule and ignore the other?",
-      "answer": "The active site is itself chiral, since it is built from L-amino acids. Only one enantiomer places its groups correctly for binding and reaction.",
-      "explanation": "A left and a right hand meeting the same glove is a useful comparison.",
-      "sources": ["lt_6.01", "os_6-5-enzymes"]
+      "prompt": "How do the lock-and-key and induced-fit models differ, and which does current evidence support?",
+      "answer": "Lock and key: a rigid site already matches the substrate. Induced fit: binding makes both enzyme and substrate change shape. Current evidence supports induced fit.",
+      "explanation": "Both models explain why an enzyme acts only on certain substrates.",
+      "sources": ["os_6-5-enzymes", "os_12-7-catalysis"]
     },
     {
       "id": "1a.cofactor_terms",
       "topic": "cofactors_and_vitamins",
       "kind": "reveal",
-      "prompt": "What is the difference between a cofactor, a coenzyme and a prosthetic group?",
-      "answer": "Cofactor: any nonprotein helper an enzyme needs, such as a metal ion. Coenzyme: an organic cofactor, often made from a vitamin. Prosthetic group: one bound tightly or covalently.",
-      "explanation": "Books draw these lines slightly differently. Some use cofactor only for metal ions.",
-      "sources": ["wp_Cofactor_(biochemistry)"]
-    },
-    {
-      "id": "1a.enzyme_without_cofactor",
-      "topic": "cofactors_and_vitamins",
-      "kind": "typed",
-      "prompt": "What is an inactive enzyme that lacks its required cofactor called?",
-      "answer": "Apoenzyme",
-      "accepted_answers": ["Apoenzyme", "apoenzymes", "apo-enzyme", "apoprotein", "apo form"],
-      "explanation": "Adding the cofactor restores the active holoenzyme.",
-      "sources": ["wp_Cofactor_(biochemistry)"]
-    },
-    {
-      "id": "1a.enzyme_with_cofactor",
-      "topic": "cofactors_and_vitamins",
-      "kind": "typed",
-      "prompt": "What is a complete, active enzyme together with its cofactor called?",
-      "answer": "Holoenzyme",
-      "accepted_answers": ["Holoenzyme", "holoenzymes", "holo-enzyme", "holo form"],
-      "explanation": "Without the cofactor, the protein part alone is the apoenzyme.",
-      "sources": ["wp_Cofactor_(biochemistry)"]
+      "prompt": "What is the difference between a cofactor and a coenzyme?",
+      "answer": "Cofactor: any small nonprotein helper an enzyme needs, such as a metal ion. Coenzyme: a cofactor that is an organic molecule, often made from a vitamin.",
+      "explanation": "Some books use cofactor only for metal ions and treat coenzymes as a separate group.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "os_6-5-enzymes"],
+      "core": true
     },
     {
       "id": "1a.vitamin_for_tpp",
       "topic": "cofactors_and_vitamins",
       "kind": "typed",
-      "prompt": "TPP helps enzymes remove CO2 from alpha-keto acids such as pyruvate. Which vitamin is it made from?",
+      "prompt": "TPP is a coenzyme in reactions that remove CO2, such as pyruvate to acetyl-CoA. Which vitamin is it made from?",
       "answer": "Thiamine",
-      "accepted_answers": ["Thiamine", "thiamin", "b1", "vitamin b1", "vitamin b1 (thiamine)"],
-      "explanation": "TPP stands for thiamine pyrophosphate, also called thiamine diphosphate. Pyruvate dehydrogenase needs it.",
-      "sources": ["wp_Thiamine"]
+      "accepted_answers": ["Thiamine", "thiamin", "b1", "vitamin b1", "vitamin b1 (thiamine)", "vitamin b-1", "b1 thiamine", "b1 (thiamine)", "thiamine (b1)", "vitamin b1 thiamine", "thiamine (vitamin b1)", "b1 thiamin", "b1 (thiamin)", "thiamin (b1)", "vitamin b1 thiamin", "vitamin b1 (thiamin)", "thiamin (vitamin b1)"],
+      "explanation": "TPP is short for thiamine pyrophosphate, now usually called thiamine diphosphate.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "os_29-6-conversion-of-pyruvate-to-acetyl-coa", "os_26-11-how-do-enzymes-work-citrate-synthase"]
     },
     {
       "id": "1a.vitamin_for_fad",
@@ -950,9 +723,10 @@
       "kind": "typed",
       "prompt": "Which vitamin is used to make FAD and FMN?",
       "answer": "Riboflavin",
-      "accepted_answers": ["Riboflavin", "b2", "vitamin b2"],
-      "explanation": "The \"flavin\" in the coenzyme names comes from this vitamin's ring system.",
-      "sources": ["wp_Riboflavin"]
+      "accepted_answers": ["Riboflavin", "b2", "vitamin b2", "vitamin b-2", "b2 riboflavin", "b2 (riboflavin)", "riboflavin (b2)", "vitamin b2 riboflavin", "vitamin b2 (riboflavin)", "riboflavin (vitamin b2)"],
+      "explanation": "It is also called vitamin B2.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "os_34-2-nutrition-and-energy-production", "wp_Riboflavin"],
+      "core": true
     },
     {
       "id": "1a.vitamin_for_nad",
@@ -960,9 +734,10 @@
       "kind": "typed",
       "prompt": "Which vitamin is used to make NAD+ and NADP+?",
       "answer": "Niacin",
-      "accepted_answers": ["Niacin", "b3", "vitamin b3", "nicotinic acid", "nicotinamide", "niacinamide"],
-      "explanation": "The body can also make a limited amount of these coenzymes from tryptophan.",
-      "sources": ["wp_B_vitamins", "wp_Nicotinamide_adenine_dinucleotide"]
+      "accepted_answers": ["Niacin", "b3", "vitamin b3", "nicotinic acid", "nicotinamide", "niacinamide", "vitamin b-3", "b3 niacin", "b3 (niacin)", "niacin (b3)", "vitamin b3 niacin", "vitamin b3 (niacin)", "niacin (vitamin b3)"],
+      "explanation": "It is also called vitamin B3. A severe lack of it causes pellagra.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "os_34-2-nutrition-and-energy-production", "wp_B_vitamins"],
+      "core": true
     },
     {
       "id": "1a.vitamin_for_coa",
@@ -970,19 +745,19 @@
       "kind": "typed",
       "prompt": "Which vitamin is used to make coenzyme A?",
       "answer": "Pantothenic acid",
-      "accepted_answers": ["Pantothenic acid", "pantothenate", "b5", "vitamin b5"],
-      "explanation": "Coenzyme A carries acyl groups, such as acetyl, through a thioester bond.",
-      "sources": ["wp_Pantothenic_acid"]
+      "accepted_answers": ["Pantothenic acid", "pantothenate", "b5", "vitamin b5", "vitamin b-5", "b5 pantothenic acid", "b5 (pantothenic acid)", "pantothenic acid (b5)", "vitamin b5 pantothenic acid", "vitamin b5 (pantothenic acid)", "pantothenic acid (vitamin b5)", "pantothenate (b5)", "vitamin b5 (pantothenate)", "pantothenate (vitamin b5)"],
+      "explanation": "It is also called vitamin B5.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "wp_Pantothenic_acid"]
     },
     {
       "id": "1a.vitamin_for_plp",
       "topic": "cofactors_and_vitamins",
       "kind": "typed",
-      "prompt": "PLP is the coenzyme for moving amino groups between molecules. Which vitamin is it made from?",
+      "prompt": "PLP is a coenzyme used in amino acid metabolism. Which vitamin is it made from?",
       "answer": "Vitamin B6",
-      "accepted_answers": ["Vitamin B6", "b6", "pyridoxine", "pyridoxal", "pyridoxamine", "vitamin b-6"],
-      "explanation": "PLP stands for pyridoxal phosphate, the active form of the vitamin.",
-      "sources": ["wp_Pyridoxal_phosphate"]
+      "accepted_answers": ["Vitamin B6", "b6", "pyridoxine", "pyridoxal", "pyridoxamine", "vitamin b-6", "b-6", "b6 pyridoxine", "b6 (pyridoxine)", "pyridoxine (b6)", "vitamin b6 pyridoxine", "vitamin b6 (pyridoxine)", "pyridoxine (vitamin b6)"],
+      "explanation": "PLP stands for pyridoxal phosphate. The vitamin is also called pyridoxine.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "os_26-11-how-do-enzymes-work-citrate-synthase"]
     },
     {
       "id": "1a.vitamin_for_carboxylases",
@@ -990,48 +765,38 @@
       "kind": "typed",
       "prompt": "Which vitamin serves as the CO2-carrying group in enzymes such as pyruvate carboxylase?",
       "answer": "Biotin",
-      "accepted_answers": ["Biotin", "b7", "vitamin b7", "vitamin h"],
-      "explanation": "It is attached covalently to the enzyme, so it is a prosthetic group.",
-      "sources": ["wp_Biotin"]
+      "accepted_answers": ["Biotin", "b7", "vitamin b7", "vitamin h", "vitamin b-7", "b7 biotin", "b7 (biotin)", "biotin (b7)", "vitamin b7 biotin", "vitamin b7 (biotin)", "biotin (vitamin b7)"],
+      "explanation": "In acetyl-CoA carboxylase, it is bonded to a lysine of the enzyme.",
+      "sources": ["os_29-8-carbohydrate-biosynthesis-gluconeogenesis", "os_34-2-nutrition-and-energy-production", "os_29-4-biosynthesis-of-fatty-acids", "wp_Biotin"]
     },
     {
       "id": "1a.vitamin_for_one_carbon",
       "topic": "cofactors_and_vitamins",
       "kind": "typed",
-      "prompt": "THF carries one-carbon units for making nucleotides. Which vitamin is it made from?",
+      "prompt": "THF is a coenzyme that transfers one-carbon units. Which vitamin is it made from?",
       "answer": "Folate",
-      "accepted_answers": ["Folate", "folic acid", "b9", "vitamin b9", "folacin"],
-      "explanation": "THF stands for tetrahydrofolate. Low levels in early pregnancy raise the risk of neural tube defects.",
-      "sources": ["wp_Folate"]
-    },
-    {
-      "id": "1a.vitamin_with_cobalt",
-      "topic": "cofactors_and_vitamins",
-      "kind": "typed",
-      "prompt": "Which vitamin contains cobalt?",
-      "answer": "Vitamin B12",
-      "accepted_answers": ["Vitamin B12", "b12", "cobalamin", "vitamin b-12", "cyanocobalamin"],
-      "explanation": "Humans use it in two reactions: making methionine and converting methylmalonyl-CoA to succinyl-CoA.",
-      "sources": ["wp_Vitamin_B12"]
+      "accepted_answers": ["Folate", "folic acid", "b9", "vitamin b9", "folacin", "vitamin b-9", "b9 folate", "b9 (folate)", "folate (b9)", "vitamin b9 folate", "vitamin b9 (folate)", "folate (vitamin b9)", "b9 folic acid", "b9 (folic acid)", "folic acid (b9)", "vitamin b9 folic acid", "vitamin b9 (folic acid)", "folic acid (vitamin b9)"],
+      "explanation": "THF stands for tetrahydrofolate. Too little of this vitamin during pregnancy is linked to neural tube defects.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "os_26-11-how-do-enzymes-work-citrate-synthase", "os_34-2-nutrition-and-energy-production"]
     },
     {
       "id": "1a.vitamin_for_collagen",
       "topic": "cofactors_and_vitamins",
       "kind": "typed",
-      "prompt": "Which vitamin is needed to add hydroxyl groups to proline in collagen?",
+      "prompt": "Which vitamin is a coenzyme for enzymes that build collagen?",
       "answer": "Vitamin C",
-      "accepted_answers": ["Vitamin C", "c", "ascorbic acid", "ascorbate", "l-ascorbic acid"],
-      "explanation": "Without it collagen is weak, which causes the bleeding and poor healing of scurvy.",
-      "sources": ["wp_Vitamin_C"]
+      "accepted_answers": ["Vitamin C", "c", "ascorbic acid", "ascorbate", "l-ascorbic acid", "l ascorbic acid", "vitamin c (ascorbic acid)", "ascorbic acid (vitamin c)", "vitamin c (ascorbate)", "ascorbate (vitamin c)"],
+      "explanation": "Too little of it causes scurvy, with bleeding and slow wound healing.",
+      "sources": ["os_6-5-enzymes", "os_34-2-nutrition-and-energy-production"]
     },
     {
       "id": "1a.water_vs_fat_soluble",
       "topic": "cofactors_and_vitamins",
       "kind": "reveal",
-      "prompt": "Which vitamins are fat-soluble, and why can they build up to toxic levels more easily than most water-soluble ones?",
-      "answer": "A, D, E and K. They are stored in fat and liver. The B vitamins and vitamin C dissolve in water, and most of the excess leaves in urine.",
-      "explanation": "Vitamin B12 is an exception: it is water-soluble but stored in the liver for years.",
-      "sources": ["oa_24-7-nutrition-and-diet", "wp_Vitamin_B12"]
+      "prompt": "Which vitamins are fat-soluble, and why can they build up to toxic levels more easily than water-soluble ones?",
+      "answer": "A, D, E and K. They collect in the body's stored fat. The B vitamins and vitamin C dissolve in water, and most of any excess leaves in urine.",
+      "explanation": "Too much of a vitamin in the body is called hypervitaminosis.",
+      "sources": ["os_24-7-nutrition-and-diet"]
     },
     {
       "id": "1a.kinase_metal",
@@ -1039,260 +804,97 @@
       "kind": "typed",
       "prompt": "Which metal ion do kinases usually need to bind ATP?",
       "answer": "Magnesium",
-      "accepted_answers": ["Magnesium", "mg2+", "mg", "magnesium ion", "mg++", "mg 2+", "mg+2"],
-      "explanation": "It pairs with the negative charges on ATP's phosphates and helps position them.",
-      "sources": ["wp_Hexokinase", "lt_13.01"]
+      "accepted_answers": ["Magnesium", "mg2+", "mg", "magnesium ion", "mg++", "mg 2+", "mg+2", "mg²⁺", "magnesium ions", "magnesium (mg2+)"],
+      "explanation": "It binds oxygen atoms in ATP's phosphate groups and shields part of their negative charge.",
+      "sources": ["os_29-1-an-overview-of-metabolism-and-biochemical-energy", "wp_Hexokinase", "wp_Adenosine_triphosphate"]
     },
     {
       "id": "1a.temperature_and_enzymes",
       "topic": "enzyme_conditions",
       "kind": "reveal",
-      "prompt": "Why does an enzyme's rate rise with temperature and then drop sharply?",
-      "answer": "At first, more molecules have enough energy to react. Past the optimum, the enzyme unfolds and loses its active site.",
-      "explanation": "Many human enzymes work best near 37 °C, but the optimum varies between enzymes.",
-      "sources": ["os_6-5-enzymes"]
+      "prompt": "Why does an enzyme's rate rise with temperature and then fall?",
+      "answer": "At first, more reactant molecules have enough energy to react. Past the best range, the active site is disturbed, and high heat unfolds the enzyme.",
+      "explanation": "Each enzyme has a best temperature range.",
+      "sources": ["os_6-5-enzymes", "os_6-2-potential-kinetic-free-and-activation-energy"]
     },
     {
       "id": "1a.ph_and_enzymes",
       "topic": "enzyme_conditions",
       "kind": "reveal",
-      "prompt": "Why does each enzyme have an optimum pH?",
-      "answer": "pH sets the charge on active-site residues and on the substrate. Moving away from the optimum weakens binding and catalysis, and extreme pH unfolds the enzyme.",
-      "explanation": "Pepsin works best near pH 2 in the stomach. Trypsin works best near pH 8 in the small intestine.",
-      "sources": ["os_6-5-enzymes"]
+      "prompt": "Why does an enzyme work best within a certain pH range?",
+      "answer": "Acidic and basic residues in the active site are sensitive to pH. Outside the range, substrate binds poorly, and extreme pH unfolds the enzyme.",
+      "explanation": "Pancreatic juice is slightly alkaline. That suits the enzymes of the small intestine and inactivates pepsin from the stomach.",
+      "sources": ["os_6-5-enzymes", "os_23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"],
+      "core": true
     },
     {
       "id": "1a.ways_to_control_enzymes",
       "topic": "enzyme_control",
       "kind": "reveal",
       "prompt": "Name four ways a cell can change how much an enzyme does.",
-      "answer": "Any four: allosteric effectors, covalent modification such as phosphorylation, cutting an inactive precursor, changing how much enzyme is made or destroyed, moving it to another compartment, changing substrate supply.",
-      "explanation": "The first two change enzyme that is already present. Changing how much is made works by gene expression, so it is slower.",
-      "sources": ["lt_6.07", "lt_14.01"]
-    },
-    {
-      "id": "1a.km_name",
-      "topic": "enzyme_kinetics",
-      "kind": "typed",
-      "prompt": "In Michaelis-Menten kinetics, which constant equals the substrate concentration that gives half of the maximum rate?",
-      "answer": "Km",
-      "accepted_answers": ["Km", "k_m", "michaelis constant", "the michaelis constant", "michaelis-menten constant"],
-      "explanation": "It has units of concentration and does not depend on how much enzyme is present.",
-      "sources": ["wp_Michaelis–Menten_kinetics", "lt_6.03"]
-    },
-    {
-      "id": "1a.michaelis_menten_equation",
-      "topic": "enzyme_kinetics",
-      "kind": "reveal",
-      "prompt": "Write the Michaelis-Menten equation and say what each symbol means.",
-      "answer": "v = Vmax[S] / (Km + [S]). v is the initial rate, Vmax the maximum rate, [S] the substrate concentration and Km the [S] that gives half of Vmax.",
-      "explanation": "Check it by setting [S] = Km: the rate becomes Vmax/2.",
-      "sources": ["wp_Michaelis–Menten_kinetics"]
-    },
-    {
-      "id": "1a.rate_at_three_km",
-      "topic": "enzyme_kinetics",
-      "kind": "typed",
-      "prompt": "An enzyme has Vmax = 100 µmol/min. What is its rate, in µmol/min, when [S] is three times Km?",
-      "answer": "75",
-      "accepted_answers": ["75", "seventy-five", "75 µmol/min", "75 umol/min", "75 μmol/min"],
-      "explanation": "v = 100 x 3Km / (Km + 3Km) = 100 x 3/4.",
-      "sources": ["wp_Michaelis–Menten_kinetics"]
-    },
-    {
-      "id": "1a.rate_order_by_substrate",
-      "topic": "enzyme_kinetics",
-      "kind": "reveal",
-      "prompt": "How does the rate depend on [S] when [S] is far below Km, and when it is far above Km?",
-      "answer": "Far below Km, the rate is proportional to [S] (first order). Far above Km, the rate is near Vmax and hardly changes with [S] (zero order).",
-      "explanation": "At high [S] nearly every active site is occupied, so only more enzyme or faster catalysis can raise the rate.",
-      "sources": ["wp_Michaelis–Menten_kinetics", "lt_6.03"]
+      "answer": "Any four: allosteric activators or inhibitors, molecules that block the active site, adding or removing phosphate, activating an inactive precursor, changing how much enzyme is present, keeping it in a separate compartment.",
+      "explanation": "The inhibitor is often a product of the same pathway.",
+      "sources": ["os_6-5-enzymes", "os_7-7-regulation-of-cellular-respiration", "os_23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"]
     },
     {
       "id": "1a.kcat_name",
       "topic": "enzyme_kinetics",
       "kind": "typed",
-      "prompt": "What is the name for the number of substrate molecules one active site converts per second when saturated?",
+      "prompt": "When an enzyme is saturated with substrate, what is the name for the number of substrate molecules each active site turns into product per unit time?",
       "answer": "Turnover number",
-      "accepted_answers": ["Turnover number", "kcat", "k_cat", "k cat", "catalytic constant", "the turnover number"],
-      "explanation": "It equals Vmax divided by the total concentration of active sites.",
-      "sources": ["wp_Turnover_number"]
-    },
-    {
-      "id": "1a.kcat_calculation",
-      "topic": "enzyme_kinetics",
-      "kind": "typed",
-      "prompt": "Vmax is 10 µM/s and the enzyme has 0.5 µM of active sites. What is kcat, in s^-1?",
-      "answer": "20",
-      "accepted_answers": ["20", "twenty", "20 s^-1", "20 s-1", "20/s", "20 per second", "20 1/s"],
-      "explanation": "kcat = Vmax / [E]total = 10 / 0.5.",
-      "sources": ["wp_Turnover_number"]
-    },
-    {
-      "id": "1a.catalytic_efficiency_ratio",
-      "topic": "enzyme_kinetics",
-      "kind": "typed",
-      "prompt": "Which ratio of two kinetic constants measures an enzyme's catalytic efficiency?",
-      "answer": "kcat/Km",
-      "accepted_answers": ["kcat/Km", "kcat / km", "kcat over km", "kcat:km", "k_cat/k_m", "specificity constant", "kcat divided by km"],
-      "explanation": "It is highest when the enzyme works fast and needs little substrate. The upper limit is set by how often the two collide.",
-      "sources": ["wp_Michaelis–Menten_kinetics", "lt_6.03"]
-    },
-    {
-      "id": "1a.doubling_enzyme",
-      "topic": "enzyme_kinetics",
-      "kind": "reveal",
-      "prompt": "You double the amount of enzyme. What happens to Vmax, Km and kcat?",
-      "answer": "Vmax doubles. Km and kcat stay the same.",
-      "explanation": "Vmax = kcat x [E]total. Km and kcat describe the enzyme itself, not how much of it there is.",
-      "sources": ["wp_Michaelis–Menten_kinetics"]
-    },
-    {
-      "id": "1a.km_and_affinity",
-      "topic": "enzyme_kinetics",
-      "kind": "reveal",
-      "prompt": "When is it safe to read a low Km as high affinity for the substrate?",
-      "answer": "When the substrate leaves the enzyme much faster than it is converted to product. Km is then close to the dissociation constant.",
-      "explanation": "In general Km = (k-1 + kcat) / k1, so it also reflects the speed of catalysis. MCAT questions often use the simpler reading.",
-      "sources": ["lt_6.03", "wp_Michaelis–Menten_kinetics"]
-    },
-    {
-      "id": "1a.steady_state_assumption",
-      "topic": "enzyme_kinetics",
-      "kind": "reveal",
-      "prompt": "What is the steady-state assumption in Michaelis-Menten kinetics?",
-      "answer": "The concentration of the enzyme-substrate complex stays about constant, because it forms as fast as it breaks down.",
-      "explanation": "It holds early in the reaction with much more substrate than enzyme, so initial rates are measured.",
-      "sources": ["wp_Michaelis–Menten_kinetics", "lt_6.03"]
-    },
-    {
-      "id": "1a.lineweaver_burk_intercepts",
-      "topic": "enzyme_kinetics",
-      "kind": "reveal",
-      "prompt": "On a Lineweaver-Burk plot, what are the axes, and what do the two intercepts and the slope give you?",
-      "answer": "1/v is plotted against 1/[S]. The y-intercept is 1/Vmax, the x-intercept is -1/Km and the slope is Km/Vmax.",
-      "explanation": "A higher Vmax lowers the y-intercept. A higher Km moves the x-intercept closer to zero.",
-      "sources": ["wp_Lineweaver–Burk_plot"]
+      "accepted_answers": ["Turnover number", "kcat", "k_cat", "k cat", "catalytic constant", "the turnover number", "turnover number (kcat)", "kcat (turnover number)", "catalytic rate constant"],
+      "explanation": "It is the rate constant for turning the enzyme-substrate complex into product. Values vary widely between enzymes.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "wp_Turnover_number"]
     },
     {
       "id": "1a.sigmoidal_curve",
       "topic": "cooperativity",
       "kind": "reveal",
-      "prompt": "What does a sigmoidal (S-shaped) binding or rate curve tell you, compared with a hyperbolic one?",
-      "answer": "The binding sites influence each other: filling one makes the next easier to fill. A hyperbolic curve fits sites that act independently.",
-      "explanation": "Hemoglobin gives a sigmoidal oxygen curve and myoglobin a hyperbolic one.",
-      "sources": ["lt_5.03"]
-    },
-    {
-      "id": "1a.hill_coefficient",
-      "topic": "cooperativity",
-      "kind": "reveal",
-      "prompt": "What do Hill coefficients greater than 1, equal to 1 and less than 1 mean?",
-      "answer": "Greater than 1: positive cooperativity. Equal to 1: independent binding. Less than 1: negative cooperativity.",
-      "explanation": "Hemoglobin's value for oxygen is about 2.8. It cannot be higher than the number of binding sites, which is four.",
-      "sources": ["wp_Hill_equation_(biochemistry)"]
-    },
-    {
-      "id": "1a.t_and_r_states",
-      "topic": "cooperativity",
-      "kind": "reveal",
-      "prompt": "What are the T and R states of hemoglobin, and what shifts it from one to the other?",
-      "answer": "T (tense) has low oxygen affinity and R (relaxed) has high affinity. Oxygen binding to some subunits shifts the whole tetramer toward R.",
-      "explanation": "This is why the first oxygen binds with difficulty and later ones bind more easily.",
-      "sources": ["lt_5.03"]
-    },
-    {
-      "id": "1a.cooperativity_benefit",
-      "topic": "cooperativity",
-      "kind": "reveal",
-      "prompt": "Why is cooperative binding useful for a protein that carries oxygen from lungs to tissues?",
-      "answer": "Affinity is high where oxygen is plentiful and drops where it is scarce. The protein fills in the lungs and releases much more oxygen across a small change in pressure.",
-      "explanation": "A protein with myoglobin's curve would load well but release little in the tissues.",
-      "sources": ["lt_5.03"]
+      "prompt": "Why is hemoglobin's oxygen binding curve S-shaped?",
+      "answer": "Binding oxygen at one subunit changes the protein's shape, so the remaining subunits bind oxygen more easily. This is called cooperative binding.",
+      "explanation": "Hemoglobin has four subunits, and each binds one oxygen.",
+      "sources": ["os_39-4-transport-of-gases-in-human-bodily-fluids", "wp_Cooperative_binding"],
+      "core": true
     },
     {
       "id": "1a.competitive_effect",
       "topic": "enzyme_inhibition",
       "kind": "reveal",
-      "prompt": "How does a competitive inhibitor change apparent Km and Vmax, and why?",
-      "answer": "Apparent Km rises and Vmax is unchanged. The inhibitor competes for the free enzyme's active site, so enough substrate can outcompete it.",
-      "explanation": "More substrate is needed to reach half of Vmax.",
-      "sources": ["wp_Competitive_inhibition", "lt_6.04"]
-    },
-    {
-      "id": "1a.uncompetitive_effect",
-      "topic": "enzyme_inhibition",
-      "kind": "reveal",
-      "prompt": "How does an uncompetitive inhibitor change apparent Km and Vmax, and why?",
-      "answer": "Both fall by the same factor. It binds only the enzyme-substrate complex, which blocks catalysis and also pulls more substrate into the bound form.",
-      "explanation": "Adding substrate cannot overcome it, because substrate creates the form the inhibitor binds.",
-      "sources": ["wp_Uncompetitive_inhibition", "lt_6.04"]
+      "prompt": "How does a competitive inhibitor work, and what does it do to the maximal rate?",
+      "answer": "It competes with the substrate for the active site, often by resembling it. The reaction is slower at a given substrate level, but the maximal rate (Vmax) does not change.",
+      "explanation": "Enough substrate outcompetes the inhibitor. Km, the substrate level that gives half of Vmax, goes up.",
+      "sources": ["os_6-5-enzymes", "wp_Competitive_inhibition"],
+      "core": true
     },
     {
       "id": "1a.noncompetitive_effect",
       "topic": "enzyme_inhibition",
       "kind": "reveal",
-      "prompt": "How does a pure noncompetitive inhibitor change apparent Km and Vmax, and why?",
-      "answer": "Vmax falls and Km is unchanged. It binds the free enzyme and the enzyme-substrate complex equally well, so it removes working enzyme without affecting substrate binding.",
-      "explanation": "Convention: this deck, like the MCAT, treats noncompetitive as the special case of mixed inhibition with equal affinities. Some books use the word for all mixed inhibition.",
-      "sources": ["wp_Non-competitive_inhibition", "lt_6.04"]
-    },
-    {
-      "id": "1a.mixed_effect",
-      "topic": "enzyme_inhibition",
-      "kind": "reveal",
-      "prompt": "How does a mixed inhibitor change apparent Km and Vmax?",
-      "answer": "Vmax falls. Km rises if the inhibitor prefers the free enzyme and falls if it prefers the enzyme-substrate complex.",
-      "explanation": "It can bind both forms, but with different affinities.",
-      "sources": ["wp_Mixed_inhibition", "lt_6.04"]
+      "prompt": "How does a noncompetitive inhibitor work, and what does it do to the maximal rate?",
+      "answer": "It binds somewhere other than the active site, whether or not substrate is bound, and makes the enzyme less effective. The maximal rate (Vmax) falls.",
+      "explanation": "The other site is called an allosteric site. In pure noncompetitive inhibition, Km stays the same, and extra substrate does not help.",
+      "sources": ["os_6-5-enzymes", "wp_Non-competitive_inhibition"],
+      "core": true
     },
     {
       "id": "1a.identify_competitive",
       "topic": "enzyme_inhibition",
       "kind": "typed",
-      "prompt": "An inhibitor raises the apparent Km and leaves Vmax unchanged. Which type of reversible inhibition is this?",
+      "prompt": "An inhibitor slows the initial rate of an enzyme but leaves its maximal rate unchanged. Which type of inhibition is this?",
       "answer": "Competitive",
       "accepted_answers": ["Competitive", "competitive inhibition", "competitive inhibitor"],
-      "explanation": "On a Lineweaver-Burk plot, the lines with and without inhibitor cross on the y-axis.",
-      "sources": ["wp_Competitive_inhibition", "wp_Lineweaver–Burk_plot"]
-    },
-    {
-      "id": "1a.identify_uncompetitive",
-      "topic": "enzyme_inhibition",
-      "kind": "typed",
-      "prompt": "An inhibitor lowers the apparent Km and Vmax by the same factor. Which type of reversible inhibition is this?",
-      "answer": "Uncompetitive",
-      "accepted_answers": ["Uncompetitive", "uncompetitive inhibition", "uncompetitive inhibitor", "un-competitive"],
-      "explanation": "On a Lineweaver-Burk plot, the lines with and without inhibitor are parallel.",
-      "sources": ["wp_Uncompetitive_inhibition", "wp_Lineweaver–Burk_plot"]
+      "explanation": "The inhibitor and the substrate compete for the same active site.",
+      "sources": ["os_6-5-enzymes"]
     },
     {
       "id": "1a.identify_noncompetitive",
       "topic": "enzyme_inhibition",
       "kind": "typed",
-      "prompt": "An inhibitor lowers Vmax and leaves Km unchanged. Which type of reversible inhibition is this?",
+      "prompt": "An inhibitor binds an enzyme equally well with or without substrate attached. It lowers Vmax and leaves Km unchanged. Which type of inhibition is this?",
       "answer": "Noncompetitive",
-      "accepted_answers": ["Noncompetitive", "noncompetitive inhibition", "non-competitive", "non-competitive inhibition", "pure noncompetitive", "noncompetitive inhibitor", "pure noncompetitive inhibition"],
-      "explanation": "On a Lineweaver-Burk plot, the lines with and without inhibitor cross on the x-axis.",
-      "sources": ["wp_Non-competitive_inhibition", "wp_Lineweaver–Burk_plot"]
-    },
-    {
-      "id": "1a.irreversible_inhibition",
-      "topic": "enzyme_inhibition",
-      "kind": "reveal",
-      "prompt": "How does an irreversible inhibitor differ from a reversible one? Give an example.",
-      "answer": "It usually forms a covalent bond with the enzyme, so removing the free inhibitor does not restore activity. The cell must make new enzyme. Aspirin does this to cyclooxygenase.",
-      "explanation": "Nerve agents act the same way on acetylcholinesterase.",
-      "sources": ["wp_Enzyme_inhibitor", "wp_Irreversible_inhibitor"]
-    },
-    {
-      "id": "1a.transition_state_analogs",
-      "topic": "enzyme_inhibition",
-      "kind": "reveal",
-      "prompt": "Why do stable molecules that resemble the transition state often make strong inhibitors?",
-      "answer": "An active site fits the transition state best, better than it fits the substrate. A stable look-alike uses that fit to bind strongly, but it does not react.",
-      "explanation": "This also supports the idea that enzymes work by stabilizing the transition state.",
-      "sources": ["lt_6.01", "wp_Enzyme_inhibitor"]
+      "accepted_answers": ["Noncompetitive", "noncompetitive inhibition", "non-competitive", "non-competitive inhibition", "pure noncompetitive", "noncompetitive inhibitor", "pure noncompetitive inhibition", "pure non-competitive", "pure non-competitive inhibition", "non-competitive inhibitor", "non competitive", "non competitive inhibition", "pure non competitive", "pure non competitive inhibition", "non competitive inhibitor"],
+      "explanation": "Extra substrate cannot overcome it. A competitive inhibitor does the opposite: Km rises and Vmax stays the same.",
+      "sources": ["os_6-5-enzymes", "wp_Non-competitive_inhibition"]
     },
     {
       "id": "1a.end_product_control_name",
@@ -1300,27 +902,28 @@
       "kind": "typed",
       "prompt": "What is it called when the end product of a pathway shuts down an enzyme early in that pathway?",
       "answer": "Feedback inhibition",
-      "accepted_answers": ["Feedback inhibition", "negative feedback", "end-product inhibition", "negative feedback inhibition", "feedback", "end product inhibition"],
+      "accepted_answers": ["Feedback inhibition", "negative feedback", "end-product inhibition", "negative feedback inhibition", "end product inhibition"],
       "explanation": "The pathway slows when its product builds up and speeds up again when the product is used.",
-      "sources": ["wp_Feedback_inhibition", "os_6-5-enzymes"]
+      "sources": ["os_6-5-enzymes", "wp_Feedback_inhibition"],
+      "core": true
     },
     {
       "id": "1a.why_committed_step",
       "topic": "feedback_regulation",
       "kind": "reveal",
-      "prompt": "Why does pathway control usually target the first committed step?",
-      "answer": "It stops the pathway before material and energy go into intermediates that have no other use.",
-      "explanation": "A committed step is effectively irreversible, and its product goes only down that pathway.",
-      "sources": ["lt_14.01", "lt_15.04"]
+      "prompt": "Why is the first committed step of a pathway a good point of control?",
+      "answer": "Once that step runs, the rest of the pathway tends to follow. Controlling it controls the whole pathway.",
+      "explanation": "Committed steps are effectively one-way in the cell.",
+      "sources": ["os_7-7-regulation-of-cellular-respiration"]
     },
     {
       "id": "1a.feedforward_activation",
       "topic": "feedback_regulation",
       "kind": "reveal",
-      "prompt": "What is feedforward activation, and what is an example in glycolysis?",
-      "answer": "A metabolite made early in a pathway activates an enzyme later in it. Fructose 1,6-bisphosphate activates pyruvate kinase.",
-      "explanation": "It readies the later steps for the material on its way.",
-      "sources": ["wp_Pyruvate_kinase", "lt_15.04"]
+      "prompt": "How does a rise in fructose 1,6-bisphosphate affect liver pyruvate kinase, and why is that useful?",
+      "answer": "It raises the activity of pyruvate kinase. The last step of glycolysis then keeps up with material coming from the earlier steps.",
+      "explanation": "Fructose 1,6-bisphosphate is made in the first half of glycolysis.",
+      "sources": ["os_7-7-regulation-of-cellular-respiration", "wp_Pyruvate_kinase"]
     },
     {
       "id": "1a.regulatory_site_name",
@@ -1330,34 +933,18 @@
       "answer": "Allosteric site",
       "accepted_answers": ["Allosteric site", "allosteric", "the allosteric site", "allosteric sites"],
       "explanation": "Binding there changes the enzyme's shape, which changes activity at the active site.",
-      "sources": ["os_6-5-enzymes", "wp_Allosteric_regulation"]
+      "sources": ["os_6-5-enzymes", "os_7-7-regulation-of-cellular-respiration", "wp_Allosteric_regulation"],
+      "core": true
     },
     {
       "id": "1a.allosteric_shift",
       "topic": "allosteric_enzymes",
       "kind": "reveal",
-      "prompt": "How do allosteric activators and inhibitors usually shift an enzyme's sigmoidal rate curve?",
-      "answer": "Activators favor the high-affinity R state and shift the curve left. Inhibitors favor the low-affinity T state and shift it right.",
-      "explanation": "Some effectors change Vmax instead of, or as well as, the substrate concentration needed.",
-      "sources": ["wp_Allosteric_regulation", "lt_5.04"]
-    },
-    {
-      "id": "1a.homotropic_vs_heterotropic",
-      "topic": "allosteric_enzymes",
-      "kind": "reveal",
-      "prompt": "What is the difference between a homotropic and a heterotropic allosteric effector?",
-      "answer": "Homotropic: the substrate itself affects the other sites, as oxygen does in hemoglobin. Heterotropic: a different molecule does, such as 2,3-BPG in hemoglobin.",
-      "explanation": "Heterotropic effectors can activate or inhibit.",
-      "sources": ["wp_Allosteric_regulation"]
-    },
-    {
-      "id": "1a.phosphorylated_residues",
-      "topic": "covalent_modification",
-      "kind": "reveal",
-      "prompt": "Which three amino acids are most often phosphorylated in eukaryotic proteins, and what do they share?",
-      "answer": "Serine, threonine and tyrosine. Each has a hydroxyl group that can accept the phosphoryl group.",
-      "explanation": "Serine is phosphorylated most often and tyrosine least often.",
-      "sources": ["lt_6.07", "wp_Protein_phosphorylation"]
+      "prompt": "How do allosteric activators and inhibitors change an enzyme?",
+      "answer": "Both bind away from the active site and change the enzyme's shape. Activators raise its activity and inhibitors lower it. They can change how well it binds substrate, how fast it works, or both.",
+      "explanation": "Not every inhibitor changes affinity: a pure noncompetitive one leaves it the same. Most allosteric enzymes have more than one subunit.",
+      "sources": ["os_6-5-enzymes", "wp_Non-competitive_inhibition", "wp_Enzyme_activator"],
+      "core": true
     },
     {
       "id": "1a.phosphorylation_reversal",
@@ -1366,17 +953,17 @@
       "prompt": "Which type of enzyme reverses the action of a protein kinase?",
       "answer": "Phosphatase",
       "accepted_answers": ["Phosphatase", "phosphatases", "protein phosphatase", "protein phosphatases", "phosphoprotein phosphatase"],
-      "explanation": "It removes the phosphoryl group with water. The kinase step uses ATP, so the pair forms a switch rather than one reversible reaction.",
-      "sources": ["wp_Protein_phosphatase"]
+      "explanation": "It removes the phosphate group. For pyruvate dehydrogenase, that turns the enzyme back on.",
+      "sources": ["os_7-7-regulation-of-cellular-respiration", "wp_Protein_phosphatase"]
     },
     {
       "id": "1a.phosphorylation_effect",
       "topic": "covalent_modification",
       "kind": "reveal",
-      "prompt": "How can adding a phosphoryl group change an enzyme's activity, and does it always activate?",
-      "answer": "It adds about two negative charges, which can change the enzyme's shape or its binding partners. It activates some enzymes and inhibits others.",
-      "explanation": "Glycogen phosphorylase is activated by phosphorylation. Glycogen synthase is inhibited.",
-      "sources": ["wp_Protein_phosphorylation", "wp_Glycogen_phosphorylase", "wp_Glycogen_synthase"]
+      "prompt": "Does adding a phosphate group always activate an enzyme?",
+      "answer": "No. It can raise or lower activity. Some enzymes are switched on by it and others are switched off.",
+      "explanation": "Protein kinase A switches phosphorylase kinase on and glycogen synthase off, both by adding phosphate.",
+      "sources": ["os_7-7-regulation-of-cellular-respiration", "os_9-3-response-to-the-signal"]
     },
     {
       "id": "1a.degradation_tag",
@@ -1384,28 +971,29 @@
       "kind": "typed",
       "prompt": "Which small protein is attached to other proteins to mark them for destruction by the proteasome?",
       "answer": "Ubiquitin",
-      "accepted_answers": ["Ubiquitin", "ubiquitins", "polyubiquitin", "ub"],
-      "explanation": "A chain of several copies is the usual signal.",
-      "sources": ["wp_Ubiquitin", "wp_Proteasome"]
+      "accepted_answers": ["Ubiquitin", "ubiquitins", "ub"],
+      "explanation": "Tagging controls how long a protein lasts in the cell.",
+      "sources": ["os_16-6-eukaryotic-translational-and-post-translational-gene-regulation", "wp_Ubiquitin"]
     },
     {
       "id": "1a.inactive_precursor_name",
       "topic": "zymogens",
       "kind": "typed",
-      "prompt": "What is an enzyme precursor that is inactive until part of it is cut off called?",
+      "prompt": "What is the inactive precursor of an enzyme, such as pepsinogen, called?",
       "answer": "Zymogen",
-      "accepted_answers": ["Zymogen", "zymogens", "proenzyme", "proenzymes", "pro-enzyme"],
-      "explanation": "Names often start with pro- or end in -ogen, as in prothrombin and pepsinogen.",
-      "sources": ["wp_Zymogen"]
+      "accepted_answers": ["Zymogen", "zymogens", "proenzyme", "proenzymes", "pro-enzyme", "zymogen (proenzyme)", "proenzyme (zymogen)", "pro-enzymes", "pro enzyme"],
+      "explanation": "It is also called a proenzyme. Stomach acid is needed to turn pepsinogen into pepsin.",
+      "sources": ["os_23-4-the-stomach", "os_24-4-protein-metabolism", "wp_Zymogen"]
     },
     {
       "id": "1a.why_make_zymogens",
       "topic": "zymogens",
       "kind": "reveal",
-      "prompt": "Why do cells make digestive enzymes as inactive precursors, and how does activation differ from phosphorylation?",
-      "answer": "It keeps the enzymes from digesting the cells that make them. Activation cuts a peptide bond, so it cannot be undone the way phosphorylation can.",
-      "explanation": "Blood clotting uses the same strategy to respond quickly and strongly.",
-      "sources": ["wp_Zymogen", "lt_6.07"]
+      "prompt": "Why does the pancreas make its protein-digesting enzymes in inactive forms?",
+      "answer": "Active enzymes would digest the pancreas itself. The inactive forms are switched on only after they reach the duodenum.",
+      "explanation": "In pancreatitis, the enzymes do digest the pancreas.",
+      "sources": ["os_23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"],
+      "core": true
     },
     {
       "id": "1a.trypsinogen_activator",
@@ -1413,18 +1001,18 @@
       "kind": "typed",
       "prompt": "Which enzyme of the small intestine lining first activates trypsinogen?",
       "answer": "Enteropeptidase",
-      "accepted_answers": ["Enteropeptidase", "enterokinase"],
-      "explanation": "Active trypsin then converts more trypsinogen into trypsin.",
-      "sources": ["wp_Enteropeptidase"]
+      "accepted_answers": ["Enteropeptidase", "enterokinase", "enteropeptidase (enterokinase)"],
+      "explanation": "Active trypsin then switches on other pancreatic enzymes.",
+      "sources": ["os_23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder", "wp_Enteropeptidase"]
     },
     {
       "id": "1a.trypsin_cascade",
       "topic": "zymogens",
       "kind": "reveal",
       "prompt": "Once trypsin is active in the small intestine, what does it do to other pancreatic precursors?",
-      "answer": "It cuts and activates them, including chymotrypsinogen, proelastase and the procarboxypeptidases.",
-      "explanation": "One activated enzyme therefore switches on the whole set, in the intestine rather than the pancreas.",
-      "sources": ["wp_Chymotrypsinogen", "wp_Enteropeptidase"]
+      "answer": "It activates them, turning chymotrypsinogen into chymotrypsin and procarboxypeptidase into carboxypeptidase.",
+      "explanation": "Activating one enzyme therefore switches on the others, in the intestine rather than the pancreas.",
+      "sources": ["os_23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"]
     }
   ],
   "drawings_needed": [

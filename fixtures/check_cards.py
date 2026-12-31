@@ -121,6 +121,9 @@ def card_problems(syllabus, files):
             if not card.get("sources"):
                 out.append(f"{where}: no source")
             out += [f"{where}: undefined source {s}" for s in card.get("sources") or [] if s not in sources]
+            # Optional, so files written before the field still pass.
+            if not isinstance(card.get("core", False), bool):
+                out.append(f"{where}: core must be true or false")
 
             accepted = card.get("accepted_answers")
             if card.get("kind") == "typed":
@@ -151,7 +154,7 @@ def card_problems(syllabus, files):
 
 
 def report(syllabus, files):
-    print("category  topics  covered  typed  reveal  cards  drawings needed")
+    print("category  topics  covered  typed  reveal  cards  core  drawings needed")
     total = Counter()
     for category in (c["id"] for c in syllabus["categories"]):
         topics = {t["id"]: t for t in syllabus["topics"] if t["category"] == category}
@@ -164,14 +167,14 @@ def report(syllabus, files):
                 topic = topics[topic]["parent"]
         kinds = Counter(c["kind"] for c in cards)
         row = [len(topics), len(used & topics.keys()), kinds["typed"], kinds["reveal"], len(cards),
-               len(files.get(category, {}).get("drawings_needed", []))]
+               sum(c.get("core", False) for c in cards), len(files.get(category, {}).get("drawings_needed", []))]
         total.update(dict(enumerate(row)))
-        print("{:8}  {:6}  {:7}  {:5}  {:6}  {:5}  {:6}".format(category, *row))
+        print("{:8}  {:6}  {:7}  {:5}  {:6}  {:5}  {:4}  {:6}".format(category, *row))
         # The amino acid deck covers its own topic.
         gaps = [t for t in topics if t not in used and t != "amino_acids"] if cards else []
         if gaps:
             print("          no cards:", ", ".join(gaps))
-    print("{:8}  {:6}  {:7}  {:5}  {:6}  {:5}  {:6}".format("total", *(total[i] for i in range(6))))
+    print("{:8}  {:6}  {:7}  {:5}  {:6}  {:5}  {:4}  {:6}".format("total", *(total[i] for i in range(7))))
 
 
 def self_test(syllabus):
@@ -185,6 +188,10 @@ def self_test(syllabus):
                 sources=[dict(id="s", title="T", url="https://example.org/a")], cards=[typed, reveal],
                 drawings_needed=[dict(id="1d.c", topic=topics[0], description="A curve.")])
     assert card_problems(syllabus, {"1D": good}) == []
+    for value in (True, False):
+        reveal["core"] = value
+        assert card_problems(syllabus, {"1D": good}) == []
+    del reveal["core"]
 
     def broken(expected, change):
         file = copy.deepcopy(good)
@@ -211,6 +218,8 @@ def self_test(syllabus):
     broken("undefined source", lambda f, a, b: a.update(sources=["t"]))
     broken("needs an https URL", lambda f, a, b: f["sources"][0].update(url="http://example.org/a"))
     broken("needs an https URL", lambda f, a, b: f["sources"][0].pop("url"))
+    for value in ("true", 1, None):
+        broken("core must be true or false", lambda f, a, b: a.update(core=value))
     broken("content_status", lambda f, a, b: f.update(content_status="reviewed"))
     broken("schema_version", lambda f, a, b: f.update(schema_version=2))
     broken("must match", lambda f, a, b: f.update(category="1A"))

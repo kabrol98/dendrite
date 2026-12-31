@@ -17,7 +17,9 @@
 		B1000000000000000000002B = {isa = PBXFileReference; lastKnownFileType = folder; name = questions; path = ../curriculum/questions; sourceTree = SOURCE_ROOT; };
 		B1000000000000000000002C = {isa = PBXBuildFile; fileRef = B1000000000000000000002A; };
 		B1000000000000000000002D = {isa = PBXBuildFile; fileRef = B1000000000000000000002B; };
-		B10000000000000000000029 = {isa = PBXGroup; children = (B10000000000000000000025, B10000000000000000000026, B1000000000000000000002A, B1000000000000000000002B, ); name = Curriculum; sourceTree = "<group>"; };
+		B1000000000000000000002E = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (B1000000000000000000002F, ); name = cards; path = ../curriculum/cards; sourceTree = SOURCE_ROOT; };
+		B1000000000000000000002F = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (README.md, review.md, ); target = B1000000000000000000000D; };
+		B10000000000000000000029 = {isa = PBXGroup; children = (B10000000000000000000025, B10000000000000000000026, B1000000000000000000002A, B1000000000000000000002B, B1000000000000000000002E, ); name = Curriculum; sourceTree = "<group>"; };
 		B10000000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dendrite.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B10000000000000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DendriteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B1000000000000000000001B = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
@@ -34,7 +36,7 @@
 		B1000000000000000000000D = {
 			isa = PBXNativeTarget; buildConfigurationList = B10000000000000000000011;
 			buildPhases = (B10000000000000000000007, B10000000000000000000008, B10000000000000000000009, ); buildRules = (); dependencies = ();
-			fileSystemSynchronizedGroups = (B10000000000000000000002, );
+			fileSystemSynchronizedGroups = (B10000000000000000000002, B1000000000000000000002E, );
 			packageProductDependencies = (B10000000000000000000021, B10000000000000000000022, );
 			name = Dendrite; productName = Dendrite; productReference = B10000000000000000000001; productType = "com.apple.product-type.application";
 		};

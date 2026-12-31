@@ -5,7 +5,7 @@ import Testing
 private let curriculum = URL(filePath: #filePath)
     .deletingLastPathComponent().appending(path: "../../../../curriculum").standardized
 
-private func loadLibrary() throws -> CardLibrary {
+func loadLibrary() throws -> CardLibrary {
     let files = try FileManager.default
         .contentsOfDirectory(at: curriculum.appending(path: "cards"), includingPropertiesForKeys: nil)
         .filter { $0.pathExtension == "json" }
@@ -22,8 +22,20 @@ private func loadLibrary() throws -> CardLibrary {
         for id in ["amino_acids", "transcription", "translation", "gene_regulation", "protein_structure"] {
             #expect(library.syllabus.topics.contains { $0.id == id })
         }
-        #expect(!library.cards(categoryID: "1A").isEmpty && !library.cards(categoryID: "1D").isEmpty)
         #expect(library.cards.count == library.syllabus.categories.map { library.cards(categoryID: $0.id).count }.reduce(0, +))
+    }
+
+    @Test func everyWrittenCategoryHasCoreCards() throws {
+        let library = try loadLibrary(), written = Set(library.cards.map(\.categoryID))
+        #expect(written.count >= 2)
+        for category in written { #expect(library.cards(categoryID: category).contains { $0.isCore }, "\(category)") }
+    }
+
+    @Test(arguments: [("", false), (#", "core": null"#, false), (#", "core": false"#, false), (#", "core": true"#, true)])
+    func aCardIsCoreOnlyWhenItsFileSaysSo(_ field: String, _ expected: Bool) throws {
+        let old = #""kind": "reveal""#
+        let library = try CardLibrary(syllabus: syllabusJSON(), cardFiles: [cardsJSON(old, old + field)])
+        #expect(library.cards.map(\.isCore) == [false, expected])
     }
 
     @Test func everyAcceptedAnswerIsGradedCorrect() throws {
@@ -101,7 +113,7 @@ private func loadLibrary() throws -> CardLibrary {
 }
 
 /// `old` is replaced by `new` to break the file in one way.
-private func syllabusJSON(_ old: String = "", _ new: String = "") -> Data {
+func syllabusJSON(_ old: String = "", _ new: String = "") -> Data {
     edited(#"""
     {"schema_version": 1, "sections": [{"id": "BB", "name": "B"}],
      "categories": [{"id": "1A", "section": "BB", "name": "Proteins"}, {"id": "2A", "section": "BB", "name": "Cells"}],

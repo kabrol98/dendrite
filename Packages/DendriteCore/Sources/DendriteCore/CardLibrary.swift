@@ -86,6 +86,8 @@ public struct FactCard: Identifiable, Hashable, Sendable {
     public let answer: String
     public let explanation: String
     public let sources: [Source]
+    /// One of the facts most worth reviewing daily.
+    public let isCore: Bool
 
     /// `nil` for a card the student rates themselves.
     public var reviewCard: ReviewCard? { if case .typed(_, let card) = kind { card } else { nil } }
@@ -106,7 +108,10 @@ public struct CardLibrary: Sendable {
 
     /// `cardFiles` holds one file per category. Categories that have no file yet have no cards.
     public init(syllabus data: Data, cardFiles: [Data]) throws {
-        let syllabus = try Syllabus(data)
+        try self.init(syllabus: Syllabus(data), cardFiles: cardFiles)
+    }
+
+    public init(syllabus: Syllabus, cardFiles: [Data]) throws {
         let files = try cardFiles.map { try decoder.decode(CardFile.self, from: $0) }
         let categoryOf = Dictionary(uniqueKeysWithValues: syllabus.topics.map { ($0.id, $0.categoryID) })
         let categories = Set(syllabus.categories.map(\.id))
@@ -204,6 +209,8 @@ private struct CardFile: Decodable {
         let kind: Kind
         let acceptedAnswers: [String]?
         let sources: [String]
+        /// Files written before this field leave it out, which means not core.
+        let core: Bool?
 
         func card(categoryID: String, sources known: [String: FactCard.Source]) throws -> FactCard {
             guard ![id, prompt, answer, explanation].contains(where: isBlank) else { throw CardLibraryError.emptyField(id) }
@@ -211,7 +218,7 @@ private struct CardFile: Decodable {
             guard !cited.isEmpty, cited.count == sources.count else { throw CardLibraryError.badSource(id) }
             return FactCard(
                 id: id, topicID: topic, categoryID: categoryID, kind: try cardKind(), prompt: prompt, answer: answer,
-                explanation: explanation, sources: cited)
+                explanation: explanation, sources: cited, isCore: core ?? false)
         }
 
         private func cardKind() throws -> FactCard.Kind {

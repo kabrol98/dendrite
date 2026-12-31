@@ -44,12 +44,12 @@ final class BackupModel {
         self.folder = folder
     }
 
-    func countUnreadable() { unreadable = (try? study.store.bank().unreadable) ?? 0 }
+    func countUnreadable() { unreadable = (try? study.store.bank().unreadable + study.store.facts().unreadable) ?? 0 }
 
     /// `nil` when there is nothing to say.
     static func unreadableNote(_ count: Int, _ place: String) -> String? {
         if count == 0 { return nil }
-        return "This version of Dendrite can’t read \(count) study session \(count == 1 ? "record" : "records") \(place). "
+        return "This version of Dendrite can’t read \(count) study \(count == 1 ? "record" : "records") \(place). "
             + "\(count == 1 ? "It’s" : "They’re") kept, but not shown. Everything else works as usual."
     }
 

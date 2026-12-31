@@ -27,11 +27,11 @@ extension SQLiteStudyStore {
     }
 
     /// `nil` for a missing value or one of another type, where GRDB's own subscript would stop the app.
-    private static func field<T: DatabaseValueConvertible>(_ row: Row, _ name: String) -> T? {
+    static func field<T: DatabaseValueConvertible>(_ row: Row, _ name: String) -> T? {
         T.fromDatabaseValue(row[name] as DatabaseValue)
     }
 
-    private static func time(_ row: Row, _ prefix: String) -> StudyMoment? {
+    static func time(_ row: Row, _ prefix: String) -> StudyMoment? {
         guard let milliseconds: Int64 = field(row, prefix + "_ms"), years.contains(milliseconds),
             let zone: String = field(row, prefix + "_zone"), let text: String = field(row, prefix + "_day"), let day = LocalDay(text)
         else { return nil }
