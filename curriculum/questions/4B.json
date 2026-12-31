@@ -57,6 +57,21 @@
       "id": "os_phys_12_4",
       "title": "College Physics 2e, 12.4 Viscosity and Laminar Flow; Poiseuille’s Law",
       "url": "https://openstax.org/books/college-physics-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law"
+    },
+    {
+      "id": "os_phys_11_5",
+      "title": "College Physics 2e, 11.5 Pascal’s Principle",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-5-pascals-principle"
+    },
+    {
+      "id": "os_phys_12_5",
+      "title": "College Physics 2e, 12.5 The Onset of Turbulence",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-5-the-onset-of-turbulence"
+    },
+    {
+      "id": "os_phys_12_3",
+      "title": "College Physics 2e, 12.3 The Most General Applications of Bernoulli’s Equation",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-3-the-most-general-applications-of-bernoullis-equation"
     }
   ],
   "questions": [
@@ -240,6 +255,186 @@
       "explanation": "Attractions pull molecules together, which weakens their collisions with the walls and lowers the pressure. The effect is stronger at low temperature, where molecules have less kinetic energy to overcome the pull. The volume of the molecules is the other correction, but it leaves less free space, so it doesn't explain a pressure that is too low.",
       "sources": [
         "os_chem_9_6"
+      ]
+    },
+    {
+      "id": "4b.q.small_piston_big_piston",
+      "topic": "fluids",
+      "subtopic": "Pascal's principle",
+      "prompt": "A sealed hydraulic lift has a small piston with an area of 5.0 cm² and a large piston with an area of 200 cm². The small piston is pushed down 20 cm with a force of 40 N. Friction is negligible, and the pistons stay at nearly the same height. What happens at the large piston?",
+      "options": {
+        "a": "It pushes up with 40 N and rises 20 cm",
+        "b": "It pushes up with 1600 N and rises 0.50 cm",
+        "c": "It pushes up with 1600 N and rises 20 cm",
+        "d": "It pushes up with 1.0 N and rises 800 cm"
+      },
+      "key": "b",
+      "hint": "What is the same at both pistons? Once you have the force, check how much work goes in and how much comes out.",
+      "explanation": "The pressure is the same at both pistons, so the force grows with the area: 40 × (200 ÷ 5.0) = 1600 N. The liquid pushed out of the small cylinder, 5.0 × 20 = 100 cm³, raises the large piston by only 100 ÷ 200 = 0.50 cm. The work is 8.0 J on each side. A rise of 20 cm at 1600 N would give out 40 times the work put in.",
+      "sources": [
+        "os_phys_11_5"
+      ]
+    },
+    {
+      "id": "4b.q.block_moved_to_oil",
+      "topic": "fluids",
+      "subtopic": "Floating and density",
+      "prompt": "A block floats in water (1000 kg/m³) with three fourths of its volume below the surface. It is moved to an oil with a density of 900 kg/m³. What does the block do there?",
+      "options": {
+        "a": "It floats with 2/3 of its volume below the surface",
+        "b": "It floats with 3/4 of its volume below the surface",
+        "c": "It floats with 5/6 of its volume below the surface",
+        "d": "It sinks, because the oil is less dense than the water"
+      },
+      "key": "c",
+      "hint": "What does the water test tell you about the block's density?",
+      "explanation": "The fraction of a floating object below the surface is its density divided by the fluid's density. The block's density is therefore 750 kg/m³, and in the oil the fraction is 750 ÷ 900 = 5/6. It must push aside more of a less dense liquid to balance the same weight. It would sink only if it were denser than the oil.",
+      "sources": [
+        "os_phys_11_7"
+      ]
+    },
+    {
+      "id": "4b.q.smooth_flow_breaks_up",
+      "topic": "fluids",
+      "subtopic": "Laminar and turbulent flow",
+      "prompt": "Liquid moves smoothly through a straight, uniform tube. Which single change would make the flow most likely to become turbulent?",
+      "options": {
+        "a": "Making the liquid flow faster",
+        "b": "Using a more viscous liquid",
+        "c": "Using a less dense liquid",
+        "d": "Using a narrower tube at the same flow speed"
+      },
+      "key": "a",
+      "hint": "Which changes help the liquid's layers hold together, and which make it easier for swirls to form?",
+      "explanation": "The Reynolds number, 2ρvr/η, predicts turbulence when it is large. A higher speed raises it. A higher viscosity, a lower density or a smaller radius each lowers it. A narrow tube is tempting because squeezing a given flow through it raises the speed, but here the speed is kept the same.",
+      "sources": [
+        "os_phys_12_5"
+      ]
+    },
+    {
+      "id": "4b.q.drop_on_a_plastic_sheet",
+      "topic": "fluids",
+      "subtopic": "Cohesion and adhesion",
+      "prompt": "A narrow plastic tube is dipped into a liquid. The level inside the tube settles lower than the level outside, and the surface inside bulges upward. What would a drop of this liquid do on a flat sheet of the same plastic?",
+      "options": {
+        "a": "Spread out thin, because its molecules cling to the plastic more than to each other",
+        "b": "Spread out thin, because its molecules cling to each other more than to the plastic",
+        "c": "Bead up, because its molecules cling to the plastic more than to each other",
+        "d": "Bead up, because its molecules cling to each other more than to the plastic"
+      },
+      "key": "d",
+      "hint": "In a clean glass tube, water does the opposite of this liquid. What does water do on clean glass, and why?",
+      "explanation": "A level that is pushed down with a bulging surface shows that cohesion, the pull between the liquid's own molecules, beats adhesion, their pull toward the plastic. On a flat sheet the same imbalance keeps the drop rounded instead of flattening it. A liquid with stronger adhesion would climb the tube and spread over the sheet.",
+      "sources": [
+        "os_phys_11_8"
+      ]
+    },
+    {
+      "id": "4b.q.hole_in_an_oil_tank",
+      "topic": "fluids",
+      "subtopic": "Speed of flow from a tank",
+      "prompt": "A wide open tank has a small hole in its side, 5.0 m below the surface of the liquid. Viscosity is negligible. The tank is filled to that level first with water (1000 kg/m³) and later with oil (800 kg/m³). How fast does the oil leave the hole? (g = 10 m/s²)",
+      "options": {
+        "a": "8.0 m/s",
+        "b": "10 m/s",
+        "c": "13 m/s",
+        "d": "100 m/s"
+      },
+      "key": "b",
+      "hint": "Follow a bit of liquid from the surface to the hole. How do the energy it gives up and the energy it gains each depend on density?",
+      "explanation": "Both ends of the flow are at atmospheric pressure, so ρgh becomes ½ρv². The density cancels, leaving v = √(2 × 10 × 5.0) = 10 m/s for either liquid. The oil does have less pressure behind it, but each liter also has less mass to speed up. The value 100 is v² before the square root is taken.",
+      "sources": [
+        "os_phys_12_3"
+      ]
+    },
+    {
+      "id": "4b.q.pressure_volume_table",
+      "topic": "gases",
+      "subtopic": "Pressure and volume",
+      "prompt": "A fixed amount of gas is kept at one temperature. Its pressure is 8.0 atm at 10 L, 4.0 atm at 20 L and 2.0 atm at 40 L. What pressure would it have at 16 L?",
+      "options": {
+        "a": "3.2 atm",
+        "b": "5.0 atm",
+        "c": "5.6 atm",
+        "d": "6.0 atm"
+      },
+      "key": "b",
+      "hint": "Try combining pressure and volume in different ways. What stays the same from one row to the next?",
+      "explanation": "Pressure times volume is 80 atm·L in every row, so at 16 L the pressure is 80 ÷ 16 = 5.0 atm. The value 5.6 atm comes from drawing a straight line between the points at 10 L and 20 L, but a graph of pressure against volume is curved.",
+      "sources": [
+        "os_chem_9_2"
+      ]
+    },
+    {
+      "id": "4b.q.helium_and_oxygen_by_mass",
+      "topic": "gases",
+      "subtopic": "Mole fraction and partial pressure",
+      "prompt": "A tank holds 8.0 g of helium (4.0 g/mol) and 32 g of oxygen, O₂ (32 g/mol), at a total pressure of 3.0 atm. What is the partial pressure of helium?",
+      "options": {
+        "a": "0.60 atm",
+        "b": "1.0 atm",
+        "c": "1.5 atm",
+        "d": "2.0 atm"
+      },
+      "key": "d",
+      "hint": "A gas's share of the pressure depends on how many particles it has. Can you compare masses directly?",
+      "explanation": "There are 2.0 mol of helium and 1.0 mol of oxygen, so helium makes up 2/3 of the particles and supplies 2/3 of the pressure, 2.0 atm. The value 0.60 atm uses helium's share of the mass, 8.0 ÷ 40. Oxygen has most of the mass, but its particles are fewer.",
+      "sources": [
+        "os_chem_9_3"
+      ]
+    },
+    {
+      "id": "4b.q.two_speed_curves",
+      "topic": "gases",
+      "subtopic": "Distribution of molecular speeds",
+      "prompt": "Two samples hold the same gas and the same number of molecules. Each is plotted as number of molecules against speed. The curve for sample 2 peaks at a higher speed than the curve for sample 1, but its peak is lower. What does this show about sample 2?",
+      "options": {
+        "a": "It is cooler, and its molecules' speeds are less spread out",
+        "b": "It is cooler, and its molecules' speeds are more spread out",
+        "c": "It is hotter, and its molecules' speeds are more spread out",
+        "d": "It is hotter, and its molecules' speeds are less spread out"
+      },
+      "key": "c",
+      "hint": "The area under each curve counts all of the molecules. If the areas match, what else must change when a peak gets lower?",
+      "explanation": "A peak at a higher speed means a higher average kinetic energy, and so a higher temperature. Both curves cover the same number of molecules, so a lower peak must come with a wider curve. A lower peak doesn't mean less motion. It means that fewer molecules share any one speed.",
+      "sources": [
+        "os_chem_9_5"
+      ]
+    },
+    {
+      "id": "4b.q.van_der_waals_constants",
+      "topic": "gases",
+      "subtopic": "Van der Waals constants",
+      "prompt": "The van der Waals equation is (P + an²/V²)(V − nb) = nRT. Gas X has a = 4.2 and b = 0.037, and gas Y has a = 0.034 and b = 0.024, in the same units. What do the constants say about the molecules of X, compared with those of Y?",
+      "options": {
+        "a": "They attract each other less and are smaller",
+        "b": "They attract each other less and are larger",
+        "c": "They attract each other more and are larger",
+        "d": "They attract each other more and are smaller"
+      },
+      "key": "c",
+      "hint": "One constant corrects the pressure, and the other corrects the volume. What about real molecules makes each correction necessary?",
+      "explanation": "The term with a makes up for the pressure lost because molecules pull on each other, so a larger a means stronger attractions. The term nb is taken off the volume because the molecules fill some of it, so a larger b means larger molecules. X is larger in both, though the gap is far wider in a.",
+      "sources": [
+        "os_chem_9_6"
+      ]
+    },
+    {
+      "id": "4b.q.gas_left_after_burning",
+      "topic": "gases",
+      "subtopic": "Volumes of reacting gases",
+      "prompt": "Carbon monoxide burns by 2CO + O₂ → 2CO₂. A mixture of 40 mL of CO and 40 mL of O₂ reacts until all of the CO is gone. All of the substances are gases, and the temperature and pressure are the same before and after. What is the final volume of gas?",
+      "options": {
+        "a": "40 mL",
+        "b": "60 mL",
+        "c": "80 mL",
+        "d": "120 mL"
+      },
+      "key": "b",
+      "hint": "At fixed temperature and pressure, what does a volume of gas count? List everything that is in the container at the end.",
+      "explanation": "At the same temperature and pressure, volumes are in the same ratio as moles. The 40 mL of CO uses 20 mL of O₂ and makes 40 mL of CO₂. That leaves 20 mL of O₂, so the final volume is 40 + 20 = 60 mL. The value 40 mL forgets the unused oxygen. Atoms are conserved in a reaction, but the number of gas molecules isn't, so the volume can shrink.",
+      "sources": [
+        "os_chem_9_3"
       ]
     }
   ]
