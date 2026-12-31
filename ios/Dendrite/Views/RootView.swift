@@ -20,11 +20,17 @@ final class Navigation {
     enum Sheet: Identifiable { case log, profile; var id: Self { self } }
     var destination = Destination.today
     var exercise = AminoAcidDeck.Exercise.structure
+    var lesson = Lesson.geneExpression
     var sheet: Sheet?
 
     func practice(_ exercise: AminoAcidDeck.Exercise) {
         self.exercise = exercise
         destination = .recall
+    }
+
+    func open(_ lesson: Lesson) {
+        self.lesson = lesson
+        destination = .tutor
     }
 }
 
@@ -33,6 +39,7 @@ final class Navigation {
     private let study: StudyModel
     private let account: AppModel
     lazy var tutor = TutorModel(study: study, service: account)
+    lazy var operons = TutorModel(.operons, study: study, service: account)
     lazy var structure = RecallModel(.structure, study: study)
     lazy var code = RecallModel(.code, study: study)
     lazy var drawing = DrawingModel(study: study)
@@ -59,6 +66,7 @@ struct RootView: View {
     }
 
     private var tutor: TutorModel { models.tutor }
+    private var operons: TutorModel { models.operons }
     private var structure: RecallModel { models.structure }
     private var code: RecallModel { models.code }
     private var drawing: DrawingModel { models.drawing }
@@ -91,7 +99,7 @@ struct RootView: View {
         .alert("Backup restored", isPresented: $study.wasRestored) {} message: { Text("Everything on this iPad now comes from the backup.") }
         .task { await account.load() }
         // Erasing or restoring all data replaces this view, so stop any answer still arriving.
-        .onDisappear { tutor.cancel() }
+        .onDisappear { tutor.cancel(); operons.cancel() }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             structure.refresh()
@@ -144,8 +152,10 @@ struct RootView: View {
 
     @ViewBuilder private var screen: some View {
         switch navigation.destination {
-        case .today: TodayView(study: study, tutor: tutor, drawing: drawing)
-        case .tutor: TutorView(study: study, account: account, tutor: tutor)
+        case .today: TodayView(study: study, tutor: tutor, operons: operons, drawing: drawing)
+        case .tutor:
+            // Each lesson has its own conversation and ink, so nothing on the page carries over.
+            TutorView(study: study, account: account, tutor: navigation.lesson == .operons ? operons : tutor).id(navigation.lesson)
         case .recall: RecallView(study: study, structure: structure, code: code, drawing: drawing)
         case .progress: ProgressScreen(study: study)
         }

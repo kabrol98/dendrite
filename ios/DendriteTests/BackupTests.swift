@@ -71,6 +71,25 @@ import Testing
         #expect(try study("new").lessons == old.lessons, "a relaunch shows the same")
     }
 
+    @Test func aBackupFromBeforeTheOperonLessonRestores() async throws {
+        let old = try study("old")
+        let lesson = TutorModel(study: old, service: service)
+        lesson.answer(GeneExpressionLesson.question, "no")
+        #expect(try old.store.setting(Lesson.operons.rawValue) == nil)
+        let file = try await export(old)
+
+        let new = try study("new")
+        TutorModel(.operons, study: new, service: service).answer(OperonLesson.steps[0], "negative_inducible")
+        let model = BackupModel(study: new, folder: work)
+        await model.open(.success(file))
+        model.restore()
+        #expect(new.generation == 1 && TutorModel(study: new, service: service).progress == lesson.progress)
+        let operons = TutorModel(.operons, study: new, service: service)
+        #expect(!operons.progress.hasStarted && new.history.entries.count == 1)
+        operons.answer(OperonLesson.steps[0], "negative_inducible")
+        #expect(operons.solvedCount == 1 && new.history.entries.count == 2 && !new.saveFailed)
+    }
+
     @Test func cancellingChangesNothingAndLeavesNoFiles() async throws {
         let study = try study("live")
         study.logLesson("Cell cycle")

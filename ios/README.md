@@ -39,7 +39,8 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/StudyModel` | Saved history, settings, lessons and milestones |
 | `Study/BackupModel` | Saving a backup, and checking one before a restore |
 | `Study/RecallModel` | Typed recall and self-rated drawing |
-| `Study/Lesson`, `Study/TutorModel` | The gene expression lesson and tutor conversation |
+| `Study/Lesson`, `Study/OperonLesson` | The lessons’ fixed text, answer keys and saved progress |
+| `Study/TutorModel` | One lesson’s answers and its tutor conversation |
 | `Views/` | Garden screens. `Theme` has the colors and type, `MoleculeView` draws structures |
 | `SignIn/SignInFlow`, `OAuth`, `IDToken` | Sign-in steps, OAuth requests, ID token verification |
 | `SignIn/CallbackReceiver`, `LoopbackServer` | Sheet and `127.0.0.1` callback |

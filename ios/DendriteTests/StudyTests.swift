@@ -238,7 +238,9 @@ import Testing
     // MARK: Lesson
 
     @Test func theLessonItemsAreGradable() {
-        for step in [GeneExpressionLesson.question, GeneExpressionLesson.followUp] {
+        let steps = Lesson.allCases.flatMap(\.steps)
+        #expect(Set(steps.map(\.id)).count == steps.count)
+        for step in steps {
             #expect(step.options.map(\.id).contains(step.item.keyID))
         }
     }
@@ -275,6 +277,92 @@ import Testing
         tutor.startAgain()
         #expect(!tutor.progress.hasStarted && tutor.draft.isEmpty && study.history.entries.count == 1)
         #expect(try study.store.setting(key) == nil)
+    }
+
+    // MARK: Operon lesson
+
+    @Test func theOperonAnswerKeysAreAsReviewed() {
+        #expect(OperonLesson.steps.map { [$0.id, $0.item.keyID] } == [
+            ["lesson.operons.lac", "negative_inducible"],
+            ["lesson.operons.trp", "negative_repressible"],
+            ["lesson.operons.mal", "positive_inducible"],
+            ["lesson.operons.activator_release", "positive_repressible"],
+            ["lesson.operons.inducer_blind", "never"],
+            ["lesson.operons.corepressor_blind", "always"],
+        ])
+        for step in OperonLesson.steps {
+            #expect(Set(step.options.map(\.reply)).count == 4 && !step.hint.isEmpty, "each mistake has its own explanation")
+            for option in step.options {
+                #expect(option.reply.hasPrefix(option.id == step.item.keyID ? "Yes. " : "Not quite. "), "\(step.id) \(option.id)")
+            }
+        }
+    }
+
+    @Test func operonAnswersReachTheHistoryWithTheirHelp() throws {
+        let study = try study()
+        let tutor = TutorModel(.operons, study: study, service: service)
+        let steps = OperonLesson.steps
+        tutor.answer(steps[0], "negative_repressible")
+        #expect(tutor.solvedCount == 0)
+        tutor.answer(steps[0], "negative_inducible")
+        tutor.showHint(steps[1])
+        tutor.answer(steps[1], "negative_repressible")
+        tutor.answer(steps[2], "positive_inducible")
+        tutor.answer(steps[2], "negative_inducible")
+        #expect(tutor.solvedCount == 3, "a right answer cannot be changed")
+
+        let entries = study.history.entries
+        #expect(entries.allSatisfy { $0.observation.topicID == "gene_regulation" && $0.observation.source == .tutor })
+        let attempts = entries.compactMap { entry -> DendriteCore.Attempt? in
+            if case .attempt(let attempt) = entry.observation.body { attempt } else { nil }
+        }
+        #expect(attempts.map(\.itemID) == [steps[0].id, steps[0].id, steps[1].id, steps[2].id])
+        #expect(attempts.map(\.response) == [
+            .answered(optionID: "negative_repressible", isCorrect: false, assistance: .none),
+            .answered(optionID: "negative_inducible", isCorrect: true, assistance: .afterReveal),
+            .answered(optionID: "negative_repressible", isCorrect: true, assistance: .hint),
+            .answered(optionID: "positive_inducible", isCorrect: true, assistance: .none),
+        ])
+        #expect(entries.map(\.evidence) == [.independentAnswer, .assistedPractice, .assistedPractice, .independentAnswer])
+    }
+
+    @Test func theOperonLessonResumesAndStartsAgainOnItsOwn() throws {
+        let study = try study()
+        let gene = TutorModel(study: study, service: service)
+        gene.answer(GeneExpressionLesson.question, "no")
+        let tutor = TutorModel(.operons, study: study, service: service)
+        tutor.answer(OperonLesson.steps[0], "negative_inducible")
+        tutor.showHint(OperonLesson.steps[1])
+        tutor.draft = "why"
+
+        let reopened = try TutorModel(.operons, study: self.study(), service: service)
+        #expect(reopened.progress == tutor.progress && reopened.solvedCount == 1 && reopened.draft == "why")
+        #expect(reopened.progress.conversationID != gene.progress.conversationID)
+        reopened.startAgain()
+        #expect(!TutorModel(.operons, study: study, service: service).progress.hasStarted)
+        #expect(TutorModel(study: study, service: service).progress == gene.progress)
+        #expect(try self.study().history.entries.count == 2)
+    }
+
+    /// Exactly what version 0.1 saved.
+    @Test func progressFromBeforeTheOperonLessonIsKept() throws {
+        store.saveSetting("lesson.gene_expression", Data(#"{"answers":{"lesson.gene_expression.abundance":"no"},"hinted":["lesson.gene_expression.turnover"],"showsConnection":false,"showsFollowUp":true,"conversationID":"OLD"}"#.utf8))
+        let study = try study()
+        let tutor = TutorModel(study: study, service: service)
+        #expect(tutor.progress.conversationID == "OLD" && tutor.progress.showsFollowUp && tutor.solvedCount == 1)
+        #expect(!TutorModel(.operons, study: study, service: service).progress.hasStarted)
+        tutor.answer(GeneExpressionLesson.followUp, "rises")
+        #expect(study.history.entries.map(\.evidence) == [.assistedPractice])
+    }
+
+    @Test func theTutorIsToldWhichLessonIsOpen() async throws {
+        let study = try study()
+        let gene = TutorModel(study: study, service: service), operons = TutorModel(.operons, study: study, service: service)
+        operons.draft = "Why is this not repression?"
+        operons.send()
+        await operons.task?.value
+        #expect(service.prompts.last?.instructions.contains("The current topic is bacterial operon control") == true)
+        #expect(gene.messages.isEmpty && gene.instructions.contains("The current topic is Gene expression."))
     }
 
     // MARK: Conversation

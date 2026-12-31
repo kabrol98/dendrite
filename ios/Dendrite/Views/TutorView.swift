@@ -16,13 +16,21 @@ struct TutorView: View {
                     HStack { title; Spacer(); controls }
                     VStack(alignment: .leading, spacing: 12) { title; controls }
                 }
+                picker
                 Columns(ratio: 1.3) { lesson } trailing: { scratchpad }
                 Conversation(study: study, account: account, tutor: tutor) { withAnimation { scroll.scrollTo(Conversation.composerID, anchor: .bottom) } }
+            }
+            // An explanation or hint can open below the edge of the screen.
+            .onChange(of: tutor.progress) { old, new in
+                guard let step = tutor.lesson.steps.first(where: {
+                    old.answers[$0.id] != new.answers[$0.id] || old.hinted.contains($0.id) != new.hinted.contains($0.id)
+                }) else { return }
+                withAnimation { scroll.scrollTo(step.replyID) }
             }
         }
     }
 
-    private var title: some View { Text(GeneExpressionLesson.title).font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader) }
+    private var title: some View { Text(tutor.lesson.title).font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader) }
 
     private var controls: some View {
         Flow {
@@ -37,7 +45,51 @@ struct TutorView: View {
         .fixedSize(horizontal: true, vertical: false)
     }
 
-    private var lesson: some View {
+    private var picker: some View {
+        Flow(spacing: 8) {
+            ForEach(Lesson.allCases, id: \.self) { lesson in
+                let isSelected = tutor.lesson == lesson
+                Button(lesson.title) { navigation.open(lesson) }
+                    .buttonStyle(.quiet(selected: isSelected))
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
+            }
+        }
+    }
+
+    @ViewBuilder private var lesson: some View {
+        switch tutor.lesson {
+        case .geneExpression: geneExpression
+        case .operons: operons
+        }
+    }
+
+    /// Each question appears once the one before it is right.
+    private var operons: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            let (steps, solved) = (OperonLesson.steps, tutor.solvedCount)
+            Text("Two separate questions").font(.display(25)).accessibilityAddTraits(.isHeader)
+            Text(OperonLesson.introduction)
+            Reply(OperonLesson.regulatorQuestion)
+            Reply(OperonLesson.moleculeQuestion)
+            ForEach(Array(steps.prefix(solved + 1).enumerated()), id: \.element.id) { index, step in
+                Divider().padding(.vertical, 4)
+                Text("Question \(index + 1) of \(steps.count)").eyebrow().accessibilityAddTraits(.isHeader)
+                StepView(step: step, tutor: tutor)
+                if tutor.progress.answers[step.id] == nil, !tutor.progress.hinted.contains(step.id) {
+                    Button("Hint") { tutor.showHint(step) }.buttonStyle(.quiet)
+                }
+            }
+            if solved == steps.count {
+                Divider().padding(.vertical, 4)
+                Text("All \(steps.count) done").font(.display(25)).accessibilityAddTraits(.isHeader)
+                Text(OperonLesson.summary)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .card()
+    }
+
+    private var geneExpression: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("01 / Protein abundance").eyebrow()
             Text(GeneExpressionLesson.opening(study.preferences.style)).font(.display(25)).accessibilityAddTraits(.isHeader)
@@ -93,17 +145,21 @@ private struct Reply: View {
     }
 }
 
+private extension LessonStep { var replyID: String { "reply." + id } }
+
 private struct StepView: View {
-    let step: GeneExpressionLesson.Step
+    let step: LessonStep
     let tutor: TutorModel
+    @AccessibilityFocusState private var readsReply: Bool
 
     var body: some View {
         let chosen = tutor.progress.answers[step.id]
         VStack(alignment: .leading, spacing: 12) {
+            if !step.scenario.isEmpty { Text(step.scenario).fixedSize(horizontal: false, vertical: true) }
             Text(step.prompt).font(.body.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
             ForEach(step.options, id: \.id) { option in
                 let isChosen = chosen == option.id
-                Button { tutor.answer(step, option.id) } label: {
+                Button { tutor.answer(step, option.id); readsReply = true } label: {
                     Label(option.text, systemImage: isChosen ? "largecircle.fill.circle" : "circle")
                         .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -111,9 +167,9 @@ private struct StepView: View {
                 .accessibilityAddTraits(isChosen ? .isSelected : [])
             }
             if let chosen {
-                Reply(chosen == step.item.keyID ? step.whenRight : step.whenWrong)
+                Reply(step.reply(to: chosen)).id(step.replyID).accessibilityFocused($readsReply)
             } else if tutor.progress.hinted.contains(step.id), !tutor.progress.showsConnection || step.id != GeneExpressionLesson.question.id {
-                Reply(step.hint)
+                Reply(step.hint).id(step.replyID)
             }
         }
     }

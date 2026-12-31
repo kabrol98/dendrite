@@ -4,6 +4,7 @@ import SwiftUI
 struct TodayView: View {
     let study: StudyModel
     let tutor: TutorModel
+    let operons: TutorModel
     let drawing: DrawingModel
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
@@ -67,7 +68,7 @@ struct TodayView: View {
             Text("Bio / Biochem  ·  5 min").eyebrow()
             Text("What controls gene expression?").font(.display(38, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
             Text(introduction).font(.body).fixedSize(horizontal: false, vertical: true)
-            Button { navigation.destination = .tutor } label: {
+            Button { navigation.open(.geneExpression) } label: {
                 Label("\(tutor.progress.hasStarted ? "Resume" : "Start") lesson with \(study.preferences.tutorName)", systemImage: "arrow.right")
                     .labelStyle(TrailingIcon())
             }
@@ -89,6 +90,9 @@ struct TodayView: View {
             Text("Quick practice").font(.display(25)).accessibilityAddTraits(.isHeader)
             let ready = study.readyCount(.structure)
             row("Amino acid recall", ready == 0 ? "Nothing due · Works offline" : "\(ready) ready · Works offline", "flask", .apricot) { navigation.practice(.structure) }
+            Color.line.frame(height: 1)
+            let (solved, total) = (operons.solvedCount, operons.lesson.steps.count)
+            row(operons.lesson.title, (solved == 0 ? "\(total) questions" : "\(solved) of \(total) done") + " · Works offline", "switch.2", .mint) { navigation.open(.operons) }
             Color.line.frame(height: 1)
             row("Draw a side chain", "\(drawing.remaining) left · Apple Pencil or touch", "scribble.variable", .lilac) { navigation.practice(.drawing) }
         }
