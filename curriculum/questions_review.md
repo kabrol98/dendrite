@@ -30,7 +30,7 @@ One question, `5e.q.which_way_from_here`, was corrected once for both checks.
 - **Replaced:** `1c.q.mixed_virus` was too close to a published test item. `1c.q.two_altered_coats` takes its place.
 - **Replaced:** `2a.q.antibiotic_side_effect` and `1b.q.antibiotic_side_effect` gave each other away. Neither was released. `2a.q.lost_mitochondria` takes the place of the first.
 - **Key moved:** `2c.q.silent_growth_factors` now asks about adding the signal instead of blocking it, so its key went from d to a. It is the only key that changed.
-- **Released questions:** no key or letter changed. Two have reworded options, with reasons in [question_changes.json](question_changes.json). Three have only a reworded prompt: `2c.q.anaphase_duration`, `5d.q.tosylate_or_bromide` and `5e.q.product_switches_on_warming`. They need a reason too once the check also covers prompts.
+- **Released questions:** no key or letter changed. Five have a reworded prompt or option, with the reasons in [question_changes.json](question_changes.json).
 
 ## Limits
 
