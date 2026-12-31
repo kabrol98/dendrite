@@ -58,13 +58,16 @@ Progress labels each of the 139 broad topics. `TopicStrengths` in DendriteCore w
 
 ### Which answers count
 
-An answer counts if it was given without help, the first time that question or card came up that day. That covers study session questions, lesson questions, typed fact cards and typed amino acid cards.
+An answer counts if it was given without help, the first time that question or card came up that day. That covers study session questions, lesson questions, typed fact cards and typed amino acid cards. For a card:
+
+- "Show answer" counts as not right, because the answer wasn't recalled.
+- At least 6 hours must have passed since it last came up, so a retry just after midnight doesn't replace a miss. This is only for cards: a question answered right never comes back, so its answer has to count.
 
 These don't count:
 
 - an answer after a hint, or after the answer was shown
-- "Show answer", a skip, or a rating the student gave, including "I was right"
-- cards skipped with "I know this already"
+- a skip, or a rating the student gave, including "I was right"
+- fact cards that aren't in the reviews: skipped with "I know this already", or removed
 - anything hidden with "Looks wrong", and questions or cards that no longer ship
 
 An answer is marked by the question's current key. A question with corrected wording keeps its answers; one that asks something else has a new ID and starts empty.
@@ -73,7 +76,7 @@ An answer is marked by the question's current key. A question with corrected wor
 
 1. Take the latest answer that counts for each question and each card in the topic. A question answered twice counts once.
 2. Keep the 10 most recent questions and the 10 most recent cards.
-3. Work out the share that is right, questions and cards together. With 5 or more questions, also work out the share for the questions alone, and use the lower of the two. Cards then can't hide missed questions.
+3. Work out the share that is right, questions and cards together. With 5 or more questions, or with 3 or 4 that are all wrong, also work out the share for the questions alone, and use the lower of the two. Cards then can't hide missed questions.
 
 | Label | Rule |
 |---|---|
@@ -97,9 +100,11 @@ Answers never expire, because a quiet month doesn't show that something was forg
 
 - a lesson logged on the topic on a later day than the exam
 - right answers on two different days after the exam
-- at least 80% right since the exam, by the latest answer to each question and card, when nothing is left to answer
+- 5 different questions or cards answered since the exam, at least 80% of them right. Check this after each answer, using the latest answer to each.
 
-An exam has no time, so for answers its day lasts until 6 the next morning.
+A later miss, a new question, or a card leaving the reviews doesn't bring it back. An exam has no time, so for answers its day lasts until 6 the next morning.
+
+If there is nothing to practice on the topic, Progress says how to clear the mistake and offers "I rewatched it" from the day after the exam.
 
 ### What to work on
 
@@ -112,7 +117,9 @@ Progress suggests rewatching the course's video when all of these hold:
 - At least two different questions or cards are missed, on at least two different days. A question or card stops counting as missed once it is answered right. An open exam mistake counts on the exam's day, however many evenings it took to log.
 - Those days are after the last lesson logged on the topic.
 - The share from step 3 is under 60%, or there are no answers yet.
-- If the student dismissed the suggestion, there is a new miss on a later day than that. That day also lasts until 6 the next morning.
+- If the student dismissed the suggestion, there is a new miss on a later day than that. That day also lasts until 6 the next morning. A dismissal dated after today is ignored.
+
+Dismissing hides only the suggestion. The topic stays listed while it has something to practice.
 
 So one bad session never triggers it, and it goes away once the student logs a rewatch or answers well again. A logged lesson matches a topic by its name in the list, by its short name ("Enzymes" for "How enzymes work"), or by a narrower topic's. A title that matches neither changes nothing, so the "I rewatched it" button is the sure way. The app has no links to videos, so it names only the topic and the last lesson logged.
 

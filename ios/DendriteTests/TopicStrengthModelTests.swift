@@ -175,7 +175,7 @@ import UIKit
         let recall = RecallModel(.code, study: study)
         recall.text = "banana"
         recall.reveal()
-        #expect(try row(models, "amino_acids").standing.isCovered && row(models, "amino_acids").standing.answers.total == 0)
+        #expect(try row(models, "amino_acids").details == ["Of the cards, 0 of 1 right without help.", "4 more for a label"], "shown, not recalled")
         let question = try #require(study.deck.questions[.code]?.last)
         study.record(question.item.grade(.answer("banana")), topicID: AminoAcidDeck.topicID)
         let row = try row(models, "amino_acids")
@@ -272,14 +272,60 @@ import UIKit
         #expect(try row(models).rewatch == nil)
         try session(models, "enzymes", [false])
         #expect(try row(models).rewatch?.contains("3 different days") == true)
-        // A setting that cannot be read is ignored.
+        // A day to come, saved while the clock was wrong, and settings that cannot be read are ignored.
+        study.save("topics.rewatchDismissed", ["enzymes": clock.now.localDay.adding(days: 30).description])
+        #expect(try row(launch().models).rewatch != nil)
         study.save("topics.rewatchDismissed", ["enzymes": "soon"])
         #expect(try row(launch().models).rewatch != nil)
         study.save("topics.rewatchDismissed", 7)
         #expect(try row(launch().models).rewatch != nil)
     }
 
+    @Test func dismissingARewatchKeepsATopicThatCanBePracticed() throws {
+        let models = try launch().models
+        for _ in 1...2 {
+            try session(models, "enzymes", [false, false])
+            try session(models, "transcription", [false, false])
+            clock.advance(days: 1)
+        }
+        models.strengths.appeared()
+        for topic in ["enzymes", "transcription"] { models.strengths.dismissRewatch(try row(models, topic)) }
+        #expect(models.strengths.overview?.toWorkOn.map(\.id).sorted() == ["enzymes", "transcription"])
+        // Until its questions are gone for the day. It is then not counted as waiting either.
+        try session(models, "transcription", [false, false])
+        models.strengths.dismissRewatch(try row(models, "transcription"))
+        let overview = try #require(models.strengths.overview)
+        #expect(overview.toWorkOn.map(\.id) == ["enzymes"] && overview.waiting == 0)
+    }
+
     // MARK: Practice exams and backups
+
+    @Test func anExamMistakeWithNothingLeftSaysHowToClearIt() throws {
+        let (study, models) = try launch()
+        try session(models, "transcription", [true, true])
+        models.exams.add("Trial", on: clock.now.localDay)
+        let exam = try #require(models.exams.exams.first)
+        func log(_ topic: String) {
+            var draft = MistakeDraft()
+            (draft.section, draft.topicID, draft.reason) = (.bioBiochem, topic, .didNotKnow)
+            #expect(models.exams.mistakes.save(draft, to: exam.id, on: exam))
+        }
+        log("transcription")
+        log("enzymes")
+        #expect(try row(models).clearing == nil, "it has questions to practice")
+        var row = try row(models, "transcription")
+        #expect(row.clearing == "To clear the exam mistake, rewatch your course’s video that covers “Transcription” tomorrow or later." && !row.canLogRewatch)
+        clock.advance(days: 30)
+        models.strengths.appeared()
+        row = try self.row(models, "transcription")
+        #expect(row.clearing == "To clear the exam mistake, rewatch your course’s video that covers “Transcription”, or log a lesson on it." && row.canLogRewatch)
+        let overview = try #require(models.strengths.overview)
+        #expect(overview.toWorkOn.contains { $0.id == "transcription" } && overview.waiting == 0)
+        models.strengths.logRewatch(row)
+        row = try self.row(models, "transcription")
+        #expect(row.standing.examMistakes == 0 && row.clearing == nil && study.lessons.count == 1)
+        #expect(models.strengths.overview?.toWorkOn.map(\.id) == ["enzymes"])
+    }
 
     @Test func examMistakesAndABackupKeepTheSameLabels() async throws {
         let (study, models) = try launch()

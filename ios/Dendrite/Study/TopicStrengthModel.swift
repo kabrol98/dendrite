@@ -37,6 +37,10 @@ final class TopicStrengthModel {
         let ratings: String?
         /// Why to go back to the topic's video.
         let rewatch: String?
+        /// How to clear an exam mistake when there is nothing to practice.
+        let clearing: String?
+        /// A lesson logged today would end the suggestion, or clear the mistake.
+        let canLogRewatch: Bool
         var id: String { standing.id }
         var name: String { standing.topic.name }
         var isPracticable: Bool { practice.title != nil }
@@ -93,20 +97,25 @@ final class TopicStrengthModel {
         guard let syllabus else { return nil }
         let strengths = TopicStrengths(
             syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: sessions.bank, facts: facts.schedule, mistakes: exams.mistakes.log,
-            dismissed: dismissed.compactMapValues(LocalDay.init))
+            // A day still to come was saved while the clock was wrong.
+            dismissed: dismissed.compactMapValues(LocalDay.init).filter { $0.value <= sessions.now.localDay })
         let standings = sessions.bank.standings(at: sessions.now), hidden = Set(sessions.bank.hidden.map(\.topicID))
         let open = sessions.session.flatMap { $0.ended == nil ? $0.topicID : nil }
         func row(_ standing: TopicStrengths.Standing) -> Row {
-            Row(
-                standing: standing, practice: practice(standing, standings[standing.id], open, isHidden: hidden.contains(standing.id)), details: details(standing),
+            let practice = practice(standing, standings[standing.id], open, isHidden: hidden.contains(standing.id))
+            let canClear = standing.lastExam.map { sessions.now.localDay > $0 } ?? true
+            return Row(
+                standing: standing, practice: practice, details: details(standing),
                 ratings: standing.rated.total == 0 ? nil : "Your own ratings: \(standing.rated.correct) of \(standing.rated.total) “Got it”",
-                rewatch: standing.rewatch.map { rewatch($0, standing.topic) })
+                rewatch: standing.rewatch.map { rewatch($0, standing.topic) },
+                clearing: practice.title == nil && standing.examMistakes > 0 ? clearing(standing, canClear) : nil,
+                canLogRewatch: standing.rewatch != nil || canClear)
         }
         let rows = strengths.standings.map(row), byID = Dictionary(uniqueKeysWithValues: rows.map { ($0.id, $0) })
-        let work = strengths.toWorkOn.map { byID[$0.id]! }, ready = work.filter { $0.isPracticable || $0.rewatch != nil }
+        let work = strengths.toWorkOn.map { byID[$0.id]! }, ready = work.filter { $0.isPracticable || $0.rewatch != nil || $0.clearing != nil }
         let unlabeled = Dictionary(grouping: rows.filter { $0.standing.strength == .notEnough }) { $0.standing.topic.categoryID }
         return Overview(
-            toWorkOn: ready, waiting: work.count - ready.count,
+            toWorkOn: ready, waiting: work.count { $0.standing.strength == .needsWork } - ready.count { $0.standing.strength == .needsWork },
             labeled: Dictionary(grouping: rows.filter { $0.standing.strength != .notEnough }) { $0.standing.strength },
             unlabeled: syllabus.categories.compactMap { category in unlabeled[category.id].map { .init(id: category.id, name: category.name, rows: $0) } },
             covered: Tally(correct: rows.count { $0.standing.isCovered }, total: rows.count), sessionQuestions: strengths.sessionQuestions,
@@ -139,7 +148,7 @@ final class TopicStrengthModel {
     /// Questions and cards apart, because questions can hold a label down.
     private static func share(_ standing: TopicStrengths.Standing) -> String {
         let (questions, cards) = (standing.questions, standing.cards)
-        if questions.total == 0 { return "Of the cards you answered without help, \(cards.correct) of \(cards.total) right." }
+        if questions.total == 0 { return "Of the cards, \(cards.correct) of \(cards.total) right without help." }
         let text = "Of the questions you answered without help, \(questions.correct) of \(questions.total) right."
         return cards.total == 0 ? text : text + " Of the cards, \(cards.correct) of \(cards.total) right."
     }
@@ -147,6 +156,11 @@ final class TopicStrengthModel {
     private func rewatch(_ rewatch: TopicStrengths.Rewatch, _ topic: Syllabus.Entry) -> String {
         let last = rewatch.lesson.map { " You logged “\(study.title(of: $0.topicID))” on \($0.occurred.localDay.friendly)." } ?? ""
         return "You’ve missed this on \(rewatch.days) different days.\(last) Try rewatching your course’s video that covers “\(topic.name)”."
+    }
+
+    private func clearing(_ standing: TopicStrengths.Standing, _ canClear: Bool) -> String {
+        let mistakes = standing.examMistakes == 1 ? "exam mistake" : "exam mistakes", video = "your course’s video that covers “\(standing.topic.name)”"
+        return canClear ? "To clear the \(mistakes), rewatch \(video), or log a lesson on it." : "To clear the \(mistakes), rewatch \(video) tomorrow or later."
     }
 
     // MARK: Practicing
@@ -199,7 +213,7 @@ final class TopicStrengthModel {
         notice = Notice(text: "Logged \(study.title(of: lesson.topicID)) in your study history.", undo: .lesson(lesson))
     }
 
-    /// Hides the suggestion until a new miss on a later day.
+    /// Hides only the suggestion, until a new miss on a later day.
     func dismissRewatch(_ row: Row) {
         notice = Notice(text: "Dismissed. It comes back if you miss \(row.name) again on a later day.", undo: .dismissal(row.id, dismissed[row.id]))
         dismiss(row.id, study.now().localDay.description)

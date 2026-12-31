@@ -115,14 +115,18 @@ struct TopicStrengthRow: View {
                 HStack(alignment: .center, spacing: 16) { text.frame(minWidth: 260, maxWidth: .infinity, alignment: .leading); button }
                 VStack(alignment: .leading, spacing: 10) { text; button }
             }
-            if let rewatch = row.rewatch {
+            if let suggestion = row.rewatch ?? row.clearing {
                 VStack(alignment: .leading, spacing: 10) {
-                    Label(rewatch, systemImage: "play.rectangle").fixedSize(horizontal: false, vertical: true)
+                    Label(suggestion, systemImage: "play.rectangle").fixedSize(horizontal: false, vertical: true)
                     Flow {
-                        Button("I rewatched it", systemImage: "checkmark") { model.logRewatch(row) }.buttonStyle(.quiet)
-                            .accessibilityLabel("I rewatched \(row.name)").accessibilityHint("Logs it in your study history")
-                        Button("Dismiss") { model.dismissRewatch(row) }.buttonStyle(.quiet)
-                            .accessibilityLabel("Dismiss the suggestion for \(row.name)").accessibilityHint("It comes back after a new miss on a later day")
+                        if row.canLogRewatch {
+                            Button("I rewatched it", systemImage: "checkmark") { model.logRewatch(row) }.buttonStyle(.quiet)
+                                .accessibilityLabel("I rewatched \(row.name)").accessibilityHint("Logs it in your study history")
+                        }
+                        if row.rewatch != nil {
+                            Button("Dismiss") { model.dismissRewatch(row) }.buttonStyle(.quiet)
+                                .accessibilityLabel("Dismiss the suggestion for \(row.name)").accessibilityHint("It comes back after a new miss on a later day")
+                        }
                     }
                 }
                 .padding(17).frame(maxWidth: .infinity, alignment: .leading)
@@ -172,7 +176,7 @@ private struct AllTopicsSheet: View {
                     Section {
                         RewatchNotice(model: model)
                         BlockedNote(overview: overview, rows: overview.labeled.values.flatMap { $0 } + overview.unlabeled.flatMap(\.rows))
-                        Text("Labels use your latest \(TopicStrengths.latest) questions and \(TopicStrengths.latest) cards in each topic, answered without help. Needs work is under 60% right. Strong is 80% or more, with right answers on different days. Right so far is the same on one day, with nothing left to check it on another. With \(TopicStrengths.minimumAnswers) or more questions, cards can’t raise a label above what your questions show.")
+                        Text("Labels use your latest \(TopicStrengths.latest) questions and \(TopicStrengths.latest) cards in each topic, answered without help. A card’s answer you had to show counts as not right. Needs work is under 60% right. Strong is 80% or more, with right answers on different days. Right so far is the same on one day, with nothing left to check it on another. Cards can’t hide questions you missed.")
                             .font(.subheadline).foregroundStyle(Color.quiet)
                     }
                     ForEach(labeled, id: \.self) { strength in

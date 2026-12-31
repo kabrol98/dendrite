@@ -57,16 +57,20 @@ public struct TopicStrengths: Sendable {
         /// Questions missed on practice exams and not made up for since, and how many exams they were on.
         public internal(set) var examMistakes = 0
         public internal(set) var exams = 0
+        /// The latest exam with one. Only a lesson after its day makes up for it.
+        public internal(set) var lastExam: LocalDay?
         public internal(set) var rewatch: Rewatch?
+        /// There would be a `rewatch` if the student had not dismissed it.
+        public internal(set) var isRewatchDismissed = false
         /// A question not yet settled, or a typed card in the reviews. Without one there is nothing to check the topic on.
         public internal(set) var hasMore = true
 
         /// Questions and cards together.
         public var answers: Tally { Tally(correct: questions.correct + cards.correct, total: questions.total + cards.total) }
-        /// The share right that decides the label. Once there are enough questions, cards cannot raise it above theirs.
+        /// The share right that decides the label. Cards cannot raise it above that of enough questions, or of three all missed.
         var share: Double? {
-            let all = answers.accuracy
-            return questions.total < TopicStrengths.minimumAnswers ? all : min(all ?? 1, questions.accuracy ?? 1)
+            let isCapped = questions.total >= TopicStrengths.minimumAnswers || questions.total >= 3 && questions.correct == 0
+            return answers.accuracy.map { isCapped ? min($0, questions.accuracy ?? $0) : $0 }
         }
         var isWeak: Bool { share.map { $0 < 0.6 } ?? false }
         public var isMostlyRight: Bool { share.map { $0 >= 0.8 } ?? false }
@@ -78,7 +82,7 @@ public struct TopicStrengths: Sendable {
             return rightDays >= 2 ? .strong : hasMore ? .gettingThere : .rightSoFar
         }
 
-        public var needsAttention: Bool { strength == .needsWork || rewatch != nil || examMistakes > 0 }
+        public var needsAttention: Bool { strength == .needsWork || rewatch != nil || isRewatchDismissed || examMistakes > 0 }
     }
 
     /// In syllabus order.
@@ -110,6 +114,14 @@ public struct TopicStrengths: Sendable {
 
         let studied = Dictionary(curriculum.topics.map { ($0.id, $0) }) { first, _ in first }
 
+        var last: [Item: StudyMoment] = [:]
+        /// The first time an item comes up on a day. After that its answer has been seen. A card must also have rested for hours,
+        /// so a retry just past midnight does not count. A question answered right never comes back, so its first answer must count.
+        func isFresh(_ item: Item, _ moment: StudyMoment) -> Bool {
+            defer { last[item] = moment }
+            return last[item].map { item.isCard ? Self.isLaterDay(moment, than: $0) : moment.days(since: $0) >= 1 } ?? true
+        }
+
         for entry in history.entries {
             let observation = entry.observation
             switch observation.body {
@@ -119,24 +131,22 @@ public struct TopicStrengths: Sendable {
             case .drawingSelfGrade(let itemID, let grade): note(observation.topicID) { $0.rated[itemID] = grade == .matched }
             case .retraction: break
             case .attempt(let attempt):
-                let counts = entry.evidence == .independentAnswer || entry.evidence == .delayedIndependentAnswer
+                let item = attempt.cardID.map(Item.aminoAcidCard) ?? .lessonStep(attempt.itemID)
+                var counts = entry.evidence == .independentAnswer || entry.evidence == .delayedIndependentAnswer
+                if item.isCard, attempt.response != .skipped {
+                    // Showing the answer is not recalling it.
+                    counts = isFresh(item, observation.occurred) && entry.evidence != .assistedPractice
+                }
                 note(observation.topicID) {
                     $0.isPracticed = true
                     guard counts else { return }
-                    $0.answers.append(Answer(
-                        item: attempt.cardID.map(Item.aminoAcidCard) ?? .lessonStep(attempt.itemID),
-                        isRight: attempt.response.isIndependentSuccess, moment: observation.occurred, day: observation.occurred))
+                    $0.given.append(Answer(
+                        item: item, isRight: attempt.response.isIndependentSuccess, moment: observation.occurred, day: observation.occurred))
                 }
             }
         }
 
         let started = Dictionary(bank.record.sessions.map { ($0.id, $0.started) }) { first, _ in first }
-        var last: [Item: StudyMoment] = [:]
-        /// The first time an item comes up on a day. After that its answer has been seen.
-        func isFresh(_ item: Item, _ moment: StudyMoment) -> Bool {
-            defer { last[item] = moment }
-            return last[item].map { moment.days(since: $0) >= 1 } ?? true
-        }
         for use in bank.record.uses {
             guard use.isSpent, let question = bank.question(use.questionID) else { continue }
             let item = Item.question(question.id), isFresh = isFresh(item, use.used)
@@ -145,23 +155,25 @@ public struct TopicStrengths: Sendable {
             note(question.topicID) {
                 $0.isPracticed = true
                 guard isFresh, !use.wasHinted, let optionID = use.optionID else { return }
-                $0.answers.append(Answer(item: item, isRight: optionID == question.content.keyID, moment: use.used, day: day))
+                $0.given.append(Answer(item: item, isRight: optionID == question.content.keyID, moment: use.used, day: day))
             }
         }
 
         for review in facts?.record.reviews ?? [] {
             guard let facts, let card = facts.card(review.cardID), !facts.has(.flagged, card.id) else { continue }
-            let isSkipped = facts.has(.known, card.id)
+            let isScheduled = facts.isScheduled(card)
             let item = Item.factCard(card.id), isFresh = isFresh(item, review.moment)
+            /// A shown answer was not recalled.
+            var isRight: Bool? {
+                switch review.response { case .typed(_, let isRight): isRight; case .shown: false; case .rated, .claimed: nil }
+            }
             note(card.topicID) {
                 $0.isPracticed = true
+                if isFresh, let isRight { $0.given.append(Answer(item: item, isRight: isRight, moment: review.moment, day: review.moment, isScheduled: isScheduled)) }
                 switch review.response {
-                case .typed(_, let isRight):
-                    $0.rated[card.id] = nil
-                    if isFresh, !isSkipped { $0.answers.append(Answer(item: item, isRight: isRight, moment: review.moment, day: review.moment)) }
+                case .typed, .shown: $0.rated[card.id] = nil
                 case .rated(let grade): $0.rated[card.id] = grade == .matched
                 case .claimed: $0.rated[card.id] = true
-                case .shown: $0.rated[card.id] = nil
                 }
             }
         }
@@ -188,6 +200,8 @@ public struct TopicStrengths: Sendable {
         let moment: StudyMoment
         /// What decides its day. In a session that is the start, until a later day.
         let day: StudyMoment
+        /// `false` for a card that is no longer in the reviews. It can still have made up for an exam mistake.
+        var isScheduled = true
 
         /// An exam has no time, so its day lasts until six the next morning.
         func isAfter(_ exam: LocalDay) -> Bool {
@@ -199,7 +213,9 @@ public struct TopicStrengths: Sendable {
     private struct Record {
         var isPracticed = false
         /// Only those that count, in the order given within each source.
-        var answers: [Answer] = []
+        var given: [Answer] = []
+        /// Those that count now.
+        var answers: [Answer] { given.filter(\.isScheduled) }
         var lessons: [StudyObservation] = []
         var rated: [String: Bool] = [:]
         var examMistakes: [MistakeLog.LoggedTopic] = []
@@ -222,34 +238,40 @@ public struct TopicStrengths: Sendable {
             standing.missed = latest.map(\.item).filter(missed.contains)
             standing.rightDays = days(answers.filter { $0.isRight && right.contains($0.item) }).count
             standing.rated = Tally(correct: rated.values.count { $0 }, total: rated.count)
-            let open = examMistakes.filter { !isMadeUp($0.examDay, hasMore: standing.hasMore) }
+            let open = examMistakes.filter { !isMadeUp($0.examDay) }
             (standing.examMistakes, standing.exams) = (open.count, Set(open.map(\.examID)).count)
-            if standing.answers.total == 0 || standing.isWeak { standing.rewatch = rewatch(latest, open, dismissed) }
+            standing.lastExam = open.map(\.examDay).max()
+            if standing.answers.total == 0 || standing.isWeak { (standing.rewatch, standing.isRewatchDismissed) = rewatch(latest, open, dismissed) }
         }
 
-        /// By a lesson after the exam's day, right answers on two days after it, or mostly right answers since when nothing is left.
-        private func isMadeUp(_ exam: LocalDay, hasMore: Bool) -> Bool {
+        /// By a lesson after the exam's day, right answers on two days after it, or enough answers since that were mostly right.
+        private func isMadeUp(_ exam: LocalDay) -> Bool {
             if lessons.contains(where: { $0.occurred.localDay > exam }) { return true }
-            let since = answers.filter { $0.isAfter(exam) }
+            let since = given.filter { $0.isAfter(exam) }.sorted { $0.moment.millisecondsSince1970 < $1.moment.millisecondsSince1970 }
             if days(since.filter(\.isRight)).count >= 2 { return true }
-            let last = Dictionary(since.map { ($0.item, $0.isRight) }) { $1 }.values
-            return !hasMore && !last.isEmpty && Double(last.count { $0 }) / Double(last.count) >= 0.8
+            // Checked after each answer, so a later miss does not bring the mistake back.
+            var last: [Item: Bool] = [:]
+            return since.contains { answer in
+                last[answer.item] = answer.isRight
+                return last.count >= TopicStrengths.minimumAnswers && Double(last.values.count { $0 }) / Double(last.count) >= 0.8
+            }
         }
 
         /// Misses count until the same item is answered right, and only from the day after the last lesson. An exam is one day,
         /// however many evenings it took to log.
-        private func rewatch(_ latest: [Answer], _ exams: [MistakeLog.LoggedTopic], _ dismissed: LocalDay?) -> Rewatch? {
+        private func rewatch(_ latest: [Answer], _ exams: [MistakeLog.LoggedTopic], _ dismissed: LocalDay?) -> (Rewatch?, isDismissed: Bool) {
             let stillMissed = Set(latest.filter { !$0.isRight }.map(\.item)), lesson = lessons.last
             let misses = answers.filter { answer in
                 !answer.isRight && stillMissed.contains(answer.item) && lesson.map { answer.day.days(since: $0.occurred) >= 1 } ?? true
             }
             let exams = exams.filter { mistake in lesson.map { mistake.examDay > $0.occurred.localDay } ?? true }
             let examDays = Set(exams.map(\.examDay))
-            guard Set(misses.map(\.item)).count + exams.count >= 2 else { return nil }
-            if let dismissed, !misses.contains(where: { $0.isAfter(dismissed) }), !examDays.contains(where: { $0 > dismissed }) { return nil }
+            guard Set(misses.map(\.item)).count + exams.count >= 2 else { return (nil, false) }
             // A miss on the exam's own day, or that night, is no extra day.
             let days = days(misses.filter { miss in !examDays.contains { $0 == miss.day.localDay || miss.day.localDay == $0.adding(days: 1) && !miss.isAfter($0) } })
-            return days.count + examDays.count >= 2 ? Rewatch(days: days.count + examDays.count, lesson: lesson) : nil
+            guard days.count + examDays.count >= 2 else { return (nil, false) }
+            if let dismissed, !misses.contains(where: { $0.isAfter(dismissed) }), !examDays.contains(where: { $0 > dismissed }) { return (nil, true) }
+            return (Rewatch(days: days.count + examDays.count, lesson: lesson), false)
         }
 
         /// Different calendar days, leaving out one that starts within hours of the last.

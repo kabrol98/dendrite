@@ -13,6 +13,8 @@ import Testing
         var curriculum = Curriculum()
         var mistakes = MistakeLog()
         var dismissed: [String: LocalDay] = [:]
+        /// Otherwise a card is in the reviews only once it is added.
+        var cardsAreCore = true
 
         /// One session, started at the first answer unless told otherwise.
         mutating func session(_ at: StudyMoment, started: StudyMoment? = nil, right: [String] = [], wrong: [String] = [], hinted: [String] = []) {
@@ -38,7 +40,7 @@ import Testing
         func strengths() throws -> TopicStrengths {
             var bank = bank
             bank.questions = questions
-            let cards = (1...30).map { ["id": "t\($0)", "topic": "kinetics", "kind": "typed", "prompt": "P\($0)?", "answer": "yes", "accepted_answers": ["yes"], "explanation": "E", "sources": ["s"]] as [String: Any] }
+            let cards = (1...30).map { ["id": "t\($0)", "topic": "kinetics", "kind": "typed", "prompt": "P\($0)?", "answer": "yes", "accepted_answers": ["yes"], "explanation": "E", "sources": ["s"], "core": cardsAreCore] as [String: Any] }
             let file = try JSONSerialization.data(withJSONObject: [
                 "schema_version": 1, "category": "1A", "sources": [["id": "s", "title": "T", "url": "https://example.org/a"]], "cards": cards, "drawings_needed": [],
             ] as [String: Any])
@@ -77,9 +79,9 @@ import Testing
     @Test func helpNeverCountsButTheTopicIsCovered() throws {
         var evidence = Evidence()
         evidence.session(noon(1), hinted: ids(1...6))
-        for card in 1...3 { evidence.card("t\(card)", .shown, noon(1)) }
-        // Later the same day, an answer that was shown is only repeated.
-        for card in 1...3 { evidence.card("t\(card)", typedRight, noon(1, 30)) }
+        evidence.card("t1", .rated(.matched), noon(1))
+        // Later the same day, an answer that was seen is only repeated.
+        evidence.card("t1", typedRight, noon(1, 30))
         evidence.observations = [attempt("o1", topic: "enzymes", item: "l", afterReveal, noon(1)), attempt("o2", topic: "enzymes", item: "m", hinted, noon(1))]
         let standing = try evidence.enzymes()
         #expect(standing.answers == Tally() && standing.isCovered && standing.strength == .notEnough && standing.rightDays == 0)
@@ -139,12 +141,68 @@ import Testing
         #expect(standing.strength == label && standing.needsAttention == (label == .needsWork) && (standing.rewatch != nil) == (right <= 2 && right + 2 < 5))
     }
 
-    /// Four questions are too few to set the limit.
-    @Test func cardsDecideWhenThereAreFewQuestions() throws {
+    /// Questions right out of a few, with eight cards right.
+    @Test(arguments: [(0, 4, TopicStrength.needsWork), (0, 3, .needsWork), (0, 2, .strong), (1, 4, .gettingThere)])
+    func aFewQuestionsHoldTheLabelDownOnlyWhenAllAreWrong(_ right: Int, _ questions: Int, _ label: TopicStrength) throws {
         var evidence = Evidence()
-        evidence.session(noon(1), wrong: ids(1...4))
-        for card in 1...10 { evidence.card("t\(card)", typedRight, noon(2)) }
-        #expect(try evidence.enzymes().strength == .gettingThere)
+        evidence.session(noon(1), right: Array(ids(1...right + 1).prefix(right)), wrong: ids(right + 1...questions))
+        evidence.session(noon(1), hinted: ["q9"])
+        for card in 1...8 { evidence.card("t\(card)", typedRight, noon(card <= 4 ? 2 : 3)) }
+        #expect(try evidence.enzymes().questions == Tally(correct: right, total: questions) && evidence.enzymes().strength == label)
+    }
+
+    @Test func showingACardsAnswerIsNotRight() throws {
+        var evidence = Evidence()
+        for day in 1...2 { for card in 1...5 { evidence.card("t\(card)", typedRight, noon(day)) } }
+        #expect(try evidence.enzymes().strength == .strong)
+        // Shown after an answer that day, which still stands.
+        evidence.card("t1", .shown, noon(2, 30))
+        #expect(try evidence.enzymes().strength == .strong)
+        for day in 5...7 { for card in 1...5 { evidence.card("t\(card)", .shown, noon(day)) } }
+        let standing = try evidence.enzymes()
+        #expect(standing.cards == Tally(correct: 0, total: 5) && standing.strength == .needsWork && standing.rightDays == 0 && standing.missed.count == 5)
+        #expect(standing.rewatch?.days == 3)
+
+        // Amino acid cards too, but a skip shows nothing.
+        evidence = Evidence()
+        evidence.observations = [
+            attempt("o1", topic: "enzymes", card: "x", right, noon(1)), attempt("o2", topic: "enzymes", card: "y", .revealed, noon(1)),
+            attempt("o3", topic: "enzymes", card: "x", .skipped, noon(2)),
+        ]
+        #expect(try evidence.enzymes().cards == Tally(correct: 1, total: 2))
+        evidence.observations.append(attempt("o4", topic: "enzymes", card: "x", .revealed, noon(2, 1)))
+        #expect(try evidence.enzymes().cards == Tally(correct: 0, total: 2))
+    }
+
+    @Test func aRetryJustAfterMidnightDoesNotReplaceAMiss() throws {
+        // 23:50 in New York, then 00:05 and 05:50.
+        let (late, early, morning) = (moment("2026-12-02T04:50:00Z"), moment("2026-12-02T05:05:00Z"), moment("2026-12-02T10:50:00Z"))
+        var evidence = Evidence()
+        for card in 1...5 { evidence.card("t\(card)", typedWrong, late) }
+        evidence.observations = [attempt("o1", topic: "enzymes", card: "x", wrong, late), attempt("o2", topic: "enzymes", card: "x", right, early)]
+        var rested = evidence
+        for card in 1...5 { evidence.card("t\(card)", typedRight, early) }
+        #expect(try evidence.enzymes().cards == Tally(correct: 0, total: 6))
+        for card in 1...5 { rested.card("t\(card)", typedRight, morning) }
+        #expect(try rested.enzymes().cards == Tally(correct: 5, total: 6))
+        // A question answered right never comes back, so that answer has to count.
+        var question = Evidence()
+        question.session(late, wrong: ["q1"])
+        question.session(early, right: ["q1"])
+        #expect(try question.enzymes().questions == Tally(correct: 1, total: 1))
+    }
+
+    @Test func cardsTakenOutOfTheReviewsAreLeftOut() throws {
+        var evidence = Evidence()
+        evidence.cardsAreCore = false
+        evidence.session(noon(1), right: ids(1...5))
+        for card in 1...4 {
+            evidence.facts.set(.added, "t\(card)", noon(1))
+            evidence.card("t\(card)", typedWrong, noon(2))
+        }
+        #expect(try evidence.enzymes().strength == .needsWork)
+        for card in 1...4 { evidence.facts.set(.added, "t\(card)", nil) }
+        #expect(try evidence.enzymes().answers == Tally(correct: 5, total: 5) && !evidence.enzymes().needsAttention)
     }
 
     @Test func skippedCardsAreLeftOut() throws {
@@ -257,6 +315,7 @@ import Testing
 
     @Test func rightOnOneDayWithNothingLeftIsRightSoFar() throws {
         var evidence = Evidence()
+        evidence.cardsAreCore = false
         evidence.questions = Array(evidence.questions.prefix(5))
         evidence.session(noon(1), right: ids(1...5))
         #expect(try evidence.enzymes().strength == .rightSoFar && evidence.strengths().toWorkOn.isEmpty)
@@ -333,6 +392,14 @@ import Testing
         #expect(try evidence.enzymes().rewatch == nil)
         evidence.session(noon(4), wrong: ["q7"])
         #expect(try evidence.enzymes().rewatch?.days == 4)
+        // With four or fewer answers the suggestion is the only reason the topic is listed, and dismissing it keeps the topic.
+        var few = Evidence()
+        few.session(noon(1), wrong: ids(1...2))
+        few.session(noon(2), wrong: ids(3...4))
+        few.dismissed = ["enzymes": noon(2).localDay]
+        #expect(try few.enzymes().rewatch == nil && few.enzymes().isRewatchDismissed && few.strengths().toWorkOn.map(\.id) == ["enzymes"])
+        few.session(noon(3), right: ids(1...4))
+        #expect(try !few.enzymes().isRewatchDismissed && !few.enzymes().needsAttention)
         evidence.dismissed = ["cells": noon(9).localDay]
         #expect(try evidence.enzymes().rewatch != nil)
     }
@@ -413,21 +480,33 @@ import Testing
         #expect(try evidence.enzymes().examMistakes == 1 && evidence.enzymes().exams == 1, "a later exam is still open")
     }
 
-    @Test func mostlyRightSinceAnExamClearsItWhenNothingIsLeft() throws {
+    @Test func enoughRightAnswersSinceAnExamClearItForGood() throws {
         var evidence = Evidence()
-        evidence.questions = Array(evidence.questions.prefix(5))
         evidence.mistake("enzymes", exam: 5, logged: noon(5))
-        var some = evidence
-        evidence.session(noon(6), right: ids(1...5))
-        #expect(try evidence.enzymes().examMistakes == 0 && evidence.enzymes().strength == .rightSoFar && evidence.strengths().toWorkOn.isEmpty)
-        some.session(noon(6), right: ids(1...4))
-        #expect(try some.enzymes().examMistakes == 1, "one is left to answer")
-        some.bank.flags["q5"] = noon(6)
-        #expect(try some.enzymes().examMistakes == 0)
-        // Too many missed since. The cards are not in the reviews, so nothing is left.
-        some.card("t1", typedWrong, noon(6))
-        some.card("t2", typedWrong, noon(6))
-        #expect(try some.enzymes().examMistakes == 1)
+        evidence.session(noon(6), right: ids(1...4))
+        #expect(try evidence.enzymes().examMistakes == 1, "four are too few")
+        var poor = Evidence()
+        poor.mistake("enzymes", exam: 5, logged: noon(5))
+        poor.session(noon(6), wrong: ["q5", "q6"])
+        poor.session(noon(6, 30), right: ids(1...4))
+        #expect(try poor.enzymes().examMistakes == 1, "four of six")
+        evidence.session(noon(6, 30), wrong: ["q5"])
+        #expect(try evidence.enzymes().examMistakes == 0, "four of five")
+        // Later misses, new questions and a card added to the reviews leave it cleared.
+        evidence.session(noon(6, 40), wrong: ids(6...10))
+        evidence.questions.append(sum("q31", topic: "enzymes"))
+        evidence.cardsAreCore = false
+        evidence.facts.set(.added, "t1", noon(7))
+        #expect(try evidence.enzymes().examMistakes == 0)
+        evidence.mistake("enzymes", exam: 12, logged: noon(12))
+        #expect(try evidence.enzymes().examMistakes == 1 && evidence.enzymes().lastExam == noon(12).localDay)
+
+        // Cards that cleared it and were then skipped.
+        var cards = Evidence()
+        cards.mistake("enzymes", exam: 5, logged: noon(5))
+        for card in 1...5 { cards.card("t\(card)", typedRight, noon(6)) }
+        cards.facts.set(.known, "t1", noon(7))
+        #expect(try cards.enzymes().examMistakes == 0 && cards.enzymes().cards == Tally(correct: 4, total: 4))
     }
 
     @Test func theNightAfterAnExamIsStillItsDay() throws {
