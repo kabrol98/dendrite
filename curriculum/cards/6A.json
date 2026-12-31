@@ -1,0 +1,613 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "6A",
+  "conventions": [
+    "Vision, touch and hearing pathways are simplified to the main route.",
+    "Theories are described as their authors proposed them. A named theory is not presented as settled fact."
+  ],
+  "sources": [
+    {
+      "id": "os_5-1-sensation-versus-perception",
+      "title": "Psychology 2e, 5.1 Sensation versus Perception (OpenStax)",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"
+    },
+    {
+      "id": "os_5-3-vision",
+      "title": "Psychology 2e, 5.3 Vision (OpenStax)",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-3-vision"
+    },
+    {
+      "id": "os_5-4-hearing",
+      "title": "Psychology 2e, 5.4 Hearing (OpenStax)",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-4-hearing"
+    },
+    {
+      "id": "os_5-5-the-other-senses",
+      "title": "Psychology 2e, 5.5 The Other Senses (OpenStax)",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"
+    },
+    {
+      "id": "os_5-6-gestalt-principles-of-perception",
+      "title": "Psychology 2e, 5.6 Gestalt Principles of Perception (OpenStax)",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"
+    },
+    {
+      "id": "os_8-1-how-memory-functions",
+      "title": "Psychology 2e, 8.1 How Memory Functions (OpenStax)",
+      "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions"
+    },
+    {
+      "id": "os_14-1-sensory-perception",
+      "title": "Anatomy and Physiology 2e, 14.1 Sensory Perception (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+    },
+    {
+      "id": "os_14-2-central-processing",
+      "title": "Anatomy and Physiology 2e, 14.2 Central Processing (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+    },
+    {
+      "id": "os_26-1-physics-of-the-eye",
+      "title": "College Physics 2e, 26.1 Physics of the Eye (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/26-1-physics-of-the-eye"
+    },
+    {
+      "id": "os_36-1-sensory-processes",
+      "title": "Biology 2e, 36.1 Sensory Processes (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/36-1-sensory-processes"
+    },
+    {
+      "id": "os_36-2-somatosensation",
+      "title": "Biology 2e, 36.2 Somatosensation (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/36-2-somatosensation"
+    },
+    {
+      "id": "os_36-4-hearing-and-vestibular-sensation",
+      "title": "Biology 2e, 36.4 Hearing and Vestibular Sensation (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/36-4-hearing-and-vestibular-sensation"
+    },
+    {
+      "id": "os_36-5-vision",
+      "title": "Biology 2e, 36.5 Vision (OpenStax)",
+      "url": "https://openstax.org/books/biology-2e/pages/36-5-vision"
+    },
+    {
+      "id": "web_apa_perceptual_constancy",
+      "title": "Perceptual constancy, APA Dictionary of Psychology",
+      "url": "https://dictionary.apa.org/perceptual-constancy"
+    },
+    {
+      "id": "web_apa_size_constancy",
+      "title": "Size constancy, APA Dictionary of Psychology",
+      "url": "https://dictionary.apa.org/size-constancy"
+    },
+    {
+      "id": "web_noba_attention",
+      "title": "Attention (Noba)",
+      "url": "https://nobaproject.com/modules/attention"
+    },
+    {
+      "id": "web_noba_sensation",
+      "title": "Sensation and Perception (Noba)",
+      "url": "https://nobaproject.com/modules/sensation-and-perception"
+    },
+    {
+      "id": "wp_Accommodation_(vertebrate_eye)",
+      "title": "Accommodation (vertebrate eye) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Accommodation_(vertebrate_eye)"
+    },
+    {
+      "id": "wp_Attention",
+      "title": "Attention (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Attention"
+    },
+    {
+      "id": "wp_Signal_detection_theory",
+      "title": "Signal detection theory (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Signal_detection_theory"
+    },
+    {
+      "id": "wp_Subjective_constancy",
+      "title": "Subjective constancy (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Subjective_constancy"
+    }
+  ],
+  "cards": [
+    {
+      "id": "6a.transduction_name",
+      "topic": "sensory_receptors",
+      "kind": "typed",
+      "prompt": "What is it called when a sensory receptor turns a stimulus, such as light or pressure, into an electrical signal?",
+      "answer": "Transduction",
+      "accepted_answers": [
+        "Transduction",
+        "sensory transduction",
+        "stimulus transduction"
+      ],
+      "explanation": "Each type of receptor does this for its own kind of stimulus. The brain then interprets the signals, which is perception.",
+      "sources": [
+        "os_36-1-sensory-processes"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.sense_labels",
+      "topic": "sensory_receptors",
+      "kind": "reveal",
+      "prompt": "Action potentials from the eye and the ear look alike. How does the brain tell light from sound?",
+      "answer": "By which nerve fibers are active. Each type of receptor has its own pathway to its own area of the brain.",
+      "explanation": "Pressing on a closed eye can make you see light, because the signal still travels along the visual pathway.",
+      "sources": [
+        "os_36-1-sensory-processes"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.smell_skips_thalamus",
+      "topic": "sensory_receptors",
+      "kind": "typed",
+      "prompt": "Which sense reaches the cerebral cortex without first passing through the thalamus?",
+      "answer": "Smell",
+      "accepted_answers": [
+        "Smell",
+        "olfaction",
+        "the sense of smell",
+        "sense of smell",
+        "olfactory",
+        "olfactory sense"
+      ],
+      "explanation": "Smell also connects directly to limbic areas, which may be why odors can bring back emotional memories.",
+      "sources": [
+        "os_14-1-sensory-perception"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.absolute_threshold_percent",
+      "topic": "sensory_thresholds",
+      "kind": "typed",
+      "prompt": "The absolute threshold is the weakest stimulus a person detects what percentage of the time?",
+      "answer": "50",
+      "accepted_answers": [
+        "50",
+        "50%",
+        "50 percent",
+        "fifty",
+        "fifty percent",
+        "half",
+        "half the time",
+        "half of the time",
+        "50 %"
+      ],
+      "explanation": "Detection varies from trial to trial, so the threshold is set at a rate rather than at a sharp cutoff.",
+      "sources": [
+        "os_5-1-sensation-versus-perception"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.weber_calculation",
+      "topic": "sensory_thresholds",
+      "kind": "typed",
+      "prompt": "Someone can just notice 2 g added to a 100 g weight. By Weber's law, how many grams must be added to a 400 g weight to be noticed?",
+      "answer": "8",
+      "accepted_answers": [
+        "8",
+        "8 g",
+        "8g",
+        "eight",
+        "8 grams",
+        "eight grams",
+        "8 gram"
+      ],
+      "explanation": "The just noticeable difference is a constant fraction of the starting amount. Here it is 2/100, or 2%.",
+      "sources": [
+        "os_5-1-sensation-versus-perception"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.signal_detection_errors",
+      "topic": "sensory_thresholds",
+      "kind": "reveal",
+      "prompt": "In signal detection theory, what are a miss and a false alarm?",
+      "answer": "A miss is failing to report a signal that was there. A false alarm is reporting a signal that was not there.",
+      "explanation": "The theory separates how sensitive a person is from how willing they are to say yes. Being more willing gives more hits but also more false alarms.",
+      "sources": [
+        "os_5-1-sensation-versus-perception",
+        "web_noba_sensation",
+        "wp_Signal_detection_theory"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.accommodation_lens",
+      "topic": "eye",
+      "kind": "reveal",
+      "prompt": "How does the eye change focus from a far object to a near one?",
+      "answer": "The ciliary muscle contracts, the fibers holding the lens slacken, and the lens becomes rounder. This bends light more.",
+      "explanation": "The cornea does most of the eye's bending of light, but its shape is fixed. With age the lens stiffens, so near focus gets harder.",
+      "sources": [
+        "os_26-1-physics-of-the-eye",
+        "os_36-5-vision",
+        "wp_Accommodation_(vertebrate_eye)"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.acuity_spot",
+      "topic": "eye",
+      "kind": "typed",
+      "prompt": "Which small area of the retina gives the sharpest vision?",
+      "answer": "Fovea",
+      "accepted_answers": [
+        "Fovea",
+        "fovea centralis",
+        "the fovea",
+        "foveal pit",
+        "central fovea"
+      ],
+      "explanation": "It is packed with cones. The image falls here when you look straight at something.",
+      "sources": [
+        "os_5-3-vision"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.dim_light_receptor",
+      "topic": "eye",
+      "kind": "typed",
+      "prompt": "Which photoreceptors work best in dim light?",
+      "answer": "Rods",
+      "accepted_answers": [
+        "Rods",
+        "rod",
+        "rod cells",
+        "rod cell",
+        "rod photoreceptors"
+      ],
+      "explanation": "Rods don't give color or fine detail. Cones do, but they need brighter light.",
+      "sources": [
+        "os_5-3-vision"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.blind_spot_cause",
+      "topic": "eye",
+      "kind": "reveal",
+      "prompt": "Why does each eye have a blind spot?",
+      "answer": "Axons leave the retina there to form the optic nerve, so that spot has no photoreceptors.",
+      "explanation": "You rarely notice it, because the other eye covers the gap and the brain fills it in.",
+      "sources": [
+        "os_14-1-sensory-perception",
+        "os_5-3-vision"
+      ]
+    },
+    {
+      "id": "6a.light_on_photoreceptor",
+      "topic": "visual_processing",
+      "kind": "reveal",
+      "prompt": "What does light do to a rod's membrane potential and to its neurotransmitter release?",
+      "answer": "Light closes Na⁺ channels, so the rod hyperpolarizes and releases less glutamate.",
+      "explanation": "This is the reverse of most sensory cells. It starts when light changes retinal from its cis to its trans form.",
+      "sources": [
+        "os_36-5-vision"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.visual_field_side",
+      "topic": "visual_processing",
+      "kind": "typed",
+      "prompt": "Which side of the brain first receives information from the left half of the visual field?",
+      "answer": "Right",
+      "accepted_answers": [
+        "Right",
+        "the right",
+        "right side",
+        "the right side",
+        "right hemisphere",
+        "the right hemisphere",
+        "right side of the brain"
+      ],
+      "explanation": "Each eye sees part of both halves. Fibers from the inner half of each retina cross at the optic chiasm, which sorts the signals by side.",
+      "sources": [
+        "os_5-3-vision",
+        "os_14-2-central-processing"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.afterimage_theory",
+      "topic": "visual_processing",
+      "kind": "typed",
+      "prompt": "Which theory of color vision explains why staring at red leaves a green afterimage?",
+      "answer": "Opponent-process theory",
+      "accepted_answers": [
+        "Opponent-process theory",
+        "opponent process theory",
+        "opponent-process",
+        "opponent process",
+        "opponent processing",
+        "opponent-processing",
+        "opponent process theory of color vision",
+        "opponent-process theory of color vision",
+        "opponent theory",
+        "opponent color theory",
+        "opponent processing theory",
+        "the opponent-process theory"
+      ],
+      "explanation": "Trichromatic theory fits the three cone types in the retina. Opponent coding fits cells later in the pathway, so both theories hold.",
+      "sources": [
+        "os_5-3-vision"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.what_and_where",
+      "topic": "visual_processing",
+      "kind": "reveal",
+      "prompt": "In vision, what do the \"what\" and \"where/how\" pathways each handle?",
+      "answer": "The \"what\" pathway identifies objects. The \"where/how\" pathway tracks where they are and guides action toward them.",
+      "explanation": "The \"what\" pathway runs to the temporal lobe (ventral stream). The \"where/how\" pathway runs to the parietal lobe (dorsal stream).",
+      "sources": [
+        "os_5-3-vision",
+        "os_14-2-central-processing"
+      ]
+    },
+    {
+      "id": "6a.sound_receptor_cells",
+      "topic": "hearing",
+      "kind": "typed",
+      "prompt": "Which cells in the cochlea turn sound vibrations into electrical signals?",
+      "answer": "Hair cells",
+      "accepted_answers": [
+        "Hair cells",
+        "hair cell",
+        "inner hair cells",
+        "inner hair cell",
+        "cochlear hair cells",
+        "auditory hair cells"
+      ],
+      "explanation": "They sit on the basilar membrane. When it moves, their stereocilia bend and open ion channels.",
+      "sources": [
+        "os_5-4-hearing",
+        "os_14-1-sensory-perception"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.place_theory_ends",
+      "topic": "hearing",
+      "kind": "reveal",
+      "prompt": "By place theory, how does the cochlea tell high pitches from low ones?",
+      "answer": "Each pitch moves a different part of the basilar membrane most. High frequencies move the base, near the oval window, and low frequencies move the far tip (apex).",
+      "explanation": "For low pitches, the timing of nerve firing also helps.",
+      "sources": [
+        "os_14-1-sensory-perception",
+        "os_5-4-hearing"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.sound_path_in_ear",
+      "topic": "hearing",
+      "kind": "reveal",
+      "prompt": "Trace a sound from the eardrum to the auditory nerve.",
+      "answer": "Eardrum, ossicles (malleus, incus, stapes), oval window, fluid in the cochlea, basilar membrane and hair cells, auditory nerve.",
+      "explanation": "A problem before the cochlea causes conductive hearing loss. Damage to hair cells or the nerve causes sensorineural loss.",
+      "sources": [
+        "os_5-4-hearing"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.pain_receptor_name",
+      "topic": "touch_and_pain",
+      "kind": "typed",
+      "prompt": "What are receptors that respond to tissue damage or possible harm called?",
+      "answer": "Nociceptors",
+      "accepted_answers": [
+        "Nociceptors",
+        "nociceptor",
+        "pain receptors",
+        "pain receptor"
+      ],
+      "explanation": "Many are free nerve endings. Pain is more than their signal: it has a psychological part too.",
+      "sources": [
+        "os_36-2-somatosensation",
+        "os_5-5-the-other-senses"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.pain_vs_touch_crossing",
+      "topic": "touch_and_pain",
+      "kind": "reveal",
+      "prompt": "Where do the pain pathway and the fine touch pathway each cross to the other side of the body?",
+      "answer": "Pain and temperature cross in the spinal cord, near where they enter. Fine touch and body position cross in the brainstem.",
+      "explanation": "So damage to one half of the spinal cord affects pain on the opposite side of the body, but fine touch on the same side.",
+      "sources": [
+        "os_14-2-central-processing"
+      ]
+    },
+    {
+      "id": "6a.savory_taste",
+      "topic": "taste_and_smell",
+      "kind": "typed",
+      "prompt": "What is the taste triggered by glutamate, common in meat and broth, called?",
+      "answer": "Umami",
+      "accepted_answers": [
+        "Umami",
+        "umami taste",
+        "umami flavor",
+        "umami flavour"
+      ],
+      "explanation": "It is often described as savory. The other basic tastes are sweet, sour, salty and bitter.",
+      "sources": [
+        "os_14-1-sensory-perception"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.rotation_sensor",
+      "topic": "body_position_senses",
+      "kind": "typed",
+      "prompt": "Which structures in the inner ear sense rotation of the head?",
+      "answer": "Semicircular canals",
+      "accepted_answers": [
+        "Semicircular canals",
+        "semicircular canal",
+        "semi-circular canals",
+        "semi-circular canal",
+        "the semicircular canals",
+        "semicircular ducts",
+        "semicircular duct",
+        "semi circular canals"
+      ],
+      "explanation": "The utricle and saccule sense tilt and straight-line acceleration instead.",
+      "sources": [
+        "os_36-4-hearing-and-vestibular-sensation"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.limb_position_sense",
+      "topic": "body_position_senses",
+      "kind": "typed",
+      "prompt": "What is the name of the sense that tells you where your limbs are without looking?",
+      "answer": "Proprioception",
+      "accepted_answers": [
+        "Proprioception",
+        "proprioceptive sense",
+        "proprioceptive",
+        "proprioperception"
+      ],
+      "explanation": "It uses stretch and tension receptors in muscles, tendons and joints.",
+      "sources": [
+        "os_5-5-the-other-senses"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.bottom_up_vs_top_down",
+      "topic": "perception",
+      "kind": "reveal",
+      "prompt": "How does bottom-up processing differ from top-down processing?",
+      "answer": "Bottom-up builds a perception from the incoming sensory details. Top-down uses knowledge and expectations to interpret them.",
+      "explanation": "Reading a smudged word by using the rest of the sentence is top-down.",
+      "sources": [
+        "os_5-1-sensation-versus-perception"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.one_eye_depth_cues",
+      "topic": "perception",
+      "kind": "typed",
+      "prompt": "What are depth cues that work with only one eye, such as overlap and linear perspective, called?",
+      "answer": "Monocular cues",
+      "accepted_answers": [
+        "Monocular cues",
+        "monocular",
+        "monocular cue",
+        "monocular depth cues",
+        "monocular depth cue"
+      ],
+      "explanation": "Binocular cues need both eyes. One is the slight difference between the two eyes' views.",
+      "sources": [
+        "os_5-3-vision"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.gap_filling_principle",
+      "topic": "perception",
+      "kind": "typed",
+      "prompt": "You see a full circle even though parts of its outline are missing. Which Gestalt principle is this?",
+      "answer": "Closure",
+      "accepted_answers": [
+        "Closure",
+        "law of closure",
+        "principle of closure",
+        "the principle of closure",
+        "the law of closure",
+        "gestalt closure"
+      ],
+      "explanation": "Similarity groups things that look alike, and proximity groups things that are close together.",
+      "sources": [
+        "os_5-6-gestalt-principles-of-perception"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.size_constancy",
+      "topic": "perception",
+      "kind": "typed",
+      "prompt": "A friend walks away and their image on your retina shrinks, yet they still look the same height. What is this effect called?",
+      "answer": "Size constancy",
+      "accepted_answers": [
+        "Size constancy",
+        "perceptual constancy",
+        "constancy",
+        "perceptual size constancy"
+      ],
+      "explanation": "The brain takes distance into account. Shape, color and brightness can also seem constant when the image changes.",
+      "sources": [
+        "os_5-6-gestalt-principles-of-perception",
+        "wp_Subjective_constancy",
+        "web_apa_size_constancy",
+        "web_apa_perceptual_constancy"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.missed_in_plain_sight",
+      "topic": "attention",
+      "kind": "typed",
+      "prompt": "Someone watching for one thing fails to notice another that is clearly visible. What is this called?",
+      "answer": "Inattentional blindness",
+      "accepted_answers": [
+        "Inattentional blindness",
+        "inattention blindness",
+        "inattentional",
+        "perceptual blindness"
+      ],
+      "explanation": "It shows that seeing something usually takes attention, not only a clear image on the retina.",
+      "sources": [
+        "os_5-1-sensation-versus-perception"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.filter_vs_attenuation",
+      "topic": "attention",
+      "kind": "reveal",
+      "prompt": "How do Broadbent's and Treisman's models differ on what happens to a message you ignore?",
+      "answer": "Broadbent: a filter blocks it early, before its meaning is processed. Treisman: it is only weakened, so important content can still get through.",
+      "explanation": "Noticing your own name in a conversation you were ignoring fits Treisman's model better.",
+      "sources": [
+        "os_5-1-sensation-versus-perception",
+        "wp_Attention",
+        "web_noba_attention"
+      ],
+      "core": true
+    },
+    {
+      "id": "6a.practice_frees_attention",
+      "topic": "attention",
+      "kind": "reveal",
+      "prompt": "Why is it easier to do a second task at the same time as one you have practiced a lot?",
+      "answer": "Practice makes the first task more automatic, so it uses less attention.",
+      "explanation": "Attention is limited. Two demanding tasks compete for it, and performance on at least one usually drops.",
+      "sources": [
+        "os_8-1-how-memory-functions",
+        "wp_Attention",
+        "web_noba_attention"
+      ]
+    }
+  ],
+  "drawings_needed": []
+}

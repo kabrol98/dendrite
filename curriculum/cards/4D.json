@@ -1,0 +1,900 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "4D",
+  "conventions": [
+    "Mirror and lens signs: focal length is positive for converging and negative for diverging; image distance is positive for real images and negative for virtual ones.",
+    "Visible light is taken as about 400 to 700 nm. The textbook pages give slightly different limits."
+  ],
+  "sources": [
+    {
+      "id": "os_12-5-spectroscopy-and-the-electromagnetic-spectrum",
+      "title": "Organic Chemistry, 12.5 Spectroscopy and the Electromagnetic Spectrum (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/12-5-spectroscopy-and-the-electromagnetic-spectrum"
+    },
+    {
+      "id": "os_12-6-infrared-spectroscopy",
+      "title": "Organic Chemistry, 12.6 Infrared Spectroscopy (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/12-6-infrared-spectroscopy"
+    },
+    {
+      "id": "os_12-7-interpreting-infrared-spectra",
+      "title": "Organic Chemistry, 12.7 Interpreting Infrared Spectra (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/12-7-interpreting-infrared-spectra"
+    },
+    {
+      "id": "os_12-8-infrared-spectra-of-some-common-functional-groups",
+      "title": "Organic Chemistry, 12.8 Infrared Spectra of Some Common Functional Groups (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/12-8-infrared-spectra-of-some-common-functional-groups"
+    },
+    {
+      "id": "os_13-2-the-nature-of-nmr-absorptions",
+      "title": "Organic Chemistry, 13.2 The Nature of NMR Absorptions (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/13-2-the-nature-of-nmr-absorptions"
+    },
+    {
+      "id": "os_13-3-chemical-shifts",
+      "title": "Organic Chemistry, 13.3 Chemical Shifts (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/13-3-chemical-shifts"
+    },
+    {
+      "id": "os_13-4-chemical-shifts-in-1h-nmr-spectroscopy",
+      "title": "Organic Chemistry, 13.4 Chemical Shifts in 1H NMR Spectroscopy (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/13-4-chemical-shifts-in-1h-nmr-spectroscopy"
+    },
+    {
+      "id": "os_13-5-integration-of-1h-nmr-absorptions-proton-counting",
+      "title": "Organic Chemistry, 13.5 Integration of 1H NMR Absorptions: Proton Counting (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/13-5-integration-of-1h-nmr-absorptions-proton-counting"
+    },
+    {
+      "id": "os_13-6-spin-spin-splitting-in-1h-nmr-spectra",
+      "title": "Organic Chemistry, 13.6 Spin–Spin Splitting in 1H NMR Spectra (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/13-6-spin-spin-splitting-in-1h-nmr-spectra"
+    },
+    {
+      "id": "os_14-7-ultraviolet-spectroscopy",
+      "title": "Organic Chemistry, 14.7 Ultraviolet Spectroscopy (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/14-7-ultraviolet-spectroscopy"
+    },
+    {
+      "id": "os_14-8-interpreting-ultraviolet-spectra-the-effect-of-conjugation",
+      "title": "Organic Chemistry, 14.8 Interpreting Ultraviolet Spectra: The Effect of Conjugation (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/14-8-interpreting-ultraviolet-spectra-the-effect-of-conjugation"
+    },
+    {
+      "id": "os_16-8-forced-oscillations-and-resonance",
+      "title": "College Physics 2e, 16.8 Forced Oscillations and Resonance (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-8-forced-oscillations-and-resonance"
+    },
+    {
+      "id": "os_16-10-superposition-and-interference",
+      "title": "College Physics 2e, 16.10 Superposition and Interference (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-10-superposition-and-interference"
+    },
+    {
+      "id": "os_17-1-sound",
+      "title": "College Physics 2e, 17.1 Sound (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-1-sound"
+    },
+    {
+      "id": "os_17-2-speed-of-sound-frequency-and-wavelength",
+      "title": "College Physics 2e, 17.2 Speed of Sound, Frequency, and Wavelength (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength"
+    },
+    {
+      "id": "os_17-3-sound-intensity-and-sound-level",
+      "title": "College Physics 2e, 17.3 Sound Intensity and Sound Level (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-3-sound-intensity-and-sound-level"
+    },
+    {
+      "id": "os_17-4-doppler-effect-and-sonic-booms",
+      "title": "College Physics 2e, 17.4 Doppler Effect and Sonic Booms (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-4-doppler-effect-and-sonic-booms"
+    },
+    {
+      "id": "os_17-5-sound-interference-and-resonance-standing-waves-in-air-columns",
+      "title": "College Physics 2e, 17.5 Sound Interference and Resonance: Standing Waves in Air Columns (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-5-sound-interference-and-resonance-standing-waves-in-air-columns"
+    },
+    {
+      "id": "os_17-7-ultrasound",
+      "title": "College Physics 2e, 17.7 Ultrasound (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-7-ultrasound"
+    },
+    {
+      "id": "os_19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds",
+      "title": "Chemistry 2e, 19.3 Spectroscopic and Magnetic Properties of Coordination Compounds (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
+    },
+    {
+      "id": "os_24-3-the-electromagnetic-spectrum",
+      "title": "College Physics 2e, 24.3 The Electromagnetic Spectrum (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/24-3-the-electromagnetic-spectrum"
+    },
+    {
+      "id": "os_25-3-the-law-of-refraction",
+      "title": "College Physics 2e, 25.3 The Law of Refraction (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction"
+    },
+    {
+      "id": "os_25-4-total-internal-reflection",
+      "title": "College Physics 2e, 25.4 Total Internal Reflection (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-4-total-internal-reflection"
+    },
+    {
+      "id": "os_25-6-image-formation-by-lenses",
+      "title": "College Physics 2e, 25.6 Image Formation by Lenses (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses"
+    },
+    {
+      "id": "os_25-7-image-formation-by-mirrors",
+      "title": "College Physics 2e, 25.7 Image Formation by Mirrors (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-7-image-formation-by-mirrors"
+    },
+    {
+      "id": "os_26-2-vision-correction",
+      "title": "College Physics 2e, 26.2 Vision Correction (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/26-2-vision-correction"
+    },
+    {
+      "id": "os_27-1-the-wave-aspect-of-light-interference",
+      "title": "College Physics 2e, 27.1 The Wave Aspect of Light: Interference (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/27-1-the-wave-aspect-of-light-interference"
+    },
+    {
+      "id": "os_27-2-huygenss-principle-diffraction",
+      "title": "College Physics 2e, 27.2 Huygens's Principle: Diffraction (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/27-2-huygenss-principle-diffraction"
+    },
+    {
+      "id": "os_27-3-youngs-double-slit-experiment",
+      "title": "College Physics 2e, 27.3 Young’s Double Slit Experiment (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/27-3-youngs-double-slit-experiment"
+    },
+    {
+      "id": "os_27-8-polarization",
+      "title": "College Physics 2e, 27.8 Polarization (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/27-8-polarization"
+    },
+    {
+      "id": "os_29-3-photon-energies-and-the-electromagnetic-spectrum",
+      "title": "College Physics 2e, 29.3 Photon Energies and the Electromagnetic Spectrum (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/29-3-photon-energies-and-the-electromagnetic-spectrum"
+    },
+    {
+      "id": "bu_malus",
+      "title": "Polarization and Malus' Law (Boston University Physics)",
+      "url": "https://physics.bu.edu/~duffy/semester2/c27_malus.html"
+    },
+    {
+      "id": "wp_Polarizer",
+      "title": "Polarizer (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Polarizer"
+    },
+    {
+      "id": "lt_optics_4.2",
+      "title": "BSc Optics, 4.2: Polarisation States and Jones Vectors (LibreTexts)",
+      "url": "https://phys.libretexts.org/Bookshelves/Optics/BSc_Optics_(Konijnenberg_Adam_and_Urbach)/04%3A_Polarization/4.02%3A_Polarisation_States_and_Jones_Vectors"
+    },
+    {
+      "id": "lt_wade_11.3",
+      "title": "Organic Chemistry (Wade), 11.3: IR-Active and IR-Inactive Vibrations (LibreTexts)",
+      "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Map%3A_Organic_Chemistry_(Wade)_Complete_and_Semesters_I_and_II/Map%3A_Organic_Chemistry_(Wade)/11%3A_Infrared_Spectroscopy_and_Mass_Spectrometry/11.03%3A_IR-Active_and_IR-Inactive_Vibrations"
+    },
+    {
+      "id": "wp_Circular_polarization",
+      "title": "Circular polarization (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Circular_polarization"
+    },
+    {
+      "id": "wp_Infrared_spectroscopy",
+      "title": "Infrared spectroscopy (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Infrared_spectroscopy"
+    }
+  ],
+  "cards": [
+    {
+      "id": "4d.sound_wave_type",
+      "topic": "sound",
+      "kind": "typed",
+      "prompt": "Is sound in air a transverse wave, or the other kind? Name the kind.",
+      "answer": "Longitudinal",
+      "accepted_answers": [
+        "Longitudinal",
+        "a longitudinal wave",
+        "longitudinal wave",
+        "longitudinal waves",
+        "compressional",
+        "compressional wave",
+        "compression wave",
+        "a compression wave",
+        "a compressional wave"
+      ],
+      "explanation": "Air moves back and forth along the direction of travel, making regions of high and low pressure. Sound needs a medium, so it can't cross a vacuum.",
+      "sources": [
+        "os_17-1-sound"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.sound_speed_by_medium",
+      "topic": "sound_speed_and_intensity",
+      "kind": "reveal",
+      "prompt": "Is sound generally faster in gases or in solids, and why?",
+      "answer": "In solids, because they are much stiffer (harder to compress).",
+      "explanation": "Liquids usually fall in between. Greater density alone would slow sound down, but the difference in stiffness matters more here.",
+      "sources": [
+        "os_17-2-speed-of-sound-frequency-and-wavelength"
+      ]
+    },
+    {
+      "id": "4d.decibel_ratio",
+      "topic": "sound_speed_and_intensity",
+      "kind": "typed",
+      "prompt": "How many times more intense is a 60 dB sound than a 40 dB sound?",
+      "answer": "100",
+      "accepted_answers": [
+        "100",
+        "100 times",
+        "one hundred",
+        "one hundred times",
+        "a hundred",
+        "a hundred times",
+        "100x",
+        "100×",
+        "x100",
+        "×100",
+        "10²",
+        "10^2",
+        "factor of 100",
+        "a factor of 100",
+        "100-fold",
+        "hundredfold",
+        "100 times more intense",
+        "100 times as intense"
+      ],
+      "explanation": "Every 10 dB is a factor of 10 in intensity, so 20 dB is 10 × 10. The level in decibels is 10 log(I/I₀), with I₀ = 10⁻¹² W/m².",
+      "sources": [
+        "os_17-3-sound-intensity-and-sound-level"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.doppler_direction",
+      "topic": "doppler_effect",
+      "kind": "reveal",
+      "prompt": "How does the frequency you hear from a siren compare with the frequency it gives off, as it approaches and as it moves away?",
+      "answer": "Higher as it approaches; lower as it moves away.",
+      "explanation": "What matters is relative motion between source and listener. At a steady speed straight toward you, the pitch stays high; it does not keep rising.",
+      "sources": [
+        "os_17-4-doppler-effect-and-sonic-booms"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.resonance_name",
+      "topic": "resonance_and_ultrasound",
+      "kind": "typed",
+      "prompt": "What is it called when a system is driven at its natural frequency and vibrates with a large amplitude?",
+      "answer": "Resonance",
+      "accepted_answers": [
+        "Resonance",
+        "resonating",
+        "resonant vibration",
+        "at resonance",
+        "resonant",
+        "mechanical resonance",
+        "acoustic resonance"
+      ],
+      "explanation": "Less damping gives a taller, narrower resonance peak. Pushing a swing in time with its motion is an example.",
+      "sources": [
+        "os_16-8-forced-oscillations-and-resonance"
+      ]
+    },
+    {
+      "id": "4d.string_fundamental",
+      "topic": "resonance_and_ultrasound",
+      "kind": "typed",
+      "prompt": "A string fixed at both ends is 0.5 m long. What is the wavelength of its fundamental (lowest-frequency) standing wave, in meters?",
+      "answer": "1",
+      "accepted_answers": [
+        "1",
+        "1 m",
+        "1.0",
+        "1.0 m",
+        "one",
+        "one meter",
+        "1 meter",
+        "1 metre",
+        "one metre"
+      ],
+      "explanation": "Each end is a node, so half a wavelength fits in the string: λ = 2L. A pipe open at both ends has the same fundamental wavelength.",
+      "sources": [
+        "os_16-10-superposition-and-interference"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.closed_pipe_fundamental",
+      "topic": "resonance_and_ultrasound",
+      "kind": "reveal",
+      "prompt": "A pipe closed at one end has length L. What is the wavelength of its fundamental, and which harmonics can it produce?",
+      "answer": "λ = 4L, and only odd harmonics (1, 3, 5, ...).",
+      "explanation": "The closed end is a displacement node and the open end is an antinode, so a quarter of a wavelength fits. Frequencies are nv/(4L), where v is the speed of sound.",
+      "sources": [
+        "os_17-5-sound-interference-and-resonance-standing-waves-in-air-columns"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.ultrasound_echoes",
+      "topic": "resonance_and_ultrasound",
+      "kind": "reveal",
+      "prompt": "Why does an ultrasound pulse send back an echo where two kinds of tissue meet?",
+      "answer": "The tissues have different acoustic impedances, so part of the wave reflects at the boundary.",
+      "explanation": "The time an echo takes to return shows the boundary's depth. Ultrasound is above 20,000 Hz, and shorter wavelengths can show finer detail.",
+      "sources": [
+        "os_17-7-ultrasound"
+      ]
+    },
+    {
+      "id": "4d.spectrum_order",
+      "topic": "electromagnetic_spectrum",
+      "kind": "reveal",
+      "prompt": "List the seven main regions of the electromagnetic spectrum from lowest to highest frequency.",
+      "answer": "Radio, microwave, infrared, visible, ultraviolet, X-ray, gamma ray.",
+      "explanation": "Wavelength runs the other way, longest for radio. All of them travel at c, about 3 × 10⁸ m/s, in a vacuum. Within visible light, red has the lowest frequency and violet the highest.",
+      "sources": [
+        "os_12-5-spectroscopy-and-the-electromagnetic-spectrum",
+        "os_24-3-the-electromagnetic-spectrum"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.photon_energy_scaling",
+      "topic": "electromagnetic_spectrum",
+      "kind": "typed",
+      "prompt": "One photon has half the wavelength of another. How many times as much energy does it carry?",
+      "answer": "2",
+      "accepted_answers": [
+        "2",
+        "two",
+        "2x",
+        "2×",
+        "x2",
+        "×2",
+        "2 times",
+        "two times",
+        "twice",
+        "twice as much",
+        "double",
+        "factor of 2",
+        "a factor of 2",
+        "factor of two",
+        "a factor of two",
+        "twofold",
+        "2-fold",
+        "two-fold"
+      ],
+      "explanation": "E = hf = hc/λ, so photon energy is proportional to frequency and inversely proportional to wavelength. Here h is Planck's constant.",
+      "sources": [
+        "os_29-3-photon-energies-and-the-electromagnetic-spectrum",
+        "os_24-3-the-electromagnetic-spectrum"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.light_entering_medium",
+      "topic": "reflection_and_refraction",
+      "kind": "reveal",
+      "prompt": "Light passes from air into glass. What happens to its speed, wavelength and frequency?",
+      "answer": "Speed and wavelength decrease. Frequency stays the same.",
+      "explanation": "The source sets the frequency. Since v = fλ, a lower speed at the same frequency means a shorter wavelength.",
+      "sources": [
+        "os_27-1-the-wave-aspect-of-light-interference"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.diffraction_name",
+      "topic": "interference_and_diffraction",
+      "kind": "typed",
+      "prompt": "What is the name for the spreading of a wave as it passes through a narrow opening or around an obstacle?",
+      "answer": "Diffraction",
+      "accepted_answers": [
+        "Diffraction",
+        "wave diffraction",
+        "diffracting",
+        "diffracts",
+        "it diffracts"
+      ],
+      "explanation": "The effect is strongest when the opening is about the size of the wavelength or smaller. That's why you can hear around a corner but not see around it.",
+      "sources": [
+        "os_27-2-huygenss-principle-diffraction"
+      ]
+    },
+    {
+      "id": "4d.double_slit_condition",
+      "topic": "interference_and_diffraction",
+      "kind": "reveal",
+      "prompt": "In a double-slit experiment, what path difference gives a bright fringe, and what gives a dark one?",
+      "answer": "Bright: a whole number of wavelengths. Dark: a whole number plus one half.",
+      "explanation": "Bright fringes follow d sin θ = mλ, with slit spacing d and any whole number m. Moving the slits closer together spreads the fringes apart.",
+      "sources": [
+        "os_27-3-youngs-double-slit-experiment"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.polarizer_half_intensity",
+      "topic": "polarization",
+      "kind": "typed",
+      "prompt": "Unpolarized light passes through one ideal polarizing filter. What fraction of its intensity gets through?",
+      "answer": "1/2",
+      "accepted_answers": [
+        "1/2",
+        "½",
+        "one half",
+        "one-half",
+        "half",
+        "a half",
+        "0.5",
+        ".5",
+        "50%",
+        "50 percent",
+        "half of it",
+        "fifty percent"
+      ],
+      "explanation": "The light that comes out is polarized along the filter's axis. At a second filter, turned by θ, the intensity falls by a further factor of cos² θ, so crossed filters (90°) block it.",
+      "sources": [
+        "os_27-8-polarization",
+        "wp_Polarizer",
+        "bu_malus"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.circular_polarization",
+      "topic": "polarization",
+      "kind": "reveal",
+      "prompt": "How does the electric field behave in circularly polarized light, compared with linearly polarized light?",
+      "answer": "Its size stays constant while its direction rotates around the line of travel. In linear polarization it stays along one line.",
+      "explanation": "Circular polarization can be made from two perpendicular linear waves of equal size, a quarter cycle out of step.",
+      "sources": [
+        "os_27-8-polarization",
+        "wp_Circular_polarization",
+        "lt_optics_4.2"
+      ]
+    },
+    {
+      "id": "4d.ir_active_vibration",
+      "topic": "infrared_spectroscopy",
+      "kind": "reveal",
+      "prompt": "What must happen to a molecule's dipole moment for one of its vibrations to absorb infrared light?",
+      "answer": "It must change during the vibration.",
+      "explanation": "The stretch of a symmetric molecule such as N₂ or O₂ doesn't change its dipole moment, so it gives no IR band. Polar bonds such as C=O give strong ones.",
+      "sources": [
+        "os_12-6-infrared-spectroscopy",
+        "wp_Infrared_spectroscopy",
+        "lt_wade_11.3"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.carbonyl_ir_band",
+      "topic": "infrared_spectroscopy",
+      "kind": "typed",
+      "prompt": "A strong, sharp IR band near 1700 cm⁻¹ points to which functional group?",
+      "answer": "Carbonyl",
+      "accepted_answers": [
+        "Carbonyl",
+        "C=O",
+        "carbonyl group",
+        "a carbonyl",
+        "the carbonyl group",
+        "a carbonyl group",
+        "C=O bond",
+        "a C=O bond",
+        "carbonyl (C=O)",
+        "C=O group",
+        "carbonyls",
+        "C=O stretch",
+        "carbonyl stretch",
+        "C double bond O"
+      ],
+      "explanation": "The usual range is about 1670 to 1780 cm⁻¹, and the exact position helps tell carbonyl types apart.",
+      "sources": [
+        "os_12-8-infrared-spectra-of-some-common-functional-groups"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.alcohol_ir_band",
+      "topic": "infrared_spectroscopy",
+      "kind": "typed",
+      "prompt": "A strong, broad IR band near 3400 cm⁻¹ points to which functional group?",
+      "answer": "Hydroxyl",
+      "accepted_answers": [
+        "Hydroxyl",
+        "hydroxyl group",
+        "OH",
+        "O-H",
+        "O–H",
+        "-OH",
+        "–OH",
+        "alcohol",
+        "alcohols",
+        "an alcohol",
+        "hydroxy",
+        "hydroxy group",
+        "a hydroxyl group",
+        "the hydroxyl group",
+        "OH group",
+        "O-H group",
+        "O-H bond",
+        "O–H bond",
+        "alcohol O-H",
+        "alcohol group",
+        "O-H stretch",
+        "alcohol (O-H)",
+        "-OH group",
+        "an OH group"
+      ],
+      "explanation": "Hydrogen bonding makes the band broad. N-H bands fall nearby but are sharper and weaker. A carboxylic acid's O-H band is even broader and lies lower, around 2500 to 3100 cm⁻¹.",
+      "sources": [
+        "os_12-8-infrared-spectra-of-some-common-functional-groups",
+        "os_12-7-interpreting-infrared-spectra"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.conjugation_uv",
+      "topic": "uv_visible_spectroscopy",
+      "kind": "reveal",
+      "prompt": "How does more conjugation change the wavelength of light a molecule absorbs most strongly, and why?",
+      "answer": "It moves to longer wavelengths, because the energy gap between the HOMO and LUMO gets smaller.",
+      "explanation": "The HOMO is the highest filled orbital and the LUMO is the lowest empty one. With enough conjugation, as in beta-carotene, absorption reaches visible light and the compound is colored.",
+      "sources": [
+        "os_14-8-interpreting-ultraviolet-spectra-the-effect-of-conjugation",
+        "os_14-7-ultraviolet-spectroscopy"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.absorbed_vs_seen_color",
+      "topic": "uv_visible_spectroscopy",
+      "kind": "typed",
+      "prompt": "A solution absorbs mostly red and orange light. Roughly what color does it look in white light?",
+      "answer": "Blue",
+      "accepted_answers": [
+        "Blue",
+        "blue-green",
+        "blue green",
+        "bluish green",
+        "greenish blue",
+        "green-blue",
+        "cyan",
+        "bluish",
+        "bluish-green",
+        "greenish-blue",
+        "teal",
+        "turquoise"
+      ],
+      "explanation": "You see the light that isn't absorbed, which is the complementary color: the one opposite on a color wheel.",
+      "sources": [
+        "os_19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
+      ]
+    },
+    {
+      "id": "4d.nmr_splitting",
+      "topic": "nmr",
+      "kind": "typed",
+      "prompt": "A CH₃ group is next to one CH₂ group and nothing else. Into how many peaks is the CH₃ signal split in simple ¹H NMR?",
+      "answer": "3",
+      "accepted_answers": [
+        "3",
+        "three",
+        "three peaks",
+        "3 peaks",
+        "triplet",
+        "a triplet",
+        "into 3",
+        "into three",
+        "3 (triplet)",
+        "3 (a triplet)"
+      ],
+      "explanation": "By the n + 1 rule, n equivalent neighboring hydrogens split a signal into n + 1 peaks. The CH₂ signal is split into 4 by the CH₃.",
+      "sources": [
+        "os_13-6-spin-spin-splitting-in-1h-nmr-spectra"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.nmr_integration",
+      "topic": "nmr",
+      "kind": "typed",
+      "prompt": "In a ¹H NMR spectrum, the area under a signal is proportional to the number of what?",
+      "answer": "Hydrogens",
+      "accepted_answers": [
+        "Hydrogens",
+        "protons",
+        "hydrogen",
+        "hydrogen atoms",
+        "H atoms",
+        "¹H nuclei",
+        "1H nuclei",
+        "H",
+        "equivalent hydrogens",
+        "equivalent protons",
+        "hydrogen nuclei",
+        "hydrogens causing the signal",
+        "hydrogens causing it",
+        "protons causing the signal",
+        "protons causing it",
+        "Hs",
+        "H's",
+        "proton",
+        "protons in that environment",
+        "hydrogens in that environment",
+        "hydrogens (protons)",
+        "protons (hydrogens)"
+      ],
+      "explanation": "Areas give ratios, not absolute counts. The number of separate signals shows how many different kinds of hydrogen there are.",
+      "sources": [
+        "os_13-5-integration-of-1h-nmr-absorptions-proton-counting",
+        "os_13-2-the-nature-of-nmr-absorptions"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.nmr_deshielding",
+      "topic": "nmr",
+      "kind": "reveal",
+      "prompt": "How does a nearby electronegative atom move a hydrogen's ¹H NMR signal, and why?",
+      "answer": "Downfield, to a higher ppm value, because it pulls electron density away and leaves the hydrogen less shielded.",
+      "explanation": "Downfield is to the left on the usual chart, and TMS is set at 0 ppm. Typical values are about 6.5 to 8 ppm for aromatic hydrogens and 9.7 to 10 ppm for aldehydes.",
+      "sources": [
+        "os_13-4-chemical-shifts-in-1h-nmr-spectroscopy",
+        "os_13-3-chemical-shifts"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.refraction_direction",
+      "topic": "reflection_and_refraction",
+      "kind": "reveal",
+      "prompt": "Light passes at an angle from air into water. Does it bend toward or away from the normal, and why?",
+      "answer": "Toward the normal, because it travels more slowly in water (higher index of refraction).",
+      "explanation": "Snell's law is n₁ sin θ₁ = n₂ sin θ₂, so a larger n goes with a smaller angle. Angles are measured from the normal, the line perpendicular to the surface.",
+      "sources": [
+        "os_25-3-the-law-of-refraction"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.index_speed_calc",
+      "topic": "reflection_and_refraction",
+      "kind": "typed",
+      "prompt": "A glass has an index of refraction of 1.5. How fast does light travel in it, in m/s? Use c = 3 × 10⁸ m/s.",
+      "answer": "2 × 10⁸",
+      "accepted_answers": [
+        "2 × 10⁸",
+        "2 × 10⁸ m/s",
+        "2 x 10⁸",
+        "2 x 10⁸ m/s",
+        "2 × 10^8",
+        "2 × 10^8 m/s",
+        "2 x 10^8",
+        "2 x 10^8 m/s",
+        "2x10^8",
+        "2x10^8 m/s",
+        "2*10^8",
+        "2 * 10^8",
+        "2.0 × 10⁸",
+        "2.0 × 10⁸ m/s",
+        "2.0 x 10^8",
+        "2.0 x 10^8 m/s",
+        "2.0 × 10^8",
+        "2.0 × 10^8 m/s",
+        "2e8",
+        "2e8 m/s",
+        "200000000",
+        "200000000 m/s",
+        "200,000,000",
+        "200,000,000 m/s",
+        "200 million",
+        "200 million m/s",
+        "2×10⁸",
+        "2×10⁸ m/s",
+        "2×10^8",
+        "2×10^8 m/s",
+        "2x10⁸",
+        "2x10⁸ m/s"
+      ],
+      "explanation": "n = c/v, so v = c/n = (3 × 10⁸)/1.5. A higher index means slower light.",
+      "sources": [
+        "os_25-3-the-law-of-refraction"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.total_internal_reflection",
+      "topic": "reflection_and_refraction",
+      "kind": "reveal",
+      "prompt": "What two conditions are needed for total internal reflection?",
+      "answer": "Light must be heading into a medium with a lower index of refraction, and strike the boundary at more than the critical angle.",
+      "explanation": "At the critical angle, the refracted ray runs along the boundary at 90°. So sin θc = n₂/n₁, where n₂ is the lower index. Optical fibers use this.",
+      "sources": [
+        "os_25-4-total-internal-reflection"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.mirror_focal_length",
+      "topic": "mirrors",
+      "kind": "typed",
+      "prompt": "A concave spherical mirror has a radius of curvature of 40 cm. What is its focal length, in cm?",
+      "answer": "20",
+      "accepted_answers": [
+        "20",
+        "20 cm",
+        "+20",
+        "+20 cm",
+        "twenty",
+        "20 centimeters",
+        "20 centimetres",
+        "twenty centimeters",
+        "20.0",
+        "20.0 cm"
+      ],
+      "explanation": "f = R/2 for a spherical mirror. It is positive here because a concave mirror converges light; a convex mirror's is negative.",
+      "sources": [
+        "os_25-7-image-formation-by-mirrors"
+      ]
+    },
+    {
+      "id": "4d.convex_mirror_image",
+      "topic": "mirrors",
+      "kind": "reveal",
+      "prompt": "What kind of image does a convex mirror form of a real object? Give its type, orientation and size.",
+      "answer": "Virtual, upright and smaller than the object.",
+      "explanation": "This holds wherever the object is, because a convex mirror spreads light out. A diverging lens does the same.",
+      "sources": [
+        "os_25-7-image-formation-by-mirrors"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.object_inside_focal_length",
+      "topic": "mirrors",
+      "kind": "reveal",
+      "prompt": "An object sits between a concave mirror and its focal point. What kind of image forms? Give its type, orientation and size.",
+      "answer": "Virtual, upright and larger than the object.",
+      "explanation": "This is how a makeup mirror works. With the object beyond the focal point, the image is real and inverted. A converging lens follows the same pattern, as in a magnifying glass.",
+      "sources": [
+        "os_25-7-image-formation-by-mirrors"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.thin_lens_calc",
+      "topic": "lenses",
+      "kind": "typed",
+      "prompt": "An object is 30 cm from a converging lens with a focal length of 10 cm. How far from the lens is the image, in cm?",
+      "answer": "15",
+      "accepted_answers": [
+        "15",
+        "15 cm",
+        "+15",
+        "+15 cm",
+        "fifteen",
+        "15 centimeters",
+        "15 centimetres",
+        "fifteen centimeters",
+        "15.0",
+        "15.0 cm"
+      ],
+      "explanation": "1/f = 1/do + 1/di, with object distance do and image distance di. So 1/di = 1/10 − 1/30 = 1/15. Magnification is −di/do = −½: the image is inverted and half as tall.",
+      "sources": [
+        "os_25-6-image-formation-by-lenses"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.image_distance_sign",
+      "topic": "lenses",
+      "kind": "reveal",
+      "prompt": "For a single lens and a real object, what does a positive image distance tell you about the image, and what does a negative one?",
+      "answer": "Positive: real and inverted. Negative: virtual and upright.",
+      "explanation": "A lens forms a real image on the far side from the object, and it can be shown on a screen. A virtual image is on the object's side.",
+      "sources": [
+        "os_25-6-image-formation-by-lenses"
+      ]
+    },
+    {
+      "id": "4d.lens_power_calc",
+      "topic": "lenses",
+      "kind": "typed",
+      "prompt": "A converging lens has a focal length of 50 cm. What is its power, in diopters?",
+      "answer": "2",
+      "accepted_answers": [
+        "2",
+        "2 D",
+        "+2",
+        "+2 D",
+        "two",
+        "2 diopters",
+        "two diopters",
+        "+2 diopters",
+        "2.0",
+        "2.0 D",
+        "+2.0",
+        "+2.0 D",
+        "2 dioptres",
+        "2 m⁻¹",
+        "2D",
+        "+2D"
+      ],
+      "explanation": "Power = 1/f with f in meters: 1/0.50 m = 2 D. Diverging lenses have negative power. For thin lenses touching each other, the powers add.",
+      "sources": [
+        "os_25-6-image-formation-by-lenses"
+      ],
+      "core": true
+    },
+    {
+      "id": "4d.nearsightedness_lens",
+      "topic": "lenses",
+      "kind": "typed",
+      "prompt": "Which type of lens corrects nearsightedness?",
+      "answer": "Diverging",
+      "accepted_answers": [
+        "Diverging",
+        "diverging lens",
+        "a diverging lens",
+        "concave",
+        "concave lens",
+        "a concave lens",
+        "negative lens",
+        "a negative lens",
+        "diverging lenses",
+        "concave lenses",
+        "diverging (concave)",
+        "concave (diverging)",
+        "biconcave",
+        "biconcave lens",
+        "minus lens",
+        "diverging (concave) lens",
+        "negative",
+        "a minus lens"
+      ],
+      "explanation": "A nearsighted eye focuses distant objects in front of the retina, so the light must be spread first. Farsightedness needs a converging (convex) lens.",
+      "sources": [
+        "os_26-2-vision-correction"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "4d.ray_diagrams",
+      "topic": "lenses",
+      "description": "Ray diagrams for a converging lens with the object outside and inside the focal length, and for a diverging lens."
+    },
+    {
+      "id": "4d.double_slit",
+      "topic": "interference_and_diffraction",
+      "description": "Two slits and a screen, for marking path difference and bright and dark fringes."
+    },
+    {
+      "id": "4d.ir_spectrum",
+      "topic": "infrared_spectroscopy",
+      "description": "IR spectra of an alcohol, a ketone and a carboxylic acid, for spotting the O-H and C=O bands."
+    },
+    {
+      "id": "4d.proton_nmr_spectrum",
+      "topic": "nmr",
+      "description": "A ¹H NMR spectrum with integration and splitting, for matching signals to a structure."
+    }
+  ]
+}

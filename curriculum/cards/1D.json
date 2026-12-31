@@ -5,7 +5,7 @@
   "conventions": [
     "A negative free energy change means spontaneous as written. A prime (ΔG°') means pH 7, 25 °C and other solutes at 1 M.",
     "ATP hydrolysis is -30.5 kJ/mol (-7.3 kcal/mol) under those conditions.",
-    "No card states a total ATP yield. The textbook gives 36 per glucose, and many current sources give 30 to 32.",
+    "ATP yields use current estimates: about 2.5 per NADH, 1.5 per FADH2 and 30 to 32 per glucose. The textbook uses 3, 2 and 36.",
     "Cell reaction potentials are the acceptor's reduction potential minus the donor's."
   ],
   "sources": [
@@ -134,7 +134,9 @@
     {"id": "wp_Reducing_sugar", "title": "Reducing sugar (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Reducing_sugar"},
     {"id": "wp_Sucrose", "title": "Sucrose (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sucrose"},
     {"id": "wp_Triosephosphate_isomerase", "title": "Triosephosphate isomerase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Triosephosphate_isomerase"},
-    {"id": "wp_Urea_cycle", "title": "Urea cycle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Urea_cycle"}
+    {"id": "wp_Urea_cycle", "title": "Urea cycle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Urea_cycle"},
+    {"id": "web_iu_cellular_respiration", "title": "Cellular Respiration, Human Physiology (Indiana University)", "url": "https://iu.pressbooks.pub/humanphys/chapter/cellular-respiration/"},
+    {"id": "wp_Cellular_respiration", "title": "Cellular respiration (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cellular_respiration"}
   ],
   "cards": [
     {
@@ -2009,6 +2011,38 @@
       "answer": "Cells respond weakly to insulin. The pancreas releases more to compensate, but over time its beta cells wear out and blood glucose stays high.",
       "explanation": "Most people with type 2 diabetes are overweight. In type 1 diabetes, the immune system destroys beta cells, so the body makes little or no insulin.",
       "sources": ["os_17-9-the-endocrine-pancreas", "niddk_type_1"]
+    },
+    {
+      "id": "1d.atp_per_nadh",
+      "topic": "respiration_energy_yield",
+      "kind": "typed",
+      "prompt": "By current estimates, about how many ATP does a mitochondrial NADH yield through oxidative phosphorylation?",
+      "answer": "2.5",
+      "accepted_answers": ["2.5", "2.5 ATP", "two and a half", "2 1/2", "2½"],
+      "explanation": "Its electrons enter at complex I, so they pump more protons than those from FADH2. Older books round this to 3.",
+      "sources": ["os_7-4-oxidative-phosphorylation", "wp_Cellular_respiration", "web_iu_cellular_respiration"],
+      "core": true
+    },
+    {
+      "id": "1d.atp_per_fadh2",
+      "topic": "respiration_energy_yield",
+      "kind": "typed",
+      "prompt": "By current estimates, about how many ATP does one FADH2 yield through oxidative phosphorylation?",
+      "answer": "1.5",
+      "accepted_answers": ["1.5", "1.5 ATP", "one and a half", "1 1/2", "1½"],
+      "explanation": "Its electrons skip complex I, so fewer protons are pumped. Older books round this to 2.",
+      "sources": ["os_7-4-oxidative-phosphorylation", "wp_Cellular_respiration", "web_iu_cellular_respiration"],
+      "core": true
+    },
+    {
+      "id": "1d.glucose_atp_range",
+      "topic": "respiration_energy_yield",
+      "kind": "reveal",
+      "prompt": "By current estimates, about how many ATP does a eukaryotic cell get from fully breaking down one glucose?",
+      "answer": "About 30 to 32.",
+      "explanation": "It is 32 if electrons from glycolysis's NADH pass to NAD+ in the mitochondria, and 30 if they pass to FAD. Older books give 36 to 38.",
+      "sources": ["os_7-4-oxidative-phosphorylation", "wp_Cellular_respiration", "web_iu_cellular_respiration"],
+      "core": true
     }
   ],
   "drawings_needed": [

@@ -1,0 +1,663 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "5E",
+  "conventions": [
+    "Work W is the work done by the system, so the first law is ΔU = Q - W. Chemistry books often define w as work done on the system and write ΔU = q + w.",
+    "Bond energies are positive numbers, the energy needed to break the bond."
+  ],
+  "sources": [
+    {
+      "id": "os_10-3-phase-transitions",
+      "title": "Chemistry 2e, 10.3 Phase Transitions (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions"
+    },
+    {
+      "id": "os_10-4-phase-diagrams",
+      "title": "Chemistry 2e, 10.4 Phase Diagrams (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams"
+    },
+    {
+      "id": "os_11-4-the-sn1-reaction",
+      "title": "Organic Chemistry, 11.4 The SN1 Reaction (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/11-4-the-sn1-reaction"
+    },
+    {
+      "id": "os_12-3-rate-laws",
+      "title": "Chemistry 2e, 12.3 Rate Laws (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+    },
+    {
+      "id": "os_12-4-integrated-rate-laws",
+      "title": "Chemistry 2e, 12.4 Integrated Rate Laws (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
+    },
+    {
+      "id": "os_12-5-collision-theory",
+      "title": "Chemistry 2e, 12.5 Collision Theory (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory"
+    },
+    {
+      "id": "os_12-6-reaction-mechanisms",
+      "title": "Chemistry 2e, 12.6 Reaction Mechanisms (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-6-reaction-mechanisms"
+    },
+    {
+      "id": "os_12-7-catalysis",
+      "title": "Chemistry 2e, 12.7 Catalysis (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis"
+    },
+    {
+      "id": "os_13-1-chemical-equilibria",
+      "title": "Chemistry 2e, 13.1 Chemical Equilibria (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-1-chemical-equilibria"
+    },
+    {
+      "id": "os_13-2-equilibrium-constants",
+      "title": "Chemistry 2e, 13.2 Equilibrium Constants (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants"
+    },
+    {
+      "id": "os_13-3-shifting-equilibria-le-chateliers-principle",
+      "title": "Chemistry 2e, 13.3 Shifting Equilibria: Le Châtelier’s Principle (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+    },
+    {
+      "id": "os_14-2-temperature-change-and-heat-capacity",
+      "title": "College Physics 2e, 14.2 Temperature Change and Heat Capacity (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/14-2-temperature-change-and-heat-capacity"
+    },
+    {
+      "id": "os_14-3-kinetic-versus-thermodynamic-control-of-reactions",
+      "title": "Organic Chemistry, 14.3 Kinetic versus Thermodynamic Control of Reactions (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/14-3-kinetic-versus-thermodynamic-control-of-reactions"
+    },
+    {
+      "id": "os_14-3-phase-change-and-latent-heat",
+      "title": "College Physics 2e, 14.3 Phase Change and Latent Heat (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat"
+    },
+    {
+      "id": "os_14-4-heat-transfer-methods",
+      "title": "College Physics 2e, 14.4 Heat Transfer Methods (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/14-4-heat-transfer-methods"
+    },
+    {
+      "id": "os_14-7-radiation",
+      "title": "College Physics 2e, 14.7 Radiation (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/14-7-radiation"
+    },
+    {
+      "id": "os_15-1-the-first-law-of-thermodynamics",
+      "title": "College Physics 2e, 15.1 The First Law of Thermodynamics (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/15-1-the-first-law-of-thermodynamics"
+    },
+    {
+      "id": "os_15-2-the-first-law-of-thermodynamics-and-some-simple-processes",
+      "title": "College Physics 2e, 15.2 The First Law of Thermodynamics and Some Simple Processes (OpenStax)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes"
+    },
+    {
+      "id": "os_16-3-the-second-and-third-laws-of-thermodynamics",
+      "title": "Chemistry 2e, 16.3 The Second and Third Laws of Thermodynamics (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/16-3-the-second-and-third-laws-of-thermodynamics"
+    },
+    {
+      "id": "os_5-2-calorimetry",
+      "title": "Chemistry 2e, 5.2 Calorimetry (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry"
+    },
+    {
+      "id": "os_5-3-enthalpy",
+      "title": "Chemistry 2e, 5.3 Enthalpy (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+    },
+    {
+      "id": "os_7-5-strengths-of-ionic-and-covalent-bonds",
+      "title": "Chemistry 2e, 7.5 Strengths of Ionic and Covalent Bonds (OpenStax)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds"
+    }
+  ],
+  "cards": [
+    {
+      "id": "5e.first_law_equation",
+      "topic": "laws_of_thermodynamics",
+      "kind": "reveal",
+      "prompt": "State the first law of thermodynamics as an equation for internal energy, and define each sign.",
+      "answer": "ΔU = Q - W. Q is positive when heat enters the system, and W is positive when the system does work.",
+      "explanation": "Energy is conserved. Many chemistry books write ΔU = q + w instead, where w is work done on the system. Both say the same thing.",
+      "sources": [
+        "os_15-1-the-first-law-of-thermodynamics",
+        "os_5-3-enthalpy"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.second_law_whole",
+      "topic": "laws_of_thermodynamics",
+      "kind": "typed",
+      "prompt": "By the second law of thermodynamics, a spontaneous change always raises the entropy of what?",
+      "answer": "The universe",
+      "accepted_answers": [
+        "The universe",
+        "universe",
+        "the whole universe",
+        "system and surroundings",
+        "the system and surroundings",
+        "the system and its surroundings",
+        "system plus surroundings",
+        "the system plus surroundings",
+        "system + surroundings",
+        "system and surroundings together"
+      ],
+      "explanation": "The system's own entropy can fall, as when water freezes, if the surroundings gain more than it loses.",
+      "sources": [
+        "os_16-3-the-second-and-third-laws-of-thermodynamics"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.area_under_pv_curve",
+      "topic": "pv_work",
+      "kind": "typed",
+      "prompt": "On a graph of pressure against volume for a gas, what does the area under the curve equal?",
+      "answer": "Work",
+      "accepted_answers": [
+        "Work",
+        "work done",
+        "the work",
+        "the work done",
+        "work done by the gas",
+        "the work done by the gas",
+        "work done on or by the gas",
+        "w"
+      ],
+      "explanation": "Expanding gas does work on its surroundings. Around a closed loop, the net work is the area inside the loop.",
+      "sources": [
+        "os_15-2-the-first-law-of-thermodynamics-and-some-simple-processes"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.no_heat_process",
+      "topic": "pv_work",
+      "kind": "typed",
+      "prompt": "What is the name for a process in which no heat enters or leaves the system?",
+      "answer": "Adiabatic",
+      "accepted_answers": [
+        "Adiabatic",
+        "adiabatic process",
+        "an adiabatic process"
+      ],
+      "explanation": "A gas that expands this way cools, because it does work using its own internal energy.",
+      "sources": [
+        "os_15-2-the-first-law-of-thermodynamics-and-some-simple-processes"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.isothermal_energy",
+      "topic": "pv_work",
+      "kind": "reveal",
+      "prompt": "An ideal gas expands at constant temperature. What happens to its internal energy, and how do Q and W compare?",
+      "answer": "Internal energy stays the same, so Q = W. All the heat absorbed goes out as work.",
+      "explanation": "An ideal gas's internal energy depends only on temperature. That is why constant temperature means ΔU = 0.",
+      "sources": [
+        "os_15-2-the-first-law-of-thermodynamics-and-some-simple-processes"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.rigid_container_work",
+      "topic": "pv_work",
+      "kind": "typed",
+      "prompt": "A gas is heated in a rigid, sealed container. How many joules of work does it do?",
+      "answer": "0",
+      "accepted_answers": [
+        "0",
+        "zero",
+        "none",
+        "0 j",
+        "0 joules",
+        "zero joules",
+        "no work"
+      ],
+      "explanation": "Work needs a change in volume. Here all the heat goes into internal energy, so the temperature and pressure rise.",
+      "sources": [
+        "os_15-2-the-first-law-of-thermodynamics-and-some-simple-processes"
+      ]
+    },
+    {
+      "id": "5e.heat_to_warm_water",
+      "topic": "heat_and_calorimetry",
+      "kind": "typed",
+      "prompt": "How many joules warm 100 g of water by 10 °C? Use c = 4.2 J/(g °C).",
+      "answer": "4,200",
+      "accepted_answers": [
+        "4,200",
+        "4200",
+        "4,200 j",
+        "4200 j",
+        "4,200 joules",
+        "4200 joules",
+        "4.2 kj",
+        "4.2 x 10^3",
+        "4.2 × 10³",
+        "4.2x10^3",
+        "4.2×10³",
+        "4.2e3"
+      ],
+      "explanation": "Use Q = mcΔT: 100 × 4.2 × 10. It applies while the substance stays in one phase.",
+      "sources": [
+        "os_14-2-temperature-change-and-heat-capacity",
+        "os_14-3-phase-change-and-latent-heat"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.heat_through_vacuum",
+      "topic": "heat_and_calorimetry",
+      "kind": "typed",
+      "prompt": "Which kind of heat transfer can cross empty space?",
+      "answer": "Radiation",
+      "accepted_answers": [
+        "Radiation",
+        "thermal radiation",
+        "radiative",
+        "radiative transfer",
+        "radiative heat transfer",
+        "radiant heat",
+        "electromagnetic radiation",
+        "radiant",
+        "infrared radiation"
+      ],
+      "explanation": "It travels as electromagnetic waves. Conduction needs contact between materials, and convection needs a moving fluid.",
+      "sources": [
+        "os_14-7-radiation",
+        "os_14-4-heat-transfer-methods"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.coffee_cup_heat",
+      "topic": "heat_and_calorimetry",
+      "kind": "reveal",
+      "prompt": "A reaction in a coffee-cup calorimeter makes the water warmer. Is ΔH positive or negative, and how do you find its size?",
+      "answer": "Negative, because the reaction gave off heat. The heat it released equals the heat the solution gained, mcΔT.",
+      "explanation": "This assumes the cup and the air take up almost no heat. The cup is open to the air, so pressure is constant and the heat equals ΔH.",
+      "sources": [
+        "os_5-2-calorimetry"
+      ]
+    },
+    {
+      "id": "5e.adding_enthalpy_steps",
+      "topic": "enthalpy",
+      "kind": "typed",
+      "prompt": "Which law lets you add the ΔH values of several steps to get ΔH for the overall reaction?",
+      "answer": "Hess's law",
+      "accepted_answers": [
+        "Hess's law",
+        "hess law",
+        "hess’s law",
+        "hess' law",
+        "hess’ law",
+        "hesss law",
+        "hess",
+        "hess's",
+        "hess's law of heat summation",
+        "law of hess"
+      ],
+      "explanation": "It works because enthalpy depends only on the start and end, not the path. Reverse a step and its ΔH changes sign.",
+      "sources": [
+        "os_5-3-enthalpy"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.enthalpy_from_bond_energies",
+      "topic": "enthalpy",
+      "kind": "reveal",
+      "prompt": "How do you estimate ΔH for a reaction from bond energies?",
+      "answer": "Add the energies of the bonds broken, then subtract the energies of the bonds formed.",
+      "explanation": "Breaking bonds takes energy and forming them releases it. Stronger bonds in the products make the reaction exothermic.",
+      "sources": [
+        "os_7-5-strengths-of-ionic-and-covalent-bonds"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.element_formation_enthalpy",
+      "topic": "enthalpy",
+      "kind": "typed",
+      "prompt": "What is the standard enthalpy of formation of O₂ gas, in kJ/mol?",
+      "answer": "0",
+      "accepted_answers": [
+        "0",
+        "zero",
+        "0 kj/mol",
+        "zero kj/mol",
+        "0 kj"
+      ],
+      "explanation": "Any element in its most stable form counts as the starting point, so forming it from itself takes no energy.",
+      "sources": [
+        "os_5-3-enthalpy"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.temperature_while_melting",
+      "topic": "phase_changes",
+      "kind": "reveal",
+      "prompt": "Why does the temperature of ice water stay at 0 °C while the ice melts, even though heat is flowing in?",
+      "answer": "The heat goes into loosening the attractions between molecules, not into making them move faster.",
+      "explanation": "The heat needed is mass times the latent heat of fusion. Boiling takes much more heat per gram, because the molecules must separate completely.",
+      "sources": [
+        "os_14-3-phase-change-and-latent-heat"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.solid_to_gas",
+      "topic": "phase_changes",
+      "kind": "typed",
+      "prompt": "What is the name for a solid turning directly into a gas?",
+      "answer": "Sublimation",
+      "accepted_answers": [
+        "Sublimation",
+        "sublime",
+        "sublimes",
+        "subliming",
+        "sublimating",
+        "sublimate"
+      ],
+      "explanation": "Dry ice does this at normal pressure. The reverse, gas to solid, is deposition.",
+      "sources": [
+        "os_10-3-phase-transitions"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.three_phase_point",
+      "topic": "phase_changes",
+      "kind": "typed",
+      "prompt": "On a phase diagram, what is the point called where solid, liquid and gas are all in equilibrium?",
+      "answer": "Triple point",
+      "accepted_answers": [
+        "Triple point",
+        "the triple point",
+        "triple-point",
+        "triplepoint"
+      ],
+      "explanation": "The critical point is different. Beyond it, liquid and gas are no longer separate phases.",
+      "sources": [
+        "os_10-4-phase-diagrams"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.water_melting_slope",
+      "topic": "phase_changes",
+      "kind": "reveal",
+      "prompt": "On water's phase diagram, the solid-liquid line slopes backward. What does this say about ice under pressure?",
+      "answer": "Its melting point drops slightly as pressure rises.",
+      "explanation": "Ice is less dense than liquid water, so squeezing favors the liquid. For most substances the line slopes the other way.",
+      "sources": [
+        "os_10-4-phase-diagrams"
+      ]
+    },
+    {
+      "id": "5e.order_from_doubling",
+      "topic": "rate_laws",
+      "kind": "typed",
+      "prompt": "Doubling [A] while nothing else changes makes a reaction four times faster. What is the order in A?",
+      "answer": "2",
+      "accepted_answers": [
+        "2",
+        "two",
+        "second",
+        "second order",
+        "second-order",
+        "2nd",
+        "2nd order",
+        "order 2"
+      ],
+      "explanation": "The rate depends on [A] to a power, and 2² = 4. Orders come from experiments, not from the balanced equation.",
+      "sources": [
+        "os_12-3-rate-laws"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.first_order_half_life",
+      "topic": "rate_laws",
+      "kind": "reveal",
+      "prompt": "In a first-order reaction, what happens to the half-life as the reactant is used up?",
+      "answer": "It doesn't change. Each half-life removes half of whatever is left.",
+      "explanation": "For first order, half-life is 0.693/k, with no concentration in it. In second-order reactions the half-life gets longer as the reactant runs down.",
+      "sources": [
+        "os_12-4-integrated-rate-laws"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.slowest_step_name",
+      "topic": "rate_laws",
+      "kind": "typed",
+      "prompt": "What is the slowest step of a multistep reaction called?",
+      "answer": "Rate-determining step",
+      "accepted_answers": [
+        "Rate-determining step",
+        "rate determining step",
+        "the rate-determining step",
+        "the rate determining step",
+        "rate-limiting step",
+        "rate limiting step",
+        "the rate-limiting step",
+        "the rate limiting step",
+        "rds",
+        "rls",
+        "rate-determining",
+        "rate determining",
+        "rate-limiting",
+        "rate limiting",
+        "rate-controlling step",
+        "rate controlling step"
+      ],
+      "explanation": "If it is the first step, the overall rate law contains only that step's reactants. On an energy diagram, it is often the step with the highest peak.",
+      "sources": [
+        "os_12-6-reaction-mechanisms",
+        "os_11-4-the-sn1-reaction"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.catalyst_vs_intermediate",
+      "topic": "rate_laws",
+      "kind": "reveal",
+      "prompt": "In a list of reaction steps, how do you tell a catalyst from an intermediate?",
+      "answer": "A catalyst is used in an early step and made again later. An intermediate is made first and then used up.",
+      "explanation": "Neither appears in the overall equation. Look at which side of the arrow each one shows up on first.",
+      "sources": [
+        "os_12-6-reaction-mechanisms",
+        "os_12-7-catalysis"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.why_heat_speeds_reactions",
+      "topic": "activation_energy",
+      "kind": "reveal",
+      "prompt": "What is the main reason a reaction speeds up when it is warmed?",
+      "answer": "A larger share of the molecules has enough energy to get over the activation barrier.",
+      "explanation": "The Arrhenius equation, k = Ae^(-Ea/RT), describes this. Warming raises k but does not change the activation energy.",
+      "sources": [
+        "os_12-5-collision-theory"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.reverse_barrier",
+      "topic": "activation_energy",
+      "kind": "typed",
+      "prompt": "A one-step reaction has a forward activation energy of 80 kJ/mol and ΔH = -30 kJ/mol. What is the reverse activation energy, in kJ/mol?",
+      "answer": "110",
+      "accepted_answers": [
+        "110",
+        "110 kj/mol",
+        "110 kj",
+        "+110",
+        "+110 kj/mol"
+      ],
+      "explanation": "The products sit 30 kJ/mol below the reactants, so the climb back to the same peak is 80 + 30.",
+      "sources": [
+        "os_12-5-collision-theory"
+      ]
+    },
+    {
+      "id": "5e.faster_product_control",
+      "topic": "kinetic_vs_thermodynamic",
+      "kind": "typed",
+      "prompt": "At low temperature, a reaction can't reverse and gives mostly the product that forms fastest. What kind of control is this?",
+      "answer": "Kinetic",
+      "accepted_answers": [
+        "Kinetic",
+        "kinetic control",
+        "kinetics",
+        "kinetically controlled",
+        "under kinetic control"
+      ],
+      "explanation": "The fastest product has the lowest activation barrier. It need not be the most stable one.",
+      "sources": [
+        "os_14-3-kinetic-versus-thermodynamic-control-of-reactions"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.when_stable_product_wins",
+      "topic": "kinetic_vs_thermodynamic",
+      "kind": "reveal",
+      "prompt": "When does the more stable product win over the one that forms faster?",
+      "answer": "When the reaction is reversible and has time to reach equilibrium, usually at higher temperature.",
+      "explanation": "This is thermodynamic control. The faster product keeps turning back, and material collects in the lower-energy one.",
+      "sources": [
+        "os_14-3-kinetic-versus-thermodynamic-control-of-reactions"
+      ]
+    },
+    {
+      "id": "5e.what_is_equal_at_equilibrium",
+      "topic": "chemical_equilibrium",
+      "kind": "reveal",
+      "prompt": "At chemical equilibrium, what is equal, and have the reactions stopped?",
+      "answer": "The forward and reverse rates are equal. Both reactions keep going, so concentrations stay constant.",
+      "explanation": "Constant does not mean equal. The mixture can be mostly products or mostly reactants, depending on K.",
+      "sources": [
+        "os_13-1-chemical-equilibria"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.left_out_of_k",
+      "topic": "chemical_equilibrium",
+      "kind": "reveal",
+      "prompt": "Which substances do you leave out of an equilibrium constant expression?",
+      "answer": "Pure solids and pure liquids, including water when it is the solvent.",
+      "explanation": "Their activity counts as 1 however much is present. Only gases and dissolved substances appear.",
+      "sources": [
+        "os_13-2-equilibrium-constants"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.what_changes_k",
+      "topic": "chemical_equilibrium",
+      "kind": "typed",
+      "prompt": "Changing which condition alters the value of a reaction's equilibrium constant?",
+      "answer": "Temperature",
+      "accepted_answers": [
+        "Temperature",
+        "temp",
+        "the temperature",
+        "t",
+        "temperature change"
+      ],
+      "explanation": "Changes in concentration, pressure or volume can shift the mixture but leave K alone. A catalyst does neither.",
+      "sources": [
+        "os_13-3-shifting-equilibria-le-chateliers-principle"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.heating_exothermic_equilibrium",
+      "topic": "chemical_equilibrium",
+      "kind": "typed",
+      "prompt": "You heat an exothermic reaction that is at equilibrium. Toward which side does it shift?",
+      "answer": "Reactants",
+      "accepted_answers": [
+        "Reactants",
+        "reactant",
+        "the reactants",
+        "toward the reactants",
+        "towards the reactants",
+        "toward reactants",
+        "towards reactants",
+        "to the reactants",
+        "reactant side",
+        "the reactant side",
+        "reactants side",
+        "the reactants side",
+        "left",
+        "the left",
+        "to the left",
+        "left side",
+        "the left side",
+        "reverse",
+        "backward",
+        "backwards"
+      ],
+      "explanation": "Treat heat as a product. Adding it pushes the reaction backward, and K gets smaller.",
+      "sources": [
+        "os_13-3-shifting-equilibria-le-chateliers-principle"
+      ],
+      "core": true
+    },
+    {
+      "id": "5e.compressing_gas_equilibrium",
+      "topic": "chemical_equilibrium",
+      "kind": "reveal",
+      "prompt": "A gas mixture at equilibrium is squeezed into a smaller volume. Which way does it shift?",
+      "answer": "Toward the side with fewer moles of gas. If both sides have the same number, it doesn't shift.",
+      "explanation": "This lowers the total number of gas particles.",
+      "sources": [
+        "os_13-3-shifting-equilibria-le-chateliers-principle"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "5e.pv_paths",
+      "topic": "pv_work",
+      "description": "Isobaric, isochoric, isothermal and adiabatic paths on one pressure-volume graph, for naming each and comparing the work."
+    },
+    {
+      "id": "5e.label_phase_diagram",
+      "topic": "phase_changes",
+      "description": "Phase diagrams of water and carbon dioxide, for labeling regions, the triple point and the critical point."
+    },
+    {
+      "id": "5e.heating_curve",
+      "topic": "phase_changes",
+      "description": "A heating curve with two flat parts, for matching each part to melting, boiling or warming."
+    },
+    {
+      "id": "5e.energy_diagram",
+      "topic": "activation_energy",
+      "description": "A two-step energy diagram, for finding the transition states, intermediate, slow step, activation energy and ΔH."
+    },
+    {
+      "id": "5e.order_plots",
+      "topic": "rate_laws",
+      "description": "Plots of [A], ln[A] and 1/[A] against time, for deciding whether a reaction is zero, first or second order."
+    }
+  ]
+}

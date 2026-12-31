@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "7C",
+  "conventions": [
+    "In operant conditioning, positive means something is added and negative means something is taken away. Neither word means good or bad.",
+    "\"Conditioned\" and \"unconditioned\" are used for classical conditioning. Some books say \"conditional\" and \"unconditional\"."
+  ],
+  "sources": [
+    {
+      "id": "os_5-1-sensation-versus-perception",
+      "title": "Psychology 2e, 5.1 Sensation versus Perception",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"
+    },
+    {
+      "id": "os_6-2-classical-conditioning",
+      "title": "Psychology 2e, 6.2 Classical Conditioning",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-2-classical-conditioning"
+    },
+    {
+      "id": "os_6-3-operant-conditioning",
+      "title": "Psychology 2e, 6.3 Operant Conditioning",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning"
+    },
+    {
+      "id": "os_6-4-observational-learning-modeling",
+      "title": "Psychology 2e, 6.4 Observational Learning (Modeling)",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-4-observational-learning-modeling"
+    },
+    {
+      "id": "os_12-3-attitudes-and-persuasion",
+      "title": "Psychology 2e, 12.3 Attitudes and Persuasion",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-3-attitudes-and-persuasion"
+    },
+    {
+      "id": "os_45-7-behavioral-biology-proximate-and-ultimate",
+      "title": "Biology 2e, 45.7 Behavioral Biology: Proximate and Ultimate Causes of Behavior",
+      "url": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+    },
+    {
+      "id": "web_Psychology_of_Learning_Biological_Constraints_on_Learning",
+      "title": "Psychology of Learning, Biological Constraints on Learning",
+      "url": "https://txwes.pressbooks.pub/psychologyoflearningtxwes/chapter/01-2-biological-constraints-on-learning/"
+    },
+    {
+      "id": "web_Psychology_of_Learning_Module_7_Key_Terms",
+      "title": "Psychology of Learning, Module 7 Key Terms",
+      "url": "https://txwes.pressbooks.pub/psychologyoflearningtxwes/chapter/07-4-module-07-key-terms/"
+    },
+    {
+      "id": "web_Psychology_of_Learning_Unit_1_Key_Terms",
+      "title": "Psychology of Learning, Unit 1 Key Terms",
+      "url": "https://txwes.pressbooks.pub/psychologyoflearningtxwes/chapter/unit-1-key-terms/"
+    },
+    {
+      "id": "wp_Avoidance_response",
+      "title": "Avoidance response",
+      "url": "https://en.wikipedia.org/wiki/Avoidance_response"
+    },
+    {
+      "id": "wp_Dishabituation",
+      "title": "Dishabituation",
+      "url": "https://en.wikipedia.org/wiki/Dishabituation"
+    },
+    {
+      "id": "wp_Door_in_the_face_technique",
+      "title": "Door-in-the-face technique",
+      "url": "https://en.wikipedia.org/wiki/Door-in-the-face_technique"
+    },
+    {
+      "id": "wp_Habituation",
+      "title": "Habituation",
+      "url": "https://en.wikipedia.org/wiki/Habituation"
+    },
+    {
+      "id": "wp_Instinctive_drift",
+      "title": "Instinctive drift",
+      "url": "https://en.wikipedia.org/wiki/Instinctive_drift"
+    },
+    {
+      "id": "wp_Mirror_neuron",
+      "title": "Mirror neuron",
+      "url": "https://en.wikipedia.org/wiki/Mirror_neuron"
+    },
+    {
+      "id": "wp_Operant_conditioning",
+      "title": "Operant conditioning",
+      "url": "https://en.wikipedia.org/wiki/Operant_conditioning"
+    }
+  ],
+  "cards": [
+    {
+      "id": "7c.habituation",
+      "topic": "habituation",
+      "kind": "typed",
+      "prompt": "What is it called when a response fades because a harmless stimulus is repeated many times?",
+      "answer": "Habituation",
+      "accepted_answers": [
+        "Habituation",
+        "habituating",
+        "habituated"
+      ],
+      "explanation": "It is a simple form of non-associative learning: no reward, punishment or second stimulus is involved.",
+      "sources": [
+        "os_45-7-behavioral-biology-proximate-and-ultimate"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.dishabituation",
+      "topic": "habituation",
+      "kind": "typed",
+      "prompt": "You stop noticing a ticking clock. A door slams, and you notice the ticking again. What is this return of the response called?",
+      "answer": "Dishabituation",
+      "accepted_answers": [
+        "Dishabituation",
+        "dis-habituation",
+        "dehabituation",
+        "dis habituation"
+      ],
+      "explanation": "A new or strong stimulus restores the response to the old one. This shows that the senses weren't simply worn out.",
+      "sources": [
+        "os_45-7-behavioral-biology-proximate-and-ultimate",
+        "web_Psychology_of_Learning_Unit_1_Key_Terms",
+        "wp_Dishabituation"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.habituation_vs_adaptation",
+      "topic": "habituation",
+      "kind": "reveal",
+      "prompt": "How does habituation differ from sensory adaptation?",
+      "answer": "In habituation, the nervous system learns to ignore a stimulus that can still be sensed. In sensory adaptation, sensitivity to a constant stimulus falls.",
+      "explanation": "You can usually attend to a habituated sound again if you choose to. A smell you have adapted to is hard to detect even when you try.",
+      "sources": [
+        "os_45-7-behavioral-biology-proximate-and-ultimate",
+        "os_5-1-sensation-versus-perception",
+        "wp_Habituation"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.conditioned_stimulus",
+      "topic": "classical_conditioning",
+      "kind": "typed",
+      "prompt": "In Pavlov's studies, a tone came to make dogs salivate after it was paired with food. After training, what kind of stimulus was the tone?",
+      "answer": "Conditioned stimulus",
+      "accepted_answers": [
+        "Conditioned stimulus",
+        "conditioned",
+        "conditional stimulus",
+        "cs",
+        "a conditioned stimulus",
+        "the conditioned stimulus",
+        "conditional"
+      ],
+      "explanation": "It began as a neutral stimulus. The food was the unconditioned stimulus, because it caused salivation without any learning.",
+      "sources": [
+        "os_6-2-classical-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.identify_classical_parts",
+      "topic": "classical_conditioning",
+      "kind": "reveal",
+      "prompt": "A child is stung by a bee and later cries at any buzzing sound. Name the unconditioned stimulus, unconditioned response, conditioned stimulus and conditioned response.",
+      "answer": "Unconditioned stimulus: the sting. Unconditioned response: pain and crying at the sting. Conditioned stimulus: buzzing. Conditioned response: crying or fear at the buzzing.",
+      "explanation": "The two responses can look alike. What tells them apart is the stimulus that causes them.",
+      "sources": [
+        "os_6-2-classical-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.classical_extinction",
+      "topic": "classical_conditioning",
+      "kind": "reveal",
+      "prompt": "In classical conditioning, what procedure causes extinction?",
+      "answer": "Presenting the conditioned stimulus again and again without the unconditioned stimulus. The conditioned response then weakens.",
+      "explanation": "Extinction doesn't erase the learning. The response can come back after a rest.",
+      "sources": [
+        "os_6-2-classical-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.spontaneous_recovery",
+      "topic": "classical_conditioning",
+      "kind": "typed",
+      "prompt": "What is the return of an extinguished conditioned response after a rest period called?",
+      "answer": "Spontaneous recovery",
+      "accepted_answers": [
+        "Spontaneous recovery",
+        "spontaneous recoveries"
+      ],
+      "explanation": "The returning response is usually weaker than the original. It shows that extinction suppresses learning instead of erasing it.",
+      "sources": [
+        "os_6-2-classical-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.generalization",
+      "topic": "classical_conditioning",
+      "kind": "typed",
+      "prompt": "A child bitten by one dog now fears all dogs. Which conditioning process does this show?",
+      "answer": "Stimulus generalization",
+      "accepted_answers": [
+        "Stimulus generalization",
+        "generalization",
+        "stimulus generalisation",
+        "generalisation",
+        "generalizing"
+      ],
+      "explanation": "The opposite is stimulus discrimination, in which only the original stimulus brings on the response.",
+      "sources": [
+        "os_6-2-classical-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.taste_aversion",
+      "topic": "classical_conditioning",
+      "kind": "reveal",
+      "prompt": "In what two ways is conditioned taste aversion unusual compared with most classical conditioning?",
+      "answer": "It can form after a single pairing, and it can form even when illness comes hours after the food.",
+      "explanation": "Animals seem biologically prepared to link taste with sickness, which helps them avoid poison.",
+      "sources": [
+        "os_6-2-classical-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.negative_reinforcement",
+      "topic": "operant_conditioning",
+      "kind": "typed",
+      "prompt": "Taking an aspirin removes a headache, so you take aspirin more often. Which type of operant consequence is this?",
+      "answer": "Negative reinforcement",
+      "accepted_answers": [
+        "Negative reinforcement",
+        "negative reinforcer",
+        "negative-reinforcement"
+      ],
+      "explanation": "The behavior increases, so it is reinforcement. Something unpleasant is removed, so it is negative.",
+      "sources": [
+        "os_6-3-operant-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.negative_punishment",
+      "topic": "operant_conditioning",
+      "kind": "typed",
+      "prompt": "A teen breaks curfew and loses phone privileges, and stops doing it. Which type of operant consequence is this?",
+      "answer": "Negative punishment",
+      "accepted_answers": [
+        "Negative punishment",
+        "negative-punishment",
+        "response cost",
+        "negative punisher",
+        "punishment by removal"
+      ],
+      "explanation": "Something pleasant is taken away and the behavior decreases. A scolding that has the same result would be positive punishment.",
+      "sources": [
+        "os_6-3-operant-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.reinforcement_vs_punishment",
+      "topic": "operant_conditioning",
+      "kind": "reveal",
+      "prompt": "What single question tells you whether a consequence is reinforcement or punishment?",
+      "answer": "Did the behavior become more likely or less likely? Reinforcement increases it. Punishment decreases it.",
+      "explanation": "The words positive and negative answer a different question: was something added or removed?",
+      "sources": [
+        "os_6-3-operant-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.secondary_reinforcer",
+      "topic": "operant_conditioning",
+      "kind": "typed",
+      "prompt": "Money is reinforcing only because it has been linked to other rewards. What type of reinforcer is it?",
+      "answer": "Secondary reinforcer",
+      "accepted_answers": [
+        "Secondary reinforcer",
+        "secondary",
+        "conditioned reinforcer",
+        "secondary reinforcement",
+        "conditioned",
+        "conditional reinforcer",
+        "generalized conditioned reinforcer"
+      ],
+      "explanation": "Food and warmth are primary reinforcers because their value isn't learned.",
+      "sources": [
+        "os_6-3-operant-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.shaping",
+      "topic": "operant_conditioning",
+      "kind": "typed",
+      "prompt": "What is it called when you reinforce steps that come closer and closer to a target behavior?",
+      "answer": "Shaping",
+      "accepted_answers": [
+        "Shaping",
+        "behavior shaping",
+        "behavioral shaping",
+        "shaping behavior",
+        "method of successive approximations",
+        "successive approximation",
+        "successive approximations"
+      ],
+      "explanation": "It is needed when the full behavior would almost never happen without help, so there would be nothing to reinforce.",
+      "sources": [
+        "os_6-3-operant-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.variable_ratio",
+      "topic": "operant_conditioning",
+      "kind": "typed",
+      "prompt": "Which partial reinforcement schedule gives high, steady response rates and the slowest extinction, as in slot machines?",
+      "answer": "Variable ratio",
+      "accepted_answers": [
+        "Variable ratio",
+        "variable-ratio",
+        "vr",
+        "variable ratio schedule",
+        "variable-ratio schedule",
+        "variable ratio reinforcement",
+        "variable ratio reinforcement schedule"
+      ],
+      "explanation": "The reward comes after an unpredictable number of responses, so a run without reward doesn't signal that rewards have stopped.",
+      "sources": [
+        "os_6-3-operant-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.fixed_interval",
+      "topic": "operant_conditioning",
+      "kind": "typed",
+      "prompt": "Which partial reinforcement schedule produces a scallop pattern, with responses speeding up just before the reward is due?",
+      "answer": "Fixed interval",
+      "accepted_answers": [
+        "Fixed interval",
+        "fixed-interval",
+        "fi",
+        "fixed interval schedule",
+        "fixed-interval schedule",
+        "fixed interval reinforcement",
+        "fixed interval reinforcement schedule"
+      ],
+      "explanation": "Studying more as a scheduled weekly quiz approaches is a common comparison.",
+      "sources": [
+        "os_6-3-operant-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.ratio_vs_interval",
+      "topic": "operant_conditioning",
+      "kind": "reveal",
+      "prompt": "In reinforcement schedules, what does each word tell you: ratio, interval, fixed, variable?",
+      "answer": "Ratio: reward depends on the number of responses. Interval: it depends on time passed. Fixed: the requirement stays the same. Variable: it changes unpredictably.",
+      "explanation": "On an interval schedule, the reward goes to the first response made after the time is up. Waiting alone doesn't earn it.",
+      "sources": [
+        "os_6-3-operant-conditioning",
+        "wp_Operant_conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.escape_vs_avoidance",
+      "topic": "operant_conditioning",
+      "kind": "reveal",
+      "prompt": "How do escape learning and avoidance learning differ?",
+      "answer": "In escape learning, a behavior ends an unpleasant stimulus that has already started. In avoidance learning, a behavior prevents it from starting.",
+      "explanation": "Both are kept up by negative reinforcement. Leaving a loud room is escape; never going in is avoidance.",
+      "sources": [
+        "os_6-3-operant-conditioning",
+        "wp_Avoidance_response",
+        "wp_Operant_conditioning",
+        "web_Psychology_of_Learning_Module_7_Key_Terms"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.latent_learning",
+      "topic": "associative_learning",
+      "kind": "typed",
+      "prompt": "Rats explored a maze without rewards, then ran it quickly once food was added. What did Tolman call this hidden learning?",
+      "answer": "Latent learning",
+      "accepted_answers": [
+        "Latent learning",
+        "latent",
+        "latent-learning"
+      ],
+      "explanation": "The rats had formed a cognitive map of the maze. This showed that learning can happen without reinforcement and stay hidden until there is a reason to use it.",
+      "sources": [
+        "os_6-3-operant-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.instinctive_drift",
+      "topic": "associative_learning",
+      "kind": "typed",
+      "prompt": "A raccoon trained to drop coins in a box starts rubbing them together as it would food. What is this slide back to innate behavior called?",
+      "answer": "Instinctive drift",
+      "accepted_answers": [
+        "Instinctive drift",
+        "instinctual drift",
+        "instinct drift"
+      ],
+      "explanation": "It shows that biology limits what conditioning can teach. Keller and Marian Breland described it while training animals.",
+      "sources": [
+        "os_6-2-classical-conditioning",
+        "web_Psychology_of_Learning_Biological_Constraints_on_Learning",
+        "wp_Instinctive_drift"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.classical_vs_operant",
+      "topic": "associative_learning",
+      "kind": "reveal",
+      "prompt": "How do classical and operant conditioning differ in what gets linked?",
+      "answer": "Classical conditioning links two stimuli, and the response is automatic. Operant conditioning links a behavior to its consequence, and the behavior is usually voluntary.",
+      "explanation": "Ask what comes first. In classical conditioning the key stimulus comes before the response; in operant conditioning the key consequence comes after it.",
+      "sources": [
+        "os_6-2-classical-conditioning",
+        "os_6-3-operant-conditioning"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.modeling_steps",
+      "topic": "observational_learning",
+      "kind": "reveal",
+      "prompt": "What four steps did Bandura say are needed to learn a behavior by watching a model?",
+      "answer": "Attention, retention, reproduction and motivation.",
+      "explanation": "You must notice the behavior, remember it, be able to do it and want to do it.",
+      "sources": [
+        "os_6-4-observational-learning-modeling"
+      ]
+    },
+    {
+      "id": "7c.bobo_doll",
+      "topic": "observational_learning",
+      "kind": "reveal",
+      "prompt": "What did Bandura's Bobo doll studies show about how children learn aggression?",
+      "answer": "Children can learn aggressive acts just by watching an adult do them. They copied less when the adult had been punished.",
+      "explanation": "The children weren't rewarded for the acts themselves, so direct reinforcement isn't needed for learning.",
+      "sources": [
+        "os_6-4-observational-learning-modeling"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.vicarious_reinforcement",
+      "topic": "observational_learning",
+      "kind": "typed",
+      "prompt": "You see a classmate praised for asking questions, so you ask more yourself. What kind of reinforcement is this?",
+      "answer": "Vicarious reinforcement",
+      "accepted_answers": [
+        "Vicarious reinforcement",
+        "vicarious",
+        "vicarious learning"
+      ],
+      "explanation": "The reward goes to the model, but the observer's behavior changes.",
+      "sources": [
+        "os_6-4-observational-learning-modeling"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.mirror_neurons",
+      "topic": "observational_learning",
+      "kind": "typed",
+      "prompt": "Which cells fire both when an animal performs an action and when it watches another do the same action?",
+      "answer": "Mirror neurons",
+      "accepted_answers": [
+        "Mirror neurons",
+        "mirror neuron",
+        "mirror-neurons",
+        "mirror cells",
+        "mirror neurones"
+      ],
+      "explanation": "They were first found in macaque monkeys. Their role in human imitation and empathy is still debated.",
+      "sources": [
+        "os_6-4-observational-learning-modeling",
+        "wp_Mirror_neuron"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.central_vs_peripheral",
+      "topic": "persuasion",
+      "kind": "reveal",
+      "prompt": "In the elaboration likelihood model, how do the central and peripheral routes to persuasion differ?",
+      "answer": "The central route relies on the quality of the arguments. The peripheral route relies on surface cues, such as a famous or attractive speaker.",
+      "explanation": "People take the central route when they are motivated and able to think about the message.",
+      "sources": [
+        "os_12-3-attitudes-and-persuasion"
+      ],
+      "core": true
+    },
+    {
+      "id": "7c.foot_in_the_door",
+      "topic": "persuasion",
+      "kind": "typed",
+      "prompt": "What is the persuasion technique of asking for a small favor first and a larger one later?",
+      "answer": "Foot-in-the-door",
+      "accepted_answers": [
+        "Foot-in-the-door",
+        "foot-in-the-door technique",
+        "foot in the door phenomenon",
+        "foot-in-the-door effect",
+        "foot in the door method",
+        "fitd",
+        "Foot in the door",
+        "foot in the door technique",
+        "foot in the door effect"
+      ],
+      "explanation": "Having agreed once, people tend to stay consistent. Door-in-the-face is the reverse: a huge request is refused, then a smaller one is made.",
+      "sources": [
+        "os_12-3-attitudes-and-persuasion",
+        "wp_Door_in_the_face_technique"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": []
+}

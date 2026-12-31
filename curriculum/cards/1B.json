@@ -1,0 +1,1300 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "1B",
+  "conventions": [
+    "Base sequences are written 5′ to 3′ unless the card says otherwise."
+  ],
+  "sources": [
+    {
+      "id": "os_14-2-dna-structure-and-sequencing",
+      "title": "Biology 2e, 14.2 DNA Structure and Sequencing",
+      "url": "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
+    },
+    {
+      "id": "os_3-5-nucleic-acids",
+      "title": "Biology 2e, 3.5 Nucleic Acids",
+      "url": "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids"
+    },
+    {
+      "id": "os_28-8-the-polymerase-chain-reaction",
+      "title": "Organic Chemistry, 28.8 The Polymerase Chain Reaction",
+      "url": "https://openstax.org/books/organic-chemistry/pages/28-8-the-polymerase-chain-reaction"
+    },
+    {
+      "id": "os_14-4-dna-replication-in-prokaryotes",
+      "title": "Biology 2e, 14.4 DNA Replication in Prokaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes"
+    },
+    {
+      "id": "os_14-1-historical-basis-of-modern-understanding",
+      "title": "Biology 2e, 14.1 Historical Basis of Modern Understanding",
+      "url": "https://openstax.org/books/biology-2e/pages/14-1-historical-basis-of-modern-understanding"
+    },
+    {
+      "id": "os_15-3-eukaryotic-transcription",
+      "title": "Biology 2e, 15.3 Eukaryotic Transcription",
+      "url": "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription"
+    },
+    {
+      "id": "web_chapter_11_translation",
+      "title": "Chapter 11: Translation (Western Oregon University)",
+      "url": "https://wou.edu/chemistry/courses/online-chemistry-textbooks/ch450-and-ch451-biochemistry-defining-life-at-the-molecular-level/chapter-11-translation/"
+    },
+    {
+      "id": "os_3-3-the-nucleus-and-dna-replication",
+      "title": "Anatomy and Physiology 2e, 3.3 The Nucleus and DNA Replication",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-3-the-nucleus-and-dna-replication"
+    },
+    {
+      "id": "os_14-3-basics-of-dna-replication",
+      "title": "Biology 2e, 14.3 Basics of DNA Replication",
+      "url": "https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication"
+    },
+    {
+      "id": "os_15-2-prokaryotic-transcription",
+      "title": "Biology 2e, 15.2 Prokaryotic Transcription",
+      "url": "https://openstax.org/books/biology-2e/pages/15-2-prokaryotic-transcription"
+    },
+    {
+      "id": "wp_dna_gyrase",
+      "title": "DNA gyrase (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/DNA_gyrase"
+    },
+    {
+      "id": "os_17-1-biotechnology",
+      "title": "Biology 2e, 17.1 Biotechnology",
+      "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
+    },
+    {
+      "id": "os_14-5-dna-replication-in-eukaryotes",
+      "title": "Biology 2e, 14.5 DNA Replication in Eukaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes"
+    },
+    {
+      "id": "os_14-6-dna-repair",
+      "title": "Biology 2e, 14.6 DNA Repair",
+      "url": "https://openstax.org/books/biology-2e/pages/14-6-dna-repair"
+    },
+    {
+      "id": "os_15-1-the-genetic-code",
+      "title": "Biology 2e, 15.1 The Genetic Code",
+      "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
+    },
+    {
+      "id": "os_15-5-ribosomes-and-protein-synthesis",
+      "title": "Biology 2e, 15.5 Ribosomes and Protein Synthesis",
+      "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+    },
+    {
+      "id": "wp_wobble_base_pair",
+      "title": "Wobble base pair (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Wobble_base_pair"
+    },
+    {
+      "id": "web_missense_mutation",
+      "title": "Missense Mutation, Talking Glossary (National Human Genome Research Institute)",
+      "url": "https://www.genome.gov/genetics-glossary/Missense-Mutation"
+    },
+    {
+      "id": "wp_missense_mutation",
+      "title": "Missense mutation (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Missense_mutation"
+    },
+    {
+      "id": "web_nonsense_mutation",
+      "title": "Nonsense Mutation, Talking Glossary (National Human Genome Research Institute)",
+      "url": "https://www.genome.gov/genetics-glossary/Nonsense-Mutation"
+    },
+    {
+      "id": "os_15-4-rna-processing-in-eukaryotes",
+      "title": "Biology 2e, 15.4 RNA Processing in Eukaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+    },
+    {
+      "id": "os_16-5-eukaryotic-post-transcriptional-gene-regulation",
+      "title": "Biology 2e, 16.5 Eukaryotic Post-transcriptional Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-5-eukaryotic-post-transcriptional-gene-regulation"
+    },
+    {
+      "id": "os_16-2-prokaryotic-gene-regulation",
+      "title": "Biology 2e, 16.2 Prokaryotic Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-2-prokaryotic-gene-regulation"
+    },
+    {
+      "id": "os_16-4-eukaryotic-transcription-gene-regulation",
+      "title": "Biology 2e, 16.4 Eukaryotic Transcription Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-4-eukaryotic-transcription-gene-regulation"
+    },
+    {
+      "id": "os_13-2-chromosomal-basis-of-inherited-disorders",
+      "title": "Biology 2e, 13.2 Chromosomal Basis of Inherited Disorders",
+      "url": "https://openstax.org/books/biology-2e/pages/13-2-chromosomal-basis-of-inherited-disorders"
+    },
+    {
+      "id": "os_16-3-eukaryotic-epigenetic-gene-regulation",
+      "title": "Biology 2e, 16.3 Eukaryotic Epigenetic Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation"
+    },
+    {
+      "id": "os_16-7-cancer-and-gene-regulation",
+      "title": "Biology 2e, 16.7 Cancer and Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-7-cancer-and-gene-regulation"
+    },
+    {
+      "id": "os_10-4-cancer-and-the-cell-cycle",
+      "title": "Biology 2e, 10.4 Cancer and the Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle"
+    },
+    {
+      "id": "os_28-6-dna-sequencing",
+      "title": "Organic Chemistry, 28.6 DNA Sequencing",
+      "url": "https://openstax.org/books/organic-chemistry/pages/28-6-dna-sequencing"
+    }
+  ],
+  "cards": [
+    {
+      "id": "1b.two_ring_bases",
+      "topic": "nucleotides",
+      "kind": "typed",
+      "prompt": "Adenine and guanine each have two fused rings. What class of base are they?",
+      "answer": "Purine",
+      "accepted_answers": [
+        "Purine",
+        "purines",
+        "a purine",
+        "purine base",
+        "purine bases"
+      ],
+      "explanation": "Cytosine, thymine and uracil have a single ring and are pyrimidines. Each normal base pair joins one of each class, which keeps the helix the same width throughout.",
+      "sources": [
+        "os_14-2-dna-structure-and-sequencing",
+        "os_3-5-nucleic-acids"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.nucleoside_vs_nucleotide",
+      "topic": "nucleotides",
+      "kind": "reveal",
+      "prompt": "How does a nucleoside differ from a nucleotide?",
+      "answer": "A nucleoside is a base joined to a five-carbon sugar. A nucleotide also carries one or more phosphate groups.",
+      "explanation": "ATP is a nucleotide. Without its phosphates it would be the nucleoside adenosine.",
+      "sources": [
+        "os_14-2-dna-structure-and-sequencing"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.ribose_extra_hydroxyl",
+      "topic": "nucleotides",
+      "kind": "typed",
+      "prompt": "On which carbon does ribose carry a hydroxyl group that deoxyribose lacks?",
+      "answer": "2′",
+      "accepted_answers": [
+        "2′",
+        "2'",
+        "2",
+        "two",
+        "2 prime",
+        "two prime",
+        "c2",
+        "c2'",
+        "c2′",
+        "c-2",
+        "c-2'",
+        "carbon 2",
+        "carbon 2'",
+        "carbon 2′",
+        "2' carbon",
+        "2′ carbon",
+        "second carbon",
+        "the second carbon",
+        "the 2' carbon",
+        "the 2′ carbon"
+      ],
+      "explanation": "Deoxyribose has a plain hydrogen there. Both sugars have the 3′ hydroxyl that links to the next nucleotide.",
+      "sources": [
+        "os_3-5-nucleic-acids"
+      ]
+    },
+    {
+      "id": "1b.nucleotide_link",
+      "topic": "nucleotides",
+      "kind": "typed",
+      "prompt": "Which type of bond joins one nucleotide to the next along a DNA strand?",
+      "answer": "Phosphodiester bond",
+      "accepted_answers": [
+        "Phosphodiester bond",
+        "phosphodiester",
+        "phosphodiester bonds",
+        "phosphodiester linkage",
+        "phosphodiester linkages",
+        "a phosphodiester bond",
+        "3'-5' phosphodiester bond",
+        "5'-3' phosphodiester bond",
+        "phospho-diester bond"
+      ],
+      "explanation": "A phosphate links the 3′ carbon of one sugar to the 5′ carbon of its neighbor. These bonds are covalent, so they stay intact when the two strands separate.",
+      "sources": [
+        "os_14-2-dna-structure-and-sequencing",
+        "os_3-5-nucleic-acids",
+        "os_28-8-the-polymerase-chain-reaction"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.opposite_strand_directions",
+      "topic": "dna_double_helix",
+      "kind": "typed",
+      "prompt": "The two strands of a DNA double helix run in opposite 5′ to 3′ directions. What is this arrangement called?",
+      "answer": "Antiparallel",
+      "accepted_answers": [
+        "Antiparallel",
+        "anti-parallel",
+        "anti parallel",
+        "antiparallel orientation",
+        "antiparallel strands"
+      ],
+      "explanation": "The 5′ end of each strand sits beside the 3′ end of its partner. This is why the two new strands must be copied differently at a replication fork.",
+      "sources": [
+        "os_14-2-dna-structure-and-sequencing",
+        "os_14-4-dna-replication-in-prokaryotes"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.base_percentages",
+      "topic": "dna_double_helix",
+      "kind": "typed",
+      "prompt": "In double-stranded DNA, 30% of the bases are adenine. What percentage are cytosine?",
+      "answer": "20%",
+      "accepted_answers": [
+        "20%",
+        "20",
+        "20 percent",
+        "20 per cent",
+        "twenty",
+        "twenty percent",
+        "20 %",
+        "0.2",
+        "0.20"
+      ],
+      "explanation": "Adenine pairs with thymine, so thymine is also 30%. That leaves 40% to split evenly between guanine and cytosine.",
+      "sources": [
+        "os_14-1-historical-basis-of-modern-understanding"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.gc_content_and_melting",
+      "topic": "dna_melting",
+      "kind": "reveal",
+      "prompt": "Two DNA double helices are the same length. Why does the one with more G-C pairs separate at a higher temperature?",
+      "answer": "A G-C pair has three hydrogen bonds and an A-T pair has two, so more heat is needed to pull the strands apart.",
+      "explanation": "Regions rich in A-T open more easily, which suits places where the helix must unwind, such as promoters. Stacking between neighboring bases also helps hold a helix together.",
+      "sources": [
+        "os_14-2-dna-structure-and-sequencing",
+        "os_15-3-eukaryotic-transcription",
+        "web_chapter_11_translation"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.strand_repairing",
+      "topic": "dna_melting",
+      "kind": "typed",
+      "prompt": "Heated DNA separates into single strands. When it cools, matching strands pair up again. What is this pairing called?",
+      "answer": "Annealing",
+      "accepted_answers": [
+        "Annealing",
+        "anneal",
+        "reannealing",
+        "re-annealing",
+        "renaturation",
+        "renaturing",
+        "hybridization",
+        "hybridisation",
+        "dna annealing"
+      ],
+      "explanation": "PCR primers and labeled probes find their targets this way. It works because complementary bases form hydrogen bonds.",
+      "sources": [
+        "os_28-8-the-polymerase-chain-reaction"
+      ]
+    },
+    {
+      "id": "1b.old_and_new_strand",
+      "topic": "replication_model",
+      "kind": "typed",
+      "prompt": "After replication, each DNA double helix has one old strand and one new strand. What is this way of copying DNA called?",
+      "answer": "Semiconservative replication",
+      "accepted_answers": [
+        "Semiconservative replication",
+        "semiconservative",
+        "semi-conservative",
+        "semi conservative",
+        "semi-conservative replication",
+        "semi conservative replication"
+      ],
+      "explanation": "Each old strand serves as the template for its new partner.",
+      "sources": [
+        "os_3-3-the-nucleus-and-dna-replication",
+        "os_14-3-basics-of-dna-replication"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.meselson_stahl",
+      "topic": "replication_model",
+      "kind": "reveal",
+      "prompt": "Bacteria grown in heavy nitrogen were moved to light nitrogen for one generation. What did Meselson and Stahl see, and which model did it rule out?",
+      "answer": "One DNA band of intermediate density. This ruled out conservative replication.",
+      "explanation": "Conservative copying would have given two bands, one heavy and one light. A second generation in light nitrogen gave intermediate and light bands, which ruled out the dispersive model too.",
+      "sources": [
+        "os_14-3-basics-of-dna-replication"
+      ]
+    },
+    {
+      "id": "1b.synthesis_direction",
+      "topic": "replication_machinery",
+      "kind": "typed",
+      "prompt": "In which direction does DNA polymerase extend a new strand?",
+      "answer": "5′ to 3′",
+      "accepted_answers": [
+        "5′ to 3′",
+        "5' to 3'",
+        "5 to 3",
+        "5'-3'",
+        "5′-3′",
+        "5-3",
+        "5'->3'",
+        "5'→3'",
+        "5′→3′",
+        "5->3",
+        "5' → 3'",
+        "5′ → 3′",
+        "5' -> 3'",
+        "5 prime to 3 prime",
+        "five prime to three prime",
+        "from 5' to 3'",
+        "from 5′ to 3′"
+      ],
+      "explanation": "Each new nucleotide is added to the free 3′ hydroxyl at the end of the growing chain. RNA polymerase works in the same direction.",
+      "sources": [
+        "os_14-4-dna-replication-in-prokaryotes",
+        "os_15-2-prokaryotic-transcription"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.why_a_primer",
+      "topic": "replication_machinery",
+      "kind": "reveal",
+      "prompt": "Why does DNA replication need a primer, and which enzyme makes it?",
+      "answer": "DNA polymerase can only add to an existing 3′ hydroxyl group. Primase makes a short RNA primer that supplies one.",
+      "explanation": "The RNA is later replaced with DNA. The leading strand needs one primer, but the lagging strand needs one for every fragment.",
+      "sources": [
+        "os_14-4-dna-replication-in-prokaryotes"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.strand_separating_enzyme",
+      "topic": "replication_machinery",
+      "kind": "typed",
+      "prompt": "Which enzyme separates the two DNA strands at a replication fork?",
+      "answer": "Helicase",
+      "accepted_answers": [
+        "Helicase",
+        "dna helicase",
+        "helicases"
+      ],
+      "explanation": "It uses energy from ATP to break the hydrogen bonds between bases. Single-strand binding proteins then keep the strands apart.",
+      "sources": [
+        "os_14-4-dna-replication-in-prokaryotes"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.overwinding_relief",
+      "topic": "replication_machinery",
+      "kind": "typed",
+      "prompt": "As a replication fork moves, the DNA ahead of it becomes overwound. Which type of enzyme relieves this by cutting and resealing the DNA?",
+      "answer": "Topoisomerase",
+      "accepted_answers": [
+        "Topoisomerase",
+        "topoisomerases",
+        "dna topoisomerase",
+        "topoisomerase ii",
+        "topoisomerase i",
+        "topoisomerase 2",
+        "topoisomerase 1",
+        "gyrase",
+        "dna gyrase"
+      ],
+      "explanation": "In bacteria, the one that does this job is called DNA gyrase.",
+      "sources": [
+        "os_14-4-dna-replication-in-prokaryotes",
+        "wp_dna_gyrase"
+      ]
+    },
+    {
+      "id": "1b.leading_vs_lagging",
+      "topic": "replication_machinery",
+      "kind": "reveal",
+      "prompt": "At a replication fork, why is one new strand made continuously and the other in fragments?",
+      "answer": "DNA polymerase builds only 5′ to 3′, and the two templates run in opposite directions. So one new strand grows toward the fork, and the other must be made in pieces pointing away from it.",
+      "explanation": "The continuous one is the leading strand. The other is the lagging strand, and its pieces are Okazaki fragments.",
+      "sources": [
+        "os_14-4-dna-replication-in-prokaryotes"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.fragment_joining_enzyme",
+      "topic": "replication_machinery",
+      "kind": "typed",
+      "prompt": "Which enzyme seals the gaps between Okazaki fragments in the backbone of the new strand?",
+      "answer": "DNA ligase",
+      "accepted_answers": [
+        "DNA ligase",
+        "ligase",
+        "ligases"
+      ],
+      "explanation": "It forms the last phosphodiester bond between neighboring pieces. Labs use the same enzyme to join a gene to a plasmid.",
+      "sources": [
+        "os_14-4-dna-replication-in-prokaryotes",
+        "os_17-1-biotechnology"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.end_replication_problem",
+      "topic": "telomere_replication",
+      "kind": "reveal",
+      "prompt": "Why do linear chromosomes tend to get shorter each time a cell copies its DNA?",
+      "answer": "When the last RNA primer at the end of the lagging strand is removed, nothing can replace it with DNA.",
+      "explanation": "DNA polymerase needs an existing 3′ end to add to, and there is none beyond the tip. Circular bacterial chromosomes have no ends, so they avoid the problem.",
+      "sources": [
+        "os_14-5-dna-replication-in-eukaryotes"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.chromosome_end_enzyme",
+      "topic": "telomere_replication",
+      "kind": "typed",
+      "prompt": "Which enzyme lengthens the ends of chromosomes, using an RNA template that it carries?",
+      "answer": "Telomerase",
+      "accepted_answers": [
+        "Telomerase",
+        "telomerase enzyme"
+      ],
+      "explanation": "It is active in germ cells and many stem cells but not in most body cells. Many cancers switch it back on, which lets them keep dividing.",
+      "sources": [
+        "os_14-5-dna-replication-in-eukaryotes"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.instant_error_correction",
+      "topic": "dna_repair",
+      "kind": "typed",
+      "prompt": "DNA polymerase can check the nucleotide it has just added and remove it if it is wrong. What is this called?",
+      "answer": "Proofreading",
+      "accepted_answers": [
+        "Proofreading",
+        "proof-reading",
+        "proof reading",
+        "proofreading activity",
+        "3' to 5' exonuclease activity",
+        "3′ to 5′ exonuclease activity",
+        "3' to 5' exonuclease",
+        "3'-5' exonuclease activity",
+        "3'-5' exonuclease",
+        "exonuclease activity",
+        "exonuclease proofreading"
+      ],
+      "explanation": "The enzyme steps back and cuts out the wrong nucleotide from the 3′ end, then carries on.",
+      "sources": [
+        "os_14-6-dna-repair"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.mismatch_vs_excision",
+      "topic": "dna_repair",
+      "kind": "reveal",
+      "prompt": "What does each of these fix: mismatch repair and nucleotide excision repair?",
+      "answer": "Mismatch repair fixes wrongly paired bases left after replication. Nucleotide excision repair cuts out damaged stretches, such as thymine dimers.",
+      "explanation": "Both remove a piece of one strand and refill it using the other strand as a guide. People with xeroderma pigmentosum lack working excision repair and have a higher risk of skin cancer.",
+      "sources": [
+        "os_14-6-dna-repair"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.thymine_dimer_cause",
+      "topic": "dna_repair",
+      "kind": "typed",
+      "prompt": "Which type of radiation makes neighboring thymines in DNA bond to each other?",
+      "answer": "Ultraviolet light",
+      "accepted_answers": [
+        "Ultraviolet light",
+        "uv",
+        "uv light",
+        "uv radiation",
+        "uv rays",
+        "ultraviolet",
+        "ultraviolet radiation",
+        "ultra-violet",
+        "ultra violet",
+        "ultraviolet rays",
+        "uvb"
+      ],
+      "explanation": "The resulting thymine dimer bends the helix and can disrupt replication.",
+      "sources": [
+        "os_14-6-dna-repair"
+      ]
+    },
+    {
+      "id": "1b.start_codon",
+      "topic": "codons",
+      "kind": "typed",
+      "prompt": "Which mRNA codon usually starts translation?",
+      "answer": "AUG",
+      "accepted_answers": [
+        "AUG",
+        "5'-aug-3'",
+        "5′-aug-3′",
+        "a-u-g",
+        "a u g"
+      ],
+      "explanation": "It codes for methionine and sets the reading frame for everything after it.",
+      "sources": [
+        "os_15-1-the-genetic-code"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.stop_codons",
+      "topic": "codons",
+      "kind": "reveal",
+      "prompt": "What are the three stop codons in mRNA?",
+      "answer": "UAA, UAG and UGA.",
+      "explanation": "They code for no amino acid, so 61 of the 64 codons are left for the 20 amino acids.",
+      "sources": [
+        "os_15-5-ribosomes-and-protein-synthesis",
+        "os_15-1-the-genetic-code"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.several_codons_per_amino_acid",
+      "topic": "wobble_and_degeneracy",
+      "kind": "typed",
+      "prompt": "Most amino acids are specified by more than one codon. What is this property of the genetic code called?",
+      "answer": "Degeneracy",
+      "accepted_answers": [
+        "Degeneracy",
+        "degenerate",
+        "redundancy",
+        "redundant",
+        "the code is degenerate",
+        "code degeneracy",
+        "codon degeneracy",
+        "degenerate code",
+        "codon redundancy"
+      ],
+      "explanation": "Codons for the same amino acid often differ only in the third base, so many single-base changes there do no harm.",
+      "sources": [
+        "os_15-1-the-genetic-code",
+        "os_14-6-dna-repair"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.wobble_position",
+      "topic": "wobble_and_degeneracy",
+      "kind": "typed",
+      "prompt": "At which position of an mRNA codon is base pairing with the tRNA least strict, so one tRNA can read more than one codon?",
+      "answer": "Third",
+      "accepted_answers": [
+        "Third",
+        "3",
+        "3rd",
+        "three",
+        "third position",
+        "3rd position",
+        "position 3",
+        "the third",
+        "the third position",
+        "third base",
+        "3rd base",
+        "the third base",
+        "wobble position",
+        "the wobble position",
+        "third nucleotide",
+        "3' end",
+        "3' position",
+        "last",
+        "the last base"
+      ],
+      "explanation": "This loose pairing is called wobble. It involves the first base of the anticodon, counted from its 5′ end.",
+      "sources": [
+        "os_14-6-dna-repair",
+        "web_chapter_11_translation",
+        "wp_wobble_base_pair"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.amino_acid_swap_mutation",
+      "topic": "coding_mutations",
+      "kind": "typed",
+      "prompt": "A single base change makes a codon specify a different amino acid. What type of mutation is this?",
+      "answer": "Missense mutation",
+      "accepted_answers": [
+        "Missense mutation",
+        "missense",
+        "mis-sense",
+        "a missense mutation",
+        "missense point mutation",
+        "missense substitution",
+        "nonsynonymous",
+        "non-synonymous",
+        "nonsynonymous mutation",
+        "non-synonymous mutation"
+      ],
+      "explanation": "The effect depends on how different the new amino acid is and where it sits in the protein.",
+      "sources": [
+        "os_14-6-dna-repair",
+        "web_missense_mutation",
+        "wp_missense_mutation"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.early_stop_mutation",
+      "topic": "coding_mutations",
+      "kind": "typed",
+      "prompt": "A single base change turns an amino acid codon into a stop codon. What type of mutation is this?",
+      "answer": "Nonsense mutation",
+      "accepted_answers": [
+        "Nonsense mutation",
+        "nonsense",
+        "non-sense",
+        "non-sense mutation",
+        "a nonsense mutation",
+        "stop-gain",
+        "stop gain",
+        "stop-gained",
+        "stop mutation",
+        "nonsense point mutation"
+      ],
+      "explanation": "Translation ends early, so the protein is cut short and often doesn't work.",
+      "sources": [
+        "os_14-6-dna-repair",
+        "web_nonsense_mutation"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.unchanged_protein_mutation",
+      "topic": "coding_mutations",
+      "kind": "typed",
+      "prompt": "A base change in a gene leaves the amino acid sequence of the protein the same. What type of mutation is this?",
+      "answer": "Silent mutation",
+      "accepted_answers": [
+        "Silent mutation",
+        "silent",
+        "a silent mutation",
+        "synonymous",
+        "synonymous mutation",
+        "same-sense mutation",
+        "samesense"
+      ],
+      "explanation": "It is possible because several codons can specify the same amino acid.",
+      "sources": [
+        "os_14-6-dna-repair"
+      ]
+    },
+    {
+      "id": "1b.frameshift_vs_three_bases",
+      "topic": "coding_mutations",
+      "kind": "reveal",
+      "prompt": "Why does inserting one base into a coding sequence usually do more damage than inserting three?",
+      "answer": "One extra base shifts the reading frame, so every codon after it is misread. Three extra bases usually just add one amino acid.",
+      "explanation": "Deletions follow the same rule: the frame shifts unless the number of bases is a multiple of three.",
+      "sources": [
+        "os_15-1-the-genetic-code",
+        "os_14-6-dna-repair"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.transcribe_a_template",
+      "topic": "transcription",
+      "kind": "typed",
+      "prompt": "A DNA template strand reads 3′-TACGGA-5′. What mRNA is made from it? Write it 5′ to 3′.",
+      "answer": "AUGCCU",
+      "accepted_answers": [
+        "AUGCCU",
+        "5'-augccu-3'",
+        "5′-augccu-3′",
+        "aug ccu",
+        "aug-ccu",
+        "5' augccu 3'",
+        "5′ augccu 3′",
+        "5'-aug ccu-3'",
+        "augccu-3'"
+      ],
+      "explanation": "The mRNA is complementary to the template and matches the other strand, the coding strand, except that U replaces T.",
+      "sources": [
+        "os_15-2-prokaryotic-transcription"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.transcription_start_site_binding",
+      "topic": "transcription",
+      "kind": "typed",
+      "prompt": "What is the DNA sequence called where RNA polymerase is brought in to start transcription of a gene?",
+      "answer": "Promoter",
+      "accepted_answers": [
+        "Promoter",
+        "promoters",
+        "the promoter",
+        "promoter region",
+        "promoter sequence",
+        "gene promoter",
+        "core promoter"
+      ],
+      "explanation": "Many eukaryotic ones contain a TATA box. In eukaryotes, transcription factors must bind first and recruit the polymerase.",
+      "sources": [
+        "os_15-2-prokaryotic-transcription",
+        "os_15-3-eukaryotic-transcription"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.mrna_polymerase",
+      "topic": "rna_types",
+      "kind": "typed",
+      "prompt": "Which RNA polymerase makes the mRNA precursors in the eukaryotic nucleus? Give its number.",
+      "answer": "RNA polymerase II",
+      "accepted_answers": [
+        "RNA polymerase II",
+        "ii",
+        "2",
+        "two",
+        "rna polymerase 2",
+        "polymerase ii",
+        "polymerase 2",
+        "pol ii",
+        "pol 2",
+        "rna pol ii",
+        "rna pol 2",
+        "rnap ii",
+        "rnapii"
+      ],
+      "explanation": "RNA polymerase I makes most rRNA, and III makes tRNA and the small 5S rRNA. Bacteria use one RNA polymerase for all their genes.",
+      "sources": [
+        "os_15-3-eukaryotic-transcription",
+        "os_15-2-prokaryotic-transcription"
+      ]
+    },
+    {
+      "id": "1b.three_rna_jobs",
+      "topic": "rna_types",
+      "kind": "reveal",
+      "prompt": "What do mRNA, tRNA and rRNA each do in making a protein?",
+      "answer": "mRNA carries the coded message. tRNA brings the matching amino acids. rRNA, with proteins, makes up the ribosome.",
+      "explanation": "Of the three, only mRNA is translated. The other two work as RNA.",
+      "sources": [
+        "os_15-3-eukaryotic-transcription"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.mrna_processing_steps",
+      "topic": "rna_processing",
+      "kind": "reveal",
+      "prompt": "What three main changes turn a eukaryotic pre-mRNA into mature mRNA?",
+      "answer": "A cap is added to the 5′ end, a poly-A tail is added to the 3′ end, and the introns are spliced out.",
+      "explanation": "The cap and tail protect the ends from being broken down. The cap also helps the ribosome find the message.",
+      "sources": [
+        "os_15-4-rna-processing-in-eukaryotes"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.intron_removal_machine",
+      "topic": "rna_processing",
+      "kind": "typed",
+      "prompt": "What is the complex of RNA and protein that cuts introns out of pre-mRNA?",
+      "answer": "Spliceosome",
+      "accepted_answers": [
+        "Spliceosome",
+        "spliceosomes",
+        "the spliceosome",
+        "splicosome",
+        "spliceosome complex"
+      ],
+      "explanation": "Its small nuclear RNAs recognize the ends of each intron. The exons are then joined together.",
+      "sources": [
+        "os_15-4-rna-processing-in-eukaryotes"
+      ]
+    },
+    {
+      "id": "1b.many_proteins_one_gene",
+      "topic": "rna_processing",
+      "kind": "reveal",
+      "prompt": "How can one human gene code for several different proteins?",
+      "answer": "Through alternative splicing. Different combinations of its exons are joined, giving different mRNAs.",
+      "explanation": "Cells can control which version they make, so the products can differ between tissues.",
+      "sources": [
+        "os_16-5-eukaryotic-post-transcriptional-gene-regulation"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.trna_charging_enzyme",
+      "topic": "translation",
+      "kind": "typed",
+      "prompt": "Which type of enzyme attaches the correct amino acid to each tRNA?",
+      "answer": "Aminoacyl-tRNA synthetase",
+      "accepted_answers": [
+        "Aminoacyl-tRNA synthetase",
+        "aminoacyl trna synthetase",
+        "aminoacyl-trna synthetases",
+        "aminoacyl trna synthetases",
+        "aminoacyl synthetase",
+        "amino acyl trna synthetase",
+        "aminoacyl-trna-synthetase",
+        "trna synthetase",
+        "aars",
+        "trna ligase",
+        "aminoacyl-trna ligase"
+      ],
+      "explanation": "It spends ATP to do this. The energy stored in the new bond later drives peptide bond formation.",
+      "sources": [
+        "os_15-5-ribosomes-and-protein-synthesis"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.ribosome_sites",
+      "topic": "ribosomes",
+      "kind": "reveal",
+      "prompt": "What happens at the A, P and E sites of a ribosome?",
+      "answer": "A new charged tRNA enters at A. The tRNA holding the growing chain sits at P. The empty tRNA leaves from E.",
+      "explanation": "The first tRNA is the exception: it starts in the P site.",
+      "sources": [
+        "os_15-5-ribosomes-and-protein-synthesis"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.bacterial_ribosome_size",
+      "topic": "ribosomes",
+      "kind": "typed",
+      "prompt": "What is the size of a complete bacterial ribosome, in Svedberg units?",
+      "answer": "70S",
+      "accepted_answers": [
+        "70S",
+        "70",
+        "70 s",
+        "seventy",
+        "70 svedberg units",
+        "70 svedbergs"
+      ],
+      "explanation": "Its subunits are 30S and 50S. Ribosomes in the eukaryotic cytoplasm are 80S, so some antibiotics can block bacterial ribosomes and spare ours.",
+      "sources": [
+        "os_15-5-ribosomes-and-protein-synthesis"
+      ]
+    },
+    {
+      "id": "1b.peptide_bond_catalyst",
+      "topic": "ribosomes",
+      "kind": "typed",
+      "prompt": "What kind of molecule in the ribosome catalyzes peptide bond formation?",
+      "answer": "RNA",
+      "accepted_answers": [
+        "RNA",
+        "rrna",
+        "ribosomal rna",
+        "r-rna",
+        "ribozyme",
+        "a ribozyme",
+        "catalytic rna",
+        "ribonucleic acid",
+        "23s rrna",
+        "28s rrna"
+      ],
+      "explanation": "The activity is called peptidyl transferase. An RNA that works as an enzyme is called a ribozyme.",
+      "sources": [
+        "os_15-5-ribosomes-and-protein-synthesis"
+      ]
+    },
+    {
+      "id": "1b.finding_the_start",
+      "topic": "translation",
+      "kind": "reveal",
+      "prompt": "How does the ribosome find where to start on a bacterial mRNA and on a eukaryotic mRNA?",
+      "answer": "In bacteria, rRNA pairs with the Shine-Dalgarno sequence just before the start codon. In eukaryotes, the small subunit usually binds at the 5′ cap and scans to the first suitable AUG.",
+      "explanation": "So one bacterial mRNA can have several start sites and code for several proteins.",
+      "sources": [
+        "os_15-5-ribosomes-and-protein-synthesis",
+        "os_15-2-prokaryotic-transcription"
+      ]
+    },
+    {
+      "id": "1b.signal_sequence_job",
+      "topic": "protein_modification",
+      "kind": "reveal",
+      "prompt": "What does a signal sequence do for a protein that will be secreted?",
+      "answer": "It is a short stretch at the N-terminus that sends the ribosome to the ER while the protein is still being made.",
+      "explanation": "The signal recognition particle binds the sequence as it emerges and brings the ribosome to a channel in the ER membrane. The sequence is usually cut off later.",
+      "sources": [
+        "os_15-5-ribosomes-and-protein-synthesis"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.dna_histone_unit",
+      "topic": "chromatin",
+      "kind": "typed",
+      "prompt": "What is the repeating unit of chromatin, with DNA wrapped around eight histone proteins?",
+      "answer": "Nucleosome",
+      "accepted_answers": [
+        "Nucleosome",
+        "nucleosomes",
+        "a nucleosome",
+        "the nucleosome",
+        "nucleosome core particle"
+      ],
+      "explanation": "Histones are rich in positively charged amino acids, so they hold the negatively charged DNA tightly.",
+      "sources": [
+        "os_14-2-dna-structure-and-sequencing"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.loose_vs_dense_chromatin",
+      "topic": "chromatin",
+      "kind": "reveal",
+      "prompt": "How do euchromatin and heterochromatin differ?",
+      "answer": "Euchromatin is loosely packed and usually active in transcription. Heterochromatin is tightly packed and mostly silent.",
+      "explanation": "Transcription proteins need physical access to the DNA. Heterochromatin is typical of centromeres and telomeres.",
+      "sources": [
+        "os_14-2-dna-structure-and-sequencing"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.chromosome_end_repeats",
+      "topic": "repetitive_dna",
+      "kind": "typed",
+      "prompt": "What are the stretches of short repeated DNA at the ends of linear chromosomes called?",
+      "answer": "Telomeres",
+      "accepted_answers": [
+        "Telomeres",
+        "telomere",
+        "telomeric repeats",
+        "telomeric dna",
+        "telomere repeats"
+      ],
+      "explanation": "The human repeat is TTAGGG. The repeats carry no genes, so losing a few when DNA is copied does not delete important information.",
+      "sources": [
+        "os_14-5-dna-replication-in-eukaryotes"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.lac_operon_conditions",
+      "topic": "bacterial_gene_control",
+      "kind": "reveal",
+      "prompt": "Under what conditions is the E. coli lac operon transcribed at a high rate, and why?",
+      "answer": "When lactose is present and glucose is scarce. Lactose's product, allolactose, removes the repressor, and low glucose raises cAMP, which lets the activator CAP bind.",
+      "explanation": "With both sugars present, transcription stays low because CAP isn't bound. The cell uses glucose first.",
+      "sources": [
+        "os_16-2-prokaryotic-gene-regulation"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.trp_operon_control",
+      "topic": "bacterial_gene_control",
+      "kind": "reveal",
+      "prompt": "How does tryptophan turn off the operon that makes it?",
+      "answer": "Tryptophan binds the trp repressor, which can then bind the operator and block RNA polymerase.",
+      "explanation": "The operon is repressible: on by default and off when the product is plentiful. The lac operon is inducible, so it is off until its substrate appears.",
+      "sources": [
+        "os_16-2-prokaryotic-gene-regulation"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.distant_control_sequence",
+      "topic": "eukaryotic_transcription_control",
+      "kind": "typed",
+      "prompt": "What is a DNA sequence called that boosts transcription of a gene, sometimes from thousands of bases away?",
+      "answer": "Enhancer",
+      "accepted_answers": [
+        "Enhancer",
+        "enhancers",
+        "an enhancer",
+        "enhancer region",
+        "enhancer sequence",
+        "enhancer element",
+        "enhancer regions"
+      ],
+      "explanation": "Activator proteins bind to it. The DNA then bends, so they can touch the proteins at the promoter.",
+      "sources": [
+        "os_16-4-eukaryotic-transcription-gene-regulation"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.inactive_x",
+      "topic": "gene_dosage",
+      "kind": "typed",
+      "prompt": "In a cell with two X chromosomes, one condenses into an inactive clump. What is this clump called?",
+      "answer": "Barr body",
+      "accepted_answers": [
+        "Barr body",
+        "barr bodies",
+        "a barr body",
+        "barr-body",
+        "barr"
+      ],
+      "explanation": "Shutting down one X keeps the dose of most X-linked genes similar in XX and XY cells. In each early embryonic cell, chance decides which X is silenced.",
+      "sources": [
+        "os_13-2-chromosomal-basis-of-inherited-disorders"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.microrna_action",
+      "topic": "rna_level_control",
+      "kind": "reveal",
+      "prompt": "How do microRNAs lower the amount of protein made from a gene?",
+      "answer": "Together with a protein complex called RISC, they pair with matching mRNA. This blocks its translation or leads to its breakdown.",
+      "explanation": "The gene is still transcribed. The control comes after the mRNA is made.",
+      "sources": [
+        "os_16-5-eukaryotic-post-transcriptional-gene-regulation"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.histone_acetylation",
+      "topic": "epigenetic_control",
+      "kind": "reveal",
+      "prompt": "How does adding acetyl groups to histones affect transcription?",
+      "answer": "It usually increases it. Acetyl groups reduce the histones' positive charge, so they hold DNA less tightly and the gene is easier to reach.",
+      "explanation": "Removing the acetyl groups has the opposite effect.",
+      "sources": [
+        "os_16-3-eukaryotic-epigenetic-gene-regulation",
+        "os_16-7-cancer-and-gene-regulation"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.methylated_base",
+      "topic": "epigenetic_control",
+      "kind": "typed",
+      "prompt": "In mammals, which DNA base is methylated to help silence a gene?",
+      "answer": "Cytosine",
+      "accepted_answers": [
+        "Cytosine",
+        "c",
+        "cytosines",
+        "cytosine base",
+        "cytosine in cpg",
+        "cytosine bases"
+      ],
+      "explanation": "It is usually a C followed by a G, in a CpG site. The base sequence doesn't change, so this is an epigenetic change.",
+      "sources": [
+        "os_16-3-eukaryotic-epigenetic-gene-regulation"
+      ]
+    },
+    {
+      "id": "1b.oncogene_vs_tumor_suppressor",
+      "topic": "cancer_genes",
+      "kind": "reveal",
+      "prompt": "How do changes in proto-oncogenes and in tumor suppressor genes each lead to cancer?",
+      "answer": "Proto-oncogenes promote division and cause harm when they become too active. Tumor suppressors restrain division and cause harm when they are lost.",
+      "explanation": "The first is like a stuck accelerator, the second like failed brakes.",
+      "sources": [
+        "os_16-7-cancer-and-gene-regulation"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.damage_sensing_suppressor",
+      "topic": "cancer_genes",
+      "kind": "typed",
+      "prompt": "Which tumor suppressor protein, mutated in about half of human cancers, halts the cell cycle or triggers cell death after DNA damage?",
+      "answer": "p53",
+      "accepted_answers": [
+        "p53",
+        "p-53",
+        "tp53",
+        "p 53",
+        "protein 53",
+        "p53 protein"
+      ],
+      "explanation": "It works as a transcription factor. It acts at the G1 checkpoint and gives the cell time for repair.",
+      "sources": [
+        "os_10-4-cancer-and-the-cell-cycle",
+        "os_16-7-cancer-and-gene-regulation"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.sequence_cutting_enzymes",
+      "topic": "cloning",
+      "kind": "typed",
+      "prompt": "Which bacterial enzymes, widely used in cloning, cut DNA at specific short sequences?",
+      "answer": "Restriction enzymes",
+      "accepted_answers": [
+        "Restriction enzymes",
+        "restriction enzyme",
+        "restriction endonuclease",
+        "restriction endonucleases",
+        "restriction nucleases",
+        "restriction nuclease"
+      ],
+      "explanation": "Bacteria use them to destroy foreign DNA.",
+      "sources": [
+        "os_17-1-biotechnology"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.gene_into_plasmid",
+      "topic": "cloning",
+      "kind": "reveal",
+      "prompt": "How is a gene inserted into a plasmid to clone it?",
+      "answer": "Both are cut with the same restriction enzyme. Their matching sticky ends pair up, and DNA ligase seals them.",
+      "explanation": "Bacteria then take up the plasmid and copy it. An antibiotic resistance gene on the plasmid is often used to pick out the cells that took it up.",
+      "sources": [
+        "os_17-1-biotechnology"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.three_blots",
+      "topic": "dna_detection",
+      "kind": "reveal",
+      "prompt": "What does each blot detect: Southern, Northern and Western?",
+      "answer": "Southern detects DNA, Northern detects RNA, and Western detects protein.",
+      "explanation": "In each, a gel first separates the molecules. The first two use a matching nucleic acid probe, and the Western uses antibodies.",
+      "sources": [
+        "os_17-1-biotechnology"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.pcr_steps",
+      "topic": "pcr_and_sequencing",
+      "kind": "reveal",
+      "prompt": "What happens in the three steps of a PCR cycle?",
+      "answer": "Heating separates the DNA strands. Cooling lets primers bind to them. Then a heat-stable DNA polymerase extends the primers.",
+      "explanation": "Taq polymerase survives the heating step because it comes from a hot-spring bacterium. The primers choose which stretch is copied.",
+      "sources": [
+        "os_28-8-the-polymerase-chain-reaction"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.pcr_copy_number",
+      "topic": "pcr_and_sequencing",
+      "kind": "typed",
+      "prompt": "PCR starts with one double-stranded DNA molecule. If every cycle works perfectly, how many double-stranded molecules are there after 5 cycles?",
+      "answer": "32",
+      "accepted_answers": [
+        "32",
+        "thirty-two",
+        "thirty two",
+        "2^5",
+        "32 copies",
+        "32 molecules"
+      ],
+      "explanation": "The number doubles each cycle, so n cycles give 2^n.",
+      "sources": [
+        "os_28-8-the-polymerase-chain-reaction"
+      ]
+    },
+    {
+      "id": "1b.chain_terminating_nucleotides",
+      "topic": "pcr_and_sequencing",
+      "kind": "reveal",
+      "prompt": "In Sanger sequencing, why does adding a dideoxynucleotide stop a DNA strand from growing?",
+      "answer": "It has no 3′ hydroxyl group, so the next nucleotide can't be attached.",
+      "explanation": "This gives fragments that end at every position. Sorting them by size and reading the last base of each gives the sequence.",
+      "sources": [
+        "os_28-6-dna-sequencing"
+      ]
+    },
+    {
+      "id": "1b.dna_from_mrna",
+      "topic": "dna_detection",
+      "kind": "typed",
+      "prompt": "What is DNA that is copied from an mRNA template called?",
+      "answer": "cDNA",
+      "accepted_answers": [
+        "cDNA",
+        "complementary dna",
+        "c-dna",
+        "copy dna"
+      ],
+      "explanation": "Reverse transcriptase makes it. It has no introns, because they were already removed from the mRNA.",
+      "sources": [
+        "os_17-1-biotechnology"
+      ]
+    },
+    {
+      "id": "1b.reverse_genetics",
+      "topic": "gene_function_studies",
+      "kind": "reveal",
+      "prompt": "How can disabling a gene in a mouse show what the gene does?",
+      "answer": "Any trait that is lost or changed in the mouse points to the gene's normal job.",
+      "explanation": "An animal with the gene removed is called a knockout. Working from gene to trait like this is reverse genetics; the classical approach goes from trait to gene.",
+      "sources": [
+        "os_17-1-biotechnology"
+      ],
+      "core": true
+    },
+    {
+      "id": "1b.gene_therapy",
+      "topic": "biotechnology_uses",
+      "kind": "reveal",
+      "prompt": "In its simplest form, how does gene therapy treat a disease caused by a faulty gene?",
+      "answer": "A working copy of the gene is delivered into the patient's cells, often by a modified virus.",
+      "explanation": "A virus suits the job because it naturally carries genetic material into cells.",
+      "sources": [
+        "os_17-1-biotechnology"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "1b.replication_fork",
+      "topic": "replication_machinery",
+      "description": "A replication fork with both templates marked 5′ and 3′, for labeling the leading and lagging strands and the enzymes."
+    },
+    {
+      "id": "1b.translating_ribosome",
+      "topic": "ribosomes",
+      "description": "A ribosome with its A, P and E sites, for placing each tRNA and the growing chain."
+    },
+    {
+      "id": "1b.lac_operon_states",
+      "topic": "bacterial_gene_control",
+      "description": "The lac operon with and without lactose and glucose, for placing the repressor, CAP and RNA polymerase."
+    }
+  ]
+}

@@ -1,0 +1,726 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "category": "2A",
+  "conventions": [
+    "Membrane voltages compare the inside with the outside, so a negative value means the inside is negative."
+  ],
+  "sources": [
+    {
+      "id": "os_5-1-components-and-structure",
+      "title": "Biology 2e, 5.1 Components and Structure",
+      "url": "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+    },
+    {
+      "id": "os_5-2-passive-transport",
+      "title": "Biology 2e, 5.2 Passive Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+    },
+    {
+      "id": "os_11-4-colligative-properties",
+      "title": "Chemistry 2e, 11.4 Colligative Properties",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+    },
+    {
+      "id": "os_5-3-active-transport",
+      "title": "Biology 2e, 5.3 Active Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+    },
+    {
+      "id": "os_12-4-the-action-potential",
+      "title": "Anatomy and Physiology 2e, 12.4 The Action Potential",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+    },
+    {
+      "id": "wp_resting_potential",
+      "title": "Resting potential (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Resting_potential"
+    },
+    {
+      "id": "os_5-4-bulk-transport",
+      "title": "Biology 2e, 5.4 Bulk Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-4-bulk-transport"
+    },
+    {
+      "id": "os_4-6-connections-between-cells-and-cellular-activities",
+      "title": "Biology 2e, 4.6 Connections between Cells and Cellular Activities",
+      "url": "https://openstax.org/books/biology-2e/pages/4-6-connections-between-cells-and-cellular-activities"
+    },
+    {
+      "id": "os_4-3-eukaryotic-cells",
+      "title": "Biology 2e, 4.3 Eukaryotic Cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+    },
+    {
+      "id": "os_15-3-eukaryotic-transcription",
+      "title": "Biology 2e, 15.3 Eukaryotic Transcription",
+      "url": "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription"
+    },
+    {
+      "id": "os_15-5-ribosomes-and-protein-synthesis",
+      "title": "Biology 2e, 15.5 Ribosomes and Protein Synthesis",
+      "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+    },
+    {
+      "id": "os_3-2-the-cytoplasm-and-cellular-organelles",
+      "title": "Anatomy and Physiology 2e, 3.2 The Cytoplasm and Cellular Organelles",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-2-the-cytoplasm-and-cellular-organelles"
+    },
+    {
+      "id": "os_4-4-the-endomembrane-system-and-proteins",
+      "title": "Biology 2e, 4.4 The Endomembrane System and Proteins",
+      "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
+    },
+    {
+      "id": "os_4-5-the-cytoskeleton",
+      "title": "Biology 2e, 4.5 The Cytoskeleton",
+      "url": "https://openstax.org/books/biology-2e/pages/4-5-the-cytoskeleton"
+    },
+    {
+      "id": "wp_dynein",
+      "title": "Dynein (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Dynein"
+    },
+    {
+      "id": "os_10-2-the-cell-cycle",
+      "title": "Biology 2e, 10.2 The Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+    },
+    {
+      "id": "os_4-3-connective-tissue-supports-and-protects",
+      "title": "Anatomy and Physiology 2e, 4.3 Connective Tissue Supports and Protects",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects"
+    },
+    {
+      "id": "os_4-2-epithelial-tissue",
+      "title": "Anatomy and Physiology 2e, 4.2 Epithelial Tissue",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-2-epithelial-tissue"
+    }
+  ],
+  "cards": [
+    {
+      "id": "2a.bilayer_arrangement",
+      "topic": "membrane_lipids",
+      "kind": "reveal",
+      "prompt": "Why do phospholipids form a bilayer in water?",
+      "answer": "Their polar heads face the water on both sides, and their nonpolar tails are tucked inside, away from it.",
+      "explanation": "The nonpolar core is what stops ions and large polar molecules from slipping through.",
+      "sources": [
+        "os_5-1-components-and-structure",
+        "os_5-2-passive-transport"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.integral_vs_peripheral",
+      "topic": "plasma_membrane",
+      "kind": "reveal",
+      "prompt": "How do integral and peripheral membrane proteins differ?",
+      "answer": "Integral proteins are embedded in the bilayer, and many span it. Peripheral proteins sit on the surface, attached to integral proteins or lipid heads.",
+      "explanation": "Integral proteins have nonpolar stretches that sit among the lipid tails. They are much harder to remove without breaking up the membrane.",
+      "sources": [
+        "os_5-1-components-and-structure"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.membrane_model_name",
+      "topic": "plasma_membrane",
+      "kind": "typed",
+      "prompt": "What is the model called that describes a membrane as lipids and proteins that can drift sideways past one another?",
+      "answer": "Fluid mosaic model",
+      "accepted_answers": [
+        "Fluid mosaic model",
+        "fluid mosaic",
+        "fluid-mosaic model",
+        "fluid-mosaic",
+        "the fluid mosaic model"
+      ],
+      "explanation": "The proteins are the mosaic pieces, and the lipids they float in are the fluid.",
+      "sources": [
+        "os_5-1-components-and-structure"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.surface_sugars",
+      "topic": "plasma_membrane",
+      "kind": "typed",
+      "prompt": "On which face of the plasma membrane are its attached sugars found?",
+      "answer": "Outer",
+      "accepted_answers": [
+        "Outer",
+        "outside",
+        "outer face",
+        "the outer face",
+        "exterior",
+        "extracellular",
+        "extracellular face",
+        "external",
+        "outer surface",
+        "the outside",
+        "outer leaflet",
+        "exoplasmic",
+        "extracellular side"
+      ],
+      "explanation": "They help cells recognize one another and attach to each other. Together they are called the glycocalyx.",
+      "sources": [
+        "os_5-1-components-and-structure"
+      ]
+    },
+    {
+      "id": "2a.unsaturated_tails_and_fluidity",
+      "topic": "membrane_fluidity",
+      "kind": "reveal",
+      "prompt": "How do unsaturated fatty acid tails affect a membrane's fluidity?",
+      "answer": "They increase it. The bends at their cis double bonds keep the lipids from packing tightly.",
+      "explanation": "Some fish add more unsaturated lipids to their membranes in cold water, which keeps them from stiffening.",
+      "sources": [
+        "os_5-1-components-and-structure"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.fluidity_buffer",
+      "topic": "membrane_fluidity",
+      "kind": "typed",
+      "prompt": "Which membrane lipid limits changes in fluidity in animal cells, both when it is warm and when it is cold?",
+      "answer": "Cholesterol",
+      "accepted_answers": [
+        "Cholesterol",
+        "free cholesterol",
+        "membrane cholesterol",
+        "cholesterols"
+      ],
+      "explanation": "When warm, it holds the phospholipids in place. When cold, it keeps them from packing together.",
+      "sources": [
+        "os_5-1-components-and-structure"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.crossing_unaided",
+      "topic": "osmosis_and_diffusion",
+      "kind": "reveal",
+      "prompt": "Which kinds of molecules can cross a lipid bilayer easily without a protein?",
+      "answer": "Small nonpolar ones, such as O2 and CO2, and lipid-soluble ones, such as steroid hormones.",
+      "explanation": "Ions and larger polar molecules such as glucose need a channel or carrier. Charge is a barrier even for a tiny ion.",
+      "sources": [
+        "os_5-2-passive-transport"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.passive_with_a_protein",
+      "topic": "osmosis_and_diffusion",
+      "kind": "typed",
+      "prompt": "Glucose moves down its concentration gradient through a carrier protein, with no energy spent. What is this type of transport called?",
+      "answer": "Facilitated diffusion",
+      "accepted_answers": [
+        "Facilitated diffusion",
+        "facilitated transport",
+        "facilitated",
+        "carrier-mediated diffusion",
+        "carrier-mediated passive transport",
+        "facilitated passive transport",
+        "passive facilitated diffusion"
+      ],
+      "explanation": "Because there are only so many carriers, the rate levels off at high concentrations. Simple diffusion doesn't level off this way.",
+      "sources": [
+        "os_5-2-passive-transport"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.shrinking_cell_solution",
+      "topic": "osmosis_and_diffusion",
+      "kind": "typed",
+      "prompt": "A red blood cell shrinks when placed in a solution. What word describes that solution compared with the cell?",
+      "answer": "Hypertonic",
+      "accepted_answers": [
+        "Hypertonic",
+        "hyper-tonic",
+        "hypertonic solution",
+        "a hypertonic solution",
+        "it is hypertonic"
+      ],
+      "explanation": "The solution has more dissolved solute that can't cross the membrane, so water leaves the cell by osmosis. In a hypotonic solution, water enters and the cell can burst.",
+      "sources": [
+        "os_5-2-passive-transport"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.water_channel",
+      "topic": "osmosis_and_diffusion",
+      "kind": "typed",
+      "prompt": "What are the channel proteins that let water cross membranes rapidly?",
+      "answer": "Aquaporins",
+      "accepted_answers": [
+        "Aquaporins",
+        "aquaporin",
+        "aqp",
+        "aqps",
+        "water channels",
+        "aqua porins"
+      ],
+      "explanation": "Water still moves by osmosis. The channels only make it faster.",
+      "sources": [
+        "os_5-2-passive-transport"
+      ]
+    },
+    {
+      "id": "2a.osmotic_pressure_of_salt",
+      "topic": "osmosis_and_diffusion",
+      "kind": "reveal",
+      "prompt": "Which has the higher osmotic pressure, 0.1 M glucose or 0.1 M NaCl, and why?",
+      "answer": "NaCl, by about twice. Each unit splits into two ions, and osmotic pressure depends on the number of dissolved particles.",
+      "explanation": "The equation is Π = iMRT, where i is the number of particles per formula unit. Properties that depend only on particle number are called colligative.",
+      "sources": [
+        "os_11-4-colligative-properties"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.pump_ion_ratio",
+      "topic": "active_transport",
+      "kind": "reveal",
+      "prompt": "For each ATP it uses, how many ions of each type does the Na+/K+ pump move, and in which direction?",
+      "answer": "Three Na+ out of the cell and two K+ in.",
+      "explanation": "Both ions move against their gradients. One extra positive charge leaves each time, so the pump also makes the inside slightly more negative.",
+      "sources": [
+        "os_5-3-active-transport"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.primary_vs_secondary",
+      "topic": "active_transport",
+      "kind": "reveal",
+      "prompt": "How do primary and secondary active transport differ in their energy source?",
+      "answer": "Primary uses ATP directly. Secondary uses an ion gradient that a primary pump built.",
+      "explanation": "In the gut, for example, Na+ flowing into a cell pulls glucose in with it. Without the Na+/K+ pump, that gradient would run down.",
+      "sources": [
+        "os_5-3-active-transport"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.opposite_direction_carrier",
+      "topic": "active_transport",
+      "kind": "typed",
+      "prompt": "What is a transporter called that moves two substances in opposite directions?",
+      "answer": "Antiporter",
+      "accepted_answers": [
+        "Antiporter",
+        "antiport",
+        "anti-porter",
+        "exchanger",
+        "antiporters",
+        "an antiporter",
+        "counter-transporter",
+        "countertransporter",
+        "exchange carrier"
+      ],
+      "explanation": "One that moves both the same way is a symporter.",
+      "sources": [
+        "os_5-3-active-transport"
+      ]
+    },
+    {
+      "id": "2a.voltage_vs_ligand_gated",
+      "topic": "membrane_channels_and_potential",
+      "kind": "reveal",
+      "prompt": "What opens a voltage-gated channel, and what opens a ligand-gated channel?",
+      "answer": "A change in the voltage across the membrane opens the first. A signaling molecule binding to the channel opens the second.",
+      "explanation": "Either way, ions then flow down their electrochemical gradient without using ATP.",
+      "sources": [
+        "os_12-4-the-action-potential"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.resting_potential_ion",
+      "topic": "membrane_channels_and_potential",
+      "kind": "typed",
+      "prompt": "At rest, a typical neuron's membrane is most permeable to which ion?",
+      "answer": "K+",
+      "accepted_answers": [
+        "K+",
+        "potassium",
+        "k",
+        "k⁺",
+        "potassium ion",
+        "potassium ions",
+        "k+ ions"
+      ],
+      "explanation": "K+ leaking out leaves the inside negative, at about -70 mV. The Na+/K+ pump keeps up the K+ gradient that drives this leak.",
+      "sources": [
+        "os_12-4-the-action-potential",
+        "wp_resting_potential"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.electrochemical_gradient",
+      "topic": "membrane_channels_and_potential",
+      "kind": "reveal",
+      "prompt": "Which two forces make up the electrochemical gradient that acts on an ion?",
+      "answer": "Its concentration difference across the membrane, and the voltage across the membrane.",
+      "explanation": "At rest, both push Na+ into a cell. For K+ they oppose each other.",
+      "sources": [
+        "os_5-3-active-transport"
+      ]
+    },
+    {
+      "id": "2a.receptor_uptake_coat",
+      "topic": "vesicle_traffic",
+      "kind": "typed",
+      "prompt": "In receptor-mediated endocytosis, which protein usually coats the pit that pinches off into the cell?",
+      "answer": "Clathrin",
+      "accepted_answers": [
+        "Clathrin",
+        "clathrin coat",
+        "clathrins",
+        "clathrin protein"
+      ],
+      "explanation": "Cells take up LDL this way. When LDL receptors are faulty, cholesterol builds up in the blood.",
+      "sources": [
+        "os_5-4-bulk-transport"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.engulfing_bacteria",
+      "topic": "vesicle_traffic",
+      "kind": "typed",
+      "prompt": "A white blood cell surrounds a whole bacterium with its membrane and takes it in. What is this type of endocytosis called?",
+      "answer": "Phagocytosis",
+      "accepted_answers": [
+        "Phagocytosis",
+        "phagocytic",
+        "phagocytose",
+        "phagocytosing",
+        "cell eating"
+      ],
+      "explanation": "The vesicle then fuses with a lysosome, which digests the contents. Taking in droplets of fluid instead is called pinocytosis.",
+      "sources": [
+        "os_5-4-bulk-transport"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.release_by_fusion",
+      "topic": "vesicle_traffic",
+      "kind": "typed",
+      "prompt": "A vesicle joins the plasma membrane and empties its contents outside the cell. What is this process called?",
+      "answer": "Exocytosis",
+      "accepted_answers": [
+        "Exocytosis",
+        "exocytotic",
+        "exocytotic release",
+        "exo-cytosis",
+        "vesicle exocytosis"
+      ],
+      "explanation": "Neurons release neurotransmitters this way. The vesicle's membrane becomes part of the plasma membrane.",
+      "sources": [
+        "os_5-4-bulk-transport"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.junction_jobs",
+      "topic": "cell_junctions",
+      "kind": "reveal",
+      "prompt": "What does each junction do: tight junction, desmosome and gap junction?",
+      "answer": "Tight junctions seal the space between cells. Desmosomes hold cells firmly together. Gap junctions let ions and small molecules pass directly between cells.",
+      "explanation": "Tight junctions suit the bladder, which must not leak. Desmosomes suit skin, which stretches, and gap junctions suit heart muscle, which must contract in step.",
+      "sources": [
+        "os_4-6-connections-between-cells-and-cellular-activities"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.ribosome_assembly_site",
+      "topic": "nucleus",
+      "kind": "typed",
+      "prompt": "In which part of the nucleus is ribosomal RNA made and combined with proteins into ribosomal subunits?",
+      "answer": "Nucleolus",
+      "accepted_answers": [
+        "Nucleolus",
+        "the nucleolus",
+        "nucleoli",
+        "nucleolar region"
+      ],
+      "explanation": "The finished subunits leave through nuclear pores. The proteins themselves are made in the cytoplasm and brought in.",
+      "sources": [
+        "os_4-3-eukaryotic-cells",
+        "os_15-3-eukaryotic-transcription"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.nuclear_pore_job",
+      "topic": "nucleus",
+      "kind": "reveal",
+      "prompt": "What do nuclear pores do?",
+      "answer": "They control what passes between the nucleus and the cytoplasm. mRNA and ribosomal subunits go out, and proteins such as histones come in.",
+      "explanation": "The nuclear envelope is two membranes. The outer one is continuous with the rough ER.",
+      "sources": [
+        "os_4-3-eukaryotic-cells"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.mitochondria_bacterial_origin",
+      "topic": "mitochondria",
+      "kind": "reveal",
+      "prompt": "What evidence suggests that mitochondria came from bacteria?",
+      "answer": "They have their own DNA and ribosomes, both like those of bacteria, and they are about the size of bacteria.",
+      "explanation": "They also have two membranes, which fits a cell being engulfed. This idea is called endosymbiosis.",
+      "sources": [
+        "os_4-3-eukaryotic-cells",
+        "os_15-5-ribosomes-and-protein-synthesis"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.inner_membrane_folds",
+      "topic": "mitochondria",
+      "kind": "typed",
+      "prompt": "What are the folds of the inner mitochondrial membrane called?",
+      "answer": "Cristae",
+      "accepted_answers": [
+        "Cristae",
+        "crista",
+        "the cristae",
+        "cristæ"
+      ],
+      "explanation": "They add surface area, which makes room for more electron transport and ATP synthase proteins.",
+      "sources": [
+        "os_4-3-eukaryotic-cells"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.acidic_digestive_organelle",
+      "topic": "lysosomes_and_peroxisomes",
+      "kind": "typed",
+      "prompt": "Which organelle digests worn-out cell parts, using enzymes that work best in acid?",
+      "answer": "Lysosome",
+      "accepted_answers": [
+        "Lysosome",
+        "lysosomes",
+        "the lysosome",
+        "a lysosome"
+      ],
+      "explanation": "If one leaks, its enzymes do limited harm because the cytosol is close to neutral. Digesting the cell's own parts is called autophagy.",
+      "sources": [
+        "os_4-3-eukaryotic-cells",
+        "os_3-2-the-cytoplasm-and-cellular-organelles"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.peroxisome_jobs",
+      "topic": "lysosomes_and_peroxisomes",
+      "kind": "reveal",
+      "prompt": "Name two main jobs of peroxisomes.",
+      "answer": "Breaking down fatty acids, and detoxifying harmful substances such as alcohol.",
+      "explanation": "These reactions make hydrogen peroxide. Enzymes in the same organelle then turn it into water and oxygen.",
+      "sources": [
+        "os_4-3-eukaryotic-cells"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.secretion_route",
+      "topic": "secretory_pathway",
+      "kind": "reveal",
+      "prompt": "Trace a secreted protein from where it is made to the outside of the cell.",
+      "answer": "Rough ER, then a vesicle to the Golgi, then a vesicle to the plasma membrane, where it is released.",
+      "explanation": "The ER folds the protein and starts adding sugars. The Golgi modifies it further and sorts it.",
+      "sources": [
+        "os_4-4-the-endomembrane-system-and-proteins",
+        "os_3-2-the-cytoplasm-and-cellular-organelles"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.sorting_organelle",
+      "topic": "secretory_pathway",
+      "kind": "typed",
+      "prompt": "Which organelle modifies proteins from the ER, sorts them and ships them to their destinations?",
+      "answer": "Golgi apparatus",
+      "accepted_answers": [
+        "Golgi apparatus",
+        "golgi",
+        "golgi body",
+        "golgi complex",
+        "the golgi",
+        "golgi bodies",
+        "the golgi apparatus",
+        "golgi aparatus"
+      ],
+      "explanation": "Proteins enter at its cis face, nearer the ER, and leave from its trans face.",
+      "sources": [
+        "os_3-2-the-cytoplasm-and-cellular-organelles",
+        "os_4-4-the-endomembrane-system-and-proteins"
+      ]
+    },
+    {
+      "id": "2a.rough_vs_smooth_er",
+      "topic": "secretory_pathway",
+      "kind": "reveal",
+      "prompt": "How do the jobs of the rough ER and the smooth ER differ?",
+      "answer": "The rough ER makes proteins for membranes, secretion and some organelles. The smooth ER makes lipids and steroids, detoxifies drugs and stores calcium.",
+      "explanation": "Ribosomes on its surface give the rough ER its name. Liver cells have a lot of smooth ER for detoxification.",
+      "sources": [
+        "os_3-2-the-cytoplasm-and-cellular-organelles",
+        "os_4-4-the-endomembrane-system-and-proteins"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.three_filaments",
+      "topic": "cytoskeletal_filaments",
+      "kind": "reveal",
+      "prompt": "Match each cytoskeletal fiber to its main job: microfilaments, intermediate filaments and microtubules.",
+      "answer": "Microfilaments drive movement and changes in cell shape. Intermediate filaments give tensile strength. Microtubules act as tracks and form the mitotic spindle.",
+      "explanation": "Microfilaments are the thinnest and microtubules the thickest. Keratin is one of several intermediate filament proteins.",
+      "sources": [
+        "os_4-5-the-cytoskeleton"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.hollow_tube_protein",
+      "topic": "cytoskeletal_filaments",
+      "kind": "typed",
+      "prompt": "Which protein are microtubules made of?",
+      "answer": "Tubulin",
+      "accepted_answers": [
+        "Tubulin",
+        "tubulins",
+        "alpha and beta tubulin",
+        "alpha- and beta-tubulin",
+        "alpha tubulin and beta tubulin",
+        "α-tubulin and β-tubulin",
+        "α and β tubulin",
+        "tubulin dimers",
+        "alpha beta tubulin",
+        "tubulin heterodimers"
+      ],
+      "explanation": "It forms alpha-beta pairs that stack into a hollow tube. Some cancer drugs work by stopping microtubules from assembling or coming apart.",
+      "sources": [
+        "os_4-5-the-cytoskeleton"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.cilium_motor",
+      "topic": "cilia_and_centrioles",
+      "kind": "typed",
+      "prompt": "Which motor protein bends eukaryotic cilia and flagella?",
+      "answer": "Dynein",
+      "accepted_answers": [
+        "Dynein",
+        "dyneins",
+        "axonemal dynein",
+        "ciliary dynein",
+        "dynein arms"
+      ],
+      "explanation": "It slides neighboring pairs of microtubules past each other, using ATP. Inside is a ring of nine pairs around two single microtubules, called the 9 + 2 pattern.",
+      "sources": [
+        "os_4-5-the-cytoskeleton",
+        "wp_dynein"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.microtubule_organizer",
+      "topic": "cilia_and_centrioles",
+      "kind": "typed",
+      "prompt": "In animal cells, which structure near the nucleus organizes microtubules and contains two centrioles?",
+      "answer": "Centrosome",
+      "accepted_answers": [
+        "Centrosome",
+        "centrosomes",
+        "the centrosome",
+        "microtubule-organizing center",
+        "microtubule organizing center",
+        "microtubule-organising centre",
+        "mtoc"
+      ],
+      "explanation": "It is copied before mitosis, and the two copies move apart to form the poles of the spindle. Plant cells divide without centrioles.",
+      "sources": [
+        "os_4-5-the-cytoskeleton",
+        "os_10-2-the-cell-cycle"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.epithelial_vs_connective",
+      "topic": "epithelial_and_connective_tissue",
+      "kind": "reveal",
+      "prompt": "How do epithelial and connective tissue differ in how their cells are arranged?",
+      "answer": "Epithelial cells are packed tightly in sheets, with little material between them. Connective tissue cells are spread through a large amount of extracellular matrix.",
+      "explanation": "Epithelium covers and lines surfaces and has no blood vessels of its own. Bone, cartilage, fat and blood are all connective tissues.",
+      "sources": [
+        "os_4-3-connective-tissue-supports-and-protects",
+        "os_4-2-epithelial-tissue"
+      ],
+      "core": true
+    },
+    {
+      "id": "2a.simple_vs_stratified",
+      "topic": "epithelial_and_connective_tissue",
+      "kind": "reveal",
+      "prompt": "What do the terms simple, stratified and squamous mean for an epithelium?",
+      "answer": "Simple means one layer of cells, stratified means several layers, and squamous means flat cells.",
+      "explanation": "Thin simple squamous epithelium lets gases cross in the lungs. Thick stratified squamous epithelium protects the skin.",
+      "sources": [
+        "os_4-2-epithelial-tissue"
+      ]
+    },
+    {
+      "id": "2a.matrix_fiber_protein",
+      "topic": "epithelial_and_connective_tissue",
+      "kind": "typed",
+      "prompt": "Which protein, the most abundant in the extracellular matrix, gives tendons their strength?",
+      "answer": "Collagen",
+      "accepted_answers": [
+        "Collagen",
+        "collagens",
+        "collagen fibers",
+        "collagen fibres",
+        "type i collagen",
+        "collagen i",
+        "type 1 collagen"
+      ],
+      "explanation": "Fibroblasts secrete it. Elastin, another matrix protein, lets tissue spring back after stretching.",
+      "sources": [
+        "os_4-6-connections-between-cells-and-cellular-activities",
+        "os_4-3-connective-tissue-supports-and-protects"
+      ],
+      "core": true
+    }
+  ],
+  "drawings_needed": [
+    {
+      "id": "2a.plasma_membrane",
+      "topic": "plasma_membrane",
+      "description": "A cross-section of the plasma membrane, for labeling lipids, cholesterol, proteins and sugars."
+    },
+    {
+      "id": "2a.animal_cell",
+      "topic": "secretory_pathway",
+      "description": "An animal cell with unlabeled organelles, for naming each one and tracing a secreted protein."
+    },
+    {
+      "id": "2a.cilium_cross_section",
+      "topic": "cilia_and_centrioles",
+      "description": "A cilium cut across, for finding the outer pairs, the central pair and dynein."
+    }
+  ]
+}

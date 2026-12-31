@@ -69,7 +69,12 @@
     {"id": "wp_Riboflavin", "title": "Riboflavin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Riboflavin"},
     {"id": "wp_Turnover_number", "title": "Turnover number (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Turnover_number"},
     {"id": "wp_Ubiquitin", "title": "Ubiquitin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ubiquitin"},
-    {"id": "wp_Zymogen", "title": "Zymogen (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Zymogen"}
+    {"id": "wp_Zymogen", "title": "Zymogen (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Zymogen"},
+    {"id": "web_uw_enzyme_kinetics", "title": "Enzyme Kinetics, CHEM 452 (University of Washington)", "url": "https://faculty.washington.edu/jcv2/CHEM452_WI2023/html/enzyme_kinetics.html"},
+    {"id": "wp_Enzyme_inhibitor", "title": "Enzyme inhibitor (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Enzyme_inhibitor"},
+    {"id": "wp_Michaelis-Menten_kinetics", "title": "Michaelis-Menten kinetics (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Michaelis%E2%80%93Menten_kinetics"},
+    {"id": "wp_Mixed_inhibition", "title": "Mixed inhibition (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mixed_inhibition"},
+    {"id": "wp_Uncompetitive_inhibition", "title": "Uncompetitive inhibition (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Uncompetitive_inhibition"}
   ],
   "cards": [
     {
@@ -1013,6 +1018,67 @@
       "answer": "It activates them, turning chymotrypsinogen into chymotrypsin and procarboxypeptidase into carboxypeptidase.",
       "explanation": "Activating one enzyme therefore switches on the others, in the intestine rather than the pancreas.",
       "sources": ["os_23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"]
+    },
+    {
+      "id": "1a.km_name",
+      "topic": "enzyme_kinetics",
+      "kind": "typed",
+      "prompt": "For an enzyme that follows Michaelis-Menten kinetics, which constant is the substrate concentration that gives half the maximum rate?",
+      "answer": "Km",
+      "accepted_answers": ["Km", "Michaelis constant", "K_m", "K m", "Michaelis-Menten constant", "the Michaelis constant", "Kₘ"],
+      "explanation": "A low Km means the enzyme works well even when substrate is scarce. It is often read as high affinity, though that is only an approximation.",
+      "sources": ["os_6-5-enzymes", "wp_Michaelis-Menten_kinetics", "web_uw_enzyme_kinetics"],
+      "core": true
+    },
+    {
+      "id": "1a.vmax_name",
+      "topic": "enzyme_kinetics",
+      "kind": "typed",
+      "prompt": "What is the name for the rate an enzyme-catalyzed reaction approaches when substrate fills nearly every active site?",
+      "answer": "Vmax",
+      "accepted_answers": ["Vmax", "V_max", "V max", "maximum velocity", "maximal velocity", "maximum rate", "maximal rate", "limiting rate", "maximum speed", "max velocity", "max rate", "maximum reaction rate", "maximum reaction velocity", "maximal reaction rate", "limiting velocity"],
+      "explanation": "More substrate barely helps at this point, because the enzyme is saturated. Only more enzyme or a faster enzyme raises it.",
+      "sources": ["os_6-5-enzymes", "wp_Michaelis-Menten_kinetics", "web_uw_enzyme_kinetics"],
+      "core": true
+    },
+    {
+      "id": "1a.doubling_enzyme",
+      "topic": "enzyme_kinetics",
+      "kind": "reveal",
+      "prompt": "You double the amount of enzyme in a reaction that follows Michaelis-Menten kinetics. What happens to Vmax and to Km?",
+      "answer": "Vmax doubles, and Km stays the same.",
+      "explanation": "Vmax is the turnover number times the total enzyme, so it depends on the amount. Km is a property of the enzyme and its substrate.",
+      "sources": ["os_26-10-enzymes-and-coenzymes", "wp_Michaelis-Menten_kinetics", "web_uw_enzyme_kinetics"]
+    },
+    {
+      "id": "1a.uncompetitive_effect",
+      "topic": "enzyme_inhibition",
+      "kind": "reveal",
+      "prompt": "What does an uncompetitive inhibitor bind, and how do the apparent Km and Vmax change?",
+      "answer": "It binds only the enzyme-substrate complex, not the free enzyme. Km and Vmax both fall by the same factor.",
+      "explanation": "More substrate can't overcome it, because that only makes more of the complex it binds.",
+      "sources": ["os_6-5-enzymes", "wp_Uncompetitive_inhibition", "web_uw_enzyme_kinetics"],
+      "core": true
+    },
+    {
+      "id": "1a.mixed_effect",
+      "topic": "enzyme_inhibition",
+      "kind": "reveal",
+      "prompt": "How does a mixed inhibitor change the apparent Km and Vmax?",
+      "answer": "Vmax falls. Km rises if the inhibitor prefers the free enzyme, and falls if it prefers the enzyme-substrate complex.",
+      "explanation": "It can bind both forms, but not equally well. If it bound them equally, Km wouldn't change, and that is pure noncompetitive inhibition.",
+      "sources": ["os_6-5-enzymes", "wp_Mixed_inhibition", "web_uw_enzyme_kinetics"],
+      "core": true
+    },
+    {
+      "id": "1a.irreversible_inhibition",
+      "topic": "enzyme_inhibition",
+      "kind": "reveal",
+      "prompt": "How does an irreversible inhibitor differ from a reversible one?",
+      "answer": "It inactivates the enzyme for good, usually through a covalent bond, so washing away the free inhibitor doesn't restore activity.",
+      "explanation": "A cell usually has to make new enzyme to recover. Aspirin acts this way on cyclooxygenase.",
+      "sources": ["os_6-5-enzymes", "wp_Enzyme_inhibitor", "web_uw_enzyme_kinetics"],
+      "core": true
     }
   ],
   "drawings_needed": [
