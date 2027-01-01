@@ -12,6 +12,7 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Student app, version 0.1.3 | Today, Tutor, Recall and Progress work. Runs on both iPads with live ChatGPT. | [App](../ios/README.md), [design notes](design/README.md) |
 | Core logic and storage | Used by the app; tested on macOS and in the simulator | [Package](../Packages/DendriteCore) |
 | Amino acid deck | 20 structures and 40 code cards. Fact-checked, but stays "pending human review" until the student has used it. | [Deck](../curriculum/amino_acids.json), [drawings](../curriculum/amino_acid_structures.json), [review sheet](../curriculum/amino_acids_review.md) |
+| Functional group deck | 35 groups, 22 of them core, and 15 molecules, with drawings and the package loader. Not in the app yet, and waiting for a blind check. | [Review sheet and answer rule](../curriculum/functional_groups_review.md), [deck](../curriculum/functional_groups.json) |
 | Operon exercise | Six offline questions in Today and Tutor. Fact-checked, but stays "pending human review" until a person has reviewed it. | [Review sheet](operons-review.md) |
 | Practice exam calendar | The student adds exams, and gets up to three goals before the next one: missed questions, a weak topic, due fact cards, lessons and amino acids. Opens from Today. Tried in the simulator only. | [Goal rules](learning.md#goals-before-a-practice-exam) |
 | Exam mistake log | From an exam’s own day, the student logs each missed question: section, topic, reason and an optional note. Tried in the simulator only. | [Rules](learning.md#mistakes-on-a-practice-exam) |
@@ -87,11 +88,12 @@ Then check that everything runs, from the repo root:
 ```sh
 python3 fixtures/check.py
 python3 fixtures/check_amino_acids.py
+python3 fixtures/check_functional_groups.py
 python3 fixtures/check_cards.py
 cd ios && ./test.sh
 ```
 
-Expect all three checks and every package and app test to pass. No test contacts OpenAI.
+Expect all four checks and every package and app test to pass. No test contacts OpenAI.
 
 ## Suggested skills
 

@@ -166,6 +166,7 @@ public enum DeckError: Error, Equatable {
     case unsupportedVersion
     case missingStructure(String)
     case unknownAminoAcid(String)
+    case unknownFunctionalGroup(String)
 }
 
 /// A drawing at pH 7.4. One unit is one bond length and y points down.
@@ -189,6 +190,22 @@ public struct MolecularStructure: Hashable, Sendable {
     }
     public let atoms: [Atom]
     public let bonds: [Bond]
+
+    /// A renderer that draws only single and double bonds would show the wrong molecule.
+    public var hasTripleBond: Bool { bonds.contains { $0.order == 3 } }
+
+    /// The same drawing with only these atoms highlighted, and the bonds within each set.
+    func highlighting(_ sets: [Set<Int>]) -> MolecularStructure {
+        MolecularStructure(
+            atoms: atoms.enumerated().map { index, atom in
+                Atom(element: atom.element, x: atom.x, y: atom.y, charge: atom.charge, hydrogens: atom.hydrogens,
+                     sideChain: sets.contains { $0.contains(index) })
+            },
+            bonds: bonds.map { bond in
+                Bond(from: bond.from, to: bond.to, order: bond.order, stereo: bond.stereo,
+                     sideChain: sets.contains { $0.contains(bond.from) && $0.contains(bond.to) })
+            })
+    }
 }
 
 private struct DeckFile: Decodable {
@@ -212,7 +229,8 @@ private struct DeckFile: Decodable {
     let contrasts: [Contrast]
 }
 
-private struct StructureFile: Decodable {
+/// Drawings made by a script in `curriculum/`.
+struct StructureFile: Decodable {
     struct Drawing: Decodable {
         let id: String
         let atoms: [MolecularStructure.Atom]
