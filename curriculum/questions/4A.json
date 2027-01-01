@@ -217,6 +217,11 @@
       "id": "os_phys_17_3",
       "title": "College Physics 2e, 17.3 Sound Intensity and Sound Level",
       "url": "https://openstax.org/books/college-physics-2e/pages/17-3-sound-intensity-and-sound-level"
+    },
+    {
+      "id": "os_phys_17_2",
+      "title": "College Physics 2e, 17.2 Speed of Sound, Frequency, and Wavelength",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength"
     }
   ],
   "questions": [
@@ -1332,6 +1337,558 @@
         "os_phys_18_5",
         "os_phys_17_3",
         "os_phys_16_11"
+      ]
+    },
+    {
+      "id": "4a.q.speed_at_the_top",
+      "topic": "motion",
+      "subtopic": "Projectile motion",
+      "prompt": "A frog leaps from level ground. It reaches the top of its path 0.80 s later, where it is moving at 6.0 m/s. Air resistance is negligible. How fast was it moving as it left the ground? (g = 10 m/s²)",
+      "options": {
+        "a": "6.0 m/s",
+        "b": "8.0 m/s",
+        "c": "10 m/s",
+        "d": "14 m/s"
+      },
+      "key": "c",
+      "hint": "At the top only one part of the velocity is left. What does the time tell you about the other part?",
+      "explanation": "At the top the vertical velocity is zero, so 6.0 m/s is the horizontal part, which never changes. Gravity took 0.80 s to remove the vertical part, so that part started at 10 × 0.80 = 8.0 m/s. The two parts are perpendicular: √(6.0² + 8.0²) = 10 m/s. Adding them directly gives 14 m/s, which would be right only if they pointed the same way.",
+      "sources": [
+        "os_phys_3_4"
+      ]
+    },
+    {
+      "id": "4a.q.velocity_lines_that_cross",
+      "topic": "motion",
+      "subtopic": "Velocity-time graphs",
+      "prompt": "Two cyclists start side by side at time zero on a straight road. On a graph of velocity against time, A’s line is flat and B’s line rises steadily from zero. The lines cross at 4.0 s. When are the cyclists side by side again?",
+      "options": {
+        "a": "2.0 s",
+        "b": "4.0 s",
+        "c": "6.0 s",
+        "d": "8.0 s"
+      },
+      "key": "d",
+      "hint": "On this kind of graph, what does the height of a line show, and what shows the distance covered?",
+      "explanation": "The lines cross when the velocities are equal. Distance is the area under each line. At 4.0 s, B’s triangle has only half the area of A’s rectangle, so B is behind. B’s average velocity is half its current velocity, so B catches up when its velocity is twice A’s. That takes twice as long, 8.0 s. Crossing lines mean side by side only on a graph of position.",
+      "sources": [
+        "os_phys_2_8",
+        "os_phys_2_5"
+      ]
+    },
+    {
+      "id": "4a.q.ferry_there_and_back",
+      "topic": "motion",
+      "subtopic": "Average velocity and speed",
+      "prompt": "A ferry crosses a lake at 12 km/h and comes straight back along the same line at 6 km/h. It doesn’t wait on the other side. What is its average speed for the round trip?",
+      "options": {
+        "a": "0 km/h",
+        "b": "8 km/h",
+        "c": "9 km/h",
+        "d": "18 km/h"
+      },
+      "key": "b",
+      "hint": "Pick an easy width for the lake. How long does each crossing take?",
+      "explanation": "Suppose the lake is 12 km wide. The ferry takes 1 h to cross and 2 h to return, so it covers 24 km in 3 h, or 8 km/h. The value 9 km/h gives both speeds equal weight, but the ferry spends twice as long at the lower one. Its average velocity is zero, because it ends where it began. Its average speed isn’t.",
+      "sources": [
+        "os_phys_2_3"
+      ]
+    },
+    {
+      "id": "4a.q.second_leg_of_the_trip",
+      "topic": "motion",
+      "subtopic": "Adding vectors",
+      "prompt": "A cleaning robot must end up 5.0 m north of its starting point. It first rolls 12 m straight east. How far must it then roll, in a straight line, to reach its target?",
+      "options": {
+        "a": "7.0 m",
+        "b": "12 m",
+        "c": "13 m",
+        "d": "17 m"
+      },
+      "key": "c",
+      "hint": "Draw the start, the place the robot is now and the target. What shape do they make?",
+      "explanation": "The robot is 12 m east of the start, and the target is 5.0 m north of the start. So it must go 12 m west and 5.0 m north. Those parts are perpendicular, and the straight path is √(12² + 5.0²) = 13 m. Adding gives 17 m, the length of a route with a corner. Subtracting gives 7.0 m, which would need both moves to lie along one line.",
+      "sources": [
+        "os_phys_3_2"
+      ]
+    },
+    {
+      "id": "4a.q.positions_every_second",
+      "topic": "motion",
+      "subtopic": "Constant acceleration",
+      "prompt": "A cart moves along a straight track with constant acceleration. Its position is 10 m at 0 s, 16 m at 1 s, 20 m at 2 s and 22 m at 3 s. Where is it at 5 s?",
+      "options": {
+        "a": "20 m",
+        "b": "22 m",
+        "c": "24 m",
+        "d": "26 m"
+      },
+      "key": "a",
+      "hint": "How far does the cart move in each second? What is the pattern in those numbers?",
+      "explanation": "In the first three seconds the cart moves 6, 4 and 2 m. Each step is 2 m smaller than the last, as constant acceleration requires. The next two steps are 0 and −2 m, so the cart is at 22 m at 4 s and back at 20 m at 5 s. It stops for an instant at 3.5 s and then returns. Its acceleration never changes. It only looks as if the cart is coming to rest.",
+      "sources": [
+        "os_phys_2_4",
+        "os_phys_2_5"
+      ]
+    },
+    {
+      "id": "4a.q.partner_of_the_weight",
+      "topic": "forces",
+      "subtopic": "Newton's third law",
+      "prompt": "A book that weighs 10 N lies on a table. A hand presses straight down on it with 5 N. By Newton’s third law, which force is paired with Earth’s 10 N pull on the book?",
+      "options": {
+        "a": "The book’s 15 N push down on the table",
+        "b": "The table’s 15 N push up on the book",
+        "c": "The hand’s 5 N push down on the book",
+        "d": "The book’s 10 N pull up on Earth"
+      },
+      "key": "d",
+      "hint": "Describe the force as “X pulls Y”. What do you get when you swap X and Y?",
+      "explanation": "The force is Earth pulling the book down with 10 N, so its partner is the book pulling Earth up with 10 N. A pair always involves the same two objects and the same kind of force. The table’s push does keep the book at rest, but it acts on the book, as Earth’s pull does, and here it isn’t even the same size. Its own partner is the book’s push on the table.",
+      "sources": [
+        "os_phys_4_4"
+      ]
+    },
+    {
+      "id": "4a.q.down_then_up_the_ramp",
+      "topic": "forces",
+      "subtopic": "Forces on an incline",
+      "prompt": "A 50 N block slides down a ramp at constant speed. The ramp’s angle θ has sin θ = 0.60 and cos θ = 0.80. How hard must someone pull, parallel to the ramp, to drag the same block up it at constant speed?",
+      "options": {
+        "a": "30 N",
+        "b": "40 N",
+        "c": "60 N",
+        "d": "70 N"
+      },
+      "key": "c",
+      "hint": "Use the slide down to find the friction. Which way does friction point when the block moves up instead?",
+      "explanation": "Sliding down at constant speed, friction balances the part of the weight along the ramp: 50 × 0.60 = 30 N, pointing uphill. Going up, friction has the same size but points downhill, and so does that part of the weight. The pull must balance both, 30 + 30 = 60 N. A pull of 30 N would cover the weight but forget that friction now works against it.",
+      "sources": [
+        "os_phys_5_1"
+      ]
+    },
+    {
+      "id": "4a.q.over_the_hilltop",
+      "topic": "forces",
+      "subtopic": "Circular motion",
+      "prompt": "A 1,000 kg car drives over the top of a round hill at 10 m/s. The road there curves like part of a circle with a radius of 40 m. How hard does the road push up on the car at the top? (g = 10 m/s²)",
+      "options": {
+        "a": "2,500 N",
+        "b": "7,500 N",
+        "c": "10,000 N",
+        "d": "12,500 N"
+      },
+      "key": "b",
+      "hint": "Which way must the net force point for the car to follow the curve? Which of the two vertical forces must be larger?",
+      "explanation": "To follow the curve, the car needs a net force of mv²/r = 1,000 × 10² ÷ 40 = 2,500 N toward the center, which is straight down. Its weight is 10,000 N down, so the road pushes up with only 10,000 − 2,500 = 7,500 N. A push equal to the weight would leave no net force, and the car would go straight on. The value 12,500 N fits the bottom of a dip.",
+      "sources": [
+        "os_phys_6_3"
+      ]
+    },
+    {
+      "id": "4a.q.weight_on_a_big_planet",
+      "topic": "forces",
+      "subtopic": "Gravitation",
+      "prompt": "A planet has 8 times the mass of Earth and twice its radius. An astronaut with equipment weighs 1,000 N on Earth. How much would they weigh on the planet’s surface?",
+      "options": {
+        "a": "2,000 N",
+        "b": "4,000 N",
+        "c": "8,000 N",
+        "d": "16,000 N"
+      },
+      "key": "a",
+      "hint": "Two things change the pull. Which one enters the law of gravity squared?",
+      "explanation": "The pull is proportional to the planet’s mass and falls with the square of the distance to its center. That gives 8 ÷ 2² = 2 times the weight on Earth, or 2,000 N. Dividing by 2 instead of 2² gives 4,000 N. The value 8,000 N uses the mass alone and forgets that the surface is farther from the center. Multiplying by the radius gives 16,000 N.",
+      "sources": [
+        "os_phys_6_5"
+      ]
+    },
+    {
+      "id": "4a.q.walking_on_a_raft",
+      "topic": "forces",
+      "subtopic": "Center of mass",
+      "prompt": "A 40 kg child stands on an 80 kg raft that is at rest on still water. Resistance from the water is negligible. The child walks 3.0 m toward the front of the raft, measured along the raft, and stops. How far does the raft move through the water?",
+      "options": {
+        "a": "0 m",
+        "b": "1.0 m",
+        "c": "1.5 m",
+        "d": "3.0 m"
+      },
+      "key": "b",
+      "hint": "No outside force pushes the child and raft sideways. What does that say about their shared center of mass?",
+      "explanation": "With no outside horizontal force, the center of mass stays where it is. If the raft moves back by x, the child moves forward by 3.0 − x. The two shifts must balance: 40(3.0 − x) = 80x, so x = 1.0 m. The value 1.5 m forgets that the 3.0 m is measured along a raft that is moving too.",
+      "sources": [
+        "os_phys_6_5"
+      ]
+    },
+    {
+      "id": "4a.q.one_cord_level",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Tension in angled cables",
+      "prompt": "A 60 N lamp hangs at rest from a ring. One cord pulls the ring straight to the left, and is level. The other goes up to the right at an angle θ above the horizontal, with sin θ = 0.60 and cos θ = 0.80. What is the tension in the level cord?",
+      "options": {
+        "a": "45 N",
+        "b": "60 N",
+        "c": "80 N",
+        "d": "100 N"
+      },
+      "key": "c",
+      "hint": "Only one of the two cords can hold the lamp up. Start with that one.",
+      "explanation": "The level cord can’t pull up, so the vertical part of the other cord’s tension must carry the whole lamp: T × 0.60 = 60 N, so T = 100 N. Its horizontal part, 100 × 0.80 = 80 N, must be balanced by the level cord. The value 45 N comes from turning the ratio around, as 60 × 0.60 ÷ 0.80.",
+      "sources": [
+        "os_phys_4_5",
+        "os_phys_9_1"
+      ]
+    },
+    {
+      "id": "4a.q.beam_weighed_by_a_bucket",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Balancing torques",
+      "prompt": "A uniform beam 4.0 m long rests on a single support 0.50 m from its left end. It balances when a 90 N bucket hangs from the left end. How much does the beam weigh?",
+      "options": {
+        "a": "30 N",
+        "b": "45 N",
+        "c": "90 N",
+        "d": "270 N"
+      },
+      "key": "a",
+      "hint": "Where does the weight of a uniform beam act, and how far is that point from the support?",
+      "explanation": "The beam’s weight acts at its middle, 2.0 m from the left end, which is 1.5 m to the right of the support. The bucket is 0.50 m to the left. The torques must match: 90 × 0.50 = W × 1.5, so W = 30 N. Equal weights would balance only at equal distances. The value 270 N turns the ratio of the distances upside down.",
+      "sources": [
+        "os_phys_9_4",
+        "os_phys_9_2"
+      ]
+    },
+    {
+      "id": "4a.q.cable_on_a_level_boom",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Torque and angle",
+      "prompt": "A light, level boom is hinged to a wall. A 100 N load hangs from it 3.0 m from the hinge. A cable is attached to the boom 2.0 m from the hinge and makes an angle of 30° with the boom. What is the tension in the cable? (sin 30° = 0.50, cos 30° = 0.87)",
+      "options": {
+        "a": "75 N",
+        "b": "100 N",
+        "c": "150 N",
+        "d": "300 N"
+      },
+      "key": "d",
+      "hint": "Set the turning effects about the hinge equal. Does the whole pull of the cable help to turn the boom?",
+      "explanation": "The load’s torque about the hinge is 100 × 3.0 = 300 N·m. Only the part of the tension perpendicular to the boom turns it, so 300 = T × 2.0 × 0.50 and T = 300 N. The value 150 N treats the cable as if it pulled straight up. Most of this cable’s pull runs along the boom, toward the hinge, so the tension has to be much larger.",
+      "sources": [
+        "os_phys_9_2",
+        "os_phys_9_4"
+      ]
+    },
+    {
+      "id": "4a.q.tractor_on_a_side_slope",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Stability",
+      "prompt": "A tractor’s left and right wheels touch the ground 1.8 m apart. Its center of gravity is midway between them and 1.2 m above the ground. It is driven sideways along steeper and steeper slopes and doesn’t slide. It starts to tip when the slope rises by how much for each 1.0 m measured horizontally?",
+      "options": {
+        "a": "0.60 m",
+        "b": "0.75 m",
+        "c": "1.3 m",
+        "d": "1.5 m"
+      },
+      "key": "b",
+      "hint": "At the tipping point, which spot on the ground lies straight below the center of gravity?",
+      "explanation": "The tractor tips once its center of gravity is no longer above its base. At the limit it is straight above the lower wheels. Measured in the tractor’s own frame, that wheel is 0.90 m to the side and 1.2 m down, so the slope is 0.90 ÷ 1.2 = 0.75 m for each 1.0 m. The value 1.5 m uses the whole width instead of half. The weight doesn’t matter, only where it acts.",
+      "sources": [
+        "os_phys_9_3"
+      ]
+    },
+    {
+      "id": "4a.q.pushes_on_an_icy_rod",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Two conditions for equilibrium",
+      "prompt": "A 2.0 m rod lies on smooth ice, pointing east. One person pushes its west end north with 6 N, and another pushes its east end south with 6 N. Which added pushes would keep the rod at rest?",
+      "options": {
+        "a": "A single push of 12 N north on the middle of the rod",
+        "b": "6 N south and 6 N north, 0.5 m west and east of the middle",
+        "c": "A single push of 12 N south on the middle of the rod",
+        "d": "12 N south and 12 N north, 0.5 m west and east of the middle"
+      },
+      "key": "d",
+      "hint": "Is the net force on the rod zero already? What still needs to be canceled, and can one push do that without adding a net force?",
+      "explanation": "The two pushes already add to zero force, but both turn the rod the same way, with a total torque of 6 × 1.0 + 6 × 1.0 = 12 N·m. What is added must have no net force and turn the rod the other way with 12 N·m. Two 12 N pushes 0.5 m from the middle do that: 12 × 0.5 + 12 × 0.5. Any single push would leave a net force, and the 6 N pair gives only 6 N·m.",
+      "sources": [
+        "os_phys_9_2",
+        "os_phys_9_4"
+      ]
+    },
+    {
+      "id": "4a.q.four_meters_of_rope",
+      "topic": "work",
+      "subtopic": "Mechanical advantage",
+      "prompt": "With a certain set of pulleys, 4.0 m of rope must be pulled out for every 1.0 m the load rises. Friction and the weight of the pulleys are negligible. A 600 N load is raised 0.50 m at a steady speed. What force is needed on the rope, and how much work does the person do?",
+      "options": {
+        "a": "600 N and 300 J",
+        "b": "150 N and 300 J",
+        "c": "150 N and 75 J",
+        "d": "600 N and 1,200 J"
+      },
+      "key": "b",
+      "hint": "Without friction, the work put in equals the work done on the load. Over what distance is the rope pulled?",
+      "explanation": "The load gains 600 × 0.50 = 300 J, and with no losses the person supplies exactly that. The rope moves 4.0 × 0.50 = 2.0 m, so the force is 300 ÷ 2.0 = 150 N. The value 75 J multiplies the small force by the load’s distance instead of the rope’s. The pulleys make the job easier by spreading the same work over a longer pull.",
+      "sources": [
+        "os_phys_9_5"
+      ]
+    },
+    {
+      "id": "4a.q.up_the_ramp_and_back",
+      "topic": "work",
+      "subtopic": "Conservative and nonconservative forces",
+      "prompt": "A 30 N box is dragged 5.0 m up a ramp, rising 2.0 m, and then slides back down the same way to where it started. Kinetic friction is 10 N throughout. For the whole round trip, how much work do gravity and friction do on the box?",
+      "options": {
+        "a": "Gravity 0 J, friction −100 J",
+        "b": "Gravity 0 J, friction 0 J",
+        "c": "Gravity −60 J, friction −50 J",
+        "d": "Gravity −120 J, friction −100 J"
+      },
+      "key": "a",
+      "hint": "Take the trip in two halves. For each force, does the sign of its work change on the way back?",
+      "explanation": "Gravity does −60 J on the way up and +60 J on the way down, which adds to zero. Friction always points against the motion, so it does −50 J each way, −100 J in all. Friction’s direction does reverse, but so does the motion, so its work stays negative and doesn’t cancel. This is what separates a conservative force from a nonconservative one.",
+      "sources": [
+        "os_phys_7_5",
+        "os_phys_7_4"
+      ]
+    },
+    {
+      "id": "4a.q.push_then_drag",
+      "topic": "work",
+      "subtopic": "Force-distance graphs",
+      "prompt": "A cart starts from rest on a straight track. A graph of the net force on it against distance shows +12 N for the first 3.0 m and −4.0 N after that. How far from its starting point does the cart first stop?",
+      "options": {
+        "a": "6.0 m",
+        "b": "9.0 m",
+        "c": "12 m",
+        "d": "36 m"
+      },
+      "key": "c",
+      "hint": "What does the area between the line and the axis tell you? When has the cart lost everything it gained?",
+      "explanation": "The area for the first part is 12 × 3.0 = 36 J, which becomes kinetic energy. The cart stops when the negative area cancels it: 4.0 × d = 36 J, so d = 9.0 m. That distance is counted from the 3.0 m mark, so the cart stops 3.0 + 9.0 = 12 m from the start. It doesn’t stop when the force changes sign. It is fastest there.",
+      "sources": [
+        "os_phys_7_2"
+      ]
+    },
+    {
+      "id": "4a.q.same_energy_same_brakes",
+      "topic": "work",
+      "subtopic": "Work done in stopping",
+      "prompt": "A 1.0 kg cart and a 4.0 kg cart roll along a level track with the same kinetic energy. The same constant braking force then acts on each until it stops. How do their stopping distances and times compare?",
+      "options": {
+        "a": "The distances and the times are equal for both carts",
+        "b": "The distances are equal, and the 4.0 kg cart takes longer",
+        "c": "The 4.0 kg cart goes farther, and the times are equal",
+        "d": "The 4.0 kg cart goes farther, and it takes longer"
+      },
+      "key": "b",
+      "hint": "Work is force times distance. Settle the distances with that, and then compare how fast the carts are moving.",
+      "explanation": "Each cart loses the same kinetic energy to the same force, so the work and the distance must be the same. With four times the mass, the heavy cart has the same energy at half the speed. It covers the same distance at half the average speed, so it takes twice as long. The heavier cart does seem harder to stop, but it starts out slower.",
+      "sources": [
+        "os_phys_7_2",
+        "os_phys_7_1"
+      ]
+    },
+    {
+      "id": "4a.q.leash_pulls_back",
+      "topic": "work",
+      "subtopic": "Force at an angle",
+      "prompt": "A person walks 10 m east. Their dog lags behind, and the leash pulls on the person with 20 N. The angle between that pull and the direction of walking is 120°. How much work does the leash do on the person? (sin 120° = 0.87, cos 120° = −0.50)",
+      "options": {
+        "a": "−200 J",
+        "b": "−170 J",
+        "c": "−100 J",
+        "d": "+100 J"
+      },
+      "key": "c",
+      "hint": "Does the leash help the person along or hold them back? Only the part of the pull along the path counts.",
+      "explanation": "Work is Fd cos θ = 20 × 10 × (−0.50) = −100 J. It is negative because part of the pull points against the motion, so the leash takes energy from the person. The value −200 J would need a pull straight backward. The sine gives the part of the pull sideways to the path, and that part does no work.",
+      "sources": [
+        "os_phys_7_1"
+      ]
+    },
+    {
+      "id": "4a.q.heavier_ball_deeper_squeeze",
+      "topic": "mechanical_energy",
+      "subtopic": "Spring energy",
+      "prompt": "A toy launcher’s spring shoots a ball straight up to a height h above its starting point. The spring is then squeezed twice as far, and a ball with twice the mass is used. Air resistance is negligible, and h is much larger than the squeeze. How high does the second ball go?",
+      "options": {
+        "a": "h",
+        "b": "2h",
+        "c": "4h",
+        "d": "8h"
+      },
+      "key": "b",
+      "hint": "How does the spring’s energy depend on the squeeze? Then share that energy over the new weight.",
+      "explanation": "The spring’s energy is ½kx², so twice the squeeze stores 4 times the energy. At the top that energy has become mgh. Twice the mass needs twice the energy for each meter, so the ball rises 4 ÷ 2 = 2 times as high. The answer h treats the energy as doubling along with the mass, and 4h leaves the heavier ball out.",
+      "sources": [
+        "os_phys_7_4"
+      ]
+    },
+    {
+      "id": "4a.q.never_at_rest_at_the_top",
+      "topic": "mechanical_energy",
+      "subtopic": "Conservation of mechanical energy",
+      "prompt": "A ball is thrown at an angle from level ground at 13 m/s. At the top of its path it is still moving, at 5.0 m/s. Air resistance is negligible. How high is the top above the ground? (g = 10 m/s²)",
+      "options": {
+        "a": "1.3 m",
+        "b": "3.2 m",
+        "c": "7.2 m",
+        "d": "8.5 m"
+      },
+      "key": "c",
+      "hint": "Write the energy at the bottom and at the top. Is all of the kinetic energy gone at the top?",
+      "explanation": "Per kilogram, the ball starts with ½ × 13² = 84.5 J and still has ½ × 5.0² = 12.5 J at the top. The other 72 J lifted it, so h = 72 ÷ 10 = 7.2 m. Using all of the starting energy gives 8.5 m, which fits a ball thrown straight up. Subtracting the speeds before squaring gives 3.2 m, but kinetic energy depends on each speed squared.",
+      "sources": [
+        "os_phys_7_4",
+        "os_phys_7_3"
+      ]
+    },
+    {
+      "id": "4a.q.slide_then_rough_floor",
+      "topic": "mechanical_energy",
+      "subtopic": "Energy lost to friction",
+      "prompt": "A block starts from rest and slides down a smooth, frictionless chute, dropping 2.0 m. It then slides across a rough level floor, where the coefficient of kinetic friction is 0.25, until it stops. How far does it slide on the floor?",
+      "options": {
+        "a": "0.50 m",
+        "b": "2.0 m",
+        "c": "4.0 m",
+        "d": "8.0 m"
+      },
+      "key": "d",
+      "hint": "Friction turns all of the energy gained on the way down into thermal energy. Does the block’s mass matter?",
+      "explanation": "The block gains mgh on the chute, and friction removes μmg for each meter of floor. Setting mgh = μmgd, the mass and g cancel, so d = h ÷ μ = 2.0 ÷ 0.25 = 8.0 m. Multiplying by μ gives 0.50 m, but a slippery floor should let the block go farther, not less far. The energy isn’t destroyed: the block and floor end up slightly warmer.",
+      "sources": [
+        "os_phys_7_5",
+        "os_phys_7_6"
+      ]
+    },
+    {
+      "id": "4a.q.stone_in_a_well",
+      "topic": "mechanical_energy",
+      "subtopic": "Reference level for potential energy",
+      "prompt": "A 2.0 kg stone is dropped from rest at the top of a well. Potential energy is taken to be zero at the top. Air resistance is negligible. What are its potential, kinetic and total mechanical energies when it has fallen 5.0 m? (g = 10 m/s²)",
+      "options": {
+        "a": "Potential −100 J, kinetic +200 J, total +100 J",
+        "b": "Potential 0 J, kinetic +100 J, total +100 J",
+        "c": "Potential −100 J, kinetic +100 J, total 0 J",
+        "d": "Potential +100 J, kinetic −100 J, total 0 J"
+      },
+      "key": "c",
+      "hint": "What was the total at the moment of release? Can any of these energies be negative?",
+      "explanation": "At the top the stone has no kinetic energy, and its potential energy is zero by choice, so the total is 0 and stays 0. After falling 5.0 m its potential energy is −(2.0 × 10 × 5.0) = −100 J, so its kinetic energy is +100 J. Negative potential energy only means that the stone is below the level chosen as zero. Kinetic energy can’t be negative.",
+      "sources": [
+        "os_phys_7_3"
+      ]
+    },
+    {
+      "id": "4a.q.motor_with_losses",
+      "topic": "mechanical_energy",
+      "subtopic": "Power and efficiency",
+      "prompt": "An electric motor takes in 600 W and is 75% efficient. It lifts a 150 N load straight up. What is the fastest steady speed at which it can lift the load?",
+      "options": {
+        "a": "0.33 m/s",
+        "b": "3.0 m/s",
+        "c": "4.0 m/s",
+        "d": "5.3 m/s"
+      },
+      "key": "b",
+      "hint": "How much of the input power reaches the load? Then relate that power to force and speed.",
+      "explanation": "The useful power is 0.75 × 600 = 450 W. At steady speed the motor pulls up with 150 N, and power is force times speed, so the speed is 450 ÷ 150 = 3.0 m/s. The value 4.0 m/s uses all of the input power, as if nothing were lost. Dividing by the efficiency instead of multiplying gives 5.3 m/s, which would be more power out than in.",
+      "sources": [
+        "os_phys_7_6",
+        "os_phys_7_7"
+      ]
+    },
+    {
+      "id": "4a.q.three_loops_on_a_rope",
+      "topic": "waves_basics",
+      "subtopic": "Standing waves",
+      "prompt": "A 1.2 m rope is fixed at both ends. Shaken at 60 Hz, it forms a standing wave with three loops of equal length. How fast do waves travel along the rope?",
+      "options": {
+        "a": "24 m/s",
+        "b": "48 m/s",
+        "c": "72 m/s",
+        "d": "140 m/s"
+      },
+      "key": "b",
+      "hint": "What fraction of a wavelength is one loop, from one still point to the next?",
+      "explanation": "Each loop is 1.2 ÷ 3 = 0.40 m long. A loop reaches from one node to the next, which is half a wavelength, so the wavelength is 0.80 m. The speed is 60 × 0.80 = 48 m/s. Taking one loop as a whole wavelength gives 24 m/s. Taking the whole rope as one wavelength gives 72 m/s.",
+      "sources": [
+        "os_phys_16_10"
+      ]
+    },
+    {
+      "id": "4a.q.crest_and_knot",
+      "topic": "waves_basics",
+      "subtopic": "Motion of the medium",
+      "prompt": "A steady wave travels along a string at 3.0 m/s. Its amplitude is 2.0 cm and its frequency is 5.0 Hz. A small knot is tied in the string. In 1.0 s, how far does a crest travel, and how long is the path that the knot covers?",
+      "options": {
+        "a": "The crest 40 cm, the knot 40 cm",
+        "b": "The crest 3.0 m, the knot 10 cm",
+        "c": "The crest 3.0 m, the knot 3.0 m",
+        "d": "The crest 3.0 m, the knot 40 cm"
+      },
+      "key": "d",
+      "hint": "The crest moves along the string, but the knot doesn’t. How far does the knot go in one full cycle?",
+      "explanation": "The crest moves at the wave’s speed, so it travels 3.0 m. The knot only moves up and down. In each cycle it goes up 2.0 cm, back, down 2.0 cm and back, 8.0 cm in all, and in 1.0 s it makes 5 cycles: 40 cm. Counting only one amplitude per cycle gives 10 cm. The knot isn’t carried along, because a wave moves energy, not the string.",
+      "sources": [
+        "os_phys_16_9"
+      ]
+    },
+    {
+      "id": "4a.q.where_at_one_and_a_quarter",
+      "topic": "waves_basics",
+      "subtopic": "Simple harmonic motion",
+      "prompt": "A block on a spring slides back and forth on a smooth surface with a period of 2.0 s. At time zero it is let go from rest at the left end of its path. Where is it at 1.25 s, and which way is it moving?",
+      "options": {
+        "a": "Right of center, moving right",
+        "b": "Left of center, moving left",
+        "c": "Right of center, moving left",
+        "d": "Left of center, moving right"
+      },
+      "key": "c",
+      "hint": "Mark the times when the block passes the center and when it reaches each end.",
+      "explanation": "The block passes the center at 0.50 s, reaches the right end at 1.0 s, and passes the center again at 1.5 s, now moving left. So at 1.25 s it is between the right end and the center, on its way back. Its path is 4 stages that each take a quarter of the period. At 1.25 s it has used up a bit more than half of a cycle.",
+      "sources": [
+        "os_phys_16_3"
+      ]
+    },
+    {
+      "id": "4a.q.light_rope_heavy_rope",
+      "topic": "waves_basics",
+      "subtopic": "Speed, frequency and wavelength",
+      "prompt": "A light rope is tied to a heavier rope. Waves are sent along the light rope and pass into the heavier one, where they travel half as fast. How do the waves in the heavier rope compare with those in the light rope?",
+      "options": {
+        "a": "Same frequency, half the wavelength",
+        "b": "Half the frequency, half the wavelength",
+        "c": "Same frequency, twice the wavelength",
+        "d": "Half the frequency, same wavelength"
+      },
+      "key": "a",
+      "hint": "Think about the knot where the ropes meet. How often must it go up and down for each rope?",
+      "explanation": "The knot belongs to both ropes, so it drives the heavier rope at the same rate as the light rope shakes it. The frequency stays the same. Since speed is frequency times wavelength, half the speed means half the wavelength: each crest has moved only half as far when the next one starts. The source sets the frequency, and the material sets the speed.",
+      "sources": [
+        "os_phys_17_2"
+      ]
+    },
+    {
+      "id": "4a.q.loud_spot_quiet_spot",
+      "topic": "waves_basics",
+      "subtopic": "Intensity and amplitude",
+      "prompt": "Two waves have the same frequency. At every point near a wall, the first has 3 times the amplitude of the second. At point P they arrive exactly in step, and at point Q exactly out of step. What is the ratio of the intensity at P to the intensity at Q?",
+      "options": {
+        "a": "2",
+        "b": "4",
+        "c": "9",
+        "d": "16"
+      },
+      "key": "b",
+      "hint": "Combine the waves first, at each point. Only then turn amplitude into intensity.",
+      "explanation": "Call the amplitudes 3 and 1. In step they add to 4, and out of step they leave 3 − 1 = 2. Intensity is proportional to amplitude squared, so the ratio is 16 to 4, which is 4. The value 2 is the ratio of the amplitudes. The value 9 compares the two waves with each other, not the two points.",
+      "sources": [
+        "os_phys_16_11",
+        "os_phys_16_10"
       ]
     }
   ]
