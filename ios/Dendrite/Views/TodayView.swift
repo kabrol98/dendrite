@@ -24,6 +24,7 @@ struct TodayView: View {
                 HStack { title; Spacer(minLength: 16); logButton }
                 VStack(alignment: .leading, spacing: 14) { title; logButton }
             }
+            WhatsNewCard()
             if study.asksForExamDay { ExamDayPrompt(study: study) }
             hero(step)
             // One tap away whatever is suggested above it.

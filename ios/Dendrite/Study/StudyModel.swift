@@ -394,7 +394,7 @@ final class StudyModel {
         // Off first, so new questions never start arriving again after an erase.
         let before = topUps.record
         guard topUps.save({ $0.turnOff() }) else { saveFailed = true; return }
-        let tour: TourProgress? = load(TourModel.key)
+        let tour: TourProgress? = load(TourModel.key), news: WhatsNewRecord? = load(WhatsNewModel.key)
         do { try store.deleteAll() } catch {
             topUps.save { $0 = before }
             saveFailed = true
@@ -407,6 +407,7 @@ final class StudyModel {
         try? prepare()
         // She has seen the tour, and can open it from Profile.
         if tour?.isFinished == true { save(TourModel.key, tour) }
+        if let news { save(WhatsNewModel.key, news) }
         generation += 1
     }
 
@@ -418,6 +419,12 @@ final class StudyModel {
         try Self.addMissing(to: backup.store, cards, starter)
         // Shows the tour again, whatever the backup or this iPad says about it. It also tells the student that the restore worked.
         try backup.store.saveSetting(TourModel.key, JSONEncoder().encode(TourProgress(followsRestore: true)))
+        // What she has seen on this iPad stays seen. What it was installed with may still be new to her.
+        if let here: WhatsNewRecord = load(WhatsNewModel.key), !here.seen.isEmpty {
+            var news = Self.load(WhatsNewModel.key, from: backup.store) ?? WhatsNewRecord()
+            news.seen.formUnion(here.seen)
+            try backup.store.saveSetting(WhatsNewModel.key, JSONEncoder().encode(news))
+        }
         // Before the swap, so an open session on her gaps can't come back as if she had agreed to share it on this iPad.
         if try backup.store.setting(GapSession.key) != nil { try backup.store.saveSetting(GapModel.restoredKey, JSONEncoder().encode(true)) }
         let snapshot = try backup.store.snapshot()

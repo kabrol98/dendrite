@@ -25,10 +25,10 @@ import SwiftUI
     lazy var topUps = TopUpModel(study: study, practice: practice, account: account)
     lazy var examLog = ExamLogPrompt(study: study, exams: exams)
     lazy var strengths = TopicStrengthModel(study: study, sessions: practice, exams: exams)
-    lazy var tour = TourModel(study: study) { [unowned self] in
-        // Answers that can't be read are still answers.
-        !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty
-    }
+    lazy var tour = TourModel(study: study) { [unowned self] in hasStudied }
+    lazy var whatsNew = WhatsNewModel(study: study, tour: tour) { hasStudied }
+    /// Answers that can't be read are still answers.
+    private var hasStudied: Bool { !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty }
     /// Restoring from the tour's first step.
     lazy var backup = BackupModel(study: study)
     /// Made again each time, since it holds a copy of the records.
@@ -111,12 +111,14 @@ struct RootView: View {
         .preferredColorScheme(.light)
         .environment(navigation)
         .environment(models.network)
+        .environment(models.whatsNew)
         .sheet(item: $navigation.sheet) { sheet in
             Group {
                 switch sheet {
                 case .log: LogLessonSheet(study: study)
-                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, share: models.share)
+                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, news: WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: practice, navigation: navigation), share: models.share)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
+                case .whatsNew: WhatsNewSheet(list: WhatsNewList(items: models.whatsNew.unseen, model: models.whatsNew, sessions: practice, navigation: navigation))
                 case .share: ShareProgressSheet(model: models.share())
                 case .addExams: ExamPlanSheet(plan: exams, navigation: navigation, path: [.add])
                 case .examLog(let id): ExamPlanSheet(plan: exams, navigation: navigation, path: [.mistakes(id)])
@@ -169,6 +171,8 @@ struct RootView: View {
             screen.frame(maxWidth: .infinity, maxHeight: .infinity)
                 // The button that led here is gone, and something else is in its place.
                 .ignoresTapsAtFirst(navigation.destination).ignoresTapsAtFirst(navigation.screen)
+                // Closing the card on what is new moves the page up.
+                .ignoresTapsAtFirst(models.whatsNew.isOffered)
             // Above the keyboard it would cover what is being typed.
             if isCompact, !isKeyboardUp { tabs.padding(.vertical, 6).frame(maxWidth: .infinity).background(Color.paper).overlay(alignment: .top) { Color.line.frame(height: 1) } }
         }

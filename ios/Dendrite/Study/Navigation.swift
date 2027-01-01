@@ -18,7 +18,7 @@ enum Destination: String, CaseIterable, Identifiable {
 /// Which screen and sheet are showing. Opening a screen remembers the one before it, so Back always returns there.
 @MainActor @Observable
 final class Navigation {
-    enum Sheet: Hashable, Identifiable { case log, profile, exams, addExams, share, examLog(String), question(AnsweredQuestion); var id: Self { self } }
+    enum Sheet: Hashable, Identifiable { case log, profile, exams, addExams, share, whatsNew, examLog(String), question(AnsweredQuestion); var id: Self { self } }
 
     /// A screen opened from a tab's first page.
     enum Screen: Hashable {
@@ -115,6 +115,24 @@ final class Navigation {
         default: break
         }
         open(new, in: .tutor)
+    }
+
+    /// From the tour or the notes on an update. A sheet makes way for the screen.
+    func open(_ place: TourFeature.Place, _ sessions: PracticeModel) {
+        sheet = nil
+        switch place {
+        case .tab(let tab): destination = tab
+        case .practice:
+            sessions.closeReport()
+            // From the first page each time, so that Back never leads to a second copy.
+            destination = .today
+            openPractice()
+        case .topic(let id, let exercise):
+            destination = .recall
+            openTopic(id, exercise)
+        case .exams: sheet = .exams
+        case .share: sheet = .share
+        }
     }
 
     /// From the tutor's own pages.
