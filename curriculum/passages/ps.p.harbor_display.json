@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.harbor_display",
+  "section": "PS",
+  "title": "Two Tasks at a Harbor Display",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_13_4",
+      "title": "Human Factors Psychology and Workplace Design, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/13-4-human-factors-psychology-and-workplace-design"
+    },
+    {
+      "id": "os_psy_8_1",
+      "title": "How Memory Functions, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions"
+    },
+    {
+      "id": "wiki_multiple_resource_theory",
+      "title": "Multiple resource theory, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Multiple_resource_theory"
+    },
+    {
+      "id": "wiki_automaticity",
+      "title": "Automaticity, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Automaticity"
+    },
+    {
+      "id": "wiki_attention",
+      "title": "Attention, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Attention"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Controllers at a busy harbor often watch a moving ship on a screen while they deal with something else. Sixty adults with no experience of this work took part in a study of how well people can combine such jobs. Their main task was tracking: they used a lever in the right hand to keep a ring over a dot that drifted around a screen. Performance was the share of time that the dot stayed inside the ring. With no other task, the average was 80%."
+    },
+    {
+      "kind": "text",
+      "text": "Each person also tracked the dot while doing a second task. In the word task, they heard a noun every few seconds and decided whether it named a living thing. In the map task, they heard the names of two places on a harbor chart that they had memorized, and decided which lay farther north. Answers were given either by voice or by pressing one of two keys with the left hand. Everyone completed all four combinations, in an order set by chance. Done alone, the word task and the map task took equally long and were both answered correctly 95% of the time. Table 1 shows what happened when they were combined with tracking."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Average performance when tracking was combined with a second task",
+      "columns": [
+        "Second task",
+        "Answers",
+        "Tracking (%)",
+        "Second task correct (%)"
+      ],
+      "rows": [
+        [
+          "Word",
+          "Voice",
+          "77",
+          "94"
+        ],
+        [
+          "Word",
+          "Keys",
+          "70",
+          "93"
+        ],
+        [
+          "Map",
+          "Voice",
+          "64",
+          "93"
+        ],
+        [
+          "Map",
+          "Keys",
+          "57",
+          "92"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Twenty of the participants then practiced for ten sessions, always combining tracking with the word task and answering by voice. By the end, they tracked the dot 84% of the time, both with the word task and without it. The researchers then reversed the lever, so that pushing it left moved the ring right. On this test, the same people averaged 72% when tracking alone and 61% when they also did the word task. Their answers to the word task stayed about 94% correct throughout."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers concluded that harbor displays should be judged by what they require people to do at the same moment, and not only by how hard each job is when done alone."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.harbor_display.q1",
+      "topic": "attention",
+      "subtopic": "Dividing attention between tasks",
+      "needs_passage": true,
+      "prompt": "How did the cost to tracking of answering with keys, and not by voice, depend on the second task?",
+      "options": {
+        "a": "It was larger for the word task than for the map task",
+        "b": "It was the same for the word task and the map task",
+        "c": "It was larger for the map task than for the word task",
+        "d": "It appeared for the map task but not for the word task"
+      },
+      "key": "b",
+      "hint": "Work out the drop from voice to keys once for each second task.",
+      "explanation": "In Table 1, keys lowered tracking from 77% to 70% with the word task and from 64% to 57% with the map task. Both drops are 7 points. The map task had the lowest scores overall, which makes it tempting to say that keys hurt it more, but its voice score was already lower.",
+      "sources": [
+        "os_psy_13_4"
+      ]
+    },
+    {
+      "id": "ps.p.harbor_display.q2",
+      "topic": "attention",
+      "subtopic": "What limits doing two things at once",
+      "needs_passage": true,
+      "prompt": "Which account of attention best fits the difference between the word task and the map task in Table 1?",
+      "options": {
+        "a": "Attention is given fully to whichever task is done by hand",
+        "b": "Tasks draw on one shared pool, so only their difficulty matters",
+        "c": "Tasks draw on partly separate resources, so the kind of task matters",
+        "d": "A filter removes the meaning of whatever is not being tracked"
+      },
+      "key": "c",
+      "hint": "How did the two second tasks compare when each was done alone?",
+      "explanation": "Alone, the two tasks were equally accurate and equally fast, yet the map task took about 13 points more from tracking. If only overall difficulty counted, they should have cost the same. Like tracking, the map task needs spatial processing, so the two compete more. A filter that removed meaning would have ruined the answers, which stayed above 90% correct.",
+      "sources": [
+        "os_psy_13_4",
+        "os_psy_8_1",
+        "wiki_multiple_resource_theory"
+      ]
+    },
+    {
+      "id": "ps.p.harbor_display.q3",
+      "topic": "memory",
+      "subtopic": "Parts of working memory",
+      "needs_passage": true,
+      "prompt": "In the model of working memory with several parts, which part were tracking and the map task most likely competing for?",
+      "options": {
+        "a": "The phonological loop",
+        "b": "The episodic buffer",
+        "c": "Long-term storage",
+        "d": "The visuospatial sketchpad"
+      },
+      "key": "d",
+      "hint": "What must a person hold in mind to compare two places on a chart?",
+      "explanation": "Deciding which place lies farther north means consulting an inner picture of the chart, and tracking means following a position on a screen. Both use visual and spatial information, which the model assigns to the visuospatial sketchpad. The phonological loop is tempting because the place names were heard, but the nouns in the word task were heard too, and that task cost much less.",
+      "sources": [
+        "os_psy_8_1"
+      ]
+    },
+    {
+      "id": "ps.p.harbor_display.q4",
+      "topic": "attention",
+      "subtopic": "Practice and automatic processing",
+      "needs_passage": true,
+      "prompt": "What does the test with the reversed lever suggest about the skill gained in the ten sessions?",
+      "options": {
+        "a": "It was tied to the practiced movements, because the cost of a second task returned",
+        "b": "It was lost within a single test, because scores fell below those of unpracticed people",
+        "c": "It was a general skill at combining tasks, because tracking alone suffered as well",
+        "d": "It was a gain in the word task only, because those answers stayed just as accurate"
+      },
+      "key": "a",
+      "hint": "Compare tracking alone with tracking plus the word task, before and after the lever changed.",
+      "explanation": "After practice, the word task no longer cost anything: 84% with it and 84% without it. With the reversed lever, it cost 11 points (72% and 61%). A general skill at combining tasks should have carried over to the new lever. Instead, tracking seems to have become nearly automatic only for the movements that were practiced. The fall in tracking alone shows that the lever was harder, not that people could still combine tasks.",
+      "sources": [
+        "os_psy_8_1",
+        "wiki_automaticity"
+      ]
+    },
+    {
+      "id": "ps.p.harbor_display.q5",
+      "topic": "attention",
+      "subtopic": "When a familiar task needs attention",
+      "needs_passage": false,
+      "prompt": "A person chats easily while rowing across a calm lake. In a narrow channel full of rocks, they fall silent in the middle of a sentence. What best explains the change?",
+      "options": {
+        "a": "Rowing had become automatic, so it used up spare attention",
+        "b": "Talking shifted from controlled to automatic processing",
+        "c": "Rowing came to need more attention, leaving less for talking",
+        "d": "Talking no longer stood out, because of sensory adaptation"
+      },
+      "key": "c",
+      "hint": "What changed about the rowing when the boat entered the channel?",
+      "explanation": "Attention is limited. On a calm lake, practiced rowing needs little of it, so there is enough left for a conversation. Steering between rocks needs constant checking and correction, so less remains for talking. Automatic tasks free attention and don't use it up. Sensory adaptation is a weaker response to a constant stimulus, and it would not stop someone from speaking.",
+      "sources": [
+        "os_psy_13_4",
+        "os_psy_8_1",
+        "wiki_attention"
+      ]
+    }
+  ]
+}
