@@ -1,0 +1,179 @@
+import Foundation
+import Testing
+@testable import DendriteCore
+
+private let folder = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../../curriculum/lessons").standardized
+
+@Suite struct GuidedLessonTests {
+    typealias JSON = [String: Any]
+    private let library: CardLibrary
+    private let files: [Data]
+
+    init() throws {
+        library = try loadLibrary()
+        files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+            .filter { $0.pathExtension == "json" }
+            .sorted { $0.lastPathComponent < $1.lastPathComponent }
+            .map { try Data(contentsOf: $0) }
+    }
+
+    /// The excretory system lesson with one change.
+    private func edited(_ change: (inout JSON) -> Void = { _ in }) throws -> Data {
+        var lesson = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: folder.appending(path: "excretory_system.json"))) as? JSON)
+        lesson["content_status"] = "source-checked"
+        change(&lesson)
+        return try JSONSerialization.data(withJSONObject: lesson)
+    }
+
+    /// Changes the first step, or the question in it.
+    private func step(_ change: @escaping (inout JSON) -> Void) -> (inout JSON) -> Void {
+        { lesson in
+            var steps = lesson["steps"] as! [JSON]
+            change(&steps[0])
+            lesson["steps"] = steps
+        }
+    }
+    private func question(_ change: @escaping (inout JSON) -> Void) -> (inout JSON) -> Void {
+        step { step in
+            var question = step["question"] as! JSON
+            change(&question)
+            step["question"] = question
+        }
+    }
+
+    // MARK: Files that ship
+
+    @Test func theRealFilesLoad() throws {
+        let all = try GuidedLessons(library: library, files: files, includingUnchecked: true).lessons
+        #expect(all.count == files.count && all.count >= 5)
+        #expect(Set(all.flatMap(\.questions).map(\.id)).count == all.map(\.questions.count).reduce(0, +))
+        for lesson in all {
+            #expect(lesson.questions.allSatisfy { !$0.sources.isEmpty && $0.options.map(\.id) == $0.item.optionIDs }, "\(lesson.id)")
+            #expect(lesson.nextCardIDs.allSatisfy { id in library.cards.contains { $0.id == id } }, "\(lesson.id)")
+        }
+    }
+
+    @Test func aLessonWaitingForItsBlindCheckIsLeftOut() throws {
+        let waiting = try edited { $0["content_status"] = "awaiting-blind-check" }
+        #expect(try GuidedLessons(library: library, files: [waiting]).lessons.isEmpty)
+        #expect(try GuidedLessons(library: library, files: [waiting], includingUnchecked: true).lessons.map(\.status) == [.awaitingBlindCheck])
+        let lessons = try GuidedLessons(library: library, files: [edited()])
+        #expect(lessons.lesson(topicID: "excretory_system")?.status == .checked && lessons.lesson(topicID: "fluids") == nil)
+        #expect(try GuidedLessons(library: library, files: []).lessons.isEmpty)
+    }
+
+    @Test func everythingInTheFileIsRead() throws {
+        let lesson = try #require(GuidedLessons(library: library, files: [edited()]).lessons.first)
+        #expect(lesson.id == "lesson.excretory_system" && lesson.steps.count == 5 && lesson.transfer.count == 2 && lesson.conventions.count == 1)
+        #expect(lesson.steps.map(\.kind) == [.concept, .data, .concept, .workedExample, .concept])
+        #expect(lesson.steps.map(\.workedExample.isEmpty) == [true, true, true, false, true])
+        #expect(lesson.steps[1].question.table?.rows.count == 4 && lesson.transfer[1].scenario != nil)
+        #expect(lesson.questions.map(\.item.skill) == Array(repeating: "mechanism", count: 5) + ["transfer", "transfer"])
+        #expect(lesson.steps[0].question.replies["c"]?.hasPrefix("Yes.") == true)
+    }
+
+    // MARK: Broken files
+
+    @Test func brokenLessonsAreRefused() throws {
+        let id = "lesson.excretory_system", first = id + ".one_percent"
+        func options(_ change: @escaping (inout [String: String]) -> Void, in field: String = "options") -> (inout JSON) -> Void {
+            question {
+                var texts = $0[field] as! [String: String]
+                change(&texts)
+                $0[field] = texts
+            }
+        }
+        let cases: [(GuidedLessonError, (inout JSON) -> Void)] = [
+            (.unsupportedVersion, { $0["schema_version"] = 2 }),
+            (.badStatus(id), { $0["content_status"] = "draft" }),
+            (.badTopic(id), { $0["topic"] = "none" }),
+            (.badTopic(id), { $0["category"] = "1A" }),
+            (.badID("lesson.operons"), { $0["id"] = "lesson.operons" }),
+            (.badShape(id), { $0["steps"] = Array(($0["steps"] as! [JSON]).prefix(3)) }),
+            (.badShape(id), { $0["transfer"] = Array(($0["transfer"] as! [JSON]).prefix(1)) }),
+            (.badShape(id), { $0["summary"] = [String]() }),
+            (.badShape(id), step { $0["teach"] = [String]() }),
+            (.badShape(id), step { $0["kind"] = "data" }),
+            (.badShape(id), step { $0["worked_example"] = ["A line."] }),
+            (.badCard(id), { $0["next_cards"] = ["3b.none"] }),
+            (.badCard(id), { $0["next_cards"] = ["1a.km_name"] }),
+            (.badCard(id), { $0["next_cards"] = ["3b.glomerulus_filter", "3b.glomerulus_filter"] }),
+            (.badID("lesson.fluids.one_percent"), question { $0["id"] = "lesson.fluids.one_percent" }),
+            (.badID(id + ".two_kidneys"), question { $0["id"] = id + ".two_kidneys" }),
+            (.badOptions(first), question { $0["key"] = "e" }),
+            (.badOptions(first), options { $0["d"] = nil }),
+            (.badOptions(first), options { $0["d"] = $0["a"]! + "." }),
+            (.badReplies(first), options({ $0["d"] = nil }, in: "replies")),
+            (.badReplies(first), options({ $0["d"] = "Yes. It is." }, in: "replies")),
+            (.badReplies(first), options({ $0["c"] = "Not quite. It is." }, in: "replies")),
+            (.badTable(first), question { $0["table"] = ["columns": ["A", "B"], "rows": [["1"]]] as JSON }),
+            (.badText(first), question { $0["hint"] = " " }),
+            (.badText(first), options({ $0["a"] = "Not quite. The answer is C." }, in: "replies")),
+            (.badText(id), { $0["goal"] = "See https://example.org." }),
+            (.badClaim(first), step { $0["claims"] = [String]() }),
+            (.badClaim(first), step { $0["claims"] = [id + ".claim.none"] }),
+            (.badClaim(id + ".claim.filtered"), {
+                var claims = $0["claims"] as! [JSON]
+                claims[0]["sources"] = [String]()
+                $0["claims"] = claims
+            }),
+            (.badSource("os_ap_25_5"), {
+                var sources = $0["sources"] as! [JSON]
+                sources[0]["id"] = "os_ap_25_5"
+                sources[0]["url"] = "https://example.org/a"
+                $0["sources"] = sources
+            }),
+        ]
+        _ = try GuidedLessons(library: library, files: [edited()])
+        for (number, (error, change)) in cases.enumerated() {
+            let file = try edited(change)
+            #expect(throws: error, "case \(number)") { try GuidedLessons(library: library, files: [file]) }
+        }
+        let twice = try [edited(), edited()]
+        #expect(throws: GuidedLessonError.badID(id)) { try GuidedLessons(library: library, files: twice) }
+        // A lesson that waits for its blind check is left out, but it still has to be sound.
+        let waiting = try edited { $0["content_status"] = "awaiting-blind-check"; $0["next_cards"] = ["3b.none"] }
+        #expect(throws: GuidedLessonError.badCard(id)) { try GuidedLessons(library: library, files: [waiting]) }
+    }
+
+    @Test func supportingSitesCountOnlyTogether() throws {
+        let wikipedia = ["id": "w", "title": "W", "url": "https://en.wikipedia.org/wiki/Kidney"], libre = ["id": "l", "title": "L", "url": "https://bio.libretexts.org/Kidney"]
+        func file(_ cited: [String]) throws -> Data {
+            try edited {
+                $0["sources"] = ($0["sources"] as! [JSON]) + [wikipedia, libre]
+                var claims = $0["claims"] as! [JSON]
+                claims[0]["sources"] = cited
+                $0["claims"] = claims
+            }
+        }
+        let alone = try file(["w"]), together = try file(["w", "l"])
+        #expect(throws: GuidedLessonError.badClaim("lesson.excretory_system.claim.filtered")) { try GuidedLessons(library: library, files: [alone]) }
+        #expect(try GuidedLessons(library: library, files: [together]).lessons.first?.steps[0].question.sources.map(\.title).prefix(2) == ["W", "L"])
+    }
+
+    // MARK: Answers
+
+    /// A lesson's answers have to count toward its topic under the rules that are already there.
+    @Test func answersCountTowardTheTopic() throws {
+        let lesson = try #require(GuidedLessons(library: library, files: [edited()]).lessons.first)
+        func strength(_ answer: (Int, GuidedLesson.Question) -> Submission) throws -> TopicStrengths.Standing {
+            let answers = try lesson.questions.enumerated().map { number, question in
+                StudyObservation(
+                    id: "o\(number)", topicID: lesson.topicID, source: .practice, occurred: noon(1, number),
+                    body: .attempt(try question.item.grade(answer(number, question))))
+            }
+            let strengths = TopicStrengths(
+                syllabus: library.syllabus, curriculum: Curriculum(), history: StudyHistory(answers), bank: QuestionBank(BankSnapshot()),
+                facts: FactSchedule(library: library, record: FactRecord()), mistakes: MistakeLog())
+            #expect(strengths.standings.filter(\.isCovered).map(\.id) == [lesson.topicID])
+            return try #require(strengths.standings.first { $0.id == lesson.topicID })
+        }
+        #expect(try strength { .answer($1.item.keyID) }.questions == Tally(correct: 7, total: 7))
+
+        let mixed = try strength { $0 == 0 ? .answer($1.item.keyID == "a" ? "b" : "a") : .answer($1.item.keyID) }
+        #expect(mixed.questions == Tally(correct: 6, total: 7) && mixed.missed == [.lessonStep(lesson.questions[0].id)])
+
+        // With a hint, or after the answer was shown, the topic is covered but nothing counts.
+        #expect(try strength { .answer($1.item.keyID, assistance: .hint) }.questions == Tally())
+    }
+}
