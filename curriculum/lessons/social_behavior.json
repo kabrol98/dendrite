@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.social_behavior",
+  "category": "8C",
+  "topic": "social_behavior",
+  "title": "Why would an animal pay to help?",
+  "minutes": 9,
+  "goal": "Predict when natural selection favors helping, by counting copies of the helper’s genes instead of what the group gains.",
+  "mix_up": "Thinking that animals help for the good of the species. Selection favors helping when the genes behind it come out ahead.",
+  "conventions": [
+    "The shares ½ and ¼ are for a gene copy on an ordinary chromosome, in animals whose two parents aren’t related. Ants, bees and wasps differ. All extra young are taken to have equal prospects.",
+    "Hamilton’s rule, rB > C, makes the same comparison. There, r and B belong to the relatives who are helped to breed. Here we count the young themselves, so the helper’s own young get a share too."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_45_7",
+      "title": "Biology 2e, 45.7 Behavioral Biology: Proximate and Ultimate Causes of Behavior",
+      "url": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+    },
+    {
+      "id": "wp_kin",
+      "title": "Kin selection (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Kin_selection"
+    },
+    {
+      "id": "wp_reciprocal",
+      "title": "Reciprocal altruism (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Reciprocal_altruism"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.social_behavior.claim.puzzle",
+      "text": "Altruistic behavior lowers the helper’s own fitness and raises another’s. Behavior that is inherited spreads if it improves the chances of passing on the genes behind it.",
+      "sources": [
+        "os_bio_45_7"
+      ]
+    },
+    {
+      "id": "lesson.social_behavior.claim.group",
+      "text": "Selection favors helping only if the genes responsible for it gain on balance. A benefit to the whole group isn’t enough by itself.",
+      "sources": [
+        "os_bio_45_7",
+        "wp_kin"
+      ]
+    },
+    {
+      "id": "lesson.social_behavior.claim.kin",
+      "text": "Helping relatives can spread the helper’s genes, because relatives carry copies inherited from shared ancestors. The gain depends on how closely they are related, how much they benefit and what the help costs.",
+      "sources": [
+        "os_bio_45_7",
+        "wp_kin"
+      ]
+    },
+    {
+      "id": "lesson.social_behavior.claim.reciprocal",
+      "text": "Unrelated animals can gain by helping each other if they meet repeatedly and those that never give back are refused or punished.",
+      "sources": [
+        "os_bio_45_7",
+        "wp_reciprocal"
+      ]
+    },
+    {
+      "id": "lesson.social_behavior.claim.cues",
+      "text": "Kin selection doesn’t need animals to recognize genes. Simple cues, such as being raised in the same place, can steer help toward relatives.",
+      "sources": [
+        "os_bio_45_7",
+        "wp_kin"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "A benefit to everyone isn’t enough",
+      "teach": [
+        "Helping can cost an animal time, food or even its life. In biology, a behavior that lowers the helper’s own success at leaving offspring and raises another animal’s is called altruistic. That makes it a puzzle. Why isn’t it bred out?",
+        "“It is good for the species” sounds like an answer, but it misses the comparison that matters. Selection favors a helping gene only if its share tends to rise from one generation to the next. So compare animals that have the habit with those that don’t. What does each gain, and what does each pay?"
+      ],
+      "claims": [
+        "lesson.social_behavior.claim.puzzle",
+        "lesson.social_behavior.claim.group"
+      ],
+      "question": {
+        "id": "lesson.social_behavior.tunnel_repairs",
+        "scenario": "Many unrelated voles share one set of tunnels. Some inherit a habit of repairing the walls. Repairers eat less and raise fewer pups. Every vole there is equally safer, and nobody repays the repairers.",
+        "prompt": "What should happen to the repair habit over many generations?",
+        "options": {
+          "a": "It spreads, because all the voles there survive better",
+          "b": "It becomes rarer, because voles that never repair do better",
+          "c": "It spreads, because repairers are more useful than the rest",
+          "d": "It stays at the same level, because safety is equal for all"
+        },
+        "key": "b",
+        "hint": "Compare a repairer with a vole beside it that never repairs. What does each one gain, and what does each one pay?",
+        "replies": {
+          "a": "Not quite. They do gain as a group. But the voles without the habit gain just as much. Who pays for it?",
+          "b": "Yes. Both kinds of vole get the same safety, but only repairers raise fewer pups. So each generation holds a smaller share of repairers, even though all of them were safer with the walls repaired.",
+          "c": "Not quite. They are useful to the others. But does being useful put more of their pups into the next generation?",
+          "d": "Not quite. Safety is equal, so it can’t separate the two kinds of vole. Is anything else unequal?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Count copies, not animals",
+      "teach": [
+        "The puzzle changes when the one being helped is family. Relatives inherit some of the same genes from shared ancestors. So a gene can spread through a relative’s young as well as through the helper’s own. This is called kin selection.",
+        "How much that is worth depends on how close the relative is. For any one gene in the helper, the chance that a youngster has inherited the same copy is ½ for its own offspring or a full sibling, and ¼ for a half sibling or a full sibling’s offspring. Multiply by the number of extra young."
+      ],
+      "worked_example": [
+        "A young marmot could raise 2 pups of its own. Instead it stays and helps to keep the den warm in winter, and its parents raise 5 more pups than they would have.",
+        "Given up: 2 own pups × ½ = 1 copy.",
+        "Gained: 5 extra full siblings × ½ = 2½ copies.",
+        "2½ is more than 1, so selection favors helping.",
+        "If the help added only 1 pup, the gain would be ½, and it wouldn’t."
+      ],
+      "claims": [
+        "lesson.social_behavior.claim.kin"
+      ],
+      "question": {
+        "id": "lesson.social_behavior.what_is_worth_it",
+        "prompt": "Helping costs an animal 2 offspring of its own. Which result would make helping worthwhile for its genes, if nothing is ever returned?",
+        "options": {
+          "a": "9 more offspring for an unrelated neighbor",
+          "b": "3 more offspring for a full brother",
+          "c": "3 more full siblings raised by its parents",
+          "d": "3 more half siblings raised by its mother"
+        },
+        "key": "c",
+        "hint": "Work out what is given up first. Then multiply each number of extra young by the right share.",
+        "replies": {
+          "a": "Not quite. This adds the most animals. But what chance does each one have of carrying a copy that came from the helper’s own family?",
+          "b": "Not quite. The brother is close kin. But these are his young, not the helper’s siblings. Which share goes with a sibling’s offspring? Compare the total with 2 × ½.",
+          "c": "Yes. The cost is 2 × ½ = 1. The gain is 3 × ½ = 1½, which is more. A brother’s 3 young or 3 half siblings would give 3 × ¼ = ¾, and unrelated young would give nothing.",
+          "d": "Not quite. They share a mother, but not a father. Does that make the share the same as for a full sibling? Then compare the total with the cost."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "When the two aren’t related",
+      "teach": [
+        "Kinship doesn’t explain a habit that helps only unrelated animals. Here one way it can pay is for the gain to come back to the helper itself. That can work if the cost today is small, the same two animals keep meeting, and help is later returned. This is called reciprocal altruism.",
+        "It has a weak point: an animal that takes and never gives would do best of all. So the habit lasts only where help is held back from cheaters."
+      ],
+      "claims": [
+        "lesson.social_behavior.claim.reciprocal",
+        "lesson.social_behavior.claim.puzzle"
+      ],
+      "question": {
+        "id": "lesson.social_behavior.pulling_for_a_partner",
+        "scenario": "Fish that aren’t related can nudge a gate that gives food only to the fish next door. Every partner is equally hungry.",
+        "table": {
+          "columns": [
+            "Partner next door",
+            "Trials with a nudge"
+          ],
+          "rows": [
+            [
+              "Same one daily, and has fed this fish before",
+              "72%"
+            ],
+            [
+              "Same one daily, and has never fed this fish",
+              "20%"
+            ],
+            [
+              "A new one each day",
+              "23%"
+            ]
+          ]
+        },
+        "prompt": "Which explanation fits all three rows?",
+        "options": {
+          "a": "The fish nudge whenever a partner needs food",
+          "b": "The fish nudge for partners that they know well",
+          "c": "The fish nudge for partners that share their genes",
+          "d": "The fish nudge for partners that have fed them"
+        },
+        "key": "d",
+        "hint": "Compare the first two rows. What do they have in common, and what is the one difference?",
+        "replies": {
+          "a": "Not quite. Need would be a good reason to nudge. But every partner is equally hungry. Would need alone give three different numbers?",
+          "b": "Not quite. That fits the first and last rows. But look at the middle one. How well do those two know each other?",
+          "c": "Not quite. Kinship is a good thing to check for. What does the first sentence say about these animals?",
+          "d": "Yes. Knowing the partner isn’t enough: a familiar fish that never fed this one gets nudges about as often as a stranger does. Past helpers get them far more often, which is what reciprocal altruism needs."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "No planning needed",
+      "teach": [
+        "“Counting copies” is our way of working out what will spread. The animals don’t count anything. Selection works on what they do, whatever they know.",
+        "Often a simple habit can do the work. Suppose young animals grow up beside their brothers and sisters. A habit such as “feed whoever grew up in this den” will then mostly help kin. If the gain through kin is more than the cost on average, selection can favor the habit, though no animal knows what a gene is."
+      ],
+      "claims": [
+        "lesson.social_behavior.claim.cues",
+        "lesson.social_behavior.claim.kin",
+        "lesson.social_behavior.claim.puzzle"
+      ],
+      "question": {
+        "id": "lesson.social_behavior.the_critics_objection",
+        "prompt": "A critic says: “Kin selection can’t explain how young kingfishers feed their brothers. Birds know nothing about genetics.” What is the best reply?",
+        "options": {
+          "a": "A habit that tends to aid relatives can spread without being understood",
+          "b": "Birds must be able to sense which animals carry the same genes as they do",
+          "c": "Birds help their brothers because it keeps the whole species going",
+          "d": "Birds learn from experience that their brothers will help them later on"
+        },
+        "key": "a",
+        "hint": "Does a behavior have to be understood by the animal in order to be passed on?",
+        "replies": {
+          "a": "Yes. If the habit helps relatives enough to make up for its cost, selection can favor it. Knowledge, intention and kindness are separate questions, and this explanation doesn’t depend on any of them.",
+          "b": "Not quite. Some animals may have ways to tell kin apart. But is that needed? Think of the den, where growing up together was enough.",
+          "c": "Not quite. This goes back to the idea from the first step. What happened there to a habit that helped everyone equally?",
+          "d": "Not quite. That could happen, but it is a different explanation, based on favors returned. Would it rescue the idea that the critic is attacking?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "“Good for the species” doesn’t explain helping. Animals that take the benefit without paying would do better.",
+    "Helping can spread through relatives, because they carry copies of the helper’s genes.",
+    "To compare, multiply each number of young by its share: ½ for offspring and full siblings, ¼ for half siblings and a full sibling’s young.",
+    "Between unrelated animals, help can pay if they keep meeting, help is returned and cheaters get less.",
+    "The animal needs no plan. A simple habit can be favored if it helps kin enough, on average, to make up for its cost."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.social_behavior.claim.kin"
+      ],
+      "question": {
+        "id": "lesson.social_behavior.the_new_father",
+        "scenario": "A young jackal gives up raising 1 pup of its own. It stays and helps its parents raise 3 more pups than they could alone. Then its father dies, and its mother pairs with an unrelated male. The cost and the 3 extra pups stay the same.",
+        "prompt": "Does kin selection still favor staying to help?",
+        "options": {
+          "a": "No, because half siblings are too distant to count",
+          "b": "No, because the new male hasn’t helped the young jackal",
+          "c": "Yes, but the gain over the cost is smaller than it was",
+          "d": "Yes, and by as much as before, since 3 more pups survive"
+        },
+        "key": "c",
+        "hint": "What are the new pups to the helper now? Redo both sides of the comparison.",
+        "replies": {
+          "a": "Not quite. They do count for less than before. But is it nothing? Multiply by three and compare it with the cost.",
+          "b": "Not quite. Returned favors matter between animals that aren’t kin. Here, who is being helped, and how is that animal related to the helper?",
+          "c": "Yes. The cost is 1 × ½ = ½. Before, the gain was 3 × ½ = 1½. Now the pups are half siblings, so it is 3 × ¼ = ¾. That still beats ½, but by much less.",
+          "d": "Not quite. The number of pups is the same as before. Now work out both sides again. Which share belongs to each new pup?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.social_behavior.claim.cues",
+        "lesson.social_behavior.claim.kin"
+      ],
+      "question": {
+        "id": "lesson.social_behavior.the_wrong_chick",
+        "scenario": "In one kind of bird, older young feed any chick in the nest they came from. It costs them little, and their parents usually raise several more chicks. Now and then, another bird lays its egg there, and the stranger’s chick is fed as well.",
+        "prompt": "How can kin selection explain a habit that feeds a stranger?",
+        "options": {
+          "a": "It can’t, because the helpers gain nothing from this chick",
+          "b": "The stranger’s chick will return the favor when it is grown",
+          "c": "The helpers gain because feeding any chick helps the species",
+          "d": "Gains through siblings can outweigh the occasional wasted meal"
+        },
+        "key": "d",
+        "hint": "Should you judge a habit by one chick, or over many nests and years?",
+        "replies": {
+          "a": "Not quite. They do gain nothing from this chick. But selection acts on how a habit turns out over many nests. What does it lead to in most of them?",
+          "b": "Not quite. Nothing here says that the two will meet again. Look for a reason that doesn’t depend on the stranger at all.",
+          "c": "Not quite. Help that goes to anyone at all doesn’t favor the helpers’ genes. Why might a nest be a better guide than that?",
+          "d": "Yes. The nest is a cue that is right most of the time. The gain through siblings is large, the cost is small and mistakes are rare, so the habit can last. It works without anyone recognizing genes, and that is also why it can be fooled."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "8c.kin_selection",
+    "8c.reciprocal_altruism",
+    "8c.game_theory"
+  ]
+}

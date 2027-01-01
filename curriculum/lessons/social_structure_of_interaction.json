@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.social_structure_of_interaction",
+  "category": "8C",
+  "topic": "social_structure_of_interaction",
+  "title": "One role too heavy, or two that clash?",
+  "minutes": 9,
+  "goal": "Tell role strain from role conflict by tracing each demand to its status, and say what would ease each one.",
+  "mix_up": "Counting the people or tasks that pull at someone. What matters is how many of the person’s statuses the demands come from.",
+  "conventions": [
+    "Here, a clash inside one role is always role strain. Some writers, especially those who study workplaces, call it a kind of role conflict."
+  ],
+  "sources": [
+    {
+      "id": "os_soc_4_3",
+      "title": "Introduction to Sociology 3e, 4.3 Social Constructions of Reality",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/4-3-social-constructions-of-reality"
+    },
+    {
+      "id": "os_soc_6_1",
+      "title": "Introduction to Sociology 3e, 6.1 Types of Groups",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/6-1-types-of-groups"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.social_structure_of_interaction.claim.status_role",
+      "text": "A status is a position that a person holds, and a role is the behavior expected of whoever holds it. One person has many of both.",
+      "sources": [
+        "os_soc_4_3"
+      ]
+    },
+    {
+      "id": "lesson.social_structure_of_interaction.claim.role_set",
+      "text": "A single status can carry several roles toward different people.",
+      "sources": [
+        "os_soc_4_3"
+      ]
+    },
+    {
+      "id": "lesson.social_structure_of_interaction.claim.strain_conflict",
+      "text": "Role strain comes from too much being asked within one role. Role conflict comes from roles that contradict each other.",
+      "sources": [
+        "os_soc_4_3"
+      ]
+    },
+    {
+      "id": "lesson.social_structure_of_interaction.claim.primary_secondary",
+      "text": "Primary groups meet emotional needs through lasting personal ties. Secondary groups are more impersonal and organized around a task.",
+      "sources": [
+        "os_soc_6_1"
+      ]
+    },
+    {
+      "id": "lesson.social_structure_of_interaction.claim.ties_in_work",
+      "text": "People who share a secondary group, such as coworkers, can also form a primary group.",
+      "sources": [
+        "os_soc_6_1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Trace each demand to its status",
+      "teach": [
+        "A status is a position you hold, such as cousin or cashier. A role is how people expect someone in that position to behave. You hold many statuses at once, and each brings its own expectations.",
+        "One status can face in several directions. A cashier is expected to be friendly to shoppers and honest with the manager. Those are two expectations, but one status. So when demands pile up, don’t count them yet. First ask of each one: which position of mine is this for?"
+      ],
+      "claims": [
+        "lesson.social_structure_of_interaction.claim.status_role",
+        "lesson.social_structure_of_interaction.claim.role_set"
+      ],
+      "question": {
+        "id": "lesson.social_structure_of_interaction.ferry_captain",
+        "prompt": "Ines is a ferry captain, a landlord and a big sister. Today she checks the life jackets, calms a nervous passenger, writes up the fuel log and fixes her tenant’s heater. How many of her statuses do these four demands come from?",
+        "options": {
+          "a": "One",
+          "b": "Two",
+          "c": "Three",
+          "d": "Four"
+        },
+        "key": "b",
+        "hint": "Go through the four jobs one at a time. Beside each, write the position that makes it hers to do.",
+        "replies": {
+          "a": "Not quite. They may all feel like work. But would she have to fix the heater if she were only a captain? Ask which position makes each job hers.",
+          "b": "Yes. Three of the demands come with being a captain, though they involve passengers, equipment and paperwork. The heater comes with being a landlord. She is a sister too, but nothing today was asked of her as one.",
+          "c": "Not quite. She does hold three statuses. But did all three ask something of her today? Match each job to a position and see which are used.",
+          "d": "Not quite. There are four jobs, but a single position can bring several. Which of these would she have to do simply because she runs the ferry?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Strain inside one role, conflict between two",
+      "teach": [
+        "Once you know where the demands come from, the name follows. If they all belong to one status and are still hard to meet, that is role strain. If they come from two or more statuses and can’t all be met, that is role conflict.",
+        "Both can feel equally bad. The feeling won’t tell you which one it is."
+      ],
+      "worked_example": [
+        "A museum guard is told to make visitors feel at home, and also to scold anyone who leans too close to a painting.",
+        "Where do the demands come from? Being welcoming: guard. Scolding: guard.",
+        "One status, pulling against itself. This is role strain.",
+        "Now the guard’s best friend leans in, and hopes to be let off.",
+        "Where do the demands come from? Scolding: guard. Letting it go: friend.",
+        "Two statuses. This is role conflict."
+      ],
+      "claims": [
+        "lesson.social_structure_of_interaction.claim.strain_conflict",
+        "lesson.social_structure_of_interaction.claim.status_role"
+      ],
+      "question": {
+        "id": "lesson.social_structure_of_interaction.boss_and_sister",
+        "scenario": "Dao works at a print shop that is run by Dao’s older sister. She wants Dao to work all evening on a big order. She also expects Dao at their grandfather’s birthday dinner across town, at the same time.",
+        "prompt": "What is this?",
+        "options": {
+          "a": "Role strain, because both demands come from one person",
+          "b": "Role strain, because both demands fall on one evening",
+          "c": "Role conflict, because the sister outranks Dao at work",
+          "d": "Role conflict, because Dao is both employee and family"
+        },
+        "key": "d",
+        "hint": "The same person asks for both things. Is she asking Dao as the same thing both times?",
+        "replies": {
+          "a": "Not quite. It is true that one person makes both demands. But you trace a demand to the position Dao holds, not to whoever asks. What is Dao to her at the shop, and at dinner?",
+          "b": "Not quite. Timing is why Dao can’t do both. But it doesn’t name the problem. Would someone who only worked at the shop be expected at the dinner?",
+          "c": "Not quite. Someone can have a boss all day without any trouble of this kind, so rank doesn’t settle it. As what is Dao asked to stay, and as what to come to dinner?",
+          "d": "Yes. The order is asked of Dao the employee. The dinner is asked of Dao the family member. One person speaks for both, but Dao holds two statuses, and tonight they can’t both be satisfied."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "The type tells you what would help",
+      "teach": [
+        "The difference is useful because the two problems end in different ways. In role conflict, each role may be fine alone. Leave one of them, or keep them apart in time, and the clash is gone.",
+        "Role strain is different, because the trouble is inside one role. Keeping it apart from other roles won’t help. Short of leaving, what helps is making its demands easier to meet: better tools, more practice, or someone else who takes over a part."
+      ],
+      "claims": [
+        "lesson.social_structure_of_interaction.claim.strain_conflict",
+        "lesson.social_structure_of_interaction.claim.role_set"
+      ],
+      "question": {
+        "id": "lesson.social_structure_of_interaction.who_can_step_out",
+        "scenario": "Four people describe what makes their week hard. Each wants to keep their paid job exactly as it is.",
+        "table": {
+          "columns": [
+            "Person",
+            "What makes it hard"
+          ],
+          "rows": [
+            [
+              "Librarian",
+              "Readers want silence. The town council wants lively events in the same hall"
+            ],
+            [
+              "Letter carrier",
+              "Must finish early, and must check every address with care"
+            ],
+            [
+              "Paramedic",
+              "Evening shifts fall at the same time as rehearsals of the choir they lead"
+            ],
+            [
+              "Lab technician",
+              "Three scientists each want their own samples run first"
+            ]
+          ]
+        },
+        "prompt": "Who could end the problem by giving up a status?",
+        "options": {
+          "a": "The librarian",
+          "b": "The letter carrier",
+          "c": "The paramedic",
+          "d": "The lab technician"
+        },
+        "key": "c",
+        "hint": "Look for a status besides the job. Don’t be drawn in by the number of people making demands.",
+        "replies": {
+          "a": "Not quite. Two sides want opposite things, so this looks like two roles. But both are asking the librarian, as librarian. Which status could be dropped while the job stays?",
+          "b": "Not quite. Speed and care do pull apart. But both are part of delivering letters. Dropping one wouldn’t mean leaving a status, only changing the job.",
+          "c": "Yes. The clash is between two statuses, paramedic and choir leader. Hand the choir to someone else and the evening shifts are no longer a problem. In the other three cases, every demand is part of the job itself.",
+          "d": "Not quite. Three people are asking, but all three want the same thing of the same position. What else besides a technician would this person have to be?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Why friends at work are harder to score",
+      "teach": [
+        "Statuses can clash when they belong to different kinds of group. A primary group, such as a family or close friends, is held together by feeling. Members count on each other for care and support. A secondary group, such as a work crew, exists to get something done, and its ties are less personal.",
+        "Both can hold the same people. When coworkers grow close, they become a primary group inside a secondary one. Each now has two statuses toward the other."
+      ],
+      "claims": [
+        "lesson.social_structure_of_interaction.claim.primary_secondary",
+        "lesson.social_structure_of_interaction.claim.ties_in_work",
+        "lesson.social_structure_of_interaction.claim.strain_conflict"
+      ],
+      "question": {
+        "id": "lesson.social_structure_of_interaction.scores_at_the_boatyard",
+        "prompt": "At a boatyard, workers must score each other’s repairs by one strict standard. Two who have become close friends keep putting it off. The others, who know each other only as coworkers, finish in a day. What best explains the friends’ delay?",
+        "options": {
+          "a": "A friend is expected to be supportive, and a scorer to be strict",
+          "b": "Scoring repairs is one duty too many for someone in their job",
+          "c": "Friends are a secondary group, so they care less about the task",
+          "d": "The crew stopped being a secondary group once two became friends"
+        },
+        "key": "a",
+        "hint": "The standard is the same for everyone. What else might these two expect of each other?",
+        "replies": {
+          "a": "Yes. Scoring is done as a coworker, by one standard for all. Friendship brings a second set of expectations, and a low score could go against them. The other workers hold only the first status toward each other, so nothing pulls back.",
+          "b": "Not quite. Too many duties could cause strain. But what difference between these two and the other workers does the story describe?",
+          "c": "Not quite. Look again at which kind of group is built around a task and which around feeling. Then ask which one the friendship is.",
+          "d": "Not quite. A close pair can exist inside a crew that still has work to do. The yard goes on as before. What changed is only what these two owe each other."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A status is a position. A role is what people expect of whoever holds it.",
+    "Trace each demand to a status before you name the problem. Don’t count tasks, and don’t count people.",
+    "One status that is hard to carry out is role strain. Two or more statuses that clash are role conflict.",
+    "Leaving a role, or keeping two apart, can end a conflict. Strain eases when the demands of the one role become easier to meet.",
+    "Primary groups are built on care and secondary groups on a task, so belonging to both with the same person can cause conflict."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.social_structure_of_interaction.claim.strain_conflict",
+        "lesson.social_structure_of_interaction.claim.role_set"
+      ],
+      "question": {
+        "id": "lesson.social_structure_of_interaction.the_last_hour",
+        "scenario": "A couple wants relaxed photos of the dancing for the whole last hour before the venue closes. In that same hour, their parents want the same photographer to take formal portraits in another room.",
+        "prompt": "Which change would ease the photographer’s strain while giving both sides their pictures on time?",
+        "options": {
+          "a": "Let one parent speak for all of the guests",
+          "b": "Move the job to a day with no family plans",
+          "c": "Give the portraits to a second photographer",
+          "d": "Ask only the couple to pay the whole bill"
+        },
+        "key": "c",
+        "hint": "What is pulling the photographer two ways, and what is in short supply?",
+        "replies": {
+          "a": "Not quite. One voice may be easier to deal with than many. But would it ask for any less of that hour?",
+          "b": "Not quite. That would help someone whose family and work clash. Does the story mention anything outside the job?",
+          "c": "Yes. Both demands fall on one status, so this is strain. Nothing outside the job needs to move. Sharing the work makes what the role asks possible to do.",
+          "d": "Not quite. That makes it clearer who the customer is. What does it do for the hour and the two rooms?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.social_structure_of_interaction.claim.strain_conflict"
+      ],
+      "question": {
+        "id": "lesson.social_structure_of_interaction.swapping_shifts",
+        "scenario": "A bus company starts letting drivers swap shifts with each other. Before and after, 100 drivers say which problems they have.",
+        "table": {
+          "columns": [
+            "Problem",
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "Shifts overlap with caring for a parent",
+              "41",
+              "12"
+            ],
+            [
+              "Must keep to time, and must wait for slow passengers",
+              "58",
+              "57"
+            ]
+          ]
+        },
+        "prompt": "Which explanation fits both rows best?",
+        "options": {
+          "a": "A swap can move two roles apart, but it can’t change what one role asks",
+          "b": "A swap can lighten a single role, but it can’t help when two roles clash",
+          "c": "A swap lets drivers give up a status, and only the first row has one to give up",
+          "d": "A swap helps with problems that few drivers have, and the second is too common"
+        },
+        "key": "a",
+        "hint": "For each row, decide how many statuses are involved. Then ask what a swap changes.",
+        "replies": {
+          "a": "Yes. A driver who swaps can be a driver at one hour and a son or daughter at another, so that conflict eases. Every shift still asks for both speed and patience, so the strain within driving stays.",
+          "b": "Not quite. Check which row is which. Caring for a parent isn’t part of driving a bus. Is the row that improved about one role or two?",
+          "c": "Not quite. The first row does involve two statuses. But after a swap, a driver is still a driver and still a caregiver. What has changed about them?",
+          "d": "Not quite. The first problem was common too: 41 drivers in 100 had it. Look at what kind of problem each is, not at how many have it."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "8c.role_strain_vs_conflict",
+    "8c.ascribed_status",
+    "8c.primary_vs_secondary_group"
+  ]
+}
