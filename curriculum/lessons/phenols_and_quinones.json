@@ -109,7 +109,7 @@
           "a": "O=C₆H₄=O, with no benzene ring left",
           "b": "⁻O–C₆H₄–O⁻, still with a benzene ring",
           "c": "HO–C₆H₄–OH, because NaOH is too weak",
-          "d": "⁺HO–C₆H₄–OH⁺, still with a benzene ring"
+          "d": "H₂O⁺–C₆H₄–OH₂⁺, still with a benzene ring"
         },
         "key": "b",
         "hint": "What does hydroxide take away, and what does it leave behind? Nothing else is there to react.",
@@ -157,7 +157,7 @@
         "replies": {
           "a": "Not quite. That was the change from hydroquinone itself. Count the hydrogens in this ion. Has anything already left?",
           "b": "Not quite. Compare the hydrogens in the two formulas first. Then ask how a charge of 2− can become 0.",
-          "c": "Not quite. You are right that no hydrogens change. But look at the charge again: it starts at 2−, and quinone has none.",
+          "c": "Not quite. Write the total charge on each side, with the electron that you propose. Do the two sides match?",
           "d": "Yes. The ion and quinone have the same atoms, C₆H₄O₂, so no protons leave. The charge goes from 2− to 0, so two electrons do. Taking the protons and taking the electrons are separate events."
         }
       }
@@ -223,7 +223,7 @@
       "title": "Quinones can hand electrons on",
       "teach": [
         "The change between quinone and hydroquinone is easy to run both ways. So a quinone can pick up electrons from one molecule and give them to another. Cells use one called ubiquinone in this way, inside a membrane.",
-        "The electrons have to balance. Each quinone takes two. If its partner can give or take only one at a time, two partners are needed."
+        "The electrons have to balance. Going all the way from quinone to hydroquinone takes two electrons. A partner that can give or take only one at a time has to do so twice, or two partners are needed."
       ],
       "claims": [
         "lesson.phenols_and_quinones.claim.redox",
@@ -268,7 +268,7 @@
       ],
       "question": {
         "id": "lesson.phenols_and_quinones.two_yellow_solutions",
-        "scenario": "Two dishes held the same colorless phenol. Each was given a different treatment, and both turned yellow. The labels were lost. Samples from each dish are now tested.",
+        "scenario": "Two dishes held the same colorless phenol. Each was given a different treatment, and both turned yellow. The labels were lost. Fresh samples from each dish are now tested. Plenty of HCl is used each time. NaBH₄ is a reagent that gives electrons.",
         "table": {
           "columns": [
             "Dish",
@@ -299,7 +299,7 @@
         "hint": "Ask what each rescue supplies: protons, or electrons? What was missing must be the thing that brought the phenol back.",
         "replies": {
           "a": "Yes. In dish 1, giving back H⁺ was enough, so H⁺ was all that was missing. In dish 2, acid didn’t help. NaBH₄ supplies electrons, so electrons had been lost.",
-          "b": "Not quite. You have two different changes, and that fits two different rescues. Now look at which dish was restored by H⁺ alone.",
+          "b": "Not quite. Look at dish 1. HCl supplies H⁺ but no electrons. Could it alone bring back a phenol that had been oxidized?",
           "c": "Not quite. If dish 2 had lost only H⁺, what should adding acid have done?",
           "d": "Not quite. Acid supplies H⁺ and no electrons. Could acid alone bring back something that had lost electrons?"
         }
@@ -314,7 +314,7 @@
       "question": {
         "id": "lesson.phenols_and_quinones.a_membrane_with_a_quinone",
         "scenario": "An artificial oily membrane holds a quinone. On the left side, something gives the quinone electrons, and it becomes a hydroquinone, which drifts across. On the right side, something takes the electrons away again. There is water on both sides.",
-        "prompt": "Besides electrons, what does the quinone carry from left to right?",
+        "prompt": "Besides electrons, what does this carrier take up on the left and set free on the right?",
         "options": {
           "a": "H⁺, two for each pair of electrons",
           "b": "HO⁻, two for each pair of electrons",

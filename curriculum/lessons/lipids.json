@@ -65,7 +65,7 @@
     },
     {
       "id": "lesson.lipids.claim.two_types",
-      "text": "Fats and waxes have ester bonds and can be hydrolyzed. Cholesterol and other steroids have no ester bonds and can’t be.",
+      "text": "Fats and waxes have ester bonds and can be hydrolyzed. Steroids such as free cholesterol have no ester bond and can’t be.",
       "sources": [
         "os_org_27_why"
       ]
@@ -168,12 +168,12 @@
         "So to predict the pieces, find every ester bond and cut there."
       ],
       "worked_example": [
-        "Cut a typical membrane phospholipid at every ester bond.",
-        "Two fatty acids are joined to glycerol. Cutting there gives two fatty acid ions.",
-        "Phosphate is joined to glycerol on one side and to choline on the other. Cutting there sets all three free.",
-        "Pieces: glycerol, two fatty acid ions, phosphate and choline."
+        "Cut a typical membrane phospholipid at every –CO–O– bond.",
+        "Two fatty acids are joined to glycerol this way. Cutting there gives two fatty acid ions.",
+        "Phosphate joins glycerol to choline. These links have no C=O, and base attacks them much less easily.",
+        "Pieces: two fatty acid ions, and glycerol still joined to phosphate and choline."
       ],
-      "diagram_wanted": "Block diagram of a phospholipid: a glycerol block joined to two long tails and a phosphate block, and the phosphate joined to a choline block. Each join is marked with a dashed cut line.",
+      "diagram_wanted": "Block diagram of a phospholipid: a glycerol block joined to two long tails and to a phosphate block, which is joined to a choline block. Dashed cut lines only where the two tails join glycerol.",
       "claims": [
         "lesson.lipids.claim.ester_base",
         "lesson.lipids.claim.phospholipid",
@@ -204,14 +204,15 @@
       "kind": "concept",
       "title": "Lipids with nothing to cut",
       "teach": [
-        "Cholesterol is a steroid: four carbon rings joined side by side, a short tail and one OH group. The rings are held together by C–C bonds, and base doesn’t split those. With no ester bond, there is nothing to cut.",
+        "A triacylglycerol, the usual storage fat, is glycerol joined by ester bonds to three fatty acids. Cholesterol is a steroid: four carbon rings joined side by side, a short tail and one OH group. The rings are held together by C–C bonds, and base doesn’t split those. With no ester bond, there is nothing to cut.",
         "This gives chemists a way to separate lipids. Base turns fats into ions, and ions prefer water. Cholesterol stays as it was, and prefers oil."
       ],
       "claims": [
         "lesson.lipids.claim.two_types",
         "lesson.lipids.claim.steroid",
         "lesson.lipids.claim.soap",
-        "lesson.lipids.claim.ester_base"
+        "lesson.lipids.claim.ester_base",
+        "lesson.lipids.claim.fat"
       ],
       "question": {
         "id": "lesson.lipids.two_layers",
@@ -279,17 +280,17 @@
         "hint": "Everything that became an ion or glycerol is in the water. What kind of lipid can’t do that?",
         "replies": {
           "a": "Not quite. Base attacks the ester bond, and a longer chain still has one. The scenario also says that the reaction was finished.",
-          "b": "Yes. In oil 2, about 4 g out of 10 g had nothing for base to cut, as with a plant steroid. In oil 1, nearly everything was fat. The leftover shows how much, but not exactly which compounds.",
+          "b": "Yes. In oil 2, 40% stayed oily, and in oil 1 only 1% did. A larger share of steroids explains that. Some of them may have been joined to fatty acids at first. The leftover shows how much there is, but not exactly which compounds.",
           "c": "Not quite. Glycerol has three OH groups and only three carbons. Which layer would it go into?",
-          "d": "Not quite. A membrane phospholipid has ester bonds of its own. What would base do to them?"
+          "d": "Not quite. Most membrane phospholipids have ester bonds to fatty acids. What would base do to them?"
         }
       }
     }
   ],
   "summary": [
     "“Lipid” means mostly nonpolar and poorly soluble in water. It doesn’t name one structure.",
-    "Fats, waxes and most phospholipids have ester bonds. Base cuts each one into an acid ion and an alcohol.",
-    "Steroids are joined rings with no ester bond, so base leaves them whole.",
+    "Fats, waxes and most phospholipids have –CO–O– bonds. Base cuts each one into an acid ion and an alcohol.",
+    "Steroid rings have no ester bond, so base leaves them whole. It can still cut an ester attached to them.",
     "To predict the pieces, find the ester bonds first. Don’t start from the name."
   ],
   "transfer": [
@@ -327,20 +328,20 @@
         "lesson.lipids.claim.ester_base"
       ],
       "question": {
-        "id": "lesson.lipids.a_membrane_that_resists",
-        "scenario": "Bacteria and archaea are two groups of single-celled organisms. In both, the main membrane lipids have glycerol, a phosphate group and long chains. In bacteria, the chains are joined to glycerol as –O–CO–. In archaea, they are joined as –O–CH₂–.",
-        "prompt": "Both lipids are heated in dilute NaOH. What is the main difference?",
+        "id": "lesson.lipids.two_membrane_lipids",
+        "scenario": "Membrane lipids X and Y each have glycerol, a phosphate group and two long chains. In X, each chain is joined to glycerol as –O–CO–. In Y, each is joined as –O–CH₂–. Both are heated in dilute NaOH.",
+        "prompt": "What is the main difference?",
         "options": {
-          "a": "Only the bacterial lipid loses its two long chains",
-          "b": "Only the archaeal lipid loses its two long chains",
-          "c": "Both lose their chains, but the archaeal one loses them faster",
+          "a": "Only X loses its two long chains",
+          "b": "Only Y loses its two long chains",
+          "c": "Both lose their chains, but Y loses them faster",
           "d": "Neither loses its chains, because both are membrane lipids"
         },
         "key": "a",
         "hint": "Look at the atoms at the join between glycerol and each chain. Which of the two joins has a C=O for hydroxide to attack?",
         "replies": {
           "a": "Yes. Hydroxide attacks the C=O carbon of an ester bond, and the chains come off as fatty acid ions. An ether bond has no C=O, and base hardly affects it. Two lipids can do the same job in a membrane and still be built differently.",
-          "b": "Not quite. You see that the joins matter. Now compare them: which one has a carbon that is short of electrons?",
+          "b": "Not quite. Hydroxide attacks a carbon that is short of electrons. Is there one at the join in –O–CH₂–?",
           "c": "Not quite. This treats both joins as if base could split them. Is that true of C–O–C?",
           "d": "Not quite. A shared job doesn’t mean a shared structure. Compare the joins, atom by atom."
         }
@@ -348,10 +349,8 @@
     }
   ],
   "next_cards": [
-    "5d.storage_fat_name",
     "5d.base_ester_hydrolysis_name",
     "5d.long_alcohol_ester",
-    "5d.sphingolipid_backbone",
     "5d.prostaglandin_precursor",
     "5d.vision_vitamin"
   ]

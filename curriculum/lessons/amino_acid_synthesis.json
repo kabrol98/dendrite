@@ -5,11 +5,12 @@
   "category": "5D",
   "topic": "amino_acid_synthesis",
   "title": "Which reagent brings which piece?",
-  "minutes": 7,
+  "minutes": 8,
   "goal": "Trace each group on the α carbon of an amino acid back to the reagent that supplied it, for two laboratory routes.",
   "mix_up": "Learning each synthesis as a list of reagents, and so mixing up which one brings the nitrogen, the acid carbon and the side chain.",
   "conventions": [
-    "The malonate route here is the general idea. In the Gabriel version, the nitrogen arrives protected as phthalimide. Other versions protect it as an amide."
+    "The malonate route here is the general idea. In the Gabriel version, the nitrogen arrives protected as phthalimide. Other versions protect it as an amide.",
+    "Amino acids are drawn without charges here, to show what is joined to what. In hot acid, the nitrogen on the α carbon also carries an extra H⁺."
   ],
   "sources": [
     {
@@ -148,7 +149,7 @@
         "It starts with three bonds to nitrogen and one to the α carbon.",
         "Water attacks it, and then water attacks again. Its bonds to nitrogen are replaced by bonds to oxygen.",
         "That nitrogen leaves as NH₄⁺. The carbon is now CO₂H.",
-        "The other nitrogen, on the α carbon, isn’t touched. It came from ammonia."
+        "The other nitrogen came from ammonia. It stays on the α carbon."
       ],
       "claims": [
         "lesson.amino_acid_synthesis.claim.nitrile",
@@ -213,20 +214,20 @@
             ]
           ]
         },
-        "prompt": "Which starting materials were heavy?",
+        "prompt": "Where did the two heavy atoms in this alanine come from?",
         "options": {
-          "a": "Ammonia, and acetaldehyde at its CHO carbon",
-          "b": "Cyanide, at both its carbon and its nitrogen",
-          "c": "Ammonia, and acetaldehyde at its CH₃ carbon",
-          "d": "Ammonia, and cyanide at its carbon only"
+          "a": "From ammonia, and from the CHO carbon of acetaldehyde",
+          "b": "From cyanide, both its carbon and its nitrogen",
+          "c": "From ammonia, and from the CH₃ carbon of acetaldehyde",
+          "d": "From ammonia, and from the carbon of cyanide"
         },
         "key": "d",
         "hint": "Take the nitrogen first. Two reagents contain nitrogen. Which one’s nitrogen is still there at the end?",
         "replies": {
-          "a": "Not quite. Ammonia is right. Now check the heavy carbon. Which position in alanine did the CHO carbon turn into?",
-          "b": "Not quite. Cyanide does bring a carbon to the right place. But does its nitrogen stay in the product?",
-          "c": "Not quite. Ammonia is right. But the table shows an ordinary CH₃ carbon. Which reagent brings the last carbon?",
-          "d": "Yes. The nitrogen on the α carbon comes from ammonia, and the CO₂H carbon from cyanide. Heavy nitrogen in the cyanide would have ended up in NH₄⁺, and not in alanine."
+          "a": "Not quite. Follow the CHO carbon through the attack by cyanide. Which position in alanine does it become?",
+          "b": "Not quite. Follow both atoms of C≡N through the heating in acid. Are both of them still there at the end?",
+          "c": "Not quite. Compare the CH₃ group of acetaldehyde with the CH₃ row in the table.",
+          "d": "Yes. The nitrogen on the α carbon comes from ammonia, and the CO₂H carbon from cyanide. Heavy nitrogen in the cyanide would have ended up in NH₄⁺, so this table can’t tell you about it."
         }
       }
     },
@@ -235,7 +236,7 @@
       "title": "The malonate route shares the work differently",
       "teach": [
         "In the second route, one reagent brings nearly everything. It is a malonate, with two ester groups on one carbon, and that carbon also holds a protected nitrogen. This carbon becomes the α carbon.",
-        "Base takes its H, and it can now attack a primary halide, R–Br. The halide brings only the side chain. Warm aqueous acid then frees the nitrogen and leaves one CO₂H group."
+        "Base takes its H, and it can now attack a primary halide, R–Br. The halide brings only the side chain. Warm aqueous acid then frees the nitrogen. It also leaves one CO₂H group and a new H on the α carbon."
       ],
       "claims": [
         "lesson.amino_acid_synthesis.claim.malonate",
@@ -265,7 +266,7 @@
     "An α carbon holds a nitrogen, a CO₂H group, a side chain and a hydrogen. Ask who brings each.",
     "Strecker: the aldehyde brings the α carbon, its H and the side chain. Ammonia brings the nitrogen. Cyanide’s carbon becomes CO₂H.",
     "Cyanide’s own nitrogen doesn’t stay. It leaves as NH₄⁺.",
-    "Malonate route: the malonate brings the α carbon, the nitrogen and the CO₂H carbon. The halide brings only the side chain."
+    "Malonate route: the malonate brings the α carbon, the nitrogen and the CO₂H carbon. The halide brings only the side chain. The H is put back in the acid step."
   ],
   "transfer": [
     {

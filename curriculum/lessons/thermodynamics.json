@@ -78,7 +78,7 @@
     },
     {
       "id": "lesson.thermodynamics.claim.phase",
-      "text": "During a phase change, energy goes in or out while the temperature stays the same. It goes into pulling the molecules apart, or comes out as they come together.",
+      "text": "During a phase change of a pure substance at a fixed pressure, energy goes in or out while the temperature stays the same. It goes into pulling the molecules apart, or comes out as they come together.",
       "sources": [
         "os_phys_14_3"
       ]
@@ -145,7 +145,8 @@
       ],
       "question": {
         "id": "lesson.thermodynamics.locked_piston",
-        "prompt": "The same helium is brought back to where it started. Now the piston is locked. How much heat will warm it to the same final temperature as before?",
+        "scenario": "Helium in a cylinder takes in 500 J of heat and does 200 J of work as its piston moves out. It is then brought back to where it started, and the piston is locked.",
+        "prompt": "How much heat will now warm the helium to the same final temperature as before?",
         "options": {
           "a": "200 J",
           "b": "300 J",
@@ -167,7 +168,7 @@
       "title": "When the energy isn’t kinetic",
       "teach": [
         "U has a second part, potential energy, which comes from the attractions between molecules. It takes energy to pull molecules apart.",
-        "While a pure solid melts, the heat going in does just this. The molecules’ potential energy rises, and their average kinetic energy doesn’t. So the temperature holds still until the last of the solid is gone, although U is rising all along."
+        "While a pure solid melts at a fixed pressure, the heat going in does just this. The molecules’ potential energy rises, and their average kinetic energy doesn’t. So the temperature holds still until the last of the solid is gone, although U is rising all along."
       ],
       "diagram_wanted": "Two boxes of particles, a solid with neat rows and a liquid with loose ones. An arrow labeled “heat in” goes from solid to liquid. Don’t show the reverse.",
       "claims": [
@@ -259,7 +260,7 @@
     "ΔU = Q − W. Heat and work both change the internal energy, so look at both.",
     "The temperature of helium, or any monatomic ideal gas, follows U. It can fall while heat goes in, or rise while heat goes out.",
     "With a locked piston, no work is done, and all of the heat stays in the gas.",
-    "During melting or freezing, heat flows while the temperature holds still, because the potential energy changes."
+    "While a pure substance melts or freezes at a fixed pressure, heat flows but the temperature holds still, because the potential energy changes."
   ],
   "transfer": [
     {
@@ -293,25 +294,26 @@
       "claims": [
         "lesson.thermodynamics.claim.first_law",
         "lesson.thermodynamics.claim.ideal",
-        "lesson.thermodynamics.claim.heat"
+        "lesson.thermodynamics.claim.pressure_work",
+        "lesson.thermodynamics.claim.state"
       ],
       "question": {
-        "id": "lesson.thermodynamics.steady_in_the_bath",
-        "scenario": "A cylinder of helium stands in a large tank of water. The helium expands very slowly and does 250 J of work on the piston. Its temperature stays the same throughout.",
-        "prompt": "How much heat moves, and which way?",
+        "id": "lesson.thermodynamics.back_to_the_start",
+        "scenario": "Helium in a sealed metal bellows expands. It does 250 J of work and takes in 90 J of heat. A latch then fixes the volume, and a heater brings the helium back to its starting temperature.",
+        "prompt": "How much heat does the heater supply?",
         "options": {
-          "a": "None, because the temperature is steady",
-          "b": "250 J, from the water into the helium",
-          "c": "250 J, from the helium into the water",
-          "d": "Less than 250 J, from the water into the helium"
+          "a": "90 J",
+          "b": "160 J",
+          "c": "250 J",
+          "d": "340 J"
         },
         "key": "b",
-        "hint": "A steady temperature tells you ΔU for helium. Put that into ΔU = Q − W.",
+        "hint": "Work out ΔU for the first stage. What must ΔU be for the second stage, if the temperature ends where it began?",
         "replies": {
-          "a": "Not quite. With no heat coming in, the gas would have to pay for the work out of its own energy. What would its temperature do?",
-          "b": "Yes. The temperature is steady, so ΔU = 0, and Q must equal W. Heat flows in just as fast as the gas does work. A steady temperature didn’t mean that no heat was flowing.",
-          "c": "Not quite. Then the gas would lose energy both as work and as heat. Could its temperature stay steady?",
-          "d": "Not quite. Compare the energy coming in with the energy going out as work. If they differed, what would happen to U?"
+          "a": "Not quite. That is the heat that came in during the first stage. What else happened to the gas’s energy then?",
+          "b": "Yes. In the first stage, ΔU = 90 − 250 = −160 J, so the helium cooled although heat was going in. In the second stage the volume is fixed and no work is done, so 160 J of heat brings U and the temperature back.",
+          "c": "Not quite. That is the work done in the first stage. Did any heat come in to pay for part of it?",
+          "d": "Not quite. This adds the first lot of heat to the work. Did that heat make the loss of energy larger or smaller?"
         }
       }
     }

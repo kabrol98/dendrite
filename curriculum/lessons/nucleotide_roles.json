@@ -76,7 +76,7 @@
     },
     {
       "id": "lesson.nucleotide_roles.claim.coupled",
-      "text": "Two reactions are coupled through a shared intermediate, made in the first and used in the second.",
+      "text": "Two reactions are often coupled through a shared intermediate, made in the first and used in the second.",
       "sources": [
         "os_org_29_1"
       ]
@@ -115,7 +115,7 @@
       "kind": "concept",
       "title": "Where the energy comes from",
       "teach": [
-        "Pulling two bonded atoms apart always takes energy. So a bond can’t release energy just by breaking. Energy comes out when new bonds form, if they are better than the old ones.",
+        "Pulling two bonded atoms apart always takes energy. So a bond can’t release energy just by breaking. Energy comes out when new bonds form. If that is more than it took to break the old ones, the whole reaction gives out energy.",
         "When ATP reacts with water, one P–O bond breaks and others form. The products, ADP and phosphate, are much more stable than ATP was. One reason is that ATP holds several negative charges close together, and they push each other apart."
       ],
       "claims": [
@@ -147,7 +147,7 @@
       "title": "Nearby isn’t enough",
       "teach": [
         "Suppose ATP reacts with water in one corner of a cell, and a difficult reaction waits in another corner. The first can’t power the second. Its energy just spreads out as heat.",
-        "To link them, the two reactions must share a molecule. Usually, an enzyme passes ATP’s last phosphate to one of the starting materials. That makes a new, more reactive molecule, and the next step uses it up."
+        "To link them, an enzyme has to join the two into one process. Usually, it passes ATP’s last phosphate to one of the starting materials. That makes a new, more reactive molecule, and the next step uses it up. The whole process can run if ATP’s drop in free energy is bigger than the climb."
       ],
       "claims": [
         "lesson.nucleotide_roles.claim.heat",
@@ -169,7 +169,7 @@
         "replies": {
           "a": "Not quite. H does set energy free. But how would it get from H to G? Look for a molecule that both reactions share.",
           "b": "Not quite. ATP isn’t a general booster. The scenario says what H and G can each do with it.",
-          "c": "Yes. H passes the phosphate to water, so the tube gets a little warmer and that is all. To help, an enzyme would have to put the phosphate on A or B.",
+          "c": "Yes. H passes the phosphate to water, so the energy is only lost as heat to the surroundings. H makes nothing that G could use to join A to B.",
           "d": "Not quite. H works on ATP and water only. A and B are still there. Why don’t they join?"
         }
       }
@@ -186,7 +186,7 @@
         "Step 2: an amine attacks the C=O carbon, and the whole O–PO₃ group leaves as phosphate.",
         "Result: R–CO–NH–R′, ADP and phosphate.",
         "Shared molecule: R–CO–O–PO₃²⁻. Step 1 makes it, and step 2 uses it.",
-        "The sum looks as if ATP had only met water. But water never attacked ATP."
+        "ATP ends up as if it had met water. But water never attacked it."
       ],
       "diagram_wanted": "Two steps in a row with R–CO–O–PO₃²⁻ in the middle, circled. ATP enters and ADP leaves above step 1. The amine enters and phosphate leaves above step 2. Don’t mark the oxygens.",
       "claims": [
@@ -197,7 +197,8 @@
       ],
       "question": {
         "id": "lesson.nucleotide_roles.heavy_oxygens_in_the_acid",
-        "prompt": "Both oxygens of the acid, R–CO₂⁻, are ¹⁸O. All the other oxygens are ordinary. After both steps, where are the heavy ones?",
+        "scenario": "An acid, R–CO₂⁻, takes the last phosphate of ATP and becomes R–CO–O–PO₃²⁻. An amine then attacks the C=O carbon, and the O–PO₃ group leaves. Both oxygens of the starting acid are ¹⁸O. All the others are ordinary.",
+        "prompt": "Where are the two heavy oxygens after both steps?",
         "options": {
           "a": "Both in the amide",
           "b": "One in the amide, one in the phosphate",
@@ -209,7 +210,7 @@
         "replies": {
           "a": "Not quite. An amide has room for only one oxygen on its C=O carbon. What happened to the other?",
           "b": "Yes. One heavy oxygen stays as C=O. The other joined the phosphate in step 1 and left with it in step 2. Finding it there is good evidence that the acid really did carry the phosphate.",
-          "c": "Not quite. One oxygen does leave with the phosphate. But the amide still has a C=O. Whose oxygen is that?",
+          "c": "Not quite. Follow the two oxygens one at a time: the one in C=O, and the one between carbon and phosphorus. Which bonds break?",
           "d": "Not quite. That would happen if the oxygen left as water. What was it attached to when it left here?"
         }
       }
@@ -267,7 +268,7 @@
           "a": "The enzyme works once anything shaped like ATP has bound",
           "b": "The enzyme needs free phosphate, and ATP is one source of it",
           "c": "The enzyme needs ADP, which is what ATP turns into",
-          "d": "The enzyme must take a phosphate from ATP itself"
+          "d": "The enzyme needs ATP that can give up its last phosphate"
         },
         "key": "d",
         "hint": "Compare tube 2 with tube 3, and then with tube 4. What is missing each time?",
@@ -275,7 +276,7 @@
           "a": "Not quite. Tube 3 tests exactly that. The look-alike binds in ATP’s place. What did it do for the product?",
           "b": "Not quite. Tube 4 has plenty of free phosphate. Did that help?",
           "c": "Not quite. Look for a tube that has ADP but no ATP. How much product did it make?",
-          "d": "Yes. The look-alike fits but can’t give up its phosphate, and it does nothing. Free phosphate with ADP does nothing either. Only ATP that can pass its phosphate on works, and about one is used for each A–B made."
+          "d": "Yes. The look-alike fits but can’t give up its phosphate, and nothing is made. ADP with free phosphate does nothing either. About one ATP is used for each A–B. The tubes don’t show which molecule receives the phosphate."
         }
       }
     },
@@ -284,35 +285,36 @@
       "title": "The same nucleotide as a message",
       "teach": [
         "Nucleotides do other jobs too. Cells can turn ATP into cyclic AMP, or cAMP, by cutting off two phosphates and closing the third into a ring.",
-        "cAMP isn’t fuel. It is a signal. It binds to a protein called A-kinase, and the protein changes shape and switches on. A kinase is an enzyme that moves a phosphate from ATP to a protein."
+        "cAMP isn’t fuel. It is a signal. It binds to A-kinase, also called protein kinase A or PKA, and the protein changes shape and switches on. A kinase is an enzyme that moves a phosphate from ATP to another molecule. A-kinase moves it to proteins."
       ],
       "claims": [
         "lesson.nucleotide_roles.claim.camp",
         "lesson.nucleotide_roles.claim.transfer"
       ],
       "question": {
-        "id": "lesson.nucleotide_roles.whose_phosphate",
-        "prompt": "cAMP switches on A-kinase, and A-kinase puts a phosphate on protein P. Which molecule did that phosphate come from?",
+        "id": "lesson.nucleotide_roles.count_what_is_used_up",
+        "scenario": "In a tube, A-kinase stays switched on, with cAMP bound to it the whole time. It adds one phosphate to each of 40 protein molecules. Nothing else reacts.",
+        "prompt": "How many molecules of ATP and of cAMP are used up by these reactions?",
         "options": {
-          "a": "ATP, which the kinase uses as it works",
-          "b": "cAMP, which gives it up as it binds",
-          "c": "Free phosphate, which the kinase picks up",
-          "d": "A-kinase, which carries one of its own"
+          "a": "40 ATP and no cAMP",
+          "b": "40 ATP and 40 cAMP",
+          "c": "No ATP and 40 cAMP",
+          "d": "1 ATP and 1 cAMP"
         },
         "key": "a",
-        "hint": "Two nucleotides are at work here. One switches the enzyme on. What does the other one do?",
+        "hint": "Ask of each nucleotide: is it changed into something else each time, or does it only stay bound?",
         "replies": {
-          "a": "Yes. cAMP only flips the switch. Each phosphate that A-kinase adds still comes from ATP. So one pathway uses nucleotides in two ways, as a signal and as a supply.",
-          "b": "Not quite. cAMP does have a phosphate. But what is its job here: to be used up, or to change the kinase’s shape?",
-          "c": "Not quite. Free phosphate isn’t reactive enough for this. Tube 4 in the last step showed something similar.",
-          "d": "Not quite. A kinase is a go-between, and it works many times. Where does it get a new phosphate each time?"
+          "a": "Yes. Each phosphate that is added costs one ATP. cAMP only holds the switch on, and it isn’t changed by doing so. So the same kind of molecule can be a supply or a signal.",
+          "b": "Not quite. Does a molecule that only stays bound have to be replaced for each new protein?",
+          "c": "Not quite. Follow one phosphate onto one protein. Which molecule did it leave?",
+          "d": "Not quite. One enzyme can work many times. What does it need afresh each time?"
         }
       }
     }
   ],
   "summary": [
     "A bond doesn’t give out energy by breaking. ATP’s reaction gives out energy because the products are more stable.",
-    "ATP drives a reaction only if the two share a molecule, usually one that carries ATP’s phosphate for a moment.",
+    "ATP can drive an uphill reaction when an enzyme links the two, usually through a molecule that carries ATP’s phosphate for a moment.",
     "If the phosphate goes straight to water, the energy is lost as heat.",
     "cAMP is a signal. It works by binding, and it doesn’t pass on its phosphate."
   ],
@@ -350,8 +352,8 @@
       ],
       "question": {
         "id": "lesson.nucleotide_roles.a_tougher_messenger",
-        "scenario": "Compound M has nearly the same shape as cAMP and binds A-kinase at the same place and in the same way. Its phosphate can’t be removed by any enzyme.",
-        "prompt": "What should compound M do to A-kinase, and why?",
+        "scenario": "Compound M has nearly the same shape as cAMP. It binds A-kinase at the same place and makes the same contacts with it. Its phosphate can’t be removed by any enzyme.",
+        "prompt": "What is compound M most likely to do to A-kinase, and why?",
         "options": {
           "a": "Nothing, because it can’t give its own phosphate to A-kinase",
           "b": "Nothing, because it can’t be turned back into ATP",
@@ -364,7 +366,7 @@
           "a": "Not quite. That was the problem for the look-alike of ATP. Does cAMP’s job involve giving away a phosphate?",
           "b": "Not quite. cAMP acts on A-kinase as it is. What does it do when it gets there?",
           "c": "Not quite. This treats cAMP and M as fuel. What does the lesson say that cAMP is for?",
-          "d": "Yes. A signal works by fitting its protein and changing the protein’s shape. M fits just as cAMP does, so it does the same job. For ATP as fuel, the phosphate has to move. For cAMP as a signal, it doesn’t."
+          "d": "Yes. A signal works by fitting its protein and changing the protein’s shape. M makes the same contacts as cAMP, so it most likely causes the same change. Fitting the place alone wouldn’t be enough: some look-alikes bind and only block it."
         }
       }
     }

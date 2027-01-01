@@ -129,7 +129,8 @@
       ],
       "question": {
         "id": "lesson.reaction_kinetics.water_added_at_once",
-        "prompt": "Trial 1 is set up again. Right away, an equal volume of water at the same temperature is mixed in. How does the rate, in M/s, compare with trial 1?",
+        "scenario": "A reaction follows rate = k[A][B]. Two flasks at the same temperature each start with A at 0.20 M and B at 0.10 M. Right away, an equal volume of water at that temperature is mixed into flask 2.",
+        "prompt": "How does the rate in flask 2, in M/s, compare with the rate in flask 1?",
         "options": {
           "a": "It is half, because everything is half as concentrated",
           "b": "It is one-fourth, because k falls to one-fourth",
@@ -141,7 +142,7 @@
         "replies": {
           "a": "Not quite. Both concentrations are halved, and that’s the point. How many of them are in this rate law?",
           "b": "Not quite. What can change k? Did anything here change the temperature, or the path of the reaction?",
-          "c": "Yes. The new rate is 0.30 × 0.10 × 0.050 = 0.0015 M/s. Each concentration brings in a factor of one-half, and k is still 0.30.",
+          "c": "Yes. Flask 2 now has 0.10 M A and 0.050 M B. Each concentration brings in a factor of one-half, and k is the same in both flasks.",
           "d": "Not quite. You’re right about k. But the rate also depends on [A] and [B]. What did the water do to them?"
         }
       }
@@ -193,7 +194,7 @@
       ],
       "question": {
         "id": "lesson.reaction_kinetics.one_thing_was_done",
-        "scenario": "The same first-order reaction runs in two flasks at the same temperature. Just after the reading at 10 minutes, one thing is done to flask 2. Flask 1 is left alone.",
+        "scenario": "The same first-order reaction starts in two flasks at one temperature. Just after the reading at 10 minutes, one thing is done to flask 2. Flask 1 is left alone.",
         "table": {
           "columns": [
             "Time, min",
@@ -269,7 +270,7 @@
           "a": "Not quite. In this rate law, [OH⁻] is written separately from k. Take the two parts one at a time: what changed, and what can change k?",
           "b": "Not quite. [ester] is the same, but it isn’t the only concentration in the rate law. What happens to the other one?",
           "c": "Yes. One pH unit means 10 times as much OH⁻, so k[ester][OH⁻] is 10 times as large. The temperature and the path are the same, so k is too.",
-          "d": "Not quite. These are the wrong way round. Which of the two contains [OH⁻]?"
+          "d": "Not quite. Look at k[ester][OH⁻] at each pH. What does more OH⁻ do to it, and what can change k?"
         }
       }
     },
@@ -281,12 +282,12 @@
       ],
       "question": {
         "id": "lesson.reaction_kinetics.make_up_for_the_cold",
-        "prompt": "A reaction follows rate = k[A]². Cooling it makes k one-fourth as large. How much A is needed, compared with before, to get the old rate back?",
+        "prompt": "A reaction follows rate = k[A]². Cooling it makes k one-fourth as large. How large must [A] be, compared with before, to get the old rate back?",
         "options": {
-          "a": "2 times as much",
-          "b": "4 times as much",
-          "c": "16 times as much",
-          "d": "No amount, because k is smaller"
+          "a": "2 times as large",
+          "b": "4 times as large",
+          "c": "16 times as large",
+          "d": "No [A] is large enough, because k is smaller"
         },
         "key": "a",
         "hint": "[A]² has to make up for the smaller k. By what factor must [A]² grow? Then find the factor for [A].",
@@ -302,7 +303,6 @@
   "next_cards": [
     "5e.order_from_doubling",
     "5e.first_order_half_life",
-    "5e.why_heat_speeds_reactions",
     "5e.arrhenius_equation"
   ]
 }

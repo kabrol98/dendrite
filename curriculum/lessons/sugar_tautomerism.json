@@ -10,7 +10,7 @@
   "mix_up": "Mixing up two changes that both pass through the open chain: ring opening, which gives α and β forms, and a hydrogen shift, which gives another sugar.",
   "conventions": [
     "The ring and the open chain of one sugar are sometimes called tautomers too. Here, “tautomerism” means the keto–enol kind, in which a hydrogen on carbon moves.",
-    "Carbons are numbered from the end nearest the C=O group."
+    "Carbons are numbered from the end nearest the C=O group. In the open chain, glucose and mannose have C=O on carbon 1. Fructose has it on carbon 2."
   ],
   "sources": [
     {
@@ -104,13 +104,6 @@
       ]
     },
     {
-      "id": "lesson.sugar_tautomerism.claim.glycoside",
-      "text": "In a glycoside, the OH on carbon 1 has become OR. The ring is an acetal, and it doesn’t open to an aldehyde in base.",
-      "sources": [
-        "os_org_25_6"
-      ]
-    },
-    {
       "id": "lesson.sugar_tautomerism.claim.pyruvate",
       "text": "At the end of glycolysis, enolpyruvate turns into pyruvate by tautomerism.",
       "sources": [
@@ -140,7 +133,7 @@
           "d": "Still in an OH group on carbon 5"
         },
         "key": "b",
-        "hint": "Decide which oxygen attacks and which one is attacked. Then see which of them ends up with two carbons.",
+        "hint": "Which oxygen attacks carbon 1? What is it already bonded to?",
         "replies": {
           "a": "Not quite. The OH on carbon 1 was the C=O oxygen. Which oxygen brought its electrons to carbon 1?",
           "b": "Yes. The carbon 5 oxygen attacks carbon 1 while it stays attached to carbon 5. So it becomes the sixth atom of the ring. The old C=O oxygen is now the OH on carbon 1.",
@@ -192,10 +185,10 @@
       "kind": "concept",
       "title": "Change two: a hydrogen moves",
       "teach": [
-        "In the open chain, carbon 2 is right beside C=O. So a base can take the hydrogen from carbon 2. Ring opening alone never does this.",
-        "The double bond then shifts to sit between carbons 1 and 2, with an OH on each. This is called an enediol. When a hydrogen comes back to one of these two carbons, the other one becomes C=O."
+        "In the open chain, carbon 2 is right beside C=O. So a base can take H⁺ from carbon 2, which ring opening alone never does. The double bond shifts to sit between carbons 1 and 2, and the oxygen on carbon 1 picks up H⁺ from water. Now both carbons have an OH. This is called an enediol.",
+        "When H⁺ comes back to one of these two carbons, the other one becomes C=O. If it comes back to carbon 2, it can join from either side, which gives glucose or mannose."
       ],
-      "diagram_wanted": "Three structures of carbons 1 and 2 only: H–C=O over H–C–OH, then the enediol HO–C=C–OH, and then a blank box with a question mark. Label carbons 1 and 2.",
+      "diagram_wanted": "Three structures: H–C(=O)–CH(OH)–R, then the enediol HO–CH=C(OH)–R, and then a blank box with a question mark. Label carbons 1 and 2, and mark R as carbons 3 to 6.",
       "claims": [
         "lesson.sugar_tautomerism.claim.alpha",
         "lesson.sugar_tautomerism.claim.enol",
@@ -203,20 +196,20 @@
       ],
       "question": {
         "id": "lesson.sugar_tautomerism.hydrogen_to_carbon_one",
-        "prompt": "Base turns some open-chain glucose into the enediol. This time, the hydrogen comes back to carbon 1 instead of carbon 2. What is the product?",
+        "prompt": "Base turns some open-chain glucose into the enediol. This time, the hydrogen comes back to carbon 1 instead of carbon 2. Which sugar forms, and what do its first two carbons look like?",
         "options": {
-          "a": "Glucose again, now as an open chain",
-          "b": "Mannose, with its C=O on carbon 1",
-          "c": "Fructose, with its C=O on carbon 2",
-          "d": "Glucose, as its β ring form"
+          "a": "Glucose, O=CH–CH(OH)–",
+          "b": "Mannose, HOCH₂–C(=O)–",
+          "c": "Fructose, HOCH₂–C(=O)–",
+          "d": "Fructose, O=CH–CH(OH)–"
         },
         "key": "c",
-        "hint": "Each of the two carbons has an OH in the enediol. If carbon 1 gains the hydrogen, which carbon is left to become C=O?",
+        "hint": "Draw carbons 1 and 2 of the enediol. Add the hydrogen to carbon 1, and then give each carbon four bonds.",
         "replies": {
-          "a": "Not quite. That happens when the hydrogen goes back to carbon 2, on the side it left. Here it goes somewhere else.",
-          "b": "Not quite. To keep C=O on carbon 1, the hydrogen would have to go to carbon 2. Where does it go here?",
+          "a": "Not quite. Count the hydrogens on carbon 1 in this formula. Has it gained one since the enediol?",
+          "b": "Not quite. Where does the open chain of mannose have its C=O group? Compare that with this formula.",
           "c": "Yes. Carbon 1 now has two hydrogens and an OH, so it is CH₂OH. Carbon 2 becomes C=O. That makes a ketose, and it is fructose. The molecule has the same atoms as glucose, but it is a different sugar.",
-          "d": "Not quite. The β form comes from closing the ring. Work out the open chain first: which carbon is now CH₂OH?"
+          "d": "Not quite. Where does the open chain of fructose have its C=O group? Compare that with this formula."
         }
       }
     },
@@ -225,59 +218,46 @@
       "title": "The second change needs the first",
       "teach": [
         "Put the two together. Glucose spends nearly all of its time as a ring, and a ring has no C=O group. Without C=O beside it, the hydrogen on carbon 2 isn’t acidic.",
-        "A glycoside is a sugar whose OH on carbon 1 has become OR, such as OCH₃. Use the results below to work out what that does."
+        "In the test below, sugar S is α-glucose with one group swapped for another. Use the results to work out where the swap was made."
       ],
       "claims": [
-        "lesson.sugar_tautomerism.claim.glycoside",
         "lesson.sugar_tautomerism.claim.alpha",
         "lesson.sugar_tautomerism.claim.enediol",
         "lesson.sugar_tautomerism.claim.mutarotation"
       ],
       "question": {
-        "id": "lesson.sugar_tautomerism.three_flasks",
-        "scenario": "Three flasks are left for the same time. Each starts with one pure compound.",
+        "id": "lesson.sugar_tautomerism.which_swap_blocks_it",
+        "scenario": "Two pure sugars are left in the same dilute base for the same short time.",
         "table": {
           "columns": [
-            "Flask",
             "Start",
-            "Water",
             "Found at the end"
           ],
           "rows": [
             [
-              "1",
               "α-Glucose",
-              "Neutral",
-              "α- and β-Glucose"
+              "α- and β-Glucose, mannose and fructose"
             ],
             [
-              "2",
-              "α-Glucose",
-              "Dilute base",
-              "Glucose, mannose and fructose"
-            ],
-            [
-              "3",
-              "Methyl α-glucoside",
-              "Dilute base",
-              "Methyl α-glucoside only"
+              "α-S",
+              "α-S and β-S only"
             ]
           ]
         },
-        "prompt": "Why is nothing new found in flask 3, although the base is the same as in flask 2?",
+        "prompt": "Which swap could explain the result for S?",
         "options": {
-          "a": "Its ring can’t open, so carbon 2 is never beside a C=O group",
-          "b": "Its carbon 2 holds an OCH₃, so there is no hydrogen to remove",
-          "c": "Its OCH₃ group uses up the base before the sugar can react",
-          "d": "Its ring opens, but the open chain has no carbon 2 hydrogen"
+          "a": "CH₃ in place of the H on carbon 2",
+          "b": "H in place of the OH on carbon 6",
+          "c": "CH₃ in place of the H on carbon 3",
+          "d": "F in place of the OH on carbon 4"
         },
         "key": "a",
-        "hint": "Which two things had to happen, in order, for glucose to become fructose in flask 2? Which one fails first here?",
+        "hint": "β-S did form. So which of the two changes still works in S, and which one fails? What does the one that fails need?",
         "replies": {
-          "a": "Yes. The ring of a glycoside is an acetal, and base doesn’t open it. With no open chain, there is no C=O, and the hydrogen on carbon 2 stays put. Blocking the first change blocks the second.",
-          "b": "Not quite. Check where the OCH₃ is. It took the place of the OH on carbon 1. What does carbon 2 still hold?",
-          "c": "Not quite. An OCH₃ group has no acidic hydrogen, so base does nothing to it. What about the ring?",
-          "d": "Not quite. If this ring opened, the chain would have a hydrogen on carbon 2, like glucose. Look again at whether it opens."
+          "a": "Yes. β-S appears, so the ring of S opens and its C=O group forms. But base then needs a hydrogen on carbon 2, and S has CH₃ there. No enediol can form, so no new sugar does.",
+          "b": "Not quite. Carbon 6 is far from the C=O group. Does either of the two changes use it?",
+          "c": "Not quite. Carbon 3 isn’t beside the C=O group of the open chain. Which hydrogen does base take first?",
+          "d": "Not quite. Carbon 4 keeps its bonds in both changes. Which carbons are the ones that change?"
         }
       }
     }
@@ -286,7 +266,7 @@
     "Opening and closing the ring changes only the old C=O carbon. It gives α and β forms of the same sugar.",
     "Tautomerism moves a hydrogen from the carbon beside C=O. It can give a different sugar.",
     "In the enediol, whichever of the two carbons gets the hydrogen back, the other becomes C=O.",
-    "A ring that can’t open has no C=O, so neither change can happen."
+    "The second change needs the first. Only the open chain has the C=O group that lets base take the hydrogen from carbon 2."
   ],
   "transfer": [
     {
@@ -322,7 +302,7 @@
       ],
       "question": {
         "id": "lesson.sugar_tautomerism.one_deuterium_on_pyruvate",
-        "scenario": "One step of glycolysis first makes enolpyruvate, CH₂=C(OH)–CO₂⁻. This turns into pyruvate, CH₃–CO–CO₂⁻. In a test, it happens in D₂O, and the pyruvate is collected at once.",
+        "scenario": "One step of glycolysis first makes enolpyruvate, CH₂=C(OH)–CO₂⁻. This turns into pyruvate, CH₃–CO–CO₂⁻. In a test, it happens in pure D₂O, and the hydrogen that joins carbon comes from this water. The C–H bonds that are already there don’t change.",
         "prompt": "How many deuterium atoms does the CH₃ carbon of each new pyruvate carry?",
         "options": {
           "a": "None",
@@ -336,7 +316,7 @@
           "a": "Not quite. The end carbon goes from CH₂ to CH₃. Where does the extra hydrogen come from, in this water?",
           "b": "Yes. The carbon already had two ordinary hydrogens. It gains one more as the double bond moves to C=O, and that one comes from the D₂O. So the group is CH₂D.",
           "c": "Not quite. Two is the number of hydrogens that the carbon already had. Did those come from the D₂O?",
-          "d": "Not quite. That would need the two hydrogens already on the carbon to be swapped as well. The product is collected at once. How many are added?"
+          "d": "Not quite. That would need the two hydrogens already on the carbon to be swapped as well. Does the scenario allow that?"
         }
       }
     }

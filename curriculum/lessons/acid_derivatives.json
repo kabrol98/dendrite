@@ -125,7 +125,7 @@
     },
     {
       "id": "lesson.acid_derivatives.claim.enzyme",
-      "text": "Protein- and fat-digesting enzymes first take the acyl group onto an alcohol group of their own. Water then attacks this acyl enzyme and frees the acid.",
+      "text": "Some enzymes that digest proteins and fats first take the acyl group onto an alcohol group of their own. Water then attacks this acyl enzyme and frees the acid.",
       "sources": [
         "os_org_21_7",
         "os_org_21_6"
@@ -152,16 +152,18 @@
       "title": "Arrive, then leave",
       "teach": [
         "A nucleophile attacks the C=O carbon of an acid derivative just as it attacks a ketone. One C=O bond opens, and the carbon now holds four single bonds, one of them to O⁻.",
-        "In a ketone, that is where the attack ends. In an acid derivative, the carbon also holds a group that can leave. The electrons on O⁻ swing back to form C=O again, and a group is pushed out to make room."
+        "In a ketone, the other two groups are held by C–C bonds and can’t leave, so the attack can only be undone. In an acid derivative, one group can leave. The electrons on O⁻ swing back to form C=O again, and that group is pushed out. It is usually the weakest base, which is the ion of the strongest acid."
       ],
       "diagram_wanted": "General scheme: Nu⁻ adds to R–CO–Y and gives a carbon with R, Y, Nu and O⁻. Then C=O forms again and Y⁻ leaves, giving R–CO–Nu. Use the letters, not real groups.",
       "claims": [
         "lesson.acid_derivatives.claim.two_steps",
-        "lesson.acid_derivatives.claim.no_group"
+        "lesson.acid_derivatives.claim.no_group",
+        "lesson.acid_derivatives.claim.weak_base",
+        "lesson.acid_derivatives.claim.acidity_scale"
       ],
       "question": {
         "id": "lesson.acid_derivatives.four_bonds_then_three",
-        "prompt": "For a moment, one carbon holds four groups: CH₃CH₂, O⁻, Cl and OCH₃. What is the stable product?",
+        "prompt": "For a moment, one carbon holds four groups: CH₃CH₂, O⁻, Cl and OCH₃. HCl is a far stronger acid than CH₃OH. What is the stable product?",
         "options": {
           "a": "CH₃CH₂–CO–Cl, and CH₃O⁻ leaves",
           "b": "CH₃CH₂–CH(OCH₃)–Cl, and HO⁻ leaves",
@@ -171,7 +173,7 @@
         "key": "c",
         "hint": "C=O will form again, so one of the other three groups has to go. Which would be the most stable by itself, with a negative charge?",
         "replies": {
-          "a": "Not quite. That is a possible path, but it just undoes the attack. Compare the two ions that could leave. Which of them is the weaker base?",
+          "a": "Not quite. That path is possible. But compare the two ions, CH₃O⁻ and Cl⁻. Which of them is the weaker base?",
           "b": "Not quite. This carbon has gained a hydrogen that nobody supplied. The O⁻ stays on the carbon and forms C=O again.",
           "c": "Yes. Cl⁻ is a very weak base, so it is stable by itself and leaves easily. The acid chloride has become an ester.",
           "d": "Not quite. A carbon group would have to leave with two electrons and a negative charge. Carbon holds a charge like that very badly."
@@ -186,11 +188,11 @@
         "So use the same routine every time: mark the C=O carbon, mark what arrives, mark what leaves, and join what is left."
       ],
       "worked_example": [
-        "Propanoic anhydride, CH₃CH₂–CO–O–CO–CH₂CH₃, reacts with methylamine, CH₃NH₂.",
+        "Propanoic anhydride, CH₃CH₂–CO–O–CO–CH₂CH₃, reacts with water.",
         "Carbon attacked: either C=O carbon. They are alike.",
-        "Arrives: the nitrogen of CH₃NH₂, which later loses an H⁺.",
-        "Leaves: ⁻O–CO–CH₂CH₃, a stable ion.",
-        "Product: CH₃CH₂–CO–NHCH₃, an amide. Only half of the anhydride ends up in it."
+        "Arrives: the oxygen of water, which later loses an H⁺.",
+        "Leaves: ⁻O–CO–CH₂CH₃, a stable ion. It picks up that H⁺.",
+        "Products: two molecules of propanoic acid, CH₃CH₂–CO₂H. One has the oxygen that came from water."
       ],
       "claims": [
         "lesson.acid_derivatives.claim.anhydride",
@@ -199,7 +201,7 @@
       ],
       "question": {
         "id": "lesson.acid_derivatives.anhydride_in_a_ring",
-        "scenario": "In succinic anhydride, both C=O groups and the oxygen between them are part of one five-membered ring: –CO–CH₂–CH₂–CO–O–, with the last O joined to the first C. One mole of it is warmed with one mole of methanol.",
+        "scenario": "Succinic anhydride is a five-membered ring, –C(=O)–CH₂–CH₂–C(=O)–O–, with the last O joined to the first C. One mole of it is warmed with one mole of methanol.",
         "prompt": "What forms, once any O⁻ has picked up a proton?",
         "options": {
           "a": "CH₃O–CO–CH₂–CH₂–CO–OCH₃ and water",
@@ -260,7 +262,7 @@
             ]
           ]
         },
-        "prompt": "CH₃S⁻ is added to ethyl acetate, CH₃–CO–OCH₂CH₃, in a dry solvent. Left to settle, what is most of the acetyl group, CH₃–CO–, found in?",
+        "prompt": "CH₃S⁻ attacks the C=O carbon of ethyl acetate, CH₃–CO–OCH₂CH₃. When C=O forms again on that carbon, which product is favored?",
         "options": {
           "a": "CH₃–CO–SCH₃, because sulfur attacked the carbon",
           "b": "CH₃–CO–SCH₃, because CH₃CH₂O⁻ leaves more easily",
@@ -321,7 +323,7 @@
       ],
       "question": {
         "id": "lesson.acid_derivatives.methanol_gets_in",
-        "scenario": "An enzyme of this kind cuts the amide R–CO–NH–R′ in water. In a second run, a quarter of the water is replaced by methanol, CH₃OH, and the enzyme still works.",
+        "scenario": "An enzyme cuts the amide R–CO–NH–R′ in two swaps. First its own OH group attacks, and then water does. In a second run, a quarter of the water is replaced by methanol, CH₃OH, and the enzyme still works.",
         "prompt": "The mixture now contains a new product as well as R–CO₂H. What is it most likely to be?",
         "options": {
           "a": "R–CO–OCH₃, made by attack on the acyl enzyme",
@@ -330,7 +332,7 @@
           "d": "R–CH₂–OCH₃, made by attack on the protein"
         },
         "key": "a",
-        "hint": "Methanol has an OH group, as water does. At which point does the enzyme let an OH group attack?",
+        "hint": "Which of the two swaps uses a small molecule from the liquid around the enzyme?",
         "replies": {
           "a": "Yes. Methanol can do what water does: its oxygen attacks the acyl enzyme, and the enzyme’s oxygen leaves. Water gives an acid, and methanol gives an ester. The swap is the same.",
           "b": "Not quite. Look at how methanol would have to attack to make this. Which of its atoms has electrons to give, its carbon or its oxygen?",
@@ -357,7 +359,7 @@
       "question": {
         "id": "lesson.acid_derivatives.two_ways_to_leave",
         "scenario": "Ethyl chloroformate has two groups that could leave, both on one C=O carbon: Cl–CO–OCH₂CH₃. It is kept cold.",
-        "prompt": "What does one swap with methylamine, CH₃NH₂, give?",
+        "prompt": "What does one swap with methylamine, CH₃NH₂, give, before the amine takes up any HCl?",
         "options": {
           "a": "CH₃NH–CO–Cl and CH₃CH₂OH",
           "b": "CH₃CH₂–CO–NHCH₃ and HOCl",
@@ -368,7 +370,7 @@
         "hint": "Draw the carbon just after the nitrogen arrives. Which of the two groups that were there is the weaker base?",
         "replies": {
           "a": "Not quite. One group did leave and the other stayed. Compare Cl⁻ with CH₃CH₂O⁻. Which is more stable by itself?",
-          "b": "Not quite. This joins the C=O carbon straight to CH₃CH₂, but there is an oxygen between them. Keep that oxygen in place as you draw.",
+          "b": "Not quite. Trace the ethyl group back to the starting material. Which atom was it bonded to, and did anything break that bond?",
           "c": "Yes. Both Cl and OCH₂CH₃ sit on the same carbon, but Cl⁻ is by far the weaker base, so it goes. The OCH₂CH₃ stays, and the product is half amide, half ester.",
           "d": "Not quite. Here nitrogen attacks the CH₂ carbon. Like other acid chlorides, this molecule is attacked at its C=O carbon. Start there."
         }
@@ -384,7 +386,7 @@
       "question": {
         "id": "lesson.acid_derivatives.why_acetone_survives",
         "scenario": "Warm aqueous NaOH splits methyl acetate, CH₃–CO–OCH₃, into acetate and methanol. Acetone, CH₃–CO–CH₃, isn’t split into acetate and methane.",
-        "prompt": "Hydroxide attacks the C=O carbon of both compounds. Why does acetone come out unchanged?",
+        "prompt": "Hydroxide attacks the C=O carbon of both compounds. Why doesn’t this split acetone?",
         "options": {
           "a": "Its C=O carbon is rich in electrons, so HO⁻ bounces off",
           "b": "HO⁻ leaves again, because CH₃⁻ is far too strong a base",

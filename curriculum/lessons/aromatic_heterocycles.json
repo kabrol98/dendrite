@@ -6,10 +6,11 @@
   "topic": "aromatic_heterocycles",
   "title": "Does this lone pair count?",
   "minutes": 8,
-  "goal": "Count the π electrons of a ring that contains nitrogen or oxygen, and predict whether its nitrogen can take a proton.",
+  "goal": "Count the π electrons of a ring that contains nitrogen, and predict whether its nitrogen can take a proton.",
   "mix_up": "Counting every lone pair in the ring as part of the aromatic system, or counting none of them.",
   "conventions": [
-    "“Lone pair in the ring system” means a pair in a p orbital that is shared around the ring. An “outside” pair lies flat in the plane of the ring and points away from it."
+    "“Lone pair in the ring system” means a pair in a p orbital that is shared around the ring. An “outside” pair lies flat in the plane of the ring and points away from it.",
+    "Atoms in these rings are neutral unless a charge is shown."
   ],
   "sources": [
     {
@@ -139,15 +140,15 @@
       "kind": "worked_example",
       "title": "When the lone pair is needed",
       "teach": [
-        "Now take a ring atom that has only single bonds within the ring. It has no double bond to put an electron in its p orbital. So a lone pair goes there instead, and it gives two electrons.",
-        "Ask each nitrogen, oxygen or sulfur one question: is it in a double bond of the ring? If so, count 1. If not, count 2."
+        "Now take a nitrogen, oxygen or sulfur in an aromatic ring that has only single bonds within the ring. It has no double bond to put an electron in its p orbital. So a lone pair goes there instead, and it gives two electrons.",
+        "Ask each of these atoms one question: is it in a double bond of the ring? If so, count 1. If not, count 2."
       ],
       "worked_example": [
-        "Oxazole is a flat five-membered ring with one oxygen, one nitrogen and three carbons. It has a C=N bond and a C=C bond.",
-        "Carbons: three, each in a double bond, so 3 electrons.",
-        "Nitrogen: in the C=N bond, so 1. Its lone pair stays outside.",
-        "Oxygen: only single bonds, so 2, from one of its two lone pairs.",
-        "Total: 3 + 1 + 2 = 6. Oxazole is aromatic."
+        "1,2,4-Triazole is a flat five-membered ring with two carbons and three nitrogens. It has two C=N bonds and one N–H.",
+        "Carbons: two, each in a double bond, so 2 electrons.",
+        "Two nitrogens: each in a C=N bond, so 1 + 1. Their lone pairs stay outside.",
+        "The N–H nitrogen: only single bonds, so 2, from its lone pair.",
+        "Total: 2 + 2 + 2 = 6. Triazole is aromatic."
       ],
       "claims": [
         "lesson.aromatic_heterocycles.claim.single",
@@ -209,8 +210,8 @@
       "kind": "data",
       "title": "Put numbers on it",
       "teach": [
-        "The pKa of the protonated ring measures how well a nitrogen holds H⁺. When the pH is lower than this pKa, most of the rings carry the proton. When it is higher, most don’t.",
-        "The pattern follows the lone pairs. Rings with an outside pair have values that matter in water. A ring whose only pair is inside has a value near zero."
+        "The pKa of the protonated ring measures how well the ring holds an added proton. When the pH is lower than this pKa, most of the rings carry the proton. When it is higher, most don’t.",
+        "The pattern follows the lone pairs. Pyridine and imidazole each have an outside pair, and their values matter in water. Pyrrole’s only pair is inside, and it takes a proton only in strong acid."
       ],
       "claims": [
         "lesson.aromatic_heterocycles.claim.pka",
@@ -253,7 +254,7 @@
         "hint": "Compare pH 4.0 with each pKa. At which side of the pKa does the proton stay on?",
         "replies": {
           "a": "Not quite. This turns the rule around. A low pKa means that the ring gives its proton up easily. At pH 4, would it keep one?",
-          "b": "Yes. Both values are above 4, so most of these rings hold a proton. Each has a nitrogen with an outside pair. Ring 2 would need a pH near 0 to be half charged, because its only pair is part of the ring system.",
+          "b": "Yes. Both values are above 4, so most of these rings carry a proton. Each has a nitrogen with an outside pair. Ring 2 has none, and it would need a pH near 0 to be half protonated.",
           "c": "Not quite. Ring 3 holds its proton the best, but it isn’t the only one. Compare the pH with the other values too.",
           "d": "Not quite. Having a lone pair isn’t enough. What is ring 2’s only pair doing?"
         }
@@ -263,7 +264,7 @@
   "summary": [
     "Count only electrons in p orbitals, above and below the ring.",
     "A nitrogen in a ring double bond gives 1 electron. Its lone pair is outside and can take a proton.",
-    "An atom with only single bonds in the ring gives 2 electrons from a lone pair. That pair is busy and hardly takes a proton.",
+    "A nitrogen, oxygen or sulfur with only single bonds in the ring gives 2 electrons from a lone pair. That pair is busy and hardly takes a proton.",
     "Then check the total: 2, 6 or 10 can be aromatic. 4 or 8 can’t."
   ],
   "transfer": [
@@ -336,10 +337,10 @@
         "key": "c",
         "hint": "Sort the four nitrogens by your one question. Which answer leaves the pair outside?",
         "replies": {
-          "a": "Not quite. One is the number of nitrogens of the other kind. Which kind keeps its lone pair out of the π system?",
+          "a": "Not quite. Sort the four nitrogens by their bonds. Which kind gives its lone pair to the π system, and which kind keeps it out?",
           "b": "Not quite. Go through the table row by row, and ask of each nitrogen whether it is in a double bond of the ring.",
           "c": "Yes. N1, N3 and N7 are each in a C=N bond, so their lone pairs are outside. They can hold a proton or a hydrogen bond. N9 has only single bonds, and its pair is part of the ring system.",
-          "d": "Not quite. All four have a lone pair, but one of them is needed for the π electrons. Which nitrogen has no double bond?"
+          "d": "Not quite. All four have a lone pair. But does each of them keep it out of the π system?"
         }
       }
     }

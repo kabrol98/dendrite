@@ -5,7 +5,7 @@
   "category": "5D",
   "topic": "carboxylic_acids",
   "title": "The proton goes first",
-  "minutes": 10,
+  "minutes": 9,
   "goal": "Predict whether a reagent will take a carboxylic acid’s proton or change its C=O group, and what the charged form can do next.",
   "mix_up": "Expecting an electron-rich reagent to attack the acid’s C=O carbon, when a base usually takes the proton first and leaves an ion that resists attack.",
   "conventions": [
@@ -33,11 +33,6 @@
       "url": "https://openstax.org/books/chemistry-2e/pages/11-2-electrolytes"
     },
     {
-      "id": "os_org_24_3",
-      "title": "Organic Chemistry, 24.3 Basicity of Amines",
-      "url": "https://openstax.org/books/organic-chemistry/pages/24-3-basicity-of-amines"
-    },
-    {
       "id": "os_org_21_6",
       "title": "Organic Chemistry, 21.6 Chemistry of Esters",
       "url": "https://openstax.org/books/organic-chemistry/pages/21-6-chemistry-of-esters"
@@ -46,6 +41,11 @@
       "id": "os_ap_25_6",
       "title": "Anatomy and Physiology 2e, 25.6 Tubular Reabsorption",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption"
+    },
+    {
+      "id": "os_org_18_7",
+      "title": "Organic Chemistry, 18.7 Thiols and Sulfides",
+      "url": "https://openstax.org/books/organic-chemistry/pages/18-7-thiols-and-sulfides"
     }
   ],
   "claims": [
@@ -99,13 +99,6 @@
       ]
     },
     {
-      "id": "lesson.carboxylic_acids.claim.amine_pair",
-      "text": "An amine reacts through the lone pair on its nitrogen, and it reacts with acids to form salts.",
-      "sources": [
-        "os_org_24_3"
-      ]
-    },
-    {
       "id": "lesson.carboxylic_acids.claim.ion_attacks",
       "text": "A carboxylate ion can itself attack a primary alkyl halide in an SN2 reaction, which gives an ester.",
       "sources": [
@@ -124,6 +117,14 @@
       "text": "Bicarbonate takes up H⁺ to form carbonic acid, which breaks down into carbon dioxide and water.",
       "sources": [
         "os_ap_25_6"
+      ]
+    },
+    {
+      "id": "lesson.carboxylic_acids.claim.thioester",
+      "text": "Thiols are the sulfur analogs of alcohols. A thiol group can replace the leaving group of an activated acid, which gives a thioester.",
+      "sources": [
+        "os_org_18_7",
+        "os_org_21_3"
       ]
     }
   ],
@@ -253,32 +254,32 @@
       "worked_example": [
         "Follow ethanoic acid, CH₃–CO₂H, in methanol with a little H₂SO₄.",
         "H⁺ joins the C=O oxygen. The carbon is now a strong target.",
-        "The oxygen of CH₃OH attacks. The carbon now holds four single bonds: CH₃, OH, OH and OCH₃.",
-        "H⁺ turns one OH into water, and it leaves. C=O forms again.",
-        "The product is the ester CH₃–CO–OCH₃. The methanol kept its oxygen. The acid gave up one of its two."
+        "The oxygen of CH₃OH attacks. The carbon now holds four single bonds: CH₃, OH, OH and ⁺O(H)CH₃.",
+        "H⁺ moves from that oxygen to one OH, which leaves as water. C=O forms again.",
+        "The last H⁺ comes off. The product is the ester CH₃–CO–OCH₃. The methanol kept its oxygen. The acid gave up one of its two."
       ],
       "claims": [
         "lesson.carboxylic_acids.claim.fischer",
         "lesson.carboxylic_acids.claim.which_bond",
-        "lesson.carboxylic_acids.claim.amine_pair"
+        "lesson.carboxylic_acids.claim.thioester"
       ],
       "question": {
-        "id": "lesson.carboxylic_acids.acid_for_an_amine",
-        "scenario": "Strong acid helps an alcohol turn a carboxylic acid into an ester. A student hopes the same trick will work with an amine, and adds plenty of H₂SO₄ to an acid and an amine at room temperature.",
-        "prompt": "Why does this plan give almost no amide?",
+        "id": "lesson.carboxylic_acids.sulfur_in_place_of_oxygen",
+        "scenario": "Propanoic acid, CH₃CH₂–CO₂H, is warmed with ethanethiol, CH₃CH₂–SH, and a little strong acid.",
+        "prompt": "Ethanethiol attacks as an alcohol does, but through sulfur. What are the products?",
         "options": {
-          "a": "H⁺ makes the C=O carbon richer in electrons",
-          "b": "H⁺ takes the proton away from the CO₂H group",
-          "c": "H⁺ stops the OH from ever leaving as water",
-          "d": "H⁺ ties up the electrons the nitrogen needs"
+          "a": "CH₃CH₂–CO–OCH₂CH₃ and H₂S",
+          "b": "CH₃CH₂–C(OH)₂–SCH₂CH₃ and nothing else",
+          "c": "CH₃CH₂–CO–CH₂CH₂–SH and H₂O",
+          "d": "CH₃CH₂–CO–SCH₂CH₃ and H₂O"
         },
         "key": "d",
-        "hint": "The acid helps one partner. Now ask what the same acid does to the other partner.",
+        "hint": "Mark the atom that attacks the C=O carbon. Then ask which group on that carbon H⁺ helps to leave.",
         "replies": {
-          "a": "Not quite. It is the other way around. An extra positive charge on the oxygen pulls electrons away from the carbon.",
-          "b": "Not quite. A strong acid gives protons. It doesn’t take them. Which molecule in this flask accepts a proton most readily?",
-          "c": "Not quite. H⁺ is what lets the OH leave as water. That part of the plan is sound. Check the nitrogen instead.",
-          "d": "Yes. The amine is a much better base than an alcohol, so it takes H⁺ and becomes an ammonium ion. Its lone pair is now a bond to H, and it has nothing to attack with."
+          "a": "Not quite. To make this, sulfur would have to let go of its ethyl group. Which bond does ethanethiol use to attack, and which does it keep?",
+          "b": "Not quite. This is a stage on the way, just after the attack. What happens next in the worked example?",
+          "c": "Not quite. This joins the C=O carbon straight to carbon. Which atom of ethanethiol has electrons to give?",
+          "d": "Yes. Sulfur attacks and keeps its ethyl group, and one of the acid’s OH groups leaves as water. The product has sulfur where an ester has oxygen, so it is called a thioester."
         }
       }
     },
@@ -286,7 +287,7 @@
       "kind": "concept",
       "title": "The ion can attack",
       "teach": [
-        "A carboxylate is a poor target, but it has electrons to give. So it can play the other role. With a primary halide such as iodomethane, CH₃I, one of its oxygens attacks the carbon and pushes iodide out.",
+        "A carboxylate is a poor target, but it has electrons to give. So it can play the other role. With a methyl or primary halide, such as CH₃I, one of its oxygens attacks the carbon and pushes iodide out.",
         "This gives an ester too, but by a different path. Nothing attacks the C=O carbon, and the acid keeps both of its oxygens."
       ],
       "claims": [
@@ -307,7 +308,7 @@
         "hint": "In each route, ask which molecule supplies the oxygen that sits between C=O and CH₃.",
         "replies": {
           "a": "Yes. In the first route, the ion attacks CH₃I with its own oxygen and keeps both. In the second, ordinary methanol brings its oxygen, and one heavy oxygen leaves as water. Both esters have the same formula but different histories.",
-          "b": "Not quite. You see that the routes differ. Now check which one makes water. Where does the oxygen in that water come from?",
+          "b": "Not quite. In the first route, does anything leave the C=O carbon? Then ask the same about the second route.",
           "c": "Not quite. In one of the routes, nothing ever leaves the C=O carbon. Which one is it?",
           "d": "Not quite. In one of the routes, water is made. Which partner does the worked example say that its oxygen comes from?"
         }
@@ -317,8 +318,8 @@
   "summary": [
     "A carboxylic acid loses its proton easily, because two equal oxygens share the charge.",
     "Ask first whether a reagent is a base. If it is, the proton usually goes before anything attacks C=O.",
-    "A carboxylate ion resists electron-rich reagents, but its own oxygen can attack a primary halide.",
-    "Strong acid makes C=O a better target for an alcohol. It doesn’t help an amine, because it uses up the lone pair.",
+    "A carboxylate ion resists electron-rich reagents, but its own oxygen can attack a methyl or primary halide.",
+    "Strong acid makes C=O a better target, so even a weak nucleophile such as an alcohol can attack.",
     "To check a product, follow the oxygens: which ones stayed, and which one left as water?"
   ],
   "transfer": [
@@ -328,21 +329,21 @@
         "lesson.carboxylic_acids.claim.bases"
       ],
       "question": {
-        "id": "lesson.carboxylic_acids.fizz_in_a_glass",
-        "scenario": "A fizzy tablet holds two dry powders: citric acid, which has three CO₂H groups, and sodium bicarbonate, NaHCO₃. In water, the tablet gives off carbon dioxide.",
+        "id": "lesson.carboxylic_acids.foam_on_the_bench",
+        "scenario": "Lactic acid, CH₃–CH(OH)–CO₂H, dissolved in water, spills on a bench and lies there quietly. A worker then covers it with sodium bicarbonate powder, NaHCO₃. The mixture foams and gives off carbon dioxide.",
         "prompt": "Where does the carbon in the gas come from?",
         "options": {
-          "a": "From citric acid, which loses a CO₂H group as it gives up H⁺",
-          "b": "From citric acid, when water breaks it into smaller acids",
+          "a": "From lactic acid, which loses its CO₂H group as it gives up H⁺",
+          "b": "From lactic acid, when water breaks it into smaller acids",
           "c": "From bicarbonate, which takes H⁺ and then falls apart",
           "d": "From both, because each of them has a carbon with oxygens"
         },
         "key": "c",
         "hint": "Decide which of the two is the acid and which is the base. What does each one turn into when the proton moves?",
         "replies": {
-          "a": "Not quite. It does give up H⁺ from its CO₂H groups. But giving up a proton leaves the carbon and both oxygens in place, as a carboxylate.",
-          "b": "Not quite. Citric acid dissolves in plain water without fizzing. The gas appears only when both powders are there. What passes between them?",
-          "c": "Yes. Citric acid gives H⁺ to bicarbonate. That makes carbonic acid, H₂CO₃, which breaks down into CO₂ and water. Citric acid keeps all its carbons and becomes a carboxylate.",
+          "a": "Not quite. It does give up H⁺ from its CO₂H group. But giving up a proton leaves the carbon and both oxygens in place, as a carboxylate.",
+          "b": "Not quite. The acid was already in water, and it didn’t foam. The gas came only with the powder. What passes between them?",
+          "c": "Yes. Lactic acid gives H⁺ to bicarbonate. That makes carbonic acid, H₂CO₃, which breaks down into CO₂ and water. Lactic acid keeps all its carbons and becomes a carboxylate.",
           "d": "Not quite. Having the right atoms isn’t enough. Follow the proton: which one loses it and stays whole, and which one gains it?"
         }
       }
@@ -353,7 +354,7 @@
       ],
       "question": {
         "id": "lesson.carboxylic_acids.first_bubbles",
-        "scenario": "LiAlD₄ delivers D⁻, a hydride made with deuterium. It is added to dry propanoic acid, CH₃CH₂CO₂H. Bubbles of HD gas appear at once. Much later, the product is CH₃CH₂CD₂OH.",
+        "scenario": "LiAlD₄ delivers D⁻, a hydride made with deuterium. Plenty of it is added to dry propanoic acid, CH₃CH₂CO₂H. Bubbles of HD gas appear at once. Much later, water is added, and the product is CH₃CH₂CD₂OH.",
         "prompt": "What does the gas show about the first thing that happened?",
         "options": {
           "a": "D⁻ attacked the C=O carbon and pushed out an H",
@@ -375,7 +376,6 @@
   "next_cards": [
     "5d.acid_vs_alcohol_acidity",
     "5d.withdrawing_group_acidity",
-    "5d.acid_plus_alcohol_product",
-    "5d.acids_that_decarboxylate"
+    "5d.acid_plus_alcohol_product"
   ]
 }

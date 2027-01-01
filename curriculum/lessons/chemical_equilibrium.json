@@ -66,7 +66,7 @@
     },
     {
       "id": "lesson.chemical_equilibrium.claim.temperature",
-      "text": "A change in temperature gives a different K, because it changes the two rate constants by different amounts.",
+      "text": "A change in temperature gives a different K if it changes the two rate constants by different factors.",
       "sources": [
         "os_chem_13_3"
       ]
@@ -116,7 +116,7 @@
       "title": "New amounts, same K",
       "teach": [
         "For A + B ⇌ C, Q = [C]/([A][B]). Many sets of three numbers give the same Q. So a disturbed mixture can settle with new amounts and still have the old K.",
-        "Here, a solution is at equilibrium. A solid that binds only C is stirred in, and then lifted out with all of the C. The temperature and volume don’t change."
+        "Here, a solution is at equilibrium. A solid that binds only C is stirred in and lifted out with all of the C, so fast that A and B have no time to react. The temperature and volume don’t change."
       ],
       "worked_example": [
         "Before: 0.20 M A, 0.20 M B, 0.40 M C. K = 0.40 ÷ (0.20 × 0.20) = 10.",
@@ -132,19 +132,20 @@
       ],
       "question": {
         "id": "lesson.chemical_equilibrium.taken_out_twice",
-        "prompt": "The mixture now has 0.10 M each of A, B and C. All of the C is taken out again, and the mixture settles once more at the same temperature. How much C is there now?",
+        "scenario": "For A + B ⇌ C, K = 10. A solution at equilibrium has 0.10 M each of A, B and C. All of the C is quickly taken out. The mixture then settles again at the same temperature and volume.",
+        "prompt": "How much C is there now?",
         "options": {
           "a": "0.10 M, because K hasn’t changed",
           "b": "Less than 0.10 M, because less A and B are left",
-          "c": "More than 0.10 M, because it is pushed forward again",
+          "c": "More than 0.10 M, because the reaction is pushed forward",
           "d": "None, because there is no C left to keep K at 10"
         },
         "key": "b",
-        "hint": "Suppose that 0.10 M C formed this time as well. How much A and B would be left?",
+        "hint": "Suppose that 0.10 M C formed. How much A and B would be left?",
         "replies": {
-          "a": "Not quite. To make 0.10 M C, all of the A and B would be used up. What would Q be then?",
-          "b": "Yes. C must form until Q is 10 again, but this time there is only 0.10 M of A and of B to make it from. The mixture settles at about 0.04 M C. K is the same, and the amounts aren’t.",
-          "c": "Not quite. It does go forward again. But what does it have to make C from, compared with last time?",
+          "a": "Not quite. To make 0.10 M C, all of the A and B would be used up. Could the mixture be at equilibrium with no A or B left?",
+          "b": "Yes. C must form until Q is 10 again, but there is only 0.10 M of A and of B to make it from. The mixture settles at about 0.04 M C. K is the same, and the amounts aren’t.",
+          "c": "Not quite. It does go forward. But how much A and B does it have to make C from?",
           "d": "Not quite. With no C, Q is 0, and that isn’t equilibrium. Which way does the reaction go from there?"
         }
       }
@@ -256,7 +257,7 @@
     "A reaction reaches the same K at one temperature, whichever side it starts from.",
     "Adding or removing a substance changes the amounts. The reaction then runs until Q equals K again.",
     "The same K doesn’t mean the same amounts. Many mixtures share one ratio.",
-    "Temperature changes K, because it changes the forward and reverse rate constants by different factors."
+    "Temperature changes K when it changes the forward and reverse rate constants by different factors."
   ],
   "transfer": [
     {

@@ -8,6 +8,9 @@
   "minutes": 9,
   "goal": "For any reaction of an alcohol, say which bond breaks, and so where the oxygen and the hydrogens end up.",
   "mix_up": "Treating every alcohol reaction as “the OH comes off”, when often the oxygen stays and only a hydrogen leaves.",
+  "conventions": [
+    "C₆H₅– is a benzene ring attached through one of its carbons."
+  ],
   "sources": [
     {
       "id": "os_org_18_2",
@@ -136,8 +139,8 @@
       "kind": "concept",
       "title": "The easy one: O–H",
       "teach": [
-        "An alcohol has three bonds that matter. Two are on the oxygen: O–H and C–O. The third is C–H, on the carbon that holds the OH. Each reaction breaks some of them and leaves the rest alone.",
-        "A strong base such as sodium hydride, NaH, takes only the hydrogen on oxygen, as H⁺. The oxygen keeps the electrons of that bond, becomes O⁻, and can now attack something else."
+        "Three kinds of bond matter in an alcohol. Two are on the oxygen: O–H and C–O. The third is C–H, on the carbon that holds the OH, if that carbon has a hydrogen. Each reaction breaks some of them and leaves the rest alone.",
+        "A strong base such as sodium hydride, NaH, takes only the hydrogen on oxygen, as H⁺. The oxygen keeps the electrons of that bond and becomes O⁻. It can then attack the carbon of a halide such as CH₃Br and push out the halide ion."
       ],
       "diagram_wanted": "Ethanol drawn in full, with three bonds in three colors: O–H, C–O, and the two C–H bonds on the carbon that holds the OH. No reaction shown.",
       "claims": [
@@ -169,7 +172,7 @@
       "title": "The stubborn one: C–O",
       "teach": [
         "To swap the OH for something else, the C–O bond has to break. Left alone, it won’t. The OH would have to leave as HO⁻, and HO⁻ is a poor leaving group: it is a strong base, unstable on its own compared with an ion like Br⁻.",
-        "Strong acid changes what leaves. It puts H⁺ on the oxygen, which turns the OH into water while it is still attached. Water is stable and has no charge, so it can go. This works best with tertiary alcohols."
+        "Strong acid changes what leaves. It puts H⁺ on the oxygen, which gives R–OH₂⁺. When the C–O bond breaks, the oxygen takes both electrons and leaves as water, which is stable and has no charge. This works best with tertiary alcohols."
       ],
       "claims": [
         "lesson.alcohols.claim.acid",
@@ -204,7 +207,7 @@
       ],
       "worked_example": [
         "Turn 1-propanol, CH₃CH₂CH₂–OH, into CH₃CH₂CH₂–CN.",
-        "Step 1: add Ts–Cl. The oxygen loses its H and gains Ts. The C–O bond is still whole.",
+        "Step 1: add Ts–Cl, with pyridine as a base. The oxygen loses its H and gains Ts. The C–O bond is still whole.",
         "Step 2: add cyanide, CN⁻. It attacks the carbon from the side opposite the oxygen.",
         "As the new C–C bond forms, the C–O bond breaks. TsO⁻ leaves, and it is a stable ion.",
         "Count what broke: O–H in step 1, C–O in step 2."
@@ -226,7 +229,7 @@
           "d": "In the ether in half of it, since both bring oxygen"
         },
         "key": "b",
-        "hint": "Two oxygens are present, and the ether has room for one. In the last step, which one attacks, and which one leaves?",
+        "hint": "Follow two oxygens: the one from the alcohol and the one in ethoxide. In the last step, which one attacks, and which one leaves?",
         "replies": {
           "a": "Not quite. That was true when the butyl oxygen was the attacker. Which oxygen does the attacking here?",
           "b": "Yes. Ethoxide attacks the butyl carbon, and the old C–O bond breaks. The heavy oxygen leaves in TsO⁻. The ether looks like one made with NaH and iodoethane, but its oxygen has come from the other alcohol.",
@@ -303,7 +306,7 @@
         "prompt": "Which alcohol can be oxidized to a C=O compound but has no way to lose water to a neighboring carbon and form C=C?",
         "options": {
           "a": "(CH₃)₂CH–CH₂–OH",
-          "b": "C₆H₅–CH₂–OH, with a benzene ring",
+          "b": "C₆H₅–CH₂–OH",
           "c": "CH₃–CH(OH)–CH₂–CH₃",
           "d": "(CH₃)₂C(OH)–CH₂–CH₃"
         },
@@ -371,7 +374,7 @@
         "hint": "For each product, look for the oxygen that was in the OH group. Is it still there?",
         "replies": {
           "a": "Yes. Building loses the OH and a hydrogen from the carbon next door, so C=C forms. Burning keeps the oxygen and takes a hydrogen from its own carbon, so C=O forms. One alcohol, two different sets of broken bonds.",
-          "b": "Not quite. You have matched two different bonds to two products, which is the right approach. Now check each product again: which one still has the alcohol’s oxygen?",
+          "b": "Not quite. In each product, look for the oxygen that was in the OH group. If it is still on its carbon, did C–O break?",
           "c": "Not quite. That fits only one of them. Count the oxygens in the product of burning.",
           "d": "Not quite. Count the oxygens in the product of building. Then ask where the C=O in the other product came from."
         }
@@ -380,8 +383,6 @@
   ],
   "next_cards": [
     "5d.why_tosylate",
-    "5d.oxidation_resistant_alcohol",
-    "5d.mild_oxidation_product",
     "5d.strong_oxidation_product",
     "5d.sn1_intermediate",
     "5d.sn2_stereochemistry"
