@@ -133,13 +133,23 @@ final class TimedSectionModel {
         if left(section, length) == 0 { length = left(section, .full) > 0 ? .full : .half }
     }
 
-    private func recount() {
-        guard let starter = study.starter else { return }
+    private func recount() { pools = counted(record) }
+
+    private func counted(_ record: PassageRecord) -> [ExamSection: SectionPool] {
+        guard let starter = study.starter else { return [:] }
         // She may be looking at the new questions of a tutor session.
         let place: GapSession.Place? = study.load(GapSession.key), taken = Set(place?.questions ?? [])
-        pools = Dictionary(uniqueKeysWithValues: Self.sections.map {
+        return Dictionary(uniqueKeysWithValues: Self.sections.map {
             ($0, SectionPool($0, passages: starter.passages, record: record, bank: practice.bank, syllabus: starter.syllabus, taken: taken))
         })
+    }
+
+    /// The sections that another one can be made of, for a page that only links here. It changes nothing: `appeared` would count an answer
+    /// left open in the results as seen today.
+    func sectionsLeft() -> Set<ExamSection> {
+        guard study.generation == generation, !isUnreadable else { return [] }
+        let pools = counted((try? study.store.passages()) ?? record)
+        return Set(pools.filter { _, pool in SectionLength.allCases.contains { pool.left($0) > 0 } }.keys)
     }
 
     func left(_ section: ExamSection, _ length: SectionLength) -> Int { pools[section]?.left(length) ?? 0 }

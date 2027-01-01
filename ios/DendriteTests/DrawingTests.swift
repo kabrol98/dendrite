@@ -236,6 +236,8 @@ import Testing
 final class FailingStore: StudyStore, @unchecked Sendable {
     private let store = InMemoryStudyStore()
     var failsToAppend = false, failsToSaveSettings = false, failsToReadSettings = false, failsToStartSessions = false, failsToReadPassages = false, failsToReadBank = false
+    /// Saving any of these fails, and whatever is saved with them.
+    var settingsToFail: Set<String> = []
     /// How many of the next reads of passages fail.
     var passageReadsToFail = 0
 
@@ -252,9 +254,12 @@ final class FailingStore: StudyStore, @unchecked Sendable {
         if failsToReadSettings { throw CocoaError(.fileReadUnknown) }
         return store.setting(key)
     }
-    func saveSettings(_ settings: [SettingChange]) throws { for setting in settings { try saveSetting(setting.key, setting.value) } }
+    func saveSettings(_ settings: [SettingChange]) throws {
+        if settings.contains(where: { settingsToFail.contains($0.key) }) { throw CocoaError(.fileWriteOutOfSpace) }
+        for setting in settings { try saveSetting(setting.key, setting.value) }
+    }
     func saveSetting(_ key: String, _ value: Data?) throws {
-        if failsToSaveSettings { throw CocoaError(.fileWriteOutOfSpace) }
+        if failsToSaveSettings || settingsToFail.contains(key) { throw CocoaError(.fileWriteOutOfSpace) }
         store.saveSetting(key, value)
     }
     func messages(in conversationID: String) throws -> [ChatMessage] { store.messages(in: conversationID) }

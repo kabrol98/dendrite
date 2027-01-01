@@ -214,8 +214,7 @@ final class ExamPlanModel {
     /// Its scores and goals go with it. Its logged mistakes stay.
     @discardableResult
     func delete(_ id: String) -> Bool {
-        guard let changes = try? scores.changes(removing: id), commit({ $0.exams.removeAll { $0.id == id } }, with: changes) else { return false }
-        scores.removed(id)
+        guard let changes = try? scores.changes(removing: id), commit({ $0.exams.removeAll { $0.id == id } }, with: changes, saved: { scores.removed(id) }) else { return false }
         return true
     }
 
@@ -268,7 +267,7 @@ final class ExamPlanModel {
 
     /// Saves first, so a failed save changes nothing on screen either.
     @discardableResult
-    private func commit(_ change: (inout ExamPlan) -> Void, always: Bool = false, reports: Bool = true, with others: [SettingChange] = []) -> Bool {
+    private func commit(_ change: (inout ExamPlan) -> Void, always: Bool = false, reports: Bool = true, with others: [SettingChange] = [], saved: () -> Void = {}) -> Bool {
         guard study.generation == generation else { return false }
         if today != study.now().localDay { today = study.now().localDay }
         guard !isUnreadable else { return false }
@@ -288,6 +287,8 @@ final class ExamPlanModel {
             return false
         }
         plan = updated
+        // Before the names are copied below, or that would save what was just deleted again.
+        saved()
         return true
     }
 

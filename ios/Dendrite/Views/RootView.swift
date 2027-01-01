@@ -193,6 +193,7 @@ struct RootView: View {
         // Midnight, or a new time zone.
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             exams.refresh()
+            models.scorePrompt.refresh()
             practice.refresh()
             showedOvernight()
             refreshCards()
