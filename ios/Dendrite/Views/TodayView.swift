@@ -12,6 +12,7 @@ struct TodayView: View {
     let session: RecallSession
     let catalog: TopicCatalog
     let examLog: ExamLogPrompt
+    let week: WeekModel
     let gaps: GapModel
     var passages: PassageModel?
     @Environment(Navigation.self) private var navigation
@@ -29,7 +30,7 @@ struct TodayView: View {
             hero(step)
             // One tap away whatever is suggested above it.
             if step != .review { DailyReviewCard(plan: plan, review: review) }
-            GapTodayCard(gaps: gaps, guided: guided)
+            WeekCard(week: week, gaps: gaps)
             Columns(ratio: 1) { oneTopic } trailing: { jumpBackIn }
             NextExamCard(plan: exams)
             milestone
@@ -107,6 +108,7 @@ struct TodayView: View {
 
     private func words(for step: TodayStep) -> (eyebrow: String, title: String, detail: String, button: String) {
         switch step {
+        case .timedSection: return ("Timed section", "Finish your timed section", "It’s still open, and its clock is running.", "Back to your section")
         case .resumeSession(let topicID):
             let isReview = topicID == PracticeSession.allTopics
             let due = isReview ? 0 : sessions.dueCount
@@ -134,6 +136,7 @@ struct TodayView: View {
 
     private func follow(_ step: TodayStep) {
         switch step {
+        case .timedSection: navigation.openTimed()
         case .resumeSession: navigation.openPractice()
         case .logExam(let exam): navigation.sheet = .examLog(exam.id)
         case .reviewDue:
@@ -186,7 +189,7 @@ struct TodayView: View {
         var rows: [Row] = []
         let due = sessions.dueCount
         var isOpen = false
-        if case .resumeSession = step { isOpen = true }
+        switch step { case .resumeSession, .timedSection: isOpen = true; default: break }
         // No other session can start until the open one is finished, so then only the exam's log is offered.
         if isOpen, let exam = examLog.exam { rows.append(Row(title: "Log what you missed", detail: exam.name, icon: "square.and.pencil", color: .apricot) { navigation.sheet = .examLog(exam.id) }) }
         if !isOpen, due > 0, step != .reviewDue(due) {

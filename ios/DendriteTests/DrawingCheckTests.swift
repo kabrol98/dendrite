@@ -321,6 +321,23 @@ import UIKit
         #expect(failure(session)?.contains("too long") == true)
     }
 
+    @Test func nothingGoesOutOnceSheWasToldSo() async throws {
+        let service = SlowService()
+        let screen = try await screen(limits: .init(sending: .milliseconds(200), answer: .seconds(120)), service: service), session = screen.session
+        await check(session)
+        #expect(failure(session)?.contains("nothing was sent") == true && service.count == 1)
+        #expect(throws: CancellationError.self) { try service.send(0) }
+        service.answer(0, nil)
+    }
+
+    /// The time runs out just as the drawing goes out. Whichever wins, the screen says what happened.
+    @Test func whatTheScreenSaysAboutSendingIsTrue() async throws {
+        let service = LastMomentService()
+        let screen = try await screen(limits: .init(sending: .milliseconds(200), answer: .seconds(120)), service: service)
+        await check(screen.session)
+        #expect(service.didSend != (failure(screen.session)?.contains("nothing was sent") == true))
+    }
+
     @Test func aLateReplyLeavesTheNextCardAlone() async throws {
         let service = SlowService()
         let screen = try await screen(service: service), session = screen.session
@@ -425,12 +442,65 @@ import UIKit
         #expect(screen.study.drawingGrades.values.map(\.self) == [.missed] && session.actions.map(\.title) == ["Show an example"] && sent.count == 1)
     }
 
+    /// The drawing's 401 arrives after the tap on Disconnect, while revoking is still under way.
+    @Test func aLateRejectionCannotUndoDisconnecting() async throws {
+        let rejection = Gate(), revocation = Gate()
+        let screen = try await screen()
+        let before = harness.requests("openid-configuration").count
+        harness.provider.respond = { request in
+            let path = request.url!.path()
+            if path.hasSuffix("openid-configuration") { await revocation.pass() }
+            guard path.hasSuffix("/responses") else { return nil }
+            await rejection.pass()
+            return (401, MockProvider.json(["error": ["code": "invalid_token"]]))
+        }
+        press(screen.session, "Check my drawing")
+        try await wait(for: "the drawing to go out") { sent.count == 1 }
+        screen.account.disconnect()
+        try await wait(for: "the revocation") { harness.requests("openid-configuration").count > before }
+        rejection.open()
+        try await Task.sleep(for: .milliseconds(100))
+        revocation.open()
+        await screen.account.task?.value
+        try await Task.sleep(for: .milliseconds(100))
+        #expect(harness.grants("refresh_token").isEmpty && harness.store.credentials == nil)
+        #expect(screen.account.connection == .signedOut(registered: true))
+    }
+
     @Test func accessThatEndsMeanwhileLeavesSelfRating() async throws {
         let screen = try await screen(), session = screen.session
         harness.provider.scenario = .revoked
         await check(session)
         #expect(failure(session)?.contains("isn’t connected") == true && primary(session) == ["Got it"])
         #expect(!screen.account.canCheckDrawings && sent.isEmpty)
+    }
+
+    // MARK: Ink that could not be saved
+
+    /// The real pad. Storage fills up after the first stroke.
+    @Test(arguments: [true, false]) func whatIsOnThePadIsSentEvenIfItCouldNotBeSaved(isCleared: Bool) async throws {
+        let store = FailingStore(), service = SlowService()
+        let screen = try await screen(service: service, store: store), session = screen.session
+        let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        defer { window.isHidden = true }
+        let ink = InkController()
+        window.rootViewController = UIHostingController(rootView: InkCanvas(controller: ink, study: screen.study, key: session.inkKey!, isCurrent: { true }, onInk: { _ in }))
+        window.makeKeyAndVisible()
+        try await wait(for: "the pad") { ink.canvas != nil }
+        let canvas = try #require(ink.canvas), old = canvas.drawing
+        store.failsToSaveSettings = true
+        canvas.drawing = isCleared ? PKDrawing() : old.appending(Self.stroke([CGPoint(x: 100, y: 200), CGPoint(x: 500, y: 240)]))
+        try await wait(for: "the failed save") { screen.study.saveFailed }
+        press(session, "Check my drawing")
+        if isCleared {
+            await session.checking?.value
+            #expect(service.count == 0 && failure(session)?.contains("nothing was sent") == true)
+        } else {
+            try await wait(for: "the check") { service.count == 1 }
+            #expect(service.pictures == [DrawingChecker.picture(of: canvas.drawing)] && service.pictures != [DrawingChecker.picture(of: old)])
+            service.answer(0, nil)
+            await session.checking?.value
+        }
     }
 
     // MARK: Odd sizes
@@ -450,31 +520,34 @@ import UIKit
     }
 }
 
-/// Lets nobody past until it opens, and ignores cancellation.
-@MainActor private final class Gate {
-    private(set) var isOpen = false
-    private var waiting: [CheckedContinuation<Void, Never>] = []
-
-    func pass() async { if !isOpen { await withCheckedContinuation { waiting.append($0) } } }
-    func open() {
-        isOpen = true
-        waiting.forEach { $0.resume() }
-        waiting = []
-    }
-}
-
 /// Sends and answers only when told to, and ignores cancellation.
 @MainActor private final class SlowService: DrawingService {
     let canCheckDrawings = true
     private var checks: [(willSend: () throws -> Void, reply: CheckedContinuation<String, any Error>)] = []
+    private(set) var pictures: [Data?] = []
     var count: Int { checks.count }
 
     func checkDrawing(_ check: DrawingCheck, jpeg: Data, willSend: @escaping @MainActor () throws -> Void) async throws -> String {
-        try await withCheckedThrowingContinuation { checks.append((willSend, $0)) }
+        pictures.append(jpeg)
+        return try await withCheckedThrowingContinuation { checks.append((willSend, $0)) }
     }
     func send(_ index: Int) throws { try checks[index].willSend() }
     /// `nil` fails.
     func answer(_ index: Int, _ text: String?) {
         if let text { checks[index].reply.resume(returning: text) } else { checks[index].reply.resume(throwing: CancellationError()) }
+    }
+}
+
+/// Keeps the main thread busy until the time to send is over, then sends at once.
+@MainActor private final class LastMomentService: DrawingService {
+    let canCheckDrawings = true
+    private(set) var didSend = false
+
+    func checkDrawing(_ check: DrawingCheck, jpeg: Data, willSend: @escaping @MainActor () throws -> Void) async throws -> String {
+        usleep(400_000)
+        try willSend()
+        didSend = true
+        try await Task.sleep(for: .milliseconds(200))
+        return #"{"counted":"","drawn":"CC","verdict":"right","why":[]}"#
     }
 }

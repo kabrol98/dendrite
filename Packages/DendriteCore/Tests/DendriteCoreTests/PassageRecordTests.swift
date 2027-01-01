@@ -48,6 +48,13 @@ func fillPassages(_ store: some StudyStore) throws {
     }
 
     /// What timed sections need: nothing seen before, and nothing saved if that fails.
+    @Test(arguments: StoreContractTests.Kind.allCases) func aSessionStartedWithAPassageQuestionKeepsItWithThePassages(_ kind: StoreContractTests.Kind) throws {
+        try StoreContractTests().withStore(kind) { store in
+            try store.startSession(session("s", .five, at: noon(5)), uses: [use("s", q[1], noon(5))])
+            #expect(try store.passages().uses == [use("s", q[1], noon(5))] && store.bank().uses.isEmpty && store.bank().sessions.map(\.id) == ["s"])
+        }
+    }
+
     @Test(arguments: StoreContractTests.Kind.allCases) func aTimedSectionNeverRepeatsAQuestion(_ kind: StoreContractTests.Kind) throws {
         try StoreContractTests().withStore(kind) { store in
             try fillPassages(store)

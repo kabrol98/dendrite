@@ -35,6 +35,7 @@ final class Navigation {
         /// A topic in Recall, with the exercise to pick if it was opened for one.
         case topic(String, RecallExercise? = nil)
         case review, session
+        case week
         case tutorTopic(String)
         case lesson(Lesson)
         /// By its ID.
@@ -79,6 +80,7 @@ final class Navigation {
         case .practice: "Study session"
         case .passage: "Science passage"
         case .timed: "Timed section"
+        case .week: "Your week"
         case .connections: "Topic connections"
         case .lesson(let lesson): lesson.title
         case .topic, .tutorTopic, .review, .session, .guidedLesson, .gapStart, .gap, .gapCheck: "Back"
@@ -88,6 +90,7 @@ final class Navigation {
     func openPractice() { open(.practice, in: .today) }
     func openPassages() { open(.passage, in: .today) }
     func openTimed() { open(.timed, in: .today) }
+    func openWeek() { open(.week, in: .today) }
     func openConnections() { open(.connections, in: .progress) }
     func open(_ subject: Subject) { open(.subject(subject), in: destination) }
     func openTopic(_ id: String, _ exercise: RecallExercise? = nil) { open(.topic(id, exercise), in: .recall) }

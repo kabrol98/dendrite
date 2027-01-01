@@ -4,6 +4,8 @@ import Observation
 
 /// The one thing Today suggests. The order is written down in docs/learning.md.
 enum TodayStep: Equatable {
+    /// Its clock is running, and nothing else can start.
+    case timedSection
     /// A session is open, and only one can be.
     case resumeSession(topicID: String)
     case logExam(PracticeExam)
@@ -18,6 +20,7 @@ enum TodayStep: Equatable {
 
     /// The first lesson is the one to start with, and the one whose next step counts once it is finished.
     @MainActor static func next(lessons: [TutorModel], sessions: PracticeModel, plan: RecallPlan, examLog: ExamLogPrompt) -> TodayStep {
+        if sessions.isInTimedSection { return .timedSection }
         if let open = sessions.session, open.ended == nil { return .resumeSession(topicID: open.topicID) }
         if let exam = examLog.exam { return .logExam(exam) }
         let missed = sessions.dueCount

@@ -91,6 +91,8 @@ final class StudyModel {
     /// must compare it before saving.
     private(set) var generation = 0
     @ObservationIgnored let now: () -> StudyMoment
+    /// What is on each open pad right now, by its key. Saved ink can be older if saving failed.
+    @ObservationIgnored var openInk: [String: @MainActor () -> Data?] = [:]
     /// Runs after an answer or a mark is saved, so a goal it finishes is saved as finished.
     @ObservationIgnored var onAnswer: () -> Void = {}
 

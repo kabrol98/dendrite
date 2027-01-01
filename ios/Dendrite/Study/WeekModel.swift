@@ -1,0 +1,490 @@
+import DendriteCore
+import Foundation
+import Observation
+
+/// "Your week": a few small things to do on each of the next 7 days. The rules are in DendriteCore and docs/learning.md. The plan
+/// is worked out once a day, off the main thread, and saved as one setting. What is done comes from the study records.
+@MainActor @Observable
+final class WeekModel {
+    private struct Saved: Codable {
+        static let currentVersion = 1
+        var version = currentVersion
+        /// The exams and the MCAT date it was made for. Changing one changes the plan at once.
+        var calendar: [String]
+        var plan: WeekPlan
+        /// What she skipped or swapped, and the day.
+        var skipped: [String: String] = [:]
+    }
+
+    struct Notice: Equatable {
+        let text: String
+        var canUndo = false
+    }
+
+    static let key = "week.plan"
+    private let study: StudyModel
+    private let exams: ExamPlanModel
+    private let sessions: PracticeModel
+    private let recall: RecallPlan
+    private let guided: GuidedLessonShelf
+    private let session: RecallSession
+    private let gaps: GapModel
+    private let generation: Int
+    private var saved: Saved?
+    /// What was saved and this version can't read, such as a newer version's. It is set aside before anything is saved over it.
+    @ObservationIgnored private var unreadable: Data?
+    /// The setting could not be read at all, so nobody knows what is there. Nothing is saved then.
+    @ObservationIgnored private var canSave = true
+    /// There was one, so what she skipped is forgotten.
+    private(set) var hasReplacedPlan = false
+    /// Before the last skip or swap.
+    private var before: Saved?
+    private(set) var notice: Notice?
+    /// A swap or a check-up is being worked out.
+    private(set) var isBusy = false
+    @ObservationIgnored private var isUpdating = false
+    /// Until then nobody can tell whether a lesson is gone.
+    private var hasLoadedLessons = false
+    /// Set where the page was not open yet.
+    @ObservationIgnored private var keepsNotice = false
+
+    init(study: StudyModel, exams: ExamPlanModel, sessions: PracticeModel, recall: RecallPlan, guided: GuidedLessonShelf, session: RecallSession, gaps: GapModel) {
+        (self.study, self.exams, self.sessions, self.recall, self.guided, self.session, self.gaps) = (study, exams, sessions, recall, guided, session, gaps)
+        generation = study.generation
+        do {
+            guard let data = try study.store.setting(Self.key) else { return }
+            if let saved = try? JSONDecoder().decode(Saved.self, from: data), saved.version == Saved.currentVersion { self.saved = saved } else { (unreadable, hasReplacedPlan) = (data, true) }
+        } catch { canSave = false }
+    }
+
+    private func write(_ new: Saved) throws {
+        guard canSave else { throw CocoaError(.fileReadUnknown) }
+        let data = try JSONEncoder().encode(new)
+        if let unreadable {
+            try setAside(unreadable)
+            self.unreadable = nil
+        }
+        try study.store.saveSetting(Self.key, data)
+    }
+
+    /// In a place of its own, beside any set aside before.
+    private func setAside(_ data: Data) throws {
+        for number in 1...9 {
+            let key = Self.keptKey(number), kept = try study.store.setting(key)
+            if kept == data { return }
+            if kept == nil { try study.store.saveSetting(key, data); return }
+        }
+        throw CocoaError(.fileWriteUnknown)
+    }
+    static func keptKey(_ number: Int) -> String { "\(key).kept.\(number)" }
+
+    // MARK: The plan
+
+    /// What a plan depends on besides the day. Exams are in order.
+    var calendar: [String] { ["MCAT \(study.preferences.examDay)"] + exams.exams.map { "\($0.day) \($0.name)" } }
+
+    private func isCurrent(_ saved: Saved) -> Bool { saved.plan.days.first?.id == study.now().localDay.description && saved.calendar == calendar }
+
+    /// `nil` until today's is ready, and while saved answers can't be read.
+    /// Leaves out what can't be opened any more.
+    var plan: WeekPlan? {
+        guard let saved, isCurrent(saved) else { return nil }
+        var plan = saved.plan
+        for item in plan.items + [plan.days[0].extra].compactMap({ $0 }) where !exists(item) { plan.remove(item.id) }
+        // Started or finished today, so it isn't ahead of her any more.
+        for id in gaps.finishedToday.union([gaps.open?.topicID].compactMap { $0 }) { plan.removeLater(WeekActivity.gap(id).rawValue) }
+        return plan
+    }
+
+    /// An update of the app or a hidden question can take away what an item is about.
+    private func exists(_ item: WeekItem) -> Bool {
+        switch item.activity {
+        case .lesson(let id): !hasLoadedLessons || guided.lesson(on: id) != nil
+        case .practice(let id): sessions.bank.counts[id] != nil
+        case .recall(let id, let exercise): study.schedule?.topicCards(id, exercise).isEmpty == false
+        // What she went over, or answers today, can change its label. It stays while there is something to open.
+        case .gap(let id): !hasLoadedLessons || gaps.open?.topicID == id || gaps.finishedToday.contains(id) || gaps.canStart(id)
+        case .checkUp: true
+        }
+    }
+    var isUnreadable: Bool { study.schedule == nil || sessions.isUnreadable || exams.isUnreadable || exams.mistakes.isUnreadable }
+
+    /// Makes today's plan, unless there is one.
+    func update() async {
+        // While a timed section is open its questions are held, and a plan made then would leave them out all day.
+        guard !isUpdating, !isInTimedSection, plan == nil || !hasLoadedLessons, study.generation == generation else { return }
+        isUpdating = true
+        defer { isUpdating = false }
+        await guided.load()
+        hasLoadedLessons = true
+        guard plan == nil else { return }
+        recall.refresh()
+        // A calendar changed meanwhile asks for one more.
+        for _ in 0..<3 where plan == nil && study.generation == generation {
+            guard let source = source() else { return }
+            let calendar = calendar, plan = await Task.detached(priority: .userInitiated) { source.planner().plan() }.value
+            guard study.generation == generation, !isInTimedSection else { return }
+            let new = Saved(calendar: calendar, plan: plan, skipped: source.skipped)
+            (saved, before, notice) = (new, nil, nil)
+            // She did nothing, so a failure isn't reported. The next launch makes the same plan.
+            try? write(new)
+        }
+    }
+
+    private func source() -> WeekSource? {
+        guard !isUnreadable, let schedule = study.schedule, let offer = recall.offer, let order = recall.order, let syllabus else { return nil }
+        let now = study.now()
+        var source = WeekSource(
+            now: now, syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: sessions.bank, schedule: schedule,
+            mistakes: exams.mistakes.log, offer: offer, order: order, discussed: study.discussed)
+        source.mcat = LocalDay(study.preferences.examDay)
+        source.exams = exams.exams.map { .init(name: $0.name, day: $0.day) }
+        source.goals = goals.compactMap { goal, place, open in
+            let activity: WeekActivity
+            switch place {
+            case .topic(let id): activity = .practice(id)
+            case .aminoAcids(let exercise): activity = .recall(AminoAcidDeck.topicID, exercise.recall)
+            // The daily review and the questions due again hold these already. The two older lessons are on Today.
+            case .dueCards, .missedQuestions, .lesson: return nil
+            }
+            return .init(exam: .init(name: goal.name, day: goal.day), activity: activity, items: open)
+        }
+        source.lessons = guided.lessons.map(WeekSource.Lesson.init)
+        (source.gaps, source.open) = (gaps.toPlan, openGap)
+        // Old entries no longer matter.
+        source.skipped = (saved?.skipped ?? [:]).filter { LocalDay($0.value).map { abs(now.localDay.days(since: $0)) < 30 } ?? false }
+        return source
+    }
+
+    private var syllabus: Syllabus? { study.starter?.syllabus ?? study.factCards?.syllabus }
+
+    /// Goals before the next exam that are still open, with the questions or cards that count towards each.
+    private var goals: [(exam: PracticeExam, place: GoalPlace, open: Set<String>)] {
+        guard let exam = exams.next else { return [] }
+        let record = exams.record
+        return exam.activeGoals.compactMap { goal in
+            guard let check = goal.check, let place = GoalPlace(rawValue: check.place), let state = study.goalState(check, before: exam.day, in: record) else { return nil }
+            let progress = study.progress(of: goal, before: exam.day, in: record)
+            return progress.isDone || progress.isClosed || progress.isUnreadable ? nil : (exam, place, state.open)
+        }
+    }
+
+    /// For the daily review and the questions due again, when something in them counts towards a goal.
+    func goalNote(_ place: GoalPlace) -> String? {
+        guard let goal = goals.first(where: { $0.place == place }) else { return nil }
+        let offered: Set<String> = switch place {
+        case .dueCards: Set(recall.offer?.due ?? [])
+        case .missedQuestions: Set(sessions.bank.reviews(at: study.now()).filter(\.isDue).map(\.question.id))
+        case .topic, .aminoAcids, .lesson: []
+        }
+        return goal.open.isDisjoint(with: offered) ? nil : Self.goalNote(goal.exam.name)
+    }
+    static func goalNote(_ exam: String) -> String { "Counts toward your goal before \(exam)." }
+
+    // MARK: What the screens show
+
+    /// Work on a gap that is under way, as an item.
+    private var openGap: WeekItem? {
+        guard let open = gaps.open else { return nil }
+        // By the questions it can still ask.
+        let left = Set(open.run.map { Array($0.ids.dropFirst($0.index + ($0.answer == nil ? 0 : 1))) } ?? sessions.bank.unused.filter { $0.topicID == open.topicID }.map(\.id))
+        let goal = goals.first { $0.place == .topic(open.topicID) && !$0.open.isDisjoint(with: left) }
+        return .init(activity: .gap(open.topicID), topic: open.material.topic, why: open.position + ".", goal: goal?.exam.name, seconds: open.secondsLeft, target: 1, end: nil)
+    }
+
+    /// Today's part: what to do, and what is there only if she has time.
+    struct Today {
+        var rows: [Row] = [], extra: [Row] = []
+        /// Questions due again that fit, and those that don't.
+        var due = 0, dueIfTime = 0
+        /// Passages to read again for them.
+        var passages = 0
+        var hasExtra: Bool { dueIfTime > 0 || !extra.isEmpty }
+    }
+
+    /// Goes through today's answers, so read it once per screen update.
+    func today(_ day: WeekDay) -> Today {
+        let due = dueQuestions, fits = questionsFit(day), open = openGap
+        // The open one comes first, whatever the plan says about it.
+        var today = Today(rows: rows(day.items.filter { $0.id != open?.id }), due: fits ? due : 0, dueIfTime: fits ? 0 : due, passages: duePassages)
+        if let open {
+            let row = Row(item: open, title: "Continue: \(open.topic)", goal: open.goal, detail: Self.time(open) + " left", isDone: false, isOpen: true)
+            // Nothing is planned on a rest day, but she can still go on.
+            if day.rest == nil { today.rows.insert(row, at: 0) } else { today.extra = [row] }
+        } else {
+            today.extra = rows([day.extra].compactMap { $0 })
+        }
+        return today
+    }
+
+    struct Row: Identifiable {
+        let item: WeekItem
+        let title: String
+        var goal: String?
+        let detail: String
+        let isDone: Bool
+        /// Work on a gap that goes on. It can't be skipped.
+        var isOpen = false
+        var id: String { item.id }
+    }
+
+    /// Goes through today's answers, so read it once per screen update. They say nothing about a later day.
+    func rows(_ items: [WeekItem], isToday: Bool = true) -> [Row] {
+        guard isToday, !items.isEmpty else { return items.map { Row(item: $0, title: Self.title($0), goal: $0.goal, detail: Self.time($0), isDone: false) } }
+        let work = WeekWork(history: study.history, bank: sessions.bank, schedule: study.schedule, gaps: gaps.finishedToday, at: study.now())
+        return items.map { item in
+            let done = work.done(item, study.schedule), isDone = done >= item.target
+            return Row(item: item, title: Self.title(item), goal: item.goal, detail: isDone ? "Done" : [Self.time(item), progress(item, done)].compactMap { $0 }.joined(separator: " · "), isDone: isDone)
+        }
+    }
+
+    static func title(_ item: WeekItem) -> String {
+        switch item.activity {
+        case .lesson: "Lesson: \(item.topic)"
+        case .practice: "Questions: \(item.topic)"
+        case .recall: "Recall: \(item.topic)"
+        case .gap: "Work on: \(item.topic)"
+        case .checkUp: "Short check-up"
+        }
+    }
+
+    static func time(_ item: WeekItem) -> String { item.isInReview ? "Part of your daily review" : minutes(item.seconds) }
+    static func minutes(_ seconds: Int) -> String { "About \(max(1, (seconds + 30) / 60)) min" }
+
+    private func progress(_ item: WeekItem, _ done: Int) -> String? {
+        // Only one session can be open.
+        switch item.activity {
+        case .practice(let id): if let open = openSession { return open.topicID == id ? "Open now" : "Finish your open session first" }
+        case .gap: if openSession != nil { return "Finish your open session first" }
+        case .checkUp: if let open = openSession { return open.isCheckUp ? "Open now" : "Finish your open session first" }
+        case .lesson, .recall: break
+        }
+        return done > 0 ? "\(done) of \(item.target) done" : nil
+    }
+
+    private var openSession: PracticeSession? { sessions.session.flatMap { $0.ended == nil ? $0 : nil } }
+
+    /// Nothing else starts while one is open.
+    var isInTimedSection: Bool { sessions.isInTimedSection }
+
+    /// Questions that can be asked again now. None while a session is open, since only one can be.
+    var dueQuestions: Int { checkUpState == .ready ? sessions.dueCount : 0 }
+    /// Otherwise they are there only if she has time. An update of the app can bring back more than the plan counted, and answering
+    /// some doesn't move the rest. Those she went over today aren't due any more.
+    func questionsFit(_ today: WeekDay) -> Bool {
+        let held = sessions.bank.reviews(at: study.now()).filter(\.isHeld)
+        return today.fits(max(today.questions - held.count, dueQuestions), passages: max((today.passages ?? 0) - held.passages, duePassages))
+    }
+    /// Passages to read again for the questions due now.
+    private var duePassages: Int { dueQuestions == 0 ? 0 : sessions.bank.reviews(at: study.now()).filter(\.isDue).passages }
+
+    /// "3 questions, 1 passage to read again · about 6 min"
+    static func due(_ questions: Int, passages: Int) -> String {
+        "\(TopicCatalog.items(questions, "question"))\(passages == 0 ? "" : ", \(TopicCatalog.items(passages, "passage")) to read again") · \(minutes(WeekPlanner.seconds(questions: questions, passages: passages)).lowercasedFirst)"
+    }
+
+    /// Why a day has nothing but the review and the questions due again.
+    func emptyText(_ day: WeekDay) -> String {
+        switch day.rest {
+        case .exam: return "\(day.exam ?? "Practice exam"). Nothing is planned, so you can focus on it."
+        case .dayAfterExam: return "Nothing is planned, so you can go over \(day.exam ?? "your practice exam")."
+        case .mcat: return "Your MCAT. Nothing is planned."
+        case .afterMCAT: return "After your MCAT. Nothing is planned."
+        case nil: break
+        }
+        return dueQuestions > 0 && questionsFit(day) ? "Just your daily review and the questions due again." : "Just your daily review."
+    }
+
+    /// A later day with nothing to open, in a few words.
+    static func summary(_ day: WeekDay) -> String {
+        let questions = day.questions > 0 ? "\(day.questions) \(day.questions == 1 ? "question" : "questions") due again" : nil
+        let review = day.reviewSeconds > 0 ? "Daily review" : nil
+        if let questions, !day.questionsFit { return [review, "\(questions) if you have time"].compactMap { $0 }.joined(separator: " · ") }
+        return review == nil && questions == nil ? "Nothing planned" : [review, questions].compactMap { $0 }.joined(separator: " · ")
+    }
+
+    /// True if a timed section is open, which is shown instead.
+    private func returnsToSection(_ navigation: Navigation) -> Bool {
+        if isInTimedSection { navigation.openTimed() }
+        return isInTimedSection
+    }
+
+    func startReview(_ navigation: Navigation) {
+        guard !returnsToSection(navigation) else { return }
+        sessions.startReview()
+        navigation.openPractice()
+    }
+
+    /// For a week with nothing in it.
+    var emptyWeek: String {
+        study.history.entries.isEmpty && sessions.bank.record.uses.isEmpty && study.schedule?.answers.isEmpty != false
+            ? "Your week fills in as you practice. Your daily review is a good start."
+            : "Nothing needs extra time this week. Your daily review is enough."
+    }
+
+    // MARK: Opening
+
+    /// Opens exactly what the item says.
+    func open(_ item: WeekItem, _ navigation: Navigation) {
+        guard study.generation == generation, !returnsToSection(navigation) else { return }
+        switch item.activity {
+        case .lesson(let id):
+            if let lesson = guided.lesson(on: id) { navigation.open(lesson); return }
+            // The app has just opened, and is still reading them.
+            Task {
+                await guided.load()
+                if let lesson = guided.lesson(on: id), study.generation == generation { navigation.open(lesson) }
+            }
+        case .practice(let id):
+            if openSession == nil {
+                sessions.closeReport()
+                sessions.start(id, .five)
+                // Nothing left to ask, as after hiding the last question. The chooser says so.
+                if openSession == nil { sessions.suggest(id) }
+            }
+            navigation.openPractice()
+        case .recall(let id, let exercise): openRecall(item, id, exercise, navigation)
+        case .gap(let id):
+            gaps.clearNotice()
+            if let open = gaps.open, open.topicID == id {
+                navigation.continueGap(open, lesson: guided.lesson(on: id))
+            } else if gaps.finishedToday.contains(id) {
+                navigation.openTutorTopic(id)
+            } else {
+                // Shows what would be shared. Nothing is sent from there without Share and start.
+                navigation.openGapStart(id)
+            }
+        case .checkUp: Task { await startCheckUp(navigation) }
+        }
+    }
+
+    private func openRecall(_ item: WeekItem, _ id: String, _ exercise: RecallExercise?, _ navigation: Navigation) {
+        session.refresh()
+        if !(session.isPaused && session.round.topicID == id && session.round.exercise == exercise) {
+            guard let schedule = study.schedule else { return }
+            let now = study.now(), work = WeekWork(history: study.history, bank: sessions.bank, schedule: schedule, at: now), done = work.done(item, schedule)
+            let isFinal = exams.mcatDay.map { (0...NewCardPlan.finalDays).contains($0.days(since: now.localDay)) } ?? false
+            session.start(topicID: id, exercise, cards: schedule.weekCards(
+                topicID: id, exercise, count: done < item.target ? item.target - done : item.target, at: now, order: recall.order, onlyMet: isFinal,
+                goal: item.goal == nil ? [] : goals.first { if case .aminoAcids(let goal) = $0.place { goal.recall == exercise } else { false } }?.open ?? []))
+        }
+        if session.isPaused { navigation.openSession(id) } else { navigation.openTopic(id, exercise) }
+    }
+
+    // MARK: Skipping and swapping
+
+    private func change(_ new: Saved, _ text: String) {
+        guard study.generation == generation else { return }
+        do { try write(new) } catch { study.saveFailed = true; return }
+        (before, saved, notice) = (saved, new, Notice(text: text, canUndo: true))
+    }
+
+    func skip(_ item: WeekItem) {
+        guard var new = saved, isCurrent(new), !isBusy else { return }
+        new.plan.remove(item.id)
+        new.skipped[item.id] = study.now().localDay.description
+        let away = switch item.activity { case .gap: "until tomorrow"; case .checkUp: "for a week"; case .lesson, .practice, .recall: "for two weeks" }
+        change(new, "Skipped. It won’t be suggested again \(away).")
+    }
+
+    func swap(_ item: WeekItem) async {
+        guard let old = saved, isCurrent(old), !isBusy, var source = source() else { return }
+        isBusy = true
+        defer { isBusy = false }
+        source.skipped[item.id] = study.now().localDay.description
+        let skipped = source.skipped, plan = old.plan
+        let new = await Task.detached(priority: .userInitiated) { [source] in source.planner().swapping(item.id, in: plan) }.value
+        // Nothing else changes it while this runs, except a new day, another calendar or a restore.
+        guard let current = saved, isCurrent(current), current.plan == plan else { return }
+        // It takes the same place on the same day.
+        let added = plan.days[0].extra?.id == item.id ? new?.days[0].extra : plan.days.indices.lazy.compactMap { day in plan.days[day].items.firstIndex { $0.id == item.id }.flatMap { new?.days[day].items[$0] } }.first
+        guard let new, let added else {
+            (before, notice) = (nil, Notice(text: "Nothing else fits that day. You can skip it instead."))
+            return
+        }
+        change(Saved(calendar: old.calendar, plan: new, skipped: skipped), "Swapped for “\(Self.title(added))”.")
+    }
+
+    func undo() {
+        guard let before, isCurrent(before), study.generation == generation else { notice = nil; return }
+        do { try write(before) } catch { study.saveFailed = true; return }
+        (saved, self.before, notice) = (before, nil, nil)
+    }
+
+    /// The page was opened again, so the last notice is old.
+    func appeared() {
+        if !keepsNotice { (before, notice) = (nil, nil) }
+        keepsNotice = false
+    }
+
+    // MARK: Check-up
+
+    enum CheckUpState: Equatable {
+        /// Started, with this many of its questions answered.
+        case open(Int, of: Int)
+        /// A session on something else is open, and only one can be.
+        case blocked
+        case ready
+    }
+
+    var checkUpState: CheckUpState {
+        guard let open = openSession else { return .ready }
+        guard open.isCheckUp else { return .blocked }
+        let uses = sessions.bank.uses(in: open.id)
+        return .open(uses.count { $0.optionID != nil }, of: uses.count)
+    }
+
+    /// The day of the last one that was finished with answers.
+    var lastCheckUp: LocalDay? { sessions.bank.record.sessions.last { $0.isCheckUp && $0.ended != nil && !sessions.bank.report(on: $0).items.isEmpty }?.started.localDay }
+    /// "Last report" shows only the latest session.
+    var canShowResults: Bool { sessions.lastReported?.isCheckUp == true && openSession == nil }
+
+    func showResults(_ navigation: Navigation) {
+        sessions.closeReport()
+        sessions.showLastReport()
+        navigation.openPractice()
+    }
+
+    /// Goes on with the open one, or starts a new one.
+    func startCheckUp(_ navigation: Navigation) async {
+        guard !returnsToSection(navigation) else { return }
+        guard openSession == nil else { navigation.openPractice(); return }
+        guard !isBusy, let syllabus, !isUnreadable else { return }
+        isBusy = true
+        defer { isBusy = false }
+        let now = study.now(), bank = sessions.bank, strengths = strengths(syllabus)
+        let questions = await Task.detached(priority: .userInitiated) { CheckUp.questions(strengths(), syllabus, bank, at: now) }.value
+        // One that started meanwhile can have taken some of these.
+        guard study.generation == generation, openSession == nil, !isInTimedSection else { return }
+        guard !questions.isEmpty else {
+            notice = Notice(text: "Every topic with new questions has enough answers, so there is nothing to check.")
+            // Only the page shows it.
+            if navigation.screen != .week {
+                keepsNotice = true
+                navigation.openWeek()
+            }
+            return
+        }
+        sessions.closeReport()
+        sessions.startCheckUp(questions)
+        if openSession != nil { navigation.openPractice() }
+    }
+
+    private func strengths(_ syllabus: Syllabus) -> @Sendable () -> TopicStrengths { Self.strengths(syllabus, study, sessions.bank, exams.mistakes.log) }
+
+    /// Topic labels from every answer so far, to work out off the main thread.
+    static func strengths(_ syllabus: Syllabus, _ study: StudyModel, _ bank: QuestionBank, _ mistakes: MistakeLog) -> @Sendable () -> TopicStrengths {
+        let (curriculum, history, schedule, discussed) = (study.curriculum, study.history, study.schedule, study.discussed)
+        return { TopicStrengths(syllabus: syllabus, curriculum: curriculum, history: history, bank: bank, cards: schedule, mistakes: mistakes, discussed: discussed) }
+    }
+}
+
+extension PracticeModel {
+    /// What a check-up's answers say about its topics now.
+    func checkUpResults(_ report: SessionReport) async -> [CheckUp.Result] {
+        guard let syllabus = study.starter?.syllabus ?? study.factCards?.syllabus else { return [] }
+        // Exam mistakes never change a label, so they aren't needed here.
+        let strengths = WeekModel.strengths(syllabus, study, bank, MistakeLog())
+        return await Task.detached(priority: .userInitiated) { CheckUp.results(report, strengths()) }.value
+    }
+}

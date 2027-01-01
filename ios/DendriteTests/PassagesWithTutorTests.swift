@@ -15,7 +15,7 @@ import Testing
     }
 }
 
-/// What passages and timed sections must keep from a tutor session and the other way round, on the passages that ship and five sums for each topic.
+/// What passages and timed sections must keep from a tutor session, Your week and a check-up, and the other way round, on the passages that ship and five sums for each topic.
 @MainActor final class PassagesWithTutorTests {
     private static let starter: StarterBank = {
         var starter = try! StarterBank.fullDemo()
@@ -94,7 +94,7 @@ import Testing
         let s = try launch(), (topic, questions) = try onPassages()
         try miss(s, questions.prefix(5))
         #expect(s.gaps.standing(topic)?.strength == .needsWork && s.gaps.standing(topic)?.questions == Tally(correct: 0, total: 5), "they still count for the label")
-        #expect(s.gaps.offer(on: topic) == nil && s.gaps.suggestion == nil && s.gaps.material(topic) == nil)
+        #expect(s.gaps.offer(on: topic) == nil && s.gaps.toPlan.isEmpty && s.gaps.material(topic) == nil)
         clock.advance(days: 1)
         #expect(s.gaps.offer(on: topic) == nil, "nor once they are due")
     }
@@ -278,11 +278,126 @@ import Testing
         #expect(later.practice.dueCount == 1)
     }
 
+    /// An ordinary session's report shows them too.
+    @Test func anOldReportHoldsItsQuestionsBack() throws {
+        let s = try launch()
+        try answer(s, "enzymes", [false, true])
+        s.practice.showLastReport()
+        #expect(s.study.discussed == Discussions(), "answered today, so nothing more to note")
+        s.practice.closeReport()
+        clock.advance(days: 1)
+        s.practice.refresh()
+        #expect(s.practice.dueCount == 1)
+        s.practice.showLastReport()
+        #expect(s.practice.dueCount == 0 && s.practice.report?.items.map(\.result) == [.wrong, .right], "the report itself stays the same")
+        clock.advance(days: 1)
+        s.practice.closeReport()
+        #expect(s.practice.dueCount == 1)
+        // One left open overnight.
+        s.practice.showLastReport()
+        clock.advance(days: 1)
+        s.practice.disappeared()
+        s.practice.appeared()
+        #expect(s.practice.dueCount == 0)
+    }
+
+    // MARK: Your week
+
+    /// The first unused question of each topic, which a check-up takes.
+    private func firsts(_ s: Screens) -> [String] { Dictionary(grouping: s.practice.bank.unused, by: \.topicID).values.map { $0[0].id } }
+
+    @Test func aCheckUpAndATimedSectionNeverShareAQuestion() async throws {
+        let s = try launch(), navigation = Navigation(), pool = { [clock] in
+            _ = clock
+            return Set(ExamSection.allCases.filter(\.hasTopics).flatMap { SectionPool($0, passages: [], record: try! s.study.store.passages(), bank: s.practice.bank, syllabus: Self.starter.syllabus).questions.map(\.id) })
+        }
+        let all = pool()
+        // A section had everything the check-up would take.
+        let taken = firsts(s), open = try section(s, taken)
+        await s.models.week.startCheckUp(navigation)
+        #expect(s.practice.session == nil && navigation.screen == .timed, "not while it is open")
+        try end(s, open)
+        await s.models.week.startCheckUp(navigation)
+        let asked = Set(s.practice.bank.uses(in: try #require(s.practice.session?.id)).map(\.questionID))
+        #expect(s.practice.session?.isCheckUp == true && asked.count == 10 && asked.isDisjoint(with: taken) && asked.allSatisfy { Passage.id(ofQuestion: $0) == nil })
+        // None of them was answered, and a section leaves them all.
+        #expect(all.isSuperset(of: asked) && pool() == all.subtracting(taken).subtracting(asked))
+        s.practice.finish()
+        #expect(pool().isDisjoint(with: asked))
+    }
+
+    @Test func missedPassageQuestionsAreInTheWeekWithTheirTimeAndOpenWithTheirPassage() async throws {
+        let s = try launch(), week = s.models.week, navigation = Navigation()
+        let passage = try #require(Self.starter.passages.first { Set($0.questions.map(\.topicID)).count == 1 } ?? Self.starter.passages.first)
+        try miss(s, passage.questions.prefix(3))
+        clock.advance(days: 1)
+        s.practice.refresh()
+        await week.update()
+        let day = try #require(week.plan?.days.first)
+        #expect(day.questions == 3 && day.passages == 1 && week.dueQuestions == 3)
+        let today = week.today(day)
+        #expect(today.due + today.dueIfTime == 3 && today.passages == 1 && WeekModel.due(3, passages: 1) == "3 questions, 1 passage to read again · about 6 min" && WeekModel.due(1, passages: 0) == "1 question · about 1 min")
+        #expect(week.plan?.items.contains { if case .gap = $0.activity { true } else { false } } == false, "nothing to go over without the passage")
+        week.startReview(navigation)
+        #expect(navigation.screen == .practice && s.practice.passage?.id == passage.id)
+    }
+
+    @Test func nothingStartsWhileASectionIsOpen() async throws {
+        let s = try launch(), week = s.models.week, navigation = Navigation()
+        try answer(s, "enzymes", [false, false, false, false, false])
+        clock.advance(days: 1)
+        s.practice.refresh()
+        func step() -> TodayStep { .next(lessons: [], sessions: s.practice, plan: s.models.plan, examLog: s.models.examLog) }
+        #expect(step() == .reviewDue(5))
+        let open = try section(s, [try #require(s.practice.bank.unused.first).id])
+        #expect(step() == .timedSection && week.isInTimedSection)
+        await week.update()
+        #expect(try week.plan == nil && s.study.store.setting(WeekModel.key) == nil, "its questions are held, so a plan would leave them out")
+        for activity in [WeekActivity.practice("enzymes"), .lesson("enzymes"), .recall("enzymes", nil), .gap("enzymes"), .checkUp] {
+            navigation.openWeek()
+            week.open(WeekItem(activity: activity, topic: "", why: "", goal: nil, seconds: 300, target: 1, end: nil), navigation)
+            #expect(navigation.screen == .timed, "\(activity)")
+        }
+        week.startReview(navigation)
+        #expect(s.practice.session == nil && s.gaps.open == nil)
+        try end(s, open)
+        #expect(step() == .reviewDue(5))
+        await week.update()
+        #expect(week.plan?.days[0].questions == 5)
+    }
+
+    /// Five misses, then a right answer after she saw it that day: every screen counts the misses only.
+    @Test func everyScreenUsesTheSameRules() async throws {
+        let s = try launch(), (topic, questions) = try onPassages()
+        try miss(s, questions.prefix(5))
+        clock.advance(days: 1)
+        s.practice.refresh()
+        s.practice.startReview()
+        let seen = try #require(s.practice.question)
+        s.practice.showedAnswers([seen.id])
+        s.practice.answer(seen.content.keyID)
+        s.practice.finish()
+        s.practice.closeReport()
+        clock.advance(days: 1)
+        s.practice.refresh()
+        await s.models.week.update()
+        #expect(s.gaps.standing(topic)?.questions == Tally(correct: 0, total: 5))
+        #expect(s.models.week.plan?.items.first { $0.activity.topicID == topic }?.why == "You missed 5 of your last 5 questions on this.")
+        let share = s.models.share()
+        await share.load()
+        let shared = try #require(share.progress?.topics.first { $0.id == topic })
+        #expect(shared.questionsRight == 0 && shared.questionsAnswered == 5 && share.progress?.questionsDue == 5)
+        #expect(s.study.goalRecord().bank?.reviews(at: clock.now).count(where: \.isDue) == 5 && s.models.week.plan?.days[0].questions == 5)
+        // What was in a section is new for none of them.
+        try end(s, section(s, s.practice.bank.unused.filter { $0.topicID == topic }.map(\.id)))
+        #expect(s.study.goalRecord().bank?.standing(topic, at: clock.now).unused == 0 && s.gaps.newCount(topic) == 0 && s.practice.groups.flatMap(\.topics).first { $0.id == topic }?.standing.unused == 0)
+    }
+
     // MARK: Backups and erasing
 
     @Test func aBackupKeepsWhatSheSawAndBothOpenSessions() async throws {
         let old = try launch("old"), (timed, missed) = try missedInASection(old)
-        let topic = try #require(["enzymes", "protein_structure"].first { id in id != missed.topicID && old.practice.bank.unused.count { $0.topicID == id } == 5 } )
+        let topic = try #require(Self.starter.syllabus.topics.map(\.id).first { id in id != missed.topicID && old.practice.bank.unused.count { $0.topicID == id } == 5 } )
         try answer(old, topic, [false, false, false, false, false])
         timed.appeared()
         timed.open(try #require(timed.past.first).session)

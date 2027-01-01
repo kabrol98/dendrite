@@ -54,6 +54,8 @@ public protocol StudyStore: MistakeStore, PassageStore {
     /// Inserts or updates a session, together with one question's use and one flag when given. All of it is saved or none.
     /// The use and the flag can be a passage question's, which is then kept with the passages.
     func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws
+    /// Inserts a session together with all the questions it will ask, or nothing.
+    func startSession(_ session: PracticeSession, uses: [QuestionUse]) throws
     /// Hides a question, or brings it back when `flagged` is `nil`.
     func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws
 
@@ -292,6 +294,16 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
             questionBank.save(session, use: usesPassage ? nil : use, hiding: hidesPassage ? nil : flag)
             if usesPassage, let use { passageRecord.save(use) }
             if hidesPassage, let flag { passageRecord.flags[flag.questionID] = flag.at }
+        }
+    }
+
+    public func startSession(_ session: PracticeSession, uses: [QuestionUse]) throws {
+        try lock.withLock {
+            let known = Set(questionBank.questions.map(\.id))
+            if let use = uses.first(where: { Passage.id(ofQuestion: $0.questionID) == nil && !known.contains($0.questionID) }) { throw StudyStoreError.unknownQuestion(use.questionID) }
+            guard !questionBank.sessions.contains(where: { $0.id == session.id }) else { throw StudyStoreError.duplicateID(session.id) }
+            questionBank.save(session, use: nil)
+            for use in uses { if Passage.id(ofQuestion: use.questionID) != nil { passageRecord.save(use) } else { questionBank.save(session, use: use) } }
         }
     }
 

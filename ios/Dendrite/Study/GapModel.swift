@@ -34,7 +34,6 @@ final class GapModel {
             return "\(standing.examMistakes) missed on \(standing.exams == 1 ? "a practice exam" : "\(standing.exams) practice exams"): \(standing.examReasons.map(\.title.lowercasedFirst).joined(separator: ", "))."
         }
         var start: String { kind == .work ? "Work on it" : "Answer \(TopicCatalog.items(newQuestions, "question"))" }
-        var time: String { kind == .work ? "About 15 min" : "About \(newQuestions + 1) min" }
     }
 
     private let study: StudyModel
@@ -51,17 +50,15 @@ final class GapModel {
     /// The idea each question and card tests. Empty until loaded, and while there are no tags.
     var ideas: [StudyIdeas] = []
     @ObservationIgnored private var hasLoadedIdeas = false
-    /// The day each topic was put off or finished, as `yyyy-MM-dd`.
-    private var putOff: [String: String]
+    /// The day each topic was finished, as `yyyy-MM-dd`.
     private var done: [String: String]
     /// Set by a restore, so that a session from the backup isn't taken for one she agreed to here.
     static let restoredKey = "gaps.restored"
-    private static let putOffKey = "gaps.notToday", doneKey = "gaps.finished"
+    private static let doneKey = "gaps.finished"
 
     init(study: StudyModel, practice: PracticeModel, strengths: TopicStrengthModel, guided: GuidedLessonShelf, service: any TutorService) {
         (self.study, self.practice, self.strengths, self.guided, self.service) = (study, practice, strengths, guided, service)
         generation = study.generation
-        putOff = study.load(Self.putOffKey) ?? [:]
         done = study.load(Self.doneKey) ?? [:]
         var saved: GapSession.Place? = study.load(GapSession.key)
         if study.load(Self.restoredKey) == true {
@@ -107,25 +104,20 @@ final class GapModel {
         return standing.strength == .notEnough && standing.examMistakes > 0 && new > 0 ? Offer(kind: .check, standing: standing, newQuestions: new) : nil
     }
 
-    /// The one topic Today offers: needing work, with the lowest share right. Otherwise one to check.
-    var suggestion: Offer? {
-        guard let all = strengths.strengths else { return nil }
-        let standings = all.toWorkOn.filter { putOff[$0.id] != today }
-        let weak = standings.enumerated().filter { $0.element.strength == .needsWork }.sorted { ($0.element.share ?? 1, $0.offset) < ($1.element.share ?? 1, $1.offset) }.map(\.element)
-        return weak.lazy.compactMap(offer).first ?? standings.lazy.filter { $0.strength == .notEnough }.compactMap(offer).first
+    /// Topics that Your week can plan work on. It chooses among them, and keeps what she skipped.
+    var toPlan: Set<String> { Set(strengths.strengths?.weakest.compactMap(offer).map(\.id) ?? []) }
+    /// Topics finished today.
+    var finishedToday: Set<String> { Set(done.filter { $0.value == today }.keys) }
+    /// Whether there is something to go over, also once today's answers changed the label.
+    func canStart(_ topicID: String) -> Bool {
+        let items = MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas)
+        return standing(topicID)?.missed.contains { items.item($0) != nil } ?? false
     }
 
-    /// For a topic's own page and Progress, where "Not today" doesn't hide it.
+    /// For a topic's own page and Progress.
     func offer(on topicID: String) -> Offer? { standing(topicID).flatMap(offer) }
 
     func standing(_ topicID: String) -> TopicStrengths.Standing? { strengths.strengths?.standings.first { $0.id == topicID } }
-
-    func notToday(_ offer: Offer) {
-        putOff = putOff.filter { $0.value == today }
-        putOff[offer.id] = today
-        study.save(Self.putOffKey, putOff)
-        notice = "\(offer.name) is hidden until tomorrow. It’s still in Progress."
-    }
 
     func newQuestions(on topicID: String, after missed: [MissedItem], count: Int) -> [String] {
         MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas).newQuestions(on: topicID, after: missed, count: count)

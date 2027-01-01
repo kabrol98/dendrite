@@ -108,7 +108,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         #expect(try backup.store.setting("draft") != nil)
     }
 
-    @Test(arguments: [Schema.v1, Schema.v2, Schema.v3, Schema.v4, Schema.v5, Schema.v6, Schema.v9]) func anOlderBackupIsMigrated(_ version: String) throws {
+    @Test(arguments: [Schema.v1, Schema.v2, Schema.v3, Schema.v4, Schema.v5, Schema.v6, Schema.v9, Schema.v10]) func anOlderBackupIsMigrated(_ version: String) throws {
         let old = try DatabaseQueue(path: file.path(percentEncoded: false))
         try Schema.migrator.migrate(old, upTo: version)
         try old.close()
@@ -123,7 +123,9 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
             """)
         let bytes = try Data(contentsOf: file)
         try fill(live)
+        try live.saveSetting("week.plan", Data("this iPad's".utf8))
         try live.replaceEverything(with: read())
+        #expect(try live.setting("week.plan") == nil, "it had no week either")
         #expect(try live.snapshot().observations == [attempt("old", wrong, noon(1))] && live.messages(in: "c").isEmpty)
         #expect(try live.bank() == BankSnapshot(), "it had no bank, so the restored iPad starts one afresh")
         #expect(try live.facts() == FactRecord())
@@ -133,6 +135,19 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         try fillBank(live)
         try fillFacts(live)
         #expect(try Data(contentsOf: file) == bytes, "the chosen file is not migrated in place")
+    }
+
+    /// From the version with passages and timed sections, which Your week joined without a migration.
+    @Test func aBackupWithPassagesBringsItsOwnWeek() throws {
+        let old = try SQLiteStudyStore(path: folder.directory.appending(path: "old.sqlite").path(percentEncoded: false))
+        try fill(old)
+        try old.saveSetting("week.plan", Data("the backup's".utf8))
+        try old.writeBackup(to: file)
+        let backup = try read(), versions = try backup.store.database.read { try Schema.migrator.appliedIdentifiers($0) }
+        #expect(versions.isSuperset(of: [Schema.v9, Schema.v10]))
+        try live.saveSetting("week.plan", Data("this iPad's".utf8))
+        try live.replaceEverything(with: backup)
+        #expect(try live.setting("week.plan") == Data("the backup's".utf8) && live.passages() == old.passages() && live.bank() == old.bank())
     }
 
     @Test func aNewerBackupIsRefused() throws {

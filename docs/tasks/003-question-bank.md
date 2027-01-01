@@ -20,6 +20,7 @@ Multiple-choice questions stored on the iPad and practiced in sessions on one to
 | Time | Counts only while the session is on screen with no sheet over it, by a clock that changes to the iPad's date do not affect. After it runs out, the question on screen can still be finished. |
 | Looks wrong | Hides the question everywhere and leaves it out of every result until it is brought back. Undo in the notice returns to it. |
 | Ask the tutor | Offered beside an answered question and in the report, never before an answer. It opens over the session, which pauses. Nothing is sent until the student sends a message. The conversation is saved for that question in that session. Working on a gap has [its own rules](../tutor.md#working-on-a-gap). |
+| Report seen later | It shows the answers. Opening it on a later day holds its questions back until the day after, like the [results of a passage](009-passages.md#rules). The report at the end of a session holds nothing back, since a review left overnight ends so that its misses can be asked again. |
 | Next step | One of five, chosen from the answers in `SessionReport.nextStep`. |
 
 An open session is saved at every step, including an opened hint, and continues after a relaunch on the question she was on. Whether an answer was right is worked out from the question's key each time, so correcting a key corrects old results.
@@ -37,6 +38,8 @@ Migration `v4-question-bank` adds four tables and changes no others: `bank_quest
 A row this version cannot read is left out of sessions but stays in the file, and is replaced if the app ships that question. An answer like that is never asked again in its own session, which would overwrite it, and a question marked as looking wrong stays hidden even if the time of the mark cannot be read. Back up and restore says how many rows this iPad has. Such a row never stops the app, a backup or a restore. Before a restore the student sees how many such rows the backup has. Other damage to a backup is still refused.
 
 A review across topics is an ordinary row in `bank_sessions`, with `review.all` in place of a topic ID (`PracticeSession.allTopics`). It needs no migration. The version just before this one keeps the answers and offers any question left unanswered, but adds no more.
+
+A [short check-up](../learning.md#short-check-up) is one too, with `review.checkup` (`PracticeSession.checkUp`). All its questions are saved unanswered when it starts, together with it or not at all (`startSession`), so closing the app keeps them. An older version still offers those questions, then says none are left.
 
 `topic_id` is a syllabus ID with no link to `topics`, which holds the topics the student edits. For the same reason session answers are not in `study_events`, so the tutor’s notes do not include them yet. [Prep goals](../learning.md#goals-before-a-practice-exam) read them from the bank. The tutor gets one answer when the student asks about that question, and the missed ones on one topic when she shares them to work on a gap. Progress reads them all for [topic labels](../learning.md#stronger-and-weaker-topics).
 

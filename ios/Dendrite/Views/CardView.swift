@@ -337,7 +337,7 @@ struct CardView: View {
                 HStack(spacing: 10) {
                     ProgressView()
                     Text("Checking your drawing. You can rate it without waiting.")
-                    Button("Cancel") { model.stopChecking() }.frame(minWidth: 44, minHeight: 44).accessibilityLabel("Cancel the check")
+                    Button("Cancel") { model.stopChecking() }.buttonStyle(.quiet).accessibilityLabel("Cancel the check")
                 }
             case .failed(let line): Label(line, systemImage: "info.circle").foregroundStyle(Color.sideChain)
             case .done(let reply):
