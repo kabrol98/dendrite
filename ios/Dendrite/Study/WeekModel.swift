@@ -53,7 +53,7 @@ final class WeekModel {
         generation = study.generation
         do {
             guard let data = try study.store.setting(Self.key) else { return }
-            if let saved = try? JSONDecoder().decode(Saved.self, from: data), saved.version == Saved.currentVersion { self.saved = saved } else { (unreadable, hasReplacedPlan) = (data, true) }
+            if let saved = try? JSONDecoder().decode(Saved.self, from: data), saved.version == Saved.currentVersion, saved.plan.isSound { self.saved = saved } else { (unreadable, hasReplacedPlan) = (data, true) }
         } catch { canSave = false }
     }
 
@@ -86,14 +86,25 @@ final class WeekModel {
     private func isCurrent(_ saved: Saved) -> Bool { saved.plan.days.first?.id == study.now().localDay.description && saved.calendar == calendar }
 
     /// `nil` until today's is ready, and while saved answers can't be read.
-    /// Leaves out what can't be opened any more.
+    /// Leaves out what can't be opened any more, and from the later days what she finished today.
     var plan: WeekPlan? {
         guard let saved, isCurrent(saved) else { return nil }
         var plan = saved.plan
         for item in plan.items + [plan.days[0].extra].compactMap({ $0 }) where !exists(item) { plan.remove(item.id) }
         // Started or finished today, so it isn't ahead of her any more.
         for id in gaps.finishedToday.union([gaps.open?.topicID].compactMap { $0 }) { plan.removeLater(WeekActivity.gap(id).rawValue) }
+        // The plan was made without the answers of today, so it can hold a lesson or a check-up that she finished since.
+        let later = plan.days.dropFirst().flatMap(\.items), ends = Set(later.compactMap(\.end))
+        if !ends.isEmpty {
+            let answered = Set(study.history.entries.compactMap { entry in if case .attempt(let attempt) = entry.observation.body, ends.contains(attempt.itemID) { attempt.itemID } else { nil } })
+            for item in later where item.end.map(answered.contains) == true { plan.removeLater(item.id) }
+        }
+        if later.contains(where: { $0.activity == .checkUp }), finishedCheckUpToday { plan.removeLater(WeekActivity.checkUp.rawValue) }
         return plan
+    }
+
+    private var finishedCheckUpToday: Bool {
+        sessions.bank.record.sessions.contains { $0.isCheckUp && $0.ended.map { study.now().days(since: $0) <= 0 } == true && !sessions.bank.report(on: $0).items.isEmpty }
     }
 
     /// An update of the app or a hidden question can take away what an item is about.
@@ -204,17 +215,31 @@ final class WeekModel {
 
     /// Goes through today's answers, so read it once per screen update.
     func today(_ day: WeekDay) -> Today {
-        let due = dueQuestions, fits = questionsFit(day), open = openGap
-        // The open one comes first, whatever the plan says about it.
-        var today = Today(rows: rows(day.items.filter { $0.id != open?.id }), due: fits ? due : 0, dueIfTime: fits ? 0 : due, passages: duePassages)
-        if let open {
-            let row = Row(item: open, title: "Continue: \(open.topic)", goal: open.goal, detail: Self.time(open) + " left", isDone: false, isOpen: true)
-            // Nothing is planned on a rest day, but she can still go on.
-            if day.rest == nil { today.rows.insert(row, at: 0) } else { today.extra = [row] }
-        } else {
-            today.extra = rows([day.extra].compactMap { $0 })
+        let due = dueQuestions, passages = duePassages
+        var fits = questionsFit(day)
+        guard let open = openGap else {
+            return Today(rows: rows(day.items), extra: rows([day.extra].compactMap { $0 }), due: fits ? due : 0, dueIfTime: fits ? 0 : due, passages: passages)
         }
-        return today
+        let row = Row(item: open, title: "Continue: \(open.topic)", goal: open.goal, detail: Self.time(open) + " left", isDone: false, isOpen: true)
+        // Nothing is planned on a rest day, but she can still go on.
+        guard day.rest == nil else { return Today(extra: [row], due: fits ? due : 0, dueIfTime: fits ? 0 : due, passages: passages) }
+        let others = rows(day.items.filter { $0.id != open.id })
+        // The open one comes first, whatever the plan says about it. One that was planned has its time there. Any other takes some
+        // from the rest, by what it takes as a whole, so nothing moves back while she works on it.
+        var (shown, moved) = (others, [Row]())
+        if others.count == day.items.count {
+            var left = CardSchedule.dailySeconds - day.reviewSeconds - WeekPlanner.gapSeconds
+            let dueSeconds = WeekPlanner.seconds(questions: due, passages: passages)
+            if fits, due > 0 { if dueSeconds <= left { left -= dueSeconds } else { fits = false } }
+            (shown, moved) = ([], [])
+            for other in others {
+                if shown.count + 1 < WeekPlanner.itemsPerDay, other.item.isInReview || other.item.seconds <= left {
+                    shown.append(other)
+                    left -= other.item.seconds
+                } else { moved.append(other) }
+            }
+        }
+        return Today(rows: [row] + shown, extra: moved, due: fits ? due : 0, dueIfTime: fits ? 0 : due, passages: passages)
     }
 
     struct Row: Identifiable {
@@ -292,8 +317,12 @@ final class WeekModel {
         case .afterMCAT: return "After your MCAT. Nothing is planned."
         case nil: break
         }
+        // The questions due again can't be started before it is finished, so they aren't listed.
+        if openSession != nil { return Self.withOpenSession }
         return dueQuestions > 0 && questionsFit(day) ? "Just your daily review and the questions due again." : "Just your daily review."
     }
+
+    private static let withOpenSession = "Your daily review and your open study session."
 
     /// A later day with nothing to open, in a few words.
     static func summary(_ day: WeekDay) -> String {
@@ -317,7 +346,8 @@ final class WeekModel {
 
     /// For a week with nothing in it.
     var emptyWeek: String {
-        study.history.entries.isEmpty && sessions.bank.record.uses.isEmpty && study.schedule?.answers.isEmpty != false
+        if openSession != nil { return Self.withOpenSession }
+        return study.history.entries.isEmpty && sessions.bank.record.uses.isEmpty && study.schedule?.answers.isEmpty != false
             ? "Your week fills in as you practice. Your daily review is a good start."
             : "Nothing needs extra time this week. Your daily review is enough."
     }
@@ -338,7 +368,7 @@ final class WeekModel {
         case .practice(let id):
             if openSession == nil {
                 sessions.closeReport()
-                sessions.start(id, .five)
+                sessions.start(id, .five, isPlanned: true)
                 // Nothing left to ask, as after hiding the last question. The chooser says so.
                 if openSession == nil { sessions.suggest(id) }
             }

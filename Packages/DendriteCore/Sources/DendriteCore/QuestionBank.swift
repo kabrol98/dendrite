@@ -59,6 +59,11 @@ public struct PracticeSession: Hashable, Identifiable, Sendable {
     /// Starts the ID of the new questions that end a session on the student's gaps. It is stored, so never change it.
     static let gapPrefix = "gaps."
     public static func newGapID(_ unique: String) -> String { gapPrefix + unique }
+    /// The same for a session from Your week. A version that doesn't know it takes it for an ordinary one.
+    static let plannedPrefix = "week."
+    public static func newPlannedID(_ unique: String) -> String { plannedPrefix + unique }
+    /// The time it was given there has no passage in it, so it asks about none. Those come back in the questions due again.
+    var leavesOutPassages: Bool { id.hasPrefix(Self.plannedPrefix) }
     /// Every question answered right the first time in one of these comes back once, a week later.
     var isOnGaps: Bool { id.hasPrefix(Self.gapPrefix) }
 
@@ -301,7 +306,7 @@ public struct QuestionBank: Sendable {
         if session.isCheckUp { return .nothingLeft }
         let shown = Set(record.uses.filter { $0.sessionID == session.id }.map(\.questionID)).union(record.unreadableUses[session.id] ?? [])
         var unused: [BankQuestion] = [], due: [(question: BankQuestion, isCheck: Bool, used: Int64)] = []
-        for question in questions where (session.coversAllTopics || question.topicID == session.topicID) && !shown.contains(question.id) {
+        for question in questions where (session.coversAllTopics || question.topicID == session.topicID) && !shown.contains(question.id) && !(session.leavesOutPassages && question.passageID != nil) {
             switch status(question) {
             case .unused: unused.append(question)
             case .missed(let use): if daysAway(use, isCheck: false, at: now) == 0 { due.append((question, false, use.used.millisecondsSince1970)) }

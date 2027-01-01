@@ -16,13 +16,15 @@ import Testing
     init() throws { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
     deinit { try? FileManager.default.removeItem(at: folder) }
 
-    private func launch(_ other: (any StudyStore)? = nil, full: Bool = false, library: CardLibrary? = nil) throws -> ScreenModels {
+    private func launch(_ other: (any StudyStore)? = nil, full: Bool = false, passages: Bool = false, library: CardLibrary? = nil) throws -> ScreenModels {
         let file = try JSONSerialization.data(withJSONObject: [
             "schema_version": 1, "category": "1A", "sources": [["id": "s", "title": "Made-up page", "url": "https://openstax.org/made-up"]], "drawings_needed": [],
             "cards": (0..<12).map { ["id": "1A.t\($0)", "topic": "enzymes", "kind": "typed", "prompt": "Made-up \($0)?", "answer": "Zymogen", "accepted_answers": ["Zymogen"], "explanation": "Made up.", "sources": ["s"], "core": true] as [String: Any] },
         ] as [String: Any])
         let cards = try library ?? CardLibrary(syllabus: #require(CardLibrary.bundledSyllabus()), cardFiles: [file])
-        let study = try StudyModel(store: other ?? store, deck: .empty(), starter: full ? .fullDemo() : .demo(), factCards: cards, now: { [clock] in clock.now })
+        var starter: StarterBank = try full ? .fullDemo() : .demo()
+        if passages { starter.addShippedPassages() }
+        let study = try StudyModel(store: other ?? store, deck: .empty(), starter: starter, factCards: cards, now: { [clock] in clock.now })
         let models = ScreenModels(study: study, account: Harness().app())
         _ = models.plan
         studies[ObjectIdentifier(models)] = study
@@ -102,7 +104,7 @@ import Testing
         // Answering most of them doesn't move the rest.
         #expect(try !week.questionsFit(day(1_200, 11)))
         models.practice.start("transcription", .freestyle)
-        #expect(week.dueQuestions == 0 && week.emptyText(full) == "Just your daily review.")
+        #expect(week.dueQuestions == 0 && week.emptyText(full) == "Your daily review and your open study session.")
     }
 
     @Test func anotherOpenSessionIsNeverReplaced() async throws {
@@ -136,6 +138,82 @@ import Testing
         let lesson = try #require(models.guided.lessons.first { $0.topicID == "enzymes" } ?? models.guided.lessons.first)
         models.week.open(try item("lesson:\(lesson.topicID)", target: 1, end: lesson.questions.last?.id), navigation)
         #expect(navigation.screen == .guidedLesson(lesson.id))
+    }
+
+    /// Finished any way she likes: from the week, its topic, or work on a gap.
+    @Test func aLessonFinishedTodayIsNotPlannedForLater() async throws {
+        _ = try await weak()
+        let saving = try #require(store.setting(WeekModel.key)), lesson: [String: Any] = ["activity": "lesson:transcription", "topic": "Transcription", "why": "Made up.", "seconds": 540, "target": 1, "end": "lesson.end"]
+        var saved = try #require(try JSONSerialization.jsonObject(with: saving) as? [String: Any]), plan = try #require(saved["plan"] as? [String: Any])
+        var days = try #require(plan["days"] as? [[String: Any]])
+        days[2]["items"] = [lesson]
+        plan["days"] = days
+        saved["plan"] = plan
+        store.saveSetting(WeekModel.key, try JSONSerialization.data(withJSONObject: saved))
+        let models = try launch(), week = models.week, all = try #require(week.plan?.items)
+        #expect(all.contains { $0.id == "lesson:transcription" })
+        func answer(_ id: String) { #expect(study(of: models).record(Attempt(itemID: id, skill: "recall", format: "choice", response: .answered(optionID: "a", isCorrect: true, assistance: .none)), topicID: "transcription")) }
+        answer("lesson.first")
+        #expect(week.plan?.items == all, "only started")
+        answer("lesson.end")
+        let rest = all.filter { $0.id != "lesson:transcription" }
+        #expect(week.plan?.items == rest)
+        #expect(try launch().week.plan?.items == rest, "the same after a relaunch")
+    }
+
+    @Test func aCheckUpFinishedTodayIsNotPlannedForLater() async throws {
+        let models = try launch(full: true), week = models.week
+        // No room on the first two days.
+        models.exams.add("Trial", on: clock.now.localDay)
+        await week.update()
+        #expect(week.plan?.days[0].rest == .exam && week.plan?.items.contains { $0.activity == .checkUp } == true)
+        await week.startCheckUp(navigation)
+        #expect(week.plan?.items.contains { $0.activity == .checkUp } == true, "only started")
+        try finishCheckUp(models)
+        #expect(week.plan?.items.contains { $0.activity == .checkUp } == false)
+    }
+
+    /// With a session open, the questions due again can't be started, so nothing lists them.
+    @Test func anOpenSessionIsNeverCalledEnough() async throws {
+        let models = try launch(), week = models.week
+        models.practice.start("enzymes", .five)
+        try answer(models, right: false)
+        clock.advance(days: 1)
+        models.practice.refresh()
+        await week.update()
+        #expect(models.practice.dueCount == 1 && week.dueQuestions == 0)
+        let day = try JSONDecoder().decode(WeekDay.self, from: Data(#"{"id":"2026-12-31","reviewSeconds":600,"questions":1,"items":[]}"#.utf8))
+        #expect(week.emptyText(day) == "Your daily review and your open study session." && week.emptyWeek == week.emptyText(day))
+        #expect(models.practice.finish())
+        models.practice.closeReport()
+        #expect(week.emptyText(day) == "Just your daily review and the questions due again.")
+    }
+
+    /// Five planned minutes have no time to read a passage.
+    @Test func aPlannedSessionNeverOpensAPassage() async throws {
+        let first = try launch(full: true, passages: true)
+        first.passages.start()
+        for _ in 0..<12 {
+            guard let content = first.passages.question?.content else { break }
+            first.passages.pick(content.options.first { $0.id != content.keyID }!.id)
+            first.passages.check()
+            first.passages.next()
+        }
+        clock.advance(days: 1)
+        var models = try launch(full: true, passages: true)
+        let topic = try #require(models.practice.bank.reviews(at: clock.now).first { $0.isDue && $0.question.passageID != nil }?.question.topicID)
+        models.week.open(try item("practice:\(topic)"), navigation)
+        for index in 0..<4 {
+            #expect(try #require(models.practice.question).passageID == nil, "question \(index + 1)")
+            try answer(models, right: true)
+            models.practice.next()
+            // An open one goes on the same way.
+            if index == 1 { models = try launch(full: true, passages: true) }
+        }
+        #expect(models.practice.finish() && models.practice.report?.items.count == 4)
+        models.practice.closeReport()
+        models.practice.start(topic, .five)
+        #expect(models.practice.question?.passageID != nil, "one she starts herself still brings it back")
     }
 
     // MARK: Changing it
@@ -211,6 +289,24 @@ import Testing
         #expect(week.plan != nil && store.setting(WeekModel.keptKey(2)) == old && store.setting(WeekModel.keptKey(1)) == Data("an older one".utf8))
         let again = try launch().week
         #expect(again.plan == week.plan && !again.hasReplacedPlan)
+    }
+
+    /// A restored backup can be damaged and still be read. Adding up such numbers would crash Today each time it opens.
+    @Test(arguments: [("questions", Int.max), ("reviewSeconds", Int.max), ("passages", Int.max), ("questions", -1)]) func aPlanWithImpossibleNumbersIsSetAside(_ key: String, _ value: Int) async throws {
+        _ = try await weak()
+        let saving = try #require(store.setting(WeekModel.key))
+        var saved = try #require(try JSONSerialization.jsonObject(with: saving) as? [String: Any]), plan = try #require(saved["plan"] as? [String: Any])
+        var days = try #require(plan["days"] as? [[String: Any]])
+        days[0][key] = value
+        plan["days"] = days
+        saved["plan"] = plan
+        let damaged = try JSONSerialization.data(withJSONObject: saved)
+        store.saveSetting(WeekModel.key, damaged)
+        let week = try launch().week
+        try #require(week.plan == nil && week.hasReplacedPlan)
+        await week.update()
+        let today = try #require(week.plan?.days.first)
+        #expect(week.today(today).rows.isEmpty == false && store.setting(WeekModel.keptKey(1)) == damaged)
     }
 
     @Test func nothingIsSavedOverAPlanThatCannotBeSetAside() async throws {
@@ -330,6 +426,25 @@ import Testing
         _ = try #require(model.pending)
         model.restore()
         #expect(study.generation == 1)
+    }
+
+    /// Only its ID says that it was planned. Everything else about it is like any other session.
+    @Test func aBackupKeepsAPlannedSession() async throws {
+        let old = try launch(sqlite("old"))
+        old.week.open(try item("practice:enzymes"), navigation)
+        try answer(old, right: false)
+        let id = try #require(old.practice.session?.id)
+        #expect(id.hasPrefix("week."))
+        let target = try launch(sqlite("new"))
+        try await restore(try await export(study(of: old)), into: study(of: target))
+        let models = ScreenModels(study: study(of: target), account: Harness().app())
+        #expect(models.practice.session == old.practice.bank.openSession && models.practice.current == old.practice.current)
+        models.practice.next()
+        try answer(models, right: true)
+        #expect(models.practice.finish() && models.practice.report?.items.map(\.result) == [.wrong, .right])
+        #expect(models.practice.bank.reviews(at: clock.now).count == 2, "the miss, and the check of a right answer")
+        clock.advance(days: 1)
+        #expect(models.practice.bank.standing("enzymes", at: clock.now).due == 1)
     }
 
     @Test func aBackupKeepsThePlanAndAnOldOneRestoresWithoutIt() async throws {
