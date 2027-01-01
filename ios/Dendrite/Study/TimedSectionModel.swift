@@ -144,9 +144,10 @@ final class TimedSectionModel {
 
     func left(_ section: ExamSection, _ length: SectionLength) -> Int { pools[section]?.left(length) ?? 0 }
 
+    /// Keeps the length she picked if there is one of it: a section can't be paused, so it never gets longer by itself.
     func choose(_ section: ExamSection) {
         self.section = section
-        length = left(section, .full) > 0 ? .full : .half
+        if left(section, length) == 0 { length = left(section, .full) > 0 ? .full : .half }
     }
 
     /// The list of past sections, and the results on screen.

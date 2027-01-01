@@ -436,6 +436,23 @@ import UIKit
         #expect(used.count == 2 * 59 + 2 * 30 && Set(used).count == used.count, "no question twice")
     }
 
+    /// A section can't be paused, so picking another one must not turn 48 minutes into 95.
+    @Test func pickingASectionKeepsTheLength() throws {
+        let model = try launch()
+        model.appeared()
+        model.length = .half
+        model.choose(.chemPhys)
+        #expect(model.section == .chemPhys && model.length == .half)
+        for _ in 0..<3 { begin(model, .bioBiochem); model.end(); model.closeResults() }
+        model.choose(.chemPhys)
+        #expect(model.left(.chemPhys, .full) > 0)
+        model.length = .full
+        model.choose(.bioBiochem)
+        #expect(model.left(.bioBiochem, .full) == 0 && model.length != .full, "none of that length is left")
+        model.choose(.chemPhys)
+        #expect(model.length == .half)
+    }
+
     @Test func itsQuestionsComeUpNowhereElse() throws {
         let model = try launch(), practice = model.practice
         begin(model)
