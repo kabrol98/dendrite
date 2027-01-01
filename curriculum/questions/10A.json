@@ -711,7 +711,7 @@
       },
       "key": "c",
       "hint": "The official makes a claim about what came first. What would you need to know about the past?",
-      "explanation": "The claim is about order: first the dump, then the residents. If minority groups already lived there when the sites were chosen, the official is wrong, and the choice of sites itself needs explaining. Illness today shows the harm but not how it came about. Cheap land today fits either story, because a dump can lower prices whoever lives nearby.",
+      "explanation": "The claim is about order: first the dump, then the residents. If minority groups already lived there when the sites were chosen, the official is wrong, and the choice of sites itself needs explaining. Illness today can't show when people moved in, or even what made them ill. Cheap land today fits either story, because a dump can lower prices whoever lives nearby.",
       "sources": [
         "os_soc_20_3"
       ]
@@ -849,14 +849,14 @@
       "subtopic": "Bias in diagnosis",
       "prompt": "In clinic records, 6% of women and 2% of men in a town have been diagnosed with depression. Researchers then interview a random sample of adults in full, using the same questions for everyone. They find depression in 7% of women and 6% of men. What do the two sets of figures suggest?",
       "options": {
-        "a": "Women are given the diagnosis too often, and men just often enough",
+        "a": "Women are diagnosed too often, and men just often enough",
         "b": "Women have depression about three times as often as men do",
-        "c": "Clinics miss depression in men far more often than in women",
+        "c": "Clinics probably miss more cases in men than in women",
         "d": "The interviews are wrong, because they don't match the records"
       },
       "key": "c",
-      "hint": "In each group, how many of the people with depression did the clinics find?",
-      "explanation": "The clinics have found about 6 of every 7 women with depression, but only 2 of every 6 men. So most of the threefold gap in the records comes from who gets diagnosed, not from who is ill. Men may seek help less, or doctors may be slower to think of depression in them. The interviews used the same questions for everyone, so they are the fairer comparison.",
+      "hint": "How wide is the gap between the records and the interviews for women? How wide is it for men?",
+      "explanation": "For women, the interviews find 1 point more than the records. For men, they find 4 points more. That suggests that clinics miss more cases in men, and that much of the threefold gap in the records comes from who gets diagnosed. Men may seek help less, or doctors may be slower to think of depression in them. To be sure, the researchers would have to match each person's interview with their own record.",
       "sources": [
         "os_soc_19_3"
       ]
@@ -885,14 +885,14 @@
       "subtopic": "Hidden costs of care",
       "prompt": "At a free clinic that is open from 9 to 5, workers paid by the hour miss 30% of their visits, and salaried workers miss 10%. The clinic then stays open until 9 p.m. Now hourly workers miss 12% and salaried workers miss 10%. What do the figures suggest?",
       "options": {
-        "a": "Lost pay during working hours had kept many hourly workers away",
+        "a": "Daytime hours had probably been a barrier for hourly workers",
         "b": "Longer hours help every group of patients by about the same amount",
         "c": "Hourly workers had cared less about their health than salaried workers",
         "d": "The price of a visit had kept many of the hourly workers away"
       },
       "key": "a",
       "hint": "Only one thing about the clinic changed. What would it mean to an hourly worker, but not to a salaried one?",
-      "explanation": "Most of the gap vanished when people could come after work, so the old hours must have caused much of it. An hourly worker who leaves work for a visit loses pay, which makes even a free visit costly. Visits were free all along, so their price can't explain the change. If the workers had cared less, longer hours wouldn't have brought them in.",
+      "explanation": "The gap in missed visits shrank from 20 points to 2 once people could come in the evening, which suggests that the old hours were in the way. An hourly worker who leaves work for a visit may lose pay, which makes even a free visit costly. Visits were free all along, so their price can't explain the change. A simple before-and-after comparison can't prove the cause, but nothing here suggests that these workers cared less.",
       "sources": [
         "os_soc_19_3"
       ]
@@ -901,16 +901,16 @@
       "id": "10a.q.half_the_gap_left",
       "topic": "health_inequality",
       "subtopic": "Explaining a gap in health",
-      "prompt": "District 1 has 12 deaths from lung disease a year per 10,000 people, and district 2 has 6. More people smoke in district 1. When researchers compare only people who smoke the same amount, the figures are 9 and 6. What is the best conclusion?",
+      "prompt": "District 1 has 12 deaths from lung disease a year per 10,000 people, and district 2 has 6. More people smoke in district 1. Researchers then work out what the rates would be if both districts had the same mix of heavy smokers, light smokers and nonsmokers. They get 9 and 6. What is the best conclusion?",
       "options": {
-        "a": "Smoking accounts for about half of the gap, but not the rest",
-        "b": "People in district 2 get better medical care, because fewer of them die",
-        "c": "Smoking accounts for the whole gap, because district 1 has more smokers",
-        "d": "Smoking has nothing to do with the gap, because a gap still remains"
+        "a": "Taking smoking into account removes about half of the gap",
+        "b": "Better medical care in district 2 explains the rest of the gap",
+        "c": "Taking smoking into account removes the whole of the gap",
+        "d": "Taking smoking into account makes no difference to the gap"
       },
       "key": "a",
-      "hint": "How big was the gap at first? How big is it among people who smoke alike?",
-      "explanation": "The gap was 6 and falls to 3 once smoking is matched, so about half of it goes with smoking. The remaining 3 must come from something else, such as dust at work, damp homes or differences in care. The figures don't say which. If smoking explained everything, the gap would have vanished. It is also worth asking why more people smoke in district 1.",
+      "hint": "How big was the gap at first? How big is it after the adjustment?",
+      "explanation": "The gap was 6 and falls to 3 once the mix of smokers is made the same, so about half of it goes. The figures don't say what lies behind the other 3. It could be dust at work, damp homes, differences in care, or smoking that was measured poorly. So better care is only one possibility. It is also worth asking why more people smoke in district 1.",
       "sources": [
         "os_soc_19_2"
       ]

@@ -144,6 +144,11 @@
       "url": "https://openstax.org/books/psychology-2e/pages/15-11-personality-disorders"
     },
     {
+      "id": "os_bio_35_4",
+      "title": "Biology 2e, 35.4 The Peripheral Nervous System",
+      "url": "https://openstax.org/books/biology-2e/pages/35-4-the-peripheral-nervous-system"
+    },
+    {
       "id": "os_psy_11_5",
       "title": "Psychology 2e, 11.5 Humanistic Approaches",
       "url": "https://openstax.org/books/psychology-2e/pages/11-5-humanistic-approaches"
@@ -1085,19 +1090,19 @@
       ]
     },
     {
-      "id": "7a.q.ring_left_cup_right",
+      "id": "7a.q.hand_that_moves_but_cannot_feel",
       "topic": "biology_of_behavior",
       "subtopic": "The two hemispheres",
-      "prompt": "To control seizures, surgeons cut the nerve fibers that join a patient's two hemispheres. The patient's left hemisphere handles speech. While the patient stares at a dot, a ring is flashed to its left and a cup to its right. The patient says what they saw, then draws what they saw with the left hand. What is the most likely result?",
+      "prompt": "After a small stroke, a person can lift their left hand and move each finger with normal strength. But with their eyes closed, they can't feel when someone touches that hand. Where is the damage most likely to be?",
       "options": {
-        "a": "They say “ring” and draw a ring",
-        "b": "They say “cup” and draw a ring",
-        "c": "They say “cup” and draw a cup",
-        "d": "They say “ring” and draw a cup"
+        "a": "The left frontal lobe",
+        "b": "The right parietal lobe",
+        "c": "The right frontal lobe",
+        "d": "The left parietal lobe"
       },
       "key": "b",
-      "hint": "Work out which hemisphere sees each picture. Then ask which one speaks and which one moves the left hand.",
-      "explanation": "Each hemisphere sees the opposite side of the view. The left one sees the cup and can name it. The right one sees the ring and controls the left hand, so the hand draws a ring. The patient can't put the two together, because the hemispheres can no longer share what they see. With the fibers intact, the patient could name both pictures.",
+      "hint": "Is the problem one of moving or of feeling? Then ask which side of the brain serves the left hand.",
+      "explanation": "Touch is processed in a strip of cortex in the parietal lobe. Each hemisphere serves the opposite side of the body, so lost feeling in the left hand points to the right side. The strip that plans movement is in the frontal lobe. Damage there would weaken the hand, and this hand moves normally.",
       "sources": [
         "os_psy_3_4"
       ]
@@ -1132,7 +1137,7 @@
         "d": "Scores also correlate about 0.03 with those of adoptive fathers"
       },
       "key": "a",
-      "hint": "Look for a relative who shares the adults' genes but can't have shaped their life before birth.",
+      "hint": "Which two things does a biological mother provide? What kind of finding could pull them apart?",
       "explanation": "A biological mother provides both genes and the womb, so a likeness to her can't separate the two. A biological father gives the same share of genes but no womb. An equal likeness to him therefore points to genes. The low figure for adoptive fathers says more about the home after birth, which the critic wasn't asking about.",
       "sources": [
         "os_psy_3_1",
@@ -1152,27 +1157,28 @@
       },
       "key": "a",
       "hint": "Ask where the sedative acts, and whether it needs any of the patient's own GABA to work.",
-      "explanation": "The sedative acts on the receptors itself. An antagonist occupies those receptors without turning them on, so it gets in the sedative's way. Stopping the release of GABA sounds helpful, but the sedative doesn't need the patient's own GABA. Blocking reuptake, or making more GABA, would add to the calming effect.",
+      "explanation": "The sedative acts on the receptors itself. An antagonist can occupy those receptors without turning them on, so it gets in the sedative's way. Stopping the release of GABA sounds helpful, but it leaves the sedative free to act. Blocking reuptake would make the patient's own GABA last longer, and larger stores of GABA wouldn't block the sedative.",
       "sources": [
         "os_psy_3_2"
       ]
     },
     {
-      "id": "7a.q.foot_on_hot_stone",
+      "id": "7a.q.reflex_with_a_blocked_way_out",
       "topic": "biology_of_behavior",
       "subtopic": "Spinal reflexes",
-      "prompt": "Years ago, an injury cut completely through a person's spinal cord in the middle of the back. The cord below the injury is healthy. Their bare foot, which they can't see, touches a very hot stone. What is most likely to happen?",
+      "prompt": "A drug blocks only the motor axons that run to the muscles that lift a person's right foot. Every other nerve still works. With that foot bare, the person steps on a hot stone. What is most likely to happen?",
       "options": {
-        "a": "The foot pulls away, and the person then feels pain",
-        "b": "The foot stays still, but the person feels pain",
-        "c": "The foot stays still, and the person feels no pain",
-        "d": "The foot pulls away, but the person feels no pain"
+        "a": "The foot lifts, but the person feels no pain",
+        "b": "The foot lifts, and the person feels pain",
+        "c": "The foot stays down, and the person feels no pain",
+        "d": "The foot stays down, but the person feels pain"
       },
       "key": "d",
-      "hint": "Trace two paths from the foot: the one that makes it move and the one that makes the heat noticed. Which one crosses the injury?",
-      "explanation": "Pulling away from heat is a spinal reflex. The signal enters the cord below the injury, and the command to move leaves from there, so the brain isn't needed. Feeling pain does need the brain, and the injury cuts off that path. Pulling away and then feeling pain is what happens when the cord is intact.",
+      "hint": "Which signals travel toward the spinal cord, and which travel away from it? Which of them did the drug stop?",
+      "explanation": "The sensory axons still carry the signal into the spinal cord and up to the brain, so the heat hurts. The cord can still start the reflex, but its command can't reach the muscles that lift the foot. Feeling doesn't depend on moving: the two use separate axons, and only the outgoing ones are blocked.",
       "sources": [
-        "os_psy_3_4"
+        "os_psy_3_4",
+        "os_bio_35_4"
       ]
     },
     {
@@ -1202,11 +1208,11 @@
         "a": "The form is neither, because applicants project hidden feelings onto vague questions",
         "b": "The form is valid but not consistent, because its scorers read it differently",
         "c": "The form is both, so the new workers' personalities must have changed after hiring",
-        "d": "The form is consistent but not valid, because applicants flatter themselves"
+        "d": "The form is consistent, but it isn't valid for finding such workers"
       },
       "key": "d",
       "hint": "Ask two separate questions: does the form give the same result each time, and does it measure what it claims to?",
-      "explanation": "The repeated totals and repeated results show that the form is reliable. But it doesn't pick out calm, honest and hardworking people, so it isn't valid for this use. People who want a job tend to answer in ways that make them look good. Projecting feelings onto something vague belongs to tests such as inkblots, not to true-or-false questions.",
+      "explanation": "The repeated totals and repeated results show that the form is reliable. But it doesn't pick out calm, honest and hardworking people, so it isn't valid for this use. The case doesn't show why. One likely reason is that people who want a job tend to answer in ways that make them look good. Projecting feelings onto something vague belongs to tests such as inkblots, not to true-or-false questions.",
       "sources": [
         "os_psy_11_9",
         "os_psy_2_3"
@@ -1280,7 +1286,7 @@
       },
       "key": "d",
       "hint": "The behavior is the same. Ask what each worker wants and what they fear.",
-      "explanation": "In avoidant personality disorder, people stay away from others because they fear rejection. In schizoid personality disorder, they have little interest in relationships and don't mind what others think. Antisocial personality disorder isn't about being alone. It means ignoring the rights of others, which worker 2 doesn't do.",
+      "explanation": "Worker 1 wants company but expects to be rejected, which resembles avoidant personality disorder. Worker 2 has little interest in being close to others and doesn't mind what they think, which resembles schizoid personality disorder. Antisocial personality disorder isn't about being alone. It involves a pattern of violating the rights of others, and nothing like that is described here.",
       "sources": [
         "os_psy_15_11"
       ]
@@ -1298,7 +1304,7 @@
       },
       "key": "d",
       "hint": "For each explanation, ask two things: will the cause last, and how much of the person's life does it touch?",
-      "explanation": "Hopelessness theory points to causes that seem both stable, so they won't change, and global, so they affect all of life. Only the first speaker sees both. A lack of skills that can be learned is global for now but can change. A manager's lasting dislike is stable but limited to one workplace. One bad night is neither.",
+      "explanation": "Hopelessness theory points to causes that seem both stable, so they won't change, and global, so they affect all of life. “I'm not smart” is given as both. A lack of skills that can be learned is global for now but can change. A manager's lasting dislike is stable but limited to one workplace. One bad night is neither.",
       "sources": [
         "os_psy_15_7"
       ]
@@ -1316,7 +1322,7 @@
       },
       "key": "c",
       "hint": "Use two kinds of learning: one links a place with pain, and the other is about what follows a behavior.",
-      "explanation": "The park was paired with a painful sting, so it came to cause fear by itself. That is classical conditioning. Turning back then takes away the unpleasant feeling, which negatively reinforces staying away. Because the person never spends time in a park without being stung, the link has little chance to fade. No new stings are needed to keep it going.",
+      "explanation": "The park was paired with a painful sting, so it came to cause fear by itself. That is classical conditioning. Turning back then takes away the unpleasant feeling, which negatively reinforces staying away. Because the person never stays long enough to find a park safe, the link has little chance to fade. No new stings are needed to keep it going.",
       "sources": [
         "os_psy_15_4",
         "os_psy_15_5"
@@ -1335,7 +1341,7 @@
       },
       "key": "b",
       "hint": "For each brain, ask what the damaged area normally does.",
-      "explanation": "Losing dopamine neurons in the substantia nigra is the mark of Parkinson's disease, with tremor, stiffness and slow movement. Plaques, tangles and a damaged hippocampus are the marks of Alzheimer's disease, in which new memories fail, so a person asks the same thing again. Hearing voices is linked to too much dopamine signaling, not too little.",
+      "explanation": "Losing dopamine neurons in the substantia nigra is the mark of Parkinson's disease, with tremor, stiffness and slow movement. Plaques, tangles and a damaged hippocampus are the marks of Alzheimer's disease, in which new memories fail, so a person may ask the same thing again. Hearing voices is more often linked with schizophrenia than with the loss of these neurons.",
       "sources": [
         "os_bio_35_5",
         "os_psy_15_8"
@@ -1363,7 +1369,7 @@
       "id": "7a.q.runs_after_every_binge",
       "topic": "motivation",
       "subtopic": "Telling eating disorders apart",
-      "prompt": "Two patients of average weight have large eating binges every week and feel deeply ashamed afterward. After each binge, patient 1 runs for three hours to burn it off. Patient 2 does nothing to make up for it. Neither has ever vomited or used laxatives. Which diagnoses fit best?",
+      "prompt": "For six months, two patients of average weight have lost control every week and eaten a huge amount in an hour, then felt deeply ashamed. After each binge, patient 1 runs for three hours to burn it off. Patient 2 never does anything to make up for it. Neither has ever vomited or used laxatives. Which diagnoses fit best?",
       "options": {
         "a": "Patient 1: bulimia nervosa; patient 2: binge eating disorder",
         "b": "Patient 1: binge eating disorder; patient 2: bulimia nervosa",
@@ -1372,7 +1378,7 @@
       },
       "key": "a",
       "hint": "Ask what each patient does to undo the binge, and whether there is more than one way to do that.",
-      "explanation": "Bulimia nervosa pairs binges with attempts to make up for them. Vomiting is the best-known attempt, but hours of exercise count too. In binge eating disorder, distress follows the binge but no such attempt does. Anorexia nervosa involves a body weight well below average, and both patients are of average weight.",
+      "explanation": "Bulimia nervosa pairs repeated binges with attempts to make up for them. Vomiting is the best-known attempt, but hours of exercise count too. In binge eating disorder, distress follows the binges but no such attempt does. Anorexia nervosa involves a weight that is very low for the person's age and development, and both patients are of average weight.",
       "sources": [
         "os_psy_10_2"
       ]
@@ -1427,7 +1433,7 @@
       },
       "key": "d",
       "hint": "The paid children differ from before in two ways: they got money, and they did many puzzles. Which group would keep one of these and remove the other?",
-      "explanation": "The unpaid children would be just as tired of puzzles. If only the paid children lose interest, pay is the likely cause, as the overjustification effect predicts. If both groups drop equally, the skeptic is right. A group that did no puzzles differs from the paid one in both pay and practice, so it couldn't tell the two explanations apart.",
+      "explanation": "The unpaid children would do just as many puzzles, so they should be about as tired of them. If only the paid children lose interest, that supports the overjustification effect. If both groups drop equally, the skeptic's idea fits better, though something else that both groups shared could also be at work. A group that did no puzzles differs from the paid one in both pay and practice, so it couldn't tell the two explanations apart.",
       "sources": [
         "os_psy_10_1"
       ]
@@ -1523,19 +1529,19 @@
       ]
     },
     {
-      "id": "7a.q.dull_club_or_thrilling_club",
+      "id": "7a.q.steep_path_in_the_fog",
       "topic": "attitudes",
       "subtopic": "Justification of effort",
-      "prompt": "Two clubs each admit members by either a hard test or an easy one, decided by a coin toss. The first club's meetings turn out to be thrilling. The second club's turn out to be dull. According to dissonance theory, in which club should the type of test make more difference to how much members like the club?",
+      "prompt": "Visitors who agree to go up a hill either way are sent by a coin toss, up a steep path or by cable car. On clear days, the view from the top is splendid. On foggy days, there is nothing to see. According to dissonance theory, on which days should the way up matter more to how highly visitors rate their time at the top?",
       "options": {
-        "a": "Neither, because liking a club depends on how good its meetings are",
-        "b": "Both equally, because members worked equally hard on the same kinds of test",
-        "c": "The dull one, because there a hard test seems to have been for nothing",
-        "d": "The thrilling one, because a hard test adds to the joy of good meetings"
+        "a": "Neither, because the rating depends only on what there is to see there",
+        "b": "Both equally, because the path is just as steep in any weather",
+        "c": "Foggy days, because a hard climb then seems to have been for nothing",
+        "d": "Clear days, because a hard climb adds to the joy of a splendid view"
       },
       "key": "c",
-      "hint": "In each club, does anything about the meetings clash with having worked hard to get in?",
-      "explanation": "If the meetings are thrilling, the effort was worth it and there is nothing to explain away. If they're dull, members who passed the hard test face an uncomfortable thought: all that work for this. Deciding that the club is good removes it. Members who had the easy test have no such conflict, so the gap between the two kinds of member is larger in the dull club.",
+      "hint": "On each kind of day, does anything at the top clash with having worked hard to get there?",
+      "explanation": "On a clear day, the view repays the climb, so there is nothing to explain away. In fog, people who climbed face an uncomfortable thought: all that work for this. Deciding that the time at the top was worthwhile eases it. People who rode up worked little, so they have less to justify. That's why the gap between walkers and riders should be wider in fog.",
       "sources": [
         "os_psy_12_3"
       ]

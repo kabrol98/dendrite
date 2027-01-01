@@ -840,19 +840,19 @@
       ]
     },
     {
-      "id": "7b.q.rowing_machine_total",
+      "id": "7b.q.errors_in_six_reports",
       "topic": "social_influence",
       "subtopic": "Social loafing",
-      "prompt": "On a special machine, one rower pulls with a force of 100 units. Six people rowing together pull with 420, not 600. This might be social loafing, or the six might simply get in each other's way. Which result would show that loafing plays a part?",
+      "prompt": "Six readers check reports for errors. When only a team total is posted, each reader finds about 6 of every 10 errors. When each reader's own score is posted by name, each finds about 9. Which fact best rules out poor coordination as the reason for the lower figure?",
       "options": {
-        "a": "A person who rows alone, but thinks that five others are rowing too, pulls with 80",
-        "b": "Six people who have practiced together pull with a total of 500",
-        "c": "A person who rows alone, and knows that they are alone, pulls with 100 once more",
-        "d": "Twelve people rowing together pull with a total of 700"
+        "a": "Each reader works alone on a separate report in both rounds",
+        "b": "The team is given the same amount of time in both rounds",
+        "c": "All six readers have had the same training for this work",
+        "d": "Each report holds the same number of errors in both rounds"
       },
       "key": "a",
-      "hint": "Find a test in which nobody can be in the way, yet the rower believes that their effort is pooled.",
-      "explanation": "A person who rows alone can't be hindered by anyone. If they pull less only because they think that others are sharing the work, the drop must come from effort. Improvement with practice fits better teamwork. A still lower pull per person with twelve could come from either cause, because both loafing and crowding grow with the size of the group.",
+      "hint": "What would the readers have to do together for coordination to matter?",
+      "explanation": "People who work alone on separate reports don't have to divide a task or fit in with anyone, so poor teamwork can't lower their scores. Finding fewer errors when no one can see who did what then fits social loafing. Equal training, time and numbers of errors make the comparison fairer, but the readers could still have been getting in each other's way.",
       "sources": [
         "os_psy_12_4"
       ]
@@ -888,7 +888,7 @@
       },
       "key": "c",
       "hint": "Look at each condition alone first, and then at the two together. Where is the big jump?",
-      "explanation": "A nickname alone adds 2 insults and a crowd alone adds 1, but together they add 15. Deindividuation is about feeling anonymous and less accountable when among others, so it needs both parts. Blaming nicknames alone, or the crowd alone, doesn't fit the small rises seen when only one of them is present.",
+      "explanation": "A nickname alone adds 2 insults and a crowd alone adds 1, but together they add 15. That fits deindividuation: among others and hard to identify, people may feel less accountable. Blaming nicknames alone, or the crowd alone, doesn't fit the small rises seen here when only one of them is present.",
       "sources": [
         "os_psy_12_4"
       ]
@@ -906,7 +906,7 @@
       },
       "key": "b",
       "hint": "Work out what happens inside each half first. Then average the two halves.",
-      "explanation": "Talk among people who agree pushes each half further the way it already leans, perhaps to +4 and −4. Those two still average 0. So an average that doesn't move can hide a town that is splitting apart. Views would grow weaker only if the two sides heard each other out and met in the middle.",
+      "explanation": "Talk among people who agree tends to push each half further the way it already leans. If the halves moved to +4 and −4, they would still average 0, but the typical distance from 0 would have doubled. So an average that hardly moves can hide a town that is splitting apart. Talking only with people who agree isn't likely to weaken their views.",
       "sources": [
         "os_psy_12_4"
       ]
@@ -987,7 +987,7 @@
       "id": "7b.q.letter_or_court",
       "topic": "norms_and_deviance",
       "subtopic": "Labeling theory",
-      "prompt": "For teenagers caught shoplifting for the first time, a city's police use a coin toss to choose between a private warning and a public court case. Two years later, 24% of those who were warned and 41% of those who went to court have been caught again. Which theory of deviance does this support most directly?",
+      "prompt": "For teenagers caught shoplifting for the first time, a city's police use a coin toss to choose between a private warning and a public court case. Two years later, in a confidential survey, 24% of those who were warned and 41% of those who went to court say that they have shoplifted again. Which theory of deviance does this support most directly?",
       "options": {
         "a": "Differential association, because those who went to court had more lawbreaking friends",
         "b": "Labeling theory, because being marked as an offender seems to lead to more offending",
@@ -996,7 +996,7 @@
       },
       "key": "b",
       "hint": "What did the coin toss make alike in the two groups, and what was left to differ?",
-      "explanation": "With a coin toss, the two groups should have started out with similar friends, family ties and prospects. What differed was the official, public reaction. More offending after a stronger reaction is what labeling theory predicts: people treated as offenders may come to act as offenders. Ties, friends or prospects could explain it only if the groups had differed in them from the start.",
+      "explanation": "With a coin toss, the two groups should have started out with similar friends, family ties and prospects. What the police then made different was the official, public reaction. More offending after a stronger reaction is what labeling theory predicts: people treated as offenders may come to act as offenders. Court might also have changed their friends, ties or prospects later on, but the study reports nothing about those.",
       "sources": [
         "os_soc_7_2"
       ]
@@ -1086,7 +1086,7 @@
       },
       "key": "d",
       "hint": "The child can already take on one role. What does hiding well require that playing doctor doesn't?",
-      "explanation": "Acting as a doctor shows that the child has reached the play stage, when children take on one role at a time. Hiding well means thinking about the seeker's part while playing your own. Mead placed that in the game stage, when children learn how several roles work together. The generalized other, or what society expects, comes later still and isn't needed for a game.",
+      "explanation": "Acting as a doctor shows that the child has reached the play stage, when children take on one role at a time. Hiding well means thinking about the seeker's part while playing your own. Mead placed that in the game stage, when children learn how several roles work together. Handling several roles also helps a child build a sense of the generalized other, or what society in general expects.",
       "sources": [
         "os_soc_5_1"
       ]
@@ -1140,7 +1140,7 @@
       },
       "key": "b",
       "hint": "Twins raised apart share their genes. What else would they have to share for the newspaper to be wrong?",
-      "explanation": "Being raised apart helps only if the two homes were different. If both families got up at five, each twin may have learned the habit at home. The same blood type only confirms that the twins are identical. That they had never met rules out copying each other, which supports the newspaper's claim.",
+      "explanation": "If both families got up at five, each twin may have learned the habit at home, so their likeness no longer points clearly to genes. A shared blood type and eye color say nothing about where the habit came from. That the twins had never met rules out copying each other, which helps the newspaper's claim. One twin sleeping in on days off is a much weaker challenge.",
       "sources": [
         "os_soc_5_2"
       ]

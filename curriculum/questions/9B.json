@@ -420,7 +420,7 @@
       "id": "9b.q.workers_with_children",
       "topic": "demographics",
       "subtopic": "Dependency ratio",
-      "prompt": "A town has 100,000 people in the labor force and 60,000 who are not in it. A new port draws in 20,000 workers, and each of them brings one child. What is the dependency ratio afterward, the number not in the labor force divided by the number in it?",
+      "prompt": "A town has 100,000 people in the labor force and 60,000 who are not in it. A new port draws in 20,000 workers, and each of them brings one young child. What is the economic dependency ratio afterward, meaning the number not in the labor force divided by the number in it?",
       "options": {
         "a": "0.50",
         "b": "0.60",
@@ -465,7 +465,7 @@
       },
       "key": "b",
       "hint": "What is ethnicity based on? Do all of the people in this category share that?",
-      "explanation": "Ethnicity rests on shared culture, such as language, religion and customs. National origin is about where someone was born. Twelve peoples have been put under one label, so one average could hide a high rate in some and a low rate in others. Sorting people by physical traits is how race has been defined, which is a different idea again.",
+      "explanation": "Ethnicity is about the culture that people share, including their language, religion and customs. This survey recorded only where people were born. Twelve peoples have been put under one label, so one average could hide a high rate in some and a low rate in others. Sorting people by physical traits is closer to how race has been defined, which is a different idea again.",
       "sources": [
         "os_soc_11_1"
       ]
@@ -483,7 +483,7 @@
       },
       "key": "d",
       "hint": "Within one year, do the ages differ much? Within one age, do the years differ much?",
-      "explanation": "In each year, the three ages are almost the same, so neither growing older nor belonging to a certain birth cohort makes much difference. What changed is the year: all three ages dropped by about 20 points. That points to a shared event, such as a banking scandal. If aging lowered trust, older people would have trusted banks less in 2015 as well.",
+      "explanation": "In each year, the three ages are almost the same. What changed is the year: at every age, trust dropped by about 20 points. That points to an event that everyone lived through, such as a banking scandal. Aging or birth cohort could still play some part, but neither alone easily explains why every age fell by so much at once.",
       "sources": [
         "os_soc_13_1"
       ]
@@ -501,7 +501,7 @@
       },
       "key": "a",
       "hint": "Which difference stays the same whatever the customs are? Could it have a cause in the body?",
-      "explanation": "Sex refers to biology, and gender to what a society expects. Red-green color blindness is tied to genes on the X chromosome, and men have only one X, so the pattern holds wherever you look. Weaving, speaking at meetings and crying in public follow local expectations, and they vary from place to place. A difference that is common isn't always biological.",
+      "explanation": "Sex refers to biology, and gender to the roles and behavior that a society links with being a man or a woman. Common red-green color blindness is tied to genes on the X chromosome. Most men have one X, so a single altered copy is enough to cause it, whatever the local customs are. Weaving, speaking at meetings and crying in public can follow local expectations. A difference that is common isn't always biological.",
       "sources": [
         "os_soc_12_1",
         "os_bio_12_2"
@@ -533,12 +533,12 @@
       "options": {
         "a": "Prognostic framing, which offers a solution",
         "b": "Diagnostic framing, which states the problem",
-        "c": "Frame alignment, which links one movement to another",
+        "c": "Frame alignment, which connects shared concerns",
         "d": "Motivational framing, which calls people to act"
       },
       "key": "a",
       "hint": "Go through the poster. Does it name a problem? Does it call for action? What does the crowd still need?",
-      "explanation": "The poster states a problem, which is diagnostic framing, and it calls people to come, which is motivational. The crowd shows that both worked. What nobody could say is what should be done about the homes, and that is the job of prognostic framing. Joining with other movements might bring bigger crowds, but it wouldn't answer their question.",
+      "explanation": "The poster states a problem, which is diagnostic framing, and it calls people to come, which is motivational. What nobody could say is what should be done about the homes, and that is the job of prognostic framing. Connecting the group's concerns with those of other people or movements might bring bigger crowds, but it wouldn't answer their question.",
       "sources": [
         "os_soc_21_2"
       ]
@@ -547,16 +547,16 @@
       "id": "9b.q.who_leaves_and_who_stays",
       "topic": "demographic_change",
       "subtopic": "Migration and age structure",
-      "prompt": "The median age is 41 in both country 1 and country 2. Every year, many people aged 20 to 35 move from country 1 to country 2 to work. They have no children when they leave, and most of them stay for good. Birth and death rates by age don't change in either country. What will happen first to the median age in each one?",
+      "prompt": "In both country 1 and country 2, half the people are younger than 41 and half are older. In a single week, 50,000 people aged 20 to 35 move from country 1 to country 2. Nobody else moves. Comparing the moments just before and just after the move, what happens to the median age in each country?",
       "options": {
-        "a": "It will fall in country 1 and rise in country 2",
-        "b": "It will rise in both, because the movers are growing older",
-        "c": "It will stay the same in both, because birth rates don't change",
-        "d": "It will rise in country 1 and fall in country 2"
+        "a": "It falls in country 1 and rises in country 2",
+        "b": "It falls in both, because all of the movers are young",
+        "c": "It stays the same in both, because nobody's age changes",
+        "d": "It rises in country 1 and falls in country 2"
       },
       "key": "d",
-      "hint": "Are the movers above or below that? Which side of the middle loses them?",
-      "explanation": "The movers are younger than most people in either country, so their leaving tips country 1 toward older ages, and their arrival tips country 2 toward younger ones. Later the effect grows, because their children are born in country 2. Births and deaths aren't the only things that shape a population. Who moves matters as well as how many.",
+      "hint": "Which half of each country loses or gains people? What does that do to the person in the middle?",
+      "explanation": "Every mover is younger than 41. Country 1 loses people only from its younger half, so its middle person is now someone older. Country 2 gains people only in its younger half, so its middle person is now someone younger. Nobody's own age changes, but the median depends on who is in the population, and that did change.",
       "sources": [
         "os_soc_13_1",
         "os_soc_20_1"

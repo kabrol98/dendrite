@@ -448,7 +448,7 @@
       },
       "key": "b",
       "hint": "Two beliefs were measured. Which one is still low, and which step would change that one?",
-      "explanation": "Patients now believe that walking affects the result, so their sense of control over their blood pressure is no longer the main gap. What is missing is self-efficacy, the belief that they can do it. Managing small walks gives them experience of success. More proof, a talk on habits or a word about luck would all work on the belief that has already risen.",
+      "explanation": "Most patients now expect walking to help, but only a quarter feel able to keep it up. That second belief is self-efficacy, and it's the one still low. Managing short walks gives patients practice and an experience of success. More proof or a talk on habits would work on the belief that has already risen, and a word about luck would give them no practice.",
       "sources": [
         "os_psy_11_4"
       ]
@@ -457,7 +457,7 @@
       "id": "8a.q.form_with_two_boxes",
       "topic": "self_concept",
       "subtopic": "Gender identity and sexual orientation",
-      "prompt": "Dana was assigned male at birth, is a woman and is attracted to women. Kim was assigned female at birth, is a woman and is attracted to men. Lee was assigned male at birth, is a man and is attracted to women. A form asks only for sex assigned at birth and the sex a person is attracted to. Whose answers would look the same, and what would the form miss?",
+      "prompt": "Dana was assigned male at birth, is a woman and is attracted only to women. Kim was assigned female at birth, is a woman and is attracted only to men. Lee was assigned male at birth, is a man and is attracted only to women. A form asks only for sex assigned at birth and the gender a person is attracted to. Whose answers would look the same, and what would the form miss?",
       "options": {
         "a": "Dana's and Lee's, and it would miss that both are heterosexual",
         "b": "Dana's and Kim's, and it would miss that their orientations differ",
@@ -527,19 +527,19 @@
       ]
     },
     {
-      "id": "8a.q.quiet_read_as_boredom",
+      "id": "8a.q.equal_applause_two_feelings",
       "topic": "identity_formation",
       "subtopic": "Looking-glass self",
-      "prompt": "A new teacher's students are quiet because they are absorbed, and in a private survey 9 out of 10 call the lessons excellent. The teacher never sees the survey and takes the silence for boredom. What does Cooley's looking-glass self predict about the teacher?",
+      "prompt": "Two singers get equally loud applause. One goes home feeling proud and the other feels ashamed. Which measure would best test Cooley's explanation of why their feelings differ?",
       "options": {
-        "a": "Their view of themselves will settle halfway between the two",
-        "b": "Their view of themselves won't change until they see the survey",
-        "c": "They will come to see themselves as an excellent teacher",
-        "d": "They will come to see themselves as a dull teacher"
+        "a": "How well trained in music each audience member was",
+        "b": "How long the audience had clapped for each singer",
+        "c": "How the audience had privately rated each singer's voice",
+        "d": "How each singer thought the audience had rated them"
       },
       "key": "d",
-      "hint": "In Cooley's idea, does the self follow what others really think, or something else?",
-      "explanation": "In the looking-glass self, people build their view of themselves from how they believe others see them. This teacher believes that the students are bored, so the self-view moves that way. The students' real opinion can't shape it, because it never reaches the teacher. Nor is the self-view simply on hold, since silence is already being read as a judgment.",
+      "hint": "In Cooley's idea, what comes between a crowd's response and a singer's view of themselves?",
+      "explanation": "In the looking-glass self, people build their view of themselves from how they believe others see them. One singer may have heard admiration in the applause and the other only politeness. The audience's private ratings show what listeners really thought, but a singer who never learns of them can't be guided by them. The applause was equally loud, so it can't explain the difference by itself.",
       "sources": [
         "os_soc_5_1",
         "os_soc_4_3"
@@ -567,7 +567,7 @@
       "id": "8a.q.law_changes_next_month",
       "topic": "identity_formation",
       "subtopic": "Kohlberg's moral reasoning",
-      "prompt": "Ned and Ola both refuse to copy a friend's music files. Ned says, “It's against the law, and decent people follow the law.” Ola says, “Musicians have a right to be paid, whatever the law says.” Next month the law is changed to allow copying. If their reasoning stays the same, what will most likely happen?",
+      "prompt": "Ned and Ola both want to copy a friend's music files, but each has one objection. Ned says, “It's against the law, and decent people follow the law.” Ola says, “Musicians have a right to be paid, whatever the law says.” Next month the law is changed to allow copying. If nothing else about their wishes or reasons changes, what will most likely happen?",
       "options": {
         "a": "Ola will start to copy files, and Ned will still refuse",
         "b": "Ned will start to copy files, and Ola will still refuse",
@@ -576,7 +576,7 @@
       },
       "key": "b",
       "hint": "What does each refusal rest on? Is that support still there after the law changes?",
-      "explanation": "Ned's reason is conventional: it rests on rules and on being seen as decent. Once the rule is gone, so is his reason. Ola's is postconventional, because it rests on a principle that she holds apart from the law, so the change doesn't touch it. Making the same choice doesn't mean having the same reason, and Kohlberg classed people by their reasons.",
+      "explanation": "Ned's reason is conventional: it rests on rules and on being seen as decent. Once the rule is gone, so is his only objection. Ola's is postconventional, because it rests on a principle held apart from the law, so the change doesn't touch it. Making the same choice doesn't mean having the same reason, and Kohlberg classed people by their reasons.",
       "sources": [
         "os_soc_5_1",
         "os_psy_9_2"
@@ -601,19 +601,19 @@
       ]
     },
     {
-      "id": "8a.q.sorted_by_use",
+      "id": "8a.q.yarn_sorted_by_fiber",
       "topic": "identity_formation",
       "subtopic": "Vygotsky's sociocultural theory",
-      "prompt": "A test asks children to sort objects, and gives points for putting tools with tools and foods with foods. In one farming region, most children put the knife with the melon, “because you cut it”, and score low. Which comment fits Vygotsky's view best?",
+      "prompt": "A test gives children points for sorting yarn samples by color. In one weaving town, children learn from older relatives how to choose yarn for cloth. Most of them sort the samples by the kind of fiber instead, and score low. Which comment fits Vygotsky's view best?",
       "options": {
         "a": "The children are at an earlier stage that all children pass through",
-        "b": "The children sort in a way that their own culture has taught them",
-        "c": "The children need to grow older before they can sort objects",
-        "d": "The children's low scores show that the region has no way of sorting"
+        "b": "The children sort in a way that they learned from people around them",
+        "c": "The children need to grow older before they can sort objects in a useful way",
+        "d": "The children's low scores show that they sorted without any system"
       },
       "key": "b",
       "hint": "What does Vygotsky think shapes the way a person thinks? Did the children sort without any logic?",
-      "explanation": "Vygotsky held that development is rooted in culture, which shapes how people think about things. Putting a knife with a melon is orderly. It follows use rather than type, and the test rewards only one of these. Blaming age or a universal stage leaves culture out, which is exactly what he wanted to put in.",
+      "explanation": "Vygotsky held that development is rooted in culture, which shapes how people think about things. Sorting by fiber is orderly, and it follows a rule that matters in the work the children share with their relatives. The test rewards a different rule. Blaming age or a universal stage leaves culture out, which is exactly what he wanted to put in.",
       "sources": [
         "os_psy_9_2"
       ]
