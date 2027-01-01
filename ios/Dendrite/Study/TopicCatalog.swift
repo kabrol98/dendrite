@@ -34,20 +34,34 @@ final class TopicCatalog {
     }
     /// A group, molecule or amino acid with its other names, so that searching for one finds its topic.
     private struct Term { let topicID, name: String; let others: [String] }
+    /// A name, and its text as `search` compares it.
+    private struct Name { let shown, text: String }
 
     private let study: StudyModel
+    private let practice: PracticeModel
     private let syllabus: Syllabus?
     /// By category, as in the syllabus. Narrower topics are part of these.
     let topics: [Topic]
     private let byID: [String: Topic]
     private let terms: [Term]
-    private let questionCounts: [String: Int]
+    /// The names of the narrower topics under each broad one. Built on the first search, to keep launch fast.
+    @ObservationIgnored private lazy var narrower = (syllabus?.topics ?? []).filter { $0.parentID != nil }.reduce(into: [String: [Name]]()) { names, topic in
+        if let broad = syllabus?.broadTopic(of: topic.id)?.id { names[broad, default: []].append(Name(shown: topic.name, text: Self.plain(topic.name))) }
+    }
+    @ObservationIgnored private lazy var plainNames = byID.mapValues { Self.plain($0.name) }
+    /// By topic. Another name for a group shows as it was typed: "benzene ring", not only "arene".
+    @ObservationIgnored private lazy var termNames = Dictionary(grouping: terms, by: \.topicID).mapValues { terms in
+        terms.flatMap { term in
+            let plain = Self.plain(term.name)
+            return ([term.name] + term.others).map { (term: Name(shown: term.name, text: plain), other: Name(shown: $0, text: Self.plain($0))) }
+        }
+    }
     /// Topics opened in Recall or Tutor, the latest first.
     private(set) var recents: [String]
     private static let recentsKey = "topics.recent"
 
-    init(study: StudyModel) {
-        self.study = study
+    init(study: StudyModel, practice: PracticeModel) {
+        (self.study, self.practice) = (study, practice)
         let syllabus = study.starter?.syllabus ?? study.factCards?.syllabus ?? CardLibrary.bundledSyllabus()
         self.syllabus = syllabus
         let categories = Dictionary((syllabus?.categories ?? []).map { ($0.id, $0) }) { first, _ in first }
@@ -59,7 +73,6 @@ final class TopicCatalog {
         terms = study.deck.aminoAcids.map { Term(topicID: AminoAcidDeck.topicID, name: $0.name, others: $0.aliases) }
             + (study.groups?.groups ?? []).map { Term(topicID: FunctionalGroupDeck.topicID, name: $0.name, others: $0.names) }
             + (study.groups?.molecules ?? []).map { Term(topicID: FunctionalGroupDeck.topicID, name: $0.name, others: []) }
-        questionCounts = Dictionary(grouping: study.starter?.questions ?? [], by: \.topicID).mapValues(\.count)
         recents = study.load(Self.recentsKey) ?? []
     }
 
@@ -114,11 +127,9 @@ final class TopicCatalog {
         }
     }
 
-    func hasQuestions(_ id: String) -> Bool { questionCounts[id] != nil }
-
     /// For Tutor's lists, such as "10 questions · 9 cards".
     func tutorDetail(_ id: String) -> String {
-        [questionCounts[id].map { Self.items($0, "question") }, detail(id)].compactMap { $0 }.joined(separator: " · ")
+        [practice.bank.counts[id].map { Self.items($0, "question") }, detail(id)].compactMap { $0 }.joined(separator: " · ")
     }
 
     static func items(_ count: Int, _ name: String) -> String { "\(count) \(name)\(count == 1 ? "" : "s")" }
@@ -130,31 +141,20 @@ final class TopicCatalog {
         let typed = Self.plain(text)
         guard !typed.isEmpty, let syllabus else { return [] }
         let found = syllabus.search(text, broadOnly: true).compactMap { topic($0.id) }
-        let named = found.filter { Self.plain($0.name).contains(typed) }.map { Found(topic: $0, reason: nil) }
+        let named = found.filter { plainNames[$0.id]?.contains(typed) == true }.map { Found(topic: $0, reason: nil) }
         let holders = typed.count < 3 ? [] : [FunctionalGroupDeck.topicID, AminoAcidDeck.topicID].compactMap { id in
             topic(id).flatMap { topic in term(typed, in: id).map { Found(topic: topic, reason: "Includes \($0.lowercasedFirst)") } }
         }
-        let others = found.map { topic in Found(topic: topic, reason: narrower(typed, under: topic.id).map { "Includes \($0.lowercasedFirst)" }) }
+        let others = found.map { topic in Found(topic: topic, reason: narrower[topic.id]?.first { $0.text.contains(typed) }.map { "Includes \($0.shown.lowercasedFirst)" }) }
         var seen = Set<String>()
         return (named + holders + others).filter { seen.insert($0.id).inserted }
     }
 
     /// The closest name: exactly this, or else one that has a word starting with it.
     private func term(_ typed: String, in topicID: String) -> String? {
-        let names = terms.filter { $0.topicID == topicID }.flatMap { term in ([term.name] + term.others).map { (shown: term.name, name: $0, text: Self.plain($0)) } }
-        let match = names.first { $0.text == typed } ?? names.first { (" " + $0.text).contains(" " + typed) }
-        // Another name for a group shows as it was typed: "benzene ring", not only "arene".
-        return match.map { Self.plain($0.shown).contains(typed) ? $0.shown : $0.name }
-    }
-
-    private func narrower(_ typed: String, under id: String) -> String? {
-        syllabus?.topics.first { topic in topic.id != id && Self.plain(topic.name).contains(typed) && broad(topic) == id }?.name
-    }
-
-    private func broad(_ entry: Syllabus.Entry) -> String {
-        var entry = entry
-        while let parent = entry.parentID, let next = syllabus?.topics.first(where: { $0.id == parent }) { entry = next }
-        return entry.id
+        let names = termNames[topicID] ?? []
+        let match = names.first { $0.other.text == typed } ?? names.first { (" " + $0.other.text).contains(" " + typed) }
+        return match.map { $0.term.text.contains(typed) ? $0.term.shown : $0.other.shown }
     }
 
     private static func plain(_ text: String) -> String {

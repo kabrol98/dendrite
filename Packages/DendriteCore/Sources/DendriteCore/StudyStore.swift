@@ -57,15 +57,18 @@ public protocol StudyStore: MistakeStore {
 
     /// Answers to fact cards, and the student's marks on them. A card needs no record here first.
     func facts() throws -> FactRecord
-    func append(_ review: FactReview) throws
-    /// Marks a typed miss as right by the student's own word, or takes that back.
-    func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws
+    /// Saves the answer and the mark that comes with it, or neither.
+    func append(_ review: FactReview, with change: MarkChange?) throws
+    /// Marks a typed miss as right by the student's own word, or takes that back. Saves the mark that comes with it too, or neither.
+    func setClaimed(_ isClaimed: Bool, _ reviewID: String, with change: MarkChange?) throws
     /// `nil` removes the mark.
     func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) throws
 }
 
 extension StudyStore {
     public func saveSession(_ session: PracticeSession, use: QuestionUse?) throws { try saveSession(session, use: use, hiding: nil) }
+    public func append(_ review: FactReview) throws { try append(review, with: nil) }
+    public func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws { try setClaimed(isClaimed, reviewID, with: nil) }
 
     /// Checked before anything is written.
     package func generated(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion] {
@@ -292,15 +295,19 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
 
     public func facts() -> FactRecord { lock.withLock { factRecord } }
 
-    public func append(_ review: FactReview) throws {
+    public func append(_ review: FactReview, with change: MarkChange?) throws {
         try lock.withLock {
             guard !factRecord.reviews.contains(where: { $0.id == review.id }) else { throw StudyStoreError.duplicateID(review.id) }
             factRecord.reviews.append(review)
+            factRecord.apply(change)
         }
     }
 
-    public func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws {
-        guard lock.withLock({ factRecord.setClaimed(isClaimed, reviewID) }) else { throw StudyStoreError.unknownReview(reviewID) }
+    public func setClaimed(_ isClaimed: Bool, _ reviewID: String, with change: MarkChange?) throws {
+        try lock.withLock {
+            guard factRecord.setClaimed(isClaimed, reviewID) else { throw StudyStoreError.unknownReview(reviewID) }
+            factRecord.apply(change)
+        }
     }
 
     public func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) {

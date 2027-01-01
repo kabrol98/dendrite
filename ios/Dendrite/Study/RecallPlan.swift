@@ -308,8 +308,8 @@ final class RecallPlan {
         } else {
             actions.append(change("Add to my reviews", "plus", .added, true))
         }
-        if schedule.claim(on: card.id) != nil {
-            actions.append(RecallAction(title: "Undo “I was right”", icon: "arrow.uturn.backward") { _ = self.setClaimed(false, on: card.id) })
+        if let claim = schedule.claim(on: card.id) {
+            actions.append(RecallAction(title: "Undo “I was right”", icon: "arrow.uturn.backward") { _ = self.takeBackClaim(claim.id) })
         }
         return actions + [change("Looks wrong", "flag", .flagged, true)]
     }
@@ -320,9 +320,29 @@ final class RecallPlan {
         _ = study.setMark(mark, cardID, isOn)
     }
 
-    /// "I was right", or taking that back. Only ever for the latest answer to the card.
-    func setClaimed(_ isClaimed: Bool, on cardID: String) -> Bool {
-        guard study.generation == generation, let last = schedule?.record.reviews.last(where: { $0.cardID == cardID }) else { return false }
-        return study.writeFacts({ try study.store.setClaimed(isClaimed, last.id) }, then: { _ = $0.setClaimed(isClaimed, last.id) })
+    /// "I was right", for the answer on screen. The same card can have been answered since, in the other session.
+    ///
+    /// - Parameter wasAdded: that miss put the card in the reviews. It leaves them again, unless there is a later answer.
+    func claim(_ reviewID: String, wasAdded: Bool) -> Bool {
+        guard let review = review(reviewID) else { return false }
+        let isLatest = schedule?.record.reviews.last { $0.cardID == review.cardID }?.id == reviewID
+        return setClaimed(true, reviewID, with: wasAdded && isLatest ? (.added, review.cardID, nil) : nil)
+    }
+
+    /// The answer counts as a miss again. A miss always comes back, so its card returns to the reviews if it had left them.
+    func takeBackClaim(_ reviewID: String) -> Bool {
+        guard let schedule, let review = review(reviewID) else { return false }
+        let isIn = schedule.has(.added, review.cardID) || schedule.card(review.cardID)?.fact.map { $0.isCore || schedule.isKept($0) } ?? true
+        return setClaimed(false, reviewID, with: isIn ? nil : (.added, review.cardID, study.now()))
+    }
+
+    private func review(_ id: String) -> FactReview? { schedule?.record.reviews.last { $0.id == id } }
+
+    private func setClaimed(_ isClaimed: Bool, _ reviewID: String, with change: MarkChange?) -> Bool {
+        guard study.generation == generation else { return false }
+        return study.writeFacts({ try study.store.setClaimed(isClaimed, reviewID, with: change) }, then: {
+            _ = $0.setClaimed(isClaimed, reviewID)
+            $0.apply(change)
+        })
     }
 }

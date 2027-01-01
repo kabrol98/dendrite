@@ -111,8 +111,9 @@ final class GuidedLessonModel {
 
     private static func start(_ lesson: GuidedLesson) -> GuidedLessonShelf.Place { .init(lessonID: lesson.id, questionID: lesson.questions[0].id) }
 
-    private func change(_ edit: (inout GuidedLessonShelf.Place) -> Void) {
-        edit(&place)
+    /// `edit` gets the ID of the question on screen.
+    private func change(_ edit: (inout GuidedLessonShelf.Place, String) -> Void) {
+        edit(&place, place.questionID)
         shelf.save(place, for: lesson.id)
     }
 
@@ -174,15 +175,15 @@ final class GuidedLessonModel {
         guard canCheck, let picked, study.generation == generation else { return }
         let assistance: Assistance = !tries(question).isEmpty ? .afterReveal : hint != nil ? .hint : .none
         guard let attempt = try? question.item.grade(.answer(picked, assistance: assistance)), study.record(attempt, topicID: lesson.topicID) else { return }
-        change { $0.tried[question.id, default: []].append(picked) }
+        change { $0.tried[$1, default: []].append(picked) }
         self.picked = nil
     }
 
-    func showHint() { if canShowHint { change { $0.hinted.insert(question.id) } } }
+    func showHint() { if canShowHint { change { $0.hinted.insert($1) } } }
 
     func showAnswer() {
         guard canShowAnswer else { return }
-        change { $0.shown.insert(question.id) }
+        change { $0.shown.insert($1) }
         picked = nil
     }
 
@@ -193,13 +194,18 @@ final class GuidedLessonModel {
             shelf.save(nil, for: lesson.id)
             return
         }
-        change { $0.questionID = lesson.questions[index + 1].id }
+        show(index + 1)
     }
 
     func back() {
         guard canGoBack else { return }
-        change { $0.questionID = lesson.questions[index - 1].id }
+        show(index - 1)
         picked = nil
+    }
+
+    private func show(_ index: Int) {
+        let id = lesson.questions[index].id
+        change { place, _ in place.questionID = id }
     }
 
     /// Her screen closed. A finished lesson starts fresh the next time.

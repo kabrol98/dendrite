@@ -252,11 +252,11 @@ struct Conversation: View {
         }
         .onChange(of: photo) { _, item in
             guard let item else { return }
+            // At once, so the same image can be chosen again.
+            (photo, photoFailed) = (nil, false)
             Task {
-                let image = try? await item.loadTransferable(type: Data.self)
-                tutor.screenshot = image.flatMap(Screenshot.prepared)
-                photoFailed = tutor.screenshot == nil
-                photo = nil
+                let isRead = await tutor.attach { (try? await item.loadTransferable(type: Data.self)).flatMap(Screenshot.prepared) }
+                if !isRead { photoFailed = true }
             }
         }
     }

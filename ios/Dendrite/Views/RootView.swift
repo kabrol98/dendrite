@@ -10,7 +10,7 @@ import SwiftUI
     /// Both older lessons, in order.
     var lessons: [TutorModel] { [tutor, operons] }
     lazy var guided = GuidedLessonShelf(study: study)
-    lazy var catalog = TopicCatalog(study: study)
+    lazy var catalog = TopicCatalog(study: study, practice: practice)
     lazy var exams = ExamPlanModel(study: study, sessions: practice)
     lazy var practice = PracticeModel(study: study)
     lazy var plan = RecallPlan(study: study, exams: exams)

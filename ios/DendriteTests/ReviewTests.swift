@@ -372,6 +372,22 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         #expect(study.upcomingReviews(expected: model.reviewDays).first?.reasons == ["You said you had 1 card right yesterday. The next check is 1 day later."])
     }
 
+    /// A missed card comes back in the same review after a few others. That try doesn't change the score.
+    @Test func claimingALaterTryKeepsTheFirstTryScore() throws {
+        let model = facts(try study(Self.library(typed: 8))), session = model.session, first = try #require(model.card)
+        try pass(model, right: false)
+        var others = 0
+        while model.card != first, others < 8 { try pass(model); others += 1 }
+        #expect(model.card == first && others < 7)
+        let score = (session.right, session.done)
+        model.text = "my wording"; model.check()
+        press(model, "I was right")
+        #expect(model.result == .claimed && (session.right, session.done) == score && session.firstMisses.map(\.id) == [first.id])
+        press(model, "Next")
+        press(model, "Undo")
+        #expect((session.right, session.done) == score && session.missed.map(\.id) == [first.id])
+    }
+
     // MARK: What the plan promises
 
     @Test func theNotesPromiseOnlyWhatSheIsLikelyToReach() throws {

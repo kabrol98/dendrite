@@ -27,7 +27,9 @@ class TutorChat {
         didSet { if draft != oldValue, !wasErased { study.save(draftKey, draft.isEmpty ? nil : draft) } }
     }
     /// JPEG chosen for the next message. Held in memory only and discarded after sending.
-    var screenshot: Data?
+    var screenshot: Data? { didSet { picks += 1 } }
+    /// Counts every new choice, removal and clearing, so an image that is still loading is dropped.
+    @ObservationIgnored private var picks = 0
     @ObservationIgnored private(set) var task: Task<Void, Never>?
     /// Erasing or restoring all data ends this model. Anything still arriving must not be saved again.
     @ObservationIgnored private let generation: Int
@@ -80,6 +82,17 @@ class TutorChat {
         !isReplying && !isTooLong && (screenshot != nil || !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
     }
 
+    /// Attaches an image once it has loaded, unless the screenshot was replaced, removed or cleared by then.
+    /// False if it could not be read.
+    func attach(_ load: () async -> Data?) async -> Bool {
+        picks += 1
+        let pick = picks
+        let image = await load()
+        guard pick == picks, !wasErased else { return true }
+        screenshot = image
+        return image != nil
+    }
+
     func send() {
         guard canSend else { return }
         let typed = draft.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -126,7 +139,7 @@ class TutorChat {
             messages += [student, answer]
             // Text typed while waiting is kept.
             if draft.trimmingCharacters(in: .whitespacesAndNewlines) == typed { draft = "" }
-            if screenshot == image { screenshot = nil }
+            if image != nil, screenshot == image { screenshot = nil }
             save([student, answer])
         } else if !answer.text.isEmpty {
             // A partial answer is shown as incomplete and never sent back as history.

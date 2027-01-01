@@ -259,8 +259,8 @@ final class FailingStore: StudyStore, @unchecked Sendable {
     }
     func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws { try store.setFlag(questionID, flagged) }
     func facts() throws -> FactRecord { store.facts() }
-    func append(_ review: FactReview) throws { try store.append(review) }
-    func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws { try store.setClaimed(isClaimed, reviewID) }
+    func append(_ review: FactReview, with change: MarkChange?) throws { try store.append(review, with: change) }
+    func setClaimed(_ isClaimed: Bool, _ reviewID: String, with change: MarkChange?) throws { try store.setClaimed(isClaimed, reviewID, with: change) }
     func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) throws { store.setMark(mark, cardID, moment) }
     func mistakeLog() throws -> MistakeLog { store.mistakeLog() }
     func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?, with setting: SettingChange?) throws { try store.saveMistake(mistake, on: exam, with: setting) }

@@ -2,6 +2,7 @@ import DendriteCore
 import DendriteStoreSQLite
 import Foundation
 import Testing
+import UIKit
 @testable import Dendrite
 
 /// The guided lessons that ship, answered as on their screen.
@@ -47,6 +48,12 @@ import Testing
         #expect(models.guided.open.isEmpty && models.guided.detail(Self.lessons[0]).hasPrefix("Lesson · about "))
     }
 
+    @Test func everyPictureIsInTheApp() {
+        let pictures = Self.lessons.flatMap(\.steps).compactMap(\.picture)
+        #expect(pictures.count == 40 && pictures.contains(where: \.afterAnswer))
+        for picture in pictures { #expect(UIImage(named: picture.name) != nil, "\(picture.name)") }
+    }
+
     @Test func aBrokenLessonLeavesTheOthers() throws {
         let urls = try #require(Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "lessons")).prefix(3)
         let files = try urls.map { try Data(contentsOf: $0) }
@@ -77,6 +84,15 @@ import Testing
         #expect(model.position.hasPrefix("Step 2") && model.reply == nil && model.canGoBack)
         model.back()
         #expect(model.isFirstStep && model.reply?.kind == .right && model.wasWrong(wrong[0]), "as she left it")
+    }
+
+    /// The saved list of topics starts with six, and refuses answers on any other.
+    @Test func everyLessonCanSaveAnAnswer() async throws {
+        let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), factCards: Self.library, now: { [clock] in clock.now })
+        let models = await models(study)
+        for lesson in Self.lessons { try #require(models.guided.model(lesson.id)).answer(true) }
+        #expect(!study.saveFailed && attempts(study).count == 139 && models.guided.open.count == 139)
+        #expect(study.title(of: "enzymes") == models.catalog.topic("enzymes")?.name)
     }
 
     @Test func showingTheAnswerSavesNoAnswer() async throws {
@@ -256,9 +272,10 @@ private extension GuidedLessonModel {
         pick(isRight ? key : question.options.map(\.id).first { $0 != key && !wasWrong($0) }!)
         check()
     }
-    func finishSteps() { while step != nil { answer(true); next() } }
+    func finishSteps() { for _ in lesson.steps where step != nil { answer(true); next() } }
     func finish(right: Bool = true) {
         finishSteps()
-        while !isOver { if !right { answer(false) }; answer(true); next() }
+        for _ in lesson.transfer where !isOver { if !right { answer(false) }; answer(true); next() }
+        #expect(isOver, "\(position), \(String(describing: reply)), picked \(String(describing: picked))")
     }
 }
