@@ -161,6 +161,10 @@ private struct PassageResults: View {
             VStack(alignment: .leading, spacing: 12) {
                 let score = model.score, left = model.questions.count - score.total
                 if score.total > 0 { Text("\(score.correct) of \(score.total) right without help").font(.display(25)).accessibilityIdentifier("passage-score") }
+                let seen = model.seenCount
+                if seen > 0 {
+                    Text("\(seen) right \(seen == 1 ? "answer doesn’t" : "answers don’t") count, because you’d already seen \(seen == 1 ? "it" : "them") the same day.").accessibilityIdentifier("passage-seen")
+                }
                 if let back = model.comingBack {
                     Text("\(back.count) \(back.count == 1 ? "question comes" : "questions come") back in Study session from \(back.from.friendly), with the passage.")
                 } else if score.total > 0 { Text("Nothing from this passage needs review.") }
@@ -180,20 +184,20 @@ private struct PassageResults: View {
             Text("Your answers").font(.display(25)).accessibilityAddTraits(.isHeader)
             ForEach(model.answered, id: \.question.id) { question, use in
                 if question.id != model.answered.first?.question.id { Divider() }
-                let isRight = model.isRight(question, use), content = question.content
+                let result = model.result(use), isRight = result == .right, content = question.content
                 let row = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .top, spacing: 20))
                 row {
                     Label {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(content.subtopic).font(.body.weight(.semibold))
                             StudyText(content.prompt)
-                            StudyText(ReportPage.answer(to: content, use.optionID ?? "", wasHinted: use.wasHinted)).font(.subheadline).foregroundStyle(Color.quiet)
+                            StudyText(ReportPage.answer(to: content, use.optionID ?? "", result)).font(.subheadline).foregroundStyle(Color.quiet)
                         }
                         .fixedSize(horizontal: false, vertical: true)
                     } icon: {
                         Image(systemName: isRight ? "checkmark.circle.fill" : use.optionID == content.keyID ? "lightbulb" : "xmark.circle.fill")
                             .foregroundStyle(isRight ? Color.ring : .sideChain)
-                            .accessibilityLabel(isRight ? "Right" : use.optionID == content.keyID ? "Right with a hint" : "Wrong")
+                            .accessibilityLabel(result == .seen ? "Right, but doesn’t count" : result == .helped ? "Right with a hint" : use.optionID == content.keyID ? "Right" : "Wrong")
                     }
                     .accessibilityElement(children: .combine)
                     .frame(maxWidth: .infinity, alignment: .leading)

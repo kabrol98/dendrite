@@ -50,7 +50,7 @@ final class AppModel {
     @ObservationIgnored private var checkingDrawing: Task<String, any Error>?
     /// Called when any request meets the plan's usage limit, from the tutor or from writing questions.
     @ObservationIgnored var onUsageLimit: @MainActor () -> Void = {}
-    /// While a timed section is open, nothing about her studies is sent. Checked before looking up the models, and again right before every request,
+    /// While a timed section is open, nothing about her studies is sent. Checked before anything starts, and again right before every request, also for the models,
     /// so one that was on its way is stopped too. What had already started can at most still renew the sign-in.
     @ObservationIgnored var isInTimedSection: @MainActor () -> Bool = { false }
     /// Called when the account goes: at the tap on Disconnect, or when access turns out to be gone.
@@ -163,7 +163,7 @@ final class AppModel {
         do {
             try waitForSection()
             signInID = try await backend.vault.credentials()?.signInID
-            if models.isEmpty { models = try await backend.inference.models() }
+            if models.isEmpty { models = try await backend.inference.models(willSend: waitForSection) }
             guard let model = pick(models) else { throw Failure(.models, models.isEmpty ? .malformed : .noSuitableModel) }
             result = try await work(model.slug)
         } catch {

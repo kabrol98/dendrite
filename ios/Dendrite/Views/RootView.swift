@@ -97,12 +97,19 @@ struct RootView: View {
     private var tour: TourModel { models.tour }
     private var timed: TimedSectionModel { models.timed }
 
+    /// Nothing may be sent, and no section is on screen: it can't be read whether one is open.
+    private var isLocked: Bool { timed.screen != .running && practice.isInTimedSection }
+
     private var isCompact: Bool { width == .compact || type.isAccessibilitySize }
 
     var body: some View {
+        // Asks the store, so only once.
+        let isLocked = isLocked
         VStack(spacing: 0) {
             if timed.screen == .running {
                 TimedSectionPage(model: timed).ignoresTapsAtFirst(timed.screen)
+            } else if isLocked {
+                UnreadPage { practice.goOnUnread() }
             } else if tour.isShowing {
                 TourView(tour: tour, study: study, account: account, exams: exams, sessions: practice, backup: models.backup)
             } else {
@@ -118,6 +125,15 @@ struct RootView: View {
             if screen == .results, navigation.screen != .timed { navigation.openTimed() }
             // None started while it was open.
             if screen == .results { topUps.run() }
+        }
+        // What couldn't be read until now.
+        .onChange(of: [isLocked, practice.isUnreadable]) {
+            guard !isLocked, !practice.isUnreadable else { return }
+            models.passages.reload()
+            exams.refresh()
+            refreshCards()
+            topUps.run()
+            Task { await models.gaps.load() }
         }
         // When only a bar is left of the keyboard, its frame changes but it never hides.
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { isKeyboardUp = Self.isOnScreenKeyboard($0) }
@@ -225,7 +241,7 @@ struct RootView: View {
 
     /// Answers on the page that is open may be from an earlier day, and were seen today too. `practice` sees to its own.
     private func showedOvernight() {
-        guard timed.screen != .running, !tour.isShowing else { return }
+        guard timed.screen != .running, !isLocked, !tour.isShowing else { return }
         switch navigation.screen {
         case .passage: models.passages.showedAnswers()
         case .timed: timed.showedAnswers()

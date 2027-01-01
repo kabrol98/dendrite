@@ -371,6 +371,25 @@ import UIKit
         #expect(model.screen == .results && !model.practice.isInTimedSection)
     }
 
+    /// What was read at launch is empty then, so all of it is read again.
+    @Test func aMissStillCountsWhenNothingCouldBeReadAtLaunch() async throws {
+        let store = FailingStore()
+        begin(model(try study(store: store)))
+        store.failsToReadPassages = true
+        let model = model(try study(store: store)), practice = model.practice, passages = PassageModel(practice: practice)
+        let isHeldBack = practice.isUnreadable && !passages.hasPassages && !practice.study.saveFailed
+        #expect(isHeldBack, "nothing was being saved")
+        store.failsToReadPassages = false
+        try await wait(for: "the answers") { model.screen == .running && !practice.isUnreadable }
+        passages.reload()
+        let isBack = passages.hasPassages && practice.hasQuestions
+        #expect(isBack)
+        try answer(model, right: false)
+        model.end()
+        let missCounts = model.comingBack?.count == 1 && practice.bank.reviews(at: clock.now).count == 1
+        #expect(missCounts)
+    }
+
     @Test func aDamagedSectionHoldsItsQuestionsButLocksNothing() throws {
         let first = try launch()
         begin(first)
@@ -546,5 +565,93 @@ import UIKit
         #expect(navigation.screen == .timed)
         navigation.back()
         #expect(navigation.screen == nil && navigation.destination == .today)
+    }
+
+    /// The whole app, with keys of its own.
+    private func show(_ models: ScreenModels, _ study: StudyModel, _ account: AppModel, _ keys: Keys, _ navigation: Navigation = Navigation()) throws -> UIWindow {
+        models.tour.finish()
+        let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        window.rootViewController = UIHostingController(rootView: RootView(study: study, account: account, navigation: navigation, models: models).environment(\.keys, keys))
+        window.makeKeyAndVisible()
+        return window
+    }
+    private func settle(_ window: UIWindow, seconds: Double = 1) async throws {
+        for _ in 0..<Int(seconds * 20) { window.layoutIfNeeded(); try await Task.sleep(for: .milliseconds(50)) }
+    }
+    private func showsPages(_ keys: Keys) -> Bool { keys.items.contains { $0.title == "All shortcuts" } }
+
+    /// No page and no key while it isn't known whether a section is open. If that stays so she can go on, and her section is kept.
+    @Test func pagesAndKeysWaitAsLongAsRequestsDo() async throws {
+        let store = FailingStore(), before = model(try study(store: store))
+        begin(before)
+        try answer(before)
+        store.failsToReadPassages = true
+        let study = try study(store: store), account = Harness().app(), models = ScreenModels(study: study, account: account), keys = Keys()
+        let window = try show(models, study, account, keys)
+        defer { window.isHidden = true }
+        try await settle(window)
+        let isLockedAtLaunch = models.timed.screen == .choosing && account.isInTimedSection() && !showsPages(keys) && !study.saveFailed
+        #expect(isLockedAtLaunch)
+        try await settle(window, seconds: 4)
+        let isStillLocked = account.isInTimedSection() && !showsPages(keys)
+        #expect(isStillLocked)
+        keys.press("0 \r")
+        try await settle(window)
+        let isUnlocked = !account.isInTimedSection() && showsPages(keys) && models.practice.isUnreadable && !models.timed.isOffered
+        #expect(isUnlocked, "the rest of the app, without her questions")
+        store.failsToReadPassages = false
+        try await wait(for: "the section") { models.timed.screen == .running }
+        try await settle(window)
+        let isBackInSection = account.isInTimedSection() && !showsPages(keys) && models.timed.unanswered.count == before.items.count - 1
+        #expect(isBackInSection)
+    }
+
+    /// Here the section itself can be read, but never its answers. She still gets out, and nothing is lost.
+    @Test func sheGetsOutWhenOnlyTheAnswersCannotBeRead() async throws {
+        let before = try launch()
+        begin(before)
+        try answer(before)
+        let study = try study()
+        try edit("live", "ALTER TABLE passage_uses RENAME TO away")
+        let account = Harness().app(), models = ScreenModels(study: study, account: account), keys = Keys()
+        let window = try show(models, study, account, keys)
+        defer { window.isHidden = true }
+        try await settle(window, seconds: 5)
+        let isLocked = account.isInTimedSection() && !showsPages(keys)
+        #expect(isLocked)
+        keys.press("0 \r")
+        try await settle(window)
+        let isOut = !account.isInTimedSection() && showsPages(keys) && !models.timed.isOffered
+        #expect(isOut)
+        let isSaved = study.logLesson("Translation") && !study.saveFailed
+        #expect(isSaved, "the rest works")
+        try edit("live", "ALTER TABLE away RENAME TO passage_uses")
+        try await wait(for: "the section") { models.timed.screen == .running }
+        let isBackInIt = account.isInTimedSection() && models.timed.unanswered.count == before.items.count - 1
+        #expect(isBackInIt)
+    }
+
+    /// The same when reading fails later, and it passes by itself.
+    @Test func pagesComeBackWhenTheAnswersCanBeReadAgain() async throws {
+        let store = FailingStore(), study = try study(store: store), account = Harness().app(), models = ScreenModels(study: study, account: account), keys = Keys(), navigation = Navigation()
+        let window = try show(models, study, account, keys, navigation)
+        defer { window.isHidden = true }
+        try await settle(window)
+        let isOpenAtFirst = showsPages(keys) && !account.isInTimedSection()
+        #expect(isOpenAtFirst)
+        let search = try #require(keys.items.first { $0.title == "Search topics" }).id, moves = navigation.moves
+        store.failsToReadPassages = true
+        let asksToWait = account.isInTimedSection()
+        #expect(asksToWait)
+        try await settle(window)
+        let isCovered = !showsPages(keys)
+        #expect(isCovered)
+        keys.press(search)
+        let hasNotMoved = navigation.moves == moves && navigation.screen == nil && navigation.destination == .today
+        #expect(hasNotMoved)
+        store.failsToReadPassages = false
+        try await settle(window, seconds: 2)
+        let isOpenAgain = showsPages(keys) && !account.isInTimedSection()
+        #expect(isOpenAgain)
     }
 }

@@ -100,6 +100,7 @@ final class TimedSectionModel {
             return
         }
         (record, isUnreadable) = (found, false)
+        if practice.isUnreadable { practice.reload() }
         guard let open = record.sessions.last(where: { $0.kind == .timed && $0.ended == nil }) else { return }
         show(open)
         let saved: Place? = study.load(Self.placeKey)
@@ -170,6 +171,7 @@ final class TimedSectionModel {
         let new = PassageSession(id: UUID().uuidString, kind: .timed, section: section.rawValue, limitMilliseconds: length.limitMilliseconds, started: study.now())
         let uses = new.reserve([], questionIDs: ids), place = Place(session: new.id, clock: SectionClock(read(), elapsed: 0), question: ids.first)
         guard write({ try study.store.startPassages(new, reserving: uses) }, then: { $0.save(new, uses: uses) }) else { return }
+        practice.stopGoingOn()
         practice.reload()
         show(new)
         (self.place, clock, screen, notice, isWarning) = (place, place.clock, .running, nil, false)

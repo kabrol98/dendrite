@@ -127,6 +127,29 @@ import UIKit
         #expect(session.comingBack.tomorrow == 2)
     }
 
+    /// Her questions would look gone, and the session would end.
+    @Test func aTutorSessionStaysWhileTheAnswersCannotBeRead() async throws {
+        let store = FailingStore(), study = try StudyModel(store: store, deck: StudyModel.bundledDeck(), starter: Self.starter, now: { [clock] in clock.now })
+        let s = screens(study), topic = "enzymes"
+        try answer(s, topic, [false, false])
+        let hasStarted = s.gaps.start(try #require(s.gaps.material(topic)), .alone)
+        #expect(hasStarted)
+        let session = try #require(s.gaps.session)
+        while session.place.step == .review { session.nextItem() }
+        let hasQuestions = session.place.step == .questions && session.place.questions?.isEmpty == false
+        #expect(hasQuestions)
+        store.failsToReadPassages = true
+        let later = screens(study), open = try #require(later.gaps.session)
+        open.opened()
+        let isKept = open.place.questions == session.place.questions
+        #expect(isKept)
+        store.failsToReadPassages = false
+        try await wait(for: "the answers") { !later.practice.isUnreadable }
+        open.opened()
+        let isKeptAndShown = open.place.questions == session.place.questions && open.run?.question != nil
+        #expect(isKeptAndShown)
+    }
+
     // MARK: New questions
 
     @Test func newQuestionsAreNeverFromATimedSection() throws {

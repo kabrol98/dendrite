@@ -105,8 +105,8 @@ final class TopUpModel {
         settle()
         addHeld()
         guard isOn, account.connection == .signedIn(plan: true) else { task?.cancel(); return }
-        // Nothing starts during a timed section.
-        guard !practice.isInTimedSection else { return }
+        // Nothing starts during a timed section, or without knowing which questions there are already.
+        guard !practice.isInTimedSection, !practice.isUnreadable else { return }
         let now = study.now(), record = ledger.record
         guard task == nil, account.activity == nil, !account.isMakingSession, !ledger.isStuck, record.canStart(now),
             let syllabus = study.starter?.syllabus, let topicID = plan?.topicIDs.first(where: { !record.hasFailed($0, now) }),
@@ -127,7 +127,7 @@ final class TopUpModel {
 
     /// Adds questions that waited for a session or its report to close.
     func addHeld() {
-        guard study.generation == generation, practice.isIdle, let held = ledger.record.held else { return }
+        guard study.generation == generation, practice.isIdle, !practice.isUnreadable, let held = ledger.record.held else { return }
         do {
             // The app may have closed after adding them and before noting it.
             let isKnown = held.questions.contains { practice.bank.question($0.id) != nil }

@@ -141,6 +141,7 @@ struct GapSessionPage: View {
         .ignoresTapsAtFirst(moment)
         .onGeometryChange(for: CGSize.self) { $0.size } action: { room = $0 }
         .onAppear { session.opened() }
+        .onChange(of: session.isUnreadable) { session.opened() }
         .keys(keys, shown: shown)
         .onChange(of: session.spoken) { _, spoken in if let spoken { AccessibilityNotification.Announcement(spoken.text).post() } }
     }
@@ -183,6 +184,7 @@ struct GapSessionPage: View {
     @ViewBuilder private var content: some View {
         switch session.place.step {
         case _ where session.isGivingAway: narrow { GapBlocked(name: gaps.blocking ?? "this topic", isSameQuestion: true) }
+        case _ where session.isUnreadable: narrow { Text("Your saved answers can’t be read right now, so this waits. Your place is saved.").fixedSize(horizontal: false, vertical: true) }
         case _ where session.isHeldBack:
             narrow {
                 Text("This page shows right answers, so Dendrite first has to save that you’ve seen them. Check that the iPad has free storage, then try again.").fixedSize(horizontal: false, vertical: true)
