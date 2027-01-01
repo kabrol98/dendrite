@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.acid_derivatives",
+  "category": "5D",
+  "topic": "acid_derivatives",
+  "title": "Something arrives, something leaves",
+  "minutes": 9,
+  "goal": "Predict the product when a nucleophile meets an acid derivative, by asking which group on the carbon can leave.",
+  "mix_up": "Thinking only about the attack. Whether one group ends up replacing another depends on which one can leave the carbon.",
+  "conventions": [
+    "An acid derivative is R–CO–Y, where Y is a group such as Cl, OR or NHR.",
+    "In SN2 reactions RO⁻ is too poor a leaving group. Here it can leave, because the O⁻ on the same carbon pushes it out as C=O forms again."
+  ],
+  "sources": [
+    {
+      "id": "os_org_21_2",
+      "title": "Organic Chemistry, 21.2 Nucleophilic Acyl Substitution Reactions",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-2-nucleophilic-acyl-substitution-reactions"
+    },
+    {
+      "id": "os_org_11_3",
+      "title": "Organic Chemistry, 11.3 Characteristics of the SN2 Reaction",
+      "url": "https://openstax.org/books/organic-chemistry/pages/11-3-characteristics-of-the-sn2-reaction"
+    },
+    {
+      "id": "os_org_2_8",
+      "title": "Organic Chemistry, 2.8 Acid and Base Strength",
+      "url": "https://openstax.org/books/organic-chemistry/pages/2-8-acid-and-base-strength"
+    },
+    {
+      "id": "os_org_9_7",
+      "title": "Organic Chemistry, 9.7 Alkyne Acidity: Formation of Acetylide Anions",
+      "url": "https://openstax.org/books/organic-chemistry/pages/9-7-alkyne-acidity-formation-of-acetylide-anions"
+    },
+    {
+      "id": "os_org_21_5",
+      "title": "Organic Chemistry, 21.5 Chemistry of Acid Anhydrides",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-5-chemistry-of-acid-anhydrides"
+    },
+    {
+      "id": "os_org_21_7",
+      "title": "Organic Chemistry, 21.7 Chemistry of Amides",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-7-chemistry-of-amides"
+    },
+    {
+      "id": "os_org_24_3",
+      "title": "Organic Chemistry, 24.3 Basicity of Amines",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-3-basicity-of-amines"
+    },
+    {
+      "id": "os_org_21_6",
+      "title": "Organic Chemistry, 21.6 Chemistry of Esters",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-6-chemistry-of-esters"
+    },
+    {
+      "id": "os_org_21_4",
+      "title": "Organic Chemistry, 21.4 Chemistry of Acid Halides",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-4-chemistry-of-acid-halides"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.acid_derivatives.claim.two_steps",
+      "text": "A nucleophile adds to the C=O carbon of an acid derivative to give an intermediate with four single bonds. The intermediate then pushes out a leaving group, and C=O forms again.",
+      "sources": [
+        "os_org_21_2"
+      ]
+    },
+    {
+      "id": "lesson.acid_derivatives.claim.no_group",
+      "text": "Aldehydes and ketones have no group that can leave in this way, so they don’t undergo substitution.",
+      "sources": [
+        "os_org_21_2"
+      ]
+    },
+    {
+      "id": "lesson.acid_derivatives.claim.weak_base",
+      "text": "The groups that best stabilize a negative charge are the weakest bases, and they make the best leaving groups.",
+      "sources": [
+        "os_org_11_3"
+      ]
+    },
+    {
+      "id": "lesson.acid_derivatives.claim.acidity_scale",
+      "text": "The stronger an acid is, the weaker its conjugate base.",
+      "sources": [
+        "os_org_2_8"
+      ]
+    },
+    {
+      "id": "lesson.acid_derivatives.claim.methane",
+      "text": "Methane, with a pKa of about 60, is a very weak acid.",
+      "sources": [
+        "os_org_9_7"
+      ]
+    },
+    {
+      "id": "lesson.acid_derivatives.claim.anhydride",
+      "text": "When an anhydride reacts, one half of it is joined to the nucleophile, and the other half leaves as a carboxylate ion.",
+      "sources": [
+        "os_org_21_5"
+      ]
+    },
+    {
+      "id": "lesson.acid_derivatives.claim.amide_acid",
+      "text": "In hot aqueous acid, an amide breaks down after a proton moves to its nitrogen, which makes the nitrogen a better leaving group.",
+      "sources": [
+        "os_org_21_7"
+      ]
+    },
+    {
+      "id": "lesson.acid_derivatives.claim.amide_base",
+      "text": "In base, an amide would have to push out an amide ion, which is a very poor leaving group.",
+      "sources": [
+        "os_org_21_7"
+      ]
+    },
+    {
+      "id": "lesson.acid_derivatives.claim.amine_salt",
+      "text": "An amine reacts with acid to form a salt.",
+      "sources": [
+        "os_org_24_3"
+      ]
+    },
+    {
+      "id": "lesson.acid_derivatives.claim.enzyme",
+      "text": "Protein- and fat-digesting enzymes first take the acyl group onto an alcohol group of their own. Water then attacks this acyl enzyme and frees the acid.",
+      "sources": [
+        "os_org_21_7",
+        "os_org_21_6"
+      ]
+    },
+    {
+      "id": "lesson.acid_derivatives.claim.esters_alcohol",
+      "text": "Alcohols can take the place of a leaving group to form an ester.",
+      "sources": [
+        "os_org_21_2"
+      ]
+    },
+    {
+      "id": "lesson.acid_derivatives.claim.chloride",
+      "text": "Acid chlorides react with amines to give amides.",
+      "sources": [
+        "os_org_21_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Arrive, then leave",
+      "teach": [
+        "A nucleophile attacks the C=O carbon of an acid derivative just as it attacks a ketone. One C=O bond opens, and the carbon now holds four single bonds, one of them to O⁻.",
+        "In a ketone, that is where the attack ends. In an acid derivative, the carbon also holds a group that can leave. The electrons on O⁻ swing back to form C=O again, and a group is pushed out to make room."
+      ],
+      "diagram_wanted": "General scheme: Nu⁻ adds to R–CO–Y and gives a carbon with R, Y, Nu and O⁻. Then C=O forms again and Y⁻ leaves, giving R–CO–Nu. Use the letters, not real groups.",
+      "claims": [
+        "lesson.acid_derivatives.claim.two_steps",
+        "lesson.acid_derivatives.claim.no_group"
+      ],
+      "question": {
+        "id": "lesson.acid_derivatives.four_bonds_then_three",
+        "prompt": "For a moment, one carbon holds four groups: CH₃CH₂, O⁻, Cl and OCH₃. What is the stable product?",
+        "options": {
+          "a": "CH₃CH₂–CO–Cl, and CH₃O⁻ leaves",
+          "b": "CH₃CH₂–CH(OCH₃)–Cl, and HO⁻ leaves",
+          "c": "CH₃CH₂–CO–OCH₃, and Cl⁻ leaves",
+          "d": "CH₃O–CO–Cl, and CH₃CH₂⁻ leaves"
+        },
+        "key": "c",
+        "hint": "C=O will form again, so one of the other three groups has to go. Which would be the most stable by itself, with a negative charge?",
+        "replies": {
+          "a": "Not quite. That is a possible path, but it just undoes the attack. Compare the two ions that could leave. Which of them is the weaker base?",
+          "b": "Not quite. This carbon has gained a hydrogen that nobody supplied. The O⁻ stays on the carbon and forms C=O again.",
+          "c": "Yes. Cl⁻ is a very weak base, so it is stable by itself and leaves easily. The acid chloride has become an ester.",
+          "d": "Not quite. A carbon group would have to leave with two electrons and a negative charge. Carbon holds a charge like that very badly."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Mark what comes and what goes",
+      "teach": [
+        "Names can hide what is going on. An anhydride, R–CO–O–CO–R, is an acid derivative whose leaving group is a whole carboxylate ion, ⁻O–CO–R.",
+        "So use the same routine every time: mark the C=O carbon, mark what arrives, mark what leaves, and join what is left."
+      ],
+      "worked_example": [
+        "Propanoic anhydride, CH₃CH₂–CO–O–CO–CH₂CH₃, reacts with methylamine, CH₃NH₂.",
+        "Carbon attacked: either C=O carbon. They are alike.",
+        "Arrives: the nitrogen of CH₃NH₂, which later loses an H⁺.",
+        "Leaves: ⁻O–CO–CH₂CH₃, a stable ion.",
+        "Product: CH₃CH₂–CO–NHCH₃, an amide. Only half of the anhydride ends up in it."
+      ],
+      "claims": [
+        "lesson.acid_derivatives.claim.anhydride",
+        "lesson.acid_derivatives.claim.two_steps",
+        "lesson.acid_derivatives.claim.esters_alcohol"
+      ],
+      "question": {
+        "id": "lesson.acid_derivatives.anhydride_in_a_ring",
+        "scenario": "In succinic anhydride, both C=O groups and the oxygen between them are part of one five-membered ring: –CO–CH₂–CH₂–CO–O–, with the last O joined to the first C. One mole of it is warmed with one mole of methanol.",
+        "prompt": "What forms, once any O⁻ has picked up a proton?",
+        "options": {
+          "a": "CH₃O–CO–CH₂–CH₂–CO–OCH₃ and water",
+          "b": "HO–CO–CH₂–CH₂–CO–OCH₃ and nothing else",
+          "c": "HO–CO–CH₂–CH₂–CO–OH and dimethyl ether",
+          "d": "H–CO–CH₂–CH₂–CO–OCH₃ and water"
+        },
+        "key": "b",
+        "hint": "Mark what leaves, as before. Then trace the chain of atoms from that group back to the carbon that was attacked.",
+        "replies": {
+          "a": "Not quite. There is only one CH₃OH for each ring, so only one end can become an ester here. What does the other end become?",
+          "b": "Yes. The leaving group does leave the carbon that was attacked, but the ring’s CH₂ groups still tie it to the rest. So one molecule holds both halves: an ester at one end and an acid at the other.",
+          "c": "Not quite. That would need water to do the attacking. Here the oxygen of CH₃OH is what arrives.",
+          "d": "Not quite. An aldehyde would need a hydride to arrive, and there is none. What is the leaving group here, and what does it become with an added proton?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Two groups could leave. Which one does?",
+      "teach": [
+        "When two groups could both leave, the one that is more stable by itself usually goes. Chemists judge this with acid strength. A strong acid gives up its proton easily, because the ion left behind is stable. So that ion is a weak base and a good leaving group.",
+        "So look up the acid H–Y. The lower its pKa, the more easily Y⁻ leaves."
+      ],
+      "claims": [
+        "lesson.acid_derivatives.claim.weak_base",
+        "lesson.acid_derivatives.claim.acidity_scale",
+        "lesson.acid_derivatives.claim.two_steps"
+      ],
+      "question": {
+        "id": "lesson.acid_derivatives.sulfur_attacks_an_ester",
+        "table": {
+          "columns": [
+            "Acid",
+            "pKa",
+            "Group that can leave"
+          ],
+          "rows": [
+            [
+              "HCl",
+              "−7",
+              "Cl⁻"
+            ],
+            [
+              "CH₃CO₂H",
+              "4.8",
+              "CH₃CO₂⁻"
+            ],
+            [
+              "CH₃SH",
+              "10.3",
+              "CH₃S⁻"
+            ],
+            [
+              "CH₃CH₂OH",
+              "16",
+              "CH₃CH₂O⁻"
+            ]
+          ]
+        },
+        "prompt": "CH₃S⁻ is added to ethyl acetate, CH₃–CO–OCH₂CH₃, in a dry solvent. Left to settle, what is most of the acetyl group, CH₃–CO–, found in?",
+        "options": {
+          "a": "CH₃–CO–SCH₃, because sulfur attacked the carbon",
+          "b": "CH₃–CO–SCH₃, because CH₃CH₂O⁻ leaves more easily",
+          "c": "CH₃–CO–CH₃, because sulfur leaves its CH₃ behind",
+          "d": "CH₃–CO–OCH₂CH₃, because CH₃S⁻ leaves more easily"
+        },
+        "key": "d",
+        "hint": "Draw the carbon just after the attack. It holds both groups. Use the table to decide which one goes.",
+        "replies": {
+          "a": "Not quite. It does attack. But an attack can be undone. Once both groups are on the carbon, which is more likely to go?",
+          "b": "Not quite. You are asking the right question. Check the table again: which acid is stronger, and what does that say about its ion?",
+          "c": "Not quite. Here sulfur brings electrons to the carbon and keeps its own CH₃. Compare the two groups that could leave.",
+          "d": "Yes. CH₃SH is the stronger acid, so CH₃S⁻ is the weaker base. After it attacks, it is usually the one to leave again, and the ester forms again. In the other direction, CH₃CH₂O⁻ would turn the sulfur compound into the ester."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Helping a stubborn group to leave",
+      "teach": [
+        "An amide has nitrogen on its C=O carbon. To leave by itself, it would have to go as an ion like CH₃NH⁻. That is a much stronger base than CH₃CH₂O⁻, so it hardly ever goes. This is one reason why proteins last so long in water.",
+        "Hot, strong acid helps. Water attacks the carbon, and H⁺ moves onto the nitrogen. Now the nitrogen can leave as a neutral amine."
+      ],
+      "claims": [
+        "lesson.acid_derivatives.claim.amide_acid",
+        "lesson.acid_derivatives.claim.amide_base",
+        "lesson.acid_derivatives.claim.amine_salt"
+      ],
+      "question": {
+        "id": "lesson.acid_derivatives.what_the_flask_holds",
+        "prompt": "N-Methylpropanamide, CH₃CH₂–CO–NHCH₃, is boiled in excess strong HCl until it has all reacted. What is in the flask at the end?",
+        "options": {
+          "a": "CH₃CH₂–CO₂⁻ and CH₃NH₂",
+          "b": "CH₃CH₂–CO₂H and CH₃NH₃⁺",
+          "c": "CH₃CH₂–CO₂⁻ and CH₃NH₃⁺",
+          "d": "CH₃CH₂–CO–Cl and CH₃NH₂"
+        },
+        "key": "b",
+        "hint": "First split the amide with water. Then ask what each piece looks like in a flask that is full of H⁺.",
+        "replies": {
+          "a": "Not quite. Those are the right two pieces. But this is what they would look like in strong base. What does strong acid do to each?",
+          "b": "Yes. Water takes nitrogen’s place on the carbon, which gives an acid and an amine. In strong acid, the CO₂H group keeps its proton, and the amine gains one. Having become CH₃NH₃⁺, it can’t attack again.",
+          "c": "Not quite. The nitrogen piece is right. But would CO₂H give up its proton in a flask that is already full of H⁺?",
+          "d": "Not quite. Cl⁻ is a very weak base. Even if it did attack, it would be the first to leave. What else in the flask can attack the carbon?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Two swaps in a row",
+      "teach": [
+        "Many enzymes that cut proteins or fats do it in two swaps. First, an OH group of the enzyme attacks the C=O carbon. One part of the substrate leaves, and the rest is now held on the enzyme as an ester. This is called an acyl enzyme.",
+        "Then a water molecule attacks that same carbon. This time the enzyme’s own oxygen is the group that leaves, so the enzyme is free to work again."
+      ],
+      "claims": [
+        "lesson.acid_derivatives.claim.enzyme",
+        "lesson.acid_derivatives.claim.esters_alcohol"
+      ],
+      "question": {
+        "id": "lesson.acid_derivatives.methanol_gets_in",
+        "scenario": "An enzyme of this kind cuts the amide R–CO–NH–R′ in water. In a second run, a quarter of the water is replaced by methanol, CH₃OH, and the enzyme still works.",
+        "prompt": "The mixture now contains a new product as well as R–CO₂H. What is it most likely to be?",
+        "options": {
+          "a": "R–CO–OCH₃, made by attack on the acyl enzyme",
+          "b": "R–CO–CH₃, made by attack on the acyl enzyme",
+          "c": "CH₃O–NH–R′, made by attack on the first piece",
+          "d": "R–CH₂–OCH₃, made by attack on the protein"
+        },
+        "key": "a",
+        "hint": "Methanol has an OH group, as water does. At which point does the enzyme let an OH group attack?",
+        "replies": {
+          "a": "Yes. Methanol can do what water does: its oxygen attacks the acyl enzyme, and the enzyme’s oxygen leaves. Water gives an acid, and methanol gives an ester. The swap is the same.",
+          "b": "Not quite. You have the right moment. But which atom of methanol has electrons to give, its carbon or its oxygen?",
+          "c": "Not quite. Nitrogen in that piece has electrons of its own, so it isn’t a target. Look for a carbon that is short of electrons.",
+          "d": "Not quite. This has lost the C=O group. In these swaps, C=O always forms again at the end."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A nucleophile adds to the C=O carbon. Then C=O forms again, and one group is pushed out.",
+    "The group that leaves is usually the one that is the weakest base, and so the most stable by itself.",
+    "If the nucleophile itself leaves most easily, nothing changes overall.",
+    "Acid helps nitrogen to leave by putting H⁺ on it first.",
+    "For any swap, mark the carbon, what arrives and what leaves. Then join what is left."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.acid_derivatives.claim.chloride",
+        "lesson.acid_derivatives.claim.weak_base",
+        "lesson.acid_derivatives.claim.two_steps"
+      ],
+      "question": {
+        "id": "lesson.acid_derivatives.two_ways_to_leave",
+        "scenario": "Ethyl chloroformate has two groups that could leave, both on one C=O carbon: Cl–CO–OCH₂CH₃. It is kept cold.",
+        "prompt": "What does one swap with methylamine, CH₃NH₂, give?",
+        "options": {
+          "a": "CH₃NH–CO–Cl and CH₃CH₂OH",
+          "b": "CH₃CH₂–CO–NHCH₃ and HOCl",
+          "c": "CH₃NH–CO–OCH₂CH₃ and HCl",
+          "d": "CH₃CH₂–NHCH₃, CO₂ and HCl"
+        },
+        "key": "c",
+        "hint": "Draw the carbon just after the nitrogen arrives. Which of the two groups that were there is the weaker base?",
+        "replies": {
+          "a": "Not quite. One group did leave and the other stayed. Compare Cl⁻ with CH₃CH₂O⁻. Which is more stable by itself?",
+          "b": "Not quite. This joins the C=O carbon straight to CH₃CH₂, but there is an oxygen between them. Keep that oxygen in place as you draw.",
+          "c": "Yes. Both Cl and OCH₂CH₃ sit on the same carbon, but Cl⁻ is by far the weaker base, so it goes. The OCH₂CH₃ stays, and the product is half amide, half ester.",
+          "d": "Not quite. Here nitrogen attacks the CH₂ carbon. Like other acid chlorides, this molecule is attacked at its C=O carbon. Start there."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.acid_derivatives.claim.no_group",
+        "lesson.acid_derivatives.claim.methane",
+        "lesson.acid_derivatives.claim.two_steps",
+        "lesson.acid_derivatives.claim.weak_base"
+      ],
+      "question": {
+        "id": "lesson.acid_derivatives.why_acetone_survives",
+        "scenario": "Warm aqueous NaOH splits methyl acetate, CH₃–CO–OCH₃, into acetate and methanol. Acetone, CH₃–CO–CH₃, isn’t split into acetate and methane.",
+        "prompt": "Hydroxide attacks the C=O carbon of both compounds. Why does acetone come out unchanged?",
+        "options": {
+          "a": "Its C=O carbon is rich in electrons, so HO⁻ bounces off",
+          "b": "HO⁻ leaves again, because CH₃⁻ is far too strong a base",
+          "c": "Its CH₃ group leaves, but it comes straight back",
+          "d": "Its intermediate has only three groups, so it is stable"
+        },
+        "key": "b",
+        "hint": "Draw both intermediates. In each, list what could leave, and the acid that each one would come from.",
+        "replies": {
+          "a": "Not quite. The question says that hydroxide does attack, as it does with other ketones. The difference comes after that.",
+          "b": "Yes. CH₄ is an extremely weak acid, so CH₃⁻ is an extremely strong base and doesn’t leave. The only group that can go is the HO⁻ that came in. In the ester, CH₃O⁻ can leave instead.",
+          "c": "Not quite. For that, CH₃ would have to leave with a negative charge. Its acid is methane, with a pKa of about 60. How does that compare with the acids in the table?",
+          "d": "Not quite. Count them: two CH₃ groups, O⁻ and OH. That is four, as in the ester. What matters is how willing each is to leave."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5d.substitution_intermediate",
+    "5d.derivative_reactivity_order",
+    "5d.why_amides_unreactive",
+    "5d.beta_lactam_reactivity"
+  ]
+}
