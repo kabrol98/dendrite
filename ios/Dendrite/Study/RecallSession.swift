@@ -30,9 +30,18 @@ final class RecallSession {
         var entries: [String] = []
         /// The end screen is showing.
         var isOver = false
+        /// How `current` was answered. Saved, so a relaunch shows it again instead of taking a second answer. These can be
+        /// missing from sessions saved earlier.
+        var result: Result?
+        /// How a mix-up differs from the answer.
+        var note: String?
+        /// The saved answer, for a fact.
+        var reviewID: String?
+        /// The card was added to the reviews because of this miss.
+        var wasAdded: Bool?
     }
 
-    enum Result: Equatable {
+    enum Result: Codable, Equatable {
         case right(spelling: String?)
         /// `named` is what the answer stands for, when that says more than the text.
         case wrong(typed: String, named: String?)
@@ -54,6 +63,8 @@ final class RecallSession {
     struct Notice: Equatable {
         let text: String
         let cardID: String
+        /// The answer that Undo makes a miss again.
+        var reviewID: String?
         /// `nil` when Undo takes back "I was right".
         let mark: FactMark?
         /// Where the session was, if the card had not been answered. Undo returns there.
@@ -65,7 +76,7 @@ final class RecallSession {
     let plan: RecallPlan
     private let generation: Int
     private(set) var round: Round { didSet { if round != oldValue { save() } } }
-    private(set) var result: Result?
+    private(set) var result: Result? { get { round.result } set { round.result = newValue } }
     /// The answer of a card the student rates is showing.
     private(set) var isRevealed = false
     /// Asks for another try. Nothing was recorded.
@@ -74,11 +85,8 @@ final class RecallSession {
     private(set) var unclear: Set<Int> = []
     /// Why this card is showing. Set before the answer, which changes the schedule.
     private(set) var reason: String?
-    /// How a mix-up differs from the answer.
-    private(set) var note: String?
+    var note: String? { round.note }
     private(set) var notice: Notice?
-    /// The card was added to the reviews because of the miss on screen.
-    private var wasAdded = false
     /// Changes with every new drawing, so the pad starts blank even when the same card comes back at once.
     private(set) var attempt = 0
     /// What the pad last reported. Saved ink can be missing during the first stroke, or if saving it failed.
@@ -96,7 +104,7 @@ final class RecallSession {
         let today = study.now().localDay.description
         let saved: Round? = study.load("recall.\(scope.rawValue)")
         round = saved ?? Round(day: today)
-        if round.day != today || (round.current != nil && card == nil) { drop() } else { explain() }
+        if round.day != today || (round.current != nil && card == nil) { drop() } else if result == nil { explain() }
     }
 
     private func save() {
@@ -120,18 +128,20 @@ final class RecallSession {
     var title: String { round.topicID.map(plan.name) ?? "Today’s review" }
 
     private func counts(_ id: String) -> Bool { plan.schedule.map { !$0.has(.flagged, id) } ?? true }
+    /// "I know this already". Its answers stay in the score, but it doesn't come back.
+    private func isSkipped(_ id: String) -> Bool { plan.schedule?.has(.known, id) == true }
     private var answered: [Round.Answered] { round.answered.filter { counts($0.id) } }
     /// Cards answered, out of those the session has.
     var done: Int { answered.count }
     var total: Int {
         guard scope == .topic else { return done + (plan.offer?.count ?? 0) }
         let given = Set(round.answered.map(\.id))
-        return round.cards.count { counts($0) && (given.contains($0) || plan.schedule?.has(.known, $0) != true) }
+        return round.cards.count { counts($0) && (given.contains($0) || !isSkipped($0)) }
     }
     var right: Int { answered.count(where: \.isRight) }
-    var missed: [RecallCard] { round.missed.filter(counts).compactMap(study.cards.card) }
-    /// Cards missed the first time.
-    var firstMisses: [RecallCard] { answered.filter { !$0.isRight }.compactMap { study.cards.card($0.id) } }
+    var missed: [RecallCard] { round.missed.filter { counts($0) && !isSkipped($0) }.compactMap(study.cards.card) }
+    /// Cards missed the first time that will come back in the daily review.
+    var firstMisses: [RecallCard] { answered.filter { !$0.isRight }.compactMap { study.cards.card($0.id) }.filter { plan.schedule?.isScheduled($0) != false } }
     var progressText: String { "\(done) of \(total) done" }
     /// For the header of a question.
     var position: String {
@@ -230,14 +240,14 @@ final class RecallSession {
             let current = isInProgress ? round.current : nil
             if scope == .review {
                 // An open answer is kept, and the rest is built again from what is due.
-                round = Round(day: today, current: current, text: round.text, entries: round.entries)
+                round = Round(day: today, current: current, text: round.text, entries: round.entries, result: round.result, note: round.note, reviewID: round.reviewID, wasAdded: round.wasAdded)
                 if current == nil, isOpen { advance() }
             } else {
                 round.day = today
             }
         }
         guard let card, !isInProgress else { return }
-        if card.fact != nil, plan.schedule?.has(.flagged, card.id) == true || plan.schedule?.has(.known, card.id) == true { advance(); return }
+        if card.fact != nil, !counts(card.id) || isSkipped(card.id) { advance(); return }
         // Something due may now go before a new card that hasn't been touched.
         if scope == .review, !round.isRetrying, plan.next != card { advance() } else { explain() }
     }
@@ -252,7 +262,7 @@ final class RecallSession {
         while !round.retries.isEmpty {
             let id = round.retries.removeFirst()
             // At midnight the review's retries become due like any others, and must not come twice.
-            if let next = study.cards.card(id), scope == .topic || plan.schedule?.waitingForRetry.contains(next) == true { show(next); return }
+            if let next = study.cards.card(id), scope == .topic ? counts(id) && !isSkipped(id) : plan.schedule?.waitingForRetry.contains(next) == true { show(next); return }
         }
         if round.isRetrying, scope == .review, let next = plan.next { round.isRetrying = false; show(next); return }
         finish()
@@ -261,7 +271,7 @@ final class RecallSession {
     private var nextCard: RecallCard? {
         guard scope == .topic else { return plan.next }
         let given = Set(round.answered.map(\.id))
-        return round.cards.first { id in !given.contains(id) && counts(id) && plan.schedule?.has(.known, id) != true }.flatMap(study.cards.card)
+        return round.cards.first { id in !given.contains(id) && counts(id) && !isSkipped(id) }.flatMap(study.cards.card)
     }
 
     private func show(_ next: RecallCard) {
@@ -272,7 +282,8 @@ final class RecallSession {
 
     private func clearCard() {
         attempt += 1
-        (result, isRevealed, hint, unclear, note, wasAdded, padHasInk) = (nil, false, nil, [], nil, false, false)
+        (round.result, round.note, round.reviewID, round.wasAdded) = (nil, nil, nil, nil)
+        (isRevealed, hint, unclear, padHasInk) = (false, nil, [], false)
     }
 
     private func clearInk() {
@@ -310,7 +321,7 @@ final class RecallSession {
         }
         let attempt = question.item.grade(.answer(typed), reading: named.answer), isRight = attempt.response.isIndependentSuccess
         guard record(attempt) else { return }
-        note = study.deck.contrast(for: question.aminoAcidID, confusedWith: isRight ? nil : named.aminoAcid.id)
+        round.note = study.deck.contrast(for: question.aminoAcidID, confusedWith: isRight ? nil : named.aminoAcid.id)
         result = isRight ? .right(spelling: named.isExact ? nil : named.answer.lowercased())
             : .wrong(typed: typed, named: "\(named.aminoAcid.name.lowercased()) (\(named.aminoAcid.code1))")
     }
@@ -322,7 +333,7 @@ final class RecallSession {
         case .unclear: ask(Self.unclear(typed) + " Check the spelling. This didn’t count.")
         case .wrong(let other):
             guard record(group.item.grade(.answer(typed), reading: "")) else { return }
-            note = other.flatMap { deck.note(on: group.id, and: $0) }
+            round.note = other.flatMap { deck.note(on: group.id, and: $0) }
             result = .wrong(typed: typed, named: nil)
         case .right(let answer, let isExact):
             guard record(group.item.grade(.answer(typed), reading: answer)) else { return }
@@ -389,7 +400,7 @@ final class RecallSession {
         case .fact(let fact) where fact.typedItem != nil: if record(.shown) { result = .shown }
         case .aminoAcid(let question):
             guard record(question.item.grade(.reveal)) else { return }
-            (note, result) = (study.deck.contrast(for: question.aminoAcidID), .shown)
+            (round.note, result) = (study.deck.contrast(for: question.aminoAcidID), .shown)
         case .group(let group): if record(group.item.grade(.reveal)) { result = .shown }
         case .molecule(let molecule):
             guard let deck = study.groups, record(molecule.item.grade(.reveal)) else { return }
@@ -413,9 +424,9 @@ final class RecallSession {
 
     func next() {
         guard let result else { return }
-        let claimed = result == .claimed ? card?.id : nil
+        let claimed = result == .claimed ? card?.id : nil, reviewID = round.reviewID
         advance()
-        if let claimed { notice = Notice(text: "Counted as right, as your own rating.", cardID: claimed, mark: nil, before: nil) }
+        if let claimed { notice = Notice(text: "Counted as right, as your own rating.", cardID: claimed, reviewID: reviewID, mark: nil, before: nil) }
     }
 
     private var canWrite: Bool { study.generation == generation }
@@ -431,15 +442,13 @@ final class RecallSession {
         let review = FactReview(id: UUID().uuidString, cardID: card.id, response: response, moment: study.now())
         // A miss always comes back, even on a card that was not in the reviews.
         let isRight = response.outcome == .success, isAdded = !isRight && study.schedule?.isScheduled(card) == false
-        let saved = study.writeFacts({
-            try study.store.append(review)
-            if isAdded { try study.store.setMark(.added, card.id, review.moment) }
-        }, then: {
+        let change: MarkChange? = isAdded ? (.added, card.id, review.moment) : nil
+        let saved = study.writeFacts({ try study.store.append(review, with: change) }, then: {
             $0.reviews.append(review)
-            if isAdded { $0.set(.added, card.id, review.moment) }
+            $0.apply(change)
         })
         guard saved else { return false }
-        wasAdded = isAdded
+        (round.reviewID, round.wasAdded) = (review.id, isAdded)
         score(isRight)
         return true
     }
@@ -457,19 +466,17 @@ final class RecallSession {
 
     /// "I was right", after a typed miss. The answer stays as it was typed, and counts as the student's own rating.
     func claim() {
-        guard let card, card.fact != nil, case .wrong = result, canWrite, plan.setClaimed(true, on: card.id) else { return }
-        if wasAdded { _ = study.setMark(.added, card.id, false) }
+        guard let card, let reviewID = round.reviewID, case .wrong = result, canWrite, plan.claim(reviewID, wasAdded: round.wasAdded == true) else { return }
         rescore(card.id, true)
         result = .claimed
     }
 
     /// The answer counts as a miss again.
-    private func takeBackClaim(on cardID: String) {
-        guard canWrite, plan.setClaimed(false, on: cardID) else { return }
-        if let card = study.cards.card(cardID), study.schedule?.isScheduled(card) == false { _ = study.setMark(.added, cardID, true) }
+    private func takeBackClaim(_ reviewID: String?, on cardID: String) {
+        guard canWrite, let reviewID, plan.takeBackClaim(reviewID) else { return }
         rescore(cardID, false)
-        if notice?.cardID == cardID { notice = nil }
-        if result == .claimed, card?.id == cardID { result = .wrong(typed: text.trimmingCharacters(in: .whitespacesAndNewlines), named: nil) } else { refresh() }
+        if notice?.reviewID == reviewID { notice = nil }
+        if result == .claimed, round.reviewID == reviewID { result = .wrong(typed: text.trimmingCharacters(in: .whitespacesAndNewlines), named: nil) } else { refresh() }
     }
 
     private func rescore(_ id: String, _ isRight: Bool) {
@@ -494,7 +501,7 @@ final class RecallSession {
     /// Takes the mark back, and returns to the card if it had not been answered.
     func undo() {
         guard let notice else { return }
-        guard let mark = notice.mark else { takeBackClaim(on: notice.cardID); return }
+        guard let mark = notice.mark else { takeBackClaim(notice.reviewID, on: notice.cardID); return }
         guard canWrite, study.setMark(mark, notice.cardID, false) else { return }
         self.notice = nil
         plan.refresh()
@@ -513,7 +520,7 @@ final class RecallSession {
         let next = RecallAction(title: "Next", isPrimary: true, isDefault: true) { self.next() }
         switch result {
         case .wrong where card.fact != nil: return [next, RecallAction(title: "I was right", hint: "Counts this answer as right, as your own rating.") { self.claim() }]
-        case .claimed: return [next, RecallAction(title: "Undo “I was right”", icon: "arrow.uturn.backward") { self.takeBackClaim(on: card.id) }]
+        case .claimed: return [next, RecallAction(title: "Undo “I was right”", icon: "arrow.uturn.backward") { self.takeBackClaim(self.round.reviewID, on: card.id) }]
         case .some: return [next]
         case nil: break
         }
@@ -540,15 +547,15 @@ final class RecallSession {
 }
 
 /// How a list of groups compares with what is in the molecule.
-struct MoleculeAnswer: Equatable {
-    struct Part: Equatable, Identifiable {
+struct MoleculeAnswer: Codable, Equatable {
+    struct Part: Codable, Equatable, Identifiable {
         /// The group.
         let id, name: String
         let isFound: Bool
         /// How many times it occurs.
         let count: Int
     }
-    struct Extra: Equatable, Identifiable { let id, text: String; var note: String? }
+    struct Extra: Codable, Equatable, Identifiable { let id, text: String; var note: String? }
 
     let isRight, wasShown: Bool
     let parts: [Part]

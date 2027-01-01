@@ -69,6 +69,19 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Se
         }
     }
 
+    /// Otherwise trying again would save the answer twice.
+    @Test func anAnswerAndItsMarkAreSavedTogetherOrNotAtAll() throws {
+        let file = try TemporaryDatabase(), store = try SQLiteStudyStore(path: file.path)
+        try store.append(review("c1", missed, noon(7), id: "f1"), with: (.added, "c1", noon(7)))
+        try store.setClaimed(true, "f1", with: (.added, "c1", nil))
+        #expect(try store.facts().marks.isEmpty && store.facts().reviews.map(\.response) == [.claimed("no")])
+        let before = try store.facts()
+        try store.database.write { try $0.execute(sql: "CREATE TRIGGER full BEFORE INSERT ON fact_marks BEGIN SELECT RAISE(ABORT, 'full'); END") }
+        #expect(throws: (any Error).self) { try store.append(review("c2", missed, noon(8), id: "f2"), with: (.added, "c2", noon(8))) }
+        #expect(throws: (any Error).self) { try store.setClaimed(false, "f1", with: (.added, "c1", noon(8))) }
+        #expect(try store.facts() == before)
+    }
+
     /// The update from the version with the question bank only adds tables.
     @Test func theMigrationKeepsVersion4() throws {
         let file = try TemporaryDatabase()

@@ -43,6 +43,9 @@ public enum FactMark: String, CaseIterable, Hashable, Sendable {
     case flagged
 }
 
+/// Sets a mark, or removes it when `at` is `nil`.
+public typealias MarkChange = (mark: FactMark, cardID: String, at: StudyMoment?)
+
 /// Everything stored about the fact cards. The cards themselves ship with the app and are not stored.
 public struct FactRecord: Hashable, Sendable {
     /// In the order they were given. Some can be for cards this version does not have.
@@ -59,6 +62,8 @@ public struct FactRecord: Hashable, Sendable {
         marks[mark, default: [:]][cardID] = moment
         if marks[mark]?.isEmpty == true { marks[mark] = nil }
     }
+
+    public mutating func apply(_ change: MarkChange?) { if let change { set(change.mark, change.cardID, change.at) } }
 
     /// Changes how a typed miss counts, or takes that back. False if there is no such answer.
     public mutating func setClaimed(_ isClaimed: Bool, _ reviewID: String) -> Bool {

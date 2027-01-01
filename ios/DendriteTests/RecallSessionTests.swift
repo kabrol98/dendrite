@@ -101,6 +101,107 @@ import Testing
         #expect(models(study).plan.offer?.due.contains(card.id) == true)
     }
 
+    /// A typed fact outside the reviews, and a topic session that has reached it.
+    private func extraFact(_ study: StudyModel, _ models: ScreenModels) throws -> (RecallCard, RecallSession) {
+        let fact = try #require(study.factCards?.cards.first { !$0.isCore && !$0.wasCore && $0.typedItem != nil })
+        let card = try #require(study.cards.card(fact.id)), session = models.session
+        session.start(topicID: fact.topicID, .facts, length: 100)
+        for _ in 0..<100 where session.card != card { session.mark(.known) }
+        #expect(session.card == card && study.schedule?.isScheduled(card) == false)
+        return (card, session)
+    }
+    private func miss(_ session: RecallSession) { session.text = "banana"; session.check(); #expect(session.result?.isRight == false) }
+
+    @Test func aRelaunchShowsTheAnswerInsteadOfTakingAnother() throws {
+        let study = try study(), (card, session) = try extraFact(study, models(study))
+        miss(session)
+        let result = session.result, again = try self.study(), next = models(again).session
+        #expect(next.card == card && next.result == result && next.isPaused && next.actions.map(\.title) == ["Next", "I was right"])
+        next.text = "apple"
+        next.check()
+        next.reveal()
+        #expect(try again.store.facts().reviews.count == 1)
+        // It still knows which answer this was, and that it added the card.
+        next.text = "banana"
+        next.claim()
+        #expect(again.schedule?.isScheduled(card) == false)
+        #expect(try again.store.facts().reviews.map(\.response) == [.claimed("banana")])
+        next.next()
+        #expect(next.card != card && next.result == nil)
+    }
+
+    @Test func aRelaunchKeepsTheAnswerToAMolecule() throws {
+        let session = topicSession(try study(), .find, topicID: groupsTopic)
+        session.answer()
+        let study = try study(), next = models(study).session
+        #expect(next.result == session.result && next.result != nil)
+        next.check()
+        #expect(study.history.entries.count == 1)
+    }
+
+    /// Saved before answers were kept with the session.
+    @Test func aSessionSavedEarlierStillOpens() throws {
+        let study = try study(), session = topicSession(study, .name, topicID: groupsTopic, length: 5)
+        let data = try #require(try study.store.setting("recall.topic"))
+        let keys = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any]).keys
+        #expect(Set(keys).isDisjoint(with: ["result", "note", "reviewID", "wasAdded"]))
+        #expect(models(try self.study()).session.card == session.card)
+    }
+
+    @Test func iWasRightChangesTheAnswerOnScreenAndNoLaterOne() throws {
+        let study = try study(), (card, session) = try extraFact(study, models(study))
+        miss(session)
+        // The same card, missed again in the other session.
+        let later = FactReview(id: "later", cardID: card.id, response: .typed("pear", isRight: false), moment: clock.now)
+        #expect(study.writeFacts({ try study.store.append(later) }, then: { $0.reviews.append(later) }))
+        session.claim()
+        #expect(session.result == .claimed)
+        #expect(try study.store.facts().reviews.map(\.response) == [.claimed("banana"), .typed("pear", isRight: false)])
+        #expect(study.schedule?.isScheduled(card) == true, "the later miss still comes back")
+        session.next()
+        session.undo()
+        #expect(try study.store.facts().reviews.map(\.response) == [.typed("banana", isRight: false), .typed("pear", isRight: false)])
+        #expect(try study.store.facts() == study.schedule?.record)
+    }
+
+    @Test func aMissThatCannotJoinTheReviewsIsNotSaved() throws {
+        let study = try study(), (card, session) = try extraFact(study, models(study))
+        func run(_ sql: String) {
+            var database: OpaquePointer?
+            #expect(sqlite3_open(folder.appending(path: "study.sqlite").path(percentEncoded: false), &database) == SQLITE_OK)
+            #expect(sqlite3_exec(database, sql, nil, nil, nil) == SQLITE_OK)
+            sqlite3_close(database)
+        }
+        run("CREATE TRIGGER full BEFORE INSERT ON fact_marks BEGIN SELECT RAISE(ABORT, 'full'); END")
+        session.text = "banana"
+        session.check()
+        #expect(study.saveFailed && session.result == nil && !session.hasAnswers)
+        #expect(try study.store.facts().reviews.isEmpty)
+        run("DROP TRIGGER full")
+        miss(session)
+        #expect(try study.store.facts().reviews.count == 1 && study.schedule?.isScheduled(card) == true)
+    }
+
+    @Test func undoingIWasRightFromBrowseReturnsTheCardToTheReviews() throws {
+        let study = try study(), models = models(study), (card, session) = try extraFact(study, models)
+        miss(session)
+        session.claim()
+        #expect(study.schedule?.isScheduled(card) == false)
+        let fact = try #require(card.fact)
+        try #require(models.plan.listActions(fact).first { $0.title == "Undo “I was right”" }).run()
+        #expect(study.schedule?.isScheduled(card) == true && study.schedule?.waitingForRetry == [card])
+        #expect(try study.store.facts() == study.schedule?.record)
+    }
+
+    @Test func aMissSkippedAfterwardsIsNeitherRetriedNorPromised() throws {
+        let study = try study(), (_, session) = try extraFact(study, models(study))
+        miss(session)
+        session.mark(.known)
+        #expect(session.firstMisses.isEmpty && session.retryCount == 0 && session.done == 1 && session.right == 0)
+        session.undo()
+        #expect(session.firstMisses.count == 1 && session.retryCount == 1)
+    }
+
     @Test func aRightAnswerToASecondaryGroupAddsItToTheReviews() throws {
         let study = try study(), group = try #require(study.groups?.groups.first { !$0.isCore })
         study.record(group.item.grade(.answer(group.name), reading: group.name), topicID: groupsTopic)
@@ -337,6 +438,24 @@ import Testing
         #expect(try study.store.messages(in: "topic.enzymes").isEmpty)
     }
 
+    /// A screenshot can take a while to load, as from iCloud. One she no longer wants must not come back, or be sent.
+    @Test func aScreenshotStillLoadingIsDroppedOnceItIsNotWanted() async throws {
+        let study = try study(), chat = TopicChat(topicID: "enzymes", topic: "Enzymes", study: study, service: service)
+        let lesson = TutorModel(study: study, service: service), (old, new) = (Data([1]), Data([2]))
+        #expect(await chat.attach { old } && chat.screenshot == old)
+        #expect(await chat.attach { chat.clear(); return new } && chat.screenshot == nil, "cleared")
+        #expect(await lesson.attach { lesson.startAgain(); return new } && lesson.screenshot == nil, "started again")
+        chat.screenshot = old
+        #expect(await chat.attach { chat.screenshot = nil; return new } && chat.screenshot == nil, "removed")
+        #expect(await chat.attach { _ = await chat.attach { new }; return old } && chat.screenshot == new, "replaced")
+        chat.screenshot = nil
+        #expect(await !chat.attach { nil }, "not readable")
+        // A reply to a question without one leaves an image that is still loading alone.
+        let isRead = await chat.attach { chat.draft = "Hello"; chat.send(); await chat.task?.value; return new }
+        #expect(isRead && chat.screenshot == new && service.prompts.last?.jpeg == nil)
+        #expect(await chat.attach { study.eraseEverything(); return old } && chat.screenshot == new, "erased")
+    }
+
     @Test func lessonsAreListedOnlyForTopicsThatHaveOne() {
         #expect(TopicLessons.on("enzymes").isEmpty)
         for lesson in Lesson.allCases { #expect(TopicLessons.on(lesson.topicID).contains(lesson)) }
@@ -345,7 +464,7 @@ import Testing
     // MARK: Finding a topic
 
     @Test func searchFindsTopicsByWhatIsInThem() throws {
-        let catalog = TopicCatalog(study: try study())
+        let catalog = try catalog(study())
         for (text, topic) in [("ester", groupsID), ("aspirin", groupsID), ("lysine", AminoAcidDeck.topicID), ("Functional", groupsID)] {
             #expect(catalog.search(text).contains { $0.id == topic }, "\(text)")
         }
@@ -355,12 +474,37 @@ import Testing
         #expect(catalog.topics.count == 140 && Subject.allCases.map { catalog.topics(in: $0).count }.reduce(0, +) == 140)
     }
     private var groupsID: String { FunctionalGroupDeck.topicID }
+    private func catalog(_ study: StudyModel) -> TopicCatalog { TopicCatalog(study: study, practice: PracticeModel(study: study)) }
+
+    @Test func searchNamesTheFirstNarrowerTopicThatMatches() throws {
+        let study = try study(), catalog = catalog(study), syllabus = try #require(study.factCards?.syllabus)
+        var reasons = 0
+        for text in ["a", "ion", "cell", "DNA"] {
+            for found in catalog.search(text) where found.topic.name.localizedCaseInsensitiveContains(text) == false && ![groupsID, AminoAcidDeck.topicID].contains(found.id) {
+                let narrower = syllabus.topics.first { $0.parentID != nil && syllabus.broadTopic(of: $0.id)?.id == found.id && $0.name.localizedCaseInsensitiveContains(text) }
+                #expect(found.reason == narrower.map { "Includes \($0.name.lowercasedFirst)" }, "\(text): \(found.topic.name)")
+                reasons += found.reason == nil ? 0 : 1
+            }
+        }
+        #expect(reasons > 10)
+    }
+
+    @Test func tutorListsCountTheQuestionsThereAreNow() throws {
+        let study = try study(), practice = PracticeModel(study: study), catalog = TopicCatalog(study: study, practice: practice)
+        let (topic, count) = try #require(practice.bank.counts.first { $0.value > 1 })
+        #expect(catalog.tutorDetail(topic).hasPrefix(TopicCatalog.items(count, "question")))
+        let question = try #require(practice.bank.questions.first { $0.topicID == topic })
+        practice.hide(question.id)
+        #expect(catalog.tutorDetail(topic).hasPrefix(TopicCatalog.items(count - 1, "question")))
+        practice.bank.questions.filter { $0.topicID == topic }.map(\.id).forEach(practice.hide)
+        #expect(!catalog.tutorDetail(topic).contains("question"))
+    }
 
     @Test func recentTopicsAreRememberedLatestFirst() throws {
-        let study = try study(), catalog = TopicCatalog(study: study), groups = try #require(catalog.topic(groupsID))
+        let study = try study(), catalog = catalog(study), groups = try #require(catalog.topic(groupsID))
         #expect(catalog.suggested(2).map(\.id) == [groupsID, AminoAcidDeck.topicID] && catalog.isNew(groups))
         ["enzymes", groupsID, "enzymes", "unknown"].forEach(catalog.opened)
-        #expect(TopicCatalog(study: study).recent(5).map(\.id) == ["enzymes", groupsID])
+        #expect(self.catalog(study).recent(5).map(\.id) == ["enzymes", groupsID])
         #expect(!catalog.isNew(groups) && catalog.suggested(3, except: "enzymes").first?.id == groupsID)
     }
 

@@ -9,9 +9,9 @@ The [syllabus cards](../../curriculum/cards/README.md), in [one daily review](..
 | Scheduled | Core cards, any other card the student adds, and [cards that left the core](../../curriculum/cards/README.md#format) after the student started them. The rest can be browsed by topic. |
 | Typed cards | Right when due: back after 1, 3, 7, 14, then every 30 days. Wrong or shown: after 3 other cards, then the next day. |
 | Cards the student rates | The [drawing rule](../learning.md#self-rated-drawings). Ratings never count as typed answers or towards a milestone. |
-| I was right | After a typed miss. The answer then counts as the student's own "Got it", never as a typed success. |
+| I was right | After a typed miss. It changes only the answer on screen, even if the card was answered again since. The answer then counts as the student's own "Got it", never as a typed success. |
 | Order | Due cards, then cards she added, then new core cards, in [this order](../learning.md#daily-load). |
-| I know this already | Stops scheduling the card. Its results stay. |
+| I know this already | Stops scheduling the card, and leaves it out of the session’s retries. Its results stay. |
 | Looks wrong | Hides the card and leaves it out of every result. |
 | Undo | In the notice, or later from Hidden and skipped. The card returns to where it was. "I was right" can be undone later from Browse cards. |
 

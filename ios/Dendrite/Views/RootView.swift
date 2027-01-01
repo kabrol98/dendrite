@@ -9,7 +9,7 @@ import SwiftUI
     lazy var operons = TutorModel(.operons, study: study, service: account)
     /// Both lessons, in order.
     var lessons: [TutorModel] { [tutor, operons] }
-    lazy var catalog = TopicCatalog(study: study)
+    lazy var catalog = TopicCatalog(study: study, practice: practice)
     lazy var exams = ExamPlanModel(study: study, sessions: practice)
     lazy var practice = PracticeModel(study: study)
     lazy var plan = RecallPlan(study: study, exams: exams)
