@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.hormone_action",
+  "category": "3A",
+  "topic": "hormone_action",
+  "title": "Ask whether it dissolves, not what it's made of",
+  "minutes": 8,
+  "goal": "Use one property of a hormone to predict how it is stored, how it travels, where it acts and how fast.",
+  "mix_up": "Sorting hormones by what they are made from. What matters most is whether the finished hormone dissolves better in water or in fat.",
+  "conventions": [
+    "These are patterns, not laws. Some steroids also have fast effects through the cell surface, and surface receptors can also change genes.",
+    "Thyroid hormones are an exception about storage: the thyroid keeps a large supply, attached to a protein."
+  ],
+  "sources": [
+    {
+      "id": "os_ap_17_2",
+      "title": "Anatomy and Physiology 2e, 17.2 Hormones",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones"
+    },
+    {
+      "id": "os_bio_37_2",
+      "title": "Biology 2e, 37.2 How Hormones Work",
+      "url": "https://openstax.org/books/biology-2e/pages/37-2-how-hormones-work"
+    },
+    {
+      "id": "lt_h",
+      "title": "Human Physiology: A Student's Open Path, 7.2 Classes of Hormones (LibreTexts)",
+      "url": "https://bio.libretexts.org/Workbench/Human_Physiology:_A_Students_Open_Path_to_Understanding_the_Body/07:_The_Endocrine_System/7.02:_Classes_of_HormonesStructure_Determines_Function"
+    },
+    {
+      "id": "wp_sh",
+      "title": "Steroid hormone (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Steroid_hormone"
+    },
+    {
+      "id": "os_bio_37_1",
+      "title": "Biology 2e, 37.1 Types of Hormones",
+      "url": "https://openstax.org/books/biology-2e/pages/37-1-types-of-hormones"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.hormone_action.claim.made_from",
+      "text": "Hormones made from one amino acid can be very different. Epinephrine is water-soluble and acts at the cell surface. Thyroid hormones are lipid-soluble and act inside the cell.",
+      "sources": [
+        "os_ap_17_2"
+      ]
+    },
+    {
+      "id": "lesson.hormone_action.claim.membrane",
+      "text": "Water-soluble hormones can't diffuse through the membrane and bind receptors on the surface. Steroids can, and they bind receptors inside.",
+      "sources": [
+        "os_ap_17_2",
+        "os_bio_37_2"
+      ]
+    },
+    {
+      "id": "lesson.hormone_action.claim.carrier",
+      "text": "Lipid-soluble hormones travel in blood mostly bound to carrier proteins, and come off the carrier before they enter a cell.",
+      "sources": [
+        "os_ap_17_2",
+        "os_bio_37_2"
+      ]
+    },
+    {
+      "id": "lesson.hormone_action.claim.free",
+      "text": "Only the free, unbound part of a hormone in blood is available to cells at any moment. If there is more carrier, the total can rise while the free part stays the same.",
+      "sources": [
+        "lt_h",
+        "wp_sh"
+      ]
+    },
+    {
+      "id": "lesson.hormone_action.claim.stored",
+      "text": "Peptide hormones are made ahead and stored in vesicles. They leave when the vesicles fuse with the membrane.",
+      "sources": [
+        "os_bio_37_1",
+        "lt_h"
+      ]
+    },
+    {
+      "id": "lesson.hormone_action.claim.not_stored",
+      "text": "Steroids can't be held in vesicles well, because they pass through membranes. They are made when needed and diffuse out.",
+      "sources": [
+        "os_bio_37_2",
+        "lt_h"
+      ]
+    },
+    {
+      "id": "lesson.hormone_action.claim.speed",
+      "text": "Surface receptors can change proteins that are already in the cell, which is fast. Receptors inside change which proteins are made, which takes longer to start and can outlast the hormone.",
+      "sources": [
+        "lt_h",
+        "wp_sh",
+        "os_bio_37_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The starting material can mislead you",
+      "teach": [
+        "Epinephrine and thyroid hormone are both made from the same amino acid. Yet epinephrine dissolves well in water, and thyroid hormone doesn't. So they behave in quite different ways.",
+        "The inside of a cell membrane is oily. Something that dissolves well in water can't pass through it unaided, so its receptor has to be on the outside of the cell. Something that dissolves well in fat can get in, by itself or with the help of a carrier in the membrane, and its receptor is usually inside."
+      ],
+      "claims": [
+        "lesson.hormone_action.claim.made_from",
+        "lesson.hormone_action.claim.membrane"
+      ],
+      "question": {
+        "id": "lesson.hormone_action.new_amine",
+        "prompt": "Scientists find a new hormone and show that a gland makes it from a single amino acid. What does this tell them about where its receptor is?",
+        "options": {
+          "a": "It is on the cell surface, because amino acids dissolve in water",
+          "b": "It is inside the cell, because a single amino acid is small",
+          "c": "It is on the cell surface, because proteins are made of amino acids",
+          "d": "Not much yet, until they know how well the hormone dissolves in fat"
+        },
+        "key": "d",
+        "hint": "Compare the two hormones in the text. They share a starting material. Do they share a receptor site?",
+        "replies": {
+          "a": "Not quite. The starting amino acid may. But the gland changes it. Think of thyroid hormone: is its receptor on the surface?",
+          "b": "Not quite. Being small helps only a little if the molecule can't mix with the oily middle of the membrane. What else do they need to know?",
+          "c": "Not quite. A protein hormone is a long chain of them. This one comes from just one. Two hormones of this kind were compared above. Did they act in the same place?",
+          "d": "Yes. Hormones made from a single amino acid can go either way. How the finished molecule dissolves tells you far more than what it came from."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "A ride in the blood",
+      "teach": [
+        "Blood is mostly water. So a hormone that dissolves poorly in water travels mostly bound to carrier proteins. At any moment only a small part is free, and only the free part can leave the blood and enter cells.",
+        "So the total amount in the blood can mislead you. To judge the effect of a hormone that is carried this way, work out the free amount."
+      ],
+      "worked_example": [
+        "A steroid hormone has a total level of 200 units in someone's blood, and 95% of it is bound. How much can act on cells?",
+        "Free share: 100% − 95% = 5%.",
+        "Free amount: 5% of 200 = 10 units.",
+        "So cells respond to 10 units, not 200. The rest is a reserve that replaces free hormone as it is used."
+      ],
+      "claims": [
+        "lesson.hormone_action.claim.carrier",
+        "lesson.hormone_action.claim.free"
+      ],
+      "question": {
+        "id": "lesson.hormone_action.more_carrier",
+        "prompt": "Later, the same person's liver makes more carrier protein. Now the total is 400 units and 97.5% is bound. How strong should the hormone's effect be, compared with before?",
+        "options": {
+          "a": "About the same",
+          "b": "About twice as strong",
+          "c": "About half as strong",
+          "d": "About four times as strong"
+        },
+        "key": "a",
+        "hint": "Find the free part first: 100% minus the bound share. Then take that share of the total.",
+        "replies": {
+          "a": "Yes. 97.5% bound leaves 2.5% free, and 2.5% of 400 is 10 units. That is the same free amount as before, so cells get the same signal although the blood test shows twice as much.",
+          "b": "Not quite. The total did double. But can the bound part get into cells? Work out how much is free now.",
+          "c": "Not quite. The free share did fall by half, from 5% to 2.5%. But it is a share of a larger total. Work out the amount in units.",
+          "d": "Not quite. This may come from combining the two changes the wrong way. Find the free amount: what is 2.5% of 400?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Made ahead, or made to order",
+      "teach": [
+        "The same property decides how a gland keeps its hormone. Inside a cell, hormones are stored in vesicles, which are small bags made of membrane. A hormone that can't cross a membrane stays in the bag until the vesicle fuses with the cell's surface.",
+        "Look at the two kinds of gland cell below, and ask what each one had ready when its signal came."
+      ],
+      "claims": [
+        "lesson.hormone_action.claim.stored",
+        "lesson.hormone_action.claim.not_stored"
+      ],
+      "question": {
+        "id": "lesson.hormone_action.which_cell_makes_steroid",
+        "scenario": "Two kinds of gland cell are kept in dishes. Each gets its normal signal at time 0. The numbers are units of hormone.",
+        "table": {
+          "columns": [
+            "What was measured",
+            "Cell X",
+            "Cell Y"
+          ],
+          "rows": [
+            [
+              "Stored before the signal",
+              "100",
+              "1"
+            ],
+            [
+              "Released after 5 minutes",
+              "60",
+              "1"
+            ],
+            [
+              "Released after 2 hours",
+              "75",
+              "70"
+            ]
+          ]
+        },
+        "prompt": "One kind of cell makes a steroid and the other makes a peptide. Which is which?",
+        "options": {
+          "a": "X makes the steroid, because it releases its hormone so quickly",
+          "b": "Y makes the steroid, because it had almost none stored",
+          "c": "X makes the steroid, because steroids are stored in vesicles",
+          "d": "Y makes the steroid, because it releases more hormone in the end"
+        },
+        "key": "b",
+        "hint": "Which kind of hormone can't be kept inside a bag made of membrane?",
+        "replies": {
+          "a": "Not quite. Crossing membranes easily might sound fast. But how could X have so much of it stored before the signal?",
+          "b": "Yes. A steroid would leak out through the membrane of any vesicle, so Y makes it when the signal comes and it diffuses out. X had a peptide packed and ready, so most of it left within minutes.",
+          "c": "Not quite. What is a vesicle made of? Could a steroid be kept inside one?",
+          "d": "Not quite. Check the totals at two hours. They are close, and the amount wouldn't settle it anyway. Look at what was there before the signal."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Fast and short, or slow and lasting",
+      "teach": [
+        "A receptor on the surface can switch on signals that change proteins the cell already has. That can take seconds or minutes. When the hormone is gone, enzymes undo the changes, often quickly.",
+        "A receptor inside the cell usually changes which genes are used. The cell then has to make RNA and new protein before anything is different. So the effect starts late. It also doesn't depend only on how long the hormone is there."
+      ],
+      "claims": [
+        "lesson.hormone_action.claim.speed",
+        "lesson.hormone_action.claim.membrane"
+      ],
+      "question": {
+        "id": "lesson.hormone_action.gone_but_working",
+        "prompt": "A steroid hormone has almost disappeared from an animal's blood 6 hours after one dose. Its effect is strongest at 12 hours and is still there on the next day. What best explains this?",
+        "options": {
+          "a": "The steroid stays on its surface receptors after it leaves the blood",
+          "b": "The cells store the steroid in vesicles and release it again later",
+          "c": "The proteins that the steroid caused to be made are still there",
+          "d": "The steroid that is left in the blood acts more strongly with time"
+        },
+        "key": "c",
+        "hint": "What do cells have at 12 hours that they didn't have before the dose?",
+        "replies": {
+          "a": "Not quite. The main receptors for steroids aren't on the surface. What do they change once the hormone has bound?",
+          "b": "Not quite. A steroid can't easily be held in a vesicle. What else could still be in the cells when the steroid is gone?",
+          "c": "Yes. It took time to build them up, which is why the effect came late. They last until the cell breaks them down, so the effect outlives the hormone.",
+          "d": "Not quite. With less hormone in the blood, you would expect a weaker signal. What did the early signal leave behind in the cells?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Ask first whether the finished hormone dissolves better in water or in fat. What it was made from can mislead you.",
+    "Water-soluble: often stored in vesicles, travels freely, acts at the surface, can act within seconds.",
+    "Lipid-soluble: travels on carrier proteins and usually acts inside the cell, on genes. Steroids are made when needed.",
+    "For a hormone that is carried, the free amount matters, not the total."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.hormone_action.claim.membrane",
+        "lesson.hormone_action.claim.carrier"
+      ],
+      "question": {
+        "id": "lesson.hormone_action.charged_steroid",
+        "prompt": "Chemists attach several charged groups to a steroid hormone. The new molecule still fits the steroid's receptor in a test tube. What should happen in an animal?",
+        "options": {
+          "a": "It needs more carrier protein, and it enters cells more easily",
+          "b": "It needs more carrier protein, and it hardly enters cells",
+          "c": "It needs less carrier protein, and it enters cells more easily",
+          "d": "It needs less carrier protein, and it hardly enters cells"
+        },
+        "key": "d",
+        "hint": "Do charged groups make a molecule mix better with water or with fat? Use that twice, once for blood and once for the membrane.",
+        "replies": {
+          "a": "Not quite. Charged groups mix well with water. Would that make carriers more necessary or less? And what about an oily membrane?",
+          "b": "Not quite. The second half is right. Now think about blood. Does a molecule with charged groups need help to dissolve in it?",
+          "c": "Not quite. The first half is right. But the middle of a membrane is oily. How do charged groups get through that?",
+          "d": "Yes. The charges help it dissolve in blood and keep it out of the membrane. Its receptor is inside, so it has little effect even though it would fit. One change in solubility alters several things at once."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.hormone_action.claim.stored",
+        "lesson.hormone_action.claim.not_stored"
+      ],
+      "question": {
+        "id": "lesson.hormone_action.no_vesicle_fusion",
+        "prompt": "A toxin stops vesicles from fusing with the cell membrane. It is added to dishes of insulin-making cells and testosterone-making cells. Then each dish gets its usual signal. What happens?",
+        "options": {
+          "a": "Only insulin release stops, because testosterone doesn't need vesicles",
+          "b": "Only testosterone release stops, because insulin can diffuse out",
+          "c": "Release of both hormones stops, because all glands use vesicles",
+          "d": "Release of both hormones goes on, because both can leave by diffusion"
+        },
+        "key": "a",
+        "hint": "For each hormone, decide whether it can cross a membrane without help.",
+        "replies": {
+          "a": "Yes. Insulin is a peptide and can leave only when its vesicles fuse. Testosterone is a steroid and diffuses out through the membrane as it is made.",
+          "b": "Not quite. Insulin is a peptide made of many amino acids. Can it pass through a membrane by itself?",
+          "c": "Not quite. Many glands do. But could a vesicle hold on to a hormone that passes through membranes?",
+          "d": "Not quite. That works for one of them. Which one dissolves well in fat?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "3a.peptide_vs_steroid_receptors",
+    "3a.steroid_transport",
+    "3a.catecholamine_amino_acid",
+    "3a.thyroid_hormone_receptor",
+    "3a.camp_enzyme",
+    "3a.camp_target",
+    "3a.camp_breakdown_enzyme",
+    "3a.fewer_receptors_term"
+  ]
+}
