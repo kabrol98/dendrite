@@ -77,8 +77,12 @@ indirect enum Formula: Hashable, Sendable {
 
     private func text(_ write: (String) -> String, above strength: Int) -> String {
         let text = text(write)
-        // "−2", "3 × 10⁸" or "P₁ − P₂" is one value, but reads as an operation.
-        let isCompound = if case .symbol = self { strength > 1 && (text.hasPrefix("−") || [" − ", " × ", " / "].contains(where: text.contains) || (strength > 4 && text.contains(" "))) } else { false }
+        // "−2", "3 × 10⁸" or "P₁ − P₂" is one value, but reads as an operation. And 10⁻⁵ squared would read as 10⁻⁵².
+        let isRaised = text.last.map { "⁰¹²³⁴⁵⁶⁷⁸⁹".contains($0) } ?? false
+        let isCompound = switch self {
+        case .number, .symbol: strength > 1 && (text.hasPrefix("−") || [" − ", " × ", " / "].contains(where: text.contains) || (strength > 4 && (text.contains(" ") || isRaised)))
+        default: false
+        }
         return self.strength < strength || isCompound ? "(" + text + ")" : text
     }
 

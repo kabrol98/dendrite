@@ -59,6 +59,47 @@ func loadEquations() throws -> EquationDeck { try EquationDeck(curriculumFile("e
         }
     }
 
+    /// What a step says, read as a reader would: "10⁻⁵²" is ten to the minus fifty-two.
+    private func worth(_ text: String, _ values: [String: Double] = [:]) -> Double? {
+        var out = "", isRaised = false
+        for character in text {
+            let place = Array("⁰¹²³⁴⁵⁶⁷⁸⁹⁻").firstIndex(of: character)
+            if (place != nil) != isRaised { out += isRaised ? ")" : "^("; isRaised.toggle() }
+            out.append(place.map { Array("0123456789-")[$0] } ?? character)
+        }
+        if isRaised { out += ")" }
+        for (old, new) in [("−", "-"), ("×", "*"), ("√", "sqrt"), (",", "")] { out = out.replacing(old, with: new) }
+        return Formula(out)?.value(values)
+    }
+
+    /// The steps as written give the answer, so no parentheses are missing.
+    @Test func everyWorkedStepIsTrueAsWritten() throws {
+        for equation in deck.equations {
+            // Letters that can be read back, the longest symbols first.
+            let symbols = (equation.variables.map { ($0.id, $0.symbol) } + equation.constants.map { ($0.id, $0.symbol) }).sorted { $0.1.count > $1.1.count }
+            for unknown in equation.unknowns {
+                var random = SeededRandom(seed: 13)
+                for _ in 0..<100 {
+                    let problem = try #require(deck.problem(for: equation, unknown: unknown, using: &random))
+                    var used = Dictionary(uniqueKeysWithValues: equation.constants.map { ($0.id, $0.value) })
+                    for given in problem.givens { used[given.id] = given.variable.unit.converted(given.value) }
+                    for step in problem.steps where [.rearrange, .substitute].contains(step.kind) {
+                        var text = String(step.text.split(separator: " = ", maxSplits: 1)[1]), values: [String: Double] = [:]
+                        if step.kind == .rearrange {
+                            for (index, symbol) in symbols.enumerated() {
+                                let letter = String(UnicodeScalar(0xAC00 + index)!)
+                                text = text.replacing(symbol.1, with: letter)
+                                values[letter] = used[symbol.0]
+                            }
+                        }
+                        let result = try #require(worth(text, values), "\(equation.id), \(unknown): \(step.text)")
+                        #expect(problem.answer.accepts(problem.unknown.unit.shown(result)), "\(equation.id), \(unknown): \(step.text) is \(result), not \(problem.answer.text)")
+                    }
+                }
+            }
+        }
+    }
+
     /// Only pairs with a total that is exact as shown.
     @Test func capacitorsInSeriesHaveACleanTotal() throws {
         let equation = try #require(deck.equation("eq.capacitors_series"))
@@ -135,6 +176,55 @@ func loadEquations() throws -> EquationDeck { try EquationDeck(curriculumFile("e
     @Test(arguments: ["", " ", "three", "3,5", "3 10^8", "x10^8", "e8", "3e8 m/s", "3e8 N", "3e", "3 × 10", "1,00,000", "3e8 3e8", "--3e8", "3e999", "1/3", "."])
     func whatIsNotANumberInThisUnitAsksAgain(_ text: String) { #expect(force.read(text) == .unclear) }
 
+    /// A keyboard in another language, or pasted text.
+    @Test(arguments: [("٣", 3.0), ("1e٣", 1_000), ("٣ × 10^٨", 3e8), ("１２", 12), ("१.५", 1.5)])
+    func digitsOfOtherScriptsAreRead(_ text: String, _ value: Double) { #expect(NumberAnswer(value: value, unit: "").read(text) == .right) }
+
+    @Test(arguments: ["3\u{FE0F}\u{20E3}", "1e3\u{FE0F}\u{20E3}", "3\u{301}", "½", "三", "Ⅷ", "1e²", "٣,٣"])
+    func oddDigitsNeverCrash(_ text: String) { #expect(NumberAnswer(value: 7, unit: "").read(text) != .right) }
+
+    /// Every unknown, typed each way a student might.
+    @Test func everyAnswerCanBeTypedInEveryForm() throws {
+        for equation in deck.equations {
+            for unknown in equation.unknowns {
+                var random = SeededRandom(seed: 11)
+                for _ in 0..<8 {
+                    let answer = try #require(deck.problem(for: equation, unknown: unknown, using: &random)).answer, value = NumberText.rounded(answer.value, digits: 3)
+                    let power = NumberText.exponent(value), lead = NumberText.string(value / pow(10, Double(power)))
+                    let plain = NSDecimalNumber(string: String(format: "%.2e", value)).decimalValue.description
+                    #expect(!plain.contains("e") && Double(plain) == value)
+                    let forms = [plain, String(value), "\(lead)e\(power)", "\(lead)E\(power)", "\(lead) x 10^\(power)", "\(lead) × 10^(\(power))", "\(lead) × 10\(NumberText.raised(power))"]
+                    for form in forms { for text in [form, form + answer.unit, form + " " + answer.unit] { #expect(answer.read(text) == .right, "\(equation.id), \(unknown): \(text)") } }
+                }
+            }
+        }
+    }
+
+    private static let units: [(String, [String], [String])] = [
+        ("mM", ["mM"], ["mm", "MM", "Mm", "M", "m", "μM"]), ("mV", ["mV", "mv"], ["MV", "V", "Mv"]), ("μM", ["μM", "µM", "uM"], ["μm", "um", "mM"]), ("mm", ["mm"], ["mM", "MM", "Mm"]),
+        ("M", ["M"], ["m"]), ("m", ["m"], ["M"]), ("s", ["s"], ["S"]), ("ms", ["ms"], ["mS", "MS", "Ms"]), ("mg", ["mg"], ["Mg", "MG"]), ("g", ["g"], ["G"]), ("T", ["T"], ["t"]),
+        ("pF", ["pF", "pf"], ["PF", "μF"]), ("mL", ["mL", "ml"], ["ML", "Ml"]), ("mL/min", ["mL/min", "ml/min", "mL/Min"], ["ML/min"]), ("m/s", ["m/s"], ["M/s", "m/S", "M/S"]), ("M/s", ["M/s"], ["m/s"]),
+        ("mol", ["mol", "Mol", "MOL"], []), ("kg", ["kg", "Kg", "KG"], ["g"]), ("kJ/mol", ["kJ/mol", "kj/mol", "KJ/Mol"], ["J/mol"]), ("Hz", ["Hz", "hz", "HZ"], []), ("kPa", ["kPa", "kpa", "KPa"], ["Pa"]), ("K", ["K", "k"], []),
+        ("V", ["V", "v"], []), ("N", ["N", "n"], []), ("J", ["J", "j"], []), ("dB", ["dB", "db", "DB"], []), ("mmHg", ["mmHg", "mmhg"], []), ("Ω", ["Ω", "ω", "\u{2126}"], []), ("°C", ["°C", "°c"], []),
+    ]
+
+    /// A unit in other letters passes unless it is then another unit.
+    @Test(arguments: units)
+    func unitsKeepTheCaseThatMatters(_ unit: String, _ right: [String], _ other: [String]) {
+        let answer = NumberAnswer(value: 5, unit: unit)
+        for typed in right where !other.contains(typed) { #expect(answer.read("5 \(typed)") == .right && answer.read("5\(typed)") == .right, "\(typed) for \(unit)") }
+        for typed in other { #expect(answer.read("5 \(typed)") == .unclear, "\(typed) for \(unit)") }
+    }
+
+    /// Pasted text of any length is not worth reading.
+    @Test func aVeryLongTextIsNotRead() {
+        let three = NumberAnswer(value: 3, unit: "")
+        #expect(three.read(String(repeating: "0", count: 300) + "3") == .unclear)
+        let long = String(repeating: "1,111", count: 400_000)
+        var reading: NumberAnswer.Reading?
+        #expect(ContinuousClock().measure { reading = three.read(long) } < .milliseconds(100) && reading == .unclear)
+    }
+
     @Test func aWrongNumberSaysWhatSlipped() {
         #expect(force.read("-3e8") == .wrong(.sign) && force.read("3e5") == .wrong(.powerOfTen) && force.read("3") == .wrong(.powerOfTen))
         #expect(force.read("5e8") == .wrong(nil) && force.read("0") == .wrong(nil) && force.read("3.2e8") == .wrong(nil))
@@ -172,6 +262,7 @@ func loadEquations() throws -> EquationDeck { try EquationDeck(curriculumFile("e
             let back = plain.replacing("−", with: "-").replacing("×", with: "*").replacing("√", with: "sqrt").replacing("²", with: "^2")
             #expect(back.filter { $0 != " " } == text.filter { $0 != " " }, "\(plain)")
         }
+        #expect(Formula("a^2")?.text { _ in "10⁻⁵" } == "(10⁻⁵)²" && Formula("a / b")?.text { _ in "10⁻⁵" } == "10⁻⁵ / 10⁻⁵")
         #expect(Formula("a / b^2")?.text { $0 == "a" ? "−3" : "−2" } == "(−3) / (−2)²")
     }
 

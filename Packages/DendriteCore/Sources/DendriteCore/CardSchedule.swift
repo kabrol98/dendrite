@@ -288,11 +288,18 @@ public struct CardSchedule: Sendable {
     /// other cards are left, or nothing.
     public func next(in offer: Offer, at now: StudyMoment) -> RecallCard? {
         let ready = Set(pending.filter { $0.isReady(at: now) }.map(\.cardID)), due = offer.due.filter(ready.contains)
-        return Self.next(among: (due.isEmpty ? offer.new : due).compactMap(card), after: answers.last.flatMap { card($0.cardID) })
+        let last = answers.last.flatMap { card($0.cardID) }, first = Self.next(among: (due.isEmpty ? offer.new : due).compactMap(card), after: last)
+        // With only such cards due, a new one goes between.
+        if let last, let first, last.givesAway(first), let new = Self.next(among: offer.new.compactMap(card), after: last), !last.givesAway(new) { return new }
+        return first
     }
 
     /// Prefers another topic than the last card's, or at least not the same group, whose name it could give away.
     static func next(among cards: [RecallCard], after last: RecallCard?) -> RecallCard? {
+        // The last chance to ask for the enzymes before the steps in order name them.
+        if let order = cards.first(where: { $0.exercise == .order }), cards.count > 1, cards.allSatisfy({ $0 == order || order.givesAway($0) }) {
+            return next(among: cards.filter { $0 != order }, after: last)
+        }
         guard let last else { return cards.first }
         return cards.first { $0.topicID != last.topicID } ?? cards.first { $0.subjects.isDisjoint(with: last.subjects) } ?? cards.first
     }

@@ -262,7 +262,7 @@ final class RecallSession {
     /// The missed cards once more, or those of the review that are waiting for other cards.
     func retryMissed() {
         plan.refresh()
-        let cards = toRetry
+        let cards = CardSchedule.apart(toRetry)
         guard !cards.isEmpty else { return }
         (round.retries, round.isRetrying, round.isOver) = (cards.map(\.id), true, false)
         advance()
@@ -277,7 +277,8 @@ final class RecallSession {
         return own.isDisjoint(with: waiting) ? waiting : waiting.filter(own.contains)
     }
 
-    /// Follows the schedule after time has passed, or after an exam or a mark changed. Never replaces a card in progress.
+    /// Follows the schedule after time has passed, or after an exam or a mark changed. Never replaces a card in progress, unless it
+    /// was hidden or skipped.
     func refresh() {
         plan.refresh()
         guard study.generation == generation else { return }
@@ -295,8 +296,10 @@ final class RecallSession {
                 round.day = today
             }
         }
-        guard let card, !isInProgress else { return }
+        guard let card else { return }
+        // Hidden or skipped somewhere else. An answer to it would not count, so nothing of it is kept.
         if !card.isStructure, !counts(card.id) || isSkipped(card.id) { advance(); return }
+        guard !isInProgress else { return }
         // Something due may now go before a new card that hasn't been touched.
         if scope == .review, !round.isRetrying, plan.next != card { advance() } else { explain() }
     }

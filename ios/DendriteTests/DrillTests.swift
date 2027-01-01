@@ -223,6 +223,25 @@ import Testing
         #expect(study.schedule?.topicCards("circuits").contains { $0.id == "eq.ohm.solve" } == true)
     }
 
+    /// What she wrote in the review can't be finished once the card is hidden or skipped in a topic.
+    @Test(arguments: [FactMark.flagged, .known], [false, true]) func aCardPutAwayElsewhereLeavesAHalfFinishedReview(_ mark: FactMark, isAnswered: Bool) throws {
+        let study = try study(), models = models(study)
+        for id in ["eq.ohm.solve", "eq.work.solve"] { let session = try open(study, id); session.reveal(); session.next(); session.stop() }
+        clock.advance(days: 1)
+        models.review.startReview()
+        let id = try #require(models.review.card?.id), topic = try #require(models.review.card?.topicID)
+        if isAnswered { type("123456", models.review) } else { models.review.text = "12" }
+        let answers = try responses(study).count
+        models.session.start(topicID: topic, cards: [try #require(study.cards.card(id))])
+        models.session.mark(mark)
+        models.review.startReview()
+        #expect(models.review.card != nil && models.review.card?.id != id && models.review.text.isEmpty && models.review.result == nil)
+        #expect(try responses(study).count == answers)
+        let again = self.models(try self.study()).review
+        again.startReview()
+        #expect(again.card == models.review.card, "a relaunch doesn't bring it back")
+    }
+
     // MARK: The daily review
 
     @Test func theyJoinTheDailyReviewOnceAnswered() throws {

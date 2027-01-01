@@ -74,6 +74,36 @@ import Testing
         #expect(schedule.timesAnswered(id) == 1 && equations.problem(for: equation, number: 1) != first)
     }
 
+    /// The steps in order name their enzymes.
+    private func givesAway(_ a: RecallCard?, _ b: RecallCard?) -> Bool {
+        guard case .pathwayOrder(let pathway) = a?.kind, case .pathwayStep(let question) = b?.kind else { return false }
+        return question.form == .enzyme && question.pathwayID == pathway.id
+    }
+
+    @Test mutating func anEnzymeNeverFollowsItsPathwayInOrder() throws {
+        let order = try #require(cards.card("path.glycolysis.order")), enzymes = cards.all.filter { givesAway(order, $0) }
+        #expect(enzymes.count > 2)
+        // In the review: both due, with nothing else, or after another topic.
+        let others = try ["path.beta_oxidation.order", "eq.ohm.solve"].map { try #require(cards.card($0)) }
+        for due in [[order] + enzymes, [others[1], order] + enzymes, [order] + enzymes + others] {
+            var (left, last, shown) = (due, nil as RecallCard?, [RecallCard]())
+            while let next = CardSchedule.next(among: left, after: last) { left.removeAll { $0 == next }; shown.append(next); last = next }
+            #expect(shown.count == due.count && !zip(shown, shown.dropFirst()).contains { givesAway($0, $1) }, "\(shown.map(\.id))")
+        }
+        // In the real review, a new card goes between when only its enzymes are due.
+        for enzyme in enzymes { answer(enzyme.id, true, noon(1)) }
+        answer(order.id, true, noon(3))
+        let now = noon(3, 1)
+        #expect(givesAway(order, schedule.next(in: offer(now), at: now)) == false)
+        // In a topic's session, of any length and kind.
+        for topic in Set(pathways.pathways.map(\.topicID)) {
+            for length in 1...60 {
+                let session = CardSchedule(cards: cards).session(topicID: topic, nil, length: length, at: noon(1))
+                #expect(!zip(session, session.dropFirst()).contains { givesAway($0, $1) }, "\(topic), \(length)")
+            }
+        }
+    }
+
     @Test mutating func ratingsStayApartFromTypedAnswers() {
         answer("eq.ohm.recall", true, noon(1)); answer("eq.ohm.solve", true, noon(1))
         #expect(schedule.results.typed == Tally(correct: 1, total: 1) && schedule.results.rated == [.matched: 1] && schedule.results.core.correct == 0)

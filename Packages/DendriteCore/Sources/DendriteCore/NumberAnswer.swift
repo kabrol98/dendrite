@@ -89,38 +89,72 @@ public struct NumberAnswer: Hashable, Sendable {
         return abs(typed - value) <= allowed * (1 + 1e-9)
     }
 
+    /// Longer than any number that could be meant, even one typed out with all its zeros.
+    private static let longest = 120
+
     /// The number in typed text, with or without this unit after it. `nil` for anything else, and for "3,5", which could
     /// be 3.5 or 35.
     static func number(_ text: String, unit: String = "") -> Double? {
+        // Bytes, since counting the characters of a long text takes time.
+        guard text.utf8.count <= longest * 4, text.count <= longest else { return nil }
         var rest = plain(text)
         let unit = plain(unit)
         for prefix in ["=", "≈", "~"] where rest.hasPrefix(prefix) { rest.removeFirst() }
-        if !unit.isEmpty, rest.hasSuffix(unit) { rest.removeLast(unit.count) }
-        let pattern = /([+-]?)(\d{1,3}(?:,\d{3})+(?:\.\d*)?|\d+\.?\d*|\.\d+)?(?:(?:([x*×·⋅∙])?(10)\^([+-]?\d{1,3}|\([+-]?\d{1,3}\)))|e([+-]?\d{1,3}))?/
-        guard !rest.isEmpty, let match = rest.wholeMatch(of: pattern) else { return nil }
-        let lead = match.2.map { Double($0.replacing(",", with: ""))! }
-        let power = (match.5 ?? match.6).map { Int($0.filter { $0 != "(" && $0 != ")" && $0 != "+" })! }
+        if !unit.isEmpty, isSameUnit(String(rest.suffix(unit.count)), as: unit) { rest.removeLast(unit.count) }
+        let pattern = /([+-]?)([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]*)?|[0-9]+\.?[0-9]*|\.[0-9]+)?(?:(?:([x*×·⋅∙])?(10)\^([+-]?[0-9]{1,3}|\([+-]?[0-9]{1,3}\)))|e([+-]?[0-9]{1,3}))?/
+        guard !rest.isEmpty, let match = rest.lowercased().wholeMatch(of: pattern) else { return nil }
+        let (lead, power) = (match.2, match.5 ?? match.6)
         // "10^5" needs no number in front, but "x10^5", "3 10^5" and "e5" are unfinished.
         let isComplete = lead == nil ? match.4 != nil && match.3 == nil : match.4 == nil || match.3 != nil
         guard isComplete, lead != nil || power != nil else { return nil }
-        // Read from text, so "3e8" is the same number however it was written.
-        guard let value = Double("\(match.1)\(lead ?? 1)e\(power ?? 0)"), value.isFinite else { return nil }
+        // Put together as text, so "3e8" is the same number however it was written.
+        let digits = lead.map { $0.replacing(",", with: "") } ?? "1", exponent = power.map { $0.filter { $0 != "(" && $0 != ")" } } ?? "0"
+        guard let value = Double("\(match.1)\(digits)e\(exponent)"), value.isFinite else { return nil }
         return value
     }
 
-    /// Without spaces or capitals, and with "^" before a raised number.
+    /// Without spaces, with "^" before a raised number, and with the digits of every script as 0 to 9.
     private static func plain(_ text: String) -> String {
         var out = "", wasRaised = false
-        for character in text.lowercased() where !character.isWhitespace {
+        for character in text where !character.isWhitespace {
             if let place = Array("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺").firstIndex(of: character) {
                 if !wasRaised, out.last != "^" { out.append("^") }
                 out.append(Array("0123456789-+")[place])
                 wasRaised = true
             } else {
-                out.append(["−": "-", "–": "-", "—": "-", "µ": "μ", "ω": "ω"][character] ?? character)
+                let scalars = character.unicodeScalars, digit = scalars.count == 1 && scalars.first!.properties.generalCategory == .decimalNumber ? character.wholeNumberValue : nil
+                out.append(digit.map { Character(String($0)) } ?? ["−": "-", "–": "-", "—": "-", "µ": "μ"][character] ?? character)
                 wasRaised = false
             }
         }
         return out.replacing("**", with: "^")
     }
+
+    // MARK: Units
+
+    /// "ml" and "KG" can only mean mL and kg. But "mm" is not mM, and "MV" is not mV.
+    private static func isSameUnit(_ typed: String, as unit: String) -> Bool {
+        if typed == unit { return true }
+        let (a, b) = (parts(typed), parts(unit))
+        return a.count == b.count && zip(a, b).allSatisfy { typed, unit in
+            // "u" is how μ is often typed.
+            let typed = unit.first == "μ" && typed.first == "u" ? "μ" + typed.dropFirst() : typed
+            guard typed != unit else { return true }
+            guard typed.lowercased() == unit.lowercased(), !realUnits.contains(typed) else { return false }
+            // "Mv" may be mega. "Mol" and "Min" can't.
+            return typed.first == unit.first || typed.first?.lowercased() != "m" || !realUnits.contains { $0.first == typed.first && $0.lowercased() == typed.lowercased() }
+        }
+    }
+
+    /// "mL/min" is "mL", "/" and "min".
+    private static func parts(_ unit: String) -> [String] {
+        unit.reduce(into: []) { parts, character in
+            if character.isLetter, parts.last?.last?.isLetter == true { parts[parts.count - 1].append(character) } else { parts.append(String(character)) }
+        }
+    }
+
+    /// Units as they are written. A text in other letters that is one of these means that one.
+    private static let realUnits = Set(["", "T", "G", "M", "k", "d", "c", "m", "μ", "n", "p", "f", "P"].flatMap { prefix in
+        ["m", "M", "g", "G", "s", "S", "A", "K", "mol", "N", "J", "W", "V", "C", "F", "T", "t", "L", "Pa", "Hz", "D", "d", "B", "h", "H", "eV", "Ω"].map { prefix + $0 }
+    })
 }

@@ -23,6 +23,8 @@ Both files are marked as pending human review.
 - Steps with the same `place` can come in either order.
 - "Transketolase" alone, where the answer is two enzymes, or "carbamoyl phosphate synthetase" without its number is true but not the whole answer. It reads as `.incomplete`: the card asks for the rest, keeps the text and records nothing, as for a functional group. Two enzymes count in either order.
 - "Dehydrogenase" alone, or a number in another unit, asks again and records nothing.
+- A unit passes in other letters only if they don't make it another unit: "ml" is mL, but "mm" is not mM.
+- Steps in order name their enzymes in the answer, so none of that pathway's enzyme cards comes right after.
 
 ## Scheduling
 

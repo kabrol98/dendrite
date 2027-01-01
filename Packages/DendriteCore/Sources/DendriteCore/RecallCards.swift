@@ -47,7 +47,8 @@ public struct RecallCard: Identifiable, Sendable {
     public let isCore: Bool
     /// Cards to get right once before the daily review offers this one.
     let prerequisites: [String]
-    /// The amino acid or groups it is about. Two cards about the same one give each other away.
+    /// What it is about: an amino acid, groups, an equation, or steps of a pathway. Two cards about the same one give each
+    /// other away.
     let subjects: Set<String>
 
     public var fact: FactCard? { if case .fact(let card) = kind { card } else { nil } }
@@ -71,6 +72,9 @@ public struct RecallCard: Identifiable, Sendable {
         case .sideChain, .groupDrawing: false
         }
     }
+    /// Its answer names the enzymes of its steps, so none of their cards should come right after it.
+    func givesAway(_ other: RecallCard) -> Bool { exercise == .order && other.exercise == .enzyme && !subjects.isDisjoint(with: other.subjects) }
+
     /// A rough time, not measured.
     func seconds(isNew: Bool) -> Int {
         let usual = switch exercise {
@@ -185,7 +189,7 @@ public struct RecallCards: Sendable {
     private static func cards(_ deck: PathwayDeck) -> [RecallCard] {
         deck.pathways.flatMap { pathway in
             let order = RecallCard(
-                id: pathway.orderCardID, topicID: pathway.topicID, kind: .pathwayOrder(pathway), exercise: .order, isCore: false, prerequisites: [], subjects: [pathway.id])
+                id: pathway.orderCardID, topicID: pathway.topicID, kind: .pathwayOrder(pathway), exercise: .order, isCore: false, prerequisites: [], subjects: Set([pathway.id] + pathway.steps.map(\.id)))
             return [order] + deck.questions.filter { $0.pathwayID == pathway.id }.map {
                 RecallCard(
                     id: $0.id, topicID: pathway.topicID, kind: .pathwayStep($0), exercise: $0.form == .enzyme ? .enzyme : .control, isCore: false,
