@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.genetic_code",
+  "category": "1B",
+  "topic": "genetic_code",
+  "title": "Which way round is the anticodon?",
+  "minutes": 7,
+  "goal": "Go from a codon to its anticodon and back, in the right direction, and use the codon table on the right sequence.",
+  "mix_up": "Looking up the anticodon in the codon table, or lining up codon and anticodon as if they ran the same way.",
+  "conventions": [
+    "Every triplet here has its ends marked. Some books print anticodons from 3' to 5' without saying so.",
+    "The wobble table is shortened. Many real tRNAs have other altered bases in the first place of the anticodon, which change what they can read."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_15_1",
+      "title": "Biology 2e, 15.1 The Genetic Code",
+      "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
+    },
+    {
+      "id": "os_bio_15_2",
+      "title": "Biology 2e, 15.2 Prokaryotic Transcription",
+      "url": "https://openstax.org/books/biology-2e/pages/15-2-prokaryotic-transcription"
+    },
+    {
+      "id": "os_bio_15_5",
+      "title": "Biology 2e, 15.5 Ribosomes and Protein Synthesis",
+      "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+    },
+    {
+      "id": "lt_26_01",
+      "title": "Fundamentals of Biochemistry, 26.1: The Genetic Code (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/03%3A_Unit_III-_Information_Pathway/26%3A_Protein_Metabolism/26.01%3A_The_Genetic_Code"
+    },
+    {
+      "id": "lt_hardison_13",
+      "title": "Working with Molecular Genetics, 13: Genetic code (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Genetics/Working_with_Molecular_Genetics_(Hardison)/Unit_III%3A_The_Pathway_of_Gene_Expression/13%3A_Genetic_code"
+    },
+    {
+      "id": "wp_wobble",
+      "title": "Wobble base pair (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Wobble_base_pair"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.genetic_code.claim.table_is_mrna",
+      "text": "The codon table gives the amino acid for each mRNA triplet.",
+      "sources": [
+        "os_bio_15_1"
+      ]
+    },
+    {
+      "id": "lesson.genetic_code.claim.adaptor",
+      "text": "A tRNA is loaded with one particular amino acid. Its anticodon pairs with a codon for that amino acid, and sometimes with several.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "lesson.genetic_code.claim.opposite_ways",
+      "text": "Codon and anticodon pair in opposite directions: the anticodon's first base, counted from its 5' end, pairs with the codon's third base.",
+      "sources": [
+        "wp_wobble",
+        "lt_26_01"
+      ]
+    },
+    {
+      "id": "lesson.genetic_code.claim.wobble",
+      "text": "Pairing at the anticodon's first base is looser. G there can pair with C or U, and inosine (I) can pair with U, C or A.",
+      "sources": [
+        "lt_hardison_13",
+        "wp_wobble"
+      ]
+    },
+    {
+      "id": "lesson.genetic_code.claim.first_two_strict",
+      "text": "The codon's first two bases form ordinary pairs with the anticodon.",
+      "sources": [
+        "wp_wobble",
+        "lt_26_01"
+      ]
+    },
+    {
+      "id": "lesson.genetic_code.claim.alanine_block",
+      "text": "All four codons that start with GC code for alanine.",
+      "sources": [
+        "os_bio_15_1"
+      ]
+    },
+    {
+      "id": "lesson.genetic_code.claim.template",
+      "text": "mRNA is complementary to the template strand of DNA.",
+      "sources": [
+        "os_bio_15_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The table speaks codon",
+      "teach": [
+        "A codon is three bases of mRNA. A tRNA carries an amino acid at one end and has three bases of its own, the anticodon, at the other. The anticodon pairs with the codon, and that brings the right amino acid to the ribosome.",
+        "The codon table lists codons only. An anticodon is the partner of a codon, not a copy of it. If you look up the anticodon itself, you get the amino acid of some other codon."
+      ],
+      "claims": [
+        "lesson.genetic_code.claim.table_is_mrna",
+        "lesson.genetic_code.claim.adaptor"
+      ],
+      "question": {
+        "id": "lesson.genetic_code.which_triplet_to_look_up",
+        "table": {
+          "columns": [
+            "mRNA codon, 5' to 3'",
+            "Amino acid"
+          ],
+          "rows": [
+            [
+              "AAG",
+              "Lysine"
+            ],
+            [
+              "CUU",
+              "Leucine"
+            ],
+            [
+              "GAA",
+              "Glutamic acid"
+            ],
+            [
+              "UUC",
+              "Phenylalanine"
+            ]
+          ]
+        },
+        "prompt": "A tRNA with the anticodon 5'-AAG-3' pairs with the mRNA codon 5'-CUU-3'. Which amino acid does this tRNA carry?",
+        "options": {
+          "a": "Lysine",
+          "b": "Leucine",
+          "c": "Phenylalanine",
+          "d": "Glutamic acid"
+        },
+        "key": "b",
+        "hint": "Two triplets are named in the question. Which of them is part of the mRNA?",
+        "replies": {
+          "a": "Not quite. AAG does stand for lysine in the table. But is AAG the codon here?",
+          "b": "Yes. The codon in the mRNA is CUU, and the table gives leucine. The anticodon AAG looks like the codon for lysine, but this tRNA doesn't carry lysine.",
+          "c": "Not quite. That is the amino acid for UUC, which you get by pairing AAG base by base without turning it around. You don't need to work out the codon here, because the question gives it.",
+          "d": "Not quite. That is the amino acid for GAA, the anticodon read backward. Which molecule does the table describe?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "They meet head to tail",
+      "teach": [
+        "Two strands that pair run in opposite directions, and this holds for three bases as much as for a whole double helix. So the codon's first base sits across from the anticodon's last base.",
+        "Sequences are normally written from 5' to 3'. To write an anticodon that way, pair each base first and then turn the result around. If you don't turn it, mark the ends, as in 3'-UAC-5'. Both ways are correct. A triplet without marked ends is where the trouble starts."
+      ],
+      "claims": [
+        "lesson.genetic_code.claim.opposite_ways"
+      ],
+      "question": {
+        "id": "lesson.genetic_code.anticodon_for_gac",
+        "prompt": "Which anticodon pairs with the codon 5'-GAC-3'?",
+        "options": {
+          "a": "5'-GUC-3'",
+          "b": "5'-CUG-3'",
+          "c": "5'-GAC-3'",
+          "d": "5'-CAG-3'"
+        },
+        "key": "a",
+        "hint": "Write the codon down. Write each partner right below it, mark the ends, and only then read from 5' to 3'.",
+        "replies": {
+          "a": "Yes. Pairing base by base gives 3'-CUG-5'. Turned around, that is 5'-GUC-3'. Check the ends: the anticodon's first base, G, sits across from the codon's last base, C.",
+          "b": "Not quite. These are the right partners. Now mark the ends. Which end of the anticodon sits across from the codon's 5' end?",
+          "c": "Not quite. This is the codon itself. Does G pair with G?",
+          "d": "Not quite. This is the codon read backward. The bases still have to be swapped for their partners."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "From anticodon to amino acid",
+      "teach": [
+        "Questions often give you the anticodon and ask for the amino acid. You need the codon in between. Work in three moves: pair, turn around, look up.",
+        "Doing the moves in order protects you from both mistakes, because you never look up anything but a codon written from 5' to 3'."
+      ],
+      "worked_example": [
+        "A tRNA has the anticodon 5'-GGU-3'. Which codon does it pair with?",
+        "Pair: G with C, G with C, U with A. That gives 3'-CCA-5'.",
+        "Turn it around: 5'-ACC-3'.",
+        "Look up ACC, not GGU and not CCA. It stands for threonine."
+      ],
+      "claims": [
+        "lesson.genetic_code.claim.opposite_ways",
+        "lesson.genetic_code.claim.table_is_mrna",
+        "lesson.genetic_code.claim.adaptor"
+      ],
+      "question": {
+        "id": "lesson.genetic_code.pair_turn_look_up",
+        "table": {
+          "columns": [
+            "mRNA codon, 5' to 3'",
+            "Amino acid"
+          ],
+          "rows": [
+            [
+              "ACG",
+              "Threonine"
+            ],
+            [
+              "CGU",
+              "Arginine"
+            ],
+            [
+              "GCA",
+              "Alanine"
+            ],
+            [
+              "UGC",
+              "Cysteine"
+            ]
+          ]
+        },
+        "prompt": "A tRNA has the anticodon 5'-UGC-3'. Which amino acid does it carry?",
+        "options": {
+          "a": "Cysteine",
+          "b": "Threonine",
+          "c": "Arginine",
+          "d": "Alanine"
+        },
+        "key": "d",
+        "hint": "Write the partners below the anticodon, mark the ends, and read the codon from its 5' end.",
+        "replies": {
+          "a": "Not quite. This comes from looking up UGC itself. Is that the codon or the anticodon?",
+          "b": "Not quite. You paired the bases, which gave 3'-ACG-5'. Now check the direction before you use the table.",
+          "c": "Not quite. This is the anticodon turned around, without pairing. Which move is missing?",
+          "d": "Yes. Pairing gives 3'-ACG-5'. Turned around, the codon is 5'-GCA-3', and that is alanine."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "The loose end",
+      "teach": [
+        "Knowing which bases face each other also tells you where pairing may be loose. The codon's first two bases form ordinary pairs. At its third base the fit is less strict. This is called wobble.",
+        "The third base of the codon sits across from the first base of the anticodon. So look there, at the anticodon's 5' end, to see whether a tRNA can read more than one codon. Some tRNAs have an unusual base there called inosine, or I."
+      ],
+      "claims": [
+        "lesson.genetic_code.claim.wobble",
+        "lesson.genetic_code.claim.opposite_ways",
+        "lesson.genetic_code.claim.first_two_strict"
+      ],
+      "question": {
+        "id": "lesson.genetic_code.codons_for_one_trna",
+        "table": {
+          "columns": [
+            "First base of the anticodon",
+            "Can pair with, in the codon's third place"
+          ],
+          "rows": [
+            [
+              "C",
+              "G"
+            ],
+            [
+              "G",
+              "C or U"
+            ],
+            [
+              "I",
+              "U, C or A"
+            ]
+          ]
+        },
+        "prompt": "Which codons can a tRNA with the anticodon 5'-GAA-3' read?",
+        "options": {
+          "a": "5'-UUC-3' only",
+          "b": "5'-UUC-3' and 5'-UUU-3'",
+          "c": "5'-CUU-3' and 5'-UUU-3'",
+          "d": "5'-AAG-3' and 5'-AAU-3'"
+        },
+        "key": "b",
+        "hint": "First find the codon with ordinary pairing. Then ask which of its bases sits across from the anticodon's 5' end.",
+        "replies": {
+          "a": "Not quite. That one pairs in the ordinary way. Look at the first base of the anticodon, and check the table for what else it can pair with.",
+          "b": "Yes. The anticodon's G sits across from the codon's third base, where it can pair with C or U. So one tRNA reads both codons, and both stand for phenylalanine.",
+          "c": "Not quite. You used the wobble rule for G, which is right. But which end of the codon does the anticodon's first base face?",
+          "d": "Not quite. These start with A, and the first base of the codon sits across from the anticodon's last base. Which base pairs with A there?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "The codon table is for mRNA codons read from 5' to 3'. Never look up an anticodon in it.",
+    "Codon and anticodon run opposite ways, so the codon's first base faces the anticodon's last.",
+    "From anticodon to amino acid: pair, turn around, look up.",
+    "Wobble happens at the codon's third base, which faces the anticodon's first base."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.genetic_code.claim.template",
+        "lesson.genetic_code.claim.opposite_ways"
+      ],
+      "question": {
+        "id": "lesson.genetic_code.template_and_anticodon",
+        "scenario": "A triplet in the template strand of a gene is transcribed into an mRNA codon. That codon then pairs with a tRNA's anticodon, all three bases in the ordinary way.",
+        "prompt": "How does the anticodon compare with the template triplet, if both are written from the 3' end?",
+        "options": {
+          "a": "It has the partner of each base, in the same order",
+          "b": "It has the same bases in reverse order, with U in place of T",
+          "c": "It has the same bases in the same order, with U in place of T",
+          "d": "It has the partner of each base, in reverse order"
+        },
+        "key": "c",
+        "hint": "Make up a template triplet. Write the mRNA below it, and the anticodon below that, marking the ends each time.",
+        "replies": {
+          "a": "Not quite. One round of pairing gives you partners. How many rounds are there between the template and the anticodon?",
+          "b": "Not quite. You have the right bases. For the order, mark the ends. The mRNA runs opposite to the template, and the anticodon opposite to the mRNA.",
+          "c": "Yes. For example, template 3'-CTA-5' gives codon 5'-GAU-3', which pairs with anticodon 3'-CUA-5'. Pairing twice brings you back to where you started, both in bases and in direction.",
+          "d": "Not quite. Pairing and turning each happen twice. What do you get when you take the partner of a partner?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.genetic_code.claim.wobble",
+        "lesson.genetic_code.claim.alanine_block",
+        "lesson.genetic_code.claim.opposite_ways"
+      ],
+      "question": {
+        "id": "lesson.genetic_code.codon_with_no_reader",
+        "scenario": "All four codons that begin with GC stand for alanine. In a test-tube system, the only tRNA that carries alanine has the anticodon 5'-IGC-3', where I is inosine. Everything else needed for translation is there. Four mRNAs each contain a different alanine codon.",
+        "prompt": "At which codon will ribosomes get stuck?",
+        "options": {
+          "a": "5'-GCU-3'",
+          "b": "5'-GCC-3'",
+          "c": "5'-GCA-3'",
+          "d": "5'-GCG-3'"
+        },
+        "key": "d",
+        "hint": "Which base of each codon sits across from I? Then recall what I can pair with.",
+        "replies": {
+          "a": "Not quite. The codon's third base is U. Is that one of the bases I can pair with?",
+          "b": "Not quite. The codon's third base is C. Is that one of the bases I can pair with?",
+          "c": "Not quite. The codon's third base is A. Is that one of the bases I can pair with?",
+          "d": "Yes. I sits across from the codon's third base and can pair with U, C or A, but not with G. Cells normally need another tRNA for this codon."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1b.wobble_position",
+    "1b.several_codons_per_amino_acid",
+    "1b.start_codon",
+    "1b.stop_codons"
+  ]
+}
