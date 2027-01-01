@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.muscle_fiber_nuclei",
+  "section": "BB",
+  "title": "How muscle fibers come to have many nuclei",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_10_9",
+      "title": "Anatomy and Physiology 2e, 10.9 Development and Regeneration of Muscle Tissue",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-9-development-and-regeneration-of-muscle-tissue"
+    },
+    {
+      "id": "os_bio_10_2",
+      "title": "Biology 2e, 10.2 The Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+    },
+    {
+      "id": "os_bio_12_1",
+      "title": "Biology 2e, 12.1 Mendel’s Experiments and the Laws of Probability",
+      "url": "https://openstax.org/books/biology-2e/pages/12-1-mendels-experiments-and-the-laws-of-probability"
+    },
+    {
+      "id": "os_bio_4_1",
+      "title": "Biology 2e, 4.1 Studying Cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+    },
+    {
+      "id": "os_bio_4_3",
+      "title": "Biology 2e, 4.3 Eukaryotic Cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A skeletal muscle fiber is one stretch of cytoplasm inside one membrane, yet it may hold hundreds of nuclei. There are two simple ways this could come about. The nucleus of one cell could divide many times while the cell itself does not. Or many cells, each with one nucleus, could join together."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers took muscle precursor cells from quail embryos. Each of these cells has one nucleus. Half were stained with dye P and half with dye Q, which both stay in the cell membrane. Equal numbers were mixed and grown in a dish for three days, until fibers had formed. After that, nearly all fibers with 20 or more nuclei carried both dyes. Neither dye changed how often the cells formed fibers. In another dish, skin cells stained with P or Q were mixed and grown packed together for three days. Each skin cell still carried only one dye."
+    },
+    {
+      "kind": "text",
+      "text": "In a second experiment, a labeled building block of DNA was added for two hours and then washed away. Cells take it up only while they copy their DNA. Some dishes were examined at once and others later (Table 1)."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Nuclei that carry the DNA label (%)",
+      "columns": [
+        "Time after washing",
+        "In single cells",
+        "In fibers"
+      ],
+      "rows": [
+        [
+          "0 h",
+          "30",
+          "0"
+        ],
+        [
+          "12 h",
+          "29",
+          "6"
+        ],
+        [
+          "24 h",
+          "28",
+          "14"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Finally, fibers from adult birds were cut into pieces whose membranes sealed again. Some pieces held nuclei and others had none. On day 1, both kinds contracted when stimulated. Pieces without nuclei made almost no new protein after day 2, while those with nuclei went on making it at a steady rate. Figure 1 shows how long the pieces lived."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Share of fiber pieces still alive after cutting",
+      "style": "line",
+      "x": {
+        "label": "Time after cutting",
+        "unit": "days",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Pieces alive",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "With nuclei",
+          "points": [
+            {
+              "x": 0,
+              "y": 100
+            },
+            {
+              "x": 1,
+              "y": 97
+            },
+            {
+              "x": 2,
+              "y": 95
+            },
+            {
+              "x": 4,
+              "y": 92
+            },
+            {
+              "x": 6,
+              "y": 90
+            }
+          ]
+        },
+        {
+          "name": "Without nuclei",
+          "points": [
+            {
+              "x": 0,
+              "y": 100
+            },
+            {
+              "x": 1,
+              "y": 95
+            },
+            {
+              "x": 2,
+              "y": 80
+            },
+            {
+              "x": 4,
+              "y": 35
+            },
+            {
+              "x": 6,
+              "y": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.muscle_fiber_nuclei.q1",
+      "topic": "cell_theory",
+      "subtopic": "Controls for dye mixing",
+      "needs_passage": true,
+      "prompt": "Why was the dish of skin cells needed to interpret the fibers that carried both dyes?",
+      "options": {
+        "a": "It shows that each dye stains all types of cell equally well",
+        "b": "It shows that the dyes don't pass between cells that only touch",
+        "c": "It shows that the dyes don't harm cells or stop them dividing",
+        "d": "It shows that skin cells can't join with muscle precursor cells"
+      },
+      "key": "b",
+      "hint": "Besides cells joining, how else could a fiber come to have both dyes?",
+      "explanation": "Two dyes in one fiber suggest that cells stained with P joined cells stained with Q. But the same result would appear if dye leaked from one cell to its neighbor. Skin cells were packed together for just as long and kept one dye each, so leaking is unlikely. The skin cells were not mixed with muscle cells, and neither harm nor the strength of staining was compared.",
+      "sources": [
+        "os_ap_10_9"
+      ]
+    },
+    {
+      "id": "bb.p.muscle_fiber_nuclei.q2",
+      "topic": "cell_division",
+      "subtopic": "Tracing labeled nuclei",
+      "needs_passage": true,
+      "prompt": "What best explains the labeled nuclei found in fibers 24 hours after the label was washed away?",
+      "options": {
+        "a": "Nuclei in fibers began to copy their DNA after 12 hours",
+        "b": "Single cells passed labeled DNA to nuclei in fibers",
+        "c": "Nuclei in fibers took up label slowly for 24 hours",
+        "d": "Single cells copied their DNA and later joined fibers"
+      },
+      "key": "d",
+      "hint": "When was the label available, and which nuclei had it at that time?",
+      "explanation": "Table 1 shows that right after the two hours, 30% of single cells had the label and no nuclei in fibers did. So nuclei in fibers were not copying DNA. The label was then washed away, so nothing could take it up later. The labeled nuclei that turned up in fibers must have come from single cells that were labeled first and joined afterward. This argues against nuclei dividing inside a fiber.",
+      "sources": [
+        "os_bio_10_2",
+        "os_ap_10_9"
+      ]
+    },
+    {
+      "id": "bb.p.muscle_fiber_nuclei.q3",
+      "topic": "cell_theory",
+      "subtopic": "Cell theory and unusual cells",
+      "needs_passage": true,
+      "prompt": "Taken together, how do the first two experiments bear on the cell theory?",
+      "options": {
+        "a": "They support it, since each nucleus in a fiber has a cell membrane of its own",
+        "b": "They conflict with it, since a fiber forms without any cell dividing",
+        "c": "They conflict with it, since a living unit must have exactly one nucleus",
+        "d": "They support it, since fibers arise only from cells that already exist"
+      },
+      "key": "d",
+      "hint": "What does the theory say about where cells come from? Does it say how many nuclei a cell has?",
+      "explanation": "The theory says that all living things are made of cells, that life has no smaller unit, and that cells come only from other cells. The dyes and the DNA label both show that fibers form when existing cells join. The theory doesn't require one nucleus per cell, or that every new cell come straight from a division. The nuclei of a fiber share one cytoplasm inside one membrane, so they are not separate cells.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "bb.p.muscle_fiber_nuclei.q4",
+      "topic": "organelles",
+      "subtopic": "What the nucleus provides",
+      "needs_passage": true,
+      "prompt": "What do the cut pieces suggest about the role of the nuclei in a fiber?",
+      "options": {
+        "a": "They are needed to replace proteins over days, but not for each contraction",
+        "b": "They are needed to seal the cut membrane, but not for life after that",
+        "c": "They are needed for each contraction, and so for life from hour to hour",
+        "d": "They are not needed, since pieces live for days whether or not they have them"
+      },
+      "key": "a",
+      "hint": "Compare the two lines in Figure 1 early and late. What could both kinds of piece do on day 1?",
+      "explanation": "On day 1, pieces without nuclei could still contract, and 95% were alive, so they did not need a nucleus from moment to moment. Both kinds had sealed membranes. By day 6, only 5% of the pieces without nuclei were alive in Figure 1, against 90% of the others. Their protein production had stopped by then. Without genes to copy, mRNA runs out, and worn proteins can't be replaced.",
+      "sources": [
+        "os_bio_4_3"
+      ]
+    },
+    {
+      "id": "bb.p.muscle_fiber_nuclei.q5",
+      "topic": "cell_theory",
+      "subtopic": "Chance in random joining",
+      "needs_passage": true,
+      "prompt": "Suppose precursor cells join at random, whatever their dye. Among fibers with exactly three nuclei, what share should carry both dyes?",
+      "options": {
+        "a": "50%",
+        "b": "67%",
+        "c": "75%",
+        "d": "88%"
+      },
+      "key": "c",
+      "hint": "It may be easier to find the chance that all three cells carried the same dye.",
+      "explanation": "Half of the cells carried each dye. The chance that all three cells had P is one half multiplied by itself three times, or 1/8, and the same holds for Q. So 2/8, or 25%, of these fibers should have only one dye, and 75% should have both. Leaving out one of the two single-dye cases gives 88%. With 20 nuclei the chance of a single dye is tiny, which is why nearly all large fibers had both.",
+      "sources": [
+        "os_bio_12_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.toad_nitrogen_waste",
+  "section": "BB",
+  "title": "Nitrogen waste in a burrowing toad",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "ncbi_urea",
+      "title": "Physiology, Urea Cycle (StatPearls)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/"
+    },
+    {
+      "id": "os_ap_24_4",
+      "title": "Anatomy and Physiology 2e, 24.4 Protein Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-4-protein-metabolism"
+    },
+    {
+      "id": "os_ap_24_5",
+      "title": "Anatomy and Physiology 2e, 24.5 Metabolic States of the Body",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-5-metabolic-states-of-the-body"
+    },
+    {
+      "id": "os_bio_41_1",
+      "title": "Biology 2e, 41.1 Osmoregulation and Osmotic Balance",
+      "url": "https://openstax.org/books/biology-2e/pages/41-1-osmoregulation-and-osmotic-balance"
+    },
+    {
+      "id": "os_bio_41_4",
+      "title": "Biology 2e, 41.4 Nitrogenous Wastes",
+      "url": "https://openstax.org/books/biology-2e/pages/41-4-nitrogenous-wastes"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A desert toad spends the short rainy season in ponds, where it feeds. When the ponds dry up it buries itself, and it may stay in the soil without food for most of a year. Breaking down amino acids leaves nitrogen that the toad must get rid of. It can release ammonia, which is harmful unless it is very dilute, or make urea in the liver. Each urea molecule holds two nitrogen atoms, and making one costs as much energy as turning four ATP into ADP."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers kept toads of the same size in five conditions. Some were in pond water, with or without food. Some were in water with enough added salt that the toads could not take up water through the skin. The rest were buried in drying soil. The researchers measured all the ammonia and urea that the toads made, including urea kept in the body. They also measured the activity of the first enzyme of the urea cycle in the liver (Table 1)."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Nitrogen waste made, and activity of the first urea cycle enzyme",
+      "columns": [
+        "Condition",
+        "Ammonia (µmol N/day)",
+        "Urea (µmol N/day)",
+        "Enzyme activity (pond, fed = 1)"
+      ],
+      "rows": [
+        [
+          "Pond, fed",
+          "80",
+          "20",
+          "1.0"
+        ],
+        [
+          "Pond, no food, 2 weeks",
+          "50",
+          "12",
+          "1.0"
+        ],
+        [
+          "Salty water, no food, 2 weeks",
+          "6",
+          "54",
+          "4.0"
+        ],
+        [
+          "Soil, no food, 2 weeks",
+          "4",
+          "56",
+          "4.2"
+        ],
+        [
+          "Soil, no food, 8 weeks",
+          "2",
+          "22",
+          "4.1"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Buried toads passed no urine. Over eight weeks, the urea in their blood rose from 10 mM to 150 mM, while Na⁺ rose only slightly. Urea passes slowly through the skin of this toad but crosses the membranes of its blood cells and muscle cells within minutes. The gases that buried toads breathed showed that fat supplied 70% of their energy at two weeks and 90% at eight weeks. All five groups were kept at the same temperature, and the toads in water could reach the air at all times."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.toad_nitrogen_waste.q1",
+      "topic": "fat_and_protein_metabolism",
+      "subtopic": "Energy cost of urea",
+      "needs_passage": true,
+      "prompt": "How much ATP do toads buried for two weeks spend on making urea each day?",
+      "options": {
+        "a": "56 µmol",
+        "b": "84 µmol",
+        "c": "112 µmol",
+        "d": "224 µmol"
+      },
+      "key": "c",
+      "hint": "The table counts nitrogen atoms. How many urea molecules is that?",
+      "explanation": "Table 1 gives 56 µmol of nitrogen as urea each day. Each urea holds two nitrogen atoms, so that is 28 µmol of urea. At four ATP each, the cost is 28 × 4 = 112 µmol. Taking 56 as the number of urea molecules gives 224. Three ATP molecules take part in the cycle, which would give 84, but one of them loses two phosphates, so the cost equals four.",
+      "sources": [
+        "ncbi_urea",
+        "os_bio_41_4"
+      ]
+    },
+    {
+      "id": "bb.p.toad_nitrogen_waste.q2",
+      "topic": "fat_and_protein_metabolism",
+      "subtopic": "What triggers urea production",
+      "needs_passage": true,
+      "prompt": "Which change in the toad's surroundings best accounts for the switch from ammonia to urea?",
+      "options": {
+        "a": "The oxygen supply becomes smaller",
+        "b": "Water becomes harder to take up",
+        "c": "The skin is no longer wet",
+        "d": "Food is no longer available"
+      },
+      "key": "b",
+      "hint": "Which conditions in Table 1 have high urea, and what do they share that the others lack?",
+      "explanation": "Toads without food in pond water still made mostly ammonia, so hunger is not the trigger. Toads in salty water were wet all over and still switched to urea, just like those in soil. What salty water and drying soil share is that the toad can't draw in water. Without a flow of water, ammonia can't be kept dilute, so turning it into less harmful urea is an advantage. Oxygen is an unlikely cause, since toads in the salty water could reach the air.",
+      "sources": [
+        "os_bio_41_4"
+      ]
+    },
+    {
+      "id": "bb.p.toad_nitrogen_waste.q3",
+      "topic": "fuel_integration",
+      "subtopic": "Protein use in a long fast",
+      "needs_passage": true,
+      "prompt": "Which explanation best fits the change in urea made by buried toads between two and eight weeks?",
+      "options": {
+        "a": "They have lost much of the urea cycle enzyme",
+        "b": "They break down less protein and rely more on fat",
+        "c": "They keep most of the urea inside the body",
+        "d": "They have gone back to making ammonia instead"
+      },
+      "key": "b",
+      "hint": "Add the two kinds of waste. Then check the enzyme, and what was counted as made.",
+      "explanation": "Total nitrogen waste fell from 60 to 24 µmol per day, so fewer amino acids were being broken down. Over the same time the share of energy from fat rose from 70% to 90%. The enzyme stayed at about 4 times the pond level, so the cycle was still able to run. Ammonia fell too. Urea kept in the body was included in the count, so storing it can't explain the drop. Saving protein late in a fast is common, since muscle and enzymes are made of it.",
+      "sources": [
+        "os_ap_24_5"
+      ]
+    },
+    {
+      "id": "bb.p.toad_nitrogen_waste.q4",
+      "topic": "excretory_system",
+      "subtopic": "Urea and water balance",
+      "needs_passage": true,
+      "prompt": "What is the most likely effect of the urea that collects in the blood of a buried toad?",
+      "options": {
+        "a": "It raises the loss of water from the body to the soil",
+        "b": "It draws water out of muscle cells into the blood",
+        "c": "It slows the loss of water from the body to the soil",
+        "d": "It has no effect on water, because it carries no charge"
+      },
+      "key": "c",
+      "hint": "Which barriers does urea cross easily, and which does it not?",
+      "explanation": "Water moves toward the side with more dissolved particles that can't cross. Urea hardly passes through the skin, so 150 mM of it in the body holds water against the pull of drying soil. Urea crosses cell membranes within minutes, so it becomes equal inside and outside muscle cells and doesn't draw water out of them. Charge doesn't matter here. Any dissolved particle counts.",
+      "sources": [
+        "os_bio_41_1"
+      ]
+    },
+    {
+      "id": "bb.p.toad_nitrogen_waste.q5",
+      "topic": "fat_and_protein_metabolism",
+      "subtopic": "Transamination",
+      "needs_passage": false,
+      "prompt": "In the liver, alanine passes its amino group to α-ketoglutarate. What are the two products?",
+      "options": {
+        "a": "Pyruvate and glutamate",
+        "b": "Lactate and aspartate",
+        "c": "Oxaloacetate and glutamate",
+        "d": "Pyruvate and glutamine"
+      },
+      "key": "a",
+      "hint": "Replace the amino group of alanine with a keto group, and do the opposite to the other molecule.",
+      "explanation": "The amino group and the keto group trade places. Alanine without its amino group is the three-carbon keto acid pyruvate, and α-ketoglutarate with an amino group is glutamate. Glutamine carries a second nitrogen, in its side chain, and is made in a different reaction. Oxaloacetate would come from aspartate. Glutamate can then release its nitrogen as ammonia or pass it to aspartate, and both feed the urea cycle.",
+      "sources": [
+        "os_ap_24_4",
+        "ncbi_urea"
+      ]
+    }
+  ]
+}

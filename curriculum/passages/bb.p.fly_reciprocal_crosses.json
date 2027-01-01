@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.fly_reciprocal_crosses",
+  "section": "BB",
+  "title": "Reciprocal crosses in a small fruit fly",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "ncbi_fly",
+      "title": "Achiasmy: Male Fruit Flies Are Not Ready to Mix",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4949207/"
+    },
+    {
+      "id": "os_bio_11_1",
+      "title": "Biology 2e, 11.1 The Process of Meiosis",
+      "url": "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+    },
+    {
+      "id": "os_bio_12_3",
+      "title": "Biology 2e, 12.3 Laws of Inheritance",
+      "url": "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance"
+    },
+    {
+      "id": "os_bio_13_1",
+      "title": "Biology 2e, 13.1 Chromosomal Theory and Genetic Linkage",
+      "url": "https://openstax.org/books/biology-2e/pages/13-1-chromosomal-theory-and-genetic-linkage"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "In a small wild fruit fly, straight wings (W) are dominant to curled wings (w), and long bristles (B) are dominant to short bristles (b). Researchers crossed a true-breeding line with straight wings and long bristles to a true-breeding line with curled wings and short bristles. All the offspring, called F₁, had straight wings and long bristles."
+    },
+    {
+      "kind": "text",
+      "text": "F₁ females and F₁ males were then used in separate crosses. In cross 1, F₁ females were mated with males that had curled wings and short bristles. In cross 2, F₁ males were mated with females that had curled wings and short bristles."
+    },
+    {
+      "kind": "text",
+      "text": "Cross 3 was like cross 1, but the F₁ females came from different true-breeding parents. One parent line had straight wings and short bristles, and the other had curled wings and long bristles. Table 1 shows the offspring of all three crosses. In every class with any offspring, about half of the flies were male and half were female. Flies of all types survived equally well."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Offspring of three crosses (number of flies)",
+      "columns": [
+        "Wings and bristles",
+        "Cross 1",
+        "Cross 2",
+        "Cross 3"
+      ],
+      "rows": [
+        [
+          "Straight, long",
+          "410",
+          "505",
+          "98"
+        ],
+        [
+          "Curled, short",
+          "390",
+          "495",
+          "102"
+        ],
+        [
+          "Straight, short",
+          "105",
+          "0",
+          "405"
+        ],
+        [
+          "Curled, long",
+          "95",
+          "0",
+          "395"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The researchers also looked at dividing cells under a microscope. In the cells that form eggs and in the cells that form sperm, matching chromosomes came together in pairs and then moved to opposite poles in meiosis I. Every egg and sperm examined had one full set of chromosomes. In females, paired chromosomes were often joined at one or two points along their arms. No such points were seen in males."
+    },
+    {
+      "kind": "text",
+      "text": "The same cross 2 result was found in ten more families, with more than 9,000 offspring in all. The temperature at which the flies were raised did not change it."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.fly_reciprocal_crosses.q1",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Crossing over in one sex",
+      "needs_passage": true,
+      "prompt": "Which explanation best fits the offspring of cross 2?",
+      "options": {
+        "a": "Both genes lie on the X chromosome that males inherit",
+        "b": "Homologs in males often fail to separate in meiosis I",
+        "c": "The two genes lie on different chromosomes in males",
+        "d": "Homologs in males separate without trading segments"
+      },
+      "key": "d",
+      "hint": "Which classes are missing, and what would each idea predict for the sons and the daughters?",
+      "explanation": "The males passed on only the two combinations that they got from their parents, so the two genes stayed together on one chromosome. No joining points were seen in males, which fits a lack of crossing over. If the genes were on the X chromosome, F₁ males would give it only to daughters, and straight wings would appear only in daughters, but both classes were half male. Genes on different chromosomes would give four equal classes. All sperm had one full set, so separation was normal. In most animals, homologs cross over in both sexes. This fly is an exception.",
+      "sources": [
+        "ncbi_fly",
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "bb.p.fly_reciprocal_crosses.q2",
+      "topic": "genetic_analysis",
+      "subtopic": "Predicting a cross with linkage",
+      "needs_passage": true,
+      "prompt": "An F₁ female like those in cross 1 is mated with an F₁ male like those in cross 2. What share of the offspring should have curled wings and short bristles?",
+      "options": {
+        "a": "4%",
+        "b": "16%",
+        "c": "20%",
+        "d": "25%"
+      },
+      "key": "c",
+      "hint": "Find the share of eggs and the share of sperm that carry both recessive alleles. They are not the same.",
+      "explanation": "Cross 1 shows that about 40% of the eggs carry both recessive alleles (390 of 1,000, with 410 in the matching class). Cross 2 shows that about 50% of the sperm do. A fly with both recessive traits needs one of each, so 0.40 × 0.50 = 20%. Using 40% for both sexes gives 16%. An answer of 25% ignores crossing over in the female.",
+      "sources": [
+        "os_bio_13_1",
+        "ncbi_fly"
+      ]
+    },
+    {
+      "id": "bb.p.fly_reciprocal_crosses.q3",
+      "topic": "genetic_analysis",
+      "subtopic": "Allele arrangement and linkage",
+      "needs_passage": true,
+      "prompt": "A female like the F₁ females of cross 3 is mated with her own brother. What share of their offspring should have curled wings and short bristles?",
+      "options": {
+        "a": "0%",
+        "b": "1%",
+        "c": "5%",
+        "d": "25%"
+      },
+      "key": "a",
+      "hint": "Which two kinds of chromosome did the brother inherit, and can he make any others?",
+      "explanation": "The brother has the same parents, so one of his chromosomes carries W with b and the other carries w with B. Cross 2 shows that males don't make new combinations, so none of his sperm carries both recessive alleles. No offspring can then have both recessive traits. About 10% of his sister's eggs do carry both, so crossing over in both sexes would give 0.10 × 0.10 = 1%. The usual share for two unlinked genes is 1/16, and 25% would need one gene alone.",
+      "sources": [
+        "ncbi_fly",
+        "os_bio_13_1"
+      ]
+    },
+    {
+      "id": "bb.p.fly_reciprocal_crosses.q4",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Crossovers and recombinant gametes",
+      "needs_passage": true,
+      "prompt": "Suppose there is never more than one crossover between the two genes in a cell. In what share of egg-forming cells does a crossover take place between them?",
+      "options": {
+        "a": "10%",
+        "b": "20%",
+        "c": "40%",
+        "d": "80%"
+      },
+      "key": "c",
+      "hint": "When one crossover happens, how many of the four chromatids change?",
+      "explanation": "In cross 1 of Table 1, 105 + 95 = 200 of 1,000 offspring had a new combination, or 20%. A single crossover involves only two of the four chromatids, so only half of the possible eggs from such a cell carry a new combination. For 20% of all eggs to be new, 40% of the cells must have had a crossover. Cross 3 gives the same figure.",
+      "sources": [
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "bb.p.fly_reciprocal_crosses.q5",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Independent assortment of chromosomes",
+      "needs_passage": true,
+      "prompt": "A third gene lies on a different chromosome. An F₁ male that has one dominant and one recessive allele of all three genes is mated with a female that is recessive for all three. How many classes of offspring should appear?",
+      "options": {
+        "a": "2",
+        "b": "4",
+        "c": "6",
+        "d": "8"
+      },
+      "key": "b",
+      "hint": "How many kinds of each chromosome can the male pass on, and does one affect the other?",
+      "explanation": "The male passes on the first chromosome in only two forms, since his linked genes don't separate. The chromosome with the third gene also comes in two forms. The two pairs line up independently in meiosis I, so there are 2 × 2 = 4 kinds of sperm and 4 classes of offspring. In a female, crossing over would bring the number to 8. Two classes would appear only if all three genes were on one chromosome.",
+      "sources": [
+        "os_bio_12_3",
+        "ncbi_fly"
+      ]
+    }
+  ]
+}
