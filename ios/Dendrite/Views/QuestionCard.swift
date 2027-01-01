@@ -44,7 +44,15 @@ struct QuestionScroll<Content: View>: View {
 
 enum QuestionFeedback { static let id = "feedback" }
 
-/// One question with its options, its feedback and its buttons. `extra` adds a button.
+extension QuestionAnswering {
+    /// Picking can be changed until the answer is checked. Hints and "Looks wrong" have no keys.
+    func questionKeys(_ content: SessionQuestion, _ use: QuestionUse, nextTitle: String, checked: @escaping @MainActor () -> Void = {}) -> [KeyAction] {
+        if use.optionID != nil { return KeyAction.go(nextTitle) { self.next() } }
+        return KeyAction.answers(content.options.map(\.id), pick) + (picked == nil ? [] : KeyAction.go("Check", space: false) { self.check(); checked() })
+    }
+}
+
+/// One question with its options, its feedback, its buttons and their keys. `extra` adds a button.
 struct QuestionCard<Extra: View>: View {
     let model: any QuestionAnswering
     let content: SessionQuestion
@@ -52,6 +60,8 @@ struct QuestionCard<Extra: View>: View {
     let eyebrow: String
     var nextTitle = "Next"
     var isGenerated = false
+    /// The way out by key, where there is one.
+    var stop: KeyAction?
     @ViewBuilder var extra: Extra
     @AccessibilityFocusState private var readsFeedback: Bool
 
@@ -80,9 +90,9 @@ struct QuestionCard<Extra: View>: View {
                 }
                 Flow {
                     if use.optionID != nil {
-                        Button(nextTitle) { model.next() }.buttonStyle(.primary).keyboardShortcut(.return, modifiers: [])
+                        Button(nextTitle) { model.next() }.buttonStyle(.primary)
                     } else {
-                        Button("Check") { model.check(); readsFeedback = true }.buttonStyle(.primary).keyboardShortcut(.return, modifiers: [])
+                        Button("Check") { model.check(); readsFeedback = true }.buttonStyle(.primary)
                             .disabled(model.picked == nil).accessibilityHint(model.picked == nil ? "Choose an answer first." : "Your first checked answer counts.")
                         if !use.wasHinted { Button("Hint", systemImage: "lightbulb") { model.showHint() }.buttonStyle(.quiet) }
                     }
@@ -96,6 +106,7 @@ struct QuestionCard<Extra: View>: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .card()
+        .keys(model.questionKeys(content, use, nextTitle: nextTitle) { readsFeedback = true } + [stop].compactMap { $0 }, shown: use)
     }
 
     private func icon(_ option: SessionOption) -> String {

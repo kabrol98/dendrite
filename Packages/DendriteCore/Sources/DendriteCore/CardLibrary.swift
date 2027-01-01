@@ -24,10 +24,10 @@ public struct Syllabus: Sendable {
     public let topics: [Entry]
     /// The same topics and links in the form the rest of the package uses.
     public let curriculum: Curriculum
-    /// What `search` compares with, in the order of `topics`.
-    let searchTexts: [SearchText]
+    let searchIndex: LazySearchIndex
 
-    public init(_ data: Data) throws {
+    /// `searchWords` is curriculum/search_words.json. Without it, search knows only the names of topics.
+    public init(_ data: Data, searchWords: Data? = nil) throws {
         let file = try decoder.decode(SyllabusFile.self, from: data)
         guard file.schemaVersion == 1 else { throw CardLibraryError.unsupportedVersion }
         try requireUnique(file.categories.map(\.id) + file.topics.map(\.id))
@@ -59,7 +59,11 @@ public struct Syllabus: Sendable {
                 id: $0.id, name: $0.name, categoryID: $0.category, parentID: $0.parent == $0.category ? nil : $0.parent,
                 disciplines: $0.disciplines, alsoIn: $0.alsoIn ?? [])
         }
-        searchTexts = Self.searchTexts(topics, categories, sections: Dictionary(uniqueKeysWithValues: file.sections.map { ($0.id, $0.name ?? "") }))
+        let words = try searchWords.map { try decoder.decode(SearchWords.self, from: $0) } ?? .none
+        guard words.schemaVersion == 1 else { throw CardLibraryError.unsupportedVersion }
+        if let unknown = words.topics.keys.first(where: { topic[$0] == nil }) { throw CardLibraryError.unknownTopic(unknown) }
+        let sectionNames = Dictionary(uniqueKeysWithValues: file.sections.map { ($0.id, $0.name ?? "") })
+        searchIndex = LazySearchIndex { [topics, categories] in SearchIndex(topics, categories, sections: sectionNames, words) }
         curriculum = Curriculum(
             topics: file.topics.map { Topic(id: $0.id, sectionTags: [sectionOf[$0.category]!]) },
             edges: file.edges.map { TopicEdge(from: $0[0], predicate: $0[1], to: $0[2]) })

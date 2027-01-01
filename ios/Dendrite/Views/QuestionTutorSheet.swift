@@ -25,7 +25,7 @@ struct QuestionTutorSheet: View {
         }
         .modifier(RoomForTyping())
         // Over this sheet rather than in its place, so connecting leads back to the question.
-        .sheet(isPresented: $showsProfile) { ProfileSheet(study: study, account: account, topUps: topUps).preferredColorScheme(.light).tint(.evergreen) }
+        .sheet(isPresented: $showsProfile) { ProfileSheet(study: study, account: account, topUps: topUps).closesWithEscape().preferredColorScheme(.light).tint(.evergreen) }
     }
 
     private var question: some View {

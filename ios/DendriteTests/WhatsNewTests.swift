@@ -161,9 +161,8 @@ import UIKit
 
     // MARK: The notes
 
-    /// The next set is checked too, so it can be switched on.
     @Test func everySetIsPlainAndHasItsOwnID() {
-        let sets = WhatsNew.released + [WhatsNew.weekAndPassages], items = sets.flatMap(\.items)
+        let sets = WhatsNew.released, items = sets.flatMap(\.items)
         #expect(Set(sets.map(\.id)).count == sets.count && Set(items.map(\.id)).count == items.count)
         for text in items.map(\.text) { #expect(text.hasSuffix(".") && text.count { ".?!".contains($0) } <= 2 && !text.contains("!"), "\(text)") }
     }
@@ -194,6 +193,8 @@ import UIKit
         #expect(navigation.destination == .recall && navigation.screen == nil)
         open(.tab(.progress))
         #expect(navigation.sheet == nil && navigation.destination == .progress)
+        open(.week)
+        #expect(navigation.sheet == nil && navigation.screen == .week && navigation.backTitle == "Today")
         open(.exams)
         #expect(navigation.sheet == .exams)
     }

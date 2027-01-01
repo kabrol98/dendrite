@@ -98,7 +98,7 @@ import Testing
         #expect(elsewhere.map(\.name) == ["Other sections"] && elsewhere[0].topics.contains { $0.id == "enzymes" })
         #expect(mistakes.search("enzymes", in: .bioBiochem).first?.name == "Bio/Biochem")
         // Everyday names work too, in the section or outside it.
-        #expect(mistakes.search("krebs", in: .bioBiochem).first?.topics.map(\.id) == ["citric_acid_cycle"])
+        #expect(mistakes.search("krebs", in: .bioBiochem).first?.topics.map(\.id) == ["citric_acid_cycle", "citric_acid_cycle_control"])
         #expect(mistakes.search("krebs", in: .psychSoc).map(\.name) == ["Other sections"])
         #expect(mistakes.search("zzz", in: .bioBiochem).isEmpty && mistakes.search("  ", in: .bioBiochem).isEmpty)
     }

@@ -63,6 +63,41 @@ private extension EnvironmentValues {
     @Entry var pageScroll: ScrollViewProxy?
 }
 
+extension GapSession {
+    /// The quick replies and the main button. Sharing has no key: what is sent to ChatGPT first is always a tap.
+    /// Nor does trying again, or anything in place of a reply that didn't come.
+    func stepKeys(canReach: Bool) -> [KeyAction] {
+        if isWaiting { return [.escape("Cancel") { self.cancel() }] }
+        guard !isGivingAway, place.sharing == nil else { return [] }
+        switch place.step {
+        case .mixUp:
+            guard canReach, !isStuck, !place.isGuessWrong else { return [] }
+            if place.guess != nil { return KeyAction.go("Yes, that’s it", space: false) { self.confirmGuess() } }
+            return zip("123456789", place.opening?.quickReplies ?? []).map { number, reply in
+                KeyAction(title: "Reply \(number)", key: KeyEquivalent(number)) { self.answer(reply) }
+            }
+        case .fix: return work.reply == nil ? [] : KeyAction.go(nextIdeaTitle) { self.nextIdea() }
+        case .review: return KeyAction.go(nextItemTitle) { self.nextItem() }
+        // The questions have keys of their own, and the other two lead to other pages.
+        case .lesson, .questions, .end: return []
+        }
+    }
+
+    fileprivate var nextIdeaTitle: String { isLastIdea ? "Try new questions" : "Next idea" }
+    fileprivate var nextItemTitle: String { isLastItem ? "Try new questions" : "Next" }
+}
+
+extension QuestionRun {
+    /// As in a study session. "Looks wrong" has no key.
+    func questionKeys(checked: @escaping @MainActor () -> Void = {}, next: @escaping @MainActor () -> Void) -> [KeyAction] {
+        guard let question else { return [] }
+        if answer != nil { return KeyAction.go(nextTitle, next) }
+        return KeyAction.answers(question.content.options.map(\.id), pick) + (picked == nil ? [] : KeyAction.go("Check", space: false) { self.check(); checked() })
+    }
+
+    fileprivate var nextTitle: String { isLast ? "See how it went" : "Next question" }
+}
+
 /// The open session on her gaps.
 struct GapSessionPage: View {
     let study: StudyModel
@@ -89,6 +124,8 @@ struct GapSessionPage: View {
     }
 
     var body: some View {
+        // Read on every pass. While the page is held back nothing else does, and then the measured width would be missed.
+        let _ = isWide
         VStack(spacing: 0) {
             if !isCramped { header }
             ScrollViewReader { scroll in
@@ -103,14 +140,42 @@ struct GapSessionPage: View {
         .ignoresTapsAtFirst(moment)
         .onGeometryChange(for: CGSize.self) { $0.size } action: { room = $0 }
         .onAppear { session.opened() }
+        .keys(keys, shown: shown)
         .onChange(of: session.spoken) { _, spoken in if let spoken { AccessibilityNotification.Announcement(spoken.text).post() } }
     }
 
     private var header: some View {
         GapHeader(steps: session.steps, index: session.stepIndex) {
-            gaps.closed()
-            navigation.destination = .today
+            close()
         }
+    }
+
+    private func close() {
+        gaps.closed()
+        navigation.destination = .today
+    }
+
+    /// A reply can be asked for just before the press. Then Escape stops that.
+    private func leave() { if session.isWaiting { session.cancel() } else { close() } }
+
+    /// Escape stops a reply first, and then closes.
+    private var keys: [KeyAction] {
+        let step = session.stepKeys(canReach: canReach)
+        switch session.place.step {
+        case .end: return KeyAction.go("Done") { navigation.back() } + [.escape("Done") { navigation.back() }]
+        case _ where session.isWaiting: return step
+        case .lesson:
+            let open = guided.lesson(on: session.topicID).map { lesson in KeyAction.go("Open the lesson") { navigation.startGap(lesson: lesson) } } ?? []
+            return open + [.escape("Close", leave)]
+        case .questions where gaps.blocking == nil && session.run?.question == nil: return KeyAction.go("Finish") { session.finish() } + [.escape("Close", leave)]
+        default: return step + [.escape("Close", leave)]
+        }
+    }
+
+    /// Also changes with each reply, which has to be read before a key goes on from it.
+    private var shown: [String] {
+        let place = session.place
+        return moment + [place.opening?.question ?? "", place.guess ?? "", session.work.reply ?? "", "\(place.isGuessWrong) \(session.isWaiting)"]
     }
 
     @ViewBuilder private var content: some View {
@@ -155,7 +220,7 @@ struct GapSessionPage: View {
                 if let mixUp = item.mixUp { StudyText("A common mix-up: \(mixUp.lowercasedFirst)").foregroundStyle(Color.quiet) }
             }
         }
-        Button(session.isLastItem ? "Try new questions" : "Next") { session.nextItem() }.buttonStyle(.primary)
+        Button(session.nextItemTitle) { session.nextItem() }.buttonStyle(.primary)
     }
 
     /// Only if the lesson itself can't be opened from where she continued.
@@ -281,8 +346,8 @@ private struct GapField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .bottom, spacing: 6) {
-                TextField(placeholder, text: $text, axis: .vertical).lineLimit(1...6).padding(14).focused($isTyping).accessibilityIdentifier(id)
-                Button { isTyping = false; send() } label: {
+                TextField(placeholder, text: $text, axis: .vertical).lineLimit(1...6).padding(14).focused($isTyping).leavesWithEscape().accessibilityIdentifier(id)
+                Button(action: leaveAndSend) {
                     Image(systemName: "arrow.up").font(.body.weight(.bold)).foregroundStyle(.white)
                         .frame(width: 44, height: 44).background(Color.evergreen.opacity(canSend ? 1 : 0.4), in: .circle)
                 }
@@ -295,6 +360,14 @@ private struct GapField: View {
             }
         }
         .keptAboveKeyboard(isTyping: isTyping, hint: nil, scroll, id: id + "-field")
+        // Two fields can be on the page, so this is for the one with the cursor.
+        .keys(isTyping && canSend ? [KeyAction(title: "Send", key: .return, modifiers: .command, run: leaveAndSend)] : [])
+    }
+
+    private func leaveAndSend() {
+        guard canSend else { return }
+        isTyping = false
+        send()
     }
 }
 
@@ -462,7 +535,7 @@ private struct OwnWordsCard: View {
                 if let reply = work.reply {
                     TutorSays(paragraphs: [reply])
                     // A side answer on its way would be lost.
-                    Button(next) { session.nextIdea() }.buttonStyle(.primary).disabled(session.isWaiting)
+                    Button(session.nextIdeaTitle) { session.nextIdea() }.buttonStyle(.primary).disabled(session.isWaiting)
                 } else if !isAside, let pending = session.pendingText {
                     YouSaid(pending)
                     if session.isWaiting { Thinking(session: session) } else { help; skip }
@@ -482,13 +555,11 @@ private struct OwnWordsCard: View {
         }
     }
 
-    private var next: String { session.isLastIdea ? "Try new questions" : "Next idea" }
-
     private var skip: some View {
         Flow {
             Text("Not scored. Or").font(.footnote).foregroundStyle(Color.quiet).frame(minHeight: 44)
             Button { session.nextIdea() } label: { Text("skip this").font(.footnote.weight(.semibold)).underline().frame(minHeight: 44).contentShape(.rect) }
-                .buttonStyle(.plain).hoverEffect().accessibilityLabel("Skip this question").accessibilityHint(next)
+                .buttonStyle(.plain).hoverEffect().accessibilityLabel("Skip this question").accessibilityHint(session.nextIdeaTitle)
         }
     }
 
@@ -510,7 +581,7 @@ private struct RunCard: View {
     let aside: String
     /// "Looks wrong".
     let hide: () -> Void
-    let next: () -> Void
+    let next: @MainActor () -> Void
     @AccessibilityFocusState private var readsFeedback: Bool
 
     var body: some View {
@@ -534,15 +605,16 @@ private struct RunCard: View {
             }
             Flow {
                 if answer != nil {
-                    Button(run.isLast ? "See how it went" : "Next question", action: next).buttonStyle(.primary).keyboardShortcut(.defaultAction)
+                    Button(run.nextTitle, action: next).buttonStyle(.primary)
                     Button("Looks wrong", systemImage: "flag", action: hide).buttonStyle(.quiet)
                         .accessibilityHint("Hides this question and leaves it out of your results. You can bring it back.")
                 } else {
                     Button("Check") { run.check(); readsFeedback = true }.disabled(run.picked == nil).accessibilityHint(run.picked == nil ? "Choose an answer first." : "Your first checked answer counts.")
-                        .buttonStyle(.primary).keyboardShortcut(.defaultAction)
+                        .buttonStyle(.primary)
                 }
             }
             .ignoresTapsAtFirst(answer != nil)
+            .keys(run.questionKeys(checked: { readsFeedback = true }, next: next), shown: [question.id, answer?.optionID])
             .onChange(of: run.note) { _, note in if let note { AccessibilityNotification.Announcement(note).post() } }
         }
     }
@@ -695,7 +767,12 @@ struct GapCheckPage: View {
         }
         .ignoresTapsAtFirst(moment)
         .onAppear { if run == nil, gaps.blocking == nil { run = gaps.check(topicID) } }
+        .keys((isOver ? KeyAction.go(isWeak ? "Work on it" : "Done", goOn) : []) + [.escape("Close") { navigation.back() }], shown: moment)
     }
+
+    private var isWeak: Bool { gaps.offer(on: topicID)?.kind == .work }
+    /// The start page says what would be sent, and sends nothing itself.
+    private func goOn() { if isWeak { navigation.openGapStart(topicID) } else { navigation.back() } }
 
     private func hide(_ run: QuestionRun) {
         guard run.answer != nil else { return }
@@ -704,7 +781,7 @@ struct GapCheckPage: View {
     }
 
     @ViewBuilder private func end(_ standing: TopicStrengths.Standing) -> some View {
-        let answers = standing.answers, isWeak = gaps.offer(on: topicID)?.kind == .work, missing = TopicStrengths.minimumAnswers - answers.total
+        let answers = standing.answers, missing = TopicStrengths.minimumAnswers - answers.total
         Text(standing.topic.name).eyebrow()
         Text("\(answers.correct) of \(answers.total) right so far").font(.display(34, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
         StrengthLabel(strength: standing.strength)
@@ -715,10 +792,10 @@ struct GapCheckPage: View {
         }
         Flow {
             if isWeak {
-                Button("Work on it") { navigation.openGapStart(topicID) }.buttonStyle(.primary)
+                Button("Work on it", action: goOn).buttonStyle(.primary)
                 Button("Not now") { navigation.back() }.buttonStyle(.quiet)
             } else {
-                Button("Done") { navigation.back() }.buttonStyle(.primary)
+                Button("Done", action: goOn).buttonStyle(.primary)
                 if missing > 0, gaps.newCount(topicID) > 0 { Button("Answer \(min(missing, gaps.newCount(topicID))) more") { (run, isOver) = (gaps.check(topicID, count: missing), false) }.buttonStyle(.quiet) }
             }
         }

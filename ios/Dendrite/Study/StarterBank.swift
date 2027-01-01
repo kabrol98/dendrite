@@ -37,8 +37,7 @@ struct StarterBank: Sendable {
     }
 
     init(files: [Data]) throws {
-        guard let url = Bundle.main.url(forResource: "syllabus", withExtension: "json") else { throw CocoaError(.fileNoSuchFile) }
-        syllabus = try Syllabus(Data(contentsOf: url))
+        syllabus = try .bundled()
         questions = try StarterQuestions(syllabus: syllabus, files: files, checkingWording: false).questions
     }
 

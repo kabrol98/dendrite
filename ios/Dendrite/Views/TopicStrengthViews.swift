@@ -59,7 +59,7 @@ struct TopicStrengthCard: View {
             // Dismissing a suggestion moves the next one up.
             .ignoresTapsAtFirst(model.notice)
             .accessibilityElement(children: .contain)
-            .sheet(isPresented: $showsAll) { AllTopicsSheet(model: model).preferredColorScheme(.light).tint(.evergreen) }
+            .sheet(isPresented: $showsAll) { AllTopicsSheet(model: model).closesWithEscape().preferredColorScheme(.light).tint(.evergreen) }
             .onChange(of: model.notice) { _, notice in if let notice { AccessibilityNotification.Announcement(notice.text).post() } }
         }
     }

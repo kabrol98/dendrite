@@ -26,7 +26,7 @@ struct TourStep: Identifiable, Equatable {
 struct TourFeature: Identifiable, Equatable {
     /// A screen the student can open from here.
     enum Place: Hashable {
-        case tab(Destination), practice, exams, share
+        case tab(Destination), practice, week, exams, share
         /// A topic in Recall, with the exercise to pick.
         case topic(String, RecallExercise)
     }

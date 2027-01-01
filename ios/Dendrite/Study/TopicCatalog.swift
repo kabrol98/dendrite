@@ -36,6 +36,27 @@ final class TopicCatalog {
     private struct Term { let topicID, name: String; let others: [String] }
     /// A name, and its text as `search` compares it.
     private struct Name { let shown, text: String }
+    /// Every name `search` compares, by broad topic.
+    private struct Names {
+        let topics: [String: String]
+        /// The narrower topics under each broad one.
+        let narrower: [String: [Name]]
+        /// Another name for a group shows as it was typed: "benzene ring", not only "arene".
+        let terms: [String: [(term: Name, other: Name)]]
+
+        init(topics: [String: Topic], terms: [Term], syllabus: Syllabus?) {
+            self.topics = topics.mapValues { plain($0.name) }
+            narrower = (syllabus?.topics ?? []).filter { $0.parentID != nil }.reduce(into: [:]) { names, topic in
+                if let broad = syllabus?.broadTopic(of: topic.id)?.id { names[broad, default: []].append(Name(shown: topic.name, text: plain(topic.name))) }
+            }
+            self.terms = Dictionary(grouping: terms, by: \.topicID).mapValues { terms in
+                terms.flatMap { term in
+                    let name = Name(shown: term.name, text: plain(term.name))
+                    return ([term.name] + term.others).map { (term: name, other: Name(shown: $0, text: plain($0))) }
+                }
+            }
+        }
+    }
 
     private let study: StudyModel
     private let practice: PracticeModel
@@ -44,18 +65,8 @@ final class TopicCatalog {
     let topics: [Topic]
     private let byID: [String: Topic]
     private let terms: [Term]
-    /// The names of the narrower topics under each broad one. Built on the first search, to keep launch fast.
-    @ObservationIgnored private lazy var narrower = (syllabus?.topics ?? []).filter { $0.parentID != nil }.reduce(into: [String: [Name]]()) { names, topic in
-        if let broad = syllabus?.broadTopic(of: topic.id)?.id { names[broad, default: []].append(Name(shown: topic.name, text: Self.plain(topic.name))) }
-    }
-    @ObservationIgnored private lazy var plainNames = byID.mapValues { Self.plain($0.name) }
-    /// By topic. Another name for a group shows as it was typed: "benzene ring", not only "arene".
-    @ObservationIgnored private lazy var termNames = Dictionary(grouping: terms, by: \.topicID).mapValues { terms in
-        terms.flatMap { term in
-            let plain = Self.plain(term.name)
-            return ([term.name] + term.others).map { (term: Name(shown: term.name, text: plain), other: Name(shown: $0, text: Self.plain($0))) }
-        }
-    }
+    /// Built ahead by `prepareSearch`, or else by the first search.
+    @ObservationIgnored private var names: Names?
     /// Topics opened in Recall or Tutor, the latest first.
     private(set) var recents: [String]
     private static let recentsKey = "topics.recent"
@@ -136,28 +147,48 @@ final class TopicCatalog {
 
     // MARK: Search
 
-    /// Topics named like this, then those with a group, molecule or amino acid that is, then the rest the syllabus finds.
+    /// Ahead of the first search, in the background. Every search in the app shares this syllabus.
+    @discardableResult
+    func prepareSearch() -> Task<Void, Never> {
+        Task { [weak self, syllabus, byID, terms] in
+            let names = await Task.detached(priority: .userInitiated) {
+                syllabus?.prepareSearch()
+                return Names(topics: byID, terms: terms, syllabus: syllabus)
+            }.value
+            self?.names = names
+        }
+    }
+
+    /// Topics called this, then those with a group, molecule or amino acid that is, then the rest the syllabus finds.
     func search(_ text: String) -> [Found] {
         let typed = Self.plain(text)
         guard !typed.isEmpty, let syllabus else { return [] }
-        let found = syllabus.search(text, broadOnly: true).compactMap { topic($0.id) }
-        let named = found.filter { plainNames[$0.id]?.contains(typed) == true }.map { Found(topic: $0, reason: nil) }
+        let names = names ?? Names(topics: byID, terms: terms, syllabus: syllabus)
+        self.names = names
         let holders = typed.count < 3 ? [] : [FunctionalGroupDeck.topicID, AminoAcidDeck.topicID].compactMap { id in
-            topic(id).flatMap { topic in term(typed, in: id).map { Found(topic: topic, reason: "Includes \($0.lowercasedFirst)") } }
+            topic(id).flatMap { topic in term(typed, in: names.terms[id] ?? []).map { Found(topic: topic, reason: "Includes \($0.lowercasedFirst)") } }
         }
-        let others = found.map { topic in Found(topic: topic, reason: narrower[topic.id]?.first { $0.text.contains(typed) }.map { "Includes \($0.shown.lowercasedFirst)" }) }
+        let matches = syllabus.matches(text, broadOnly: true)
+        let named = matches.filter { $0.strength <= .wordsOfOtherName }, others = matches.filter { $0.strength > .wordsOfOtherName }
+        func found(_ matches: [Syllabus.Match]) -> [Found] {
+            matches.compactMap { match in
+                guard let topic = topic(match.topic.id) else { return nil }
+                guard names.topics[topic.id]?.contains(typed) != true else { return Found(topic: topic, reason: nil) }
+                return holders.first { $0.id == topic.id }
+                    ?? Found(topic: topic, reason: names.narrower[topic.id]?.first { $0.text.contains(typed) }.map { "Includes \($0.shown.lowercasedFirst)" })
+            }
+        }
         var seen = Set<String>()
-        return (named + holders + others).filter { seen.insert($0.id).inserted }
+        return (found(named) + holders + found(others)).filter { seen.insert($0.id).inserted }
     }
 
     /// The closest name: exactly this, or else one that has a word starting with it.
-    private func term(_ typed: String, in topicID: String) -> String? {
-        let names = termNames[topicID] ?? []
+    private func term(_ typed: String, in names: [(term: Name, other: Name)]) -> String? {
         let match = names.first { $0.other.text == typed } ?? names.first { (" " + $0.other.text).contains(" " + typed) }
         return match.map { $0.term.text.contains(typed) ? $0.term.shown : $0.other.shown }
     }
 
-    private static func plain(_ text: String) -> String {
+    nonisolated private static func plain(_ text: String) -> String {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil).split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
     }
 }

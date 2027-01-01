@@ -48,7 +48,7 @@ struct PassageSplit<Question: View>: View {
             layout {
                 // One that is not shown keeps its place, with no height.
                 let (showsPassage, showsQuestion) = (isWide || pane != .question, isWide || pane != .passage)
-                PassagePane(passage: passage, scroll: scroll, onScroll: onScroll).frame(width: isWide ? (room.width * 0.52).rounded() : nil)
+                PassagePane(passage: passage, scroll: scroll, onScroll: onScroll, isShown: showsPassage).frame(width: isWide ? (room.width * 0.52).rounded() : nil)
                     .frame(maxHeight: showsPassage ? .infinity : 0).clipped().opacity(showsPassage ? 1 : 0).accessibilityHidden(!showsPassage)
                 if isWide || pane == .both { Color.line.frame(width: isWide ? 1 : nil, height: isWide ? nil : 2) }
                 question.frame(maxWidth: .infinity, maxHeight: showsQuestion ? .infinity : 0).clipped().opacity(showsQuestion ? 1 : 0).accessibilityHidden(!showsQuestion)
@@ -64,6 +64,7 @@ struct PassagePane: View {
     let passage: Passage
     let scroll: Double
     let onScroll: (Double) -> Void
+    var isShown = true
     @Environment(\.horizontalSizeClass) private var width
     @State private var place = Place()
     private static let contentID = "passage"
@@ -86,6 +87,10 @@ struct PassagePane: View {
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .scrollView) } action: { moved($0, reader) }
             }
             .onGeometryChange(for: Double.self) { $0.size.height } action: { if abs($0 - place.viewport) > 0.5 { place.viewport = $0; restore(reader) } }
+            .keys(isShown ? [
+                KeyAction(title: "Scroll the passage down", key: .downArrow, canRepeat: true) { step(1, reader) },
+                KeyAction(title: "Scroll the passage up", key: .upArrow, canRepeat: true) { step(-1, reader) },
+            ] : [])
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.paper)
@@ -101,6 +106,16 @@ struct PassagePane: View {
         let fraction = min(max(-frame.minY / hidden, 0), 1)
         place.fraction = fraction
         onScroll(fraction)
+    }
+
+    /// A few lines, so that what was read last stays in view.
+    private func step(_ direction: Double, _ reader: ScrollViewProxy) {
+        let hidden = place.content - place.viewport
+        guard hidden > 1, place.viewport > 1 else { return }
+        let fraction = min(max((place.fraction ?? scroll) + direction * min(120, place.viewport / 2) / hidden, 0), 1)
+        place.fraction = fraction
+        onScroll(fraction)
+        reader.scrollTo(Self.contentID, anchor: UnitPoint(x: 0, y: fraction))
     }
 
     private func restore(_ reader: ScrollViewProxy) {

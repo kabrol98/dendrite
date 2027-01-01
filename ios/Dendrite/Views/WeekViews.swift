@@ -185,11 +185,38 @@ struct WeekPage: View {
                 Text("Working out your week…").foregroundStyle(Color.quiet).card()
             }
         }
+        .keys(first.map { first in KeyAction.go(first.title, space: false) { open(first) } } ?? [], shown: first?.title)
         // Skipping moves the next item's button under the finger.
         .ignoresTapsAtFirst(week.plan)
         .onAppear { week.appeared(); review.refresh() }
         .task(id: week.calendar) { await week.update() }
         .onChange(of: week.notice) { _, notice in if let notice { AccessibilityNotification.Announcement(notice.text).post() } }
+    }
+
+    /// What Return opens: the first thing today that isn't done, from the top. Nothing skips or swaps by key.
+    private enum First {
+        case section, review, due, item(WeekModel.Row)
+        var title: String { switch self { case .section: "Back to your section"; case .review: "Daily review"; case .due: "Questions due again"; case .item(let row): row.title } }
+    }
+
+    private var first: First? {
+        if week.isUnreadable { return nil }
+        if week.isInTimedSection { return .section }
+        guard let day = week.plan?.days.first else { return nil }
+        let today = week.today(day)
+        if day.rest == nil, (plan.offer?.count ?? 0) > 0 { return .review }
+        if let open = today.rows.first, open.isOpen { return .item(open) }
+        if today.due > 0 { return .due }
+        return today.rows.first { !$0.isDone }.map(First.item)
+    }
+
+    private func open(_ first: First) {
+        switch first {
+        case .section: navigation.openTimed()
+        case .review: navigation.openReview()
+        case .due: week.startReview(navigation)
+        case .item(let row): week.open(row.item, navigation)
+        }
     }
 
     private func card(_ day: WeekDay) -> some View {

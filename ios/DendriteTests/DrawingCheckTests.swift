@@ -77,6 +77,14 @@ import UIKit
         #expect(sent.count == 2)
     }
 
+    @Test func noKeySendsADrawing() async throws {
+        let session = try await screen().session
+        #expect(session.offersCheck && session.cardKeys().isEmpty)
+        // Not offered without a connection, so Return shows the example as before.
+        #expect(try await screen(offline: true).session.cardKeys().first?.title == "Show an example")
+        #expect(sent.isEmpty)
+    }
+
     @Test func onlyTheDrawingAndTheCardAreSent() async throws {
         let screen = try await screen(), session = screen.session
         // History that must stay here.

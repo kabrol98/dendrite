@@ -28,6 +28,7 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Working on a gap | Finds a weak topic, helps fix the mix-up with the tutor, a lesson or alone, then asks new questions. Tried in the simulator, with the fake tutor only. | [Rules](learning.md#working-on-a-gap), [tutor](tutor.md#working-on-a-gap) |
 | Question top-ups | Off until the student turns them on. Adds source-checked questions made in three ChatGPT requests. Has only run against a fake provider. | [Top-ups](tasks/007-question-top-ups.md), [generator](tasks/002-study-sessions.md) |
 | Feature tour | Six short steps on a new install, after an update and after a restore: settings, then what the app can do. Tried in the simulator only. | [Rules](../ios/README.md#feature-tour) |
+| Hardware keyboard | Every main flow works with keys. Tried in the simulator only, on iPadOS 27. | [Shortcuts](../ios/README.md#hardware-keyboard) |
 | What’s new | One line on Today after an update, leading to what was added. Also in Profile. Tried in the simulator only. | [Rules](../ios/README.md#whats-new) |
 | Sharing progress | The student can share a summary and a data file by hand. Nothing is sent without her tap. Tried in the simulator only. | [What’s in them](../ios/README.md#sharing-progress) |
 | Backup export and import | Saving and restoring work on an iPad. Restoring after a reinstall has only been tried in the simulator, and restoring under another bundle ID is untested. | [Stored data](../ios/README.md#stored-data) |
@@ -43,7 +44,7 @@ Done on both iPads. [The results](tasks/000-results.md) list what is still unkno
 ## Next work
 
 1. **Move the student to TestFlight.** It installs beside the test build, so her history moves with a backup. It needs the student's iPad, which is available only for a short time.
-2. **Test** with VoiceOver, a hardware keyboard and iPadOS 17.
+2. **Test** with VoiceOver, a keyboard case and iPadOS 17.
 
 ## Decisions already made
 

@@ -29,7 +29,7 @@ Missed questions from a [science passage](009-passages.md) come back in these se
 
 ## Choosing a topic
 
-Topics with due questions come first, then up to two suggestions with new questions left, then the rest by exam section. A topic is listed once. Suggestions are the topic a lesson or Progress led here for, then lessons logged in the last 14 days, then topics practiced in the last 14 days. Search also knows everyday names, such as "Krebs" (`Syllabus.everydayNames`). The topic, length and Start stay in a bar below the list, which hides while she types.
+Topics with due questions come first, then up to two suggestions with new questions left, then the rest by exam section. A topic is listed once. Suggestions are the topic a lesson or Progress led here for, then lessons logged in the last 14 days, then topics practiced in the last 14 days. Search also knows everyday names, such as "Krebs" ([`search_words.json`](../../curriculum/search_words.json)). The topic, length and Start stay in a bar below the list, which hides while she types.
 
 ## Storage
 

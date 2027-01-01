@@ -2,6 +2,19 @@ import DendriteCore
 import Foundation
 import Observation
 
+extension Syllabus {
+    /// With the words that search knows. A mistake in those leaves search with the names of topics, and the rest as it was.
+    static func bundled() throws -> Syllabus {
+        func file(_ name: String) throws -> Data {
+            guard let url = Bundle.main.url(forResource: name, withExtension: "json") else { throw CocoaError(.fileNoSuchFile) }
+            return try Data(contentsOf: url)
+        }
+        let syllabus = try file("syllabus")
+        if let words = try? file("search_words"), let full = try? Syllabus(syllabus, searchWords: words) { return full }
+        return try Syllabus(syllabus)
+    }
+}
+
 extension CardLibrary {
     /// The cards that ship with the app. A broken file is left out, and `nil` means none could be read, so a content
     /// mistake cannot lock the student out. The package's tests check the same files and fail instead.
@@ -12,9 +25,7 @@ extension CardLibrary {
         })
     }
 
-    static func bundledSyllabus() -> Syllabus? {
-        Bundle.main.url(forResource: "syllabus", withExtension: "json").flatMap { try? Syllabus(Data(contentsOf: $0)) }
-    }
+    static func bundledSyllabus() -> Syllabus? { try? .bundled() }
 
     static func load(_ syllabus: Syllabus, _ files: [Data]) -> CardLibrary? {
         if let library = try? CardLibrary(syllabus: syllabus, cardFiles: files) { return library.cards.isEmpty ? nil : library }

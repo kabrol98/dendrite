@@ -136,12 +136,14 @@ struct RootView: View {
                 case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, news: WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: practice, navigation: navigation), share: models.share)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
                 case .whatsNew: WhatsNewSheet(list: WhatsNewList(items: models.whatsNew.unseen, model: models.whatsNew, sessions: practice, navigation: navigation))
+                case .shortcuts: ShortcutList()
                 case .share: ShareProgressSheet(model: models.share())
                 case .addExams: ExamPlanSheet(plan: exams, navigation: navigation, path: [.add])
                 case .examLog(let id): ExamPlanSheet(plan: exams, navigation: navigation, path: [.mistakes(id)])
                 case .question(let answered): QuestionTutorSheet(study: study, account: account, topUps: topUps, chat: models.chat(about: answered)).environment(navigation).environment(models.network)
                 }
             }
+            .closesWithEscape()
             .preferredColorScheme(.light).tint(.evergreen)
             .staysOpenAtFirst()
         }
@@ -152,6 +154,7 @@ struct RootView: View {
             // Made before anything is sent, so a limit the tutor meets is noted, and before the account is read, so that what she agreed
             // to share ends if it is gone.
             _ = (topUps, models.gaps)
+            models.catalog.prepareSearch()
             models.network.start()
             async let content: Void = models.gaps.load()
             await account.load()
@@ -199,6 +202,21 @@ struct RootView: View {
             // Above the keyboard it would cover what is being typed.
             if isCompact, !isKeyboardUp { tabs.padding(.vertical, 6).frame(maxWidth: .infinity).background(Color.paper).overlay(alignment: .top) { Color.line.frame(height: 1) } }
         }
+        .keys(keys, isGeneral: true)
+    }
+
+    /// Works on every page. A question, card or lesson in progress isn't left for a search by accident.
+    private var keys: [KeyAction] {
+        let tabs = zip("1234", Destination.allCases).map { number, tab in
+            KeyAction(title: tab.rawValue, key: KeyEquivalent(number), modifiers: .command) { navigation.destination = tab }
+        }
+        let isBusy = switch navigation.screen {
+        case .review, .session, .guidedLesson, .gap, .gapCheck: true
+        case .practice: practice.screen == .question
+        case .passage: models.passages.screen == .question
+        default: false
+        }
+        return tabs + [KeyAction(title: "All shortcuts", key: "/", modifiers: .command) { navigation.sheet = .shortcuts }] + (isBusy ? [] : [KeyAction(title: "Search topics", key: "f", modifiers: .command) { navigation.openSearch() }])
     }
 
     /// Answers on the page that is open may be from an earlier day, and were seen today too. `practice` sees to its own.
@@ -254,7 +272,7 @@ struct RootView: View {
 
     private func tabs(padding: CGFloat, isStacked: Bool = false) -> some View {
         HStack(spacing: 4) {
-            ForEach(Array(Destination.allCases.enumerated()), id: \.element) { index, item in
+            ForEach(Destination.allCases) { item in
                 let isSelected = navigation.destination == item
                 Button { navigation.destination = item } label: {
                     Group {
@@ -269,7 +287,6 @@ struct RootView: View {
                     .background(isSelected ? Color.chosen : .clear, in: .capsule).contentShape(.capsule)
                 }
                 .buttonStyle(.plain).hoverEffect()
-                .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")))
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
@@ -324,12 +341,15 @@ struct Page<Content: View>: View {
     @Environment(\.horizontalSizeClass) private var width
     @ViewBuilder var content: Content
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 22) { content }
-                .frame(maxWidth: 1120)
-                .padding(.horizontal, width == .compact ? 18 : 40)
-                .padding(.vertical, width == .compact ? 22 : 34)
-                .frame(maxWidth: .infinity)
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) { content }
+                    .frame(maxWidth: 1120)
+                    .padding(.horizontal, width == .compact ? 18 : 40)
+                    .padding(.vertical, width == .compact ? 22 : 34)
+                    .frame(maxWidth: .infinity)
+            }
+            .environment(\.resultScroll, scroll)
         }
         .scrollDismissesKeyboard(.interactively)
     }

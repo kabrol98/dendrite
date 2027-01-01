@@ -63,6 +63,8 @@ private struct PassageChooser: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { bar }
     }
 
+    private static func startTitle(_ offer: PassageModel.Offer?) -> String { offer?.isRepeat == true ? "Repeat a passage" : "Start passage" }
+
     private var bar: some View {
         let offer = model.offer(model.filter)
         return ViewThatFits(in: .horizontal) {
@@ -76,6 +78,7 @@ private struct PassageChooser: View {
         .overlay(alignment: .top) { Color.line.frame(height: 1) }
         // Larger than this, the bar would cover the topics in landscape.
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .keys(offer == nil ? [] : KeyAction.go(Self.startTitle(offer), space: false) { model.start() }, shown: [model.filter.section, model.filter.topicID])
     }
 
     private func detail(_ offer: PassageModel.Offer?) -> some View {
@@ -86,7 +89,7 @@ private struct PassageChooser: View {
     private func visibleCount(_ passage: Passage) -> Int { passage.questions.count { model.record.flags[$0.id] == nil } }
 
     private func start(_ offer: PassageModel.Offer?) -> some View {
-        Button(offer?.isRepeat == true ? "Repeat a passage" : "Start passage") { model.start() }.buttonStyle(.primary).fixedSize().disabled(offer == nil)
+        Button(Self.startTitle(offer)) { model.start() }.buttonStyle(.primary).fixedSize().disabled(offer == nil)
     }
 
     private func heading(_ text: String) -> some View { Text(text).font(.display(25)).accessibilityAddTraits(.isHeader) }
@@ -168,6 +171,7 @@ private struct PassageResults: View {
             .card()
             if !model.answered.isEmpty { list }
             Button("Pick another passage") { model.closeResults() }.buttonStyle(.primary)
+                .keys(KeyAction.go("Pick another passage", space: false) { model.closeResults() })
         }
     }
 

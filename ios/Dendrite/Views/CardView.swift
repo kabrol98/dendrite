@@ -17,6 +17,11 @@ struct CardView: View {
     @State private var shownPart: String?
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.keys) private var own
+    private var keys: Keys { own ?? .shared }
+
+    /// What the keys act on.
+    private struct Moment: Hashable { let isAnswered, hasResult: Bool }
 
     private var isAnswered: Bool { model.result != nil || model.isRevealed }
     private var isDrawing: Bool { card.exercise == .draw }
@@ -39,6 +44,9 @@ struct CardView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .card().frame(maxWidth: isSideBySide || (isDrawing && isWide) ? .infinity : 780).frame(maxWidth: .infinity)
         .id("card")
+        .keys(model.cardKeys { isFocused = true }, shown: Moment(isAnswered: isAnswered, hasResult: model.result != nil))
+        // After Next by key, the hands are still on the keyboard.
+        .task { if keys.hasJustActed, !isAnswered, card.isTyped, card.exercise != .order { isFocused = true } }
         .onChange(of: isFocused) { isTyping = isFocused }
         .onDisappear { isTyping = false }
         .onChange(of: model.hint) { _, hint in if let hint { AccessibilityNotification.Announcement(hint).post() } }
@@ -170,14 +178,19 @@ struct CardView: View {
             TextField(fieldPrompt, text: $model.text, axis: card.exercise == .find ? .vertical : .horizontal)
                 .onChange(of: model.text) { _, text in
                     guard card.exercise == .find, text.contains(where: \.isNewline) else { return }
+                    let isPressed = keys.note(.return, mayBeOnScreen: true)
                     model.text = text.filter { !$0.isNewline }
+                    // Held down, Return adds the group but doesn't go on to check.
+                    guard isPressed || !model.text.allSatisfy(\.isWhitespace) else { return }
                     model.submitEntry()
                     isFocused = model.result == nil
                 }
                 .font(.title3).textInputAutocapitalization(asksForCode ? .characters : .never).autocorrectionDisabled().submitLabel(.done)
                 .keyboardType(card.exercise == .solve ? .numbersAndPunctuation : .default)
-                .focused($isFocused)
+                .focused($isFocused).leavesWithEscape()
                 .onSubmit {
+                    // Held down, Return would go on to the next card.
+                    keys.note(.return, mayBeOnScreen: true)
                     model.check()
                     isFocused = model.result == nil
                 }

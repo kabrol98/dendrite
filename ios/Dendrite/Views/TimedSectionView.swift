@@ -23,6 +23,30 @@ extension TimedSectionModel {
     }
 }
 
+extension TimedSectionModel {
+    /// Every answer can still be changed, so Return only goes on. Ending the section and hiding the clock have no keys, and neither does leaving.
+    func sectionKeys(openList: @escaping @MainActor () -> Void) -> [KeyAction] {
+        guard let item else { return [] }
+        let isLast = neighbor(1) == nil
+        var keys = KeyAction.answers(item.content.options.map(\.id)) { if self.item?.id == item.id { self.pick($0) } }
+        keys += KeyAction.go(isLast ? "Check the list" : "Next", space: false) { if let next = self.neighbor(1) { self.go(to: next) } else { openList() } }
+        keys += KeyAction.steps(from: neighbor(-1), to: neighbor(1)) { self.go(to: $0) }
+        keys.append(KeyAction(title: isFlagged(item) ? "Remove the flag" : "Flag this question", key: "f") { self.toggleFlag() })
+        keys.append(KeyAction(title: "List of questions", key: "l", run: openList))
+        return keys
+    }
+}
+
+extension KeyAction {
+    /// Letters, because the arrow keys scroll the passage.
+    fileprivate static func steps(from previous: TimedSectionModel.Item?, to next: TimedSectionModel.Item?, _ open: @escaping @MainActor (TimedSectionModel.Item) -> Void) -> [KeyAction] {
+        var keys: [KeyAction] = []
+        if let previous { keys.append(KeyAction(title: "Previous question", key: "p") { open(previous) }) }
+        if let next { keys.append(KeyAction(title: "Next question", key: "n") { open(next) }) }
+        return keys
+    }
+}
+
 private func questions(_ count: Int) -> String { "\(count) \(count == 1 ? "question" : "questions")" }
 
 // MARK: Choosing
@@ -149,7 +173,8 @@ struct TimedSectionPage: View {
         .onAppear { model.tick() }
         .onChange(of: model.item?.id) { if let item = model.item { AccessibilityNotification.Announcement("Question \(item.number) of \(model.items.count)").post() } }
         .onChange(of: model.isWarning) { _, isWarning in if isWarning { AccessibilityNotification.Announcement(TimeWarning.text(model.minutesLeft)).post() } }
-        .sheet(isPresented: $showsList) { TimedList(model: model).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
+        .keys(model.sectionKeys { showsList = true }, shown: model.item?.id)
+        .sheet(isPresented: $showsList) { TimedList(model: model).closesWithEscape().preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
     }
 
     /// Each question starts at its top.
@@ -346,6 +371,7 @@ private struct TimedResults: View {
                         list
                     }
                     Button("Pick another section") { model.closeResults() }.buttonStyle(.primary)
+                        .keys(KeyAction.go("Pick another section", space: false) { model.closeResults() })
                 }
                 .onAppear { if let lastReviewed { scroll.scrollTo(lastReviewed, anchor: .center) } }
             }
@@ -447,14 +473,24 @@ private struct TimedReview: View {
                 question
             }
         }
+        .keys(keys, shown: item.id)
     }
 
     private var back: some View { Button("Results", systemImage: "chevron.left") { model.review(nil) }.buttonStyle(.quiet).fixedSize().accessibilityLabel("Back to your results") }
     private var title: some View { Text("Question \(item.number) of \(model.items.count)").font(.display(24)).accessibilityAddTraits(.isHeader) }
 
     private func step(_ title: String, _ icon: String, _ step: Int) -> some View {
+        let next = neighbor(step)
+        return Button(title, systemImage: icon) { model.review(next) }.buttonStyle(.quiet).fixedSize().disabled(next == nil)
+    }
+
+    private func neighbor(_ step: Int) -> TimedSectionModel.Item? {
         let index = (items.firstIndex { $0.id == item.id } ?? -2) + step
-        return Button(title, systemImage: icon) { model.review(items[index]) }.buttonStyle(.quiet).fixedSize().disabled(!items.indices.contains(index))
+        return items.indices.contains(index) ? items[index] : nil
+    }
+
+    private var keys: [KeyAction] {
+        KeyAction.steps(from: neighbor(-1), to: neighbor(1)) { model.review($0) } + [.escape("Back to your results") { model.review(nil) }]
     }
 
     private var question: some View {

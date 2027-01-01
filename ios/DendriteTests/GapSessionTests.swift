@@ -101,6 +101,60 @@ import UIKit
         while session.place.step == .fix { session.nextIdea() }
     }
 
+    private func titles(_ session: GapSession, canReach: Bool = true) -> [String] { session.stepKeys(canReach: canReach).map(\.title) }
+
+    @Test func keysAnswerAndGoOn() async throws {
+        let all = try await weak(), session = try await start(all.gaps), replies = try #require(session.place.opening).quickReplies
+        #expect(titles(session) == (1...replies.count).map { "Reply \($0)" } && titles(session, canReach: false).isEmpty)
+        session.stepKeys(canReach: true)[1].run()
+        #expect(titles(session) == ["Cancel"])
+        await session.task?.value
+        #expect(session.place.said == replies[1] && titles(session) == ["Yes, that’s it"])
+        session.stepKeys(canReach: true)[0].run()
+        await session.task?.value
+        #expect(session.place.step == .fix && titles(session).isEmpty, "skipping an idea has no key")
+        session.draft = "It speeds it up"
+        session.send()
+        await session.task?.value
+        for _ in 0..<5 where session.place.step == .fix { session.nextIdea() }
+        let run = try #require(session.run), content = try #require(run.question).content
+        var went = false
+        func key(_ key: KeyEquivalent) -> KeyAction? { run.questionKeys { went = true }.first { $0.key == key } }
+        #expect(key(.return) == nil && key(.space) == nil)
+        key("b")?.run()
+        #expect(run.picked == content.options[1].id && key(.space) == nil)
+        key(.return)?.run()
+        #expect(run.answer?.optionID == content.options[1].id && key("1") == nil && !went)
+        key(.space)?.run()
+        #expect(went)
+    }
+
+    @Test func noKeySharesOrTriesAgain() async throws {
+        tutor.script = [.text("not a reply"), .text("not a reply")]
+        let all = try await weak(), session = try await start(all.gaps)
+        #expect(session.isStuck && titles(session).isEmpty)
+        let count = tutor.prompts.count
+        all.models.practice.hide(session.first.id)
+        session.tryAgain()
+        await session.task?.value
+        #expect(session.place.sharing != nil && titles(session).isEmpty && tutor.prompts.count == count)
+    }
+
+    /// The page before a start shares nothing by key either.
+    @Test func theStartPageHasNoKeysOfItsOwn() async throws {
+        let all = try await weak(), navigation = Navigation(), keys = Keys(), window = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first.map(UIWindow.init))
+        all.models.tour.finish()
+        navigation.openGapStart("enzymes")
+        window.rootViewController = UIHostingController(rootView: RootView(study: all.study, account: Harness().app(), navigation: navigation, models: all.models).environment(\.keys, keys))
+        window.makeKeyAndVisible()
+        for _ in 0..<60 where !keys.items.contains(where: { $0.title == "Back" }) {
+            window.layoutIfNeeded()
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        #expect(keys.items.contains { $0.title == "Back" } && keys.items.allSatisfy { $0.modifiers == .command })
+        window.isHidden = true
+    }
+
     private func answer(_ session: GapSession, _ answers: [Bool]) throws {
         for isRight in answers {
             let run = try #require(session.run), content = try #require(run.question).content
@@ -1102,5 +1156,30 @@ import UIKit
         #expect(height(page, .accessibility5) > 300)
         try answer(session, [true, false, true])
         #expect(height(page) > 300)
+    }
+
+    /// After a relaunch the page first records what it shows as seen, and the width measured meanwhile still counts.
+    @Test func aReopenedPageFitsTheWidth() async throws {
+        let (_, _, gaps) = try await weak()
+        _ = try await start(gaps)
+        let (study, models, reopened) = try await launch()
+        await reopened.load()
+        let session = try #require(reopened.open), scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        func height() throws -> CGFloat {
+            let window = UIWindow(windowScene: scene)
+            defer { window.isHidden = true }
+            window.frame = CGRect(x: 0, y: 0, width: 744, height: 1133)
+            let page = GapSessionPage(study: study, gaps: reopened, guided: models.guided, account: Harness().app(), session: session)
+            window.rootViewController = UIHostingController(rootView: page.environment(Navigation()).environment(Connectivity()))
+            window.makeKeyAndVisible()
+            for _ in 0..<5 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
+            func scrolls(_ view: UIView) -> [UIScrollView] { ((view as? UIScrollView).map { [$0] } ?? []) + view.subviews.flatMap(scrolls) }
+            return try #require(scrolls(window).first { $0.bounds.width > 700 }).contentSize.height
+        }
+        #expect(session.isHeldBack)
+        let first = try height()
+        #expect(!session.isHeldBack)
+        // Now it is measured before anything is shown side by side.
+        #expect(try abs(first - height()) < 1)
     }
 }

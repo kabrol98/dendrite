@@ -301,17 +301,18 @@ import UIKit
     }
 
     /// Return moves on from every other step, but never confirms a date.
-    @Test func returnDoesNotConfirmTheDate() throws {
-        let models = try launch()
-        let window = try show(RootView(study: models.practice.study, account: Harness().app(), navigation: Navigation(), models: models))
+    @Test func returnDoesNotConfirmTheDate() async throws {
+        let models = try launch(), keys = Keys()
+        let window = try show(RootView(study: models.practice.study, account: Harness().app(), navigation: Navigation(), models: models).environment(\.keys, keys))
         defer { window.isHidden = true }
-        func takesReturn() -> Bool {
-            func commands(_ view: UIView) -> [UIKeyCommand] { (view.keyCommands ?? []) + view.subviews.flatMap(commands) }
-            let all = commands(window) + (window.rootViewController?.keyCommands ?? [])
-            return all.contains { $0.input == "\r" }
-        }
+        func takesReturn() -> Bool { keys.items.contains { $0.key == .return } }
         for number in 1...models.tour.tour.steps.count {
-            settle(window) { takesReturn() == (number != 2) }
+            // The list of keys follows the page a moment later.
+            for _ in 0..<40 {
+                window.layoutIfNeeded()
+                try await Task.sleep(for: .milliseconds(50))
+                if keys.items.contains(where: { $0.title == "Back" }) == (number > 1), takesReturn() == (number != 2) { break }
+            }
             #expect(takesReturn() == (number != 2), "step \(number)")
             models.tour.next()
         }

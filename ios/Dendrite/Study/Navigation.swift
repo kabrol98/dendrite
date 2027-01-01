@@ -18,7 +18,7 @@ enum Destination: String, CaseIterable, Identifiable {
 /// Which screen and sheet are showing. Opening a screen remembers the one before it, so Back always returns there.
 @MainActor @Observable
 final class Navigation {
-    enum Sheet: Hashable, Identifiable { case log, profile, exams, addExams, share, whatsNew, examLog(String), question(AnsweredQuestion); var id: Self { self } }
+    enum Sheet: Hashable, Identifiable { case log, profile, exams, addExams, share, whatsNew, shortcuts, examLog(String), question(AnsweredQuestion); var id: Self { self } }
 
     /// A screen opened from a tab's first page.
     enum Screen: Hashable {
@@ -63,6 +63,14 @@ final class Navigation {
     var recallSearch = ""
     var tutorSearch = ""
     var sheet: Sheet?
+    /// The search field takes the cursor, and turns this off.
+    var wantsSearch = false
+
+    /// The topic search of the tutor while it is open, otherwise Recall's.
+    func openSearch() {
+        destination = destination == .tutor ? .tutor : .recall
+        wantsSearch = true
+    }
 
     private func open(_ screen: Screen, in tab: Destination) { places.append(Place(tab: tab, screen: screen)) }
 
@@ -138,6 +146,9 @@ final class Navigation {
             // From the first page each time, so that Back never leads to a second copy.
             destination = .today
             openPractice()
+        case .week:
+            destination = .today
+            openWeek()
         case .topic(let id, let exercise):
             destination = .recall
             openTopic(id, exercise)

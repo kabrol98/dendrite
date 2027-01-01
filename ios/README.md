@@ -69,6 +69,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/TodayStep` | [The one thing Today suggests](../docs/learning.md#what-today-suggests), and the question after a practice exam |
 | `Study/PracticeChoices` | The order of topics on the session page, and its search |
 | `Study/PracticeModel`, `Study/StarterBank` | [Study sessions on the question bank](../docs/tasks/003-question-bank.md). Hidden while no questions ship |
+| `Views/Keys` | [Hardware keyboard](#hardware-keyboard): which keys work, and when a press counts |
 | `Study/PassageModel`, `Study/PassageCharts` | [Science passages](../docs/tasks/009-passages.md): choosing, answering and results, and chart scales and descriptions |
 | `Study/TimedSectionModel`, `Views/TimedSectionView` | [Timed sections](../docs/tasks/010-timed-sections.md): choosing, the clock, answering, results and review |
 | `Views/` | Garden screens. `Theme` has the colors and type, `MoleculeView` draws structures, `DrillViews` has equations and pathways |
@@ -81,7 +82,43 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 
 The amino acid and functional group decks with their drawings, and the [equations and pathways](../docs/tasks/008-equations-pathways.md), are bundled from [`curriculum/`](../curriculum). So are the topic names, the [starter questions](../curriculum/questions.md), the [fact cards](../curriculum/cards/README.md), the idea tags, the [guided lessons](../curriculum/lessons_guide.md) and the [passages](../curriculum/passages.md). The lessons and passages stay in their own folders in the app, because one lesson shares its file name with the amino acid deck. To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
 
-Topic search is `Syllabus.search` in the core package. The everyday names it knows, such as "Krebs cycle", are in `Syllabus.everydayNames` in `TopicSearch.swift`. Screens that list only broad topics pass `broadOnly: true`. **Browse cards** shows the cards of the topics it finds after the cards that contain the words.
+Topic search is `Syllabus.search` in the core package. The words it knows besides topic names, such as "Krebs cycle" or "blood sugar", are in [`curriculum/search_words.json`](../curriculum/search_words.json): `topics` has each topic's own words, `courses` those of a whole exam discipline, and `shared` lists the words that are meant to be on several broad topics. An exact match always comes before a loose one, and a word of 5 letters or more may have one typo. After a change, run `python3 fixtures/check_search_words.py` and the package tests, which try the searches in [`fixtures/topic_searches.json`](../fixtures/topic_searches.json) and [`fixtures/blind_searches.json`](../fixtures/blind_searches.json). The second list was written without seeing the words: when one of its searches fails, change the words, not the list. The app builds the index in the background when it opens (`TopicCatalog.prepareSearch`), because that takes longer than a letter typed may. Screens that list only broad topics pass `broadOnly: true`. **Browse cards** shows the cards of the topics it finds after the cards that contain the words.
+
+## Hardware keyboard
+
+The **Study** menu lists the keys of the page that is open: hold Command on iPadOS 17 and 18, or open the menu bar on iPadOS 26 and later. **All shortcuts** there, or Command-/, lists those of every page. When you change a key, change `ShortcutList.groups` too.
+
+| Where | Keys |
+|---|---|
+| Any page | Command-1 to 4 open Today, Tutor, Recall and Progress. Command-F opens topic search, except during questions, cards and guided lessons. Command-[ goes back. Command-/ lists all shortcuts |
+| Topic search | Up and down arrows choose a result, Return opens it |
+| Question, short check-up, guided lesson | 1-4 or A-D choose, Return checks, then Return or Space goes on. Escape stops |
+| Science passage | The same, except Escape. Up and down arrows scroll the passage, and Command-[ leaves it with its place kept |
+| Timed section | 1-4 or A-D choose, Return goes on. P and N go to the previous and next question, F flags, L opens the list. Up and down arrows scroll the passage |
+| Going over a timed section | P and N, and the arrows as above. Escape goes back to the results |
+| Your week | Return opens the first thing today that isn't done |
+| Recall card | Return goes into the field, and from there checks the answer. It shows an answer that isn't typed. 1-3 rate it. Return or Space goes on. Escape leaves the field, then stops |
+| Putting steps in order | 1-9 pick a step, up and down arrows move it, Return checks |
+| Work on your gaps | 1-3 send a quick reply, Command-Return sends what is typed, Return does the main button. Escape stops a reply, then closes. Questions work as above |
+| Older lesson | 1-4 or A-D answer, Return goes on |
+| Today, a topic, a report | Return does the main button |
+| Tutor chat | Tab goes to the text, Command-Return sends or stops, Escape stops |
+| Tour | Return goes on, but not past the date. Command-. skips, Command-[ goes back |
+| Sheet | Escape closes it |
+
+A page passes its keys to `.keys(_:shown:)`, and `Keys.press` decides whether a press counts. Keep these rules when you add one:
+
+- While she types in a field, a key without Command belongs to the field. Escape only leaves the field.
+- A held key counts once, and a key does nothing until the page has been there for a moment. So nothing she hasn't read is passed by holding Return. Two presses of one key within 0.7 seconds count as one.
+- A key that grades at once passes `grades: true` and never repeats, even on the next question. Only a choice she can still change may repeat, and only on the question where it was pressed.
+- Outside the field, no key grades what she typed: Return only goes back to the field.
+- Escape only stops or leaves. It never sends, and each key checks again when pressed that it still applies.
+- iPadOS keeps plain arrow keys from the menu, and no unit test shows it. `KeyProbe` takes up and down itself while nothing has the cursor. Try a new key in the simulator.
+- A page under a sheet or an alert gets no keys.
+- Nothing that first sends her data has a key: not **Share and start**, and not **Check my drawing** or its question.
+- In a timed section, no key ends it, leaves it, or hides the clock. **Start section** has none either, because the clock can't be paused. Escape doesn't end a passage, since that would use up its other questions.
+- Nothing that skips or swaps part of the week has a key.
+- Nothing that deletes, hides or confirms the exam date has a key, nor do **Show answer** on a typed card, which counts as a miss, and **I was right**.
 
 ## Feature tour
 
@@ -102,8 +139,6 @@ After an update, one line at the top of Today, **New in this update**, opens a p
 - **Saved** as the setting `whats-new`, by the ID of each set, so never change or reuse an ID. A damaged value shows the sets once more.
 
 `WhatsNew.released` lists the sets that show, oldest first. To add one for a build, write it in `WhatsNew.swift`, check each line against the code, and add it to the end of that list.
-
-`WhatsNew.weekAndPassages` is written for the next build but isn't in the list. Before switching it on, check that the build has all six things, and point `week` and `check-up` at the page for Your week, which needs a new `TourFeature.Place`.
 
 ## Sharing progress
 

@@ -15,6 +15,7 @@ struct NextStep: View {
             Button(action: follow) { Label(title, systemImage: "arrow.right").labelStyle(TrailingIcon()) }.buttonStyle(.primary)
         }
         .id(Self.id)
+        .keys(KeyAction.go(title, follow))
     }
 
     private var detail: String {
