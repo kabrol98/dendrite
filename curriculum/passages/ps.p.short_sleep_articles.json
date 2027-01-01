@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.short_sleep_articles",
+  "section": "PS",
+  "title": "How magazines have described short sleep",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_soc_19_3",
+      "title": "Health in the United States, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/19-3-health-in-the-united-states"
+    },
+    {
+      "id": "os_soc_19_5",
+      "title": "Theoretical Perspectives on Health and Medicine, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/19-5-theoretical-perspectives-on-health-and-medicine"
+    },
+    {
+      "id": "os_soc_2_1",
+      "title": "Approaches to Sociological Research, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/2-1-approaches-to-sociological-research"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Sociologists studied how general magazines explained why some people sleep too little. They drew a random sample of 300 articles from each of four years between 1950 and 2010. Two trained coders, who did not know the purpose of the study, read each article separately and placed it in one of three categories, according to the main cause that it gave."
+    },
+    {
+      "kind": "text",
+      "text": "In the first category, short sleep came from a person's character, such as laziness or a lack of discipline. In the second, it was a disorder that should be diagnosed and treated. In the third, it came from living conditions, such as night work, noise or crowded housing. Figure 1 shows the percentage of articles in each category."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Main cause of short sleep given in magazine articles",
+      "style": "line",
+      "x": {
+        "label": "Year",
+        "unit": "",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Articles",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Character",
+          "points": [
+            {
+              "x": 1950,
+              "y": 60
+            },
+            {
+              "x": 1970,
+              "y": 45
+            },
+            {
+              "x": 1990,
+              "y": 20
+            },
+            {
+              "x": 2010,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "name": "Disorder",
+          "points": [
+            {
+              "x": 1950,
+              "y": 15
+            },
+            {
+              "x": 1970,
+              "y": 35
+            },
+            {
+              "x": 1990,
+              "y": 60
+            },
+            {
+              "x": 2010,
+              "y": 30
+            }
+          ]
+        },
+        {
+          "name": "Living conditions",
+          "points": [
+            {
+              "x": 1950,
+              "y": 25
+            },
+            {
+              "x": 1970,
+              "y": 20
+            },
+            {
+              "x": 1990,
+              "y": 20
+            },
+            {
+              "x": 2010,
+              "y": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "National surveys asked adults the same question throughout this period. The share who slept less than six hours a night was 14% in 1950, 22% in 1970, 22% in 1990 and 22% in 2010. Advertising for sleep remedies took up 1% of the magazines' pages in 1970, 4% in 1990 and 9% in 2010."
+    },
+    {
+      "kind": "text",
+      "text": "The sociologists also interviewed 40 adults who had recently been diagnosed with a sleep disorder. One worked at a bakery. Her family had called her lazy for years. After the diagnosis they apologized, took over her early chores and reminded her to keep her appointments. Her manager was kind but firm. “He told me that it wasn't my fault and that I should see the doctor,” she said, “and that he still expected me at four every morning, like everyone else.”"
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.short_sleep_articles.q1",
+      "topic": "social_institutions",
+      "subtopic": "Medicalization",
+      "needs_passage": true,
+      "prompt": "According to Figure 1, how did the most common explanation of short sleep change between 1990 and 2010?",
+      "options": {
+        "a": "From a social explanation to a medical one",
+        "b": "From a medical explanation to a social one",
+        "c": "From a medical explanation to a moral one",
+        "d": "From a moral explanation to a medical one"
+      },
+      "key": "b",
+      "hint": "Find the highest series in each of the two years, and then name the kind of cause that it stands for.",
+      "explanation": "In 1990 the largest category was disorder, at 60%. By 2010 it was living conditions, at 60%, and disorder had fallen to 30%. So a medical explanation gave way to a social one. The earlier change, from character to disorder, ran from a moral explanation to a medical one, and sociologists call that medicalization. Character continued to decline after 1990.",
+      "sources": [
+        "os_soc_19_5"
+      ]
+    },
+    {
+      "id": "ps.p.short_sleep_articles.q2",
+      "topic": "social_institutions",
+      "subtopic": "Medicalization",
+      "needs_passage": true,
+      "prompt": "Articles that described short sleep as a disorder became more common in some periods. In which period could a rise in short sleep itself help to explain this?",
+      "options": {
+        "a": "Neither 1950 to 1970 nor 1970 to 1990",
+        "b": "1970 to 1990 only",
+        "c": "Both 1950 to 1970 and 1970 to 1990",
+        "d": "1950 to 1970 only"
+      },
+      "key": "d",
+      "hint": "For each period, check the surveys as well as the figure.",
+      "explanation": "Disorder articles rose from 15% to 35% between 1950 and 1970, when short sleep also rose, from 14% to 22% of adults. They rose again to 60% by 1990, but short sleep stayed at 22%. So a change in behavior might have contributed to the first rise but not to the second, when only the way of describing short sleep changed.",
+      "sources": [
+        "os_soc_19_3"
+      ]
+    },
+    {
+      "id": "ps.p.short_sleep_articles.q3",
+      "topic": "sociological_theories",
+      "subtopic": "Testing a theoretical claim",
+      "needs_passage": true,
+      "prompt": "A conflict theorist claims that as sleep ads took up more of a magazine, articles more often called short sleep a disorder. How well do the data fit?",
+      "options": {
+        "a": "They do not fit in any period for which there are data",
+        "b": "They fit from 1970 to 1990, but not after 1990",
+        "c": "They fit from 1990 to 2010, but not before 1990",
+        "d": "They fit in every period for which there are data"
+      },
+      "key": "b",
+      "hint": "Compare the direction of the advertising share with the direction of the disorder series.",
+      "explanation": "From 1970 to 1990 the ad share rose from 1% to 4% while disorder articles rose from 35% to 60%. From 1990 to 2010 the ad share rose to 9% while disorder articles fell to 30%. Only the first interval fits the claim. The study measured neither revenue nor motives.",
+      "sources": [
+        "os_soc_19_5"
+      ]
+    },
+    {
+      "id": "ps.p.short_sleep_articles.q4",
+      "topic": "social_institutions",
+      "subtopic": "The sick role",
+      "needs_passage": true,
+      "prompt": "On which part of the sick role did the family and manager differ?",
+      "options": {
+        "a": "Freedom from blame for her condition",
+        "b": "The expectation that she seek treatment",
+        "c": "Release from her normal duties",
+        "d": "Acceptance that she was really ill"
+      },
+      "key": "c",
+      "hint": "Compare the responses of the family and the manager.",
+      "explanation": "In the sick role, people aren't blamed for being ill and are released from some duties, but are expected to seek help and try to get well. The manager said that it wasn't her fault and told her to see the doctor, so he accepted her illness, freed her from blame and expected treatment. He still wanted her at work at four every morning. Her family, in contrast, took over her early chores.",
+      "sources": [
+        "os_soc_19_5"
+      ]
+    },
+    {
+      "id": "ps.p.short_sleep_articles.q5",
+      "topic": "sociological_theories",
+      "subtopic": "Reliability and validity",
+      "needs_passage": false,
+      "prompt": "Two coders separately sort the same 300 articles into categories, and they agree on 90% of them. What does this agreement show?",
+      "options": {
+        "a": "The coders applied the categories in much the same way",
+        "b": "The claims made in the articles were mostly accurate",
+        "c": "The categories covered every idea found in the articles",
+        "d": "The articles were a fair sample of what people believed"
+      },
+      "key": "a",
+      "hint": "What was compared with what?",
+      "explanation": "Two people who worked separately reached the same result most of the time, so the coding was consistent, or reliable. Agreement says nothing about what the public believed, whether another category was needed, or whether the articles were right. Coders can agree and still miss something.",
+      "sources": [
+        "os_soc_2_1"
+      ]
+    }
+  ]
+}

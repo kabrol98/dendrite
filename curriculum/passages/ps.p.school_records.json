@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.school_records",
+  "section": "PS",
+  "title": "Formal records and later rule-breaking",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_2_3",
+      "title": "Analyzing Findings, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_soc_7_2",
+      "title": "Theoretical Perspectives on Deviance and Crime, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/7-2-theoretical-perspectives-on-deviance-and-crime"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Schools in one region respond to minor vandalism, such as writing on walls, in three ways. Some open a public record: the pupil appears before a panel, and all teachers and parents of classmates are told. Some open a private record: the pupil appears before the same panel, but nobody else is told. Others respond informally, usually with a talk and a repair task."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers identified 200 pupils who were given a public record at age 13. They matched each one with a pupil given a private record and a pupil treated informally. All three were the same age, had reported the same number of rule-breaking acts in the past year, and were alike in family income and grades. Every year until age 17, pupils completed an anonymous questionnaire about their own behavior. Figure 1 shows the mean number of acts reported for the previous year."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Self-reported rule-breaking by type of school response at age 13",
+      "style": "line",
+      "x": {
+        "label": "Age",
+        "unit": "years",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Acts per year",
+        "unit": "",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Public record",
+          "points": [
+            {
+              "x": 13,
+              "y": 4
+            },
+            {
+              "x": 14,
+              "y": 5
+            },
+            {
+              "x": 15,
+              "y": 7
+            },
+            {
+              "x": 16,
+              "y": 8
+            },
+            {
+              "x": 17,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "name": "Private record",
+          "points": [
+            {
+              "x": 13,
+              "y": 4
+            },
+            {
+              "x": 14,
+              "y": 4
+            },
+            {
+              "x": 15,
+              "y": 4
+            },
+            {
+              "x": 16,
+              "y": 3
+            },
+            {
+              "x": 17,
+              "y": 4
+            }
+          ]
+        },
+        {
+          "name": "Informal response",
+          "points": [
+            {
+              "x": 13,
+              "y": 4
+            },
+            {
+              "x": 14,
+              "y": 4
+            },
+            {
+              "x": 15,
+              "y": 3
+            },
+            {
+              "x": 16,
+              "y": 3
+            },
+            {
+              "x": 17,
+              "y": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Table 1 shows pupils' answers at age 15 to questions about themselves and their friends. At age 13, before the schools responded, 12% of each group had called themselves troublemakers. The other measures had also been alike across the groups."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Answers at age 15",
+      "columns": [
+        "Measure",
+        "Public record",
+        "Private record",
+        "Informal"
+      ],
+      "rows": [
+        [
+          "Agrees “I am a troublemaker”",
+          "45%",
+          "44%",
+          "12%"
+        ],
+        [
+          "Close friends with a record (mean)",
+          "3.1",
+          "0.9",
+          "0.8"
+        ],
+        [
+          "Hours of homework a week (mean)",
+          "5",
+          "5",
+          "5"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In interviews, some pupils with a public record said that classmates' parents had stopped inviting them. They had then spent more time with other pupils who were known to have records. Several pupils with a private record said that the panel had made them feel like “a bad kid,” but that nothing else in their lives had changed."
+    },
+    {
+      "kind": "text",
+      "text": "The schools were not chosen at random. Each school had set its own policy years earlier, and pupils usually attended the school nearest to their home."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.school_records.q1",
+      "topic": "norms_and_deviance",
+      "subtopic": "Labeling and secondary deviance",
+      "needs_passage": true,
+      "prompt": "In Figure 1 and Table 1, how do the results for pupils with a private record compare with what is meant by secondary deviance?",
+      "options": {
+        "a": "Both their self-image and their rule-breaking changed as the idea describes",
+        "b": "Their self-image changed as the idea describes, but their rule-breaking did not rise",
+        "c": "Neither their self-image nor their rule-breaking changed as the idea describes",
+        "d": "Their rule-breaking rose as the idea describes, but their self-image did not change"
+      },
+      "key": "b",
+      "hint": "Secondary deviance has two parts. Check one in the table and the other in the figure.",
+      "explanation": "Secondary deviance occurs when someone adopts a deviant label and acts on it. In the private group, the share calling themselves troublemakers rose from 12% at 13 to 44% at 15, but mean acts were 4 at both 13 and 17. Only the public group showed both increased self-labeling and a sustained rise in acts.",
+      "sources": [
+        "os_soc_7_2"
+      ]
+    },
+    {
+      "id": "ps.p.school_records.q2",
+      "topic": "norms_and_deviance",
+      "subtopic": "Comparing theories of deviance",
+      "needs_passage": true,
+      "prompt": "At age 17, rule-breaking differed more between public and private records than between private records and informal responses. Which measure at age 15 shows the same pattern?",
+      "options": {
+        "a": "The share who agreed that they were troublemakers",
+        "b": "The number of hours spent on homework each week",
+        "c": "The share of pupils who had gone before a panel",
+        "d": "The number of close friends who had a record"
+      },
+      "key": "d",
+      "hint": "For each measure, compare two gaps: public with private, and private with informal.",
+      "explanation": "Acts at 17 were 8, 4 and 2, so the gap between public and private records was the wider one. Close friends with a record show the same pattern: 3.1, 0.9 and 0.8. Calling oneself a troublemaker was about as common with both kinds of record (45% and 44%), and everyone with a record had gone before a panel. Homework didn't differ. The match fits the idea that deviance is learned from close contacts, though it doesn't prove it.",
+      "sources": [
+        "os_soc_7_2"
+      ]
+    },
+    {
+      "id": "ps.p.school_records.q3",
+      "topic": "norms_and_deviance",
+      "subtopic": "Differential association",
+      "needs_passage": false,
+      "prompt": "A theory says that people learn to break rules from others who are close to them. Which result would best support it as the reason why some pupils broke more rules after they were punished?",
+      "options": {
+        "a": "Rule-breaking rose most among those who felt that the punishment was unfair",
+        "b": "Rule-breaking rose most among those whose families had the least money",
+        "c": "Rule-breaking rose equally among those with new friends and with old ones",
+        "d": "Rule-breaking rose only among those who then made friends who broke rules"
+      },
+      "key": "d",
+      "hint": "If the theory is right, what has to come between the punishment and the extra rule-breaking?",
+      "explanation": "Differential association predicts that close contacts can teach deviance. A rise confined to pupils who gained rule-breaking friends supports this mechanism. Old friends can also teach rule-breaking. Unfairness and low income do not directly test peer learning.",
+      "sources": [
+        "os_soc_7_2"
+      ]
+    },
+    {
+      "id": "ps.p.school_records.q4",
+      "topic": "norms_and_deviance",
+      "subtopic": "Ruling out other explanations",
+      "needs_passage": true,
+      "prompt": "Which alternative explanation for the later rule-breaking of pupils with a public record does the study leave open?",
+      "options": {
+        "a": "They may have been breaking more rules before the schools responded",
+        "b": "They may have been caught more often because teachers watched them",
+        "c": "Their neighborhoods may have offered more chances to break rules",
+        "d": "Their families may have had lower incomes when they were 13"
+      },
+      "key": "c",
+      "hint": "For each possibility, look for the step in the study that deals with it.",
+      "explanation": "Pupils usually went to the nearest school, and schools weren't assigned at random, so the groups may have lived in different kinds of neighborhood. Income and past rule-breaking were matched. Being caught more often can't raise the counts, because they came from pupils' own anonymous reports and not from school files.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.school_records.q5",
+      "topic": "norms_and_deviance",
+      "subtopic": "Labeling and secondary deviance",
+      "needs_passage": true,
+      "prompt": "According to Figure 1, how did rule-breaking at age 17 compare with rule-breaking at age 13?",
+      "options": {
+        "a": "It had doubled with a public record, was unchanged with a private one and had halved without one",
+        "b": "It had doubled with a public record, had halved with a private one and was unchanged without one",
+        "c": "It had halved with both kinds of record and was unchanged among pupils treated informally",
+        "d": "It had doubled with both kinds of record and was unchanged among pupils treated informally"
+      },
+      "key": "a",
+      "hint": "Read the first and last points of each series.",
+      "explanation": "All groups began at 4 acts a year. At 17 the means were 8 with a public record, 4 with a private record and 2 with an informal response. So rule-breaking had doubled, stayed the same and halved. The two kinds of record had different results, even though both involved the same panel.",
+      "sources": [
+        "os_soc_7_2"
+      ]
+    }
+  ]
+}
