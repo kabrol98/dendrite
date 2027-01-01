@@ -105,18 +105,18 @@
     {
       "id": "cp.p.proton_in_a_crystal.q2",
       "topic": "covalent_bonding",
-      "subtopic": "Resonance and equal bonds",
-      "needs_passage": false,
-      "prompt": "Why are the two carbon–oxygen bonds of a carboxylate ion equal in length?",
+      "subtopic": "Averaged bond lengths in a mixed crystal",
+      "needs_passage": true,
+      "prompt": "X-ray bond lengths are averages over all molecules in a crystal. In a fifth crystal, half of the acid groups have given up their proton. The C=O bond of each intact group lies in the same position as the shorter bond of each ionized group. Using bases 1 and 4 as examples of the two kinds of group, which pair of lengths would be measured?",
       "options": {
-        "a": "The carbon becomes sp³ hybridized, so that it forms two single bonds to oxygen",
-        "b": "The ion flips between two structures so fast that only an average length is measured",
-        "c": "The negative charge repels both oxygens equally and stretches both bonds to single-bond length",
-        "d": "The ion has a single structure in which π electrons and charge are shared by both oxygens"
+        "a": "1.21 Å and 1.32 Å",
+        "b": "1.25 Å and 1.26 Å",
+        "c": "1.23 Å and 1.29 Å",
+        "d": "1.26 Å and 1.26 Å"
       },
-      "key": "d",
-      "hint": "What do the two resonance forms of the ion stand for? Does either of them exist on its own?",
-      "explanation": "The two line structures that can be drawn for a carboxylate are equivalent, and the real ion is one hybrid of them. Each bond is between a single and a double bond, and the charge is spread over both oxygens. The ion doesn't switch back and forth. The carbon stays sp² hybridized, and the lengths lie between those of a C=O and a C–O single bond.",
+      "key": "c",
+      "hint": "Which row shows an intact group, and which an ionized one? Average the two shorter bonds and the two longer bonds separately.",
+      "explanation": "With base 1 the group is intact, with bonds of 1.21 and 1.32 Å (Table 1). With base 4 it has lost its proton, and the bonds are 1.25 and 1.26 Å. Averaging position by position gives (1.21 + 1.25) ÷ 2 = 1.23 Å and (1.32 + 1.26) ÷ 2 = 1.29 Å. Two equal lengths of 1.26 Å would be expected if the intact groups lay both ways around equally often. The result looks like a bond pattern between the two kinds, although no single group has it.",
       "sources": [
         "os_org_2_4",
         "os_org_20_2"

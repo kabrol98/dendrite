@@ -141,18 +141,18 @@
     {
       "id": "cp.p.membranes_from_four_lipids.q3",
       "topic": "carboxylic_acids",
-      "subtopic": "Form of an acid at high pH",
+      "subtopic": "Products of ester hydrolysis in base",
       "needs_passage": true,
-      "prompt": "In what form are the chains of lipid 3 after it has lost them in the test with base?",
+      "prompt": "Each of the four lipids went through the test with base on its own. Which finding about chains that have come off would fit Table 1?",
       "options": {
-        "a": "As branched aldehydes",
-        "b": "As branched carboxylic acids",
-        "c": "As branched carboxylate ions",
-        "d": "As branched alcohols"
+        "a": "Mostly carboxylate ions, from lipids 1 and 2",
+        "b": "Mostly carboxylate ions, from lipids 1 and 3",
+        "c": "Mostly uncharged carboxylic acids, from lipids 1 and 3",
+        "d": "Mostly alcohols, from lipids 2 and 4"
       },
-      "key": "c",
-      "hint": "Which bond joins the chains of lipid 3 to glycerol? Which side of that bond keeps the C=O group?",
-      "explanation": "The chains of lipid 3 are joined through ester bonds (Table 1), and the C=O group belongs to the chain. Hydrolysis gives the glycerol part an OH group and the chain a carboxyl group. At pH 12, far above the pKa of about 5, the carboxyl group has lost its proton. Alcohols would form if the chains were joined through ether bonds that had been split, but ethers survive these conditions.",
+      "key": "b",
+      "hint": "Which lipids lost chains, and which bond did they share? Which side of that bond keeps the C=O group?",
+      "explanation": "Lipids 1 and 3 lost most of their chains (4% and 22% intact), and both have ester bonds. The C=O group of the ester belongs to the chain, so hydrolysis gives the chain a carboxyl group and leaves an OH group on glycerol. At pH 12, far above the pKa of about 5, the carboxyl group has lost its proton. Splitting the ether bonds of lipids 2 and 4 would give alcohols, but these lipids stayed almost completely intact. Lipids 1 and 2 share the straight chain and not the bond that breaks.",
       "sources": [
         "os_org_21_6",
         "os_org_20_3"
@@ -172,7 +172,7 @@
       },
       "key": "b",
       "hint": "In which state is each membrane at the temperature of the leak test?",
-      "explanation": "The transitions of lipids 1 and 2 are at 41 and 44 °C, so at 60 °C their membranes are already fluid, as are those of lipids 3 and 4. A difference between packed and fluid states can't explain a leak measured under these conditions. Higher transition temperatures do show that straight chains pack better, but that matters only below 41 °C. The similarity of lipids 1 and 2 fits their similar leaks and doesn't contradict the proposal.",
+      "explanation": "The transitions of lipids 1 and 2 are at 41 and 44 °C, so at 60 °C their membranes are fluid, as are those of lipids 3 and 4. A difference between packed and fluid states therefore can't explain the leaks measured at 60 °C. Chains can still pack more or less closely within a fluid membrane, which is what the authors suggest. The higher transitions of lipids 1 and 2 would support the proposal only if the test had been done below them. That these two transitions are similar doesn't show which state the membranes were in.",
       "sources": [
         "os_bio_5_1",
         "os_org_27_1"

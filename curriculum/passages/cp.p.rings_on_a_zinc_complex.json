@@ -7,19 +7,24 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_org_15_5",
-      "title": "Organic Chemistry: 15.5 Aromatic Heterocycles: Pyridine and Pyrrole",
-      "url": "https://openstax.org/books/organic-chemistry/pages/15-5-aromatic-heterocycles-pyridine-and-pyrrole"
-    },
-    {
       "id": "os_org_24_9",
       "title": "Organic Chemistry: 24.9 Heterocyclic Amines",
       "url": "https://openstax.org/books/organic-chemistry/pages/24-9-heterocyclic-amines"
     },
     {
+      "id": "os_org_16_4",
+      "title": "Organic Chemistry: 16.4 Substituent Effects in Electrophilic Substitutions",
+      "url": "https://openstax.org/books/organic-chemistry/pages/16-4-substituent-effects-in-electrophilic-substitutions"
+    },
+    {
       "id": "os_org_21_2",
       "title": "Organic Chemistry: 21.2 Nucleophilic Acyl Substitution Reactions",
       "url": "https://openstax.org/books/organic-chemistry/pages/21-2-nucleophilic-acyl-substitution-reactions"
+    },
+    {
+      "id": "os_org_15_5",
+      "title": "Organic Chemistry: 15.5 Aromatic Heterocycles: Pyridine and Pyrrole",
+      "url": "https://openstax.org/books/organic-chemistry/pages/15-5-aromatic-heterocycles-pyridine-and-pyrrole"
     },
     {
       "id": "os_chem_13_2",
@@ -44,7 +49,7 @@
     },
     {
       "kind": "text",
-      "text": "Six compounds were added one at a time. In each case the absorption of light changed in step with binding, and the results fit an equilibrium in which one molecule binds to one zinc. Table 1 lists the equilibrium constants K, where K = [bound complex] ÷ ([free complex][free ring compound]). For comparison, the table also gives the pKa of the protonated form of each compound in water, which shows how well its nitrogen accepts a proton."
+      "text": "Six compounds were added one at a time. For five of them the absorption of light changed in step with binding, and the results fit an equilibrium in which one molecule binds to one zinc. With pyrrole no binding could be detected. Table 1 lists the equilibrium constants K, where K = [bound complex] ÷ ([free complex][free ring compound]). For comparison, the table also gives the pKa of the protonated form of each compound in water, which shows how well its nitrogen accepts a proton."
     },
     {
       "kind": "table",
@@ -108,21 +113,21 @@
     {
       "id": "cp.p.rings_on_a_zinc_complex.q1",
       "topic": "aromatic_heterocycles",
-      "subtopic": "Where the lone pair of pyrrole lies",
-      "needs_passage": false,
-      "prompt": "Pyrrole is a five-membered aromatic ring with one N–H group. Why is its nitrogen such a poor electron-pair donor?",
+      "subtopic": "Estimating binding from basicity",
+      "needs_passage": true,
+      "prompt": "4-Chloropyridine is pyridine with a chlorine on atom 4. The pKa of its protonated form is 3.8. Which value of K is most likely for its binding to the zinc complex?",
       "options": {
-        "a": "Its lone pair is part of the six π electrons that make the ring aromatic",
-        "b": "Its lone pair lies in the plane of the ring, where neighboring hydrogens shield it",
-        "c": "Its nitrogen is sp³ hybridized, so the lone pair is held close to the nucleus",
-        "d": "Its nitrogen has no lone pair, because it forms four bonds within the ring"
+        "a": "10 M⁻¹",
+        "b": "200 M⁻¹",
+        "c": "2,000 M⁻¹",
+        "d": "20,000 M⁻¹"
       },
-      "key": "a",
-      "hint": "Count the π electrons supplied by the four carbons. How many more does an aromatic ring of this size need?",
-      "explanation": "The four carbons of pyrrole supply one π electron each. The nitrogen adds the other two from its lone pair, which makes six. Giving that pair to a proton or a metal would end the aromatic stabilization. In pyridine the lone pair lies in the plane of the ring, outside the π system, and is free to bind. The nitrogen in pyrrole is sp² hybridized and forms three σ bonds.",
+      "key": "c",
+      "hint": "Which compounds in Table 1 are changed at the same place on the ring? Between which two of them does this pKa lie?",
+      "explanation": "The chlorine lies opposite the nitrogen, where it can't touch the ring around the zinc, so the fair comparison is with the other pyridines that are unchanged beside the nitrogen. Among these K rises with pKa: 600 at 1.9, 6,000 at 5.2 and 12,000 at 6.0 (Table 1). A pKa of 3.8 should give a value between 600 and 6,000. A value of 10 would need crowding beside the nitrogen, as in 2,6-dimethylpyridine, and 20,000 would need a nitrogen about as basic as that of imidazole.",
       "sources": [
-        "os_org_15_5",
-        "os_org_24_9"
+        "os_org_24_9",
+        "os_org_16_4"
       ]
     },
     {
@@ -134,12 +139,12 @@
       "options": {
         "a": "Its methyl groups attract one another, which folds the ring over its nitrogen",
         "b": "Its methyl groups pull electrons from the nitrogen, which makes it a weaker donor",
-        "c": "Its methyl groups end the aromatic character of the ring, which ties up the lone pair",
+        "c": "Its methyl groups donate electrons to the nitrogen, which makes it a stronger donor to zinc",
         "d": "Its methyl groups touch the ring around the zinc before its nitrogen can come close"
       },
       "key": "d",
       "hint": "How does its pKa compare with that of pyridine? What is different about binding a proton and binding this zinc?",
-      "explanation": "The pKa of 6.7 is above the 5.2 of pyridine, so its nitrogen is a better donor toward a proton, and weaker donation can't be the cause. Yet K is 10 instead of 6,000 (Table 1). The methyl groups sit on both sides of the nitrogen and run into the broad ring that holds the zinc, while a proton is small enough to fit between them. One methyl group on atom 4, far from the zinc, raises K. Methyl groups don't change the aromatic system of pyridine.",
+      "explanation": "The pKa of 6.7 is above the 5.2 of pyridine, so its nitrogen is a better donor toward a proton, and weaker donation can't be the cause. Yet K is 10 instead of 6,000 (Table 1). The methyl groups sit on both sides of the nitrogen and run into the broad ring that holds the zinc, while a proton is small enough to fit between them. Methyl groups do donate electrons, and one on atom 4, far from the zinc, raises K to 12,000. On atoms 2 and 6 that gain is far outweighed by crowding.",
       "sources": [
         "os_org_24_9",
         "os_org_21_2"
@@ -159,7 +164,7 @@
       },
       "key": "c",
       "hint": "Which of the two nitrogens is like the one in pyrrole, and which is like the one in pyridine?",
-      "explanation": "The nitrogen with the hydrogen is like that of pyrrole: its lone pair belongs to the aromatic π system, and pyrrole doesn't bind at all. The other nitrogen is like that of pyridine and binds through a lone pair in the plane of the ring. The CH₃ group leaves it free, so K should stay near 20,000 M⁻¹. A ring carbon lies between the two nitrogens of imidazole, so the CH₃ group doesn't crowd the one that binds, as the two CH₃ groups of 2,6-dimethylpyridine do. Binding would be lost, as with pyrrole, only if the nitrogen with the hydrogen were the one that held the zinc.",
+      "explanation": "The nitrogen with the hydrogen is like that of pyrrole, for which no binding was detected: its lone pair belongs to the aromatic π system. The other nitrogen is like that of pyridine and binds through a lone pair in the plane of the ring. The CH₃ group leaves that lone pair free, so a value near the 20,000 M⁻¹ of imidazole is the best estimate, though it need not be exactly the same. A ring carbon lies between the two nitrogens, so the CH₃ group doesn't crowd the one that binds, as the two CH₃ groups of 2,6-dimethylpyridine do.",
       "sources": [
         "os_org_15_5",
         "os_org_24_9"

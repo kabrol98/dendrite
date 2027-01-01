@@ -25,7 +25,7 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Most carboxylic acids can be warmed in water for months without losing carbon dioxide. Some that carry a ketone group lose it within hours and without any enzyme. To find out what the ketone has to do with it, chemists prepared four keto acids and followed the release of CO₂ at 37 °C. Each was studied in strong acid, where the COOH group is intact, and at pH 8, where nearly all of it is ionized."
+      "text": "Most carboxylic acids can be warmed in water for months without losing carbon dioxide. Some that carry a ketone group lose it within hours and without any enzyme. To find out what the ketone has to do with it, chemists prepared four keto acids and followed the release of CO₂ at 37 °C. Each was studied in strong acid, where the COOH group is intact, and at pH 8, where nearly all of it is ionized (Table 1)."
     },
     {
       "kind": "table",
@@ -74,7 +74,7 @@
     },
     {
       "kind": "text",
-      "text": "Keto acid 1 is also made in the human liver during a long fast, and part of it breaks down in the blood in the same way. An enzyme speeds the reaction in some bacteria. It was not part of this study, and the times in Table 1 apply only to water without other solutes."
+      "text": "Keto acid 1 is also made in the human liver during a long fast, and part of it breaks down in the blood in the same way. An enzyme speeds the reaction in some bacteria. It was not part of this study. Within each solution the loss of CO₂ was first order, and the rate constants of the intact and the ionized form don't depend on pH. The two forms exchange protons far faster than either loses CO₂."
     }
   ],
   "questions": [
@@ -112,7 +112,7 @@
       },
       "key": "d",
       "hint": "Where would the new double bond lie in the first product? What does the passage say about that carbon?",
-      "explanation": "The proposal needs a C=C bond between the ketone carbon and the carbon that held the COOH group. In keto acid 4 this carbon is the meeting point of the rings, where a double bond can't form, so the path is closed. The distance isn't the problem, because one carbon separates the groups, as in keto acid 2. Keto acid 2 also lacks a hydrogen on that carbon and still reacts. The COOH group of any carboxylic acid is intact in strong acid.",
+      "explanation": "The proposal needs a C=C bond between the ketone carbon and the carbon that held the COOH group. In keto acid 4 this carbon is the meeting point of the rings, where a double bond can't form, so the path is closed. The distance isn't the problem, because one carbon separates the groups, as in keto acid 2. Keto acid 2 also lacks a hydrogen on that carbon and still reacts. The passage says that the COOH groups were intact in strong acid.",
       "sources": [
         "os_org_22_7"
       ]
@@ -131,7 +131,7 @@
       },
       "key": "c",
       "hint": "What share of the molecules still has an intact COOH group one unit above the pKa? How fast is each form?",
-      "explanation": "At pH 4.6, one unit above the pKa of 3.6, the ratio of ionized to intact acid is 10 to 1, so about 9% is intact. That form reacts with a half-life of 2 h, and the rapid acid equilibrium keeps refilling it. Alone it would give about 2 × 11 = 22 h. The ionized form adds a little, which brings the time to about 19 h. A value of 4 h would fit the pKa itself, where half is intact. Averaging 2 h and 120 h gives about 60 h, but the two forms aren't present in equal amounts.",
+      "explanation": "At pH 4.6, one unit above the pKa of 3.6, there are 10 ionized molecules for each intact one, so 1/11 is intact and 10/11 is ionized. Protons exchange quickly, so these shares hold throughout. Rates add, and each is proportional to 1 ÷ half-life: (1/11) ÷ 2 + (10/11) ÷ 120 is about 0.053 per hour, which gives about 19 h. The intact form supplies most of this, since alone it would give 22 h. A value of 4 h would fit the pKa itself, where half is intact. Averaging the half-lives of 2 h and 120 h gives about 60 h, but it is rates that have to be averaged.",
       "sources": [
         "os_org_20_3",
         "os_org_22_7"
@@ -142,7 +142,7 @@
       "topic": "aldehydes_and_ketones",
       "subtopic": "From enol to ketone in heavy water",
       "needs_passage": true,
-      "prompt": "Keto acid 2 loses CO₂ in D₂O, where the hydrogen of its COOH group has been exchanged for deuterium. Which ketone is present right after the enol has turned into a ketone?",
+      "prompt": "Keto acid 2 loses CO₂ in D₂O. Assume that only the hydrogen of its COOH group is exchanged for deuterium before CO₂ leaves. Which ketone forms when the enol first turns into a ketone?",
       "options": {
         "a": "(CH₃)₂CD–CO–CH₃",
         "b": "(CH₃)₂CD–CO–CH₂D",
@@ -151,7 +151,7 @@
       },
       "key": "a",
       "hint": "Which two carbons share the double bond of the enol? Which of them gains a hydrogen when it becomes a ketone?",
-      "explanation": "Losing CO₂ gives an enol whose double bond joins the former ketone carbon to the carbon that held the COOH group, which carries two CH₃ groups. When the enol becomes a ketone, this carbon picks up D⁺ from the solvent, which gives (CH₃)₂CD–CO–CH₃. The CH₃ group on the other side of the C=O took no part in the double bond. It can exchange its hydrogens only later and much more slowly, through a new enol.",
+      "explanation": "Losing CO₂ gives an enol whose double bond joins the former ketone carbon to the carbon that held the COOH group, which carries two CH₃ groups. When the enol becomes a ketone, this carbon picks up D⁺ from the solvent, which gives (CH₃)₂CD–CO–CH₃. The CH₃ group on the other side of the C=O took no part in the double bond. It could gain deuterium only by forming an enol of its own, which the question rules out before CO₂ leaves and which would come after the first ketone.",
       "sources": [
         "os_org_22_1",
         "os_org_22_7"
@@ -160,18 +160,18 @@
     {
       "id": "cp.p.keto_acids_losing_gas.q5",
       "topic": "carboxylic_acids",
-      "subtopic": "Recognizing acids that lose CO₂",
-      "needs_passage": false,
-      "prompt": "Which acid is most likely to lose CO₂ when it is heated alone to about 140 °C?",
+      "subtopic": "The hydrogen that has to move",
+      "needs_passage": true,
+      "prompt": "The methyl ester of keto acid 1, CH₃COCH₂COOCH₃, is kept at 37 °C under conditions in which the ester isn't hydrolyzed. According to the authors' proposal, what should happen over a day?",
       "options": {
-        "a": "HOCH₂CH₂COOH",
-        "b": "HOOCCH₂COOH",
-        "c": "HOOCCH₂CH₂COOH",
-        "d": "CH₃CH₂CH₂COOH"
+        "a": "It keeps its CO₂, because its ketone oxygen is too far from the ester group",
+        "b": "It keeps its CO₂, because it has no hydrogen to pass to the ketone oxygen",
+        "c": "It loses CO₂ with a half-life near 120 h, because it reacts as the ionized form does",
+        "d": "It loses CO₂ with a half-life near 2 h, because it can't ionize at any pH"
       },
       "key": "b",
-      "hint": "Where must a second C=O group lie for an enol to form as CO₂ leaves?",
-      "explanation": "CO₂ is lost easily when a second C=O group sits two carbons away from the COOH carbon, so that a ring of six atoms can form and an enol can result. HOOCCH₂COOH has this arrangement, with the second COOH group in the role of the ketone. HOOCCH₂CH₂COOH has one carbon too many. The other two have no second C=O group.",
+      "hint": "Which atoms move as CO₂ leaves keto acid 1? Are they all present in the ester?",
+      "explanation": "In the proposal, the hydrogen of the COOH group passes to the ketone oxygen while the bond to the COOH carbon breaks. The ester has a CH₃ group where that hydrogen was, so the path isn't open to it. The distance is the same as in keto acid 1, which reacts. It is true that the ester can't ionize, but being uncharged isn't enough, since the proposal needs the hydrogen itself. The ester is not like the ionized form either, which carries a negative charge that can move to the ketone oxygen.",
       "sources": [
         "os_org_22_7"
       ]

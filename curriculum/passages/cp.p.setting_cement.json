@@ -167,12 +167,12 @@
       "options": {
         "a": "Fine at 1 day and fine at 7 days",
         "b": "Coarse at 7 days and fine at 1 day",
-        "c": "Coarse at 1 day and coarse at 7 days",
+        "c": "Coarse at 1 day and fine at 7 days",
         "d": "Coarse at 3 days and fine at 3 days"
       },
       "key": "b",
       "hint": "Look for two samples in which the amount reacted is the same and the other two factors are not.",
-      "explanation": "Coarse at 7 days and fine at 1 day have the same dry mass, 9.44 g, so the same amount has reacted. Their strengths are almost equal, at 24 and 25 MPa, although both age and particle size differ. In each of the other pairs the amount reacted changes together with age or particle size, so the change in strength could come from either. The finer powder reaches a given extent sooner because more of its surface touches the water.",
+      "explanation": "Coarse at 7 days and fine at 1 day have the same dry mass, 9.44 g, so the same amount has reacted. Their strengths are almost equal, at 24 and 25 MPa, although both age and particle size differ. Coarse at 1 day and fine at 7 days also differ in age and particle size, but so does the amount reacted, and any of the three could explain 5 against 36 MPa. In the other two pairs, too, the amount reacted changes together with age or particle size.",
       "sources": [
         "os_chem_12_2"
       ]
@@ -191,7 +191,7 @@
       },
       "key": "c",
       "hint": "Is there still enough water for all of the powder? What becomes of the rest?",
-      "explanation": "The powder needs only 0.18 g of water, so it can still react completely and reach 9.48 g. Less water is left over, so fewer pores form, and the passage says that strength falls as the volume of pores rises. The cement should therefore be stronger than 36 MPa. A lower dry mass would mean that water had limited the reaction, but it is still present in 15-fold excess.",
+      "explanation": "Complete reaction takes 0.18 g of water, and 2.70 g is 15 times as much, so water doesn't limit the reaction. If the fine powder again finishes within 7 days, the dry mass is again 9.48 g. Less water is left over, so fewer pores form, and the passage says that strength falls as the volume of pores rises. The cement should therefore be stronger than 36 MPa. A dry mass of 9.44 g would mean that part of the powder had not reacted.",
       "sources": [
         "os_chem_4_4"
       ]

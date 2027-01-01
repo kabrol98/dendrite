@@ -40,11 +40,6 @@
       "id": "os_org_18_1",
       "title": "Organic Chemistry: 18.1 Names and Properties of Ethers",
       "url": "https://openstax.org/books/organic-chemistry/pages/18-1-names-and-properties-of-ethers"
-    },
-    {
-      "id": "os_chem_14_6",
-      "title": "Chemistry 2e: 14.6 Buffers",
-      "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
     }
   ],
   "blocks": [
@@ -54,7 +49,7 @@
     },
     {
       "kind": "text",
-      "text": "Two properties were measured at 25 °C. The first is log D, the base-10 logarithm of the concentration in octanol divided by the concentration in water, counting both charged and uncharged forms. Octanol, CH₃(CH₂)₇OH, was saturated with water. Only uncharged forms enter it to any extent. The second is the permeability of an artificial membrane, a thin film of lipids whose interior consists of hydrocarbon chains. Both were measured in a buffer at pH 7.4 (Table 1)."
+      "text": "Two properties were measured at 25 °C. The first is log D, the base-10 logarithm of the concentration in octanol divided by the concentration in water, counting both charged and uncharged forms. Octanol, CH₃(CH₂)₇OH, was saturated with water. Only uncharged forms enter it to any extent. The second is the permeability of an artificial membrane, a thin film of lipids whose interior consists of hydrocarbon chains. Here, too, only uncharged forms cross at a rate that can be measured. Both were measured in a buffer at pH 7.4 (Table 1)."
     },
     {
       "kind": "table",
@@ -89,12 +84,12 @@
         [
           "COOH",
           "−0.3",
-          "5"
+          "0.5"
         ],
         [
           "NH₂",
           "−0.9",
-          "4"
+          "0.3"
         ]
       ]
     },
@@ -115,14 +110,14 @@
       "needs_passage": true,
       "prompt": "The pH of the water is lowered from 7.4 to 5.4. What happens to log D of the COOH compound and of the NH₂ compound?",
       "options": {
-        "a": "COOH falls to about −2.3, and NH₂ falls to about −2.9",
+        "a": "COOH rises to about 2.4, and NH₂ falls to about −2.9",
         "b": "COOH rises to about 1.6, and NH₂ falls to about −2.9",
         "c": "COOH rises to about 1.6, and NH₂ rises to about 1.1",
         "d": "COOH falls to about −2.3, and NH₂ rises to about 1.1"
       },
       "key": "b",
       "hint": "Which form of each compound enters octanol? What does added H⁺ do to the share of that form?",
-      "explanation": "Only uncharged forms enter octanol. Adding H⁺ turns COO⁻ into uncharged COOH, so this compound moves toward its limit of 2.4. At pH 5.4 about one molecule in six is uncharged, and log D is about 1.6. The amine is already almost all NH₃⁺ at pH 7.4, and lowering the pH by two units makes the uncharged share a hundred times smaller, so log D falls by 2, from −0.9 to −2.9.",
+      "explanation": "Only uncharged forms enter octanol. Adding H⁺ turns COO⁻ into uncharged COOH, so this compound moves toward its limit of 2.4. At pH 5.4 about one molecule in six is uncharged, and log D is about 1.6. It would reach 2.4 only if every molecule were uncharged. The amine is already almost all NH₃⁺ at pH 7.4, and lowering the pH by two units makes the uncharged share a hundred times smaller, so log D falls by 2, from −0.9 to −2.9.",
       "sources": [
         "os_org_20_3",
         "os_org_24_5"
@@ -133,16 +128,16 @@
       "topic": "intermolecular_forces",
       "subtopic": "Hydrogen bonds lost on entering a membrane",
       "needs_passage": true,
-      "prompt": "The OH and CONH₂ compounds differ about fivefold in D but nearly fortyfold in permeability. What best explains why the second difference is larger?",
+      "prompt": "Going from the OH compound to the CONH₂ compound changes D and the permeability by different factors. What best explains this?",
       "options": {
-        "a": "The amide is much larger than the alcohol, and size affects octanol and the membrane equally",
-        "b": "Octanol holds the amide in its charged form, but the membrane takes only the uncharged form",
-        "c": "The amide binds to the lipids of the membrane, which speeds its entry but not its exit",
-        "d": "Octanol can hydrogen-bond to the amide, but the inside of the membrane can't"
+        "a": "Octanol can hydrogen-bond to the amide, but the inside of the membrane can't",
+        "b": "Octanol takes up the amide in its charged form, but the membrane takes up only the uncharged form",
+        "c": "The inside of the membrane can hydrogen-bond to the amide, but octanol can't",
+        "d": "The amide is much larger than the alcohol, which slows entry into octanol more than into the membrane"
       },
-      "key": "d",
-      "hint": "What can each solvent offer to the N–H and C=O parts of the amide in place of water?",
-      "explanation": "Leaving water means giving up hydrogen bonds. Octanol has OH groups and dissolved water, so it replaces many of them, and the amide's cost of entering is partly hidden. The hydrocarbon interior of the membrane offers none. The amide group has two N–H bonds and a C=O group, more than a single OH, so it loses more there. The passage says that the amide carries no charge in this pH range, and its size is close to that of the alcohol.",
+      "key": "a",
+      "hint": "Turn the difference in log D into a factor. Which drop is larger, and what can each medium offer to N–H and C=O groups?",
+      "explanation": "The difference in log D is 0.7, so D falls about fivefold, while permeability falls from 300 to 8, almost fortyfold (Table 1). Leaving water means giving up hydrogen bonds. Octanol has OH groups and dissolved water, so it replaces many of them. The hydrocarbon interior of the membrane offers none, and the amide, with two N–H bonds and a C=O group, loses more there than the alcohol does. If only the membrane could hydrogen-bond, D would fall more than the permeability. The amide carries no charge in this pH range, and its size is close to that of the alcohol.",
       "sources": [
         "os_org_2_12",
         "os_bio_5_2",
@@ -153,8 +148,8 @@
       "id": "cp.p.one_group_at_a_time.q3",
       "topic": "functional_groups",
       "subtopic": "Isolating the effect of one property",
-      "needs_passage": true,
-      "prompt": "Which pair of compounds best shows the effect of a hydrogen-bond donor on permeability, with the fewest other changes?",
+      "needs_passage": false,
+      "prompt": "Compounds R–X differ only in the group X, and their permeability is measured at pH 7.4. Which pair of X groups best shows the effect of a hydrogen-bond donor on permeability, with the fewest other changes?",
       "options": {
         "a": "OH and OCH₃",
         "b": "OH and CH₃",
@@ -173,21 +168,21 @@
     {
       "id": "cp.p.one_group_at_a_time.q4",
       "topic": "acids_and_bases",
-      "subtopic": "Trapping a base in an acidic space",
-      "needs_passage": false,
-      "prompt": "Vesicles with an internal pH of 5.4 are placed in a solution at pH 7.4 that contains one compound of the type R–X. Only uncharged forms cross the membrane. After a long time, which compound has a much higher total concentration inside than outside?",
+      "subtopic": "Permeability of the uncharged form",
+      "needs_passage": true,
+      "prompt": "The permeability in Table 1 counts all molecules of a compound, charged or not. What is the approximate permeability of the uncharged form of the COOH compound, in the same units? (10 raised to the power 2.7 is about 500.)",
       "options": {
-        "a": "The one in which X is CONH₂",
-        "b": "The one in which X is OH",
-        "c": "The one in which X is NH₂",
-        "d": "The one in which X is COOH"
+        "a": "0.001",
+        "b": "2.5",
+        "c": "250",
+        "d": "2,500"
       },
       "key": "c",
-      "hint": "At the end, which form has the same concentration on both sides? Which compound has a charged form that is more plentiful at the lower pH?",
-      "explanation": "The uncharged form ends up at the same concentration on both sides. For the amine, each uncharged molecule is accompanied by about 600 NH₃⁺ ions at pH 7.4 and by about 60,000 at pH 5.4, so its total is about 100 times higher inside. For the COOH compound the charged form is more plentiful outside, so its total is lower inside. The alcohol and the amide have no charged form at either pH and end up equal on both sides.",
+      "hint": "What share of the COOH compound is uncharged at pH 7.4? That share carries all of the traffic.",
+      "explanation": "At pH 7.4, 2.7 units above the pKa of 4.7, there are about 500 ionized molecules for each uncharged one. Only the uncharged one crosses, so the measured 0.5 is about 1/500 of the value for the uncharged form: 0.5 × 500 = 250. This is close to the 300 of the OH compound, which shows that charge, more than the COOH group itself, keeps the compound out. Dividing by 500 instead gives 0.001.",
       "sources": [
-        "os_org_24_5",
-        "os_chem_14_6"
+        "os_org_20_3",
+        "os_bio_5_2"
       ]
     }
   ]

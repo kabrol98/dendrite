@@ -43,7 +43,7 @@
     },
     {
       "kind": "text",
-      "text": "Each polymer was kept at 37 °C in buffers of different pH, and the time needed for half of the dye to come off was measured (Figure 1). Links 1 and 2 opened to give back the original dye. Changing the concentration of the buffer at constant pH had no effect. Link 4 released no dye at any pH within 60 days and is not shown."
+      "text": "Each polymer was kept at 37 °C in buffers of different pH, and the time needed for half of the dye to come off was measured (Figure 1). At each pH, release from links 1 to 3 was first order. Links 1 and 2 opened to give back the original dye. Changing the concentration of the buffer at constant pH had no effect. Link 4 released no dye at any pH within 60 days and is not shown."
     },
     {
       "kind": "chart",
@@ -150,7 +150,7 @@
       },
       "key": "d",
       "hint": "Compare 24 hours with each half-life, first at pH 7 and then at pH 5.",
-      "explanation": "Link 1 has a half-life of 1,000 h at pH 7, so it loses only about 2% in 24 h, and of 10 h at pH 5, so more than two half-lives pass (Figure 1). Link 2 opens fastest at pH 5, but its half-life of 10 h at pH 7 means that most of the dye would be lost in the blood within a day. Link 3 is stable at pH 7 but even more stable at pH 5. Link 4 never releases the dye.",
+      "explanation": "Link 1 has a half-life of 1,000 h at pH 7, so it loses only about 2% in 24 h. At pH 5 its half-life is 10 h, so more than two half-lives pass and about 80% is released (Figure 1). Link 2 opens fastest at pH 5, but with a half-life of 10 h at pH 7 it loses most of its dye within a day there. Link 3 takes 3,000 h to release half of its dye at pH 5. Link 4 released none within 60 days.",
       "sources": [
         "os_org_19_10",
         "os_chem_12_4"
@@ -170,7 +170,7 @@
       },
       "key": "b",
       "hint": "By what factor does the half-life change for each pH unit? How does [H⁺] change?",
-      "explanation": "For link 2 the half-life is 10 h at pH 7, 1 h at pH 6 and 0.1 h at pH 5. Each step of one pH unit raises [H⁺] tenfold and cuts the half-life tenfold, so the rate is first order in H⁺. At pH 4 the half-life should be 0.01 h, or 36 s. The value of 1 h belongs to link 1 at pH 4. A change of 0.05 h per unit would treat the log scale as linear.",
+      "explanation": "For link 2 the half-life is 10 h at pH 7, 1 h at pH 6 and 0.1 h at pH 5. Each step of one pH unit raises [H⁺] tenfold and cuts the half-life tenfold, so the rate is first order in H⁺. At pH 4 the half-life should be 0.01 h, or 36 s. The value of 1 h belongs to link 1 at pH 4. A value of 0.05 h would mean a twofold change for this pH unit and not a tenfold one.",
       "sources": [
         "os_chem_12_3",
         "os_chem_12_4"
