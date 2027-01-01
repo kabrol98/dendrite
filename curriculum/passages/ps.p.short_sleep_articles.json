@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.short_sleep_articles",
+  "section": "PS",
+  "title": "How magazines have described short sleep",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_soc_19_3",
+      "title": "Health in the United States, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/19-3-health-in-the-united-states"
+    },
+    {
+      "id": "os_soc_19_5",
+      "title": "Theoretical Perspectives on Health and Medicine, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/19-5-theoretical-perspectives-on-health-and-medicine"
+    },
+    {
+      "id": "os_soc_1_3",
+      "title": "Theoretical Perspectives in Sociology, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/1-3-theoretical-perspectives-in-sociology"
+    },
+    {
+      "id": "os_soc_2_1",
+      "title": "Approaches to Sociological Research, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/2-1-approaches-to-sociological-research"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Sociologists studied how general magazines explained why some people sleep too little. They drew a random sample of 300 articles from each of four years between 1950 and 2010. Two trained coders, who did not know the purpose of the study, read each article separately and placed it in one of three categories, according to the main cause that it gave. The coders agreed on 90% of the articles."
+    },
+    {
+      "kind": "text",
+      "text": "In the first category, short sleep came from a person's character, such as laziness or a lack of discipline. In the second, it was a disorder that should be diagnosed and treated. In the third, it came from living conditions, such as night work, noise or crowded housing. Figure 1 shows the percentage of articles in each category."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Main cause of short sleep given in magazine articles",
+      "style": "line",
+      "x": {
+        "label": "Year",
+        "unit": "",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Articles",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Character",
+          "points": [
+            {
+              "x": 1950,
+              "y": 60
+            },
+            {
+              "x": 1970,
+              "y": 45
+            },
+            {
+              "x": 1990,
+              "y": 25
+            },
+            {
+              "x": 2010,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "name": "Disorder",
+          "points": [
+            {
+              "x": 1950,
+              "y": 15
+            },
+            {
+              "x": 1970,
+              "y": 25
+            },
+            {
+              "x": 1990,
+              "y": 50
+            },
+            {
+              "x": 2010,
+              "y": 70
+            }
+          ]
+        },
+        {
+          "name": "Living conditions",
+          "points": [
+            {
+              "x": 1950,
+              "y": 25
+            },
+            {
+              "x": 1970,
+              "y": 30
+            },
+            {
+              "x": 1990,
+              "y": 25
+            },
+            {
+              "x": 2010,
+              "y": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "National surveys that asked the same question every ten years found that the share of adults who slept less than six hours a night was almost constant, at 20% to 22%. During the same period, the number of sleep clinics in the country rose from 4 to 600. After 1985, companies that sold sleep remedies became major advertisers in these magazines."
+    },
+    {
+      "kind": "text",
+      "text": "The sociologists also interviewed 40 adults who had recently been diagnosed with a sleep disorder. Many were relieved. One said that her family had called her lazy for years, and that they now reminded her to keep her appointments and excused her from early chores. Others were doubtful. A baker who started work at three in the morning said, “They gave me pills for my sleep. Nobody asked about my shifts.”"
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.short_sleep_articles.q1",
+      "topic": "social_institutions",
+      "subtopic": "Medicalization",
+      "needs_passage": true,
+      "prompt": "Which conclusion do Figure 1 and the national surveys support when they are taken together?",
+      "options": {
+        "a": "Short sleep became more common because magazines described it as a medical matter",
+        "b": "Short sleep became less common because more clinics were able to treat it",
+        "c": "Short sleep was increasingly described as a medical matter because it had become more common",
+        "d": "Short sleep was increasingly described as a medical matter, though it had not become more common"
+      },
+      "key": "d",
+      "hint": "Did the behavior change, or did the way people talked about it?",
+      "explanation": "Articles that described short sleep as a disorder rose from 15% to 70%, while the share of adults sleeping less than six hours stayed between 20% and 22%. The behavior was stable and its meaning changed, which is what sociologists call medicalization. A steady rate rules out the explanations in which short sleep became more or less common.",
+      "sources": [
+        "os_soc_19_3",
+        "os_soc_19_5"
+      ]
+    },
+    {
+      "id": "ps.p.short_sleep_articles.q2",
+      "topic": "social_institutions",
+      "subtopic": "The sick role",
+      "needs_passage": true,
+      "prompt": "Which description of how the family treated the woman after her diagnosis fits both the passage and the idea of the sick role?",
+      "options": {
+        "a": "They stopped blaming her but expected her to seek care and to do the same duties as before",
+        "b": "They stopped blaming her and excused her from some duties, and left it to her to seek care",
+        "c": "They stopped blaming her and excused her from some duties, but expected her to seek care",
+        "d": "They went on blaming her but excused her from some duties as long as she was seeking care"
+      },
+      "key": "c",
+      "hint": "The sick role has both exemptions and obligations. Look for each one in what the family did.",
+      "explanation": "The sick role is a set of expectations about how a sick person should behave and be treated. The person isn't blamed for being ill and is excused from some ordinary duties, but is expected to try to get well. The family stopped calling her lazy, excused her from early chores and reminded her to keep her appointments. The reminders show that seeking care wasn't simply left up to her.",
+      "sources": [
+        "os_soc_19_5"
+      ]
+    },
+    {
+      "id": "ps.p.short_sleep_articles.q3",
+      "topic": "sociological_theories",
+      "subtopic": "Comparing theoretical perspectives",
+      "needs_passage": true,
+      "prompt": "Which statement about the findings would a conflict theorist be most likely to make?",
+      "options": {
+        "a": "Magazines help society to stay stable by teaching its members shared ideas about sleep",
+        "b": "Companies and clinics that profit from treating short sleep help to define it as a disorder",
+        "c": "People learn what short sleep means through everyday talk with family and doctors",
+        "d": "Clinics help society to run smoothly by returning tired people to their usual duties"
+      },
+      "key": "b",
+      "hint": "Which statement asks who gains money or power?",
+      "explanation": "Conflict theory looks at how groups with money and power shape society to their advantage. Advertisers and clinics gain when more people are seen as needing treatment. Keeping society running smoothly and holding shared ideas are functionalist themes. Meanings that are formed in everyday talk are the interest of symbolic interactionism.",
+      "sources": [
+        "os_soc_19_5",
+        "os_soc_1_3"
+      ]
+    },
+    {
+      "id": "ps.p.short_sleep_articles.q4",
+      "topic": "social_institutions",
+      "subtopic": "Medicalization",
+      "needs_passage": true,
+      "prompt": "Which general criticism of medicalization does the baker's remark illustrate?",
+      "options": {
+        "a": "It can draw attention away from social causes by treating a problem as an individual's",
+        "b": "It can lower the number of people who seek help by treating a problem as shameful",
+        "c": "It can weaken doctors' influence by treating a problem as a matter for employers",
+        "d": "It can make people feel more to blame by treating a problem as a flaw in character"
+      },
+      "key": "a",
+      "hint": "What did the baker think was the cause, and what was treated?",
+      "explanation": "The baker's short sleep came from starting work at three in the morning, yet the treatment was aimed at the baker's body. Defining the problem as a disorder left the working hours unexamined. A medical view tends to reduce blame for character, as the relieved patients show. It also gives doctors more influence over the problem, not less.",
+      "sources": [
+        "os_soc_19_5"
+      ]
+    },
+    {
+      "id": "ps.p.short_sleep_articles.q5",
+      "topic": "sociological_theories",
+      "subtopic": "Reliability and validity",
+      "needs_passage": true,
+      "prompt": "The coders agreed on 90% of the articles. What does this agreement show?",
+      "options": {
+        "a": "The causes that the articles gave for short sleep were correct",
+        "b": "The categories covered every cause that an article could give",
+        "c": "Most readers of the magazines believed what the articles said",
+        "d": "Different people applied the categories in much the same way"
+      },
+      "key": "d",
+      "hint": "What did the two coders have in common, and what did they never measure?",
+      "explanation": "Two people who worked separately placed most articles in the same category, so the coding was consistent, or reliable. Agreement doesn't show what readers believed, because no readers were studied. It also doesn't show that the articles were right about sleep, or that three categories were enough. Coders can agree and still miss something.",
+      "sources": [
+        "os_soc_2_1"
+      ]
+    }
+  ]
+}

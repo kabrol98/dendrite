@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.three_generations",
+  "section": "PS",
+  "title": "Three generations after a migration",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_2_2",
+      "title": "Approaches to Research, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"
+    },
+    {
+      "id": "os_soc_11_4",
+      "title": "Intergroup Relationships, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/11-4-intergroup-relationships"
+    },
+    {
+      "id": "os_soc_13_1",
+      "title": "Who Are the Elderly? Aging in Society, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/13-1-who-are-the-elderly-aging-in-society"
+    },
+    {
+      "id": "os_soc_5_1",
+      "title": "Theories of Self-Development, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/5-1-theories-of-self-development"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Sixty years ago, many families moved from an island to a large city on the mainland, where a different language was spoken. Sociologists recently surveyed 450 of these migrants and their descendants, 150 from each of three generations. The first generation had moved as adults. The second was born in the city to first-generation parents, and the third was born to second-generation parents. Table 1 shows some of the results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Answers from three generations of island families",
+      "columns": [
+        "Measure",
+        "First",
+        "Second",
+        "Third"
+      ],
+      "rows": [
+        [
+          "Speaks island language at home",
+          "92%",
+          "45%",
+          "8%"
+        ],
+        [
+          "Lives in the harbor district",
+          "75%",
+          "40%",
+          "15%"
+        ],
+        [
+          "Has a partner from outside the group",
+          "6%",
+          "35%",
+          "60%"
+        ],
+        [
+          "Cooks island dishes every month",
+          "95%",
+          "50%",
+          "65%"
+        ],
+        [
+          "Says island identity is important",
+          "85%",
+          "50%",
+          "70%"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Interviews helped to explain the pattern. People in the second generation often remembered being teased at school for their accents and their food. Several had asked their parents not to speak the island language in front of classmates. “I saw myself through their eyes,” one said, “and I wanted to be someone else.”"
+    },
+    {
+      "kind": "text",
+      "text": "The third generation grew up in a city whose attitudes had changed. Its members seldom spoke the language, but many had chosen to learn island recipes or songs, often from grandparents. They described island identity as something that they could express when they wished, at a wedding or a family meal. Few said that it had ever affected where they could live or work. Most also described themselves as ordinary city people, and saw no conflict between the two."
+    },
+    {
+      "kind": "text",
+      "text": "The city has changed as well. Bakeries all over town now sell the islanders' flat, salted bread, and most customers have no family connection to the island. Some do not know where the bread came from."
+    },
+    {
+      "kind": "text",
+      "text": "When the survey was carried out, the median ages of the three generations were 84, 52 and 26."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.three_generations.q1",
+      "topic": "culture",
+      "subtopic": "Assimilation and lasting identity",
+      "needs_passage": true,
+      "prompt": "Which two measures in Table 1 do not fit a picture of steady assimilation across all three generations?",
+      "options": {
+        "a": "Cooking island dishes and saying that island identity is important",
+        "b": "Saying that island identity is important and living in the harbor district",
+        "c": "Living in the harbor district and having a partner from outside the group",
+        "d": "Cooking island dishes and speaking the island language at home"
+      },
+      "key": "a",
+      "hint": "For each row, check whether the change from second to third continues the change from first to second.",
+      "explanation": "Language at home and living in the harbor district fall in each generation, and partners from outside the group rise. All three fit steady assimilation. Cooking falls from 95% to 50% and then rises to 65%, and identity falls from 85% to 50% and then rises to 70%. The third generation has kept a chosen ethnic identity even though most everyday markers have faded.",
+      "sources": [
+        "os_soc_11_4"
+      ]
+    },
+    {
+      "id": "ps.p.three_generations.q2",
+      "topic": "self_concept",
+      "subtopic": "Seeing oneself through others",
+      "needs_passage": true,
+      "prompt": "The quotation from a person in the second generation is best explained by which concept?",
+      "options": {
+        "a": "Role strain, because the person could not meet all the demands of being a pupil",
+        "b": "The generalized other, because the person had learned the rules of a society as a whole",
+        "c": "The looking-glass self, because the person's self-image came from others' imagined view",
+        "d": "Social loafing, because the person tried less hard when surrounded by classmates"
+      },
+      "key": "c",
+      "hint": "Whose view did the person use in order to see themselves?",
+      "explanation": "Cooley described a self built from how we think other people see us. The speaker saw themselves through classmates' eyes and disliked the result. The generalized other is the sense of what society in general expects, not one's image in the eyes of particular people. Role strain and social loafing concern demands of a role and effort in groups, and neither is described.",
+      "sources": [
+        "os_soc_5_1"
+      ]
+    },
+    {
+      "id": "ps.p.three_generations.q3",
+      "topic": "culture",
+      "subtopic": "Diffusion and amalgamation",
+      "needs_passage": false,
+      "prompt": "After several generations of marriage between a migrant group and a majority group, which outcome would be the best example of amalgamation?",
+      "options": {
+        "a": "Both groups keep separate cultures and have equal standing in the city",
+        "b": "The migrant group takes on the majority's culture and gives up its own",
+        "c": "The migrant group keeps its own culture and rejects the majority's values",
+        "d": "Both groups share a new culture that combines elements of the two"
+      },
+      "key": "d",
+      "hint": "Amalgamation is often compared to a melting pot. What comes out of the pot?",
+      "explanation": "In amalgamation, groups combine and something new results. Separate cultures with equal standing describe pluralism. A minority that takes on the majority's culture and gives up its own has assimilated. A group that rejects the majority's values forms a counterculture.",
+      "sources": [
+        "os_soc_11_4"
+      ]
+    },
+    {
+      "id": "ps.p.three_generations.q4",
+      "topic": "demographics",
+      "subtopic": "Generation, age and period",
+      "needs_passage": true,
+      "prompt": "A reader concludes that being in the third generation makes people value island identity more than the second generation does. Which data would best test whether the difference is instead due to age?",
+      "options": {
+        "a": "Answers that the first generation gave when its members were about 84",
+        "b": "Answers from people of all ages whose families never lived on the island",
+        "c": "Answers from more members of the third generation who are about 26 now",
+        "d": "Answers that the second generation gave when its members were about 26"
+      },
+      "key": "d",
+      "hint": "The second generation is older now. How could the two generations be compared at one age?",
+      "explanation": "The third generation's median age is 26 and the second's is 52, so a difference between them might come from age. Comparing both at about 26 would remove that difference. If the second generation had also valued the identity highly at 26, age would be a better explanation. A larger sample of the third generation has the same problem, and the other groups don't address the comparison.",
+      "sources": [
+        "os_soc_13_1",
+        "os_psy_2_2"
+      ]
+    }
+  ]
+}
