@@ -93,6 +93,13 @@ public struct Attempt: Hashable, Sendable {
         self.confidence = confidence
     }
 
+    /// The skill of a question that comes straight after the text that teaches it. It is stored with the attempt, so a backup
+    /// needs no lesson files to tell. The name must not change.
+    static let guidedStep = "guided_step"
+    /// A right answer moments after the teaching shows that the text was read, not that the topic is known.
+    /// Such an answer is recorded and the topic is covered, but it is no evidence of how well it is known.
+    public var countsTowardStrength: Bool { skill != Self.guidedStep }
+
     /// Attempts with the same subject test the same thing.
     enum Subject: Hashable { case card(String), item(String) }
     var subject: Subject { cardID.map(Subject.card) ?? .item(itemID) }
