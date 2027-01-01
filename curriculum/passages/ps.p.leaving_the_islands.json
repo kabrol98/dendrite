@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.leaving_the_islands",
+  "section": "PS",
+  "title": "Leaving and Returning to the Islands",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_soc_13_1",
+      "title": "Introduction to Sociology 3e, 13.1 Who Are the Elderly? Aging in Society",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/13-1-who-are-the-elderly-aging-in-society"
+    },
+    {
+      "id": "os_soc_20_1",
+      "title": "Introduction to Sociology 3e, 20.1 Demography and Population",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/20-1-demography-and-population"
+    },
+    {
+      "id": "os_soc_20_2",
+      "title": "Introduction to Sociology 3e, 20.2 Urbanization",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/20-2-urbanization"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Demographers studied a group of islands from year 0, when its fish cannery began to close, to year 40. Figure 1 shows how many people moved away from the islands and how many moved to them each year, per 1,000 residents."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Moves away from and to the islands",
+      "style": "line",
+      "x": {
+        "label": "Year",
+        "unit": "years",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "People a year",
+        "unit": "per 1,000 residents",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Moved away",
+          "points": [
+            {
+              "x": 0,
+              "y": 18
+            },
+            {
+              "x": 10,
+              "y": 30
+            },
+            {
+              "x": 20,
+              "y": 24
+            },
+            {
+              "x": 30,
+              "y": 16
+            },
+            {
+              "x": 40,
+              "y": 12
+            }
+          ]
+        },
+        {
+          "name": "Moved to the islands",
+          "points": [
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 10,
+              "y": 6
+            },
+            {
+              "x": 20,
+              "y": 10
+            },
+            {
+              "x": 30,
+              "y": 15
+            },
+            {
+              "x": 40,
+              "y": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Births and deaths changed as well. In year 0 there were 16 births and 9 deaths per 1,000 residents. In year 40 there were 7 births and 13 deaths. The age of the population changed too. In year 0, 32% of residents were under 15, 60% were 15 to 64, and 8% were 65 or older. In year 40, the figures were 14%, 50% and 36%."
+    },
+    {
+      "kind": "text",
+      "text": "People who moved were asked for their main reason. In year 10, 74% of those leaving named the loss of work at the cannery or the lack of any other job. Only 11% named something attractive about the mainland, such as a course or a city that they liked. In year 40, 71% of those moving to the islands had been born there. Most of them were over 55 and named family land, old friends or the quiet. Few named a problem with the place that they were leaving."
+    },
+    {
+      "kind": "text",
+      "text": "In year 12, a fast ferry to the mainland began to serve the northern islands. It took 35 minutes instead of three hours. Many residents had opposed it. They expected that an easier journey would empty the islands sooner. The southern islands, which had about the same number of residents, received no ferry. In year 10, 30 of every 1,000 residents had moved away in both the north and the south. In year 20, the figure was 14 in the north and 34 in the south. By then, 22% of working adults in the north had a job on the mainland and came home every evening. Rents and the number of jobs on the islands were similar in the north and the south throughout."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.leaving_the_islands.q1",
+      "topic": "demographic_change",
+      "subtopic": "Growth, births, deaths and migration",
+      "needs_passage": true,
+      "prompt": "Taking births, deaths and the moves in Figure 1 together, by how many people per 1,000 residents did the population change in year 40?",
+      "options": {
+        "a": "−12",
+        "b": "−6",
+        "c": "0",
+        "d": "+6"
+      },
+      "key": "c",
+      "hint": "Four rates matter. Two of them add people, and two of them remove people.",
+      "explanation": "In year 40, births minus deaths were 7 − 13 = −6 per 1,000, and moves to the islands minus moves away were 18 − 12 = +6. Together they give 0, so the population held steady. The value −6 counts only births and deaths, and +6 counts only migration. Migration by then made up for the surplus of deaths.",
+      "sources": [
+        "os_soc_20_1"
+      ]
+    },
+    {
+      "id": "ps.p.leaving_the_islands.q2",
+      "topic": "demographic_change",
+      "subtopic": "Push and pull factors",
+      "needs_passage": true,
+      "prompt": "How would a demographer describe the main reasons for leaving in year 10 and for moving to the islands in year 40?",
+      "options": {
+        "a": "Mostly pull factors for leaving and mostly pull factors for moving there",
+        "b": "Mostly pull factors for leaving and mostly push factors for moving there",
+        "c": "Mostly push factors for leaving and mostly pull factors for moving there",
+        "d": "Mostly push factors for leaving and mostly push factors for moving there"
+      },
+      "key": "c",
+      "hint": "For each move, is the reason about the place left behind or about the place chosen?",
+      "explanation": "A push factor is a problem in the place that people leave, and a pull factor is an attraction of the place to which they go. In year 10, 74% of those leaving named lost or missing jobs on the islands, which is a push. In year 40, those arriving named land, friends and quiet on the islands, which are pulls, and few named a problem elsewhere.",
+      "sources": [
+        "os_soc_20_1"
+      ]
+    },
+    {
+      "id": "ps.p.leaving_the_islands.q3",
+      "topic": "demographic_change",
+      "subtopic": "How transport affects migration",
+      "needs_passage": true,
+      "prompt": "Which conclusion about the ferry do the results for the north and the south support best?",
+      "options": {
+        "a": "It made leaving easier, and so more people moved away for good",
+        "b": "It created enough jobs on the northern islands to keep people there",
+        "c": "It had little effect, since departures changed alike in both areas",
+        "d": "It let people keep their homes on the islands while working elsewhere"
+      },
+      "key": "d",
+      "hint": "Compare how departures changed in each area, and then see how northern residents used the boat.",
+      "explanation": "Before the ferry, 30 per 1,000 left each area. By year 20, departures had fallen to 14 in the north but were 34 in the south. In the north, 22% of working adults traveled to the mainland and back each day, so the ferry seems to have replaced moving. Residents had expected the opposite. Jobs on the islands were similar in both areas, so local work can’t explain the difference.",
+      "sources": [
+        "os_soc_20_2"
+      ]
+    },
+    {
+      "id": "ps.p.leaving_the_islands.q4",
+      "topic": "demographics",
+      "subtopic": "Age structure and dependency",
+      "needs_passage": true,
+      "prompt": "Count residents under 15 and those 65 or older as dependents. Between years 0 and 40, what happened to the number of dependents for every 100 residents aged 15 to 64?",
+      "options": {
+        "a": "It rose, because the older group grew by more than the younger group shrank",
+        "b": "It fell, because the younger group shrank by more than the older group grew",
+        "c": "It rose, because the younger group grew by more than the older group shrank",
+        "d": "It stayed the same, because the older group grew as much as the younger one shrank"
+      },
+      "key": "a",
+      "hint": "Add the two dependent groups for each year, and compare the sum with the middle group.",
+      "explanation": "In year 0, dependents were 32% + 8% = 40% against 60% of working age, or about 67 for every 100. In year 40 they were 14% + 36% = 50% against 50%, or 100 for every 100. The older group grew by 28 points and the younger one shrank by 18. Fewer children alone would have lowered the ratio.",
+      "sources": [
+        "os_soc_13_1"
+      ]
+    },
+    {
+      "id": "ps.p.leaving_the_islands.q5",
+      "topic": "demographic_change",
+      "subtopic": "Migration and birth rates",
+      "needs_passage": false,
+      "prompt": "For ten years, a rural area loses mainly people in their twenties. The number of children that each woman has over her lifetime stays the same. What happens to births per 1,000 residents, and why?",
+      "options": {
+        "a": "They fall, because each remaining family decides to have fewer children than before",
+        "b": "They fall, because fewer of the remaining residents are of an age to have children",
+        "c": "They rise, because the same births are divided among a smaller number of residents",
+        "d": "They stay the same, because the number of children per woman has not changed"
+      },
+      "key": "b",
+      "hint": "The rate counts births among all residents. Which residents are missing?",
+      "explanation": "The crude birth rate divides births by the whole population, so it depends on age structure as well as on family size. When people in their twenties leave, they take their future births with them, while older residents stay in the count. The question says that family size is unchanged, so smaller families can’t be the cause. Births leave along with the parents, so they aren’t the same births spread over fewer people.",
+      "sources": [
+        "os_soc_20_1"
+      ]
+    }
+  ]
+}
