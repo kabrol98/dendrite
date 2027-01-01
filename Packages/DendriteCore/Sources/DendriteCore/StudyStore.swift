@@ -24,7 +24,8 @@ public protocol StudyStore: MistakeStore {
     /// Inserts cards, or updates those whose ID exists. Changing a card's topic does not move
     /// its past observations.
     func saveCards(_ cards: [ReviewCard]) throws
-    func append(_ observations: [StudyObservation]) throws
+    /// Saves them together with the setting, or nothing.
+    func append(_ observations: [StudyObservation], with setting: SettingChange?) throws
     /// Permanently removes an observation with everything it corrects or that corrects it.
     func deleteObservation(id: String) throws
     /// Permanently removes everything: history, edited topic mappings, settings, messages, the question bank, fact card reviews
@@ -67,6 +68,7 @@ public protocol StudyStore: MistakeStore {
 
 extension StudyStore {
     public func saveSession(_ session: PracticeSession, use: QuestionUse?) throws { try saveSession(session, use: use, hiding: nil) }
+    public func append(_ observations: [StudyObservation]) throws { try append(observations, with: nil) }
     public func append(_ review: FactReview) throws { try append(review, with: nil) }
     public func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws { try setClaimed(isClaimed, reviewID, with: nil) }
 
@@ -176,7 +178,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
         }
     }
 
-    public func append(_ observations: [StudyObservation]) throws {
+    public func append(_ observations: [StudyObservation], with setting: SettingChange?) throws {
         try write { state in
             for observation in observations {
                 if state.observations.contains(where: { $0.id == observation.id }) {
@@ -196,6 +198,8 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
                 }
                 state.observations.append(observation)
             }
+            // Nothing below can fail, so a refused answer leaves the setting alone.
+            if let setting { settings[setting.key] = setting.value }
         }
     }
 

@@ -156,9 +156,10 @@ public final class SQLiteStudyStore: StudyStore {
         }
     }
 
-    public func append(_ observations: [StudyObservation]) throws {
+    public func append(_ observations: [StudyObservation], with setting: SettingChange?) throws {
         try database.write { db in
             for observation in observations { try Self.insert(observation, db) }
+            if let setting { try Self.save(setting, db) }
         }
     }
 

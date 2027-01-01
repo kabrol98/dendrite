@@ -92,6 +92,19 @@ func seed(_ store: some StudyStore) throws {
         }
     }
 
+    @Test(arguments: Kind.allCases) func answersAreSavedWithTheirSettingOrNotAtAll(_ kind: Kind) throws {
+        try withStore(kind) { store in
+            try store.append([exposure("a", "translation", noon(1))], with: ("place", Data("1".utf8)))
+            #expect(try store.setting("place") == Data("1".utf8) && store.snapshot().observations.count == 1)
+            #expect(throws: StudyStoreError.duplicateID("a")) {
+                try store.append([exposure("b", "translation", noon(2)), exposure("a", "translation", noon(2))], with: ("place", Data("2".utf8)))
+            }
+            #expect(try store.setting("place") == Data("1".utf8) && store.snapshot().observations.count == 1)
+            try store.append([exposure("b", "translation", noon(2))], with: ("place", nil))
+            #expect(try store.setting("place") == nil && store.snapshot().observations.count == 2)
+        }
+    }
+
     @Test(arguments: Kind.allCases) func topicMappingsAreEditableButKeepHistory(_ kind: Kind) throws {
         try withStore(kind) { store in
             try store.append([exposure("e", "translation", noon(1))])

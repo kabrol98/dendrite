@@ -28,7 +28,18 @@ Today shows one main suggestion. It is the first of these that applies, worked o
 7. **What follows that lesson** (`LessonNextStep`): questions on its topic, or else the operon lesson.
 8. **Any topic with new questions**, or else Recall, to pick a topic.
 
-Today's review has its own card below when it isn't the suggestion. The other ways in are short rows: recall, questions or the tutor for one topic, and the topics used last. Lessons stay in Tutor.
+Today's review has its own card below when it isn't the suggestion. The other ways in are short rows: recall, questions or the tutor for one topic, and the topics used last, with the latest [guided lesson](#guided-lessons) still open. The lessons in points 4, 6 and 7 are the two older ones on gene regulation.
+
+## Guided lessons
+
+Every topic but Functional groups has one, on its pages in Tutor and Recall. It has a few steps that each teach one idea and ask about it, then two or three questions on her own. Everything in it is on the iPad and works offline and signed out. Nothing is sent, and the notes the tutor gets leave its answers out.
+
+- **A step** goes on only after a right answer or **Show answer**, which appears after the first wrong one. A wrong choice is crossed out and she can pick again. **Back** shows earlier steps as she left them.
+- **On her own** there is no hint or answer before her first answer, and no way back to the steps. Only that first answer [counts](#which-answers-count).
+- **Saved** as she goes: her place, the choices she tried, and the hints and answers she opened. Several lessons can be open at once. Finishing one clears its place, so it starts fresh the next time. If she repeats it the same day, its last questions don't count again.
+- **Its cards** join the daily review when she taps **Start cards** at the end. Cards she hid or skipped stay out.
+
+Gene regulation also keeps its two older lessons, with their own chat, ink and saved progress. They aren't in the new format: one has questions with two or three choices, and practice exam goals and Today point to both.
 
 ## Self-rated drawings
 

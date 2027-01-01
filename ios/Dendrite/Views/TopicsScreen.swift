@@ -60,12 +60,12 @@ struct TopicsScreen: View {
             let used = study.curriculum.edges.filter(study.tutorCanUse), others = study.curriculum.edges.filter { !study.tutorCanUse($0) }
             let (tutor, lesson, notes) = (study.preferences.tutorName, study.title(of: StudyModel.lessonTopic), study.tutorNotes)
             Text("\(tutor) can use these").font(.display(25)).accessibilityAddTraits(.isHeader)
-            Text("Your lessons are about \(lesson), so \(tutor) looks at the topics connected from it. \(tutor) sees what you studied and answered there, not how you worded the connection.")
+            Text("In the two lessons with a chat, both about \(lesson), \(tutor) looks at the topics connected from it. \(tutor) sees what you studied and answered there, but not your answers in other lessons or how you worded the connection.")
                 .foregroundStyle(Color.quiet)
             if used.isEmpty { Text("None yet. Add one that starts with \(lesson).") }
             ForEach(used, id: \.self, content: row)
             VStack(alignment: .leading, spacing: 6) {
-                Text(notes.isEmpty ? "Nothing recent to share if you ask a question now." : "If you ask a question now, \(tutor) sees:").font(.subheadline.weight(.semibold))
+                Text(notes.isEmpty ? "Nothing recent to share if you ask a question there now." : "If you ask a question there now, \(tutor) sees:").font(.subheadline.weight(.semibold))
                 ForEach(Array(notes.enumerated()), id: \.offset) { Text(verbatim: "• " + $1).font(.subheadline) }
             }
             .fixedSize(horizontal: false, vertical: true)

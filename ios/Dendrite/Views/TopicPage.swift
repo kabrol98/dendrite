@@ -40,6 +40,7 @@ struct TopicPage: View {
     let session: RecallSession
     let practice: PracticeModel
     let catalog: TopicCatalog
+    let guided: GuidedLessonShelf
     let topicID: String
     @Environment(Navigation.self) private var navigation
     /// `nil` is a mix.
@@ -47,8 +48,8 @@ struct TopicPage: View {
     @State private var length: Int?
     @State private var showsCards = false
 
-    init(study: StudyModel, plan: RecallPlan, session: RecallSession, practice: PracticeModel, catalog: TopicCatalog, topicID: String, exercise: RecallExercise?) {
-        (self.study, self.plan, self.session, self.practice, self.catalog, self.topicID) = (study, plan, session, practice, catalog, topicID)
+    init(study: StudyModel, plan: RecallPlan, session: RecallSession, practice: PracticeModel, catalog: TopicCatalog, guided: GuidedLessonShelf, topicID: String, exercise: RecallExercise?) {
+        (self.study, self.plan, self.session, self.practice, self.catalog, self.guided, self.topicID) = (study, plan, session, practice, catalog, guided, topicID)
         _exercise = State(initialValue: exercise)
     }
 
@@ -153,6 +154,10 @@ struct TopicPage: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("More on this topic").font(.display(25)).accessibilityAddTraits(.isHeader)
             VStack(spacing: 0) {
+                if let lesson = guided.lesson(on: topicID) {
+                    GuidedLessonRow(shelf: guided, lesson: lesson)
+                    line
+                }
                 ForEach(TopicLessons.on(topicID), id: \.self) { lesson in
                     LinkRow(title: lesson.title, detail: "Lesson · \(lesson.detail)", icon: "book", color: .lilac) { navigation.open(lesson) }
                     line

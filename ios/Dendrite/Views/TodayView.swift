@@ -3,6 +3,7 @@ import SwiftUI
 
 struct TodayView: View {
     let study: StudyModel
+    let guided: GuidedLessonShelf
     let lessons: [TutorModel]
     let exams: ExamPlanModel
     let sessions: PracticeModel
@@ -195,7 +196,7 @@ struct TodayView: View {
     }
 
     private var jumpBackIn: some View {
-        let paused = session.isPaused ? session.round.topicID : nil
+        let paused = session.isPaused ? session.round.topicID : nil, lesson = guided.open.first
         return VStack(alignment: .leading, spacing: 6) {
             Text("Jump back in").font(.display(25)).accessibilityAddTraits(.isHeader)
             VStack(spacing: 0) {
@@ -203,7 +204,11 @@ struct TodayView: View {
                     LinkRow(title: "Continue \(topic.name)", detail: session.progressText, icon: topic.subject.icon, color: topic.subject.color) { navigation.openSession(paused) }
                     Color.line.frame(height: 1)
                 }
-                RowStack(items: catalog.suggested(paused == nil ? 3 : 2, except: paused)) { topic in
+                if let lesson {
+                    GuidedLessonRow(shelf: guided, lesson: lesson)
+                    Color.line.frame(height: 1)
+                }
+                RowStack(items: catalog.suggested(3 - (paused == nil ? 0 : 1) - (lesson == nil ? 0 : 1), except: paused)) { topic in
                     LinkRow(title: topic.name, detail: catalog.detail(topic.id), icon: topic.subject.icon, color: topic.subject.color) { navigation.openTopic(topic.id) }
                 }
             }

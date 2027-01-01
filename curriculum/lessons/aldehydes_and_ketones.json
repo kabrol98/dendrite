@@ -156,7 +156,11 @@
         "Oxygen pulls the shared electrons of C=O toward itself. That leaves the carbon short of electrons, so nucleophiles, which have electrons to give, attack it.",
         "Carbon can't hold five bonds. As the new bond forms, one of the two C=O bonds has to give way, and its electrons move onto the oxygen."
       ],
-      "diagram_wanted": "Any nucleophile, Nu⁻, approaching the C=O carbon of ethanal. One curved arrow from the electron pair on Nu⁻ to the carbon, one from the C=O double bond to oxygen. Don't show the product until the question has been answered.",
+      "picture": {
+        "name": "aldehydes_and_ketones_attack",
+        "alt": "A nucleophile, Nu⁻, beside ethanal. One curved arrow runs from its electron pair to the C=O carbon. Another runs from the C=O double bond to oxygen. In the product, that carbon has four single bonds: to Nu, H, CH₃ and O⁻.",
+        "after_answer": true
+      },
       "claims": [
         "lesson.aldehydes_and_ketones.claim.attack"
       ],
@@ -225,7 +229,11 @@
         "The reason is what is left behind. The leftover pair of electrons sits next to C=O, so it can spread onto oxygen. This spread-out ion is called an enolate. One carbon farther along, the electrons couldn't reach the C=O group, so those hydrogens stay put.",
         "So look at the reagent. Hydride, CN⁻ and alcohols go for the C=O carbon. A very strong base such as LDA takes an α hydrogen instead."
       ],
-      "diagram_wanted": "Ethanal with its α carbon shaded. Beside it, the enolate drawn as two resonance forms: one with the charge on the α carbon and a C=O double bond, one with the charge on oxygen and a C=C double bond.",
+      "picture": {
+        "name": "aldehydes_and_ketones_enolate",
+        "alt": "Ethanal, with its CH₃ carbon shaded and labeled “α carbon”. A base takes H⁺ and gives the enolate, drawn in two forms joined by a double-headed arrow. In one, the α carbon has the negative charge, beside C=O. In the other, oxygen has the charge, and the double bond joins the two carbons.",
+        "after_answer": false
+      },
       "claims": [
         "lesson.aldehydes_and_ketones.claim.alpha_only",
         "lesson.aldehydes_and_ketones.claim.enolate",
@@ -292,7 +300,11 @@
         "Now put the two ideas together. In base, some molecules turn into enolates. An enolate's α carbon has electrons to give, so it attacks. Other molecules still have a plain C=O group, and its carbon is the target.",
         "The new bond joins the α carbon of one molecule to the C=O carbon of the other. The target's oxygen then picks up a proton and becomes an OH. This is the aldol reaction. To predict the product, first ask which partner can make an enolate."
       ],
-      "diagram_wanted": "An enolate on the left, with its α carbon marked as the attacker, and ethanal on the right, with its C=O carbon marked as the target. One curved arrow from the electrons on the α carbon to the C=O carbon, and a second from the C=O double bond to its oxygen.",
+      "picture": {
+        "name": "aldehydes_and_ketones_aldol",
+        "alt": "The enolate of ethanal on the left and ethanal on the right. The enolate’s α carbon is labeled “attacker”. The other molecule’s C=O carbon is labeled “target”. One curved arrow runs from the electrons on the α carbon to the target carbon. A second runs from the target’s C=O double bond to its oxygen.",
+        "after_answer": false
+      },
       "claims": [
         "lesson.aldehydes_and_ketones.claim.aldol",
         "lesson.aldehydes_and_ketones.claim.enolate",

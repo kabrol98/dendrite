@@ -53,7 +53,7 @@ import UIKit
         let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), starter: starter, now: { [clock] in clock.now })
         let models = ScreenModels(study: study, account: Harness().app())
         return size(TodayView(
-            study: study, lessons: models.lessons, exams: models.exams, sessions: models.practice, plan: models.plan, review: models.review,
+            study: study, guided: models.guided, lessons: models.lessons, exams: models.exams, sessions: models.practice, plan: models.plan, review: models.review,
             session: models.session, catalog: models.catalog, examLog: models.examLog).oneTopic)
     }
 
