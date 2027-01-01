@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.cylinder_gauges",
+  "section": "CP",
+  "title": "Pressure gauges on two medical gas cylinders",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_10_3",
+      "title": "Chemistry 2e, 10.3 Phase Transitions",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions"
+    },
+    {
+      "id": "os_phys_13_3",
+      "title": "College Physics 2e, 13.3 The Ideal Gas Law",
+      "url": "https://openstax.org/books/college-physics-2e/pages/13-3-the-ideal-gas-law"
+    },
+    {
+      "id": "os_chem_9_6",
+      "title": "Chemistry 2e, 9.6 Non-Ideal Gas Behavior",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-6-non-ideal-gas-behavior"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Ambulances may carry oxygen and nitrous oxide, N₂O, in steel cylinders. A gauge on each cylinder shows the pressure inside. Trainers wanted to show new staff what the gauge can and can't tell them, so they emptied one cylinder of each gas and followed the pressure."
+    },
+    {
+      "kind": "text",
+      "text": "Each cylinder had an internal volume of 5.0 L. Gas was let out slowly, so that the cylinder stayed at 20 °C, the temperature of the room. The cylinder was weighed from time to time, and the amount of gas left was worked out from its mass. In Figure 1, 100% is the amount in a cylinder as supplied. The full N₂O cylinder held 3.4 kg, and the full oxygen cylinder held about 1.0 kg."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Pressure in each cylinder at 20 °C as it was slowly emptied",
+      "style": "line",
+      "x": {
+        "label": "Gas left in cylinder",
+        "unit": "% of full",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Pressure",
+        "unit": "bar",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Oxygen",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 20,
+              "y": 30
+            },
+            {
+              "x": 40,
+              "y": 60
+            },
+            {
+              "x": 60,
+              "y": 90
+            },
+            {
+              "x": 80,
+              "y": 120
+            },
+            {
+              "x": 100,
+              "y": 150
+            }
+          ]
+        },
+        {
+          "name": "Nitrous oxide",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 10,
+              "y": 30
+            },
+            {
+              "x": 20,
+              "y": 48
+            },
+            {
+              "x": 25,
+              "y": 51
+            },
+            {
+              "x": 40,
+              "y": 51
+            },
+            {
+              "x": 60,
+              "y": 51
+            },
+            {
+              "x": 80,
+              "y": 51
+            },
+            {
+              "x": 100,
+              "y": 51
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The N₂O cylinder had a small window of thick glass. Liquid could be seen in it at first, and the last of the liquid disappeared when a little less than 25% of the N₂O was left. No liquid was ever seen in an oxygen cylinder. For the N₂O left at 10%, the ideal gas law predicts a pressure of 38 bar."
+    },
+    {
+      "kind": "text",
+      "text": "In a second test, a full N₂O cylinder was opened wide for ten minutes. The gauge fell from 51 to 36 bar, although weighing showed that 80% of the N₂O remained. Frost formed on the lower part of the steel. The valve was then closed, and two hours later the gauge read 51 bar again. The trainers asked the new staff to explain this, and to say how long an oxygen cylinder would last at the flow rates used for patients. Flow rates are stated as the volume the gas would fill at 1 bar and 20 °C."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.cylinder_gauges.q1",
+      "topic": "gases",
+      "subtopic": "Reading a pressure gauge",
+      "needs_passage": true,
+      "prompt": "A crew finds that the N₂O cylinder has been at 20 °C all day and its gauge reads 51 bar. What does Figure 1 let them conclude?",
+      "options": {
+        "a": "About a third of the N₂O is left, since a full cylinder reads 150 bar",
+        "b": "The cylinder is nearly full, since the pressure hasn't started to fall",
+        "c": "At least a quarter of the N₂O is left, but not how much more",
+        "d": "At most a quarter of the N₂O is left, since some is still liquid"
+      },
+      "key": "c",
+      "hint": "Find every amount of N₂O at which the line stands at 51 bar.",
+      "explanation": "The N₂O line is flat at 51 bar from about 25% to 100%, so this reading fits any amount in that range. While liquid is present, its vapor pressure sets the reading, and that depends on temperature, not on how much liquid there is. The 150 bar belongs to oxygen.",
+      "sources": [
+        "os_chem_10_3"
+      ]
+    },
+    {
+      "id": "cp.p.cylinder_gauges.q2",
+      "topic": "gases",
+      "subtopic": "Emptying a cylinder of gas",
+      "needs_passage": true,
+      "prompt": "A full oxygen cylinder supplies a patient at 10 L/min. For how long can it be used before the gauge reads 50 bar?",
+      "options": {
+        "a": "25 min",
+        "b": "50 min",
+        "c": "75 min",
+        "d": "100 min"
+      },
+      "key": "b",
+      "hint": "What volume would the gas that leaves the cylinder fill at 1 bar?",
+      "explanation": "The amount of oxygen is proportional to its pressure. The gas at 150 bar would fill 5.0 L × 150 = 750 L at 1 bar, and the gas left at 50 bar would fill 250 L. The 500 L that leaves lasts 500 ÷ 10 = 50 min. The 750 L gives 75 min, but that empties the cylinder. The 250 L still inside gives 25 min.",
+      "sources": [
+        "os_phys_13_3"
+      ]
+    },
+    {
+      "id": "cp.p.cylinder_gauges.q3",
+      "topic": "gases",
+      "subtopic": "Cooling during evaporation",
+      "needs_passage": true,
+      "prompt": "What best explains what the gauge did in the second test?",
+      "options": {
+        "a": "Evaporation cooled the liquid, which then warmed up again in the room",
+        "b": "The gas nearly ran out, then more formed as frost on the steel melted",
+        "c": "A fifth of the gas had left, so the pressure fell by a similar fraction",
+        "d": "Gas left faster than liquid could evaporate, then liquid ran out"
+      },
+      "key": "a",
+      "hint": "What does the frost tell you, and what sets the pressure while liquid is present?",
+      "explanation": "Evaporation takes in thermal energy. At a high flow the liquid supplied much of it and cooled, which is why frost formed, and a colder liquid has a lower vapor pressure. With the valve closed, heat flowed in from the room, and the pressure returned to 51 bar. Liquid must still have been there, because 80% of the N₂O was left. A loss of gas alone could not be undone with the valve closed.",
+      "sources": [
+        "os_chem_10_3"
+      ]
+    },
+    {
+      "id": "cp.p.cylinder_gauges.q4",
+      "topic": "gases",
+      "subtopic": "Real gases",
+      "needs_passage": true,
+      "prompt": "When 10% of the N₂O was left, the measured pressure and the ideal prediction disagreed. What is the main cause?",
+      "options": {
+        "a": "Cooling of the cylinder as it was emptied",
+        "b": "N₂O that was still in the liquid state",
+        "c": "The volume of the N₂O molecules themselves",
+        "d": "Attractions between N₂O molecules"
+      },
+      "key": "d",
+      "hint": "First decide whether the measured value is above or below the prediction. Which effect works in that direction?",
+      "explanation": "The figure shows 30 bar, below the predicted 38 bar. Attractions pull molecules together and lower the pressure. The volume of the molecules leaves less free space and would raise it. No liquid was left below about 25%, and the slow emptying kept the cylinder at 20 °C.",
+      "sources": [
+        "os_chem_9_6"
+      ]
+    }
+  ]
+}

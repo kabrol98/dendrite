@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.proton_beam",
+  "section": "CP",
+  "title": "Bending protons toward an eye tumor",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_22_4",
+      "title": "College Physics 2e, 22.4 Magnetic Field Strength: Force on a Moving Charge in a Magnetic Field",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-4-magnetic-field-strength-force-on-a-moving-charge-in-a-magnetic-field"
+    },
+    {
+      "id": "os_phys_22_5",
+      "title": "College Physics 2e, 22.5 Force on a Moving Charge in a Magnetic Field: Examples and Applications",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-5-force-on-a-moving-charge-in-a-magnetic-field-examples-and-applications"
+    },
+    {
+      "id": "os_phys_7_1",
+      "title": "College Physics 2e, 7.1 Work: The Scientific Definition",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition"
+    },
+    {
+      "id": "os_phys_19_1",
+      "title": "College Physics 2e, 19.1 Electric Potential Energy: Potential Difference",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-1-electric-potential-energy-potential-difference"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Protons can be used to treat tumors in the eye. In water or soft tissue, a proton slows down steadily and stops at a depth that depends on its starting energy, so tissue beyond that depth is spared. A hospital planned a beam in which protons would leave an accelerator traveling horizontally toward the north and would then be turned straight down onto the patient."
+    },
+    {
+      "kind": "text",
+      "text": "The turn is made in the uniform field of a magnet. Inside the field the protons follow a quarter of a circle with a fixed radius of 0.50 m. Only protons on this path pass through a narrow slit at the magnet's exit. When the energy is changed, the field has to be changed with it. Table 1 lists three settings. The speeds were calculated without the small correction for relativity, and the depths were measured in a water tank."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Three settings of the proton beam",
+      "columns": [
+        "Kinetic energy (MeV)",
+        "Speed (10⁷ m/s)",
+        "Field (T)",
+        "Stopping depth (mm)"
+      ],
+      "rows": [
+        [
+          "15",
+          "5.0",
+          "1.0",
+          "2.5"
+        ],
+        [
+          "30",
+          "7.1",
+          "1.4",
+          "9.0"
+        ],
+        [
+          "60",
+          "10",
+          "2.0",
+          "30"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "During a trial at 60 MeV, technicians slid a thin plastic foil into the beam between the accelerator and the magnet, and left the field at 2.0 T. The foil takes about 2 MeV from each proton. A detector plate that stood in place of the slit then showed that the beam had moved by several millimeters. When the foil was placed after the magnet instead, the beam did not move on the plate."
+    },
+    {
+      "kind": "text",
+      "text": "The planners were also asked whether the same magnet could bend other particles. A deuteron has the charge of a proton and about twice its mass. In tests, the field could be held steady at any value up to 2.5 T, and the path of the beam lay in a vertical plane that ran from south to north."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.proton_beam.q1",
+      "topic": "magnetism",
+      "subtopic": "Direction of the magnetic force",
+      "needs_passage": true,
+      "prompt": "In which direction must the magnet's field point to turn the protons as planned?",
+      "options": {
+        "a": "East",
+        "b": "Up",
+        "c": "West",
+        "d": "Down"
+      },
+      "key": "a",
+      "hint": "The force must be at right angles to both the velocity and the field. Apply the right-hand rule to a positive charge.",
+      "explanation": "As the protons enter, their velocity is north and the force must point down. The field must be perpendicular to both, so it points east or west. By the right-hand rule, north crossed with east gives down, and north crossed with west gives up. West would suit a negative charge. A field that points up or down would push the protons sideways.",
+      "sources": [
+        "os_phys_22_4"
+      ]
+    },
+    {
+      "id": "cp.p.proton_beam.q2",
+      "topic": "magnetism",
+      "subtopic": "Mass and the radius of the path",
+      "needs_passage": true,
+      "prompt": "Using Table 1, could the magnet send deuterons with a speed of 1.0 × 10⁸ m/s through the slit?",
+      "options": {
+        "a": "No, because they would need 2.8 T",
+        "b": "Yes, because they would need 1.0 T",
+        "c": "No, because they would need 4.0 T",
+        "d": "Yes, because they would need 2.0 T"
+      },
+      "key": "c",
+      "hint": "Start from the setting for protons of the same speed. What changes in r = mv ÷ qB?",
+      "explanation": "For a fixed radius, B = mv ÷ qr. Protons at this speed need 2.0 T. A deuteron has the same charge and speed and twice the mass, so it needs 4.0 T, more than the 2.5 T available. The value 2.8 T would apply to deuterons with the same kinetic energy as the protons, 60 MeV, and not the same speed.",
+      "sources": [
+        "os_phys_22_5"
+      ]
+    },
+    {
+      "id": "cp.p.proton_beam.q3",
+      "topic": "magnetism",
+      "subtopic": "Slower particles in the same field",
+      "needs_passage": true,
+      "prompt": "The plate lay below the magnet, across the path of the beam. Which way did the foil in front of the magnet move the beam on it, and why?",
+      "options": {
+        "a": "To the south, because slower protons follow a wider curve",
+        "b": "To the north, because slower protons follow a tighter curve",
+        "c": "To the north, because slower protons follow a wider curve",
+        "d": "To the south, because slower protons follow a tighter curve"
+      },
+      "key": "d",
+      "hint": "Sketch the quarter circle from the side, starting toward the north. Where does it end if its radius is smaller?",
+      "explanation": "The foil took kinetic energy, so the protons entered the field more slowly. With m, q and B unchanged, r = mv ÷ qB is smaller and the path bends more sharply. The protons enter heading north and come out heading down at a distance r farther north, so a smaller r brings them out nearer the start, to the south. It is tempting to think that slower protons curve less because the force on them, qvB, is smaller. But the force needed for a given circle depends on v², so it falls faster than the magnetic force does. After the magnet, the same loss of speed has no effect on the curve.",
+      "sources": [
+        "os_phys_22_5"
+      ]
+    },
+    {
+      "id": "cp.p.proton_beam.q4",
+      "topic": "work",
+      "subtopic": "Average stopping force",
+      "needs_passage": true,
+      "prompt": "Averaged over its path in water, how large is the force that stops a 15 MeV proton compared with the force that stops a 60 MeV proton?",
+      "options": {
+        "a": "One third as large",
+        "b": "3 times as large",
+        "c": "12 times as large",
+        "d": "One quarter as large"
+      },
+      "key": "b",
+      "hint": "The stopping force does work equal to the kinetic energy. Over what distance does it act for each proton?",
+      "explanation": "The mean force is the kinetic energy divided by the stopping depth: 15 MeV ÷ 2.5 mm = 6.0 MeV/mm, and 60 MeV ÷ 30 mm = 2.0 MeV/mm. The slower proton meets the larger mean force, by a factor of 3. Comparing depths alone gives 12, and comparing energies alone gives one quarter.",
+      "sources": [
+        "os_phys_7_1"
+      ]
+    },
+    {
+      "id": "cp.p.proton_beam.q5",
+      "topic": "electrostatics",
+      "subtopic": "Energy from a potential difference",
+      "needs_passage": false,
+      "prompt": "A proton and a helium nucleus (charge +2e, about four times the proton's mass) each start from rest and pass through the same potential difference. How do their final kinetic energies compare?",
+      "options": {
+        "a": "The helium nucleus has four times as much",
+        "b": "The helium nucleus has twice as much",
+        "c": "The two have the same amount",
+        "d": "The helium nucleus has half as much"
+      },
+      "key": "b",
+      "hint": "Does the work done by an electric field on a charge depend on the mass of the charge?",
+      "explanation": "The field does work qΔV on each particle, and all of it becomes kinetic energy. The helium nucleus has twice the charge, so it gains twice the energy. Mass affects the speed it ends up with, not the energy.",
+      "sources": [
+        "os_phys_19_1"
+      ]
+    }
+  ]
+}
