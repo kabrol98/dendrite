@@ -34,7 +34,7 @@ Lessons aren't in the app yet. [`GuidedLessons.swift`](../Packages/DendriteCore/
 - The student should have to use the idea. If they can answer by finding a sentence in the text above, ask something else.
 - Each wrong option is what someone with a particular misunderstanding would choose. In a calculation, it is the result of one particular slip.
 - **Hint:** say where to look or what to do first. Don't narrow it to one option.
-- **Reply to a wrong option:** start with “Not quite.” Name the thinking behind it, say what is right in it, and end with something to try. Don't give the answer, because the student can try again.
+- **Reply to a wrong option:** start with “Not quite.” Name the thinking behind it, say what is right in it, and end with something to try. Don't give the answer, because the student can try again. If the options pair two choices, don't confirm the right half, because that leaves one option.
 - **Reply to the right option:** start with “Yes.” Say why it is right, and add one thing worth keeping.
 - Put every condition that the answer depends on in the question: what stays fixed, what is mixed in, what counts as normal. Numbers in a table have to be possible together.
 - The data step has to need the data. Don't state the result in the text or the title above it.
@@ -147,8 +147,8 @@ Two reviewers answered the first version of all 35 questions, and both agreed wi
 
 | Lesson | Written | Blind check | Status |
 |---|---|---|---|
-| `enzyme_control` | 2026-12-31 | First done, changes in. Second to come. | Waiting |
-| `aldehydes_and_ketones` | 2026-12-31 | First done, changes in. Second to come. | Waiting |
-| `fluids` | 2026-12-31 | First done, changes in. Second to come. | Waiting |
-| `excretory_system` | 2026-12-31 | First done, changes in. Second to come. | Waiting |
-| `associative_learning` | 2026-12-31 | First done, changes in. Second to come. | Waiting |
+| `enzyme_control` | 2026-12-31 | Two models, then a recheck of the changed questions | Source-checked |
+| `aldehydes_and_ketones` | 2026-12-31 | Two models, then a recheck of the changed questions | Source-checked |
+| `fluids` | 2026-12-31 | Two models, then a recheck of the changed questions | Source-checked |
+| `excretory_system` | 2026-12-31 | Two models, then a recheck of the changed questions | Source-checked |
+| `associative_learning` | 2026-12-31 | Two models, then a recheck of the changed questions | Source-checked |
