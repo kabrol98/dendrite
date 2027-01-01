@@ -73,6 +73,21 @@ private let folder = URL(filePath: #filePath).deletingLastPathComponent().append
         #expect(lesson.steps[0].question.replies["c"]?.hasPrefix("Yes.") == true)
     }
 
+    /// The tutor may be told about answers in the two built-in lessons, as its screen says. These lessons promise to send nothing.
+    @Test func theTutorIsNeverToldAboutAnswersInGuidedLessons() throws {
+        let now = StudyMoment(.now, in: .current)
+        func context(_ itemID: String) throws -> [ContextItem] {
+            let item = try ObjectiveItem(id: itemID, skill: "transfer", format: "choice", optionIDs: ["a", "b"], keyID: "a")
+            let observation = StudyObservation(
+                id: "one", topicID: "gene_regulation", source: .practice, occurred: now, body: .attempt(try item.grade(.answer("b"))))
+            return ContextSelector().select(
+                startingAt: "gene_regulation", curriculum: Curriculum(topics: [Topic(id: "gene_regulation")], edges: []),
+                history: StudyHistory([observation]), now: now)
+        }
+        #expect(try context("lesson.gene_regulation.two_noes").isEmpty && context("lesson.gene_expression_x.one").isEmpty)
+        #expect(try context("lesson.gene_expression.turnover").count == 1 && context("lesson.operons.trp").count == 1)
+    }
+
     // MARK: Broken files
 
     @Test func brokenLessonsAreRefused() throws {

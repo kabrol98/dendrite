@@ -7,8 +7,9 @@ import SwiftUI
     private let account: AppModel
     lazy var tutor = TutorModel(study: study, service: account)
     lazy var operons = TutorModel(.operons, study: study, service: account)
-    /// Both lessons, in order.
+    /// Both older lessons, in order.
     var lessons: [TutorModel] { [tutor, operons] }
+    lazy var guided = GuidedLessonShelf(study: study)
     lazy var catalog = TopicCatalog(study: study)
     lazy var exams = ExamPlanModel(study: study, sessions: practice)
     lazy var practice = PracticeModel(study: study)
@@ -112,7 +113,9 @@ struct RootView: View {
             // Made before anything is sent, so a limit the tutor meets is noted.
             _ = topUps
             models.network.start()
+            async let lessons: Void = models.guided.load()
             await account.load()
+            await lessons
         }
         // Erasing or restoring all data replaces this view, so stop any answer still arriving.
         .onDisappear { models.cancelReplies(); topUps.cancel() }
@@ -209,22 +212,24 @@ struct RootView: View {
         case .connections: TopicsScreen(study: study)
         case .subject(let subject): SubjectPage(catalog: models.catalog, subject: subject)
         case .topic(let id, let exercise):
-            TopicPage(study: study, plan: models.plan, session: models.session, practice: practice, catalog: models.catalog, topicID: id, exercise: exercise).id(navigation.screen)
+            TopicPage(study: study, plan: models.plan, session: models.session, practice: practice, catalog: models.catalog, guided: models.guided, topicID: id, exercise: exercise).id(navigation.screen)
         case .review: SessionView(study: study, model: models.review).id(RecallSession.Scope.review)
         case .session: SessionView(study: study, model: models.session).id(RecallSession.Scope.topic)
         case .tutorTopic(let id):
-            TutorTopicPage(study: study, account: account, chat: models.chat(on: id), catalog: models.catalog, practice: practice, lessons: models.lessons).id(id)
+            TutorTopicPage(study: study, account: account, chat: models.chat(on: id), catalog: models.catalog, practice: practice, guided: models.guided, lessons: models.lessons).id(id)
         case .lesson(let lesson):
             // Each lesson has its own conversation and ink, so nothing on the page carries over.
             LessonPage(study: study, account: account, tutor: lesson == .operons ? models.operons : models.tutor, lessons: models.lessons, sessions: practice).id(lesson)
+        case .guidedLesson(let id):
+            if let lesson = models.guided.model(id) { GuidedLessonPage(model: lesson, topic: models.plan.name(of: lesson.lesson.topicID), session: models.session).id(id) }
         }
     }
 
     @ViewBuilder private var firstPage: some View {
         switch navigation.destination {
         case .today:
-            TodayView(study: study, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog)
-        case .tutor: TutorHome(catalog: models.catalog, lessons: models.lessons)
+            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog)
+        case .tutor: TutorHome(catalog: models.catalog, guided: models.guided, lessons: models.lessons)
         case .recall: RecallHome(study: study, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog)
         case .progress: ProgressScreen(study: study, plan: models.plan, sessions: practice, strengths: models.strengths)
         }

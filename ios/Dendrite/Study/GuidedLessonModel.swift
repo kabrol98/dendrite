@@ -1,0 +1,242 @@
+import DendriteCore
+import Foundation
+import Observation
+
+/// Every guided lesson, and the student's place in the ones that are open. Several can be open at once.
+@MainActor @Observable
+final class GuidedLessonShelf {
+    /// What is saved of an unfinished lesson.
+    struct Place: Codable, Equatable {
+        let lessonID: String
+        /// The question on screen.
+        var questionID: String
+        /// The options checked for each question, in order. The first one is the answer that counts.
+        var tried: [String: [String]] = [:]
+        var hinted: Set<String> = []
+        /// Questions whose answer was shown.
+        var shown: Set<String> = []
+    }
+
+    /// Empty until `load` is done, and then in file order.
+    private(set) var lessons: [GuidedLesson] = []
+    /// The latest first.
+    private(set) var places: [Place]
+    private let study: StudyModel
+    private let generation: Int
+    @ObservationIgnored private var models: [String: GuidedLessonModel] = [:]
+    private static let key = "lessons.open"
+
+    init(study: StudyModel) {
+        self.study = study
+        generation = study.generation
+        places = study.load(Self.key) ?? []
+    }
+
+    /// Reads 139 files, so it stays off the main thread. Nothing needs a lesson while the app opens.
+    func load() async {
+        guard lessons.isEmpty, let library = study.factCards else { return }
+        lessons = await Task.detached(priority: .userInitiated) { Self.bundled(library) }.value
+    }
+
+    nonisolated static func bundled(_ library: CardLibrary) -> [GuidedLesson] {
+        let files = Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "lessons") ?? []
+        return read(files.sorted { $0.lastPathComponent < $1.lastPathComponent }.compactMap { try? Data(contentsOf: $0) }, library)
+    }
+
+    /// A broken lesson is left out. The package's tests check the same files and fail instead.
+    nonisolated static func read(_ files: [Data], _ library: CardLibrary) -> [GuidedLesson] {
+        func lessons(_ files: [Data]) -> [GuidedLesson]? { try? GuidedLessons(library: library, files: files, checkingWording: false).lessons }
+        return lessons(files) ?? files.flatMap { lessons([$0]) ?? [] }
+    }
+
+    func lesson(on topicID: String) -> GuidedLesson? { lessons.first { $0.topicID == topicID } }
+
+    /// Lessons that were started and not finished, the latest first.
+    var open: [GuidedLesson] { places.compactMap { place in lessons.first { $0.id == place.lessonID } } }
+
+    /// The same one each time, so a choice not yet checked is still there after a look at another tab.
+    func model(_ lessonID: String) -> GuidedLessonModel? {
+        if let model = models[lessonID] { return model }
+        guard let lesson = lessons.first(where: { $0.id == lessonID }) else { return nil }
+        let model = GuidedLessonModel(lesson, study: study, shelf: self)
+        models[lessonID] = model
+        return model
+    }
+
+    /// For lists, such as "Lesson · about 10 min" or "Continue: step 3 of 5".
+    func detail(_ lesson: GuidedLesson) -> String {
+        guard places.contains(where: { $0.lessonID == lesson.id }), let model = model(lesson.id) else { return "Lesson · about \(lesson.minutes) min" }
+        return "Continue: \(model.position.lowercasedFirst)"
+    }
+
+    /// `nil` once it is finished, so it starts fresh the next time.
+    fileprivate func save(_ place: Place?, for lessonID: String) {
+        guard study.generation == generation else { return }
+        places = [place].compactMap { $0 } + places.filter { $0.lessonID != lessonID }
+        study.save(Self.key, places)
+    }
+}
+
+/// One guided lesson: short steps that each end with a question, then questions on her own. Everything in it is on the iPad,
+/// and nothing is sent.
+@MainActor @Observable
+final class GuidedLessonModel {
+    struct Reply: Equatable {
+        enum Kind { case wrong, right, shown }
+        let kind: Kind
+        let text: String
+        var verdict: String {
+            switch kind { case .wrong: "Not quite."; case .right: "Yes."; case .shown: "The answer." }
+        }
+    }
+
+    let lesson: GuidedLesson
+    private let study: StudyModel
+    private let shelf: GuidedLessonShelf
+    private let generation: Int
+    private var place: GuidedLessonShelf.Place
+    /// Chosen and not checked yet.
+    private(set) var picked: String?
+    private(set) var isOver = false
+
+    fileprivate init(_ lesson: GuidedLesson, study: StudyModel, shelf: GuidedLessonShelf) {
+        (self.lesson, self.study, self.shelf) = (lesson, study, shelf)
+        generation = study.generation
+        place = shelf.places.first { $0.lessonID == lesson.id } ?? Self.start(lesson)
+        // An update can replace the question she was on.
+        if !lesson.questions.contains(where: { $0.id == place.questionID }) {
+            place.questionID = (lesson.questions.first { !isSettled($0) } ?? lesson.questions[0]).id
+        }
+    }
+
+    private static func start(_ lesson: GuidedLesson) -> GuidedLessonShelf.Place { .init(lessonID: lesson.id, questionID: lesson.questions[0].id) }
+
+    private func change(_ edit: (inout GuidedLessonShelf.Place) -> Void) {
+        edit(&place)
+        shelf.save(place, for: lesson.id)
+    }
+
+    // MARK: What the screen shows
+
+    private var index: Int { lesson.questions.firstIndex { $0.id == place.questionID } ?? 0 }
+    var question: GuidedLesson.Question { lesson.questions[index] }
+    /// `nil` once she is on her own.
+    var step: GuidedLesson.Step? { index < lesson.steps.count ? lesson.steps[index] : nil }
+    var isFirstStep: Bool { index == 0 }
+    private var isLastQuestion: Bool { index == lesson.questions.count - 1 }
+
+    var position: String {
+        if isOver { return "Done" }
+        return step == nil ? "On your own, \(index - lesson.steps.count + 1) of \(lesson.transfer.count)" : "Step \(index + 1) of \(lesson.steps.count)"
+    }
+    var fraction: Double { isOver ? 1 : Double(index) / Double(lesson.questions.count) }
+
+    private func tries(_ question: GuidedLesson.Question) -> [String] { place.tried[question.id] ?? [] }
+    private func isSettled(_ question: GuidedLesson.Question) -> Bool { place.shown.contains(question.id) || tries(question).contains(question.item.keyID) }
+
+    /// She got it right or saw the answer, so she can go on.
+    var isSettled: Bool { isSettled(question) }
+    func wasWrong(_ optionID: String) -> Bool { optionID != question.item.keyID && tries(question).contains(optionID) }
+    func isAnswer(_ optionID: String) -> Bool { isSettled && optionID == question.item.keyID }
+
+    var hint: String? { place.hinted.contains(question.id) ? question.hint : nil }
+
+    /// To what she did last with this question.
+    var reply: Reply? {
+        let key = question.item.keyID
+        if place.shown.contains(question.id) { return Reply(kind: .shown, text: explanation(key)) }
+        return tries(question).last.map { Reply(kind: $0 == key ? .right : .wrong, text: explanation($0)) }
+    }
+
+    /// Each reply in the file starts with its verdict, which the screen shows on its own.
+    private func explanation(_ optionID: String) -> String {
+        let text = question.replies[optionID] ?? "", verdict = optionID == question.item.keyID ? "Yes." : "Not quite."
+        return text.hasPrefix(verdict) ? text.dropFirst(verdict.count).trimmingCharacters(in: .whitespaces) : text
+    }
+
+    /// On her own there is no help before the first answer.
+    private var allowsHelp: Bool { !isSettled && (step != nil || !tries(question).isEmpty) }
+    var canShowHint: Bool { allowsHelp && hint == nil }
+    var canShowAnswer: Bool { allowsHelp && !tries(question).isEmpty }
+    var canCheck: Bool { picked != nil && !isSettled }
+    /// Steps only. There is no way back to them from the questions at the end.
+    var canGoBack: Bool { !isOver && step != nil && index > 0 }
+    var nextTitle: String { isLastQuestion ? "Finish" : step == nil ? "Next question" : index == lesson.steps.count - 1 ? "Next" : "Next step" }
+
+    // MARK: What she does
+
+    func pick(_ optionID: String) {
+        guard !isSettled, !wasWrong(optionID) else { return }
+        picked = optionID
+    }
+
+    func check() {
+        guard canCheck, let picked, study.generation == generation else { return }
+        let assistance: Assistance = !tries(question).isEmpty ? .afterReveal : hint != nil ? .hint : .none
+        guard let attempt = try? question.item.grade(.answer(picked, assistance: assistance)), study.record(attempt, topicID: lesson.topicID) else { return }
+        change { $0.tried[question.id, default: []].append(picked) }
+        self.picked = nil
+    }
+
+    func showHint() { if canShowHint { change { $0.hinted.insert(question.id) } } }
+
+    func showAnswer() {
+        guard canShowAnswer else { return }
+        change { $0.shown.insert(question.id) }
+        picked = nil
+    }
+
+    func next() {
+        guard isSettled, !isOver else { return }
+        guard !isLastQuestion else {
+            isOver = true
+            shelf.save(nil, for: lesson.id)
+            return
+        }
+        change { $0.questionID = lesson.questions[index + 1].id }
+    }
+
+    func back() {
+        guard canGoBack else { return }
+        change { $0.questionID = lesson.questions[index - 1].id }
+        picked = nil
+    }
+
+    /// Her screen closed. A finished lesson starts fresh the next time.
+    func leave() {
+        if isOver { (place, isOver, picked) = (Self.start(lesson), false, nil) }
+    }
+
+    // MARK: The end
+
+    /// Questions at the end that she got right the first time.
+    var right: Int { lesson.transfer.count { tries($0).first == $0.item.keyID } }
+
+    /// She had answered them earlier that day, so these answers don't count.
+    var isRepeat: Bool {
+        let today = study.now(), ids = Set(lesson.transfer.map(\.id))
+        let first = study.history.entries.count { entry in
+            guard case .attempt(let attempt) = entry.observation.body, ids.contains(attempt.itemID), case .answered(_, _, .none) = attempt.response else { return false }
+            return today.days(since: entry.observation.occurred) == 0
+        }
+        return first > lesson.transfer.count
+    }
+
+    /// Its cards, without those she hid or skipped.
+    var cards: [RecallCard] {
+        guard let schedule = study.schedule else { return [] }
+        return lesson.nextCardIDs.compactMap(schedule.card).filter { !schedule.has(.known, $0.id) && !schedule.has(.flagged, $0.id) }
+    }
+
+    /// Adds them to the daily review and starts a session with them.
+    func startCards(in session: RecallSession) {
+        let cards = cards
+        for card in cards where study.schedule?.isScheduled(card) == false { guard study.setMark(.added, card.id, true) else { return } }
+        session.start(topicID: lesson.topicID, cards: cards)
+    }
+
+    var sources: [SessionSource] {
+        var seen = Set<SessionSource>()
+        return lesson.questions.flatMap(\.sources).filter { seen.insert($0).inserted }
+    }
+}

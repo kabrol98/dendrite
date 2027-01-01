@@ -8,6 +8,11 @@ public struct GuidedLessons: Sendable {
 
     static let fewestCards = 3
 
+    /// Whether a question is in a guided lesson, not in one of the two built into the app.
+    public static func holds(_ itemID: String) -> Bool {
+        itemID.hasPrefix("lesson.") && !taken.contains { itemID.hasPrefix($0 + ".") }
+    }
+
     /// In file order.
     public let lessons: [GuidedLesson]
 

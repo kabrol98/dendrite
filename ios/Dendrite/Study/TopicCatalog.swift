@@ -180,8 +180,7 @@ extension AminoAcidDeck.AminoAcid {
     var spoken: String { "Structure. Side chain: \(sideChain)" }
 }
 
-/// The lessons a topic has. Lessons that come later are added here, and every screen that lists them follows.
+/// The two lessons with their own chat, from before there was a guided lesson on every topic. They are listed beside those.
 enum TopicLessons {
-    /// Empty for a topic without one. Screens then show nothing about lessons.
     static func on(_ topicID: String) -> [Lesson] { Lesson.allCases.filter { $0.topicID == topicID } }
 }

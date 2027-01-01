@@ -337,7 +337,7 @@ import Testing
         #expect(try study.store.messages(in: "topic.enzymes").isEmpty)
     }
 
-    @Test func lessonsAreListedOnlyForTopicsThatHaveOne() {
+    @Test func theOlderLessonsStayOnTheirTopic() {
         #expect(TopicLessons.on("enzymes").isEmpty)
         for lesson in Lesson.allCases { #expect(TopicLessons.on(lesson.topicID).contains(lesson)) }
     }
