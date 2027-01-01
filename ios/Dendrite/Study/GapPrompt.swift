@@ -35,12 +35,8 @@ struct GapPrompt {
     }
 
     let material: GapMaterial
-    let tutorName: String
+    /// One of a fixed list. The tutor's name is not sent: only the app shows it.
     let style: TeachingStyle
-
-    @MainActor init(_ material: GapMaterial, _ preferences: Preferences) {
-        (self.material, tutorName, style) = (material, preferences.tutorName.replacingOccurrences(of: "\"", with: ""), preferences.style)
-    }
 
     /// Words asked for. A reply may be a quarter longer before it is refused.
     private enum Limit {
@@ -54,7 +50,6 @@ struct GapPrompt {
     func chat(_ step: Step, _ turns: [ChatPrompt.Turn], after fault: GapFault? = nil) -> ChatPrompt {
         ChatPrompt(
             instructions: [Self.rules, "Your tone: \(style.modifier) This changes the tone only, never the step or its form.",
-                           "The student calls you \"\(tutorName)\". That is a display name only.",
                            "The checked notes:\n\(notes)", "THIS STEP\n\(task(step))", fault.map { "Your last reply could not be used: \($0.reason) Write it again." }]
                 .compactMap { $0 }.joined(separator: "\n\n"),
             turns: turns, jpeg: nil, format: form(step))
@@ -105,7 +100,7 @@ struct GapPrompt {
         let missed = material.missed.enumerated().map { index, item in
             Notes.Missed(
                 key: key(index), kind: item.isCard ? "card" : "question", prompt: item.prompt, choices: item.options.isEmpty ? nil : item.options,
-                student_answer: item.chosen ?? (item.sawAnswer ? "asked to see the answer" : "wrong, but not known"), right_answer: item.answer.isEmpty ? nil : item.answer,
+                student_answer: item.chosen ?? (item.sawAnswer ? "asked to see the answer" : "missed, and the answer isn't known"), right_answer: item.answer.isEmpty ? nil : item.answer,
                 explanation: item.explanation, idea: item.idea, common_mix_up: item.mixUp)
         }
         let lesson = material.lesson.map { Notes.Lesson(title: $0.title, goal: $0.goal, common_mix_up: $0.mixUp, teaching: $0.teaching, summary: $0.summary) }
@@ -119,15 +114,21 @@ struct GapPrompt {
 
     private func task(_ step: Step) -> String {
         switch step {
+        // She may have tapped to see the answer, or never given one that was kept.
+        case .opening where material.missed.first?.chosen == nil: """
+            Find the mix-up. The student is looking at missed_1 with its right answer. Their own answer isn't known.
+            question: one short question about what they remember of this, or what they find hard about it, in at most \(Limit.opening) words. Don't mention an answer of theirs. Explain nothing, and don't hint at the reason.
+            quick_replies: exactly \(Limit.quickReplies) different answers to it that the student could tap, in their own voice, each at most \(Limit.quickReply) words. Each names another thing that could be hard here. The last can be that they don't remember it.
+            """
         case .opening: """
             Find the mix-up. The student is looking at missed_1, with their answer and the right answer.
             question: one short question about what led them to their answer, in at most \(Limit.opening) words. Explain nothing, and don't hint at the reason.
             quick_replies: exactly \(Limit.quickReplies) different answers to it that the student could tap, in their own voice, each at most \(Limit.quickReply) words. Each gives another likely reason. The last can be that they guessed.
             """
         case .guess: """
-            Name the likely mix-up. Use the student's last message and the answer they chose in missed_1.
+            Name the likely mix-up. Use the student's last message\(material.missed.first?.chosen == nil ? ". Their answer to missed_1 isn't known, so don't claim to know it." : " and the answer they chose in missed_1.")
             guess: what they probably mixed up, in at most \(Limit.guess) words. Word it as a guess, such as "It sounds like" or "Maybe". Don't teach yet and ask nothing: the app asks whether the guess is right.
-            If the message says they don't know, or is off topic, guess from the answer they chose. Don't ask for more.
+            If the message says they don't know, or is off topic, guess from \(material.missed.first?.chosen == nil ? "what people usually mix up here" : "the answer they chose"). Don't ask for more.
             """
         case .ideas(let reaction): """
             Fix the mix-up. \(reaction)
@@ -135,7 +136,7 @@ struct GapPrompt {
             about: the key of the checked note the idea rests on. Use "lesson" only if the lesson is about this same mix-up.
             title: at most \(Limit.title) words.
             paragraphs: exactly \(Limit.paragraphs), each at most \(Limit.paragraph) words, without questions.
-            another_way: the same idea by another route, such as a comparison or a worked case, in at most \(Limit.anotherWay) words.
+            another_way: the same idea by another route, such as a comparison or a worked case, in at most \(Limit.anotherWay) words, without questions.
             question: one question for the student to answer in their own words, in at most \(Limit.question) words. Change the case, so that your paragraphs don't already answer it. Don't repeat a question from this conversation or from the notes.
             """
         case .reply(let question): """
@@ -183,7 +184,11 @@ struct GapPrompt {
 
     func guess(_ text: String) throws -> String {
         struct Guess: Decodable { let guess: String }
-        return try statement((read(text) as Guess).guess, Limit.guess, "guess")
+        let guess = (try read(text) as Guess).guess.trimmingCharacters(in: .whitespacesAndNewlines)
+        try check(guess, Limit.guess, "guess")
+        // "Did you mix up Km and Vmax?" fits the buttons below it, so it stays whole.
+        try checkStatement(guess.hasSuffix("?") ? String(guess.dropLast()) : guess, "guess")
+        return guess
     }
 
     func ideas(_ text: String, asked: [String]) throws -> [GapIdea] {
@@ -194,9 +199,10 @@ struct GapPrompt {
         for idea in ideas {
             guard keys.contains(idea.about) else { throw GapFault("about has to be the key of a checked note.") }
             guard idea.paragraphs.count == Limit.paragraphs else { throw GapFault("paragraphs needs exactly \(Limit.paragraphs).") }
-            try check(idea.title, Limit.title, "title")
-            for paragraph in idea.paragraphs { try check(paragraph, Limit.paragraph, "a paragraph") }
-            try check(idea.anotherWay, Limit.anotherWay, "another_way")
+            for (part, limit, name) in [(idea.title, Limit.title, "title")] + idea.paragraphs.map({ ($0, Limit.paragraph, "a paragraph") }) + [(idea.anotherWay, Limit.anotherWay, "another_way")] {
+                try check(part, limit, name)
+                try checkStatement(part, name)
+            }
             try check(idea.question, Limit.question, "question")
             try checkQuestion(idea.question, asked: asked)
             asked.append(idea.question)
@@ -221,7 +227,13 @@ struct GapPrompt {
     private func statement(_ text: String, _ limit: Int, _ name: String) throws -> String {
         let text = Self.withoutFinalQuestion(text)
         try check(text, limit, name)
+        try checkStatement(text, name)
         return text
+    }
+
+    /// Only the app's own question may be open.
+    private func checkStatement(_ text: String, _ name: String) throws {
+        guard !text.contains("?"), !text.contains(Self.requests) else { throw GapFault("\(name) asked the student something. Only the app asks here.") }
     }
 
     private func check(_ text: String, _ limit: Int, _ name: String) throws {
@@ -229,7 +241,7 @@ struct GapPrompt {
         let words = text.split(whereSeparator: \.isWhitespace).count
         guard words <= limit + limit / 4 else { throw GapFault("\(name) had \(words) words. The limit is \(limit).") }
         guard !text.contains(Self.markup) else { throw GapFault("\(name) used Markdown, LaTeX or a link. Use plain text.") }
-        guard !text.contains(Self.claims) else { throw GapFault("\(name) gave a score or said that the student has mastered something. Never do that.") }
+        guard !text.contains(Self.scores), !text.contains(Self.claims) else { throw GapFault("\(name) gave a score or said that the student has mastered something. Never do that.") }
     }
 
     private func checkQuestion(_ text: String, asked: [String]) throws {
@@ -238,10 +250,20 @@ struct GapPrompt {
     }
 
     nonisolated(unsafe) private static let markup = /\*\*|__|```|`|\$\$|\\\(|\\\[|\\frac|\\text|https?:\/\/|\]\(|(?m:^#{1,6} )/
-    nonisolated(unsafe) private static let claims = /(?i)\byou(?:['’]ve| have| are|['’]re)? (?:now |really |fully |completely |clearly |already )*(?:master|nailed|ready for (?:the|your) (?:exam|test|mcat))|\bmastered (?:this|the topic|it)\b|\byour (?:mcat )?(?:score|grade|mastery)\b/
+    /// "You scored 90%", "8 out of 10", "your score". Shares in the subject itself, such as 3 out of 4 offspring, pass.
+    nonisolated(unsafe) private static let scores = /(?i)\byour (?:mcat |exam |test )?(?:score|grade|percentage|percentile)\b|\bscored? (?:an? |about |around |of )?\d|\byou(?:['’]ve| have|['’]d| would)? (?:got|get|earned|earn|answered|achieved|reached|hit) (?:an? |about |around |over )?\d+(?:\.\d+)? ?(?:%|percent|points|(?:out )?of \d|\/ ?\d)|\byou(?:['’]re| are) (?:at |about |around |now )*\d+ ?(?:%|percent)|\b\d+(?:\.\d+)? out of (?:5|10|20|50|100)\b(?= *(?:[.!,;:)]|$|for\b|on (?:this|that)))/
+    nonisolated(unsafe) private static let claims = /(?i)\bmaster(?:y|ed)\b|\byou(?:['’]ve| have| are|['’]re)? (?:now |really |fully |completely |clearly |already )*(?:nailed|aced|an expert|ready for (?:the|your) (?:exam|test|mcat))|\byou (?:now |already |clearly |really )*(?:fully|completely|perfectly|totally|thoroughly|really|clearly) (?:know|understand|understood|grasp|grasped|get|got|have)\b|\byou(?:['’]ve| have)? (?:now |already |clearly |really )*(?:know|understand|understood|grasp|grasped|learned) (?:\S+ ){0,6}?(?:perfectly|completely|fully|thoroughly|inside out|inside and out|by heart)(?=[.!,;]|$| now\b)|\b(?:have|got|['’]ve) (?:got )?(?:this|that|it|the topic) down\b|\bnothing (?:left|more) to learn\b/
+    /// Questions without a question mark.
+    nonisolated(unsafe) private static let requests = /(?i)\b(?:tell me|let me know|(?:can|could|would) you (?:tell|explain|say|describe|name|think)|what do you think|your turn\b|now (?:you )?try (?:to )?(?:answer|explain|name|say)|(?:explain|describe|answer|say) (?:this |it |that )?(?:to me|in your own words))\b/
 
     /// Ignores case, spaces and punctuation.
     private static func plain(_ text: String) -> String { text.lowercased().filter { $0.isLetter || $0.isNumber } }
+
+    /// Whether a full stop is part of a sentence, as in "Km vs. Vmax" or "E. coli".
+    private static func isInside(_ text: String, _ stop: String.Index) -> Bool {
+        let word = text[..<stop].split(whereSeparator: \.isWhitespace).last.map { $0.lowercased().trimmingCharacters(in: .punctuationCharacters) } ?? ""
+        return ["vs", "e.g", "i.e", "approx", "cf", "fig", "dr"].contains(word) || text[stop...].dropFirst().first { !$0.isWhitespace }?.isLowercase == true
+    }
 
     /// Leaves out whole sentences only.
     static func withoutFinalQuestion(_ text: String) -> String {
@@ -251,7 +273,7 @@ struct GapPrompt {
             // The sentence starts after the last mark that is followed by a space.
             let start = text[..<end].indices.last { index in
                 let next = text.index(after: index)
-                return text[index].isNewline || (".!?".contains(text[index]) && next < end && text[next].isWhitespace)
+                return text[index].isNewline || (".!?".contains(text[index]) && next < end && text[next].isWhitespace && !(text[index] == "." && isInside(text, index)))
             }
             guard let start else { return "" }
             text = text[...start].trimmingCharacters(in: .whitespacesAndNewlines)

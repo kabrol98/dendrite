@@ -23,7 +23,7 @@ extension CardSchedule {
     /// its exercises.
     public func session(topicID: String, _ exercise: RecallExercise?, length: Int, at now: StudyMoment, order: CardOrder? = nil) -> [RecallCard] {
         let order = order ?? cards.order, topic = topicCards(topicID, exercise)
-        let offered = Dictionary(queue.pending.filter { $0.isOffered(at: now) }.map { ($0.cardID, $0) }) { first, _ in first }
+        let offered = Dictionary(queue.pending.filter { $0.isOffered(at: now) && !isHeld($0.cardID, at: now) }.map { ($0.cardID, $0) }) { first, _ in first }
         let due = inOrder(topic.compactMap { offered[$0.id] }, at: now, order).compactMap(card)
         let last = Dictionary(answers.enumerated().map { ($1.cardID, $0) }) { $1 }
         let seen = topic.filter { isSeen($0.id) && offered[$0.id] == nil }.sorted { last[$0.id]! < last[$1.id]! }

@@ -7,6 +7,8 @@ import Observation
 final class QuestionRun {
     /// What its answers are stored under.
     let sessionID: String
+    /// What became of the one she said looks wrong.
+    private(set) var note: String?
     private(set) var ids: [String]
     private(set) var index: Int
     /// Chosen and not checked yet.
@@ -30,15 +32,28 @@ final class QuestionRun {
 
     func pick(_ optionID: String) { if answer == nil { picked = optionID } }
 
+    fileprivate func tell(_ text: String) { note = text }
+
+    /// "Looks wrong": hides the question everywhere, and another can take its place. `false` if it could not be saved.
+    @discardableResult
+    func hide(_ more: (Int) -> [String]) -> Bool {
+        guard let id = question?.id else { return false }
+        practice.hide(id)
+        guard practice.bank.question(id) == nil else { return false }
+        settle(more)
+        note = "Hidden, and left out of your results. You can bring it back from Hidden questions."
+        return true
+    }
+
     func check() {
         guard answer == nil, let picked, let question, practice.save(picked, to: question, in: sessionID) else { return }
-        self.picked = nil
+        (self.picked, note) = (nil, nil)
     }
 
     /// False once there are no more.
     func next() -> Bool {
         guard answer != nil, !isLast else { return false }
-        (index, picked) = (index + 1, nil)
+        (index, picked, note) = (index + 1, nil, nil)
         onMove()
         return true
     }
@@ -114,14 +129,27 @@ final class GapSession {
         var item = 0
         var questions: [String]?
         var question = 0
+        /// Set while she has to agree to what is shared again. Nothing is sent until then.
+        var sharing: Sharing?
     }
 
-    /// Why there is no reply. Not saved: after a relaunch, a request without one counts as not answered.
+    enum Sharing: String, Codable {
+        /// Something she missed was hidden, withdrawn or settled, and is left out now.
+        case removed
+        /// Dendrite's notes, or an answer of hers, are no longer what she agreed to share.
+        case changed
+        /// It came from a backup, where agreeing to share doesn't count.
+        case restored
+    }
+
+    /// Why there is no reply. Not saved: after a relaunch, a request without one counts as not answered. Another try is always
+    /// offered, and never made by itself.
     enum Trouble: Equatable {
         case noAnswer, stopped
         /// The app's own message about the plan or another reply.
-        case message(String, canRetry: Bool)
+        case message(String)
     }
+    static let limitText = "You’ve reached your ChatGPT limit. Try later, or go over it on your own."
 
     private(set) var place: Place
     private(set) var trouble: Trouble?
@@ -131,6 +159,10 @@ final class GapSession {
     var draft: String { didSet { if draft != oldValue { saveDraft(Self.draftKey, draft) } } }
     var sideDraft: String { didSet { if sideDraft != oldValue { saveDraft(Self.sideDraftKey, sideDraft) } } }
     @ObservationIgnored private(set) var task: Task<Void, Never>?
+    /// The latest from the tutor, or why there is nothing, for VoiceOver. Numbered, so that the same words twice are read twice.
+    struct Spoken: Equatable { let number: Int; let text: String }
+    private(set) var spoken: Spoken?
+    private func say(_ text: String) { spoken = Spoken(number: (spoken?.number ?? 0) + 1, text: text) }
     /// Changes when a reply is no longer wanted.
     @ObservationIgnored private var round = 0
 
@@ -207,7 +239,64 @@ final class GapSession {
 
     // MARK: The tutor
 
-    private var prompt: GapPrompt { GapPrompt(material, study.preferences) }
+    private var prompt: GapPrompt { GapPrompt(material: material, style: study.preferences.style) }
+
+    /// What the page says when there is no reply.
+    var troubleText: String {
+        switch trouble {
+        case .message(let text): text
+        case .stopped: "You stopped your tutor. Try again, or carry on without it."
+        case .noAnswer, nil: "Your tutor didn’t answer. Try again, or carry on without it."
+        }
+    }
+
+    // MARK: What may be shared
+
+    /// Whether everything she agreed to share may still be sent. If not, the tutor's part starts over and she has to agree again,
+    /// since the conversation was about the old text.
+    private func maySend() -> Bool {
+        guard let gaps, let now = gaps.keeping(material) else { return false }
+        if now == material { return true }
+        let isLess = now.missed.allSatisfy { material.missed.contains($0) } && (now.lesson == nil || now.lesson == material.lesson)
+        askAgain(isLess ? .removed : .changed, now)
+        return false
+    }
+
+    private func askAgain(_ reason: Sharing, _ now: GapMaterial) {
+        (trouble, draft, sideDraft) = (nil, "", "")
+        change { $0 = $0.startingOver(with: now, reason) }
+        // Nothing is left to go over.
+        if now.missed.isEmpty {
+            startQuestions()
+            run?.tell("What you missed here was hidden, withdrawn or settled, so there’s nothing left to go over.")
+        }
+    }
+
+    /// The lessons and tags have loaded, so what would be shared is complete. Nothing is sent.
+    func prepareToShare() async {
+        await gaps?.load()
+        guard isCurrent, let sharing = place.sharing, let now = gaps?.keeping(material, isRebuilt: sharing == .restored), now != material else { return }
+        if now.missed.isEmpty { askAgain(sharing, now) } else { change { $0 = $0.startingOver(with: now, sharing) } }
+    }
+
+    /// Share and start, for what is on screen.
+    func share() {
+        guard place.sharing != nil, !isWaiting, isCurrent, !material.missed.isEmpty else { return }
+        change { $0.sharing = nil }
+        markSeen()
+        ask(.opening)
+    }
+
+    /// An ordinary session waits for her answer to something this page would give away.
+    var isGivingAway: Bool {
+        guard let open = practice.session, open.ended == nil else { return false }
+        let asked = Set(practice.bank.uses(in: open.id).filter { $0.optionID == nil }.map(\.questionID))
+        return switch place.step {
+        case .mixUp, .fix, .review: material.missed.contains { asked.contains($0.id) }
+        // These wait for any other session.
+        case .lesson, .questions, .end: false
+        }
+    }
 
     /// The conversation so far, as it is sent with each request.
     private var turns: [ChatPrompt.Turn] {
@@ -243,7 +332,7 @@ final class GapSession {
 
     /// One request, and one more if the reply can't be used.
     private func ask(_ pending: Pending) {
-        guard !isWaiting, isCurrent, place.way == .tutor else { return }
+        guard !isWaiting, isCurrent, place.way == .tutor, place.sharing == nil, !isGivingAway else { return }
         change { $0.pending = pending }
         (trouble, isWaiting) = (nil, true)
         round += 1
@@ -251,7 +340,12 @@ final class GapSession {
         task = Task {
             var fault: GapFault?, trouble: Trouble? = .noAnswer
             do {
+                // So that what is sent can be compared with what the iPad holds now.
+                await gaps?.load()
                 for _ in 0..<2 {
+                    guard self.round == round, isCurrent else { return }
+                    // Before every request, since she can hide something while she waits.
+                    guard maySend() else { trouble = nil; break }
                     var text = ""
                     try await service.reply(to: chat(pending, after: fault)) { text += $0 }
                     guard self.round == round, isCurrent else { return }
@@ -264,13 +358,14 @@ final class GapSession {
             } catch let error as Failure { trouble = Self.trouble(error) } catch {}
             guard self.round == round else { return }
             (isWaiting, self.trouble) = (false, trouble)
+            if trouble != nil { say(troubleText) }
         }
     }
 
     private static func trouble(_ failure: Failure) -> Trouble {
         switch failure.kind {
-        case .busy: .message(failure.message, canRetry: true)
-        case .provider(let error) where error.rawCode == "subscription_sharing_usage_limit_exceeded": .message(failure.message, canRetry: false)
+        case .busy: .message(failure.message)
+        case .provider(let error) where error.rawCode == "subscription_sharing_usage_limit_exceeded": .message(limitText)
         default: .noAnswer
         }
     }
@@ -281,21 +376,26 @@ final class GapSession {
         case .opening:
             let opening = try prompt.opening(text)
             change { ($0.opening, $0.pending) = (opening, nil) }
+            say(opening.question)
         case .guess(let said):
             let guess = try prompt.guess(text)
             change { ($0.said, $0.guess, $0.pending) = (said, guess, nil) }
+            say(guess)
         case .ideas(let reaction):
             let ideas = try prompt.ideas(text, asked: asked)
             change {
                 ($0.reaction, $0.ideas, $0.work, $0.idea) = (reaction, ideas, ideas.map { _ in Work() }, 0)
                 ($0.step, $0.pending) = (.fix, nil)
             }
+            say("\(ideas.count == 1 ? "One idea" : "Two ideas") from your tutor. \(ideas[0].title)")
         case .reply(let answer):
             let reply = try prompt.reply(text)
             change { ($0.work[$0.idea].answer, $0.work[$0.idea].reply, $0.pending) = (answer, reply, nil) }
+            say(reply)
         case .answer(let question):
             let reply = try prompt.reply(text)
             change { $0.work[$0.idea].asked.append(Exchange(asked: question, reply: reply)); $0.pending = nil }
+            say(reply)
         }
     }
 
@@ -336,9 +436,9 @@ final class GapSession {
 
     /// Her screen opened. What is on it shows right answers, so those wait another day.
     func opened() {
-        guard isCurrent else { return }
+        guard isCurrent, !isGivingAway else { return }
         markSeen()
-        if place.step == .mixUp, place.opening == nil, place.pending == nil { ask(.opening) }
+        if place.step == .mixUp, place.sharing == nil, place.opening == nil, place.pending == nil { ask(.opening) }
         if place.step == .questions { settleQuestions() }
     }
 
@@ -403,7 +503,7 @@ final class GapSession {
         guard place.step == .mixUp || place.step == .fix else { return }
         stop()
         (trouble, draft, sideDraft) = (nil, "", "")
-        change { ($0.way, $0.step, $0.item, $0.pending) = (.alone, .review, 0, nil) }
+        change { ($0.way, $0.step, $0.item, $0.pending, $0.sharing) = (.alone, .review, 0, nil, nil) }
         markSeen()
     }
 
@@ -417,7 +517,7 @@ final class GapSession {
     func startQuestions() {
         guard place.step != .questions, place.step != .end else { return }
         let ids = newQuestions(Self.newQuestions)
-        change { ($0.step, $0.questions, $0.question, $0.pending) = (.questions, ids, 0, nil) }
+        change { ($0.step, $0.questions, $0.question, $0.pending, $0.sharing) = (.questions, ids, 0, nil, nil) }
         openQuestions()
     }
 
@@ -435,6 +535,12 @@ final class GapSession {
         if let run, run.ids.isEmpty, place.questions?.isEmpty == false { change { $0.questions = [] } }
     }
 
+    /// "Looks wrong", after she answered.
+    func hideQuestion() {
+        guard place.step == .questions, run?.answer != nil else { return }
+        run?.hide(newQuestions)
+    }
+
     func nextQuestion() { if run?.next() == false { finish() } }
 
     /// The end page is not kept: what it shows is in Progress and in the reviews.
@@ -443,9 +549,6 @@ final class GapSession {
         change { $0.step = .end }
         gaps?.finished(self)
     }
-
-    /// Started on an earlier day, so "today" would be wrong.
-    var startedToday: Bool { place.started == study.now().localDay.description }
 
     struct ComingBack: Equatable { let now, tomorrow, later, cards, inAWeek: Int }
 
@@ -457,5 +560,26 @@ final class GapSession {
         let cards = material.missed.count { item in item.isCard && study.schedule.map { schedule in schedule.card(item.id).map(schedule.isScheduled) ?? false } ?? false }
         return ComingBack(now: missed.count(where: \.isDue), tomorrow: missed.count { $0.daysAway == 1 }, later: missed.count { $0.daysAway > 1 }, cards: cards,
                           inAWeek: here.compactMap { reviews[$0] }.count(where: \.isCheck))
+    }
+}
+
+extension GapSession.Place {
+    /// Back to the first step, without the conversation.
+    fileprivate func startingOver(with material: GapMaterial, _ sharing: GapSession.Sharing) -> Self {
+        var new = GapSession.Place(id: id, material: material, rightBefore: rightBefore, answeredBefore: answeredBefore, started: started, way: .tutor, step: .mixUp)
+        new.sharing = sharing
+        return new
+    }
+
+    /// From a backup. Its texts and its agreement to share count for nothing: what was missed is looked up again by ID, and the
+    /// tutor's part starts over. `nil` if nothing is left to go on with.
+    func restored(_ found: GapMaterial?) -> Self? {
+        let now = material.keeping(found, isRebuilt: true)
+        if step == .questions || step == .lesson {
+            return GapSession.Place(id: id, material: now, rightBefore: rightBefore, answeredBefore: answeredBefore, started: started, way: way, step: step, questions: questions, question: question)
+        }
+        guard !now.missed.isEmpty else { return nil }
+        if way == .tutor { return startingOver(with: now, .restored) }
+        return GapSession.Place(id: id, material: now, rightBefore: rightBefore, answeredBefore: answeredBefore, started: started, way: way, step: step, item: min(max(0, item), now.missed.count - 1))
     }
 }

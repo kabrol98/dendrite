@@ -10,17 +10,20 @@ import UIKit
 @MainActor private final class GapTutor: TutorService {
     enum Reply { case text(String), fields([String: Any]), failure(any Error), hang }
     var script: [Reply] = []
+    /// Runs while a request is on its way.
+    var during: () -> Void = {}
     private(set) var prompts: [ChatPrompt] = []
     var names: [String] { prompts.map { $0.format?.name ?? "" } }
 
     func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws {
         prompts.append(chat)
+        during()
         let name = try #require(chat.format?.name)
         switch script.isEmpty ? .fields(MockProvider.goodGapReply(name)!) : script.removeFirst() {
         case .text(let text): onText(text)
         case .fields(let fields): onText(String(decoding: MockProvider.json(fields), as: UTF8.self))
         case .failure(let error): throw error
-        case .hang: try await Task.sleep(for: .seconds(600))
+        case .hang: try await Task.sleep(for: .seconds(20))
         }
     }
 }
@@ -43,6 +46,15 @@ import UIKit
         let models = ScreenModels(study: study, account: Harness().app())
         if lessons { await models.guided.load() }
         return (study, models, GapModel(study: study, practice: models.practice, strengths: models.strengths, guided: models.guided, service: tutor))
+    }
+
+    /// Until the request has left: the session looks at its material first.
+    private func sent(_ count: Int) async { while tutor.prompts.count < count { await Task.yield() } }
+
+    /// Typed core cards on enzymes, or on a topic under it.
+    private func enzymeCards(_ study: StudyModel) throws -> [FactCard] {
+        let library = try #require(study.factCards), under = Set(library.syllabus.topics.filter { $0.parentID == "enzymes" }.map(\.id)).union(["enzymes"])
+        return library.cards.filter { $0.typedItem != nil && $0.isCore && under.contains($0.topicID) }
     }
 
     private func practice(_ models: ScreenModels, _ topic: String, _ answers: [Bool]) throws {
@@ -174,7 +186,7 @@ import UIKit
         let lesson = try #require(material.lesson)
         let bodies = try tutor.prompts.map { String(decoding: try Prompt.chat($0).body(model: "m"), as: UTF8.self) }
         for body in bodies {
-            #expect(body.contains("\"store\":false") && body.contains("\"strict\":true") && body.contains("How enzymes work") && body.contains("Ivy") && !body.contains("input_image"))
+            #expect(body.contains("\"store\":false") && body.contains("\"strict\":true") && body.contains("How enzymes work") && !body.contains("Ivy") && !body.contains("input_image"))
             // The notes: the missed questions with her answers, the exam reason, and the lesson.
             for item in material.missed { #expect(body.contains(item.prompt) && body.contains(item.explanation) && body.contains(item.chosen ?? "missing")) }
             #expect(body.contains(MistakeReason.reasoningSlip.title) && body.contains(lesson.title))
@@ -300,8 +312,260 @@ import UIKit
         harness.provider.gapReplies = .limit
         session.answer("I guessed")
         await session.task?.value
-        guard case .message(let text, canRetry: false) = session.trouble else { Issue.record("\(String(describing: session.trouble))"); return }
-        #expect(!text.isEmpty && harness.requests("/responses").count == 3)
+        #expect(session.trouble == .message("You’ve reached your ChatGPT limit. Try later, or go over it on your own.") && harness.requests("/responses").count == 3)
+    }
+
+    // MARK: What may still be sent
+
+    @Test func whatSheHidesIsNeverSentAgain() async throws {
+        let (_, models, gaps) = try await weak()
+        let session = try await start(gaps), hidden = session.material.missed[2], sent = tutor.prompts.count
+        models.practice.hide(hidden.id)
+        session.answer("I guessed")
+        await session.task?.value
+        #expect(tutor.prompts.count == sent && !session.isWaiting && session.place.sharing == .removed && session.place.opening == nil && session.place.pending == nil)
+        #expect(session.material.missed.count == 3 && !session.material.missed.contains(hidden) && GapWording.shareAgain(.removed).contains("left out"))
+        // Nothing goes before she taps, and then without it.
+        session.opened(); session.answer("Hello"); session.tryAgain()
+        #expect(!session.isWaiting)
+        session.share()
+        await session.task?.value
+        #expect(tutor.prompts.count == sent + 1 && !tutor.prompts.last!.instructions.contains(hidden.prompt) && session.place.opening != nil)
+    }
+
+    /// The silent second try is a request of its own.
+    @Test func theSecondTryIsCheckedToo() async throws {
+        let (_, models, gaps) = try await weak()
+        let session = try await start(gaps), sent = tutor.prompts.count, hidden = session.material.missed[1].id
+        tutor.script = [.text("nonsense")]
+        tutor.during = { models.practice.hide(hidden) }
+        session.answer("I guessed")
+        await session.task?.value
+        #expect(tutor.prompts.count == sent + 1 && session.place.sharing == .removed)
+    }
+
+    @Test func aHiddenCardIsLeftOutAndHerMissIsSentNotTheRetry() async throws {
+        let (study, models, _) = try await launch(cards: true)
+        try practice(models, "enzymes", [true, false, false, false, false])
+        let card = try #require(enzymeCards(study).first)
+        for (id, text, isRight) in [("1", "my wrong answer", false), ("2", "the right one", true)] {
+            clock.advance(minutes: 5)
+            try study.store.append(FactReview(id: id, cardID: card.id, response: .typed(text, isRight: isRight), moment: clock.now))
+        }
+        clock.advance(minutes: 5)
+        let again = try await launch(cards: true), material = try #require(again.gaps.material("enzymes"))
+        #expect(material.missed.last?.id == card.id && material.missed.last?.chosen == "my wrong answer")
+        let session = try await start(again.gaps)
+        try again.study.store.setMark(.flagged, card.id, clock.now)
+        let after = try await launch(cards: true).gaps, open = try #require(after.open), sent = tutor.prompts.count
+        open.answer("I guessed")
+        await open.task?.value
+        #expect(tutor.prompts.count == sent && open.place.sharing == .removed && !open.material.missed.contains { $0.isCard })
+        _ = session
+    }
+
+    @Test func changedNotesAreShownAgainAndNewMissesAreNotAdded() async throws {
+        let (study, models, gaps) = try await weak()
+        let session = try await start(gaps), sent = tutor.prompts.count, old = session.material
+        let more = try #require(study.starter!.questions.first { question in question.topicID == "enzymes" && models.practice.bank.uses(in: "x").isEmpty && !old.missed.contains { $0.id == question.id } && !models.practice.bank.used { _ in true }.contains(question.id) })
+        #expect(models.practice.save(more.content.options.first { $0.id != more.content.keyID }!.id, to: more, in: "x"))
+        session.answer("I guessed")
+        await session.task?.value
+        #expect(tutor.prompts.count == sent + 1 && session.material == old, "a later miss isn't added")
+        // An update that reworded an explanation.
+        let first = old.missed[0], now = GapMaterial(topicID: old.topicID, topic: old.topic, missed: [MissedItem(id: first.id, isCard: false, prompt: first.prompt, options: first.options, chosen: first.chosen, answer: first.answer, explanation: "Old words")] + old.missed.dropFirst(), examReasons: [], lesson: nil)
+        study.save(GapSession.key, GapSession.Place(id: session.place.id, material: now, rightBefore: 1, answeredBefore: 5, started: session.place.started, way: .tutor, step: .mixUp, opening: session.place.opening))
+        let open = try #require(try await launch().gaps.open)
+        _ = open
+        let relaunched = try await launch().gaps, again = try #require(relaunched.open)
+        again.answer("I guessed")
+        await again.task?.value
+        #expect(tutor.prompts.count == sent + 1 && again.place.sharing == .changed && again.material.missed[0] == first)
+    }
+
+    @Test func withNothingLeftItGoesOnToNewQuestions() async throws {
+        let (_, models, gaps) = try await weak()
+        let session = try await start(gaps), sent = tutor.prompts.count
+        for item in session.material.missed { models.practice.hide(item.id) }
+        session.answer("I guessed")
+        await session.task?.value
+        #expect(tutor.prompts.count == sent && session.place.step == .questions && session.run?.note?.contains("nothing left to go over") == true)
+    }
+
+    @Test func questionsWrittenByChatGPTGroundNothing() async throws {
+        let (_, models, _) = try await weak()
+        let old = try #require(models.practice.bank.questions.first).content
+        let new = SessionQuestion(id: "made.up", subtopic: old.subtopic, prompt: "A question ChatGPT wrote", options: old.options, keyID: old.keyID, hint: old.hint, explanation: "Its own explanation", sources: old.sources)
+        #expect(try models.practice.add([new], topicID: "enzymes") == 1)
+        let question = try #require(models.practice.bank.questions.first { $0.origin == .generated })
+        #expect(models.practice.save(question.content.options.first { $0.id != question.content.keyID }!.id, to: question, in: "x"))
+        clock.advance(minutes: 5)
+        let gaps = try await launch().gaps, material = try #require(gaps.material("enzymes"))
+        #expect(gaps.standing("enzymes")?.missed.count == 5 && material.missed.count == 4 && !gaps.firstRequest(material).instructions.contains("ChatGPT wrote"))
+    }
+
+    /// An ordinary session can pick up a missed question the day after, while the work on gaps is still open.
+    @Test func aQuestionOpenElsewhereIsNotGivenAway() async throws {
+        let (study, models, gaps) = try await weak()
+        let session = try await start(gaps), sent = tutor.prompts.count
+        clock.advance(days: 1)
+        models.practice.startReview()
+        let asked = try #require(models.practice.question).id
+        #expect(session.material.missed.contains { $0.id == asked } && session.isGivingAway)
+        session.opened()
+        session.answer("I guessed")
+        #expect(!session.isWaiting && tutor.prompts.count == sent && study.discussed.last(asked)?.localDay != clock.now.localDay)
+        // Answering or ending that session opens the page again.
+        models.practice.finish()
+        #expect(!session.isGivingAway)
+        session.opened()
+        session.answer("I guessed")
+        await session.task?.value
+        #expect(tutor.prompts.count == sent + 1)
+    }
+
+    @Test func withoutAKnownAnswerTheTutorAsksWhatSheRemembers() async throws {
+        let (_, _, gaps) = try await weak()
+        let material = try #require(gaps.material("enzymes")), known = gaps.firstRequest(material).instructions
+        #expect(known.contains("what led them to their answer"))
+        let first = material.missed[0], unknown = MissedItem(id: first.id, isCard: false, prompt: first.prompt, options: first.options, sawAnswer: true, answer: first.answer, explanation: first.explanation)
+        let prompt = GapPrompt(material: GapMaterial(topicID: "enzymes", topic: "T", missed: [unknown], examReasons: [], lesson: nil), style: .coach)
+        for step in [GapPrompt.Step.opening, .guess] {
+            let text = prompt.chat(step, []).instructions
+            #expect(!text.contains("led them to their answer") && !text.contains("answer they chose") && text.contains("answer"))
+        }
+        #expect(prompt.chat(.opening, []).instructions.contains("what they remember"))
+    }
+
+    @Test func scoresMasteryAndHiddenQuestionsAreRefused() async throws {
+        let (_, _, gaps) = try await weak()
+        let prompt = GapPrompt(material: try #require(gaps.material("enzymes")), style: .studyPartner)
+        func reply(_ text: String) throws -> String { try prompt.reply(String(decoding: MockProvider.json(["reply": text]), as: UTF8.self)) }
+        func guess(_ text: String) throws -> String { try prompt.guess(String(decoding: MockProvider.json(["guess": text]), as: UTF8.self)) }
+        for bad in [
+            "You scored 90%.", "You scored 9 on that.", "That’s 8 out of 10.", "I’d give that 8 out of 10 for now.", "You got 4 out of 5.", "You’ve got 80% of it.", "You’re at 75% now.", "You earned 3 points.",
+            "You know this perfectly.", "You fully understand this.", "You now completely understand inhibition.", "You understand this idea completely.", "You’ve got this down.", "That shows mastery.", "You mastered it.", "You’ve nailed it.",
+            "Right. Why does it rise? Think about that first.", "Right. Now tell me why it rises.", "Good start. Can you explain the last step.",
+        ] { #expect(throws: GapFault.self, "\(bad)") { try reply(bad) } }
+        for good in [
+            "About 3 out of 4 offspring show it.", "The chance is 3 out of 4.", "You have to slow down before the curve.", "Half the enzyme, 50%, is bound.", "You know that Vmax stays. Km is what rises.",
+            "You need 90% of the sites filled.", "It doesn’t score anything.", "You understood the question, but the sign is wrong.",
+        ] { #expect(try reply(good) == good) }
+        // A guess may be a question, and is never cut inside it.
+        #expect(try guess("Maybe you mixed up Km vs. Vmax?") == "Maybe you mixed up Km vs. Vmax?")
+        #expect(throws: GapFault.self) { try guess("Was it Km? Or was it Vmax?") }
+        #expect(try reply("Km rises. Is that like Km vs. Vmax?") == "Km rises." && reply("It is vitamin C. Does that help?") == "It is vitamin C.")
+        #expect(throws: GapFault.self) { try reply("So is it Km vs. Vmax?") }
+    }
+
+    // MARK: After a limit, and what is read aloud
+
+    @Test func afterALimitSheCanTryAgainButNothingIsSentByItself() async throws {
+        let (_, _, gaps) = try await weak()
+        let session = try await start(gaps), limit = Failure(.stream, .provider(ProviderError(status: 429, rawCode: "subscription_sharing_usage_limit_exceeded")))
+        tutor.script = [.failure(limit)]
+        session.answer("I guessed")
+        await session.task?.value
+        #expect(session.trouble == .message(GapSession.limitText) && session.troubleText.contains("ChatGPT limit") && session.isStuck && session.spoken?.text == session.troubleText)
+        let sent = tutor.prompts.count
+        // Coming back hours later, with the app still open.
+        clock.advance(minutes: 300)
+        session.opened()
+        #expect(!session.isWaiting && session.isStuck && tutor.prompts.count == sent)
+        session.tryAgain()
+        await session.task?.value
+        #expect(session.place.guess != nil && session.trouble == nil && tutor.prompts.count == sent + 1)
+    }
+
+    @Test func everyReplyIsReadAloud() async throws {
+        let (_, _, gaps) = try await weak()
+        let session = try await start(gaps)
+        #expect(session.spoken?.text == session.place.opening?.question)
+        session.answer("I guessed"); await session.task?.value
+        #expect(session.spoken?.text == session.place.guess)
+        session.confirmGuess(); await session.task?.value
+        #expect(session.spoken?.text.contains(session.place.ideas[0].title) == true)
+        for question in ["Why?", "Why?"] {
+            let before = session.spoken
+            session.sideDraft = question
+            session.askAside(); await session.task?.value
+            #expect(session.spoken != before && session.spoken?.text == session.work.asked.last?.reply, "the same words twice are read twice")
+        }
+        session.answer("Count on"); await session.task?.value
+        #expect(session.spoken?.text == session.work.reply)
+        tutor.script = [.failure(URLError(.timedOut))]
+        session.sideDraft = "And?"
+        session.askAside(); await session.task?.value
+        #expect(session.spoken?.text == session.troubleText)
+    }
+
+    /// The button is off too, since going on would throw the answer away.
+    @Test func aSideAnswerOnItsWayHoldsTheNextStep() async throws {
+        let (_, _, gaps) = try await weak()
+        let session = try await start(gaps)
+        session.answer("I guessed"); await session.task?.value
+        session.confirmGuess(); await session.task?.value
+        session.answer("Count on"); await session.task?.value
+        tutor.script = [.hang]
+        session.sideDraft = "Why?"
+        session.askAside()
+        session.nextIdea()
+        #expect(session.isWaiting && session.place.idea == 0 && session.pendingText == "Why?")
+        session.cancel()
+    }
+
+    // MARK: Looks wrong
+
+    @Test func aNewQuestionThatLooksWrongIsHiddenAndReplaced() async throws {
+        let (_, models, gaps) = try await weak()
+        let session = try await start(gaps)
+        await toQuestions(session)
+        let run = try #require(session.run), wrong = try #require(run.question)
+        session.hideQuestion()
+        #expect(run.question?.id == wrong.id, "only after Check")
+        run.pick(wrong.content.keyID); run.check()
+        session.hideQuestion()
+        #expect(models.practice.bank.hidden.map(\.id) == [wrong.id] && !run.ids.contains(wrong.id) && run.question?.id != wrong.id && run.note?.hasPrefix("Hidden") == true && session.place.questions == run.ids)
+        // Only three were new, so none takes its place.
+        try answer(session, [true, true])
+        #expect(session.place.step == .end && run.right.count == 2 && gaps.standing("enzymes")?.questions == Tally(correct: 3, total: 7))
+        models.practice.bringBack(wrong.id)
+        #expect(gaps.standing("enzymes")?.questions == Tally(correct: 4, total: 8))
+    }
+
+    /// The line under the label has to add up to the label.
+    @Test func theEndCountsCardsToo() async throws {
+        let (study, models, _) = try await launch(cards: true)
+        try practice(models, "enzymes", [true, false, false, false, false])
+        for (index, card) in try enzymeCards(study).prefix(3).enumerated() {
+            try study.store.append(FactReview(id: "\(index)", cardID: card.id, response: .typed("x", isRight: index > 0), moment: clock.now))
+        }
+        clock.advance(minutes: 5)
+        let gaps = try await launch(cards: true).gaps, session = try await start(gaps, .alone), standing = try #require(gaps.standing("enzymes"))
+        #expect(standing.cards.total == 3 && session.place.rightBefore == 3 && session.place.answeredBefore == 8)
+        #expect(GapWording.change(standing, rightBefore: session.place.rightBefore, answeredBefore: session.place.answeredBefore, answered: 1)
+            == "3 of 8 questions and cards right. Before this it was 3 of 8. It stays at Needs work until 60% of the questions are right.")
+    }
+
+    /// Going over a card shows its answer, so neither the daily review nor a retry asks for it that day.
+    @Test func aCardGoneOverWaitsInRecallToo() async throws {
+        let (study, models, _) = try await launch(cards: true)
+        try practice(models, "enzymes", [true, false, false, false, false])
+        let card = try #require(enzymeCards(study).first)
+        try study.store.append(FactReview(id: "1", cardID: card.id, response: .typed("x", isRight: false), moment: clock.now))
+        clock.advance(minutes: 5)
+        let again = try await launch(cards: true), plan = again.models.plan
+        plan.refresh()
+        #expect(plan.offer?.due == [card.id])
+        again.models.review.retryMissed()
+        #expect(again.models.review.card?.id == card.id)
+        let session = try await start(again.gaps)
+        #expect(session.material.missed.contains { $0.id == card.id })
+        again.models.review.refresh()
+        #expect(plan.offer?.due.contains(card.id) == false && plan.retries.isEmpty && again.models.review.card?.id != card.id)
+        clock.advance(days: 1)
+        plan.refresh()
+        #expect(plan.offer?.due.contains(card.id) == true)
     }
 
     // MARK: The steps
@@ -338,8 +602,8 @@ import UIKit
         #expect(session.place.step == .end && tutor.prompts.count == sent && gaps.open == nil && gaps.session === session)
         let standing = try #require(gaps.standing("enzymes"))
         #expect(standing.questions == Tally(correct: 3, total: 8) && standing.strength == .needsWork)
-        #expect(GapWording.change(standing, rightBefore: session.place.rightBefore, answeredBefore: session.place.answeredBefore, startedToday: session.startedToday, answered: 3)
-            == "3 of 8 questions right. Before today it was 1 of 5. It stays at Needs work until 60% are right.")
+        #expect(GapWording.change(standing, rightBefore: session.place.rightBefore, answeredBefore: session.place.answeredBefore, answered: 3)
+            == "3 of 8 questions right. Before this it was 1 of 5. It stays at Needs work until 60% are right.")
         // The right ones come back in a week although they were right the first time.
         #expect(session.comingBack == .init(now: 0, tomorrow: 5, later: 0, cards: 0, inAWeek: 2))
         #expect(gaps.suggestion == nil && gaps.offer(on: "enzymes") == nil, "once a day")
@@ -386,7 +650,7 @@ import UIKit
         #expect(session.place.step == .questions && session.run?.question == nil)
         session.finish()
         let standing = try #require(gaps.standing("enzymes"))
-        #expect(session.comingBack.tomorrow == 7 && GapWording.change(standing, rightBefore: 1, answeredBefore: 8, startedToday: true, answered: 0).hasSuffix("nothing has changed yet: 1 of 8 questions right."))
+        #expect(session.comingBack.tomorrow == 7 && GapWording.change(standing, rightBefore: 1, answeredBefore: 8, answered: 0).hasSuffix("nothing has changed yet: 1 of 8 questions right."))
     }
 
     // MARK: Bad replies
@@ -420,7 +684,7 @@ import UIKit
 
     @Test func theIdeasAreChecked() async throws {
         let (_, _, gaps) = try await weak()
-        let prompt = GapPrompt(try #require(gaps.material("enzymes")), .init())
+        let prompt = GapPrompt(material: try #require(gaps.material("enzymes")), style: .studyPartner)
         func text(_ edit: (inout [String: Any]) -> Void, count: Int = 1) -> String {
             var idea = (MockProvider.goodGapReply("gap_ideas")!["ideas"] as! [[String: Any]])[0]
             edit(&idea)
@@ -440,7 +704,7 @@ import UIKit
 
     @Test func repliesEndWithoutAQuestion() async throws {
         let (_, _, gaps) = try await weak()
-        let prompt = GapPrompt(try #require(gaps.material("enzymes")), .init())
+        let prompt = GapPrompt(material: try #require(gaps.material("enzymes")), style: .studyPartner)
         func reply(_ text: String) throws -> String { try prompt.reply(String(decoding: MockProvider.json(["reply": text]), as: UTF8.self)) }
         #expect(try reply("That is right. Does that help?") == "That is right.")
         #expect(try reply("That is right. Is it? Does 2.5 help?") == "That is right.")
@@ -477,6 +741,7 @@ import UIKit
         session.draft = "I mixed them up"
         session.send()
         #expect(session.isWaiting && session.draft.isEmpty && session.pendingText == "I mixed them up")
+        await sent(2)
         session.cancel()
         #expect(!session.isWaiting && session.draft == "I mixed them up" && !session.isStuck && session.trouble == nil && session.place.said == nil)
         await session.task?.value
@@ -537,6 +802,7 @@ import UIKit
         let session = try await start(first)
         tutor.script = [.hang]
         session.answer("I guessed")
+        await sent(2)
         let gaps = try await launch().gaps
         let again = try #require(gaps.open), sent = tutor.prompts.count
         again.opened()
@@ -577,11 +843,45 @@ import UIKit
         #expect(other.study.generation == 1 && other.gaps.open == nil)
         let models = ScreenModels(study: other.study, account: Harness().app())
         let after = GapModel(study: other.study, practice: models.practice, strengths: models.strengths, guided: models.guided, service: tutor)
-        let open = try #require(after.open)
-        #expect(open.place == session.place && open.draft == "half an answer" && other.study.discussed == study.discussed)
-        open.nextIdea(); open.nextIdea()
-        try answer(open, [true, true, true])
-        #expect(open.place.step == .end && after.standing("enzymes")?.questions == Tally(correct: 4, total: 8))
+        let open = try #require(after.open), sent = tutor.prompts.count
+        #expect(other.study.discussed == study.discussed && open.place.id == session.place.id)
+        // Agreeing on another iPad, or before the restore, counts for nothing here.
+        #expect(open.place.sharing == .restored && open.place.step == .mixUp && open.place.ideas.isEmpty && open.draft.isEmpty && open.material.missed == session.material.missed)
+        open.opened()
+        open.answer("I guessed"); open.tryAgain()
+        await open.prepareToShare()
+        #expect(!open.isWaiting && tutor.prompts.count == sent)
+        // Also not after a relaunch.
+        let again = GapModel(study: other.study, practice: models.practice, strengths: models.strengths, guided: models.guided, service: tutor)
+        #expect(again.open?.place.sharing == .restored)
+        again.open?.share()
+        await again.open?.task?.value
+        #expect(tutor.prompts.count == sent + 1 && again.open?.place.opening != nil)
+        let now = try #require(again.open)
+        await toQuestions(now)
+        try answer(now, [true, true, true])
+        #expect(now.place.step == .end && again.standing("enzymes")?.questions == Tally(correct: 4, total: 8))
+    }
+
+    /// Nothing written into the backup's copy of what she shared reaches the page or a request.
+    @Test func aRestoredSessionIsRebuiltFromTheRecordsById() async throws {
+        let (study, models, gaps) = try await weak()
+        let session = try await start(gaps), real = session.material
+        func edited(_ item: MissedItem) -> MissedItem { MissedItem(id: item.id, isCard: false, prompt: "FORGED", options: ["FORGED"], chosen: "FORGED", answer: "FORGED", explanation: "FORGED") }
+        var place = session.place
+        let other = MissedItem(id: study.starter!.questions.first { $0.topicID == "transcription" }!.id, isCard: false, prompt: "FORGED", explanation: "FORGED")
+        place = GapSession.Place(
+            id: place.id, material: GapMaterial(topicID: "enzymes", topic: "FORGED", missed: real.missed.map(edited) + [other], examReasons: ["FORGED"], lesson: nil),
+            rightBefore: 1, answeredBefore: 5, started: place.started, way: .tutor, step: .mixUp, opening: GapOpening(question: "FORGED?", quickReplies: ["FORGED"]), said: "FORGED")
+        for way in [GapSession.Way.tutor, .alone] {
+            (place.way, place.step) = (way, way == .tutor ? .mixUp : .review)
+            study.save(GapSession.key, place)
+            study.save(GapModel.restoredKey, true)
+            let again = GapModel(study: study, practice: models.practice, strengths: models.strengths, guided: models.guided, service: tutor), open = try #require(again.open)
+            #expect(open.material.missed == real.missed && open.material.topic == real.topic && open.material.examReasons.isEmpty && open.place.opening == nil && open.place.said == nil)
+            #expect((open.place.sharing == .restored) == (way == .tutor))
+            if way == .tutor { open.share(); await open.task?.value; #expect(!tutor.prompts.last!.instructions.contains("FORGED")) }
+        }
     }
 
     /// A session of before the restore can't write into the new data.

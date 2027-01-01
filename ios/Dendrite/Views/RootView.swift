@@ -115,10 +115,9 @@ struct RootView: View {
             // Made before anything is sent, so a limit the tutor meets is noted.
             _ = topUps
             models.network.start()
-            async let lessons: Void = models.guided.load()
-            async let ideas: Void = models.gaps.load()
+            async let content: Void = models.gaps.load()
             await account.load()
-            _ = await (lessons, ideas)
+            await content
         }
         // Erasing or restoring all data replaces this view, so stop any answer still arriving.
         .onDisappear { models.cancelReplies(); topUps.cancel() }

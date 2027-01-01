@@ -137,6 +137,7 @@ extension StudyModel {
         guard let review = schedule?.queue.pending.first(where: { $0.cardID == card.id }) else {
             return card.exercise == .draw ? Self.newDrawingReason : Self.newCardReason
         }
+        if schedule?.isHeld(card.id, at: now()) == true { return "Extra practice. You went over this today, so a right answer doesn’t count." }
         return reviewReason(review) { self.reason(review, now: $0) }
     }
 

@@ -42,11 +42,11 @@ One weak topic at a time: find the mix-up, fix it, then answer new questions wit
 
 **What changes in her record:**
 
-- What she went over is held back until the next day, also in the daily review. An answer to it that day doesn't count. A lesson holds nothing back, because it doesn't show what she missed.
+- What she went over is held back until the next day, also in the daily review and its retries. Its due date stays. A right answer to it that day doesn't count, for the label or for the review. A lesson holds nothing back, because it doesn't show what she missed.
 - A new question she gets right comes back once after a week, to check that it stuck. This is on top of the topic's two checks.
 - The label moves only by [the usual rules](#working-out-a-label-by-hand). Talking with the tutor never changes it.
 
-**Saved** at every step, as the setting `gaps.open`, so it continues after a relaunch or a restored backup. Only one can be open, and none can start or ask questions while a study session is open.
+**Saved** at every step, as the setting `gaps.open`, so it continues after a relaunch or a restored backup. Only one can be open, and none can start or ask questions while a study session is open. If a study session is waiting for an answer to something she is going over, the page says to finish that session first instead of showing the answer.
 
 ## Guided lessons
 

@@ -400,6 +400,8 @@ final class StudyModel {
     func restore(_ backup: StudyBackup) throws {
         guard let store = store as? SQLiteStudyStore else { throw BackupError.unavailable }
         try Self.addMissing(to: backup.store, cards, starter)
+        // Before the swap, so an open session on her gaps can't come back as if she had agreed to share it on this iPad.
+        if try backup.store.setting(GapSession.key) != nil { try backup.store.saveSetting(GapModel.restoredKey, JSONEncoder().encode(true)) }
         let snapshot = try backup.store.snapshot()
         let restored: Preferences? = Self.load("preferences", from: backup.store)
         try store.replaceEverything(with: backup)

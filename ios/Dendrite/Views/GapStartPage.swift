@@ -15,6 +15,7 @@ struct GapStartPage: View {
     @Environment(Connectivity.self) private var network
 
     private var isConnected: Bool { account.connection == .signedIn(plan: true) }
+    private var needsPlanUse: Bool { account.connection == .signedIn(plan: false) }
     private var canJoin: Bool { isConnected && !network.isOffline }
 
     var body: some View {
@@ -73,7 +74,7 @@ struct GapStartPage: View {
             if network.isOffline {
                 GapNote("You’re offline, so your tutor can’t join. This works without it.", icon: "wifi.slash")
             } else if !isConnected {
-                GapNote("Connect ChatGPT to work with your tutor. This works without it.", icon: "info.circle")
+                GapNote(needsPlanUse ? "Allow plan use in Profile to work with your tutor. This works without it." : "Connect ChatGPT to work with your tutor. This works without it.", icon: "info.circle")
             }
             if let blocking = gaps.blocking {
                 GapBlocked(name: blocking)
@@ -101,7 +102,7 @@ struct GapStartPage: View {
             } else {
                 alone.buttonStyle(.primary)
             }
-            if !isConnected, !network.isOffline { Button("Connect ChatGPT") { navigation.sheet = .profile }.buttonStyle(.quiet) }
+            if !isConnected, !network.isOffline { Button(needsPlanUse ? "Allow plan use" : "Connect ChatGPT") { navigation.sheet = .profile }.buttonStyle(.quiet) }
         }
     }
 
@@ -122,10 +123,12 @@ struct GapStartPage: View {
 /// Only one study session can be open, and both could ask the same question.
 struct GapBlocked: View {
     let name: String
+    /// The open session waits for an answer that the page would give away.
+    var isSameQuestion = false
     @Environment(Navigation.self) private var navigation
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Finish your session on \(name) first.").fixedSize(horizontal: false, vertical: true)
+            Text(isSameQuestion ? "Your session on \(name) is asking one of these questions, and this page shows its answer. Finish or end that session first." : "Finish your session on \(name) first.").fixedSize(horizontal: false, vertical: true)
             Button("Resume session") { navigation.openPractice() }.buttonStyle(.quiet)
         }
     }
@@ -141,7 +144,7 @@ struct GapNote: View {
 }
 
 /// What the tutor will be told, in short.
-private struct GapShared: View {
+struct GapShared: View {
     let material: GapMaterial
     let isDemo: Bool
     let showAll: () -> Void
@@ -177,7 +180,7 @@ enum GapDisclosure {
             ("What you missed on it", "\(material.count), with the answers you gave"),
             material.examReasons.isEmpty ? nil : ("Why you missed it on a practice exam", material.examReasons.map { "“\($0)”" }.joined(separator: ", ")),
             ("Dendrite’s own notes on this topic", material.lesson == nil ? "The checked answers and explanations" : "The checked lesson, answers and explanations"),
-            ("This conversation", "What you type here, and your tutor’s name and style"),
+            ("This conversation", "What you type here, and the style you chose for your tutor"),
         ].compactMap { $0 }
     }
 }

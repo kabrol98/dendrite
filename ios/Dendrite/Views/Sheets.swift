@@ -174,7 +174,7 @@ struct ProfileSheet: View {
                 Button("Disconnect", role: .destructive) { account.disconnect() }.disabled(!isIdle)
             }
         } header: { Text(account.mode == .mock ? "Connection (demo)" : "Connection") } footer: {
-            Text("Questions to your tutor use your ChatGPT plan and its limits. Dendrite never turns on paid use. What you missed on a topic is sent only after you tap Share and start. Dendrite is not made or endorsed by OpenAI.")
+            Text("Questions to your tutor use your ChatGPT plan and its limits. Dendrite never turns on paid use. Working on your gaps sends what you missed only after you tap Share and start. In other chats, what’s sent is listed under the text field. Dendrite is not made or endorsed by OpenAI.")
         }
     }
 

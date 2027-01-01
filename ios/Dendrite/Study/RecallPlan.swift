@@ -306,7 +306,7 @@ final class RecallPlan {
     /// Missed today and waiting for other cards.
     var retries: [RecallCard] {
         let due = Set(offer?.due ?? [])
-        return schedule?.waitingForRetry.filter { due.contains($0.id) } ?? []
+        return schedule?.waitingForRetry(at: moment).filter { due.contains($0.id) } ?? []
     }
 
     var scoredRows: [ResultRow] {

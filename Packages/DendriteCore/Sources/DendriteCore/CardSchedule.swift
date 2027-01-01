@@ -110,10 +110,11 @@ public struct CardSchedule: Sendable {
 
     public init(cards: RecallCards, record: FactRecord = FactRecord(), history: StudyHistory = StudyHistory([]), discussed: Discussions = Discussions()) {
         (self.cards, self.record, self.discussed) = (cards, record, discussed)
-        answers = Self.joined(history.cardAnswers, record.reviews)
-        let reviews = answers.map(\.review)
-        queue = ReviewQueue(reviews: reviews)
-        extraPractice = Self.extraPractice(reviews)
+        let answers = Self.joined(history.cardAnswers, record.reviews)
+        self.answers = answers
+        let afterSeeing = Self.rightAfterSeeing(answers, discussed)
+        queue = ReviewQueue(reviews: answers.indices.filter { !afterSeeing.contains($0) }.map { answers[$0].review })
+        extraPractice = Self.extraPractice(answers.map(\.review), and: afterSeeing)
         var (seen, introductions) = (Set<String>(), [(id: String, isStructure: Bool, moment: StudyMoment)]())
         for answer in answers where seen.insert(answer.cardID).inserted {
             if let card = cards.card(answer.cardID), card.isCore { introductions.append((card.id, card.isStructure, answer.moment)) }
@@ -138,10 +139,22 @@ public struct CardSchedule: Sendable {
         return joined + a + b
     }
 
-    private static func extraPractice(_ reviews: [Review]) -> Set<Int> {
-        var (states, extra): ([String: IntervalScheduler.State], Set<Int>) = ([:], [])
+    /// Right answers to a card whose answer she had just gone over, by position. They prove nothing, so its review stays as it was.
+    private static func rightAfterSeeing(_ answers: [FactReview], _ discussed: Discussions) -> Set<Int> {
+        var (known, found) = (Set<String>(), Set<Int>())
+        for (index, answer) in answers.enumerated() {
+            // The first answer always counts, or the card would never come back.
+            guard !known.insert(answer.cardID).inserted, answer.review.outcome == .success,
+                  let seen = discussed.last(answer.cardID, upTo: answer.moment), !TopicStrengths.isLaterDay(answer.moment, than: seen) else { continue }
+            found.insert(index)
+        }
+        return found
+    }
+
+    private static func extraPractice(_ reviews: [Review], and afterSeeing: Set<Int>) -> Set<Int> {
+        var (states, extra): ([String: IntervalScheduler.State], Set<Int>) = ([:], afterSeeing)
         let intervals = IntervalScheduler().intervalDays
-        for (index, review) in reviews.enumerated() {
+        for (index, review) in reviews.enumerated() where !afterSeeing.contains(index) {
             guard let state = states[review.cardID] else { states[review.cardID] = .init(review); continue }
             if state.isEarly(review.moment, intervals) { extra.insert(index) }
             states[review.cardID]?.take(review, intervals)
@@ -168,6 +181,10 @@ public struct CardSchedule: Sendable {
     public func has(_ mark: FactMark, _ cardID: String) -> Bool { record.marks[mark]?[cardID] != nil }
     public func isSeen(_ cardID: String) -> Bool { seen.contains(cardID) }
     public func isScheduled(_ card: RecallCard) -> Bool { scheduledIDs.contains(card.id) }
+    /// She went over it today with its answer in view, so it waits until tomorrow. Its due date stays.
+    public func isHeld(_ cardID: String, at now: StudyMoment) -> Bool {
+        discussed.last(cardID, upTo: now).map { !TopicStrengths.isLaterDay(now, than: $0) } ?? false
+    }
     /// Started, and no longer core. It keeps coming up, but doesn't count as a core card.
     public func isKept(_ card: FactCard) -> Bool { card.wasCore && !card.isCore && seen.contains(card.id) }
 
@@ -209,7 +226,7 @@ public struct CardSchedule: Sendable {
                 return fits
             })
         }
-        let asked = Set(extra?.cards ?? [])
+        let asked = Set(extra?.cards ?? []), pending = pending.filter { !isHeld($0.cardID, at: now) }
         let retries = pending.filter { $0.isSameDayRetry(at: now) }.map(\.cardID), fresh = own.filter { isFromToday($0) || asked.contains($0) }
         let isDue = inOrder(pending.filter { !$0.isSameDayRetry(at: now) && $0.isReady(at: now) }, at: now, order)
         let kept = isDue.filter(asked.contains), due = isDue.filter { !asked.contains($0) }
@@ -306,7 +323,7 @@ public struct CardSchedule: Sendable {
     /// least useful. Another topic goes ahead when the last card was on this one. `nil` when only misses still waiting for
     /// other cards are left, or nothing.
     public func next(in offer: Offer, at now: StudyMoment) -> RecallCard? {
-        let ready = Set(pending.filter { $0.isReady(at: now) }.map(\.cardID)), due = offer.due.filter(ready.contains)
+        let ready = Set(pending.filter { $0.isReady(at: now) && !isHeld($0.cardID, at: now) }.map(\.cardID)), due = offer.due.filter(ready.contains)
         return Self.next(among: (due.isEmpty ? offer.new : due).compactMap(card), after: answers.last.flatMap { card($0.cardID) })
     }
 
@@ -317,7 +334,9 @@ public struct CardSchedule: Sendable {
     }
 
     /// Missed cards waiting for others to come first.
-    public var waitingForRetry: [RecallCard] { pending.filter { $0.cardsUntilRetry != nil }.compactMap { card($0.cardID) } }
+    public func waitingForRetry(at now: StudyMoment) -> [RecallCard] {
+        pending.filter { $0.cardsUntilRetry != nil && !isHeld($0.cardID, at: now) }.compactMap { card($0.cardID) }
+    }
 
     /// In how many days each review is expected: 0 if it is offered today, otherwise when it is due, or the first day after
     /// that with time for it.
@@ -341,7 +360,7 @@ public struct CardSchedule: Sendable {
     /// Typed core facts and functional group cards that are due, not counting a miss from today that waits for its retry.
     /// Amino acids have goals of their own.
     public func typedDue(at now: StudyMoment) -> [String] {
-        pending.filter { $0.daysUntilDue(at: now) == 0 }.compactMap { card($0.cardID) }
+        pending.filter { $0.daysUntilDue(at: now) == 0 && !isHeld($0.cardID, at: now) }.compactMap { card($0.cardID) }
             .filter { card in if case .aminoAcid = card.kind { false } else { card.isCore && card.isTyped } }.map(\.id)
     }
 

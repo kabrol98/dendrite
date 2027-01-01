@@ -85,7 +85,7 @@ struct GapSessionPage: View {
     /// A new one starts at the top.
     private var moment: [String] {
         let place = session.place
-        return [place.step.rawValue, "\(place.idea)", "\(place.item)", "\(session.run?.index ?? 0)"]
+        return [place.step.rawValue, "\(place.idea)", "\(place.item)", "\(session.run?.index ?? 0)", place.sharing?.rawValue ?? ""]
     }
 
     var body: some View {
@@ -103,6 +103,7 @@ struct GapSessionPage: View {
         .ignoresTapsAtFirst(moment)
         .onGeometryChange(for: CGSize.self) { $0.size } action: { room = $0 }
         .onAppear { session.opened() }
+        .onChange(of: session.spoken) { _, spoken in if let spoken { AccessibilityNotification.Announcement(spoken.text).post() } }
     }
 
     private var header: some View {
@@ -114,6 +115,8 @@ struct GapSessionPage: View {
 
     @ViewBuilder private var content: some View {
         switch session.place.step {
+        case _ where session.isGivingAway: narrow { GapBlocked(name: gaps.blocking ?? "this topic", isSameQuestion: true) }
+        case .mixUp where session.place.sharing != nil: columns { ShareAgain(gaps: gaps, session: session, help: help, isDemo: account.mode == .mock) } trailing: { missed }
         case .mixUp: columns { missed } trailing: { MixUpCard(session: session, canReach: canReach, help: help) }
         case .fix: columns { IdeaCard(session: session, canReach: canReach, isStacked: !isWide, help: help) } trailing: { OwnWordsCard(session: session, canReach: canReach, help: help) }
         case .review: narrow { review }
@@ -132,7 +135,7 @@ struct GapSessionPage: View {
     }
 
     /// In place of what needs the tutor, when there is no reply or no connection.
-    private var help: GapHelp { GapHelp(session: session, isOffline: network.isOffline, canReach: canReach) }
+    private var help: GapHelp { GapHelp(session: session, isOffline: network.isOffline, canReach: canReach, needsPlanUse: account.connection == .signedIn(plan: false)) }
 
     private var missed: some View { MissedView(item: session.first).fixedSize(horizontal: false, vertical: true).card() }
 
@@ -164,7 +167,7 @@ struct GapSessionPage: View {
             narrow { GapBlocked(name: blocking) }
         } else if let run = session.run, run.question != nil {
             narrow {
-                RunCard(run: run, title: "New question \(run.position)", aside: session.place.way == .tutor ? "Your tutor waits until you finish" : "On your own") { session.nextQuestion() }
+                RunCard(run: run, title: "New question \(run.position)", aside: session.place.way == .tutor ? "Your tutor waits until you finish" : "On your own", hide: session.hideQuestion) { session.nextQuestion() }
             }
         } else {
             narrow {
@@ -229,7 +232,7 @@ private struct Thinking: View {
 /// Why the tutor can't go on, and the ways that don't need it.
 private struct GapHelp: View {
     let session: GapSession
-    let isOffline, canReach: Bool
+    let isOffline, canReach, needsPlanUse: Bool
     @Environment(Navigation.self) private var navigation
 
     /// Something is in the way of the step on screen.
@@ -240,9 +243,9 @@ private struct GapHelp: View {
             Text(text).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("gap-trouble")
             Flow {
                 if canReach {
-                    if canRetry { Button("Try again") { session.tryAgain() } }
+                    if session.isStuck { Button("Try again") { session.tryAgain() } }
                 } else if !isOffline {
-                    Button("Connect ChatGPT") { navigation.sheet = .profile }
+                    Button(needsPlanUse ? "Allow plan use" : "Connect ChatGPT") { navigation.sheet = .profile }
                 }
                 if session.isAsideAsking { Button("Back to the idea") { session.dropAside() } }
                 Button("Go over it on your own") { session.goOverAlone() }
@@ -252,16 +255,11 @@ private struct GapHelp: View {
         .padding(17).frame(maxWidth: .infinity, alignment: .leading).background(Color.warning, in: .rect(cornerRadius: 16))
     }
 
-    private var canRetry: Bool { if case .message(_, canRetry: false) = session.trouble { false } else { true } }
-
     private var text: String {
         if isOffline { return "You’re offline, so your tutor can’t answer. Your place is saved." }
+        if needsPlanUse { return "ChatGPT is connected, but without plan use, so your tutor can’t answer. Your place is saved." }
         if !canReach { return "ChatGPT isn’t connected, so your tutor can’t answer. Your place is saved." }
-        return switch session.trouble {
-        case .message(let text, _): text
-        case .stopped: "You stopped your tutor. Try again, or carry on without it."
-        case .noAnswer, nil: "Your tutor didn’t answer. Try again, or carry on without it."
-        }
+        return session.troubleText
     }
 }
 
@@ -311,6 +309,44 @@ private struct MissedView: View {
     private func box(_ title: String, _ text: String, _ color: Color) -> some View {
         VStack(alignment: .leading, spacing: 4) { Text(title).font(.footnote.weight(.semibold)); StudyText(text) }
             .padding(15).frame(maxWidth: .infinity, alignment: .leading).background(color, in: .rect(cornerRadius: 16)).accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: Sharing again
+
+/// What would be sent is no longer what she agreed to, or she agreed on another day's data. Nothing is sent from here until she
+/// taps Share and start.
+private struct ShareAgain: View {
+    let gaps: GapModel
+    let session: GapSession
+    let help: GapHelp
+    let isDemo: Bool
+    @State private var showsShared = false
+    @State private var isReady = false
+
+    var body: some View {
+        VStack(spacing: 22) {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Share again to go on").font(.display(28)).accessibilityAddTraits(.isHeader)
+                Text(GapWording.shareAgain(session.place.sharing ?? .changed)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("gap-share-again")
+                if help.canReach {
+                    Flow {
+                        Button("Share and start") { session.share() }.buttonStyle(.primary).disabled(!isReady)
+                        Button("Go over it on your own") { session.goOverAlone() }.buttonStyle(.quiet)
+                    }
+                } else {
+                    help
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .card()
+            if help.canReach, isReady { GapShared(material: session.material, isDemo: isDemo) { showsShared = true } }
+        }
+        // What is listed has to be complete before she can agree to it.
+        .task { await session.prepareToShare(); isReady = true }
+        .sheet(isPresented: $showsShared) {
+            GapSharedSheet(material: session.material, request: gaps.firstRequest(session.material)).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst()
+        }
     }
 }
 
@@ -422,7 +458,8 @@ private struct OwnWordsCard: View {
                 if let answer = work.answer { YouSaid(answer) }
                 if let reply = work.reply {
                     TutorSays(paragraphs: [reply])
-                    Button(next) { session.nextIdea() }.buttonStyle(.primary)
+                    // A side answer on its way would be lost.
+                    Button(next) { session.nextIdea() }.buttonStyle(.primary).disabled(session.isWaiting)
                 } else if !isAside, let pending = session.pendingText {
                     YouSaid(pending)
                     if session.isWaiting { Thinking(session: session) } else { help; skip }
@@ -468,6 +505,8 @@ private struct RunCard: View {
     let run: QuestionRun
     let title: String
     let aside: String
+    /// "Looks wrong".
+    let hide: () -> Void
     let next: () -> Void
     @AccessibilityFocusState private var readsFeedback: Bool
 
@@ -478,6 +517,7 @@ private struct RunCard: View {
                 HStack { Text(title).eyebrow(); Spacer(minLength: 12); Text(aside).font(.subheadline).foregroundStyle(Color.quiet) }
                 VStack(alignment: .leading, spacing: 6) { Text(title).eyebrow(); Text(aside).font(.subheadline).foregroundStyle(Color.quiet) }
             }
+            if let note = run.note { Label(note, systemImage: "flag").font(.subheadline).foregroundStyle(Color.quiet).accessibilityIdentifier("gap-hidden") }
             if question.origin == .generated { GeneratedNote() } else { Written(text: "Checked question · graded by Dendrite") }
             StudyText(content.prompt).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
             VStack(spacing: 9) { ForEach(content.options) { option($0, content, answer) } }.ignoresTapsAtFirst(question.id)
@@ -489,14 +529,18 @@ private struct RunCard: View {
                 .padding(17).frame(maxWidth: .infinity, alignment: .leading).background(Color(hex: 0xEBF3E9), in: .rect(cornerRadius: 16))
                 .accessibilityElement(children: .combine).accessibilityFocused($readsFeedback)
             }
-            Group {
+            Flow {
                 if answer != nil {
-                    Button(run.isLast ? "See how it went" : "Next question", action: next)
+                    Button(run.isLast ? "See how it went" : "Next question", action: next).buttonStyle(.primary).keyboardShortcut(.defaultAction)
+                    Button("Looks wrong", systemImage: "flag", action: hide).buttonStyle(.quiet)
+                        .accessibilityHint("Hides this question and leaves it out of your results. You can bring it back.")
                 } else {
                     Button("Check") { run.check(); readsFeedback = true }.disabled(run.picked == nil).accessibilityHint(run.picked == nil ? "Choose an answer first." : "Your first checked answer counts.")
+                        .buttonStyle(.primary).keyboardShortcut(.defaultAction)
                 }
             }
-            .buttonStyle(.primary).keyboardShortcut(.defaultAction).ignoresTapsAtFirst(answer != nil)
+            .ignoresTapsAtFirst(answer != nil)
+            .onChange(of: run.note) { _, note in if let note { AccessibilityNotification.Announcement(note).post() } }
         }
     }
 
@@ -542,7 +586,7 @@ private struct GapEnd: View {
             Text(count == 0 ? "No new questions this time" : "\(session.run?.right.count ?? 0) of \(count) right, without help").font(.display(34, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
             if let standing = gaps.standing(session.topicID) {
                 Flow { Text(standing.topic.name).font(.body.weight(.semibold)); StrengthLabel(strength: standing.strength) }
-                Text(GapWording.change(standing, rightBefore: session.place.rightBefore, answeredBefore: session.place.answeredBefore, startedToday: session.startedToday, answered: count))
+                Text(GapWording.change(standing, rightBefore: session.place.rightBefore, answeredBefore: session.place.answeredBefore, answered: count))
             }
             Flow {
                 Button("Done") { navigation.back() }.buttonStyle(.primary)
@@ -578,14 +622,25 @@ private struct GapEnd: View {
 }
 
 enum GapWording {
-    /// What the new answers did to the topic's record. Only the app's own counts and label.
-    static func change(_ standing: TopicStrengths.Standing, rightBefore: Int, answeredBefore: Int, startedToday: Bool, answered: Int) -> String {
-        let questions = standing.questions, now = "\(questions.correct) of \(TopicCatalog.items(questions.total, "question")) right."
+    static func shareAgain(_ reason: GapSession.Sharing) -> String {
+        switch reason {
+        case .removed: "Something you missed here was hidden, withdrawn or settled, so it’s left out now. Your tutor starts over with what’s left."
+        case .changed: "Dendrite’s notes on what you missed have changed since you shared them. Your tutor starts over with the new ones."
+        case .restored: "This came from a backup, so nothing is shared until you agree to it here. Your tutor starts over."
+        }
+    }
+
+    /// What the new answers did to the topic's record. Only the app's own counts and label, and the same answers as the label.
+    static func change(_ standing: TopicStrengths.Standing, rightBefore: Int, answeredBefore: Int, answered: Int) -> String {
+        let answers = standing.answers, things = standing.cards.total == 0 ? TopicCatalog.items(answers.total, "question") : "\(answers.total) questions and cards"
+        let now = "\(answers.correct) of \(things) right."
         guard answered > 0 else { return "There are no new questions left on this topic, so nothing has changed yet: " + now }
-        let before = answeredBefore == 0 ? "You had answered none before." : "\(startedToday ? "Before today" : "Before this") it was \(rightBefore) of \(answeredBefore)."
+        let before = answeredBefore == 0 ? "You had answered none before." : "Before this it was \(rightBefore) of \(answeredBefore)."
+        // Cards can't make up for too many missed questions.
+        let share = standing.share != answers.accuracy ? " of the questions" : ""
         let next: String? = switch standing.strength {
-        case .needsWork: "It stays at Needs work until 60% are right."
-        case .gettingThere: standing.isMostlyRight ? "Strong needs right answers on another day too." : "Strong needs 80%, on two different days."
+        case .needsWork: "It stays at Needs work until 60%\(share) are right."
+        case .gettingThere: standing.isMostlyRight ? "Strong needs right answers on another day too." : "Strong needs 80%\(share), on two different days."
         case .notEnough: "Dendrite needs \(TopicStrengths.minimumAnswers) answers to say more."
         case .rightSoFar, .strong: nil
         }
@@ -602,6 +657,10 @@ struct GapCheckPage: View {
     @Environment(Navigation.self) private var navigation
     @State private var run: QuestionRun?
     @State private var isOver = false
+    @AccessibilityFocusState private var isAtTop: Bool
+
+    /// A new one starts at the top.
+    private var moment: [Int] { [run?.index ?? 0, isOver ? 1 : 0] }
 
     var body: some View {
         let standing = gaps.standing(topicID)
@@ -611,7 +670,7 @@ struct GapCheckPage: View {
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 40).padding(.vertical, 12)
-            Page {
+            ScrollViewReader { scroll in Page {
                 VStack(alignment: .leading, spacing: 18) {
                     if let blocking = gaps.blocking {
                         GapBlocked(name: blocking)
@@ -620,16 +679,24 @@ struct GapCheckPage: View {
                             Text("You’ve answered \(TopicCatalog.items(standing.answers.total, standing.cards.total > 0 ? "question or card" : "question")) on this topic. \(run.ids.count == 1 ? "This one shows" : "These \(run.ids.count) show") whether there’s a gap.")
                                 .foregroundStyle(Color.quiet)
                         }
-                        RunCard(run: run, title: "\(standing?.topic.name ?? "") · \(run.position)", aside: "On your own") { if !run.next() { isOver = true } }
+                        RunCard(run: run, title: "\(standing?.topic.name ?? "") · \(run.position)", aside: "On your own", hide: { hide(run) }) { if !run.next() { isOver = true } }
                     } else if isOver, let standing {
                         end(standing)
                     }
                 }
                 .fixedSize(horizontal: false, vertical: true).card().frame(maxWidth: 820).frame(maxWidth: .infinity)
+                .id("top").accessibilityFocused($isAtTop)
             }
+            .onChange(of: moment) { scroll.scrollTo("top", anchor: .top); isAtTop = true } }
         }
-        .ignoresTapsAtFirst([run?.index ?? 0, isOver ? 1 : 0])
+        .ignoresTapsAtFirst(moment)
         .onAppear { if run == nil, gaps.blocking == nil { run = gaps.check(topicID) } }
+    }
+
+    private func hide(_ run: QuestionRun) {
+        guard run.answer != nil else { return }
+        run.hide { gaps.newQuestions(on: topicID, after: [], count: $0) }
+        if run.ids.isEmpty { isOver = true }
     }
 
     @ViewBuilder private func end(_ standing: TopicStrengths.Standing) -> some View {

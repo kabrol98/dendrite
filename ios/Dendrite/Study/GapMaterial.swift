@@ -1,7 +1,7 @@
 import DendriteCore
 import Foundation
 
-/// A question or card she missed, with Dendrite's checked text about it.
+/// A question or card she missed, with Dendrite's checked text about it. Never a question written by ChatGPT, which no person has checked.
 struct MissedItem: Codable, Equatable, Identifiable {
     let id: String
     let isCard: Bool
@@ -35,6 +35,22 @@ struct GapMaterial: Codable, Equatable {
     let examReasons: [String]
     let lesson: Lesson?
 
+    /// What is left of this to go over, from what the iPad holds now: `found` is her record on the topic today. Nothing is ever
+    /// added. A tag or lesson that was still loading when she started stays out too, unless `isRebuilt`.
+    func keeping(_ found: GapMaterial?, isRebuilt: Bool = false) -> GapMaterial {
+        let now = Dictionary((found?.missed ?? []).map { ($0.id, $0) }) { first, _ in first }
+        let missed = missed.compactMap { old in
+            now[old.id].map { item in
+                var item = item
+                if !isRebuilt, old.ideaID == nil { (item.ideaID, item.idea, item.mixUp) = (nil, nil, nil) }
+                return item
+            }
+        }
+        return GapMaterial(
+            topicID: topicID, topic: found?.topic ?? topic, missed: missed, examReasons: examReasons.filter { found?.examReasons.contains($0) == true },
+            lesson: isRebuilt || lesson != nil ? found?.lesson : nil)
+    }
+
     /// "4 questions and 1 card"
     var count: String { Self.count(questions: missed.count { !$0.isCard }, cards: missed.count(where: \.isCard)) }
 
@@ -62,18 +78,23 @@ extension GapMaterial.Lesson {
         var found: MissedItem?
         switch item {
         case .question(let id):
-            guard let content = bank.question(id)?.content else { return nil }
+            guard let question = bank.question(id), question.origin == .starter else { return nil }
+            let content = question.content
             let wrong = bank.record.uses.last { $0.questionID == id && $0.optionID != nil && $0.optionID != content.keyID }?.optionID
             let text = { (option: String?) in content.options.first { $0.id == option }?.text }
             found = MissedItem(id: id, isCard: false, prompt: content.prompt, options: content.options.map(\.text), chosen: text(wrong), answer: text(content.keyID) ?? "", explanation: content.explanation)
         case .lessonStep(let id): found = lessonQuestion(id)
         case .factCard(let id):
-            guard let card = study.schedule?.card(id)?.fact, let last = study.schedule?.record.reviews.last(where: { $0.cardID == id }) else { return nil }
+            guard let schedule = study.schedule, let card = schedule.card(id)?.fact, !schedule.has(.flagged, id) else { return nil }
             found = MissedItem(id: id, isCard: true, prompt: card.prompt, answer: card.answer, explanation: card.explanation)
-            switch last.response {
+            // A right answer to the retry came after this one.
+            let miss = schedule.record.reviews.last { review in
+                switch review.response { case .typed(_, let isRight): review.cardID == id && !isRight; case .shown: review.cardID == id; case .rated, .claimed: false }
+            }
+            switch miss?.response {
             case .typed(let text, _): found?.chosen = text
             case .shown: found?.sawAnswer = true
-            case .rated, .claimed: break
+            case .rated, .claimed, nil: break
             }
         case .structureCard(let id):
             guard let card = study.cards.card(id) else { return nil }

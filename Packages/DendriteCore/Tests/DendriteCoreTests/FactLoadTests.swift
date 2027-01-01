@@ -65,7 +65,7 @@ struct Student {
                 let offer = schedule.offer(at: now, mcat: Self.mcat, practiceExams: Self.exams, order: order)
                 if time == 0 { outcome.mostDue = max(outcome.mostDue, offer.due.count) }
                 // With nothing else left, she retries the misses that were waiting for other cards.
-                guard let card = schedule.next(in: offer, at: now) ?? schedule.waitingForRetry.first(where: { offer.due.contains($0.id) }) else { break }
+                guard let card = schedule.next(in: offer, at: now) ?? schedule.waitingForRetry(at: now).first(where: { offer.due.contains($0.id) }) else { break }
                 let right = isRight(card)
                 record.reviews.append(FactReview(
                     id: "\(record.reviews.count)", cardID: card.id, response: card.isTyped ? .typed("", isRight: right) : .rated(right ? .matched : .missed), moment: now))

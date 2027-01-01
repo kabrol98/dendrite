@@ -59,6 +59,40 @@ import Testing
         #expect(after.questions.correct == before.questions.correct + 1 && after.cards.correct == 1)
     }
 
+    /// A missed card she goes over waits until the next day, and a right answer before then leaves its review where it was.
+    @Test func aDiscussedCardWaitsAndKeepsItsDueDate() throws {
+        func review(_ id: String, _ isRight: Bool, _ at: StudyMoment) -> FactReview { FactReview(id: "\(id) \(at.millisecondsSince1970)", cardID: id, response: .typed("x", isRight: isRight), moment: at) }
+        let file = try JSONSerialization.data(withJSONObject: [
+            "schema_version": 1, "category": "1A", "sources": [["id": "s", "title": "T", "url": "https://example.org/a"]], "drawings_needed": [],
+            "cards": ["t1", "t2"].map { ["id": $0, "topic": "enzymes", "kind": "typed", "prompt": "Prompt \($0)?", "answer": "yes", "accepted_answers": ["yes"], "explanation": "E", "sources": ["s"], "core": true] as [String: Any] },
+        ] as [String: Any])
+        let cards = RecallCards(library: try CardLibrary(syllabus: syllabusJSON(), cardFiles: [file]))
+        func schedule(_ reviews: [FactReview], _ discussed: Discussions = Discussions()) -> CardSchedule {
+            var record = FactRecord()
+            record.reviews = reviews
+            return CardSchedule(cards: cards, record: record, discussed: discussed)
+        }
+        func due(_ schedule: CardSchedule, _ now: StudyMoment) -> [String] { schedule.offer(at: now, mcat: nil, practiceExams: []).due }
+        let misses = [review("t1", false, noon(1)), review("t2", false, noon(1, 1))]
+        var discussed = Discussions()
+        discussed.add(["t1"], at: noon(1, 10))
+        // No retry that day.
+        var held = schedule(misses, discussed)
+        #expect(due(schedule(misses), noon(1, 20)) == ["t1", "t2"] && due(held, noon(1, 20)) == ["t2"] && held.waitingForRetry(at: noon(1, 20)).map(\.id) == ["t2"])
+        #expect(held.pending.map(\.dueDay) == schedule(misses).pending.map(\.dueDay) && Set(due(held, noon(2))) == ["t1", "t2"])
+        #expect(held.reviewDays(held.offer(at: noon(1, 20), mcat: nil, practiceExams: []), at: noon(1, 20))["t1"] == 1)
+        // A right answer given anyway moves nothing. A wrong one does.
+        let right = schedule(misses + [review("t1", true, noon(1, 30))], discussed)
+        #expect(right.pending.first { $0.cardID == "t1" } == held.pending.first { $0.cardID == "t1" } && due(right, noon(2)).contains("t1"))
+        // Overdue, gone over, and answered right the same day: still due the next day.
+        discussed = Discussions()
+        discussed.add(["t1"], at: noon(5))
+        held = schedule(misses + [review("t1", true, noon(5, 10))], discussed)
+        #expect(!due(held, noon(5, 20)).contains("t1") && !held.typedDue(at: noon(5, 20)).contains("t1") && due(held, noon(6)).contains("t1"))
+        let next = schedule(misses + [review("t1", true, noon(6))], discussed)
+        #expect(!due(next, noon(7)).contains("t1"), "the day after, it counts again")
+    }
+
     @Test func aDiscussedLessonQuestionWaitsToo() throws {
         var evidence = TopicStrengthTests.Evidence()
         evidence.observations = [attempt("1", topic: "enzymes", item: "lesson.enzymes.t1", wrong, noon(1)), attempt("2", topic: "enzymes", item: "lesson.enzymes.t1", right, noon(4, 30))]

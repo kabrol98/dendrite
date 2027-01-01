@@ -257,6 +257,8 @@ final class RecallSession {
         }
         guard let card, !isInProgress else { return }
         if card.fact != nil, !counts(card.id) || isSkipped(card.id) { advance(); return }
+        // She has just gone over it with its answer in view.
+        if scope == .review, plan.schedule?.isHeld(card.id, at: study.now()) == true { advance(); return }
         // Something due may now go before a new card that hasn't been touched.
         if scope == .review, !round.isRetrying, plan.next != card { advance() } else { explain() }
     }
@@ -271,7 +273,7 @@ final class RecallSession {
         while !round.retries.isEmpty {
             let id = round.retries.removeFirst()
             // At midnight the review's retries become due like any others, and must not come twice.
-            if let next = study.cards.card(id), scope == .topic ? counts(id) && !isSkipped(id) : plan.schedule?.waitingForRetry.contains(next) == true { show(next); return }
+            if let next = study.cards.card(id), scope == .topic ? counts(id) && !isSkipped(id) : plan.schedule?.waitingForRetry(at: study.now()).contains(next) == true { show(next); return }
         }
         if round.isRetrying, scope == .review, let next = plan.next { round.isRetrying = false; show(next); return }
         finish()
