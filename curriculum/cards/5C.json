@@ -48,6 +48,11 @@
       "url": "https://openstax.org/books/organic-chemistry/pages/26-5-amino-acid-analysis-of-peptides"
     },
     {
+      "id": "os_5-7-meso-compounds",
+      "title": "Organic Chemistry, 5.7 Meso Compounds (OpenStax)",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-7-meso-compounds"
+    },
+    {
       "id": "os_5-8-racemic-mixtures-and-the-resolution-of-enantiomers",
       "title": "Organic Chemistry, 5.8 Racemic Mixtures and the Resolution of Enantiomers (OpenStax)",
       "url": "https://openstax.org/books/organic-chemistry/pages/5-8-racemic-mixtures-and-the-resolution-of-enantiomers"
@@ -487,10 +492,24 @@
       "topic": "resolving_enantiomers",
       "kind": "reveal",
       "prompt": "Why are diastereomers easier to separate than enantiomers?",
-      "answer": "Diastereomers have different physical properties, such as solubility. Enantiomers have the same ones.",
-      "explanation": "Separating a racemic mixture into its two enantiomers is called resolution. Many methods turn the enantiomers into diastereomers first.",
+      "answer": "Diastereomers have different physical properties, such as solubility. Enantiomers have the same melting point and solubility.",
+      "explanation": "Enantiomers do rotate plane-polarized light in opposite directions.",
       "sources": [
-        "os_5-8-racemic-mixtures-and-the-resolution-of-enantiomers"
+        "os_5-8-racemic-mixtures-and-the-resolution-of-enantiomers",
+        "os_5-7-meso-compounds"
+      ],
+      "was_core": true
+    },
+    {
+      "id": "5c.separating_enantiomers_name",
+      "topic": "resolving_enantiomers",
+      "kind": "reveal",
+      "prompt": "What is separating two mixed enantiomers called?",
+      "answer": "Resolution, or resolving the racemic mixture.",
+      "explanation": "Crystallizing alone usually fails, because two enantiomers have the same melting point and solubility.",
+      "sources": [
+        "os_5-8-racemic-mixtures-and-the-resolution-of-enantiomers",
+        "os_5-7-meso-compounds"
       ],
       "core": true
     },

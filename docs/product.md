@@ -4,7 +4,7 @@ Dendrite is the practice layer beside the student's MCAT course. The course teac
 
 ## What it does
 
-- **Recall:** 786 core fact cards across the AAMC syllabus, scheduled for about 30 minutes a day. Another 458 can be browsed and added. They replace the course's flash cards. Amino acids and functional groups are typed or drawn, in the same daily review. Any topic can also be practiced on its own.
+- **Recall:** 786 core fact cards across the AAMC syllabus, scheduled for about 30 minutes a day. Another 459 can be browsed and added. They replace the course's flash cards. Amino acids and functional groups are typed or drawn, in the same daily review. Any topic can also be practiced on its own.
 - **Sessions:** pick a topic and 5, 15 or 30 minutes, or keep going until she stops. A report follows, with one next step.
 - **Question bank:** 1,371 starter questions ship with the app and work offline. Her ChatGPT plan can add more on the topics she needs, once she turns that on.
 - **Tutor:** short lessons, and a chat she can open from any answered question or report.

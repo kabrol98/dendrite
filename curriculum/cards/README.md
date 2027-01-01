@@ -2,7 +2,7 @@
 
 One JSON file per content category, such as `1A.json`. Topics come from [`../syllabus.json`](../syllabus.json). Every file is `pending human review`; [`review.md`](review.md) records what has been checked and what was wrong. Every JSON file here ships with the app, which shows them in [Recall](../../docs/tasks/004-fact-cards.md) and sends the ones that cite an allowed site as background for [question top-ups](../../docs/tasks/007-question-top-ups.md).
 
-All 31 categories are written: 1,244 cards, of which 786 are core. Amino acid names, codes, structures and side-chain pKa values stay in the amino acid deck and are not repeated here.
+All 31 categories are written: 1,245 cards, of which 786 are core. Amino acid names, codes, structures and side-chain pKa values stay in the amino acid deck and are not repeated here.
 
 ## Format
 
@@ -108,7 +108,7 @@ Answers are stored under the card's ID, and the card keeps its due date.
 
 ## Size
 
-The 1,244 cards cover all 452 topics, between two and three per topic. [`review.md`](review.md#all-categories) has the counts by category and the gaps that remain.
+The 1,245 cards cover all 452 topics, between two and three per topic. [`review.md`](review.md#all-categories) has the counts by category and the gaps that remain.
 
 ## Drawings
 

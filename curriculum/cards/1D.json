@@ -259,8 +259,8 @@
       "id": "1d.positive_standard_forward",
       "topic": "concentration_and_free_energy",
       "kind": "reveal",
-      "prompt": "In a cell, which one tells you whether a reaction can run forward, ΔG or ΔG°', and why?",
-      "answer": "ΔG, because it depends on the actual concentrations. ΔG°' is for fixed standard conditions.",
+      "prompt": "Does a negative ΔG°' mean a reaction must run forward in a cell? Why or why not?",
+      "answer": "No. Direction depends on ΔG, which changes with the actual concentrations.",
       "explanation": "ΔG°' assumes pH 7 and every other solute at 1 M, which is far from the conditions in a cell.",
       "sources": ["os_16-4-free-energy", "os_29-1-an-overview-of-metabolism-and-biochemical-energy", "os_6-2-potential-kinetic-free-and-activation-energy", "lt_16.02"]
     },
@@ -907,7 +907,7 @@
       "kind": "reveal",
       "prompt": "What does fermentation achieve for a cell without oxygen, given that it makes no extra ATP?",
       "answer": "It turns NADH back into NAD⁺. Glycolysis needs NAD⁺ to keep running and make its 2 ATP per glucose.",
-      "explanation": "Without NAD⁺, the step that oxidizes glyceraldehyde 3-phosphate would stop.",
+      "explanation": "In muscle, NADH passes its electrons to pyruvate, making lactate.",
       "sources": ["os_24-2-carbohydrate-metabolism", "os_7-5-metabolism-without-oxygen"],
       "core": true
     },
@@ -1484,7 +1484,7 @@
       "prompt": "Beta-oxidation of a fatty acid with an odd number of carbons ends with acetyl-CoA and which three-carbon molecule?",
       "answer": "Propionyl-CoA",
       "accepted_answers": ["Propionyl-CoA", "propionyl coa", "propionyl coenzyme a", "propionyl-coenzyme a", "propionylcoa"],
-      "explanation": "Most fatty acids have an even number of carbons and give only acetyl-CoA.",
+      "explanation": "Usually a fatty acid has an even carbon count and gives only acetyl-CoA.",
       "sources": ["os_29-3-catabolism-of-triacylglycerols-b-oxidation", "wp_Beta_oxidation", "wp_Propionyl-CoA"]
     },
     {
@@ -1790,7 +1790,7 @@
       "kind": "reveal",
       "prompt": "What does an uncoupler such as dinitrophenol do to the inner mitochondrial membrane?",
       "answer": "It makes the membrane leaky to protons.",
-      "explanation": "Dinitrophenol was used for weight loss until 1938.",
+      "explanation": "Protons normally return through ATP synthase.",
       "sources": ["os_7-4-oxidative-phosphorylation"],
       "core": true
     },

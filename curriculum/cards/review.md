@@ -24,7 +24,7 @@ These are the current counts. Numbers in the older 1A and 1D sections describe t
 | 4E | 34 | 24 | 10 | 20 | 14 | 2 |
 | 5A | 26 | 19 | 7 | 13 | 13 | 2 |
 | 5B | 29 | 24 | 5 | 19 | 10 | 5 |
-| 5C | 19 | 12 | 7 | 6 | 13 | 3 |
+| 5C | 20 | 12 | 8 | 6 | 14 | 3 |
 | 5D | 46 | 30 | 16 | 26 | 20 | 6 |
 | 5E | 35 | 24 | 11 | 18 | 17 | 5 |
 | 6A | 31 | 24 | 7 | 19 | 12 | 0 |
@@ -39,7 +39,7 @@ These are the current counts. Numbers in the older 1A and 1D sections describe t
 | 9A | 27 | 16 | 11 | 14 | 13 | 0 |
 | 9B | 20 | 8 | 12 | 10 | 10 | 0 |
 | 10A | 16 | 9 | 7 | 10 | 6 | 0 |
-| **Total** | **1244** | **786** | **458** | **671** | **573** | **65** |
+| **Total** | **1245** | **786** | **459** | **671** | **574** | **65** |
 
 ### Checks of the newer sets
 
@@ -124,11 +124,14 @@ The cards rechecked:
 
 ### Cards that gave away a question
 
-**Waiting for a recheck by a second model.** All cards were compared with all questions in `curriculum/questions`, first by a script that looks for shared words, then by reading the closest pairs. 46 cards repeated a question or stated its answer in the same scenario. They now teach the general fact, under the same ID. The prompt or answer changed in 30; the others, marked *, changed only in the explanation. Every new text has a quote from the private library.
+All cards were compared with all questions in `curriculum/questions`, first by a script that looks for shared words, then by reading the closest pairs. 48 cards repeated a question or stated its answer in the same scenario. They now teach the general fact, under the same ID. The prompt or answer changed in 30; the others, marked *, changed only in the explanation. Every new text has a quote from the private library.
 
+A second model rechecked 46 of them and agreed with 41. Its changes to the other five are in, and it asked for new explanations on two cards that had been left alone, `1d.fermentation_purpose` and `1a.folding_helpers`. `5c.how_to_resolve` no longer asked about resolution, so a new core card, `5c.separating_enantiomers_name`, does. The old one is outside the core, marked `was_core`, so a student who started it keeps its reviews.
+
+- **1A:** `1a.folding_helpers`*
 - **1B:** `1b.finding_the_start`*, `1b.instant_error_correction`, `1b.mismatch_vs_excision`, `1b.nucleoside_vs_nucleotide`*
 - **1C:** `1c.carrier_frequency`, `1c.somatic_vs_germline`
-- **1D:** `1d.cycle_needs_oxygen`, `1d.fasting_fuel_timeline`*, `1d.fat_cannot_become_glucose`, `1d.g6pd_deficiency`, `1d.odd_chain_product`*, `1d.positive_standard_forward`, `1d.uncoupler_effect`, `1d.why_30_or_32`*
+- **1D:** `1d.cycle_needs_oxygen`, `1d.fasting_fuel_timeline`*, `1d.fat_cannot_become_glucose`, `1d.fermentation_purpose`*, `1d.g6pd_deficiency`, `1d.odd_chain_product`*, `1d.positive_standard_forward`, `1d.uncoupler_effect`, `1d.why_30_or_32`*
 - **2A:** `2a.primary_vs_secondary`*
 - **2B:** `2b.envelope_origin`*
 - **2C:** `2c.oocyte_pauses`*
@@ -147,7 +150,7 @@ The cards rechecked:
 - **9A:** `9a.manifest_vs_latent`*, `9a.social_constructionism`
 - **10A:** `10a.health_vs_healthcare_disparity`*
 
-The comparison is by shared words, so a card that says the same thing in quite different words can have been missed. These pairs were read and left, because the card states a general fact that the question applies: `2a.fluidity_buffer`, `5e.why_heat_speeds_reactions`, `1d.fermentation_purpose`, `1d.atp_per_fadh2`, `1d.succinate_electron_path` and `1a.folding_helpers`.
+The comparison is by shared words, so a card that says the same thing in quite different words can have been missed. These pairs were read and left, because the card states a general fact that the question applies: `2a.fluidity_buffer`, `5e.why_heat_speeds_reactions`, `1d.atp_per_fadh2` and `1d.succinate_electron_path`.
 
 ## The first cards in 1A and 1D
 
