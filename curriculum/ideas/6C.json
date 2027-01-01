@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "category": "6C",
+  "topics": {
+    "emotion": [
+      {
+        "id": "body_and_feeling",
+        "name": "The body and the feeling",
+        "mix_up": "Thinks everyone agrees that the feeling comes first and the body follows"
+      },
+      {
+        "id": "arousal_and_label",
+        "name": "Arousal plus a label",
+        "mix_up": "Thinks a racing heart alone is enough to make an emotion"
+      },
+      {
+        "id": "appraisal_first",
+        "name": "Judging what it means",
+        "mix_up": "Thinks the same event makes everyone feel the same"
+      },
+      {
+        "id": "amygdala",
+        "name": "The amygdala and fear",
+        "mix_up": "Thinks fear has to wait until you know what you are seeing"
+      },
+      {
+        "id": "showing_emotion",
+        "name": "Faces and culture",
+        "mix_up": "Thinks a hidden feeling isn't felt, or that faces are learned by copying"
+      },
+      {
+        "id": "what_an_emotion_is",
+        "name": "The parts of an emotion",
+        "mix_up": "Thinks an emotion is the same thing as a mood or as arousal"
+      }
+    ],
+    "stress": [
+      {
+        "id": "appraisal",
+        "name": "Judging a threat",
+        "mix_up": "Thinks stress comes from the event itself, not from how you judge it"
+      },
+      {
+        "id": "what_counts_as_stress",
+        "name": "What counts as a stressor",
+        "mix_up": "Thinks only bad or dramatic events cause stress"
+      },
+      {
+        "id": "stages",
+        "name": "The three stages of stress",
+        "mix_up": "Thinks a person who seems to cope well is no longer under stress"
+      },
+      {
+        "id": "stress_hormones",
+        "name": "Fast and slow stress signals",
+        "mix_up": "Thinks adrenaline and cortisol are released by the same route"
+      },
+      {
+        "id": "health",
+        "name": "How stress affects health",
+        "mix_up": "Thinks a short burst and long stress do the same harm"
+      },
+      {
+        "id": "coping",
+        "name": "Ways of coping",
+        "mix_up": "Thinks dealing with the problem itself is always the best way to cope"
+      },
+      {
+        "id": "control",
+        "name": "Feeling in control",
+        "mix_up": "Thinks only the demands matter, not how much control a person has"
+      },
+      {
+        "id": "performance",
+        "name": "Stress and performance",
+        "mix_up": "Thinks any stress makes people do worse"
+      }
+    ]
+  },
+  "questions": {
+    "6c.q.button_and_heartbeat": "emotion.body_and_feeling",
+    "6c.q.funny_after_cycling": "emotion.arousal_and_label",
+    "6c.q.coat_on_the_chair": "emotion.amygdala",
+    "6c.q.polite_host": "emotion.showing_emotion",
+    "6c.q.silenced_during_learning": "emotion.amygdala",
+    "6c.q.low_weeks_and_quick_anger": "emotion.what_an_emotion_is",
+    "6c.q.mask_during_a_comedy": "emotion.showing_emotion",
+    "6c.q.honest_but_nervous": "emotion.what_an_emotion_is",
+    "6c.q.identical_body_readings": "emotion.body_and_feeling",
+    "6c.q.larger_before_or_after": "emotion.amygdala",
+    "6c.q.knows_but_calm": "emotion.amygdala",
+    "6c.q.pounding_heart_from_a_pill": "emotion.arousal_and_label",
+    "6c.q.too_fast_to_think": "emotion.appraisal_first",
+    "6c.q.one_email_four_parts": "emotion.what_an_emotion_is",
+    "6c.q.alone_with_the_dull_gift": "emotion.showing_emotion",
+    "6c.q.same_layoff_news": "stress.appraisal",
+    "6c.q.two_weeks_of_fire": "stress.stages",
+    "6c.q.slow_healing_carer": "stress.health",
+    "6c.q.stranded_by_snow": "stress.coping",
+    "6c.q.pace_and_control": "stress.control",
+    "6c.q.no_signal_from_the_pituitary": "stress.stress_hormones",
+    "6c.q.more_pressure_or_less": "stress.performance",
+    "6c.q.a_happy_busy_year": "stress.what_counts_as_stress",
+    "6c.q.broken_heater_unreported": "stress.control",
+    "6c.q.ambition_or_hostility": "stress.health",
+    "6c.q.hand_signal_at_the_dentist": "stress.control",
+    "6c.q.the_result_and_the_rent": "stress.coping",
+    "6c.q.slow_to_calm_down": "stress.health",
+    "6c.q.same_heartbeat_new_meaning": "stress.appraisal",
+    "6c.q.small_troubles_every_day": "stress.what_counts_as_stress"
+  },
+  "cards": {
+    "6c.james_lange_order": "emotion.body_and_feeling",
+    "6c.cannon_bard_claim": "emotion.body_and_feeling",
+    "6c.two_factor_theory": "emotion.arousal_and_label",
+    "6c.appraisal_theory_emotion": "emotion.appraisal_first",
+    "6c.fear_structure": "emotion.amygdala",
+    "6c.expressions_and_culture": "emotion.showing_emotion",
+    "6c.primary_vs_secondary_appraisal": "stress.appraisal",
+    "6c.gas_stages": "stress.stages",
+    "6c.fast_and_slow_stress": "stress.stress_hormones",
+    "6c.coping_types": "stress.coping",
+    "6c.learned_helplessness": "stress.control"
+  }
+}
