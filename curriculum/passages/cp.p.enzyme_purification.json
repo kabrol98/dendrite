@@ -20,6 +20,11 @@
       "id": "os_org_26_2",
       "title": "Organic Chemistry: 26.2 Amino Acids and the Henderson–Hasselbalch Equation: Isoelectric Points",
       "url": "https://openstax.org/books/organic-chemistry/pages/26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points"
+    },
+    {
+      "id": "os_chem_12_4",
+      "title": "Chemistry 2e: 12.4 Integrated Rate Laws",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
     }
   ],
   "blocks": [
@@ -143,7 +148,7 @@
         "d": "The extract contained an inhibitor that was removed in this step"
       },
       "key": "d",
-      "hint": "Total activity doesn't depend on how much other protein or liquid is present. What could have been holding the enzyme back?",
+      "hint": "How do total units differ from units per milligram and units per milliliter?",
       "explanation": "Removing other proteins raises the activity per milligram, and using less liquid raises the activity per milliliter. Neither changes the total number of units. The total can rise if the same enzyme works faster, as it would once an inhibitor has been left behind. Broken cells aren't making more enzyme.",
       "sources": [
         "os_bio_6_5"
@@ -151,21 +156,21 @@
     },
     {
       "id": "cp.p.enzyme_purification.q5",
-      "topic": "protein_structure",
-      "subtopic": "Subunits and disulfide bonds",
+      "topic": "reaction_kinetics",
+      "subtopic": "Loss of enzyme activity over time",
       "needs_passage": true,
-      "prompt": "The enzyme is treated with SDS and with just enough of the other reagent to break half of its disulfide bonds. Which bands appear on the gel?",
+      "prompt": "All of the purified enzyme is kept at 4 °C without glycerol. If the loss of activity is first order, about how many units are left after 6 days?",
       "options": {
-        "a": "30, 60 and 120 kDa",
-        "b": "30 and 60 kDa",
-        "c": "60 and 120 kDa",
-        "d": "30 and 120 kDa"
+        "a": "125 units",
+        "b": "250 units",
+        "c": "500 units",
+        "d": "820 units"
       },
-      "key": "b",
-      "hint": "With SDS present, what is the largest piece that disulfide bonds alone can hold together?",
-      "explanation": "SDS breaks the noncovalent contacts, so nothing larger than a pair of chains joined by disulfide bonds remains, at 60 kDa. Pairs whose disulfide bonds have been broken fall apart into 30 kDa chains. Pairs that were missed stay at 60 kDa. A band at 120 kDa would need the noncovalent contacts between pairs, which don't survive SDS.",
+      "key": "a",
+      "hint": "How many units were there after the last step? How many half-lives pass in 6 days?",
+      "explanation": "Table 1 gives 1,000 units after the affinity step. Without glycerol, half of the activity is lost in 2 days, so 6 days is three half-lives: 1,000 → 500 → 250 → 125 units. In a first-order loss each half-life takes half of what is left, so the activity doesn't fall by 500 units every 2 days. With glycerol, 6 days is less than one-third of a half-life, and about 820 units would be left.",
       "sources": [
-        "os_org_26_4"
+        "os_chem_12_4"
       ]
     }
   ]

@@ -165,7 +165,7 @@
     },
     {
       "kind": "text",
-      "text": "A phenol can give the hydrogen of its OH group to a peroxyl radical. This produces a hydroperoxide, ROOH, and a phenoxyl radical, in which the oxygen carries the unpaired electron. Whether this slows oxidation depends on how readily the phenol gives up its hydrogen, and on what the phenoxyl radical does next. If it takes a hydrogen atom from another fatty acid chain, the chain reaction goes on. The chemists also prepared the methyl ether of phenol Y, in which the OH group is replaced by OCH₃, for later tests."
+      "text": "A phenol can give the hydrogen of its OH group to a peroxyl radical. This produces a hydroperoxide, ROOH, and a phenoxyl radical, in which the oxygen carries the unpaired electron. If the phenoxyl radical takes a hydrogen atom from another fatty acid chain, the chain reaction goes on. To plan further runs, the chemists made two assumptions. First, phenol Y is used up at a constant rate that is set only by the supply of radicals, and rapid uptake starts when it runs out. Second, without additives, the dispersed esters have the same relative rates as the pure ones in Table 1."
     }
   ],
   "questions": [
@@ -231,7 +231,7 @@
       "topic": "phenols_and_quinones",
       "subtopic": "Predicting an induction period",
       "needs_passage": true,
-      "prompt": "The run with 0.10 mM phenol Y is repeated with the ester that has three C=C bonds, and the same supply of radicals. What is expected?",
+      "prompt": "The run with phenol Y is repeated with the same amount of Y, the same supply of radicals, and the ester that has three C=C bonds. What is expected?",
       "options": {
         "a": "Slow uptake until about 3 h, then about 8 mmol/L each hour",
         "b": "Slow uptake until about 6 h, then about 4 mmol/L each hour",
@@ -240,7 +240,7 @@
       },
       "key": "c",
       "hint": "What uses up Y, and does that depend on the fat? What does Table 1 say about the rate once Y is gone?",
-      "explanation": "Y is used up by trapping radicals, which the added compound supplies at the same steady rate as before. It therefore lasts about 6 h again. After that, oxidation runs at the rate of the unprotected ester. Table 1 shows that the ester with three C=C bonds is oxidized twice as fast as the one with two, so the rate is about 2 × 4 = 8 mmol/L each hour.",
+      "explanation": "Y is assumed to be used up at a rate set only by the supply of radicals, which hasn't changed, so it lasts about 6 h again. After that, oxidation runs at the rate of the unprotected ester. Table 1 shows that the ester with three C=C bonds is oxidized twice as fast as the one with two, and the dispersed esters are assumed to follow the same ratio, so the rate is about 2 × 4 = 8 mmol/L each hour.",
       "sources": [
         "os_org_27_1"
       ]
@@ -259,7 +259,7 @@
       },
       "key": "c",
       "hint": "Radicals are supplied at a steady rate. How long did the original amount of Y last?",
-      "explanation": "Radicals form at a steady rate, so Y is used up at a steady rate. In Figure 1, 0.10 mM lasts about 6 h, so 0.15 mM should last about 1.5 times as long, or 9 h. A start at 6 h would mean that the amount doesn't matter, which doesn't fit a compound that is consumed.",
+      "explanation": "Y is assumed to be used up at a constant rate, and rapid uptake starts when it runs out. In Figure 1, 0.10 mM lasts about 6 h, so 0.15 mM should last 1.5 times as long, or 9 h. A start at 6 h would mean that the amount doesn't matter, which doesn't fit a compound that is consumed.",
       "sources": [
         "os_org_17_9"
       ]

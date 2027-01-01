@@ -123,20 +123,21 @@
     {
       "id": "cp.p.two_liquid_distillation.q1",
       "topic": "separations",
-      "subtopic": "Vapor over an ideal mixture",
+      "subtopic": "Boiling point of an ideal mixture",
       "needs_passage": true,
-      "prompt": "When the equimolar mixture first boils at 90 °C, what is the mole fraction of P in the vapor?",
+      "prompt": "At 904 torr, another mixture of P and Q starts to boil at 90 °C. What is the mole fraction of P in the liquid?",
       "options": {
-        "a": "0.26",
-        "b": "0.60",
-        "c": "0.74",
-        "d": "0.88"
+        "a": "0.30",
+        "b": "0.50",
+        "c": "0.70",
+        "d": "0.87"
       },
       "key": "c",
-      "hint": "What share of the 760 torr does each liquid supply when each has a mole fraction of 0.50?",
-      "explanation": "In an ideal mixture each liquid supplies its own vapor pressure times its mole fraction. P gives 0.50 × 1,120 = 560 torr and Q gives 0.50 × 400 = 200 torr, which add to 760 torr. The share of P is 560 ÷ 760, or about 0.74. The liquid is 0.50 P, but the vapor is richer in the more volatile liquid. The value 0.26 is the share of Q.",
+      "hint": "What must the two partial pressures add up to when boiling starts?",
+      "explanation": "Boiling starts when the partial pressures add up to 904 torr. With x as the mole fraction of P, 1,120x + 400(1 − x) = 904, so 720x = 504 and x = 0.70. The value 0.30 is the share of Q, 0.50 is the mixture in the passage, and 0.87 is the share of P in the vapor, 784 ÷ 904.",
       "sources": [
-        "os_chem_11_4"
+        "os_chem_11_4",
+        "os_chem_10_3"
       ]
     },
     {
@@ -144,7 +145,7 @@
       "topic": "separations",
       "subtopic": "Reading a distillation curve",
       "needs_passage": true,
-      "prompt": "What is the largest volume that could be collected from the packed column, starting at the first drop, and still be nearly pure P?",
+      "prompt": "Starting from the first drop, how much liquid can be collected from the packed column while its vapor stays within 1 °C of the boiling point of pure P?",
       "options": {
         "a": "10 mL",
         "b": "20 mL",
@@ -153,7 +154,7 @@
       },
       "key": "b",
       "hint": "What temperature should the vapor of pure P have? How far does the packed-column curve stay close to it?",
-      "explanation": "Pure P boils at 77 °C. Figure 1 shows the packed column at 77 to 78 °C up to 20 mL, and at 82 °C by 26 mL, when Q has begun to come over. By 30 mL the vapor is at 95 °C and is a mixture. Stopping at 10 mL would also give pure P, but would leave behind some that could still be collected.",
+      "explanation": "Pure P boils at 77 °C. Figure 1 shows the packed column at 77 to 78 °C up to 20 mL, and at 82 °C by 26 mL, when much more Q is coming over. By 30 mL the vapor is at 95 °C. Stopping at 10 mL would leave behind liquid that still meets the rule.",
       "sources": [
         "os_chem_10_3"
       ]
@@ -171,7 +172,7 @@
         "d": "The column lowers the pressure above the flask, which spreads the two boiling points apart"
       },
       "key": "a",
-      "hint": "What happens to hot vapor when it meets the cooler surface of the beads, again and again?",
+      "hint": "If vapor turns to liquid partway up, what must happen before it can reach the top?",
       "explanation": "Each time vapor condenses on the beads and evaporates again, the new vapor has a larger share of the more volatile liquid, and liquid rich in the other runs back down. Many such cycles in one column do the work of many simple distillations. If the beads were hotter than both boiling points, no liquid would form on them and nothing would be gained. Glass beads hardly adsorb either liquid.",
       "sources": [
         "os_chem_11_4"
@@ -186,12 +187,12 @@
       "options": {
         "a": "15 torr",
         "b": "95 torr",
-        "c": "400 torr",
-        "d": "1,120 torr"
+        "c": "215 torr",
+        "d": "745 torr"
       },
       "key": "a",
       "hint": "What does it mean for R to boil at 95 °C in the evacuated apparatus? Does a liquid's own vapor pressure depend on the air above it?",
-      "explanation": "A liquid boils when its vapor pressure equals the pressure on it. R boils at 95 °C under 15 torr, so its vapor pressure at 95 °C is 15 torr. That value depends on the liquid and the temperature, and is practically unaffected by the air above it. In open air R doesn't boil at 95 °C, because 15 torr is far below 760 torr. The values 400 and 1,120 torr belong to Q and P at 90 °C, and 95 is the temperature.",
+      "explanation": "A liquid boils when its vapor pressure equals the pressure on it. R boils at 95 °C under 15 torr, so its vapor pressure at 95 °C is 15 torr. That value depends on the liquid and the temperature, and is practically unaffected by the air above it. In open air R doesn't boil at 95 °C, because 15 torr is far below 760 torr. The value 745 torr is the difference between the two pressures, and 95 and 215 are temperatures.",
       "sources": [
         "os_chem_10_3"
       ]

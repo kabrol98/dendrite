@@ -138,18 +138,18 @@
     {
       "id": "cp.p.leaf_acid_titration.q2",
       "topic": "titration",
-      "subtopic": "Reading pKa from a titration curve",
+      "subtopic": "Forms of a diprotic acid",
       "needs_passage": true,
-      "prompt": "From Figure 1, what is the approximate pKa of HX⁻?",
+      "prompt": "At which of these pH values is the largest share of the acid in the form HX⁻?",
       "options": {
-        "a": "4.3",
-        "b": "5.2",
-        "c": "5.7",
-        "d": "6.2"
+        "a": "2.9",
+        "b": "4.3",
+        "c": "5.2",
+        "d": "5.7"
       },
-      "key": "c",
-      "hint": "At what volume is half of the HX⁻ converted to X²⁻?",
-      "explanation": "HX⁻ is converted to X²⁻ between 20.0 and 40.0 mL. Halfway, at 30.0 mL, the two are present in equal amounts and the pH equals the pKa. Figure 1 shows a pH of 5.7 there. The value 4.3 is the pH at 20.0 mL, where the conversion has only begun. At 25 and 35 mL the pH is 5.2 and 6.2, but the two forms aren't equal.",
+      "key": "b",
+      "hint": "What volume of base turns each H₂X into exactly one HX⁻?",
+      "explanation": "The first 20.0 mL of base turns nearly all of the H₂X into HX⁻, and Figure 1 shows a pH of 4.3 there. Before that, at pH 2.9, about half is still H₂X. Beyond it, HX⁻ is turned into X²⁻: about one-fourth is X²⁻ at pH 5.2, and about half at pH 5.7.",
       "sources": [
         "os_chem_14_7"
       ]
@@ -159,7 +159,7 @@
       "topic": "titration",
       "subtopic": "Choosing an indicator",
       "needs_passage": false,
-      "prompt": "A weak acid with two acidic protons, pKa 2.8 and 5.7, is titrated with NaOH. Which indicator suits the second endpoint, and why?",
+      "prompt": "A 0.04 M solution of a weak acid with two acidic protons, pKa 3 and 6, is titrated with 0.1 M NaOH. Which indicator suits the second endpoint, and why?",
       "options": {
         "a": "Methyl orange (pH 3.1 to 4.4), because the ion left gives protons to water",
         "b": "Phenolphthalein (pH 8.3 to 10.0), because excess OH⁻ is needed to finish the reaction",
@@ -168,7 +168,7 @@
       },
       "key": "c",
       "hint": "What is the main species once both protons are gone, and how does it react with water?",
-      "explanation": "At the second endpoint both protons have been removed, and the ion left is the conjugate base of a weak acid. It takes some protons from water and leaves OH⁻, so the pH is about 9. No excess of base is needed to reach that point. A neutral endpoint is expected only for a strong acid with a strong base.",
+      "explanation": "At the second endpoint both protons have been removed, and the ion left is the conjugate base of a weak acid. It takes some protons from water and leaves OH⁻. At these concentrations the pH is about 9, inside the range of phenolphthalein. No excess of base is needed to reach that point. A strong acid titrated with a strong base would give a neutral endpoint.",
       "sources": [
         "os_chem_14_7"
       ]

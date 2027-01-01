@@ -7,9 +7,9 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_org_25_6",
-      "title": "Organic Chemistry: 25.6 Reactions of Monosaccharides",
-      "url": "https://openstax.org/books/organic-chemistry/pages/25-6-reactions-of-monosaccharides"
+      "id": "os_bio_37_1",
+      "title": "Biology 2e: 37.1 Types of Hormones",
+      "url": "https://openstax.org/books/biology-2e/pages/37-1-types-of-hormones"
     },
     {
       "id": "os_org_19_8",
@@ -86,20 +86,20 @@
     {
       "id": "cp.p.sugar_peptide.q1",
       "topic": "sugar_tautomerism",
-      "subtopic": "Ring and open-chain forms of sugars",
+      "subtopic": "Sugar attached to proteins over time",
       "needs_passage": false,
-      "prompt": "Glucose reacts slowly with the amine groups of proteins at neutral pH. Methyl glucoside, a glucose ring with OCH₃ in place of the OH on carbon 1, doesn't. Why?",
+      "prompt": "A person's blood glucose is normal today, but an unusually large share of their hemoglobin has glucose attached. What best explains this?",
       "options": {
-        "a": "Its carbon 1 is part of a ketone, which amines attack more slowly",
-        "b": "Its ring opens so quickly that the amine has no time to add to carbon 1",
-        "c": "Its ring is locked as an acetal, so it can't open to give a free aldehyde",
-        "d": "Its OCH₃ group is attacked by the amine first, which uses up the protein"
+        "a": "Their glucose rose a few minutes before the blood was drawn",
+        "b": "Their hemoglobin has been carrying glucose in place of oxygen",
+        "c": "Their red blood cells use glucose more slowly than usual",
+        "d": "Their glucose was often high over the past several weeks"
       },
-      "key": "c",
-      "hint": "What does an amine need on carbon 1 of a sugar? What has changed at that carbon?",
-      "explanation": "The amine adds to the C=O of the open-chain form. Glucose's ring is a hemiacetal, which opens and closes in water. Replacing its OH on carbon 1 by OCH₃ makes an acetal, which is stable in neutral water, so no aldehyde appears. Table 1 agrees: no open-chain form was found, and the rate was zero.",
+      "key": "d",
+      "hint": "How fast does glucose attach to a protein, and how long does hemoglobin last?",
+      "explanation": "Glucose attaches to proteins slowly and without an enzyme, and the final product doesn't come apart easily. Hemoglobin lasts for weeks in red blood cells, so the share with glucose attached reflects the average glucose over that time. A rise of a few minutes would add very little. Glucose attaches to amine groups, not to the heme that holds oxygen.",
       "sources": [
-        "os_org_25_6"
+        "os_bio_37_1"
       ]
     },
     {
@@ -145,16 +145,16 @@
       "topic": "aldehydes_and_ketones",
       "subtopic": "Reducing an imine",
       "needs_passage": true,
-      "prompt": "Sodium borohydride is added after a few hours, when most of the peptide is product 1, and is given time to react fully. The free sugar is then removed. What mass does most of the peptide now have?",
+      "prompt": "Sodium borohydride is added after a few hours, when most of the peptide is product 1, and is given time to react fully. The free sugar is then removed. How does the mass of most of the peptide material compare with that of the original peptide?",
       "options": {
-        "a": "1,200 Da",
-        "b": "1,362 Da",
-        "c": "1,364 Da",
-        "d": "1,380 Da"
+        "a": "Higher by 162 Da",
+        "b": "Higher by 180 Da",
+        "c": "Higher by 164 Da",
+        "d": "Higher by 182 Da"
       },
       "key": "c",
-      "hint": "Which bond in product 1 does borohydride reduce? What does that do to the mass, and to the reaction that lets the sugar come off?",
-      "explanation": "Product 1 is 1,200 + 180 − 18 = 1,362 Da and has a C=N bond. Borohydride reduces it to CH–NH, which adds two hydrogens: 1,364 Da. The sugar is now held by an ordinary C–N single bond, so it stays on. Without borohydride, product 1 would come apart when the sugar is removed, and leave the peptide at 1,200 Da.",
+      "hint": "What was lost when product 1 formed? What does borohydride add to the bond at carbon 1?",
+      "explanation": "Joining the peptide and glucose with loss of water adds 180 − 18 = 162 Da and gives product 1. Borohydride reduces its –CH=N– to –CH₂–NH–, which adds two hydrogens, for 164 Da in all. This amine linkage survives when the free sugar is removed. Without borohydride, product 1 would react with water and give back the original peptide.",
       "sources": [
         "os_org_24_6"
       ]

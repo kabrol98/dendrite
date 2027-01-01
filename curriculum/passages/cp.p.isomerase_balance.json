@@ -156,14 +156,14 @@
       "needs_passage": true,
       "prompt": "The run that started with S is repeated with twice as much enzyme. What is the percentage of P after 3 minutes, and what is it at the end?",
       "options": {
-        "a": "35% after 3 minutes, and 67% at the end",
+        "a": "18% after 3 minutes, and 20% at the end",
         "b": "70% after 3 minutes, and 80% at the end",
         "c": "70% after 3 minutes, and 90% at the end",
         "d": "35% after 3 minutes, and 80% at the end"
       },
       "key": "b",
       "hint": "How long did it take to reach each point with the original amount of enzyme? What does an enzyme leave unchanged?",
-      "explanation": "The rate in each direction is proportional to the enzyme, so with twice as much every point is reached in half the time. Figure 1 shows 70% at 6 minutes, which now comes at 3 minutes. The enzyme speeds the forward and reverse reactions equally and doesn't change their energies, so the mixture still settles at 80% P.",
+      "explanation": "The rate in each direction is proportional to the enzyme, so twice as much halves the time to reach any composition. Figure 1 shows 70% at 6 minutes, which now comes at 3 minutes. An enzyme lowers the energy barrier in both directions but leaves the free energy difference between S and P unchanged, so the mixture still settles at 80% P.",
       "sources": [
         "os_chem_13_3",
         "os_bio_6_5"
@@ -214,12 +214,12 @@
       "needs_passage": false,
       "prompt": "An enzyme interconverts isomers S and P. One run starts with only S and another with only P, and both settle at the same mixture. What does the second run add?",
       "options": {
-        "a": "It shows that the change from S to P also takes place slowly when no enzyme is present",
-        "b": "It shows that the mixture is a true equilibrium, and not just the point where the enzyme stopped working",
-        "c": "It shows that the total amount of S and P stays the same while the reaction is running",
-        "d": "It shows that the enzyme binds P more tightly than S, and so works better in reverse"
+        "a": "Evidence that S also turns slowly into P when there is no enzyme in the solution",
+        "b": "Evidence that the enzyme binds P more tightly than S, and so works better in reverse",
+        "c": "Evidence that the mixture is an equilibrium, not where the enzyme stopped working",
+        "d": "Evidence that the total amount of S and P stays the same while the reaction runs"
       },
-      "key": "b",
+      "key": "c",
       "hint": "If the enzyme had died early in both runs, where would each one have stopped?",
       "explanation": "If the enzyme had simply lost its activity, the run from S would have stopped with too little P and the run from P with too much. Two runs that meet at one composition from opposite sides are what equilibrium predicts. The second run says nothing direct about how tightly each isomer binds, and the reaction without enzyme needs its own control.",
       "sources": [

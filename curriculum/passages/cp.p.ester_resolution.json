@@ -154,7 +154,7 @@
       },
       "key": "d",
       "hint": "In which kinds of surroundings do enantiomers behave alike, and in which don't they?",
-      "explanation": "Enantiomers have the same bond strengths and the same solubility in an achiral liquid such as water. They differ only when they interact with something chiral. An enzyme is built from L amino acids, so its site is chiral, and each enantiomer forms a different complex with it. If S ester were being turned into R ester, the S line in Figure 1 would fall quickly too.",
+      "explanation": "Enantiomers have equal bond energies and equal solubility in achiral surroundings such as water. In the chiral active site of an enzyme they form different complexes, so the barriers to hydrolysis can differ. Turning S into R isn't needed, and wouldn't itself explain why the enzyme hydrolyzes R faster.",
       "sources": [
         "os_org_5_12"
       ]
@@ -202,18 +202,18 @@
       "topic": "stereochemistry",
       "subtopic": "Enantiomeric excess",
       "needs_passage": true,
-      "prompt": "What specific rotation is expected for the alcohol separated after 4 hours in the larger run?",
+      "prompt": "In the alcohol separated after 4 hours in the larger run, by how much does the share of R exceed the share of S?",
       "options": {
-        "a": "About −18°",
-        "b": "About −20°",
-        "c": "About −10°",
-        "d": "About +18°"
+        "a": "92%",
+        "b": "94%",
+        "c": "96%",
+        "d": "100%"
       },
       "key": "a",
       "hint": "How much of each ester had been turned into alcohol by then? Each gives the alcohol of its own configuration.",
-      "explanation": "By 4 hours, R ester had fallen from 50 to 3 and S ester from 50 to 48, so the alcohol is 47 parts R and 2 parts S. R exceeds S by 45 parts in 49, or 92%, which gives 0.92 × −20°, or about −18°. A value of −20° would need an enzyme that leaves the S ester completely alone, and Figure 1 shows that it doesn't.",
+      "explanation": "By 4 hours, R ester had fallen from 50 to 3 and S ester from 50 to 48, so the alcohol is 47 parts R and 2 parts S. R is 96% of it and S is 4%, a difference of 92%. The 94% is the part of the R ester that had reacted, 47 of 50. A difference of 100% would need an enzyme that leaves the S ester completely alone.",
       "sources": [
-        "os_org_5_3"
+        "os_org_5_8"
       ]
     }
   ]
