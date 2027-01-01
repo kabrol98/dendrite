@@ -731,6 +731,21 @@ import UIKit
         ] { #expect(throws: GapFault.self, "\(text)") { try reply(text) } }
     }
 
+    @Test func notKnowingWhetherTheStudentIsReadyIsNoClaim() async throws {
+        let (_, _, gaps) = try await weak()
+        let prompt = GapPrompt(material: try #require(gaps.material("enzymes")), style: .studyPartner)
+        func reply(_ text: String) throws -> String { try prompt.reply(String(decoding: MockProvider.json(["reply": text]), as: UTF8.self)) }
+        for text in [
+            "Focus on setting up the coefficient ratio correctly. I can’t tell yet whether you’re ready for the exam. You identified why you treated the rates as equal. Now practice converting between formation and disappearance rates without help.",
+            "I can’t tell yet whether you’re ready for the exam. Your next target is to use coefficient ratios consistently. Practice converting between formation and disappearance rates without treating them as equal.",
+            "I can't know if you've mastered this.",
+        ] { #expect(try reply(text) == text) }
+        for text in [
+            "You’re ready for the exam.", "I can’t tell yet whether you’re ready for the exam, but you’ve mastered this.", "I can't tell you more: you're ready for the exam.",
+            "I can’t tell whether others are, but you’re ready for your test.", "I don't know if you're ready for the exam. You have mastered rates.",
+        ] { #expect(throws: GapFault.self, "\(text)") { try reply(text) } }
+    }
+
     @Test func oneBadReplyIsAskedForAgainQuietly() async throws {
         let (_, _, gaps) = try await weak()
         tutor.script = [.text("nonsense")]
