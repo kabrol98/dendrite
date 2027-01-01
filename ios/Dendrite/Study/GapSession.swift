@@ -11,6 +11,8 @@ final class QuestionRun {
     private(set) var note: String?
     private(set) var ids: [String]
     private(set) var index: Int
+    /// She went on from the last one.
+    private var isOver = false
     /// Chosen and not checked yet.
     private(set) var picked: String?
     private let practice: PracticeModel
@@ -50,9 +52,12 @@ final class QuestionRun {
         (self.picked, note) = (nil, nil)
     }
 
+    /// The explanation of a checked one is on screen, perhaps since an earlier day.
+    func showedAnswers() { if !isOver, let question, answer != nil { practice.showedAnswers([question.id]) } }
+
     /// False once there are no more.
     func next() -> Bool {
-        guard answer != nil, !isLast else { return false }
+        guard answer != nil, !isLast else { isOver = answer != nil; return false }
         (index, picked, note) = (index + 1, nil, nil)
         onMove()
         return true
@@ -171,6 +176,8 @@ final class GapSession {
     private var isRecorded = false
     /// The page would show right answers that could not be recorded as seen, so it waits. `opened` tries again.
     var isHeldBack: Bool { !isRecorded && [.mixUp, .fix, .review].contains(place.step) }
+    /// Something else is on screen in place of the step, so nothing may act on it, by key either.
+    var isCovered: Bool { isGivingAway || isHeldBack }
     /// Changes when a reply is no longer wanted.
     @ObservationIgnored private var round = 0
     /// A timed section opened before the request went out. It is sent once she is back here.
@@ -363,7 +370,7 @@ final class GapSession {
 
     /// One request, and one more if the reply can't be used.
     private func ask(_ pending: Pending) {
-        guard !isWaiting, isCurrent, place.way == .tutor, place.sharing == nil, !isGivingAway, !practice.isInTimedSection else { return }
+        guard !isWaiting, isCurrent, place.way == .tutor, place.sharing == nil, !isCovered, !practice.isInTimedSection else { return }
         change { $0.pending = pending }
         (trouble, isWaiting) = (nil, true)
         round += 1
@@ -483,12 +490,15 @@ final class GapSession {
     func opened() {
         guard isCurrent, !isGivingAway, markSeen() else { return }
         if place.step == .mixUp, place.sharing == nil, place.opening == nil, place.pending == nil { ask(.opening) }
-        if place.step == .questions { settleQuestions() }
+        if place.step == .questions { settleQuestions(); showedAnswers() }
         if isPaused, !practice.isInTimedSection, let pending = place.pending { isPaused = false; ask(pending) }
     }
 
-    /// Her screen is still open on another day.
-    func showedAnswers() { if isCurrent, !isGivingAway { _ = markSeen() } }
+    /// Her screen is still open on another day. If that can't be saved, the page is held back from then on.
+    func showedAnswers() {
+        guard isCurrent, !isCovered else { return }
+        if place.step == .questions { if gaps?.blocking == nil { run?.showedAnswers() } } else { isRecorded = markSeen() }
+    }
 
     /// Records what the page shows, or what it is about to show. False if that could not be saved.
     private func markSeen(in step: Step? = nil, item: Int? = nil) -> Bool {

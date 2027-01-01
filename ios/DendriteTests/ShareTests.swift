@@ -53,6 +53,22 @@ import Testing
         return rows
     }
 
+    /// The same rule as for her score, for a structure and a lesson's question.
+    @Test func aRightAnswerJustAfterSeeingItSaysSo() async throws {
+        let models = try launch(), study = models.practice.study, session = topicSession(study, .code), id = try #require(session.card).id
+        let isSaved = study.discuss([id, "lesson.question"])
+        #expect(isSaved)
+        session.answer()
+        study.record(Attempt(itemID: "lesson.question", skill: "recall", format: "choice", response: .answered(optionID: "a", isCorrect: true, assistance: .none)), topicID: "enzymes")
+        study.record(Attempt(itemID: "lesson.question", skill: "recall", format: "choice", response: .answered(optionID: "b", isCorrect: false, assistance: .none)), topicID: "enzymes")
+        clock.advance(days: 1)
+        study.record(Attempt(itemID: "lesson.question", skill: "recall", format: "choice", response: .answered(optionID: "a", isCorrect: true, assistance: .none)), topicID: "enzymes")
+        let answers = try await loaded(models).progress.answers
+        let kinds = answers.map(\.kind.rawValue), results = answers.map(\.result.rawValue)
+        #expect(kinds == ["structureCard", "lessonQuestion", "lessonQuestion", "lessonQuestion"])
+        #expect(results == ["rightAfterSeeingIt", "rightAfterSeeingIt", "wrong", "right"])
+    }
+
     /// Some of everything, as a student would make it.
     private func study(_ models: ScreenModels) throws {
         let study = models.practice.study

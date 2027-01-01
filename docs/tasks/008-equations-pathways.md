@@ -55,7 +55,7 @@ No new table. One setting, `drills.missed`, says [which problem or order she las
 | `enzyme` | The step and its reaction, what she typed, and the enzyme |
 | `control` | The step with its enzyme and reaction, and its controls |
 
-A saved answer doesn't say which problem or order it was for. Counting the answers before it can be wrong, because one card can wait in two sessions. So each miss also saves that number with a fingerprint of the text, in the setting `drills.missed`, for the latest miss of each card. Without it, as for misses from before this was added, or when an update has changed a word since, the problem or order is left out.
+A saved answer doesn't say which problem or order it was for. Counting the answers before it can be wrong, because one card can wait in two sessions. So each miss also saves that number with a fingerprint of the text, in the setting `drills.missed`, for the latest miss of each card. Without it, as for misses from before this was added, when an update has changed a word since, or when a damaged backup holds a number the card can't have had, the problem or order is left out.
 
 ## Checks
 

@@ -112,6 +112,11 @@ func loadEquations() throws -> EquationDeck { try EquationDeck(curriculumFile("e
         #expect(pairs.count > 50 && !pairs.contains([100, 2]) && !pairs.contains([60, 2]))
     }
 
+    /// A damaged backup can hold any count, also in a session that is open.
+    @Test func anyCountGivesAProblem() throws {
+        for equation in deck.equations { for number in [Int.max, .max - 1, .min, -1] { #expect(!deck.problem(for: equation, number: number).givens.isEmpty) } }
+    }
+
     /// Fixed on purpose. If this fails, an update would change the problem a student has open.
     @Test func aCardShowsTheSameProblemUntilItIsAnswered() throws {
         let equation = try #require(deck.equation("eq.ohm")), again = try loadEquations()

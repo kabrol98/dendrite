@@ -150,7 +150,7 @@ extension SharedProgress {
                 let result: Answer.Result = switch attempt.response {
                 case .skipped: .skipped
                 case .revealed: .answerShown
-                case .answered(_, let isCorrect, let help): !isCorrect ? .wrong : help == .none ? .right : .rightWithHelp
+                case .answered(_, let isCorrect, let help): !isCorrect ? .wrong : help != .none ? .rightWithHelp : attempt.isAfterSeeing(records.discussed, at: observation.occurred) ? .rightAfterSeeingIt : .right
                 }
                 if let id = attempt.cardID {
                     if let card = records.cards.card(id) { add(observation.occurred, .structureCard, topic(observation.topicID), card.id, result) }
@@ -163,7 +163,7 @@ extension SharedProgress {
             days.insert(review.moment.localDay)
             guard let card = records.cards.card(review.cardID), schedule?.has(.flagged, card.id) != true else { continue }
             let result: Answer.Result = switch review.response {
-            case .typed(_, let isRight): isRight ? .right : .wrong
+            case .typed(_, let isRight): !isRight ? .wrong : schedule?.isAfterSeeing(review) == true ? .rightAfterSeeingIt : .right
             case .shown: .answerShown
             case .rated(let grade): rated(grade)
             case .claimed: .saidItWasRight

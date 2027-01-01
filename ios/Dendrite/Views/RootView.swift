@@ -176,7 +176,11 @@ struct RootView: View {
             topUps.run()
         }
         // Session time stops under Profile and the other sheets.
-        .onChange(of: navigation.sheet != nil) { _, isCovered in practice.isCovered = isCovered }
+        .onChange(of: navigation.sheet != nil) { _, isCovered in
+            practice.isCovered = isCovered
+            // A question can also be opened a day after it was answered.
+            if isCovered { showedOvernight() }
+        }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { practice.pause(); timed.pause(); return }
             timed.tick()
@@ -226,8 +230,12 @@ struct RootView: View {
         case .passage: models.passages.showedAnswers()
         case .timed: timed.showedAnswers()
         case .gap: models.gaps.session?.showedAnswers()
+        case .gapStart: models.gaps.showedAnswers()
+        case .gapCheck: models.gaps.checking?.showedAnswers()
         default: break
         }
+        // Over whichever page it was opened from.
+        if case .question(let answered) = navigation.sheet { practice.showedAnswers([answered.content.id]) }
     }
 
     private func refreshCards() {

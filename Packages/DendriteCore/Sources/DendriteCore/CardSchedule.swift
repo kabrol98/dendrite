@@ -179,7 +179,7 @@ public struct CardSchedule: Sendable {
 
     /// A right answer to a card she had just gone over. It proves nothing, so it earns nothing here and the card's review stays as it
     /// was. Only a first answer starts the reviews all the same, or the card would never come back.
-    private func isAfterSeeing(_ answer: FactReview) -> Bool {
+    public func isAfterSeeing(_ answer: FactReview) -> Bool {
         answer.review.outcome == .success && isHeld(answer.cardID, at: answer.moment)
     }
 

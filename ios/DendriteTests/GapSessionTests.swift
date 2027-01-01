@@ -536,6 +536,7 @@ import UIKit
         let session = try await start(again.gaps)
         try again.study.store.setMark(.flagged, card.id, clock.now)
         let after = try await launch(cards: true).gaps, open = try #require(after.open), sent = tutor.prompts.count
+        open.opened()
         open.answer("I guessed")
         await open.task?.value
         #expect(tutor.prompts.count == sent && open.place.sharing == .removed && !open.material.missed.contains { $0.isCard })
@@ -556,6 +557,7 @@ import UIKit
         let open = try #require(try await launch().gaps.open)
         _ = open
         let relaunched = try await launch().gaps, again = try #require(relaunched.open)
+        again.opened()
         again.answer("I guessed")
         await again.task?.value
         #expect(tutor.prompts.count == sent + 1 && again.place.sharing == .changed && again.material.missed[0] == first)
@@ -1016,6 +1018,7 @@ import UIKit
 
         let gaps = try await launch().gaps
         again = try #require(gaps.open)
+        again.opened()
         again.isNotSure()
         await again.task?.value
         again.nextIdea(); again.nextIdea()

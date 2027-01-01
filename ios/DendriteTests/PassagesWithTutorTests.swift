@@ -409,6 +409,90 @@ import UIKit
         #expect(wasSeenToday(s, item.id))
     }
 
+    /// "See exactly what's sent" holds the right answers.
+    @Test func whatIsSentLeftOpenOvernightIsSeenTheNextDayToo() throws {
+        let s = try launch(), gaps = s.models.gaps, navigation = Navigation(), window = try show(s, navigation)
+        defer { window.isHidden = true }
+        try answer(s, "enzymes", [false, false, false, false, false])
+        navigation.openGapStart("enzymes")
+        settle(window)
+        let material = try #require(gaps.material("enzymes")), ids = material.missed.map(\.id), isShown = gaps.shown(material) != nil
+        func state() -> (seen: Int, due: Int) { (ids.count { wasSeenToday(s, $0) }, s.practice.dueCount) }
+        passMidnight(window)
+        let open = state()
+        #expect(isShown && ids.count == 5 && open == (5, 0))
+        // Closed, it isn't on screen any more.
+        gaps.closedShown()
+        passMidnight(window)
+        let closed = state()
+        #expect(closed == (0, 5))
+    }
+
+    /// A few new questions to see whether there is a gap. Each keeps its explanation on screen until she goes on.
+    @Test func aCheckedNewQuestionLeftOpenIsSeenTheNextDayToo() throws {
+        let s = try launch(), gaps = s.models.gaps, navigation = Navigation(), window = try show(s, navigation)
+        defer { window.isHidden = true }
+        // The demo has five sums for each topic, so two are still new.
+        try answer(s, "enzymes", [false, false, false])
+        navigation.open(GapModel.Offer(kind: .check, standing: try #require(gaps.standing("enzymes")), newQuestions: 2))
+        settle(window)
+        let run = try #require(gaps.checking), ids = run.ids
+        func seen(_ id: String) -> Bool { passMidnight(window); return wasSeenToday(s, id) }
+        func check() { if let content = run.question?.content { run.pick(wrong(content)); run.check(); settle(window) } }
+        let unanswered = seen(ids[0])
+        #expect(ids.count == 2 && !unanswered, "nothing was shown yet")
+        check()
+        let checked = seen(ids[0])
+        #expect(checked)
+        _ = run.next()
+        settle(window)
+        let gone = seen(ids[0])
+        #expect(!gone)
+        check()
+        let last = seen(ids[1])
+        #expect(last)
+        // Her results don't show it.
+        _ = run.next()
+        settle(window)
+        let over = seen(ids[1])
+        #expect(!over)
+    }
+
+    @Test func aCheckedQuestionInWorkOnAGapIsSeenTheNextDayToo() throws {
+        let s = try launch(), gaps = s.models.gaps, navigation = Navigation(), window = try show(s, navigation)
+        defer { window.isHidden = true }
+        try answer(s, "enzymes", [false, false, false])
+        let material = try #require(gaps.material("enzymes")), isStarted = gaps.start(material, .alone)
+        let session = try #require(gaps.session)
+        func open() { navigation.openGapStart("enzymes"); navigation.startGap(); settle(window) }
+        open()
+        for _ in material.missed { session.nextItem() }
+        let run = try #require(session.run), question = try #require(run.question)
+        func seen(midnight: Bool = true) -> Bool { if midnight { passMidnight(window) } else { settle(window) }; return wasSeenToday(s, question.id) }
+        let unanswered = seen()
+        #expect(isStarted && !unanswered)
+        run.pick(wrong(question.content))
+        run.check()
+        settle(window)
+        let checked = seen(), isDue = s.practice.bank.reviews(at: clock.now).contains { $0.question.id == question.id && $0.isDue }
+        #expect(checked && !isDue)
+        // Away from the page over midnight, and back to it the next day.
+        navigation.destination = .progress
+        settle(window)
+        let away = seen()
+        open()
+        let back = seen(midnight: false)
+        #expect(!away && back)
+        // At the end its explanation opens over the page.
+        session.nextQuestion()
+        if let next = run.question, run.answer == nil { run.pick(wrong(next.content)); run.check() }
+        session.nextQuestion()
+        let isOver = session.place.step == .end, missed = try #require(run.wrong.first { $0.content.id == question.id }), closed = seen()
+        navigation.sheet = .question(missed)
+        let opened = seen(midnight: false), overnight = seen()
+        #expect(isOver && !closed && opened && overnight)
+    }
+
     /// Missed after midnight in New York, which is still the day before in Los Angeles. What she reads there the next morning is a new day's.
     @Test func travelDoesNotHideThatADayPassed() throws {
         let s = try launch()
