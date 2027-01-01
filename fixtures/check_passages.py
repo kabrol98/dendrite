@@ -26,7 +26,7 @@ BLOCKS = {"text": {"kind", "text"}, "table": {"kind", "label", "caption", "colum
 AXIS = {"label", "unit", "scale"}
 MAX_WORDS = {"BB": 400, "CP": 400, "PS": 450}
 MARKUP = re.compile(r"\*\*|`|\$[^$\n]*[\\^_][^$\n]*\$|\\[A-Za-z(\[]|[_^]\{|</?[a-z]+>|^\s*(#+|[-*•])\s|\w\^|->|<=|>=|\+/-", re.M)
-COLOR = re.compile(r"\b(red|orange|yellow|green|blue|purple|pink|black|gr[ae]y|white|dark|light|shaded)\s+(line|curve|bar|point|dot|series)s?\b", re.I)
+COLOR = re.compile(r"\b(red|orange|yellow|green|blue|purple|pink|black|gr[ae]y)\s+(line|curve|bar|point|dot|series)s?\b", re.I)
 EXHIBIT = re.compile(r"\b(Figure|Table)(s?) (\d+)((?:(?:,| and| or|, and|, or) \d+)*)")
 OTHER_QUESTION = re.compile(r"\b(previous|preceding|last|next|earlier) question\b|\bquestion \d", re.I)
 NUMBER = re.compile(r"([−-]?\d[\d,]*(?:\.\d+)?)(.*)", re.S)
