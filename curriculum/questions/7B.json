@@ -72,6 +72,11 @@
       "id": "os_soc_21_1",
       "title": "Introduction to Sociology 3e, 21.1 Collective Behavior",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/21-1-collective-behavior"
+    },
+    {
+      "id": "os_psy_12_6",
+      "title": "Psychology 2e, 12.6 Aggression",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-6-aggression"
     }
   ],
   "questions": [
@@ -796,6 +801,366 @@
       "explanation": "Societies have age norms: shared expectations about when people should finish school, leave home or start a family. The same life can look late by one set of norms and ordinary by another. Nothing suggests that the two people differ in biology, and socialization continues all through life in every society.",
       "sources": [
         "os_soc_5_4"
+      ]
+    },
+    {
+      "id": "7b.q.pair_or_alone",
+      "topic": "social_influence",
+      "subtopic": "The bystander effect",
+      "prompt": "Someone drops a heavy bag of shopping. A witness who is alone helps 60% of the time. When there are two witnesses, each one helps 50% of the time, whatever the other does. What do these figures show?",
+      "options": {
+        "a": "Each witness is less likely to help in a pair, but the person is more likely to get help",
+        "b": "Each witness is as likely to help in a pair, and the person is more likely to get help",
+        "c": "Each witness is less likely to help in a pair, and the person is less likely to get help",
+        "d": "Each witness is more likely to help in a pair, but the person is less likely to get help"
+      },
+      "key": "a",
+      "hint": "Answer two questions. How did one witness change? And how often do both witnesses in a pair fail to help?",
+      "explanation": "The chance that one witness helps drops from 60% to 50%, as the bystander effect predicts. Both witnesses in a pair fail to help 0.5 × 0.5 = 25% of the time, so the person gets help 75% of the time. The effect is about what each witness does. It doesn't always leave the person worse off, though a larger drop could have.",
+      "sources": [
+        "os_psy_12_6"
+      ]
+    },
+    {
+      "id": "7b.q.blurry_and_sharp_photos",
+      "topic": "social_influence",
+      "subtopic": "Reasons for conforming",
+      "prompt": "People count the birds in photos after hearing a group give the same wrong number. With blurry photos, 60% copy the group in public and 50% do in private. With sharp photos, 35% copy it in public and 5% do in private. Which reading fits best?",
+      "options": {
+        "a": "With both kinds of photo they mostly want to fit in, because public copying is higher",
+        "b": "With blurry photos they mostly want to fit in; with sharp ones they mostly trust the group",
+        "c": "With both kinds of photo they mostly trust the group, because the group was unanimous",
+        "d": "With blurry photos they mostly trust the group; with sharp ones they mostly want to fit in"
+      },
+      "key": "d",
+      "hint": "For each kind of photo, ask how much of the copying is left when nobody else can see the answer.",
+      "explanation": "With blurry photos, most of the copying survives in private, so people seem to accept the group's number as information. With sharp photos, it almost vanishes in private, so most of it was for show, to fit in. Public copying is higher for both kinds, but the size of the drop is what separates the two reasons.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "7b.q.rowing_machine_total",
+      "topic": "social_influence",
+      "subtopic": "Social loafing",
+      "prompt": "On a special machine, one rower pulls with a force of 100 units. Six people rowing together pull with 420, not 600. This might be social loafing, or the six might simply get in each other's way. Which result would show that loafing plays a part?",
+      "options": {
+        "a": "A person who rows alone, but thinks that five others are rowing too, pulls with 80",
+        "b": "Six people who have practiced together pull with a total of 500",
+        "c": "A person who rows alone, and knows that they are alone, pulls with 100 once more",
+        "d": "Twelve people rowing together pull with a total of 700"
+      },
+      "key": "a",
+      "hint": "Find a test in which nobody can be in the way, yet the rower believes that their effort is pooled.",
+      "explanation": "A person who rows alone can't be hindered by anyone. If they pull less only because they think that others are sharing the work, the drop must come from effort. Improvement with practice fits better teamwork. A still lower pull per person with twelve could come from either cause, because both loafing and crowding grow with the size of the group.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "7b.q.inspectors_by_coin_toss",
+      "topic": "social_influence",
+      "subtopic": "Situation and character",
+      "prompt": "For a week-long study, a coin toss makes each of 200 volunteers either an “inspector” or a “packer”. By day 4, most inspectors are giving needless orders and mocking the packers. Why does the coin toss matter to the claim that the role caused this?",
+      "options": {
+        "a": "It means that the volunteers stand for people in general",
+        "b": "It makes it unlikely that the inspectors were harsher people to begin with",
+        "c": "It makes it certain that the inspectors were kinder than the packers at first",
+        "d": "It shows that the inspectors were obeying orders from the researchers"
+      },
+      "key": "b",
+      "hint": "Suppose volunteers had chosen their own roles. What other explanation would there be for the harsh inspectors?",
+      "explanation": "With so many people assigned by chance, harsh and gentle people should be spread about evenly over the two roles. A large difference that appears later then points to the situation. If people had chosen, harsh ones might have picked the job of inspector. Random assignment doesn't make volunteers typical of everyone. That depends on how they were recruited.",
+      "sources": [
+        "os_psy_12_1"
+      ]
+    },
+    {
+      "id": "7b.q.insults_by_setting",
+      "topic": "social_influence",
+      "subtopic": "Deindividuation",
+      "prompt": "A game site counts insulting messages per 100. It's 4 when players use their real names one-to-one, 5 when they use real names in a large team chat, 6 when they use nicknames one-to-one, and 19 when they use nicknames in a large team chat. Which conclusion fits deindividuation best?",
+      "options": {
+        "a": "Insults rise sharply whenever players are in a crowd, unidentified or not",
+        "b": "Insults rise sharply whenever players are unidentified, with or without a crowd",
+        "c": "Insults rise sharply when players are both unidentified and part of a crowd",
+        "d": "Insults rise because players in a team chat copy the real names of others"
+      },
+      "key": "c",
+      "hint": "Look at each condition alone first, and then at the two together. Where is the big jump?",
+      "explanation": "A nickname alone adds 2 insults and a crowd alone adds 1, but together they add 15. Deindividuation is about feeling anonymous and less accountable when among others, so it needs both parts. Blaming nicknames alone, or the crowd alone, doesn't fit the small rises seen when only one of them is present.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "7b.q.town_average_hides_it",
+      "topic": "group_decisions",
+      "subtopic": "Group polarization",
+      "prompt": "On a scale from −5 (against) to +5 (for), half of a town rates a new stadium +2 and the other half rates it −2. For a year, people discuss it only with those who already agree with them. What will most likely happen to the town's average rating and to the strength of the typical view?",
+      "options": {
+        "a": "The average falls toward −4, and the typical view grows weaker",
+        "b": "The average stays near 0, and the typical view grows stronger",
+        "c": "The average stays near 0, and the typical view grows weaker",
+        "d": "The average rises toward +4, and the typical view grows stronger"
+      },
+      "key": "b",
+      "hint": "Work out what happens inside each half first. Then average the two halves.",
+      "explanation": "Talk among people who agree pushes each half further the way it already leans, perhaps to +4 and −4. Those two still average 0. So an average that doesn't move can hide a town that is splitting apart. Views would grow weaker only if the two sides heard each other out and met in the middle.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "7b.q.two_jury_rooms",
+      "topic": "group_decisions",
+      "subtopic": "Group polarization",
+      "prompt": "Members of two groups rate a proposal from −5 to +5 before and after discussion. Group 1's ratings go from 1, 2, 2 and 3 to 2, 2, 2 and 2. Group 2's go from 1, 2, 2 and 3 to 3, 4, 4 and 5. What happened in each group?",
+      "options": {
+        "a": "Group 1 moved to its own average; group 2 became polarized",
+        "b": "Neither group became polarized, because nobody changed sides",
+        "c": "Both groups became polarized, because both had a shared view",
+        "d": "Group 1 became polarized; group 2 moved to its own average"
+      },
+      "key": "a",
+      "hint": "Compare each group's average before and after, as well as how spread out its members are.",
+      "explanation": "Both groups started with an average of 2. Group 1 still averages 2, and only the odd ones out moved, which looks like conformity. Group 2's average rose to 4, in the direction that it already leaned, and that is polarization. Polarization doesn't need anyone to change sides. It makes an existing lean stronger.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "7b.q.it_worked_out_fine",
+      "topic": "group_decisions",
+      "subtopic": "Recognizing groupthink",
+      "prompt": "A close team approves a risky launch. Three engineers doubt it but say nothing, because the director has praised the plan and nobody wants a row. The launch goes perfectly. The director says, “So much for groupthink.” What is the best reply?",
+      "options": {
+        "a": "Groupthink was avoided, because nobody spoke against the plan at the meeting",
+        "b": "Groupthink requires a leader who hides their opinion, and this director didn't",
+        "c": "Groupthink was avoided, because a poor decision would have led to a poor result",
+        "d": "Groupthink describes how the team decided, and a lucky result doesn't change that"
+      },
+      "key": "d",
+      "hint": "Is groupthink a name for a bad outcome or for something that goes wrong earlier?",
+      "explanation": "Groupthink happens when members hold back their doubts to keep the group in agreement. That happened here, whatever came of it. A bad process makes a bad result more likely, not certain. The silence at the meeting is a sign of the problem and not proof of agreement, and a director who states an opinion early makes groupthink more likely.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "7b.q.all_night_opening",
+      "topic": "group_decisions",
+      "subtopic": "Social traps",
+      "prompt": "Two cafés on one street share the same customers. When one begins to open all night, the other does too, so as not to lose business. Neither now sells more in total than before, and both pay more for staff. Each would like to stop but fears that the other won't. Which change would be most likely to free them both?",
+      "options": {
+        "a": "A promise by one owner to close early, whatever the other does",
+        "b": "A prize for whichever café sells the most after midnight",
+        "c": "A report that shows each owner how much the nights are costing",
+        "d": "A rule, binding on both, that sets the same closing time"
+      },
+      "key": "d",
+      "hint": "The owners already know that they are worse off. What keeps each one from stopping first?",
+      "explanation": "This is a social trap: each café's sensible reply to the other leaves both worse off. Each is afraid to stop alone, so a change that makes both stop together removes the reason to go on. Showing them the costs adds little, because they know. Closing early alone hands customers to the rival, and a prize makes the race worse.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "7b.q.targets_and_votes",
+      "topic": "group_decisions",
+      "subtopic": "Leadership styles and goals",
+      "prompt": "The head of a charity thinks mostly about deadlines, budgets and how many meals are delivered. She seldom asks how the volunteers are feeling. But no plan goes ahead until they have discussed it and voted. How would a sociologist describe her leadership?",
+      "options": {
+        "a": "An expressive function with a democratic style",
+        "b": "An instrumental function with an authoritarian style",
+        "c": "An instrumental function with a democratic style",
+        "d": "An expressive function with a laissez-faire style"
+      },
+      "key": "c",
+      "hint": "Separate two questions: what is she trying to achieve, and who makes the decisions?",
+      "explanation": "Function is about the leader's main goal. She aims at getting tasks done, which is instrumental, and not at support and feelings, which would be expressive. Style is about how decisions are made, and a discussion and vote is democratic. Instrumental leaders are often authoritarian, which makes that pair tempting, but the two don't have to go together.",
+      "sources": [
+        "os_soc_6_2"
+      ]
+    },
+    {
+      "id": "7b.q.letter_or_court",
+      "topic": "norms_and_deviance",
+      "subtopic": "Labeling theory",
+      "prompt": "For teenagers caught shoplifting for the first time, a city's police use a coin toss to choose between a private warning and a public court case. Two years later, 24% of those who were warned and 41% of those who went to court have been caught again. Which theory of deviance does this support most directly?",
+      "options": {
+        "a": "Differential association, because those who went to court had more lawbreaking friends",
+        "b": "Labeling theory, because being marked as an offender seems to lead to more offending",
+        "c": "Strain theory, because those who went to court had fewer honest ways to earn money",
+        "d": "Control theory, because those who were warned had stronger ties to school and family"
+      },
+      "key": "b",
+      "hint": "What did the coin toss make alike in the two groups, and what was left to differ?",
+      "explanation": "With a coin toss, the two groups should have started out with similar friends, family ties and prospects. What differed was the official, public reaction. More offending after a stronger reaction is what labeling theory predicts: people treated as offenders may come to act as offenders. Ties, friends or prospects could explain it only if the groups had differed in them from the start.",
+      "sources": [
+        "os_soc_7_2"
+      ]
+    },
+    {
+      "id": "7b.q.town_after_the_theft",
+      "topic": "norms_and_deviance",
+      "subtopic": "Durkheim's view of deviance",
+      "prompt": "After a thief is caught and sentenced, people in a small town talk about little else. Many say that they had taken honesty for granted, and now feel more strongly that stealing is wrong. Which claim of Durkheim's does this illustrate?",
+      "options": {
+        "a": "Deviance comes from people who lack ties to their society",
+        "b": "Punishing deviance turns a person into a lifelong offender",
+        "c": "Punishing deviance can strengthen the norm that was broken",
+        "d": "Deviance is a sign that a society is about to fall apart"
+      },
+      "key": "c",
+      "hint": "Look at the effect on everyone else in the town, not on the thief.",
+      "explanation": "Durkheim argued that deviance has uses for a society. Punishing it reminds people of the norms that they share, as the talk in this town shows. Seeing deviance only as a sign of decay is the common view that he disagreed with. Weak ties belong to control theory, and the effect on the offender belongs to labeling theory.",
+      "sources": [
+        "os_soc_7_2"
+      ]
+    },
+    {
+      "id": "7b.q.glares_then_fines",
+      "topic": "norms_and_deviance",
+      "subtopic": "Types of sanctions",
+      "prompt": "In a park, people used to glare at anyone who let their dog run loose. Now the city fines those owners instead, and it also gives a yearly award to the most considerate dog owner. What kinds of sanction are the fine and the award?",
+      "options": {
+        "a": "The fine is formal and negative, and the award isn't a sanction at all",
+        "b": "The fine is informal and negative, and the award is formal and positive",
+        "c": "The fine is formal and negative, and the award is formal and positive",
+        "d": "The fine is formal and negative, and the award is informal and positive"
+      },
+      "key": "c",
+      "hint": "For each one, ask who gives it, and whether it rewards or punishes.",
+      "explanation": "Both come officially from the city, so both are formal. The fine punishes, so it is negative, and the award rewards, so it is positive. Rewards that support a norm count as sanctions too. The old glares were the informal kind: a negative reaction from ordinary people, face to face.",
+      "sources": [
+        "os_soc_7_1"
+      ]
+    },
+    {
+      "id": "7b.q.four_replies_to_strain",
+      "topic": "norms_and_deviance",
+      "subtopic": "Merton's strain theory",
+      "prompt": "In a town where a big house is the mark of success, nobody in one family can find well-paid work. The older brother sells fake tickets to pay for a big house. The younger brother says that houses don't matter, moves with friends to shared land, and campaigns for everyone to live that way. In Merton's terms, which responses are these?",
+      "options": {
+        "a": "The older brother shows retreatism, and the younger shows rebellion",
+        "b": "The older brother shows rebellion, and the younger shows innovation",
+        "c": "The older brother shows innovation, and the younger shows ritualism",
+        "d": "The older brother shows innovation, and the younger shows rebellion"
+      },
+      "key": "d",
+      "hint": "For each brother, ask whether he still wants the town's goal and whether he has put a new one in its place.",
+      "explanation": "The older brother keeps the goal, a big house, but reaches for it by dishonest means, which is innovation. The younger one rejects both the goal and the usual way of life, and promotes new ones instead, which is rebellion. In retreatism a person drops both without trying to replace them. In ritualism a person gives up on the goal but keeps following the rules.",
+      "sources": [
+        "os_soc_7_2"
+      ]
+    },
+    {
+      "id": "7b.q.angry_but_calm_square",
+      "topic": "norms_and_deviance",
+      "subtopic": "Explaining crowd behavior",
+      "prompt": "For months, people in a city have been angry about water cuts. They blame one company, and a large open square lies in front of its office. Yet no protest takes place. Then a child falls ill from bad water, and within a day thousands fill the square. In Smelser's value-added theory, what did the child's illness provide?",
+      "options": {
+        "a": "The precipitating factor, which set things off once other conditions were met",
+        "b": "The structural strain, because people's expectations were not being met until then",
+        "c": "Social control, because it decided how the protest would come to an end",
+        "d": "The generalized belief, because people had nobody to blame until then"
+      },
+      "key": "a",
+      "hint": "Check which conditions were already there during the quiet months. What was new?",
+      "explanation": "The open square, the unmet need for water and the shared blame were all in place before, and they weren't enough. The illness was a dramatic event that set off action, which Smelser called a precipitating factor. Strain and a shared belief are tempting because they matter too, but the story says that both were months old.",
+      "sources": [
+        "os_soc_21_1"
+      ]
+    },
+    {
+      "id": "7b.q.i_am_behind_the_curtain",
+      "topic": "socialization",
+      "subtopic": "Mead's stages",
+      "prompt": "A child of 4 loves to dress up and act out being a doctor. In hide-and-seek, the same child shouts “I'm behind the curtain!” while another child is searching. According to Mead, what can this child not do yet?",
+      "options": {
+        "a": "Copy the actions of the people around them without understanding",
+        "b": "Pretend to be one other person and act as that person would",
+        "c": "Learn anything about roles until they know what society expects",
+        "d": "Keep in mind several roles at once and how they fit together"
+      },
+      "key": "d",
+      "hint": "The child can already take on one role. What does hiding well require that playing doctor doesn't?",
+      "explanation": "Acting as a doctor shows that the child has reached the play stage, when children take on one role at a time. Hiding well means thinking about the seeker's part while playing your own. Mead placed that in the game stage, when children learn how several roles work together. The generalized other, or what society expects, comes later still and isn't needed for a game.",
+      "sources": [
+        "os_soc_5_1"
+      ]
+    },
+    {
+      "id": "7b.q.before_and_after_the_change",
+      "topic": "socialization",
+      "subtopic": "Anticipatory socialization and resocialization",
+      "prompt": "Ama will start work as a judge in a year. She already sits in on trials and practices speaking formally. Ben has just moved from a strict boarding school to shared student housing, and he must stop waiting for bells and permission. Which processes are these?",
+      "options": {
+        "a": "Ama: anticipatory socialization; Ben: resocialization",
+        "b": "Both: anticipatory socialization, because both face a new role",
+        "c": "Both: resocialization, because both have to learn new norms",
+        "d": "Ama: resocialization; Ben: anticipatory socialization"
+      },
+      "key": "a",
+      "hint": "Ask whether each person is rehearsing something still to come or dropping something that no longer works.",
+      "explanation": "Ama is preparing for a role that she doesn't have yet, which is anticipatory socialization. Ben is already in his new setting, and habits that suited the old one have to go, which is resocialization. Both are learning new norms, but only Ben has to remove old ones. Both processes can happen in adults, because socialization doesn't stop when childhood does.",
+      "sources": [
+        "os_soc_5_4"
+      ]
+    },
+    {
+      "id": "7b.q.toy_shop_glances",
+      "topic": "socialization",
+      "subtopic": "Theoretical views of socialization",
+      "prompt": "Three sociologists study how children learn what is “for boys” and “for girls”. The first asks how shared roles help a society to run smoothly. The second asks which groups gain from the roles. The third sits in a toy shop and notes each smile, frown and word when a child picks up a toy. Which perspective does the third one take?",
+      "options": {
+        "a": "Functionalism, which looks at how each part supports the whole society",
+        "b": "Conflict theory, which looks at who gains from unequal arrangements",
+        "c": "Symbolic interactionism, which looks at meaning in everyday exchanges",
+        "d": "Structural analysis, which looks at a whole society's laws and customs"
+      },
+      "key": "c",
+      "hint": "Compare the scale at which each sociologist works: a whole society, or people face to face?",
+      "explanation": "The third sociologist studies how meaning is passed on in small, face-to-face moments, such as a frown at a toy. That is the interactionist approach. The first question is a functionalist one, and the second belongs to conflict theory. All three can study the same topic. What differs is the question that each of them asks about it.",
+      "sources": [
+        "os_soc_5_2"
+      ]
+    },
+    {
+      "id": "7b.q.both_up_at_five",
+      "topic": "socialization",
+      "subtopic": "Nature and nurture",
+      "prompt": "Identical twins raised apart both get up at five every morning and can't stand lateness. A newspaper says that this proves the habit is genetic. Which finding would weaken the newspaper's claim the most?",
+      "options": {
+        "a": "The twins had never met or spoken before the study",
+        "b": "Both adoptive families were farmers who got up at five",
+        "c": "One of the twins gets up at six on days off from work",
+        "d": "Both twins have the same blood type and eye color"
+      },
+      "key": "b",
+      "hint": "Twins raised apart share their genes. What else would they have to share for the newspaper to be wrong?",
+      "explanation": "Being raised apart helps only if the two homes were different. If both families got up at five, each twin may have learned the habit at home. The same blood type only confirms that the twins are identical. That they had never met rules out copying each other, which supports the newspaper's claim.",
+      "sources": [
+        "os_soc_5_2"
+      ]
+    },
+    {
+      "id": "7b.q.same_books_two_schools",
+      "topic": "socialization",
+      "subtopic": "The hidden curriculum",
+      "prompt": "Two schools use the same books, teach the same lessons and get the same test scores. At school 1, bells mark each period and pupils line up in silence. At school 2, pupils plan their day in groups. Years later, people from school 1 wait to be told what to do at work, while people from school 2 tend to ask coworkers what they think. If the schools caused this, what taught it?",
+      "options": {
+        "a": "The peer groups, because pupils at both schools were the same age",
+        "b": "The hidden curriculum, because only the daily routines differed",
+        "c": "The families, because children learn the most important norms at home",
+        "d": "The formal curriculum, because both schools taught it equally well"
+      },
+      "key": "b",
+      "hint": "List what was the same at the two schools. What is left that could teach different habits?",
+      "explanation": "The lessons and test scores matched, so the planned content can't explain a difference. What differed was the informal training in following rules or working together, which sociologists call the hidden curriculum. Families do teach norms, but the question supposes that the schools made the difference. Pupils of the same age were found at both schools, so age can't explain it either.",
+      "sources": [
+        "os_soc_5_3"
       ]
     }
   ]
