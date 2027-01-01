@@ -1,0 +1,594 @@
+{
+  "schema_version": 1,
+  "category": "3B",
+  "topics": {
+    "circulatory_system": [
+      {
+        "id": "vessel_flow",
+        "name": "Vessel width, flow and speed",
+        "mix_up": "Thinks blood must move fastest in the narrowest vessels"
+      },
+      {
+        "id": "capillary_exchange",
+        "name": "Fluid exchange at capillaries",
+        "mix_up": "Thinks fluid only leaves capillaries and none returns"
+      },
+      {
+        "id": "heart_signal",
+        "name": "The heart's electrical signal",
+        "mix_up": "Thinks nerves must start each heartbeat"
+      },
+      {
+        "id": "filling_and_pumping",
+        "name": "Filling, valves and pumping",
+        "mix_up": "Thinks a faster heart always pumps more blood each minute"
+      },
+      {
+        "id": "oxygen_on_hemoglobin",
+        "name": "Oxygen carried by hemoglobin",
+        "mix_up": "Thinks normal oxygen saturation means the blood carries enough oxygen"
+      },
+      {
+        "id": "carbon_dioxide",
+        "name": "Carbon dioxide in the blood",
+        "mix_up": "Thinks most CO₂ rides on hemoglobin, as oxygen does"
+      },
+      {
+        "id": "clotting",
+        "name": "How blood clots",
+        "mix_up": "Thinks platelets alone make a lasting clot"
+      },
+      {
+        "id": "blood_types",
+        "name": "Blood types and antibodies",
+        "mix_up": "Thinks people with type O blood can receive any type"
+      }
+    ],
+    "respiratory_system": [
+      {
+        "id": "breathing_pressures",
+        "name": "Pressures that move air",
+        "mix_up": "Thinks air rushes in and stretches the chest, not the reverse"
+      },
+      {
+        "id": "recoil_and_surface",
+        "name": "Lung recoil and surface tension",
+        "mix_up": "Thinks breathing out at rest needs muscles to push"
+      },
+      {
+        "id": "air_volumes",
+        "name": "Lung volumes and dead space",
+        "mix_up": "Thinks all the air breathed in reaches the alveoli"
+      },
+      {
+        "id": "airway_defense",
+        "name": "Cleaning and warming the air",
+        "mix_up": "Thinks the nose and airways only carry air"
+      },
+      {
+        "id": "gas_gradients",
+        "name": "Why gases cross the alveoli",
+        "mix_up": "Thinks thin air holds a smaller percentage of oxygen"
+      },
+      {
+        "id": "matching_air_and_blood",
+        "name": "Matching air to blood flow",
+        "mix_up": "Thinks blocked regions get more blood to make up for it"
+      },
+      {
+        "id": "breathing_drive",
+        "name": "What controls breathing",
+        "mix_up": "Thinks low oxygen is the usual signal to breathe"
+      }
+    ],
+    "immune_system": [
+      {
+        "id": "antigen_on_mhc",
+        "name": "How T cells see antigen",
+        "mix_up": "Thinks T cells recognize whole, free microbes, as antibodies do"
+      },
+      {
+        "id": "antibody_classes",
+        "name": "The antibody classes",
+        "mix_up": "Thinks each germ has its own antibody class"
+      },
+      {
+        "id": "antibody_work",
+        "name": "What antibodies are and do",
+        "mix_up": "Thinks antibodies kill microbes by themselves"
+      },
+      {
+        "id": "innate_defenses",
+        "name": "Innate defenses",
+        "mix_up": "Thinks the first defenses are aimed at one specific germ"
+      },
+      {
+        "id": "selection_and_memory",
+        "name": "Clonal selection and memory",
+        "mix_up": "Thinks an antigen shapes antibodies to fit it"
+      },
+      {
+        "id": "training_lymphocytes",
+        "name": "Where lymphocytes mature and learn",
+        "mix_up": "Thinks B cells mature in the thymus, as T cells do"
+      }
+    ],
+    "lymphatic_system": [
+      {
+        "id": "leak_and_return",
+        "name": "Returning leaked fluid and protein",
+        "mix_up": "Thinks capillaries take back all the fluid and protein they lose"
+      },
+      {
+        "id": "moving_lymph",
+        "name": "How lymph enters and moves",
+        "mix_up": "Thinks the heart pumps lymph around a loop"
+      },
+      {
+        "id": "fat_route",
+        "name": "The route of absorbed fat",
+        "mix_up": "Thinks absorbed fat goes straight to the liver, as sugar does"
+      },
+      {
+        "id": "drainage_map",
+        "name": "Which areas drain where",
+        "mix_up": "Thinks the left and right sides of the body drain equally"
+      },
+      {
+        "id": "filters_and_meeting_places",
+        "name": "Lymph nodes and the spleen",
+        "mix_up": "Thinks lymph nodes only filter and don’t start immune responses"
+      }
+    ],
+    "digestive_system": [
+      {
+        "id": "enzymes_switched_on",
+        "name": "Switching on digestive enzymes",
+        "mix_up": "Thinks stomach acid helps every digestive enzyme work"
+      },
+      {
+        "id": "stomach_cells",
+        "name": "What stomach cells release",
+        "mix_up": "Thinks the stomach’s only job is to digest protein"
+      },
+      {
+        "id": "bile_and_fat",
+        "name": "Bile and fat digestion",
+        "mix_up": "Thinks bile contains an enzyme that splits fat"
+      },
+      {
+        "id": "digestive_signals",
+        "name": "Hormones and nerves of digestion",
+        "mix_up": "Thinks secretin releases enzymes and CCK releases bicarbonate"
+      },
+      {
+        "id": "absorption_sites",
+        "name": "Where nutrients are absorbed",
+        "mix_up": "Thinks the large intestine absorbs most of the nutrients"
+      },
+      {
+        "id": "water_follows_solutes",
+        "name": "Water follows solutes",
+        "mix_up": "Thinks the intestine pumps water directly"
+      },
+      {
+        "id": "liver_and_nutrients",
+        "name": "The liver after a meal",
+        "mix_up": "Thinks absorbed sugar goes to the whole body before the liver"
+      }
+    ],
+    "excretory_system": [
+      {
+        "id": "filtration",
+        "name": "Filtering at the glomerulus",
+        "mix_up": "Thinks a healthy filter lets blood proteins through"
+      },
+      {
+        "id": "tubule_accounting",
+        "name": "Filtered, reabsorbed and secreted",
+        "mix_up": "Thinks urine holds whatever was filtered, unchanged"
+      },
+      {
+        "id": "concentrating_urine",
+        "name": "How urine is concentrated",
+        "mix_up": "Thinks ADH pumps water, when it only opens a path"
+      },
+      {
+        "id": "sodium_hormones",
+        "name": "Hormones that control sodium",
+        "mix_up": "Thinks aldosterone saves water directly, without moving sodium"
+      },
+      {
+        "id": "acid_base",
+        "name": "The kidney and blood pH",
+        "mix_up": "Thinks only the lungs can correct blood pH"
+      },
+      {
+        "id": "bladder_control",
+        "name": "Storing and releasing urine",
+        "mix_up": "Thinks both urinary sphincters are under voluntary control"
+      }
+    ],
+    "reproductive_system": [
+      {
+        "id": "pituitary_feedback",
+        "name": "Feedback on the pituitary",
+        "mix_up": "Thinks extra sex hormone makes the pituitary release more LH"
+      },
+      {
+        "id": "estrogen_surge",
+        "name": "Estrogen and the LH surge",
+        "mix_up": "Thinks estrogen always lowers LH"
+      },
+      {
+        "id": "follicle_growth",
+        "name": "How follicles grow",
+        "mix_up": "Thinks each cycle starts with only one growing follicle"
+      },
+      {
+        "id": "progesterone_source",
+        "name": "Where progesterone comes from",
+        "mix_up": "Thinks the corpus luteum supports the whole pregnancy"
+      },
+      {
+        "id": "egg_meiosis",
+        "name": "Meiosis in egg cells",
+        "mix_up": "Thinks an egg finishes meiosis before it is released"
+      },
+      {
+        "id": "sperm_and_semen",
+        "name": "Making and moving sperm",
+        "mix_up": "Thinks most of semen is sperm"
+      },
+      {
+        "id": "duct_development",
+        "name": "How reproductive ducts develop",
+        "mix_up": "Thinks testosterone removes the female ducts"
+      }
+    ],
+    "muscle_system": [
+      {
+        "id": "sliding_filaments",
+        "name": "Sliding filaments and length",
+        "mix_up": "Thinks the filaments themselves get shorter"
+      },
+      {
+        "id": "cross_bridges",
+        "name": "Cross-bridges and ATP",
+        "mix_up": "Thinks ATP is needed to pull but not to let go"
+      },
+      {
+        "id": "calcium_switch",
+        "name": "Calcium turns contraction on",
+        "mix_up": "Thinks calcium is the fuel for contraction"
+      },
+      {
+        "id": "signal_to_fiber",
+        "name": "From nerve to muscle fiber",
+        "mix_up": "Thinks the nerve’s signal enters the muscle directly, without a messenger"
+      },
+      {
+        "id": "force_control",
+        "name": "Motor units and force",
+        "mix_up": "Thinks a stronger pull means bigger action potentials"
+      },
+      {
+        "id": "fuel_and_fibers",
+        "name": "Fuel and fiber types",
+        "mix_up": "Thinks every muscle fiber tires at the same rate"
+      },
+      {
+        "id": "muscle_kinds",
+        "name": "Heart and smooth muscle differences",
+        "mix_up": "Thinks only skeletal muscle is striated"
+      }
+    ],
+    "skeletal_system": [
+      {
+        "id": "bone_matrix",
+        "name": "Minerals and collagen in bone",
+        "mix_up": "Thinks minerals alone make bone strong"
+      },
+      {
+        "id": "remodeling",
+        "name": "Building up and breaking down bone",
+        "mix_up": "Thinks adult bone no longer changes"
+      },
+      {
+        "id": "blood_calcium",
+        "name": "Bone and blood calcium",
+        "mix_up": "Thinks normal blood calcium means the bones are fine"
+      },
+      {
+        "id": "bone_growth",
+        "name": "How bones grow",
+        "mix_up": "Thinks long bones grow longer along their whole length"
+      },
+      {
+        "id": "blood_supply",
+        "name": "Feeding bone and cartilage",
+        "mix_up": "Thinks nutrients soak straight through hard matrix"
+      },
+      {
+        "id": "joints_and_connectors",
+        "name": "Joints, tendons and ligaments",
+        "mix_up": "Mixes up tendons, which join muscle to bone, with ligaments"
+      },
+      {
+        "id": "muscle_and_skeleton",
+        "name": "How muscles move a skeleton",
+        "mix_up": "Thinks muscles can push as well as pull"
+      }
+    ],
+    "skin": [
+      {
+        "id": "renewal",
+        "name": "How the epidermis is renewed",
+        "mix_up": "Thinks surface skin cells divide to replace themselves"
+      },
+      {
+        "id": "barrier",
+        "name": "What keeps water in",
+        "mix_up": "Thinks living skin cells, not the dead layer, form the barrier"
+      },
+      {
+        "id": "temperature",
+        "name": "Skin and body temperature",
+        "mix_up": "Thinks sweat cools by being wet, not by evaporating"
+      },
+      {
+        "id": "sweat_and_water",
+        "name": "Sweat and water balance",
+        "mix_up": "Thinks sweating makes the blood more dilute by removing salt"
+      },
+      {
+        "id": "melanin",
+        "name": "Melanin and UV light",
+        "mix_up": "Thinks melanocytes themselves give skin all its color"
+      },
+      {
+        "id": "vitamin_d",
+        "name": "Making vitamin D",
+        "mix_up": "Thinks the skin finishes making active vitamin D"
+      },
+      {
+        "id": "layers",
+        "name": "What lies in each layer",
+        "mix_up": "Thinks the epidermis has its own blood vessels"
+      }
+    ]
+  },
+  "questions": {
+    "3b.q.shallow_and_fast": "respiratory_system.air_volumes",
+    "3b.q.opened_pleura": "respiratory_system.breathing_pressures",
+    "3b.q.saltwater_lung": "respiratory_system.recoil_and_surface",
+    "3b.q.breaths_before_a_dive": "respiratory_system.breathing_drive",
+    "3b.q.plugged_airway": "respiratory_system.matching_air_and_blood",
+    "3b.q.narrowed_artery": "circulatory_system.vessel_flow",
+    "3b.q.thin_plasma": "circulatory_system.capillary_exchange",
+    "3b.q.two_rhythms": "circulatory_system.heart_signal",
+    "3b.q.stiff_mitral_valve": "circulatory_system.filling_and_pumping",
+    "3b.q.stored_blood": "circulatory_system.oxygen_on_hemoglobin",
+    "3b.q.protein_rich_swelling": "lymphatic_system.leak_and_return",
+    "3b.q.long_flight": "lymphatic_system.moving_lymph",
+    "3b.q.milky_leak": "lymphatic_system.fat_route",
+    "3b.q.node_above_the_collarbone": "lymphatic_system.drainage_map",
+    "3b.q.without_a_spleen": "lymphatic_system.filters_and_meeting_places",
+    "3b.q.hidden_infection": "immune_system.antigen_on_mhc",
+    "3b.q.reading_two_antibodies": "immune_system.antibody_classes",
+    "3b.q.missing_class_two": "immune_system.antigen_on_mhc",
+    "3b.q.borrowed_antibodies": "immune_system.selection_and_memory",
+    "3b.q.untested_t_cells": "immune_system.training_lymphocytes",
+    "3b.q.missing_activator": "digestive_system.enzymes_switched_on",
+    "3b.q.lost_parietal_cells": "digestive_system.stomach_cells",
+    "3b.q.removed_ileum": "digestive_system.bile_and_fat",
+    "3b.q.blocked_secretin": "digestive_system.digestive_signals",
+    "3b.q.sugar_in_the_drink": "digestive_system.water_follows_solutes",
+    "3b.q.blocked_salt_pump": "excretory_system.concentrating_urine",
+    "3b.q.sugar_overflow": "excretory_system.tubule_accounting",
+    "3b.q.deaf_to_adh": "excretory_system.concentrating_urine",
+    "3b.q.stone_in_the_way": "excretory_system.filtration",
+    "3b.q.ace_blocked": "excretory_system.sodium_hormones",
+    "3b.q.corpus_luteum_removed": "reproductive_system.pituitary_feedback",
+    "3b.q.undescended_testes": "reproductive_system.sperm_and_semen",
+    "3b.q.two_sets_of_ducts": "reproductive_system.duct_development",
+    "3b.q.paused_eggs": "reproductive_system.egg_meiosis",
+    "3b.q.phosphate_held_by_myosin": "muscle_system.cross_bridges",
+    "3b.q.measured_sarcomere": "muscle_system.sliding_filaments",
+    "3b.q.blocked_calcium_entry": "muscle_system.calcium_switch",
+    "3b.q.lost_large_units": "muscle_system.force_control",
+    "3b.q.no_fused_heartbeat": "muscle_system.muscle_kinds",
+    "3b.q.rubbery_bone": "skeletal_system.bone_matrix",
+    "3b.q.idle_osteoclasts": "skeletal_system.remodeling",
+    "3b.q.early_puberty": "skeletal_system.bone_growth",
+    "3b.q.months_in_a_cast": "skeletal_system.remodeling",
+    "3b.q.halted_division": "skin.renewal",
+    "3b.q.warm_skin_cold_core": "skin.temperature",
+    "3b.q.stalled_vitamin_d": "skin.vitamin_d",
+    "3b.q.undelivered_pigment": "skin.melanin",
+    "3b.q.leaky_barrier": "skin.barrier",
+    "3b.q.breathing_through_the_neck": "respiratory_system.airway_defense",
+    "3b.q.halfway_up_the_sky": "respiratory_system.gas_gradients",
+    "3b.q.acid_from_elsewhere": "respiratory_system.breathing_drive",
+    "3b.q.lungs_that_lost_their_spring": "respiratory_system.recoil_and_surface",
+    "3b.q.kidneys_and_anemia": "circulatory_system.oxygen_on_hemoglobin",
+    "3b.q.bleeding_that_comes_back": "circulatory_system.clotting",
+    "3b.q.blocked_bile_slow_clots": "circulatory_system.clotting",
+    "3b.q.co2_in_blood_and_plasma": "circulatory_system.carbon_dioxide",
+    "3b.q.racing_heart": "circulatory_system.filling_and_pumping",
+    "3b.q.lump_in_the_armpit": "lymphatic_system.filters_and_meeting_places",
+    "3b.q.daily_fluid_budget": "lymphatic_system.leak_and_return",
+    "3b.q.unanchored_flaps": "lymphatic_system.moving_lymph",
+    "3b.q.cut_off_from_the_node": "lymphatic_system.filters_and_meeting_places",
+    "3b.q.fluid_from_infected_cells": "immune_system.innate_defenses",
+    "3b.q.born_without_a_thymus": "immune_system.training_lymphocytes",
+    "3b.q.already_in_the_crowd": "immune_system.selection_and_memory",
+    "3b.q.spray_or_shot": "immune_system.antibody_classes",
+    "3b.q.packed_with_rough_er": "immune_system.antibody_work",
+    "3b.q.starch_after_swallowing": "digestive_system.enzymes_switched_on",
+    "3b.q.smell_of_dinner": "digestive_system.digestive_signals",
+    "3b.q.oil_bile_and_lipase": "digestive_system.bile_and_fat",
+    "3b.q.flattened_lining": "digestive_system.absorption_sites",
+    "3b.q.emptied_too_fast": "digestive_system.water_follows_solutes",
+    "3b.q.protein_in_the_urine": "excretory_system.filtration",
+    "3b.q.more_out_than_filtered": "excretory_system.tubule_accounting",
+    "3b.q.steady_filter": "excretory_system.filtration",
+    "3b.q.bladder_after_a_cord_injury": "excretory_system.bladder_control",
+    "3b.q.holding_it_in": "excretory_system.bladder_control",
+    "3b.q.high_and_steady_estrogen": "reproductive_system.estrogen_surge",
+    "3b.q.inhibin_removed": "reproductive_system.pituitary_feedback",
+    "3b.q.extra_fsh_mid_cycle": "reproductive_system.follicle_growth",
+    "3b.q.fibers_for_standing": "muscle_system.fuel_and_fibers",
+    "3b.q.first_seconds_of_a_sprint": "muscle_system.fuel_and_fibers",
+    "3b.q.stretched_too_far": "muscle_system.sliding_filaments",
+    "3b.q.slow_to_let_go": "muscle_system.calcium_switch",
+    "3b.q.one_spot_spreads": "muscle_system.muscle_kinds",
+    "3b.q.punctured_worm": "skeletal_system.muscle_and_skeleton",
+    "3b.q.snap_behind_the_ankle": "skeletal_system.joints_and_connectors",
+    "3b.q.narrowed_tiny_channels": "skeletal_system.blood_supply",
+    "3b.q.hip_and_shoulder": "skeletal_system.joints_and_connectors",
+    "3b.q.no_new_builders": "skeletal_system.remodeling",
+    "3b.q.sweat_that_drips": "skin.temperature",
+    "3b.q.hours_of_sweating": "skin.sweat_and_water",
+    "3b.q.cells_that_come_apart": "skin.layers",
+    "3b.q.burn_without_feeling": "skin.layers",
+    "3b.q.artery_into_many": "circulatory_system.vessel_flow",
+    "3b.q.least_oxygen_per_liter": "circulatory_system.oxygen_on_hemoglobin",
+    "3b.q.after_heavy_bleeding": "circulatory_system.capillary_exchange",
+    "3b.q.pressure_climbs_volume_waits": "circulatory_system.filling_and_pumping",
+    "3b.q.heart_without_nerves": "circulatory_system.heart_signal",
+    "3b.q.room_for_more_air": "respiratory_system.air_volumes",
+    "3b.q.one_moment_two_pressures": "respiratory_system.breathing_pressures",
+    "3b.q.thick_wall_one_gas": "respiratory_system.gas_gradients",
+    "3b.q.first_hour_at_the_summit": "respiratory_system.breathing_drive",
+    "3b.q.air_without_blood": "respiratory_system.matching_air_and_blood",
+    "3b.q.sugar_joined_to_protein": "immune_system.antigen_on_mhc",
+    "3b.q.second_sting": "immune_system.antibody_classes",
+    "3b.q.arms_without_a_stem": "immune_system.antibody_work",
+    "3b.q.mice_without_lymphocytes": "immune_system.innate_defenses",
+    "3b.q.granules_stay_shut": "immune_system.innate_defenses",
+    "3b.q.pill_that_skips_the_liver": "lymphatic_system.fat_route",
+    "3b.q.locked_in_the_nodes": "lymphatic_system.filters_and_meeting_places",
+    "3b.q.two_ways_to_make_lymph": "lymphatic_system.leak_and_return",
+    "3b.q.one_duct_blocked": "lymphatic_system.drainage_map",
+    "3b.q.a_day_without_lymph": "lymphatic_system.leak_and_return",
+    "3b.q.less_acid_same_protein": "digestive_system.enzymes_switched_on",
+    "3b.q.pain_after_butter": "digestive_system.digestive_signals",
+    "3b.q.hydrogen_too_soon": "digestive_system.absorption_sites",
+    "3b.q.blood_before_and_after_the_liver": "digestive_system.liver_and_nutrients",
+    "3b.q.rushed_through_the_colon": "digestive_system.water_follows_solutes",
+    "3b.q.marker_gets_stronger": "excretory_system.tubule_accounting",
+    "3b.q.narrow_way_out": "excretory_system.filtration",
+    "3b.q.sugar_that_stays": "excretory_system.concentrating_urine",
+    "3b.q.months_of_high_co2": "excretory_system.acid_base",
+    "3b.q.stretched_atria": "excretory_system.sodium_hormones",
+    "3b.q.testosterone_from_outside": "reproductive_system.pituitary_feedback",
+    "3b.q.which_link_is_silent": "reproductive_system.pituitary_feedback",
+    "3b.q.ovaries_no_longer_needed": "reproductive_system.progesterone_source",
+    "3b.q.cut_tubes": "reproductive_system.sperm_and_semen",
+    "3b.q.long_and_short_cycles": "reproductive_system.follicle_growth",
+    "3b.q.fewer_receptors_slower_enzyme": "muscle_system.signal_to_fiber",
+    "3b.q.tunnels_sealed_off": "muscle_system.signal_to_fiber",
+    "3b.q.one_unit_faster_pulses": "muscle_system.force_control",
+    "3b.q.strokes_per_contraction": "muscle_system.cross_bridges",
+    "3b.q.small_steps_add_up": "muscle_system.sliding_filaments",
+    "3b.q.normal_calcium_thin_bones": "skeletal_system.blood_calcium",
+    "3b.q.weeks_in_bed": "skeletal_system.blood_calcium",
+    "3b.q.cartilage_that_barely_divides": "skeletal_system.bone_growth",
+    "3b.q.elbow_that_wont_straighten": "skeletal_system.muscle_and_skeleton",
+    "3b.q.which_thin_bone_to_treat": "skeletal_system.remodeling",
+    "3b.q.tape_on_the_skin": "skin.barrier",
+    "3b.q.same_sun_two_skins": "skin.vitamin_d",
+    "3b.q.sweat_needed_per_hour": "skin.temperature",
+    "3b.q.numb_to_a_feather": "skin.layers",
+    "3b.q.islands_in_a_scrape": "skin.renewal"
+  },
+  "cards": {
+    "3b.inhalation_mechanism": "respiratory_system.breathing_pressures",
+    "3b.quiet_exhalation": "respiratory_system.recoil_and_surface",
+    "3b.surfactant_name": "respiratory_system.recoil_and_surface",
+    "3b.vital_capacity": "respiratory_system.air_volumes",
+    "3b.mucus_escalator": "respiratory_system.airway_defense",
+    "3b.alveolar_gas_direction": "respiratory_system.gas_gradients",
+    "3b.gas_solubility_law": "respiratory_system.gas_gradients",
+    "3b.breathing_drive_gas": "respiratory_system.breathing_drive",
+    "3b.hyperventilation_ph": "respiratory_system.breathing_drive",
+    "3b.breathing_center": "respiratory_system.breathing_drive",
+    "3b.blood_path_through_heart": "circulatory_system.filling_and_pumping",
+    "3b.heart_pacemaker": "circulatory_system.heart_signal",
+    "3b.av_node_delay": "circulatory_system.heart_signal",
+    "3b.cardiac_output_calculation": "circulatory_system.filling_and_pumping",
+    "3b.systole_vs_diastole": "circulatory_system.filling_and_pumping",
+    "3b.highest_resistance_vessel": "circulatory_system.vessel_flow",
+    "3b.capillary_forces": "circulatory_system.capillary_exchange",
+    "3b.fibrin_making_enzyme": "circulatory_system.clotting",
+    "3b.universal_donor_type": "circulatory_system.blood_types",
+    "3b.red_cell_hormone": "circulatory_system.oxygen_on_hemoglobin",
+    "3b.rh_pregnancy": "circulatory_system.blood_types",
+    "3b.main_co2_form": "circulatory_system.carbon_dioxide",
+    "3b.bohr_effect": "circulatory_system.oxygen_on_hemoglobin",
+    "3b.red_cell_affinity_molecule": "circulatory_system.oxygen_on_hemoglobin",
+    "3b.fetal_hemoglobin": "circulatory_system.oxygen_on_hemoglobin",
+    "3b.carbon_monoxide_effect": "circulatory_system.oxygen_on_hemoglobin",
+    "3b.lymph_functions": "lymphatic_system.leak_and_return",
+    "3b.lymph_flow": "lymphatic_system.moving_lymph",
+    "3b.first_phagocyte": "immune_system.innate_defenses",
+    "3b.innate_vs_adaptive": "immune_system.innate_defenses",
+    "3b.histamine_effect": "immune_system.innate_defenses",
+    "3b.viral_warning_proteins": "immune_system.innate_defenses",
+    "3b.t_cell_maturation_site": "immune_system.training_lymphocytes",
+    "3b.antibody_structure": "immune_system.antibody_work",
+    "3b.antibody_secreting_cell": "immune_system.antibody_work",
+    "3b.first_antibody_class": "immune_system.antibody_classes",
+    "3b.placental_antibody_class": "immune_system.antibody_classes",
+    "3b.antibody_functions": "immune_system.antibody_work",
+    "3b.mhc_classes": "immune_system.antigen_on_mhc",
+    "3b.helper_t_role": "immune_system.antigen_on_mhc",
+    "3b.clonal_selection": "immune_system.selection_and_memory",
+    "3b.self_tolerance": "immune_system.training_lymphocytes",
+    "3b.stomach_acid_cell": "digestive_system.stomach_cells",
+    "3b.bile_role": "digestive_system.bile_and_fat",
+    "3b.bile_maker": "digestive_system.bile_and_fat",
+    "3b.pancreatic_bicarbonate": "digestive_system.enzymes_switched_on",
+    "3b.fat_absorption_route": "digestive_system.absorption_sites",
+    "3b.villi_role": "digestive_system.absorption_sites",
+    "3b.secretin_vs_cck": "digestive_system.digestive_signals",
+    "3b.stomach_acid_hormone": "digestive_system.digestive_signals",
+    "3b.glomerulus_filter": "excretory_system.filtration",
+    "3b.nephron_order": "excretory_system.tubule_accounting",
+    "3b.glucose_recovery_site": "excretory_system.tubule_accounting",
+    "3b.water_leaving_limb": "excretory_system.concentrating_urine",
+    "3b.adh_mechanism": "excretory_system.concentrating_urine",
+    "3b.renin_angiotensin_order": "excretory_system.sodium_hormones",
+    "3b.atrial_hormone": "excretory_system.sodium_hormones",
+    "3b.bladder_sphincters": "excretory_system.bladder_control",
+    "3b.sperm_maturation_site": "reproductive_system.sperm_and_semen",
+    "3b.ovulation_trigger": "reproductive_system.estrogen_surge",
+    "3b.corpus_luteum_role": "reproductive_system.progesterone_source",
+    "3b.testosterone_cells": "reproductive_system.pituitary_feedback",
+    "3b.pregnancy_test_hormone": "reproductive_system.progesterone_source",
+    "3b.striated_involuntary_muscle": "muscle_system.muscle_kinds",
+    "3b.fiber_types": "muscle_system.fuel_and_fibers",
+    "3b.sarcomere_bands": "muscle_system.sliding_filaments",
+    "3b.calcium_binding_thin_filament": "muscle_system.calcium_switch",
+    "3b.muscle_calcium_store": "muscle_system.calcium_switch",
+    "3b.motor_unit_name": "muscle_system.force_control",
+    "3b.heart_cell_junctions": "muscle_system.muscle_kinds",
+    "3b.muscle_to_bone_tissue": "skeletal_system.joints_and_connectors",
+    "3b.cartilage_healing": "skeletal_system.blood_supply",
+    "3b.skeleton_types": "skeletal_system.muscle_and_skeleton",
+    "3b.bone_breakdown_cell": "skeletal_system.remodeling",
+    "3b.bone_building_cell": "skeletal_system.remodeling",
+    "3b.bone_matrix_parts": "skeletal_system.bone_matrix",
+    "3b.skin_layers": "skin.layers",
+    "3b.skin_waterproof_protein": "skin.barrier",
+    "3b.skin_pigment_cell": "skin.melanin",
+    "3b.skin_cooling": "skin.temperature",
+    "3b.fsh_roles": "reproductive_system.follicle_growth",
+    "3b.pepsinogen_cells": "digestive_system.enzymes_switched_on",
+    "3b.salt_pumping_limb": "excretory_system.concentrating_urine",
+    "3b.site_covering_protein": "muscle_system.calcium_switch",
+    "3b.b_cell_maturation_site": "immune_system.training_lymphocytes",
+    "3b.bone_to_bone_tissue": "skeletal_system.joints_and_connectors"
+  }
+}
