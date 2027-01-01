@@ -259,7 +259,52 @@ import UIKit
         #expect(days()[0].reasons.contains("The iPad’s date has moved back since you answered 3 questions, so they’re ready now."))
     }
 
+    /// Your week names the questions, so Progress keeps them apart from the cards.
+    @Test func comingUpAndYourWeekSayTheSameAboutTomorrow() async throws {
+        let models = try launch(), study = models.practice.study
+        try miss(models.practice, "enzymes", 3)
+        try miss(models.practice, "transcription")
+        models.session.start(topicID: AminoAcidDeck.topicID, .name, length: 2)
+        while !models.session.isOver { models.session.answerAndMoveOn(true) }
+        await models.week.update()
+        func comingUp() throws -> ReviewDay { try #require(study.upcomingReviews(expected: models.plan.reviewDays, questions: models.practice.bank.reviews(at: clock.now)).first { $0.daysAway == 1 }) }
+        let tomorrow = try comingUp(), items = models.week.laterDays.map(\.items)
+        let planned = try #require(models.week.laterDays.first)
+        #expect(tomorrow.questions == 4 && WeekModel.summary(planned) == "Daily review · 4 questions due again")
+        #expect(tomorrow.text == "\(TopicCatalog.items(tomorrow.count - 4, "card")) · 4 questions")
+        #expect([ReviewDay.text(1, questions: 0), ReviewDay.text(1, questions: 1), ReviewDay.text(10, questions: 4)] == ["1 card", "1 question", "6 cards · 4 questions"])
+        // The plan is from before this one.
+        try miss(models.practice, "enzymes")
+        await models.week.update()
+        let more = try comingUp()
+        #expect(more.questions == 5 && models.week.laterDays.first?.questions == 5 && models.week.plan?.days[1].questions == 4)
+        #expect(models.week.laterDays.map(\.items) == items)
+    }
+
     // MARK: Today's order
+
+    @Test func aTopicPracticedTodayIsNotSuggestedAgain() throws {
+        let models = try launch("full", .fullDemo()), practice = models.practice
+        finish(models.tutor)
+        #expect(step(models) == .practice(topicID: "gene_regulation"))
+        practice.start("gene_regulation", .five)
+        practice.finish()
+        practice.closeReport()
+        #expect(step(models) == .practice(topicID: "gene_regulation"), "nothing was answered")
+        for next in [TodayStep.practice(topicID: "translation"), .practice(topicID: "transcription"), .lesson(.operons, hasStarted: false)] {
+            guard case .practice(let topicID) = step(models) else { Issue.record("no topic"); return }
+            practice.start(topicID, .five)
+            try answer(practice)
+            practice.finish()
+            practice.closeReport()
+            #expect(practice.bank.standing(topicID, at: clock.now).unused > 0 && step(models) == next)
+        }
+        finish(models.operons)
+        #expect(step(models) == .chooseTopic)
+        clock.advance(days: 1)
+        practice.refresh()
+        #expect(step(models) == .practice(topicID: "gene_regulation"))
+    }
 
     @Test func todaySuggestsOneThingInOrder() throws {
         let models = try launch()
@@ -456,6 +501,29 @@ import UIKit
         update(window)
         // The feedback starts near where the page ended before, so that is what the top of the screen shows.
         #expect(scroll.contentSize.height > before + 680 && scroll.contentOffset.y > 0 && scroll.contentOffset.y < before, "\(scroll.contentOffset.y) of \(before)")
+    }
+
+    /// With nothing logged there is no list to see first.
+    @Test func theFirstMissedQuestionOpensTheFormDirectly() throws {
+        let models = try launch(), navigation = Navigation(), study = models.practice.study
+        models.tour.finish()
+        models.exams.add("Trial", on: clock.now.localDay)
+        let exam = try #require(models.examLog.exam), mistakes = models.exams.mistakes
+        navigation.openLog(exam, in: mistakes)
+        #expect(navigation.sheet == .logMistake(exam.id))
+        let window = try show(RootView(study: study, account: Harness().app(), navigation: navigation, models: models), size: CGSize(width: 820, height: 1180))
+        defer { window.isHidden = true }
+        update(window)
+        func bars(_ view: UIView) -> [UINavigationBar] { ((view as? UINavigationBar).map { [$0] } ?? []) + view.subviews.flatMap(bars) }
+        #expect(window.rootViewController?.presentedViewController.flatMap { bars($0.view).first?.topItem?.title } == "Missed question")
+
+        let editor = MistakeEditor(mistakes, examID: exam.id, exam: exam)
+        editor.draft.section = .cars
+        editor.draft.reason = MistakeReason.allCases.first
+        #expect(!editor.save() && mistakes.count(exam.id) == 1)
+        #expect(navigation.sheet == .logMistake(exam.id), "the form stays for the next one")
+        navigation.openLog(exam, in: mistakes)
+        #expect(navigation.sheet == .examLog(exam.id))
     }
 
     @Test func theExamPromptOpensThatExamsLog() throws {

@@ -389,6 +389,8 @@ final class WeekModel {
 
     private static let withOpenSession = "Your daily review and your open study session."
 
+    var laterDays: [WeekDay] { plan?.laterDays(asking: sessions.bank.reviews(at: study.now())) ?? [] }
+
     /// A later day with nothing to open, in a few words.
     static func summary(_ day: WeekDay) -> String {
         let questions = day.questions > 0 ? "\(day.questions) \(day.questions == 1 ? "question" : "questions") due again" : nil

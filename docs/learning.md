@@ -27,7 +27,7 @@ Today shows one main suggestion. It is the first of these that applies, worked o
 6. **A lesson she started** and has not finished.
 7. **Today's review**, when a card of any kind is due. New cards alone don't count.
 8. **The gene expression lesson**, if she has not started it.
-9. **What follows that lesson** (`LessonNextStep`): questions on its topic, or else the operon lesson.
+9. **What follows that lesson** (`LessonNextStep`): questions on one of its topics, or else the operon lesson. A topic with a session finished today is passed over until tomorrow.
 10. **Any topic with new questions**, or else Recall, to pick a topic.
 
 One quiet line can come right below the suggestion: the offer to [add practice exam scores](#practice-exam-scores). Today's review has its own card below when it isn't the suggestion. Then comes today's part of [Your week](#your-week), which is the one place on Today for extra work, such as [work on a gap](#working-on-a-gap). The other ways in are short rows: recall, questions or the tutor for one topic, up to three other things still open, and the topics used last. The lessons in points 6, 8 and 9 are the two older ones on gene regulation.
@@ -38,7 +38,7 @@ One weak topic at a time: find the mix-up, fix it, then answer new questions wit
 
 **Which topic.** Any topic that needs work, with something to go over and a question left. Missed [passage questions](tasks/009-passages.md) count for the label but make no sense without their passage, so they are neither gone over nor sent. A topic missed only on passages isn't offered, and otherwise the offer says how many were left out. [Your week](#your-week) plans it, the lowest share right first, and **Not today** there hides it until tomorrow. Progress and the topic's page in Tutor offer it at any time. They also offer a topic missed on a practice exam with too few answers for a label, and ask up to 3 new questions first. Your week gives such a topic its lesson, a study session or recall instead. A topic finished today isn't offered again that day.
 
-**Equations and pathways.** A problem, an enzyme or an order she missed is gone over like any card. So is an equation or a step's controls she last rated "Missed it", although her own ratings never count for the label. A problem or an order is left out unless it can be [shown exactly as she had it](tasks/008-equations-pathways.md#working-on-a-gap).
+**Equations and pathways.** A problem, an enzyme or an order she missed is gone over like any card. So is an equation or a step's controls she last rated "Missed it", although her own ratings never count for the label. A problem or an order is left out unless the app knows [which numbers or steps she had](tasks/008-equations-pathways.md#working-on-a-gap). If an update changed its words since, she gets the new ones, without her old answer.
 
 **Ways.** With the tutor, with the topic's guided lesson, or going over what she missed alone. The last two work offline and signed out. She can leave the tutor for the last one at any step.
 
@@ -145,7 +145,7 @@ The time is filled in this order:
 3. Facts she added on an earlier day.
 4. New core cards, only if nothing above is waiting. At most 25 a day, and none on a practice exam day, the day after, or in the 14 days before the MCAT.
 
-Reviews that don't fit wait for the next days, and Coming up shows them there. Their due dates and past answers never change. She can always ask for 10 more.
+Reviews that don't fit wait for the next days, and Coming up shows them there, cards and questions counted apart. Their due dates and past answers never change. She can always ask for 10 more.
 
 **Order of new core cards** (`CardOrder`):
 
@@ -367,7 +367,7 @@ Topics she worked on in the last 7 days wait behind the others. Each topic start
 | Recall | That many different cards on the topic are answered, in the daily review too |
 | Check-up | It is finished with at least one answer, or every question is answered |
 
-**When it changes.** It is made once a day, from what was recorded before that day, so an answer never moves it. Work on a gap that she started or finished today leaves the later days, and so does a lesson or a check-up that she finished today. It is made again only when a practice exam or the MCAT date changes. Each day starts fresh, so a missed day leaves nothing behind.
+**When it changes.** It is made once a day, from what was recorded before that day, so an answer never moves what is planned. Only the count of questions due again on the later days follows today's answers, so that it agrees with Coming up on Progress. Work on a gap that she started or finished today leaves the later days, and so does a lesson or a check-up that she finished today. It is made again only when a practice exam or the MCAT date changes. Each day starts fresh, so a missed day leaves nothing behind.
 
 ### Short check-up
 
@@ -390,13 +390,13 @@ From the exam's own day, the student can enter the four section scores from her 
 
 **Progress** shows each section's latest score, a small chart of its scores on one scale for all four, and how far it moved since the last exam that has that section. It names the lowest section of the latest exam with at least two section scores. Sections that tie are all named, and if all are equal it says so. For a science section it links to the [topics to work on](#what-to-work-on) there, and to a timed section if enough unused questions are left. For CARS it says that the course covers it.
 
-**Today** offers it in one line below the suggestion, from 17:00 on the exam's day until she saves scores, closes the line or two weeks pass. Only the latest exam taken counts, and an exam moved to another day asks again. `ExamScorePrompt` is the rule.
+**Today** offers it in one line below the suggestion, from 17:00 on the exam's day until she saves scores, closes the line or two weeks pass. Only the latest exam taken counts, and an exam moved to another day asks again. `ExamScorePrompt` is the rule. Once she has typed something that isn't saved, the line and the button on Progress say "Finish your scores from" that exam.
 
 **With its exam.** Scores follow an exam that is renamed or moved. Deleting an exam with scores asks first, then deletes both together. If the exam plan can't be read and she starts a new one, the scores stay, and Progress shows them as not in her exam plan. Scores that can't be read, or come from a newer version, are left as they are until she chooses to start over. What is typed is kept until she saves or discards it. Deleting its exam, or starting a new plan, takes an unfinished entry along, and the question before it says so.
 
 ## Mistakes on a practice exam
 
-From the exam's own day, the student can log each question they missed: the exam section, a syllabus topic, one of four reasons (didn't know it, misread it, reasoning slip, ran out of time) and an optional note in their own words. CARS has no topics. The app never asks for the question, because it is copyrighted.
+From the exam's own day, the student can log each question they missed: the exam section, a syllabus topic, one of four reasons (didn't know it, misread it, reasoning slip, ran out of time) and an optional note in their own words. CARS has no topics. The app never asks for the question, because it is copyrighted. From Today the form opens directly while nothing is logged for that exam, and its list after that.
 
 The log is the student's own report. It is not an answer or evidence of recall, so it changes no card, goal or session. It can put a topic on [the list to work on](#exam-mistakes).
 

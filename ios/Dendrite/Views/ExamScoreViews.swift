@@ -36,7 +36,7 @@ struct PracticeExamsCard: View {
                 }
                 Flow {
                     if let exam = plan.examToScore {
-                        Button("Add scores from \(exam.name)", systemImage: "plus") { navigation.sheet = .examScores(exam.id) }
+                        Button(plan.unfinishedScores(exam) ?? "Add scores from \(exam.name)", systemImage: plan.unfinishedScores(exam) == nil ? "plus" : "square.and.pencil") { navigation.sheet = .examScores(exam.id) }
                     }
                     Button("All practice exams", systemImage: "calendar") { navigation.sheet = .exams }
                 }
@@ -224,6 +224,7 @@ extension LocalDay {
 /// One line below Today's suggestion, until she opens and fills it in, or closes it.
 struct ScoreOffer: View {
     let prompt: ExamScorePrompt
+    let plan: ExamPlanModel
     let exam: PracticeExam
     @Environment(Navigation.self) private var navigation
 
@@ -231,7 +232,7 @@ struct ScoreOffer: View {
         HStack(spacing: 8) {
             Button { navigation.sheet = .examScores(exam.id) } label: {
                 HStack(spacing: 10) {
-                    Text("Add your scores from \(exam.name)").font(.body.weight(.semibold)).multilineTextAlignment(.leading)
+                    Text(plan.unfinishedScores(exam) ?? "Add your scores from \(exam.name)").font(.body.weight(.semibold)).multilineTextAlignment(.leading)
                     Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).accessibilityHidden(true)
                     Spacer(minLength: 0)
                 }

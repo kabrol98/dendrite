@@ -122,9 +122,22 @@ import Testing
         let now = try launch(), session = try open(now, "eq.ohm.solve")
         type("123456", session)
         #expect(try sent(now, "circuits", "eq.ohm.solve") != nil)
-        #expect(try sent(launch(("equations", "A current flows through a resistor.", "A resistor carries a current.")), "circuits", "eq.ohm.solve") == nil)
         now.models.plan.set(.flagged, "eq.ohm.solve", true)
         #expect(try sent(now, "circuits", "eq.ohm.solve") == nil)
+    }
+
+    /// As eq.photon_energy.solve did. Her answer belonged to the old text, so it isn't shown with the new one.
+    @Test func aProblemAnUpdateRewordedIsGoneOverInItsNewWords() throws {
+        let all = try weak("circuits"), session = try open(all, "eq.ohm.solve"), problem = try #require(session.problem)
+        type("123456", session)
+        func updated() throws -> All { try launch(("equations", "A current flows through a resistor.", "A resistor carries a current.")) }
+        let item = try #require(try sent(updated(), "circuits", "eq.ohm.solve"))
+        #expect(item.prompt.hasPrefix("A resistor carries a current.") && item.prompt.hasSuffix(problem.question) && item.right_answer == "\(problem.unknown.symbol) = \(problem.answer.text)")
+        #expect(item.student_answer == "missed, and the answer isn't known")
+        clock.advance(days: 1)
+        let again = try open(all, "eq.ohm.solve")
+        again.reveal()
+        #expect(try sent(updated(), "circuits", "eq.ohm.solve")?.student_answer == "asked to see the answer")
     }
 
     @Test func anEquationSheRatedMissedIsSentWithItsLetters() throws {
@@ -167,7 +180,7 @@ import Testing
         let item = try #require(try sent(all, "glucose_pathways", "path.glycolysis.order"))
         func numbered(_ steps: [PathwayDeck.Step]) -> String { steps.enumerated().map { "\($0 + 1). \($1.event)" }.joined(separator: "\n") }
         #expect(item.student_answer == numbered(hers) && item.right_answer == numbered(ordering.solution) && ordering.shuffled.allSatisfy { item.prompt.contains("• \($0.event)") })
-        #expect(try sent(launch(("pathways", "The aldose sugar turns into a ketose.", "An aldose becomes a ketose.")), "glucose_pathways", "path.glycolysis.order") == nil)
+        #expect(try sent(launch(("pathways", "The aldose sugar turns into a ketose.", "An aldose becomes a ketose.")), "glucose_pathways", "path.glycolysis.order")?.student_answer == "missed, and the answer isn't known")
     }
 
     /// Every drill has all its words, so none is ever sent half empty.

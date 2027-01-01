@@ -180,7 +180,7 @@ struct WeekPage: View {
             } else if let days = week.plan?.days, let today = days.first {
                 Columns(ratio: 1.1) {
                     VStack(spacing: 22) { card(today); CheckUpCard(week: week) }
-                } trailing: { later(days.dropFirst()) }
+                } trailing: { later(week.laterDays) }
             } else {
                 Text("Working out your week…").foregroundStyle(Color.quiet).card()
             }
@@ -252,13 +252,13 @@ struct WeekPage: View {
         }
     }
 
-    private func later(_ days: ArraySlice<WeekDay>) -> some View {
+    private func later(_ days: [WeekDay]) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Next days").font(.display(25)).accessibilityAddTraits(.isHeader)
                 Text("This can change each morning with what you practice.").font(.subheadline).foregroundStyle(Color.quiet)
             }
-            ForEach(Array(days)) { day in
+            ForEach(days) { day in
                 let name = Text(day.day?.withWeekday ?? day.id).font(.body.weight(.semibold))
                 if day.items.isEmpty, day.rest == nil {
                     Text("\(name)  \(Text(WeekModel.summary(day)).font(.subheadline).foregroundStyle(Color.quiet))")

@@ -117,16 +117,18 @@ extension GapMaterial.Lesson {
         }
     }
 
-    /// An equation or pathway card, only if it can be shown exactly as she saw it: the same numbers or steps, with no word changed by an
-    /// update, and an answer that is wrong for it. Answers from before `MissedDrill` don't say which numbers or steps they were for.
+    /// An equation or pathway card, with the same numbers or steps as she had. Her answer has to be wrong for it. If an update changed a
+    /// word since, it has the words of now, without her answer, which was for the old ones. Answers from before `MissedDrill` don't say which numbers or steps they were for.
     private func drill(_ card: RecallCard, _ schedule: CardSchedule) -> MissedItem? {
         let miss = card.isTyped ? miss(card.id, schedule) : schedule.record.reviews.last { $0.cardID == card.id && $0.response == .rated(.missed) }
         guard let miss else { return nil }
         // A damaged backup can hold any number, and the card had no more answers than these.
         let noted = study.missedDrills[card.id].flatMap { $0.reviewID == miss.id && (0..<schedule.timesAnswered(card.id)).contains($0.number) ? $0 : nil }
-        guard let text = DrillText(card, number: noted?.number, in: study.cards), noted == nil || noted?.fingerprint == text.fingerprint else { return nil }
+        guard let text = DrillText(card, number: noted?.number, in: study.cards) else { return nil }
+        let isReworded = noted.map { $0.fingerprint != text.fingerprint } ?? false
         var found = MissedItem(id: card.id, isCard: true, prompt: text.prompt, answer: text.answer, explanation: text.explanation)
         switch miss.response {
+        case .typed where isReworded: break
         case .typed(let typed, _):
             guard let chosen = text.chosen(typed) else { return nil }
             found.chosen = chosen

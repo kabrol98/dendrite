@@ -116,9 +116,15 @@ struct ReviewDay: Identifiable, Equatable {
     let daysAway: Int
     let day: LocalDay
     let count: Int
+    /// How many of them are practice questions, which come back in study sessions. The rest are cards.
+    var questions = 0
     /// One sentence per reason, the most common first.
     let reasons: [String]
     var id: Int { daysAway }
+    var text: String { Self.text(count, questions: questions) }
+    static func text(_ count: Int, questions: Int) -> String {
+        [(count - questions, "card"), (questions, "question")].filter { $0.0 > 0 }.map { TopicCatalog.items($0.0, $0.1) }.joined(separator: " · ")
+    }
     var title: String {
         switch daysAway {
         case 0: "Today"
@@ -172,14 +178,14 @@ extension StudyModel {
             days[away, default: [:]][reason, default: 0] += 1
         }
         for review in questions { days[review.daysAway, default: [:]][ReviewReason(review, now: moment), default: 0] += 1 }
-        return Self.reviewDays(days, from: moment)
+        return Self.reviewDays(days, questions: Dictionary(grouping: questions, by: \.daysAway).mapValues(\.count), from: moment)
     }
 
-    private static func reviewDays(_ days: [Int: [ReviewReason: Int]], from moment: StudyMoment) -> [ReviewDay] {
+    private static func reviewDays(_ days: [Int: [ReviewReason: Int]], questions: [Int: Int], from moment: StudyMoment) -> [ReviewDay] {
         days.sorted { $0.key < $1.key }.map { away, reasons in
             let sentences = reasons.map { (count: $0.value, text: $0.key.sentence(for: $0.value, isReady: away == 0)) }
                 .sorted { ($1.count, $0.text) < ($0.count, $1.text) }
-            return ReviewDay(daysAway: away, day: moment.localDay.adding(days: away), count: reasons.values.reduce(0, +), reasons: sentences.map(\.text))
+            return ReviewDay(daysAway: away, day: moment.localDay.adding(days: away), count: reasons.values.reduce(0, +), questions: questions[away] ?? 0, reasons: sentences.map(\.text))
         }
     }
 }

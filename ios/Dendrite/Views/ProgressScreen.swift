@@ -71,12 +71,13 @@ struct ProgressScreen: View {
                     HStack(alignment: .firstTextBaseline) {
                         Text(day.title).font(.body.weight(.semibold))
                         Spacer()
-                        Text(Self.reviews(day.count)).monospacedDigit()
+                        Text(day.text).monospacedDigit()
                     }
                     .foregroundStyle(Color.ink).frame(minHeight: 44).accessibilityElement(children: .combine)
                 }
             }
-            if days.count > Self.daysShown { Text("\(Self.reviews(days.dropFirst(Self.daysShown).map(\.count).reduce(0, +))) after that.").foregroundStyle(Color.quiet) }
+            let later = days.dropFirst(Self.daysShown)
+            if !later.isEmpty { Text("\(ReviewDay.text(later.map(\.count).reduce(0, +), questions: later.map(\.questions).reduce(0, +))) after that.").foregroundStyle(Color.quiet) }
             if let new = plan.newSummary { Text(new).font(.footnote).foregroundStyle(Color.quiet).accessibilityIdentifier("new-cards") }
         }
         .frame(maxHeight: .infinity, alignment: .top)
@@ -85,7 +86,6 @@ struct ProgressScreen: View {
     }
 
     private static let daysShown = 5
-    private static func reviews(_ count: Int) -> String { "\(count) \(count == 1 ? "review" : "reviews")" }
 
     private var topics: some View {
         VStack(alignment: .leading, spacing: 12) {
