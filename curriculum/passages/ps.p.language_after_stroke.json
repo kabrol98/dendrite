@@ -10,17 +10,12 @@
       "id": "os_ap_16_2",
       "title": "Anatomy and Physiology 2e, 16.2 The Mental Status Exam",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-2-the-mental-status-exam"
-    },
-    {
-      "id": "os_psy_3_4",
-      "title": "Psychology 2e, 3.4 The Brain and Spinal Cord",
-      "url": "https://openstax.org/books/psychology-2e/pages/3-4-the-brain-and-spinal-cord"
     }
   ],
   "blocks": [
     {
       "kind": "text",
-      "text": "A rehabilitation team described the language of four right-handed adults, each of whom had had a single stroke at least six months earlier. All four had spoken the same first language since birth. The team gave each person four short tasks, and gave the same tasks to 20 adults of similar age who had not had a stroke."
+      "text": "A rehabilitation team described the language of four right-handed adults, each of whom had had a single stroke at least six months earlier. All four had spoken the same first language since birth, and hearing tests showed typical thresholds in all of them. The team gave each person four short tasks, and gave the same tasks to 20 adults of similar age who had not had a stroke."
     },
     {
       "kind": "text",
@@ -40,31 +35,31 @@
       "rows": [
         [
           "A",
-          "25",
-          "18",
-          "5",
-          "18"
-        ],
-        [
-          "B",
           "150",
           "4",
           "3",
           "16"
         ],
         [
+          "B",
+          "145",
+          "20",
+          "19",
+          "6"
+        ],
+        [
           "C",
-          "140",
+          "25",
           "18",
           "5",
           "18"
         ],
         [
           "D",
-          "145",
-          "20",
-          "19",
-          "6"
+          "140",
+          "18",
+          "5",
+          "18"
         ],
         [
           "No stroke",
@@ -77,11 +72,7 @@
     },
     {
       "kind": "text",
-      "text": "The team also made notes on how each person spoke. Person A used short phrases made mostly of nouns and verbs, with long pauses and visible effort, and had weakness in the right arm. Person B spoke easily and with normal rhythm, but many of the words were misplaced or invented, and B did not seem to notice. Person C spoke easily, noticed mistakes when repeating a sentence, and tried several times to correct them. Person D spoke and understood well, but family members said that D often seemed to miss the mood of a conversation."
-    },
-    {
-      "kind": "text",
-      "text": "Each person continued in therapy, and the team planned different exercises for each one."
+      "text": "The team also recorded how long each person had been in therapy and which activities each of them wanted to return to. One hoped to lead a choir again, one to read to a grandchild, one to answer calls at a help desk, and one to play cards with friends. Each person continued in therapy, and the team planned different exercises for each one. The team pointed out that language areas differ somewhat from person to person, and that scans would be needed to confirm where each stroke had occurred."
     }
   ],
   "questions": [
@@ -92,17 +83,16 @@
       "needs_passage": true,
       "prompt": "Where was the damage in Person A most likely centered?",
       "options": {
-        "a": "The left frontal lobe, near the motor cortex",
-        "b": "The right frontal lobe, near the motor cortex",
-        "c": "The left occipital lobe, near the visual cortex",
-        "d": "The left temporal lobe, near the auditory cortex"
+        "a": "The pathway joining the left frontal and temporal language areas",
+        "b": "The right hemisphere, outside the main language areas",
+        "c": "The left hemisphere, beside the auditory cortex",
+        "d": "The left frontal lobe, just in front of the motor cortex"
       },
-      "key": "a",
-      "hint": "Use both the way Person A speaks and the weakness in the arm.",
-      "explanation": "Halting, effortful speech with good understanding points to Broca's area, in the left frontal lobe just in front of the motor cortex. The weak right arm fits, because the left hemisphere controls the right side of the body. Damage on the right would weaken the left arm. Damage near the left auditory cortex would be expected to harm understanding, and Person A followed 18 of 20 instructions.",
+      "key": "c",
+      "hint": "Which two abilities has this person lost, and which has stayed typical?",
+      "explanation": "Person A speaks at a typical rate but followed only 4 of 20 instructions, so understanding is what has been lost. That points to Wernicke's area, beside the auditory cortex in the left hemisphere. Damage to Broca's area, in the left frontal lobe, slows speech. Damage only to the pathway between the two areas would have left understanding good. Hearing was typical, so it can't explain the result.",
       "sources": [
-        "os_ap_16_2",
-        "os_psy_3_4"
+        "os_ap_16_2"
       ]
     },
     {
@@ -110,16 +100,16 @@
       "topic": "language",
       "subtopic": "Language areas of the brain",
       "needs_passage": true,
-      "prompt": "Damage to which part would best explain the results of Person C?",
+      "prompt": "Where was the damage in Person D most likely centered?",
       "options": {
-        "a": "The pathway carrying signals from the cochlea to the auditory cortex",
-        "b": "The area beside the auditory cortex that gives meaning to heard speech",
-        "c": "The pathway linking the areas for understanding and producing speech",
-        "d": "The frontal area that plans the movements needed to produce speech"
+        "a": "The left hemisphere, beside the auditory cortex",
+        "b": "The pathway joining the left frontal and temporal language areas",
+        "c": "The left frontal lobe, just in front of the motor cortex",
+        "d": "The right hemisphere, outside the main language areas"
       },
-      "key": "c",
-      "hint": "List what Person C can still do. Which single part is needed only for the task that fails?",
-      "explanation": "Person C speaks easily and follows 18 of 20 instructions, so the areas for producing and for understanding speech both work. Repeating a sentence needs the two areas to work together, and C manages only 5 of 20. This pattern is called conduction aphasia. Damage to one of the areas themselves would have made speech halting or understanding poor.",
+      "key": "b",
+      "hint": "List what this person can still do. What do the lost tasks need that the others don't?",
+      "explanation": "Person D speaks at 140 words per minute and followed 18 of 20 instructions, so the areas for producing and for understanding speech both work. Repeating a sentence needs them to work together, and D repeated only 5 of 20. This pattern is called conduction aphasia. Person C repeated just as few, but speaks very slowly, which points to Broca's area instead.",
       "sources": [
         "os_ap_16_2"
       ]
@@ -131,14 +121,14 @@
       "needs_passage": true,
       "prompt": "Which two people together give the strongest evidence that producing speech and understanding speech depend on different parts of the brain?",
       "options": {
-        "a": "Person C and Person D",
+        "a": "Person A and Person C",
         "b": "Person A and Person B",
-        "c": "Person A and Person C",
-        "d": "Person B and Person D"
+        "c": "Person B and Person D",
+        "d": "Person C and Person D"
       },
-      "key": "b",
+      "key": "a",
       "hint": "Look for a pair in which each person has kept what the other has lost.",
-      "explanation": "Person A speaks at 25 words per minute but follows 18 of 20 instructions. Person B speaks at 150 but follows only 4. Each has lost what the other has kept, so neither ability can simply be the harder version of the other. A and C both understand well, so that pair shows nothing about losing understanding. B and D both speak quickly.",
+      "explanation": "Person A speaks at 150 words per minute but followed 4 of 20 instructions. Person C speaks at 25 but followed 18. Each has kept what the other has lost, so neither ability is simply the harder one. C and D both understand well, and A and B both speak quickly, so those pairs show a loss of only one of the two abilities.",
       "sources": [
         "os_ap_16_2"
       ]
@@ -148,35 +138,16 @@
       "topic": "biology_of_behavior",
       "subtopic": "Brain regions and lateralization",
       "needs_passage": true,
-      "prompt": "A coworker mutters “wonderful timing” in an irritated voice when a printer jams. How would Person D most likely respond?",
+      "prompt": "A friend mutters “wonderful timing” in an irritated voice when a printer jams. Who would be most likely to understand the words but take them as sincere?",
       "options": {
-        "a": "By noticing the irritation but not understanding the words",
-        "b": "By understanding both but being unable to repeat the words",
-        "c": "By noticing neither the words nor the irritation",
-        "d": "By understanding the words but missing the irritation"
+        "a": "Person C",
+        "b": "Person D",
+        "c": "Person A",
+        "d": "Person B"
       },
       "key": "d",
-      "hint": "Which of the four scores is out of line for Person D?",
-      "explanation": "Person D followed every instruction and repeated 19 of 20 sentences, so the words themselves are no problem. D matched the tone of voice in only 6 of 20 recordings, close to the 5 expected from guessing among four faces. The irritation is carried by the voice and contradicts the words, so D may take the remark as sincere.",
-      "sources": [
-        "os_ap_16_2"
-      ]
-    },
-    {
-      "id": "ps.p.language_after_stroke.q5",
-      "topic": "language",
-      "subtopic": "Language areas of the brain",
-      "needs_passage": true,
-      "prompt": "Which result argues most strongly against hearing loss as the reason that Person B followed so few instructions?",
-      "options": {
-        "a": "B repeated only 3 of the 20 sentences correctly",
-        "b": "B matched the tone of voice in 16 of 20 recordings",
-        "c": "B did not seem to notice the mistakes in speaking",
-        "d": "B described the picture at 150 words per minute"
-      },
-      "key": "b",
-      "hint": "Which task could B have done well only by hearing the recordings?",
-      "explanation": "To match a voice with a face, a person has to hear the voice. B managed 16 of 20, close to the 19 of people without a stroke, so sound was reaching the brain. The difficulty is with the meaning of speech. Speaking quickly doesn't require good hearing at that moment, and poor repetition could come from hearing loss as easily as from a language problem.",
+      "hint": "Two abilities are involved here. Which person has one and lacks the other?",
+      "explanation": "The words are positive, and only the voice shows the irritation. Person B followed every instruction but matched just 6 of 20 voices, close to the 5 expected from guessing among four faces. Person A might miss the words themselves, but judges voices well. C and D both understand most speech and judge voices almost as well as people without a stroke.",
       "sources": [
         "os_ap_16_2"
       ]
