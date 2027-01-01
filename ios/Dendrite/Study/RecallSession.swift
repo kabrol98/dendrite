@@ -91,7 +91,8 @@ final class RecallSession {
     private(set) var round: Round { didSet { if round != oldValue { save() } } }
     private(set) var result: Result? { get { round.result } set { round.result = newValue } }
     /// The answer of a card the student rates is showing.
-    private(set) var isRevealed = false
+    private(set) var isRevealed = false { didSet { revealed = isRevealed ? study.now() : nil } }
+    @ObservationIgnored private var revealed: StudyMoment?
     /// Asks for another try. Nothing was recorded.
     private(set) var hint: String?
     /// Names in the list that need another try, by position.
@@ -255,6 +256,21 @@ final class RecallSession {
         default: nil
         }
         return subject.map { (scope == .review ? "ink.draw." : "ink.topic.") + $0 }
+    }
+
+    /// How many missed cards the end lists.
+    static let listed = 6
+
+    /// Cards whose answer is on screen since an earlier day: this one and what it gives away, or at the end the missed codes and groups,
+    /// which are named there. Not before that, or a retry would wait as well.
+    var shownSinceEarlierDay: [String] {
+        let now = study.now()
+        if isOver {
+            guard round.day != now.localDay.description else { return [] }
+            return firstMisses.prefix(Self.listed).filter { if case .group = $0.kind { true } else { $0.exercise == .code } }.map(\.id)
+        }
+        guard let card, let since = isRevealed ? revealed : result != nil ? study.schedule?.lastReviewed(card.id) : nil, now.days(since: since) != 0 else { return [] }
+        return [card.id] + study.cards.givenAway(by: card.id)
     }
 
     // MARK: Starting and leaving

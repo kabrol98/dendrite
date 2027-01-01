@@ -175,6 +175,8 @@ struct RootView: View {
             refreshCards()
             topUps.run()
         }
+        // Back on a page that was left on an earlier day.
+        .onChange(of: navigation.screen) { showedOvernight() }
         // Session time stops under Profile and the other sheets.
         .onChange(of: navigation.sheet != nil) { _, isCovered in
             practice.isCovered = isCovered
@@ -229,6 +231,8 @@ struct RootView: View {
         switch navigation.screen {
         case .passage: models.passages.showedAnswers()
         case .timed: timed.showedAnswers()
+        case .review: practice.showedAnswers(models.review.shownSinceEarlierDay)
+        case .session: practice.showedAnswers(models.session.shownSinceEarlierDay)
         case .gap: models.gaps.session?.showedAnswers()
         case .gapStart: models.gaps.showedAnswers()
         case .gapCheck: models.gaps.checking?.showedAnswers()
