@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.breath_isotopes",
+  "section": "CP",
+  "title": "Tracing carbon isotopes in exhaled breath",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_1_1",
+      "title": "Biology 2e, 1.1 The Science of Biology",
+      "url": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology"
+    },
+    {
+      "id": "os_chem_18_5",
+      "title": "Chemistry 2e, 18.5 Occurrence, Preparation, and Compounds of Hydrogen",
+      "url": "https://openstax.org/books/chemistry-2e/pages/18-5-occurrence-preparation-and-compounds-of-hydrogen"
+    },
+    {
+      "id": "os_chem_2_3",
+      "title": "Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    },
+    {
+      "id": "os_phys_19_1",
+      "title": "College Physics 2e, 19.1 Electric Potential Energy: Potential Difference",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-1-electric-potential-energy-potential-difference"
+    },
+    {
+      "id": "os_phys_22_11",
+      "title": "College Physics 2e, 22.11 More Applications of Magnetism",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-11-more-applications-of-magnetism"
+    },
+    {
+      "id": "os_phys_22_5",
+      "title": "College Physics 2e, 22.5 Force on a Moving Charge in a Magnetic Field: Examples and Applications",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-5-force-on-a-moving-charge-in-a-magnetic-field-examples-and-applications"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "About 1.1% of natural carbon is carbon-13, and nearly all the rest is carbon-12. Both are stable. If a volunteer drinks glucose enriched in carbon-13, some of the exhaled CO₂ will carry the label once the glucose has been oxidized. The amount can be followed with a mass spectrometer."
+    },
+    {
+      "kind": "text",
+      "text": "In one such instrument, CO₂ from the breath is ionized to CO₂⁺. The ions start almost at rest and are accelerated through a voltage. They then enter a uniform magnetic field at a right angle to their velocity, and the field bends them along a circular path. Only ions whose path has a radius of exactly 20 cm pass through a slit and reach the detector. The field is held constant, and the accelerating voltage is changed to bring different ions to the slit. Singly charged ions of mass 44 u, which contain carbon-12, arrive when the voltage is 4,500 V. Ions of mass 45 u, which contain carbon-13, arrive at 4,400 V. Rare isotopes of oxygen were ignored."
+    },
+    {
+      "kind": "text",
+      "text": "Twelve volunteers fasted overnight and then drank the same amount of enriched glucose. Six rested in a chair, and six pedaled slowly on a stationary bicycle. Their breath was sampled every 30 minutes, and the ion current at mass 45 was divided by the current at mass 44. Figure 1 shows the group means."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Carbon-13 in breath after enriched glucose",
+      "style": "line",
+      "x": {
+        "label": "Time after drink",
+        "unit": "min",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Ratio of mass 45 to 44",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Rest",
+          "points": [
+            {
+              "x": 0,
+              "y": 1.1
+            },
+            {
+              "x": 30,
+              "y": 1.12
+            },
+            {
+              "x": 60,
+              "y": 1.18
+            },
+            {
+              "x": 90,
+              "y": 1.24
+            },
+            {
+              "x": 120,
+              "y": 1.28
+            }
+          ]
+        },
+        {
+          "name": "Cycling",
+          "points": [
+            {
+              "x": 0,
+              "y": 1.1
+            },
+            {
+              "x": 30,
+              "y": 1.2
+            },
+            {
+              "x": 60,
+              "y": 1.36
+            },
+            {
+              "x": 90,
+              "y": 1.46
+            },
+            {
+              "x": 120,
+              "y": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The researchers concluded that the cycling group had oxidized more of the glucose in the drink. They noted one complication. During exercise, the body burns more of its own stored glycogen and fat as well, and these stores don't have exactly the same proportion of carbon-13 as each other. A change in the mixture of fuels could therefore shift the ratio a little, even in someone who had drunk no label at all."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.breath_isotopes.q1",
+      "topic": "magnetism",
+      "subtopic": "Mass and path in a magnetic field",
+      "needs_passage": true,
+      "prompt": "At about what accelerating voltage would singly charged ions of mass 36 u reach the detector?",
+      "options": {
+        "a": "3,700 V",
+        "b": "4,500 V",
+        "c": "5,000 V",
+        "d": "5,500 V"
+      },
+      "key": "d",
+      "hint": "Compare the two masses and voltages given in the passage. What combination of them stays the same?",
+      "explanation": "The ions gain kinetic energy qV, so their momentum is √(2mqV). The radius of the path is this momentum divided by qB, so at a fixed field, radius and charge, mass times voltage must stay the same. The passage agrees: 44 × 4,500 = 45 × 4,400 = 198,000. For mass 36, the voltage is 198,000 ÷ 36 = 5,500 V. Scaling the voltage in direct proportion to the mass gives about 3,700 V.",
+      "sources": [
+        "os_phys_22_5",
+        "os_phys_22_11"
+      ]
+    },
+    {
+      "id": "cp.p.breath_isotopes.q2",
+      "topic": "electrostatics",
+      "subtopic": "Kinetic energy from a voltage",
+      "needs_passage": true,
+      "prompt": "Compare an ion of mass 44 u with an ion of mass 45 u, each at the voltage that brings it to the slit. Which has more kinetic energy when it arrives, and why?",
+      "options": {
+        "a": "The ion of mass 44, because the magnetic field does more work on a faster ion",
+        "b": "The ion of mass 44, because it was accelerated through a larger voltage",
+        "c": "Neither, because they have the same charge and follow paths of the same radius",
+        "d": "The ion of mass 45, because it is heavier and follows a path of the same radius"
+      },
+      "key": "b",
+      "hint": "Where does an ion gain its energy? Then ask whether the magnetic field can add to it or take any away.",
+      "explanation": "An ion that starts almost at rest gains kinetic energy equal to its charge times the voltage. Both have the same charge, so the ion sent through 4,500 V has more than the one sent through 4,400 V. The magnetic force is always at a right angle to the velocity, so it bends the path and does no work on either ion. An equal radius means equal momentum here, not equal energy.",
+      "sources": [
+        "os_phys_22_5",
+        "os_phys_19_1"
+      ]
+    },
+    {
+      "id": "cp.p.breath_isotopes.q3",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Isotopes and chemical behavior",
+      "needs_passage": false,
+      "prompt": "Why can glucose made with carbon-13 stand in for ordinary glucose in a study of metabolism?",
+      "options": {
+        "a": "Its carbon atoms have the same mass, so they move through cells at the same rate",
+        "b": "Its carbon atoms have the same number of neutrons, so they bond in the same way",
+        "c": "Its carbon atoms have one more proton, so they can be told apart after reacting",
+        "d": "Its carbon atoms have the same number of electrons, so they bond in the same way"
+      },
+      "key": "d",
+      "hint": "Which part of an atom decides how it bonds, and is that part changed in an isotope?",
+      "explanation": "Isotopes of an element have the same number of protons, and so the same number of electrons, which is what sets their chemistry. Carbon-13 has one more neutron than carbon-12. That makes it slightly heavier, so the instrument can tell it apart. An extra proton would make it nitrogen.",
+      "sources": [
+        "os_chem_18_5",
+        "os_chem_2_3"
+      ]
+    },
+    {
+      "id": "cp.p.breath_isotopes.q4",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Overlap in a mass spectrum",
+      "needs_passage": true,
+      "prompt": "Some samples contained traces of nitrous oxide, N₂O, which also forms ions of charge +1. What would this do to the measured ratio? (Most common isotopes: N is 14 u, O is 16 u.)",
+      "options": {
+        "a": "Lower it, because N₂O⁺ adds mainly to the current at mass 44",
+        "b": "Raise it, because N₂O⁺ adds mainly to the current at mass 45",
+        "c": "Lower it, because N₂O⁺ takes charge away from the ions at mass 45",
+        "d": "Leave it the same, because N₂O contains no carbon to be counted"
+      },
+      "key": "a",
+      "hint": "Add up the mass of the contaminant. Which part of the fraction does it join?",
+      "explanation": "N₂O has a mass of 14 + 14 + 16 = 44 u, the same as ordinary CO₂, so its ions pass the slit at the same voltage. They add to the current at mass 44, which is the bottom of the fraction, so the ratio falls. The instrument sorts ions by mass and charge and can't tell whether they contain carbon.",
+      "sources": [
+        "os_phys_22_11"
+      ]
+    },
+    {
+      "id": "cp.p.breath_isotopes.q5",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Judging evidence from a tracer",
+      "needs_passage": true,
+      "prompt": "Which finding would most weaken the conclusion about the cycling group?",
+      "options": {
+        "a": "Cyclists given twice as much enriched glucose showed a larger rise in the ratio",
+        "b": "Resting volunteers breathed out less CO₂ per minute than the cyclists did",
+        "c": "Cyclists given the same amount of ordinary glucose showed a similar rise in the ratio",
+        "d": "Resting volunteers given ordinary glucose showed no change in the ratio"
+      },
+      "key": "c",
+      "hint": "The passage names one other thing that could shift the ratio. Which group would reveal it?",
+      "explanation": "The conclusion depends on the extra carbon-13 coming from the drink. If cyclists with no added label showed a similar rise, exercise itself, perhaps by changing the mixture of stored fuels, would explain the difference. A larger rise with more label supports the tracer. A flat ratio in resting people with no label says nothing about exercise. Total CO₂ doesn't matter directly, because the measure is a ratio.",
+      "sources": [
+        "os_bio_1_1"
+      ]
+    }
+  ]
+}
