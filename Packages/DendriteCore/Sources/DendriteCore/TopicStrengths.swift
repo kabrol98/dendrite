@@ -132,7 +132,7 @@ public struct TopicStrengths: Sendable {
             case .retraction: break
             case .attempt(let attempt):
                 let item = attempt.cardID.map(Item.aminoAcidCard) ?? .lessonStep(attempt.itemID)
-                var counts = entry.evidence == .independentAnswer || entry.evidence == .delayedIndependentAnswer
+                var counts = attempt.countsTowardStrength && (entry.evidence == .independentAnswer || entry.evidence == .delayedIndependentAnswer)
                 if item.isCard, attempt.response != .skipped {
                     // Showing the answer is not recalling it.
                     counts = isFresh(item, observation.occurred) && entry.evidence != .assistedPractice
