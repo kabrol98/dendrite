@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.breathing_circuit",
+  "section": "CP",
+  "title": "Absorbing carbon dioxide in a breathing circuit",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_1_1",
+      "title": "Biology 2e, 1.1 The Science of Biology",
+      "url": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology"
+    },
+    {
+      "id": "os_chem_12_2",
+      "title": "Chemistry 2e, 12.2 Factors Affecting Reaction Rates",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-2-factors-affecting-reaction-rates"
+    },
+    {
+      "id": "os_chem_4_3",
+      "title": "Chemistry 2e, 4.3 Reaction Stoichiometry",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry"
+    },
+    {
+      "id": "os_chem_9_2",
+      "title": "Chemistry 2e, 9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "In a closed breathing circuit, a patient breathes the same gas again and again. Exhaled gas passes through a canister that removes carbon dioxide, and fresh oxygen replaces what the patient uses. The canister holds granules of calcium hydroxide, which react as follows: CO₂ + Ca(OH)₂ → CaCO₃ + H₂O."
+    },
+    {
+      "kind": "text",
+      "text": "Engineers tested granules of three sizes on a bench. A mechanical lung pushed gas around the circuit at a fixed rate, and CO₂ was added to the gas at 0.010 mol/min. Each canister was the same size and held 740 g of Ca(OH)₂ (molar mass 74 g/mol). The circuit included a soft bag that kept the gas at atmospheric pressure, 760 mmHg, and the temperature of the bag was held constant."
+    },
+    {
+      "kind": "text",
+      "text": "CO₂ was measured at the outlet of the canister. At first none was detected. The breakthrough time is the time until its partial pressure at the outlet reached 4 mmHg, when the canister would be replaced. The pressure drop, which a patient's breathing muscles would have to overcome, was measured across each canister at the same flow. Table 1 shows the means of five runs."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Performance of three sizes of granule",
+      "columns": [
+        "Granule width (mm)",
+        "Breakthrough time (min)",
+        "Pressure drop (cmH₂O)"
+      ],
+      "rows": [
+        [
+          "6.0",
+          "400",
+          "0.6"
+        ],
+        [
+          "3.0",
+          "700",
+          "1.8"
+        ],
+        [
+          "1.5",
+          "850",
+          "6.0"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "When canisters were opened after the runs, the largest granules had a white crust of carbonate around a core that hadn't reacted. In those canisters, the granules next to the wall had also reacted more than those in the middle. This raised the possibility that gas had slipped along the wall, where large granules pack loosely, and so had missed much of the bed. The engineers couldn't tell from these runs how much each effect had contributed to the early breakthrough."
+    },
+    {
+      "kind": "text",
+      "text": "They recommended the middle size for patients who breathe without the help of a machine."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.breathing_circuit.q1",
+      "topic": "stoichiometry",
+      "subtopic": "Moles and percent used",
+      "needs_passage": true,
+      "prompt": "What percentage of the Ca(OH)₂ in the canister of 3.0 mm granules had reacted at breakthrough?",
+      "options": {
+        "a": "7%",
+        "b": "52%",
+        "c": "70%",
+        "d": "95%"
+      },
+      "key": "c",
+      "hint": "Turn the mass in the canister into moles. How many moles of CO₂ had been added by that time?",
+      "explanation": "The canister held 740 ÷ 74 = 10 mol of Ca(OH)₂. In 700 min, 700 × 0.010 = 7 mol of CO₂ was added, and almost all of it was absorbed. The reaction is one to one, so 7 of 10 mol was used, or 70%. The value 7% takes the number of moles as the percentage.",
+      "sources": [
+        "os_chem_4_3"
+      ]
+    },
+    {
+      "id": "cp.p.breathing_circuit.q2",
+      "topic": "stoichiometry",
+      "subtopic": "Mass change in a reaction",
+      "needs_passage": true,
+      "prompt": "After 1.0 mol of CO₂ has been absorbed, all the water formed is driven off and the solid is weighed. How has the mass of the solid changed? (Molar masses in g/mol: CO₂ 44, H₂O 18.)",
+      "options": {
+        "a": "It has risen by 62 g",
+        "b": "It has risen by 44 g",
+        "c": "It has risen by 26 g",
+        "d": "It has fallen by 18 g"
+      },
+      "key": "c",
+      "hint": "Which substance enters the solid, and which one leaves it?",
+      "explanation": "Each mole of reaction brings in 44 g of CO₂, and 18 g of water leaves. The solid gains 44 − 18 = 26 g, which is also the difference between the molar masses of CaCO₃ (100) and Ca(OH)₂ (74). A gain of 44 g would be right only if the water stayed in the canister.",
+      "sources": [
+        "os_chem_4_3"
+      ]
+    },
+    {
+      "id": "cp.p.breathing_circuit.q3",
+      "topic": "reaction_kinetics",
+      "subtopic": "Particle size and reaction rate",
+      "needs_passage": true,
+      "prompt": "What best explains why, among these canisters, smaller granules lasted longer before breakthrough?",
+      "options": {
+        "a": "They lower the activation energy, so the gas and the solid react at a lower temperature",
+        "b": "They expose more surface per gram, so more of the solid reacts before the gas leaves",
+        "c": "They contain more hydroxide per gram, so the same mass absorbs more of the gas",
+        "d": "They let the gas through more easily, so it spends less time inside the canister"
+      },
+      "key": "b",
+      "hint": "Think about the crust on the large granules. Which part of the solid can the gas reach?",
+      "explanation": "The gas reacts where it touches the solid. The large granules ended with an unused core under a carbonate crust, while smaller granules put more of the same 740 g within reach of the gas. Grinding doesn't change what the solid is made of or its activation energy. The table also shows that gas passes less easily through small granules, since their pressure drop is higher.",
+      "sources": [
+        "os_chem_12_2"
+      ]
+    },
+    {
+      "id": "cp.p.breathing_circuit.q4",
+      "topic": "gases",
+      "subtopic": "Gas volume and moles",
+      "needs_passage": true,
+      "prompt": "A patient on this circuit uses 250 mL/min of oxygen and breathes out 200 mL/min of CO₂, both measured at the bag's temperature and pressure. If the oxygen supply stops while the canister still works fully, how fast does the volume of gas in the circuit fall? Ignore water vapor.",
+      "options": {
+        "a": "50 mL/min",
+        "b": "200 mL/min",
+        "c": "250 mL/min",
+        "d": "450 mL/min"
+      },
+      "key": "c",
+      "hint": "Follow each gas separately. What happens to the CO₂ after it leaves the patient?",
+      "explanation": "At constant temperature and pressure, volume follows the number of moles of gas. Oxygen leaves the gas at 250 mL/min. The CO₂ enters at 200 mL/min but is turned into solid carbonate, so it adds nothing overall. The volume falls by 250 mL/min. The value 50 mL/min would be right if the canister had failed, and 450 mL/min removes the CO₂ without counting that it was added first.",
+      "sources": [
+        "os_chem_9_2"
+      ]
+    },
+    {
+      "id": "cp.p.breathing_circuit.q5",
+      "topic": "reaction_kinetics",
+      "subtopic": "Testing between two causes",
+      "needs_passage": true,
+      "prompt": "Which test would best show how much gas slipping along the wall contributed to the early breakthrough with 6.0 mm granules?",
+      "options": {
+        "a": "Use a longer canister with more of the same granules, and run it at the same flow",
+        "b": "Run the same granules again, with CO₂ added at half the earlier rate",
+        "c": "Run the 1.5 mm granules again, with a faster flow of gas through the canister",
+        "d": "Add rings that block the path along the wall, and run the same granules again"
+      },
+      "key": "d",
+      "hint": "Two causes act together here. Which test changes one of them and leaves the other alone?",
+      "explanation": "The two suspects are slow reaction inside large granules and gas that bypasses the bed. Rings that block the wall remove the bypass and keep the granule size the same, so any longer breakthrough time measures what the bypass cost. A longer canister or less CO₂ would delay breakthrough whichever cause was at work, and testing small granules says nothing about large ones.",
+      "sources": [
+        "os_bio_1_1"
+      ]
+    }
+  ]
+}

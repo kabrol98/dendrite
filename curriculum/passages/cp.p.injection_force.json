@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.injection_force",
+  "section": "CP",
+  "title": "Pushing thick protein solutions through needles",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_11_3",
+      "title": "College Physics 2e, 11.3 Pressure",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-3-pressure"
+    },
+    {
+      "id": "os_phys_12_4",
+      "title": "College Physics 2e, 12.4 Viscosity and Laminar Flow; Poiseuille’s Law",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law"
+    },
+    {
+      "id": "os_phys_5_1",
+      "title": "College Physics 2e, 5.1 Friction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Some antibody treatments are injected under the skin from a small syringe. The volume that fits comfortably under the skin is limited, so the protein must be concentrated. Concentrated protein solutions are viscous, and a patient with weak hands may not manage the push. A group studied how hard the plunger must be pressed."
+    },
+    {
+      "kind": "text",
+      "text": "A motor drove the plunger of a syringe at constant speed, which kept the flow rate at 0.10 mL/s. A sensor measured the force. The rubber stopper at the end of the plunger had an area of 0.33 cm². Two needles of equal length were used. Needle A had an inner radius of 0.10 mm, and needle B had an inner radius of 0.12 mm. Flow in both was laminar. The needle opened into air, and the speed of the liquid was low enough that the force needed to accelerate it could be ignored."
+    },
+    {
+      "kind": "text",
+      "text": "The first tests used sugar solutions, whose viscosity doesn't depend on how fast they flow. Figure 1 shows the force for each. The lines through the points for the two needles meet the force axis at the same place, at 2 N."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Plunger force at a flow rate of 0.10 mL/s",
+      "style": "line",
+      "x": {
+        "label": "Viscosity",
+        "unit": "mPa·s",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Plunger force",
+        "unit": "N",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Needle A",
+          "points": [
+            {
+              "x": 5,
+              "y": 7.0
+            },
+            {
+              "x": 10,
+              "y": 12.0
+            },
+            {
+              "x": 15,
+              "y": 17.0
+            },
+            {
+              "x": 20,
+              "y": 22.0
+            }
+          ]
+        },
+        {
+          "name": "Needle B",
+          "points": [
+            {
+              "x": 5,
+              "y": 4.5
+            },
+            {
+              "x": 10,
+              "y": 7.0
+            },
+            {
+              "x": 15,
+              "y": 9.5
+            },
+            {
+              "x": 20,
+              "y": 12.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The group then measured the viscosity of an antibody solution at four concentrations. The values in Table 1 were taken at the flow conditions found inside the needles. In a survey, most patients could keep up a push of 12 N for the length of an injection, and the group took this as the upper limit for a practical device. A dose of 150 mg was assumed, so a more concentrated solution needs a smaller volume."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Viscosity of the antibody solution",
+      "columns": [
+        "Concentration (mg/mL)",
+        "Viscosity (mPa·s)"
+      ],
+      "rows": [
+        [
+          "50",
+          "2"
+        ],
+        [
+          "100",
+          "5"
+        ],
+        [
+          "150",
+          "12"
+        ],
+        [
+          "200",
+          "30"
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.injection_force.q1",
+      "topic": "forces",
+      "subtopic": "Friction in a moving syringe",
+      "needs_passage": true,
+      "prompt": "What does the force of 2 N, where both lines in Figure 1 meet the force axis, most likely represent?",
+      "options": {
+        "a": "The pressure of the air at the needle's tip",
+        "b": "Friction between the stopper and the barrel",
+        "c": "The force that drives water through the needle",
+        "d": "The force that speeds up the liquid at the start"
+      },
+      "key": "b",
+      "hint": "At that point the viscosity is zero. Which force would remain, and be the same for both needles?",
+      "explanation": "With no viscosity, no pressure is needed to keep the liquid flowing through either needle, so the remaining force comes from the syringe itself: the stopper rubbing on the barrel. Air presses on the outside of the plunger as well as at the needle's tip, so it cancels. Water has viscosity of its own, and the passage says the force for accelerating the liquid can be ignored.",
+      "sources": [
+        "os_phys_5_1",
+        "os_phys_12_4"
+      ]
+    },
+    {
+      "id": "cp.p.injection_force.q2",
+      "topic": "fluids",
+      "subtopic": "Flow resistance and tube radius",
+      "needs_passage": true,
+      "prompt": "A third needle has the same length as needle A but an inner radius of 0.20 mm. What plunger force would it need for a sugar solution of 16 mPa·s at the same flow rate?",
+      "options": {
+        "a": "1 N",
+        "b": "3 N",
+        "c": "6 N",
+        "d": "10 N"
+      },
+      "key": "b",
+      "hint": "Split needle A's force into two parts. Which part depends on the needle's radius, and how strongly?",
+      "explanation": "For needle A, the line gives 2 N of stopper friction plus 1 N for each mPa·s, so 16 N is due to viscosity. At a fixed flow rate the pressure needed falls with the fourth power of the radius. Doubling the radius cuts 16 N to 1 N, and the 2 N of friction stays, giving 3 N. Using the square of the radius gives 6 N, and 1 N forgets the friction.",
+      "sources": [
+        "os_phys_12_4"
+      ]
+    },
+    {
+      "id": "cp.p.injection_force.q3",
+      "topic": "fluids",
+      "subtopic": "Viscosity and injection force",
+      "needs_passage": true,
+      "prompt": "Which choice uses the smallest volume of antibody solution while keeping the force at or below 12 N at the tested flow rate?",
+      "options": {
+        "a": "200 mg/mL through needle B",
+        "b": "150 mg/mL through needle A",
+        "c": "100 mg/mL through needle A",
+        "d": "150 mg/mL through needle B"
+      },
+      "key": "d",
+      "hint": "Get the viscosity from the table first, then the force from the line for that needle.",
+      "explanation": "The smallest volume means the highest concentration that stays within the limit. At 150 mg/mL the viscosity is 12 mPa·s, which takes 14 N with needle A but 8 N with needle B. At 200 mg/mL it is 30 mPa·s, and needle B would need 2 + 15 = 17 N. The 100 mg/mL solution works with needle A, at 7 N, but takes 1.5 mL instead of 1.0 mL.",
+      "sources": [
+        "os_phys_12_4"
+      ]
+    },
+    {
+      "id": "cp.p.injection_force.q4",
+      "topic": "fluids",
+      "subtopic": "Pressure, force and area",
+      "needs_passage": true,
+      "prompt": "The same solution is pushed through needle A at 0.10 mL/s from a wider syringe whose stopper area is 0.66 cm². How do the liquid's pressure and the viscous part of the plunger force change?",
+      "options": {
+        "a": "The pressure stays the same and the force doubles",
+        "b": "The pressure stays the same and the force halves",
+        "c": "The pressure doubles and the force doubles",
+        "d": "The pressure halves and the force stays the same"
+      },
+      "key": "a",
+      "hint": "First decide what sets the pressure needed to drive this flow. Only then bring in the area.",
+      "explanation": "The needle, the viscosity and the flow rate are unchanged, so the same pressure is needed to drive the liquid. Force is pressure times area, and the area has doubled from 0.33 to 0.66 cm², so the force doubles. The pressure would halve only if the force on the plunger were held constant, but here the flow rate is what is fixed.",
+      "sources": [
+        "os_phys_11_3",
+        "os_phys_12_4"
+      ]
+    },
+    {
+      "id": "cp.p.injection_force.q5",
+      "topic": "fluids",
+      "subtopic": "Viscosity that changes with flow",
+      "needs_passage": false,
+      "prompt": "A protein solution flows steadily through a narrow needle. When the flow rate is doubled, the pressure needed rises by a factor of only 1.5. Which explanation fits best?",
+      "options": {
+        "a": "The solution slides less easily along the needle's wall when it flows faster",
+        "b": "The solution becomes denser as the pressure on it rises",
+        "c": "The solution becomes less viscous when it flows faster",
+        "d": "The flow becomes turbulent when the solution moves faster"
+      },
+      "key": "c",
+      "hint": "For laminar flow of a simple liquid, how should the pressure change when the flow rate doubles?",
+      "explanation": "With a fixed viscosity, laminar flow needs twice the pressure for twice the flow. Needing only 1.5 times as much means the resistance fell to three quarters. The needle is the same, so the viscosity must have dropped. Turbulence, or more drag at the wall, would raise the resistance and push the factor above 2.",
+      "sources": [
+        "os_phys_12_4"
+      ]
+    }
+  ]
+}
