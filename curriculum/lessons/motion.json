@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_status": "awaiting-blind-check",
+  "content_status": "source-checked",
   "id": "lesson.motion",
   "category": "4A",
   "topic": "motion",
@@ -154,7 +154,7 @@
       "title": "Stopped for an instant",
       "teach": [
         "Something that turns back along a line must pass through zero velocity. Just before, it moves one way. Just after, it moves the other way. So a velocity of zero doesn't mean that the velocity has stopped changing.",
-        "Compare a pebble thrown straight up. At the top its velocity is zero, but gravity still adds the same downward velocity every second. If the acceleration were zero too, the pebble would stay up there. In a slanted throw, gravity changes only the up-and-down part of the velocity."
+        "Compare a pebble thrown straight up. At the top its velocity is zero, but gravity still adds the same downward velocity every second. It would stay up there only if its acceleration stayed zero too. In a slanted throw, gravity changes only the up-and-down part of the velocity."
       ],
       "claims": [
         "lesson.motion.claim.turning_point",
@@ -184,7 +184,7 @@
       "kind": "data",
       "title": "Two rounds of subtraction",
       "teach": [
-        "Say you read a position once a second, and the acceleration is steady. Subtract once: how far did it go in each second? That gives the average velocity for that second. Subtract again: how much did the velocity change from one second to the next? That is the acceleration.",
+        "Say you read a position once a second, and the acceleration is steady. Subtract once, and keep the sign: that gives the average velocity for each second. Subtract again: how much did the velocity change from one second to the next? That is the acceleration.",
         "Say a crate is at 0, 2 and 6 m, one second apart. It covers 2 m and then 4 m, so its velocity goes from 2 to 4 m/s. Its acceleration is 2 m/s²."
       ],
       "claims": [
@@ -239,7 +239,7 @@
           "a": "Not quite. The puck does stop for an instant at 3 s. But look at the second before and the second after. Is its velocity the same in both?",
           "b": "Yes. From 2 to 3 s the puck moves +1 m, and from 3 to 4 s it moves −1 m. So its average velocity changes from +1 to −1 m/s, one second later. Every other pair of seconds gives the same change, even at the turn.",
           "c": "Not quite. This is 9 m ÷ 3 s, which is an average velocity for the whole climb. You need a change in velocity, so there is a second round of subtraction to do.",
-          "d": "Not quite. You found how far the puck moved in the second after 3 s. That is a velocity. Now compare it with the velocity in the second before."
+          "d": "Not quite. That is the average velocity from 3 to 4 s. Now compare it with the velocity in the second before."
         }
       }
     },
@@ -277,7 +277,7 @@
     "Average acceleration is the change in velocity divided by the time it takes. Speed alone tells you nothing about it.",
     "Plus and minus give directions. Same signs: speeding up. Opposite signs: slowing down, and then turning back if it goes on long enough.",
     "Where something turns back along a line, its velocity is zero for an instant, but something is still changing it.",
-    "From positions one second apart, subtract once for velocity and again for acceleration.",
+    "With steady acceleration and positions one second apart, subtract once for average velocity and again for acceleration.",
     "A turn at constant speed is an acceleration, because the direction changes."
   ],
   "transfer": [

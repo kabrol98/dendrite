@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_status": "awaiting-blind-check",
+  "content_status": "source-checked",
   "id": "lesson.circuits",
   "category": "4C",
   "topic": "circuits",
@@ -9,7 +9,7 @@
   "goal": "Predict what happens to every current and voltage in a simple circuit when one part is added, removed or changed.",
   "mix_up": "Thinking that a battery always gives the same current, and that each part uses some of it up. The battery holds its voltage. The current depends on the whole circuit.",
   "conventions": [
-    "The batteries here have no internal resistance, and each part's resistance stays the same. In real life neither is quite true."
+    "Batteries have no internal resistance here. Each resistance stays fixed unless a change is specified."
   ],
   "sources": [
     {
@@ -96,7 +96,7 @@
       "title": "Nothing uses the current up",
       "teach": [
         "Current is charge flowing past a point each second. In a single loop, charge has nowhere to leak out or pile up. So the same current flows at every point of the loop, and through the battery too.",
-        "What a lamp takes from the charge is energy, not charge. Each part resists the flow. A wire twice as long resists twice as much. All the resistances together decide how large the one shared current is."
+        "What a lamp takes from the charge is energy, not charge. Each part resists the flow. Twice the length of the same wire resists twice as much. All the resistances together decide how large the one shared current is."
       ],
       "claims": [
         "lesson.circuits.claim.same_current",
@@ -184,7 +184,7 @@
         "replies": {
           "a": "Not quite. Resistances add when the current has to go through one after the other. Here it has two separate paths. What does a second path do?",
           "b": "Not quite. Parallel resistances don't average. Think of the current at a fixed voltage: does a second path add some or take some away?",
-          "c": "Yes. However poor the second path is, it lets a little more current through at the same voltage. So the total has to be below 10 Ω, the smaller branch. A reading of 12 Ω means a wrong connection or a faulty meter.",
+          "c": "Yes. However poor the second path is, it lets a little more current through at the same voltage. So the total has to be below 10 Ω, whatever the second one is. A reading of 12 Ω means a wrong connection or a faulty meter.",
           "d": "Not quite. A 60 Ω path does carry only a little current. But does that little bit make the total current larger or smaller than with 10 Ω alone?"
         }
       }
@@ -215,7 +215,7 @@
         "key": "c",
         "hint": "Find the total resistance before and after, and then the battery's current. How much voltage does the cable take each time?",
         "replies": {
-          "a": "Not quite. The gloves do get the same voltage as each other. But the cable comes first in the loop. What is left after the cable's share?",
+          "a": "Not quite. The gloves do get the same voltage as each other. But the cable is in the loop too. What is left after the cable's share?",
           "b": "Not quite. The battery does deliver more. But that current is shared by two gloves. Work out the current through the left one, before and after.",
           "c": "Yes. The total falls from 2 + 4 = 6 Ω to 2 + 2 = 4 Ω, so the battery's current rises from 2.0 to 3.0 A. The cable's share rises from 4.0 to 6.0 V. The left glove drops from 8.0 to 6.0 V, and its current from 2.0 to 1.5 A.",
           "d": "Not quite. This keeps the battery's current the same. What does a second path do to the total resistance, and then to that current?"
@@ -239,7 +239,7 @@
       ],
       "question": {
         "id": "lesson.circuits.cooler_heated_socks",
-        "prompt": "One long wire runs through a heated sock, and a battery holds a steady voltage across it. The sock gives off 6 W, which is too hot. With the same battery and the same kind of wire, how long should the wire be to give 3 W?",
+        "prompt": "One long wire runs through a heated sock, and a battery holds a steady voltage across it. The sock gives off 6 W, which is too hot. With the same battery, and wire of the same metal and thickness, how long should it be to give 3 W?",
         "options": {
           "a": "Half as long, because half the wire gives off half the heat",
           "b": "The same length, because the battery sets the power",
