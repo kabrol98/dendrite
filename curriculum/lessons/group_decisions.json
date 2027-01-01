@@ -9,7 +9,8 @@
   "goal": "Tell group polarization from groupthink by asking how the group got there, and choose a remedy that fits the cause.",
   "mix_up": "Using “groupthink” for any group that ends up sure of itself. Polarization comes from what members say. Groupthink comes from what they keep back.",
   "conventions": [
-    "Polarization has more than one cause. Members may also take a stronger position to be liked by the group. This lesson uses the exchange of reasons."
+    "Polarization has more than one cause. Members may also take a stronger position to be liked by the group. This lesson uses the exchange of reasons.",
+    "The two can happen in the same meeting. The questions here are about cases where one of them stands out."
   ],
   "sources": [
     {
@@ -46,7 +47,7 @@
     },
     {
       "id": "lesson.group_decisions.claim.conditions",
-      "text": "Polarization needs a shared leaning to begin with, and discussion strengthens it. It isn't expected in an evenly mixed group.",
+      "text": "A shared leaning and discussion together push a group's average further the same way. That isn't expected in an evenly mixed group.",
       "sources": [
         "os_psy_12_4",
         "lt_group"
@@ -94,7 +95,7 @@
       ],
       "question": {
         "id": "lesson.group_decisions.count_the_reasons",
-        "prompt": "Four students lean against a new timetable. They all know one reason against it. Each also knows two more reasons against it that nobody else knows. All four know the same single reason for it. Everyone says all they know. What has each student now heard?",
+        "prompt": "Four students are against a new timetable. They share one reason against it. Each also knows two more reasons against it that nobody else knows. All four know the same single reason for it. After they share everything, how many different reasons does each student know?",
         "options": {
           "a": "3 reasons against, 1 reason for",
           "b": "12 reasons against, 4 reasons for",
@@ -107,13 +108,13 @@
           "a": "Not quite. That is what each student knew before the talk. What do the other three add?",
           "b": "Not quite. You added up everything that was said, repeats included. But hearing the same reason four times doesn't make it four reasons. Which ones are shared?",
           "c": "Yes. The reasons that only one student knows come to 4 × 2 = 8. The shared one makes 9. The reason for it is the same for everyone, so it stays at 1. Each student went from 3 against 1 to 9 against 1.",
-          "d": "Not quite. You counted the reasons that only one student knows, 4 × 2. There is one more reason on that side. Who knows it?"
+          "d": "Not quite. Which kinds of reasons did you count against the plan? Go through what one student knew at the start."
         }
       }
     },
     {
       "kind": "data",
-      "title": "It needs a shared lean and a talk",
+      "title": "When reasons pile up on one side",
       "teach": [
         "If that explanation is right, it tells you when a group's view should move and when it should stay where it is. Think about what has to happen for reasons to pile up. Somebody has to say them. And they have to fall mostly on one side.",
         "Here is a small study that puts this to the test."
@@ -163,7 +164,7 @@
         "key": "a",
         "hint": "Compare the first two rows, then the second and the third. What differs in each pair?",
         "replies": {
-          "a": "Yes. The first two groups began in the same place, and only the one that talked moved. The third group talked too, but its members didn't share a lean, and its average stayed put. Both parts are needed.",
+          "a": "Yes. The like-minded group that talked moved by 1.7. The other two averages moved by only 0.1. That fits the idea that one-sided talk does the work. An average can hide members who moved in opposite directions, so it isn't the whole story.",
           "b": "Not quite. That fits the second row. But the people in the third row talked for just as long. What happened to their average, and how did they differ at the start?",
           "c": "Not quite. The first row tests this. Those people had half an hour to think and no talk. How far did their average move?",
           "d": "Not quite. Many people expect that. Look at the second row, where the average began above 5. Which way did it go?"
@@ -183,20 +184,20 @@
       ],
       "question": {
         "id": "lesson.group_decisions.five_partners",
-        "prompt": "Five close friends run a theater together. Three of them privately doubt that the next play will sell. Each of the three stays quiet to avoid spoiling the mood, and the plan passes. What is each doubter most likely to believe as they leave?",
+        "prompt": "Five close friends run a theater together. Asked in private, three of them doubt that the next play will sell. At the meeting none of the three says so, and the plan passes. Which false impression is each doubter most likely to take away?",
         "options": {
           "a": "That most of the others doubt the play too",
-          "b": "That the discussion has settled their own doubts",
+          "b": "That the meeting dealt with everyone's doubts",
           "c": "That the others kept quiet to be polite",
           "d": "That they were the only one with doubts"
         },
         "key": "d",
         "hint": "Stand where one of the doubters stands. What did they see and hear from the other four?",
         "replies": {
-          "a": "Not quite. That would be true, since three of the five have doubts. But how could any one of them know? What did they hear the others say?",
-          "b": "Not quite. Their doubts were never talked about, so nothing was said that could settle them. What did each of them notice about the others?",
-          "c": "Not quite. That is what really happened, and it is what each of them did. But does any of them have a way to see it in the others?",
-          "d": "Yes. Each doubter sees four people raise no objection and takes that for agreement. So the group looks united even though most of it has doubts. That makes the next person even less likely to speak up."
+          "a": "Not quite. Two of the other four have doubts, so that would be false. But what in the meeting would give a doubter this idea?",
+          "b": "Not quite. No doubts came up, so nothing was said to deal with them. What did each doubter notice about the others?",
+          "c": "Not quite. It is possible to keep quiet for that reason. But did any of them hear the others say why they were silent?",
+          "d": "Yes. Each doubter sees four people raise no objection and takes that for agreement. So the group looks more united than it is. That makes the next person even less likely to speak up."
         }
       }
     },
@@ -215,7 +216,7 @@
       ],
       "question": {
         "id": "lesson.group_decisions.secret_ballot",
-        "prompt": "Two clubs each vote 10 to 0, by show of hands, to sell their building. In club A, people have been won over by each other's reasons. In club B, several have doubts that they haven't mentioned. Each club now votes again by secret ballot. What should happen?",
+        "prompt": "Two clubs each vote 10 to 0, by show of hands, to sell their building. In club A, discussion won everyone over. In club B, several members oppose it but went along to keep the peace. Both vote again in secret. What should happen to the 10 to 0 result?",
         "options": {
           "a": "The result changes in club A and stays the same in club B",
           "b": "The result stays the same in club A and changes in club B",
@@ -225,8 +226,8 @@
         "key": "b",
         "hint": "A secret ballot shows what people think. In which club is that different from what they showed?",
         "replies": {
-          "a": "Not quite. Club A's members heard many reasons and were won over. If they are asked in secret, why would they answer differently?",
-          "b": "Yes. In club A the raised hands were honest, so secrecy has nothing to reveal. In club B it lets the hidden doubts out. That is why a private vote helps against groupthink and does little about polarization.",
+          "a": "Not quite. Club A's members heard reasons and were won over. If they are asked in secret, why would they answer differently?",
+          "b": "Yes. In club A the raised hands were honest, so secrecy has nothing to reveal. In club B, hidden opponents can now vote no, though the sale might still pass. A private vote helps against groupthink and does little about polarization.",
           "c": "Not quite. Secrecy lets people say what they really think. But that only changes a vote if it differs from what they showed before. Is that so in both clubs?",
           "d": "Not quite. All the hands did go up. But a raised hand isn't always an opinion. Read what each club's members think."
         }
@@ -235,9 +236,9 @@
   ],
   "summary": [
     "Polarization: people with a shared lean talk, hear more reasons for their side, and really do go further.",
-    "It needs both parts. Without a shared lean or a talk, there is little to push people.",
+    "It takes a shared lean as well as a talk. A mixed group hears reasons on both sides, so its average may hardly move.",
     "Groupthink: people in a close group hide doubts to keep the peace, so the group looks more united than it is.",
-    "To tell them apart, ask what each person would say in private."
+    "To tell them apart, ask what each person thinks in private. Has their view really moved, or are they hiding it?"
   ],
   "transfer": [
     {
@@ -275,7 +276,7 @@
         "id": "lesson.group_decisions.any_objections",
         "prompt": "A close-knit team of researchers is about to choose a field site. The leader asks, “Does anyone disagree?” Nobody speaks. The leader wants to know whether the silence means that they agree. What should the leader do next?",
         "options": {
-          "a": "Ask each of them to write down one worry, without signing it",
+          "a": "Ask each of them to write down any doubts, without signing",
           "b": "Ask the same question once more, and wait longer for an answer",
           "c": "Go around the table and have each of them say yes or no aloud",
           "d": "Point out that nobody has objected, and ask if that is right"

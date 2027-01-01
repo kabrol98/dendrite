@@ -82,20 +82,20 @@
         "lesson.prejudice.claim.prophecy"
       ],
       "question": {
-        "id": "lesson.prejudice.drawing_class",
-        "prompt": "Suppose valley students had been placed by chance either with this tutor or in a class that teaches everyone the same things. Which result would best show that his teaching made the gap?",
+        "id": "lesson.prejudice.placed_by_chance",
+        "prompt": "Suppose valley students had been placed by chance either with this tutor or in a class that differs only in teaching everyone the same things. All of them take the same drawing test. Which result would best show that his teaching held them back?",
         "options": {
-          "a": "Valley students do badly in both of the classes",
+          "a": "Valley students score equally low in both of the classes",
           "b": "Valley students enjoy his class more than the other one",
-          "c": "Valley students match everyone else in the other class",
+          "c": "Valley students score higher in the other class than in his",
           "d": "Valley students are fewer in his class than in the other"
         },
         "key": "c",
         "hint": "If the teaching is the cause, what should happen when only the teaching changes?",
         "replies": {
-          "a": "Not quite. If they did badly even when taught like everyone else, would that point to his teaching?",
+          "a": "Not quite. If they did just as badly when taught like everyone else, would that point to his teaching?",
           "b": "Not quite. Enjoying a class is one thing and drawing well is another. Which result is about drawing?",
-          "c": "Yes. The same kind of students, taught the same things as everyone else, show no gap. So the gap came with the tutor's teaching, not with the valley.",
+          "c": "Yes. Chance decided who went where, and the test was the same. So a higher score in the other class points to the teaching, not to the valley.",
           "d": "Not quite. The size of a class doesn't tell you how well its students draw. What would you need to compare?"
         }
       }
@@ -165,7 +165,7 @@
         },
         "prompt": "What do these results support?",
         "options": {
-          "a": "Northerners are worse with maps, whatever the task is called",
+          "a": "The two groups are equally far apart under either label",
           "b": "Unequal help from the staff lowered the northerners' scores",
           "c": "The label accounts for the whole gap between the two groups",
           "d": "Calling it a test of direction lowered the northerners' scores"
@@ -173,7 +173,7 @@
         "key": "d",
         "hint": "First compare the two labels within each group. Then see what gap is left under the puzzle label.",
         "replies": {
-          "a": "Not quite. Look along the northerners' row. Did the label make no difference to them?",
+          "a": "Not quite. Work out the gap in each column. Are they the same size?",
           "b": "Not quite. Read how the task was given. Was there anyone who could have helped one group more?",
           "c": "Not quite. Under the puzzle label the scores are 19 and 20. Has the gap gone completely?",
           "d": "Yes. Northerners scored 14 under one label and 19 under the other, a drop of 5. Southerners scored 20 under both. That is what you'd expect from stereotype threat. A gap of 1 is left, and this study can't say why."
@@ -208,10 +208,10 @@
         "key": "b",
         "hint": "For each choir, find the one thing that was different for the village singers.",
         "replies": {
-          "a": "Not quite. These are the right two changes. Now check which choir had a sheet.",
+          "a": "Not quite. What held the singers back in each choir? Match each change to the problem that it could fix.",
           "b": "Yes. In choir 1, the leader's belief changed who got practice. In choir 2, practice was equal and the sheet put the stereotype on the singers' minds. Each change goes to the point where the belief was acting.",
-          "c": "Not quite. That would help in one of them. In which choir was practice equal already?",
-          "d": "Not quite. Did the village singers in choir 1 read anything about villages?"
+          "c": "Not quite. Compare who got to practice in the two choirs. Would sharing it equally change anything in both?",
+          "d": "Not quite. In which choir does the trouble come from something that the singers read?"
         }
       }
     }
@@ -230,19 +230,19 @@
       ],
       "question": {
         "id": "lesson.prejudice.slow_agency",
-        "scenario": "A call center manager is told that staff from one agency are slow. In fact, the agency's staff are as quick as others. None of the staff hear about the remark. The manager gives them only easy calls. After six weeks they handle hard calls worse than other new staff do.",
+        "scenario": "A call center manager wrongly believes that new staff from one agency are slow, and gives them only easy calls. These staff have never heard anyone say this about them, and don't know that others get harder calls. Six weeks later, they handle hard calls worse than other new staff do.",
         "prompt": "Why can't stereotype threat explain the gap in this case?",
         "options": {
           "a": "The new staff didn't know what was being said about them",
-          "b": "The label was false, so it couldn't have had any effect",
+          "b": "The belief was false, so it couldn't have had any effect",
           "c": "The manager didn't mean to hold anybody back at work",
           "d": "The gap appeared after weeks and not on the first day"
         },
         "key": "a",
         "hint": "Whose mind does the stereotype have to be on, for stereotype threat?",
         "replies": {
-          "a": "Yes. Stereotype threat needs people to know what is said about their group. Here only the manager had heard it, and it worked through the calls that the manager gave out. That is the other route, a self-fulfilling prophecy.",
-          "b": "Not quite. The label was false. Did that stop the manager from acting on it?",
+          "a": "Yes. Stereotype threat needs people to know what is said about their group. Here only the manager held the belief, and it cost the staff practice with hard calls. That is the other route, a self-fulfilling prophecy.",
+          "b": "Not quite. The belief was false. Did that stop the manager from acting on it?",
           "c": "Not quite. Perhaps the manager meant well. But does either route depend on what someone intends?",
           "d": "Not quite. It did take time. But what would the staff have needed to know in order to feel that kind of worry?"
         }
@@ -277,8 +277,6 @@
   "next_cards": [
     "8b.stereotype_prejudice_discrimination",
     "8b.self_fulfilling_prophecy",
-    "8b.stereotype_threat",
-    "8b.stigma",
-    "8b.scapegoating"
+    "8b.stereotype_threat"
   ]
 }

@@ -113,21 +113,21 @@
         "lesson.social_influence.claim.easy_hard"
       ],
       "question": {
-        "id": "lesson.social_influence.juggler",
-        "prompt": "A juggler has done three balls for years and started five balls last week. Alone, out of 100 throws, they drop 4 with three balls and 12 with five. Which result would you expect in front of a crowd?",
+        "id": "lesson.social_influence.two_singers",
+        "prompt": "Two singers each sing a song alone, and then in front of a full hall. Rae makes 4 mistakes alone and 1 in the hall. Kit makes 6 alone and 11 in the hall. Going by Zajonc's account, what is the best guess about their songs?",
         "options": {
-          "a": "2 drops with three balls, 7 with five",
-          "b": "7 drops with three balls, 7 with five",
-          "c": "7 drops with three balls, 19 with five",
-          "d": "2 drops with three balls, 19 with five"
+          "a": "Both songs are new, but Rae tried harder than Kit did",
+          "b": "Both songs are well practiced, but Kit was more aroused",
+          "c": "Rae's song is new, and Kit's song is well practiced",
+          "d": "Rae's song is well practiced, and Kit's song is new"
         },
         "key": "d",
-        "hint": "Take one trick at a time. Is the move that comes out most easily the right one?",
+        "hint": "For each singer, did the crowd strengthen right responses or wrong ones?",
         "replies": {
-          "a": "Not quite. You have a crowd helping both tricks. That fits the one they know well. After one week of five balls, is the move that comes out first usually the right one?",
-          "b": "Not quite. That treats the crowd as making every trick the same. Start with three balls: after years of practice, should arousal add mistakes or remove them?",
-          "c": "Not quite. You have a crowd hurting both tricks. That fits the new one. But with three balls, the juggler's habit is the right move. What happens when that habit gets stronger?",
-          "d": "Yes. With three balls the habit is right, so strengthening it cuts mistakes. With five, the habits are still wrong ones, so mistakes rise. It is the same crowd and the same arousal, with opposite results."
+          "a": "Not quite. Trying harder might help a little. But if the first thing to come out is a mistake, what does a crowd do to it?",
+          "b": "Not quite. On this account, what would extra arousal do to a song that Kit knew by heart?",
+          "c": "Not quite. When a song is new, what tends to come out first? What happens when a crowd strengthens that?",
+          "d": "Yes. Rae's mistakes fell, which fits a crowd strengthening responses that are already right. Kit's rose, which fits a crowd strengthening wrong ones. It is the same kind of crowd, with opposite results."
         }
       }
     },
@@ -143,42 +143,38 @@
         "lesson.social_influence.claim.easy_hard"
       ],
       "question": {
-        "id": "lesson.social_influence.bread_rolls",
-        "scenario": "Trained bakers shape bread rolls, an easy job for them. Each baker works in all three settings, in a random order, on three different mornings.",
+        "id": "lesson.social_influence.bakers_total",
+        "scenario": "Six trained bakers shape rolls, an easy job for them, each at their own table. On some mornings they work alone. On others they work as a team, and only the team's total is counted. The order is random.",
         "table": {
           "columns": [
             "Setting",
-            "Rolls per baker in an hour"
+            "Rolls in an hour"
           ],
           "rows": [
             [
-              "Alone, with your own tray",
+              "Alone, average per baker",
               "60"
             ],
             [
-              "Six together, each with their own tray",
-              "68"
-            ],
-            [
-              "Six together, all filling one shared tray",
-              "49"
+              "Team of six, total",
+              "294"
             ]
           ]
         },
-        "prompt": "What best explains the gap between the second row and the third?",
+        "prompt": "What do the numbers suggest about the team mornings?",
         "options": {
-          "a": "Whether people had others working near them",
-          "b": "Whether the work was easy or hard for them",
-          "c": "Whether each person's rolls could be told apart",
-          "d": "Whether people were rested when they started"
+          "a": "Each baker sped up, since 294 is far more than 60",
+          "b": "Each of the bakers shaped exactly 49 rolls in the hour",
+          "c": "The bakers shaped 11 fewer rolls each, on average",
+          "d": "The team kept up the pace that bakers have when alone"
         },
         "key": "c",
-        "hint": "Compare only those two rows. What stayed the same, and what changed?",
+        "hint": "How many people's work is in each number? Make the two comparable first.",
         "replies": {
-          "a": "Not quite. Having others near explains the first row against the second. But people had others near them in both of the rows you are comparing. What else changed?",
-          "b": "Not quite. How hard a task is does matter with an audience. But shaping rolls is the same job in every row. Look at where the rolls went.",
-          "c": "Yes. Six people stood together in both rows, doing the same job. Only the trays changed. With their own tray people sped up, and with a shared tray they slowed down, below what they did alone.",
-          "d": "Not quite. Being tired could slow people down. But the scenario says something about who was in each setting, and when. What is left that differs?"
+          "a": "Not quite. How many people's rolls are in the 294?",
+          "b": "Not quite. Dividing gives an average. Does a team total tell you how the work was split?",
+          "c": "Yes. 294 ÷ 6 = 49 on average, and 60 − 49 = 11. That fits social loafing, since nobody's share could be seen. The total can't tell you who eased off.",
+          "d": "Not quite. What would six bakers shape in an hour if each one kept up a pace of 60?"
         }
       }
     },
@@ -193,21 +189,21 @@
         "lesson.social_influence.claim.bystander"
       ],
       "question": {
-        "id": "lesson.social_influence.burst_pipe",
-        "prompt": "Four people each see water pouring from a burst pipe, each on a different street. All of them care about it equally. Who is most likely to report it?",
+        "id": "lesson.social_influence.slow_to_report",
+        "prompt": "Researchers find that each person is slower to report a leaking pipe when twenty others can see it too. Which extra finding would best support diffusion of responsibility as the reason?",
         "options": {
-          "a": "A man who sees it from a packed tram stopped beside it",
-          "b": "A woman whose neighbors are all out looking at it with her",
-          "c": "A student who sees it in a photo sent to a group of fifty",
-          "d": "A night worker who passes it on an empty street at 4 a.m."
+          "a": "People in the group say that they hadn't noticed the water",
+          "b": "People in the group say that they didn't mind about the water",
+          "c": "People in the group say that they didn't know whom to call",
+          "d": "People in the group say that they expected others to call"
         },
         "key": "d",
-        "hint": "For each person, ask how many others they could expect to make the call.",
+        "hint": "Diffusion of responsibility is about one particular thought. Who would have that thought only in a group?",
         "replies": {
-          "a": "Not quite. He has a good view of it. But so does everyone else on the tram. What might he assume about them?",
-          "b": "Not quite. Neighbors have a good reason to act. But each one can see all the others standing there. What could each of them be thinking?",
-          "c": "Not quite. The photo does tell the student about the leak. But it told many other people at the same moment. How much of the duty feels like the student's?",
-          "d": "Yes. Nobody else is there, so the night worker can't assume that someone has already called. The duty isn't shared with anyone. The other three may care just as much, but each has others to leave it to."
+          "a": "Not quite. That would explain the delay. But can someone feel less responsible for a leak that they haven't seen?",
+          "b": "Not quite. Not caring could slow anyone down. But does the bystander effect need people who don't care?",
+          "c": "Not quite. That would hold people up even if they were alone. What changes when others can see the leak too?",
+          "d": "Yes. Each person felt that the call was somebody else's to make, so the duty was spread across the group. When someone is alone, there is nobody to leave it to."
         }
       }
     }
@@ -250,11 +246,12 @@
         "lesson.social_influence.claim.arousal"
       ],
       "question": {
-        "id": "lesson.social_influence.two_studies",
-        "prompt": "Two well-run studies ask people to do easy sums, alone and then with five others in the room. In study 1, people are faster with the others there. In study 2, they are slower. Which difference between the studies could explain this?",
+        "id": "lesson.social_influence.one_combined_score",
+        "scenario": "Two well-run studies have people do easy sums at separate screens, alone and in groups of six, in random order. Study 1 posts each person's score, and people are faster in the group. In study 2, people are slower in the group.",
+        "prompt": "Which difference between the studies could explain this?",
         "options": {
           "a": "In study 2, the others watched each person more closely",
-          "b": "In study 2, all six wrote their answers on one unsigned sheet",
+          "b": "In study 2, the group saw only one combined score",
           "c": "In study 2, people had practiced the sums for much longer",
           "d": "In study 2, each person's time was read aloud to the room"
         },
@@ -262,7 +259,7 @@
         "hint": "For each option, decide whether it would make people faster or slower at easy sums.",
         "replies": {
           "a": "Not quite. Closer watching would matter. But these sums are easy, so which way should extra arousal push the speed?",
-          "b": "Yes. On one unsigned sheet, nobody can tell who did what, so people can ease off. In study 1 they could still be judged, and on easy sums that speeds people up. The number of people in the room was the same.",
+          "b": "Yes. One combined score hides who did what, so people can ease off. In study 1 each person's score was there to be judged, and on easy sums that can speed people up. The size of the group was the same.",
           "c": "Not quite. Practice does change what an audience does. But it makes the right answer come out even more easily. Would that slow people down?",
           "d": "Not quite. That would make people feel judged. On easy sums, does feeling judged speed people up or slow them down?"
         }

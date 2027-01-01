@@ -117,7 +117,7 @@
         "replies": {
           "a": "Not quite. The ad does offer data. But did Jo use what the data say? Look at the thought that went through Jo's head.",
           "b": "Not quite. The effort that matters is the viewer's, not the designer's. How hard did Jo think about what the charts show?",
-          "c": "Not quite. The ad may contain good arguments for someone who reads them. So why wasn't it the central route for Jo?",
+          "c": "Not quite. An ad can contain real arguments. Which part of this ad did Jo use to decide?",
           "d": "Yes. Jo never looked at what the charts said. The number of them worked as a surface cue, much as a famous face would. Someone who read the charts and weighed them would be on the central route, with the same ad."
         }
       }
@@ -183,7 +183,7 @@
         "replies": {
           "a": "Yes. Sol has the motivation but not the ability. The reasons may be excellent, but Sol can't weigh what can't be understood. So caring a lot doesn't guarantee the central route.",
           "b": "Not quite. Sol does want to weigh the reasons. But read what happens when Sol opens the brochure. What is missing?",
-          "c": "Not quite. You have the right kind of cue, but check the reason. Does the story say that Sol doesn't care?",
+          "c": "Not quite. Does the story say that Sol doesn't care? Read the first sentence again.",
           "d": "Not quite. The reasons may well be good ones. But who has to understand them for the central route to work?"
         }
       }
@@ -193,7 +193,7 @@
       "title": "Test the route by changing the reasons",
       "teach": [
         "You can't see which route people took. But you can find out. Show one group a message with strong reasons, and a similar group the same message with weak ones.",
-        "If people are thinking the reasons through, that swap should matter a lot. If they aren't, it should hardly matter."
+        "If people are thinking, that swap should matter a lot, because careful thought shows up the flaws in weak reasons and the force of strong ones. If they aren't, it should hardly matter."
       ],
       "claims": [
         "lesson.persuasion.claim.quality",
@@ -252,21 +252,21 @@
         "lesson.persuasion.claim.both"
       ],
       "question": {
-        "id": "lesson.persuasion.counting_beeps",
-        "prompt": "Listeners who care about a topic hear a speech that gives only weak reasons. Half of them must also count beeps the whole time. Who is likely to end up more persuaded by the speech, and why?",
+        "id": "lesson.persuasion.beeps_and_strong_reasons",
+        "prompt": "Listeners who care about a topic hear a speech that gives strong reasons. Half of them must also count beeps. They can still hear the speech, but the counting takes up much of their attention. Who is likely to end up more persuaded, and why?",
         "options": {
-          "a": "The half without beeps, because they could take in every reason",
-          "b": "The half counting beeps, because they can't examine the reasons as well",
-          "c": "The half without beeps, because caring about a topic makes people agree",
-          "d": "The half counting beeps, because extra effort makes people think harder"
+          "a": "The half counting beeps, because they can't look for flaws as easily",
+          "b": "The half without beeps, because they can think the reasons through",
+          "c": "The half counting beeps, because extra effort makes people think harder",
+          "d": "The half without beeps, because caring about a topic makes people agree"
         },
         "key": "b",
-        "hint": "What happens to weak reasons when someone looks at them closely?",
+        "hint": "What does counting take away? And what do strong reasons need from a listener?",
         "replies": {
-          "a": "Not quite. They could take in every reason. But these reasons are weak. What would they notice?",
-          "b": "Yes. Counting takes away some of their ability to think, so the flaws slip past them. The others can see how weak the case is. With strong reasons, counting beeps would be expected to do the opposite, and make the speech less convincing.",
-          "c": "Not quite. Caring makes people think, not agree. What will careful thinking show about weak reasons?",
-          "d": "Not quite. They do put in effort, but where does it go? What is left over for the speech?"
+          "a": "Not quite. Counting does make flaws harder to spot. But how many flaws would a careful listener find in strong reasons?",
+          "b": "Yes. Both halves want to think, but counting takes away some of the ability. Without beeps, people can weigh the reasons, and strong reasons hold up when they are weighed.",
+          "c": "Not quite. They do put in effort, but where does it go? What is left over for the speech?",
+          "d": "Not quite. Both halves care about the topic. So what differs between them, and what does it do to their thinking?"
         }
       }
     },
@@ -276,21 +276,21 @@
         "lesson.persuasion.claim.quality"
       ],
       "question": {
-        "id": "lesson.persuasion.dull_leaflet",
-        "scenario": "A leaflet about changing bus routes has strong reasons, a plain design and no author's name. At first, hardly anyone who reads it changes their mind. Then people learn that the plan covers their own street. The same leaflet now wins many of them over.",
-        "prompt": "Why did the same leaflet begin to change minds?",
+        "id": "lesson.persuasion.two_groups_one_leaflet",
+        "scenario": "Two similar groups each read the same leaflet once. It is plain and unsigned, and gives strong reasons for changing some bus routes. Only the second group is told first that the plan covers their own street. Far more people in that group change their minds.",
+        "prompt": "Why did the same leaflet change more minds in the second group?",
         "options": {
-          "a": "People had more reason to weigh its arguments, and the arguments were sound",
-          "b": "People had seen it so many times that it began to feel familiar",
-          "c": "People now noticed its design, which they had overlooked at first",
-          "d": "People had less time to think, so they relied on the leaflet's looks"
+          "a": "They had more reason to weigh its arguments, and the arguments were sound",
+          "b": "They had seen it so many times that it had begun to feel familiar",
+          "c": "They noticed its design, which the first group had overlooked",
+          "d": "They had less time to think, so they relied on the leaflet's looks"
         },
         "key": "a",
-        "hint": "The leaflet stayed the same. What changed about the readers, and what would that make them do?",
+        "hint": "What did only one of the groups know, and what would that make them do?",
         "replies": {
-          "a": "Yes. Once the plan affected their own street, they were motivated to think it through, and the strong reasons could do their work. Before that, a plain leaflet gave them no surface cue to go by either.",
-          "b": "Not quite. Familiar things can grow on people. But nothing says that they saw it often. What did they learn just before their views changed?",
-          "c": "Not quite. The story calls the design plain and dull. Would noticing it win people over?",
+          "a": "Yes. The plan affected their own street, so they were motivated to think it through, and the strong reasons could do their work. The first group had less cause to look closely.",
+          "b": "Not quite. Familiar things can grow on people. But how many times did each group read it?",
+          "c": "Not quite. Both groups saw the same plain design. Is there anything in it that would win people over?",
           "d": "Not quite. Nothing says that they had less time. And what would they have found in this leaflet's looks?"
         }
       }

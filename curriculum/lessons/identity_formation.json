@@ -5,7 +5,7 @@
   "category": "8A",
   "topic": "identity_formation",
   "title": "Three people watch the same child",
-  "minutes": 8,
+  "minutes": 9,
   "goal": "Tell Erikson, Kohlberg and Vygotsky apart by what each one was looking for, at any age.",
   "mix_up": "Choosing the theorist by the child's age or by the topic. Each one records something different: a sense of self, a reason, or what help makes possible.",
   "conventions": [
@@ -149,7 +149,7 @@
           "a": "Not quite. You may well agree with Tia's choice. But Kohlberg set the choice aside. What is Tia worried about?",
           "b": "Not quite. A friend does come into it. But read what Uli is afraid of losing. Is it the friendship, or something that he gets?",
           "c": "Yes. Tia wants to avoid trouble, and Uli wants to keep his snacks. Both reasons are preconventional, though the choices are opposite. So you can't read the level from the choice.",
-          "d": "Not quite. They are at the same level. But does either one mention what other people would think of them?"
+          "d": "Not quite. What does each of them stand to lose? Does either one mention what other people would think?"
         }
       }
     },
@@ -166,12 +166,12 @@
       ],
       "question": {
         "id": "lesson.identity_formation.ria_and_sol",
-        "scenario": "Two children try the same 12 puzzles, first alone and then with hints from an adult.",
+        "scenario": "Two children try the same 12 puzzles alone. Then an adult gives hints, but only on the puzzles that the child missed.",
         "table": {
           "columns": [
             "Child",
             "Solved alone",
-            "Solved with hints"
+            "Total solved after hints"
           ],
           "rows": [
             [
@@ -194,9 +194,9 @@
           "d": "Sol has the wider range, because he needed fewer hints than Ria did"
         },
         "key": "b",
-        "hint": "For each child, which puzzles fall between “alone” and “with hints”?",
+        "hint": "For each child, how many puzzles were solved only once there were hints?",
         "replies": {
-          "a": "Not quite. That is what the first column says. Now look at the second. Do hints do as much for Sol as for Ria?",
+          "a": "Not quite. They did solve the same number alone. Now look at the second column. Do hints do as much for Sol as for Ria?",
           "b": "Yes. Ria's zone holds 10 − 5 = 5 puzzles, and Sol's holds 6 − 5 = 1. They look equal when tested alone, but teaching with help is likely to take Ria further on these puzzles now.",
           "c": "Not quite. Read the headings again. In which column did they have no help?",
           "d": "Not quite. The table doesn't count hints. It counts puzzles solved. How many more does each child solve when hints are given?"
@@ -213,7 +213,7 @@
         "Here are three notes about Nia in the bike shop.",
         "“Her uncle praises her work, and she has begun to think of herself as handy.” It records a sense of self, shaped by someone else: Erikson.",
         "“She returned the money because the shop has a rule about it.” It records a reason: Kohlberg, at the conventional level.",
-        "“She can fix a chain if someone points to the next link.” It records what help makes possible: Vygotsky."
+        "“She can fix a chain only if someone points to the next link.” It records what help makes possible: Vygotsky."
       ],
       "claims": [
         "lesson.identity_formation.claim.erikson",
@@ -234,7 +234,7 @@
         "hint": "For each note, say what was recorded: a sense of self, a reason, or what help makes possible.",
         "replies": {
           "a": "Yes. Help makes the dive possible. Being the slowest is shaping how Ben sees himself. And the third note records his reason for a moral rule. All three can be true of Ben on the same day.",
-          "b": "Not quite. The first is right. Now read the second note. Does it give Ben's reason for a rule, or how he sees himself?",
+          "b": "Not quite. Read the second note again. Does it give Ben's reason for a rule, or how he sees himself?",
           "c": "Not quite. Look at the first note again. Is it about how Ben feels about himself, or about what he can do when someone is there?",
           "d": "Not quite. The first note says nothing about right and wrong. What does it record?"
         }
@@ -255,7 +255,7 @@
       ],
       "question": {
         "id": "lesson.identity_formation.learning_to_weld",
-        "prompt": "In March, Ada could weld a flat seam only with an instructor guiding her, and couldn't weld a pipe at all. By June she welds flat seams alone, and can weld a pipe with guidance. Following Vygotsky's idea, what should the instructor do now?",
+        "prompt": "In March, Ada could weld a flat seam only with an instructor guiding her, and couldn't weld a pipe even with help. By June she welds flat seams alone, and pipes only with guidance. Following Vygotsky's idea, what should the instructor do now?",
         "options": {
           "a": "Keep guiding her on flat seams, because that is where help worked",
           "b": "Stop guiding her, because she has shown that she can work alone",
@@ -291,18 +291,15 @@
         "replies": {
           "a": "Not quite. His choice is the same. But is the choice what Kohlberg was sorting?",
           "b": "Yes. At seven he looks at what would happen to him, and at thirteen at what others would think. The choice never changed, but the reason did. With Tia and Uli it was the other way around: different choices, same level.",
-          "c": "Not quite. You are right that his reasoning moved up. Check the starting point. Is being grounded about rules and approval, or about what happens to him?",
+          "c": "Not quite. Check the starting point. Is being grounded about rules and approval, or about what happens to him?",
           "d": "Not quite. His behavior is the same at both ages. And is caring about what people think a broad principle?"
         }
       }
     }
   ],
   "next_cards": [
-    "8a.erikson_vs_freud",
-    "8a.erikson_adolescence",
     "8a.erikson_first",
     "8a.kohlberg_levels",
-    "8a.zpd",
-    "8a.looking_glass_self"
+    "8a.zpd"
   ]
 }

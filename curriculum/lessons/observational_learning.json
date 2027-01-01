@@ -91,19 +91,22 @@
         "table": {
           "columns": [
             "Cook",
-            "Can say what the steps are",
+            "Can say the steps",
+            "Can fold it alone",
             "Can fold as steps are read out",
-            "Folds that way without being asked"
+            "Folds that way unasked"
           ],
           "rows": [
             [
               "Ari",
               "Yes",
               "No",
+              "No",
               "No"
             ],
             [
               "Bea",
+              "No",
               "No",
               "Yes",
               "No"
@@ -112,10 +115,12 @@
               "Cal",
               "Yes",
               "Yes",
+              "Yes",
               "No"
             ],
             [
               "Dev",
+              "Yes",
               "Yes",
               "Yes",
               "Yes"
@@ -132,7 +137,7 @@
         "key": "a",
         "hint": "What would someone be like who could do it, but had forgotten how it goes?",
         "replies": {
-          "a": "Yes. Bea's hands can do each fold when someone reads out the step. Without that, she can't say what comes next. She took it in, and could do it, but the order didn't stay with her.",
+          "a": "Yes. Bea can make each fold when someone reads out the step. Without that, she can neither say nor show what comes next. She is able to do it, but the order didn't stay with her.",
           "b": "Not quite. Ari remembers every step. But look at what happens when the steps are read out. Which part is hard for Ari?",
           "c": "Not quite. Cal remembers the steps and can do them. So what might be missing when nobody asks?",
           "d": "Not quite. Dev passes every test and folds without being asked. Look for someone who fails the test of memory."
@@ -147,9 +152,9 @@
         "One event can touch two people in two ways, so always name the person first."
       ],
       "worked_example": [
-        "A cyclist rides through a red light and gets a fine. A woman waiting at the crossing sees it. Both of them stop at red lights from then on.",
-        "The cyclist: the fine followed the cyclist's own act. That is direct punishment.",
-        "The woman: she did nothing and paid nothing. She saw what it led to for someone else. That is vicarious punishment.",
+        "Two cyclists often ride through a red light. One day, one of them is fined for it and the other sees it. Both stop at red lights from then on.",
+        "The cyclist who paid: the fine followed that cyclist's own act. That is direct punishment.",
+        "The cyclist who watched: this one paid nothing, but saw what it led to for someone else. That is vicarious punishment.",
         "It was one fine, and it taught two people in two different ways."
       ],
       "claims": [
@@ -157,21 +162,21 @@
         "lesson.observational_learning.claim.watching"
       ],
       "question": {
-        "id": "lesson.observational_learning.questions_at_the_meeting",
-        "prompt": "At a meeting, Rui asks a question and the director praises him for it. Over the next month Rui asks more questions, and so does Lena, who was sitting beside him. How was each person's asking strengthened?",
+        "id": "lesson.observational_learning.singing_at_the_cafe",
+        "prompt": "Rui and Lena serve at the same café. One day Rui sings as he works, and customers tip him extra for it. Over the next month Rui sings more, and so does Lena, who saw the tips. How was each person's singing strengthened at first?",
         "options": {
-          "a": "Both by vicarious reinforcement, because both heard the praise",
+          "a": "Both by vicarious reinforcement, because both saw the tips",
           "b": "Rui's by vicarious reinforcement, and Lena's by direct reinforcement",
-          "c": "Both by direct reinforcement, because both now ask more often",
+          "c": "Both by direct reinforcement, because both now sing more often",
           "d": "Rui's by direct reinforcement, and Lena's by vicarious reinforcement"
         },
         "key": "d",
-        "hint": "Take one person at a time. Who did the asking that was praised?",
+        "hint": "Take one person at a time. Whose singing earned the tips?",
         "replies": {
-          "a": "Not quite. Both heard it. But one of them was being praised, and the other was looking on. Does that change what it is for each?",
-          "b": "Not quite. You have the two kinds, but check who is who. Whose own behavior got the praise?",
-          "c": "Not quite. Both do ask more. But direct reinforcement needs a consequence for your own behavior. What did Lena get at that meeting?",
-          "d": "Yes. Rui's own question was praised, so for him it is ordinary reinforcement. Lena got nothing herself. She saw what asking led to for someone else, and that made her more willing to try."
+          "a": "Not quite. Both saw them. But one of them was being tipped, and the other was looking on. Does that change what it is for each?",
+          "b": "Not quite. Look at Rui first. Did he see someone else get the tips, or did he get them himself?",
+          "c": "Not quite. Both do sing more. But direct reinforcement needs a consequence for your own behavior. What had Lena been given for singing when she began?",
+          "d": "Yes. Rui's own singing was tipped, so for him it is ordinary reinforcement. Lena had been given nothing herself. She saw what singing led to for someone else."
         }
       }
     },
@@ -187,21 +192,21 @@
         "lesson.observational_learning.claim.vicarious"
       ],
       "question": {
-        "id": "lesson.observational_learning.sighs_for_lena",
-        "prompt": "Lena began to ask questions after seeing Rui praised. But when she asks, people sigh and look at the clock. This goes on for weeks, while Rui is still praised. What will most likely happen to her asking?",
+        "id": "lesson.observational_learning.customers_wince",
+        "prompt": "Lena began to sing at work after seeing Rui tipped for it. But when she sings, customers wince and leave early. This goes on for weeks, while Rui still gets extra tips. What will most likely happen to her singing?",
         "options": {
-          "a": "It keeps growing, because she still sees Rui being praised",
-          "b": "It drops, because of how people respond to her own questions",
+          "a": "It keeps growing, because she still sees Rui being tipped",
+          "b": "It drops, because of how customers respond to her own singing",
           "c": "It stays the same, because what she learned can't change now",
-          "d": "It drops, because she no longer remembers how to ask"
+          "d": "It drops, because she no longer remembers how the songs go"
         },
         "key": "b",
         "hint": "Lena now has two sources of information. Which one is about her?",
         "replies": {
-          "a": "Not quite. Rui's praise is what started it. But she now knows something that she didn't know then. What happens when she asks?",
-          "b": "Yes. Seeing Rui praised gave her a reason to try. Her own results now give her a reason to stop. What a model gets tells you what might happen to you. What you get tells you what does.",
+          "a": "Not quite. Rui's tips are what started it. But she now knows something that she didn't know then. What happens when she sings?",
+          "b": "Yes. Seeing Rui tipped gave her a reason to try. Her own results now give her a reason to stop. What a model gets tells you what might happen to you. What you get tells you what does.",
           "c": "Not quite. She does still know how. But knowing how to do something and doing it are different things. What affects the second?",
-          "d": "Not quite. She has been asking for weeks, so she has hardly forgotten how. Which of the four steps do the sighs act on?"
+          "d": "Not quite. She has been singing for weeks, so she has hardly forgotten how. Which of the four steps do the winces act on?"
         }
       }
     }
@@ -220,7 +225,7 @@
       ],
       "question": {
         "id": "lesson.observational_learning.hand_signals",
-        "scenario": "A city wants cyclists to signal before they turn. In a survey, 96% can describe the signals and 94% can make them correctly, but only 12% use them. Film 1 shows the signals slowly and clearly. Film 2 shows drivers waving thanks to riders who signal.",
+        "scenario": "A city wants cyclists to signal before they turn. In a survey, 96% can describe the signals and 94% can make them correctly, but only 12% use them. Most of the rest say that they see no point. Film 1 shows the signals slowly and clearly. Film 2 shows drivers waving thanks to riders who signal.",
         "prompt": "Which film is more likely to help, and why?",
         "options": {
           "a": "Film 1, because riders need to remember what the signals look like",
@@ -232,9 +237,9 @@
         "hint": "Use the survey to cross off the steps that are already working. Which one is left?",
         "replies": {
           "a": "Not quite. Forgetting would explain riders who don't signal. But what does the survey say about how many can describe the signals?",
-          "b": "Yes. Nearly all riders remember the signals and can make them, so retention and reproduction are fine. What is missing is motivation. Seeing other riders thanked for signaling works on that.",
+          "b": "Yes. Nearly all riders remember the signals and can make them, so retention and reproduction are fine. What is missing is motivation. Seeing other riders thanked could give them a reason.",
           "c": "Not quite. Practice helps when people can't do something. What does the survey say about how many can?",
-          "d": "Not quite. You have the better film, but not the reason. Most riders learned the signals already, with no reward in the story. What does seeing a reward change?"
+          "d": "Not quite. Does learning a signal need a reward? Check what the survey says that riders can already do."
         }
       }
     },
@@ -245,7 +250,7 @@
       ],
       "question": {
         "id": "lesson.observational_learning.jokes_in_cards",
-        "scenario": "Ada sees her brother told off for putting a joke in a thank-you card. For years her own cards are plain. Then one day she slips in a joke, and her aunt phones, laughing. Now all of Ada's cards have jokes.",
+        "scenario": "Ada is about to put a joke in a thank-you card when she sees her brother told off for doing so. She leaves it out. Years later she slips one in, and her aunt phones, laughing with delight. Now all of Ada's cards have jokes.",
         "prompt": "What held Ada back at first, and what made her jokes more common later?",
         "options": {
           "a": "Vicarious punishment first, and later direct reinforcement",
@@ -258,8 +263,8 @@
         "replies": {
           "a": "Yes. Her brother was told off, not Ada, so that was vicarious. The aunt's laughter was for Ada's own joke, so that was direct. Watching set her starting point, and her own result changed it.",
           "b": "Not quite. Check both halves. Who was told off over the first joke? And whose joke made the aunt laugh?",
-          "c": "Not quite. The first half is right. Now look at the phone call. Whose joke was it about?",
-          "d": "Not quite. The second half is right. But nothing suggests that she forgot how to write a joke. What did she see happen?"
+          "c": "Not quite. Compare the two reactions. Who was on the receiving end each time?",
+          "d": "Not quite. Nothing suggests that she forgot how to write a joke. What did she see happen?"
         }
       }
     }

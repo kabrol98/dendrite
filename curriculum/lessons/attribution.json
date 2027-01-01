@@ -76,7 +76,7 @@
     },
     {
       "id": "lesson.attribution.claim.person",
-      "text": "Behavior that few others show, that appears in many situations and that happens each time points to the person.",
+      "text": "Behavior that few others show, that appears in many situations and that happens regularly points to the person.",
       "sources": [
         "wp_covariation",
         "lt_causal"
@@ -120,7 +120,7 @@
       "title": "Three questions that help you decide",
       "teach": [
         "To move past a first guess, ask three things. Consensus: do most other people act this way here? Distinctiveness: does this person act this way only here? Consistency: do they act this way each time they are here?",
-        "If others do it too, and the person does it only here, look at the situation. If few others do it, and the person does it everywhere, look at the person. In both cases, it should happen each time."
+        "If it happens regularly, look at who else does it, and where. Most others, and only here, suggest the situation. Few others, and many places, suggest the person."
       ],
       "claims": [
         "lesson.attribution.claim.consensus",
@@ -131,15 +131,15 @@
         "id": "lesson.attribution.whispering_in_a_shop",
         "prompt": "Kofi whispers in a certain bookshop. Which finding would point most clearly to something about the shop?",
         "options": {
-          "a": "Kofi has whispered there on each of his last ten visits",
-          "b": "Kofi whispers in the other shops that he goes to as well",
+          "a": "Kofi whispers there on busy days and on quiet days alike",
+          "b": "Kofi whispers in every shop, even when others speak up",
           "c": "Most customers whisper there, and Kofi talks normally elsewhere",
-          "d": "Few of the other customers whisper there when Kofi does"
+          "d": "Few others whisper there, though Kofi always does"
         },
         "key": "c",
         "hint": "Try each finding on both causes. Does it fit the shop better, or does it fit Kofi just as well?",
         "replies": {
-          "a": "Not quite. This shows that it happens each time. But that would be true of a quiet man and of a hushed shop. Which finding separates the two?",
+          "a": "Not quite. This shows that it happens regularly. But that would be true of a quiet man and of a hushed shop. Which finding separates the two?",
           "b": "Not quite. If he whispers everywhere, what do all those places have in common?",
           "c": "Yes. Other people act the same way there, and Kofi acts that way only there. Both point to the shop, though they don't tell us what it is about the shop.",
           "d": "Not quite. If the shop made people whisper, what would you expect the other customers to do?"
@@ -150,7 +150,7 @@
       "kind": "data",
       "title": "Three meals sent back",
       "teach": [
-        "One question on its own can mislead you. Someone may do the same thing at every visit because of who they are, or because of what is there. So read the three answers together."
+        "One answer on its own can mislead you, so read all three together. And if someone does a thing only now and then, look at what was different on that occasion."
       ],
       "claims": [
         "lesson.attribution.claim.person",
@@ -242,7 +242,7 @@
   "summary": [
     "Explaining behavior by the person isn't always wrong. Skipping the situation is the error.",
     "Ask: do others do it here? Does this person do it only here? Do they do it each time?",
-    "Few others, everywhere, each time: look at the person. Most others, only here, each time: look at the situation.",
+    "Few others, in many places, regularly: look at the person. Most others, only here, regularly: look at the situation.",
     "If it happened only once, look at what was different on that occasion."
   ],
   "transfer": [
@@ -301,8 +301,6 @@
   "next_cards": [
     "8b.fundamental_attribution_error",
     "8b.actor_observer",
-    "8b.self_serving_bias",
-    "8b.just_world",
-    "8b.halo_effect"
+    "8b.self_serving_bias"
   ]
 }
