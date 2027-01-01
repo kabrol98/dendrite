@@ -142,6 +142,56 @@
       "id": "os_org_28_8",
       "title": "Organic Chemistry, 28.8 The Polymerase Chain Reaction",
       "url": "https://openstax.org/books/organic-chemistry/pages/28-8-the-polymerase-chain-reaction"
+    },
+    {
+      "id": "wp_base_analog",
+      "title": "Base analog (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Nucleic_acid_analogue"
+    },
+    {
+      "id": "wp_two_hit",
+      "title": "Knudson hypothesis (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Knudson_hypothesis"
+    },
+    {
+      "id": "wp_puromycin",
+      "title": "Puromycin (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Puromycin"
+    },
+    {
+      "id": "os_org_26_1",
+      "title": "Organic Chemistry, 26.1 Structures of Amino Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-1-structures-of-amino-acids"
+    },
+    {
+      "id": "wp_position_effect",
+      "title": "Position-effect variegation (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Position-effect_variegation"
+    },
+    {
+      "id": "os_bio_10_2",
+      "title": "Biology 2e, 10.2 The Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+    },
+    {
+      "id": "wp_condensin",
+      "title": "Condensin (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Condensin"
+    },
+    {
+      "id": "os_bio_12_1",
+      "title": "Biology 2e, 12.1 Mendel’s Experiments and the Laws of Probability",
+      "url": "https://openstax.org/books/biology-2e/pages/12-1-mendels-experiments-and-the-laws-of-probability"
+    },
+    {
+      "id": "wp_nuclear_transfer",
+      "title": "Somatic cell nuclear transfer (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Somatic_cell_nuclear_transfer"
+    },
+    {
+      "id": "os_org_28_6",
+      "title": "Organic Chemistry, 28.6 DNA Sequencing",
+      "url": "https://openstax.org/books/organic-chemistry/pages/28-6-dna-sequencing"
     }
   ],
   "questions": [
@@ -1757,6 +1807,841 @@
       "explanation": "Deleting a gene can damage something else by accident, so deafness alone doesn't prove that T is responsible. If harm to another gene were the cause, adding T back would usually not have helped. Hearing returned, which is strong evidence that losing T caused the deafness. Other genes may still be needed for hearing, and T may have other jobs.",
       "sources": [
         "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "1b.q.marked_strand_wins",
+      "topic": "dna_repair",
+      "subtopic": "Mismatch repair",
+      "prompt": "In E. coli, methyl groups mark the old strand of newly copied DNA. Researchers build a piece of DNA with one mismatch: A on a strand without methyl groups sits opposite C on a strand that has them. They add it to an extract that carries out mismatch repair. Which pair should most of the repaired DNA have?",
+      "options": {
+        "a": "A–C, because both bases are ordinary ones",
+        "b": "A–T or G–C equally, because either strand may be cut",
+        "c": "A–T, because the marked strand is rewritten",
+        "d": "G–C, because the unmarked strand is rewritten"
+      },
+      "key": "d",
+      "hint": "Which strand will the repair proteins treat as the newer one? That decides which base they replace.",
+      "explanation": "The repair proteins take the strand without methyl groups to be the new one, so they cut out its A and use the methylated strand as the pattern. C calls for G, which gives G–C. The proteins can’t know which base was “right”. They rely only on the marks, so swapping the marks would give A–T instead.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "1b.q.rounds_until_it_looks_normal",
+      "topic": "dna_repair",
+      "subtopic": "Fate of an unrepaired mismatch",
+      "prompt": "A chemical called B can be built into a new DNA strand opposite A, as if it were T. When a strand that holds B is copied, B can pair with G instead. B has just been built in opposite an A and is never repaired. What is the smallest number of further rounds of copying that can turn this pair into an ordinary G–C pair?",
+      "options": {
+        "a": "None",
+        "b": "One",
+        "c": "Two",
+        "d": "Three"
+      },
+      "key": "c",
+      "hint": "Follow the strand that holds B, one round at a time. Write down both members of the pair after each round.",
+      "explanation": "In the first round, the strand with B is the template and G goes in opposite it, giving a B–G pair. That pair isn’t ordinary yet. In the second round, the strand with the new G is the template, and C pairs with it. Now there is an ordinary G–C pair where A–T used to be, and nothing is left for repair enzymes to notice. Stopping after one round leaves B still in the DNA.",
+      "sources": [
+        "os_bio_14_6",
+        "wp_base_analog"
+      ]
+    },
+    {
+      "id": "1b.q.one_chemical_two_changes",
+      "topic": "dna_repair",
+      "subtopic": "Types of point mutation",
+      "prompt": "A chemical acts only on C, turning it into a base that pairs as T does. Cells are treated with it and then copy their DNA. When one strand of a gene is read in many mutants, about half have C changed to T and the rest have G changed to A. Why are there G to A changes?",
+      "options": {
+        "a": "The chemical had changed a C on the other strand",
+        "b": "The chemical had changed some of the Gs as well",
+        "c": "Repair enzymes had put A wherever a base was lost",
+        "d": "Copying had turned each purine into a pyrimidine"
+      },
+      "key": "a",
+      "hint": "Only one strand was read. What lies across from each G on that strand?",
+      "explanation": "Every G on the strand that was read faces a C on its partner. When that C is changed to pair like T, copying puts A across from it, and the G–C pair ends up as A–T. Read on the first strand, this looks like G to A. So one kind of damage gives two results, depending on which strand was hit. Both are transitions, since G and A are purines and C and T are pyrimidines.",
+      "sources": [
+        "os_bio_14_6",
+        "os_bio_14_2"
+      ]
+    },
+    {
+      "id": "1b.q.normal_cells_repair_fine",
+      "topic": "dna_repair",
+      "subtopic": "Repair genes and cancer",
+      "prompt": "A person inherits one faulty copy and one normal copy of a mismatch repair gene. Most of the person’s cells repair mismatches normally. Cells from the person’s colon tumor can’t, and they have mutations in many genes. What most likely happened first in the cell that started the tumor?",
+      "options": {
+        "a": "It lost the faulty copy that it had inherited",
+        "b": "It lost the use of its one normal copy of the repair gene",
+        "c": "It gained a third copy of the normal repair gene",
+        "d": "It lost mutations in the genes that control division"
+      },
+      "key": "b",
+      "hint": "Compare an ordinary cell of this person with a tumor cell. What does the ordinary cell still have that lets it repair?",
+      "explanation": "One working copy makes enough repair protein, which is why most of the person’s cells are fine. In the tumor’s founding cell, the normal copy was damaged or silenced, so repair stopped and copying errors piled up in other genes. Starting with one faulty copy raises the risk, because only one more event is needed. Losing the faulty copy would leave repair working.",
+      "sources": [
+        "os_bio_14_6",
+        "wp_two_hit"
+      ]
+    },
+    {
+      "id": "1b.q.virus_shrugs_off_chain_ender",
+      "topic": "dna_repair",
+      "subtopic": "Proofreading",
+      "prompt": "A drug for a DNA virus is a nucleotide with no 3' –OH. When the virus’s DNA polymerase adds it to a new strand, copying stops. A resistant form of the virus still adds the drug as often as before, but it goes on to finish its DNA. Which change in its polymerase best explains this?",
+      "options": {
+        "a": "It removes the last nucleotide more readily",
+        "b": "It joins finished pieces of DNA more quickly",
+        "c": "It adds normal nucleotides to the drug’s 5' end",
+        "d": "It tells the old strand from the new one better"
+      },
+      "key": "a",
+      "hint": "The drug is still being added, and it still can’t be extended. What would have to happen to it before copying could go on?",
+      "explanation": "The drug blocks the strand because its end has no 3' –OH to build on. If the polymerase cuts the last nucleotide off, the normal one below it has a free 3' –OH again, and copying continues. This is the same 3' exonuclease action that is used for proofreading. New DNA can’t grow from a 5' end, and joining pieces doesn’t help a strand that can’t be finished.",
+      "sources": [
+        "os_bio_14_6",
+        "os_bio_14_4"
+      ]
+    },
+    {
+      "id": "1b.q.one_ribose_in_dna",
+      "topic": "nucleic_acids",
+      "subtopic": "Nucleotides",
+      "prompt": "In strong base, the 2' –OH of a sugar can attack the phosphate on its 3' side and cut the strand there. A lab makes a single strand of 20 nucleotides. Number 8 is an RNA nucleotide, and the rest are DNA nucleotides. What happens to this strand in strong base?",
+      "options": {
+        "a": "It loses its bases but stays whole",
+        "b": "It is cut at each of its 19 links",
+        "c": "It is not cut at any of its links",
+        "d": "It is cut once, into two pieces"
+      },
+      "key": "d",
+      "hint": "Which sugars in this strand have the group that does the attacking?",
+      "explanation": "Ribose has an –OH on carbon 2', while deoxyribose has only a hydrogen there. Just one of the 20 sugars is ribose, so only the link after nucleotide 8 can be cut, and the strand falls into two pieces. A strand of RNA would be cut at every link, and one of pure DNA at none. Every sugar in the strand joins through its 3' oxygen, but that isn’t the –OH that attacks.",
+      "sources": [
+        "os_bio_3_5",
+        "os_bio_14_2"
+      ]
+    },
+    {
+      "id": "1b.q.two_nicks_close_together",
+      "topic": "nucleic_acids",
+      "subtopic": "Bonds in DNA",
+      "prompt": "Two DNA double helices of 1,000 base pairs each have one broken backbone link in the top strand and one in the bottom strand. In helix 1 the two breaks are 10 base pairs apart. In helix 2 they are 400 base pairs apart. Both are warmed gently, well below the temperature that separates long strands. What happens?",
+      "options": {
+        "a": "Both fall into two pieces, because both strands are broken",
+        "b": "Helix 1 falls into two pieces, and helix 2 stays together",
+        "c": "Both stay together, because no base pairs have been removed",
+        "d": "Helix 2 falls into two pieces, and helix 1 stays together"
+      },
+      "key": "b",
+      "hint": "Look at the stretch between the two breaks. What alone is holding the left and right halves together there?",
+      "explanation": "Between the breaks, neither backbone is continuous all the way across, so the halves are held only by the base pairs in that stretch. Ten pairs make a weak grip that gentle warming can shake loose. Four hundred pairs are far too many to come apart at that temperature. Breaking both strands splits the molecule only if the pairs between the breaks give way too.",
+      "sources": [
+        "os_bio_17_1",
+        "os_bio_14_2"
+      ]
+    },
+    {
+      "id": "1b.q.purines_on_the_other_side",
+      "topic": "nucleic_acids",
+      "subtopic": "Base composition",
+      "prompt": "In one strand of a DNA double helix, 65% of the bases are purines. What share of the bases are purines in the other strand, and in the double helix as a whole?",
+      "options": {
+        "a": "65% in the other strand and 50% overall",
+        "b": "65% in the other strand and 65% overall",
+        "c": "35% in the other strand and 35% overall",
+        "d": "35% in the other strand and 50% overall"
+      },
+      "key": "d",
+      "hint": "What kind of base lies across from each purine? Use that for one strand first, and then put the two strands together.",
+      "explanation": "Each purine faces a pyrimidine, so the 65% of positions with a purine in the first strand have a pyrimidine in the second. That leaves 35% purines there. The strands are equally long, so the whole helix has (65 + 35) ÷ 2 = 50%. Every pair has one purine, so the total is always half, whatever a single strand looks like.",
+      "sources": [
+        "os_bio_14_2"
+      ]
+    },
+    {
+      "id": "1b.q.strand_that_folds_back",
+      "topic": "nucleic_acids",
+      "subtopic": "Strand direction",
+      "prompt": "A single strand of DNA can fold back on itself so that its two ends pair up. Which of these strands can do so with four base pairs in a row?",
+      "options": {
+        "a": "5'-GACCTTTTCTGG-3'",
+        "b": "5'-GACCTTTTGACC-3'",
+        "c": "5'-GACCTTTTGGTC-3'",
+        "d": "5'-GACCTTTTCCAG-3'"
+      },
+      "key": "c",
+      "hint": "When the strand folds, its first base meets its last one. Check the pairs from the two ends inward.",
+      "explanation": "Folding back brings the first base beside the last, the second beside the next to last, and so on. In the strand that ends in GGTC, the pairs are G–C, A–T, C–G and C–G. The one that ends in CTGG has the right partners in the same left-to-right order, so they would pair only if both halves ran the same way. Paired strands run in opposite directions, even when they belong to one molecule.",
+      "sources": [
+        "os_bio_3_5",
+        "os_bio_14_2"
+      ]
+    },
+    {
+      "id": "1b.q.where_it_opens_first",
+      "topic": "nucleic_acids",
+      "subtopic": "Strand separation",
+      "prompt": "A double helix of 5,000 base pairs is 60% G–C overall, but one stretch of 100 base pairs near its middle is all A–T. It is warmed slowly. What is the DNA like when the first base pairs to separate have just done so?",
+      "options": {
+        "a": "Open at evenly spaced places along the whole molecule",
+        "b": "Separated into two single strands along its whole length",
+        "c": "Open in the A–T stretch and paired on both sides of it",
+        "d": "Open at both of its ends and paired through the A–T stretch"
+      },
+      "key": "c",
+      "hint": "The overall percentage is an average. Ask which part of the molecule is held most weakly.",
+      "explanation": "A–T pairs have two hydrogen bonds and G–C pairs have three, so a long run of A–T is the easiest part to open. It separates while the G–C-rich DNA on either side is still paired, which leaves a bubble in the middle. The strands come fully apart only at a higher temperature. An average of 60% G–C hides this weak spot.",
+      "sources": [
+        "os_bio_14_2",
+        "os_bio_15_3"
+      ]
+    },
+    {
+      "id": "1b.q.genes_facing_opposite_ways",
+      "topic": "transcription",
+      "subtopic": "Template strand",
+      "prompt": "A DNA double helix is drawn with its top strand running 5' to 3' from left to right. RNA polymerase copies gene A from left to right, and it copies the neighboring gene B from right to left. Which strand is the template for each gene?",
+      "options": {
+        "a": "The bottom strand for both A and B",
+        "b": "The bottom strand for A and the top strand for B",
+        "c": "The top strand for both A and B",
+        "d": "The top strand for A and the bottom strand for B"
+      },
+      "key": "b",
+      "hint": "RNA grows in only one direction. Draw the new RNA beside gene A with its ends marked, and find the strand it can pair with.",
+      "explanation": "RNA grows from 5' to 3'. For gene A it grows to the right, so its template must run 3' to 5' from left to right, which is the bottom strand. For gene B it grows to the left, so its template must run 3' to 5' from right to left, which is the top strand. Each gene has its own template strand. It isn’t the same strand for a whole chromosome.",
+      "sources": [
+        "os_bio_15_2"
+      ]
+    },
+    {
+      "id": "1b.q.count_the_spliced_forms",
+      "topic": "transcription",
+      "subtopic": "Alternative splicing",
+      "prompt": "A gene has exons 1 to 6. Exons 1, 3 and 6 are always kept. Exon 2 may be kept or left out. Of exons 4 and 5, the cell may keep one or leave out both, but it never keeps both. The choices are independent. How many different mature mRNAs can this gene give?",
+      "options": {
+        "a": "3",
+        "b": "4",
+        "c": "6",
+        "d": "8"
+      },
+      "key": "c",
+      "hint": "Count the possibilities for exon 2, and then for exons 4 and 5 together. How do separate choices combine?",
+      "explanation": "Exon 2 gives two possibilities. Exons 4 and 5 give three: only 4, only 5, or neither. Each can go with either form of exon 2, so there are 2 × 3 = 6 mRNAs. Eight would count the forms that keep both 4 and 5, which this cell never makes. The exons stay in their original order, so order adds no further forms.",
+      "sources": [
+        "os_bio_16_5"
+      ]
+    },
+    {
+      "id": "1b.q.intron_ends_too_soon",
+      "topic": "transcription",
+      "subtopic": "Splicing",
+      "prompt": "An intron lies between two coding exons. A mutation inside it creates a new end-of-intron signal, 19 bases before the real one, and the spliceosome uses the new signal. How does the coding part of the mature mRNA change?",
+      "options": {
+        "a": "It loses 19 bases, and its reading frame shifts",
+        "b": "It gains 19 bases, and its reading frame shifts",
+        "c": "It stays the same, because the mutation is in an intron",
+        "d": "It gains 19 bases, and its reading frame is kept"
+      },
+      "key": "b",
+      "hint": "Which bases are no longer cut out? Then see whether their number fits evenly into codons.",
+      "explanation": "The spliceosome now stops cutting 19 bases early, so the last 19 bases of the intron stay in the mRNA. Nineteen isn’t a multiple of three, so every codon after that point is read in the wrong frame. Most changes in the middle of an intron do no harm, because the whole intron is removed. This one matters because it changes where the cut is made.",
+      "sources": [
+        "os_bio_15_4"
+      ]
+    },
+    {
+      "id": "1b.q.toxin_and_two_messages",
+      "topic": "transcription",
+      "subtopic": "RNA polymerases",
+      "prompt": "A toxin stops RNA polymerase II but not polymerase I or III. In a human cell, the mRNA for protein P lasts about 30 minutes, and the mRNA for protein Q lasts several days. Six hours after the toxin is added, how are the two proteins being made?",
+      "options": {
+        "a": "P is hardly being made, and Q is made at nearly the usual rate",
+        "b": "Neither is being made, because transcription is needed for each protein",
+        "c": "Q is hardly being made, and P is made at nearly the usual rate",
+        "d": "Both are made at the usual rate, because ribosomal RNA is still made"
+      },
+      "key": "a",
+      "hint": "The toxin stops new mRNA from being made. What does it do to the mRNA that is already there?",
+      "explanation": "Polymerase II makes the mRNA of both proteins, so no new mRNA appears for either. What matters then is how long the old mRNA lasts. P’s is gone within a few hours, while most of Q’s is still there and can be translated again and again. Ribosomes don’t need ongoing transcription in order to work. They need an mRNA.",
+      "sources": [
+        "os_bio_15_3",
+        "os_bio_16_5"
+      ]
+    },
+    {
+      "id": "1b.q.caught_by_short_t_strands",
+      "topic": "transcription",
+      "subtopic": "RNA processing",
+      "prompt": "Tiny beads are coated with short DNA strands made only of T. All of the RNA from human cells is washed over the beads, which hold on to any RNA that pairs with them. Which RNA is collected best?",
+      "options": {
+        "a": "Transfer RNA that carries an amino acid",
+        "b": "Pre-mRNA that is still being transcribed",
+        "c": "Ribosomal RNA in finished ribosomes",
+        "d": "mRNA that is being translated in the cytoplasm"
+      },
+      "key": "d",
+      "hint": "What would an RNA need to have in order to pair with a run of Ts? When is that part added?",
+      "explanation": "A run of T pairs with a run of A. Human mRNA gets a poly-A tail of about 200 As after its 3' end is cut, so finished mRNA in the cytoplasm is held well. RNA that is still being transcribed has no tail yet. Ribosomal and transfer RNA don’t get this long tail, so most of them wash through.",
+      "sources": [
+        "os_bio_15_4"
+      ]
+    },
+    {
+      "id": "1b.q.adding_an_artificial_amino_acid",
+      "topic": "translation",
+      "subtopic": "tRNA charging",
+      "prompt": "Engineers want bacteria to put an artificial amino acid, Z, at one chosen position in a protein. They change the codon there to the stop codon UAG and supply Z in the medium. What else must the cell be given?",
+      "options": {
+        "a": "A release factor that binds UAG, and an enzyme that loads Z onto all tRNAs",
+        "b": "A tRNA that pairs with UAG, and the cell’s own enzyme for loading tyrosine",
+        "c": "A ribosome that can recognize Z, and a tRNA that pairs with every codon",
+        "d": "A tRNA that pairs with UAG, and an enzyme that loads it only with Z"
+      },
+      "key": "d",
+      "hint": "Two separate matches put an amino acid in its place. What matches the codon, and what matches the amino acid?",
+      "explanation": "A tRNA must read UAG, so that something other than a release factor can enter there. The ribosome doesn’t check which amino acid that tRNA carries, so a loading enzyme must make sure it is always Z. With the tyrosine enzyme, tyrosine would go in instead. Loading Z onto all tRNAs would scatter it through every protein.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "1b.q.drug_that_poses_as_trna",
+      "topic": "translation",
+      "subtopic": "Elongation",
+      "prompt": "A drug looks like the end of a loaded tRNA. It slips into the A site at random times, and the ribosome joins the growing chain to it. The drug can’t hold on to the ribosome or the mRNA, so it then drifts away. What is found in cells treated with it?",
+      "options": {
+        "a": "Short chains of many lengths, with the drug at their carboxyl end",
+        "b": "Full-length chains, with the drug in place of some amino acids",
+        "c": "Short chains of many lengths, with the drug at their amino end",
+        "d": "Short chains of one length, each ending at the first A site"
+      },
+      "key": "a",
+      "hint": "When a bond forms in the ribosome, what is handed to what? Then think about which end of the chain is growing.",
+      "explanation": "At each step the chain is passed from the tRNA in the P site to whatever sits in the A site. Here that is the drug, which becomes the last thing added, at the carboxyl end. The chain then leaves with the drug. This can happen at any codon, so the chains have many lengths. The amino end was made first and isn’t where anything is added.",
+      "sources": [
+        "os_bio_15_5",
+        "wp_puromycin"
+      ]
+    },
+    {
+      "id": "1b.q.ribosomes_at_once",
+      "topic": "translation",
+      "subtopic": "Ribosomes",
+      "prompt": "Ribosomes add 5 amino acids per second while making a protein of 400 amino acids. A new ribosome starts on the same mRNA every 4 seconds. Once this has gone on for several minutes, about how many ribosomes are on the mRNA’s coding sequence at one time?",
+      "options": {
+        "a": "5",
+        "b": "20",
+        "c": "80",
+        "d": "100"
+      },
+      "key": "b",
+      "hint": "Work out how long one ribosome stays on the coding sequence. How many others start during that time?",
+      "explanation": "One ribosome needs 400 ÷ 5 = 80 seconds to finish. In that time another one starts every 4 seconds, so 80 ÷ 4 = 20 are at work at once. Each is at a different point on the mRNA. Eighty is the time in seconds, and dividing 400 by 4 leaves out the speed of the ribosomes.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "1b.q.choose_the_antibiotic",
+      "topic": "translation",
+      "subtopic": "Ribosomes",
+      "prompt": "Four drugs are tested for how much they block protein synthesis by bacterial ribosomes, by ribosomes from human cytoplasm and by ribosomes from human mitochondria. The results, in that order, are: drug 1, 95%, 90% and 93%. Drug 2, 94%, 4% and 6%. Drug 3, 96%, 5% and 88%. Drug 4, 20%, 3% and 2%. Which is the best candidate for an antibiotic that harms human cells least?",
+      "options": {
+        "a": "Drug 1",
+        "b": "Drug 2",
+        "c": "Drug 3",
+        "d": "Drug 4"
+      },
+      "key": "b",
+      "hint": "Decide which number should be high and which should be low. A human cell has more than one place where ribosomes work.",
+      "explanation": "A good antibiotic stops bacterial ribosomes and leaves both kinds of human ribosome alone. Drug 2 does this. Drug 3 looks nearly as good if you check only the cytoplasm, but it also blocks mitochondrial ribosomes, which resemble bacterial ones. Drug 1 blocks everything, and drug 4 hardly slows the bacteria.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "1b.q.extra_start_upstream",
+      "topic": "translation",
+      "subtopic": "Initiation",
+      "prompt": "A mutation in the 5' untranslated region of a human mRNA creates a new AUG, 50 bases before the normal one. Ribosomes recognize it well as a start. What is the most likely effect?",
+      "options": {
+        "a": "Less normal protein, because many ribosomes begin in the wrong frame",
+        "b": "Normal protein, because this region is never translated",
+        "c": "Normal protein with extra amino acids at its amino end",
+        "d": "More normal protein, because ribosomes now have two places to begin"
+      },
+      "key": "a",
+      "hint": "How does a human ribosome find its start? Then check whether 50 fits the grouping of bases into threes.",
+      "explanation": "In human cells the small subunit binds at the cap and moves along until it meets a suitable AUG, so it now meets the new one first. Fifty isn’t a multiple of three, so starting there reads the normal coding sequence in the wrong frame and gives a different, usually useless, chain. If the distance had been 51 bases, with no stop codon between, the protein could have been normal with an addition at its front.",
+      "sources": [
+        "os_bio_15_5",
+        "os_bio_15_1"
+      ]
+    },
+    {
+      "id": "1b.q.fake_acetyl_lysine",
+      "topic": "chromosome_organization",
+      "subtopic": "Chromatin",
+      "prompt": "Enzymes add acetyl groups to lysines in histone tails, which removes their positive charge. Scientists make two mutant histones. In one, these lysines are replaced by glutamine, which has no charge. In the other, they are replaced by arginine, which is positive and can’t be acetylated here. How should genes wound on these histones behave?",
+      "options": {
+        "a": "More active with both, because both replace the lysines",
+        "b": "More active with glutamine, and less active with arginine",
+        "c": "Less active with glutamine, and more active with arginine",
+        "d": "Less active with both, because neither one can be acetylated"
+      },
+      "key": "b",
+      "hint": "Ask what charge each mutant tail has, and which state of a normal tail that resembles.",
+      "explanation": "Glutamine is uncharged, like an acetylated lysine, so the tail holds the negative DNA loosely all the time, and genes are easier to reach. Arginine stays positive, like a lysine that is never acetylated, so the grip stays tight. What matters here is the charge that the acetyl group removes. A tail can act as if it were acetylated without carrying an acetyl group.",
+      "sources": [
+        "os_bio_16_3",
+        "os_org_26_1"
+      ]
+    },
+    {
+      "id": "1b.q.ladder_of_lengths",
+      "topic": "chromosome_organization",
+      "subtopic": "Nucleosomes",
+      "prompt": "Chromatin is treated very briefly with an enzyme that cuts DNA only where no protein covers it. The DNA pieces measure about 200, 400, 600 and 800 base pairs, with few lengths in between. What best explains this pattern?",
+      "options": {
+        "a": "Cuts fall anywhere on the DNA, but only short pieces are seen",
+        "b": "Cuts fall inside nucleosomes, and each one is cut in half",
+        "c": "Cuts fall only between nucleosomes, and some gaps are missed",
+        "d": "Cuts fall at one base sequence that repeats along all the DNA"
+      },
+      "key": "c",
+      "hint": "What lies between one place the enzyme can reach and the next? Then ask what a very short treatment would leave undone.",
+      "explanation": "Nucleosomes are spaced about evenly, with a short stretch of bare linker DNA between them. The enzyme can cut only in the linkers, so every piece holds a whole number of nucleosomes: one, two, three or four. The treatment was brief, so many linkers were left uncut. Longer treatment would leave mostly the shortest pieces. Cutting at random places would give every length.",
+      "sources": [
+        "os_bio_14_2",
+        "os_bio_16_3"
+      ]
+    },
+    {
+      "id": "1b.q.patchy_eye_color",
+      "topic": "chromosome_organization",
+      "subtopic": "Heterochromatin",
+      "prompt": "In a fly, a rearrangement places an eye-color gene next to tightly packed DNA. The gene’s sequence is unchanged. The eye becomes a patchwork: some patches of neighboring cells have full color and others have none. What is the best explanation?",
+      "options": {
+        "a": "Each cell packs and unpacks the gene at random from hour to hour",
+        "b": "A mutation destroyed the gene in some early cells, and their descendants kept it",
+        "c": "Each cell lost half of the gene’s copies, so each makes half of the color",
+        "d": "Packing spread over the gene in some early cells, and their descendants kept it"
+      },
+      "key": "d",
+      "hint": "The color is all or none, and it comes in patches. What does a patch of neighboring cells have in common?",
+      "explanation": "Tight packing can spread from its usual region into a gene beside it. Whether it covers the gene differs from cell to cell, and the state is then passed on when cells divide, so each patch comes from one early cell. The sequence is unchanged, so this isn’t a mutation in the gene. If each cell kept switching, neighbors wouldn’t match, and the eye would look evenly mixed.",
+      "sources": [
+        "os_bio_16_3",
+        "os_bio_14_2",
+        "wp_position_effect"
+      ]
+    },
+    {
+      "id": "1b.q.no_tight_packing_in_mitosis",
+      "topic": "chromosome_organization",
+      "subtopic": "DNA packing",
+      "prompt": "Cells lose a protein that packs chromosomes more tightly at the start of mitosis. DNA copying and the spindle are normal. What problem is most likely?",
+      "options": {
+        "a": "Long, tangled chromosomes stretch and break as they are pulled apart",
+        "b": "Histones fall off the DNA, so the chromosomes lose their genes",
+        "c": "Chromosomes can’t be copied, so each daughter cell gets half a set",
+        "d": "Chromosomes stay too short for the spindle fibers to reach them"
+      },
+      "key": "a",
+      "hint": "Think about the size of an unpacked chromosome compared with a cell. What does mitosis have to do with it?",
+      "explanation": "Stretched out, a chromosome’s DNA is far longer than the cell. Tight packing in mitosis makes each chromosome short and separate, so that its two copies can be moved to opposite ends without tangling. Without it, the arms trail and catch on one another, and they can break. Copying happens earlier, in S phase, and histones form the first level of packing, which this protein doesn’t provide.",
+      "sources": [
+        "os_bio_10_1",
+        "os_bio_10_2",
+        "wp_condensin"
+      ]
+    },
+    {
+      "id": "1b.q.chance_of_a_false_match",
+      "topic": "chromosome_organization",
+      "subtopic": "Repetitive DNA",
+      "prompt": "A DNA sample is compared with a stranger’s DNA at three repeat sites on three different chromosomes. The repeat numbers seen in the sample are found in 1 in 10 people at the first site, 1 in 20 at the second and 1 in 50 at the third. The sites are inherited independently. What is the chance that the stranger matches at all three?",
+      "options": {
+        "a": "1 in 80",
+        "b": "1 in 500",
+        "c": "1 in 10,000",
+        "d": "1 in 100,000"
+      },
+      "key": "c",
+      "hint": "All three must match. How do you combine the chances of independent events that must all happen?",
+      "explanation": "For independent events that must all occur, multiply: 1/10 × 1/20 × 1/50 = 1/10,000. Adding the denominators gives 1 in 80, which would make a match more likely with each new site. In fact every extra site makes a chance match rarer, which is why many sites are tested.",
+      "sources": [
+        "os_bio_17_2",
+        "os_bio_12_1"
+      ]
+    },
+    {
+      "id": "1b.q.pause_between_sugars",
+      "topic": "gene_regulation",
+      "subtopic": "Bacterial operons",
+      "prompt": "E. coli is grown in a flask with a little glucose and plenty of lactose. The cells multiply, stop for about half an hour, and then multiply again. What is happening during the pause?",
+      "options": {
+        "a": "Rare cells with a mutation for using lactose are taking over",
+        "b": "cAMP is rising, and the cells are building up lactose enzymes",
+        "c": "cAMP is falling, and CAP is leaving the lac promoter",
+        "d": "Lactose is running out, and the repressor is binding the operator"
+      },
+      "key": "b",
+      "hint": "Which sugar would the cells use first? Work out what changes inside them when it is gone.",
+      "explanation": "The cells use glucose first. While it lasts, cAMP is low, CAP can’t help at the lac promoter, and little of the lactose enzymes is made. When glucose runs out, cAMP rises and binds CAP, which boosts transcription of the lac operon. It takes time to build enough enzyme, and then growth on lactose begins. The change is too quick, and happens in too many cells, to need a new mutation.",
+      "sources": [
+        "os_bio_16_2"
+      ]
+    },
+    {
+      "id": "1b.q.fused_tumor_cells",
+      "topic": "gene_regulation",
+      "subtopic": "Cancer genes",
+      "prompt": "Two tumor cells are each fused with a normal cell, so that each fused cell has the genes of both. Fused cells made with tumor cell 1 divide under normal control. Fused cells made with tumor cell 2 keep dividing without control. What is the simplest explanation?",
+      "options": {
+        "a": "Both cells had lost brake genes, but cell 2 had also lost its normal DNA",
+        "b": "Cell 1 had an overactive growth gene, and cell 2 had lost a brake gene",
+        "c": "Cell 1 had lost a brake gene, and cell 2 had an overactive growth gene",
+        "d": "Both cells had overactive growth genes, but cell 1 had fewer copies"
+      },
+      "key": "c",
+      "hint": "The normal cell adds good copies of every gene. Which kind of fault can a good copy make up for?",
+      "explanation": "The normal cell brings working copies of every gene. If a tumor cell’s fault is a missing tumor suppressor, the added copy supplies the brake, and control returns. If the fault is an oncogene that keeps pushing, a normal copy beside it doesn’t stop it, and division goes on. So control that returns points to a loss, and control that doesn’t points to an active push.",
+      "sources": [
+        "os_bio_16_7"
+      ]
+    },
+    {
+      "id": "1b.q.operator_on_its_own_dna",
+      "topic": "gene_regulation",
+      "subtopic": "Bacterial operons",
+      "prompt": "An E. coli cell makes normal lac repressor. Its chromosome has a lac operon with a working enzyme gene but an operator that the repressor can’t bind. A plasmid in the cell carries a second lac operon, with a normal operator but a broken enzyme gene. There is no lactose and no glucose. Is working enzyme made?",
+      "options": {
+        "a": "No, because the repressor binds to both of the operators",
+        "b": "Yes, because the plasmid’s operator releases the repressor",
+        "c": "No, because the plasmid’s operator shuts off both operons",
+        "d": "Yes, because an operator controls only the genes beside it"
+      },
+      "key": "d",
+      "hint": "Which parts of this system are proteins that can move through the cell, and which are stretches of DNA that can’t?",
+      "explanation": "The repressor is a protein, so it can reach any operator in the cell. An operator is just a stretch of DNA, and it blocks transcription only of the genes it is joined to. The repressor sits on the plasmid’s operator and shuts off the operon with the broken gene. Nothing can sit on the chromosome’s damaged operator, so the working gene is transcribed even without lactose.",
+      "sources": [
+        "os_bio_16_2"
+      ]
+    },
+    {
+      "id": "1b.q.skin_nucleus_in_an_egg",
+      "topic": "gene_regulation",
+      "subtopic": "Epigenetics",
+      "prompt": "A skin cell has many silenced genes, and it passes the silencing on each time it divides. Its nucleus is moved into an egg whose own nucleus has been removed, and in a few cases a complete animal develops. What does this show about the genes silenced in the skin cell?",
+      "options": {
+        "a": "They were still present, and the silencing could be undone",
+        "b": "They were lost, and the egg supplied new copies of them",
+        "c": "They had mutated, and the egg repaired their sequences",
+        "d": "They were never silenced, only copied less often"
+      },
+      "key": "a",
+      "hint": "A complete animal needs genes for every cell type. In this experiment, where could those genes have come from?",
+      "explanation": "The animal’s muscle, nerve and liver cells need genes that were silent in skin. The egg had no nucleus, so these genes must have been in the skin cell’s nucleus all along, and something in the egg allowed them to be used again. Marks on DNA and histones can last through many divisions, but they don’t change the sequence and can be removed. It works only in a few cases because the marks are hard to clear completely.",
+      "sources": [
+        "os_bio_16_3",
+        "os_ap_3_6",
+        "wp_nuclear_transfer"
+      ]
+    },
+    {
+      "id": "1b.q.stress_triples_a_protein",
+      "topic": "gene_regulation",
+      "subtopic": "RNA-level control",
+      "prompt": "Stress makes the level of protein K rise to three times normal, but the amount of its mRNA doesn’t change. In unstressed cells, a drug that blocks the proteasome also triples K. In cells given the drug, stress has no further effect. How does stress most likely raise K?",
+      "options": {
+        "a": "It adds more ribosomes to K’s mRNA",
+        "b": "It speeds up transcription of K’s gene",
+        "c": "It makes K’s mRNA last much longer",
+        "d": "It slows the breakdown of protein K"
+      },
+      "key": "d",
+      "hint": "Each result rules something out. What does the proteasome do, and why would stress add nothing once it is blocked?",
+      "explanation": "The mRNA level is the same, so neither faster transcription nor longer-lasting mRNA explains the rise. Blocking the proteasome, which breaks proteins down, has the same effect as stress. If stress sped up translation, it should still raise K in cells given the drug, but it doesn’t. So stress probably acts by slowing the same breakdown that the drug blocks.",
+      "sources": [
+        "os_bio_16_6"
+      ]
+    },
+    {
+      "id": "1b.q.joint_neither_can_cut",
+      "topic": "biotechnology",
+      "subtopic": "Cloning",
+      "prompt": "Enzyme P recognizes 5'-GGATCC-3' and cuts after the first G. Enzyme Q recognizes 5'-AGATCT-3' and cuts after the first A. Each enzyme makes the same cut on the opposite strand. A piece cut by P is mixed with a piece cut by Q, and ligase is added. What happens?",
+      "options": {
+        "a": "They can’t join, because two different enzymes made the ends",
+        "b": "They can’t join, because both ends have the same sequence",
+        "c": "They can join, and either enzyme can cut the new joint",
+        "d": "They can join, but neither enzyme can cut the new joint"
+      },
+      "key": "d",
+      "hint": "Write out the single-stranded end that each cut leaves. Then write the six bases across a joint made from one of each.",
+      "explanation": "Both enzymes leave the overhang 5'-GATC, and GATC can pair with another GATC. Ends from two different enzymes can therefore join if their overhangs match. The joint reads GGATCT on one strand, with one end from each site. That is neither GGATCC nor AGATCT, so neither enzyme recognizes it.",
+      "sources": [
+        "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "1b.q.two_resistance_genes",
+      "topic": "biotechnology",
+      "subtopic": "Cloning",
+      "prompt": "A plasmid carries two genes, one for resistance to drug A and one for resistance to drug T. A foreign gene is inserted into the middle of the T gene. Bacteria that are killed by both drugs are mixed with the plasmids. Which cells most likely carry a plasmid with the foreign gene?",
+      "options": {
+        "a": "Those that grow with drug T but die with drug A",
+        "b": "Those that grow with drug A but die with drug T",
+        "c": "Those that grow with either drug A or drug T",
+        "d": "Those that die with either drug A or drug T"
+      },
+      "key": "b",
+      "hint": "What does inserting a piece of DNA into the middle of a gene do to that gene? Which gene is left alone?",
+      "explanation": "Inserting the foreign gene breaks up the T gene, so cells with that plasmid are killed by drug T. The A gene is intact, so they still grow with drug A. Cells that grow with both took up a plasmid that closed without the insert. Cells that die with both took up no plasmid. Growth with drug A alone isn’t enough, because both kinds of plasmid give it.",
+      "sources": [
+        "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "1b.q.three_blots_one_clue",
+      "topic": "biotechnology",
+      "subtopic": "Blotting",
+      "prompt": "A patient’s gene G is compared with a healthy person’s. A Southern blot and a Northern blot each show a band of the normal size and strength. A Western blot shows a band for the protein that is much smaller than normal. Which change in gene G fits best?",
+      "options": {
+        "a": "A change in the promoter that lowers transcription",
+        "b": "A deletion that removes several of its exons",
+        "c": "A single base change that creates an early stop codon",
+        "d": "A splice-site change that leaves an intron in the mRNA"
+      },
+      "key": "c",
+      "hint": "Say what each blot measures. At which step between gene and protein does the patient first differ?",
+      "explanation": "The Southern blot shows that the gene is its normal length, and the Northern blot shows the same for the mRNA. The difference first appears in the protein, so the mRNA is probably being read only part of the way. An early stop codon does that without changing any length. A weaker promoter would give a fainter mRNA band, lost exons would shorten the DNA and mRNA, and a kept intron would lengthen the mRNA.",
+      "sources": [
+        "os_bio_17_1",
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "1b.q.map_the_second_cut",
+      "topic": "biotechnology",
+      "subtopic": "Restriction fragments",
+      "prompt": "A linear piece of DNA is 10 kilobases (kb) long. Enzyme X cuts it once, giving pieces of 3 and 7 kb. Enzyme Y cuts it once, giving 4 and 6 kb. Together they give pieces of 3, 3 and 4 kb. Measured from the end that is 3 kb from X’s cut, where does Y cut?",
+      "options": {
+        "a": "At 1 kb",
+        "b": "At 4 kb",
+        "c": "At 6 kb",
+        "d": "At 7 kb"
+      },
+      "key": "c",
+      "hint": "Y’s cut is either 4 or 6 kb from that end. Draw both maps, and list the pieces each would give with X.",
+      "explanation": "X cuts at 3 kb. If Y cut at 4 kb from the same end, the two together would give pieces of 3, 1 and 6 kb. If Y cuts at 6 kb, they give 3, 3 and 4 kb, which matches. Each single cut fits two positions, so only the double cut settles which way around the map goes.",
+      "sources": [
+        "os_org_28_6"
+      ]
+    },
+    {
+      "id": "1b.q.read_the_terminators",
+      "topic": "biotechnology",
+      "subtopic": "DNA sequencing",
+      "prompt": "A template is sequenced with chain-ending nucleotides. Ordered from the shortest new strand to the longest, each one base longer than the last, the strands end in A, C, C, G, T and A. What is the sequence of this part of the template?",
+      "options": {
+        "a": "5'-TACGGT-3'",
+        "b": "5'-ACCGTA-3'",
+        "c": "5'-TGGCAT-3'",
+        "d": "5'-ATGCCA-3'"
+      },
+      "key": "a",
+      "hint": "Is the strand you can read from the gel the template or its partner? Which of its ends was made first?",
+      "explanation": "New strands grow from 5' to 3', so the shortest one shows the base nearest the 5' end. The new strand reads 5'-ACCGTA-3'. The template is its partner and runs the other way: pairing gives 3'-TGGCAT-5', which is 5'-TACGGT-3'. Stopping at ACCGTA gives the new strand, and writing TGGCAT from 5' to 3' forgets to turn it around.",
+      "sources": [
+        "os_org_28_6",
+        "os_bio_14_2"
+      ]
+    },
+    {
+      "id": "1b.q.heavy_light_then_heavy",
+      "topic": "dna_replication",
+      "subtopic": "Semiconservative copying",
+      "prompt": "Bacteria have DNA with heavy nitrogen in both strands. They copy it once with only light nitrogen available, and then once more with only heavy nitrogen available. What does their DNA look like at the end?",
+      "options": {
+        "a": "One quarter light in both strands, and three quarters heavy in both",
+        "b": "Half heavy in both strands, and half with one heavy and one light strand",
+        "c": "All of it with one heavy strand and one light strand",
+        "d": "Half light in both strands, and half with one heavy and one light strand"
+      },
+      "key": "b",
+      "hint": "Draw the two strands after the first round. Each one is then a template. What is its new partner made of?",
+      "explanation": "After the first round, each double helix has one old heavy strand and one new light strand. In the second round both strands are templates, and all the new strands are heavy. The heavy templates give double helices that are heavy in both strands. The light ones give helices with one of each. Light strands can only pair with new heavy ones here, so no helix is light in both.",
+      "sources": [
+        "os_bio_14_3"
+      ]
+    },
+    {
+      "id": "1b.q.finishes_but_cannot_start",
+      "topic": "dna_replication",
+      "subtopic": "Origins of replication",
+      "prompt": "A mutant bacterium grows normally in cool conditions. When it is warmed, one of its replication proteins stops working. Cells that had already begun to copy their chromosome finish that round, but no cell begins a new one. What is the faulty protein’s most likely job?",
+      "options": {
+        "a": "Joining the fragments of the lagging strand",
+        "b": "Adding nucleotides to the new strands",
+        "c": "Unwinding DNA at the moving fork",
+        "d": "Recognizing and opening the origin"
+      },
+      "key": "d",
+      "hint": "Sort the jobs into those needed the whole time and those needed only once in each round.",
+      "explanation": "A round that is under way needs helicase, DNA polymerase and ligase until the end, so losing any of them would stop it or leave it unfinished. Here the forks that already exist keep working. Only the start of a new round fails, which points to a protein that acts at the origin before the forks form.",
+      "sources": [
+        "os_bio_14_4"
+      ]
+    },
+    {
+      "id": "1b.q.label_in_the_bubble",
+      "topic": "dna_replication",
+      "subtopic": "Origins of replication",
+      "prompt": "Copying has been going on from one origin for 10 minutes, and the DNA there has opened into a long bubble. Labeled nucleotides are then added for 1 minute, and the DNA is examined. Where in the bubble is the label?",
+      "options": {
+        "a": "Near both ends of the bubble",
+        "b": "In the middle, around the origin",
+        "c": "Evenly along the whole bubble",
+        "d": "Near one end of the bubble only"
+      },
+      "key": "a",
+      "hint": "Where is new DNA being made during that one minute? Think about how the bubble got so long.",
+      "explanation": "Two forks leave the origin in opposite directions, and each end of the bubble is a fork. New DNA is being made only near the forks, so a short label marks both ends. The middle was copied in the first minutes, before the label was added. Label at only one end would mean that a single fork was moving.",
+      "sources": [
+        "os_bio_14_4"
+      ]
+    },
+    {
+      "id": "1b.q.tumor_slows_later",
+      "topic": "dna_replication",
+      "subtopic": "Telomeres",
+      "prompt": "A drug completely blocks telomerase in tumor cells whose telomeres are 6,000 base pairs long. Without telomerase, each division shortens them by about 100 base pairs. The cells stop dividing when about 2,000 base pairs are left. When should the drug stop the tumor cells from dividing?",
+      "options": {
+        "a": "After about 40 divisions, when the telomeres are too short",
+        "b": "After about 60 divisions, when the telomeres are too short",
+        "c": "After about 20 divisions, when the telomeres are too short",
+        "d": "At the next division, because telomerase copies the chromosomes"
+      },
+      "key": "a",
+      "hint": "Telomerase has one job. What can the cells still do without it, and how much DNA can they afford to lose?",
+      "explanation": "Telomerase only adds DNA to chromosome ends. DNA polymerase still copies the rest, so the cells go on dividing while their ends wear down. They can lose 6,000 − 2,000 = 4,000 base pairs, and 4,000 ÷ 100 = 40 divisions. Sixty divisions would use up the whole telomere. A drug like this works slowly because it doesn’t stop copying itself.",
+      "sources": [
+        "os_bio_14_5"
+      ]
+    },
+    {
+      "id": "1b.q.primers_never_replaced",
+      "topic": "dna_replication",
+      "subtopic": "Replication enzymes",
+      "prompt": "A cell extract has every replication protein except the ones that remove RNA primers and fill the spaces with DNA. What does a newly made lagging strand look like?",
+      "options": {
+        "a": "DNA fragments with an empty space between them, not joined up",
+        "b": "No new strand at all, because no fragment can begin",
+        "c": "DNA fragments with a short piece of RNA at the start of each, not joined up",
+        "d": "One unbroken strand of DNA with no RNA in it"
+      },
+      "key": "c",
+      "hint": "Go through what happens to one fragment from beginning to end, and stop at the step that is missing.",
+      "explanation": "Primase still lays down RNA primers, and DNA polymerase still extends them, so the fragments are made. Each one begins with its RNA, at the 5' end. Normally that RNA is removed and replaced by DNA, and ligase then seals DNA to DNA. Here the RNA stays, so the fragments aren’t joined into one DNA strand. Empty spaces would appear if the primers were removed but not replaced.",
+      "sources": [
+        "os_bio_14_4"
+      ]
+    },
+    {
+      "id": "1b.q.tyrosine_trna_changes_codon",
+      "topic": "genetic_code",
+      "subtopic": "Decoding by tRNA",
+      "prompt": "A tRNA that carries tyrosine has the anticodon 5'-GUA-3'. A mutation changes the anticodon to 5'-GUU-3', and the tRNA is still loaded with tyrosine. At which mRNA codon will tyrosine now be added, if only ordinary base pairs form?",
+      "options": {
+        "a": "5'-AAC-3'",
+        "b": "5'-GUU-3'",
+        "c": "5'-UUG-3'",
+        "d": "5'-CAA-3'"
+      },
+      "key": "a",
+      "hint": "Line the anticodon up with its codon, with the two running in opposite directions. Then write the codon from its 5' end.",
+      "explanation": "Pairing each base of 5'-GUU-3' gives 3'-CAA-5'. Written from its 5' end, the codon is 5'-AAC-3'. The old anticodon read UAC, a tyrosine codon, in the same way. CAA has the right partners but is written backward. GUU and UUG come from looking for the anticodon itself in the mRNA.",
+      "sources": [
+        "os_bio_15_5",
+        "os_bio_15_4"
+      ]
+    },
+    {
+      "id": "1b.q.price_of_a_rescue",
+      "topic": "genetic_code",
+      "subtopic": "Decoding by tRNA",
+      "prompt": "A mutation turns a glycine codon in gene E into the glutamic acid codon GAA, and protein E stops working. Researchers give the cells a changed glycine tRNA whose anticodon pairs with GAA, and some working protein E appears. The cell’s normal tRNAs are still there. What side effect should be expected?",
+      "options": {
+        "a": "Other proteins end early wherever their mRNAs have GAA",
+        "b": "Some glutamic acids in other proteins are replaced by glycine",
+        "c": "Some glycines in other proteins are replaced by glutamic acid",
+        "d": "Other genes gain the same mutation that is in gene E"
+      },
+      "key": "b",
+      "hint": "The new tRNA reads a codon, not a gene. Where else in the cell will that codon be found?",
+      "explanation": "The changed tRNA adds glycine wherever it meets GAA, and most mRNAs have GAA codons that are meant to give glutamic acid. It competes there with the normal tRNA, so some copies of many proteins get glycine instead. Glycine codons are still read by normal glycine tRNAs, so glycines aren’t lost. The change is in a tRNA, so no gene’s sequence is altered, and gene E keeps its mutation.",
+      "sources": [
+        "os_bio_15_5",
+        "os_bio_15_1"
+      ]
+    },
+    {
+      "id": "1b.q.gene_that_escapes_silencing",
+      "topic": "genetic_code",
+      "subtopic": "Degenerate code",
+      "prompt": "A small RNA destroys the mRNA of gene K by pairing with 21 bases in its coding sequence. To prove that losing protein K causes the cell’s problems, a lab adds a version of gene K that makes the same protein but escapes the small RNA. Which version should it use?",
+      "options": {
+        "a": "One with that stretch of 21 bases removed from the gene",
+        "b": "One with the same codons but different amino acids in that stretch",
+        "c": "One with the same bases in that stretch but a longer poly-A tail",
+        "d": "One with different codons for the same amino acids in that stretch"
+      },
+      "key": "d",
+      "hint": "The small RNA reads bases. What must stay the same, and what is free to change?",
+      "explanation": "Most amino acids have more than one codon. Swapping codons for others with the same meaning changes the bases, so the small RNA no longer pairs well, while the protein stays exactly the same. The same codons can’t give different amino acids. A longer tail leaves the target in place, and removing 21 bases would take seven amino acids out of the protein.",
+      "sources": [
+        "os_bio_15_1",
+        "os_bio_16_5"
+      ]
+    },
+    {
+      "id": "1b.q.nine_ways_to_change_uca",
+      "topic": "genetic_code",
+      "subtopic": "Point mutations",
+      "prompt": "The codon UCA gives serine, as do UCU, UCC and UCG. UAA and UGA are stop codons. UUA, CCA, ACA and GCA each give a different amino acid, none of them serine. A single base of UCA can be changed in nine ways. How many of these give a protein of normal length with one amino acid changed?",
+      "options": {
+        "a": "2",
+        "b": "3",
+        "c": "4",
+        "d": "7"
+      },
+      "key": "c",
+      "hint": "List the nine codons one position at a time. Sort them into three groups by what each does to the protein.",
+      "explanation": "Changing the third base gives UCU, UCC or UCG, all serine, so the protein is the same. Changing the second base gives UUA, UAA or UGA: one new amino acid and two stops. Changing the first base gives CCA, ACA or GCA: three new amino acids. So 1 + 3 = 4 changes swap one amino acid. Seven is the number that keep the normal length, but three of those change nothing.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "1b.q.repeating_auc_message",
+      "topic": "genetic_code",
+      "subtopic": "Reading frame",
+      "prompt": "An artificial mRNA is a long repeat of the three bases AUC. In a special test mixture, ribosomes can begin at any base, without a start codon. AUC, UCA and CAU code for three different amino acids. What is made?",
+      "options": {
+        "a": "One kind of chain, with three amino acids in a repeating order",
+        "b": "Three kinds of chain, each with a single kind of amino acid",
+        "c": "One kind of chain, with a single kind of amino acid",
+        "d": "Three kinds of chain, each with three kinds of amino acid"
+      },
+      "key": "b",
+      "hint": "Pick a starting base and mark off the next four codons. Then move the start by one base and do it again.",
+      "explanation": "A ribosome that begins at A reads AUC, AUC, AUC and adds the same amino acid each time. One that begins at U reads UCA over and over, and one that begins at C reads CAU. So there are three frames and three kinds of chain, each made of one amino acid. A ribosome stays in the frame it started in, so it never mixes the three codons in one chain.",
+      "sources": [
+        "os_bio_15_1"
       ]
     }
   ]
