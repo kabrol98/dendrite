@@ -47,7 +47,7 @@ Done on both iPads. [The results](tasks/000-results.md) list what is still unkno
 - **Recall:** crossing midnight counts as delayed. Correct cards return after 1, 3, 7 and 14 days, then every 30. All cards share [one daily review](learning.md#one-daily-review) of about 30 minutes. In a topic session, a right answer moves a review only if the card is due, and a miss always brings the card back.
 - **Tutor context:** incoming topic links stay off. Suggest turning on `followsIncomingEdges` after some real sessions.
 - **Topic names:** renaming keeps the old name as an alias, so logging it still finds the topic. The tutor is not told how a connection is worded.
-- **Recall answers:** Names, codes and the groups in a molecule are typed and scored. Drawings are self-rated and kept apart from scores. Since 2026-12-30 the ratings bring drawings back [on the typed cards' intervals](learning.md#self-rated-drawings).
+- **Recall answers:** Names, codes and the groups in a molecule are typed and scored. Drawings are self-rated and kept apart from scores. Since 2026-12-30 the ratings bring drawings back [on the typed cards' intervals](learning.md#self-rated-drawings). ChatGPT can [check a drawing](learning.md#checking-a-drawing-with-chatgpt), but only suggests the rating.
 - **Practice exams:** kept in the app only, with no calendar access or notifications. No scores or readiness claims. Logged mistakes are kept when their exam is deleted, moved or cannot be read. Never store an exam question’s text.
 - **Deletion:** "delete all" also erases edited topics.
 - **Backups:** include tutor conversations, never the ChatGPT sign-in. A restore replaces everything and never merges.

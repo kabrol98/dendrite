@@ -36,6 +36,14 @@ final class MockProvider: Transport {
     var editCheck: (inout [String: Any]) -> Void = { _ in }
     var editReview: (inout [String: Any]) -> Void = { _ in }
     var editPages: (inout [String]) -> Void = { _ in }
+    /// What checks of a drawing get, in turn. `nil` never arrives. Made up, whatever was drawn.
+    var drawingReplies: [String?] = [
+        #"{"counted":"","drawn":"","verdict":"right","why":[]}"#,
+        #"{"counted":"","drawn":"","verdict":"wrong","why":["Demo difference: an OH is missing on the second carbon."]}"#,
+        #"{"counted":"","drawn":"","verdict":"unclear","why":[]}"#,
+        nil,
+    ]
+    private(set) var drawingChecks = 0
     var respond: (URLRequest) async throws -> (Int, Data)? = { _ in nil }
     private(set) var requests: [URLRequest] = []
     private(set) var registered = 0
@@ -121,12 +129,19 @@ final class MockProvider: Transport {
         if scenario == .offline { throw URLError(.notConnectedToInternet) }
         var status = 200
         var chunks: [Data]
+        var delay = streamDelay
         if let (code, body) = try await respond(request) {
             (status, chunks) = (code, [body])
         } else if scenario == .revoked {
             (status, chunks) = (401, [Self.json(["error": ["code": "subscription_sharing_invalid_user"]])])
         } else if scenario == .rateLimit {
             (status, chunks) = (429, [Self.json(["error": ["code": "subscription_sharing_usage_limit_exceeded"]])])
+        } else if Self.schemaName(request) == DrawingCheck.schemaName {
+            let reply = drawingReplies[drawingChecks % drawingReplies.count]
+            drawingChecks += 1
+            if reply == nil { delay = .seconds(600) }
+            chunks = Self.finished(reply ?? "")
+            if scenario == .interruptedStream { chunks.removeLast() }
         } else if let events = sessionEvents(for: request) {
             chunks = scenario == .interruptedStream ? Array(events.prefix(events.count / 2)) : events
         } else {
@@ -135,8 +150,7 @@ final class MockProvider: Transport {
                 chunks.append(Self.event(["type": "response.completed", "response": ["status": "completed"]]))
             }
         }
-        let delay = streamDelay
-        let stream = AsyncThrowingStream<Data, any Error> { [chunks] continuation in
+        let stream = AsyncThrowingStream<Data, any Error> { [chunks, delay] continuation in
             let task = Task {
                 for chunk in chunks {
                     try? await Task.sleep(for: delay)
@@ -150,6 +164,19 @@ final class MockProvider: Transport {
         return (Self.response(request, status), stream)
     }
 
+    private static func schemaName(_ request: URLRequest) -> String? {
+        let body = (try? JSONSerialization.jsonObject(with: request.httpBody ?? Data())) as? [String: Any]
+        return ((body?["text"] as? [String: Any])?["format"] as? [String: Any])?["name"] as? String
+    }
+
+    /// The events of a finished answer, with its message item.
+    private static func finished(_ text: String, after items: [[String: Any]] = []) -> [Data] {
+        let message: [String: Any] = ["type": "message", "role": "assistant", "status": "completed",
+                                      "content": [["type": "output_text", "text": text, "annotations": [Any]()] as [String: Any]]]
+        return (items + [["type": "response.output_text.delta", "delta": text], ["type": "response.output_item.done", "item": message],
+                         ["type": "response.completed", "response": ["status": "completed"]]]).map(event)
+    }
+
     // MARK: Study sessions. Arithmetic, so nobody mistakes it for study material.
 
     static let sessionPage = "https://openstax.org/books/demo/pages/1-introduction"
@@ -161,7 +188,7 @@ final class MockProvider: Transport {
     /// The events of a finished session response, or nil for any other request.
     private func sessionEvents(for request: URLRequest) -> [Data]? {
         guard let body = (try? JSONSerialization.jsonObject(with: request.httpBody ?? Data())) as? [String: Any],
-              let name = ((body["text"] as? [String: Any])?["format"] as? [String: Any])?["name"] as? String,
+              let name = Self.schemaName(request),
               let content = (body["input"] as? [[String: Any]])?.first?["content"] as? String,
               let input = (try? JSONSerialization.jsonObject(with: Data(content.utf8))) as? [String: Any] else { return nil }
         let sources = [["url": Self.sessionPage]]
@@ -196,11 +223,7 @@ final class MockProvider: Transport {
         let text = String(decoding: Self.json(answer), as: UTF8.self)
         let search: [String: Any] = ["type": "web_search_call", "id": "ws_demo", "status": "completed",
                                      "action": ["type": "search", "queries": ["demo"], "sources": pages.map { ["type": "url", "url": $0] }] as [String: Any]]
-        let message: [String: Any] = ["type": "message", "role": "assistant", "status": "completed",
-                                      "content": [["type": "output_text", "text": text, "annotations": [Any]()] as [String: Any]]]
-        return [["type": "response.output_item.done", "item": search], ["type": "response.output_text.delta", "delta": text],
-                ["type": "response.output_item.done", "item": message],
-                ["type": "response.completed", "response": ["status": "completed"]]].map(Self.event)
+        return Self.finished(text, after: [["type": "response.output_item.done", "item": search]])
     }
 
     private func answer(_ request: URLRequest) -> (Int, Any) {

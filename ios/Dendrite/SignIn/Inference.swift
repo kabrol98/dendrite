@@ -1,9 +1,17 @@
+import DendriteCore
 import Foundation
 
 struct Model: Equatable, Identifiable, Sendable {
     let slug: String
     let name: String
     var id: String { slug }
+
+    /// Fast models that did well on test drawings, best first. Without one, the tutor's model is used. `gpt-6-luna` is left out
+    /// on purpose: it took about one wrong drawing in five for right.
+    private static let forDrawings = ["gpt-6.1-terra"]
+    static func forDrawings(from models: [Model]) -> Model? {
+        forDrawings.lazy.compactMap { slug in models.first { $0.slug == slug } }.first ?? models.first
+    }
 }
 
 /// One tutor request: fixed instructions, the conversation so far and an optional screenshot.
@@ -31,9 +39,9 @@ struct ChatPrompt: Equatable, Sendable {
     }
 }
 
-/// The tutor's request, a study session's three, and the three fixed diagnostic ones. Diagnostic content is synthetic and shown before it is sent.
+/// The tutor's request, a study session's three, the check of a drawing, and the three fixed diagnostic ones. Diagnostic content is synthetic and shown before it is sent.
 enum Prompt: Sendable {
-    case text, image(png: Data), structured, chat(ChatPrompt), session(SessionPrompt)
+    case text, image(png: Data), structured, chat(ChatPrompt), session(SessionPrompt), drawing(DrawingCheck, jpeg: Data)
 
     static let explanation = "In two short sentences, explain how translation turns mRNA into a protein."
     static let imageQuestion = "This is a simple labeled diagram. In one sentence, say which labeled part reads the mRNA."
@@ -54,6 +62,14 @@ enum Prompt: Sendable {
             body["input"] = chat.input
         case .session(let session):
             body.merge(try session.fields()) { $1 }
+        case .drawing(let check, let jpeg):
+            body["instructions"] = check.instructions
+            body["reasoning"] = ["effort": "low"]
+            body["input"] = [["role": "user", "content": [
+                ["type": "input_text", "text": check.message],
+                ["type": "input_image", "image_url": "data:image/jpeg;base64," + jpeg.base64EncodedString(), "detail": "auto"],
+            ]]]
+            body["text"] = ["format": ["type": "json_schema", "name": DrawingCheck.schemaName, "strict": true, "schema": DrawingCheck.schema] as [String: Any]]
         case .structured:
             body["input"] = [["role": "user", "content": Self.question]]
             body["text"] = ["format": ["type": "json_schema", "name": "two_option_question", "strict": true, "schema": [

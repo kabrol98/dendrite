@@ -30,7 +30,7 @@ struct SessionView: View {
                 .onChange(of: model.attempt) { scroll.scrollTo("card", anchor: .top) }
             }
             // Next, ratings and the next card's buttons take the place of what was tapped.
-            .ignoresTapsAtFirst(model.attempt).ignoresTapsAtFirst(model.result).ignoresTapsAtFirst(model.isRevealed).ignoresTapsAtFirst(model.notice)
+            .ignoresTapsAtFirst(model.attempt).ignoresTapsAtFirst(model.result).ignoresTapsAtFirst(model.isRevealed).ignoresTapsAtFirst(model.drawingCheck).ignoresTapsAtFirst(model.notice)
         }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { room = $0 }
         .onAppear {

@@ -29,7 +29,7 @@ struct SafeText: Equatable, Sendable, CustomStringConvertible {
     static func param(_ raw: String?) -> SafeText? {
         guard let raw else { return nil }
         let field = raw.prefix { $0.isASCII && $0.isLetter }
-        return SafeText(["model", "input", "text", "store", "stream", "instructions", "tools", "tool", "include"].contains(String(field)) ? String(field) : "unrecognized")
+        return SafeText(["model", "input", "text", "store", "stream", "instructions", "tools", "tool", "include", "reasoning"].contains(String(field)) ? String(field) : "unrecognized")
     }
 
     static func requestID(_ raw: String?) -> SafeText? {

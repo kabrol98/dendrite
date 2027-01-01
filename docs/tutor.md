@@ -26,7 +26,7 @@ After the video ask her to explain one control point in her own words. Transfer 
 
 ## Pilot B • amino acids
 
-Start offline. Show D, ask for the amino acid. If she answers asparagine, contrast Asp/D with Asn/N. Highlight the carboxylate versus amide at physiological pH. Retry in reverse later. Drawing mode prompts for the side chain, hides the reference until reveal and records self-assessment separately. Offer a transfer question about replacing a negatively charged side chain with a neutral one.
+Start offline. Show D, ask for the amino acid. If she answers asparagine, contrast Asp/D with Asn/N. Highlight the carboxylate versus amide at physiological pH. Retry in reverse later. Drawing mode prompts for the side chain, hides the reference until reveal and records self-assessment separately. ChatGPT can [check the drawing](learning.md#checking-a-drawing-with-chatgpt) when she asks, which only suggests a rating. Offer a transfer question about replacing a negatively charged side chain with a neutral one.
 
 ## Cross-section example
 

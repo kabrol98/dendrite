@@ -36,7 +36,8 @@ final class AppModel {
     private(set) var activity: Activity?
     /// Questions are being written in the background. Chat, signing out and studying go on as usual.
     private(set) var isMakingSession = false
-    private var model: Model?
+    /// What the provider lists, in its order. Asked for once per sign-in.
+    private var models: [Model] = []
     private(set) var notice = ""
     let mode: Mode
 
@@ -83,7 +84,7 @@ final class AppModel {
         if connection == .unreadable { onSignOut() }
         run(.signIn, .callback) { [self] in
             let credentials = try await backend.signIn.signIn(askForConsent: askForConsent)
-            model = nil
+            models = []
             notice = credentials.hasPlan ? "Signed in. " + (mode == .live ? "Questions use your ChatGPT plan." : "This is the fake provider, so nothing is sent.") : "Signed in, but no plan access. Questions are off."
         }
     }
@@ -91,6 +92,13 @@ final class AppModel {
     /// Sends one tutor request, using the first model the provider lists.
     func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws {
         try await generating { try await backend.inference.generate(.chat(chat), model: $0, onText: onText) }
+    }
+
+    var canCheckDrawings: Bool { connection == .signedIn(plan: true) }
+
+    /// Sends one drawing to the model that was tested on drawings, or to the tutor's if that isn't offered.
+    func checkDrawing(_ check: DrawingCheck, jpeg: Data) async throws -> String {
+        try await generating(pick: Model.forDrawings) { try await backend.inference.generate(.drawing(check, jpeg: jpeg), model: $0) { _ in }.text }
     }
 
     func makeSession(_ request: SessionRequest, onStage: @escaping @MainActor (SessionStage) -> Void) async throws -> StudySession {
@@ -111,22 +119,22 @@ final class AppModel {
 
     /// Runs one user action. Only one runs at a time.
     @discardableResult
-    private func generating<T>(_ work: @MainActor (String) async throws -> T) async throws -> T {
+    private func generating<T>(pick: ([Model]) -> Model? = \.first, _ work: @MainActor (String) async throws -> T) async throws -> T {
         guard activity == nil else { throw Failure(.app, .busy) }
         activity = .generation
         notice = ""
         defer { activity = nil }
-        return try await asking(work)
+        return try await asking(pick: pick, work)
     }
 
-    /// Uses the first model the provider lists.
-    private func asking<T>(_ work: @MainActor (String) async throws -> T) async throws -> T {
+    /// Uses the first model the provider lists, unless `pick` chooses another.
+    private func asking<T>(pick: ([Model]) -> Model? = \.first, _ work: @MainActor (String) async throws -> T) async throws -> T {
         let background = BackgroundTime()
         defer { background.end() }
         let result: T
         do {
-            if model == nil { model = try await backend.inference.models().first }
-            guard let model else { throw Failure(.models, .malformed) }
+            if models.isEmpty { models = try await backend.inference.models() }
+            guard let model = pick(models) else { throw Failure(.models, .malformed) }
             result = try await work(model.slug)
         } catch {
             if let failure = error as? Failure { backend.log.fail(failure) } else if error is CancellationError { backend.log.cancelled(.stream) }
@@ -149,7 +157,7 @@ final class AppModel {
         run(.disconnect, .revoke) { [self] in
             let result = try await backend.vault.disconnect()
             backend.log.ok(.storage, "tokens removed from this iPad")
-            model = nil
+            models = []
             notice = switch result {
             case .confirmed: "Disconnected. Access was revoked and tokens were removed."
             case .notConfirmed: "Tokens were removed from this iPad, but the provider did not confirm the revocation. Disconnect Dendrite in ChatGPT settings too."
@@ -222,7 +230,7 @@ final class AppModel {
     }
 }
 
-extension AppModel: TutorService, SessionService {}
+extension AppModel: TutorService, SessionService, DrawingService {}
 
 private final class AnswerCount: Sendable {
     private let count = OSAllocatedUnfairLock(initialState: 0)
