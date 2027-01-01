@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "category": "1A",
+  "topics": {
+    "amino_acids": [
+      {
+        "id": "protonation",
+        "name": "pH, pKa and protons",
+        "mix_up": "Thinks a group that holds its proton is always positive"
+      },
+      {
+        "id": "net_charge",
+        "name": "Adding up net charge",
+        "mix_up": "Forgets the free ends, or counts backbone nitrogens as charged"
+      },
+      {
+        "id": "isoelectric_point",
+        "name": "Isoelectric point",
+        "mix_up": "Averages the first two pKa values for every molecule"
+      },
+      {
+        "id": "chirality",
+        "name": "Chirality of amino acids",
+        "mix_up": "Thinks every amino acid has exactly one chirality center"
+      },
+      {
+        "id": "side_chain_classes",
+        "name": "Side-chain classes",
+        "mix_up": "Judges side chains by size or looks, not by charge and polarity"
+      },
+      {
+        "id": "peptide_bonds",
+        "name": "Peptide bonds and water",
+        "mix_up": "Counts one peptide bond, and one water, for every amino acid"
+      },
+      {
+        "id": "disulfide_bonds",
+        "name": "Disulfide bonds",
+        "mix_up": "Thinks disulfide bonds are weak attractions that heat can undo"
+      }
+    ],
+    "protein_structure": [
+      {
+        "id": "levels",
+        "name": "Four levels of structure",
+        "mix_up": "Mixes up how one chain folds with how separate chains fit together"
+      },
+      {
+        "id": "secondary_structure",
+        "name": "Helices and sheets",
+        "mix_up": "Thinks side chains hold helices and sheets together"
+      },
+      {
+        "id": "side_chains_and_fold",
+        "name": "Side chains and the fold",
+        "mix_up": "Thinks any amino acid swap disturbs the fold equally"
+      },
+      {
+        "id": "unfolding_and_refolding",
+        "name": "Unfolding and refolding",
+        "mix_up": "Thinks unfolding a protein breaks its peptide bonds"
+      },
+      {
+        "id": "charge_on_gels",
+        "name": "Charge and gel movement",
+        "mix_up": "Forgets to compare the buffer’s pH with the isoelectric point"
+      },
+      {
+        "id": "sds_gels",
+        "name": "SDS gels and mass",
+        "mix_up": "Thinks SDS alone separates chains joined by disulfide bonds"
+      }
+    ],
+    "enzymes": [
+      {
+        "id": "activation_energy",
+        "name": "Lowering activation energy",
+        "mix_up": "Thinks an enzyme changes the energy of reactants or products"
+      },
+      {
+        "id": "equilibrium",
+        "name": "Enzymes and equilibrium",
+        "mix_up": "Thinks an enzyme pushes a reaction toward its products"
+      },
+      {
+        "id": "transition_state",
+        "name": "Holding the transition state",
+        "mix_up": "Thinks an enzyme works by gripping its substrate as tightly as possible"
+      },
+      {
+        "id": "enzyme_classes",
+        "name": "Enzyme classes",
+        "mix_up": "Calls any enzyme a hydrolase if water is involved"
+      },
+      {
+        "id": "fit_and_specificity",
+        "name": "Fit and specificity",
+        "mix_up": "Thinks the active site is a rigid, ready-made match"
+      },
+      {
+        "id": "cofactors_and_vitamins",
+        "name": "Cofactors, coenzymes and vitamins",
+        "mix_up": "Thinks a coenzyme always comes out of the reaction unchanged"
+      },
+      {
+        "id": "temperature_and_ph",
+        "name": "Temperature and pH",
+        "mix_up": "Thinks cold ruins an enzyme the way high heat does"
+      }
+    ],
+    "nonenzymatic_proteins": [
+      {
+        "id": "binding_strength",
+        "name": "Binding strength",
+        "mix_up": "Thinks the tightest binder is always best at its job"
+      },
+      {
+        "id": "cooperative_binding",
+        "name": "Hemoglobin’s cooperative binding",
+        "mix_up": "Thinks hemoglobin’s four sites bind oxygen independently"
+      },
+      {
+        "id": "hemoglobin_conditions",
+        "name": "What changes hemoglobin’s load",
+        "mix_up": "Thinks oxygen pressure alone sets how much hemoglobin carries"
+      },
+      {
+        "id": "antibody_regions",
+        "name": "Parts of an antibody",
+        "mix_up": "Thinks the constant region helps choose the target"
+      },
+      {
+        "id": "antibody_targets",
+        "name": "Antibody binding sites and targets",
+        "mix_up": "Thinks an antibody can bind only the antigen that triggered it"
+      },
+      {
+        "id": "myosin_cycle",
+        "name": "The myosin and ATP cycle",
+        "mix_up": "Thinks myosin needs ATP to grab actin, not to let go"
+      },
+      {
+        "id": "switching_on_contraction",
+        "name": "Switching on muscle contraction",
+        "mix_up": "Thinks ATP alone is enough to start a contraction"
+      }
+    ],
+    "enzyme_control": [
+      {
+        "id": "km_and_vmax",
+        "name": "Km and Vmax",
+        "mix_up": "Thinks a higher Km means a faster enzyme"
+      },
+      {
+        "id": "competitive_inhibition",
+        "name": "Competitive inhibition",
+        "mix_up": "Thinks it lowers the top speed"
+      },
+      {
+        "id": "lowered_top_speed",
+        "name": "Inhibitors that lower Vmax",
+        "mix_up": "Thinks enough substrate can overcome any inhibitor"
+      },
+      {
+        "id": "feedback",
+        "name": "Feedback along a pathway",
+        "mix_up": "Loses track of what builds up before a slowed step"
+      },
+      {
+        "id": "allosteric_control",
+        "name": "Allosteric control",
+        "mix_up": "Thinks every regulator works by blocking the active site"
+      },
+      {
+        "id": "phosphate_switches",
+        "name": "Switching with phosphate",
+        "mix_up": "Thinks adding a phosphate always turns an enzyme on"
+      },
+      {
+        "id": "zymogens",
+        "name": "Zymogens",
+        "mix_up": "Thinks an activated enzyme goes back once its activator is gone"
+      }
+    ]
+  },
+  "questions": {
+    "1a.q.tetrapeptide_charge": "amino_acids.net_charge",
+    "1a.q.basic_side_chain_pi": "amino_acids.isoelectric_point",
+    "1a.q.backbone_nitrogen": "amino_acids.net_charge",
+    "1a.q.no_mirror_image_pair": "amino_acids.chirality",
+    "1a.q.mild_reduction_two_pieces": "amino_acids.disulfide_bonds",
+    "1a.q.acid_treated_enzyme": "protein_structure.unfolding_and_refolding",
+    "1a.q.worst_substitution": "protein_structure.side_chains_and_fold",
+    "1a.q.salt_bridge_low_ph": "protein_structure.side_chains_and_fold",
+    "1a.q.helix_across_membrane": "protein_structure.secondary_structure",
+    "1a.q.reverse_the_migration": "protein_structure.charge_on_gels",
+    "1a.q.twice_the_enzyme": "enzymes.equilibrium",
+    "1a.q.tightest_binder": "enzymes.transition_state",
+    "1a.q.phosphate_onto_glycerol": "enzymes.enzyme_classes",
+    "1a.q.one_vitamin_many_enzymes": "enzymes.cofactors_and_vitamins",
+    "1a.q.cold_and_hot_samples": "enzymes.temperature_and_ph",
+    "1a.q.atp_that_cant_be_split": "nonenzymatic_proteins.myosin_cycle",
+    "1a.q.calcium_blind_troponin": "nonenzymatic_proteins.switching_on_contraction",
+    "1a.q.swapped_constant_domains": "nonenzymatic_proteins.antibody_regions",
+    "1a.q.hemoglobin_split_apart": "nonenzymatic_proteins.cooperative_binding",
+    "1a.q.same_oxygen_lower_ph": "nonenzymatic_proteins.hemoglobin_conditions",
+    "1a.q.inhibitor_rate_data": "enzyme_control.competitive_inhibition",
+    "1a.q.extra_end_product": "enzyme_control.feedback",
+    "1a.q.missing_enteropeptidase": "enzyme_control.zymogens",
+    "1a.q.activity_after_dialysis": "enzyme_control.allosteric_control",
+    "1a.q.deaf_pyruvate_kinase": "enzyme_control.allosteric_control",
+    "1a.q.stretch_for_the_tails": "amino_acids.side_chain_classes",
+    "1a.q.ring_and_chain": "amino_acids.peptide_bonds",
+    "1a.q.four_daltons_lighter": "amino_acids.disulfide_bonds",
+    "1a.q.stereoisomers_of_a_tripeptide": "amino_acids.chirality",
+    "1a.q.one_in_a_hundred": "amino_acids.protonation",
+    "1a.q.four_chains_part": "protein_structure.levels",
+    "1a.q.same_face_of_helix": "protein_structure.secondary_structure",
+    "1a.q.methyl_on_the_backbone": "protein_structure.secondary_structure",
+    "1a.q.clumps_when_crowded": "protein_structure.unfolding_and_refolding",
+    "1a.q.slower_variant": "protein_structure.charge_on_gels",
+    "1a.q.water_taken_out": "enzymes.enzyme_classes",
+    "1a.q.barrier_on_the_way_back": "enzymes.activation_energy",
+    "1a.q.half_is_left_over": "enzymes.fit_and_specificity",
+    "1a.q.two_groups_in_the_site": "enzymes.temperature_and_ph",
+    "1a.q.zinc_brings_it_back": "enzymes.cofactors_and_vitamins",
+    "1a.q.one_armed_antibody": "nonenzymatic_proteins.antibody_targets",
+    "1a.q.hidden_shortage": "nonenzymatic_proteins.hemoglobin_conditions",
+    "1a.q.two_hemoglobins_share": "nonenzymatic_proteins.binding_strength",
+    "1a.q.overstretched_fiber": "nonenzymatic_proteins.switching_on_contraction",
+    "1a.q.blood_test_false_match": "nonenzymatic_proteins.antibody_targets",
+    "1a.q.no_place_for_phosphate": "enzyme_control.phosphate_switches",
+    "1a.q.trypsin_blocked_later": "enzyme_control.zymogens",
+    "1a.q.molecules_per_second": "enzyme_control.km_and_vmax",
+    "1a.q.fork_in_the_pathway": "enzyme_control.feedback",
+    "1a.q.one_inhibitor_four_sites": "enzyme_control.allosteric_control",
+    "1a.q.base_for_three_protons": "amino_acids.protonation",
+    "1a.q.ring_at_two_ph_values": "amino_acids.net_charge",
+    "1a.q.pi_of_a_mixed_dipeptide": "amino_acids.isoelectric_point",
+    "1a.q.what_position_50_gives": "amino_acids.side_chain_classes",
+    "1a.q.water_taken_up_by_cutting": "amino_acids.peptide_bonds",
+    "1a.q.loop_runs_ahead": "protein_structure.sds_gels",
+    "1a.q.one_band_both_ways": "protein_structure.sds_gels",
+    "1a.q.two_dead_enzymes_revive": "protein_structure.levels",
+    "1a.q.strand_with_two_faces": "protein_structure.secondary_structure",
+    "1a.q.folded_protein_in_oil": "protein_structure.side_chains_and_fold",
+    "1a.q.big_drop_slow_start": "enzymes.activation_energy",
+    "1a.q.speeding_up_the_return": "enzymes.equilibrium",
+    "1a.q.tighter_grip_same_speed": "enzymes.transition_state",
+    "1a.q.stiff_enzyme": "enzymes.fit_and_specificity",
+    "1a.q.runs_out_of_nad": "enzymes.cofactors_and_vitamins",
+    "1a.q.tight_binder_off_target": "nonenzymatic_proteins.binding_strength",
+    "1a.q.hemoglobin_stuck_tight": "nonenzymatic_proteins.cooperative_binding",
+    "1a.q.block_without_calling": "nonenzymatic_proteins.antibody_regions",
+    "1a.q.displaced_label": "nonenzymatic_proteins.antibody_targets",
+    "1a.q.atp_but_no_calcium": "nonenzymatic_proteins.myosin_cycle",
+    "1a.q.which_enzyme_leads_at_one": "enzyme_control.km_and_vmax",
+    "1a.q.best_test_for_competition": "enzyme_control.competitive_inhibition",
+    "1a.q.stuck_in_the_active_site": "enzyme_control.lowered_top_speed",
+    "1a.q.same_curve_another_way": "enzyme_control.lowered_top_speed",
+    "1a.q.eraser_blocked": "enzyme_control.phosphate_switches"
+  },
+  "cards": {
+    "1a.alpha_carbon_groups": "amino_acids.chirality",
+    "1a.achiral_amino_acid": "amino_acids.chirality",
+    "1a.protein_amino_acid_series": "amino_acids.chirality",
+    "1a.r_configured_amino_acid": "amino_acids.chirality",
+    "1a.dipolar_ion_name": "amino_acids.protonation",
+    "1a.protonation_from_pka": "amino_acids.protonation",
+    "1a.glycine_charge_low_ph": "amino_acids.protonation",
+    "1a.glycine_charge_high_ph": "amino_acids.protonation",
+    "1a.isoelectric_point_name": "amino_acids.isoelectric_point",
+    "1a.glycine_pi": "amino_acids.isoelectric_point",
+    "1a.pi_charged_side_chains": "amino_acids.isoelectric_point",
+    "1a.peptide_net_charge": "amino_acids.net_charge",
+    "1a.histidine_proton_shuttle": "amino_acids.protonation",
+    "1a.negative_side_chains": "amino_acids.side_chain_classes",
+    "1a.positive_side_chains": "amino_acids.side_chain_classes",
+    "1a.side_chain_location": "amino_acids.side_chain_classes",
+    "1a.peptide_bond_reaction": "amino_acids.peptide_bonds",
+    "1a.peptide_bond_functional_group": "amino_acids.peptide_bonds",
+    "1a.peptide_bond_planarity": "amino_acids.peptide_bonds",
+    "1a.sequence_first_end": "amino_acids.peptide_bonds",
+    "1a.peptide_bond_hydrolysis": "amino_acids.peptide_bonds",
+    "1a.peptide_bond_count": "amino_acids.peptide_bonds",
+    "1a.disulfide_redox": "amino_acids.disulfide_bonds",
+    "1a.myoglobin_vs_hemoglobin_structure": "protein_structure.levels",
+    "1a.sequence_structure_level": "protein_structure.levels",
+    "1a.subunit_structure_level": "protein_structure.levels",
+    "1a.bonds_by_level": "protein_structure.levels",
+    "1a.level_kept_after_denaturing": "protein_structure.unfolding_and_refolding",
+    "1a.secondary_structure_interaction": "protein_structure.secondary_structure",
+    "1a.alpha_helix_pattern": "protein_structure.secondary_structure",
+    "1a.residues_per_helix_turn": "protein_structure.secondary_structure",
+    "1a.parallel_vs_antiparallel": "protein_structure.secondary_structure",
+    "1a.tertiary_interactions": "protein_structure.side_chains_and_fold",
+    "1a.salt_bridge_name": "protein_structure.side_chains_and_fold",
+    "1a.what_denaturing_means": "protein_structure.unfolding_and_refolding",
+    "1a.denaturing_agents": "protein_structure.unfolding_and_refolding",
+    "1a.anfinsen_conclusion": "protein_structure.unfolding_and_refolding",
+    "1a.folding_helpers": "protein_structure.unfolding_and_refolding",
+    "1a.charge_above_pi": "protein_structure.charge_on_gels",
+    "1a.electrophoresis_destination": "protein_structure.charge_on_gels",
+    "1a.noncatalytic_roles": "nonenzymatic_proteins.binding_strength",
+    "1a.muscle_oxygen_store": "nonenzymatic_proteins.binding_strength",
+    "1a.heme_iron_state": "nonenzymatic_proteins.hemoglobin_conditions",
+    "1a.epitope_name": "nonenzymatic_proteins.antibody_targets",
+    "1a.myosin_track": "nonenzymatic_proteins.myosin_cycle",
+    "1a.motor_energy_conversion": "nonenzymatic_proteins.myosin_cycle",
+    "1a.catalytic_strategies": "enzymes.activation_energy",
+    "1a.catalytic_triad_roles": "enzymes.fit_and_specificity",
+    "1a.class_oxidoreductase": "enzymes.enzyme_classes",
+    "1a.class_transferase": "enzymes.enzyme_classes",
+    "1a.class_hydrolase": "enzymes.enzyme_classes",
+    "1a.class_lyase": "enzymes.enzyme_classes",
+    "1a.class_isomerase": "enzymes.enzyme_classes",
+    "1a.class_ligase": "enzymes.enzyme_classes",
+    "1a.kinase_phosphatase_phosphorylase": "enzymes.enzyme_classes",
+    "1a.enzyme_lowers": "enzymes.activation_energy",
+    "1a.tightest_bound_state": "enzymes.transition_state",
+    "1a.enzyme_does_not_change": "enzymes.equilibrium",
+    "1a.active_site_name": "enzymes.fit_and_specificity",
+    "1a.induced_fit_name": "enzymes.fit_and_specificity",
+    "1a.lock_key_vs_induced_fit": "enzymes.fit_and_specificity",
+    "1a.cofactor_terms": "enzymes.cofactors_and_vitamins",
+    "1a.vitamin_for_tpp": "enzymes.cofactors_and_vitamins",
+    "1a.vitamin_for_fad": "enzymes.cofactors_and_vitamins",
+    "1a.vitamin_for_nad": "enzymes.cofactors_and_vitamins",
+    "1a.vitamin_for_coa": "enzymes.cofactors_and_vitamins",
+    "1a.vitamin_for_plp": "enzymes.cofactors_and_vitamins",
+    "1a.vitamin_for_carboxylases": "enzymes.cofactors_and_vitamins",
+    "1a.vitamin_for_one_carbon": "enzymes.cofactors_and_vitamins",
+    "1a.vitamin_for_collagen": "enzymes.cofactors_and_vitamins",
+    "1a.water_vs_fat_soluble": "enzymes.cofactors_and_vitamins",
+    "1a.kinase_metal": "enzymes.cofactors_and_vitamins",
+    "1a.temperature_and_enzymes": "enzymes.temperature_and_ph",
+    "1a.ph_and_enzymes": "enzymes.temperature_and_ph",
+    "1a.ways_to_control_enzymes": "enzyme_control.allosteric_control",
+    "1a.kcat_name": "enzyme_control.km_and_vmax",
+    "1a.sigmoidal_curve": "enzyme_control.allosteric_control",
+    "1a.competitive_effect": "enzyme_control.competitive_inhibition",
+    "1a.noncompetitive_effect": "enzyme_control.lowered_top_speed",
+    "1a.identify_competitive": "enzyme_control.competitive_inhibition",
+    "1a.identify_noncompetitive": "enzyme_control.lowered_top_speed",
+    "1a.end_product_control_name": "enzyme_control.feedback",
+    "1a.why_committed_step": "enzyme_control.feedback",
+    "1a.feedforward_activation": "enzyme_control.feedback",
+    "1a.regulatory_site_name": "enzyme_control.allosteric_control",
+    "1a.allosteric_shift": "enzyme_control.allosteric_control",
+    "1a.phosphorylation_reversal": "enzyme_control.phosphate_switches",
+    "1a.phosphorylation_effect": "enzyme_control.phosphate_switches",
+    "1a.degradation_tag": "enzyme_control.phosphate_switches",
+    "1a.inactive_precursor_name": "enzyme_control.zymogens",
+    "1a.why_make_zymogens": "enzyme_control.zymogens",
+    "1a.trypsinogen_activator": "enzyme_control.zymogens",
+    "1a.trypsin_cascade": "enzyme_control.zymogens",
+    "1a.km_name": "enzyme_control.km_and_vmax",
+    "1a.vmax_name": "enzyme_control.km_and_vmax",
+    "1a.doubling_enzyme": "enzyme_control.km_and_vmax",
+    "1a.uncompetitive_effect": "enzyme_control.lowered_top_speed",
+    "1a.mixed_effect": "enzyme_control.lowered_top_speed",
+    "1a.irreversible_inhibition": "enzyme_control.lowered_top_speed",
+    "1a.michaelis_menten_equation": "enzyme_control.km_and_vmax",
+    "1a.rate_at_three_km": "enzyme_control.km_and_vmax",
+    "1a.lineweaver_burk_intercepts": "enzyme_control.km_and_vmax",
+    "1a.lineweaver_burk_shared_y": "enzyme_control.competitive_inhibition",
+    "1a.catalytic_efficiency_ratio": "enzyme_control.km_and_vmax",
+    "1a.sds_page_principle": "protein_structure.sds_gels",
+    "1a.reducing_agent_target": "amino_acids.disulfide_bonds",
+    "1a.hydrophobic_effect": "protein_structure.side_chains_and_fold",
+    "1a.phosphorylated_residues": "enzyme_control.phosphate_switches",
+    "1a.proline_breaks_helices": "protein_structure.secondary_structure"
+  }
+}
