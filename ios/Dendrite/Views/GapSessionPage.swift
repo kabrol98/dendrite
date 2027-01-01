@@ -306,7 +306,7 @@ private struct MissedView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text(item.isCard ? "A card you missed" : "A question you missed").font(.footnote.weight(.semibold)).foregroundStyle(Color.quiet)
             StudyText(item.prompt).accessibilityAddTraits(.isHeader)
-            if let chosen = item.chosen { box(item.isCard ? "You typed" : "You chose", chosen, Color.apricot) } else if item.sawAnswer { Text("You asked to see the answer.").foregroundStyle(Color.quiet) }
+            if let chosen = item.chosen { box(item.isCard ? "Your answer" : "You chose", chosen, Color.apricot) } else if item.sawAnswer { Text("You asked to see the answer.").foregroundStyle(Color.quiet) }
             if !item.answer.isEmpty { box("Right answer", item.answer, Color(hex: 0xEBF3E9)) }
         }
     }

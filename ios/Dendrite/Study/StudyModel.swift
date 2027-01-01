@@ -85,6 +85,8 @@ final class StudyModel {
     private(set) var preferences = Preferences()
     /// What she went over with the answers in view, and when. `PracticeModel.goOver` adds to it.
     private(set) var discussed = Discussions()
+    /// The latest miss on each equation and pathway card.
+    private(set) var missedDrills: [String: MissedDrill] = [:]
     /// Set when a write failed. Nothing was saved in that case.
     var saveFailed = false
     /// Changes when all data is erased or replaced, so screens drop what they hold. Work that can finish later
@@ -147,6 +149,7 @@ final class StudyModel {
         try Self.addMissing(to: store, cards, starter)
         preferences = Self.load("preferences", from: store) ?? Preferences()
         discussed = Self.load(Self.discussedKey, from: store) ?? Discussions()
+        missedDrills = Self.load(MissedDrill.key, from: store) ?? [:]
         try refresh()
     }
 
@@ -226,6 +229,13 @@ final class StudyModel {
         discussed = updated
         if let record = schedule?.record, itemIDs.contains(where: { cards.card($0) != nil }) { reschedule(record) }
         return true
+    }
+
+    /// So that working on a gap can show exactly this drill again. If it can't be saved, a problem or an order is left out there.
+    func noteMissedDrill(_ card: RecallCard, reviewID: String, number: Int?) {
+        guard card.isDrill, let number, let text = DrillText(card, number: number, in: cards) else { return }
+        missedDrills[card.id] = MissedDrill(reviewID: reviewID, number: number, fingerprint: text.fingerprint)
+        save(MissedDrill.key, missedDrills)
     }
 
     var asksForExamDay: Bool { preferences.isExamDayConfirmed != true }
@@ -410,7 +420,7 @@ final class StudyModel {
         }
         // The data is gone now, so this counts as erased even if setting up again fails. The next launch does that too.
         preferences = Preferences()
-        discussed = Discussions()
+        (discussed, missedDrills) = (Discussions(), [:])
         show(StudySnapshot(curriculum: Self.startingCurriculum))
         try? prepare()
         // She has seen the tour, and can open it from Profile.
@@ -445,6 +455,7 @@ final class StudyModel {
         // The file may have been edited, so the name follows the same rules as typing it.
         preferences.rename(preferences.tutorName)
         discussed = load(Self.discussedKey) ?? Discussions()
+        missedDrills = load(MissedDrill.key) ?? [:]
         show(snapshot)
         saveFailed = false
     }

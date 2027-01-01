@@ -123,6 +123,15 @@ public struct RecallCards: Sendable {
 
     public func card(_ id: String) -> RecallCard? { byID[id] }
 
+    /// Other cards whose answer this one shows with its own: the other form of an equation, and the enzyme of a step with its controls.
+    public func givenAway(by id: String) -> [String] {
+        switch card(id)?.kind {
+        case .equation(let equation, let form): EquationDeck.Form.allCases.filter { $0 != form }.map(equation.cardID)
+        case .pathwayStep(let question) where question.form == .control: ["\(question.step.id).\(PathwayDeck.Form.enzyme.rawValue)"].filter { card($0) != nil }
+        default: []
+        }
+    }
+
     /// Cards on a topic and the narrower ones under it.
     public func cards(topicID: String) -> [RecallCard] {
         (others[topicID] ?? []) + (library?.cards(topicID: topicID) ?? []).compactMap { byID[$0.id] }

@@ -436,7 +436,7 @@ final class RecallSession {
         // As first shown they are never in order, so an order she hasn't touched is not an answer.
         let ids = steps.map(\.id), grade = ordering.grade(ids)
         guard !entries.isEmpty, grade.isComplete else { return }
-        let text = ids.map { $0.split(separator: ".").last.map(String.init) ?? $0 }.joined(separator: ", ")
+        let text = steps.map(\.shortID).joined(separator: ", ")
         guard record(.typed(text, isRight: grade.isRight)) else { return }
         result = grade.isRight ? .right(spelling: nil) : .wrong(typed: text, named: nil)
     }
@@ -648,6 +648,7 @@ final class RecallSession {
         })
         guard saved else { return false }
         (round.reviewID, round.wasAdded) = (review.id, isAdded)
+        if response.outcome == .miss { study.noteMissedDrill(card, reviewID: review.id, number: round.number) }
         score(isRight)
         return true
     }

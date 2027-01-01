@@ -37,13 +37,15 @@ One weak topic at a time: find the mix-up, fix it, then answer new questions wit
 
 **Which topic.** Any topic that needs work, with something to go over and a question left. Missed [passage questions](tasks/009-passages.md) count for the label but make no sense without their passage, so they are neither gone over nor sent. A topic missed only on passages isn't offered, and otherwise the offer says how many were left out. [Your week](#your-week) plans it, the lowest share right first, and **Not today** there hides it until tomorrow. Progress and the topic's page in Tutor offer it at any time. They also offer a topic missed on a practice exam with too few answers for a label, and ask up to 3 new questions first. Your week gives such a topic its lesson, a study session or recall instead. A topic finished today isn't offered again that day.
 
+**Equations and pathways.** A problem, an enzyme or an order she missed is gone over like any card. So is an equation or a step's controls she last rated "Missed it", although her own ratings never count for the label. A problem or an order is left out unless it can be [shown exactly as she had it](tasks/008-equations-pathways.md#working-on-a-gap).
+
 **Ways.** With the tutor, with the topic's guided lesson, or going over what she missed alone. The last two work offline and signed out. She can leave the tutor for the last one at any step.
 
 **New questions.** Up to 3 that she has never used, none of them from a passage or a [timed section](tasks/010-timed-sections.md): first on the same idea as the one she missed, then on other ideas she missed, then any on the topic. Ideas come from `curriculum/ideas/`. Without tags, any question on the topic will do. Her first checked answer counts like any other.
 
 **What changes in her record:**
 
-- What she went over is held back until the next day, also in the daily review and its retries. Its due date stays. A right answer to it that day doesn't count: not for the label or the review, and not for a recall session's score, "Typed right, without help", the recall milestone, a goal, or a drawing or molecule that waits for its names. She can still practice it. A wrong answer counts as usual. `Discussions.holds` is the one rule for this. A lesson holds nothing back, because it doesn't show what she missed.
+- What she went over is held back until the next day, also in the daily review and its retries. Its due date stays. A right answer to it that day doesn't count: not for the label or the review, and not for a recall session's score, "Typed right, without help", the recall milestone, a goal, or a drawing or molecule that waits for its names. She can still practice it. A wrong answer counts as usual. `Discussions.holds` is the one rule for this. An equation's other card waits with it, and so does a step's enzyme after its controls, because their answers were in view too. A lesson holds nothing back, because it doesn't show what she missed.
 - A new question she gets right comes back once after a week, to check that it stuck. This is on top of the topic's two checks.
 - The label moves only by [the usual rules](#working-out-a-label-by-hand). Talking with the tutor never changes it.
 

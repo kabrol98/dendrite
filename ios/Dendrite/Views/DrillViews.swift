@@ -60,7 +60,7 @@ struct WorkedSteps: View {
     }
 }
 
-private extension EquationDeck.Step.Kind {
+extension EquationDeck.Step.Kind {
     var title: String {
         switch self {
         case .equation: "Equation"
@@ -228,6 +228,26 @@ struct OrderRows: View {
     }
 }
 
+extension PathwayDeck.Ordering {
+    /// Places, counting from 1, whose step can change places with the next.
+    static func swaps(in steps: [PathwayDeck.Step]) -> [Int] { steps.indices.dropLast().filter { steps[$0].place == steps[$0 + 1].place }.map { $0 + 1 } }
+    var swaps: [Int] { Self.swaps(in: solution) }
+}
+
+extension PathwayDeck.Step {
+    /// How a typed order names it.
+    var shortID: String { id.split(separator: ".").last.map(String.init) ?? id }
+}
+
+extension PathwayDeck.Question {
+    /// "Which enzyme does this?"
+    var asked: String {
+        if form == .enzyme { return "Which enzyme does this?" }
+        if step.activators.isEmpty { return "What slows this down?" }
+        return step.inhibitors.isEmpty ? "What speeds this up?" : "What speeds this up, and what slows it down?"
+    }
+}
+
 /// Steps in their right order.
 struct StepList: View {
     let steps: [PathwayDeck.Step]
@@ -250,11 +270,9 @@ struct StepList: View {
                 }
                 .accessibilityElement(children: .combine)
             }
-            ForEach(swaps, id: \.self) { Text("Steps \($0) and \($0 + 1) can come in either order.").font(.subheadline) }
+            ForEach(PathwayDeck.Ordering.swaps(in: steps), id: \.self) { Text("Steps \($0) and \($0 + 1) can come in either order.").font(.subheadline) }
         }
     }
-
-    private var swaps: [Int] { steps.indices.dropLast().filter { steps[$0].place == steps[$0 + 1].place }.map { $0 + 1 } }
 }
 
 /// A step without the answer: its enzyme, or what controls it.
@@ -265,7 +283,7 @@ struct StepPrompt: View {
     var body: some View {
         let step = question.step
         VStack(alignment: .leading, spacing: 8) {
-            Text("\(ask) (\(pathway))").foregroundStyle(Color.quiet)
+            Text("\(question.asked) (\(pathway))").foregroundStyle(Color.quiet)
             Group {
                 if question.form == .control, let enzyme = step.enzyme { StudyText(enzyme.name.capitalizedFirst) }
                 else if let reaction = step.reaction { Reaction(text: reaction) }
@@ -280,13 +298,6 @@ struct StepPrompt: View {
             }
         }
         .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private var ask: String {
-        if question.form == .enzyme { return "Which enzyme does this?" }
-        let step = question.step
-        if step.activators.isEmpty { return "What slows this down?" }
-        return step.inhibitors.isEmpty ? "What speeds this up?" : "What speeds this up, and what slows it down?"
     }
 }
 
