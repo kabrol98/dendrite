@@ -42,6 +42,9 @@ extension Syllabus {
         return found.compactMap { seen.insert(index.broad[$0.topic]).inserted ? Match(topic: topics[index.broad[$0.topic]], strength: $0.strength) : nil }
     }
 
+    /// The first search builds an index, which takes several times as long as a search. Call this ahead, off the main thread.
+    public func prepareSearch() { _ = searchIndex.value }
+
     public func search(_ text: String, broadOnly: Bool = false, ownNamesOnly: Bool = false) -> [Entry] {
         matches(text, broadOnly: broadOnly, ownNamesOnly: ownNamesOnly).map(\.topic)
     }
@@ -58,7 +61,7 @@ struct SearchWords: Decodable, Sendable {
     static let none = SearchWords(schemaVersion: 1, courses: [:], topics: [:])
 }
 
-/// Builds the index on the first search, so that loading the syllabus stays fast.
+/// Builds the index on the first search or ahead of it, so that loading the syllabus stays fast.
 final class LazySearchIndex: @unchecked Sendable {
     private let lock = NSLock()
     private var build: (() -> SearchIndex)?

@@ -153,6 +153,9 @@ struct GapSessionPage: View {
         navigation.destination = .today
     }
 
+    /// A reply can be asked for just before the press. Then Escape stops that.
+    private func leave() { if session.isWaiting { session.cancel() } else { close() } }
+
     /// Escape stops a reply first, and then closes.
     private var keys: [KeyAction] {
         let step = session.stepKeys(canReach: canReach)
@@ -161,9 +164,9 @@ struct GapSessionPage: View {
         case _ where session.isWaiting: return step
         case .lesson:
             let open = guided.lesson(on: session.topicID).map { lesson in KeyAction.go("Open the lesson") { navigation.startGap(lesson: lesson) } } ?? []
-            return open + [.escape("Close", close)]
-        case .questions where gaps.blocking == nil && session.run?.question == nil: return KeyAction.go("Finish") { session.finish() } + [.escape("Close", close)]
-        default: return step + [.escape("Close", close)]
+            return open + [.escape("Close", leave)]
+        case .questions where gaps.blocking == nil && session.run?.question == nil: return KeyAction.go("Finish") { session.finish() } + [.escape("Close", leave)]
+        default: return step + [.escape("Close", leave)]
         }
     }
 
@@ -355,6 +358,7 @@ private struct GapField: View {
     }
 
     private func leaveAndSend() {
+        guard canSend else { return }
         isTyping = false
         send()
     }

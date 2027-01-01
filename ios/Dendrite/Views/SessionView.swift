@@ -69,8 +69,9 @@ extension RecallSession {
         // Sending a drawing is always a tap. Return would be expected to do that, so it doesn't show the example instead.
         guard !offersCheck || result != nil, let first = actions.first else { return [] }
         if result != nil || !card.isTyped { return KeyAction.go(first.title, first.run) }
-        if first.isEnabled { return KeyAction.go(first.title, space: false, first.run) }
-        return card.exercise == .order ? [] : KeyAction.go("Type your answer", space: false, type)
+        if card.exercise == .order { return first.isEnabled ? KeyAction.go(first.title, space: false, first.run) : [] }
+        // What is in the field may be half typed, so Return only goes back to it. There, Return checks.
+        return KeyAction.go("Type your answer", space: false, type)
     }
 
     /// Moves a step of the ordering drill up or down by one. Without one picked, it picks the first.

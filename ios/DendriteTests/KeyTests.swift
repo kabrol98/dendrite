@@ -5,6 +5,10 @@ import Testing
 import UIKit
 @testable import Dendrite
 
+@MainActor private final class HangingTutor: TutorService {
+    func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws { try await Task.sleep(for: .seconds(20)) }
+}
+
 /// What keys on a hardware keyboard do, and what they must never do.
 @MainActor @Suite(.serialized) final class KeyTests {
     private final class Time { var now = 100.0 }
@@ -148,12 +152,15 @@ import UIKit
         navigation.openPractice()
         practice.start("enzymes", .freestyle)
         try await wait { self.lists("0 1") }
+        try await settle()
         keys.press("0 1")
+        #expect(practice.picked == practice.question?.content.options[0].id && practice.picked != nil)
+        try await wait { self.lists(self.enter) }
         study.saveFailed = true
         try await wait { self.window.rootViewController?.presentedViewController != nil }
         try await settle()
         for id in [enter, escape, space, "0 2"] { keys.press(id) }
-        #expect(practice.screen == .question && practice.current?.optionID == nil)
+        #expect(practice.screen == .question && practice.current?.optionID == nil && practice.picked == practice.question?.content.options[0].id)
         study.saveFailed = false
         try await wait { self.window.rootViewController?.presentedViewController == nil }
     }
@@ -225,7 +232,11 @@ import UIKit
         empty[0].run()
         #expect(asked && session.result == nil)
         session.text = "nonsense"
-        #expect(titles(session.cardKeys()) == ["Check answer"])
+        // Outside the field, Return only goes back to it. What is there may be half typed.
+        #expect(titles(session.cardKeys()) == ["Type your answer"])
+        asked = false
+        session.cardKeys { asked = true }[0].run()
+        #expect(asked && session.result == nil)
         session.reveal()
         #expect(titles(session.cardKeys()) == ["Next", "Next"] && session.cardKeys().map(\.key) == [.return, .space])
     }
@@ -254,6 +265,46 @@ import UIKit
     }
 
     // MARK: Lessons
+
+    /// One press answers, so a key held down must not answer the next question too.
+    @Test func aHeldKeyAnswersOneQuestion() async throws {
+        let models = try await show(study()), lesson = try #require(models.lessons.first { $0.lesson == .operons })
+        navigation.open(.operons as Lesson)
+        try await wait { self.lists("0 3") }
+        try await settle()
+        keys.press("0 3")
+        #expect(lesson.progress.answers.count == 1 && lesson.solvedCount == 1, "3 is right")
+        try await wait { self.keys.items.contains { $0.title == "Answer 1" } }
+        try await hold("0 3")
+        for _ in 0..<5 { keys.press("0 3"); time.now += 0.1 }
+        #expect(lesson.progress.answers.count == 1, "still held")
+        time.now += 2
+        keys.press("0 3")
+        #expect(lesson.progress.answers.count == 2)
+    }
+
+    /// The reply can finish between what the page shows and the press.
+    @Test func escapeNeverSends() async throws {
+        let service = HangingTutor(), study = try study(), chat = TutorChat(conversationID: "keys", study: study, service: service)
+        var sent = 0
+        func keys() -> [KeyAction] { chat.chatKeys(canSend: { chat.canSend }) { sent += 1; chat.send() } }
+        #expect(keys().isEmpty)
+        chat.draft = "Why?"
+        let send = keys()
+        #expect(titles(send) == ["Send"])
+        send[0].run()
+        for _ in 0..<1000 where !chat.isReplying { await Task.yield() }
+        let stop = keys()
+        #expect(stop.count == 2 && chat.isReplying && sent == 1)
+        send[0].run()
+        #expect(sent == 1, "already on its way")
+        stop.first { $0.key == .escape }?.run()
+        await chat.task?.value
+        #expect(!chat.isReplying)
+        chat.draft = "A draft"
+        for action in stop { action.run() }
+        #expect(sent == 1 && chat.draft == "A draft")
+    }
 
     @Test func anOlderLessonsKeysAnswerTheOpenQuestion() throws {
         let study = try study(), models = ScreenModels(study: study, account: Harness().app())

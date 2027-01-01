@@ -133,6 +133,7 @@ struct RootView: View {
         .task {
             // Made before anything is sent, so a limit the tutor meets is noted.
             _ = topUps
+            models.catalog.prepareSearch()
             models.network.start()
             async let content: Void = models.gaps.load()
             await account.load()
@@ -296,12 +297,15 @@ struct Page<Content: View>: View {
     @Environment(\.horizontalSizeClass) private var width
     @ViewBuilder var content: Content
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 22) { content }
-                .frame(maxWidth: 1120)
-                .padding(.horizontal, width == .compact ? 18 : 40)
-                .padding(.vertical, width == .compact ? 22 : 34)
-                .frame(maxWidth: .infinity)
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) { content }
+                    .frame(maxWidth: 1120)
+                    .padding(.horizontal, width == .compact ? 18 : 40)
+                    .padding(.vertical, width == .compact ? 22 : 34)
+                    .frame(maxWidth: .infinity)
+            }
+            .environment(\.resultScroll, scroll)
         }
         .scrollDismissesKeyboard(.interactively)
     }

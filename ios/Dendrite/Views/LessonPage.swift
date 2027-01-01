@@ -162,6 +162,17 @@ struct Reply: View {
     }
 }
 
+extension TutorChat {
+    /// A reply can finish just before the press, so each key looks again and does only what it is listed for.
+    func chatKeys(canSend: @escaping @MainActor () -> Bool, send: @escaping @MainActor () -> Void) -> [KeyAction] {
+        if isReplying {
+            let stop = { @MainActor in if self.isReplying { self.cancel() } }
+            return [KeyAction(title: "Stop the reply", key: .return, modifiers: .command, run: stop), .escape("Stop the reply", stop)]
+        }
+        return canSend() ? [KeyAction(title: "Send", key: .return, modifiers: .command) { if !self.isReplying, canSend() { send() } }] : []
+    }
+}
+
 extension TutorModel {
     /// For the question that is open. One key answers it, as one tap does.
     var questionKeys: [KeyAction] {
@@ -169,7 +180,7 @@ extension TutorModel {
         case .operons: lesson.steps.dropFirst(solvedCount).first
         case .geneExpression: lesson.steps.prefix(progress.showsFollowUp ? 2 : 1).first { progress.answers[$0.id] == nil }
         }
-        if let open { return KeyAction.answers(open.options.map(\.id)) { self.answer(open, $0) } }
+        if let open { return KeyAction.answers(open.options.map(\.id), grades: true) { self.answer(open, $0) } }
         return lesson == .geneExpression && !progress.showsFollowUp ? KeyAction.go("Try a follow-up", showFollowUp) : []
     }
 }
@@ -284,16 +295,18 @@ struct Conversation: View {
         }
     }
 
-    private func sendOrStop() { if tutor.isReplying { tutor.cancel() } else { isTyping = false; tutor.send() } }
+    private func sendOrStop() { if tutor.isReplying { tutor.cancel() } else { send() } }
 
-    private var keys: [KeyAction] {
-        guard canPress else { return [] }
-        let title = tutor.isReplying ? "Stop the reply" : "Send"
-        return [KeyAction(title: title, key: .return, modifiers: .command, run: sendOrStop)] + (tutor.isReplying ? [.escape(title, sendOrStop)] : [])
+    private func send() {
+        isTyping = false
+        tutor.send()
     }
 
+    private var keys: [KeyAction] { tutor.chatKeys(canSend: { canSend }, send: send) }
+
     private var canReach: Bool { isConnected && !network.isOffline }
-    private var canPress: Bool { tutor.isReplying || (canReach && tutor.canSend && account.activity == nil) }
+    private var canSend: Bool { canReach && tutor.canSend && account.activity == nil }
+    private var canPress: Bool { tutor.isReplying || canSend }
 
     private var composer: some View {
         VStack(alignment: .leading, spacing: 10) {

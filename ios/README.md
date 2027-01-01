@@ -76,7 +76,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 
 The amino acid and functional group decks with their drawings, and the [equations and pathways](../docs/tasks/008-equations-pathways.md), are bundled from [`curriculum/`](../curriculum). So are the topic names, the [starter questions](../curriculum/questions.md), the [fact cards](../curriculum/cards/README.md), the idea tags and the [guided lessons](../curriculum/lessons_guide.md). The lessons stay in their own folder in the app, because one shares its file name with the amino acid deck. To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
 
-Topic search is `Syllabus.search` in the core package. The words it knows besides topic names, such as "Krebs cycle" or "blood sugar", are in [`curriculum/search_words.json`](../curriculum/search_words.json): `topics` has each topic's own words, `courses` those of a whole exam discipline, and `shared` lists the words that are meant to be on several broad topics. An exact match always comes before a loose one, and a word of 5 letters or more may have one typo. After a change, run `python3 fixtures/check_search_words.py` and the package tests, which try the searches in [`fixtures/topic_searches.json`](../fixtures/topic_searches.json). Screens that list only broad topics pass `broadOnly: true`. **Browse cards** shows the cards of the topics it finds after the cards that contain the words.
+Topic search is `Syllabus.search` in the core package. The words it knows besides topic names, such as "Krebs cycle" or "blood sugar", are in [`curriculum/search_words.json`](../curriculum/search_words.json): `topics` has each topic's own words, `courses` those of a whole exam discipline, and `shared` lists the words that are meant to be on several broad topics. An exact match always comes before a loose one, and a word of 5 letters or more may have one typo. After a change, run `python3 fixtures/check_search_words.py` and the package tests, which try the searches in [`fixtures/topic_searches.json`](../fixtures/topic_searches.json) and [`fixtures/blind_searches.json`](../fixtures/blind_searches.json). The second list was written without seeing the words: when one of its searches fails, change the words, not the list. The app builds the index in the background when it opens (`TopicCatalog.prepareSearch`), because that takes longer than a letter typed may. Screens that list only broad topics pass `broadOnly: true`. **Browse cards** shows the cards of the topics it finds after the cards that contain the words.
 
 ## Hardware keyboard
 
@@ -87,7 +87,7 @@ Every shortcut is listed in the **Study** menu: hold Command on iPadOS 17 and 18
 | Any page | Command-1 to 4 open Today, Tutor, Recall and Progress. Command-F opens topic search, except during questions, cards and guided lessons. Command-[ goes back |
 | Topic search | Up and down arrows choose a result, Return opens it |
 | Question, guided lesson | 1-4 or A-D choose, Return checks, then Return or Space goes on. Escape stops |
-| Recall card | Return types or checks an answer, or shows one that isn't typed. 1-3 rate it. Return or Space goes on. Escape leaves the field, then stops |
+| Recall card | Return goes into the field, and from there checks the answer. It shows an answer that isn't typed. 1-3 rate it. Return or Space goes on. Escape leaves the field, then stops |
 | Putting steps in order | 1-9 pick a step, up and down arrows move it, Return checks |
 | Work on your gaps | 1-3 send a quick reply, Command-Return sends what is typed, Return does the main button. Escape stops a reply, then closes. Questions work as above |
 | Older lesson | 1-4 or A-D answer, Return goes on |
@@ -100,6 +100,9 @@ A page passes its keys to `.keys(_:shown:)`, and `Keys.press` decides whether a 
 
 - While she types in a field, a key without Command belongs to the field. Escape only leaves the field.
 - A held key counts once, and a key does nothing until the page has been there for a moment. So nothing she hasn't read is passed by holding Return. Two presses of one key within 0.7 seconds count as one.
+- A key that grades at once passes `grades: true` and never repeats, even on the next question. Only a choice she can still change may repeat.
+- Outside the field, no key grades what she typed: Return only goes back to the field.
+- Escape only stops or leaves. It never sends, and each key checks again when pressed that it still applies.
 - A page under a sheet or an alert gets no keys.
 - Nothing that first sends her data has a key: not **Share and start**, and not **Check my drawing** or its question.
 - Nothing that deletes, hides or confirms the exam date has a key, nor do **Show answer** on a typed card, which counts as a miss, and **I was right**.

@@ -44,6 +44,44 @@ private func read<T: Decodable>(_ path: String) throws -> T {
         for text in list.nonsense { #expect(syllabus.search(text, broadOnly: true).isEmpty, "\(text)") }
     }
 
+    /// Searches written by someone who had not seen the words, with the topics that would be right.
+    @Test func searchesWrittenBlindFindTheirTopic() throws {
+        let syllabus = try shared.get(), list: [String: [String]] = try read("fixtures/blind_searches.json")
+        #expect(list.count == 280)
+        for (text, right) in list {
+            let found = syllabus.search(text).prefix(3).map(\.id), broad = syllabus.search(text, broadOnly: true).prefix(3).map(\.id)
+            guard !right.isEmpty else { #expect(found.isEmpty && broad.isEmpty, "\(text): \(found)"); continue }
+            #expect(right.contains(where: found.contains), "\(text): \(found)")
+            #expect(right.contains { broad.contains(syllabus.broadTopic(of: $0)?.id ?? "") }, "\(text): \(broad)")
+        }
+    }
+
+    /// Words from the same list and from its review, each to the topic whose cards or questions are about it.
+    @Test(arguments: [
+        ("gene flow", "evolution"), ("gene migration", "evolution"), ("genetic drift", "genetic_drift"), ("zymogen", "zymogens"), ("Western blot", "protein_electrophoresis"),
+        ("Western blot", "dna_detection"), ("Big 5", "personality"), ("habituation", "habituation"), ("EEG", "brain_regions"), ("EEG", "sleep"), ("ADP", "atp_and_phosphoryl_transfer"),
+        ("HCl", "acid_strength"), ("HCl", "mouth_to_stomach"), ("H₂O", "ph_and_water"), ("hormone-sensitive lipase", "fat_transport"), ("opsonization", "antibodies_and_antigens"),
+        ("histidine", "amino_acids"),
+    ])
+    func aWordLeadsToWhereItIsTaught(_ text: String, _ id: String) throws {
+        let found = try shared.get().search(text).prefix(2).map(\.id)
+        #expect(found.contains(id), "\(text): \(found)")
+    }
+
+    /// As the app compares them: "the Krebs cycle" and "Krebs cycles" are "Krebs cycle".
+    @Test func aWordIsOnOneBroadTopicUnlessShared() throws {
+        struct Shared: Decodable { let shared: [String] }
+        let syllabus = try shared.get(), words: Words = try read("curriculum/search_words.json"), list: Shared = try read("curriculum/search_words.json")
+        func whole(_ text: String) -> String { SearchWord.split(text).map { SearchWord($0).form }.joined() }
+        var broad: [String: Set<String>] = [:]
+        for topic in syllabus.topics { broad[whole(topic.name), default: []].insert(syllabus.broadTopic(of: topic.id)!.id) }
+        for (id, names) in words.topics { for name in names { broad[whole(name), default: []].insert(syllabus.broadTopic(of: id)!.id) } }
+        let declared = Set(list.shared.map(whole))
+        #expect(Set(broad.filter { $1.count > 1 }.keys) == declared)
+        // The content check has its own copy of these rules, tested with the same words.
+        #expect(whole("the Krebs cycle") == whole("Krebs cycles") && whole("mitochondria") == "mitochondri+a" && whole("Vitamin A") == "vitamina" && whole("β-lenses") == "betalens")
+    }
+
     /// The first result for a word is a topic that has it, or that is called that. So no word leads to a surprising topic.
     @Test func everyWordFindsItsTopicAndNoSurprisingOne() throws {
         let syllabus = try shared.get(), words: Words = try read("curriculum/search_words.json")
@@ -108,19 +146,26 @@ private func read<T: Decodable>(_ path: String) throws -> T {
         #expect(SearchWord.split("x-ray") == ["x", "ray"] && SearchWord.split("the") == ["the"] && SearchWord.split(" ’ ").isEmpty)
     }
 
-    /// Less than 20 ms for each letter typed, even in a debug build. Counted in processor time, since other work shares the Mac.
+    /// Counted in processor time, since other work shares the Mac.
+    private func milliseconds(_ work: () -> Void) -> Double {
+        let start = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
+        work()
+        return Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - start) / 1_000_000
+    }
+
+    /// Less than 20 ms for each letter typed, even in a debug build, and for the first one too once the index is ready.
     @Test func aLetterTypedIsSearchedQuickly() throws {
-        let syllabus = try shared.get()
-        _ = syllabus.search("warm up")
+        let syllabus = try loadLibrary().syllabus, cold = milliseconds(syllabus.prepareSearch)
+        var times: [Double] = []
         for text in ["electron transport chain", "fundamental attribution eror", "qwertyuiop"] {
             for end in text.indices.dropFirst() {
                 let typed = String(text[..<end])
-                let start = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
-                _ = syllabus.search(typed, broadOnly: true)
-                let time = Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - start) / 1_000_000
-                #expect(time < 20, "\(typed): \(time) ms")
+                times.append(milliseconds { _ = syllabus.search(typed, broadOnly: true) })
+                #expect(times.last! < 20, "\(typed): \(times.last!) ms")
             }
         }
+        #expect(milliseconds(syllabus.prepareSearch) < 1, "built once")
+        print("SEARCH cold \(cold) ms, first \(times[0]) ms, slowest \(times.max()!) ms, typical \(times.sorted()[times.count / 2]) ms")
     }
 
     @Test func aMistakeInTheWordsIsAnError() throws {

@@ -154,6 +154,7 @@ private struct PracticeChooser: View {
     @ViewBuilder private func results(_ found: [PracticeModel.TopicGroup.Row], _ selectedID: String?) -> some View {
         if found.isEmpty { Text("No topic matches. Try another word for it, or a broader one.").foregroundStyle(Color.quiet) }
         grid { ForEach(found) { row in button(row, selectedID).highlighted(found.indices.contains(highlighted) && found[highlighted].id == row.id) } }
+            .followsHighlight(highlighted, found.map(\.id))
     }
 
     private func heading(_ text: String, isSmall: Bool = false) -> some View {

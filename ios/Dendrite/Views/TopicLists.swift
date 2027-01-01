@@ -132,6 +132,7 @@ struct TopicResults: View {
                 }
             }
         }
+        .followsHighlight(highlighted, found.map(\.id))
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
     }

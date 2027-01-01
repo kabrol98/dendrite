@@ -20,11 +20,12 @@ struct KeyAction {
 
     static func escape(_ title: String, _ run: @escaping @MainActor () -> Void) -> KeyAction { KeyAction(title: title, key: .escape, run: run) }
 
-    /// 1 to 4 and A to D, from the top.
-    static func answers(_ ids: [String], _ pick: @escaping @MainActor (String) -> Void) -> [KeyAction] {
-        let numbers = zip("123456789", ids).map { number, id in KeyAction(title: "Answer \(number)", key: KeyEquivalent(number), canRepeat: true) { pick(id) } }
+    /// 1 to 4 and A to D, from the top. Only a choice that can still be changed may repeat: where a key `grades` at once, holding
+    /// it would answer the next question too.
+    static func answers(_ ids: [String], grades: Bool = false, _ pick: @escaping @MainActor (String) -> Void) -> [KeyAction] {
+        let numbers = zip("123456789", ids).map { number, id in KeyAction(title: "Answer \(number)", key: KeyEquivalent(number), canRepeat: !grades) { pick(id) } }
         let letters = zip("abcdefgh", ids).map { letter, id in
-            KeyAction(title: "Answer \(letter.uppercased())", key: KeyEquivalent(letter), isExtra: true, canRepeat: true) { pick(id) }
+            KeyAction(title: "Answer \(letter.uppercased())", key: KeyEquivalent(letter), isExtra: true, canRepeat: !grades) { pick(id) }
         }
         return numbers + letters
     }
@@ -154,6 +155,8 @@ final class Keys {
 extension EnvironmentValues {
     /// Tests replace it.
     @Entry var keys: Keys? = nil
+    /// Scrolls the page that search results are on.
+    @Entry var resultScroll: ScrollViewProxy? = nil
 }
 
 /// Lists the keys of the page in front.
@@ -195,6 +198,9 @@ extension View {
     func searchKeys(_ text: String, _ highlighted: Binding<Int>, count: Int, open: @escaping (Int) -> Void) -> some View {
         modifier(SearchKeys(text: text, highlighted: highlighted, count: count, open: open))
     }
+
+    /// For the list of results: the highlighted one is scrolled into view.
+    func followsHighlight<ID: Hashable>(_ highlighted: Int, _ ids: [ID]) -> some View { modifier(FollowsHighlight(highlighted: highlighted, ids: ids)) }
 
     /// Marks the result that Return opens, once keys are in use.
     func highlighted(_ isHighlighted: Bool) -> some View { modifier(Highlight(isHighlighted: isHighlighted)) }
@@ -239,6 +245,15 @@ private struct SearchKeys: ViewModifier {
             }
             .leavesWithEscape()
             .onChange(of: text) { highlighted = 0 }
+    }
+}
+
+private struct FollowsHighlight<ID: Hashable>: ViewModifier {
+    let highlighted: Int
+    let ids: [ID]
+    @Environment(\.resultScroll) private var scroll
+    func body(content: Content) -> some View {
+        content.onChange(of: highlighted) { if ids.indices.contains(highlighted) { scroll?.scrollTo(ids[highlighted]) } }
     }
 }
 
