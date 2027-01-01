@@ -23,6 +23,11 @@ Lessons aren't in the app yet. [`GuidedLessons.swift`](../Packages/DendriteCore/
 - Use our own wording and examples. Never copy or closely follow a book, a course or a test.
 - Where books use a word differently, say which meaning you use, in `conventions`.
 - Ask for a diagram only if it would replace words. Describe it in `diagram_wanted`, and make sure the step works without it.
+- A diagram sits above the question, so it must not show the answer. Use another example, or say that it appears after the answer.
+- Explain every term before a reply or the summary uses it. Give the student numbers worked through before the hardest calculation.
+- Teach the facts that decide between the options. If the summary says “ask whether the reagent is a base”, a step has to say which ones are.
+- Describe what usually happens as usual. Watch for “only”, “never”, “always” and “the problem goes away”.
+- Keep a simple model simple, and make it exact in one place. State what is held fixed in the question's own situation, or once in `conventions`. Don't hedge the teaching.
 
 ### Questions
 
@@ -31,13 +36,21 @@ Lessons aren't in the app yet. [`GuidedLessons.swift`](../Packages/DendriteCore/
 - **Hint:** say where to look or what to do first. Don't narrow it to one option.
 - **Reply to a wrong option:** start with “Not quite.” Name the thinking behind it, say what is right in it, and end with something to try. Don't give the answer, because the student can try again.
 - **Reply to the right option:** start with “Yes.” Say why it is right, and add one thing worth keeping.
+- Put every condition that the answer depends on in the question: what stays fixed, what is mixed in, what counts as normal. Numbers in a table have to be possible together.
+- The data step has to need the data. Don't state the result in the text or the title above it.
+- A hint must not repeat the shape of the right option, or point to the only option of its kind, such as the only action.
+- A wrong reply must be true of the whole option. Don't call one half right if only one other option shares that half, and don't print a sum that contains the answer.
+- A reply can't rely on something the story doesn't say. If it says a behavior grows, the story has to show it growing.
+- Vary the right answer's idea as well as its letter. If one type is right again and again, the student learns to pick it.
 - Keep options alike in length and shape. Name options by their content, never by letter.
 - At least one step is a worked example, and at least one gives a small experiment, a table or a scenario to read.
 - Transfer questions use a situation that the lesson hasn't mentioned.
 
 ### Stay clear of the question bank
 
-The bank is where the student finds out what they can do, so a lesson must not use up its questions. Read all of the topic's bank questions first. Don't reuse a situation, a set of numbers or a twist, and don't use a bank question's answer as an example.
+The bank is where the student finds out what they can do, so a lesson must not use up its questions. Read all of the topic's bank questions first. Don't reuse a situation, a set of numbers or a twist, and don't use a bank question's answer as an example. Check the replies and the summary too: a reply can state a bank answer, and a summary line can hand over the shortcut that solves one. Look beyond the topic's own questions, because a neighbor topic may ask the same thing.
+
+The same goes for books. A famous textbook example, such as a child who screams for candy, needs a story of our own.
 
 `check_lessons.py --closest` shows the bank question most like each lesson question. It compares words only. Two questions can ask the same thing in different words, so compare them yourself as well.
 
@@ -59,7 +72,7 @@ The five lessons are the best examples. Every field is required unless the table
 | `steps` | 4 to 7, as below |
 | `summary` | 3 to 6 lines |
 | `transfer` | 2 or 3, each with `claims` and a `question` |
-| `next_cards` | 3 to 8 card IDs from the topic or its narrower topics, in the order to do them |
+| `next_cards` | 3 to 8 card IDs from the topic or its narrower topics, in the order to do them. If there are fewer than 3, list them all. |
 
 A step has:
 
@@ -86,7 +99,9 @@ The checker also limits the length of every text, spreads the right answers over
 
 ### Answers and topic strengths
 
-Each question becomes an `ObjectiveItem`, as in the two built-in lessons. An answer recorded under the lesson's topic counts toward that topic's strength under the existing rules: without help, and the first time that day.
+Each question becomes an `ObjectiveItem`, and every answer is saved as an `Attempt` under the lesson's topic. Only the transfer questions count toward the topic's strength, under the existing rules: without help, and the first time that day. A step asks about what it has just taught, so a right answer there shows that the text was read, not that the topic is known.
+
+The loader marks each question with `countsTowardStrength`. A step's item has the skill `guided_step`, which is stored with the attempt, and `TopicStrengths` leaves those attempts out. They still make the topic covered. The writer sets nothing: a question's place in the file decides.
 
 ### Changing a lesson that has shipped
 
@@ -122,16 +137,18 @@ Copy this for each lesson. The reviewer didn't write it.
 - [ ] The lesson clears up the mix-up it names.
 - [ ] Each step teaches one idea, says why, and needs the steps before it.
 - [ ] Every statement follows from a listed claim, and the cited page says so.
-- [ ] No hint or wrong reply gives the answer away. Each wrong reply fits the thinking behind that option.
+- [ ] No diagram, hint or wrong reply gives the answer away. Each wrong reply fits the thinking behind that option.
 - [ ] The transfer questions are new situations.
 - [ ] No question asks the same thing as a bank question, whatever the words.
 - [ ] The cards fit the lesson.
 - [ ] Nothing is copied from a book, a course or a test.
 
+Two reviewers answered the first version of all 35 questions, and both agreed with every key. Both asked for changes, which are in. Questions whose wording changed need a second blind check.
+
 | Lesson | Written | Blind check | Status |
 |---|---|---|---|
-| `enzyme_control` | 2026-12-31 | Not done | Waiting |
-| `aldehydes_and_ketones` | 2026-12-31 | Not done | Waiting |
-| `fluids` | 2026-12-31 | Not done | Waiting |
-| `excretory_system` | 2026-12-31 | Not done | Waiting |
-| `associative_learning` | 2026-12-31 | Not done | Waiting |
+| `enzyme_control` | 2026-12-31 | First done, changes in. Second to come. | Waiting |
+| `aldehydes_and_ketones` | 2026-12-31 | First done, changes in. Second to come. | Waiting |
+| `fluids` | 2026-12-31 | First done, changes in. Second to come. | Waiting |
+| `excretory_system` | 2026-12-31 | First done, changes in. Second to come. | Waiting |
+| `associative_learning` | 2026-12-31 | First done, changes in. Second to come. | Waiting |
