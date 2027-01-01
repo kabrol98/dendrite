@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.attention",
+  "category": "6A",
+  "topic": "attention",
+  "title": "What happens to what you ignore?",
+  "minutes": 8,
+  "goal": "Tell three models of attention apart by what each one says happens to the meaning of something you ignore.",
+  "mix_up": "Thinking that ignored information is always thrown away at once. The models disagree about this, and results can test them.",
+  "conventions": [
+    "Real results vary with the task, so none of these models explains every study. The numbers in this lesson are made up."
+  ],
+  "sources": [
+    {
+      "id": "lt_at",
+      "title": "Cognitive Psychology, 11.3 Selective Attention and Models of Attention (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Psychology/Cognitive_Psychology/Cognitive_Psychology_(Andrade_and_Walker)/11:_Attention/11.03:_Selective_Attention_and_Models_of_Attention"
+    },
+    {
+      "id": "wp_dl",
+      "title": "Dichotic listening (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Dichotic_listening"
+    },
+    {
+      "id": "os_psy_5_1",
+      "title": "Psychology 2e, 5.1 Sensation versus Perception",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"
+    },
+    {
+      "id": "wp_bf",
+      "title": "Broadbent's filter model of attention (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Broadbent%27s_filter_model_of_attention"
+    },
+    {
+      "id": "wp_tr",
+      "title": "Attenuation theory (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Attenuation_theory"
+    },
+    {
+      "id": "wp_sa",
+      "title": "Selective auditory attention (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Selective_auditory_attention"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.attention.claim.physical",
+      "text": "People who repeat one message aloud can usually report the physical features of the other one, such as the pitch of the voice, but not what it was about.",
+      "sources": [
+        "lt_at",
+        "wp_dl"
+      ]
+    },
+    {
+      "id": "lesson.attention.claim.tune_out",
+      "text": "When you follow one thing, you often can't report what else was there to hear.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "lesson.attention.claim.broadbent",
+      "text": "Broadbent: an early filter selects by physical features, and the meaning of the rest isn't processed.",
+      "sources": [
+        "lt_at",
+        "wp_bf"
+      ]
+    },
+    {
+      "id": "lesson.attention.claim.treisman",
+      "text": "Treisman: the ignored message is weakened, not blocked. Important or expected words can still get through.",
+      "sources": [
+        "lt_at",
+        "wp_tr"
+      ]
+    },
+    {
+      "id": "lesson.attention.claim.late",
+      "text": "Deutsch and Deutsch: everything is processed for meaning, and selection comes afterward.",
+      "sources": [
+        "lt_at",
+        "wp_sa"
+      ]
+    },
+    {
+      "id": "lesson.attention.claim.own_name",
+      "text": "Many people notice their own name in a message that they are ignoring.",
+      "sources": [
+        "lt_at",
+        "wp_tr"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two voices at once",
+      "teach": [
+        "You wear headphones. A different voice speaks into each ear. You have to repeat the left voice aloud, word for word, so you ignore the right one.",
+        "Afterward, most people can say whether the ignored voice was high or low. They can't say what it was talking about. So the sound got in, and at least some of it was processed.",
+        "Broadbent explained this with an early filter. It sorts messages by physical features, such as pitch or which ear they come from. Only the chosen message goes on to be understood."
+      ],
+      "claims": [
+        "lesson.attention.claim.physical",
+        "lesson.attention.claim.tune_out",
+        "lesson.attention.claim.broadbent"
+      ],
+      "question": {
+        "id": "lesson.attention.change_in_the_right_ear",
+        "prompt": "You are repeating the left voice. Halfway through, the right voice changes in one way. Which change does Broadbent's model say you are most likely to notice?",
+        "options": {
+          "a": "It changes from talking about sailing to talking about bread",
+          "b": "It starts to say things that don't make any sense",
+          "c": "It changes from a deep voice to a much higher one",
+          "d": "It starts to tell the same story as the left voice"
+        },
+        "key": "c",
+        "hint": "Which of the four changes could you notice in a language that you don't speak?",
+        "replies": {
+          "a": "Not quite. You would need to understand the ignored words to notice this. In this model, do they get that far?",
+          "b": "Not quite. Nonsense is a matter of meaning. Does the model process the meaning of the ignored voice?",
+          "c": "Yes. Pitch is a physical feature. In this model, physical features of everything are processed before the filter, so this change can be noticed.",
+          "d": "Not quite. To notice that the stories match, you would need to know what both are about. What does the filter do with the right one?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Blocked, turned down, or let in",
+      "teach": [
+        "The trouble is that many people do notice their own name in a voice they are ignoring. A name isn't a matter of pitch. To notice it, you have to recognize the word.",
+        "Treisman said that the ignored message is turned down and not shut off. A word that is important to you needs only a weak signal to be recognized, so it can get through.",
+        "Deutsch and Deutsch went further. They said that the meaning of everything is processed, and that the selection comes later, just before you become aware of it."
+      ],
+      "claims": [
+        "lesson.attention.claim.own_name",
+        "lesson.attention.claim.treisman",
+        "lesson.attention.claim.late"
+      ],
+      "question": {
+        "id": "lesson.attention.treisman_predicts",
+        "prompt": "By Treisman's model, which words in an ignored voice have the best chance of being noticed?",
+        "options": {
+          "a": "Words that matter to you, such as the name of your child",
+          "b": "All words equally, since each of them is fully understood",
+          "c": "No words at all, since the filter stops every one of them",
+          "d": "Rare and difficult words, since those take the most effort"
+        },
+        "key": "a",
+        "hint": "The message is turned down. Which words can you recognize even when they are quiet?",
+        "replies": {
+          "a": "Yes. The signal is weak. But words that matter to you need very little to be recognized, so a weak signal can be enough.",
+          "b": "Not quite. That is closer to Deutsch and Deutsch. What does Treisman say happens to the signal from an ignored voice?",
+          "c": "Not quite. That is closer to Broadbent. Which result made Treisman change that model?",
+          "d": "Not quite. A word that takes a lot of effort needs a strong signal. Is the signal from an ignored voice strong?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Make the models disagree",
+      "teach": [
+        "A result can test two models only if they predict different things. So first ask what each model says will happen. Then look for a result that fits one and not the other."
+      ],
+      "worked_example": [
+        "People repeat the left voice. In the right ear, a list of ordinary words is read out. Do they take in the meaning of those words?",
+        "Broadbent: no. The filter stops them first.",
+        "Treisman: weakly at most, unless a word is important or expected.",
+        "Deutsch and Deutsch: yes, for all of the words, even if people can't report them.",
+        "So asking people what they heard isn't enough. A hidden effect of meaning would separate the models better."
+      ],
+      "claims": [
+        "lesson.attention.claim.broadbent",
+        "lesson.attention.claim.treisman",
+        "lesson.attention.claim.late"
+      ],
+      "question": {
+        "id": "lesson.attention.which_test",
+        "prompt": "A researcher wants a result that Broadbent's model can't easily explain. Everyone repeats the left voice and ignores the right. Which result would do it?",
+        "options": {
+          "a": "People can say that the right voice was louder than the left",
+          "b": "People can't recall a single word that the right voice said",
+          "c": "People repeat the left voice with hardly any mistakes",
+          "d": "People slow down when the right voice says a word related to the left"
+        },
+        "key": "d",
+        "hint": "Look for a result that depends on what the ignored words mean.",
+        "replies": {
+          "a": "Not quite. Loudness is a physical feature. Does Broadbent's model let people notice it?",
+          "b": "Not quite. What does Broadbent's model predict about the words in the ignored voice?",
+          "c": "Not quite. All of the models let the chosen message through. Would this tell them apart?",
+          "d": "Yes. A relation between words is a matter of meaning. To be slowed by it, people must have processed the meaning of an ignored word. An early filter should have stopped that."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Read the results",
+      "teach": [
+        "In many studies, what people report and how they react are measured separately. A small change in speed can show that a word was processed, even if the person can't say what it was.",
+        "Compare each row with the ordinary words, which show what happens when the ignored word is nothing special."
+      ],
+      "claims": [
+        "lesson.attention.claim.treisman",
+        "lesson.attention.claim.late",
+        "lesson.attention.claim.own_name"
+      ],
+      "question": {
+        "id": "lesson.attention.which_model_fits",
+        "scenario": "People repeat a story from the left ear. One word at a time is played in the right ear. “Expected” means that it would fit the story's next sentence.",
+        "table": {
+          "columns": [
+            "Word in the right ear",
+            "People who reported it",
+            "Slowdown in repeating"
+          ],
+          "rows": [
+            [
+              "Ordinary word",
+              "1%",
+              "2 ms"
+            ],
+            [
+              "Expected word",
+              "20%",
+              "45 ms"
+            ],
+            [
+              "Own name",
+              "35%",
+              "80 ms"
+            ]
+          ]
+        },
+        "prompt": "Which model fits this whole pattern best?",
+        "options": {
+          "a": "Broadbent's, as most people didn't report the ignored words",
+          "b": "Treisman's, as only the special words had a clear effect",
+          "c": "Deutsch and Deutsch's, as all of the words slowed people equally",
+          "d": "None of them, as the three rows show different results"
+        },
+        "key": "b",
+        "hint": "Did every kind of ignored word have an effect, did none, or did only some?",
+        "replies": {
+          "a": "Not quite. That is true for most words. But would an early filter let a person's own name slow them down?",
+          "b": "Yes. The name and the expected word got through often, and ordinary words had almost no effect. This is what you expect if the ignored voice is weakened and some words need only a weak signal.",
+          "c": "Not quite. If all words were fully processed, similar effects would make sense. Were the three slowdowns similar?",
+          "d": "Not quite. Different results for different words can be just what a model predicts. Which one says that some words get through more easily?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "All three models let physical features, such as pitch, be processed even for what you ignore.",
+    "Broadbent: an early filter blocks the rest before its meaning is processed.",
+    "Treisman: the ignored message is turned down, so important or expected words can get through.",
+    "Deutsch and Deutsch: all meaning is processed, and the selection comes late."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.attention.claim.late",
+        "lesson.attention.claim.broadbent",
+        "lesson.attention.claim.treisman"
+      ],
+      "question": {
+        "id": "lesson.attention.unreported_words",
+        "prompt": "In another study, people can't report any word from the ignored ear. But every ignored word, ordinary or not, speeds up their response to a related word just as much as an attended word does. Which model does this support?",
+        "options": {
+          "a": "Broadbent's, because people couldn't report any ignored word",
+          "b": "Treisman's, because the ignored words were weaker than the others",
+          "c": "Deutsch and Deutsch's, because all of the meanings were processed",
+          "d": "None of them, because people must be aware of words to process them"
+        },
+        "key": "c",
+        "hint": "Compare the effect of ignored words with the effect of attended ones. Then ask which model expects that.",
+        "replies": {
+          "a": "Not quite. They couldn't report them. But could a word help with a related word if its meaning had never been processed?",
+          "b": "Not quite. If they were weakened, would their effect be as large as that of attended words?",
+          "c": "Yes. Ignored words had a full effect of meaning, and people still weren't aware of them. That is what late selection predicts. Here the results are different from the last study, so the best model is too.",
+          "d": "Not quite. The results show an effect of words that people couldn't report. What does that say about this idea?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.attention.claim.broadbent",
+        "lesson.attention.claim.physical"
+      ],
+      "question": {
+        "id": "lesson.attention.two_speakers_one_ear",
+        "prompt": "Two recorded voices are mixed and played to both ears. You must follow one of them. By Broadbent's model, when would this be hardest?",
+        "options": {
+          "a": "When both voices have the same pitch, loudness and direction",
+          "b": "When one voice is a low one and the other is much higher",
+          "c": "When the two voices are talking about very different things",
+          "d": "When one voice seems to be on the left and one on the right"
+        },
+        "key": "a",
+        "hint": "What does the filter use to tell one message from another? Take that away.",
+        "replies": {
+          "a": "Yes. The early filter selects by physical features. If the two voices don't differ in any, it has nothing to select by.",
+          "b": "Not quite. Is that a difference the early filter can use?",
+          "c": "Not quite. What they talk about is meaning. Does the early filter use meaning at all?",
+          "d": "Not quite. Direction is a physical feature. Would having this make the filter's job easier or harder?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "6a.filter_vs_attenuation",
+    "6a.missed_in_plain_sight",
+    "6a.practice_frees_attention"
+  ]
+}
