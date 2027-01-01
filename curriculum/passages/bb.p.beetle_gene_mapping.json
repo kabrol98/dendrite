@@ -22,11 +22,6 @@
       "url": "https://openstax.org/books/biology-2e/pages/13-1-chromosomal-theory-and-genetic-linkage"
     },
     {
-      "id": "os_bio_13_2",
-      "title": "Biology 2e, 13.2 Chromosomal Basis of Inherited Disorders",
-      "url": "https://openstax.org/books/biology-2e/pages/13-2-chromosomal-basis-of-inherited-disorders"
-    },
-    {
       "id": "wp_linkage",
       "title": "Genetic linkage (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Genetic_linkage"
@@ -96,9 +91,9 @@
       "prompt": "Based on the offspring of the heterozygous females in Table 1, what is the order of the three genes?",
       "options": {
         "a": "Antenna gene in the middle, between body and leg genes",
-        "b": "Leg gene in the middle, between body and antenna genes",
-        "c": "Body gene in the middle, between antenna and leg genes",
-        "d": "No fixed order, because the three genes sort independently"
+        "b": "Body gene in the middle, between antenna and leg genes",
+        "c": "No fixed order, because the three genes sort independently",
+        "d": "Leg gene in the middle, between body and antenna genes"
       },
       "key": "a",
       "hint": "Which pair of classes needs two exchanges? Compare it with the most common pair.",
@@ -131,18 +126,18 @@
     {
       "id": "bb.p.beetle_gene_mapping.q3",
       "topic": "genetic_analysis",
-      "subtopic": "Linked genes",
+      "subtopic": "Linkage and recombination",
       "needs_passage": true,
-      "prompt": "What were the two true-breeding lines that produced the heterozygous females?",
+      "prompt": "Heterozygous females and heterozygous males, all from the same two true-breeding lines, are mated with each other. What fraction of their offspring should be both dull and knobbed?",
       "options": {
-        "a": "Shiny, knobbed, short-legged and dull, smooth, long-legged",
-        "b": "Shiny, knobbed, long-legged and dull, smooth, short-legged",
-        "c": "Shiny, smooth, long-legged and dull, knobbed, short-legged",
-        "d": "Shiny, smooth, short-legged and dull, knobbed, long-legged"
+        "a": "0%",
+        "b": "0.25%",
+        "c": "5%",
+        "d": "6.25%"
       },
-      "key": "b",
-      "hint": "Most chromosomes reach the egg without any exchange between these genes. Which classes do they give?",
-      "explanation": "Each line gave the female one chromosome. Most eggs carry one of those chromosomes unchanged, so the two most common classes, with 358 and 352 offspring, show what the lines looked like. It is tempting to assume that one parent had all three dominant traits, but that class is the rarest of all. The males in the second cross also passed on only these two combinations.",
+      "key": "a",
+      "hint": "Dull, knobbed offspring need the same combination of alleles from both parents. Can each parent supply it?",
+      "explanation": "A dull, knobbed insect must get s and n together from each parent. The original chromosomes carry S with n and s with N, so s with n arises only by an exchange. Females make it in about 5% of eggs. Males gave only the two original combinations among 1,000 offspring, so their sperm never carry it, and no offspring can be both dull and knobbed. An answer of 0.25% assumes that males recombine as females do, and 6.25% assumes that the genes sort independently.",
       "sources": [
         "os_bio_13_1"
       ]
@@ -150,40 +145,39 @@
     {
       "id": "bb.p.beetle_gene_mapping.q4",
       "topic": "meiosis_and_variation",
-      "subtopic": "Independent assortment",
+      "subtopic": "Crossing over and segregation",
       "needs_passage": true,
-      "prompt": "A fourth gene lies on a different chromosome. A male that is heterozygous for it and for the body gene is mated with a female that is recessive for both. What fraction of the offspring should have a new combination of these two traits?",
+      "prompt": "A mutation in this beetle prevents cells from making the set of proteins that holds homologs side by side along their length. In which sex should it cause many gametes to have the wrong number of chromosomes?",
       "options": {
-        "a": "0%",
-        "b": "10%",
-        "c": "25%",
-        "d": "50%"
+        "a": "Both sexes",
+        "b": "Females only",
+        "c": "Neither sex",
+        "d": "Males only"
       },
       "key": "d",
-      "hint": "Does sorting two different pairs of chromosomes need any exchange between homologs?",
-      "explanation": "Males make no exchanges between homologs, so genes on the same chromosome stay together. But each pair of homologs still lines up at random in meiosis I. Half of the sperm will therefore carry a new combination of alleles from two different chromosomes. The answer 0% would hold for two genes on one chromosome.",
+      "hint": "What holds homologs together in each sex until they are pulled apart?",
+      "explanation": "Each pair of homologs must stay together until the spindle pulls its members to opposite poles. In egg cells, crossover points do this job, and the proteins aren't there to begin with. Developing sperm have no crossover points and rely on the proteins. Without them, the homologs in males would part early and move to the poles at random. In many other animals, crossover points hold homologs together in both sexes.",
       "sources": [
-        "os_bio_12_3"
+        "os_bio_11_1"
       ]
     },
     {
       "id": "bb.p.beetle_gene_mapping.q5",
-      "topic": "meiosis_and_variation",
-      "subtopic": "Crossing over",
+      "topic": "genetic_analysis",
+      "subtopic": "Linkage and recombination",
       "needs_passage": true,
-      "prompt": "A mutation stops all crossing over in the females of this beetle. What is the most likely result for their eggs?",
+      "prompt": "Suppose that, in the heterozygous females, an exchange between one pair of neighboring genes had no effect on the chance of an exchange between the other pair. How many of the 1,000 offspring should have come from two exchanges?",
       "options": {
-        "a": "Many have two identical sets of chromosomes, because meiosis II does not take place",
-        "b": "All have the normal number of chromosomes, because homologs still pair as in males",
-        "c": "Many have too many or too few chromosomes, because homologs separate at random",
-        "d": "All have the same alleles, because the homologs can no longer be told apart"
+        "a": "5",
+        "b": "10",
+        "c": "20",
+        "d": "30"
       },
       "key": "c",
-      "hint": "What holds homologs together in egg cells? Do egg cells have the proteins found in males?",
-      "explanation": "In egg cells, homologs are joined at crossover points, which hold each pair together until it is pulled apart. Without them, and without the proteins that do this job in males, the homologs drift apart early and move to the poles at random. Some eggs then get both members of a pair and others get neither. Males manage without crossing over only because they have another way to hold homologs together.",
+      "hint": "Find the recombination frequency for each pair of neighbors, then combine the two chances.",
+      "explanation": "The antenna gene is in the middle. New combinations of body and antenna alleles make up 46 + 44 + 6 + 4 = 100, or 10%. Those of antenna and leg alleles make up 97 + 93 + 6 + 4 = 200, or 20%. If the two are independent, both happen in 0.10 × 0.20 = 2% of eggs, or 20 of 1,000. The actual number is 6 + 4 = 10, so an exchange in one place seems to make another nearby less likely.",
       "sources": [
-        "os_bio_11_1",
-        "os_bio_13_2"
+        "os_bio_13_1"
       ]
     }
   ]

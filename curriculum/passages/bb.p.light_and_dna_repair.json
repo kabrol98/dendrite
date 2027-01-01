@@ -20,16 +20,16 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Ultraviolet (UV) light joins neighboring thymines on the same DNA strand into dimers. A dimer bends the double helix and blocks DNA polymerase, so a cell that copies its DNA before the damage is repaired may die. A yeast that floats near the surface of mountain lakes survives strong sunlight. Researchers suspected that it repairs dimers in two ways: by nucleotide excision repair, and with an enzyme called photolyase, which uses the energy of visible light to split a dimer back into two thymines."
+      "text": "Ultraviolet (UV) light joins neighboring thymines on the same DNA strand into dimers. A cell that copies its DNA before the damage is repaired may die. A yeast that floats near the surface of mountain lakes has two ways to repair dimers. In nucleotide excision repair, a stretch of the strand around the dimer is cut out and replaced. The other way uses an enzyme called photolyase, which takes energy from visible light to split a dimer back into two thymines."
     },
     {
       "kind": "text",
-      "text": "They compared normal yeast with a mutant that cannot carry out excision repair. Samples were exposed to UV for a few seconds. Each was then spread on two plates. One plate was kept in the dark and the other under visible light for three hours, both at 20 °C. After two more days in the dark, the colonies were counted. Survival was calculated as a percentage of the colonies formed by the same strain, kept in the same way, without any UV. Figure 1 shows the results on a log scale."
+      "text": "Researchers had two mutant strains, each known to lack one of the two systems, but the labels had been lost. Samples of normal yeast and of both mutants were exposed to UV for a few seconds. Each was then spread on two plates. One plate was kept in the dark and the other under visible light for three hours, both at 20 °C. After two more days in the dark, the colonies were counted. Survival was calculated as a percentage of the colonies formed by the same strain, kept in the same way, without any UV. Figure 1 shows the results for the mutants. At 40 J/m², survival of normal yeast was 50% in the dark and 85% in the light."
     },
     {
       "kind": "chart",
       "label": "Figure 1",
-      "caption": "Survival of two yeast strains after UV, kept in the dark or in visible light",
+      "caption": "Survival of two mutant strains after UV, kept in the dark or in visible light",
       "style": "line",
       "x": {
         "label": "UV dose",
@@ -43,7 +43,7 @@
       },
       "series": [
         {
-          "name": "Normal, dark",
+          "name": "Mutant 1, dark",
           "points": [
             {
               "x": 0,
@@ -68,7 +68,7 @@
           ]
         },
         {
-          "name": "Normal, light",
+          "name": "Mutant 1, light",
           "points": [
             {
               "x": 0,
@@ -76,24 +76,24 @@
             },
             {
               "x": 20,
-              "y": 95
+              "y": 78
             },
             {
               "x": 40,
-              "y": 85
+              "y": 52
             },
             {
               "x": 60,
-              "y": 70
+              "y": 24
             },
             {
               "x": 80,
-              "y": 50
+              "y": 11
             }
           ]
         },
         {
-          "name": "Mutant, dark",
+          "name": "Mutant 2, dark",
           "points": [
             {
               "x": 0,
@@ -118,7 +118,7 @@
           ]
         },
         {
-          "name": "Mutant, light",
+          "name": "Mutant 2, light",
           "points": [
             {
               "x": 0,
@@ -146,7 +146,7 @@
     },
     {
       "kind": "text",
-      "text": "In a second experiment, the researchers used cells that had stopped dividing and were not copying their chromosomes. They gave the cells radioactive thymidine, a building block of DNA, just after a UV dose of 40 J/m². Over three hours in the dark, the DNA of normal cells became radioactive, while that of mutant cells did not. In visible light, the DNA of normal cells took up only a fifth as much radioactivity as it did in the dark. Without UV, neither strain took up any."
+      "text": "In a second experiment, yeast received 40 J/m² and were then held for six hours in the dark in water, where they do not copy their chromosomes or divide. Only then were they spread on plates and kept in the dark or in the light as before. Survival of normal yeast was now 70% in the dark and 72% in the light. Survival of mutant 2 was 1% in the dark and 28% in the light."
     }
   ],
   "questions": [
@@ -155,16 +155,16 @@
       "topic": "dna_repair",
       "subtopic": "Light-driven repair",
       "needs_passage": true,
-      "prompt": "According to Figure 1, by about what factor does visible light raise the survival of the mutant after a UV dose of 40 J/m²?",
+      "prompt": "According to Figure 1, by about what factor does visible light raise the survival of mutant 2 after a UV dose of 40 J/m²?",
       "options": {
         "a": "1.7",
-        "b": "30",
-        "c": "50",
-        "d": "85"
+        "b": "6",
+        "c": "30",
+        "d": "600"
       },
-      "key": "b",
-      "hint": "Find the two mutant points at this dose. On a log scale, read each value before comparing them.",
-      "explanation": "At 40 J/m², the mutant's survival is about 1% in the dark and 30% in the light, a factor of 30. The factor of 1.7 belongs to normal yeast, which goes from 50% to 85%. The values 50 and 85 are survival percentages of normal yeast, not ratios.",
+      "key": "c",
+      "hint": "Find the two points at this dose. On a log scale, read each value before comparing them.",
+      "explanation": "At 40 J/m², survival of mutant 2 is about 1% in the dark and 30% in the light, a factor of 30. The factor of 1.7 belongs to normal yeast, which goes from 50% to 85%. At 20 J/m² the factor for mutant 2 is only 6.",
       "sources": [
         "os_bio_14_6"
       ]
@@ -172,18 +172,18 @@
     {
       "id": "bb.p.light_and_dna_repair.q2",
       "topic": "dna_repair",
-      "subtopic": "Light-driven repair",
+      "subtopic": "Excision repair",
       "needs_passage": true,
-      "prompt": "Which comparison best shows that repair in the light does not need excision repair?",
+      "prompt": "What does each mutant strain lack?",
       "options": {
-        "a": "Normal yeast in light and mutant in light",
-        "b": "Normal yeast in light and normal yeast in the dark",
-        "c": "Normal yeast in the dark and mutant in the dark",
-        "d": "Mutant in light and mutant in the dark"
+        "a": "Mutant 1 lacks photolyase, and mutant 2 lacks excision repair",
+        "b": "Both lack excision repair, and mutant 1 has a second fault as well",
+        "c": "Both lack photolyase, and mutant 2 has a second fault as well",
+        "d": "Mutant 1 lacks excision repair, and mutant 2 lacks photolyase"
       },
-      "key": "d",
-      "hint": "Which comparison changes only the light, in cells where excision repair is missing?",
-      "explanation": "The mutant can't carry out excision repair, yet light greatly raises its survival, so light must help in another way. Normal yeast also does better in light, but it has excision repair, and light might have been helping that process. Comparing the two strains under one kind of light shows what excision repair adds, not whether the light-driven repair works without it.",
+      "key": "a",
+      "hint": "Which strain gains nothing from light?",
+      "explanation": "Light makes no real difference to mutant 1, so it can't use light for repair and must lack photolyase. In the dark it survives as well as normal yeast, so its excision repair works. Mutant 2 does very badly in the dark, when photolyase can't act, but light raises its survival greatly. It has photolyase and lacks excision repair.",
       "sources": [
         "os_bio_14_6"
       ]
@@ -193,16 +193,16 @@
       "topic": "dna_repair",
       "subtopic": "Excision repair",
       "needs_passage": true,
-      "prompt": "Why did the DNA of normal cells become much less radioactive after UV when they were kept in the light?",
+      "prompt": "Cells that are not copying their chromosomes are given radioactive thymidine, a building block of DNA, for three hours just after 40 J/m² of UV. Which sample's DNA should become most radioactive?",
       "options": {
-        "a": "Visible light starts replication, so the thymidine is used for new chromosomes",
-        "b": "Photolyase splits most dimers directly, so fewer new nucleotides are added",
-        "c": "Visible light stops dimers from forming, so there is less damage to be repaired",
-        "d": "Photolyase cuts out most dimers, so radioactive thymidine is lost from the DNA"
+        "a": "Mutant 2 in the dark",
+        "b": "Mutant 2 in the light",
+        "c": "Mutant 1 in the light",
+        "d": "Normal yeast in the light"
       },
-      "key": "b",
-      "hint": "What happens to the nucleotides around a dimer in each kind of repair?",
-      "explanation": "Excision repair removes a stretch of DNA that holds the dimer, and DNA polymerase fills the gap with new nucleotides, some of them radioactive. Photolyase turns the dimer back into two thymines where it sits, so nothing is removed or filled in. In light, it deals with most dimers before excision repair can. The dimers had already formed before the cells were moved into the light, and these cells weren't copying their chromosomes.",
+      "key": "c",
+      "hint": "Which kind of repair adds new nucleotides, and which samples can do it? What else competes for the dimers?",
+      "explanation": "Only excision repair builds new DNA, because it replaces the stretch that is cut out. Photolyase splits the dimer where it sits. Mutant 2 has no excision repair, so it should take up almost nothing in the dark or the light. Mutant 1 and normal yeast both have it, but in the light photolyase removes many of the dimers in normal yeast first. Mutant 1 has no photolyase, so excision repair must deal with them all.",
       "sources": [
         "os_bio_14_6"
       ]
@@ -210,18 +210,18 @@
     {
       "id": "bb.p.light_and_dna_repair.q4",
       "topic": "dna_repair",
-      "subtopic": "Experimental controls",
+      "subtopic": "Light-driven repair",
       "needs_passage": true,
-      "prompt": "A critic suggests that visible light simply helps damaged cells grow and has nothing to do with photolyase. Which finding would argue most strongly against this?",
+      "prompt": "In the second experiment, why did light do so little for normal yeast?",
       "options": {
-        "a": "Light does not raise the survival of a strain that lacks photolyase",
-        "b": "Light raises survival more when it is given for six hours, not three",
-        "c": "Light does not change the number of colonies formed without any UV",
-        "d": "Light raises the survival of normal yeast even at a low dose of UV"
+        "a": "Few cells were still alive, because most had died during the six hours",
+        "b": "Few dimers were left, because excision repair had already removed them",
+        "c": "Few cells still had photolyase, because it breaks down in the dark",
+        "d": "Few dimers could still be split, because they change form with time"
       },
-      "key": "a",
-      "hint": "What would you remove from the cells to test whether it is needed?",
-      "explanation": "If light simply helped damaged cells grow, it would do so with or without photolyase. Losing the benefit when only photolyase is missing ties the benefit to that enzyme. Light having no effect on cells without UV doesn't settle the matter, because the critic's claim is about damaged cells. More benefit from longer light fits both explanations.",
+      "key": "b",
+      "hint": "Compare normal yeast with mutant 2 after the same delay.",
+      "explanation": "Mutant 2 waited just as long and still gained greatly from light, from 1% to 28%. So after six hours photolyase still works and the dimers can still be split. What differs is that normal yeast has excision repair, which had six hours to remove dimers before any DNA was copied. Survival of normal yeast in the dark also rose, from 50% to 70%, as expected if more damage was repaired in time.",
       "sources": [
         "os_bio_14_6"
       ]
@@ -235,10 +235,10 @@
       "options": {
         "a": "The lagging strand is made in one piece, in the same direction as the fork",
         "b": "The lagging strand ends at the dimer, and nothing more is added to it",
-        "c": "A gap is left at the dimer, and later fragments are made from new primers",
-        "d": "The leading strand stops too, because both strands share the one template"
+        "c": "The leading strand stops too, because both strands share the one template",
+        "d": "A gap is left at the dimer, and later fragments are made from new primers"
       },
-      "key": "c",
+      "key": "d",
       "hint": "How does synthesis of the lagging strand start again as the fork opens more DNA?",
       "explanation": "The lagging strand is made in short pieces, each from its own primer. The fragment that meets the dimer stops there and leaves a gap. As helicase opens more DNA, primase lays down new primers closer to the fork, and polymerase makes the next fragments normally. The leading strand has a different template, so this dimer doesn't block its copying.",
       "sources": [
