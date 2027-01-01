@@ -127,7 +127,7 @@
       "topic": "protein_structure",
       "subtopic": "Experimental controls",
       "needs_passage": true,
-      "prompt": "By how much does the reducing agent lower the Tm of the original protein by breaking its disulfide bond?",
+      "prompt": "Assume that any other effect of the reducing agent is the same in the original protein as in C12S. How much of the fall in the original's Tm is due to the broken disulfide bond?",
       "options": {
         "a": "4 °C",
         "b": "14 °C",
@@ -165,7 +165,7 @@
       "topic": "amino_acids",
       "subtopic": "Charge and pH",
       "needs_passage": false,
-      "prompt": "The side chain of an aspartate on a protein's surface has a pKa of 3.5. Replacing it with asparagine changes the protein's Tm at pH 7.0. What should the same replacement do at pH 1.5?",
+      "prompt": "The side chain of an aspartate on a protein's surface has a pKa of 3.5. Replacing it with asparagine changes the protein's Tm at pH 7.0, and only because a charge is lost. What should the same replacement do at pH 1.5?",
       "options": {
         "a": "Change Tm very little, because the aspartate is mostly uncharged",
         "b": "Change Tm by the same amount, because pKa does not depend on pH",
@@ -174,7 +174,7 @@
       },
       "key": "a",
       "hint": "What form is a carboxyl group in when the pH is well below its pKa?",
-      "explanation": "At pH 1.5, two units below its pKa, about 99% of the aspartate side chains hold a proton and have no charge. They then act much like asparagine, which is uncharged and nearly the same size. An effect that came from the charge should almost disappear. The pKa does stay about the same, but the fraction that is charged depends on both pKa and pH.",
+      "explanation": "At pH 1.5, two units below its pKa, about 99% of the aspartate side chains hold a proton and have no charge. They then act much like asparagine, which is uncharged and nearly the same size. Since the effect at pH 7.0 came only from the charge, it should almost disappear. The pKa does stay about the same, but the fraction that is charged depends on both pKa and pH.",
       "sources": [
         "os_org_20_3"
       ]

@@ -225,18 +225,19 @@
       "topic": "bioenergetics",
       "subtopic": "Coupled reactions",
       "needs_passage": false,
-      "prompt": "One step of a pathway in a cell has a large, positive ΔG°′, yet it runs forward steadily. Nothing else is joined to this step by the enzyme. What must be true?",
+      "prompt": "Two reactions share an intermediate. At the same pH and temperature, A ⇌ B has an equilibrium constant of 0.02, and B ⇌ C has one of 200. What is the equilibrium constant for A ⇌ C?",
       "options": {
-        "a": "Its ΔG°′ is negative, because the enzyme has lowered it",
-        "b": "Its ΔG is zero, because its reactants are replaced quickly",
-        "c": "Its ΔG is positive, but the enzyme supplies the energy",
-        "d": "Its ΔG is negative, because its products are kept scarce"
+        "a": "0.0001",
+        "b": "0.25",
+        "c": "4",
+        "d": "10,000"
       },
-      "key": "d",
-      "hint": "Which quantity decides direction under the conditions in the cell?",
-      "explanation": "A reaction runs forward only if its ΔG is negative. ΔG depends on ΔG°′ and on the actual levels of reactants and products. If later steps remove the products quickly, the ratio of products to reactants can be low enough to make ΔG negative even though ΔG°′ is positive. An enzyme speeds up a reaction but changes neither value and supplies no energy. At a ΔG of zero there would be no net change.",
+      "key": "c",
+      "hint": "Write the ratio of concentrations for each reaction. How can B be canceled?",
+      "explanation": "The first constant is [B]/[A] and the second is [C]/[B]. Multiplying them cancels [B] and leaves [C]/[A] = 0.02 × 200 = 4. So C is favored over A, although the first reaction alone favors A. The answer 0.25 is the constant for the reverse reaction, C ⇌ A. Dividing one constant by the other gives 0.0001 or 10,000.",
       "sources": [
-        "os_org_29_1"
+        "os_org_29_1",
+        "os_chem_16_4"
       ]
     }
   ]

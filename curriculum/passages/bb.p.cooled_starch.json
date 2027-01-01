@@ -22,6 +22,11 @@
       "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
     },
     {
+      "id": "os_org_25_9",
+      "title": "Organic Chemistry, 25.9 Polysaccharides and Their Synthesis",
+      "url": "https://openstax.org/books/organic-chemistry/pages/25-9-polysaccharides-and-their-synthesis"
+    },
+    {
       "id": "wp_retro",
       "title": "Retrogradation (starch) (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Retrogradation_%28starch%29"
@@ -30,7 +35,7 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Starch is made of long chains of glucose. Starch L, from a round pea, consists mostly of straight chains. Starch B, from a sticky rice, consists almost entirely of highly branched ones. Boiling loosens both, so that the chains spread out in water. In the refrigerator, stretches of neighboring chains can line up and form ordered regions."
+      "text": "Starch is made of long chains of glucose. Ordinary starch is a mixture of straight and branched chains, so the researchers chose two extremes. Starch L is the straight-chain part of pea starch, purified to remove branched chains. Starch B, from a sticky rice, consists almost entirely of highly branched ones. Boiling loosens both, so that the chains spread out in water. In the refrigerator, stretches of neighboring chains can line up and form ordered regions."
     },
     {
       "kind": "text",
@@ -284,18 +289,19 @@
       "topic": "carbohydrates",
       "subtopic": "Glycosidic bonds",
       "needs_passage": false,
-      "prompt": "People can digest starch but not cellulose, although both are chains of glucose. Why?",
+      "prompt": "An enzyme splits a straight chain of 24 glucose units entirely into maltose, which has two glucose units. How many water molecules are used?",
       "options": {
-        "a": "Cellulose has β-1,4 bonds, which do not fit human digestive enzymes",
-        "b": "Cellulose has α-1,6 bonds, which do not fit human digestive enzymes",
-        "c": "Cellulose has shorter chains, which human enzymes cannot hold on to",
-        "d": "Cellulose is made of L-glucose, which human enzymes cannot recognize"
+        "a": "11",
+        "b": "12",
+        "c": "23",
+        "d": "24"
       },
       "key": "a",
-      "hint": "How does the shape of the link between glucose units differ in the two?",
-      "explanation": "In starch the units are joined by α bonds, and in cellulose by β-1,4 bonds. Amylase and the enzymes of the small intestine have active sites shaped for α bonds and can't split β-1,4 bonds. The sugar itself is D-glucose in both. Branches with α-1,6 bonds occur in starch and glycogen, and people can digest them.",
+      "hint": "How many pieces does each cut add, and how many pieces are there at the end?",
+      "explanation": "Splitting 24 units into pairs gives 12 molecules of maltose. Each cut uses one water molecule and adds one piece. Going from 1 piece to 12 takes 11 cuts, so 11 water molecules are used. The answer 12 counts pieces, not cuts. Splitting all 23 bonds would give free glucose.",
       "sources": [
-        "os_bio_3_2"
+        "os_bio_3_2",
+        "os_org_25_9"
       ]
     }
   ]

@@ -35,11 +35,11 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Young fish use sensory cells in the inner ear to stay upright. These cells need an enzyme that works only as a pair of identical chains. Its gene has four exons, with the start codon in exon 1 and the stop codon in exon 4. Exon 2 is 100 base pairs long and exon 3 is 120. Introns 1, 2 and 3 are 200, 90 and 350 base pairs long."
+      "text": "Young fish use sensory cells in the inner ear to stay upright. These cells need an enzyme that works only as a pair of identical chains. Its active site lies between the two chains and needs parts of both, so one faulty chain can spoil a pair. Its gene has four exons, with the start codon in exon 1 and the stop codon in exon 4. Exon 2 is 100 base pairs long and exon 3 is 120. Introns 1, 2 and 3 are 200, 90 and 350 base pairs long."
     },
     {
       "kind": "text",
-      "text": "Researchers found three lines of fish, each with a different single-base substitution in both copies of the gene. Line 1 has a change in the first base of intron 3. Line 2 has a change in intron 2, 30 bases past the end of exon 2. Line 3 has a change in exon 2, 20 bases from its start. By the genetic code, the new codon in line 3 stands for the same amino acid as the old one."
+      "text": "Researchers found three lines of fish, each with a different single-base substitution in both copies of the gene. Line 1 has a change in the first base of intron 3. Line 2 has a change in intron 2, 30 bases past the end of exon 2. Line 3 has a change in the last base of intron 1, just before exon 2. All the bases of exons 2 and 3 are unchanged in all three lines."
     },
     {
       "kind": "text",
@@ -76,7 +76,7 @@
           "400",
           "420",
           "15",
-          "30"
+          "36"
         ],
         [
           "Line 3",
@@ -139,17 +139,17 @@
       "needs_passage": true,
       "prompt": "Which explanation best fits all the results for line 3?",
       "options": {
-        "a": "The last 80 bases of exon 2 are cut out, which shifts the reading frame",
-        "b": "The new codon stops translation early in an mRNA of normal length",
-        "c": "The last 80 bases of exon 2 are cut out, which keeps the reading frame",
-        "d": "All of exon 2 is skipped, which shifts the reading frame"
+        "a": "The first 80 bases of exon 2 are left out, which shifts the reading frame",
+        "b": "All of intron 1 stays in the mRNA, which shifts the reading frame",
+        "c": "The first 80 bases of exon 2 are left out, which keeps the reading frame",
+        "d": "All of exon 2 is left out, which shifts the reading frame"
       },
       "key": "a",
-      "hint": "Use the size of the lost piece. Is it the whole exon, and is it a multiple of three?",
-      "explanation": "The product is 370 − 290 = 80 base pairs shorter. The change lies 20 bases into exon 2, which leaves exactly 80 bases after it. So it seems to create a new splice site, and the rest of the exon is removed along with intron 2. Because 80 is not a multiple of three, later codons are misread, and the faulty protein is not found. Skipping all of exon 2 would remove 100 bases.",
+      "hint": "How much shorter is the product? Is that the whole of an exon, and is it a multiple of three?",
+      "explanation": "The product is 370 − 290 = 80 base pairs shorter. The mutation spoils the normal end of intron 1, so the splicing machinery seems to use a similar sequence 80 bases into exon 2 instead. The bases before it are removed along with the intron. Because 80 is not a multiple of three, later codons are misread, and no enzyme is found. Leaving out all of exon 2 would remove 100 bases, and keeping intron 1 would add 200.",
       "sources": [
-        "os_bio_14_6",
-        "os_bio_15_4"
+        "os_bio_15_4",
+        "os_bio_14_6"
       ]
     },
     {
@@ -180,13 +180,13 @@
       "prompt": "Lines 1 and 2 both make a stable enzyme. What would best explain why fish with one mutant copy have more activity in line 1 than in line 2?",
       "options": {
         "a": "The normal copy in line 2 is spliced in the same way as the mutant copy",
-        "b": "The part encoded by exon 3 is needed to bind the substrate",
-        "c": "The part encoded by exon 3 is needed for two chains to pair",
+        "b": "Without the part from exon 3, a chain pairs but cannot bind substrate",
+        "c": "Without the part from exon 3, a chain rarely pairs with a normal one",
         "d": "The line 1 chain has more activity by itself than the line 2 chain"
       },
       "key": "c",
-      "hint": "What happens to a normal chain if its partner is faulty?",
-      "explanation": "Fish with one mutant copy make half their chains normally. In line 1 activity is about half of normal, as if the mutant chains simply did nothing. In line 2 it is lower, as if mutant chains pair with normal ones and spoil them. If the line 1 chain, which lacks the part from exon 3, can't pair, it leaves the normal chains free to find each other. A chain that paired but couldn't bind substrate would still tie up normal chains. With two mutant copies, line 1 is less active than line 2, not more.",
+      "hint": "How much activity would be left if mutant chains never paired with normal ones?",
+      "explanation": "Fish with one mutant copy make half their chains normally. If mutant chains pair only with each other, activity should be halfway between that of normal fish and that of fish with two mutant copies. For line 1 that is (100 + 4) ÷ 2 = 52%, just as measured. For line 2 it would be 57.5%, but only 36% was found, so its mutant chains must pair with normal ones and spoil them. A line 1 chain that paired but couldn't bind substrate would spoil normal chains in the same way. The 4% left with two mutant copies suggests that a few line 1 chains can still pair.",
       "sources": [
         "os_bio_3_4"
       ]
