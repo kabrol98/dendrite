@@ -934,7 +934,7 @@
       "id": "4e.q.one_chlorine_one_bromine",
       "topic": "nucleus_of_the_atom",
       "subtopic": "Isotope peaks",
-      "prompt": "About three fourths of chlorine atoms are ³⁵Cl and one fourth are ³⁷Cl. Bromine is about half ⁷⁹Br and half ⁸¹Br. A molecule contains one chlorine atom and one bromine atom. What are the relative heights of its M, M + 2 and M + 4 peaks, in that order?",
+      "prompt": "About three fourths of chlorine atoms are ³⁵Cl and one fourth are ³⁷Cl. Bromine is about half ⁷⁹Br and half ⁸¹Br. In a mass spectrometer, BrCl forms a molecular ion with a single charge. What are the relative heights of its M, M + 2 and M + 4 peaks, in that order?",
       "options": {
         "a": "3 to 4 to 1",
         "b": "1 to 2 to 1",
@@ -970,7 +970,7 @@
       "id": "4e.q.three_barriers_one_source",
       "topic": "nucleus_of_the_atom",
       "subtopic": "Types of radiation",
-      "prompt": "A detector next to a radioactive source reads 1,000 counts per minute. With a sheet of paper in between, it reads 400. With a thin sheet of aluminum instead of the paper, it still reads 400. With a thick block of lead, it reads 30. What does the source give off?",
+      "prompt": "A detector next to a radioactive source reads 1,000 counts per minute. With a sheet of paper in between, it reads 400. With a thin sheet of aluminum instead of the paper, it still reads 400. With a thick block of lead, it reads 30. Any beta particles from this source would pass through the paper but stop in the aluminum. What does the source give off?",
       "options": {
         "a": "Gamma rays only",
         "b": "Alpha and beta particles",
@@ -979,7 +979,7 @@
       },
       "key": "d",
       "hint": "For each barrier, ask what it stops that the one before it didn't.",
-      "explanation": "Paper stops alpha particles, and the count falls by 600, so the source gives off alpha particles. Thin metal also stops beta particles, but the count with aluminum is no lower than with paper, so there are none. What is left passes through paper and aluminum and is mostly stopped by lead, which fits gamma rays. A source of gamma rays alone would hardly be affected by paper.",
+      "explanation": "Paper stops alpha particles, and the count falls by 600, so the source gives off alpha particles. Beta particles of the energy described would get through the paper and stop in the aluminum, but the count with aluminum is no lower than with paper, so there are none. What is left passes through paper and aluminum and is mostly stopped by lead, which fits gamma rays. A source of gamma rays alone would hardly be affected by paper.",
       "sources": [
         "os_chem_21_6"
       ]
@@ -1091,7 +1091,7 @@
       },
       "key": "b",
       "hint": "Which two electrons did the atom lose? How many electrons did it have outside its argon core (18 electrons)?",
-      "explanation": "The two electrons that left were the 4s electrons, so the atom had 5 + 2 = 7 electrons outside the argon core of 18. That makes 25, which is manganese. Vanadium has five electrons outside the core in the neutral atom, but its 2+ ion has only three. Iron would fit if it lost one electron from each subshell, but the 4s electrons leave first.",
+      "explanation": "The ion has 18 + 5 = 23 electrons, so the neutral atom has 23 + 2 = 25. That is manganese, which loses its two 4s electrons and keeps all five 3d electrons. Iron also loses its 4s electrons first, so its 2+ ion still has six 3d electrons. Vanadium has five electrons outside the argon core in the neutral atom, but its 2+ ion has only three.",
       "sources": [
         "os_chem_6_5"
       ]
@@ -1187,19 +1187,19 @@
       ]
     },
     {
-      "id": "4e.q.gas_left_in_the_syringe",
+      "id": "4e.q.oxygen_before_the_spark",
       "topic": "stoichiometry",
       "subtopic": "Limiting reactant",
-      "prompt": "A syringe holds 30 mL of CO and 30 mL of O₂. They react as far as they can by 2CO + O₂ → 2CO₂. Afterward, the gas in the syringe is at the temperature and pressure it had before. What is its volume now?",
+      "prompt": "A strong container holds 75 mL of H₂ and O₂ combined. A spark makes them react as far as they can by 2H₂ + O₂ → 2H₂O. The gas is dried and brought back to its first temperature and pressure, and 15 mL of H₂ is all that remains. What volume of O₂ was there at the start?",
       "options": {
-        "a": "15 mL",
-        "b": "30 mL",
-        "c": "45 mL",
-        "d": "60 mL"
+        "a": "20 mL",
+        "b": "25 mL",
+        "c": "30 mL",
+        "d": "40 mL"
       },
-      "key": "c",
-      "hint": "At the same temperature and pressure, volumes of gas count molecules. Which gas runs out, and is anything left of the other?",
-      "explanation": "The 30 mL of CO needs only 15 mL of O₂, so CO runs out. It forms 30 mL of CO₂, and 15 mL of O₂ is left over, for a total of 45 mL. The value 30 mL counts the product but forgets the leftover oxygen. The volume isn't conserved at 60 mL, because three molecules turn into two.",
+      "key": "a",
+      "hint": "How much of the gas was used up? How do the coefficients divide that volume between the two gases?",
+      "explanation": "Only H₂ is left, so all the O₂ reacted. The gas used up is 75 − 15 = 60 mL. At the same temperature and pressure, volumes of gas count molecules, so two volumes of H₂ react with one of O₂. One third of 60 mL is 20 mL of O₂, and the other 40 mL was H₂. The value 25 mL takes a third of all 75 mL and forgets the H₂ that never reacted. The value 30 mL splits the 60 mL evenly, as if the two gases reacted 1 to 1.",
       "sources": [
         "os_chem_9_2",
         "os_chem_4_4"
