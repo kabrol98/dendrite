@@ -189,7 +189,7 @@ import Testing
         #expect(study.schedule?.isScheduled(card) == false)
         let fact = try #require(card.fact)
         try #require(models.plan.listActions(fact).first { $0.title == "Undo “I was right”" }).run()
-        #expect(study.schedule?.isScheduled(card) == true && study.schedule?.waitingForRetry == [card])
+        #expect(study.schedule?.isScheduled(card) == true && study.schedule?.waitingForRetry(at: study.now()) == [card])
         #expect(try study.store.facts() == study.schedule?.record)
     }
 
@@ -259,7 +259,7 @@ import Testing
     @Test func aShownMoleculeCountsAsAMiss() throws {
         let study = try study(), session = topicSession(study, .find, topicID: groupsTopic)
         session.reveal()
-        #expect(session.result?.isRight == false && session.firstMisses.count == 1 && study.schedule?.waitingForRetry.count == 1)
+        #expect(session.result?.isRight == false && session.firstMisses.count == 1 && study.schedule?.waitingForRetry(at: study.now()).count == 1)
     }
 
     @Test func stoppingTheReviewOffersOnlyItsOwnMisses() throws {

@@ -14,15 +14,16 @@ Passages have 4 to 6 questions, so the number of single questions makes up the e
 | Subject | Rule |
 |---|---|
 | Sections | Bio/Biochem, Chem/Phys or Psych/Soc. Single questions are on topics of the section's own categories, one for each topic as far as possible. |
-| Only new | Takes passages never opened, and questions never shown in any session. None that is hidden or written by ChatGPT. Starting uses them all up. |
+| Only new | Takes passages never opened, and questions never shown in any session. None that is hidden, written by ChatGPT, or waiting in an open tutor session. Starting uses them all up. |
 | How many are left | Shown for each section. The 90 passages make 3 full sections each, or 6 of half length. Opening one passage for practice takes that to 2. The number comes from the real lengths of the passages and the single questions left, and each section is picked so that the others can still be made. When a full one can't be made, the screen offers the half length or says there is none. |
 | Until the end | No hints, answers, tutor or other screens. She can go back, change an answer, flag a question, and open a list of flagged and unanswered ones. |
 | No pause | The clock goes on if she leaves or closes the app, as in the exam. The first screen says so. |
 | Clock | Can be hidden. One warning when 5 minutes are left, even while hidden and over the list of questions. It shows the time left until she closes it. |
 | Time runs out | The section ends with every answer kept. If the app was closed, it ends at the moment the time ran out, and the results open at the next launch. |
 | What counts | Answers count towards topics once, when the section ends. Wrong ones return in study sessions like any other. A question without an answer counts as not right in the results, but not towards its topic. It doesn't return, and isn't offered as new in practice either, since she may have read it. |
-| Top-ups | None starts while a section is open, and its questions are never sent to ChatGPT. |
+| ChatGPT | Nothing is sent while a section is open. No top-up, tutor session or check of a drawing starts. One under way stops before its next request: a top-up is tried again later, and a tutor session continues when she returns to it. The section's questions are never sent. |
 | Results | Right out of the total, time for each passage, by passage or single question, by topic, then each question with its explanation. Past sections stay open to review. |
+| Reviewing later | Opening a question shows its answer, so it follows the [rule of passages](009-passages.md#rules): it waits until the next day, and a right answer before then counts for nothing. |
 | Why she missed it | The reasons of the exam mistake log. Saved with the section, not in that log, so a miss never counts twice. |
 | No score | The results say that these questions haven't been matched to the exam's scale, so a score would be a guess. |
 

@@ -408,7 +408,7 @@ import UIKit
         try answer(model, right: false)
         let missed = try #require(model.item)
         model.end()
-        #expect(model.comingBack?.count == 1 && model.comesBack(missed) && !model.isBackNow)
+        #expect(model.comingBack?.count == 1 && model.comesBack(missed) && model.comingBack?.now == 0)
         model.closeResults()
         clock.advance(days: 1)
         practice.refresh()

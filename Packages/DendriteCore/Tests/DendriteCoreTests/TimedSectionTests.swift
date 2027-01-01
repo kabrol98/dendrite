@@ -32,6 +32,12 @@ private struct Dice: RandomNumberGenerator {
 
     // MARK: Making a section
 
+    @Test func whatIsSetAsideIsNotTaken() {
+        let bank = QuestionBank(BankSnapshot(questions: Self.shipped.questions)), all = pool(.bioBiochem).questions.map(\.id)
+        let left = SectionPool(.bioBiochem, passages: Self.shipped.passages, record: PassageRecord(), bank: bank, syllabus: Self.shipped.syllabus, taken: [all[0], all[1]])
+        #expect(left.questions.map(\.id) == Array(all.dropFirst(2)))
+    }
+
     /// On everything that ships, until nothing is left.
     @Test(arguments: [ExamSection.bioBiochem, .chemPhys, .psychSoc], SectionLength.allCases) func everySectionHasItsExactNumberAndNothingTwice(_ section: ExamSection, _ length: SectionLength) throws {
         var record = PassageRecord(), dice = Dice(state: 7), seen: Set<String> = [], made = 0

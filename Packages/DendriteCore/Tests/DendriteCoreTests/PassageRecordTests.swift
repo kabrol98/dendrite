@@ -101,7 +101,7 @@ func fillPassages(_ store: some StudyStore) throws {
         let bank = bank(record, own), practice = session("s1", topic: "enzymes", .five, at: noon(4, 20))
         #expect(bank.standing("enzymes", at: noon(4, 20)) == .init(waiting: 1) && bank.next(in: practice, at: noon(4, 20)) == .nothingLeft)
         #expect(bank.reviews(at: noon(30)).map(\.question.id) == ["b"] && bank.record.uses.map(\.questionID) == ["b"])
-        #expect(bank.unsettled.map(\.id) == ["b"])
+        #expect(bank.unsettled.map(\.id) == ["b"] && bank.unused.isEmpty)
     }
 
     /// The iPad's date was moved back between the section and the review.
@@ -165,6 +165,23 @@ func fillPassages(_ store: some StudyStore) throws {
         // A miss before it in the same list does not count as the latest.
         record.uses[2].optionID = "b"
         #expect(bank(record).reviews(at: noon(6)).first?.last.sessionID == "s1")
+    }
+
+    /// The next day she reads the passage again, answers the question, and then does so a day later.
+    @Test func aRightAnswerAfterSeeingItThatDaySettlesNothing() {
+        var discussed = Discussions(), record = answered("b")
+        discussed.add([q[0]], at: noon(5))
+        func bank() -> QuestionBank { QuestionBank(BankSnapshot().including([passage()], record), discussed: discussed) }
+        #expect(bank().reviews(at: noon(5, 1)).map(\.daysAway) == [1])
+        record.uses.append(use("s1", q[0], "a", noon(5, 2)))
+        #expect(bank().reviews(at: noon(5, 3)).map(\.daysAway) == [1] && bank().reviews(at: noon(6)).map(\.daysAway) == [0] && bank().answeredRight { _ in true }.isEmpty)
+        record.uses.append(use("s2", q[0], "a", noon(6)))
+        #expect(bank().reviews(at: noon(7)).isEmpty && bank().answeredRight { _ in true } == [q[0]])
+        // A passage repeated on the day it was answered gives its answers away too.
+        record = answered("b")
+        record.sessions.append(PassageSession(id: "p2", kind: .practice, section: "BB", started: noon(4, 10)))
+        record.uses.append(use("p2", q[0], "a", noon(4, 11)))
+        #expect(self.bank(record).reviews(at: noon(5)).map(\.question.id) == [q[0]])
     }
 
     @Test func aTimedSectionCountsOnceItHasEnded() {

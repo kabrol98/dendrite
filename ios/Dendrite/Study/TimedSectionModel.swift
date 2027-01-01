@@ -62,8 +62,8 @@ final class TimedSectionModel {
     private var clock: SectionClock?
     /// The one warning is showing.
     private(set) var isWarning = false
-    /// Misses of the section in the results that still come back.
-    private var returning: [String: QuestionUse] = [:]
+    /// Misses of the section in the results that still come back, and from which day.
+    private var returning: [String: LocalDay] = [:]
     /// Ended sections, newest first. Worked out once for each change.
     private(set) var past: [Past] = []
     /// Everything that ships with the app, by ID.
@@ -120,8 +120,10 @@ final class TimedSectionModel {
 
     private func recount() {
         guard let starter = study.starter else { return }
+        // She may be looking at the new questions of a tutor session.
+        let place: GapSession.Place? = study.load(GapSession.key), taken = Set(place?.questions ?? [])
         pools = Dictionary(uniqueKeysWithValues: Self.sections.map {
-            ($0, SectionPool($0, passages: starter.passages, record: record, bank: practice.bank, syllabus: starter.syllabus))
+            ($0, SectionPool($0, passages: starter.passages, record: record, bank: practice.bank, syllabus: starter.syllabus, taken: taken))
         })
     }
 
@@ -321,11 +323,11 @@ final class TimedSectionModel {
     }
 
     /// Wrong answers return like any other, until one is right. A question without an answer does not, since nothing is known about it.
-    var comingBack: (count: Int, from: LocalDay)? {
-        returning.values.map(\.used).max { $0.millisecondsSince1970 < $1.millisecondsSince1970 }.map { (returning.count, $0.localDay.adding(days: 1)) }
+    /// `now` is how many can be asked today, and `from` the day all of them can.
+    var comingBack: (count: Int, now: Int, from: LocalDay)? {
+        let today = study.now().localDay
+        return returning.values.max().map { (returning.count, returning.values.count { $0 <= today }, $0) }
     }
-    /// The day has come, or passed.
-    var isBackNow: Bool { comingBack.map { $0.from <= study.now().localDay } == true }
     /// A wrong answer not made up for since.
     func comesBack(_ item: Item) -> Bool { returning[item.id] != nil }
 
@@ -342,7 +344,13 @@ final class TimedSectionModel {
     }
 
     var reviewed: Item? { items.first { $0.id == reviewedID } }
-    func review(_ item: Item?) { (reviewedID, notice) = (item?.id, nil) }
+    /// Shows the answer, so a right one later today proves nothing, and the question waits until tomorrow.
+    func review(_ item: Item?) {
+        (reviewedID, notice) = (item?.id, nil)
+        guard screen == .results, let item else { return }
+        practice.showedAnswers([item.id])
+        findReturning()
+    }
 
     /// Choosing the same reason again takes it back.
     func setReason(_ reason: MistakeReason, _ item: Item) {
@@ -379,9 +387,13 @@ final class TimedSectionModel {
         items = shown.enumerated().map { Item(number: $0 + 1, content: $1.content, topicID: $1.topicID, passage: $1.passage) }
         uses = Dictionary(used.map { ($0.questionID, $0) }) { _, last in last }
         marks = Dictionary(record.marks.filter { $0.sessionID == session.id }.map { ($0.questionID, $0) }) { _, last in last }
-        guard session.ended != nil else { returning = [:]; return }
-        let missed = Set(items.filter { isAnswered($0) && !isRight($0) }.map(\.id))
-        returning = Dictionary(practice.bank.reviews(at: study.now()).filter { !$0.isCheck && missed.contains($0.question.id) }.map { ($0.question.id, $0.last) }) { first, _ in first }
+        findReturning()
+    }
+
+    private func findReturning() {
+        guard session?.ended != nil else { returning = [:]; return }
+        let missed = Set(items.filter { isAnswered($0) && !isRight($0) }.map(\.id)), now = study.now()
+        returning = Dictionary(practice.bank.reviews(at: now).filter { !$0.isCheck && missed.contains($0.question.id) }.map { ($0.question.id, now.localDay.adding(days: $0.daysAway)) }) { first, _ in first }
     }
 
     /// Changes what is shown only after the store has it. Data that was erased or replaced is never written to.

@@ -152,6 +152,25 @@ import UIKit
         #expect(harness.provider.requests.count > before && s.added > 0)
     }
 
+    /// One that is under way when a section opens stops before its next request.
+    @Test func aBatchStopsWhenATimedSectionOpens() async throws {
+        let s = try await launch(), held = try #require(s.transcription.last)
+        try use(s)
+        let timed = PassageSession(id: "t", kind: .timed, section: "BB", limitMilliseconds: 60_000, started: clock.now)
+        harness.provider.respond = { request in
+            if request.url!.path().hasSuffix("/responses") {
+                try? s.study.store.startPassages(timed, reserving: timed.reserve([], questionIDs: [held.id]))
+                s.practice.reload()
+            }
+            return nil
+        }
+        s.topUps.setOn(true)
+        await s.topUps.task?.value
+        #expect(s.practice.isInTimedSection && sent == 1 && s.added == 0)
+        await #expect(throws: Failure(.app, .busy)) { try await s.account.reply(to: ChatPrompt(instructions: "", turns: [.init(isStudent: true, text: "Why?")], jpeg: nil)) { _ in } }
+        #expect(sent == 1)
+    }
+
     @Test func signingInWithoutPlanUseSendsNothing() async throws {
         harness.browser.action = .decide(.withoutPlan)
         let s = try await launch()

@@ -17,13 +17,13 @@ public struct SectionPool: Sendable {
     public let passages: [Passage]
     public let questions: [BankQuestion]
 
-    /// Only questions that ship with the app, since those were checked by more than one model.
-    public init(_ section: ExamSection, passages: [Passage], record: PassageRecord, bank: QuestionBank, syllabus: Syllabus) {
+    /// Only questions that ship with the app, since those were checked by more than one model. `taken` are set aside for something else.
+    public init(_ section: ExamSection, passages: [Passage], record: PassageRecord, bank: QuestionBank, syllabus: Syllabus, taken: Set<String> = []) {
         self.passages = record.unused(passages, section: section.rawValue).filter { $0.questions.allSatisfy { bank.record.flags[$0.id] == nil } }
         let categories = Set(syllabus.categories.filter { $0.section == section.rawValue }.map(\.id))
         let topics = Set(syllabus.topics.filter { categories.contains($0.categoryID) }.map(\.id))
         // One that was only shown may still be on screen in an open study session.
-        let used = bank.record.unreadableUses.values.reduce(into: record.usedQuestionIDs.union(bank.record.uses.map(\.questionID))) { $0.formUnion($1) }
+        let used = bank.record.unreadableUses.values.reduce(into: record.usedQuestionIDs.union(bank.record.uses.map(\.questionID)).union(taken)) { $0.formUnion($1) }
         questions = bank.questions.filter { $0.origin == .starter && $0.passageID == nil && topics.contains($0.topicID) && !used.contains($0.id) }
     }
 

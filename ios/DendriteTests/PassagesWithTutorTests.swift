@@ -1,0 +1,321 @@
+import DendriteCore
+import DendriteStoreSQLite
+import Foundation
+import Testing
+@testable import Dendrite
+
+/// Answers like the demo, and keeps what was sent. `during` runs while a request is on its way.
+@MainActor private final class Listener: TutorService {
+    private(set) var prompts: [ChatPrompt] = []
+    var during: () throws -> Void = {}
+    func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws {
+        prompts.append(chat)
+        try during()
+        onText(String(decoding: MockProvider.json(MockProvider.goodGapReply(try #require(chat.format?.name))!), as: UTF8.self))
+    }
+}
+
+/// What passages and timed sections must keep from a tutor session and the other way round, on the passages that ship and five sums for each topic.
+@MainActor final class PassagesWithTutorTests {
+    private static let starter: StarterBank = {
+        var starter = try! StarterBank.fullDemo()
+        starter.addShippedPassages()
+        return starter
+    }()
+    private let clock = StudyClock()
+    private let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
+    private let tutor = Listener()
+
+    init() throws { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
+    deinit { try? FileManager.default.removeItem(at: folder) }
+
+    private struct Screens { let study: StudyModel, models: ScreenModels, gaps: GapModel; @MainActor var practice: PracticeModel { models.practice } }
+
+    /// Opening the same name again is a relaunch.
+    private func launch(_ name: String = "live") throws -> Screens {
+        screens(try StudyModel(
+            store: SQLiteStudyStore(path: folder.appending(path: name + ".sqlite").path(percentEncoded: false)), deck: StudyModel.bundledDeck(), starter: Self.starter, now: { [clock] in clock.now }))
+    }
+    private func screens(_ study: StudyModel) -> Screens {
+        let models = ScreenModels(study: study, account: Harness().app())
+        return Screens(study: study, models: models, gaps: GapModel(study: study, practice: models.practice, strengths: models.strengths, guided: models.guided, service: tutor))
+    }
+
+    /// The topic with most questions in passages, and those questions.
+    private func onPassages() throws -> (topic: String, questions: [Passage.Question]) {
+        let all = Dictionary(grouping: Self.starter.passages.flatMap(\.questions), by: \.topicID)
+        let most = try #require(all.max { ($0.value.count, $0.key) < ($1.value.count, $1.key) })
+        try #require(most.value.count >= 6)
+        return (most.key, most.value)
+    }
+    private func wrong(_ content: SessionQuestion) -> String { content.options.first { $0.id != content.keyID }!.id }
+
+    /// A finished passage session with these questions answered wrong.
+    private func miss(_ s: Screens, _ questions: some Collection<Passage.Question>) throws {
+        var session = PassageSession(id: UUID().uuidString, kind: .practice, section: "BB", started: clock.now)
+        try s.study.store.startPassages(session, reserving: session.reserve([], questionIDs: questions.map(\.id)))
+        for question in questions {
+            try s.study.store.savePassages(session, use: QuestionUse(sessionID: session.id, questionID: question.id, optionID: wrong(question.content), used: clock.now), hiding: nil)
+        }
+        session.ended = clock.now
+        try s.study.store.savePassages(session, use: nil, hiding: nil)
+        s.practice.reload()
+    }
+
+    private func answer(_ s: Screens, _ topic: String, _ answers: [Bool]) throws {
+        s.practice.start(topic, .freestyle)
+        for isRight in answers {
+            let content = try #require(s.practice.question).content
+            s.practice.answer(isRight ? content.keyID : wrong(content))
+            s.practice.next()
+        }
+        s.practice.finish()
+        s.practice.closeReport()
+        clock.advance(minutes: 5)
+    }
+
+    /// Opens a timed section on these single questions.
+    private func section(_ s: Screens, _ ids: [String]) throws -> PassageSession {
+        let session = PassageSession(id: UUID().uuidString, kind: .timed, section: "BB", limitMilliseconds: 60_000, started: clock.now)
+        try s.study.store.startPassages(session, reserving: session.reserve([], questionIDs: ids))
+        s.practice.reload()
+        return session
+    }
+    private func end(_ s: Screens, _ session: PassageSession) throws {
+        var session = session
+        session.ended = clock.now
+        try s.study.store.savePassages(session, use: nil, hiding: nil)
+        s.practice.reload()
+    }
+
+    // MARK: What a tutor session goes over
+
+    @Test func aTopicMissedOnlyOnPassagesIsNotOffered() throws {
+        let s = try launch(), (topic, questions) = try onPassages()
+        try miss(s, questions.prefix(5))
+        #expect(s.gaps.standing(topic)?.strength == .needsWork && s.gaps.standing(topic)?.questions == Tally(correct: 0, total: 5), "they still count for the label")
+        #expect(s.gaps.offer(on: topic) == nil && s.gaps.suggestion == nil && s.gaps.material(topic) == nil)
+        clock.advance(days: 1)
+        #expect(s.gaps.offer(on: topic) == nil, "nor once they are due")
+    }
+
+    @Test func passageQuestionsAreLeftOutAndTheCountsSaySo() async throws {
+        let s = try launch(), (topic, questions) = try onPassages()
+        try miss(s, questions.prefix(4))
+        try answer(s, topic, [true, false, false])
+        let offer = try #require(s.gaps.offer(on: topic)), material = try #require(s.gaps.material(topic))
+        #expect(material.missed.count == 2 && material.count == "2 questions" && material.missed.allSatisfy { Passage.id(ofQuestion: $0.id) == nil })
+        #expect(offer.evidence == "1 of 7 questions right, without help. 4 missed on science passages come back in study sessions instead, with the passage.")
+        #expect(offer.newQuestions == 2 && s.gaps.newCount(topic) == 2)
+        #expect(s.gaps.start(material, .tutor))
+        let session = try #require(s.gaps.session)
+        session.opened()
+        await session.task?.value
+        let sent = GapSharedSheet.exact(try #require(tutor.prompts.first))
+        #expect(tutor.prompts.count == 1 && questions.allSatisfy { !sent.contains($0.content.prompt) })
+        session.goOverAlone()
+        while session.place.step == .review { session.nextItem() }
+        #expect(session.run?.ids.count == 2 && session.run?.ids.allSatisfy { Passage.id(ofQuestion: $0) == nil } == true)
+        #expect(session.comingBack.tomorrow == 2)
+    }
+
+    // MARK: New questions
+
+    @Test func newQuestionsAreNeverFromATimedSection() throws {
+        let s = try launch(), topic = "enzymes", ids = s.practice.bank.questions.filter { $0.topicID == topic }.map(\.id)
+        let open = try section(s, [ids[0], ids[1]])
+        #expect(Set(s.gaps.newQuestions(on: topic, after: [], count: 5)) == Set(ids[2...]) && s.gaps.newCount(topic) == 3)
+        try end(s, open)
+        #expect(Set(s.gaps.newQuestions(on: topic, after: [], count: 5)) == Set(ids[2...]), "she may have read them")
+        #expect(Set(try launch().gaps.newQuestions(on: topic, after: [], count: 5)) == Set(ids[2...]))
+    }
+
+    /// Hidden before its passage was answered, and brought back.
+    @Test func newQuestionsAreNeverFromAPassage() throws {
+        let s = try launch(), (topic, questions) = try onPassages()
+        try s.study.store.setFlag(questions[0].id, clock.now)
+        s.practice.reload()
+        s.practice.bringBack(questions[0].id)
+        #expect(s.gaps.newQuestions(on: topic, after: [], count: 9).count == 5)
+    }
+
+    @Test func aSectionLeavesTheNewQuestionsOfAnOpenTutorSession() throws {
+        let s = try launch()
+        try answer(s, "enzymes", [false, false, false, false])
+        let missed = try #require(s.practice.bank.reviews(at: clock.now).first).question, last = try #require(s.practice.bank.unused.first { $0.topicID == "enzymes" })
+        // Four answers are too few for an offer, so this makes the material itself.
+        let item = try #require(MissedItems(study: s.study, bank: s.practice.bank, lessons: [], ideas: []).item(.question(missed.id)))
+        #expect(s.gaps.start(GapMaterial(topicID: "enzymes", topic: "Enzymes", missed: [item], examReasons: [], lesson: nil), .alone))
+        s.gaps.session?.startQuestions()
+        #expect(s.gaps.session?.run?.ids == [last.id])
+        // With only 15 others left, a section would almost surely need it.
+        let rest = s.practice.bank.unused.filter { $0.id != last.id && $0.id.hasPrefix("10") == false && "123".contains($0.id.first!) }.dropFirst(15)
+        let used = PracticeSession(id: "used", topicID: PracticeSession.allTopics, length: .freestyle, started: clock.now, ended: clock.now)
+        for question in rest { try s.study.store.saveSession(used, use: QuestionUse(sessionID: used.id, questionID: question.id, optionID: question.content.keyID, used: clock.now), hiding: nil) }
+        s.practice.reload()
+        let timed = TimedSectionModel(practice: s.practice)
+        timed.appeared()
+        timed.choose(.bioBiochem)
+        #expect(timed.left(.bioBiochem, .full) == 1)
+        timed.start()
+        #expect(timed.screen == .running && timed.items.count == 59 && !timed.items.contains { $0.id == last.id })
+        timed.end()
+        s.gaps.session?.opened()
+        #expect(s.gaps.session?.run?.question?.id == last.id, "it goes on with the same one")
+    }
+
+    // MARK: While a section is open
+
+    @Test func anOpenTutorSessionWaitsForTheSectionAndThenContinues() async throws {
+        let s = try launch(), topic = "enzymes"
+        try answer(s, topic, [false, false, false, false, false])
+        let material = try #require(s.gaps.material(topic))
+        #expect(s.gaps.start(material, .tutor))
+        let session = try #require(s.gaps.session), held = try #require(s.practice.bank.unused.first { $0.topicID == "protein_structure" })
+        session.opened()
+        await session.task?.value
+        #expect(tutor.prompts.count == 1 && session.place.opening != nil)
+        // A section opens before her answer goes out.
+        session.answer("I guessed")
+        let open = try section(s, [held.id])
+        await session.task?.value
+        #expect(tutor.prompts.count == 1 && session.pendingText == "I guessed" && !session.isWaiting && session.trouble == nil)
+        session.tryAgain()
+        session.opened()
+        await session.task?.value
+        #expect(tutor.prompts.count == 1 && !s.gaps.start(material, .tutor) && s.gaps.session === session, "nor can another one start")
+        try end(s, open)
+        session.opened()
+        await session.task?.value
+        #expect(tutor.prompts.count == 2 && session.place.guess != nil && session.place.said == "I guessed")
+        session.opened()
+        await session.task?.value
+        #expect(tutor.prompts.count == 2, "only once")
+    }
+
+    /// The app's own check right before sending, which the request can reach after a slow sign-in.
+    @Test func whatTheAppHoldsBackIsSentAfterwards() async throws {
+        let s = try launch(), held = try #require(s.practice.bank.unused.first { $0.topicID == "protein_structure" })
+        try answer(s, "enzymes", [false, false, false, false, false])
+        #expect(s.gaps.start(try #require(s.gaps.material("enzymes")), .tutor))
+        let session = try #require(s.gaps.session)
+        var open: PassageSession?
+        tutor.during = { [self] in open = try section(s, [held.id]); throw Failure(.app, .busy) }
+        session.opened()
+        await session.task?.value
+        #expect(session.isStuck && session.trouble == nil)
+        tutor.during = {}
+        try end(s, try #require(open))
+        session.opened()
+        await session.task?.value
+        #expect(session.place.opening != nil && tutor.prompts.count == 2)
+    }
+
+    // MARK: Seeing an answer again
+
+    /// A section with one answer wrong, left closed for some days.
+    private func missedInASection(_ s: Screens) throws -> (timed: TimedSectionModel, missed: TimedSectionModel.Item) {
+        let timed = TimedSectionModel(practice: s.practice)
+        timed.appeared()
+        timed.choose(.bioBiochem)
+        timed.start()
+        let missed = try #require(timed.item)
+        timed.pick(wrong(missed.content))
+        timed.end()
+        timed.review(missed)
+        #expect(s.study.discussed == Discussions(), "answered today, so nothing more to note")
+        timed.closeResults()
+        clock.advance(days: 3)
+        s.practice.refresh()
+        return (timed, missed)
+    }
+
+    @Test func reviewingASectionHoldsTheQuestionBackUntilTomorrow() throws {
+        let s = try launch(), (timed, missed) = try missedInASection(s), before = s.gaps.standing(missed.topicID)?.questions
+        #expect(s.practice.dueCount == 1)
+        // A study session is asking it while she looks it up.
+        s.practice.startReview()
+        #expect(s.practice.question?.id == missed.id)
+        timed.appeared()
+        timed.open(try #require(timed.past.first).session)
+        #expect(timed.comingBack?.now == 1)
+        timed.review(missed)
+        #expect(timed.comesBack(missed) && timed.comingBack?.now == 0 && timed.comingBack?.from == clock.now.localDay.adding(days: 1))
+        s.practice.answer(missed.content.keyID)
+        s.practice.finish()
+        #expect(s.practice.report?.items.map(\.result) == [.seen] && s.practice.report?.review == Tally(correct: 0, total: 1))
+        for screens in [s, try launch()] {
+            let bank = screens.practice.bank
+            #expect(bank.reviews(at: clock.now).map(\.daysAway) == [1] && bank.answeredRight { _ in true }.isEmpty && screens.gaps.standing(missed.topicID)?.questions == before)
+            #expect(screens.study.goalRecord().bank?.reviews(at: clock.now).map(\.daysAway) == [1])
+        }
+        s.practice.closeReport()
+        clock.advance(days: 1)
+        s.practice.startReview()
+        s.practice.answer(missed.content.keyID)
+        s.practice.finish()
+        #expect(s.practice.bank.reviews(at: clock.now).isEmpty && s.gaps.standing(missed.topicID)?.questions.correct == (before?.correct ?? 0) + 1, "the next day it counts")
+    }
+
+    @Test func aPassageReadAgainHoldsItsQuestionsBack() throws {
+        let s = try launch(), passages = s.models.passages
+        passages.start()
+        let first = try #require(passages.question)
+        passages.pick(wrong(first.content))
+        passages.check()
+        #expect(s.study.discussed == Discussions())
+        clock.advance(days: 1)
+        s.practice.refresh()
+        #expect(s.practice.dueCount == 1)
+        // The passage is still open at the explanation.
+        let later = try launch()
+        later.models.passages.appeared()
+        #expect(later.practice.dueCount == 0 && later.study.discussed.last(first.id)?.localDay == clock.now.localDay)
+        later.models.passages.finish()
+        #expect(later.models.passages.comingBack?.count == 1 && later.models.passages.comingBack?.from == clock.now.localDay.adding(days: 1))
+        clock.advance(days: 1)
+        later.practice.refresh()
+        #expect(later.practice.dueCount == 1)
+    }
+
+    // MARK: Backups and erasing
+
+    @Test func aBackupKeepsWhatSheSawAndBothOpenSessions() async throws {
+        let old = try launch("old"), (timed, missed) = try missedInASection(old)
+        let topic = try #require(["enzymes", "protein_structure"].first { id in id != missed.topicID && old.practice.bank.unused.count { $0.topicID == id } == 5 } )
+        try answer(old, topic, [false, false, false, false, false])
+        timed.appeared()
+        timed.open(try #require(timed.past.first).session)
+        timed.review(missed)
+        #expect(old.gaps.start(try #require(old.gaps.material(topic)), .alone))
+        let held = try #require(old.practice.bank.unused.first { $0.topicID != topic })
+        _ = try section(old, [held.id])
+        let file = folder.appending(path: "file.dendritebackup")
+        try (old.study.store as! SQLiteStudyStore).writeBackup(to: file)
+
+        let study = try launch("new").study, backup = BackupModel(study: study, folder: folder.appending(path: "work"))
+        await backup.open(.success(file))
+        backup.restore()
+        let new = screens(study)
+        #expect(backup.notice == nil && study.discussed == old.study.discussed && new.practice.isInTimedSection && new.gaps.open != nil)
+        #expect(new.practice.bank.reviews(at: clock.now).first { $0.question.id == missed.id }?.daysAway == 1)
+        #expect(!new.gaps.newQuestions(on: held.topicID, after: [], count: 9).contains(held.id))
+        study.eraseEverything()
+        let empty = screens(study)
+        #expect(study.discussed == Discussions() && !empty.practice.isInTimedSection && empty.gaps.open == nil)
+    }
+
+    @Test func sharedLabelsLeaveOutTheSameAnswersAsProgress() async throws {
+        let s = try launch(), (timed, missed) = try missedInASection(s)
+        s.practice.startReview()
+        timed.appeared()
+        timed.open(try #require(timed.past.first).session)
+        timed.review(missed)
+        s.practice.answer(missed.content.keyID)
+        s.practice.finish()
+        let share = s.models.share()
+        await share.load()
+        let topic = try #require(share.progress?.topics.first { $0.id == missed.topicID })
+        #expect(topic.questionsRight == 0 && topic.questionsAnswered == 1 && share.progress?.questionsDue == 0)
+    }
+}

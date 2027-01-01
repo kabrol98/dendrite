@@ -54,6 +54,12 @@ public struct PracticeSession: Hashable, Identifiable, Sendable {
         (self.activeMilliseconds, self.started, self.ended) = (activeMilliseconds, started, ended)
     }
 
+    /// Starts the ID of the new questions that end a session on the student's gaps. It is stored, so never change it.
+    static let gapPrefix = "gaps."
+    public static func newGapID(_ unique: String) -> String { gapPrefix + unique }
+    /// Every question answered right the first time in one of these comes back once, a week later.
+    var isOnGaps: Bool { id.hasPrefix(Self.gapPrefix) }
+
     /// Asks the missed questions of every topic, and nothing new.
     public var coversAllTopics: Bool { topicID == Self.allTopics }
 
@@ -176,17 +182,35 @@ public struct QuestionBank: Sendable {
     private let spent: [String: [QuestionUse]]
     /// Questions that come back after a right answer. One that has come back keeps its place, so no other takes it.
     private let checked: Set<String>
+    private let discussed: Discussions
+    /// Answers given on a day when she had seen the right one already.
+    private let afterSeeing: Set<QuestionUse>
 
-    public init(_ record: BankSnapshot) {
-        self.record = record
+    /// A missed question that was `discussed` waits until the day after that, and a right answer before then doesn't settle it.
+    public init(_ record: BankSnapshot, discussed: Discussions = Discussions()) {
+        (self.record, self.discussed) = (record, discussed)
         questions = record.questions.filter { !$0.isRetired && record.flags[$0.id] == nil }
         counts = questions.reduce(into: [:]) { if $1.passageID == nil { $0[$1.topicID, default: 0] += 1 } }
         byID = Dictionary(questions.map { ($0.id, $0) }) { first, _ in first }
-        let spent = Dictionary(grouping: record.uses.filter(\.isSpent), by: \.questionID)
+        let given = Dictionary(grouping: record.uses.filter(\.isSpent), by: \.questionID), byID = byID
+        let afterSeeing = Set(given.values.flatMap { uses in
+            uses.enumerated().filter { index, use in
+                // The answer to an earlier question is shown with its result. This is the rule of `TopicStrengths`.
+                index > 0 && use.used.days(since: uses[index - 1].used) == 0 || discussed.last(use.questionID, upTo: use.used).map { use.used.days(since: $0) < 1 } ?? false
+            }.map(\.element)
+        })
+        self.afterSeeing = afterSeeing
+        // The first answer uses a question up whatever she had seen.
+        let spent = given.mapValues { uses in
+            uses.enumerated().filter { index, use in index == 0 || !afterSeeing.contains(use) || byID[use.questionID].map { !Self.isRight(use, $0) } ?? true }.map(\.element)
+        }
         self.spent = spent
         // Passage questions come back only when missed.
         let right = questions.filter { $0.passageID == nil }.compactMap { question in spent[question.id]?.first.flatMap { Self.isRight($0, question) ? (question: question, at: $0.used.millisecondsSince1970) : nil } }
-        checked = Set(Dictionary(grouping: right, by: \.question.topicID).values.flatMap { right in
+        // The ones from a session on her gaps are extra, and take no other question's place.
+        let gaps = Set(record.sessions.filter(\.isOnGaps).map(\.id))
+        let isExtra = { (id: String) in spent[id]?.first.map { gaps.contains($0.sessionID) } ?? false }
+        checked = Set(right.map(\.question.id).filter(isExtra)).union(Dictionary(grouping: right.filter { !isExtra($0.question.id) }, by: \.question.topicID).values.flatMap { right in
             right.sorted { ($0.at, $0.question.id) < ($1.at, $1.question.id) }.prefix(Self.checksPerTopic).map(\.question.id)
         })
     }
@@ -218,9 +242,9 @@ public struct QuestionBank: Sendable {
             var standing = standings[question.topicID] ?? Standing()
             switch status(question) {
             case .unused: standing.unused += 1
-            case .missed(let use): if Self.daysAway(use, isCheck: false, at: now) == 0 { standing.due += 1 } else { standing.waiting += 1 }
+            case .missed(let use): if daysAway(use, isCheck: false, at: now) == 0 { standing.due += 1 } else { standing.waiting += 1 }
             // One still to come is not work left over from a miss.
-            case .check(let use): if Self.daysAway(use, isCheck: true, at: now) == 0 { standing.due += 1 }
+            case .check(let use): if daysAway(use, isCheck: true, at: now) == 0 { standing.due += 1 }
             case .done: break
             }
             standings[question.topicID] = standing
@@ -232,8 +256,8 @@ public struct QuestionBank: Sendable {
     public func reviews(at now: StudyMoment) -> [Review] {
         questions.compactMap { question in
             switch status(question) {
-            case .missed(let use): Review(question: question, last: use, isCheck: false, daysAway: Self.daysAway(use, isCheck: false, at: now))
-            case .check(let use): Review(question: question, last: use, isCheck: true, daysAway: Self.daysAway(use, isCheck: true, at: now))
+            case .missed(let use): Review(question: question, last: use, isCheck: false, daysAway: daysAway(use, isCheck: false, at: now))
+            case .check(let use): Review(question: question, last: use, isCheck: true, daysAway: daysAway(use, isCheck: true, at: now))
             case .unused, .done: nil
             }
         }
@@ -250,13 +274,16 @@ public struct QuestionBank: Sendable {
     public var unsettled: [BankQuestion] { questions.filter { switch status($0) { case .unused, .missed: true; case .check, .done: false } } }
     var unsettledTopics: Set<String> { Set(unsettled.map(\.topicID)) }
 
+    /// Questions never used, which an ordinary session or a tutor session may ask. Not those of passages, nor any that was in a timed section.
+    public var unused: [BankQuestion] { questions.filter { if case .unused = status($0) { true } else { false } } }
+
     /// Questions used up at such a moment, by an answer or an opened hint.
     public func used(where counts: (StudyMoment) -> Bool) -> Set<String> { Set(record.uses.filter { $0.isSpent && counts($0.used) }.map(\.questionID)) }
 
-    /// Questions answered right without a hint at such a moment, by today's key. One hidden or withdrawn since then still counts.
+    /// Questions answered right without a hint at such a moment, and not after seeing the answer that day, by today's key. One hidden or withdrawn since then still counts.
     public func answeredRight(where counts: (StudyMoment) -> Bool) -> Set<String> {
         let keys = Dictionary(record.questions.map { ($0.id, $0.content.keyID) }) { first, _ in first }
-        return Set(record.uses.filter { !$0.wasHinted && $0.optionID != nil && $0.optionID == keys[$0.questionID] && counts($0.used) }.map(\.questionID))
+        return Set(record.uses.filter { !$0.wasHinted && $0.optionID != nil && $0.optionID == keys[$0.questionID] && !afterSeeing.contains($0) && counts($0.used) }.map(\.questionID))
     }
 
     public func next(in session: PracticeSession, at now: StudyMoment) -> Next {
@@ -267,8 +294,8 @@ public struct QuestionBank: Sendable {
         for question in questions where (session.coversAllTopics || question.topicID == session.topicID) && !shown.contains(question.id) {
             switch status(question) {
             case .unused: unused.append(question)
-            case .missed(let use): if Self.daysAway(use, isCheck: false, at: now) == 0 { due.append((question, false, use.used.millisecondsSince1970)) }
-            case .check(let use): if Self.daysAway(use, isCheck: true, at: now) == 0 { due.append((question, true, use.used.millisecondsSince1970)) }
+            case .missed(let use): if daysAway(use, isCheck: false, at: now) == 0 { due.append((question, false, use.used.millisecondsSince1970)) }
+            case .check(let use): if daysAway(use, isCheck: true, at: now) == 0 { due.append((question, true, use.used.millisecondsSince1970)) }
             case .done: break
             }
         }
@@ -291,9 +318,12 @@ public struct QuestionBank: Sendable {
     private static func isRight(_ use: QuestionUse, _ question: BankQuestion) -> Bool { use.optionID == question.content.keyID && !use.wasHinted }
 
     /// A negative count means the clock was ahead at the time. Waiting could take months, so it can come back now.
-    private static func daysAway(_ use: QuestionUse, isCheck: Bool, at now: StudyMoment) -> Int {
-        let days = now.days(since: use.used)
-        return days < 0 ? 0 : max(0, (isCheck ? daysToCheck : 1) - days)
+    private func daysAway(_ use: QuestionUse, isCheck: Bool, at now: StudyMoment) -> Int {
+        func left(_ wait: Int, since moment: StudyMoment) -> Int {
+            let days = now.days(since: moment)
+            return days < 0 ? 0 : max(0, wait - days)
+        }
+        return max(left(isCheck ? Self.daysToCheck : 1, since: use.used), discussed.last(use.questionID).map { left(1, since: $0) } ?? 0)
     }
 
     /// Whether this use is the first time the question was answered or its hint opened.
@@ -308,7 +338,7 @@ public struct QuestionBank: Sendable {
     public func report(on session: PracticeSession) -> SessionReport {
         let items = record.uses.compactMap { use -> SessionReport.Item? in
             guard use.sessionID == session.id, let optionID = use.optionID, let question = byID[use.questionID] else { return nil }
-            let result: SessionReport.Result = optionID != question.content.keyID ? .wrong : use.wasHinted ? .helped : .right
+            let result: SessionReport.Result = optionID != question.content.keyID ? .wrong : use.wasHinted ? .helped : afterSeeing.contains(use) ? .seen : .right
             return SessionReport.Item(question: question, optionID: optionID, result: result, isNew: isNew(use), answered: use.used)
         }
         return SessionReport(
@@ -319,7 +349,11 @@ public struct QuestionBank: Sendable {
 
 /// How one session went.
 public struct SessionReport: Hashable, Sendable {
-    public enum Result: Hashable, Sendable { case right, helped, wrong }
+    public enum Result: Hashable, Sendable {
+        case right, helped, wrong
+        /// Right, on a day when she had seen the answer already.
+        case seen
+    }
 
     public struct Item: Hashable, Identifiable, Sendable {
         public let question: BankQuestion
@@ -334,7 +368,7 @@ public struct SessionReport: Hashable, Sendable {
     public enum NextStep: Hashable, Sendable {
         /// The subtopic missed most, how many questions come back, and the day all of them can.
         case revisit(subtopic: String, comingBack: Int, from: LocalDay)
-        /// Everything was right, but some only with a hint.
+        /// Everything was right, but some only with a hint or after seeing the answer.
         case tryWithoutHints(Int, from: LocalDay)
         case moreNewQuestions(Int)
         /// Nothing new is left, but others come back.

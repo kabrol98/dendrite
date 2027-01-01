@@ -110,10 +110,10 @@ final class PassageModel: QuestionAnswering {
     }
     func isRight(_ question: Passage.Question, _ use: QuestionUse) -> Bool { use.optionID == question.content.keyID && !use.wasHinted }
     var score: Tally { Tally(correct: answered.count { isRight($0.question, $0.use) }, total: answered.count) }
-    /// How many come back in study sessions, and from which day. One left after opening its hint does too.
+    /// How many come back in study sessions, and the day all of them can. One left after opening its hint does too.
     var comingBack: (count: Int, from: LocalDay)? {
-        let missed = questions.compactMap { question in use(question.id).flatMap { $0.optionID == nil && !$0.wasHinted || isRight(question, $0) ? nil : $0 } }
-        return missed.map(\.used).max { $0.millisecondsSince1970 < $1.millisecondsSince1970 }.map { (missed.count, $0.localDay.adding(days: 1)) }
+        let now = study.now(), here = Set(questions.map(\.id)), days = practice.bank.reviews(at: now).filter { here.contains($0.question.id) }.map(\.daysAway)
+        return days.max().map { (days.count, now.localDay.adding(days: $0)) }
     }
 
     // MARK: Choosing
@@ -206,6 +206,7 @@ final class PassageModel: QuestionAnswering {
         guard write({ try study.store.savePassages(ended, use: nil, hiding: flag) }, then: { $0.save(ended, uses: [], hiding: flag) }) else { return false }
         (session, questionID, picked, screen) = (ended, nil, nil, .results)
         savePlace()
+        showedAnswers()
         if answered.isEmpty, id == nil {
             closeResults()
             notice = .init(text: "You didn’t answer any questions, so there are no results. The passage still counts as used.")
@@ -259,6 +260,12 @@ final class PassageModel: QuestionAnswering {
         guard study.generation == generation, !isUnreadable, let saved = try? study.store.passages() else { return }
         record = saved
         if screen == .question, question == nil { advance() }
+        showedAnswers()
+    }
+
+    /// What is on screen gives answers away, perhaps from an earlier day.
+    private func showedAnswers() {
+        practice.showedAnswers(screen == .results ? answered.map(\.question.id) : [current].compactMap { $0?.optionID == nil ? nil : $0?.questionID })
     }
 
     /// Called many times while the passage scrolls, so it is saved once that stops.

@@ -12,9 +12,10 @@ A passage and its questions, side by side. Opens from **Science passage** in Stu
 | Answers | As in a [study session](003-question-bank.md#rules): the first checked answer counts, and **Looks wrong** hides a question, with Undo. |
 | Topic labels | A first answer without help counts towards the question's own topic. |
 | Missed | Follows the rule for missed practice questions. It returns in an ordinary study session or review, with its passage beside it. |
+| Answer seen | Only the first answer of a day counts, since the explanation follows it. Reading the explanations or the results on a later day counts as seeing the answers again: the questions wait until the next day, and a right answer before then settles nothing. |
 | Used | Starting a passage uses up all its questions, answered or not. |
 | Changed by an update | An open passage goes on with the questions it started with. A question the update added is not asked in it. |
-| Tutor | Not offered on passage questions, and top-ups never send their prompts. |
+| Tutor | Not offered on passage questions, and top-ups never send their prompts. [Work on a gap](../learning.md#working-on-a-gap) leaves them out. |
 
 An open passage is saved at every step and shows on Today as **Continue your passage**. It returns to the same question and place in the passage, even after the app was closed. A missed question that returns in a study session starts its passage at the top after a relaunch.
 

@@ -391,7 +391,7 @@ struct ReportPage: View {
         }
         return switch report.nextStep {
         case .revisit(let subtopic, let count, let day): "Go over “\(subtopic)” in your course notes. \(back(count, day))"
-        case .tryWithoutHints(let count, let day): "Try again without the hint. \(back(count, day))"
+        case .tryWithoutHints(let count, let day): "Try again without help. \(back(count, day))"
         case .moreNewQuestions(let count): "Do another session on this topic. It has \(questions(count)) you haven’t used."
         case .review(let count) where coversAllTopics: "Come back to review \(questions(count)) from before."
         case .anotherTopic where coversAllTopics: "Start a session on any topic. Nothing needs review for now."
@@ -435,7 +435,8 @@ struct ReportPage: View {
 
     /// Labels, because an option can be a whole sentence with its own capital and full stop.
     static func answer(_ item: SessionReport.Item) -> String {
-answer(to: item.question.content, item.optionID, wasHinted: item.result == .helped)
+        item.result == .seen ? "Your answer, after seeing it that day: \(item.question.content.options.first { $0.id == item.optionID }?.text ?? "")"
+            : answer(to: item.question.content, item.optionID, wasHinted: item.result == .helped)
     }
 
     static func answer(to content: SessionQuestion, _ optionID: String, wasHinted: Bool) -> String {

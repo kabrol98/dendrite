@@ -132,7 +132,7 @@ final class TopicCatalog {
         [practice.bank.counts[id].map { Self.items($0, "question") }, detail(id)].compactMap { $0 }.joined(separator: " · ")
     }
 
-    static func items(_ count: Int, _ name: String) -> String { "\(count) \(name)\(count == 1 ? "" : "s")" }
+    nonisolated static func items(_ count: Int, _ name: String) -> String { "\(count) \(name)\(count == 1 ? "" : "s")" }
 
     // MARK: Search
 

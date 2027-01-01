@@ -28,6 +28,7 @@ final class TopUpModel {
         generation = study.generation
         // Holds no screens, so it still works while they are being replaced.
         account.onUsageLimit = { [ledger, now = study.now] in ledger.note { $0.pause(for: .usageLimit, now()) } }
+        account.isInTimedSection = { [weak practice] in practice?.isInTimedSection ?? false }
         // Signing in again, perhaps with another account, must not start anything by itself.
         account.onSignOut = { [ledger] in ledger.note { $0.turnOff() } }
         settle()
@@ -105,7 +106,7 @@ final class TopUpModel {
         addHeld()
         guard isOn, account.connection == .signedIn(plan: true) else { task?.cancel(); return }
         // Nothing starts during a timed section.
-        guard practice.bank.record.heldQuestionIDs.isEmpty else { return }
+        guard !practice.isInTimedSection else { return }
         let now = study.now(), record = ledger.record
         guard task == nil, account.activity == nil, !account.isMakingSession, !ledger.isStuck, record.canStart(now),
             let syllabus = study.starter?.syllabus, let topicID = plan?.topicIDs.first(where: { !record.hasFailed($0, now) }),

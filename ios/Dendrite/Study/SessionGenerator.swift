@@ -37,6 +37,8 @@ enum SessionFailure: Error, Equatable {
 
 struct SessionGenerator: Sendable {
     let inference: InferenceClient
+    /// Runs before each request, and stops by throwing.
+    var willSend: @MainActor @Sendable () throws -> Void = {}
 
     func make(_ request: SessionRequest, model: String, onStage: @MainActor (SessionStage) -> Void) async throws -> StudySession {
         await onStage(.drafting)
@@ -69,7 +71,7 @@ struct SessionGenerator: Sendable {
     /// Sends one request and returns its decoded answer with the pages the provider says it found.
     private func send<Answer: Decodable>(_ prompt: SessionPrompt, model: String) async throws -> (Answer, [String]) {
         let reply: ModelReply
-        do { reply = try await inference.generate(.session(prompt), model: model) { _ in } } catch let failure as Failure {
+        do { reply = try await inference.generate(.session(prompt), model: model, willSend: willSend) { _ in } } catch let failure as Failure {
             inference.log.fail(failure)
             throw SessionFailure(failure)
         }
