@@ -16,6 +16,9 @@ struct Credentials: Codable, Equatable, Sendable {
     var scopes: Set<String>
     var expiresAt: Date
     var savedAt: Date
+    /// Made at each sign-in and kept when access is renewed, so that what she agreed to share can be tied to it. Never sent, shown or
+    /// logged. `nil` for a sign-in from before there was one.
+    var signInID: String?
     var hasPlan: Bool { scopes.contains(ProviderConfig.planScope) }
 }
 

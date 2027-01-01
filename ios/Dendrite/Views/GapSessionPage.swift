@@ -116,6 +116,11 @@ struct GapSessionPage: View {
     @ViewBuilder private var content: some View {
         switch session.place.step {
         case _ where session.isGivingAway: narrow { GapBlocked(name: gaps.blocking ?? "this topic", isSameQuestion: true) }
+        case _ where session.isHeldBack:
+            narrow {
+                Text("This page shows right answers, so Dendrite first has to save that you’ve seen them. Check that the iPad has free storage, then try again.").fixedSize(horizontal: false, vertical: true)
+                Button("Try again") { session.opened() }.buttonStyle(.quiet)
+            }
         case .mixUp where session.place.sharing != nil: columns { ShareAgain(gaps: gaps, session: session, help: help, isDemo: account.mode == .mock) } trailing: { missed }
         case .mixUp: columns { missed } trailing: { MixUpCard(session: session, canReach: canReach, help: help) }
         case .fix: columns { IdeaCard(session: session, canReach: canReach, isStacked: !isWide, help: help) } trailing: { OwnWordsCard(session: session, canReach: canReach, help: help) }

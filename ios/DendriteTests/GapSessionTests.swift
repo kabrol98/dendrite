@@ -10,6 +10,7 @@ import UIKit
 @MainActor private final class GapTutor: TutorService {
     enum Reply { case text(String), fields([String: Any]), failure(any Error), hang }
     var script: [Reply] = []
+    var signInID: String?
     /// Runs while a request is on its way.
     var during: () -> Void = {}
     private(set) var prompts: [ChatPrompt] = []
@@ -835,6 +836,32 @@ import UIKit
             "You’re ready for the exam.", "I can’t tell yet whether you’re ready for the exam, but you’ve mastered this.", "I can't tell you more: you're ready for the exam.",
             "I can’t tell whether others are, but you’re ready for your test.", "I don't know if you're ready for the exam. You have mastered rates.",
         ] { #expect(throws: GapFault.self, "\(text)") { try reply(text) } }
+    }
+
+    @Test func sentencesAboutTheSubjectAreNeitherScoresNorRequests() async throws {
+        let (_, _, gaps) = try await weak()
+        let prompt = GapPrompt(material: try #require(gaps.material("enzymes")), style: .studyPartner)
+        func reply(_ text: String) throws -> String { try prompt.reply(String(decoding: MockProvider.json(["reply": text]), as: UTF8.self)) }
+        for text in [
+            "You get 50% heterozygotes.", "Cross them and you get 50%, half of each.", "You got 25 percent recessive offspring in that cross.", "You get 3 out of 4 dominant offspring.", "You’ve reached 50% saturation at the Km.",
+            "The results don't tell me which enzyme changed.", "The results don’t really tell me which enzyme changed.", "The data tell me that the enzyme changed.", "One graph can't tell me why.",
+            "I can't predict your score.", "I can’t predict your MCAT score from this.", "I don't know your score.", "I can't tell you your percentile.", "I cannot predict what your score will be.",
+        ] { #expect(throws: Never.self, "\(text)") { _ = try reply(text) } }
+        for text in [
+            "You got 50%.", "You got 50% right.", "You get 50% right.", "You’d get 90% on the exam.", "You'll get 90% on the exam.", "You got 4 of 5 right.", "You've got 50% so far.",
+            "I can't predict your score, but you got 50%.", "I can't tell you more. Your score is high.", "I can’t predict your score, but you’ve mastered this.",
+            "Tell me which enzyme changed.", "The results don't tell me. Now tell me why.", "So tell me why.", "In your own words, tell me why.", "Your notes can help, so tell me which enzyme changed.",
+        ] { #expect(throws: GapFault.self, "\(text)") { _ = try reply(text) } }
+    }
+
+    /// Beside an open question a hint comes before a correction, and in a chat the answer comes before a hint.
+    @Test func theInstructionsSayWhichRuleWins() async throws {
+        let (study, _, gaps) = try await weak()
+        let idea = GapIdea(about: "missed_1", title: "T", paragraphs: ["A", "B"], anotherWay: "C", question: "Why?")
+        let aside = GapPrompt(material: try #require(gaps.material("enzymes")), style: .studyPartner).chat(.answer(idea: idea), []).instructions
+        #expect(aside.contains("suggest a wrong one") && aside.contains("isn't right yet") && !aside.contains("Correct the conclusion"))
+        let chat = TopicChat(topicID: "enzymes", topic: "Enzymes", study: study, service: tutor).instructions
+        #expect(chat.contains("even if the student also says they don't know") && chat.contains("If they only say they don't know, give one hint."))
     }
 
     @Test func oneBadReplyIsAskedForAgainQuietly() async throws {

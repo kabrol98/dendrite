@@ -131,6 +131,8 @@ final class GapSession {
         var question = 0
         /// Set while she has to agree to what is shared again. Nothing is sent until then.
         var sharing: Sharing?
+        /// The sign-in she agreed to share on. An agreement counts on no other, even if its end could not be saved.
+        var signIn: String?
     }
 
     enum Sharing: String, Codable {
@@ -165,6 +167,10 @@ final class GapSession {
     struct Spoken: Equatable { let number: Int; let text: String }
     private(set) var spoken: Spoken?
     private func say(_ text: String) { spoken = Spoken(number: (spoken?.number ?? 0) + 1, text: text) }
+    /// What is on the page has been recorded as seen.
+    private var isRecorded = false
+    /// The page would show right answers that could not be recorded as seen, so it waits. `opened` tries again.
+    var isHeldBack: Bool { !isRecorded && [.mixUp, .fix, .review].contains(place.step) }
     /// Changes when a reply is no longer wanted.
     @ObservationIgnored private var round = 0
     /// A timed section opened before the request went out. It is sent once she is back here.
@@ -307,9 +313,8 @@ final class GapSession {
 
     /// Share and start, for what is on screen.
     func share() {
-        guard place.sharing != nil, !isWaiting, isCurrent, !material.missed.isEmpty else { return }
-        change { $0.sharing = nil }
-        markSeen()
+        guard place.sharing != nil, !isWaiting, isCurrent, !material.missed.isEmpty, markSeen() else { return }
+        change { ($0.sharing, $0.signIn) = (nil, service.signInID) }
         ask(.opening)
     }
 
@@ -378,6 +383,10 @@ final class GapSession {
                     // something, open a session on it, disconnect or erase.
                     try await service.reply(to: chat(pending, after: fault)) { [self] in
                         guard !Task.isCancelled, self.round == round, isCurrent, place.sharing == nil, !isGivingAway, maySend() else { throw CancellationError() }
+                        guard place.signIn == service.signInID else {
+                            askAgain(.signedOut, material)
+                            throw CancellationError()
+                        }
                     } onText: { text += $0 }
                     guard self.round == round, isCurrent else { return }
                     do {
@@ -470,23 +479,25 @@ final class GapSession {
 
     // MARK: What she does
 
-    /// Her screen opened. What is on it shows right answers, so those wait another day.
+    /// Her screen opened. What is on it shows right answers, so those wait another day. If that can't be saved, nothing is shown or sent.
     func opened() {
-        guard isCurrent, !isGivingAway else { return }
-        markSeen()
+        guard isCurrent, !isGivingAway, markSeen() else { return }
         if place.step == .mixUp, place.sharing == nil, place.opening == nil, place.pending == nil { ask(.opening) }
         if place.step == .questions { settleQuestions() }
         if isPaused, !practice.isInTimedSection, let pending = place.pending { isPaused = false; ask(pending) }
     }
 
-    private func markSeen() {
-        let seen: [String] = switch place.step {
+    /// Records what the page shows, or what it is about to show. False if that could not be saved.
+    private func markSeen(in step: Step? = nil, item: Int? = nil) -> Bool {
+        let seen: [String] = switch step ?? place.step {
         case .mixUp, .fix: material.missed.map(\.id)
-        case .review: place.way == .alone ? material.missed.prefix(place.item + 1).map(\.id) : []
+        case .review: material.missed.prefix((item ?? place.item) + 1).map(\.id)
         case .lesson, .questions, .end: []
         }
         let today = study.now(), new = seen.filter { id in study.discussed.last(id).map { $0.localDay != today.localDay } ?? true }
-        if !new.isEmpty { _ = practice.goOver(new) }
+        guard new.isEmpty || practice.goOver(new) else { return false }
+        isRecorded = true
+        return true
     }
 
     private func typed(_ text: String) -> String? {
@@ -537,16 +548,15 @@ final class GapSession {
 
     /// Without the tutor from here on.
     func goOverAlone() {
-        guard place.step == .mixUp || place.step == .fix else { return }
+        guard place.step == .mixUp || place.step == .fix, markSeen(in: .review, item: 0) else { return }
         stop()
         (trouble, draft, sideDraft) = (nil, "", "")
         change { ($0.way, $0.step, $0.item, $0.pending, $0.sharing) = (.alone, .review, 0, nil, nil) }
-        markSeen()
     }
 
     func nextItem() {
         guard place.step == .review else { return }
-        if isLastItem { startQuestions() } else { change { $0.item += 1 }; markSeen() }
+        if isLastItem { startQuestions() } else if markSeen(item: place.item + 1) { change { $0.item += 1 } }
     }
 
     // MARK: New questions
