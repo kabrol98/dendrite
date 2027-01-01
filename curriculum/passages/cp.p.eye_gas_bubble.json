@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.eye_gas_bubble",
+  "section": "CP",
+  "title": "Gas bubbles in a model eye",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_9_3",
+      "title": "Chemistry 2e, 9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions"
+    },
+    {
+      "id": "os_chem_9_4",
+      "title": "Chemistry 2e, 9.4 Effusion and Diffusion of Gases",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-4-effusion-and-diffusion-of-gases"
+    },
+    {
+      "id": "os_chem_9_2",
+      "title": "Chemistry 2e, 9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "After some operations on the retina, a surgeon places a gas bubble inside the eye to press the retina back into place. The bubble then changes size over several days as gases pass between it and the surrounding fluid. Researchers studied this in a model eye, a soft-walled chamber of salt solution kept at 37 °C. Fluid flowed slowly past a thin membrane in the chamber wall, and brought dissolved gases to the chamber or carried them away."
+    },
+    {
+      "kind": "text",
+      "text": "The inflowing fluid had been equilibrated so that its dissolved gases had the partial pressures found in venous blood: 570 torr for nitrogen, 45 torr for oxygen and 45 torr for carbon dioxide. Because the wall was soft, the total pressure in the bubble always equaled the pressure of the room, which was 760 torr. To keep the model simple, water vapor is ignored throughout, and every gas is treated as dry."
+    },
+    {
+      "kind": "text",
+      "text": "Each test began with a 1.0 mL bubble. It was either air or gas H, a dense, unreactive gas that dissolves much less readily than nitrogen. The inflowing fluid contained no gas H. Figure 1 shows the volume of the bubble over 12 days."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Volume of a bubble that began as air or as gas H",
+      "style": "line",
+      "x": {
+        "label": "Time",
+        "unit": "days",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Bubble volume",
+        "unit": "mL",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Air",
+          "points": [
+            {
+              "x": 0,
+              "y": 1.0
+            },
+            {
+              "x": 1,
+              "y": 0.87
+            },
+            {
+              "x": 2,
+              "y": 0.76
+            },
+            {
+              "x": 4,
+              "y": 0.57
+            },
+            {
+              "x": 6,
+              "y": 0.41
+            },
+            {
+              "x": 8,
+              "y": 0.29
+            },
+            {
+              "x": 10,
+              "y": 0.19
+            },
+            {
+              "x": 12,
+              "y": 0.12
+            }
+          ]
+        },
+        {
+          "name": "Gas H",
+          "points": [
+            {
+              "x": 0,
+              "y": 1.0
+            },
+            {
+              "x": 1,
+              "y": 1.9
+            },
+            {
+              "x": 2,
+              "y": 2.4
+            },
+            {
+              "x": 4,
+              "y": 2.8
+            },
+            {
+              "x": 6,
+              "y": 2.9
+            },
+            {
+              "x": 8,
+              "y": 2.7
+            },
+            {
+              "x": 10,
+              "y": 2.4
+            },
+            {
+              "x": 12,
+              "y": 2.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Small samples of the bubbles were analyzed. On day 2, the gas H bubble still held 60% of the gas H that it had held at the start. In a last test, a gas H bubble was taken on day 12 and the pressure of the room was lowered within a few minutes to 570 torr, about that of an airliner cabin. The volume was read at once, before much gas could pass through the surface of the bubble."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.eye_gas_bubble.q1",
+      "topic": "gases",
+      "subtopic": "Partial pressure in a mixture",
+      "needs_passage": true,
+      "prompt": "Use Figure 1. What was the partial pressure of gas H in its bubble on day 2?",
+      "options": {
+        "a": "190 torr",
+        "b": "317 torr",
+        "c": "456 torr",
+        "d": "760 torr"
+      },
+      "key": "a",
+      "hint": "Gas H would have filled 60% of the first volume by itself. How much room does it have now?",
+      "explanation": "At a fixed temperature and total pressure, 60% of the gas H would fill 0.60 mL by itself. In a 2.4 mL bubble it makes up 0.60 ÷ 2.4 = 25% of the gas, and 25% of 760 torr is 190 torr. Ignoring the gas H that had left gives 760 ÷ 2.4 = 317 torr. Ignoring the growth of the bubble gives 456 torr.",
+      "sources": [
+        "os_chem_9_3"
+      ]
+    },
+    {
+      "id": "cp.p.eye_gas_bubble.q2",
+      "topic": "gases",
+      "subtopic": "Diffusion into a bubble",
+      "needs_passage": true,
+      "prompt": "Suppose the inflowing fluid and the fluid in the chamber had been stripped of all dissolved gas before the test. What would the volume of a gas H bubble have done?",
+      "options": {
+        "a": "Risen to a higher peak, because gas H would have stayed inside",
+        "b": "Fallen slowly from 1.0 mL without first rising",
+        "c": "Stayed at 1.0 mL, because no dissolved gas would have been able to enter",
+        "d": "Risen to about the same peak, but taken longer to do so"
+      },
+      "key": "b",
+      "hint": "Which gases made the bubble grow in the real test, and where did they come from?",
+      "explanation": "The bubble grew because nitrogen, oxygen and carbon dioxide diffused in from the fluid, where their partial pressures were higher, faster than gas H left. With none of them in the fluid, nothing can enter, and the bubble can only lose gas. Gas H dissolves only a little, but it does dissolve, and the flowing fluid carries it away. So the bubble shrinks slowly from the start instead of holding its volume.",
+      "sources": [
+        "os_chem_9_4"
+      ]
+    },
+    {
+      "id": "cp.p.eye_gas_bubble.q3",
+      "topic": "gases",
+      "subtopic": "Volume and pressure",
+      "needs_passage": true,
+      "prompt": "What volume did the gas H bubble have just after the pressure of the room was lowered?",
+      "options": {
+        "a": "1.6 mL",
+        "b": "2.1 mL",
+        "c": "2.8 mL",
+        "d": "3.2 mL"
+      },
+      "key": "c",
+      "hint": "Read the day 12 volume. Did the amount of gas or the temperature change in those few minutes?",
+      "explanation": "On day 12 the bubble held 2.1 mL. With a fixed amount of gas at a fixed temperature, PV is constant, so the new volume is 2.1 mL × 760 ÷ 570 = 2.1 × 4/3 = 2.8 mL. Turning the ratio over gives 1.6 mL. Starting from the day 2 volume gives 3.2 mL.",
+      "sources": [
+        "os_chem_9_2"
+      ]
+    },
+    {
+      "id": "cp.p.eye_gas_bubble.q4",
+      "topic": "gases",
+      "subtopic": "When a bubble can last",
+      "needs_passage": true,
+      "prompt": "After all the gas H has left, the bubble holds only nitrogen, oxygen and carbon dioxide. If the fluid stays as described, what is the highest pressure of the room at which such a bubble could last without dissolving away?",
+      "options": {
+        "a": "570 torr",
+        "b": "615 torr",
+        "c": "660 torr",
+        "d": "760 torr"
+      },
+      "key": "c",
+      "hint": "For a bubble to last, how must the partial pressure of each gas inside compare with that in the fluid?",
+      "explanation": "The bubble can last only if each gas inside matches its partial pressure in the fluid, so that none has a net flow outward. Those pressures add up to 570 + 45 + 45 = 660 torr, and the total in the bubble equals the pressure of the room. At 760 torr the gases inside can't all match the fluid, and the bubble in the test would in the end dissolve. Nitrogen alone gives 570 torr, and leaving out carbon dioxide gives 615 torr.",
+      "sources": [
+        "os_chem_9_3"
+      ]
+    },
+    {
+      "id": "cp.p.eye_gas_bubble.q5",
+      "topic": "gases",
+      "subtopic": "Direction of diffusion",
+      "needs_passage": true,
+      "prompt": "Air is about 79% nitrogen and 21% oxygen, with almost no carbon dioxide. At the start of the air test, which way did each gas have a net flow?",
+      "options": {
+        "a": "Nitrogen, oxygen and carbon dioxide all out of the bubble",
+        "b": "Oxygen out of the bubble, and nitrogen and carbon dioxide in",
+        "c": "Nitrogen out of the bubble, and oxygen and carbon dioxide in",
+        "d": "Nitrogen and oxygen out of the bubble, and carbon dioxide in"
+      },
+      "key": "d",
+      "hint": "Find the partial pressure of each gas in the bubble, and compare it with the value for the fluid.",
+      "explanation": "In the bubble nitrogen starts at 0.79 × 760 = 600 torr and oxygen at 0.21 × 760 = 160 torr. In the fluid they are at 570 and 45 torr, so both flow out. Carbon dioxide starts near 0 in the bubble and is at 45 torr in the fluid, so it flows in. The nitrogen difference is small, but it is still outward. The bubble shrinks overall because more gas leaves than enters.",
+      "sources": [
+        "os_chem_9_3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.resin_infrared",
+  "section": "CP",
+  "title": "How deeply a dental resin hardens",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_orgo_12_7",
+      "title": "Organic Chemistry, 12.7 Interpreting Infrared Spectra",
+      "url": "https://openstax.org/books/organic-chemistry/pages/12-7-interpreting-infrared-spectra"
+    },
+    {
+      "id": "os_orgo_12_8",
+      "title": "Organic Chemistry, 12.8 Infrared Spectra of Some Common Functional Groups",
+      "url": "https://openstax.org/books/organic-chemistry/pages/12-8-infrared-spectra-of-some-common-functional-groups"
+    },
+    {
+      "id": "os_phys_24_4",
+      "title": "College Physics 2e, 24.4 Energy in Electromagnetic Waves",
+      "url": "https://openstax.org/books/college-physics-2e/pages/24-4-energy-in-electromagnetic-waves"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "White dental fillings are made from a paste of small molecules that link up when lit with blue light. Each molecule has C=C bonds at its ends, and these become C–C single bonds as the chains grow. The molecules also contain benzene rings and ester groups, which take no part in the reaction. Dentists worry that the bottom of a thick filling stays soft."
+    },
+    {
+      "kind": "text",
+      "text": "A group filled metal tubes with the paste and lit the top with a blue lamp (470 nm) for 20 s. The hardened rods were cut into slices, and a thin flake from each slice was examined in an infrared spectrometer. The C=C bonds absorb at 1,640 cm⁻¹ and the benzene rings at 1,610 cm⁻¹. The flakes were not all equally thick. Table 1 gives the absorbance at the two peaks."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Infrared absorbance of the paste and of slices from a rod lit for 20 s",
+      "columns": [
+        "Sample",
+        "Absorbance at 1,640 cm⁻¹",
+        "Absorbance at 1,610 cm⁻¹"
+      ],
+      "rows": [
+        [
+          "Paste, never lit",
+          "0.60",
+          "0.40"
+        ],
+        [
+          "Top of rod",
+          "0.24",
+          "0.40"
+        ],
+        [
+          "2 mm deep",
+          "0.27",
+          "0.36"
+        ],
+        [
+          "4 mm deep",
+          "0.54",
+          "0.45"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The group then lit a second rod for 80 s. At 4 mm, the ratio of the first peak to the second was now 0.75. In a third test, a slice from the top of a rod was kept in water for a week. Its spectrum gained a broad band near 3,400 cm⁻¹, while the ratio of the two peaks stayed at 0.60."
+    },
+    {
+      "kind": "text",
+      "text": "Two explanations had been offered for the soft bottom layer. One was that too little light gets through the filling above it. The other was that molecules deep in the tube are held too tightly to react, however much light they receive. The metal tube was at room temperature throughout, and no light entered through its sides or from below."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.resin_infrared.q1",
+      "topic": "spectroscopy",
+      "subtopic": "Using a reference peak",
+      "needs_passage": true,
+      "prompt": "Use Table 1. What fraction of the C=C bonds had reacted at a depth of 2 mm?",
+      "options": {
+        "a": "25%",
+        "b": "45%",
+        "c": "50%",
+        "d": "55%"
+      },
+      "key": "c",
+      "hint": "The flakes differ in thickness. Which peak tells you how much material was in the beam?",
+      "explanation": "The ring peak corrects for thickness. The ratio is 0.60 ÷ 0.40 = 1.5 in the paste and 0.27 ÷ 0.36 = 0.75 at 2 mm, so half of the C=C bonds are left and half have reacted. Comparing 0.27 with 0.60 directly leaves 45%, a loss of 55%, but that treats a thinner flake as if it had lost bonds.",
+      "sources": [
+        "os_orgo_12_7"
+      ]
+    },
+    {
+      "id": "cp.p.resin_infrared.q2",
+      "topic": "spectroscopy",
+      "subtopic": "Comparing two explanations",
+      "needs_passage": true,
+      "prompt": "What does the rod that was lit for 80 s say about the soft bottom layer?",
+      "options": {
+        "a": "It supports too little light as the cause, since more bonds reacted at 4 mm",
+        "b": "It supports too little light as the cause, since all the bonds reacted at 4 mm",
+        "c": "It supports tightly held molecules as the cause, since fewer bonds reacted at 4 mm",
+        "d": "It supports tightly held molecules as the cause, since no more bonds reacted at 4 mm"
+      },
+      "key": "a",
+      "hint": "Compare the ratio at 4 mm after 80 s with the ratio after 20 s.",
+      "explanation": "After 20 s the ratio at 4 mm was 0.54 ÷ 0.45 = 1.2, so 20% of the bonds had reacted. After 80 s it was 0.75, or 50%. Molecules at that depth could react once they got more light, so they were not held too tightly to react. Half of the bonds were still there, so the reaction wasn't complete.",
+      "sources": [
+        "os_orgo_12_7"
+      ]
+    },
+    {
+      "id": "cp.p.resin_infrared.q3",
+      "topic": "spectroscopy",
+      "subtopic": "Reading infrared bands",
+      "needs_passage": true,
+      "prompt": "What is the best reading of the slice that was kept in water?",
+      "options": {
+        "a": "It took up water, and more C=C bonds then reacted",
+        "b": "It took up water, and no more C=C bonds reacted",
+        "c": "Its benzene rings dissolved, and C=C bonds dissolved equally",
+        "d": "Its esters formed new C=O bonds, and no more C=C bonds reacted"
+      },
+      "key": "b",
+      "hint": "Which bonds absorb near 3,400 cm⁻¹ in a broad band? Did the ratio change from its value at the top of the rod?",
+      "explanation": "A broad band near 3,400 cm⁻¹ is typical of O–H stretching with hydrogen bonds, as in water. The ratio at the top of the rod was 0.24 ÷ 0.40 = 0.60 before the week in water and 0.60 after it, so the share of C=C bonds left had not changed. C=O bonds absorb near 1,700 cm⁻¹.",
+      "sources": [
+        "os_orgo_12_8",
+        "os_orgo_12_7"
+      ]
+    },
+    {
+      "id": "cp.p.resin_infrared.q4",
+      "topic": "light",
+      "subtopic": "Light lost with depth",
+      "needs_passage": true,
+      "prompt": "Assume that the share of C=C bonds that react depends only on the total light energy a layer receives, and rises with it. How strong was the blue light at a depth of 4 mm, compared with the light at the top of the rod?",
+      "options": {
+        "a": "Exactly one quarter as strong",
+        "b": "More than one half as strong",
+        "c": "Between one quarter and one half as strong",
+        "d": "Less than one quarter as strong"
+      },
+      "key": "d",
+      "hint": "Compare the top after 20 s with the layer at 4 mm after 80 s. Which one reacted further?",
+      "explanation": "The top reached a ratio of 0.24 ÷ 0.40 = 0.60 in 20 s. The layer at 4 mm reached only 0.75 in 80 s, so fewer of its bonds had reacted (50%, against 60%). It therefore received less light in total, although it was lit for 4 times as long. Its light must have been less than one quarter as strong. If the two ratios had matched, one quarter would be right.",
+      "sources": [
+        "os_phys_24_4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.charged_filter",
+  "section": "CP",
+  "title": "Electric charge in mask filters",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_18_4",
+      "title": "College Physics 2e, 18.4 Electric Field: Concept of a Field Revisited",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited"
+    },
+    {
+      "id": "os_phys_12_4",
+      "title": "College Physics 2e, 12.4 Viscosity and Laminar Flow; Poiseuille’s Law",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Many face masks contain a mat of plastic fibers that are given an electric charge during manufacture and keep it for years. Researchers asked how much of a mat's performance comes from the charge. They blew air that carried salt particles through a disk of the mat and counted the particles on both sides. The particles had been neutralized beforehand, so that they had no net charge. Breathing was imitated only by the speed of the air, which was the same in every test, and the air was kept dry and at a steady room temperature throughout."
+    },
+    {
+      "kind": "text",
+      "text": "Half the disks were first soaked in an alcohol that removes charge from the fibers, and were then dried. A control group was soaked in water and dried. The water did not change the results in any test. At the same airflow, the drop in pressure across a disk was 80 Pa for both alcohol-treated disks and untreated ones. Figure 1 shows the percentage of particles that got through."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Percentage of particles that passed through the mat",
+      "style": "line",
+      "x": {
+        "label": "Particle diameter",
+        "unit": "µm",
+        "scale": "log"
+      },
+      "y": {
+        "label": "Particles passing",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Untreated",
+          "points": [
+            {
+              "x": 0.03,
+              "y": 3
+            },
+            {
+              "x": 0.1,
+              "y": 5
+            },
+            {
+              "x": 0.3,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 0.5
+            }
+          ]
+        },
+        {
+          "name": "Alcohol-treated",
+          "points": [
+            {
+              "x": 0.03,
+              "y": 10
+            },
+            {
+              "x": 0.1,
+              "y": 25
+            },
+            {
+              "x": 0.3,
+              "y": 32
+            },
+            {
+              "x": 1,
+              "y": 12
+            },
+            {
+              "x": 3,
+              "y": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a further test, particles 0.3 µm across were given one elementary charge each before they reached an untreated disk. Only 0.4% of the positive particles and 0.4% of the negative ones got through. The researchers did not measure the sign of the charge on the fibers. They estimated that the electric field close to a fiber is about 1.0 × 10⁶ N/C. A salt particle of this size weighs about 3.2 × 10⁻¹⁶ N, and an elementary charge is 1.6 × 10⁻¹⁹ C."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.charged_filter.q1",
+      "topic": "electrostatics",
+      "subtopic": "Electric force and weight",
+      "needs_passage": true,
+      "prompt": "For a 0.3 µm particle with one elementary charge, about how does the electric force close to a fiber compare with the particle's weight?",
+      "options": {
+        "a": "It is 0.002 times the weight",
+        "b": "It is 500 times the weight",
+        "c": "It is 50,000 times the weight",
+        "d": "It is 2 times the weight"
+      },
+      "key": "b",
+      "hint": "What force does a field of 1.0 × 10⁶ N/C exert on that charge?",
+      "explanation": "F = qE = 1.6 × 10⁻¹⁹ C × 1.0 × 10⁶ N/C = 1.6 × 10⁻¹³ N. Dividing by 3.2 × 10⁻¹⁶ N gives 500. The value 0.002 is the same ratio turned over.",
+      "sources": [
+        "os_phys_18_4"
+      ]
+    },
+    {
+      "id": "cp.p.charged_filter.q2",
+      "topic": "electrostatics",
+      "subtopic": "Sign of the charge",
+      "needs_passage": true,
+      "prompt": "What do the results for charged particles, set beside Figure 1, suggest about the fibers of an untreated mat?",
+      "options": {
+        "a": "All are positive, and hold negative particles best",
+        "b": "All are negative, and hold positive particles best",
+        "c": "Some regions are positive and others are negative",
+        "d": "They carry no charge until charged particles arrive"
+      },
+      "key": "c",
+      "hint": "What would happen to one of the two kinds of particle if every fiber had the same sign?",
+      "explanation": "The same share of positive and negative particles got through, and both did so less often than neutral ones (2%). If all fibers had one sign, they would repel particles of that sign, and more of those should have got through. Equal capture suggests that each kind of particle finds regions of the opposite sign. The effect of alcohol on neutral particles shows that the fibers were charged beforehand.",
+      "sources": [
+        "os_phys_18_4"
+      ]
+    },
+    {
+      "id": "cp.p.charged_filter.q3",
+      "topic": "electrostatics",
+      "subtopic": "Ruling out another cause",
+      "needs_passage": true,
+      "prompt": "A critic says that alcohol lets more particles through because it opens wider gaps between the fibers. Which result tests this best, and what does it suggest?",
+      "options": {
+        "a": "The pressure drops of treated and untreated disks, which suggest that the gaps did not widen",
+        "b": "The water-soaked and untreated disks, which suggest that alcohol did not widen the gaps",
+        "c": "The pressure drops of treated and untreated disks, which suggest that the gaps did widen",
+        "d": "The charged and neutral particles, which suggest that alcohol did widen the gaps"
+      },
+      "key": "a",
+      "hint": "If the gaps were wider, how would that change the flow of air?",
+      "explanation": "Air flows more easily through wider gaps, so treated disks should have shown a smaller pressure drop at the same airflow. Both kinds gave 80 Pa. The water control shows that wetting and drying are harmless, but not what alcohol does. The charged particles were tested only on untreated disks.",
+      "sources": [
+        "os_phys_12_4"
+      ]
+    },
+    {
+      "id": "cp.p.charged_filter.q4",
+      "topic": "fluids",
+      "subtopic": "Trading pressure for performance",
+      "needs_passage": true,
+      "prompt": "Disks can be stacked. Assume that each alcohol-treated disk in a stack stops the same percentage of the 0.3 µm particles that reach it. What is the smallest stack of treated disks that does at least as well as one untreated disk, and what is its pressure drop?",
+      "options": {
+        "a": "2 disks, with a pressure drop of 160 Pa",
+        "b": "3 disks, with a pressure drop of 240 Pa",
+        "c": "4 disks, with a pressure drop of 320 Pa",
+        "d": "16 disks, with a pressure drop of 1,280 Pa"
+      },
+      "key": "c",
+      "hint": "What fraction gets through one treated disk? What happens to that fraction at the next disk?",
+      "explanation": "One treated disk lets 32% through. Two let through about 10%, three about 3.3% and four about 1%. An untreated disk lets through 2%, so four are needed. The same air passes through each disk in turn, so the pressure drops add: 4 × 80 = 320 Pa. Dividing 32 by 2 gives 16, but each disk removes a share of what is left, not a fixed amount. Charge gives the same protection without making it harder to breathe.",
+      "sources": [
+        "os_phys_12_4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.skin_glare",
+  "section": "CP",
+  "title": "Photographing skin with polarized light",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_27_8",
+      "title": "College Physics 2e, 27.8 Polarization",
+      "url": "https://openstax.org/books/college-physics-2e/pages/27-8-polarization"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Photographs of skin often contain glare, which can hide the pattern of a mole. The light that returns from skin has two parts. Some is reflected at the outer surface. For light that strikes the skin almost head-on, as here, this part can be taken to keep whatever polarization the lamp's light has. The rest enters the skin, is scattered many times and comes back out with no polarization. The second part carries the information about what lies beneath the surface."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers used these facts to build a camera. A polarizing filter covered the lamp, so that the skin was lit with polarized light. A second filter covered the camera lens and could be turned. At an angle of 0°, the axes of the two filters were parallel. Each filter passed all of the light polarized along its axis and none of the light polarized at right angles to it."
+    },
+    {
+      "kind": "text",
+      "text": "Three patches of skin on one volunteer were photographed: dry skin, a mole on dry skin, and nearby skin with a thin layer of clear oil. The lamp, the distance and the exposure were the same throughout. Figure 1 shows the brightness recorded, in arbitrary units that are proportional to the intensity of the light reaching the sensor."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Recorded brightness as the camera filter was turned",
+      "style": "line",
+      "x": {
+        "label": "Angle between filter axes",
+        "unit": "degrees",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Brightness",
+        "unit": "arbitrary units",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Dry skin",
+          "points": [
+            {
+              "x": 0,
+              "y": 60
+            },
+            {
+              "x": 30,
+              "y": 50
+            },
+            {
+              "x": 45,
+              "y": 40
+            },
+            {
+              "x": 60,
+              "y": 30
+            },
+            {
+              "x": 90,
+              "y": 20
+            }
+          ]
+        },
+        {
+          "name": "Mole",
+          "points": [
+            {
+              "x": 0,
+              "y": 48
+            },
+            {
+              "x": 30,
+              "y": 38
+            },
+            {
+              "x": 45,
+              "y": 28
+            },
+            {
+              "x": 60,
+              "y": 18
+            },
+            {
+              "x": 90,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "name": "Oiled skin",
+          "points": [
+            {
+              "x": 0,
+              "y": 100
+            },
+            {
+              "x": 30,
+              "y": 80
+            },
+            {
+              "x": 45,
+              "y": 60
+            },
+            {
+              "x": 60,
+              "y": 40
+            },
+            {
+              "x": 90,
+              "y": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "To measure both the glare and the light from beneath the surface, the researchers proposed taking a pair of photographs, at 0° and 90°. They noted that real filters are less perfect than the ones assumed here, and that only one person was tested. Any hair on the patches had been removed beforehand, and the volunteer's skin was not pressed or stretched."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.skin_glare.q1",
+      "topic": "light",
+      "subtopic": "Unpolarized and polarized light",
+      "needs_passage": true,
+      "prompt": "In Figure 1, what brightness would oiled skin have if the filter were removed from the camera but kept on the lamp?",
+      "options": {
+        "a": "80",
+        "b": "100",
+        "c": "120",
+        "d": "200"
+      },
+      "key": "c",
+      "hint": "What does the reading at 90° consist of, and what share of it did the camera filter block?",
+      "explanation": "At 90° the surface reflection is blocked, and the filter passes half of the unpolarized light. So that part is 2 × 20 = 40 without the filter. At 0° the surface reflection passes in full, which makes it 100 − 20 = 80. The total is 80 + 40 = 120. The 100 recorded at 0° leaves out the half of the scattered light that the filter still blocks there.",
+      "sources": [
+        "os_phys_27_8"
+      ]
+    },
+    {
+      "id": "cp.p.skin_glare.q2",
+      "topic": "light",
+      "subtopic": "Separating two sources of light",
+      "needs_passage": true,
+      "prompt": "What did the layer of oil change about the light that returned from the skin?",
+      "options": {
+        "a": "It increased the surface reflection and reduced the scattered light",
+        "b": "It increased the surface reflection and left the scattered light as it was",
+        "c": "It increased the surface reflection and the scattered light equally",
+        "d": "It increased the scattered light and left the surface reflection as it was"
+      },
+      "key": "b",
+      "hint": "At which angle does only one of the two parts reach the sensor?",
+      "explanation": "At 90° the camera filter blocks the polarized surface reflection, and only scattered light is recorded. Dry and oiled skin both gave 20 there, so the scattered part was the same. At 0° oiled skin gave 100 and dry skin 60. The difference of 40 is therefore extra surface reflection.",
+      "sources": [
+        "os_phys_27_8"
+      ]
+    },
+    {
+      "id": "cp.p.skin_glare.q3",
+      "topic": "light",
+      "subtopic": "Contrast",
+      "needs_passage": true,
+      "prompt": "Contrast can be described by the ratio of the brightness of the mole to that of dry skin. At which setting does this ratio differ most from 1, and why?",
+      "options": {
+        "a": "90°, because light that is equal in both patches has been removed",
+        "b": "45°, because both patches send the sensor equal parts of each kind of light",
+        "c": "0°, because the difference between the two patches is greatest there",
+        "d": "No setting, because the two patches differ by 12 units at every angle"
+      },
+      "key": "a",
+      "hint": "Work out the ratio, not the difference, at each end of the range.",
+      "explanation": "At 0° the ratio is 48 ÷ 60 = 0.80, and at 90° it is 8 ÷ 20 = 0.40. Both patches have the same surface reflection, 40 units, which adds the same amount to each and pulls the ratio toward 1. Crossing the filters removes it. The difference is 12 units at all angles, but the ratio isn't constant.",
+      "sources": [
+        "os_phys_27_8"
+      ]
+    },
+    {
+      "id": "cp.p.skin_glare.q4",
+      "topic": "light",
+      "subtopic": "Role of the lamp filter",
+      "needs_passage": true,
+      "prompt": "Suppose the filter were taken off the lamp, so that the skin was lit with unpolarized light. How would the brightness of dry skin change as the camera filter was turned?",
+      "options": {
+        "a": "It would still be highest at 0° and lowest at 90°",
+        "b": "It would be lowest at 0° and highest at 90°",
+        "c": "It would fall to zero at 90°, as no light could pass",
+        "d": "It would stay the same at every angle"
+      },
+      "key": "d",
+      "hint": "How would the light reflected at the surface be polarized now?",
+      "explanation": "The surface reflection keeps whatever polarization the lamp's light has. With unpolarized light from the lamp, both returning parts would be unpolarized, and a filter passes half of unpolarized light whatever its angle. Turning the filter would then change nothing, and the two parts couldn't be told apart.",
+      "sources": [
+        "os_phys_27_8"
+      ]
+    },
+    {
+      "id": "cp.p.skin_glare.q5",
+      "topic": "light",
+      "subtopic": "Share of surface reflection",
+      "needs_passage": true,
+      "prompt": "With the camera filter at 60°, what fraction of the light recorded from oiled skin was reflected at the surface?",
+      "options": {
+        "a": "Four fifths",
+        "b": "One half",
+        "c": "One quarter",
+        "d": "One third"
+      },
+      "key": "b",
+      "hint": "Which part of the 60° reading is still there at 90°?",
+      "explanation": "The scattered light is unpolarized, so it gives 20 units at every angle, as at 90°. At 60° the reading is 40, and the other 20 units are surface reflection, which is one half. One quarter is cos² 60°, the fraction of the surface reflection that passes the filter (20 of 80 units). Four fifths is the share at 0°, and one third is the share for dry skin at 60°.",
+      "sources": [
+        "os_phys_27_8"
+      ]
+    }
+  ]
+}
