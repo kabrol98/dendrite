@@ -365,7 +365,7 @@ import Testing
             try store.writeBackup(to: copy)
             await restore.open(.success(copy))
             restore.restore()
-            #expect(restore.notice == nil && study.wasRestored)
+            #expect(restore.notice == nil && study.generation > 0)
         }
         let new = Dictionary(uniqueKeysWithValues: try #require(study.schedule).pending.map { ($0.cardID, $0) })
         #expect(old.count == new.count && old.count > (hasFacts ? 20 : 12))
