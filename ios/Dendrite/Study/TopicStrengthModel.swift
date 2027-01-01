@@ -114,6 +114,14 @@ final class TopicStrengthModel {
         return strengths
     }
 
+    /// Whether everything the labels and the misses come from could be read. Tries again what could not. The questions are read only once,
+    /// so they wait for the next launch.
+    func canRead() -> Bool {
+        study.readFactsAgain()
+        exams.mistakes.refresh()
+        return syllabus != nil && study.schedule != nil && !sessions.isUnreadable && !exams.mistakes.isUnreadable
+    }
+
     /// `nil` only if the topic list cannot be read. Read it once per screen update.
     var overview: Overview? {
         guard let syllabus, let strengths else { return nil }

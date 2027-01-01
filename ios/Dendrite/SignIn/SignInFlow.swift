@@ -54,7 +54,7 @@ struct SignInFlow {
                  count: scopes.intersection(ProviderConfig.scopes).count)
         let credentials = Credentials(clientID: callback.clientID, idToken: idToken, accessToken: tokens.access_token,
                                       refreshToken: tokens.refresh_token, scopes: scopes,
-                                      expiresAt: now().addingTimeInterval(tokens.expires_in), savedAt: now())
+                                      expiresAt: now().addingTimeInterval(tokens.expires_in), savedAt: now(), signInID: UUID().uuidString)
         try await vault.adopt(credentials, subject: subject)
         log.ok(.storage, "tokens saved in the Keychain")
         if credentials.refreshToken == nil { log.info(.tokenExchange, "no refresh token returned; access cannot be renewed") }

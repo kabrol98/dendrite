@@ -413,17 +413,19 @@ import UIKit
         try await work(folder)
     }
 
-    /// One opens while the check still waits to go out.
-    @Test func nothingIsCheckedWhileATimedSectionIsOpen() async throws {
+    /// One opens before the check asks for the models, or while it waits for them.
+    @Test(arguments: [false, true]) func nothingIsCheckedWhileATimedSectionIsOpen(isWaiting: Bool) async throws {
         let s = try await screen()
         _ = s.models.topUps
         let gate = stall("/models"), session = s.session
         press(session, "Check my drawing")
+        if isWaiting { try await wait(for: "the models") { !harness.requests("/models").isEmpty } }
         let timed = PassageSession(id: "t", kind: .timed, section: "BB", limitMilliseconds: 60_000, started: clock.now)
         try s.study.store.startPassages(timed, reserving: timed.reserve([], questionIDs: ["1a.q.any"]))
         s.models.practice.reload()
         gate.open()
         await session.checking?.value
+        #expect(harness.requests("/models").isEmpty == !isWaiting)
         #expect(sent.isEmpty && failure(session) == DrawingChecker.stopped && !s.account.canCheckDrawings)
         session.rate(.matched)
         #expect(!session.offersCheck)

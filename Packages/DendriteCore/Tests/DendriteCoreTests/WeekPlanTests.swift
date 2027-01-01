@@ -300,6 +300,48 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
         #expect(old.passages == nil && old.seconds == 720 && old.questionsFit)
     }
 
+    /// A damaged backup can hold any number, and adding those up could crash.
+    @Test func aPlanWithImpossibleNumbersIsNotSound() throws {
+        var full = planner([topic("a", gap: true), topic("b")], review: 1_790)
+        full.questions = [3, 0, 0, 0, 0, 0, 0]
+        for plan in [full.plan(), planner([topic("a"), topic("b")], exams: [2]).plan(), planner([]).plan()] { #expect(plan.isSound) }
+        typealias JSON = [String: Any]
+        func isSound(_ change: (inout [JSON]) -> Void) throws -> Bool {
+            let plan = planner([topic("a"), topic("b")]).plan()
+            var fields = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(plan)) as? JSON), days = try #require(fields["days"] as? [JSON])
+            change(&days)
+            fields["days"] = days
+            return try JSONDecoder().decode(WeekPlan.self, from: JSONSerialization.data(withJSONObject: fields)).isSound
+        }
+        func items(_ day: JSON) -> [JSON] { day["items"] as? [JSON] ?? [] }
+        #expect(try isSound { _ in })
+        for (key, value) in [("questions", Int.max), ("questions", -1), ("reviewSeconds", Int.max), ("reviewSeconds", -1), ("passages", Int.max), ("passages", Int.min)] {
+            #expect(try !isSound { $0[3][key] = value }, "\(key) \(value)")
+        }
+        for (key, value) in [("seconds", Int.max), ("seconds", -1), ("target", 0), ("target", Int.max)] {
+            #expect(try !isSound { days in
+                var changed = items(days[0])
+                changed[0][key] = value
+                days[0]["items"] = changed
+            }, "\(key) \(value)")
+            #expect(try !isSound { days in
+                var extra = items(days[0])[0]
+                extra[key] = value
+                days[0]["extra"] = extra
+            }, "\(key) \(value) in the extra one")
+        }
+        #expect(try !isSound { $0.removeAll() } && !isSound { $0.removeLast() } && !isSound { $0.append($0[6]) } && !isSound { $0.swapAt(1, 2) })
+        #expect(try !isSound { $0[0]["id"] = "someday" } && !isSound { $0[6]["id"] = "2030-02-31" })
+        #expect(try !isSound { $0[1]["items"] = items($0[0]) }, "the same thing twice")
+        #expect(try !isSound { days in
+            var third = items(days[0])[0]
+            third["activity"] = "practice:c"
+            days[0]["items"] = items(days[0]) + [third, third]
+        }, "too many on one day")
+        #expect(try !isSound { $0[2]["extra"] = items($0[0])[0] }, "only today has an extra one")
+        #expect(try !isSound { $0[0]["rest"] = "exam" }, "nothing is planned on a day off")
+    }
+
     @Test func activitiesAndPlansSurviveSaving() throws {
         for activity in [WeekActivity.lesson("a_b"), .practice("a"), .gap("a"), .recall("a", nil), .recall("a", .name), .checkUp] { #expect(WeekActivity(rawValue: activity.rawValue) == activity) }
         #expect(WeekActivity(rawValue: "recall:a:other") == nil && WeekActivity(rawValue: "") == nil)

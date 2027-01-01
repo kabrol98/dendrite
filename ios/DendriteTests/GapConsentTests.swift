@@ -116,6 +116,62 @@ import Testing
         #expect(sent.count == count + 1 && open.place.opening != nil)
     }
 
+    /// Settings can't be written while this holds.
+    private func whileFull(_ work: () async throws -> Void) async throws {
+        for action in ["INSERT", "UPDATE"] { try edit("CREATE TRIGGER full_\(action) BEFORE \(action) ON settings BEGIN SELECT RAISE(ABORT, 'full'); END") }
+        try await work()
+        for action in ["INSERT", "UPDATE"] { try edit("DROP TRIGGER full_\(action)") }
+    }
+
+    /// The end of the agreement could not be saved, so the old one is still on the iPad.
+    @Test func anAgreementFromAnotherSignInIsNeverValid() async throws {
+        let account = await signedIn(), (_, models, gaps) = try launch(account)
+        try miss(models)
+        _ = try await start(gaps)
+        try await whileFull {
+            account.disconnect()
+            await account.task?.value
+            account.signIn()
+            await account.task?.value
+        }
+        let relaunched = harness.app(), again = try launch(relaunched).gaps, open = try #require(again.open), count = sent.count
+        await relaunched.load()
+        open.answer("I guessed")
+        await open.task?.value
+        #expect(sent.count == count && open.place.sharing == .signedOut && !open.isWaiting)
+        open.share()
+        await open.task?.value
+        #expect(sent.count == count + 1 && open.place.opening != nil)
+        open.answer("I guessed")
+        await open.task?.value
+        #expect(sent.count == count + 2 && open.place.guess != nil)
+    }
+
+    /// Also one from before sign-ins had an identifier, and also before the account was read.
+    @Test(arguments: [true, false]) func theSameSignInKeepsTheAgreement(_ isOld: Bool) async throws {
+        // So access is renewed before every request.
+        harness.provider.scenario = .expiredToken
+        var account = await signedIn()
+        if isOld {
+            var saved = try #require(JSONSerialization.jsonObject(with: harness.store.read(.credentials)!) as? [String: Any])
+            saved["signInID"] = nil
+            try harness.store.write(.credentials, JSONSerialization.data(withJSONObject: saved))
+            account = harness.app()
+            await account.load()
+        }
+        let (_, models, gaps) = try launch(account)
+        try miss(models)
+        _ = try await start(gaps)
+        let again = try launch(harness.app()).gaps, open = try #require(again.open), count = sent.count, renewals = harness.grants("refresh_token").count
+        open.answer("I guessed")
+        await open.task?.value
+        #expect(sent.count == count + 1 && open.place.guess != nil && open.place.sharing == nil)
+        #expect(harness.grants("refresh_token").count > renewals)
+        let id = (try JSONSerialization.jsonObject(with: harness.store.read(.credentials)!) as? [String: Any])?["signInID"] as? String
+        #expect((id == nil) == isOld)
+        if let id { #expect(harness.provider.requests.allSatisfy { !String(decoding: $0.httpBody ?? Data(), as: UTF8.self).contains(id) && !"\($0.allHTTPHeaderFields ?? [:])\($0.url!)".contains(id) } && !harness.log.text.contains(id)) }
+    }
+
     /// The switch for new questions listens to the same moment.
     @Test func signingOutStillTurnsOffNewQuestions() async throws {
         let account = await signedIn(), models = try launch(account).models
@@ -243,6 +299,83 @@ import Testing
         open.opened(); open.answer("I guessed"); open.tryAgain()
         await open.task?.value
         #expect(open.place.sharing == .restored && sent.count == count && study.load(GapModel.restoredKey) as Bool? == nil)
+    }
+
+    /// What she missed can't be found while the answers can't be read, which is not the same as nothing missed.
+    @Test(arguments: ["fact_reviews", "mistake_entries"]) func aRestoreWaitsUntilEverythingCanBeRead(_ table: String) async throws {
+        let (account, missed) = try await restored(), count = sent.count
+        try edit("ALTER TABLE \(table) RENAME TO away")
+        let (study, _, gaps) = try launch(account, cards: true)
+        await gaps.load()
+        #expect(gaps.open == nil && !gaps.isReady && study.load(GapModel.restoredKey) == true)
+        #expect((study.load(GapSession.key) as GapSession.Place?)?.material.missed.count == 5)
+        try edit("ALTER TABLE away RENAME TO \(table)")
+        await gaps.load()
+        let open = try #require(gaps.open)
+        #expect(open.place.sharing == .restored && open.material.missed.contains { $0.id == missed } && open.material.missed.count == 5)
+        #expect(gaps.isReady && study.load(GapModel.restoredKey) as Bool? == nil && sent.count == count)
+    }
+
+    /// The same for one that is open when it happens: what she agreed to doesn't shrink.
+    @Test func aSessionKeepsItsCardsWhileTheyCannotBeRead() async throws {
+        let account = await signedIn(), (study, models, _) = try launch(account, cards: true)
+        try miss(models)
+        try study.store.append(FactReview(id: "r", cardID: "1a.class_hydrolase", response: .typed("no", isRight: false), moment: clock.now))
+        clock.advance(minutes: 5)
+        let gaps = try launch(account, cards: true).gaps
+        await gaps.load()
+        let place = try await start(gaps).place, count = sent.count
+        #expect(place.material.missed.contains { $0.id == "1a.class_hydrolase" })
+        try edit("ALTER TABLE fact_reviews RENAME TO away")
+        let (_, _, again) = try launch(account, cards: true)
+        await again.load()
+        let open = try #require(again.open)
+        open.answer("I guessed")
+        await open.task?.value
+        #expect(sent.count == count && open.material == place.material && open.place.sharing == nil)
+        try edit("ALTER TABLE away RENAME TO fact_reviews")
+        open.tryAgain()
+        await open.task?.value
+        #expect(sent.count == count + 1 && open.place.guess != nil)
+    }
+
+    // MARK: Seen first, then shown
+
+    @Test func nothingIsShownThatCouldNotBeRecorded() async throws {
+        let account = await signedIn(), (_, models, gaps) = try launch(account)
+        try miss(models)
+        _ = try await start(gaps)
+        clock.advance(days: 1)
+        let (study, _, again) = try launch(account), session = try #require(again.open), ids = session.material.missed.map(\.id)
+        func seen() -> [String] { ids.filter { study.discussed.last($0)?.localDay == clock.now.localDay } }
+        try await whileFull {
+            session.opened()
+            #expect(study.saveFailed && session.isHeldBack && seen().isEmpty)
+            session.goOverAlone()
+            #expect(session.place.way == .tutor && session.place.step == .mixUp)
+        }
+        session.opened()
+        #expect(!session.isHeldBack && seen() == ids)
+
+        session.goOverAlone()
+        #expect(session.place.step == .review && !session.isHeldBack)
+        clock.advance(days: 1)
+        session.opened()
+        #expect(seen() == [ids[0]])
+        try await whileFull {
+            session.nextItem()
+            #expect(session.place.item == 0 && seen() == [ids[0]])
+        }
+        session.nextItem()
+        #expect(session.place.item == 1 && seen() == [ids[0], ids[1]])
+    }
+
+    @Test func goingOverItAloneStartsOnlyOnceItIsRecorded() async throws {
+        let account = await signedIn(), (study, models, gaps) = try launch(account)
+        try miss(models)
+        let material = try #require(gaps.material("enzymes"))
+        try await whileFull { #expect(!gaps.start(material, .alone) && gaps.open == nil) }
+        #expect(gaps.start(material, .alone) && study.discussed.last(material.missed[0].id) != nil && study.discussed.last(material.missed[1].id) == nil)
     }
 
     // MARK: See exactly what's sent

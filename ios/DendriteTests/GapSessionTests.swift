@@ -10,6 +10,7 @@ import UIKit
 @MainActor private final class GapTutor: TutorService {
     enum Reply { case text(String), fields([String: Any]), failure(any Error), hang }
     var script: [Reply] = []
+    var signInID: String?
     /// Runs while a request is on its way.
     var during: () -> Void = {}
     private(set) var prompts: [ChatPrompt] = []
@@ -200,6 +201,37 @@ import UIKit
         #expect(week.rows([WeekItem(activity: .gap("transcription"), topic: "", why: "", goal: nil, seconds: 900, target: 1, end: nil)])[0].isDone == false)
         week.open(try first().item, navigation)
         #expect(navigation.screen == .tutorTopic("enzymes"))
+    }
+
+    /// Started after the plan was made, or without room in it. It stays first, and what then no longer fits is there if she has time.
+    @Test func openWorkNeverMakesTodayLongerThanItsLimit() async throws {
+        let (study, models, gaps) = try await launch(), week = week(study, models, gaps)
+        try practice(models, "enzymes", [false, false, false, false, false])
+        try practice(models, "protein_structure", [false, false])
+        clock.advance(days: 1)
+        models.practice.refresh()
+        func day(_ review: Int, _ items: [(String, Int)], extra: (String, Int)? = nil) throws -> WeekDay {
+            func item(_ item: (String, Int)) -> [String: Any] { ["activity": item.0, "topic": item.0, "why": "Made up.", "seconds": item.1, "target": 3] }
+            var fields: [String: Any] = ["id": clock.now.localDay.description, "reviewSeconds": review, "questions": 2, "items": items.map(item)]
+            fields["extra"] = extra.map(item)
+            return try JSONDecoder().decode(WeekDay.self, from: JSONSerialization.data(withJSONObject: fields))
+        }
+        func ids(_ day: WeekDay) -> [[String]] { let today = week.today(day); return [today.rows.map(\.id), today.extra.map(\.id), ["\(today.due)", "\(today.dueIfTime)"]] }
+        let gap = "gap:enzymes", lesson = ("lesson:transcription", 540), questions = ("practice:transcription", 300), cards = ("recall:transcription", 0), others = ("recall:enzymes", 0)
+        let session = try await start(gaps)
+        #expect(try ids(day(300, [lesson, questions])) == [[gap, questions.0], [lesson.0], ["2", "0"]], "the lesson has no room any more")
+        #expect(try ids(day(480, [lesson, questions])) == [[gap, questions.0], [lesson.0], ["2", "0"]])
+        #expect(try ids(day(600, [lesson, questions])) == [[gap], [lesson.0, questions.0], ["2", "0"]])
+        #expect(try ids(day(300, [cards, others])) == [[gap, cards.0], [others.0], ["2", "0"]], "never more than two things")
+        #expect(try ids(day(1_000, [cards])) == [[gap, cards.0], [], ["0", "2"]])
+        #expect(try ids(day(1_790, [cards], extra: (gap, 900))) == [[gap, cards.0], [], ["0", "2"]])
+        // Planned with its time, so everything else fits as it was.
+        #expect(try ids(day(300, [(gap, 900), questions])) == [[gap, questions.0], [], ["2", "0"]])
+        #expect(try ids(day(600, [(gap, 500), questions])) == [[gap, questions.0], [], ["2", "0"]])
+        // What is done of it doesn't bring anything back.
+        await toQuestions(session)
+        #expect(try ids(day(300, [lesson, questions])) == [[gap, questions.0], [lesson.0], ["2", "0"]])
+        #expect(try week.today(day(300, [lesson, questions])).rows[0].detail != "About 15 min left")
     }
 
     /// On an exam day nothing is planned, but what she started is still there.
@@ -835,6 +867,32 @@ import UIKit
             "You’re ready for the exam.", "I can’t tell yet whether you’re ready for the exam, but you’ve mastered this.", "I can't tell you more: you're ready for the exam.",
             "I can’t tell whether others are, but you’re ready for your test.", "I don't know if you're ready for the exam. You have mastered rates.",
         ] { #expect(throws: GapFault.self, "\(text)") { try reply(text) } }
+    }
+
+    @Test func sentencesAboutTheSubjectAreNeitherScoresNorRequests() async throws {
+        let (_, _, gaps) = try await weak()
+        let prompt = GapPrompt(material: try #require(gaps.material("enzymes")), style: .studyPartner)
+        func reply(_ text: String) throws -> String { try prompt.reply(String(decoding: MockProvider.json(["reply": text]), as: UTF8.self)) }
+        for text in [
+            "You get 50% heterozygotes.", "Cross them and you get 50%, half of each.", "You got 25 percent recessive offspring in that cross.", "You get 3 out of 4 dominant offspring.", "You’ve reached 50% saturation at the Km.",
+            "The results don't tell me which enzyme changed.", "The results don’t really tell me which enzyme changed.", "The data tell me that the enzyme changed.", "One graph can't tell me why.",
+            "I can't predict your score.", "I can’t predict your MCAT score from this.", "I don't know your score.", "I can't tell you your percentile.", "I cannot predict what your score will be.",
+        ] { #expect(throws: Never.self, "\(text)") { _ = try reply(text) } }
+        for text in [
+            "You got 50%.", "You got 50% right.", "You get 50% right.", "You’d get 90% on the exam.", "You'll get 90% on the exam.", "You got 4 of 5 right.", "You've got 50% so far.",
+            "I can't predict your score, but you got 50%.", "I can't tell you more. Your score is high.", "I can’t predict your score, but you’ve mastered this.",
+            "Tell me which enzyme changed.", "The results don't tell me. Now tell me why.", "So tell me why.", "In your own words, tell me why.", "Your notes can help, so tell me which enzyme changed.",
+        ] { #expect(throws: GapFault.self, "\(text)") { _ = try reply(text) } }
+    }
+
+    /// Beside an open question a hint comes before a correction, and in a chat the answer comes before a hint.
+    @Test func theInstructionsSayWhichRuleWins() async throws {
+        let (study, _, gaps) = try await weak()
+        let idea = GapIdea(about: "missed_1", title: "T", paragraphs: ["A", "B"], anotherWay: "C", question: "Why?")
+        let aside = GapPrompt(material: try #require(gaps.material("enzymes")), style: .studyPartner).chat(.answer(idea: idea), []).instructions
+        #expect(aside.contains("suggest a wrong one") && aside.contains("isn't right yet") && !aside.contains("Correct the conclusion"))
+        let chat = TopicChat(topicID: "enzymes", topic: "Enzymes", study: study, service: tutor).instructions
+        #expect(chat.contains("even if the student also says they don't know") && chat.contains("If they only say they don't know, give one hint."))
     }
 
     @Test func oneBadReplyIsAskedForAgainQuietly() async throws {

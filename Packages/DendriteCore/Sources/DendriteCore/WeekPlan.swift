@@ -88,6 +88,13 @@ public struct WeekDay: Codable, Hashable, Identifiable, Sendable {
     /// Today only: work on a gap for which there is no room, there if she has time. It isn't counted in `seconds`.
     public internal(set) var extra: WeekItem?
     public var day: LocalDay? { LocalDay(id) }
+    fileprivate var isSound: Bool {
+        // Far above anything real, and small enough to add up.
+        let time = 0...86_400, count = 0...100_000
+        return time.contains(reviewSeconds) && count.contains(questions) && count.contains(passages ?? 0)
+            && items.count <= (rest == nil ? WeekPlanner.itemsPerDay : 0) && (rest == nil || extra == nil)
+            && (items + [extra].compactMap { $0 }).allSatisfy { time.contains($0.seconds) && (1...1_000).contains($0.target) }
+    }
     public var seconds: Int { reviewSeconds + WeekPlanner.seconds(questions: questions, passages: passages ?? 0) + items.reduce(0) { $0 + $1.seconds } }
 }
 
@@ -95,6 +102,13 @@ public struct WeekDay: Codable, Hashable, Identifiable, Sendable {
 public struct WeekPlan: Codable, Hashable, Sendable {
     public internal(set) var days: [WeekDay]
     public var items: [WeekItem] { days.flatMap(\.items) }
+    /// Whether the numbers can be used. One from a damaged backup can be read and still hold anything, and adding those up could crash.
+    public var isSound: Bool {
+        guard days.count == WeekPlanner.length, let first = days[0].day, Set(items.map(\.id)).count == items.count else { return false }
+        return days.enumerated().allSatisfy { index, day in
+            day.id == first.adding(days: index).description && day.isSound && (index == 0 || day.extra == nil)
+        }
+    }
     public mutating func removeLater(_ id: String) { for index in days.indices.dropFirst() { days[index].items.removeAll { $0.id == id } } }
     public mutating func remove(_ id: String) {
         for index in days.indices {

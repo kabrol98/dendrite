@@ -20,6 +20,7 @@ import Testing
 
 @MainActor final class FakeTutor: TutorService {
     var chunks = ["Ribosomes ", "read mRNA."]
+    var signInID: String?
     var failure: (any Error)?
     /// Runs before the answer ends.
     var whileReplying: (() -> Void)?

@@ -49,7 +49,7 @@ struct SharedProgress: Encodable, Equatable {
         let reason: String
     }
     struct Flagged: Encodable, Equatable {
-        enum Kind: String, Encodable { case question, questionByChatGPT, factCard }
+        enum Kind: String, Encodable { case question, questionByChatGPT, factCard, equationCard, pathwayCard }
         /// As `Answer.item`.
         let id: String?
         let kind: Kind
@@ -235,7 +235,16 @@ extension SharedProgress {
             return (isGenerated ? question : shipped[question.id]).map {
                 Flagged(id: item(question), kind: isGenerated ? .questionByChatGPT : .question, question: $0.content.prompt, key: question.id)
             }
-        } + (schedule?.cards(marked: .flagged) ?? []).compactMap { card in card.fact.map { Flagged(id: $0.id, kind: .factCard, question: $0.prompt, key: $0.id) } }
+        } + (schedule?.cards(marked: .flagged) ?? []).compactMap { card in
+            // An equation or a pathway has no question of its own, so its name says what it is.
+            let kind: Flagged.Kind? = switch card.kind {
+            case .fact: .factCard
+            case .equation: .equationCard
+            case .pathwayOrder, .pathwayStep: .pathwayCard
+            case .aminoAcid, .sideChain, .group, .groupDrawing, .molecule: nil
+            }
+            return kind.map { Flagged(id: card.id, kind: $0, question: card.summary, key: card.id) }
+        }
     }
 
     func adding(_ notes: [String: String]) -> SharedProgress {

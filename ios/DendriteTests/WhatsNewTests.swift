@@ -138,6 +138,17 @@ import UIKit
         #expect(ids(after) == ["a"])
     }
 
+    /// Read in Profile on the new install, which came with it.
+    @Test func whatWasReadInProfileStaysReadAfterARestore() async throws {
+        let old = try use("old"), before = try launch([one], "new"), study = before.practice.study
+        before.whatsNew.markSeen()
+        #expect(ids(before).isEmpty)
+        try await restore(old, into: study)
+        let after = models(study, [one])
+        after.tour.finish()
+        #expect(ids(after).isEmpty)
+    }
+
     @Test func restoringDoesNotRepeatWhatWasSeenOnEitherSide() async throws {
         let old = try use("old"), new = try use("new")
         models(old, [one]).whatsNew.markSeen()

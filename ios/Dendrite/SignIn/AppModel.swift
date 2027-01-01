@@ -39,6 +39,8 @@ final class AppModel {
     /// What the provider lists, in its order. Asked for once per sign-in.
     private var models: [Model] = []
     private(set) var notice = ""
+    /// Of the sign-in as last read. Always up to date when `willSend` runs.
+    private(set) var signInID: String?
     let mode: Mode
 
     @ObservationIgnored private(set) var task: Task<Void, Never>?
@@ -114,12 +116,14 @@ final class AppModel {
         guard activity == nil else { throw Failure(.app, .busy) }
         checkingDrawing?.cancel()
         let work = Task {
-            try await asking(pick: Model.forDrawings) {
-                try await backend.inference.generate(.drawing(check, jpeg: jpeg), model: $0, willSend: { [self] in
-                    if isInTimedSection() { throw CancellationError() }
-                    try willSend()
-                }) { _ in }.text
-            }
+            do {
+                return try await asking(pick: Model.forDrawings) {
+                    try await backend.inference.generate(.drawing(check, jpeg: jpeg), model: $0, willSend: { [self] in
+                        try waitForSection()
+                        try willSend()
+                    }) { _ in }.text
+                }
+            } catch where isInTimedSection() { throw CancellationError() }
         }
         checkingDrawing = work
         return try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
@@ -158,6 +162,7 @@ final class AppModel {
         let result: T
         do {
             try waitForSection()
+            signInID = try await backend.vault.credentials()?.signInID
             if models.isEmpty { models = try await backend.inference.models() }
             guard let model = pick(models) else { throw Failure(.models, models.isEmpty ? .malformed : .noSuitableModel) }
             result = try await work(model.slug)
@@ -250,6 +255,7 @@ final class AppModel {
         do {
             if let credentials = try await backend.vault.credentials() {
                 connection = .signedIn(plan: credentials.hasPlan)
+                signInID = credentials.signInID
             } else {
                 connection = .signedOut(registered: try await backend.vault.registration()?.clientID != nil)
             }

@@ -170,6 +170,26 @@ import Testing
         #expect(progress.flagged.contains { $0.kind == .questionByChatGPT && $0.id == nil } && text.contains("- written by ChatGPT: A question ChatGPT wrote"))
     }
 
+    /// Equations and pathways have no text of their own, so each gets a short description.
+    @Test func hiddenEquationAndPathwayCardsAreShared() async throws {
+        let syllabus = try #require(CardLibrary.bundledSyllabus())
+        let study = try StudyModel(
+            store: SQLiteStudyStore(path: path("drills")), deck: StudyModel.bundledDeck(), starter: .demo(), factCards: CardLibrary.bundled(nil),
+            equations: StudyModel.bundledEquations(syllabus), pathways: StudyModel.bundledPathways(syllabus), now: { [clock] in clock.now })
+        let drills = study.cards.all.filter(\.isDrill), exercises = [RecallExercise.equation, .solve, .order, .enzyme, .control]
+        let marked = try exercises.map { exercise in try #require(drills.first { $0.exercise == exercise }) }
+        for card in marked { #expect(study.setMark(.flagged, card.id, true)) }
+        let (share, progress) = try await loaded(ScreenModels(study: study, account: Harness().app()))
+        #expect(Set(progress.flagged.compactMap(\.id)) == Set(marked.map(\.id)) && progress.flagged.count == 5)
+        for (card, kind) in zip(marked, [SharedProgress.Flagged.Kind.equationCard, .equationCard, .pathwayCard, .pathwayCard, .pathwayCard]) {
+            let item = try #require(progress.flagged.first { $0.id == card.id })
+            #expect(item.kind == kind && item.question == card.summary && (5...160).contains(item.question.count), "\(item.question)")
+            #expect(progress.text.contains("- \(card.id): \(item.question)"))
+        }
+        share.setNote("Looks off", on: marked[2].id)
+        #expect(share.progress?.flagged.first { $0.id == marked[2].id }?.note == "Looks off")
+    }
+
     @Test func aTimedSectionIsSharedOnceItHasEnded() async throws {
         let models = try launch(), study = models.practice.study, passage = try #require(study.starter?.passages.first)
         var session = PassageSession(id: "t", kind: .timed, section: passage.section, limitMilliseconds: 5_700_000, started: study.now())

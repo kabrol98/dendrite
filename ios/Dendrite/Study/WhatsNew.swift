@@ -72,8 +72,11 @@ final class WhatsNewModel {
     /// Never beside the tour, nor while she is looking around from it.
     var isOffered: Bool { tour.stage == .closed && !unseen.isEmpty }
 
-    /// Opening the notes or closing the card.
-    func markSeen() { if !unseen.isEmpty { save { $0.seen.formUnion(sets.map(\.id)) } } }
+    /// Opening the notes or closing the card. Also for what the app came with, or an older backup would offer it after a restore.
+    func markSeen() {
+        let ids = sets.map(\.id)
+        if let record, !record.seen.isSuperset(of: ids) { save { $0.seen.formUnion(ids) } }
+    }
 
     /// If it can't be saved, she only sees the card again next time, so nothing is reported.
     private func save(_ change: (inout WhatsNewRecord) -> Void) {

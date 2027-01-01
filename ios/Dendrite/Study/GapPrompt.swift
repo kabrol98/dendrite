@@ -112,7 +112,7 @@ struct GapPrompt {
 
     // MARK: The steps
 
-    /// For every step that answers the student. The guess comes too early for it.
+    /// For the steps that answer the student. The guess comes too early for it, and beside an open question a hint comes first.
     private static let correcting = "When any part of what the student said is wrong, name the error in the first sentence, even if the conclusion is right. Correct the conclusion and the reason. Give partial credit afterward, for each part that is right and matters."
 
     private func task(_ step: Step) -> String {
@@ -149,7 +149,7 @@ struct GapPrompt {
             """
         case .answer(let idea): """
             Answer something the student asks while reading the idea "\(idea.title)". The app keeps its own question on the screen: "\(idea.question)"
-            reply: at most \(Limit.reply) words. Answer directly, but never give the answer to the app's question, only one hint if they ask for it. \(Self.correcting) If the message is off topic, reply in one sentence and point back to the idea.
+            reply: at most \(Limit.reply) words. Answer directly, and name any error first. But if they ask for the answer to the app's question or suggest a wrong one, don't give the answer. Give one hint, and say if their idea isn't right yet. If the message is off topic, reply in one sentence and point back to the idea.
             Ask no question. The app returns to its own.
             """
         }
@@ -236,7 +236,7 @@ struct GapPrompt {
 
     /// Only the app's own question may be open.
     private func checkStatement(_ text: String, _ name: String) throws {
-        guard !text.contains("?"), !text.contains(Self.requests), !text.contains(Self.handover) else { throw GapFault("\(name) asked the student something. Only the app asks here.") }
+        guard !text.contains("?"), !text.replacing(Self.noRequest, with: "").contains(Self.requests), !text.contains(Self.handover) else { throw GapFault("\(name) asked the student something. Only the app asks here.") }
     }
 
     private func check(_ text: String, _ limit: Int, _ name: String) throws {
@@ -244,7 +244,8 @@ struct GapPrompt {
         let words = text.split(whereSeparator: \.isWhitespace).count
         guard words <= limit + limit / 4 else { throw GapFault("\(name) had \(words) words. The limit is \(limit).") }
         guard !text.contains(Self.markup) else { throw GapFault("\(name) used Markdown, LaTeX or a link. Use plain text.") }
-        guard !text.contains(Self.scores), !text.replacing(Self.openVerdict, with: "").contains(Self.claims) else { throw GapFault("\(name) gave a score or said that the student has mastered something. Never do that.") }
+        let said = text.replacing(Self.openVerdict, with: "").replacing(Self.noScore, with: "")
+        guard !said.contains(Self.scores), !said.contains(Self.results), !said.contains(Self.claims) else { throw GapFault("\(name) gave a score or said that the student has mastered something. Never do that.") }
     }
 
     private func checkQuestion(_ text: String, asked: [String]) throws {
@@ -254,12 +255,20 @@ struct GapPrompt {
 
     nonisolated(unsafe) private static let markup = /\*\*|__|```|`|\$\$|\\\(|\\\[|\\frac|\\text|https?:\/\/|\]\(|(?m:^#{1,6} )/
     /// "You scored 90%", "8 out of 10", "your score". Shares in the subject itself, such as 3 out of 4 offspring, pass.
-    nonisolated(unsafe) private static let scores = /(?i)\byour (?:mcat |exam |test )?(?:score|grade|percentage|percentile)\b|\bscored? (?:an? |about |around |of )?\d|\byou(?:['’]ve| have|['’]d| would)? (?:got|get|earned|earn|answered|achieved|reached|hit) (?:an? |about |around |over )?\d+(?:\.\d+)? ?(?:%|percent|points|(?:out )?of \d|\/ ?\d)|\byou(?:['’]re| are) (?:at |about |around |now )*\d+ ?(?:%|percent)|\b\d+(?:\.\d+)? out of (?:5|10|20|50|100)\b(?= *(?:[.!,;:)]|$|for\b|on (?:this|that)))/
+    nonisolated(unsafe) private static let scores = /(?i)\byour (?:mcat |exam |test )?(?:score|grade|percentage|percentile)\b|\bscored? (?:an? |about |around |of )?\d|\b\d+(?:\.\d+)? out of (?:5|10|20|50|100)\b(?= *(?:[.!,;:)]|$|for\b|on (?:this|that)))/
+    /// "You got 50%", but not "You get 50% heterozygotes": what follows the number tells them apart. With "get" alone, which is how a cross
+    /// or a calculation is described, it has to be about being right or about an exam.
+    nonisolated(unsafe) private static let results = /(?i)\b(?:you(?:(?:['’]ve| have|['’]d| would) (?:got|get|earned|earn|answered|achieved|reached|hit)| (?:got|earned|answered|achieved|reached|hit)) (?:an? |about |around |over )?\d+(?:\.\d+)? ?(?:%|percent\b|points\b|(?:out )?of \d+|\/ ?\d+)|you(?:['’]re| are) (?:at |about |around |now )*\d+ ?(?:%|percent\b))(?= *(?:[.!,;:)]|$|(?:right|correct|so far|now|overall|today|and|but|of (?:it|this|that|them|these)|on (?:the|your|this|that|these|a)|for (?:this|that|it))\b))|\byou(?:['’]ll| will)? (?:get|earn|achieve|reach|hit) (?:an? |about |around |over )?\d+(?:\.\d+)? ?(?:%|percent|points|(?:out )?of \d+|\/ ?\d+) (?:right|correct|(?:of (?:it|this|that|them|these) )?on (?:the|your|this|that) (?:\w+ )?(?:exam|test|mcat|quiz|section))\b/
+    /// "I can't predict your score" gives none.
+    nonisolated(unsafe) private static let noScore = /(?i)\b(?:can(?:['’]t|not| not)|don['’]t|do not) (?:yet |really )*(?:predict|know|tell|say|see|judge|give|estimate|calculate) (?:you )?(?:what )?your (?:mcat |exam |test )?(?:score|grade|percentage|percentile)\b/
     nonisolated(unsafe) private static let claims = /(?i)\bmaster(?:y|ed)\b|\byou(?:['’]ve| have| are|['’]re)? (?:now |really |fully |completely |clearly |already )*(?:nailed|aced|an expert|ready for (?:the|your) (?:exam|test|mcat))|\byou (?:now |already |clearly |really )*(?:fully|completely|perfectly|totally|thoroughly|really|clearly) (?:know|understand|understood|grasp|grasped|get|got|have)\b|\byou(?:['’]ve| have)? (?:now |already |clearly |really )*(?:know|understand|understood|grasp|grasped|learned) (?:\S+ ){0,6}?(?:perfectly|completely|fully|thoroughly|inside out|inside and out|by heart)(?=[.!,;]|$| now\b)|\b(?:have|got|['’]ve) (?:got )?(?:this|that|it|the topic) down\b|\bnothing (?:left|more) to learn\b/
     /// "I can't tell yet whether you're ready for the exam" claims nothing. Only these words are left out, so a claim after them still counts.
     nonisolated(unsafe) private static let openVerdict = /(?i)\b(?:can(?:['’]t|not| not)|don['’]t|do not) (?:yet |really )*(?:tell|know|say|judge)(?: yet| for sure| from this)* (?:whether|if) you(?:['’]re| are|['’]ve| have) (?:now |really |fully |already )*(?:ready for (?:the|your) (?:exam|test|mcat)|mastered)\b/
     /// Questions without a question mark.
     nonisolated(unsafe) private static let requests = /(?i)\b(?:tell me|let me know|(?:can|could|would) you (?:tell|explain|say|describe|name|think)|what do you think|now (?:you )?try (?:to )?(?:answer|explain|name|say)|(?:explain|describe|answer|say) (?:this |it |that )?(?:to me|in your own words))\b/
+
+    /// "The results don't tell me which enzyme changed" is about what they show.
+    nonisolated(unsafe) private static let noRequest = /(?i)\b(?:(?:do|does|did|ca|could|wo|would)n['’]t|(?:do|does|did|can|could|will|would) ?not) (?:really |yet |also |even )*(?:tell me|let me know)\b|\b(?:results|data|numbers|values|notes|answers|findings|curves) tell me\b/
 
     /// "Your turn", where a sentence or a part after "and" or "now" starts. "You wait your turn" is a statement.
     nonisolated(unsafe) private static let handover = /(?i)(?:^|[.!:;]\s+|[—–]\s*|\n|,\s*(?=and\b|now\b))(?:(?:and|now|next|so|ok|okay),?\s+)*(?:it(?:['’]s| is)\s+(?:now\s+)?)?your turn\b/

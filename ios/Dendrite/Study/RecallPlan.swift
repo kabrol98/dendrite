@@ -314,7 +314,7 @@ final class RecallPlan {
         let results = schedule?.results ?? .init()
         return [
             ResultRow(title: "Core cards started", count: results.core.correct, total: results.core.total),
-            ResultRow(title: "Typed right, without help", count: results.typed.correct, total: results.typed.total),
+            ResultRow(title: "Answered right, without help", count: results.typed.correct, total: results.typed.total),
         ]
     }
 
