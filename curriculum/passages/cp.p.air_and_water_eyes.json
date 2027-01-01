@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.air_and_water_eyes",
+  "section": "CP",
+  "title": "Eyes that work in air and water",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_26_1",
+      "title": "College Physics 2e, 26.1 Physics of the Eye",
+      "url": "https://openstax.org/books/college-physics-2e/pages/26-1-physics-of-the-eye"
+    },
+    {
+      "id": "os_phys_25_6",
+      "title": "College Physics 2e, 25.6 Image Formation by Lenses",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses"
+    },
+    {
+      "id": "os_phys_26_2",
+      "title": "College Physics 2e, 26.2 Vision Correction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/26-2-vision-correction"
+    },
+    {
+      "id": "os_phys_25_3",
+      "title": "College Physics 2e, 25.3 The Law of Refraction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Some animals hunt under water but watch for danger in air. A group studied how the eyes of two such animals, a diving bird and a shore mammal, cope with both, and compared them with the human eye. The fluid inside all three eyes has a refractive index of about 1.34. The index of water is 1.33 and that of air is 1.00."
+    },
+    {
+      "kind": "text",
+      "text": "The eye was treated as two thin converging lenses in contact, the cornea and the lens, whose powers add. The power of the cornea depends on its curvature and on the difference in index between the fluid behind it and the medium in front of it. The power of the lens was measured with a light beam in eyes from animals that had died of other causes. To find the range, a ring of fine hooks around the lens pulled it or squeezed it to its flattest and its most curved shape. The length of the eye fixes the total power needed to focus a distant object on the retina. Table 1 gives the results in diopters (D), rounded to the nearest whole number."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Optical powers in three kinds of eye",
+      "columns": [
+        "Eye",
+        "Cornea in air (D)",
+        "Cornea in water (D)",
+        "Range of lens (D)",
+        "Total needed for distant objects (D)"
+      ],
+      "rows": [
+        [
+          "Human",
+          "40",
+          "1",
+          "20 to 30",
+          "60"
+        ],
+        [
+          "Diving bird",
+          "50",
+          "1",
+          "40 to 90",
+          "90"
+        ],
+        [
+          "Shore mammal",
+          "21",
+          "1",
+          "60 to 70",
+          "61"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The cornea of the shore mammal is much flatter than that of the other two. The group concluded that two solutions to the same problem had evolved. In one, a lens of great power does most of the focusing at all times. In the other, the lens changes shape over an unusual range. They added that the second solution needs strong muscles inside the eye, and that they hadn't tested whether living birds use the whole of the range they had measured with the hooks."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.air_and_water_eyes.q1",
+      "topic": "optics",
+      "subtopic": "Powers that add",
+      "needs_passage": true,
+      "prompt": "According to Table 1, which of the three eyes can focus distant objects on the retina both in air and in water?",
+      "options": {
+        "a": "Those of the diving bird and the shore mammal",
+        "b": "The diving bird's only",
+        "c": "The shore mammal's only",
+        "d": "Those of the human and the diving bird"
+      },
+      "key": "b",
+      "hint": "For each eye, add the cornea's power to the lowest and highest lens powers, first in air and then in water.",
+      "explanation": "The bird reaches the 90 D it needs in air (50 + 40) and in water (1 + 89). The mammal reaches its 61 D in water (1 + 60), but in air its total can't go below 21 + 60 = 81 D. The human eye reaches 60 D in air (40 + 20), but at most 31 D in water. Hunting under water and watching in air doesn't mean that an animal sees distant objects sharply in both.",
+      "sources": [
+        "os_phys_26_1"
+      ]
+    },
+    {
+      "id": "cp.p.air_and_water_eyes.q2",
+      "topic": "optics",
+      "subtopic": "Far point of an eye",
+      "needs_passage": true,
+      "prompt": "In air, what is the greatest distance at which the shore mammal can see an object sharply?",
+      "options": {
+        "a": "1 cm",
+        "b": "5 cm",
+        "c": "20 cm",
+        "d": "100 cm"
+      },
+      "key": "b",
+      "hint": "By how many diopters does its weakest total power in air exceed what distant objects need?",
+      "explanation": "Its weakest total in air is 21 + 60 = 81 D, which is 20 D more than the 61 D needed for a distant object. An object at distance d needs 1/d diopters more than a distant one, so 1/d = 20 D and d = 0.050 m. Closer objects can be focused with a stronger lens, but farther ones can't. Taking 1 ÷ 81 D gives about 1 cm, the focal length and not the far point.",
+      "sources": [
+        "os_phys_25_6"
+      ]
+    },
+    {
+      "id": "cp.p.air_and_water_eyes.q3",
+      "topic": "optics",
+      "subtopic": "Correcting lenses",
+      "needs_passage": true,
+      "prompt": "A human under water holds the lens of the eye at its greatest power. What added lens, placed against the eye, would bring distant objects into focus?",
+      "options": {
+        "a": "−29 D",
+        "b": "+19 D",
+        "c": "+29 D",
+        "d": "+39 D"
+      },
+      "key": "c",
+      "hint": "Find the total power of the eye in water and compare it with the total needed.",
+      "explanation": "In water the total is 1 + 30 = 31 D, and a distant object needs 60 D, so 29 D of converging power is missing. A diverging lens would make the blur worse. With the lens of the eye at its lowest power, 20 D, the missing power would be 39 D.",
+      "sources": [
+        "os_phys_26_2"
+      ]
+    },
+    {
+      "id": "cp.p.air_and_water_eyes.q4",
+      "topic": "optics",
+      "subtopic": "Testing a claim about living animals",
+      "needs_passage": true,
+      "prompt": "Which finding would most weaken the claim that diving birds see distant objects sharply under water?",
+      "options": {
+        "a": "In living birds under water, distant objects form images behind the retina",
+        "b": "In the eyes of other birds of the species, hooks again squeeze the lens to 90 D",
+        "c": "In living birds under water, the lens becomes more curved than it is in air",
+        "d": "In living birds in air, distant objects form images exactly on the retina"
+      },
+      "key": "a",
+      "hint": "The lens range was measured with hooks. What did that leave unknown?",
+      "explanation": "The hooks show what shapes the lens can take, not what the bird's own muscles do. An image behind the retina in water means that the living eye has too little power there, so the range isn't fully used. A lens that curves more in water, or a repeat of the 90 D result, would fit the claim. Sharp images in air need only the lowest lens power, 40 D, so they say nothing about water.",
+      "sources": [
+        "os_phys_26_1"
+      ]
+    },
+    {
+      "id": "cp.p.air_and_water_eyes.q5",
+      "topic": "optics",
+      "subtopic": "Refraction at a boundary",
+      "needs_passage": false,
+      "prompt": "Light passes from water (index 1.33) into the front of an eye (index about 1.34). Why does it bend so little?",
+      "options": {
+        "a": "Its angle to the surface is beyond the critical angle",
+        "b": "Its frequency is nearly the same in both",
+        "c": "Its speed is much lower in water than in the eye",
+        "d": "Its speed is nearly the same in both"
+      },
+      "key": "d",
+      "hint": "What has to change at a boundary for a ray to change direction?",
+      "explanation": "Refraction happens because light changes speed. An index of 1.33 and one of 1.34 mean almost equal speeds, so the ray hardly turns. The frequency stays the same at every boundary, including air to eye, where bending is strong. Total internal reflection needs light to go toward a lower index.",
+      "sources": [
+        "os_phys_25_3"
+      ]
+    }
+  ]
+}
