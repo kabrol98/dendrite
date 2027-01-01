@@ -34,12 +34,12 @@ import UIKit
 
     // MARK: Choosing
 
-    @Test func allNinetyShip() throws {
+    @Test func everyPassageShips() throws {
         let clock = ContinuousClock()
         var starter = try StarterBank.demo()
         let time = clock.measure { starter.addShippedPassages() }
         print("Loaded passages in \(time)")
-        #expect(starter.passages.count == 90 && Dictionary(grouping: starter.passages, by: \.section).mapValues(\.count) == ["BB": 30, "CP": 30, "PS": 30])
+        #expect(starter.passages.count == 159 && Dictionary(grouping: starter.passages, by: \.section).mapValues(\.count) == ["BB": 39, "CP": 60, "PS": 60])
         #expect(starter.questions.count == 13, "the question bank does not grow")
     }
 
@@ -336,7 +336,7 @@ import UIKit
         #expect(new.screen == .choosing, "a screen from before the restore writes nothing")
         let restored = PassageModel(practice: PracticeModel(study: study))
         if isOlder {
-            #expect(try study.store.passages() == PassageRecord() && restored.screen == .choosing && restored.unusedCount(.init()) == 90)
+            #expect(try study.store.passages() == PassageRecord() && restored.screen == .choosing && restored.unusedCount(.init()) == 159)
             restored.start()
             #expect(restored.screen == .question)
         } else {

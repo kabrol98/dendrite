@@ -60,12 +60,19 @@ import UIKit
         try #require(sqlite3_open(path(name), &database) == SQLITE_OK && sqlite3_exec(database, sql, nil, nil, nil) == SQLITE_OK)
     }
 
+    /// How many sections the passages that ship can make.
+    private func most(_ section: ExamSection, _ length: SectionLength) throws -> Int {
+        var starter = try StarterBank.demo()
+        starter.addShippedPassages()
+        return starter.passages.count { $0.section == section.rawValue } / length.passages
+    }
+
     // MARK: From start to results
 
     @Test(arguments: [ExamSection.bioBiochem, .chemPhys, .psychSoc], SectionLength.allCases) func aSectionFromStartToResults(_ section: ExamSection, _ length: SectionLength) throws {
         let model = try launch()
         model.appeared()
-        #expect(model.left(section, .full) == 3 && model.left(section, .half) == 6)
+        #expect(try model.left(section, .full) == most(section, .full) && model.left(section, .half) == most(section, .half))
         begin(model, section, length)
         #expect(model.screen == .running && model.items.count == length.questions && model.remaining == length.minutes * 60_000)
         #expect(Set(model.items.compactMap(\.passage?.id)).count == length.passages && model.items.map(\.number) == Array(1...length.questions))
@@ -94,7 +101,7 @@ import UIKit
         practice.refresh()
         #expect(practice.dueCount == wrong)
         model.closeResults()
-        #expect(model.screen == .choosing && model.left(section, length) == (length == .full ? 2 : 5) && model.past.count == 1)
+        #expect(try model.screen == .choosing && model.left(section, length) == most(section, length) - 1 && model.past.count == 1)
         model.open(model.past[0].session)
         #expect(model.screen == .results && model.score.correct == right)
     }
@@ -320,7 +327,7 @@ import UIKit
         #expect(try study.store.passages() == PassageRecord() && study.store.setting("timed.place") == nil)
         let new = self.model(study)
         new.appeared()
-        #expect(new.screen == .choosing && new.left(.bioBiochem, .full) == 3)
+        #expect(try new.screen == .choosing && new.left(.bioBiochem, .full) == most(.bioBiochem, .full))
     }
 
     @Test func aFailedSaveChangesNothing() throws {
@@ -399,7 +406,7 @@ import UIKit
         try edit("live", "UPDATE passage_sessions SET active_ms = -1")
         let model = try launch(), bank = model.practice.bank
         model.appeared()
-        #expect(model.screen == .choosing && !model.practice.isInTimedSection && model.left(.bioBiochem, .full) == 2)
+        #expect(try model.screen == .choosing && !model.practice.isInTimedSection && model.left(.bioBiochem, .full) == most(.bioBiochem, .full) - 1)
         #expect(bank.record.heldQuestionIDs == ids && bank.reviews(at: clock.now).isEmpty && ids.isDisjoint(with: bank.unused.map(\.id)))
     }
 
@@ -411,14 +418,15 @@ import UIKit
         model.end()
         #expect(model.screen == .results)
         model.closeResults()
-        #expect(model.left(.bioBiochem, .full) == 2, "its questions stay used")
+        #expect(try model.left(.bioBiochem, .full) == most(.bioBiochem, .full) - 1, "its questions stay used")
     }
 
     // MARK: Running out of questions, and everything else meanwhile
 
     @Test func itOffersTheHalfLengthAndThenSaysNoneAreLeft() throws {
         let model = try launch()
-        for _ in 0..<2 { begin(model, .chemPhys); model.end(); model.closeResults() }
+        let full = try most(.chemPhys, .full) - 1
+        for _ in 0..<full { begin(model, .chemPhys); model.end(); model.closeResults() }
         begin(model, .chemPhys, .half)
         model.end()
         model.closeResults()
@@ -431,9 +439,9 @@ import UIKit
         model.end()
         model.closeResults()
         model.start()
-        #expect(model.screen == .choosing && model.left(.chemPhys, .half) == 0 && model.left(.bioBiochem, .full) == 3)
+        #expect(try model.screen == .choosing && model.left(.chemPhys, .half) == 0 && model.left(.bioBiochem, .full) == most(.bioBiochem, .full))
         let used = try model.practice.study.store.passages().uses.map(\.questionID)
-        #expect(used.count == 2 * 59 + 2 * 30 && Set(used).count == used.count, "no question twice")
+        #expect(used.count == full * 59 + 2 * 30 && Set(used).count == used.count, "no question twice")
     }
 
     /// A section can't be paused, so picking another one must not turn 48 minutes into 95.
@@ -443,7 +451,7 @@ import UIKit
         model.length = .half
         model.choose(.chemPhys)
         #expect(model.section == .chemPhys && model.length == .half)
-        for _ in 0..<3 { begin(model, .bioBiochem); model.end(); model.closeResults() }
+        for _ in try 0..<most(.bioBiochem, .full) { begin(model, .bioBiochem); model.end(); model.closeResults() }
         model.choose(.chemPhys)
         #expect(model.left(.chemPhys, .full) > 0)
         model.length = .full
