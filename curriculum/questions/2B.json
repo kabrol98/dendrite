@@ -1287,16 +1287,16 @@
       "id": "2b.q.right_antibody_wrong_coat",
       "topic": "prokaryotic_cells",
       "subtopic": "Capsules",
-      "prompt": "Two strains of one bacterium have the same cell wall but capsules made of different sugars. Mice are given a vaccine made from the capsule of strain 1. They survive infection with strain 1 but not with strain 2. When strain 2 is replaced by a mutant of it that has no capsule, even unvaccinated mice survive. What do these results show?",
+      "prompt": "Two strains of one bacterium have the same cell wall but capsules made of different sugars. Both strains kill unvaccinated mice. Mice given a vaccine made from the capsule of strain 1 survive infection with strain 1 but die from strain 2. A mutant of strain 2 that has no capsule kills neither vaccinated nor unvaccinated mice. What do these results show?",
       "options": {
-        "a": "The vaccine protects against capsule 1 only, and capsule 2 helps strain 2 kill",
-        "b": "The vaccine protects against both capsules, but strain 2 has a stronger wall",
-        "c": "The vaccine protects from inside the bacteria, and capsule 2 is too thin to stop it",
-        "d": "The vaccine protects against the cell wall, which only strain 1 has"
+        "a": "The vaccine protects against strain 1 only, and capsule 2 helps strain 2 kill",
+        "b": "The vaccine protects against both strains, but strain 2 has a stronger wall",
+        "c": "The vaccine acts inside the bacteria, and capsule 2 is too thin to stop it",
+        "d": "The vaccine acts on the cell wall, which only strain 1 has"
       },
       "key": "a",
-      "hint": "Compare vaccinated mice across the two strains first. Then ask what changes when strain 2 loses its capsule.",
-      "explanation": "Vaccinated mice survive strain 1 but not strain 2, and the strains differ in the sugars of their capsules. So protection seems to depend on the kind of capsule. Strain 2 without its capsule no longer kills even unvaccinated mice, so the capsule helps it cause deadly disease. The walls are the same in both strains, so the wall can’t explain the results. The likely reason is that antibodies to capsule 1 fit capsule 2 poorly, but this test didn’t measure binding.",
+      "hint": "Compare vaccinated and unvaccinated mice for each strain. Then ask what changes when strain 2 loses its capsule.",
+      "explanation": "Strain 1 kills unvaccinated mice but not vaccinated ones, so the vaccine protects against it. Vaccinated mice still die from strain 2. The two strains differ in the sugars of their capsules, so protection seems to depend on the kind of capsule. Strain 2 without its capsule no longer kills, so the capsule helps it cause deadly disease. The walls are the same, so the wall can’t explain the results. The likely reason is that antibodies to capsule 1 fit capsule 2 poorly, but this test didn’t measure binding.",
       "sources": [
         "os_bio_22_2",
         "wp_capsule"
@@ -1325,7 +1325,7 @@
       "id": "2b.q.two_ways_to_count",
       "topic": "bacterial_growth",
       "subtopic": "Growth phases",
-      "prompt": "An old culture is counted in two ways. Under a microscope, the number of cells stays at 1 billion per mL from day 3 to day 8. When samples are spread on plates, the number that form colonies falls from 1 billion to 10 million per mL. What do the two counts show?",
+      "prompt": "An old culture is counted in two ways. Under a microscope, the number of cells stays at 1 billion per mL from day 3 to day 8. Samples are also spread on plates so thinly that each colony grows from a single cell. The number of cells that form colonies falls from 1 billion to 10 million per mL. What do the two counts show?",
       "options": {
         "a": "Cells are bursting, so they can be seen but can no longer be counted",
         "b": "Most cells can no longer form colonies, but they still show under the microscope",
@@ -1334,7 +1334,7 @@
       },
       "key": "b",
       "hint": "What must a cell be able to do to be counted on a plate? Is that also needed under a microscope?",
-      "explanation": "A colony forms only if a cell can keep dividing on the plate. A microscope count includes every whole cell, whether or not it can divide. Only 10 million of the 1 billion cells, or 1%, still form colonies on day 8. Many of the others are probably dead, though some could be alive but unable to grow on these plates. If deaths were matched by new cells, the plate count would stay level too. If cells were bursting, the microscope count would fall.",
+      "explanation": "A colony forms only if a cell can keep dividing on the plate. A microscope count includes every whole cell, whether or not it can divide. On day 8, only 10 million of the 1 billion cells, or 1%, still form colonies. Many of the others are probably dead, though some could be alive but unable to grow on these plates. If each lost cell were replaced by a new one that could divide, the plate count would stay level too. Bursting by itself would lower the microscope count.",
       "sources": [
         "os_bio_10_5",
         "wp_bacterial_growth",
@@ -1347,14 +1347,14 @@
       "subtopic": "Surviving antibiotics",
       "prompt": "An antibiotic kills all but 1 in 100,000 cells of a culture. The survivors are grown in fresh broth without the drug. When the drug is added to this new culture, it again kills all but about 1 in 100,000. What best describes the cells that survived the first time?",
       "options": {
-        "a": "They had learned to resist the drug by meeting it",
-        "b": "They were resting cells with no inherited resistance",
-        "c": "They were mutants with an inherited resistance gene",
-        "d": "They had taken in resistance genes from the dead cells"
+        "a": "They had become resistant by meeting the drug, and passed this on",
+        "b": "They had lived through the drug without passing on resistance",
+        "c": "They were mutants that passed on a gene for resistance",
+        "d": "They had taken in resistance genes from dead cells, and passed them on"
       },
       "key": "b",
-      "hint": "If the survivors had passed on resistance, how would the second test have turned out?",
-      "explanation": "If the survivors had carried a resistance gene, most of their descendants would have lived through the second dose. Instead, the same tiny share survived. So survival wasn’t inherited, which fits a temporary state. Cells that are resting when the drug arrives can live through it, because many drugs act best on growing cells. Later they grow into a culture that is as sensitive as before. Surviving a drug once isn’t proof of resistance.",
+      "hint": "Compare the share of cells that lived through each test. What does that say about the descendants of the first survivors?",
+      "explanation": "If the survivors had passed on resistance, most of their descendants would have lived through the second dose. Instead, the same tiny share survived, so what saved the first survivors wasn’t inherited. One likely reason is a temporary resting state, because many drugs act best on growing cells. Such cells can later grow into a culture that is as sensitive as before. This test doesn’t show what state they were in. It does show that surviving a drug once isn’t proof of resistance.",
       "sources": [
         "os_bio_22_4",
         "wp_persister"
