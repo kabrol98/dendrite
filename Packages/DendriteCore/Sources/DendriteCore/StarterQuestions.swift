@@ -24,15 +24,7 @@ public struct StarterQuestions: Sendable {
             guard file.contentStatus == "source-checked" else { throw StarterQuestionError.notSourceChecked(file.category) }
             guard syllabus.categories.contains(where: { $0.id == file.category }), categories.insert(file.category).inserted
             else { throw StarterQuestionError.badCategory(file.category) }
-            var sources: [String: SessionSource] = [:], trusted: Set<String> = []
-            for source in file.sources {
-                // A home page or a search supports no particular claim. The path has lost its last slash by now.
-                guard sources[source.id] == nil, !checkingWording || SessionScreen.clean(source.title) == source.title,
-                    let url = SourcePolicy.canonical(source.url, on: Self.trustedSites + Self.supportingSites), !url.path().isEmpty
-                else { throw StarterQuestionError.badSource(source.id) }
-                sources[source.id] = SessionSource(title: source.title, url: url)
-                if SourcePolicy.canonical(source.url, on: Self.trustedSites) != nil { trusted.insert(source.id) }
-            }
+            let sources = try SourceRecord.checked(file.sources, checkingWording: checkingWording)
             return try file.questions.map { record in
                 let id = record.id
                 guard id.hasPrefix(file.category.lowercased() + ".q."), ids.insert(id).inserted else {
@@ -41,28 +33,10 @@ public struct StarterQuestions: Sendable {
                 guard let topic = topics[record.topic], topic.parentID == nil, topic.categoryID == file.category else {
                     throw StarterQuestionError.badTopic(id)
                 }
-                guard record.options.keys.sorted() == SessionScreen.optionIDs, record.options[record.key] != nil,
-                    Set(record.options.values).count == record.options.count
-                else { throw StarterQuestionError.badOptions(id) }
-                if checkingWording {
-                    guard Set(record.options.values.map(Self.unpunctuated)).count == record.options.count else {
-                        throw StarterQuestionError.badOptions(id)
-                    }
-                    let texts = [record.subtopic, record.prompt, record.hint, record.explanation] + record.options.values
-                    guard texts.allSatisfy({ SessionScreen.clean($0) == $0 && !SessionScreen.dependsOnOrder($0) && !Self.namesLetter($0) })
-                    else { throw StarterQuestionError.badText(id) }
-                    guard prompts.insert(SessionScreen.collapsed(record.prompt).lowercased()).inserted else {
-                        throw StarterQuestionError.repeatedPrompt(id)
-                    }
+                let content = try record.content(sources: sources, checkingWording: checkingWording)
+                guard !checkingWording || prompts.insert(SessionScreen.collapsed(record.prompt).lowercased()).inserted else {
+                    throw StarterQuestionError.repeatedPrompt(id)
                 }
-                let cited = record.sources.compactMap { sources[$0] }
-                guard cited.count == record.sources.count, Set(cited).count == cited.count,
-                    !trusted.isDisjoint(with: record.sources)
-                else { throw StarterQuestionError.badSource(id) }
-                let content = SessionQuestion(
-                    id: id, subtopic: record.subtopic, prompt: record.prompt,
-                    options: SessionScreen.optionIDs.map { SessionOption(id: $0, text: record.options[$0]!) },
-                    keyID: record.key, hint: record.hint, explanation: record.explanation, sources: cited)
                 guard let question = BankQuestion(topicID: record.topic, origin: .starter, content: content) else {
                     throw StarterQuestionError.badText(id)
                 }
@@ -82,16 +56,56 @@ public struct StarterQuestions: Sendable {
     }
 
     private struct File: Decodable {
-        struct Source: Decodable { let id, title, url: String }
-        struct Question: Decodable {
-            let id, topic, subtopic, prompt, key, hint, explanation: String
-            let options: [String: String]
-            let sources: [String]
-        }
         let schemaVersion: Int
         let contentStatus, category: String
-        let sources: [Source]
-        let questions: [Question]
+        let sources: [SourceRecord]
+        let questions: [QuestionRecord]
+    }
+}
+
+/// A source as question and passage files write it.
+struct SourceRecord: Decodable {
+    let id, title, url: String
+
+    /// The sources of one file by ID. A trusted one can support a question on its own.
+    static func checked(_ records: [SourceRecord], checkingWording: Bool) throws -> [String: (source: SessionSource, isTrusted: Bool)] {
+        var sources: [String: (source: SessionSource, isTrusted: Bool)] = [:]
+        for record in records {
+            // A home page or a search supports no particular claim. The path has lost its last slash by now.
+            guard sources[record.id] == nil, !checkingWording || SessionScreen.clean(record.title) == record.title,
+                let url = SourcePolicy.canonical(record.url, on: StarterQuestions.trustedSites + StarterQuestions.supportingSites), !url.path().isEmpty
+            else { throw StarterQuestionError.badSource(record.id) }
+            sources[record.id] = (SessionSource(title: record.title, url: url), SourcePolicy.canonical(record.url, on: StarterQuestions.trustedSites) != nil)
+        }
+        return sources
+    }
+}
+
+/// A question as question and passage files write it. A passage's has one more field, and both follow the same rules.
+struct QuestionRecord: Decodable {
+    let id, topic, subtopic, prompt, key, hint, explanation: String
+    let options: [String: String]
+    let sources: [String]
+    /// Only in a passage.
+    let needsPassage: Bool?
+
+    /// Checks the options, the key, the sources and, if asked, the wording. The caller checks the ID and the topic.
+    func content(sources known: [String: (source: SessionSource, isTrusted: Bool)], checkingWording: Bool) throws -> SessionQuestion {
+        guard options.keys.sorted() == SessionScreen.optionIDs, options[key] != nil, Set(options.values).count == options.count
+        else { throw StarterQuestionError.badOptions(id) }
+        if checkingWording {
+            guard Set(options.values.map(StarterQuestions.unpunctuated)).count == options.count else { throw StarterQuestionError.badOptions(id) }
+            let texts = [subtopic, prompt, hint, explanation] + options.values
+            guard texts.allSatisfy({ SessionScreen.clean($0) == $0 && !SessionScreen.dependsOnOrder($0) }) else {
+                throw StarterQuestionError.badText(id)
+            }
+        }
+        let cited = sources.compactMap { known[$0] }
+        guard cited.count == sources.count, Set(cited.map(\.source)).count == cited.count, cited.contains(where: \.isTrusted)
+        else { throw StarterQuestionError.badSource(id) }
+        return SessionQuestion(
+            id: id, subtopic: subtopic, prompt: prompt, options: SessionScreen.optionIDs.map { SessionOption(id: $0, text: options[$0]!) },
+            keyID: key, hint: hint, explanation: explanation, sources: cited.map(\.source))
     }
 }
 
