@@ -23,7 +23,7 @@ extension RecallExercise {
         case .code: "One-letter code to name, and back"
         case .draw: topicID == FunctionalGroupDeck.topicID ? "See a name, draw the group" : "See a name, draw the side chain"
         case .find: "See a molecule, name its groups"
-        case .facts: "Charge, classes and peptide bonds"
+        case .facts: topicID == AminoAcidDeck.topicID ? "Charge, classes and peptide bonds" : "Type or say short answers"
         case .solve: "Work out a number"
         case .equation: "See its use, recall the equation"
         case .order: "Steps of a pathway"

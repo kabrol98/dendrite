@@ -145,9 +145,9 @@ extension RecallCard {
         case .group(let group): "\(group.name.capitalizedFirst): \(ChemicalText.typeset(group.recognize))"
         case .groupDrawing(let group): "Draw \(group.name.lowercasedFirst)"
         case .molecule(let molecule): "Groups in \(molecule.name.lowercasedFirst)"
-        case .equation(let equation, _): equation.name
+        case .equation(let equation, let form): "\(equation.name): \(form == .solve ? "a problem" : "the equation")"
         case .pathwayOrder(let pathway): "Steps of \(pathway.name.lowercasedFirst)"
-        case .pathwayStep(let question): question.step.reaction ?? question.step.event
+        case .pathwayStep(let question): (question.form == .enzyme ? "Enzyme: " : "Controls: ") + (question.step.reaction ?? question.step.event)
         }
     }
 }

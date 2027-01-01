@@ -20,7 +20,7 @@ public struct PathwayDeck: Sendable {
         /// True, but not the whole answer: one of two enzymes, or a name without the number that sets it apart.
         public let incomplete: [String]
         /// Two enzymes that work together, in either order.
-        var isPair: Bool { name.contains(" and ") }
+        public var isPair: Bool { name.contains(" and ") }
     }
 
     public struct Step: Identifiable, Hashable, Sendable {
@@ -262,7 +262,7 @@ private struct PathwayFile: Decodable {
             guard topics.contains(topic) else { throw CardLibraryError.unknownTopic(topic) }
             // Without three places there is nothing to put in order. They count up from 1 without a gap, and at most two steps can swap.
             let places = steps.map(\.place)
-            guard Set(places).count >= 3, Dictionary(grouping: places) { $0 }.values.allSatisfy({ $0.count <= 2 }), places.first == 1, zip(places, places.dropFirst()).allSatisfy({ (0...1).contains($1 - $0) }) else { throw DeckError.invalid(id) }
+            guard Set(places).count >= 3, Dictionary(grouping: places, by: { $0 }).values.allSatisfy({ $0.count <= 2 }), places.first == 1, zip(places, places.dropFirst()).allSatisfy({ (0...1).contains($1 - $0) }) else { throw DeckError.invalid(id) }
             let steps = try steps.map { step in
                 let error = DeckError.invalid(step.id), sources = step.sources.compactMap { known[$0] }
                 let texts = [step.event, step.location] + step.substrates + step.products + step.uses + step.makes + step.activators + step.inhibitors

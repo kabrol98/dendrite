@@ -13,7 +13,7 @@ final class RecallSession {
         struct Answered: Codable, Equatable {
             let id: String
             var isRight: Bool
-            /// The saved answer, for a fact.
+            /// The saved answer, for a fact, an equation or a pathway.
             var reviewID: String?
         }
         /// `yyyy-MM-dd`
@@ -40,10 +40,13 @@ final class RecallSession {
         var result: Result?
         /// How a mix-up differs from the answer.
         var note: String?
-        /// The saved answer, for a fact.
+        /// The saved answer, for a fact, an equation or a pathway.
         var reviewID: String?
         /// The card was added to the reviews because of this miss.
         var wasAdded: Bool?
+        /// How many answers an equation or pathway card had when it came up. Its question follows from this, so it stays the
+        /// same after a relaunch, or when the other session asks the same card meanwhile.
+        var number: Int?
     }
 
     enum Result: Codable, Equatable {
@@ -100,6 +103,10 @@ final class RecallSession {
     @ObservationIgnored var isOpen = false
     /// Built on the first answer that is not exact, to keep launch fast.
     @ObservationIgnored private lazy var answers = study.factCards.map { TypedAnswers(library: $0, deck: study.deck) }
+
+    /// What the card on screen asks, made from its deck. Kept, since a screen asks for it every time it draws.
+    private enum Drill { case problem(EquationDeck.Problem), ordering(PathwayDeck.Ordering) }
+    @ObservationIgnored private var made: (key: String, drill: Drill)?
 
     private var key: String { "recall.\(scope.rawValue)" }
 
@@ -161,6 +168,39 @@ final class RecallSession {
         set { if newValue != round.text { round.text = newValue; if unclear.isEmpty { hint = nil } } }
     }
     var entries: [String] { round.entries }
+
+    /// The problem to solve. It has the same numbers until it is answered and left.
+    var problem: EquationDeck.Problem? { if case .problem(let problem) = drill { problem } else { nil } }
+    /// The steps to put in order.
+    var ordering: PathwayDeck.Ordering? { if case .ordering(let ordering) = drill { ordering } else { nil } }
+
+    private var drill: Drill? {
+        guard let card, let number = round.number else { return nil }
+        let key = "\(card.id).\(number)"
+        if let made, made.key == key { return made.drill }
+        let drill: Drill? = switch card.kind {
+        case .equation(let equation, .solve): study.cards.equations.map { .problem($0.problem(for: equation, number: number)) }
+        case .pathwayOrder(let pathway): study.cards.pathways.map { .ordering($0.ordering(for: pathway, number: number)) }
+        default: nil
+        }
+        made = drill.map { (key, $0) }
+        return drill
+    }
+
+    /// The steps in her order, or as first shown.
+    var steps: [PathwayDeck.Step] {
+        guard let shown = ordering?.shuffled else { return [] }
+        let moved = entries.compactMap { id in shown.first { $0.id == id } }
+        // An update can have changed the steps.
+        return moved.count == shown.count && Set(entries).count == shown.count ? moved : shown
+    }
+
+    /// Where she had each step that was out of place, counting from 1.
+    var misplaced: [String: Int] {
+        guard case .wrong = result, let ordering else { return [:] }
+        let ids = steps.map(\.id)
+        return Dictionary(uniqueKeysWithValues: ordering.grade(ids).misplaced.map { id in (id, ids.firstIndex(of: id)! + 1) })
+    }
 
     /// Ink is kept for each card. The review keeps the keys that drawings had before there were topics.
     var inkKey: String? {
@@ -249,14 +289,14 @@ final class RecallSession {
             let current = isInProgress ? round.current : nil
             if scope == .review {
                 // An open answer is kept, and the rest is built again from what is due.
-                round = Round(day: today, current: current, text: round.text, entries: round.entries, result: round.result, note: round.note, reviewID: round.reviewID, wasAdded: round.wasAdded)
+                round = Round(day: today, current: current, text: round.text, entries: round.entries, result: round.result, note: round.note, reviewID: round.reviewID, wasAdded: round.wasAdded, number: round.number)
                 if current == nil, isOpen { advance() }
             } else {
                 round.day = today
             }
         }
         guard let card, !isInProgress else { return }
-        if card.fact != nil, !counts(card.id) || isSkipped(card.id) { advance(); return }
+        if !card.isStructure, !counts(card.id) || isSkipped(card.id) { advance(); return }
         // Something due may now go before a new card that hasn't been touched.
         if scope == .review, !round.isRetrying, plan.next != card { advance() } else { explain() }
     }
@@ -286,12 +326,13 @@ final class RecallSession {
     private func show(_ next: RecallCard) {
         clearCard()
         (round.current, round.text, round.entries) = (next.id, "", [])
+        round.number = next.isDrill ? study.schedule?.timesAnswered(next.id) ?? 0 : nil
         explain()
     }
 
     private func clearCard() {
         attempt += 1
-        (round.result, round.note, round.reviewID, round.wasAdded) = (nil, nil, nil, nil)
+        (round.result, round.note, round.reviewID, round.wasAdded, round.number) = (nil, nil, nil, nil, nil)
         (isRevealed, hint, unclear, padHasInk) = (false, nil, [], false)
     }
 
@@ -311,9 +352,46 @@ final class RecallSession {
         case .aminoAcid(let question): if !typed.isEmpty { check(typed, question) }
         case .group(let group): if !typed.isEmpty { check(typed, group) }
         case .molecule(let molecule): check(molecule)
+        case .equation: if !typed.isEmpty, let problem { check(typed, problem) }
+        case .pathwayOrder: if let ordering { check(ordering) }
+        case .pathwayStep(let question): if !typed.isEmpty { check(typed, question) }
         case .sideChain, .groupDrawing: break
-        // These cards have no screen yet, and the app doesn't load their decks.
-        case .equation, .pathwayOrder, .pathwayStep: break
+        }
+    }
+
+    private func check(_ typed: String, _ problem: EquationDeck.Problem) {
+        switch problem.answer.read(typed) {
+        case .unclear:
+            let unit = problem.answer.unit
+            ask("Type one number\(unit.isEmpty ? "" : " in \(unit)"), such as 2.5 or 3e8. This didn’t count.")
+        case .right: if record(.typed(typed, isRight: true)) { result = .right(spelling: nil) }
+        case .wrong(let slip):
+            guard record(.typed(typed, isRight: false)) else { return }
+            round.note = switch slip {
+            case .sign: "The size is right, but the sign is not."
+            case .powerOfTen: "The digits are right, but the power of ten is not. Check the units and the zeros."
+            case nil: nil
+            }
+            result = .wrong(typed: typed, named: nil)
+        }
+    }
+
+    private func check(_ ordering: PathwayDeck.Ordering) {
+        // As first shown they are never in order, so an order she hasn't touched is not an answer.
+        let ids = steps.map(\.id), grade = ordering.grade(ids)
+        guard !entries.isEmpty, grade.isComplete else { return }
+        let text = ids.map { $0.split(separator: ".").last.map(String.init) ?? $0 }.joined(separator: ", ")
+        guard record(.typed(text, isRight: grade.isRight)) else { return }
+        result = grade.isRight ? .right(spelling: nil) : .wrong(typed: text, named: nil)
+    }
+
+    private func check(_ typed: String, _ question: PathwayDeck.Question) {
+        switch study.cards.pathways?.read(typed, for: question) {
+        case nil: break
+        case .incomplete: ask(Self.partial(typed) + (question.step.enzyme?.isPair == true ? " Name the other enzyme too." : " Be more exact.") + " This didn’t count.")
+        case .unclear: ask("That doesn’t say clearly which enzyme you mean. Check the spelling, or type the full name. This didn’t count.")
+        case .wrong(let named): if record(.typed(typed, isRight: false)) { result = .wrong(typed: typed, named: named) }
+        case .right(let spelling): if record(.typed(typed, isRight: true)) { result = .right(spelling: spelling) }
         }
     }
 
@@ -402,6 +480,16 @@ final class RecallSession {
         if unclear.isEmpty { hint = nil }
     }
 
+    // MARK: Steps in order
+
+    /// Puts a step at this place, and moves the ones between.
+    func moveStep(_ id: String, to index: Int) {
+        var ids = steps.map(\.id)
+        guard result == nil, let from = ids.firstIndex(of: id), ids.indices.contains(index), from != index else { return }
+        ids.insert(ids.remove(at: from), at: index)
+        round.entries = ids
+    }
+
     // MARK: Showing and rating
 
     /// On a graded card that counts as a miss. On the others nothing is saved until the rating.
@@ -416,15 +504,15 @@ final class RecallSession {
         case .molecule(let molecule):
             guard let deck = study.groups, record(molecule.item.grade(.reveal)) else { return }
             result = .molecule(MoleculeAnswer(molecule, [], deck.read([], for: molecule), deck, wasShown: true))
+        case .equation, .pathwayOrder, .pathwayStep: if !card.isTyped { isRevealed = true } else if record(.shown) { result = .shown }
         case .fact, .sideChain, .groupDrawing: isRevealed = true
-        case .equation, .pathwayOrder, .pathwayStep: return
         }
         (hint, unclear) = (nil, [])
     }
 
     func rate(_ grade: SelfGrade) {
         guard isRevealed, let card else { return }
-        if card.fact != nil {
+        if !card.isStructure {
             guard record(.rated(grade)) else { return }
         } else {
             guard canWrite, study.recordDrawing(card.id, topicID: card.topicID, grade: grade) else { return }
@@ -452,8 +540,8 @@ final class RecallSession {
     private func record(_ response: FactReview.Response) -> Bool {
         guard let card, canWrite else { return false }
         let review = FactReview(id: UUID().uuidString, cardID: card.id, response: response, moment: study.now())
-        // A miss always comes back, even on a card that was not in the reviews.
-        let isRight = response.outcome == .success, isAdded = !isRight && study.schedule?.isScheduled(card) == false
+        // A miss always comes back, even on a card that was not in the reviews. An equation or pathway joins them with any answer.
+        let isRight = response.outcome == .success, isAdded = card.fact != nil && !isRight && study.schedule?.isScheduled(card) == false
         let change: MarkChange? = isAdded ? (.added, card.id, review.moment) : nil
         let saved = study.writeFacts({ try study.store.append(review, with: change) }, then: {
             $0.reviews.append(review)
@@ -474,7 +562,7 @@ final class RecallSession {
         if !isRight { round.missed.append(id) }
     }
 
-    // MARK: Facts the student disagrees with
+    // MARK: Cards the student disagrees with
 
     /// "I was right", after a typed miss. The answer stays as it was typed, and counts as the student's own rating.
     func claim() {
@@ -500,7 +588,7 @@ final class RecallSession {
 
     /// "I know this already" or "Looks wrong", for the card on screen.
     func mark(_ mark: FactMark) {
-        guard let card, card.fact != nil, canWrite else { return }
+        guard let card, !card.isStructure, canWrite else { return }
         let before = result == nil ? round : nil
         guard study.setMark(mark, card.id, true) else { return }
         advance()
@@ -531,19 +619,19 @@ final class RecallSession {
         if isRevealed { return [SelfGrade.matched, .partial, .missed].map { grade in RecallAction(title: grade.title, isPrimary: grade == .matched) { self.rate(grade) } } }
         let next = RecallAction(title: "Next", isPrimary: true, isDefault: true) { self.next() }
         switch result {
-        case .wrong where card.fact != nil: return [next, RecallAction(title: "I was right", hint: "Counts this answer as right, as your own rating.") { self.claim() }]
+        case .wrong where !card.isStructure: return [next, RecallAction(title: "I was right", hint: "Counts this answer as right, as your own rating.") { self.claim() }]
         case .claimed: return [next, RecallAction(title: "Undo “I was right”", icon: "arrow.uturn.backward") { self.takeBackClaim(self.round.reviewID, on: card.id) }]
         case .some: return [next]
         case nil: break
         }
         let show = RecallAction(title: card.exercise == .draw ? "Show an example" : "Show answer", isPrimary: !card.isTyped) { self.reveal() }
         guard card.isTyped else { return [show] }
-        let canCheck = !text.allSatisfy(\.isWhitespace) || (card.exercise == .find && !entries.isEmpty)
+        let canCheck = !text.allSatisfy(\.isWhitespace) || ([.find, .order].contains(card.exercise) && !entries.isEmpty)
         return [RecallAction(title: "Check answer", isPrimary: true, isEnabled: canCheck) { self.check() }, show]
     }
 
     var markActions: [RecallAction] {
-        guard card?.fact != nil else { return [] }
+        guard card?.isStructure == false else { return [] }
         return [
             RecallAction(title: "I know this already", icon: "checkmark", hint: "Stops scheduling this card. You can bring it back.") { self.mark(.known) },
             RecallAction(title: "Looks wrong", icon: "flag", hint: "Hides this card and leaves it out of your results. You can bring it back.") { self.mark(.flagged) },

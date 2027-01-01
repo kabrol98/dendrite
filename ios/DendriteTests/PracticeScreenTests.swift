@@ -137,10 +137,17 @@ import UIKit
     }
 
     /// The buttons are tested on the model. This checks that the card draws its main one, for every kind of card in every state.
-    @Test(arguments: [RecallExercise.name, .code, .draw, .find, .facts]) func theCardDrawsItsButtons(_ exercise: RecallExercise) throws {
+    @Test(arguments: RecallExercise.allCases) func theCardDrawsItsButtons(_ exercise: RecallExercise) throws {
         let study = try StudyModel(
-            store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), groups: StudyModel.bundledGroups(), factCards: #require(CardLibrary.bundled(nil)), now: { [clock] in clock.now })
-        let topic = switch exercise { case .code: AminoAcidDeck.topicID; case .facts: "enzymes"; default: FunctionalGroupDeck.topicID }
+            store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), groups: StudyModel.bundledGroups(), factCards: #require(CardLibrary.bundled(nil)),
+            equations: StudyModel.bundledEquations(nil), pathways: StudyModel.bundledPathways(nil), now: { [clock] in clock.now })
+        let topic = switch exercise {
+        case .code: AminoAcidDeck.topicID
+        case .facts: "enzymes"
+        case .solve, .equation: "circuits"
+        case .order, .enzyme, .control: "glucose_pathways"
+        case .name, .draw, .find: FunctionalGroupDeck.topicID
+        }
         let session = topicSession(study, exercise, topicID: topic)
         func expectButton(_ state: String) throws {
             let card = try #require(session.card)
@@ -152,6 +159,7 @@ import UIKit
         if exercise == .facts { while session.card?.isTyped == false { session.reveal(); session.rate(.matched) } }
         session.text = session.card?.isTyped == true ? "thiol" : ""
         if exercise == .code { session.text = "G" }
+        if exercise == .order { session.moveStep(session.steps[0].id, to: 1) }
         try expectButton("open")
         session.reveal()
         try expectButton("answered")

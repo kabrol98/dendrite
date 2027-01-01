@@ -1,6 +1,6 @@
 # 008: Equations and pathways
 
-Two more kinds of recall. The content and the logic are done, and the screens are not. The app does not load either deck yet, so nothing has changed for the student.
+Two more kinds of recall, practiced from a topic's page in Recall. Everything works offline and without the tutor.
 
 | File | Code | Cards |
 |---|---|---|
@@ -21,7 +21,7 @@ Both files are marked as pending human review.
 
 - The numbers and the steps come from the card's ID and how many answers it has (`CardSchedule.timesAnswered`). So a relaunch shows the same question and an answer brings another. Two tests pin the first question: changing the generator or a list of values changes what a student has open.
 - Steps with the same `place` can come in either order.
-- "Transketolase" alone, where the answer is two enzymes, or "carbamoyl phosphate synthetase" without its number is true but not the whole answer. It reads as `.incomplete`: ask for the rest and record nothing, as for a functional group. Two enzymes count in either order.
+- "Transketolase" alone, where the answer is two enzymes, or "carbamoyl phosphate synthetase" without its number is true but not the whole answer. It reads as `.incomplete`: the card asks for the rest, keeps the text and records nothing, as for a functional group. Two enzymes count in either order.
 - "Dehydrogenase" alone, or a number in another unit, asks again and records nothing.
 
 ## Scheduling
@@ -30,13 +30,16 @@ These cards are not core. They join the [daily review](../learning.md#one-daily-
 
 ## Storage
 
-Nothing new. An answer is a `FactReview` under the card's ID, as for a fact: `.typed` for the graded drills, `.shown` and `.rated`. Save the count of past answers with an open question only if the same card can be answered elsewhere meanwhile.
+Nothing new. An answer is a `FactReview` under the card's ID, as for a fact: `.typed` for the graded drills, `.shown` and `.rated`. The same card can be open in a topic session and in the daily review, so an unfinished session saves the count its question was made from (`RecallSession.Round.number`). Sessions saved earlier open without it.
 
-## What the screens have to do
+## Screens
 
-1. Add both files to the app target, load them with the broad topics of the syllabus, and pass them to `RecallCards(equations:pathways:)`.
-2. Draw the five exercises. `CardView` and `RecallSession` have empty cases for them.
-3. Give these cards what depends on `card.fact` today: saving a rating as a `FactReview`, "I was right", skipping, hiding, and the Undo for each. `RecallCard.isDrill` tells them apart. Otherwise a rating would be saved as a drawing.
+`CardView` shows all five, with the parts in `Views/DrillViews.swift`.
+
+- **Ways in:** a topic's page lists the exercises it has, and a mix takes turns between them. After the first answer, the card also comes up in the daily review. "Look through the cards" shows the equations and pathways too.
+- **Solve:** the numbers, their units and what to find. The name of the equation shows only with the answer, since finding it is part of the problem. The worked steps use the same numbers.
+- **Order:** drag a step by its handle, or use its two arrows. VoiceOver also has both moves as actions on the step. Nothing can be checked until a step has moved, because the first order is never right. The answer shows the right order and where each misplaced step was.
+- **A deck that can't be read** is left out. The rest of the app works, and saved answers stay.
 
 ## Checks
 
