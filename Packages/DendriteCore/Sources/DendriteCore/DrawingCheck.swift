@@ -94,12 +94,15 @@ public struct DrawingCheck: Hashable, Sendable {
         guard let answer = try? JSONDecoder().decode(Answer.self, from: Data(text.utf8)) else { return nil }
         let differences = answer.why.map { $0.split(whereSeparator: \.isWhitespace).joined(separator: " ") }.filter { !$0.isEmpty }
         guard differences.count <= 2, differences.allSatisfy({ $0.count <= 160 }) else { return nil }
+        let unclear = Reply(verdict: .unclear, differences: [], suggestion: nil)
         switch answer.verdict {
-        // It named a difference, so its two answers disagree.
-        case .right where !differences.isEmpty: return Reply(verdict: .unclear, differences: [], suggestion: nil)
+        // It named a difference, so its two answers disagree. Or it read nothing, so it judged nothing.
+        case .right where !differences.isEmpty || answer.drawn.allSatisfy(\.isWhitespace): return unclear
         case .right: return Reply(verdict: .right, differences: [], suggestion: .matched)
+        // Without a reason she couldn't tell whether to believe it.
+        case .wrong where differences.isEmpty: return unclear
         case .wrong: return Reply(verdict: .wrong, differences: differences, suggestion: !isGroup && differences.count == 1 ? .partial : .missed)
-        case .unclear: return Reply(verdict: .unclear, differences: [], suggestion: nil)
+        case .unclear: return unclear
         }
     }
 }

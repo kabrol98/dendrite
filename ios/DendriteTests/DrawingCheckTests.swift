@@ -1,4 +1,5 @@
 import DendriteCore
+import DendriteStoreSQLite
 import Foundation
 import PencilKit
 import SwiftUI
@@ -15,19 +16,23 @@ import UIKit
     private struct Screen { let study: StudyModel, account: AppModel, session: RecallSession, models: ScreenModels }
 
     /// A topic session on drawings with ink on the pad, signed in unless told otherwise.
-    private func screen(topicID: String = AminoAcidDeck.topicID, signedIn: Bool = true, offline: Bool = false, limit: Duration = .seconds(10), consent: Bool = true) async throws -> Screen {
-        let study = try StudyModel(store: store, deck: StudyModel.bundledDeck(), groups: StudyModel.bundledGroups(), now: { [clock] in clock.now })
+    private func screen(topicID: String = AminoAcidDeck.topicID, signedIn: Bool = true, offline: Bool = false, limits: DrawingChecker.Limits? = nil, consent: Bool = true,
+                        service: (any DrawingService)? = nil, store other: (any StudyStore)? = nil) async throws -> Screen {
+        let study = try StudyModel(store: other ?? store, deck: StudyModel.bundledDeck(), groups: StudyModel.bundledGroups(), now: { [clock] in clock.now })
         let account = harness.app()
         if signedIn { _ = try await harness.flow.signIn(askForConsent: false) }
         await account.load()
         let models = ScreenModels(study: study, account: account, network: Connectivity(isOffline: offline))
-        let checker = DrawingChecker(study: study, service: account, network: models.network, limit: limit)
+        let checker = DrawingChecker(study: study, service: service ?? account, network: models.network, limits: limits ?? patient)
         if consent { checker.consent() }
         let session = RecallSession(.topic, study: study, plan: models.plan, checker: checker)
         session.start(topicID: topicID, .draw, length: 3)
         draw(study, session)
         return Screen(study: study, account: account, session: session, models: models)
     }
+
+    /// Long enough for a slow machine. Tests of a limit shorten that one.
+    private let patient = DrawingChecker.Limits(sending: .seconds(120), answer: .seconds(120))
 
     private func draw(_ study: StudyModel, _ session: RecallSession) {
         study.save(session.inkKey!, Self.ink.dataRepresentation())
@@ -100,15 +105,44 @@ import UIKit
 
     // MARK: The model
 
+    private func list(_ slugs: [String]) -> [Model] { slugs.map { Model(slug: $0, name: $0) } }
+
     @Test func theTestedModelIsUsedWhenOfferedAndTheTutorsOtherwise() async throws {
-        func model(_ slug: String) -> Model { Model(slug: slug, name: slug) }
-        #expect(Model.forDrawings(from: [model("gpt-6.3-astra"), model("gpt-6-luna"), model("gpt-6.1-terra")])?.slug == "gpt-6.1-terra")
-        #expect(Model.forDrawings(from: [model("gpt-6.3-astra"), model("gpt-6-luna")])?.slug == "gpt-6.3-astra")
-        #expect(Model.forDrawings(from: []) == nil)
+        #expect(Model.forDrawings(from: list(["gpt-6.3-astra", "gpt-6-luna", "gpt-6.1-terra"]))?.slug == "gpt-6.1-terra")
+        #expect(Model.forDrawings(from: list(["gpt-6-luna", "gpt-6.1-terra"]))?.slug == "gpt-6.1-terra")
+        #expect(Model.forDrawings(from: list(["gpt-6.3-astra", "gpt-6-luna"]))?.slug == "gpt-6.3-astra")
         let screen = try await screen()
         await check(screen.session)
         let body = try #require(JSONSerialization.jsonObject(with: sent[0].httpBody!) as? [String: Any])
         #expect(body["model"] as? String == "gpt-mock-small")
+    }
+
+    @Test(arguments: [["gpt-6-luna", "gpt-6.3-astra"], ["gpt-5.6-luna"], ["gpt-9-mini"], ["gpt-9-nano"], []])
+    func aSmallModelNeverChecks(slugs: [String]) { #expect(Model.forDrawings(from: list(slugs)) == nil) }
+
+    @Test func withOnlyASmallModelItSaysSoAndSendsNothing() async throws {
+        harness.provider.respond = { request in
+            guard request.url!.path().hasSuffix("/models") else { return nil }
+            return (200, MockProvider.json(["models": ["gpt-6-luna", "gpt-6.3-astra"].map { ["slug": $0, "visibility": "list"] }]))
+        }
+        let screen = try await screen(), session = screen.session
+        await check(session)
+        #expect(failure(session)?.contains("isn’t available") == true && primary(session) == ["Got it"] && sent.isEmpty)
+        session.rate(.matched)
+        // No point in offering it again.
+        #expect(session.actions.map(\.title) == ["Show an example"])
+        // The tutor still answers.
+        try await screen.account.reply(to: question) { _ in }
+        #expect(sent.count == 1)
+    }
+
+    @Test func aRefusedModelIsAskedOnce() async throws {
+        harness.provider.respond = { request in
+            request.url!.path().hasSuffix("/responses") ? (400, MockProvider.json(["error": ["code": "subscription_sharing_unsupported_capability"]])) : nil
+        }
+        let screen = try await screen(), session = screen.session
+        await check(session)
+        #expect(failure(session)?.contains("didn’t work") == true && primary(session) == ["Got it"] && sent.count == 1)
     }
 
     // MARK: The suggestion
@@ -189,7 +223,7 @@ import UIKit
 
     @Test func aSlowCheckIsStoppedAndNotRepeated() async throws {
         harness.provider.drawingReplies = [nil]
-        let screen = try await screen(limit: .milliseconds(200)), session = screen.session
+        let screen = try await screen(limits: .init(sending: .seconds(120), answer: .milliseconds(200))), session = screen.session
         await check(session)
         #expect(failure(session)?.contains("too long") == true && sent.count == 1 && screen.account.activity == nil)
     }
@@ -210,5 +244,221 @@ import UIKit
         press(session, "Got it")
         await checking?.value
         #expect(session.drawingCheck == nil && !session.isRevealed && session.done == 1 && screen.account.activity == nil)
+    }
+
+    @Test func sheCanCancelAndRateAtOnce() async throws {
+        harness.provider.drawingReplies = [nil]
+        let screen = try await screen(), session = screen.session
+        press(session, "Check my drawing")
+        session.stopChecking()
+        #expect(failure(session)?.contains("stopped") == true && primary(session) == ["Got it"])
+        await session.checking?.value
+        #expect(failure(session)?.contains("stopped") == true)
+        session.rate(.partial)
+        #expect(screen.study.drawingGrades.values.map(\.self) == [.partial] && sent.count <= 1)
+    }
+
+    // MARK: Waiting for something that stalls
+
+    private let question = ChatPrompt(instructions: "", turns: [.init(isStudent: true, text: "Why?")], jpeg: nil)
+
+    /// Holds every request to `path` until the gate opens, whether or not anyone still waits for it.
+    private func stall(_ path: String) -> Gate {
+        let gate = Gate()
+        harness.provider.respond = { request in
+            if request.url!.path().hasSuffix(path) { await gate.pass() }
+            return nil
+        }
+        return gate
+    }
+
+    @Test(arguments: [true, false]) func aStalledRefreshHoldsUpNothing(thenDisconnects: Bool) async throws {
+        // Signs in with access that has to be renewed at once.
+        harness.provider.scenario = .expiredToken
+        let screen = try await screen(limits: .init(sending: .milliseconds(200), answer: .seconds(120))), session = screen.session, account = screen.account
+        harness.provider.scenario = .success
+        let gate = stall("/oauth/token")
+        await check(session)
+        #expect(!gate.isOpen && failure(session)?.contains("nothing was sent") == true && account.activity == nil && sent.isEmpty)
+        session.rate(.matched)
+        if thenDisconnects {
+            account.disconnect()
+            #expect(account.activity == .disconnect)
+            gate.open()
+            await account.task?.value
+            #expect(account.connection == .signedOut(registered: true) && harness.store.credentials == nil && sent.isEmpty)
+        } else {
+            async let reply: Void = account.reply(to: question) { _ in }
+            try await wait(for: "the tutor to start") { account.activity == .generation }
+            gate.open()
+            try await reply
+            // One renewal served both, its token was kept, and only the question went out.
+            #expect(harness.grants("refresh_token").count == 1 && sent.count == 1 && account.connection == .signedIn(plan: true))
+        }
+    }
+
+    @Test func aStalledModelListHoldsUpNothing() async throws {
+        let gate = stall("/models")
+        let screen = try await screen(limits: .init(sending: .milliseconds(200), answer: .seconds(120)))
+        await check(screen.session)
+        #expect(!gate.isOpen && failure(screen.session)?.contains("nothing was sent") == true && screen.account.activity == nil)
+        gate.open()
+        try await screen.account.reply(to: question) { _ in }
+        #expect(sent.count == 1, "the drawing never goes out late")
+        #expect(harness.provider.drawingChecks == 0)
+    }
+
+    @Test func theAnswersTimeStartsWhenTheDrawingIsSent() async throws {
+        let service = SlowService()
+        let screen = try await screen(limits: .init(sending: .seconds(120), answer: .milliseconds(300)), service: service), session = screen.session
+        press(session, "Check my drawing")
+        try await wait(for: "the check") { service.count == 1 }
+        // Longer than the answer may take.
+        try await Task.sleep(for: .milliseconds(600))
+        #expect(session.drawingCheck == .checking)
+        try service.send(0)
+        await session.checking?.value
+        #expect(failure(session)?.contains("too long") == true)
+    }
+
+    @Test func aLateReplyLeavesTheNextCardAlone() async throws {
+        let service = SlowService()
+        let screen = try await screen(service: service), session = screen.session
+        press(session, "Check my drawing")
+        try await wait(for: "the first check") { service.count == 1 }
+        try service.send(0)
+        session.rate(.partial)
+        draw(screen.study, session)
+        press(session, "Check my drawing")
+        try await wait(for: "the second check") { service.count == 2 }
+        try service.send(1)
+        service.answer(0, #"{"counted":"","drawn":"CC","verdict":"wrong","why":["Late."]}"#)
+        for _ in 0..<50 { await Task.yield() }
+        #expect(session.drawingCheck == .checking)
+        service.answer(1, #"{"counted":"","drawn":"CC","verdict":"right","why":[]}"#)
+        await session.checking?.value
+        #expect(session.suggestion == .matched && screen.study.drawingGrades.values.map(\.self) == [.partial])
+    }
+
+    // MARK: Erasing, restoring and signing out meanwhile
+
+    private enum Replacement: CaseIterable { case erase, restore }
+
+    private func replace(_ study: StudyModel, by way: Replacement, in folder: URL) async throws {
+        switch way {
+        case .erase: study.eraseEverything()
+        case .restore:
+            let model = BackupModel(study: study, folder: folder.appending(path: "work"))
+            await model.prepare()
+            let file = folder.appending(path: "copy.dendritebackup")
+            try FileManager.default.copyItem(at: #require(model.document).url, to: file)
+            await model.open(.success(file))
+            model.restore()
+            #expect(model.notice == nil)
+        }
+        #expect(study.generation == 1)
+    }
+
+    /// The restored copy holds the same ink and her agreement, and still must not send it.
+    @Test(arguments: Replacement.allCases) private func replacedDataIsNeverSent(way: Replacement) async throws {
+        try await inFolder { folder in
+            let service = SlowService()
+            let screen = try await screen(service: service, store: SQLiteStudyStore(path: folder.appending(path: "study.sqlite").path(percentEncoded: false)))
+            press(screen.session, "Check my drawing")
+            try await wait(for: "the check") { service.count == 1 }
+            try await replace(screen.study, by: way, in: folder)
+            #expect(throws: CancellationError.self) { try service.send(0) }
+            service.answer(0, nil)
+            await screen.session.checking?.value
+            #expect(screen.session.suggestion == nil && screen.study.drawingGrades.isEmpty)
+        }
+    }
+
+    @Test(arguments: Replacement.allCases) private func aReplyAfterDataWasReplacedChangesNothing(way: Replacement) async throws {
+        try await inFolder { folder in
+            let service = SlowService()
+            let screen = try await screen(service: service, store: SQLiteStudyStore(path: folder.appending(path: "study.sqlite").path(percentEncoded: false)))
+            press(screen.session, "Check my drawing")
+            try await wait(for: "the check") { service.count == 1 }
+            try service.send(0)
+            try await replace(screen.study, by: way, in: folder)
+            service.answer(0, #"{"counted":"","drawn":"CC","verdict":"right","why":[]}"#)
+            await screen.session.checking?.value
+            screen.session.rate(.matched)
+            #expect(screen.session.suggestion == nil && screen.study.drawingGrades.isEmpty)
+        }
+    }
+
+    private func inFolder(_ work: (URL) async throws -> Void) async throws {
+        let folder = URL.temporaryDirectory.appending(path: "DrawingCheckTests-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try await work(folder)
+    }
+
+    @Test func disconnectingStopsTheCheck() async throws {
+        harness.provider.drawingReplies = [nil]
+        let screen = try await screen(), session = screen.session
+        press(session, "Check my drawing")
+        try await wait(for: "the drawing to go out") { sent.count == 1 }
+        screen.account.disconnect()
+        await session.checking?.value
+        await screen.account.task?.value
+        #expect(failure(session)?.contains("stopped") == true && screen.account.connection == .signedOut(registered: true))
+        session.rate(.missed)
+        #expect(screen.study.drawingGrades.values.map(\.self) == [.missed] && session.actions.map(\.title) == ["Show an example"] && sent.count == 1)
+    }
+
+    @Test func accessThatEndsMeanwhileLeavesSelfRating() async throws {
+        let screen = try await screen(), session = screen.session
+        harness.provider.scenario = .revoked
+        await check(session)
+        #expect(failure(session)?.contains("isn’t connected") == true && primary(session) == ["Got it"])
+        #expect(!screen.account.canCheckDrawings && sent.isEmpty)
+    }
+
+    // MARK: Odd sizes
+
+    private static func stroke(_ points: [CGPoint]) -> PKDrawing {
+        let points = points.map { PKStrokePoint(location: $0, timeOffset: 0, size: CGSize(width: 4, height: 4), opacity: 1, force: 1, azimuth: 0, altitude: 1) }
+        return PKDrawing(strokes: [PKStroke(ink: PKInk(.pen, color: .black), path: PKStrokePath(controlPoints: points, creationDate: .distantPast))])
+    }
+
+    @Test(arguments: [
+        [CGPoint(x: 5, y: 5)], [CGPoint(x: 5, y: 5), CGPoint(x: 6, y: 5)],
+        [CGPoint(x: 0, y: 0), CGPoint(x: 6000, y: 4000)], [CGPoint(x: -3000, y: 20), CGPoint(x: 30_000, y: 20)], [CGPoint(x: 20, y: 0), CGPoint(x: 20, y: 20_000)],
+    ])
+    func tinyAndOversizedInkStillFitsThePicture(points: [CGPoint]) throws {
+        let jpeg = try #require(DrawingChecker.picture(of: Self.stroke(points))), image = try #require(UIImage(data: jpeg)?.cgImage)
+        #expect((1...768).contains(image.width) && (1...768).contains(image.height) && jpeg.count < 500_000)
+    }
+}
+
+/// Lets nobody past until it opens, and ignores cancellation.
+@MainActor private final class Gate {
+    private(set) var isOpen = false
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+
+    func pass() async { if !isOpen { await withCheckedContinuation { waiting.append($0) } } }
+    func open() {
+        isOpen = true
+        waiting.forEach { $0.resume() }
+        waiting = []
+    }
+}
+
+/// Sends and answers only when told to, and ignores cancellation.
+@MainActor private final class SlowService: DrawingService {
+    let canCheckDrawings = true
+    private var checks: [(willSend: () throws -> Void, reply: CheckedContinuation<String, any Error>)] = []
+    var count: Int { checks.count }
+
+    func checkDrawing(_ check: DrawingCheck, jpeg: Data, willSend: @escaping @MainActor () throws -> Void) async throws -> String {
+        try await withCheckedThrowingContinuation { checks.append((willSend, $0)) }
+    }
+    func send(_ index: Int) throws { try checks[index].willSend() }
+    /// `nil` fails.
+    func answer(_ index: Int, _ text: String?) {
+        if let text { checks[index].reply.resume(returning: text) } else { checks[index].reply.resume(throwing: CancellationError()) }
     }
 }

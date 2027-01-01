@@ -40,8 +40,8 @@ struct DrawingCheckTests {
         #expect(keys == ["counted", "drawn", "verdict", "why"] && DrawingCheck.schema["required"] as? [String] == keys)
     }
 
-    private func reply(_ verdict: String, _ why: [String] = []) -> String {
-        String(decoding: try! JSONSerialization.data(withJSONObject: ["counted": "", "drawn": "CC", "verdict": verdict, "why": why]), as: UTF8.self)
+    private func reply(_ verdict: String, _ why: [String] = [], drawn: String = "CC") -> String {
+        String(decoding: try! JSONSerialization.data(withJSONObject: ["counted": "", "drawn": drawn, "verdict": verdict, "why": why]), as: UTF8.self)
     }
 
     @Test func aReplySuggestsARating() throws {
@@ -49,12 +49,21 @@ struct DrawingCheckTests {
         #expect(asp.read(reply("right")) == .init(verdict: .right, differences: [], suggestion: .matched))
         #expect(asp.read(reply("wrong", ["One carbon\n too many."])) == .init(verdict: .wrong, differences: ["One carbon too many."], suggestion: .partial))
         #expect(asp.read(reply("wrong", ["a", "b"]))?.suggestion == .missed)
-        #expect(asp.read(reply("wrong"))?.suggestion == .missed)
         // Without the group, nothing that was asked for is there.
         #expect(ester.read(reply("wrong", ["The C=O is missing."]))?.suggestion == .missed)
         #expect(asp.read(reply("unclear", ["x"])) == .init(verdict: .unclear, differences: [], suggestion: nil))
         // Right, but with a difference: it disagrees with itself.
         #expect(asp.read(reply("right", ["The OH is missing."])) == .init(verdict: .unclear, differences: [], suggestion: nil))
+    }
+
+    @Test func anAnswerWithoutItsGroundsIsUnclear() throws {
+        let unclear = DrawingCheck.Reply(verdict: .unclear, differences: [], suggestion: nil)
+        for check in [try acid("aa.asp"), DrawingCheck(try #require(groups.group("fg.ester")))] {
+            // It read nothing.
+            #expect(check.read(reply("right", drawn: "")) == unclear && check.read(reply("right", drawn: " \n")) == unclear)
+            // It gives no reason.
+            #expect(check.read(reply("wrong")) == unclear && check.read(reply("wrong", ["", " \n"])) == unclear)
+        }
     }
 
     @Test func anythingElseIsRefused() throws {

@@ -38,9 +38,9 @@ final class MockProvider: Transport {
     var editPages: (inout [String]) -> Void = { _ in }
     /// What checks of a drawing get, in turn. `nil` never arrives. Made up, whatever was drawn.
     var drawingReplies: [String?] = [
-        #"{"counted":"","drawn":"","verdict":"right","why":[]}"#,
-        #"{"counted":"","drawn":"","verdict":"wrong","why":["Demo difference: an OH is missing on the second carbon."]}"#,
-        #"{"counted":"","drawn":"","verdict":"unclear","why":[]}"#,
+        #"{"counted":"","drawn":"CC","verdict":"right","why":[]}"#,
+        #"{"counted":"","drawn":"CC","verdict":"wrong","why":["Demo difference: an OH is missing on the second carbon."]}"#,
+        #"{"counted":"","drawn":"CC","verdict":"unclear","why":[]}"#,
         nil,
     ]
     private(set) var drawingChecks = 0

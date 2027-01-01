@@ -6,11 +6,15 @@ struct Model: Equatable, Identifiable, Sendable {
     let name: String
     var id: String { slug }
 
-    /// Fast models that did well on test drawings, best first. Without one, the tutor's model is used. `gpt-6-luna` is left out
-    /// on purpose: it took about one wrong drawing in five for right.
+    /// Fast models that did well on test drawings, best first.
     private static let forDrawings = ["gpt-6.1-terra"]
+    /// Names of sizes that must not check drawings. `gpt-6-luna` took about one wrong drawing in five for right.
+    private static let tooSmall: Set<Substring> = ["luna", "mini", "nano"]
+
+    /// Without a tested model, the tutor's is used unless it is too small. `nil` if nothing is good enough.
     static func forDrawings(from models: [Model]) -> Model? {
-        forDrawings.lazy.compactMap { slug in models.first { $0.slug == slug } }.first ?? models.first
+        forDrawings.lazy.compactMap { slug in models.first { $0.slug == slug } }.first
+            ?? models.first.flatMap { tooSmall.isDisjoint(with: $0.slug.lowercased().split(separator: "-")) ? $0 : nil }
     }
 }
 
@@ -151,9 +155,10 @@ struct InferenceClient: Sendable {
         } catch let failure as Failure { throw await afterRejection(failure, token: token) }
     }
 
-    /// Sends exactly one generation. Returns only after `response.completed`.
+    /// Sends exactly one generation. Returns only after `response.completed`. `willSend` runs just before it goes out, and stops
+    /// it by throwing.
     @discardableResult
-    func generate(_ prompt: Prompt, model: String, onText: @MainActor (String) -> Void) async throws -> ModelReply {
+    func generate(_ prompt: Prompt, model: String, willSend: @MainActor () throws -> Void = {}, onText: @MainActor (String) -> Void) async throws -> ModelReply {
         let token = try await vault.accessToken()
         try Task.checkCancellation()
         var request = URLRequest(url: config.responsesURL, timeoutInterval: 120)
@@ -164,6 +169,7 @@ struct InferenceClient: Sendable {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
         request.httpBody = try prompt.body(model: model)
+        try await willSend()
         log.info(.stream, "sending one request", detail: .model(model))
         do {
             return try await stream(request, onText)

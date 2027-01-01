@@ -121,6 +121,6 @@ The switch and limits for question top-ups are in a separate file, `TopUps/topup
 
 A question top-up sends the topic, Dendrite's own cards on it and prompts already in the bank, then the new questions to be checked. A question in one of the two lessons with a chat sends the conversation, the lesson's subject, the tutor's name and style, any attached screenshot and up to three notes from the study history. Those notes leave out answers in guided lessons, which send nothing themselves. From a study session it sends the practice question, its topic, options, answer and explanation, the student's answer and whether they used a hint instead of the notes. A topic chat sends only the topic's name, its conversation, the tutor's name and style, and any attached screenshot.
 
-**Check my drawing** sends a picture of that one drawing, what the card asked, and Dendrite's own answer: its name, structure and rule. Nothing else goes with it, and the first time the app says so and asks. That she agreed is the setting `drawing.checkConsent`. No other ink is ever sent.
+**Check my drawing** sends a picture of that one drawing, what the card asked, and Dendrite's own answer: its name, structure and rule. Nothing else goes with it, and the first time the app says so and asks. It goes to `gpt-6.1-terra`, or to the tutor's model if that isn't offered. That she agreed is the setting `drawing.checkConsent`. No other ink is ever sent.
 
 The log takes only fixed text, numbers, and codes whose shape was checked. An unfamiliar provider code can therefore show as `unrecognized`.

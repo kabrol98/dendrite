@@ -76,7 +76,8 @@ import Testing
         try await Task.sleep(for: .milliseconds(20))
         task.cancel()
         await #expect(throws: CancellationError.self) { try await task.value }
-        #expect(h.store.credentials?.refreshToken != old.refreshToken)
+        // The caller doesn't wait for it, but the renewal still finishes and is saved.
+        try await wait(for: "the new token") { h.store.credentials?.refreshToken != old.refreshToken }
         #expect(h.requests("/responses").isEmpty)
     }
 

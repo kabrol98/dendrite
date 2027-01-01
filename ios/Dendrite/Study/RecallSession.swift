@@ -448,8 +448,15 @@ final class RecallSession {
         checking = Task {
             let state = await checker.check(check, inkKey: inkKey)
             // She may have rated it already, or erased everything.
-            if self.attempt == attempt, canWrite, isRevealed { drawingCheck = state }
+            if self.attempt == attempt, canWrite, drawingCheck == .checking { drawingCheck = state }
         }
+    }
+
+    /// Stops waiting. She rates it as if nothing had been asked.
+    func stopChecking() {
+        guard drawingCheck == .checking else { return }
+        checking?.cancel()
+        drawingCheck = .failed(DrawingChecker.stopped)
     }
 
     /// The rating ChatGPT's answer points to. She confirms or changes it.

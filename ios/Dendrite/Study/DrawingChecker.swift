@@ -4,10 +4,11 @@ import PencilKit
 
 /// What checking a drawing needs from the sign-in and inference code.
 @MainActor protocol DrawingService: AnyObject {
-    /// Signed in, with plan use allowed.
+    /// Signed in, with plan use allowed and no sign that the models are too small.
     var canCheckDrawings: Bool { get }
     /// Sends exactly one request and returns the whole reply.
-    func checkDrawing(_ check: DrawingCheck, jpeg: Data) async throws -> String
+    /// `willSend` runs just before it goes out, and stops it by throwing.
+    func checkDrawing(_ check: DrawingCheck, jpeg: Data, willSend: @escaping @MainActor () throws -> Void) async throws -> String
 }
 
 /// Sends one drawing when the student taps, and turns the reply into a suggested rating. It saves only that she agreed.
@@ -25,10 +26,13 @@ import PencilKit
     private let study: StudyModel
     private let service: any DrawingService
     private let network: Connectivity
-    private let limit: Duration
+    private let limits: Limits
 
-    init(study: StudyModel, service: any DrawingService, network: Connectivity, limit: Duration = .seconds(10)) {
-        (self.study, self.service, self.network, self.limit) = (study, service, network, limit)
+    /// The longest waits: until the drawing goes out, then for the answer.
+    struct Limits { var sending = Duration.seconds(10), answer = Duration.seconds(20) }
+
+    init(study: StudyModel, service: any DrawingService, network: Connectivity, limits: Limits = Limits()) {
+        (self.study, self.service, self.network, self.limits) = (study, service, network, limits)
     }
 
     /// Without this the button isn't there.
@@ -36,38 +40,54 @@ import PencilKit
     var hasConsent: Bool { study.load(Self.consentKey) ?? false }
     func consent() { study.save(Self.consentKey, true) }
 
-    /// Never tries twice. `.failed` holds one plain line.
+    /// Never tries twice. `.failed` holds one plain line. Returns as soon as there is an answer, time is up or the caller is
+    /// cancelled, whatever the request is still waiting for.
     func check(_ check: DrawingCheck, inkKey: String) async -> State {
         guard hasConsent else { return .failed("Nothing was sent. Rate it yourself.") }
+        let generation = study.generation
         // PencilKit reports the last stroke a moment after the pen lifts.
         try? await Task.sleep(for: .milliseconds(300))
-        guard !Task.isCancelled, let data: Data = study.load(inkKey), let drawing = try? PKDrawing(data: data), let jpeg = Self.picture(of: drawing) else {
+        guard !Task.isCancelled, study.generation == generation else { return .failed(Self.stopped) }
+        guard let data: Data = study.load(inkKey), let drawing = try? PKDrawing(data: data), let jpeg = Self.picture(of: drawing) else {
             return .failed("Your drawing couldn’t be read, so nothing was sent. Rate it yourself.")
         }
-        var isLate = false
-        let work = Task { try await service.checkDrawing(check, jpeg: jpeg) }
-        let timer = Task {
-            try await Task.sleep(for: limit)
-            isLate = true
+        let (states, state) = AsyncStream<State>.makeStream()
+        func stop(after limit: Duration, _ line: String) -> Task<Void, any Error> {
+            Task {
+                try await Task.sleep(for: limit)
+                state.yield(.failed(line))
+            }
+        }
+        // Signing in again and finding the model come first, so the answer's own time starts when the drawing goes out.
+        var timer = stop(after: limits.sending, "ChatGPT took too long to reach, so nothing was sent. Rate it yourself.")
+        let work = Task {
+            do {
+                let text = try await service.checkDrawing(check, jpeg: jpeg) { [study, limits] in
+                    // Erased or replaced data is never sent.
+                    guard !Task.isCancelled, study.generation == generation else { throw CancellationError() }
+                    timer.cancel()
+                    timer = stop(after: limits.answer, "The check took too long, so it was stopped. Rate it yourself.")
+                }
+                state.yield(check.read(text).map(State.done) ?? .failed("ChatGPT’s answer couldn’t be read. Rate it yourself."))
+            } catch { state.yield(.failed(Self.line(for: error))) }
+        }
+        defer {
             work.cancel()
+            timer.cancel()
         }
-        defer { timer.cancel() }
-        do {
-            let text = try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
-            guard !isLate else { return .failed(Self.late) }
-            return check.read(text).map(State.done) ?? .failed("ChatGPT’s answer couldn’t be read. Rate it yourself.")
-        } catch {
-            return .failed(isLate ? Self.late : Self.line(for: error))
-        }
+        for await first in states { return first }
+        return .failed(Self.stopped)
     }
 
-    private static let late = "The check took too long, so it was stopped. Rate it yourself."
+    static let stopped = "The check was stopped. Rate it yourself."
 
     private static func line(for error: any Error) -> String {
+        if error is CancellationError { return stopped }
         let failure = error as? Failure
         if failure?.providerError?.rawCode == "subscription_sharing_usage_limit_exceeded" { return "Your ChatGPT plan’s limit is reached. Rate it yourself." }
         return switch failure?.kind {
         case .busy: "ChatGPT is busy with something else you asked. Rate it yourself."
+        case .noSuitableModel: "Checking drawings isn’t available with the models your ChatGPT plan offers. Nothing was sent. Rate it yourself."
         case .network: "The iPad couldn’t reach ChatGPT. Rate it yourself."
         case .revoked, .notSignedIn, .noPlanAccess: "ChatGPT isn’t connected any more. Rate it yourself."
         default: "The check didn’t work this time. Rate it yourself."
@@ -79,7 +99,8 @@ import PencilKit
         guard !drawing.strokes.isEmpty, !drawing.bounds.isEmpty else { return nil }
         let area = drawing.bounds.insetBy(dx: -24, dy: -24)
         let scale = min(2, 768 / max(area.width, area.height))
-        let size = CGSize(width: (area.width * scale).rounded(.up), height: (area.height * scale).rounded(.up))
+        func side(_ length: CGFloat) -> CGFloat { min(768, max(1, (length * scale).rounded(.up))) }
+        let size = CGSize(width: side(area.width), height: side(area.height))
         // In dark mode PencilKit would draw dark ink light.
         var ink = UIImage()
         UITraitCollection(userInterfaceStyle: .light).performAsCurrent { ink = drawing.image(from: area, scale: scale) }

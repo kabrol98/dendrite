@@ -309,7 +309,11 @@ struct CardView: View {
             switch model.drawingCheck {
             case nil: EmptyView()
             case .checking:
-                HStack(spacing: 10) { ProgressView(); Text("Checking your drawing. You can rate it without waiting.") }
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text("Checking your drawing. You can rate it without waiting.")
+                    Button("Cancel") { model.stopChecking() }.frame(minWidth: 44, minHeight: 44).accessibilityLabel("Cancel the check")
+                }
             case .failed(let line): Label(line, systemImage: "info.circle").foregroundStyle(Color.sideChain)
             case .done(let reply):
                 switch reply.verdict {
@@ -325,7 +329,8 @@ struct CardView: View {
             }
         }
         .fixedSize(horizontal: false, vertical: true)
-        .accessibilityElement(children: .combine).accessibilityIdentifier("drawing-check")
+        // Combining would hide Cancel.
+        .accessibilityElement(children: model.drawingCheck == .checking ? .contain : .combine).accessibilityIdentifier("drawing-check")
     }
 
     @ViewBuilder private var example: some View {
