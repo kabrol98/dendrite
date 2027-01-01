@@ -101,7 +101,10 @@ final class TourModel {
     /// Counts from 1.
     var number: Int { index + 1 }
     var isLast: Bool { number == tour.steps.count }
-    var opening: Opening { progress.followsRestore ? .restored : hasStudied() ? .updated : .new }
+    /// Someone who had an earlier version isn't new, even if she never studied with it.
+    var opening: Opening { progress.followsRestore ? .restored : isNewInstall && !hasStudied() ? .new : .updated }
+    /// On the first launch, and later by what `WhatsNewModel` saved then. Erasing everything starts anew as well.
+    private var isNewInstall: Bool { study.isFirstLaunch || (study.load(WhatsNewModel.key) as WhatsNewRecord?)?.isNew == true }
 
     /// The first step's text. After a restore it says what the backup left out, since she may skip the rest.
     func welcome(_ connection: AppModel.Connection?) -> String {
@@ -109,7 +112,7 @@ final class TourModel {
         let what = "Check a few settings, then see what you can do here. You can skip this, and open it again from Profile."
         return switch opening {
         case .new: what
-        case .updated: "Your study history and settings are all here. " + what
+        case .updated: (hasStudied() ? "Your study history and settings are all here. " : "") + what
         case .restored: BackupModel.restoredMessage(isConnected: isConnected, allowsPlan: connection != .signedIn(plan: false)) + " " + what
         }
     }

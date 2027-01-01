@@ -91,7 +91,13 @@ struct TourView: View {
         .buttonStyle(.primary)
     }
 
-    private func goOn() { if tour.isLast { tour.finish() } else { tour.next() } }
+    private func goOn() { if tour.isLast { finish(navigation) } else { tour.next() } }
+
+    /// Done leads to Today, not to the page she last looked at from the tour.
+    func finish(_ navigation: Navigation) {
+        tour.finish()
+        navigation.destination = .today
+    }
 
     private var keys: [KeyAction] {
         // Not for the date: pressing Return twice would confirm one she hasn't read.

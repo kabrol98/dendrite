@@ -6,6 +6,8 @@ import Observation
 enum TodayStep: Equatable {
     /// Its clock is running, and nothing else can start.
     case timedSection
+    /// Recall on a topic, a passage, a guided lesson or work on a gap. The other kinds have a step of their own.
+    case open(OpenWork)
     /// A session is open, and only one can be.
     case resumeSession(topicID: String)
     case logExam(PracticeExam)
@@ -18,9 +20,20 @@ enum TodayStep: Equatable {
     /// Recall, to pick a topic.
     case recall
 
+    static func continuing(_ work: OpenWork) -> TodayStep {
+        switch work {
+        case .session(let topicID): .resumeSession(topicID: topicID)
+        case .review: .review
+        case .lesson(let lesson): .lesson(lesson, hasStarted: true)
+        case .recall, .passage, .guidedLesson, .gap: .open(work)
+        }
+    }
+
     /// The first lesson is the one to start with, and the one whose next step counts once it is finished.
-    @MainActor static func next(lessons: [TutorModel], sessions: PracticeModel, plan: RecallPlan, examLog: ExamLogPrompt) -> TodayStep {
+    /// - Parameter open: what she left unfinished, the latest first. It goes ahead of everything, except around a practice exam.
+    @MainActor static func next(lessons: [TutorModel], sessions: PracticeModel, plan: RecallPlan, examLog: ExamLogPrompt, open: [OpenWork] = []) -> TodayStep {
         if sessions.isInTimedSection { return .timedSection }
+        if let latest = open.first, !examLog.isExamDayOrDayAfter { return .continuing(latest) }
         if let open = sessions.session, open.ended == nil { return .resumeSession(topicID: open.topicID) }
         if let exam = examLog.exam { return .logExam(exam) }
         let missed = sessions.dueCount
@@ -61,6 +74,8 @@ final class ExamLogPrompt {
         guard let latest = exams.exams.last(where: exams.canLogMistakes), exams.today <= latest.day.adding(days: Self.days) else { return nil }
         return exams.mistakes.count(latest.id) == 0 && dismissed[latest.id] != latest.day.description ? latest : nil
     }
+
+    var isExamDayOrDayAfter: Bool { exams.exams.contains { (0...1).contains(exams.today.days(since: $0.day)) } }
 
     /// Only the question goes away. The log stays open under Practice exams.
     func dismiss(_ exam: PracticeExam) {

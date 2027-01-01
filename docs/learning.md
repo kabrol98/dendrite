@@ -20,16 +20,17 @@ For factual recall, use stable cards per concept, direction and skill. For the f
 Today shows one main suggestion. It is the first of these that applies, worked out each time by `TodayStep.next`:
 
 1. **An open [timed section](tasks/010-timed-sections.md).** It fills the screen, so Today normally isn't seen before it ends.
-2. **An open study session.** Only one can be open, so nothing else can start until it is finished.
-3. **A practice exam to log**, from the exam's own day until she logs one missed question, says "No thanks" or two weeks pass. Only the latest exam taken counts. An exam moved to another day asks again.
-4. **Missed questions that are due**, all of them in one review across topics.
-5. **A lesson she started** and has not finished.
-6. **Today's review**, when a card of any kind is due. New cards alone don't count.
-7. **The gene expression lesson**, if she has not started it.
-8. **What follows that lesson** (`LessonNextStep`): questions on its topic, or else the operon lesson.
-9. **Any topic with new questions**, or else Recall, to pick a topic.
+2. **Whatever she left unfinished:** a study session, recall on a topic, the daily review, a passage, a guided lesson, an older lesson or work on a gap. If there are several, the one she opened last (`OpenWorkModel`). On a practice exam day and the day after, this point is skipped.
+3. **An open study session.** Only one can be open, so nothing else can start until it is finished.
+4. **A practice exam to log**, from the exam's own day until she logs one missed question, says "No thanks" or two weeks pass. Only the latest exam taken counts. An exam moved to another day asks again.
+5. **Missed questions that are due**, all of them in one review across topics.
+6. **A lesson she started** and has not finished.
+7. **Today's review**, when a card of any kind is due. New cards alone don't count.
+8. **The gene expression lesson**, if she has not started it.
+9. **What follows that lesson** (`LessonNextStep`): questions on its topic, or else the operon lesson.
+10. **Any topic with new questions**, or else Recall, to pick a topic.
 
-Today's review has its own card below when it isn't the suggestion. Then comes today's part of [Your week](#your-week), which is the one place on Today for extra work, such as [work on a gap](#working-on-a-gap). The other ways in are short rows: a [science passage](tasks/009-passages.md) still open, recall, questions or the tutor for one topic, and the topics used last, with the latest [guided lesson](#guided-lessons) still open. The lessons in points 5, 7 and 8 are the two older ones on gene regulation.
+Today's review has its own card below when it isn't the suggestion. Then comes today's part of [Your week](#your-week), which is the one place on Today for extra work, such as [work on a gap](#working-on-a-gap). The other ways in are short rows: recall, questions or the tutor for one topic, up to three other things still open, and the topics used last. The lessons in points 6, 8 and 9 are the two older ones on gene regulation.
 
 ## Working on a gap
 

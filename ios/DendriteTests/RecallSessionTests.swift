@@ -123,6 +123,36 @@ import Testing
         #expect(!session.isOver && !session.hasAnswers)
     }
 
+    /// "Partly" is still a miss for the score, the retries and the daily review. Only the summary tells them apart.
+    @Test func theSummaryCountsPartlyByItself() throws {
+        let study = try study(), session = topicSession(study, .draw, topicID: groupsTopic, length: 5)
+        for grade in [SelfGrade.matched, .partial, .missed, .partial, .missed] { session.reveal(); session.rate(grade) }
+        #expect(session.isOver && session.right == 1 && session.scored == 5 && session.firstMisses.count == 4 && session.partialMisses == 2)
+        #expect(session.missesText == "The 2 you missed and the 2 you marked “Partly” will come back in your daily review." && session.retryTitle == "Retry 4 cards")
+        #expect(models(try self.study()).session.partialMisses == 2, "after a relaunch")
+        session.retryMissed()
+        while !session.isOver { session.answerAndMoveOn() }
+        #expect(session.partialMisses == 2 && session.right == 1, "a retry changes neither")
+
+        session.start(topicID: groupsTopic, .draw, length: 1)
+        session.reveal(); session.rate(.partial)
+        #expect(session.missesText == "The one you marked “Partly” will come back in your daily review." && session.retryTitle == "Retry 1 card")
+        session.start(topicID: groupsTopic, .draw, length: 1)
+        session.reveal(); session.rate(.missed)
+        #expect(session.missesText == "The one you missed will come back in your daily review." && session.retryTitle == "Retry 1 missed")
+        session.start(topicID: groupsTopic, .draw, length: 1)
+        session.reveal(); session.rate(.matched)
+        #expect(session.missesText == nil)
+    }
+
+    /// Its cards also come up in the daily review, without opening the topic.
+    @Test func functionalGroupsAreNotNewOnceOneIsAnswered() throws {
+        let study = try study(), catalog = TopicCatalog(study: study, practice: PracticeModel(study: study)), groups = try #require(catalog.topic(groupsTopic))
+        #expect(catalog.isNew(groups))
+        topicSession(study, .name, topicID: groupsTopic, length: 1).answerAndMoveOn(false)
+        #expect(!catalog.isNew(groups) && catalog.recents.isEmpty)
+    }
+
     @Test func aSessionContinuesAfterARelaunchButNotTheNextDay() throws {
         var session = topicSession(try study(), nil, topicID: groupsTopic, length: 10)
         session.answerAndMoveOn()

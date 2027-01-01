@@ -53,6 +53,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/QuestionChat`, `Study/TopicChat` | A conversation about one answered session question, or about one topic |
 | `Study/Connectivity` | Whether the iPad is offline, so the chat can say so |
 | `Study/Navigation` | Which screen is showing, and where Back leads |
+| `Study/OpenWork` | What she left unfinished, for [Today](../docs/learning.md#what-today-suggests) |
 | `Study/Tour` | [The feature tour](#feature-tour): its steps, and when it shows |
 | `Study/WhatsNew` | [What’s new](#whats-new): what each update added, and who sees it |
 | `Study/ExamPlan`, `Study/PrepGoals` | Practice exams, and the goals suggested before each |
@@ -126,7 +127,7 @@ A page passes its keys to `.keys(_:shown:)`, and `Keys.press` decides whether a 
 
 - **Shows** when the app opens, until it is finished or skipped: on a new install, and once for someone who updates with data. A restored backup always starts it again, whatever the backup says. Profile → **Show the tour** replays it. Nothing else brings it up, so it can't interrupt a lesson or session.
 - **Resumes** at the step she left. Each setting is saved as she changes it, by the same code as in Profile and Practice exams. The MCAT date is saved only when she confirms it.
-- **Steps aside** when she opens a screen from it. A bar leads back. Doing so from the last step finishes the tour, so the next launch opens on her work.
+- **Steps aside** when she opens a screen from it. A bar leads back. Doing so from the last step finishes the tour, so the next launch opens on her work. **Done** on the last step leads to Today.
 
 Its place is the setting `tour`. Erasing all data keeps only that it was finished.
 

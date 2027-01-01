@@ -1,0 +1,117 @@
+import DendriteCore
+import DendriteStoreSQLite
+import Foundation
+import Testing
+@testable import Dendrite
+
+/// What Today offers after the app closes partway through something. On the content that ships, each test in its own folder.
+@MainActor final class OpenWorkTests {
+    let clock = StudyClock()
+    let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
+    private static let library = CardLibrary.bundled(nil)!
+
+    init() throws { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
+    deinit { try? FileManager.default.removeItem(at: folder) }
+
+    /// Every model the screens use, on the same file, as after a relaunch.
+    private func launch() async throws -> ScreenModels {
+        var starter = try StarterBank.demo()
+        starter.addShippedPassages()
+        let study = try StudyModel(
+            store: SQLiteStudyStore(path: folder.appending(path: "study").path(percentEncoded: false)), deck: StudyModel.bundledDeck(),
+            groups: StudyModel.bundledGroups(), starter: starter, factCards: Self.library, now: { [clock] in clock.now })
+        let models = ScreenModels(study: study, account: Harness().app())
+        await models.guided.load()
+        return models
+    }
+    private func step(_ models: ScreenModels) -> TodayStep {
+        .next(lessons: models.lessons, sessions: models.practice, plan: models.plan, examLog: models.examLog, open: models.openWork.all)
+    }
+    private func beginLesson(_ models: ScreenModels, _ topic: String) throws {
+        let lesson = try #require(models.guided.lesson(on: topic)), model = try #require(models.guided.model(lesson.id))
+        model.pick(model.question.item.keyID)
+        model.check()
+        models.openWork.opened(.guidedLesson(lesson.id))
+    }
+    private func beginRecall(_ models: ScreenModels, _ topic: String) {
+        models.session.start(topicID: topic, nil, length: 5)
+        models.openWork.opened(.session)
+    }
+
+    @Test func whatWasOpenedLastComesFirstAlsoAfterARelaunch() async throws {
+        var models = try await launch()
+        #expect(models.openWork.all.isEmpty)
+        try beginLesson(models, "enzymes")
+        models = try await launch()
+        #expect(step(models) == .open(.guidedLesson("lesson.enzymes")))
+
+        beginRecall(models, "protein_structure")
+        models = try await launch()
+        #expect(step(models) == .open(.recall(topicID: "protein_structure")))
+
+        models.passages.start()
+        models.openWork.opened(.passage)
+        models = try await launch()
+        let passage = try #require(models.passages.openPassage?.id)
+        #expect(step(models) == .open(.passage(id: passage)))
+
+        models.practice.start("enzymes", .five)
+        models.openWork.opened(.practice)
+        models = try await launch()
+        #expect(step(models) == .resumeSession(topicID: "enzymes"))
+
+        // Back to the lesson. The rest stays open behind it.
+        models.openWork.opened(.guidedLesson("lesson.enzymes"))
+        models = try await launch()
+        #expect(step(models) == .open(.guidedLesson("lesson.enzymes")))
+        #expect(models.openWork.all.map(\.key) == ["guided.lesson.enzymes", "session", "passage", "recall"])
+
+        // What is finished is gone, whatever was opened last.
+        models.openWork.opened(.passage)
+        #expect(step(models) == .open(.passage(id: passage)))
+        models.passages.finish()
+        #expect(step(models) == .open(.guidedLesson("lesson.enzymes")))
+    }
+
+    @Test func theOlderLessonAndTheDailyReviewCountToo() async throws {
+        let models = try await launch()
+        let first = try #require(models.tutor.lesson.steps.first)
+        models.tutor.answer(first, first.item.keyID)
+        models.openWork.opened(.lesson(models.tutor.lesson))
+        #expect(step(models) == .lesson(models.tutor.lesson, hasStarted: true))
+        models.review.startReview()
+        models.openWork.opened(.review)
+        #expect(!models.openWork.all.contains(.review), "only opened")
+        models.review.reveal()
+        if models.review.isRevealed { models.review.rate(.matched) } else { models.review.next() }
+        #expect(step(models) == .review && models.openWork.all.count == 2)
+    }
+
+    /// Opened by a version that kept no order.
+    @Test func workFromAnEarlierVersionIsOfferedToo() async throws {
+        var models = try await launch()
+        try beginLesson(models, "enzymes")
+        models.passages.start()
+        #expect(models.passages.openPassage != nil)
+        try models.practice.study.store.saveSetting(OpenWorkModel.key, nil)
+        models = try await launch()
+        let keys = models.openWork.all.map(\.key)
+        #expect(keys == ["passage", "guided.lesson.enzymes"])
+    }
+
+    @Test func aPracticeExamKeepsItsOwnRuleThatDayAndTheNext() async throws {
+        let models = try await launch()
+        try beginLesson(models, "enzymes")
+        models.exams.add("Trial", on: clock.now.localDay.adding(days: 1))
+        let open = TodayStep.open(.guidedLesson("lesson.enzymes"))
+        #expect(step(models) == open, "the day before")
+        for _ in 0..<2 {
+            clock.advance(days: 1)
+            models.exams.refresh()
+            #expect(step(models) == .logExam(try #require(models.exams.exams.first)))
+        }
+        clock.advance(days: 1)
+        models.exams.refresh()
+        #expect(step(models) == open, "two days after")
+    }
+}

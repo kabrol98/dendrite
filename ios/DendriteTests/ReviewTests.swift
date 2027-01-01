@@ -395,12 +395,12 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         func plan(_ days: Int?) { study.update { $0.examDay = days.map { clock.now.localDay.adding(days: $0).description } ?? "" } }
         plan(120)
         #expect(model.newSummary == "10 new cards today, and 90 for later.")
-        #expect(model.planNote == "As a first guess, at about 30 min a day, you’ll likely meet every core card before the last two weeks.")
+        #expect(model.planNote == "As a first guess, at about 30 min a day, you’ll likely meet every core card by two weeks before your MCAT.")
         #expect(model.moreNote == model.planNote + " Each one you add now comes back for review tomorrow.")
         // Two days that can take new cards: 25 each.
         plan(16)
-        #expect(model.newSummary == "25 new cards today, and about 25 more before the last two weeks.", "not the 75 left")
-        #expect(model.planNote == "As a first guess, at about 30 min a day, you’d meet about 50 of 100 core cards before the last two weeks. The most useful come first: some from every exam section.")
+        #expect(model.newSummary == "25 new cards today, and about 25 more by two weeks before your MCAT.", "not the 75 left")
+        #expect(model.planNote == "As a first guess, at about 30 min a day, you’d meet about 50 of 100 core cards by two weeks before your MCAT. The most useful come first: some from every exam section.")
         study.logLesson("Naming enzymes")
         #expect(model.planNote.hasSuffix("some from every exam section."), "no core card is on that topic")
         study.logLesson("Enzymes")
