@@ -6,6 +6,7 @@ import Testing
 
 /// Answers like the demo, and keeps what was sent. `during` runs while a request is on its way.
 @MainActor private final class Listener: TutorService {
+    var signInID: String? = "made-up"
     private(set) var prompts: [ChatPrompt] = []
     var during: () throws -> Void = {}
     func reply(to chat: ChatPrompt, willSend: @escaping @MainActor () throws -> Void, onText: @escaping @MainActor (String) -> Void) async throws {

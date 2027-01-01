@@ -43,7 +43,7 @@ One weak topic at a time: find the mix-up, fix it, then answer new questions wit
 
 **What changes in her record:**
 
-- What she went over is held back until the next day, also in the daily review and its retries. Its due date stays. A right answer to it that day doesn't count: not for the label or the review, and not for a recall session's score, "Typed right, without help", the recall milestone, a goal, or a drawing or molecule that waits for its names. She can still practice it. A wrong answer counts as usual. `Discussions.holds` is the one rule for this. A lesson holds nothing back, because it doesn't show what she missed.
+- What she went over is held back until the next day, also in the daily review and its retries. Its due date stays. A right answer to it that day doesn't count: not for the label or the review, and not for a recall session's score, "Answered right, without help", the recall milestone, a goal, or a drawing or molecule that waits for its names. She can still practice it. A wrong answer counts as usual. `Discussions.holds` is the one rule for this. A lesson holds nothing back, because it doesn't show what she missed.
 - A new question she gets right comes back once after a week, to check that it stuck. This is on top of the topic's two checks.
 - The label moves only by [the usual rules](#working-out-a-label-by-hand). Talking with the tutor never changes it.
 
@@ -321,7 +321,7 @@ So one bad session never triggers it, and it goes away once the student logs a r
 
 ## Your week
 
-A plan for the next 7 days, with today's part on Today and the rest on its own page. `WeekPlanner` in DendriteCore chooses it with the rules below. No model is involved and nothing is sent. It is stored as the setting `week.plan`.
+A plan for the next 7 days, with today's part on Today and the rest on its own page. `WeekPlanner` in DendriteCore chooses it with the rules below. No model is involved and nothing is sent. It is stored as the setting `week.plan`. A saved plan that can't be read, or that holds impossible numbers or days, is set aside and a new one is made.
 
 **What can be in it.** A guided lesson, [work on a gap](#working-on-a-gap), a 5-minute study session, recall of 5 to 10 cards on one topic, or a [short check-up](#short-check-up). Each has one line that says why, from her records, such as "You missed 3 of your last 5 questions on this."
 
@@ -338,7 +338,7 @@ Topics she worked on in the last 7 days wait behind the others. Each topic start
 
 **Exams.** Nothing is planned on a practice exam day, the day after, on MCAT day or later. In the 14 days before the MCAT there are no lessons she hasn't started, no cards she hasn't met and no suggested check-up. An MCAT date that is unset or has passed is ignored.
 
-**Work in progress.** An open session on a gap comes first today, with the time it still needs, and no other is planned beside it that day. On a day with no plan it is under "If you have time".
+**Work in progress.** An open session on a gap comes first today, with the time it still needs, and no other is planned beside it that day. If today's plan didn't give it time, it takes 15 minutes from the rest: questions due again and items that no longer fit beside it move to "If you have time", and there are still at most two items. On a day with no plan it is under "If you have time" itself. While a study session is open, the questions due again can't be started, so the week says that it is open and doesn't call the daily review enough.
 
 **Passages and timed sections.** The week never suggests one: she finds them under Study session. What she answered in them counts like any other practice, for labels, for when she last worked on a topic and for what is done. A timed section counts once it has ended. Missed passage questions are in the questions due again, and open with their passage. Planned items and the check-up leave them out.
 
@@ -347,6 +347,8 @@ Topics she worked on in the last 7 days wait behind the others. Each topic start
 **Held back.** A question or card she [went over today](#working-on-a-gap) isn't counted as due or planned until tomorrow.
 
 **Skip and swap.** What she skips or swaps stays away for 14 days, 7 for a check-up, or until tomorrow for work on a gap. Either can be undone until the page is opened again. A swap takes something that isn't planned, or else something from a later day, and prefers another topic.
+
+**Passages.** A study session opened from the week asks nothing about a passage, because its 5 minutes have no time to read one. That lasts until the session ends, also after a relaunch. Missed passage questions come back with the questions due again, which count the reading time.
 
 **Done.** There is no tick. Only answers from that day count, and a later day never shows as done. Answers to hidden questions and cards don't count. An item whose lesson, questions or cards are gone is left out.
 
@@ -358,7 +360,7 @@ Topics she worked on in the last 7 days wait behind the others. Each topic start
 | Recall | That many different cards on the topic are answered, in the daily review too |
 | Check-up | It is finished with at least one answer, or every question is answered |
 
-**When it changes.** It is made once a day, from what was recorded before that day, so an answer never moves it. Work on a gap that she started or finished today leaves the later days. It is made again only when a practice exam or the MCAT date changes. Each day starts fresh, so a missed day leaves nothing behind.
+**When it changes.** It is made once a day, from what was recorded before that day, so an answer never moves it. Work on a gap that she started or finished today leaves the later days, and so does a lesson or a check-up that she finished today. It is made again only when a practice exam or the MCAT date changes. Each day starts fresh, so a missed day leaves nothing behind.
 
 ### Short check-up
 

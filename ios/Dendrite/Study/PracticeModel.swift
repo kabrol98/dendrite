@@ -186,11 +186,12 @@ final class PracticeModel: QuestionAnswering {
         if screen == .choosing { suggestedTopicID = topicID }
     }
 
-    func start(_ topicID: String, _ length: PracticeLength) {
+    /// - Parameter isPlanned: from Your week, whose time leaves out passages.
+    func start(_ topicID: String, _ length: PracticeLength, isPlanned: Bool = false) {
         now = study.now()
         let standing = bank.standing(topicID, at: now)
         guard standing.unused + standing.due > 0 else { return }
-        begin(PracticeSession(id: UUID().uuidString, topicID: topicID, length: length, isReviewOnly: standing.unused == 0, started: now))
+        begin(PracticeSession(id: isPlanned ? PracticeSession.newPlannedID(UUID().uuidString) : UUID().uuidString, topicID: topicID, length: length, isReviewOnly: standing.unused == 0, started: now))
     }
 
     /// Reviews every question that is due, whatever its topic: misses first, and the oldest first.

@@ -327,7 +327,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
             press(model, "Show answer")
             press(model, title)
         }
-        #expect(model.scoredRows == [Row(title: "Core cards started", count: 8, total: 8), Row(title: "Typed right, without help", count: 4, total: 4)])
+        #expect(model.scoredRows == [Row(title: "Core cards started", count: 8, total: 8), Row(title: "Answered right, without help", count: 4, total: 4)])
         #expect(model.ratingRows == [Row(title: "Got it", count: 2, total: 4), Row(title: "Partly", count: 1, total: 4), Row(title: "Missed it", count: 1, total: 4)])
     }
 

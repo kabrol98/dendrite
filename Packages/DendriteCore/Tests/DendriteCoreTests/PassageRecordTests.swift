@@ -174,6 +174,21 @@ func fillPassages(_ store: some StudyStore) throws {
         #expect(bank(record).reviews(at: noon(6)).first?.last.sessionID == "s1")
     }
 
+    /// Its time in Your week has no passage in it. The ID says so, and lasts through a relaunch.
+    @Test func aPlannedSessionNeverAsksAboutAPassage() throws {
+        let own = BankSnapshot(questions: [sum("1a.q.own", topic: "enzymes")])
+        func bank(_ sessions: [PracticeSession] = []) -> QuestionBank { QuestionBank(BankSnapshot(questions: own.questions, sessions: sessions).including([passage()], answered("b"))) }
+        func session(_ id: String) -> PracticeSession { PracticeSession(id: id, topicID: "enzymes", length: .five, started: noon(5)) }
+        let planned = session(PracticeSession.newPlannedID("s1")), standalone = own.questions[0]
+        #expect(bank().reviews(at: noon(5)).map(\.question.id) == [q[0]])
+        #expect(bank().next(in: session("s1"), at: noon(5)) == .question(bank().question(q[0])!), "an ordinary one still does")
+        #expect(bank().next(in: planned, at: noon(5)) == .question(standalone))
+        let saved = try #require(bank([planned]).openSession)
+        #expect(bank([planned]).next(in: saved, at: noon(5)) == .question(standalone))
+        #expect(QuestionBank(BankSnapshot().including([passage()], answered("b"))).next(in: planned, at: noon(5)) == .nothingLeft)
+        #expect(!planned.coversAllTopics && !planned.isCheckUp && !planned.isOnGaps)
+    }
+
     /// The next day she reads the passage again, answers the question, and then does so a day later.
     @Test func aRightAnswerAfterSeeingItThatDaySettlesNothing() {
         var discussed = Discussions(), record = answered("b")

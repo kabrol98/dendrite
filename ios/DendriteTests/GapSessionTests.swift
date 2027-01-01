@@ -203,6 +203,37 @@ import UIKit
         #expect(navigation.screen == .tutorTopic("enzymes"))
     }
 
+    /// Started after the plan was made, or without room in it. It stays first, and what then no longer fits is there if she has time.
+    @Test func openWorkNeverMakesTodayLongerThanItsLimit() async throws {
+        let (study, models, gaps) = try await launch(), week = week(study, models, gaps)
+        try practice(models, "enzymes", [false, false, false, false, false])
+        try practice(models, "protein_structure", [false, false])
+        clock.advance(days: 1)
+        models.practice.refresh()
+        func day(_ review: Int, _ items: [(String, Int)], extra: (String, Int)? = nil) throws -> WeekDay {
+            func item(_ item: (String, Int)) -> [String: Any] { ["activity": item.0, "topic": item.0, "why": "Made up.", "seconds": item.1, "target": 3] }
+            var fields: [String: Any] = ["id": clock.now.localDay.description, "reviewSeconds": review, "questions": 2, "items": items.map(item)]
+            fields["extra"] = extra.map(item)
+            return try JSONDecoder().decode(WeekDay.self, from: JSONSerialization.data(withJSONObject: fields))
+        }
+        func ids(_ day: WeekDay) -> [[String]] { let today = week.today(day); return [today.rows.map(\.id), today.extra.map(\.id), ["\(today.due)", "\(today.dueIfTime)"]] }
+        let gap = "gap:enzymes", lesson = ("lesson:transcription", 540), questions = ("practice:transcription", 300), cards = ("recall:transcription", 0), others = ("recall:enzymes", 0)
+        let session = try await start(gaps)
+        #expect(try ids(day(300, [lesson, questions])) == [[gap, questions.0], [lesson.0], ["2", "0"]], "the lesson has no room any more")
+        #expect(try ids(day(480, [lesson, questions])) == [[gap, questions.0], [lesson.0], ["2", "0"]])
+        #expect(try ids(day(600, [lesson, questions])) == [[gap], [lesson.0, questions.0], ["2", "0"]])
+        #expect(try ids(day(300, [cards, others])) == [[gap, cards.0], [others.0], ["2", "0"]], "never more than two things")
+        #expect(try ids(day(1_000, [cards])) == [[gap, cards.0], [], ["0", "2"]])
+        #expect(try ids(day(1_790, [cards], extra: (gap, 900))) == [[gap, cards.0], [], ["0", "2"]])
+        // Planned with its time, so everything else fits as it was.
+        #expect(try ids(day(300, [(gap, 900), questions])) == [[gap, questions.0], [], ["2", "0"]])
+        #expect(try ids(day(600, [(gap, 500), questions])) == [[gap, questions.0], [], ["2", "0"]])
+        // What is done of it doesn't bring anything back.
+        await toQuestions(session)
+        #expect(try ids(day(300, [lesson, questions])) == [[gap, questions.0], [lesson.0], ["2", "0"]])
+        #expect(try week.today(day(300, [lesson, questions])).rows[0].detail != "About 15 min left")
+    }
+
     /// On an exam day nothing is planned, but what she started is still there.
     @Test func openWorkCanGoOnOnARestDay() async throws {
         let (study, models, gaps) = try await weak(), week = week(study, models, gaps)
