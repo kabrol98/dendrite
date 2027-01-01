@@ -61,6 +61,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/TodayStep` | [The one thing Today suggests](../docs/learning.md#what-today-suggests), and the question after a practice exam |
 | `Study/PracticeChoices` | The order of topics on the session page, and its search |
 | `Study/PracticeModel`, `Study/StarterBank` | [Study sessions on the question bank](../docs/tasks/003-question-bank.md). Hidden while no questions ship |
+| `Views/Keys` | [Hardware keyboard](#hardware-keyboard): which keys work, and when a press counts |
 | `Views/` | Garden screens. `Theme` has the colors and type, `MoleculeView` draws structures, `DrillViews` has equations and pathways |
 | `SignIn/SignInFlow`, `OAuth`, `IDToken` | Sign-in steps, OAuth requests, ID token verification |
 | `SignIn/CallbackReceiver`, `LoopbackServer` | Sheet and `127.0.0.1` callback |
@@ -71,7 +72,31 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 
 The amino acid and functional group decks with their drawings, and the [equations and pathways](../docs/tasks/008-equations-pathways.md), are bundled from [`curriculum/`](../curriculum). So are the topic names, the [starter questions](../curriculum/questions.md), the [fact cards](../curriculum/cards/README.md) and the [guided lessons](../curriculum/lessons_guide.md). The lessons stay in their own folder in the app, because one shares its file name with the amino acid deck. To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
 
-Topic search is `Syllabus.search` in the core package. The everyday names it knows, such as "Krebs cycle", are in `Syllabus.everydayNames` in `TopicSearch.swift`. Screens that list only broad topics pass `broadOnly: true`. **Browse cards** shows the cards of the topics it finds after the cards that contain the words.
+Topic search is `Syllabus.search` in the core package. The words it knows besides topic names, such as "Krebs cycle" or "blood sugar", are in [`curriculum/search_words.json`](../curriculum/search_words.json): `topics` has each topic's own words, `courses` those of a whole exam discipline, and `shared` lists the words that are meant to be on several broad topics. An exact match always comes before a loose one, and a word of 5 letters or more may have one typo. After a change, run `python3 fixtures/check_search_words.py` and the package tests, which try the searches in [`fixtures/topic_searches.json`](../fixtures/topic_searches.json). Screens that list only broad topics pass `broadOnly: true`. **Browse cards** shows the cards of the topics it finds after the cards that contain the words.
+
+## Hardware keyboard
+
+Every shortcut is listed in the **Study** menu: hold Command on iPadOS 17 and 18, or open the menu bar on iPadOS 26 and later.
+
+| Where | Keys |
+|---|---|
+| Any page | Command-1 to 4 open Today, Tutor, Recall and Progress. Command-F opens topic search, except during questions, cards and guided lessons. Command-[ goes back |
+| Topic search | Up and down arrows choose a result, Return opens it |
+| Question, guided lesson | 1-4 or A-D choose, Return checks, then Return or Space goes on. Escape stops |
+| Recall card | Return types or checks an answer, or shows one that isn't typed. 1-3 rate it. Return or Space goes on. Escape leaves the field, then stops |
+| Putting steps in order | 1-9 pick a step, up and down arrows move it, Return checks |
+| Older lesson | 1-4 or A-D answer, Return goes on |
+| Today, a topic, a report | Return does the main button |
+| Tutor chat | Tab goes to the text, Command-Return sends or stops, Escape stops |
+| Tour | Return goes on, but not past the date. Command-. skips, Command-[ goes back |
+| Sheet | Escape closes it |
+
+A page passes its keys to `.keys(_:shown:)`, and `Keys.press` decides whether a press counts. Keep these rules when you add one:
+
+- While she types in a field, a key without Command belongs to the field. Escape only leaves the field.
+- A held key counts once, and a key does nothing until the page has been there for a moment. So nothing she hasn't read is passed by holding Return. Two presses of one key within 0.7 seconds count as one.
+- A page under a sheet or an alert gets no keys.
+- Nothing that deletes, hides or confirms the exam date has a key, nor do **Show answer** on a typed card, which counts as a miss, and **I was right**.
 
 ## Feature tour
 

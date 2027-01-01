@@ -92,7 +92,7 @@ final class GuidedLessonShelf {
 /// and nothing is sent.
 @MainActor @Observable
 final class GuidedLessonModel {
-    struct Reply: Equatable {
+    struct Reply: Hashable {
         enum Kind { case wrong, right, shown }
         let kind: Kind
         let text: String

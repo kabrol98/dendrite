@@ -56,6 +56,14 @@ final class Navigation {
     var recallSearch = ""
     var tutorSearch = ""
     var sheet: Sheet?
+    /// The search field takes the cursor, and turns this off.
+    var wantsSearch = false
+
+    /// The topic search of the tutor while it is open, otherwise Recall's.
+    func openSearch() {
+        destination = destination == .tutor ? .tutor : .recall
+        wantsSearch = true
+    }
 
     private func open(_ screen: Screen, in tab: Destination) { places.append(Place(tab: tab, screen: screen)) }
 

@@ -11,12 +11,13 @@ struct RecallHome: View {
     @Environment(Navigation.self) private var navigation
     @State private var list: CardList?
     @FocusState private var isSearching: Bool
+    @State private var highlighted = 0
 
     private enum CardList: Identifiable { case browse, hidden; var id: Self { self } }
 
     var body: some View {
         @Bindable var navigation = navigation
-        let searches = !navigation.recallSearch.allSatisfy(\.isWhitespace)
+        let searches = !navigation.recallSearch.allSatisfy(\.isWhitespace), found = searches ? catalog.search(navigation.recallSearch) : []
         Page {
             // The keyboard leaves little room in landscape, so while typing the results come right below the field.
             if !isSearching {
@@ -28,11 +29,11 @@ struct RecallHome: View {
                 if session.isPaused, !searches { PausedCard(session: session) }
             }
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 20) { heading; Spacer(minLength: 0); field($navigation.recallSearch).frame(minWidth: 320, maxWidth: 420) }
-                VStack(alignment: .leading, spacing: 12) { heading; field($navigation.recallSearch) }
+                HStack(spacing: 20) { heading; Spacer(minLength: 0); field($navigation.recallSearch, found).frame(minWidth: 320, maxWidth: 420) }
+                VStack(alignment: .leading, spacing: 12) { heading; field($navigation.recallSearch, found) }
             }
             if searches {
-                TopicResults(found: catalog.search(navigation.recallSearch), detail: catalog.detail) { navigation.openTopic($0) }
+                TopicResults(found: found, highlighted: highlighted, detail: catalog.detail) { navigation.openTopic($0) }
             } else {
                 Tiles(columns: 4, narrow: 2) { ForEach(catalog.suggested(4)) { tile($0) } }
                 SubjectButtons(catalog: catalog)
@@ -40,6 +41,7 @@ struct RecallHome: View {
             }
         }
         .onAppear { review.refresh(); session.refresh() }
+        .task(id: navigation.wantsSearch) { if navigation.wantsSearch { (isSearching, navigation.wantsSearch) = (true, false) } }
         .sheet(item: $list) { list in
             Group {
                 switch list {
@@ -47,6 +49,7 @@ struct RecallHome: View {
                 case .hidden: HiddenCards(plan: plan)
                 }
             }
+            .closesWithEscape()
             .preferredColorScheme(.light).tint(.evergreen)
         }
     }
@@ -54,7 +57,10 @@ struct RecallHome: View {
     private var title: some View { Text("Active recall").font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader) }
     private var offline: some View { Text("Works offline").font(.subheadline).foregroundStyle(Color.quiet) }
     private var heading: some View { Text("Or pick a topic").font(.display(25)).fixedSize().accessibilityAddTraits(.isHeader) }
-    private func field(_ text: Binding<String>) -> some View { SearchField(prompt: "Search \(catalog.topics.count) topics", text: text, focus: $isSearching) }
+    private func field(_ text: Binding<String>, _ found: [TopicCatalog.Found]) -> some View {
+        SearchField(prompt: "Search \(catalog.topics.count) topics", text: text, focus: $isSearching)
+            .searchKeys(text.wrappedValue, $highlighted, count: found.count) { navigation.openTopic(found[$0].id) }
+    }
 
     private func tile(_ topic: TopicCatalog.Topic) -> some View {
         Button { navigation.openTopic(topic.id) } label: {

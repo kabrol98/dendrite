@@ -24,6 +24,7 @@ struct BackButton: View {
     var body: some View {
         Button(navigation.backTitle, systemImage: "chevron.left") { navigation.back() }.buttonStyle(.quiet)
             .accessibilityLabel(navigation.backTitle == "Back" ? "Back" : "Back to \(navigation.backTitle)")
+            .keys([KeyAction(title: "Back", key: "[", modifiers: .command) { navigation.back() }])
     }
 }
 
@@ -115,6 +116,8 @@ struct SearchField: View {
 /// What a search found.
 struct TopicResults: View {
     let found: [TopicCatalog.Found]
+    /// The one that Return opens.
+    let highlighted: Int
     let detail: (String) -> String
     let open: (String) -> Void
 
@@ -125,6 +128,7 @@ struct TopicResults: View {
             } else {
                 RowStack(items: found) { result in
                     LinkRow(title: result.topic.name, detail: result.reason.map { "\($0) · \(detail(result.id))" } ?? detail(result.id), icon: result.topic.subject.icon, color: result.topic.subject.color) { open(result.id) }
+                        .highlighted(found.indices.contains(highlighted) && found[highlighted].id == result.id)
                 }
             }
         }

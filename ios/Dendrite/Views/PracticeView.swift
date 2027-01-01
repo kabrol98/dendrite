@@ -51,6 +51,19 @@ extension PracticeModel {
     fileprivate func title(of session: PracticeSession) -> String { session.coversAllTopics ? "Your review" : name(of: session.topicID) }
 }
 
+extension PracticeModel {
+    fileprivate var nextTitle: String { millisecondsLeft == 0 ? "See your report" : "Next" }
+
+    /// Picking can be changed until the answer is checked. Hints and "Looks wrong" have no keys.
+    func questionKeys(checked: @escaping @MainActor () -> Void = {}) -> [KeyAction] {
+        guard let question, let current else { return [] }
+        let stop = KeyAction.escape("Finish now") { self.finish() }
+        if current.optionID != nil { return KeyAction.go(nextTitle) { self.next() } + [stop] }
+        return KeyAction.answers(question.content.options.map(\.id), pick)
+            + (picked == nil ? [] : KeyAction.go("Check", space: false) { self.check(); checked() }) + [stop]
+    }
+}
+
 private func questions(_ count: Int) -> String { "\(count) \(count == 1 ? "question" : "questions")" }
 
 // MARK: Choosing
@@ -66,10 +79,12 @@ private struct PracticeChooser: View {
     @State private var showsHidden = false
     @State private var text = ""
     @FocusState private var isSearching: Bool
+    @State private var highlighted = 0
 
     var body: some View {
         // Worked out once, because a full bank has 139 topics.
         let choices = PracticeChoices(model), selected = choices.selected(topicID ?? model.suggestedTopicID)
+        let found = text.allSatisfy(\.isWhitespace) ? [] : model.search(text)
         Page {
             // The keyboard leaves little room in landscape, so while typing the results come right below the search.
             if !isSearching {
@@ -87,15 +102,18 @@ private struct PracticeChooser: View {
             }
             VStack(alignment: .leading, spacing: 12) {
                 if !isSearching { heading("Pick a topic") }
-                if choices.rows.isEmpty { Text("Every question is hidden. Bring one back to practice again.") } else { search }
-                if text.allSatisfy(\.isWhitespace) { all(choices, selected?.id) } else { results(selected?.id) }
+                if choices.rows.isEmpty { Text("Every question is hidden. Bring one back to practice again.") } else {
+                    search.searchKeys(text, $highlighted, count: found.count) { topicID = found[$0].id; isSearching = false }
+                }
+                if text.allSatisfy(\.isWhitespace) { all(choices, selected?.id) } else { results(found, selected?.id) }
             }
             .card()
             .accessibilityElement(children: .contain)
         }
         // Stays in reach however far down the topic is. The keyboard needs the room while typing.
         .safeAreaInset(edge: .bottom, spacing: 0) { if let selected, !isSearching { StartBar(model: model, topic: selected, length: $length) } }
-        .sheet(isPresented: $showsHidden) { HiddenQuestions(model: model).preferredColorScheme(.light).tint(.evergreen) }
+        .keys([KeyAction(title: "Search topics", key: "f", modifiers: .command) { isSearching = true }])
+        .sheet(isPresented: $showsHidden) { HiddenQuestions(model: model).closesWithEscape().preferredColorScheme(.light).tint(.evergreen) }
     }
 
     private var search: some View {
@@ -133,10 +151,9 @@ private struct PracticeChooser: View {
         }
     }
 
-    @ViewBuilder private func results(_ selectedID: String?) -> some View {
-        let found = model.search(text)
+    @ViewBuilder private func results(_ found: [PracticeModel.TopicGroup.Row], _ selectedID: String?) -> some View {
         if found.isEmpty { Text("No topic matches. Try another word for it, or a broader one.").foregroundStyle(Color.quiet) }
-        grid { ForEach(found) { button($0, selectedID) } }
+        grid { ForEach(found) { row in button(row, selectedID).highlighted(found.indices.contains(highlighted) && found[highlighted].id == row.id) } }
     }
 
     private func heading(_ text: String, isSmall: Bool = false) -> some View {
@@ -191,6 +208,7 @@ private struct StartBar: View {
         // Larger than this, the bar would cover the topics in landscape.
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .accessibilityElement(children: .contain)
+        .keys(canStart ? KeyAction.go(startTitle, space: false) { model.start(topic.id, length) } : [], shown: topic.id)
     }
 
     private var name: some View {
@@ -218,10 +236,11 @@ private struct StartBar: View {
             .buttonStyle(.quiet).fixedSize().accessibilityLabel("How long? \(Self.title(length))")
     }
 
+    private var startTitle: String { topic.standing.unused == 0 && topic.standing.due > 0 ? "Review \(questions(topic.standing.due))" : "Start" }
+    private var canStart: Bool { topic.standing.unused + topic.standing.due > 0 }
+
     private var start: some View {
-        let standing = topic.standing
-        return Button(standing.unused == 0 && standing.due > 0 ? "Review \(questions(standing.due))" : "Start") { model.start(topic.id, length) }
-            .buttonStyle(.primary).fixedSize().disabled(standing.unused + standing.due == 0)
+        Button(startTitle) { model.start(topic.id, length) }.buttonStyle(.primary).fixedSize().disabled(!canStart)
     }
 
     private static func title(_ length: PracticeLength) -> String { length == .freestyle ? "Until I stop" : "\(length.rawValue) min" }
@@ -277,6 +296,7 @@ private struct QuestionPage: View {
             }
             // An answer or a hint also scrolls the page, which can bring a source link under the finger.
             .ignoresTapsAtFirst(use)
+            .keys(model.questionKeys { readsFeedback = true }, shown: use)
         }
     }
 
@@ -320,9 +340,9 @@ private struct QuestionPage: View {
                 }
                 Flow {
                     if use.optionID != nil {
-                        Button(model.millisecondsLeft == 0 ? "See your report" : "Next") { model.next() }.buttonStyle(.primary).keyboardShortcut(.return, modifiers: [])
+                        Button(model.nextTitle) { model.next() }.buttonStyle(.primary)
                     } else {
-                        Button("Check") { model.check(); readsFeedback = true }.buttonStyle(.primary).keyboardShortcut(.return, modifiers: [])
+                        Button("Check") { model.check(); readsFeedback = true }.buttonStyle(.primary)
                             .disabled(model.picked == nil).accessibilityHint(model.picked == nil ? "Choose an answer first." : "Your first checked answer counts.")
                         if !use.wasHinted { Button("Hint", systemImage: "lightbulb") { model.showHint() }.buttonStyle(.quiet) }
                     }
@@ -375,6 +395,7 @@ private struct OutOfQuestions: View {
             .fixedSize(horizontal: false, vertical: true)
             .card()
         }
+        .keys((reviews > 0 ? KeyAction.go("Review \(questions(reviews))") { model.acceptReview() } : KeyAction.go("Finish") { model.finish() }) + [.escape("Finish") { model.finish() }])
     }
 
     private var finish: some View { Button("Finish") { model.finish() } }
@@ -405,6 +426,7 @@ struct ReportPage: View {
                 Button("Done") { model.closeReport() }.buttonStyle(.primary)
             }
         }
+        .keys(KeyAction.go("Done") { model.closeReport() } + [.escape("Done") { model.closeReport() }])
     }
 
     private func summary(_ report: SessionReport) -> some View {

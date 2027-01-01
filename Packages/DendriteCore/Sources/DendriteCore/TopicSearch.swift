@@ -1,499 +1,344 @@
 import Foundation
 
 extension Syllabus {
-    /// Topics called exactly this, then those with every word in their name or in one of their `everydayNames`, in any order.
-    /// Last come topics that need the words of the broader topic or the category too. Case, accents and punctuation don't
-    /// matter: "Ohm’s law" is "ohms law".
+    /// A topic that fits what was typed, and how well.
+    public struct Match: Sendable {
+        /// From best to worst.
+        public enum Strength: Int, Comparable, Sendable {
+            /// The topic's name, or another way to say it.
+            case name, otherName
+            /// Every word is one of the name's, or of the name and one of its other names.
+            case wordsOfName, wordsOfOtherName
+            /// Every word starts one of those.
+            case startsName, startsOtherName
+            /// A course, such as "orgo".
+            case course
+            /// "Peptide" is in "polypeptide", but "bone" is also in "backbone".
+            case insideName
+            /// Some words are only in the broader topic or the category.
+            case around
+            /// The words are from different things a broad topic covers, such as "glycolysis gluconeogenesis".
+            case covered
+            /// With a small typo. Tried only when nothing else fits.
+            case typo
+
+            public static func < (one: Self, other: Self) -> Bool { one.rawValue < other.rawValue }
+        }
+        public let topic: Entry
+        public let strength: Strength
+    }
+
+    /// Topics that fit the text, the best first. Case, accents, apostrophes, punctuation, plurals and small words such as "the"
+    /// don't matter: "Ohm’s law" is "ohms law". The other names come from curriculum/search_words.json.
     ///
-    /// `broadOnly` puts the broad topic in place of a narrower one, for screens that list only those. It also finds a broad
-    /// topic by words from different things it covers, such as "glycolysis gluconeogenesis".
+    /// `broadOnly` puts the broad topic in place of a narrower one, for screens that list only those.
     ///
-    /// `ownNamesOnly` leaves out the topics that need the words of the broader topic or the category.
+    /// `ownNamesOnly` leaves out the looser matches: courses, typos, and topics that need the words of the broader topic or the category.
+    public func matches(_ text: String, broadOnly: Bool = false, ownNamesOnly: Bool = false) -> [Match] {
+        let index = searchIndex.value
+        let found = index.find(text, broadOnly: broadOnly, ownNamesOnly: ownNamesOnly)
+        guard broadOnly else { return found.map { Match(topic: topics[$0.topic], strength: $0.strength) } }
+        var seen: Set<Int> = []
+        return found.compactMap { seen.insert(index.broad[$0.topic]).inserted ? Match(topic: topics[index.broad[$0.topic]], strength: $0.strength) : nil }
+    }
+
     public func search(_ text: String, broadOnly: Bool = false, ownNamesOnly: Bool = false) -> [Entry] {
-        let typed = Self.plain(text).split(separator: " ").map(String.init)
-        let telling = typed.filter { !Self.fillers.contains($0) }
-        let words = (telling.isEmpty ? typed : telling).map(Self.stem)
-        guard !words.isEmpty else { return [] }
-
-        let whole = Self.phrase(text)
-        /// Every word starts a word of the text.
-        func starts(_ text: String) -> Bool { words.allSatisfy { text.contains(" " + $0) } }
-        var tiers = Array(repeating: [Entry](), count: 7)
-        for (topic, text) in zip(topics, searchTexts) {
-            let tier: Int? =
-                if text.name == whole { 0 }
-                else if text.others.contains(whole) { 1 }
-                else if starts(text.name) { 2 }
-                else if text.others.contains(where: { starts(text.name + $0) }) { 3 }
-                // "Peptide" is in "polypeptide", but "bone" is also in "backbone".
-                else if words.allSatisfy(text.name.contains) { 4 }
-                else if !ownNamesOnly, words.allSatisfy({ text.name.contains($0) || text.around.contains($0) }) { 5 }
-                else if broadOnly, starts(text.covered) { 6 }
-                else { nil }
-            if let tier { tiers[tier].append(topic) }
-        }
-        guard broadOnly else { return tiers.flatMap { $0 } }
-        var seen: Set<String> = []
-        return tiers.flatMap { tier in tier.filter { $0.parentID == nil } + tier.filter { $0.parentID != nil } }
-            .compactMap { broadTopic(of: $0.id) }.filter { seen.insert($0.id).inserted }
-    }
-
-    /// A topic's words as `search` compares them. Each text starts with a space, so a space and a word finds the start of a word.
-    struct SearchText: Sendable {
-        let name: String
-        let others: [String]
-        /// The broader topic and the category.
-        let around: String
-        /// For a broad topic: all its names, those of the topics under it, its category and its exam section. Otherwise empty.
-        let covered: String
-    }
-
-    static func searchTexts(_ topics: [Entry], _ categories: [Category], sections: [String: String]) -> [SearchText] {
-        let byID = Dictionary(uniqueKeysWithValues: topics.map { ($0.id, $0) })
-        let categories = Dictionary(uniqueKeysWithValues: categories.map { ($0.id, $0) })
-        var under: [String: String] = [:]
-        for topic in topics {
-            // The loader has checked that parents end.
-            var broad = topic
-            while let parent = broad.parentID.flatMap({ byID[$0] }) { broad = parent }
-            under[broad.id, default: ""] += ([phrase(topic.name)] + (phrases[topic.id] ?? [])).joined()
-        }
-        return topics.map { topic in
-            let category = categories[topic.categoryID]
-            return SearchText(
-                name: phrase(topic.name), others: phrases[topic.id] ?? [],
-                around: phrase("\(topic.parentID.flatMap { byID[$0]?.name } ?? "") \(category?.name ?? "")"),
-                covered: topic.parentID == nil ? under[topic.id, default: ""] + phrase("\(category?.name ?? "") \(category.flatMap { sections[$0.section] } ?? "")") : "")
-        }
-    }
-
-    /// Worked out once, since the syllabus can be loaded several times.
-    private static let phrases = everydayNames.mapValues { $0.map(phrase) }
-    private static let fillers: Set<String> = ["a", "an", "and", "in", "of", "the", "to", "vs"]
-    private static let greek = ["α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "λ": "lambda", "π": "pi", "σ": "sigma"]
-
-    private static func plain(_ text: String) -> String {
-        // The mapping makes "FADH₂" the same as "FADH2".
-        var text = text.precomposedStringWithCompatibilityMapping.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
-        for (letter, name) in greek { text = text.replacing(letter, with: " \(name) ") }
-        text.removeAll { "'’‘`".contains($0) }
-        return text.split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
-    }
-
-    private static func phrase(_ text: String) -> String { plain(text).split(separator: " ").map { " " + singular(String($0)) }.joined() }
-
-    /// For a typed word, which only has to start a word of the text: "artery" also finds "arteries", and the other way round.
-    private static func stem(_ word: String) -> String {
-        if word.count > 5, word.hasSuffix("ies") { return String(word.dropLast(3)) }
-        return word.count > 4 && word.hasSuffix("y") ? String(word.dropLast()) : singular(word)
-    }
-
-    /// "Enzymes" also finds "enzyme".
-    private static func singular(_ word: String) -> String {
-        word.count > 4 && word.hasSuffix("s") && !word.hasSuffix("ss") ? String(word.dropLast()) : word
+        matches(text, broadOnly: broadOnly, ownNamesOnly: ownNamesOnly).map(\.topic)
     }
 }
 
-extension Syllabus {
-    /// What a student might type instead of a topic's name, by topic ID. Used only to find a topic, and never shown.
-    /// Put a name on the narrowest topic that covers it. A test checks that every ID exists and every name finds its topic.
-    public static let everydayNames: [String: [String]] = [
-        // Proteins and enzymes
-        "amino_acids": ["residues", "essential amino acids"],
-        "amino_acid_chirality": ["L and D amino acids", "alpha carbon stereochemistry"],
-        "amino_acid_ionization": ["isoelectric point", "pI", "zwitterion", "amino acid pKa"],
-        "amino_acid_classes": ["R groups", "polar and nonpolar amino acids", "hydrophobic side chains", "acidic and basic amino acids"],
-        "peptide_bonds": ["amide bond", "peptide hydrolysis"],
-        "disulfide_bonds": ["disulfide bridge", "cystine"],
-        "protein_structure_levels": ["primary structure", "quaternary structure"],
-        "secondary_structure": ["alpha helix", "beta sheet", "beta pleated sheet"],
-        "tertiary_structure": ["hydrophobic interactions", "salt bridge"],
-        "protein_folding": ["denaturation", "chaperones", "hydrophobic effect"],
-        "protein_electrophoresis": ["SDS-PAGE", "gel electrophoresis", "isoelectric focusing"],
-        "ligand_binding": ["hemoglobin", "myoglobin", "oxygen dissociation curve"],
-        "motor_proteins": ["kinesin", "dynein", "myosin"],
-        "enzyme_classes": ["oxidoreductase", "transferase", "hydrolase", "lyase", "isomerase", "ligase", "kinase", "phosphatase"],
-        "enzyme_energetics": ["enzyme catalysis", "enzyme activation energy", "transition state"],
-        "enzyme_specificity": ["lock and key", "induced fit", "active site"],
-        "cofactors_and_vitamins": ["cofactors", "coenzymes", "vitamin B", "vitamin C", "prosthetic group", "holoenzyme", "apoenzyme"],
-        "enzyme_kinetics": ["Km", "Vmax", "kcat", "Lineweaver-Burk plot", "turnover number", "catalytic efficiency"],
-        "cooperativity": ["Hill coefficient", "sigmoidal curve"],
-        "enzyme_inhibition": ["competitive inhibitor", "noncompetitive inhibitor", "uncompetitive inhibitor", "mixed inhibition", "suicide inhibitor"],
-        "feedback_regulation": ["negative feedback", "feedback inhibition"],
-        "allosteric_enzymes": ["allostery", "allosteric regulation"],
-        "covalent_modification": ["phosphorylation", "kinase", "phosphatase"],
-        "zymogens": ["proenzyme", "trypsinogen", "pepsinogen"],
+/// What a student might type instead of a topic's name, from curriculum/search_words.json. Used only to find a topic, never shown.
+struct SearchWords: Decodable, Sendable {
+    let schemaVersion: Int
+    /// By discipline, such as "orgo" for OC.
+    let courses: [String: [String]]
+    /// By topic.
+    let topics: [String: [String]]
 
-        // DNA, RNA and genes
-        "nucleic_acids": ["RNA structure"],
-        "nucleotides": ["nucleosides", "purines", "pyrimidines", "phosphodiester bond"],
-        "dna_double_helix": ["Watson and Crick", "base pairing", "Chargaff's rule", "DNA structure"],
-        "dna_melting": ["annealing", "Tm", "DNA denaturation"],
-        "dna_replication": ["DNA replication", "replicating DNA", "DNA synthesis"],
-        "replication_model": ["Meselson and Stahl", "semiconservative replication"],
-        "replication_machinery": ["DNA polymerase", "helicase", "primase", "topoisomerase", "Okazaki fragments", "lagging strand", "leading strand", "origin of replication", "DNA ligase"],
-        "telomere_replication": ["telomerase", "telomeres"],
-        "dna_repair": ["mismatch repair", "nucleotide excision repair", "base excision repair", "proofreading", "thymine dimers"],
-        "codons": ["codon table", "start codon", "stop codon", "central dogma"],
-        "wobble_and_degeneracy": ["wobble base", "anticodon"],
-        "coding_mutations": ["mutations", "missense", "nonsense", "silent mutation", "point mutation", "frameshift"],
-        "transcription": ["RNA polymerase", "promoter", "TATA box", "mRNA synthesis"],
-        "rna_types": ["tRNA", "rRNA", "mRNA"],
-        "rna_processing": ["splicing", "introns and exons", "spliceosome", "5' cap", "poly-A tail"],
-        "translation": ["tRNA", "protein synthesis", "initiation elongation termination"],
-        "ribosomes": ["A P E sites", "70S and 80S"],
-        "protein_modification": ["post-translational modification", "glycosylation", "ubiquitin"],
-        "chromatin": ["histones", "nucleosome", "euchromatin", "heterochromatin"],
-        "gene_regulation": ["gene expression", "control of gene expression"],
-        "bacterial_gene_control": ["lac operon", "trp operon", "attenuation", "Jacob-Monod", "operator", "repressor", "inducible and repressible"],
-        "eukaryotic_transcription_control": ["enhancer", "silencer", "transcription factor"],
-        "gene_dosage": ["gene amplification", "gene duplication"],
-        "rna_level_control": ["alternative splicing", "microRNA", "miRNA", "siRNA", "RNA interference"],
-        "epigenetic_control": ["epigenetics", "histone acetylation", "imprinting"],
-        "cancer_genes": ["cancer", "tumor suppressor", "proto-oncogene", "p53"],
-        "biotechnology": ["lab techniques", "genetic engineering"],
-        "cloning": ["restriction enzymes", "plasmid", "recombinant DNA", "vector", "cDNA library"],
-        "dna_detection": ["gel electrophoresis", "Southern blot", "Northern blot", "Western blot", "blotting", "agarose gel"],
-        "pcr_and_sequencing": ["polymerase chain reaction", "Sanger sequencing"],
-        "gene_function_studies": ["knockout", "RT-PCR", "microarray"],
-        "biotechnology_uses": ["gene therapy", "stem cells", "CRISPR"],
+    static let none = SearchWords(schemaVersion: 1, courses: [:], topics: [:])
+}
 
-        // Heredity and evolution
-        "dna_as_genetic_material": ["Hershey and Chase", "Griffith", "Avery", "transformation experiment"],
-        "mendelian_genetics": ["Mendel", "Punnett square", "monohybrid cross", "dihybrid cross"],
-        "genetics_vocabulary": ["phenotype", "homozygous", "heterozygous", "locus", "wild type"],
-        "dominance_patterns": ["dominant and recessive", "codominance", "incomplete dominance", "penetrance", "expressivity", "recessive"],
-        "meiosis": ["prophase I", "synapsis", "tetrad", "nondisjunction"],
-        "linkage_and_crossing_over": ["independent assortment", "recombination", "chiasma", "linked genes"],
-        "sex_linkage": ["X-linked", "Y-linked", "X inactivation"],
-        "extranuclear_inheritance": ["mitochondrial inheritance", "cytoplasmic inheritance", "maternal inheritance"],
-        "mutation": ["translocation", "inversion", "deletion", "insertion", "point mutation"],
-        "genetic_drift": ["bottleneck", "founder effect", "gene flow"],
-        "hardy_weinberg": ["allele frequency", "p2 + 2pq + q2"],
-        "crosses_and_mapping": ["Punnett square", "recombination frequency", "centimorgan", "pedigree", "backcross"],
-        "evolution": ["Darwin"],
-        "natural_selection": ["natural selection", "directional selection", "stabilizing selection", "disruptive selection", "group selection", "survival of the fittest"],
-        "speciation": ["reproductive isolation", "polymorphism", "inbreeding", "outbreeding"],
+/// Builds the index on the first search, so that loading the syllabus stays fast.
+final class LazySearchIndex: @unchecked Sendable {
+    private let lock = NSLock()
+    private var build: (() -> SearchIndex)?
+    private var built: SearchIndex?
 
-        // Metabolism
-        "free_energy_and_equilibrium": ["Gibbs free energy", "delta G", "Keq", "spontaneous reaction"],
-        "reaction_heat": ["endothermic", "exothermic"],
-        "atp_and_phosphoryl_transfer": ["ATP hydrolysis", "phosphate group transfer"],
-        "biological_redox": ["redox", "oxidation and reduction", "half-reactions"],
-        "electron_carriers": ["NADH", "NAD+", "FADH2", "FAD", "NADPH", "flavoproteins"],
-        "carbohydrates": ["sugars", "carbs"],
-        "monosaccharides": ["glucose", "fructose", "galactose", "aldose", "ketose", "hexose", "pentose"],
-        "sugar_stereochemistry": ["epimers", "anomers", "D and L sugars", "Fischer projection"],
-        "sugar_rings": ["Haworth projection", "hemiacetal", "mutarotation", "pyranose", "furanose", "anomeric carbon"],
-        "glycosidic_bonds": ["glycosidic linkage", "reducing sugar", "Tollens test", "Benedict's test"],
-        "disaccharides": ["sucrose", "lactose", "maltose"],
-        "polysaccharides": ["complex carbohydrates", "amylose", "amylopectin"],
-        "glycolysis": ["hexokinase", "phosphofructokinase", "PFK-1", "pyruvate kinase", "Embden-Meyerhof pathway"],
-        "fermentation": ["anaerobic respiration", "lactic acid", "ethanol fermentation"],
-        "gluconeogenesis": ["Cori cycle", "making glucose"],
-        "pentose_phosphate_pathway": ["PPP", "hexose monophosphate shunt", "G6PD"],
-        "respiration_energy_yield": ["ATP yield", "cellular respiration", "substrate-level phosphorylation"],
-        "glycogen_metabolism": ["glycogenesis", "glycogenolysis", "glycogen synthase", "glycogen phosphorylase"],
-        "pathway_flux": ["rate-limiting step", "committed step"],
-        "citric_acid_cycle": ["Krebs cycle", "TCA cycle", "tricarboxylic acid cycle"],
-        "acetyl_coa_production": ["pyruvate dehydrogenase", "PDH complex", "pyruvate decarboxylation", "pyruvate oxidation"],
-        "fatty_acid_structure": ["saturated and unsaturated fats", "omega-3"],
-        "fat_transport": ["lipoproteins", "chylomicrons", "LDL", "HDL", "VLDL", "lipolysis", "bile salts"],
-        "fatty_acid_oxidation": ["beta-oxidation", "carnitine shuttle"],
-        "ketone_bodies": ["ketogenesis", "ketosis", "ketoacidosis"],
-        "fat_synthesis": ["fatty acid synthesis", "lipogenesis", "fatty acid synthase"],
-        "protein_catabolism": ["urea cycle", "transamination", "deamination", "proteolysis", "amino acid metabolism"],
-        "oxidative_phosphorylation": ["oxphos", "aerobic respiration"],
-        "electron_transport_chain": ["ETC", "cytochrome c", "coenzyme Q", "ubiquinone", "complex I"],
-        "atp_synthase": ["chemiosmosis", "proton motive force", "chemiosmotic coupling"],
-        "respiration_control": ["cyanide", "uncouplers", "uncoupling", "oligomycin"],
-        "mitochondria_and_cell_death": ["reactive oxygen species", "free radicals"],
-        "fuel_integration": ["metabolism"],
-        "metabolic_hormones": ["insulin", "glucagon", "epinephrine", "cortisol"],
-        "tissue_fuel_use": ["fasting", "starvation", "fed state"],
-        "body_mass_regulation": ["leptin", "ghrelin", "BMI"],
+    init(_ build: @escaping @Sendable () -> SearchIndex) { self.build = build }
 
-        // Cells, microbes and development
-        "plasma_membrane": ["cell membrane", "fluid mosaic model"],
-        "membrane_lipids": ["phospholipid bilayer", "phospholipids", "cholesterol"],
-        "membrane_fluidity": ["integral proteins", "peripheral proteins"],
-        "osmosis_and_diffusion": ["osmotic pressure", "tonicity", "hypertonic", "hypotonic", "isotonic", "passive transport", "facilitated diffusion", "colligative properties", "van't Hoff factor"],
-        "active_transport": ["sodium-potassium pump", "Na+/K+ ATPase", "symport", "antiport", "secondary active transport"],
-        "vesicle_traffic": ["phagocytosis", "pinocytosis", "receptor-mediated endocytosis", "clathrin"],
-        "cell_junctions": ["tight junctions", "gap junctions", "desmosomes"],
-        "organelles": ["cell organelles"],
-        "nucleus": ["nucleolus", "nuclear envelope", "nuclear pore"],
-        "mitochondria": ["mitochondrion", "powerhouse", "endosymbiotic theory"],
-        "secretory_pathway": ["rough ER", "smooth ER", "Golgi apparatus", "signal sequence"],
-        "cytoskeletal_filaments": ["microtubules", "microfilaments", "intermediate filaments", "actin"],
-        "cilia_and_centrioles": ["centrosome", "9+2"],
-        "epithelial_and_connective_tissue": ["epithelial cells", "simple squamous", "columnar", "tissue types"],
-        "prokaryotic_cells": ["bacteria", "prokaryotes"],
-        "prokaryote_domains_and_shapes": ["archaea", "cocci", "bacilli", "spirilli"],
-        "prokaryote_structure": ["Gram stain", "Gram positive and negative", "peptidoglycan", "flagellum"],
-        "bacterial_reproduction": ["binary fission", "lag phase", "log phase", "exponential growth"],
-        "bacterial_adaptation": ["antibiotic resistance", "anaerobes", "aerobes", "symbiosis", "chemotaxis"],
-        "bacterial_genetics": ["conjugation", "transformation", "transduction", "transposons", "plasmids", "F factor"],
-        "virus_structure": ["capsid", "bacteriophage", "viral envelope"],
-        "viral_replication": ["lytic cycle", "lysogenic cycle"],
-        "retroviruses": ["HIV", "reverse transcriptase"],
-        "mitosis": ["mitosis", "prophase", "metaphase", "anaphase", "telophase", "cytokinesis", "spindle", "kinetochore"],
-        "cell_cycle": ["interphase", "G1", "S phase", "G2", "cyclins", "CDK"],
-        "gametogenesis": ["spermatogenesis", "oogenesis", "sperm", "ovum"],
-        "reproductive_sequence": ["pregnancy", "gestation", "placenta"],
-        "embryogenesis": ["embryology"],
-        "early_embryo": ["zygote", "morula", "blastocyst", "implantation", "acrosome reaction"],
-        "gastrulation_and_germ_layers": ["ectoderm", "mesoderm", "endoderm", "gastrula"],
-        "neurulation": ["neural tube", "notochord", "neural plate"],
-        "cell_specialization": ["differentiation", "determination", "totipotent", "pluripotent", "stem cells"],
-        "developmental_signaling": ["induction", "morphogens", "cell migration"],
-        "cell_death_and_aging": ["programmed cell death", "senescence"],
+    var value: SearchIndex {
+        lock.withLock {
+            if let built { return built }
+            let index = build!()
+            (built, build) = (index, nil)
+            return index
+        }
+    }
+}
 
-        // Nerves, hormones and body systems
-        "nervous_system": ["CNS", "PNS", "central nervous system", "peripheral nervous system"],
-        "autonomic_nervous_system": ["autonomic", "ANS", "fight or flight", "rest and digest"],
-        "reflexes": ["reflex arc", "knee jerk"],
-        "neurons": ["nerve cells"],
-        "neuron_structure": ["axon", "dendrites", "soma", "myelin sheath", "glial cells", "Schwann cells", "oligodendrocytes", "nodes of Ranvier"],
-        "synapses": ["neurotransmitters", "EPSP", "IPSP", "neuromuscular junction"],
-        "membrane_and_action_potentials": ["depolarization", "hyperpolarization", "refractory period", "resting membrane potential", "threshold potential", "saltatory conduction"],
-        "nernst_and_concentration_cells": ["Nernst potential", "equilibrium potential"],
-        "gated_ion_channels": ["voltage-gated channels", "ligand-gated channels"],
-        "g_protein_receptors": ["GPCR", "G proteins"],
-        "steroids_and_terpenes": ["steroid", "cholesterol", "terpenoids", "isoprene"],
-        "endocrine_system": ["hormones"],
-        "endocrine_glands": ["thyroid", "adrenal glands", "pancreas", "pineal", "parathyroid", "calcitonin", "cortisol", "aldosterone"],
-        "neuroendocrine_control": ["HPA axis", "anterior pituitary", "posterior pituitary", "oxytocin", "ADH", "vasopressin", "ACTH", "TSH", "growth hormone"],
-        "hormone_types": ["steroid hormones", "peptide hormones", "amino acid derived hormones"],
-        "second_messengers": ["cAMP", "IP3", "DAG", "adenylyl cyclase"],
-        "respiratory_system": ["lungs"],
-        "breathing_mechanics": ["diaphragm", "tidal volume", "vital capacity", "surfactant", "inhalation and exhalation"],
-        "airway_defense": ["mucociliary", "mucus", "nose hairs"],
-        "alveolar_gas_exchange": ["alveoli", "Henry's law"],
-        "breathing_control": ["bicarbonate buffer", "respiratory acidosis", "respiratory alkalosis", "hyperventilation"],
-        "circulatory_system": ["cardiovascular system"],
-        "heart_and_circuits": ["systole", "diastole", "cardiac output", "SA node", "atria and ventricles", "heart valves", "pulmonary circulation"],
-        "blood_vessels": ["arteries", "veins", "capillaries", "Starling forces", "hydrostatic and oncotic pressure"],
-        "blood": ["blood", "red blood cells", "erythrocytes", "platelets", "plasma", "blood types", "ABO", "clotting cascade", "hematocrit"],
-        "blood_gas_transport": ["hemoglobin", "Bohr effect", "oxygen dissociation curve", "carbonic anhydrase"],
-        "lymphatic_system": ["lymph nodes"],
-        "immune_cells": ["B cells and T cells", "T cells", "B cells", "macrophages", "neutrophils", "white blood cells", "leukocytes", "lymphocytes", "innate immunity"],
-        "lymphoid_tissues": ["thymus", "spleen", "bone marrow"],
-        "antibodies_and_antigens": ["antibodies", "antibody", "immunoglobulins", "epitope"],
-        "adaptive_responses": ["MHC", "adaptive immunity", "clonal selection", "autoimmune disease", "memory cells", "vaccines"],
-        "digestive_system": ["gastrointestinal", "GI tract", "digestion"],
-        "mouth_to_stomach": ["saliva", "amylase", "peristalsis", "gastric acid", "pepsin", "parietal cells", "chief cells"],
-        "liver_bile_and_pancreas": ["gallbladder", "lipase", "trypsin", "bile salts"],
-        "intestines": ["small intestine", "large intestine", "colon", "villi", "microvilli", "duodenum", "jejunum", "ileum"],
-        "digestion_control": ["gastrin", "secretin", "CCK", "cholecystokinin", "enteric nervous system"],
-        "excretory_system": ["renal system", "kidneys"],
-        "nephron": ["glomerulus", "Bowman's capsule", "loop of Henle", "proximal tubule", "distal tubule", "collecting duct"],
-        "urine_formation": ["filtration", "reabsorption", "secretion", "countercurrent multiplier", "aldosterone", "ADH", "renin", "RAAS"],
-        "urine_storage": ["bladder", "urination", "ureter", "urethra"],
-        "reproductive_anatomy": ["testes", "ovaries", "uterus", "fallopian tubes"],
-        "reproductive_hormones": ["menstrual cycle", "estrogen", "progesterone", "testosterone", "LH", "FSH", "ovulation", "hCG"],
-        "muscle_types": ["skeletal muscle", "smooth muscle", "cardiac muscle", "fast twitch", "slow twitch"],
-        "sarcomere_contraction": ["sliding filament model", "actin and myosin", "troponin", "tropomyosin", "sarcoplasmic reticulum", "cross-bridge cycle"],
-        "muscle_control": ["motor units", "neuromuscular junction", "oxygen debt"],
-        "bones_and_joints": ["synovial joint", "axial skeleton", "appendicular skeleton"],
-        "bone_tissue": ["osteoblasts", "osteoclasts", "osteocytes", "hydroxyapatite", "bone remodeling", "calcium homeostasis", "vitamin D"],
-        "skin_structure": ["epidermis", "dermis", "keratinocytes", "melanocytes", "integumentary system"],
-        "skin_homeostasis": ["thermoregulation", "sweat glands", "vasodilation", "vasoconstriction"],
+/// Every word of every name once, by number, with the topics that have it. A typed word is looked up among the words, and then
+/// only the topics with a match are read.
+struct SearchIndex: Sendable {
+    typealias Strength = Syllabus.Match.Strength
+    typealias Found = (topic: Int, strength: Strength)
 
-        // Physics
-        "motion": ["kinematics"],
-        "vectors": ["scalars", "vector components"],
-        "velocity_and_acceleration": ["projectile motion", "free fall", "kinematic equations", "displacement"],
-        "newtons_laws": ["Newton's second law", "F = ma", "inertia"],
-        "friction_and_center_of_mass": ["static friction", "kinetic friction", "inclined plane", "center of gravity"],
-        "mechanical_equilibrium": ["torque", "lever arm", "rotational equilibrium", "translational equilibrium"],
-        "work": ["work-energy theorem", "mechanical advantage", "pulleys"],
-        "mechanical_energy": ["kinetic energy", "potential energy", "conservation of energy", "springs", "Hooke's law"],
-        "waves_basics": ["springs", "simple harmonic motion", "pendulum", "frequency and wavelength", "amplitude", "transverse and longitudinal waves"],
-        "fluids": ["fluid dynamics"],
-        "fluid_statics": ["Archimedes' principle", "Pascal's law", "hydrostatic pressure", "specific gravity", "buoyant force"],
-        "fluid_flow": ["Poiseuille's law", "continuity equation", "Reynolds number", "laminar flow"],
-        "bernoulli": ["Venturi effect", "Pitot tube", "Bernoulli's equation"],
-        "gases": ["gas"],
-        "gas_conditions": ["STP", "standard temperature and pressure", "Kelvin", "barometer"],
-        "gas_laws": ["ideal gas", "ideal gas law", "PV = nRT", "Boyle's law", "Charles's law", "Avogadro's law", "Gay-Lussac's law", "combined gas law"],
-        "kinetic_theory": ["kinetic molecular theory", "ideal gas", "Graham's law", "effusion", "Boltzmann constant", "root mean square speed"],
-        "real_gases": ["van der Waals equation", "nonideal gas"],
-        "partial_pressures": ["Dalton's law", "mole fraction"],
-        "electrostatics": ["Coulomb's law", "static electricity", "electric charge"],
-        "electric_fields": ["electric potential", "voltage", "equipotential lines", "dipole", "Gauss's law"],
-        "circuits": ["electricity"],
-        "current_and_voltage": ["Kirchhoff's laws", "electromotive force", "emf", "ammeter", "voltmeter"],
-        "resistance": ["Ohm's law", "resistors", "resistivity", "series and parallel resistors"],
-        "capacitors": ["capacitance", "dielectric"],
-        "magnetism": ["Lorentz force", "right-hand rule", "magnets"],
-        "electrochemistry": ["electrochemical cell", "anode and cathode", "redox"],
-        "electrolytic_cells": ["electrolytic cell", "Faraday's law", "electroplating"],
-        "galvanic_cells": ["voltaic cell", "salt bridge", "standard reduction potential", "Daniell cell"],
-        "batteries": ["lead-acid battery", "nickel-cadmium", "NiCd"],
-        "sound_speed_and_intensity": ["decibels", "attenuation"],
-        "doppler_effect": ["Doppler shift", "sonic boom"],
-        "resonance_and_ultrasound": ["harmonics", "pipes and strings", "fundamental frequency"],
-        "electromagnetic_spectrum": ["EM spectrum", "photon energy", "Planck's constant", "speed of light", "visible light", "E = hf"],
-        "interference_and_diffraction": ["double slit", "Young's experiment", "diffraction grating", "thin films", "X-ray diffraction"],
-        "infrared_spectroscopy": ["IR", "IR spectroscopy"],
-        "uv_visible_spectroscopy": ["UV-Vis", "Beer-Lambert law", "Beer's law", "absorbance", "conjugated systems"],
-        "nmr": ["nuclear magnetic resonance", "chemical shift", "spin-spin splitting", "H NMR"],
-        "optics": ["ray diagrams"],
-        "reflection_and_refraction": ["Snell's law", "total internal reflection", "index of refraction", "critical angle", "prism"],
-        "mirrors": ["concave mirror", "convex mirror", "focal length", "mirror equation"],
-        "lenses": ["thin lens equation", "converging lens", "diverging lens", "magnification", "diopters", "microscope", "nearsighted", "farsighted", "myopia", "hyperopia", "chromatic aberration"],
+    private struct Topic {
+        let name: [Int]
+        let others: [[Int]]
+        /// The broader topic and the category.
+        let around: [Int]
+        /// For a broad topic: all its names, those of the topics under it, its category, exam section and courses. Otherwise empty.
+        var covered: [Int] = []
+        let isBroad: Bool
+    }
 
-        // General chemistry
-        "nucleus_of_the_atom": ["nuclear"],
-        "nuclear_composition": ["mass defect", "atomic mass", "strong nuclear force", "E = mc2"],
-        "radioactive_decay": ["radioactivity", "half-life", "alpha decay", "beta decay", "gamma decay", "nuclear chemistry", "positron"],
-        "mass_spectrometry": ["mass spec", "MS"],
-        "quantum_numbers": ["quantum numbers", "Pauli exclusion principle", "Hund's rule", "Aufbau principle", "Heisenberg uncertainty principle", "subshells", "paramagnetic", "diamagnetic"],
-        "atomic_spectra": ["Bohr", "Bohr model", "Rydberg", "Balmer series", "emission spectrum", "absorption spectrum"],
-        "effective_nuclear_charge": ["Zeff"],
-        "photoelectric_effect": ["Einstein", "work function"],
-        "element_families": ["alkali metals", "halogens", "noble gases", "transition metals", "metalloids"],
-        "periodic_trends": ["electronegativity", "ionization energy", "electron affinity", "atomic radius"],
-        "moles_and_formulas": ["Avogadro's number", "empirical formula", "molecular formula", "molar mass", "molecular weight"],
-        "oxidation_states": ["oxidation numbers", "oxidizing agent", "reducing agent", "disproportionation"],
-        "balancing_and_yields": ["limiting reactant", "limiting reagent", "theoretical yield", "percent yield"],
-        "acids_and_bases": ["Bronsted-Lowry", "Arrhenius acid", "Lewis acid", "conjugate base"],
-        "ph_and_water": ["pH", "Kw", "pOH", "autoionization"],
-        "acid_strength": ["Ka", "Kb", "acid dissociation constant"],
-        "buffers": ["Henderson-Hasselbalch equation"],
-        "ions_in_water": ["polyatomic ions", "hydration", "anions and cations", "electrolytes"],
-        "solubility": ["Ksp", "solubility product", "saturated solution"],
-        "concentration_units": ["molarity", "molality", "normality"],
-        "common_ions_and_complexes": ["common ion effect", "complex ions", "ligand"],
-        "titration": ["equivalence point", "titration curve", "indicators", "half-equivalence point"],
-        "lewis_structures": ["Lewis dot structure", "octet rule"],
-        "bond_polarity": ["dipole moment", "electronegativity difference"],
-        "hybridization_and_shape": ["hybridization", "VSEPR", "sp3", "sp2", "molecular geometry", "bond angles"],
-        "multiple_bonds": ["sigma and pi bonds", "bond length"],
-        "intermolecular_forces": ["hydrogen bonding", "London dispersion forces", "van der Waals forces", "dipole-dipole", "IMF"],
-        "laws_of_thermodynamics": ["first law of thermodynamics", "second law of thermodynamics", "entropy", "zeroth law"],
-        "pv_work": ["adiabatic", "isothermal", "isobaric", "PV diagram"],
-        "heat_and_calorimetry": ["calorimetry", "specific heat", "calorimeter", "conduction convection radiation", "thermal expansion", "q = mc delta T"],
-        "enthalpy": ["Hess's law", "heat of formation", "bond dissociation energy", "delta H"],
-        "phase_changes": ["phase diagram", "heat of fusion", "heat of vaporization", "triple point", "critical point", "boiling point", "melting point"],
-        "reaction_kinetics": ["reaction rates", "chemical kinetics"],
-        "rate_laws": ["reaction order", "rate-determining step", "rate constant", "first order", "second order"],
-        "activation_energy": ["activation energy", "Arrhenius", "Arrhenius equation", "transition state", "catalysis"],
-        "kinetic_vs_thermodynamic": ["kinetic control", "thermodynamic control"],
-        "chemical_equilibrium": ["Le Chatelier's principle", "Keq", "equilibrium constant", "reaction quotient", "law of mass action"],
+    /// How a typed word fits one of the words.
+    struct Fit: OptionSet {
+        let rawValue: UInt8
+        static let whole = Fit(rawValue: 1), start = Fit(rawValue: 2), inside = Fit(rawValue: 4)
+    }
 
-        // Organic chemistry and separations
-        "isomers": ["enantiomers", "diastereomers", "meso compounds", "conformers", "Newman projection", "structural isomers", "chair conformation", "cis-trans"],
-        "optical_activity": ["racemic mixture", "polarimeter", "specific rotation", "chirality"],
-        "stereochemical_naming": ["R and S", "E and Z", "Cahn-Ingold-Prelog", "CIP rules", "absolute configuration"],
-        "extraction_and_distillation": ["fractional distillation", "separatory funnel", "liquid-liquid extraction", "recrystallization"],
-        "chromatography": ["TLC", "HPLC", "column chromatography", "gas chromatography", "Rf", "ion exchange", "affinity chromatography", "size exclusion"],
-        "protein_purification": ["Bradford assay", "protein assay", "affinity chromatography"],
-        "resolving_enantiomers": ["chiral resolution", "racemic mixture"],
-        "amino_acid_synthesis": ["Strecker synthesis", "Gabriel synthesis"],
-        "storage_lipids": ["triglycerides", "triacylglycerols", "saponification", "soap"],
-        "structural_lipids": ["phospholipids", "sphingolipids", "waxes"],
-        "signaling_lipids": ["prostaglandins", "vitamin A", "vitamin D", "vitamin E", "vitamin K"],
-        "sugar_tautomerism": ["keto-enol tautomerism", "isomerization of sugars"],
-        "aldehydes_and_ketones": ["carbonyls"],
-        "carbonyl_addition": ["nucleophilic addition", "acetals", "hemiacetals", "imines", "enamines", "cyanohydrin", "Grignard"],
-        "enolates": ["aldol condensation", "aldol reaction", "keto-enol tautomerism", "retro-aldol"],
-        "alcohols": ["hydroxyl group"],
-        "alcohol_reactions": ["SN1 and SN2", "SN1", "SN2", "nucleophilic substitution", "leaving group", "mesylates", "tosylates", "PCC", "oxidation of alcohols", "protecting groups"],
-        "carboxylic_acid_reactions": ["decarboxylation", "Fischer esterification", "beta-keto acids"],
-        "acid_derivatives": ["esters", "amides", "anhydrides", "acid chlorides", "lactams", "lactones"],
-        "acyl_substitution": ["nucleophilic acyl substitution", "transesterification", "hydrolysis of esters"],
-        "acyl_reactivity": ["ring strain", "steric hindrance", "beta-lactam"],
-        "phenols_and_quinones": ["ubiquinone", "hydroquinone"],
-        "aromatic_heterocycles": ["aromaticity", "Huckel's rule", "benzene"],
+    private var words: [SearchWord] = []
+    private var numbers: [String: Int] = [:]
+    /// The topics that have each word anywhere.
+    private var having: [Set<Int>] = []
+    private var byForm: [String: [Int]] = [:]
+    /// The words in alphabetical order, so that those with the same start are together.
+    private var sorted: [Int] = []
+    /// The words in topics' names and around them, where the middle of a word counts too.
+    private var inNames: [Int] = []
+    private var topics: [Topic] = []
+    /// Topics by a whole name, written as one word: "x-ray", "x ray" and "xray" are the same.
+    private var named: [String: [Found]] = [:]
+    private var courses: [String: [Int]] = [:]
+    /// The broad topic of each topic.
+    private(set) var broad: [Int] = []
 
-        // Senses, thinking and feeling
-        "sensory_thresholds": ["Weber", "Weber's law", "signal detection theory", "just noticeable difference", "JND", "absolute threshold"],
-        "sensory_receptors": ["transduction", "sensory adaptation"],
-        "eye": ["retina", "rods and cones", "cornea", "fovea"],
-        "visual_processing": ["feature detection", "parallel processing", "optic nerve", "visual cortex", "trichromatic theory", "opponent process"],
-        "hearing": ["cochlea", "auditory processing", "hair cells", "place theory", "organ of Corti"],
-        "touch_and_pain": ["somatosensation", "nociceptors", "gate control theory"],
-        "taste_and_smell": ["gustation", "olfaction", "pheromones"],
-        "body_position_senses": ["proprioception", "vestibular sense", "kinesthesia", "semicircular canals"],
-        "perception": ["Gestalt principles", "bottom-up processing", "top-down processing", "depth perception", "perceptual constancy"],
-        "attention": ["selective attention", "divided attention", "cocktail party effect", "Broadbent"],
-        "cognitive_development": ["Piaget", "Piaget's stages", "sensorimotor", "preoperational", "concrete operational", "formal operational", "object permanence"],
-        "problem_solving": ["heuristics", "algorithms", "confirmation bias", "availability heuristic", "representativeness heuristic", "functional fixedness", "decision making"],
-        "intelligence": ["IQ", "Gardner", "Spearman", "g factor", "multiple intelligences"],
-        "sleep": ["REM", "circadian rhythm", "sleep stages", "insomnia", "narcolepsy", "EEG"],
-        "psychoactive_drugs": ["stimulants", "depressants", "hallucinogens", "opioids", "alcohol", "substance use"],
-        "encoding_and_storage": ["short-term memory", "long-term memory", "working memory", "chunking", "Baddeley", "semantic memory", "episodic memory"],
-        "retrieval": ["recall and recognition", "priming", "retrieval cues", "serial position effect"],
-        "forgetting": ["amnesia", "interference", "false memories", "Ebbinghaus", "Alzheimer's", "misinformation effect", "source monitoring"],
-        "synaptic_plasticity": ["long-term potentiation", "LTP", "neuroplasticity"],
-        "language": ["Chomsky", "Sapir-Whorf", "linguistic relativity", "Broca's area", "Wernicke's area", "aphasia", "nativist theory"],
-        "emotion_theories": ["James-Lange", "Cannon-Bard", "Schachter-Singer"],
-        "emotion_biology": ["amygdala", "limbic system"],
-        "emotion": ["universal emotions", "Ekman"],
-        "stressors_and_appraisal": ["Lazarus", "cognitive appraisal", "eustress"],
-        "stress_responses": ["cortisol", "general adaptation syndrome", "Selye", "coping"],
-        "nervous_system_and_behavior": ["dopamine", "serotonin", "GABA", "glutamate", "acetylcholine"],
-        "brain_regions": ["frontal lobe", "parietal lobe", "temporal lobe", "occipital lobe", "hippocampus", "cerebellum", "hypothalamus", "fMRI", "PET scan", "Broca's area", "Wernicke's area"],
-        "behavioral_genetics": ["twin studies", "adoption studies", "nature versus nurture", "heritability"],
-        "physical_development": ["motor development", "puberty", "primitive reflexes"],
+    init(_ entries: [Syllabus.Entry], _ categories: [Syllabus.Category], sections: [String: String], _ searchWords: SearchWords) {
+        let position = Dictionary(uniqueKeysWithValues: entries.enumerated().map { ($1.id, $0) })
+        let categories = Dictionary(uniqueKeysWithValues: categories.map { ($0.id, $0) })
+        for (at, entry) in entries.enumerated() {
+            // The loader has checked that parents end.
+            var top = at
+            while let parent = entries[top].parentID.flatMap({ position[$0] }) { top = parent }
+            broad.append(top)
 
-        // Personality, groups and learning
-        "personality": ["Maslow", "Freud", "id ego superego", "Big Five", "OCEAN", "psychoanalytic", "humanistic", "Rogers", "trait theory", "defense mechanisms", "Jung"],
-        "psychological_disorders": ["DSM-5", "mental illness"],
-        "disorder_types": ["depression", "bipolar", "schizophrenia", "anxiety", "OCD", "PTSD", "personality disorders", "phobia"],
-        "disorder_biology": ["Parkinson's disease", "Alzheimer's disease", "dopamine hypothesis"],
-        "motivation_theories": ["Maslow's hierarchy of needs", "drive reduction theory", "incentive theory", "Yerkes-Dodson", "arousal theory", "instincts"],
-        "attitudes": ["cognitive dissonance", "Festinger", "ABC model of attitudes"],
-        "effects_of_an_audience": ["bystander effect", "social loafing", "social facilitation", "deindividuation", "diffusion of responsibility"],
-        "conformity_and_obedience": ["Asch", "Milgram", "peer pressure", "Zimbardo", "Stanford prison experiment", "compliance"],
-        "group_decisions": ["group polarization"],
-        "social_norms": ["Durkheim", "taboo", "folkways", "mores"],
-        "deviance_and_crowds": ["labeling theory", "strain theory", "differential association", "Merton", "mob mentality", "mass hysteria"],
-        "socialization": ["agents of socialization", "resocialization"],
-        "habituation": ["dishabituation", "sensitization", "nonassociative learning"],
-        "classical_conditioning": ["Pavlov", "conditioned stimulus", "unconditioned response", "extinction", "spontaneous recovery"],
-        "operant_conditioning": ["Skinner", "reinforcement", "punishment", "reinforcement schedules", "shaping", "variable ratio"],
-        "observational_learning": ["Bandura", "Bobo doll", "modeling", "mirror neurons", "social learning"],
-        "persuasion": ["elaboration likelihood model", "central and peripheral route", "foot in the door", "social cognitive theory"],
-        "self_concept": ["self-esteem", "self-efficacy", "locus of control", "Bandura"],
-        "identity_theories": ["Erikson", "Kohlberg", "Vygotsky", "Freud", "psychosexual stages", "psychosocial stages", "moral development", "zone of proximal development"],
-        "social_shaping_of_identity": ["looking-glass self", "Cooley", "Mead", "reference group", "I and me"],
-        "attribution": ["attribution theory", "fundamental attribution error", "self-serving bias", "just-world hypothesis", "actor-observer bias"],
-        "prejudice": ["bias", "contact hypothesis"],
-        "stereotypes": ["stereotype threat", "self-fulfilling prophecy"],
-        "stigma_and_ethnocentrism": ["cultural relativism", "in-group and out-group"],
-        "status_and_roles": ["ascribed status", "achieved status", "role conflict", "role strain", "master status", "role exit"],
-        "groups_and_networks": ["primary group", "secondary group", "dyad", "triad"],
-        "bureaucracy": ["Weber", "McDonaldization", "iron law of oligarchy"],
-        "self_presentation": ["Goffman", "dramaturgy", "dramaturgical approach", "impression management", "front stage and back stage"],
-        "communication": ["nonverbal communication", "body language"],
-        "relationships_and_aggression": ["attachment theory", "Ainsworth", "Harlow", "strange situation", "mere exposure effect", "secure attachment"],
-        "animal_social_behavior": ["altruism", "inclusive fitness", "game theory", "mate choice", "foraging"],
-        "discrimination": ["racism", "sexism", "institutional discrimination"],
+            let category = categories[entry.categoryID]?.name ?? "", others = searchWords.topics[entry.id] ?? []
+            topics.append(Topic(
+                name: number(entry.name), others: others.map { number($0) },
+                around: number("\(entry.parentID.flatMap { position[$0] }.map { entries[$0].name } ?? "") \(category)"), isBroad: entry.parentID == nil))
+            named[joined(topics[at].name), default: []].append((at, .name))
+            for other in Set(topics[at].others.map(joined)) { named[other, default: []].append((at, .otherName)) }
+        }
+        for (at, entry) in entries.enumerated() {
+            topics[broad[at]].covered += topics[at].name + topics[at].others.joined()
+            guard entry.parentID == nil, let category = categories[entry.categoryID] else { continue }
+            topics[at].covered += number("\(category.name) \(sections[category.section] ?? "")")
+            for course in entry.disciplines.flatMap({ searchWords.courses[$0] ?? [] }) { topics[at].covered += number(course) }
+        }
+        for (discipline, names) in searchWords.courses {
+            let taught = entries.indices.filter { entries[$0].disciplines.contains(discipline) }
+            for name in names { courses[joined(number(name)), default: []] += taught }
+        }
+        having = Array(repeating: [], count: words.count)
+        for (at, topic) in topics.enumerated() {
+            for word in topic.name + topic.others.joined() + topic.around + topic.covered { having[word].insert(at) }
+        }
+        byForm = Dictionary(grouping: words.indices) { words[$0].form }
+        sorted = words.indices.sorted { words[$0].letters.lexicographicallyPrecedes(words[$1].letters) }
+        inNames = Set(topics.flatMap { $0.name + $0.around }).sorted()
+    }
 
-        // Society
-        "sociological_theories": ["functionalism", "conflict theory", "symbolic interactionism", "social constructionism", "Marx", "Weber", "Durkheim", "feminist theory", "exchange theory", "rational choice"],
-        "education": ["hidden curriculum", "teacher expectancy"],
-        "family": ["marriage", "divorce", "kinship", "polygamy"],
-        "religion": ["secularization", "church and sect", "fundamentalism"],
-        "government_and_economy": ["capitalism", "socialism", "democracy", "division of labor"],
-        "medicine_as_institution": ["sick role", "medicalization", "illness experience", "Parsons"],
-        "culture": ["material culture", "symbolic culture", "values and beliefs"],
-        "cultural_change": ["culture shock", "cultural lag", "assimilation", "multiculturalism", "cultural diffusion", "transmission"],
-        "subcultures_and_media": ["counterculture", "popular culture"],
-        "age_and_aging": ["ageism", "life course", "elderly"],
-        "gender_and_orientation": ["LGBTQ", "gender roles", "sex versus gender"],
-        "race_ethnicity_and_immigration": ["racialization", "immigrants"],
-        "population_dynamics": ["Malthus", "demographic transition", "fertility rate", "mortality rate", "population pyramid"],
-        "social_movements": ["relative deprivation", "activism"],
-        "globalization_and_urbanization": ["gentrification", "suburbanization", "world systems theory", "cities"],
-        "spatial_inequality": ["residential segregation", "environmental justice", "neighborhoods"],
-        "social_class": ["socioeconomic status", "SES", "social stratification", "social inequality"],
-        "class_theory": ["cultural capital", "social capital", "Bourdieu", "Marx", "class consciousness", "false consciousness", "intersectionality", "privilege", "social reproduction"],
-        "social_mobility": ["meritocracy", "upward mobility", "intergenerational mobility"],
-        "poverty": ["absolute poverty", "relative poverty", "social exclusion"],
-        "health_inequality": ["health disparities", "healthcare disparities", "access to healthcare"],
+    private mutating func number(_ text: String) -> [Int] {
+        SearchWord.split(text).map { word in
+            if let known = numbers[word] { return known }
+            words.append(SearchWord(word))
+            numbers[word] = words.count - 1
+            return words.count - 1
+        }
+    }
+
+    private func joined(_ name: [Int]) -> String { name.map { words[$0].form }.joined() }
+
+    func find(_ text: String, broadOnly: Bool, ownNamesOnly: Bool) -> [Found] {
+        let typed = SearchWord.split(text).map(SearchWord.init)
+        guard !typed.isEmpty else { return [] }
+        let whole = typed.map(\.form).joined(), fits = typed.map(fits)
+        var best: [Int: Strength] = [:]
+        for at in candidates(fits) { best[at] = strength(topics[at], fits, broadOnly: broadOnly, ownNamesOnly: ownNamesOnly) }
+        if !ownNamesOnly { for at in courses[whole] ?? [] { best[at] = min(.course, best[at] ?? .course) } }
+        for (at, strength) in named[whole] ?? [] { best[at] = min(strength, best[at] ?? strength) }
+        guard best.isEmpty, !ownNamesOnly else { return inOrder(best, fits) }
+
+        let alone = typed.count == 1
+        let close = zip(typed, fits).map { typed, fits in
+            var fits = fits
+            for (word, known) in words.enumerated() {
+                // A lone short word has to be a name by itself: "paris" is not the "parts" of a cell.
+                guard let typo = typed.typo(in: known, alone: alone), !alone || known.letters.count > 6 || named[known.form] != nil else { continue }
+                fits[word] = typo
+            }
+            return fits
+        }
+        for at in candidates(close) { best[at] = strength(topics[at], close, broadOnly: false, ownNamesOnly: true) }
+        return inOrder(best, close).map { ($0.topic, .typo) }
+    }
+
+    /// The words that a typed word fits.
+    private func fits(_ typed: SearchWord) -> [Int: Fit] {
+        var fits: [Int: Fit] = [:]
+        if typed.stem.count > 2 { for word in inNames where words[word].contains(typed.stem) { fits[word] = .inside } }
+        // The first word that doesn't come before the typed one. Those that start with it follow.
+        var (low, high) = (0, sorted.count)
+        while low < high {
+            let middle = (low + high) / 2
+            if words[sorted[middle]].letters.lexicographicallyPrecedes(typed.stem) { low = middle + 1 } else { high = middle }
+        }
+        while low < sorted.count, words[sorted[low]].letters.starts(with: typed.stem) {
+            fits[sorted[low], default: []].formUnion([.start, .inside])
+            low += 1
+        }
+        for word in byForm[typed.form] ?? [] { fits[word] = [.whole, .start, .inside] }
+        return fits
+    }
+
+    /// Topics that have a fitting word for every typed one.
+    private func candidates(_ fits: [[Int: Fit]]) -> Set<Int> {
+        let having = fits.map { fits in fits.keys.reduce(into: Set<Int>()) { $0.formUnion(having[$1]) } }
+        return having.dropFirst().reduce(having[0]) { $0.intersection($1) }
+    }
+
+    /// Among equally strong matches, the shorter name is the closer one, and then the broader topic.
+    private func inOrder(_ best: [Int: Strength], _ fits: [[Int: Fit]]) -> [Found] {
+        best.map { (topic: $0, strength: $1, key: [$1.rawValue, rest(topics[$0], fits, $1), topics[$0].isBroad ? 0 : 1, $0]) }
+            .sorted { $0.key.lexicographicallyPrecedes($1.key) }.map { ($0.topic, $0.strength) }
+    }
+
+    private func strength(_ topic: Topic, _ fits: [[Int: Fit]], broadOnly: Bool, ownNamesOnly: Bool) -> Strength? {
+        if Self.all(fits, .whole, in: topic.name) { return .wordsOfName }
+        if topic.others.contains(where: { Self.all(fits, .whole, in: $0, and: topic.name) }) { return .wordsOfOtherName }
+        if Self.all(fits, .start, in: topic.name) { return .startsName }
+        if topic.others.contains(where: { Self.all(fits, .start, in: $0, and: topic.name) }) { return .startsOtherName }
+        if Self.all(fits, .inside, in: topic.name) { return .insideName }
+        if !ownNamesOnly, Self.all(fits, .inside, in: topic.name, and: topic.around) { return .around }
+        if broadOnly, Self.all(fits, .start, in: topic.covered) { return .covered }
+        return nil
+    }
+
+    /// Whether every typed word fits one of a name's words, or one of the `extra` ones.
+    private static func all(_ fits: [[Int: Fit]], _ fit: Fit, in name: [Int], and extra: [Int] = []) -> Bool {
+        typed: for fits in fits {
+            for word in name { if let found = fits[word], found.contains(fit) { continue typed } }
+            for word in extra { if let found = fits[word], found.contains(fit) { continue typed } }
+            return false
+        }
+        return true
+    }
+
+    /// The words left over in the closest name.
+    private func rest(_ topic: Topic, _ fits: [[Int: Fit]], _ strength: Strength) -> Int {
+        let names: [[Int]] = switch strength {
+        case .wordsOfName, .startsName: [topic.name]
+        case .wordsOfOtherName: topic.others.filter { Self.all(fits, .whole, in: $0, and: topic.name) }
+        case .startsOtherName: topic.others.filter { Self.all(fits, .start, in: $0, and: topic.name) }
+        default: []
+        }
+        return max(0, (names.map(\.count).min() ?? 0) - fits.count)
+    }
+}
+
+/// One word, in the forms that searching compares.
+struct SearchWord: Sendable {
+    /// As written, without accents and capitals. Letters are bytes, since comparing those is fast.
+    let letters: [UInt8]
+    /// The same for every number of a word: "ovum" and "ova", "artery" and "arteries".
+    let form: String
+    /// What a typed word has to start: "artery" also starts "arterial".
+    let stem: [UInt8]
+
+    init(_ word: String) {
+        letters = Array(word.utf8)
+        form = Self.form(word)
+        // A shortened short word would start too much: "cars" is not the start of "carbs".
+        let single = Self.singular(word)
+        stem = Array((single.count < 5 ? word : single.hasSuffix("y") ? String(single.dropLast()) : single).utf8)
+    }
+
+    private static let fillers: Set<String> = [
+        "a", "an", "and", "are", "by", "does", "for", "how", "in", "is", "of", "on", "the", "to", "versus", "vs", "what", "with",
     ]
+    private static let greek = ["α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "λ": "lambda", "π": "pi", "σ": "sigma"]
+    private static let apostrophes: Set<Character> = ["'", "’", "‘", "`", "´", "ʼ"]
+
+    /// The words of a text, without small ones unless there is nothing else. "Vitamin A" keeps its last letter.
+    static func split(_ text: String) -> [String] {
+        // The mapping makes "FADH₂" the same as "FADH2".
+        var text = String(text.map { apostrophes.contains($0) ? "'" : $0 }).precomposedStringWithCompatibilityMapping
+            .folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+        for (letter, name) in greek where text.contains(letter) { text = text.replacing(letter, with: " \(name) ") }
+        let words = text.split { !$0.isLetter && !$0.isNumber && $0 != "'" }.compactMap { part -> String? in
+            // "Hess's" is "Hess", and "5'" is "5".
+            let word = (part.hasSuffix("'s") ? part.dropLast(2) : part).filter { $0 != "'" }
+            return word.isEmpty ? nil : String(word)
+        }
+        let telling = words.enumerated().filter { !fillers.contains($1) || ($1 == "a" && $0 > 0 && $0 == words.count - 1) }.map(\.element)
+        return telling.isEmpty ? words : telling
+    }
+
+    private static let irregular = ["lenses": "lens", "gases": "gas", "biases": "bias", "axes": "axis", "women": "woman", "men": "man", "children": "child"]
+    private static let singularsInS: Set<String> = ["lens", "bias", "gas", "physics"]
+
+    static func singular(_ word: String) -> String {
+        if let single = irregular[word] { return single }
+        guard word.count > 3, word.hasSuffix("s"), !["ss", "us", "is"].contains(where: word.hasSuffix), !singularsInS.contains(word) else { return word }
+        if word.count > 4, word.hasSuffix("ies") { return word.dropLast(3) + "y" }
+        let drops = word.count > 5 && ["xes", "ches", "shes", "sses", "uses"].contains(where: word.hasSuffix) ? 2 : 1
+        return String(word.dropLast(drops))
+    }
+
+    private static func form(_ word: String) -> String {
+        let single = singular(word)
+        guard single.count > 5 || ["ova", "ovum"].contains(single) else { return single }
+        // Latin and Greek endings: bacterium and bacteria, mitochondrion and mitochondria, nucleus and nuclei.
+        for (endings, mark) in [(["um", "on", "a"], "+a"), (["us", "i"], "+i")] {
+            if let ending = endings.first(where: single.hasSuffix) { return single.dropLast(ending.count) + mark }
+        }
+        return single
+    }
+
+    func contains(_ part: [UInt8]) -> Bool {
+        guard part.count <= letters.count else { return false }
+        for start in 0...letters.count - part.count where letters[start] == part[0] {
+            if letters[start..<start + part.count].elementsEqual(part) { return true }
+        }
+        return false
+    }
+
+    /// One letter more, less, different or swapped, in words of five letters or more. Short words need the right first letter,
+    /// or "cells" would be "bells". The word can be unfinished from six letters on. Beside other words, a typed word can also
+    /// be one short: "amno acids".
+    func typo(in word: SearchWord, alone: Bool) -> SearchIndex.Fit? {
+        let other = word.letters
+        guard letters.count > (alone ? 4 : 3), other.count > 4, other.count + 2 > stem.count else { return nil }
+        guard letters.count > 6 || letters[0] == other[0] || (letters[0] == other[1] && letters[1] == other[0]) else { return nil }
+        // With one letter wrong, the first two still have one in common. This rules out most words quickly.
+        guard letters[0] == other[0] || letters[1] == other[1] || letters[0] == other[1] || letters[1] == other[0] else { return nil }
+        guard !letters.contains(where: Self.isDigit), !other.contains(where: Self.isDigit) else { return nil }
+        if Self.isOneEdit(letters[...], other[...]) || (stem.count > 4 && Self.isOneEdit(stem[...], other[...])) { return [.whole, .start] }
+        guard letters.count > 5, other.count > letters.count else { return nil }
+        return (letters.count - 1...letters.count + 1).contains { Self.isOneEdit(letters[...], other.prefix($0)) } ? .start : nil
+    }
+
+    private static func isDigit(_ letter: UInt8) -> Bool { (48...57).contains(letter) }
+
+    static func isOneEdit(_ one: ArraySlice<UInt8>, _ other: ArraySlice<UInt8>) -> Bool {
+        guard abs(one.count - other.count) < 2 else { return false }
+        let (short, long) = one.count <= other.count ? (Array(one), Array(other)) : (Array(other), Array(one))
+        let first = zip(short, long).prefix { $0 == $1 }.count
+        if short.count < long.count { return short[first...].elementsEqual(long[(first + 1)...]) }
+        guard first < short.count else { return true }
+        if short[(first + 1)...].elementsEqual(long[(first + 1)...]) { return true }
+        return first + 1 < short.count && short[first] == long[first + 1] && short[first + 1] == long[first]
+            && short[(first + 2)...].elementsEqual(long[(first + 2)...])
+    }
 }

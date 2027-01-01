@@ -68,6 +68,7 @@ struct CardBrowser: View {
     /// One topic's cards, or `nil` for every topic.
     var topicID: String?
     @State private var search = ""
+    @State private var isSearchOpen = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -78,7 +79,8 @@ struct CardBrowser: View {
                 } else {
                     List { if search.allSatisfy(\.isWhitespace) { topics } else { results } }
                         .navigationTitle("Browse cards")
-                        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search cards")
+                        .keys([KeyAction(title: "Search cards", key: "f", modifiers: .command) { isSearchOpen = true }])
+                        .searchable(text: $search, isPresented: $isSearchOpen, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search cards")
                         .autocorrectionDisabled()
                         .navigationDestination(for: String.self) { id in
                             TopicCards(plan: plan, study: study, topicID: id).navigationTitle(plan.name(of: id)).navigationBarTitleDisplayMode(.inline)

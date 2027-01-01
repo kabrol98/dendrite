@@ -8,15 +8,17 @@ struct TutorHome: View {
     let lessons: [TutorModel]
     @Environment(Navigation.self) private var navigation
     @FocusState private var isSearching: Bool
+    @State private var highlighted = 0
 
     var body: some View {
         @Bindable var navigation = navigation
-        let searches = !navigation.tutorSearch.allSatisfy(\.isWhitespace)
+        let searches = !navigation.tutorSearch.allSatisfy(\.isWhitespace), found = searches ? catalog.search(navigation.tutorSearch) : []
         Page {
             if !isSearching { Text("Tutor").font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader) }
             VStack(alignment: .leading, spacing: 14) {
                 if !isSearching { Text("What do you want help with?").font(.display(25)).accessibilityAddTraits(.isHeader) }
                 SearchField(prompt: "Type any topic", text: $navigation.tutorSearch, focus: $isSearching)
+                    .searchKeys(navigation.tutorSearch, $highlighted, count: found.count) { navigation.openTutorTopic(found[$0].id) }
                 let recent = catalog.recent(4)
                 if !searches, !recent.isEmpty {
                     Flow { ForEach(recent) { topic in Button(topic.name) { navigation.openTutorTopic(topic.id) }.buttonStyle(.quiet) } }
@@ -24,13 +26,14 @@ struct TutorHome: View {
             }
             .card()
             if searches {
-                TopicResults(found: catalog.search(navigation.tutorSearch), detail: catalog.tutorDetail) { navigation.openTutorTopic($0) }
+                TopicResults(found: found, highlighted: highlighted, detail: catalog.tutorDetail) { navigation.openTutorTopic($0) }
             } else {
                 SubjectButtons(catalog: catalog)
                 // Every topic's own page has its lesson.
                 LessonsCard(title: "Continue a lesson", shelf: guided, guided: guided.open, lessons: lessons.filter { $0.progress.hasStarted && !$0.isAtEnd })
             }
         }
+        .task(id: navigation.wantsSearch) { if navigation.wantsSearch { (isSearching, navigation.wantsSearch) = (true, false) } }
     }
 }
 

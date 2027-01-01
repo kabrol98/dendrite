@@ -25,5 +25,6 @@ struct DendriteApp: App {
                 }
             }
         }
+        .commands { KeyMenu() }
     }
 }

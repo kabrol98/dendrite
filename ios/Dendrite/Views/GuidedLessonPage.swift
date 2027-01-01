@@ -15,7 +15,7 @@ struct GuidedLessonPage: View {
     fileprivate enum Part: Hashable { case top, hint, reply }
 
     /// What decides where to scroll.
-    private struct Moment: Equatable {
+    private struct Moment: Hashable {
         let position: String
         let hint: String?
         let reply: GuidedLessonModel.Reply?
@@ -48,6 +48,7 @@ struct GuidedLessonPage: View {
         }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { room = $0 }
         .onDisappear { model.leave() }
+        .keys(model.questionKeys + [.escape("Close") { navigation.back() }], shown: Moment(model))
     }
 
     private var header: some View {
@@ -75,9 +76,9 @@ struct GuidedLessonPage: View {
         HStack(alignment: .top, spacing: 10) {
             Flow {
                 if model.isSettled {
-                    Button(model.nextTitle, action: model.next).buttonStyle(.primary).keyboardShortcut(.defaultAction)
+                    Button(model.nextTitle, action: model.next).buttonStyle(.primary)
                 } else {
-                    Button("Check", action: model.check).buttonStyle(.primary).keyboardShortcut(.defaultAction).disabled(!model.canCheck)
+                    Button("Check", action: model.check).buttonStyle(.primary).disabled(!model.canCheck)
                         .accessibilityHint(model.canCheck ? "" : "Choose an answer first.")
                     if model.canShowHint { Button("Hint", action: model.showHint).buttonStyle(.quiet) }
                     if model.canShowAnswer { Button("Show answer", action: model.showAnswer).buttonStyle(.quiet) }
@@ -87,6 +88,14 @@ struct GuidedLessonPage: View {
         }
         // Next step takes the place of Check, and Show answer that of Hint.
         .ignoresTapsAtFirst(model.position).ignoresTapsAtFirst(model.isSettled).ignoresTapsAtFirst(model.canShowHint)
+    }
+}
+
+extension GuidedLessonModel {
+    var questionKeys: [KeyAction] {
+        if isOver { return [] }
+        if isSettled { return KeyAction.go(nextTitle, next) }
+        return KeyAction.answers(question.options.map(\.id), pick) + (canCheck ? KeyAction.go("Check", space: false, check) : [])
     }
 }
 
@@ -257,6 +266,7 @@ private struct GuidedLessonEnd: View {
     var body: some View {
         Group { if isWide { ColumnLayout(ratio: 1.1, spacing: 22) { result; summary } } else { VStack(spacing: 22) { result; summary } } }
             .ignoresTapsAtFirst(true)
+            .keys(model.cards.isEmpty ? KeyAction.go("Done") { navigation.back() } : KeyAction.go("Start cards", startCards))
     }
 
     private var result: some View {
@@ -301,13 +311,14 @@ private struct GuidedLessonEnd: View {
     }
 
     private var start: some View {
-        Button("Start cards") {
-            guard model.startCards(in: session) else { return }
-            // Ending the cards leads back to where the lesson was opened.
-            navigation.back()
-            navigation.openSession(model.lesson.topicID)
-        }
-        .buttonStyle(.primary)
+        Button("Start cards", action: startCards).buttonStyle(.primary)
+    }
+
+    private func startCards() {
+        guard model.startCards(in: session) else { return }
+        // Ending the cards leads back to where the lesson was opened.
+        navigation.back()
+        navigation.openSession(model.lesson.topicID)
     }
 
     private var summary: some View {

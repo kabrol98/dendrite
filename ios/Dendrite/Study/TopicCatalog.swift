@@ -136,18 +136,25 @@ final class TopicCatalog {
 
     // MARK: Search
 
-    /// Topics named like this, then those with a group, molecule or amino acid that is, then the rest the syllabus finds.
+    /// Topics called this, then those with a group, molecule or amino acid that is, then the rest the syllabus finds.
     func search(_ text: String) -> [Found] {
         let typed = Self.plain(text)
         guard !typed.isEmpty, let syllabus else { return [] }
-        let found = syllabus.search(text, broadOnly: true).compactMap { topic($0.id) }
-        let named = found.filter { plainNames[$0.id]?.contains(typed) == true }.map { Found(topic: $0, reason: nil) }
         let holders = typed.count < 3 ? [] : [FunctionalGroupDeck.topicID, AminoAcidDeck.topicID].compactMap { id in
             topic(id).flatMap { topic in term(typed, in: id).map { Found(topic: topic, reason: "Includes \($0.lowercasedFirst)") } }
         }
-        let others = found.map { topic in Found(topic: topic, reason: narrower[topic.id]?.first { $0.text.contains(typed) }.map { "Includes \($0.shown.lowercasedFirst)" }) }
+        let matches = syllabus.matches(text, broadOnly: true)
+        let named = matches.filter { $0.strength <= .wordsOfOtherName }, others = matches.filter { $0.strength > .wordsOfOtherName }
+        func found(_ matches: [Syllabus.Match]) -> [Found] {
+            matches.compactMap { match in
+                guard let topic = topic(match.topic.id) else { return nil }
+                guard plainNames[topic.id]?.contains(typed) != true else { return Found(topic: topic, reason: nil) }
+                return holders.first { $0.id == topic.id }
+                    ?? Found(topic: topic, reason: narrower[topic.id]?.first { $0.text.contains(typed) }.map { "Includes \($0.shown.lowercasedFirst)" })
+            }
+        }
         var seen = Set<String>()
-        return (named + holders + others).filter { seen.insert($0.id).inserted }
+        return (found(named) + holders + found(others)).filter { seen.insert($0.id).inserted }
     }
 
     /// The closest name: exactly this, or else one that has a word starting with it.

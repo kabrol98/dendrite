@@ -1,7 +1,18 @@
-import DendriteCore
+@testable import DendriteCore
+import Foundation
 import Testing
 
 private let shared = Result { try loadLibrary().syllabus }
+private let repository = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../..").standardized
+
+/// curriculum/search_words.json
+private struct Words: Decodable { let courses, topics: [String: [String]] }
+/// fixtures/topic_searches.json
+private struct Searches: Decodable { let searches: [String: [String]]; let nonsense: [String] }
+
+private func read<T: Decodable>(_ path: String) throws -> T {
+    try JSONDecoder().decode(T.self, from: Data(contentsOf: repository.appending(path: path)))
+}
 
 @Suite struct TopicSearchTests {
     /// The first topic a student sees for what they typed.
@@ -19,14 +30,106 @@ private let shared = Result { try loadLibrary().syllabus }
         #expect(try shared.get().search(text).first?.id == id, "\(text)")
     }
 
-    @Test func everyNameBelongsToARealTopicAndFindsIt() throws {
-        let syllabus = try shared.get(), ids = Set(syllabus.topics.map(\.id))
-        for (id, names) in Syllabus.everydayNames {
-            #expect(ids.contains(id), "\(id)")
-            #expect(!names.isEmpty && Set(names).count == names.count, "\(id)")
-            for name in names { #expect(syllabus.search(name).contains { $0.id == id }, "\(id): \(name)") }
+    /// What a student would type finds the broad topic among the first three, and nonsense finds nothing.
+    @Test func realisticSearchesFindTheirTopic() throws {
+        let syllabus = try shared.get(), list: Searches = try read("fixtures/topic_searches.json")
+        let broad = Set(syllabus.topics.filter { $0.parentID == nil }.map(\.id)), texts = list.searches.values.joined()
+        #expect(Set(list.searches.keys) == broad && texts.count >= 300)
+        for (id, texts) in list.searches {
+            for text in texts {
+                let found = syllabus.search(text, broadOnly: true).prefix(3).map(\.id)
+                #expect(found.contains(id), "\(text): \(found)")
+            }
         }
-        for topic in syllabus.topics { #expect(syllabus.search(topic.name).contains(topic), "\(topic.name)") }
+        for text in list.nonsense { #expect(syllabus.search(text, broadOnly: true).isEmpty, "\(text)") }
+    }
+
+    /// The first result for a word is a topic that has it, or that is called that. So no word leads to a surprising topic.
+    @Test func everyWordFindsItsTopicAndNoSurprisingOne() throws {
+        let syllabus = try shared.get(), words: Words = try read("curriculum/search_words.json")
+        func whole(_ text: String) -> String { SearchWord.split(text).map { SearchWord($0).form }.joined() }
+        var owners: [String: Set<String>] = [:]
+        for (id, names) in words.topics { for name in names { owners[whole(name), default: []].insert(id) } }
+        for topic in syllabus.topics { owners[whole(topic.name), default: []].insert(topic.id) }
+        for (id, names) in words.topics {
+            let broad = try #require(syllabus.broadTopic(of: id)?.id, "\(id)")
+            for name in names {
+                let found = syllabus.search(name, broadOnly: true).prefix(3).map(\.id), first = syllabus.search(name).first?.id ?? ""
+                #expect(found.contains(broad), "\(id): \(name) finds \(found)")
+                #expect(owners[whole(name)]!.contains(first), "\(id): \(name) finds \(first)")
+            }
+        }
+        for topic in syllabus.topics { #expect(syllabus.search(topic.name).first == topic, "\(topic.name)") }
+    }
+
+    @Test func aCourseFindsItsTopics() throws {
+        let syllabus = try shared.get(), words: Words = try read("curriculum/search_words.json")
+        for (discipline, names) in words.courses {
+            for name in names {
+                let found = Set(syllabus.search(name, broadOnly: true)), taught = syllabus.topics.filter { $0.parentID == nil && $0.disciplines.contains(discipline) }
+                #expect(!taught.isEmpty && found.isSuperset(of: taught), "\(name)")
+                #expect(!syllabus.matches(name, ownNamesOnly: true).contains { $0.strength == .course }, "cards are not searched by course")
+            }
+        }
+        #expect(syllabus.search("orgo alcohols", broadOnly: true).first?.id == "alcohols")
+    }
+
+    /// One wrong, missing, extra or swapped letter.
+    @Test(arguments: [
+        ("glycolisis", "glucose_pathways"), ("nuerons", "neurons"), ("mitocondria", "organelles"), ("evoluton", "evolution"), ("enzimes", "enzymes"),
+        ("amno acids", "amino_acids"), ("cell divison", "cell_division"), ("schizophernia", "psychological_disorders"), ("nmeory", nil), ("cars", nil), ("paris", nil),
+        ("glycolsyiss", nil), ("sn3", nil),
+    ])
+    func oneSmallTypoIsForgiven(_ text: String, _ id: String?) throws {
+        #expect(try shared.get().search(text, broadOnly: true).first?.id == id, "\(text)")
+    }
+
+    @Test func anExactMatchIsNeverBelowALooseOne() throws {
+        let syllabus = try shared.get(), list: Searches = try read("fixtures/topic_searches.json")
+        for text in list.searches.values.joined() {
+            let strengths = syllabus.matches(text).map(\.strength)
+            #expect(strengths == strengths.sorted(), "\(text)")
+            #expect(!strengths.contains(.typo) || strengths.allSatisfy { $0 == .typo }, "\(text)")
+        }
+        #expect(syllabus.matches("cell theory").first?.strength == .name && syllabus.matches("krebs cycle").first?.strength == .otherName)
+        #expect(syllabus.matches("glycolisis", ownNamesOnly: true).isEmpty, "cards are searched as typed")
+    }
+
+    @Test(arguments: [
+        ["ovum", "ova"], ["bacterium", "bacteria"], ["nucleus", "nuclei"], ["artery", "arteries", "Artery's"], ["lens", "lenses"], ["reflex", "reflexes"],
+        ["Hess", "Hess's", "hess’s"], ["Hückel", "huckel"], ["virus", "viruses"],
+    ])
+    func formsOfAWordAreTheSame(_ words: [String]) {
+        #expect(Set(words.map { SearchWord.split($0).map { SearchWord($0).form } }).count == 1, "\(words)")
+    }
+
+    @Test func smallWordsAndPunctuationDoNotCount() {
+        #expect(SearchWord.split("The structure of the atom!") == ["structure", "atom"] && SearchWord.split("vitamin A") == ["vitamin", "a"])
+        #expect(SearchWord.split("x-ray") == ["x", "ray"] && SearchWord.split("the") == ["the"] && SearchWord.split(" ’ ").isEmpty)
+    }
+
+    /// Less than 20 ms for each letter typed, even in a debug build. Counted in processor time, since other work shares the Mac.
+    @Test func aLetterTypedIsSearchedQuickly() throws {
+        let syllabus = try shared.get()
+        _ = syllabus.search("warm up")
+        for text in ["electron transport chain", "fundamental attribution eror", "qwertyuiop"] {
+            for end in text.indices.dropFirst() {
+                let typed = String(text[..<end])
+                let start = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
+                _ = syllabus.search(typed, broadOnly: true)
+                let time = Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - start) / 1_000_000
+                #expect(time < 20, "\(typed): \(time) ms")
+            }
+        }
+    }
+
+    @Test func aMistakeInTheWordsIsAnError() throws {
+        let syllabus = try Data(contentsOf: repository.appending(path: "curriculum/syllabus.json"))
+        for words in [#"{"schema_version":1,"courses":{},"topics":{"gone":["word"]}}"#, #"{"schema_version":2,"courses":{},"topics":{}}"#, "{"] {
+            #expect(throws: (any Error).self) { try Syllabus(syllabus, searchWords: Data(words.utf8)) }
+        }
+        let plain = try Syllabus(syllabus)
+        #expect(plain.search("glycolysis").first?.id == "glycolysis" && plain.search("krebs").isEmpty)
     }
 
     @Test func aTopicsOwnNameComesBeforeAnEverydayOne() throws {

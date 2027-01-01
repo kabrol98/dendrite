@@ -17,7 +17,7 @@ struct MoleculeView: View {
             .buttonStyle(.plain)
             .accessibilityLabel(label)
             .accessibilityHint("Opens a larger view")
-            .sheet(isPresented: $isZoomed) { ZoomedMolecule(structure: structure, label: label, emphasizes: emphasizes) }
+            .sheet(isPresented: $isZoomed) { ZoomedMolecule(structure: structure, label: label, emphasizes: emphasizes).closesWithEscape() }
     }
 }
 
