@@ -12,11 +12,6 @@
       "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
     },
     {
-      "id": "os_soc_4_3",
-      "title": "Introduction to Sociology 3e, 4.3 Social Constructions of Reality",
-      "url": "https://openstax.org/books/introduction-sociology-3e/pages/4-3-social-constructions-of-reality"
-    },
-    {
       "id": "os_soc_5_4",
       "title": "Introduction to Sociology 3e, 5.4 Socialization Across the Life Course",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/5-4-socialization-across-the-life-course"
@@ -25,6 +20,11 @@
       "id": "os_soc_6_1",
       "title": "Introduction to Sociology 3e, 6.1 Types of Groups",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/6-1-types-of-groups"
+    },
+    {
+      "id": "os_soc_6_2",
+      "title": "Introduction to Sociology 3e, 6.2 Group Size and Structure",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/6-2-group-size-and-structure"
     }
   ],
   "blocks": [
@@ -54,7 +54,7 @@
       "id": "ps.p.winter_station.q1",
       "topic": "socialization",
       "subtopic": "Total institutions",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "The station resembles what sociologists call a total institution. In which way did it differ from a typical prison?",
       "options": {
         "a": "Its members gave up markers of who they had been",
@@ -63,7 +63,7 @@
         "d": "Its members were cut off from the outside world"
       },
       "key": "c",
-      "hint": "Go through each feature and ask whether the passage reports it at the station.",
+      "hint": "Which of these features would you also expect to find in a prison?",
       "explanation": "A total institution isolates people, puts all of daily life in one place under one authority, and often strips away signs of their former identity. The station did all of this: no transport for eight months, a posted timetable with a bell, and overalls and new names in place of old ones. But everyone there had applied, some for years, while prisoners are held against their will.",
       "sources": [
         "os_soc_5_4"
@@ -91,37 +91,37 @@
     {
       "id": "ps.p.winter_station.q3",
       "topic": "social_structure_of_interaction",
-      "subtopic": "Role strain and role conflict",
+      "subtopic": "Influence and formal rank",
       "needs_passage": true,
-      "prompt": "Which concept fits the doctor’s problem best?",
+      "prompt": "Compare the mechanic with the engineer. What do their experiences suggest about influence over decisions at the station?",
       "options": {
-        "a": "Role conflict, because two of her roles called for opposite behavior",
-        "b": "Status inconsistency, because her rank was high but her influence was low",
-        "c": "Role exit, because she was leaving behind a role that had defined her",
-        "d": "Role strain, because one role made demands that were hard to reconcile"
+        "a": "It came from a formal post at the station more than from experience there",
+        "b": "It came from a willingness to take charge more than from the opinion of others",
+        "c": "It came from long service in any organization more than from skill at the station",
+        "d": "It came from experience at the station more than from rank or a habit of command"
       },
       "key": "d",
-      "hint": "Count the roles that are involved before you choose.",
-      "explanation": "Keeping secrets and reporting risks were both parts of her single role as the station’s doctor. Tension within one role is role strain. Role conflict needs two or more roles, such as being a doctor and also the patient’s sister, and the passage mentions no second role. She wasn’t giving up a role, and nothing is said about her rank or influence.",
+      "hint": "What did each of them bring to the station, and how did the crew respond?",
+      "explanation": "The mechanic had no rank, yet in a ninth winter at the station even the leader asked him before deciding. The engineer had 20 years of service and a habit of command from elsewhere, and his orders were met with silence. So influence here didn’t depend on a post, on long service in general or on taking charge. The mechanic had high informal status without formal authority.",
       "sources": [
-        "os_soc_4_3"
+        "os_soc_6_2"
       ]
     },
     {
       "id": "ps.p.winter_station.q4",
       "topic": "social_structure_of_interaction",
-      "subtopic": "Primary and secondary groups",
+      "subtopic": "What turns contact into close ties",
       "needs_passage": true,
-      "prompt": "Which observation is the best evidence that the kitchen workers had become a primary group?",
+      "prompt": "Someone claims that living together in the same huts for a winter was enough to create lasting close ties. Which observation counts most against this claim?",
       "options": {
-        "a": "They ate, slept and relaxed in the same huts as one another",
-        "b": "They kept talking about their private lives for years afterward",
-        "c": "They were called by names that only the crew used for them",
-        "d": "They kept to a strict rota and became faster at their work"
+        "a": "The four kitchen workers still phoned one another years later",
+        "b": "Most of the crew lost touch with one another after the winter",
+        "c": "One man found it hard to choose his own meals after his return",
+        "d": "The four kitchen workers hardly knew one another at first"
       },
       "key": "b",
-      "hint": "What holds a primary group together, and would it last without a shared task?",
-      "explanation": "A primary group is small and rests on lasting emotional ties, not on a task. The kitchen workers went on sharing news of illness, children and money long after the work had ended. Speed and a rota show a secondary group that does its job well. Shared huts and station names applied to all fourteen people, and the other ten mostly lost touch.",
+      "hint": "Who lived in the huts, and what should have happened to all of them if the claim were true?",
+      "explanation": "All fourteen people worked, ate, slept and relaxed in the same three huts. If that were enough, all of them should have stayed close, but the other ten had mostly lost touch. The kitchen four did form lasting ties, which fits the claim taken alone. That they began as near strangers only shows that the ties were new. The man’s trouble with meals is about leaving the routine, not about ties.",
       "sources": [
         "os_soc_6_1"
       ]

@@ -182,7 +182,7 @@
       "topic": "health_inequality",
       "subtopic": "Use of a program and its results",
       "needs_passage": true,
-      "prompt": "Assume that the link between using the app and controlling blood pressure is one of cause and effect. If patients with less than secondary schooling had all entered readings in 85% of weeks, about what percentage would have had their blood pressure under control after one year?",
+      "prompt": "Suppose that patients with less than secondary schooling had all entered readings in 85% of weeks, and that they had then done as well as the frequent users in their group. About what percentage would have had their blood pressure under control after one year?",
       "options": {
         "a": "44%",
         "b": "60%",
@@ -191,7 +191,7 @@
       },
       "key": "c",
       "hint": "Look for patients who did use the app that often, whatever their schooling.",
-      "explanation": "Among patients who entered a reading in at least 80% of weeks, about 77% had their blood pressure under control, whatever their schooling. If use is the cause, more use should bring this group from 44% to about 77%, close to the university group. The value 60% is the average for the whole phone program, and 85% is a rate of use, not of control. The assumption matters: frequent users chose to use the app often, so they may have differed in other ways.",
+      "explanation": "Frequent users entered a reading in at least 80% of weeks, and about 77% of them had their blood pressure under control at every level of schooling. That rate would replace the 44% of the whole group. The value 60% is the average for the whole phone program, and 85% is a rate of use, not of control. The supposition matters: frequent users chose to use the app often, so the study can’t show that others would do as well if they used it more.",
       "sources": [
         "os_psy_2_3"
       ]
@@ -199,18 +199,18 @@
     {
       "id": "ps.p.blood_pressure_programs.q5",
       "topic": "health_inequality",
-      "subtopic": "Why health gradients persist",
-      "needs_passage": false,
-      "prompt": "A disease that was once equally common among rich and poor becomes preventable. Soon it is much more common among the poor. Which explanation best accounts for this pattern across many different diseases?",
+      "subtopic": "Average benefit and its distribution",
+      "needs_passage": true,
+      "prompt": "Suppose that the city gave each schooling group whichever program had raised its rate of control more, and that each group responded as in Figure 1. Compared with using one program for everyone, what would happen?",
       "options": {
-        "a": "People with more money are more likely to be tested, so their cases are counted more",
-        "b": "People with less money are born with a weaker resistance to most kinds of disease",
-        "c": "People with a serious disease often lose their jobs, and so become poor afterward",
-        "d": "People with more money, knowledge and contacts can use new ways to avoid harm sooner"
+        "a": "The overall rate would be the same, but the gap would be wider than it was at the start",
+        "b": "The overall rate would be higher, and the gap between the groups would nearly vanish",
+        "c": "The overall rate would be the same, and the gap between the groups would nearly vanish",
+        "d": "The overall rate would be higher, but a gap about as wide as at the start would remain"
       },
       "key": "d",
-      "hint": "What changed just before the gap opened, and who could make use of it first?",
-      "explanation": "Flexible resources such as money, knowledge and social ties help people to take up any new form of protection. That is why a gap can open just when prevention becomes possible, and why the same pattern returns with different diseases. An inborn weakness would have produced a gap earlier. Loss of work due to illness is real but doesn’t explain why the gap appeared with prevention. More testing would raise the count among the rich.",
+      "hint": "Pick the taller final bar for each group. Then find the average and the gap.",
+      "explanation": "The least schooled would get visits (58%), the university group would get the phone program (76%), and the middle group would reach 60% with either. The average would be (58 + 60 + 76) ÷ 3, or about 65%, compared with 60% for either program alone. The gap would be 76 − 58 = 18 points, close to the 20 points at the start. Visits for everyone would give a gap of only 4. So the plan that does most for the average need not be the one that does most for equality.",
       "sources": [
         "os_soc_19_3"
       ]

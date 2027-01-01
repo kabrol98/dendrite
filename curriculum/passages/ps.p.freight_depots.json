@@ -166,7 +166,7 @@
       },
       "key": "d",
       "hint": "Find years 10 to 12 on the figure. Did the line move before or after them?",
-      "explanation": "Income in the depot districts fell from 84% to 70% of the regional median between years 0 and 8, before any depot opened. It then stayed at 70% to 71%, as it did in the matched districts without a depot. This supports the residents: depots went to places that were already poor. The companies’ account needs a fall after year 12, and there was none.",
+      "explanation": "Income in the depot districts fell from 84% to 70% of the regional median between years 0 and 8, before any depot opened. It then stayed at 70% to 71%, much like the matched districts, which stayed at 69% to 70% without a depot. This supports the residents: depots went to places that were already poor. The companies’ account needs a fall after year 12, and there was none.",
       "sources": [
         "os_soc_20_3"
       ]
@@ -176,7 +176,7 @@
       "topic": "health_inequality",
       "subtopic": "Separating income from exposure",
       "needs_passage": true,
-      "prompt": "For every 1,000 children, how many of the emergency visits for asthma in Table 1 in depot districts are beyond what would be expected from the income of these districts alone?",
+      "prompt": "For every 1,000 children, how many of the emergency visits for asthma in Table 1 are beyond the number seen in districts with similar income but no depot?",
       "options": {
         "a": "5",
         "b": "6",
@@ -184,8 +184,8 @@
         "d": "15"
       },
       "key": "b",
-      "hint": "Which set of districts shows what to expect at the same income without a depot?",
-      "explanation": "The matched districts had the same income but no depot, so they show the expected number: 20 visits per 1,000. Depot districts had 26, which is 6 more. Subtracting the figure for all other districts gives 15, but that gap mixes the effect of low income with that of the depots. The gap of 9 is between matched and other districts, and 5 is the difference in particles.",
+      "hint": "Which two columns differ in depots but hardly differ in income?",
+      "explanation": "The matched districts had the same income in year 8 and nearly the same in year 24, but no depot. They had 20 visits per 1,000 children, and the depot districts had 26, which is 6 more. Subtracting the figure for all other districts gives 15, but those districts were also much richer. The gap of 9 is between matched and other districts, and 5 is the difference in particles. The extra 6 visits go along with the depots, but the table alone doesn’t prove that the depots caused them.",
       "sources": [
         "os_soc_19_3"
       ]
@@ -219,11 +219,11 @@
         "a": "The air may have been just as polluted in the matched districts",
         "b": "Asthma may already have been more common in the depot districts",
         "c": "Adults in the depot districts may have been more likely to smoke",
-        "d": "Families in the depot districts may have had lower incomes"
+        "d": "The depot districts may have had lower incomes in year 8"
       },
       "key": "b",
       "hint": "For each explanation, look for a measurement that deals with it, and note the year in which it was made.",
-      "explanation": "Air and health were measured only in year 24, long after the depots opened in years 10 to 12. So the districts could have differed in asthma beforehand. Income can’t explain the gap, because the matched districts had about the same income from year 0 to year 24. Smoking was equally common in both sets. The air was not equally polluted: fine particles were at 16 µg/m³ in depot districts and 11 in matched ones.",
+      "explanation": "Air and health were measured only in year 24, long after the depots opened in years 10 to 12. So the districts could have differed in asthma beforehand. They did not differ in income in year 8, because they had been matched on it. Smoking was equally common in both sets. The air was not equally polluted: fine particles were at 16 µg/m³ in depot districts and 11 in matched ones.",
       "sources": [
         "os_psy_2_3"
       ]
