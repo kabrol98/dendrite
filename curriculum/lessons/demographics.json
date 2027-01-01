@@ -103,7 +103,8 @@
       ],
       "question": {
         "id": "lesson.demographics.the_same_sixty_two",
-        "prompt": "Rosa is 62. Tonight she moves to a society with very different customs. Which of these will certainly be the same tomorrow?",
+        "scenario": "Rosa is 62. Imagine her at this same moment in a society with very different customs.",
+        "prompt": "Which of these must be the same there?",
         "options": {
           "a": "Whether the people around her call her “old”",
           "b": "Whether she is expected to stop working soon",
@@ -130,9 +131,9 @@
       "worked_example": [
         "In one town, only men announce the news. People say, “It’s natural.”",
         "Link 1: on average, men’s voices are lower. This is about bodies. Sex.",
-        "Link 2: low voices are thought to sound more trustworthy. This is a meaning. Gender.",
+        "Link 2: people assume that only a man can sound trustworthy. This is a meaning. Gender.",
         "Link 3: so only men are hired. This is a result of link 2.",
-        "In a town where high voices sounded trustworthy, the same bodies would lead to a different result."
+        "In a town without that assumption, the same bodies would lead to a different result."
       ],
       "claims": [
         "lesson.demographics.claim.sex_gender",
@@ -150,7 +151,7 @@
         "key": "a",
         "hint": "Look for the link that is an opinion shared by people, and not a change in the body or a result of something earlier.",
         "replies": {
-          "a": "Yes. Hair turns gray in both regions. Only the meaning can differ. Without it, there would be no reason to choose judges by hair, and the good pay wouldn’t follow from it either.",
+          "a": "Yes. Hair turns gray in both regions, but it needn’t be seen as a sign of anything. Without that meaning, this region’s reason for choosing judges by their hair would be gone.",
           "b": "Not quite. What does the question say about how bodies age in the other region?",
           "c": "Not quite. Could any society’s customs change this? Look further along the chain.",
           "d": "Not quite. It can feel that way from the inside. Does gray hair, by itself, make anybody think about fairness?"
@@ -170,7 +171,7 @@
       ],
       "question": {
         "id": "lesson.demographics.the_freckle_law",
-        "scenario": "In 1900, a country declares people with freckles a separate race and bars them from buying land. Bodies and health are the same in both groups throughout.",
+        "scenario": "In 1900, a country declares people with freckles a separate race and bars them from buying or inheriting land. Freckles are the only bodily difference between the two groups.",
         "table": {
           "columns": [
             "Share of families who own land",
@@ -180,7 +181,7 @@
           "rows": [
             [
               "With freckles",
-              "41%",
+              "40%",
               "7%"
             ],
             [
@@ -192,7 +193,7 @@
         },
         "prompt": "What do the figures show?",
         "options": {
-          "a": "Freckles make it harder for a family to hold on to land",
+          "a": "Something about freckles makes people less able to farm",
           "b": "The category was made up, so the law had little effect",
           "c": "The two groups had always been different, as the law said",
           "d": "A category made by law changed lives, though bodies didn’t"
@@ -203,7 +204,7 @@
           "a": "Not quite. Freckles were there in 1890 too. How did the two groups compare then?",
           "b": "Not quite. The category was made up. Does the first row look as if that protected anyone?",
           "c": "Not quite. Look at the 1890 column. Is there a difference for the law to point to?",
-          "d": "Yes. In 1890 the groups owned land at the same rate. Nothing about their bodies changed, but the law treated them as different, and by 1930 they were unequal. The line was invented. Its effects weren’t."
+          "d": "Yes. In 1890 the groups owned land at the same rate. Their bodies didn’t change, but the law treated them as different, and by 1930 they were very unequal. The line was invented. Its effects weren’t."
         }
       }
     },
@@ -220,21 +221,22 @@
         "lesson.demographics.claim.race"
       ],
       "question": {
-        "id": "lesson.demographics.three_valleys",
-        "prompt": "People from three valleys, with three languages and faiths, move to the same country. They never thought of themselves as one people. Officials there list them all as one race, “Highlanders”, because of their looks. What has happened?",
+        "id": "lesson.demographics.who_counts_as_valley",
+        "scenario": "In one city, “valley people” has always meant people who come from one region.",
+        "prompt": "Which change is the clearest case of racialization?",
         "options": {
-          "a": "Three races have become one ethnic group by sharing a culture",
-          "b": "Three ethnic groups have been given one racial label by others",
-          "c": "Three ethnic groups have turned out to be one race all along",
-          "d": "One ethnic group has been divided into three by the officials"
+          "a": "People from the valley set up classes in their own language",
+          "b": "Officials begin to register babies as “valley people” by their looks",
+          "c": "Employers begin to pay less to anyone who is new to the city",
+          "d": "Families from the valley start a festival for the whole region"
         },
         "key": "b",
-        "hint": "How many groups were there by culture? How many did the officials make, and what did they go by?",
+        "hint": "For each change, ask what now decides who counts as “valley people”, and who decides it.",
         "replies": {
-          "a": "Not quite. Did the three come to share a language or faith? And were they thought of as races before they arrived?",
-          "b": "Yes. They still have three cultures, so three ethnicities. The single race was created by officials who went by looks. This is racialization. It can matter a great deal, because schools, employers and police may now act on the label.",
-          "c": "Not quite. That treats race as something waiting to be found. Who decided which looks counted, and when?",
-          "d": "Not quite. Count again. Which came first here, the three or the one? And what did the officials do?"
+          "a": "Not quite. Classes can keep a culture going. But do they change how others decide who belongs to the group?",
+          "b": "Yes. The label used to say where someone came from. Now officials give it at birth, by physical traits. A group has been turned into a race, though its customs and its members’ bodies are the same as before.",
+          "c": "Not quite. Unequal pay matters, and it could hit people from the valley. But what are the employers sorting people by?",
+          "d": "Not quite. A shared festival can build a shared identity. Is that identity based on culture, or on looks?"
         }
       }
     }
@@ -301,7 +303,6 @@
     "9b.sex_vs_gender",
     "9b.doing_gender",
     "9b.race_vs_ethnicity",
-    "9b.social_construction_of_race",
     "9b.racialization"
   ]
 }

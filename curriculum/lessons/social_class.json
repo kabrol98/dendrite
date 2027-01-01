@@ -91,7 +91,7 @@
       "kind": "concept",
       "title": "From one story to a rate",
       "teach": [
-        "Social mobility means moving up or down in society. When we compare people with their parents, it is called intergenerational mobility.",
+        "Social mobility means moving between positions in society. Here we look at moves up and down. When we compare people with their parents, it is called intergenerational mobility.",
         "Stories of people who rose from nothing are true and impressive. But a story shows only that something can happen. It doesn’t show how often. To find out whether background matters, you need two rates: how often do people from poor homes get there, and how often do people from rich homes? If background made no difference, the two would be about equal."
       ],
       "claims": [
@@ -121,8 +121,8 @@
       "kind": "worked_example",
       "title": "What “no difference” would look like",
       "teach": [
-        "You need something to compare the rates with. The top fifth always holds 20 in every 100 people. So if background made no difference, 20 of every 100 children from any kind of home would end up there.",
-        "Above 20 means a head start. Below 20 means that something is in the way. This doesn’t tell you what it is, only that starting point and result are linked."
+        "You need something to compare the rates with. The top fifth always holds 20 in every 100 people. So if background made no difference, we would expect about 20 of every 100 children from any kind of home to end up there.",
+        "If one group stays well above 20 and another well below, starting point and result are linked. This doesn’t tell you what the link is."
       ],
       "worked_example": [
         "In one city, 100 children from the poorest fifth of homes and 100 from the richest fifth are followed for 40 years.",
@@ -167,7 +167,7 @@
       ],
       "question": {
         "id": "lesson.social_class.two_claims",
-        "scenario": "A minister makes two claims. First: “Most people are better off than their parents.” Second: “Where you start no longer matters.” Researchers followed children from two kinds of homes.",
+        "scenario": "A minister says of the two groups below: “Most of them are better off than their parents. And where you start no longer matters.” All were studied at age 40, and incomes are adjusted for rising prices.",
         "table": {
           "columns": [
             "Out of 100 children from",
@@ -197,7 +197,7 @@
         "key": "a",
         "hint": "Each claim belongs to a different column. Match them up before you judge.",
         "replies": {
-          "a": "Yes. Most children in both rows out-earned their parents. But 41 against 7 reached the top fifth, when equal chances would give 20 and 20. Nearly everyone has more, and the order has changed little.",
+          "a": "Yes. In both rows, more than half of the children out-earned their parents. But 41 against 7 reached the top fifth, when equal chances would give about 20 and 20. Real gains can go together with very unequal chances.",
           "b": "Not quite. Look at the middle column for the first claim. Are 88 and 61 out of 100 more than half, or less?",
           "c": "Not quite. It is true that 88 is more than 61. Which column does each claim depend on, and what would each claim lead you to expect there?",
           "d": "Not quite. Few do in the first row. But is that column a test of both claims? Decide which figures each one depends on."
@@ -217,8 +217,8 @@
       ],
       "question": {
         "id": "lesson.social_class.closing_the_gap",
-        "scenario": "Graduates with equal grades apply to a firm. At first, 32% from rich homes get offers and 12% from poor homes. The firm hides names and contacts from the interviewers: 31% and 13%. Then it also tells every applicant what interviewers expect: 30% and 27%.",
-        "prompt": "What was giving graduates from rich homes most of their advantage?",
+        "scenario": "Graduates with equal grades are sorted at random into three kinds of interview. Usual: 32% of those from rich homes get offers, and 12% from poor homes. Names hidden and contacts kept out: 31% and 13%. The same, but all are told beforehand what interviewers expect: 30% and 27%.",
+        "prompt": "What does this suggest gave graduates from rich homes most of their advantage?",
         "options": {
           "a": "Contacts inside the firm, who put in a good word for them",
           "b": "Knowing beforehand how such interviews are expected to go",
@@ -226,12 +226,12 @@
           "d": "More money, which let them wait longer for the right offer"
         },
         "key": "b",
-        "hint": "Two things were changed, one after the other. After which one did the gap shrink?",
+        "hint": "Subtract the two rates for each kind of interview. Then compare how much the gap changes.",
         "replies": {
-          "a": "Not quite. That was a good thing to suspect. What happened to the gap when names and contacts were hidden?",
-          "b": "Yes. The gap hardly moved when contacts were hidden. It nearly closed when everyone was told what was expected. That kind of know-how is cultural capital. It can look like talent if nobody notices where it was learned.",
+          "a": "Not quite. That was a good thing to suspect. How far did the gap shrink when names were hidden and contacts kept out?",
+          "b": "Yes. Keeping contacts out cuts the gap from 20 points to 18. Telling everyone what is expected cuts it to 3. That kind of know-how is cultural capital. It can look like talent if nobody notices where it was learned.",
           "c": "Not quite. If it were ability, would telling applicants what to expect have closed most of the gap? Look at what the graduates had in common, too.",
-          "d": "Not quite. Money can matter in just that way. But did either change have anything to do with money?"
+          "d": "Not quite. Money can matter in just that way. But did either change in the interviews have anything to do with money?"
         }
       }
     }
@@ -273,18 +273,18 @@
         },
         "prompt": "What do the figures show?",
         "options": {
-          "a": "Only work matters, since long hours helped both groups",
-          "b": "Only background matters, since work made no difference",
-          "c": "Neither matters, since most bakers never own a shop",
-          "d": "Both matter, since each makes a difference with the other fixed"
+          "a": "Only work is linked to owning a shop, in both groups",
+          "b": "Only background is linked to owning a shop, at any hours",
+          "c": "Neither is linked to it, since most bakers never own a shop",
+          "d": "Both are linked to it, each with the other held fixed"
         },
         "key": "d",
-        "hint": "Read down a column to see what work does. Then read across a row to see what background does.",
+        "hint": "Compare the two rows within one column. Then compare the two columns within one row.",
         "replies": {
-          "a": "Not quite. Long hours did help both. Now compare two people who worked the same hours but came from different homes.",
+          "a": "Not quite. Bakers who worked long hours did own shops more often. Now compare two people who worked the same hours but came from different homes.",
           "b": "Not quite. Compare the two rows within one column. Is 12% the same as 3%?",
           "c": "Not quite. Most don’t. But are the four groups equally likely to?",
-          "d": "Yes. Within each kind of home, long hours raise the chance. Within each level of work, a rich home raises it. In fact, short hours from a rich home beat long hours from a poor one. The baker’s own story is true, but it can’t show this."
+          "d": "Yes. Within each kind of home, owners are more common among those who worked long hours. Within each level of hours, they are more common among those from rich homes. The table can’t say why. But it goes against “only work”, and one true story can’t change that."
         }
       }
     },
@@ -295,7 +295,7 @@
       ],
       "question": {
         "id": "lesson.social_class.the_orchestra_places",
-        "scenario": "A free youth orchestra takes mostly children from rich homes. All who apply are heard playing behind a screen. Instruments and lessons are lent free to every child. Staff find that most poorer families had never met anyone who had played in it, and hadn’t known that they could apply.",
+        "scenario": "A free youth orchestra takes mostly children from rich homes. Judges hear numbered players behind a screen and see no names. Instruments and lessons are lent free to every child. Staff find that most poorer families had never met anyone who played in it, and hadn’t known that they could apply.",
         "prompt": "Which change is most likely to narrow the gap?",
         "options": {
           "a": "Lowering the cost of taking part for poorer families",
@@ -307,7 +307,7 @@
         "hint": "Go through the resources one at a time. Which have already been dealt with, and which one is missing?",
         "replies": {
           "a": "Not quite. Cost is often the barrier. What does the scenario say about the price, the instruments and the lessons?",
-          "b": "Not quite. That would stop favors. But what can the judges see at the moment, when a child plays?",
+          "b": "Not quite. That would stop favors. But what do the judges know about each player at the moment? And who gets as far as playing for them?",
           "c": "Yes. Money and the judging have been dealt with. What the poorer families lack is a connection to someone who could tell them about it, which is social capital. Visits give every child that link.",
           "d": "Not quite. A higher bar would be the same for all. Would it bring in any child who never heard that they could apply?"
         }
@@ -316,8 +316,6 @@
   ],
   "next_cards": [
     "10a.cultural_capital",
-    "10a.social_capital",
-    "10a.social_reproduction",
     "10a.inter_vs_intra",
     "10a.meritocracy"
   ]

@@ -75,7 +75,7 @@
     },
     {
       "id": "lesson.spatial_inequality.claim.control",
-      "text": "To find out what one factor does, compare cases that are alike except for that factor. A comparison group shows what would have changed anyway.",
+      "text": "To find out what one factor does, compare cases that are alike except for that factor. A similar comparison group helps to estimate what would have happened anyway.",
       "sources": [
         "os_psy_2_3"
       ]
@@ -132,7 +132,7 @@
       "kind": "worked_example",
       "title": "Compare similar people",
       "teach": [
-        "To tell the two apart, compare similar people in the two areas. If the gap disappears, it came from who lives there. If it stays, something else is going on, and the place becomes a suspect."
+        "To tell the two apart, compare similar people in the two areas. If their rates match, the mix of people accounts for the gap in the totals. If a gap remains, look at the place, and at other ways in which the residents differ."
       ],
       "worked_example": [
         "In Northside, 38% of adults saw a dentist last year. In Southside, 62% did. Is Northside short of dentists?",
@@ -140,15 +140,15 @@
         "Similar people do the same in either place. So why the gap? In Northside 80 in every 100 adults have lower incomes. In Southside, 20 do.",
         "Northside: 80 × 30% + 20 × 70% = 24 + 14 = 38.",
         "Southside: 20 × 30% + 80 × 70% = 6 + 56 = 62.",
-        "Here the whole gap comes from who lives there."
+        "Here the different mix of incomes accounts for the whole gap."
       ],
       "claims": [
         "lesson.spatial_inequality.claim.people",
         "lesson.spatial_inequality.claim.control"
       ],
       "question": {
-        "id": "lesson.spatial_inequality.eye_tests_split",
-        "scenario": "Two other areas are compared for eye tests in the past year.",
+        "id": "lesson.spatial_inequality.eye_tests_same_mix",
+        "scenario": "Two other areas are compared for eye tests in the past year. Westside has far more lower-income adults than Eastside has.",
         "table": {
           "columns": [
             "Adults who had an eye test",
@@ -168,20 +168,20 @@
             ]
           ]
         },
-        "prompt": "What do these figures suggest about the gap between the areas?",
+        "prompt": "If each area had equal numbers of lower-income and higher-income adults, how would their totals compare?",
         "options": {
-          "a": "Something besides income differs between the two areas",
-          "b": "The gap comes only from how many people are poor in each",
-          "c": "Income makes no difference to who gets an eye test",
-          "d": "People in Westside care less about their eyes"
+          "a": "Eastside would be 20 percentage points ahead",
+          "b": "The two areas would have the same total",
+          "c": "Eastside would be 30 percentage points ahead",
+          "d": "Westside would be 10 percentage points ahead"
         },
         "key": "a",
-        "hint": "Read across each row. Do people with similar incomes do the same in both areas, as they did in the worked example?",
+        "hint": "Imagine 50 adults from each income group in each area. How many of them would have had a test?",
         "replies": {
-          "a": "Yes. In both rows, Eastside is 20 points ahead. So a different mix of incomes can’t be the whole story. What the areas offer is one suspect. Another is some difference between the residents that the table leaves out, such as age.",
-          "b": "Not quite. That was so for the dentists, where each row matched. Do the rows match here?",
-          "c": "Not quite. Read down a column this time. Is 30% the same as 60%?",
-          "d": "Not quite. The table shows what people did. Does it show why, or whether an eye test was within reach?"
+          "a": "Yes. Westside would have 15 + 30 = 45 in every 100, and Eastside 25 + 40 = 65. Giving both areas the same mix takes one difference between the residents out of the comparison, so you can see what is left to explain.",
+          "b": "Not quite. That would be so for the dentists, where each row matched. What do the rows look like here?",
+          "c": "Not quite. There is a difference of 30 points in the table. Is it between the two areas, or between the two income groups?",
+          "d": "Not quite. You may have set 60% against 50%. Which adults are in each of those cells, and who has been left out?"
         }
       }
     },
@@ -189,8 +189,8 @@
       "kind": "data",
       "title": "Change the place, keep the people",
       "teach": [
-        "The strongest clue comes when the place changes and the people stay. If the same residents start doing something new, they weren’t the obstacle.",
-        "Watch for changes that were happening everywhere. A similar area where nothing was altered shows how much would have changed anyway.",
+        "A stronger clue comes when the place changes and the people stay. If the same residents then do something new, the change in the place is a likely reason.",
+        "But other things may be changing too. So look at a similar area where nothing was altered. If both would have followed the same trend, its change shows how much would have happened anyway.",
         "The same thinking applies to food. In a food desert, affordable, healthy food is hard to get. That can be because shops are far away, or because there is no way of reaching them."
       ],
       "claims": [
@@ -199,7 +199,7 @@
       ],
       "question": {
         "id": "lesson.spatial_inequality.the_new_bus_route",
-        "scenario": "A bus route to the college opens in Millbank. Ferndale, a similar area, gets no route. Hardly anyone moves in or out of either.",
+        "scenario": "A bus route to the college opens in Millbank. Ferndale gets no route. The same people live in each area throughout. Before the route, the two figures had risen by the same number of points every year.",
         "table": {
           "columns": [
             "Adults taking a college course",
@@ -219,7 +219,7 @@
             ]
           ]
         },
-        "prompt": "About how much of Millbank’s rise is best credited to the route?",
+        "prompt": "About how many points of Millbank’s rise are best credited to the route?",
         "options": {
           "a": "2 points",
           "b": "15 points",
@@ -230,7 +230,7 @@
         "hint": "First find the rise in each area. What does the rise in Ferndale tell you?",
         "replies": {
           "a": "Not quite. That is how much Ferndale rose without a route. What is it there to be compared with?",
-          "b": "Yes. Millbank rose by 17 points and Ferndale by 2. The 2 points would probably have come anyway, which leaves 15. These were the same residents as before, so a lack of interest can’t have been what kept most of these new students away.",
+          "b": "Yes. Millbank rose by 17 points and Ferndale by 2. The two had always moved together, so about 2 points would probably have come anyway, which leaves 15. For many of the new students, getting there seems to have been the obstacle.",
           "c": "Not quite. That is the whole rise. Would none of it have happened without the route? Look at Ferndale.",
           "d": "Not quite. That is the share taking a course after the route opened. How many were doing so already?"
         }
@@ -240,8 +240,8 @@
       "kind": "concept",
       "title": "How segregation turns place into group",
       "teach": [
-        "So far we have compared areas. What turns a gap between areas into a gap between groups? The groups have to live in different areas. That is residential segregation, and it can carry on long after any law that required it has gone.",
-        "When groups live apart, whatever is good or bad about a place falls mostly on one of them. And it isn’t only chance which places get the worst of it: hazards often go where people have less power to refuse them."
+        "So far we have compared areas. What turns a gap between areas into a gap between groups? The groups have to be spread unevenly over those areas. That is residential segregation, and it can carry on long after any law that required it has gone.",
+        "When most of one group lives in certain places, whatever is good or bad there falls mostly on them. And it isn’t only chance which places get the worst of it: hazards often go where people have less power to refuse them."
       ],
       "claims": [
         "lesson.spatial_inequality.claim.segregation",
@@ -249,7 +249,7 @@
       ],
       "question": {
         "id": "lesson.spatial_inequality.old_pipes_two_cities",
-        "scenario": "Two cities each have four equal districts and two ethnic groups, equal in size and income. In Alder, every district is half one group and half the other. In Birch, each district is home to one group only. In both cities, one district has lead water pipes.",
+        "scenario": "Two cities each have four districts with equal populations, and two ethnic groups equal in size and income. In Alder, every district is half one group and half the other. In Birch, each district is home to one group only. In each city, lead pipes serve every home in just one district.",
         "prompt": "In which city does one group carry more of the risk than the other?",
         "options": {
           "a": "In both, since the same number of people are exposed",
@@ -260,7 +260,7 @@
         "key": "d",
         "hint": "In each city, picture the people who live in the district with the lead pipes. Which groups are they from?",
         "replies": {
-          "a": "Not quite. The number is the same, a quarter of each city. But who are those people in Alder, and who are they in Birch?",
+          "a": "Not quite. A quarter of each city is exposed. But what share of each group is that in Alder, and what share in Birch?",
           "b": "Not quite. Equal incomes remove one cause of a gap. Is there another way for one group to end up with all the lead pipes?",
           "c": "Not quite. If both groups live there in equal numbers, how is the risk shared between them?",
           "d": "Yes. In Alder the two groups share the risk equally. In Birch it all falls on one, though their incomes are the same. Separation is enough to turn a fault in one place into a gap between groups."
@@ -270,10 +270,10 @@
   ],
   "summary": [
     "A gap between areas can come from who lives there, from what the area offers, or from both.",
-    "Compare similar people in the two areas. If the gap disappears, it came from who lives there.",
-    "If the place changes, the people stay and the results move, the place mattered. A similar area shows what would have changed anyway.",
+    "Compare similar people in the two areas. If their rates match, the mix of people accounts for the gap.",
+    "If a place changes and its residents stay, subtract the change in an area with the same trend. What is left estimates the effect.",
     "Being able to reach something depends on transport as well as distance.",
-    "When groups live apart, a gap between places becomes a gap between groups."
+    "When groups live apart, a local hazard can become a gap between groups."
   ],
   "transfer": [
     {
@@ -313,8 +313,8 @@
         "key": "b",
         "hint": "Compare people of similar age first. Then ask what else could make the two totals differ.",
         "replies": {
-          "a": "Not quite. If it were noisier, you would expect people of the same age to do worse there. Do they?",
-          "b": "Yes. At each age the two towns are the same, so there is nothing for the place to explain. Half of Seacliff’s residents are 65 or over, which gives 15 + 1 = 16%. This time the answer really is who lives there.",
+          "a": "Not quite. If the town itself were harming people’s hearing, you would expect residents of the same age to do worse there. Do the rows show that?",
+          "b": "Yes. At each age the two towns match, so the mix of ages accounts for the gap. Half of Seacliff’s residents must be 65 or over: half of 30% is 15, half of 2% is 1, and 15 + 1 = 16%. In Inwood it is only about one in nine.",
           "c": "Not quite. That could be true of some. But if it were the reason for the gap, would the figures for each age group match?",
           "d": "Not quite. A good thought, as what a place offers can matter. But would better clinics leave the figures for each age group the same in both towns?"
         }
@@ -327,8 +327,8 @@
       ],
       "question": {
         "id": "lesson.spatial_inequality.the_vegetable_stall",
-        "scenario": "Two areas have similar incomes, and both are two miles from a supermarket. In Oakley, most homes have a car, and 71% buy fresh vegetables weekly. In Pinton, few homes have a car, there is no bus, and 38% do. A low-cost stall then opens in Pinton, and 69% of the same residents buy them weekly.",
-        "prompt": "What was mainly keeping the Pinton figure down?",
+        "scenario": "Two areas with similar incomes are both two miles from one supermarket. In Oakley, most homes have a car, and 71% buy fresh vegetables weekly. In Pinton, few homes have a car, there is no bus, and 38% do. The supermarket opens a Pinton stall with the same vegetables and prices, and 69% of the same residents buy them weekly.",
+        "prompt": "Which explanation for Pinton’s lower figure fits best?",
         "options": {
           "a": "The difficulty of getting to a shop that sold them",
           "b": "A weaker liking for vegetables among its residents",
@@ -338,7 +338,7 @@
         "key": "a",
         "hint": "What changed when the stall opened, and what stayed the same?",
         "replies": {
-          "a": "Yes. The same residents, with the same tastes, nearly matched Oakley once vegetables were within reach. Both areas were two miles from a shop, but two miles is a short drive or a long walk with bags.",
+          "a": "Yes. The same residents nearly matched Oakley once the trip was short, though prices hadn’t changed. Both areas were two miles from the shop, but two miles is a short drive or a long walk with bags.",
           "b": "Not quite. If they had cared less for vegetables, what would you have expected to happen when the stall opened?",
           "c": "Not quite. Check the distances. Are they different for the two areas?",
           "d": "Not quite. Income often matters for what people eat. What does the scenario say about incomes here?"

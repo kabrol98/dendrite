@@ -71,7 +71,7 @@
       "kind": "concept",
       "title": "A belief, a feeling or an act?",
       "teach": [
-        "Three words get used as if they meant the same. A stereotype is a belief about a whole group: “they are all careless.” Prejudice is a judgment or feeling about the group, such as dislike. Discrimination is something done: people are treated differently because of their group.",
+        "Three words get used as if they meant the same. Discrimination is treatment: people are dealt with differently because of their group. Prejudice is an attitude toward the group. A stereotype is a general belief about what its members are like.",
         "They often come together, but one doesn’t prove another. To show discrimination, you need evidence about treatment, not about what is in someone’s head."
       ],
       "claims": [
@@ -101,7 +101,7 @@
       "title": "Follow both groups, step by step",
       "teach": [
         "Discrimination can also be built into a system’s rules. This is institutional discrimination, and looking for an unfair person won’t find it. Follow the two groups through each step instead.",
-        "At every step, work out the share of each group that gets through. Use shares, not head counts, because the groups may differ in size. Where the shares split, something at that step treats the groups differently, or asks for something that one group has less chance to have."
+        "At every step, work out the share of each group that gets through. Use shares, not head counts, because the groups may differ in size. A large gap at one step is a reason to look there: at the rule, at how it was applied, and at whether one group has less chance to meet it."
       ],
       "worked_example": [
         "A gym is hiring. 100 men and 50 women apply.",
@@ -176,7 +176,7 @@
       ],
       "question": {
         "id": "lesson.discrimination.four_interviewers",
-        "scenario": "Applicants from X and Y have similar records. A computer deals them out to four interviewers at random, 100 from each group to each interviewer.",
+        "scenario": "Four interviewers use the same score sheet. Applicants from X and Y have similar records. A computer deals them out at random, 100 from each group to each interviewer.",
         "table": {
           "columns": [
             "Interviewer",
@@ -214,9 +214,9 @@
           "d": "Nothing, because three of the four are fair"
         },
         "key": "a",
-        "hint": "Read across each row. How many of the interviewers show a gap?",
+        "hint": "Work out the gap between X and Y in each row. Compare how big the gaps are and which way they go.",
         "replies": {
-          "a": "Yes. The other three hire X and Y at nearly the same rate using the same process, so the process alone doesn’t explain the gap. That points to individual discrimination. The table can’t tell you whether interviewer 3 is aware of it.",
+          "a": "Yes. The gap is 23 points for interviewer 3 and no more than 2 for the others, who use the same score sheet. So look at interviewer 3’s decisions first. That would be individual discrimination. The table can’t tell you whether interviewer 3 is aware of it.",
           "b": "Not quite. A shared sheet would be a good suspect if the gap were shared. Is it there in every row?",
           "c": "Not quite. If that were so, which interviewers would you expect to notice? And what does the scenario say about the records?",
           "d": "Not quite. Three rows do look fair. Do they make the remaining row any smaller? Think of the 100 people from Y in it."
@@ -228,7 +228,7 @@
       "title": "Compare like with like",
       "teach": [
         "A gap at one step doesn’t always begin there. Suppose promotion goes by years of service, and one group has mostly newer workers. Fewer of them will be promoted, even if each person is treated by the same standard.",
-        "To check, compare people who are alike in whatever should count. If the gap disappears, this step isn’t where it comes from. That isn’t the end of the matter. It tells you to look further back, at why the groups differ in that way."
+        "To check, compare people who are alike in whatever should count. If their rates match, the mix of people accounts for the gap in the totals. That doesn’t prove that every decision was fair. It tells you to look further back, at why the groups differ in that way."
       ],
       "claims": [
         "lesson.discrimination.claim.compare",
@@ -260,7 +260,7 @@
         "options": {
           "a": "Why managers promote long-serving workers from X over those from Y",
           "b": "Why managers promote newer workers from Y over those from X",
-          "c": "Nothing, because people with equal service are treated equally",
+          "c": "Nothing, because people with similar service have the same rates",
           "d": "Why so few of the long-serving workers are from Y"
         },
         "key": "d",
@@ -268,8 +268,8 @@
         "replies": {
           "a": "Not quite. That would show up inside the first row. Work out 24 of 80 and 6 of 20. Is there a gap?",
           "b": "Not quite. 4 is more than 1, but out of how many? Work out both as percentages.",
-          "c": "Not quite. It is true that the rows show equal treatment. But Y still has far fewer promotions. What about the two groups differs, and could that have a cause worth finding?",
-          "d": "Yes. Within each row the rates match: 30% and 30%, then 5% and 5%. So the gap comes from service, and the question moves back in time. Was Y hired only recently, or did Y workers leave sooner? Unequal treatment could be hiding there."
+          "c": "Not quite. The rates do match within each row. But Y still has far fewer promotions. What about the two groups differs, and could that have a cause worth finding?",
+          "d": "Yes. Within each row the rates match: 30% and 30%, then 5% and 5%. But 80% of X have long service, and only 20% of Y. So the question moves back in time. Was Y hired only recently, or did Y workers leave sooner? Unequal treatment could be hiding there."
         }
       }
     }
@@ -277,7 +277,7 @@
   "summary": [
     "A stereotype is a belief, prejudice is an attitude, and discrimination is treatment.",
     "Follow both groups through each step and compare shares, not head counts.",
-    "A gap that one decision-maker shows points to that person. A gap that all of them show points to something they share.",
+    "If applicants are comparable, a gap under one decision-maker points to that person. A gap under all of them points to something they share.",
     "A rule can be the same for everyone and still shut one group out. Ask whether it is needed.",
     "Compare people who are alike in what should count. Totals can hide a gap or put it in the wrong place."
   ],

@@ -5,7 +5,7 @@
   "category": "8C",
   "topic": "social_structure_of_interaction",
   "title": "One role too heavy, or two that clash?",
-  "minutes": 10,
+  "minutes": 9,
   "goal": "Tell role strain from role conflict by tracing each demand to its status, and say what would ease each one.",
   "mix_up": "Counting the people or tasks that pull at someone. What matters is how many of the person’s statuses the demands come from.",
   "conventions": [
@@ -21,11 +21,6 @@
       "id": "os_soc_6_1",
       "title": "Introduction to Sociology 3e, 6.1 Types of Groups",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/6-1-types-of-groups"
-    },
-    {
-      "id": "os_soc_6_3",
-      "title": "Introduction to Sociology 3e, 6.3 Formal Organizations",
-      "url": "https://openstax.org/books/introduction-sociology-3e/pages/6-3-formal-organizations"
     }
   ],
   "claims": [
@@ -62,13 +57,6 @@
       "text": "People who share a secondary group, such as coworkers, can also form a primary group.",
       "sources": [
         "os_soc_6_1"
-      ]
-    },
-    {
-      "id": "lesson.social_structure_of_interaction.claim.impersonality",
-      "text": "Bureaucracies try to keep personal feelings out of official decisions, partly to prevent favoritism.",
-      "sources": [
-        "os_soc_6_3"
       ]
     }
   ],
@@ -124,7 +112,8 @@
       ],
       "question": {
         "id": "lesson.social_structure_of_interaction.boss_and_sister",
-        "prompt": "Dao works at a print shop that is run by Dao’s older sister. Tonight the sister wants Dao to stay and finish a big order. She also expects Dao at their grandfather’s birthday dinner. What is this?",
+        "scenario": "Dao works at a print shop that is run by Dao’s older sister. She wants Dao to work all evening on a big order. She also expects Dao at their grandfather’s birthday dinner across town, at the same time.",
+        "prompt": "What is this?",
         "options": {
           "a": "Role strain, because both demands come from one person",
           "b": "Role strain, because both demands fall on one evening",
@@ -136,7 +125,7 @@
         "replies": {
           "a": "Not quite. It is true that one person makes both demands. But you trace a demand to the position Dao holds, not to whoever asks. What is Dao to her at the shop, and at dinner?",
           "b": "Not quite. Timing is why Dao can’t do both. But it doesn’t name the problem. Would someone who only worked at the shop be expected at the dinner?",
-          "c": "Not quite. The name is right, but rank isn’t the reason. Someone can have a boss all day without any roles clashing. What makes the dinner a different kind of demand?",
+          "c": "Not quite. Someone can have a boss all day without any trouble of this kind, so rank doesn’t settle it. As what is Dao asked to stay, and as what to come to dinner?",
           "d": "Yes. The order is asked of Dao the employee. The dinner is asked of Dao the family member. One person speaks for both, but Dao holds two statuses, and tonight they can’t both be satisfied."
         }
       }
@@ -146,7 +135,7 @@
       "title": "The type tells you what would help",
       "teach": [
         "The difference is useful because the two problems end in different ways. In role conflict, each role may be fine alone. Leave one of them, or keep them apart in time, and the clash is gone.",
-        "Role strain can’t be solved that way, because the trouble is inside the role. It eases only if the role itself changes, for example if someone else takes over part of it."
+        "Role strain is different, because the trouble is inside one role. Keeping it apart from other roles won’t help. Short of leaving, what helps is making its demands easier to meet: better tools, more practice, or someone else who takes over a part."
       ],
       "claims": [
         "lesson.social_structure_of_interaction.claim.strain_conflict",
@@ -200,7 +189,7 @@
       "kind": "concept",
       "title": "Why friends at work are harder to score",
       "teach": [
-        "Statuses clash most sharply when they belong to different kinds of group. A primary group, such as a family or close friends, is held together by feeling. Members count on each other for care and support. A secondary group, such as a work crew, exists to get something done, and its ties are less personal.",
+        "Statuses can clash when they belong to different kinds of group. A primary group, such as a family or close friends, is held together by feeling. Members count on each other for care and support. A secondary group, such as a work crew, exists to get something done, and its ties are less personal.",
         "Both can hold the same people. When coworkers grow close, they become a primary group inside a secondary one. Each now has two statuses toward the other."
       ],
       "claims": [
@@ -218,42 +207,12 @@
           "d": "The crew stopped being a secondary group once two became friends"
         },
         "key": "a",
-        "hint": "The form is the same for everyone. What do the two friends expect from each other that the others don’t?",
+        "hint": "The standard is the same for everyone. What else might these two expect of each other?",
         "replies": {
           "a": "Yes. Scoring is done as a coworker, by one standard for all. Friendship brings a second set of expectations, and a low score could go against them. The other workers hold only the first status toward each other, so nothing pulls back.",
-          "b": "Not quite. That would be role strain, and it would slow everyone with that job. But the others finish in a day. What is different about these two?",
+          "b": "Not quite. Too many duties could cause strain. But what difference between these two and the other workers does the story describe?",
           "c": "Not quite. Look again at which kind of group is built around a task and which around feeling. Then ask which one the friendship is.",
           "d": "Not quite. A close pair can exist inside a crew that still has work to do. The yard goes on as before. What changed is only what these two owe each other."
-        }
-      }
-    },
-    {
-      "kind": "concept",
-      "title": "How an office keeps roles apart",
-      "teach": [
-        "Large organizations have a built-in answer to this. In a bureaucracy, officials are supposed to apply written rules to a case, whoever it belongs to. This is called impersonality. It can feel cold, but it has a purpose: it keeps the official’s personal ties out of the decision, so there is less room for favors.",
-        "In the terms of this lesson, it stops a second status from entering the room."
-      ],
-      "claims": [
-        "lesson.social_structure_of_interaction.claim.impersonality",
-        "lesson.social_structure_of_interaction.claim.strain_conflict"
-      ],
-      "question": {
-        "id": "lesson.social_structure_of_interaction.favors_at_the_town_hall",
-        "prompt": "In a small town, clerks who assign garden plots are often pressed by relatives for the best ones. Which change would do most to remove this role conflict?",
-        "options": {
-          "a": "Each clerk handles half as many requests as before",
-          "b": "Requests reach the clerk with a number in place of a name",
-          "c": "Clerks are trained to work both faster and more carefully",
-          "d": "Clerks get to know everyone in town who asks for a plot"
-        },
-        "key": "b",
-        "hint": "Name the two statuses first. Then look for the change that stops one of them from mattering.",
-        "replies": {
-          "a": "Not quite. This would help a clerk who is overloaded. But a clerk with one request from an uncle would be in the same spot. Which change deals with the uncle?",
-          "b": "Yes. The clerk no longer knows which request is a relative’s, so family expectations have nothing to act on. Only the role of clerk is left. That is impersonality at work. Notice that it does nothing for a clerk who simply has too much to do.",
-          "c": "Not quite. This may ease a strain inside the job. But the pressure here comes from outside it. What would a well-trained clerk say to a cousin?",
-          "d": "Not quite. This adds personal ties to the decision. Would that make favors easier to refuse, or harder?"
         }
       }
     }
@@ -262,9 +221,8 @@
     "A status is a position. A role is what people expect of whoever holds it.",
     "Trace each demand to a status before you name the problem. Don’t count tasks, and don’t count people.",
     "One status that is hard to carry out is role strain. Two or more statuses that clash are role conflict.",
-    "Leaving or separating a role can end a conflict. Strain eases only when the role itself changes.",
-    "Primary groups are built on care and secondary groups on a task, so belonging to both with the same person can cause conflict.",
-    "Impersonal rules reduce role conflict by keeping personal ties out of official decisions."
+    "Leaving a role, or keeping two apart, can end a conflict. Strain eases when the demands of the one role become easier to meet.",
+    "Primary groups are built on care and secondary groups on a task, so belonging to both with the same person can cause conflict."
   ],
   "transfer": [
     {
@@ -273,22 +231,22 @@
         "lesson.social_structure_of_interaction.claim.role_set"
       ],
       "question": {
-        "id": "lesson.social_structure_of_interaction.wedding_pictures",
-        "scenario": "A wedding photographer says: “I have terrible role conflict. The couple wants relaxed pictures, their parents want stiff formal ones, and the venue wants me out by six.”",
-        "prompt": "How would a sociologist answer, using the meanings in this lesson?",
+        "id": "lesson.social_structure_of_interaction.the_last_hour",
+        "scenario": "A couple wants relaxed photos of the dancing for the whole last hour before the venue closes. In that same hour, their parents want the same photographer to take formal portraits in another room.",
+        "prompt": "Which change would ease the photographer’s strain while giving both sides their pictures on time?",
         "options": {
-          "a": "It is role conflict, because three groups want different things",
-          "b": "It is role conflict, because the wishes can’t all be met",
-          "c": "It is role strain, because all three ask it of a photographer",
-          "d": "It is role strain, because the photographer feels overwhelmed"
+          "a": "Let one parent speak for all of the guests",
+          "b": "Move the job to a day with no family plans",
+          "c": "Give the portraits to a second photographer",
+          "d": "Ask only the couple to pay the whole bill"
         },
         "key": "c",
-        "hint": "Write down who is asking. Then, for each, write down who they think they are talking to.",
+        "hint": "What is pulling the photographer two ways, and what is in short supply?",
         "replies": {
-          "a": "Not quite. Three groups do disagree. But the photographer doesn’t belong to three sides. As what is this person being asked, each time?",
-          "b": "Not quite. Demands that can’t all be met are found in strain as well as in conflict. So that can’t decide it. What does?",
-          "c": "Yes. Couple, parents and venue all want something from one status. The role is hard to carry out because it faces three ways. If one of the couple were the photographer’s own brother, a second status could come in.",
-          "d": "Not quite. The name fits, but not for that reason. People feel overwhelmed by role conflict too. What is it about the three demands that settles it?"
+          "a": "Not quite. One voice may be easier to deal with than many. But would it ask for any less of that hour?",
+          "b": "Not quite. That would help someone whose family and work clash. Does the story mention anything outside the job?",
+          "c": "Yes. Both demands fall on one status, so this is strain. Nothing outside the job needs to move. Sharing the work makes what the role asks possible to do.",
+          "d": "Not quite. That makes it clearer who the customer is. What does it do for the hour and the two rooms?"
         }
       }
     },
@@ -339,7 +297,6 @@
   "next_cards": [
     "8c.role_strain_vs_conflict",
     "8c.ascribed_status",
-    "8c.primary_vs_secondary_group",
-    "8c.weber_bureaucracy"
+    "8c.primary_vs_secondary_group"
   ]
 }
