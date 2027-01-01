@@ -7,19 +7,14 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_ap_12_2",
-      "title": "Anatomy and Physiology 2e, 12.2 Nervous Tissue",
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-2-nervous-tissue"
-    },
-    {
       "id": "os_ap_12_4",
       "title": "Anatomy and Physiology 2e, 12.4 The Action Potential",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
     },
     {
-      "id": "os_bio_35_1",
-      "title": "Neurons and Glial Cells",
-      "url": "https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells"
+      "id": "os_ap_3_1",
+      "title": "Anatomy and Physiology 2e, 3.1 The Cell Membrane",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-1-the-cell-membrane"
     },
     {
       "id": "os_bio_35_2",
@@ -30,7 +25,7 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Researchers measured how fast single action potentials travel along axons removed from one species of mammal. Some axons had myelin and some did not. All were kept at 37 °C in the same salt solution. Axon diameter was measured without the myelin (Figure 1)."
+      "text": "Researchers measured how fast single action potentials travel along axons from mice. Some axons had myelin. The axons without myelin came from a mutant line in which they grow unusually wide, since in most mammals few are wider than 2 µm. All were kept at 37 °C in the same salt solution, except where noted. Axon diameter was measured without the myelin (Figure 1)."
     },
     {
       "kind": "chart",
@@ -102,11 +97,42 @@
     },
     {
       "kind": "text",
-      "text": "The next tests used a toxin that blocks voltage-gated Na⁺ channels. It does not cross membranes or myelin. It was applied to short stretches of axon while the rest was kept in normal solution. The axons with myelin had nodes of Ranvier 1 mm apart. When the toxin was placed on one node, or on two nodes in a row, the action potential appeared at the next untreated node after a slight delay. When it was placed on three nodes in a row, no action potential appeared beyond them."
+      "text": "The next tests asked how the spacing of the nodes of Ranvier matters. In mice with various changes in the cells that make myelin, the myelin segments were shorter or longer than usual, but the axons were normal. Speed was measured in axons that were all 4 µm in diameter (Table 1). The usual spacing for this diameter is 0.6 mm."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Node spacing and conduction speed in axons 4 µm in diameter",
+      "columns": [
+        "Node spacing (mm)",
+        "Conduction speed (m/s)"
+      ],
+      "rows": [
+        [
+          "0.3",
+          "15"
+        ],
+        [
+          "0.6",
+          "24"
+        ],
+        [
+          "1.2",
+          "30"
+        ],
+        [
+          "2.4",
+          "24"
+        ],
+        [
+          "3.6",
+          "No conduction"
+        ]
+      ]
     },
     {
       "kind": "text",
-      "text": "In the last test, the myelin was removed from a stretch that spanned three nodes, without cutting the axon. Most of these axons no longer carried action potentials past the bare stretch at 37 °C. Warming the stretch to 40 °C did not help any of them. Cooling it to 30 °C let about a third of them conduct again. Recordings showed that each action potential lasted longer at 30 °C than at 37 °C, because Na⁺ channels were slower to inactivate and K⁺ channels were slower to open."
+      "text": "In the last test, the myelin was removed from a stretch 3 mm long in axons with the usual spacing, without cutting the axon. Most of these axons no longer carried action potentials past the bare stretch at 37 °C. Warming the stretch to 40 °C did not help any of them. Cooling it to 30 °C let about a third of them conduct again. Recordings showed that each action potential lasted longer at 30 °C than at 37 °C, because Na⁺ channels were slower to inactivate and K⁺ channels were slower to open."
     }
   ],
   "questions": [
@@ -153,18 +179,18 @@
       "topic": "neurons",
       "subtopic": "Saltatory conduction",
       "needs_passage": true,
-      "prompt": "According to the toxin tests, how far along the axon can current from an active node still bring another node to threshold?",
+      "prompt": "In Table 1, how does the time an action potential takes to get from one node to the next at 2.4 mm spacing compare with the time at 0.6 mm spacing?",
       "options": {
-        "a": "At least 3 mm but less than 4 mm",
-        "b": "At least 4 mm",
-        "c": "At least 2 mm but less than 3 mm",
-        "d": "At least 1 mm but less than 2 mm"
+        "a": "It is four times as long",
+        "b": "It is one quarter as long",
+        "c": "It is twice as long",
+        "d": "It is the same"
       },
       "key": "a",
-      "hint": "With two nodes blocked, how far apart are the working nodes on either side of them?",
-      "explanation": "With two nodes blocked, the working nodes on either side are 3 mm apart, and the action potential still crossed. With three blocked they are 4 mm apart, and it did not. So the current is strong enough at 3 mm but not at 4 mm. Counting only the blocked nodes gives 2 mm, but the gap between working nodes is always one space longer than that.",
+      "hint": "Speed is distance over time. What are the distance and the speed for one step in each case?",
+      "explanation": "Each step takes the spacing divided by the speed: 0.6 mm at 24 m/s is 25 µs, and 2.4 mm at 24 m/s is 100 µs, four times as long. The speeds match only because longer steps make up for slower ones. Current weakens as it spreads, so a distant node takes longer to reach threshold. At 3.6 mm, it never does. The equal speeds make it tempting to say that the times are equal too.",
       "sources": [
-        "os_bio_35_2"
+        "os_ap_12_4"
       ]
     },
     {
@@ -172,7 +198,7 @@
       "topic": "neurons",
       "subtopic": "Loss of myelin",
       "needs_passage": true,
-      "prompt": "At 37 °C, which drug applied to the bare stretch is most likely to let some of the axons conduct again?",
+      "prompt": "At 37 °C, which drug applied to the bare stretch would best mimic the change that let some axons conduct again?",
       "options": {
         "a": "One that makes Na⁺ channels inactivate sooner",
         "b": "One that makes K⁺ channels open sooner",
@@ -189,22 +215,22 @@
     },
     {
       "id": "bb.p.conduction_in_two_axon_types.q5",
-      "topic": "nervous_system",
-      "subtopic": "Glial cells",
+      "topic": "neurons",
+      "subtopic": "Energy cost of signals",
       "needs_passage": false,
-      "prompt": "An immune disease destroys the cells that make myelin in the peripheral nervous system but spares those in the central nervous system. Which signals should be slowed the most?",
+      "prompt": "Two axons have the same length and diameter. Why does the one with myelin use less ATP for each action potential?",
       "options": {
-        "a": "Signals that cross from one cerebral hemisphere to the other",
-        "b": "Signals from motor neurons as they travel to a leg muscle",
-        "c": "Signals in spinal cord tracts that carry touch to the brain",
-        "d": "Signals in the optic nerve between the retina and the brain"
+        "a": "Its Na⁺ channels use less ATP each time that they open",
+        "b": "Na⁺ enters mainly at its nodes, so less has to be pumped out",
+        "c": "Its myelin makes ATP and then passes it on to the nodes",
+        "d": "Na⁺ leaves it by diffusion, so the pump does not have to run"
       },
       "key": "b",
-      "hint": "Which of these routes runs outside the brain and spinal cord?",
-      "explanation": "Schwann cells make the myelin of peripheral nerves, such as the motor axons that run from the spinal cord to a leg muscle. Axons that link the hemispheres, climb the spinal cord or form the optic nerve are part of the central nervous system. Oligodendrocytes make their myelin, and the disease spares those cells.",
+      "hint": "What must the axon do with the Na⁺ that has come in?",
+      "explanation": "The Na⁺/K⁺ ATPase uses ATP to remove the Na⁺ that enters during action potentials. With myelin, Na⁺ enters mainly at the nodes, so there is less of it to remove. Voltage-gated Na⁺ channels open without using ATP. Na⁺ can’t leave by diffusion, because its gradient points inward.",
       "sources": [
-        "os_ap_12_2",
-        "os_bio_35_1"
+        "os_bio_35_2",
+        "os_ap_3_1"
       ]
     }
   ]

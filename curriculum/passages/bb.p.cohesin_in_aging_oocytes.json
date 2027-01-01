@@ -105,7 +105,7 @@
     },
     {
       "kind": "text",
-      "text": "In a third experiment, the gene for protein C was switched off in oocytes soon after birth. At 3 months, the amount on their chromosomes was 60% of that in mice with a working gene. At 6 months, it was 30% of it."
+      "text": "In a third experiment, the gene for protein C was switched off in half of a group of oocytes at 3 months of age. The treated and untreated oocytes began with equal amounts of the protein, and separate tests showed that they lost old protein C at the same rate. At 6 months, the treated oocytes had 30% as much protein C as untreated ones of the same age."
     },
     {
       "kind": "text",
@@ -127,7 +127,7 @@
       },
       "key": "c",
       "hint": "Compare the error rate in the injected eggs with the rate in Figure 1 at the same level of protein C.",
-      "explanation": "With 30% of protein C left, young oocytes gave 12 abnormal eggs in 200, or 6%, close to the 5% in the control. At 12 months, the same level goes with 25%. So the loss alone does not produce the errors, even though the two change together with age. Something else about old oocytes must matter, by itself or along with the loss.",
+      "explanation": "With 30% of protein C left, young oocytes gave 12 abnormal eggs in 200, or 6%, close to the 5% in the control. At 12 months, the same level goes with 25%. So the loss of this protein alone is not enough here, even though the two change together with age. That need not hold for other proteins. In real oocytes, loss of cohesin, which holds sister chromatids together, is thought to contribute to errors with age.",
       "sources": [
         "os_bio_13_2"
       ]
@@ -137,16 +137,16 @@
       "topic": "gametes_and_reproduction",
       "subtopic": "Protein turnover",
       "needs_passage": true,
-      "prompt": "Considering Figure 1 and the third experiment together, what do normal oocytes do with protein C between 3 and 6 months of age?",
+      "prompt": "Considering Figure 1 and the third experiment together, what do untreated oocytes do with protein C between 3 and 6 months of age?",
       "options": {
         "a": "They add new protein C, but less than they lose",
-        "b": "They add no new protein C while they are paused",
+        "b": "They add no new protein C during these months",
         "c": "They add new protein C, and more than they lose",
         "d": "They add new protein C, exactly as much as they lose"
       },
       "key": "a",
       "hint": "What happens to the level when the gene works, and how does it differ when the gene is off?",
-      "explanation": "In normal oocytes the level falls from 100 to 80, so they lose more than they add. But they do add some. With the gene off, the level at 6 months was only 30% of normal, and it had dropped from 60 to 24 on the scale of Figure 1. If normal oocytes added nothing after birth, switching off the gene would have made no difference.",
+      "explanation": "Both groups start at 100 on the scale of Figure 1. At 6 months, untreated oocytes have 80 and treated ones have 30% of that, or 24. Treated oocytes can’t make more, so 24 is what is left of the old protein in both groups. The other 56 in untreated oocytes must be new. They lost 76 and added 56, so they added less than they lost.",
       "sources": [
         "os_ap_27_2"
       ]
@@ -192,18 +192,18 @@
     {
       "id": "bb.p.cohesin_in_aging_oocytes.q5",
       "topic": "reproductive_system",
-      "subtopic": "Hormones of the ovarian cycle",
+      "subtopic": "Polar bodies",
       "needs_passage": false,
-      "prompt": "Which event most directly causes a paused primary oocyte to resume meiosis I in an adult female?",
+      "prompt": "After meiosis I, an egg has one chromatid too few. If no DNA was lost from the cell that divided, what should its first polar body contain?",
       "options": {
-        "a": "A surge of luteinizing hormone from the anterior pituitary",
-        "b": "A surge of progesterone from the corpus luteum",
-        "c": "A fall in follicle-stimulating hormone at the start of menstruation",
-        "d": "The entry of a sperm into the oocyte in the uterine tube"
+        "a": "One chromatid too many",
+        "b": "One chromatid too few",
+        "c": "One whole chromosome too many",
+        "d": "The normal set of chromatids"
       },
       "key": "a",
-      "hint": "Which hormone peaks just before ovulation?",
-      "explanation": "Just before ovulation, a surge of luteinizing hormone (LH) makes the oocyte in the mature follicle take up meiosis I again. The corpus luteum forms only after ovulation, so its progesterone comes too late. Entry of a sperm triggers the end of meiosis II, which is a later pause.",
+      "hint": "Where does the rest of the genetic material go when an oocyte divides?",
+      "explanation": "Meiosis I splits the oocyte unevenly into a large cell and a small first polar body, but the chromosomes are shared out between the two. Whatever is missing from one must be in the other, so the polar body has one extra chromatid. A whole extra chromosome would mean that the egg was short of two chromatids.",
       "sources": [
         "os_ap_27_2"
       ]

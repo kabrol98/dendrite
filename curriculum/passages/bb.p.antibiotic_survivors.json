@@ -142,7 +142,7 @@
     },
     {
       "kind": "text",
-      "text": "S cells that were alive after 5 hours in rich medium were washed and grown without Z for 50 generations. When this culture was treated with Z again, it lost only about 20% of its cells in 5 hours. Medium taken from it did not weaken Z."
+      "text": "S cells that were alive after 5 hours in rich medium were washed and grown without Z for 50 generations. When this culture was treated with Z again, its count fell by only about 20% in 5 hours. Neither these cells nor their medium broke Z down."
     },
     {
       "kind": "text",
@@ -167,8 +167,8 @@
         "d": "They had an inherited change that does not destroy Z"
       },
       "key": "d",
-      "hint": "What happened when their descendants met Z, and what did the medium test add?",
-      "explanation": "After 50 generations without Z, the descendants still resisted it, so the protection was inherited. A temporary state, such as slow growth, would have been lost and the second killing would have looked like the first. Medium from the culture left Z active, so these cells don’t destroy it. No R cells were present in the first treatment, so the plasmid could not have come from them.",
+      "hint": "What happened when their descendants met Z, and what became of the Z?",
+      "explanation": "After 50 generations without Z, the descendants still resisted it, which points to an inherited change. A temporary state, such as slow growth, would have been lost by then, and the second killing would have looked like the first. Neither the cells nor their medium broke Z down, so destroying it is not how they survive. No R cells were present in the first treatment, so the plasmid could not have come from them.",
       "sources": [
         "os_bio_22_4"
       ]
@@ -187,7 +187,7 @@
       },
       "key": "a",
       "hint": "Compare growing and starved cells in Figure 1. Then look at what changes first after Z is added.",
-      "explanation": "Z killed starved cells as fast as growing ones. Drugs that block the building of wall, protein or DNA do most harm to cells that are busy making them, so they should have killed starved cells more slowly. The first sign of damage was a loss of K⁺ within minutes, which points to the membrane. Protein synthesis did slow, but only afterward, so that was a result and not the cause.",
+      "explanation": "In Figure 1, the count of starved cells fell as fast as that of growing ones. Drugs that block the building of wall, protein or DNA do most harm to cells that are busy making them, so they should have killed starved cells more slowly. The first sign of damage was a loss of K⁺ within minutes, which points to the membrane. Protein synthesis did slow, but only afterward, so that was a result and not the cause.",
       "sources": [
         "os_bio_22_2",
         "os_bio_10_5"
@@ -198,7 +198,7 @@
       "topic": "bacterial_growth",
       "subtopic": "Reading a log scale",
       "needs_passage": true,
-      "prompt": "For growing S cells during the first 3 hours in Figure 1, about what share of the cells alive at the start of each hour died within that hour?",
+      "prompt": "For growing S cells in Figure 1, by what percentage did the number of living cells fall in each of the first 3 hours?",
       "options": {
         "a": "50%",
         "b": "90%",
@@ -207,7 +207,7 @@
       },
       "key": "b",
       "hint": "How many times smaller does the count become in one hour?",
-      "explanation": "The count falls from 10⁸ to 10⁷, then to 10⁶, then to 10⁵. Each hour leaves 1 cell in 10, so 90% die. The figure of 99.9% is the loss over all three hours together. On a log scale, a straight line means that the same fraction is lost in each interval.",
+      "explanation": "The count falls from 10⁸ to 10⁷, then to 10⁶, then to 10⁵. Each count is a tenth of the one before, a fall of 90%. The figure of 99.9% is the fall over all three hours together. On a log scale, a straight line means that the count falls by the same fraction in each interval. The counts show the net change, not how many cells divided or died.",
       "sources": [
         "os_bio_22_4"
       ]

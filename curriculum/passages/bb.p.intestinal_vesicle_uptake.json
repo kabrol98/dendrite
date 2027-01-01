@@ -24,7 +24,7 @@
     },
     {
       "kind": "text",
-      "text": "Vesicles were filled with a buffer free of Na⁺. At time zero they were mixed with a large volume of solution that held 0.10 mM radioactive X and 100 mM of a salt. Samples were filtered and rinsed at set times, and the X kept by the vesicles was measured (Figure 1). Vesicle volume did not change, X was not broken down, and the concentration of X outside stayed at 0.10 mM. By 60 minutes, X was equally concentrated inside and outside in both solutions."
+      "text": "Vesicles were filled with a buffer free of Na⁺ and K⁺. At time zero they were mixed with a large volume of solution that held 0.10 mM radioactive X and 100 mM of a salt. Samples were filtered and rinsed at set times, and the X kept by the vesicles was measured (Figure 1). Vesicle volume did not change, X was not broken down, and the concentration of X outside stayed at 0.10 mM. By 60 minutes, X was equally concentrated inside and outside in both solutions."
     },
     {
       "kind": "chart",
@@ -133,12 +133,12 @@
       ],
       "rows": [
         [
-          "Na⁺-free buffer",
+          "Buffer only",
           "NaCl",
           "120"
         ],
         [
-          "Na⁺-free buffer",
+          "Buffer only",
           "Na⁺ gluconate",
           "12"
         ],
@@ -153,7 +153,7 @@
           "121"
         ],
         [
-          "Na⁺-free buffer",
+          "Buffer only",
           "NaCl + 5 mM Y",
           "24"
         ]
@@ -197,8 +197,8 @@
         "d": "One Na⁺ and one Cl⁻, both into the vesicle"
       },
       "key": "d",
-      "hint": "Use Table 1 to see which ions matter, and then whether the voltage across the membrane matters.",
-      "explanation": "Uptake fell from 120 to 12 when Cl⁻ was replaced, and it was also low in KCl, so both Na⁺ and Cl⁻ are needed. Loading vesicles with K⁺ changed nothing, so K⁺ is not traded for X. Valinomycin lets K⁺ out and makes the inside negative, yet uptake stayed near 120. A carrier moving Na⁺ alone would have sped up. One Na⁺ with one Cl⁻ carries no net charge.",
+      "hint": "Compare the two curves in Figure 1. Then see which changes in Table 1 alter uptake and which do not.",
+      "explanation": "In Table 1, uptake fell from 120 to 12 when Cl⁻ was replaced. In Figure 1, it was also low in KCl, so both Na⁺ and Cl⁻ are needed. Loading vesicles with K⁺ changed nothing, so K⁺ is not traded for X. Valinomycin lets K⁺ out and makes the inside negative, yet uptake stayed near 120. A carrier moving Na⁺ alone would have sped up. One Na⁺ with one Cl⁻ carries no net charge.",
       "sources": [
         "os_bio_5_3"
       ]
@@ -235,8 +235,8 @@
         "d": "It crosses the membrane without affecting the carrier"
       },
       "key": "a",
-      "hint": "If a Na⁺ gradient were driving Y inward, what shape would its uptake curve have?",
-      "explanation": "Y cut the uptake of X from 120 to 24, so it does interfere with the carrier. If the carrier also moved Y, or if another Na⁺ carrier did, Y would have risen above its 60-minute level in NaCl, as X does in Figure 1. It followed the same slow course in NaCl and KCl. So Y occupies the carrier without riding on it, and it enters slowly by another route.",
+      "hint": "If a Na⁺ gradient were driving Y inward, would its uptake look the same in NaCl as in KCl?",
+      "explanation": "Y cut the uptake of X from 120 to 24, which suggests that it competes for the carrier. Yet Y entered just as slowly in NaCl as in KCl, so the Na⁺ gradient gave it no push. That fits a compound that occupies the carrier without riding on it and leaks in by another route. The lack of a peak would not be enough to show this, because slow uptake can miss the time when the gradient is steep.",
       "sources": [
         "os_bio_5_2"
       ]

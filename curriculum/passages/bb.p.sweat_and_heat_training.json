@@ -17,11 +17,6 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology"
     },
     {
-      "id": "os_ap_24_6",
-      "title": "Anatomy and Physiology 2e, 24.6 Energy and Heat Balance",
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-6-energy-and-heat-balance"
-    },
-    {
       "id": "os_ap_5_3",
       "title": "Anatomy and Physiology 2e, 5.3 Functions of the Integumentary System",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-3-functions-of-the-integumentary-system"
@@ -113,7 +108,7 @@
       "topic": "skin",
       "subtopic": "Hormones and sweat",
       "needs_passage": true,
-      "prompt": "According to the second group, which changes during training depend on aldosterone?",
+      "prompt": "According to the second group, which changes during training appear to depend on aldosterone?",
       "options": {
         "a": "Both the fall in sweat Na⁺ and the rise in sweat rate",
         "b": "The fall in sweat Na⁺, but not the rise in sweat rate",
@@ -122,7 +117,7 @@
       },
       "key": "b",
       "hint": "Which day 10 values differ between the two groups, and which are the same?",
-      "explanation": "With aldosterone receptors blocked, sweat Na⁺ stayed near its starting value (58 mM against 30 mM in the first group). The sweat rate reached 1.4 L/h and core temperature 38.3 °C in both groups, so those changes don’t need aldosterone. The hormone makes the duct cells take back more Na⁺, much as it does in the collecting duct of the kidney.",
+      "explanation": "With aldosterone receptors blocked, sweat Na⁺ stayed near its starting value (58 mM against 30 mM in the first group). The sweat rate reached 1.4 L/h and core temperature 38.3 °C in both groups, so those changes don’t seem to need aldosterone. The hormone makes the duct cells take back more Na⁺, much as it does in the collecting duct of the kidney. The groups trained at different times of the year, so the comparison is not perfect.",
       "sources": [
         "os_ap_17_6"
       ]
@@ -149,20 +144,20 @@
     {
       "id": "bb.p.sweat_and_heat_training.q4",
       "topic": "skin",
-      "subtopic": "Evaporation and cooling",
-      "needs_passage": false,
-      "prompt": "Two people at the same temperature sweat at the same rate, one in dry air and one in very humid air. Why does the person in humid air cool less?",
+      "subtopic": "Study design",
+      "needs_passage": true,
+      "prompt": "Which feature of the study most limits the claim that the drug alone explains the difference in sweat Na⁺ on day 10?",
       "options": {
-        "a": "Humid air narrows the vessels of the skin, so less heat reaches it",
-        "b": "Humid air conducts heat into the skin far faster than dry air does",
-        "c": "The sweat holds more Na⁺, so it evaporates at a higher temperature",
-        "d": "Less of the sweat evaporates, so it carries off less heat"
+        "a": "Sweat came from the forearm in both groups",
+        "b": "Everyone drank water to replace what was lost",
+        "c": "The two groups had matching values on day 1",
+        "d": "The two groups trained at different times of the year"
       },
       "key": "d",
-      "hint": "What has to happen to sweat for it to remove heat from the body?",
-      "explanation": "Turning liquid water into vapor takes a large amount of heat, and sweat cools the skin by taking that heat from it. Air that is already rich in water vapor slows evaporation, so more sweat drips off without cooling anything. Skin vessels widen in the heat, in humid air as well as in dry air.",
+      "hint": "Apart from the drug, what differed between the two groups?",
+      "explanation": "The season differed along with the drug. A group that trained in warmer months may already have met more heat outside the study, which could change its sweat. Matching values on day 1 make the comparison stronger, but they can’t rule out different conditions on later days. Water intake and the place where sweat was collected were the same for both groups, so they can’t explain a difference between them.",
       "sources": [
-        "os_ap_24_6"
+        "os_ap_5_3"
       ]
     }
   ]

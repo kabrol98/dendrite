@@ -209,7 +209,7 @@
       "topic": "hormone_action",
       "subtopic": "Gene expression and hormones",
       "needs_passage": true,
-      "prompt": "Which account of hormone S fits all of the data?",
+      "prompt": "Which account of hormone S best fits the data?",
       "options": {
         "a": "It leads to new channel proteins that are inserted into the apical membrane",
         "b": "It shifts existing channels to the apical membrane without any new protein",
@@ -218,7 +218,7 @@
       },
       "key": "d",
       "hint": "S needs RNA synthesis. Does Table 1 show that the RNA is for the channel itself?",
-      "explanation": "S had no effect when RNA synthesis was blocked, so it depends on newly made RNA, most likely to make a protein. That protein is not the channel, because the total number of channels did not rise (102%). The number in the apical membrane rose to 350%, so existing channels were moved there or kept there. Opening channels already present would not change the apical count.",
+      "explanation": "S had no effect when RNA synthesis was blocked, so it needs new RNA, most likely to make a protein. The total number of channels hardly changed (102%), while the number in the apical membrane rose to 350%. That favors a new protein that moves existing channels to the membrane, or keeps them there, over new channels. The counts can’t rule out that some channels were made as others were broken down. Opening channels already present would not change the apical count.",
       "sources": [
         "os_bio_37_2"
       ]
@@ -257,7 +257,7 @@
       },
       "key": "a",
       "hint": "Which second messenger copied the effect of V, and which did not?",
-      "explanation": "Releasing Ca²⁺ from the ER copied the effect of V, and cAMP did not. Phospholipase C makes IP₃, which releases Ca²⁺ from the ER. Adenylyl cyclase makes cAMP, and phosphodiesterase breaks it down, so neither fits. V works when RNA synthesis is blocked, which rules out a need for RNA polymerase II.",
+      "explanation": "Releasing Ca²⁺ from the ER copied the effect of V, and cAMP did not. Phospholipase C makes IP₃, which releases Ca²⁺ from the ER. Adenylyl cyclase makes cAMP, and phosphodiesterase breaks it down, so neither fits. V works when RNA synthesis is blocked, so it does not need RNA polymerase II. V is not vasopressin, a fast hormone that acts on these cells through cAMP.",
       "sources": [
         "os_ap_17_2"
       ]

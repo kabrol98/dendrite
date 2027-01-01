@@ -25,7 +25,7 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Compounds J, K and L all stop human cells from multiplying. To find out where in the cell cycle each one acts, researchers treated cultured cells for 16 hours. They then measured the DNA in each cell with a fluorescent dye. A cell that has not begun to copy its DNA has an amount called 2n, and a cell that has finished copying has 4n. Cells that are part of the way through have amounts in between. The share of cells in mitosis was counted separately under a microscope."
+      "text": "Compounds J, K and L all stop human cells from multiplying. To find out where in the cell cycle each one acts, researchers treated cultured cells for 16 hours. They then measured the DNA in each cell with a fluorescent dye. A cell that has not begun to copy its DNA has an amount called 2C, and a cell that has finished copying has 4C. Cells that are part of the way through have amounts in between. The number of chromosome sets does not change during copying. The share of cells in mitosis was counted separately under a microscope."
     },
     {
       "kind": "text",
@@ -37,9 +37,9 @@
       "caption": "DNA content and mitosis after 16 hours, as a percentage of all cells",
       "columns": [
         "Cells and treatment",
-        "2n",
-        "Between 2n and 4n",
-        "4n",
+        "2C",
+        "Between 2C and 4C",
+        "4C",
         "In mitosis"
       ],
       "rows": [
@@ -66,8 +66,8 @@
         ],
         [
           "Normal, L",
-          "11",
-          "9",
+          "12",
+          "8",
           "80",
           "64"
         ],
@@ -118,7 +118,7 @@
       },
       "key": "a",
       "hint": "In which column of Table 1 do these cells collect?",
-      "explanation": "After J, 76% of cells hold between 2n and 4n DNA, so they have begun to copy it but have not finished. That is S phase. Cells stopped in G₁ would hold 2n, and cells stopped in G₂ or in mitosis would hold 4n.",
+      "explanation": "After J, 76% of cells hold between 2C and 4C DNA, so they have begun to copy it but have not finished. That is S phase. Cells stopped in G₁ would hold 2C, and cells stopped in G₂ or in mitosis would hold 4C.",
       "sources": [
         "os_bio_10_2"
       ]
@@ -137,7 +137,7 @@
       },
       "key": "b",
       "hint": "Compare the two rows for K. Where do normal cells collect, and do cells without T collect there?",
-      "explanation": "With K, 80% of normal cells hold 4n DNA but only 1% are in mitosis, so they stop in G₂. Cells without T look almost untreated, so that stop depends on T. Few normal cells stayed at 2n, which rules out a stop before copying. Many proteins that respond to DNA damage act in G₁, but these data do not place T there.",
+      "explanation": "With K, 80% of normal cells hold 4C DNA but only 1% are in mitosis, so they stop in G₂. Cells without T look almost untreated, so that stop depends on T. Few normal cells stayed at 2C, which rules out a stop before copying. Many proteins that respond to DNA damage act in G₁, but these data do not place T there.",
       "sources": [
         "os_bio_10_3"
       ]
@@ -156,7 +156,7 @@
       },
       "key": "d",
       "hint": "Cover the last column of Table 1. Which rows now look the same?",
-      "explanation": "K and L both leave 80% of normal cells with 4n DNA. Only the count of cells in mitosis (1% and 64%) shows that K stops cells in G₂ and L stops them in mitosis. Cells keep 4n DNA from the end of S phase until they divide. J stands out from both, because most of its cells lie between 2n and 4n.",
+      "explanation": "The DNA values for K and L are the same: 12%, 8% and 80%. Only the count of cells in mitosis (1% and 64%) shows that K stops cells in G₂ and L stops them in mitosis. Cells keep 4C DNA from the end of S phase until they divide. J stands out from both, because most of its cells lie between 2C and 4C.",
       "sources": [
         "os_ap_3_5"
       ]
@@ -174,7 +174,7 @@
         "d": "High in both cell lines"
       },
       "key": "c",
-      "hint": "Cells must get past the point where K stops them before L can catch them. Which line can do that?",
+      "hint": "Where does each compound act, and does that differ between the lines?",
       "explanation": "Normal cells given K stop in G₂, so few would reach mitosis, where L acts. Cells without T go past that point despite the damage and enter mitosis. There L would hold them, as it does when given alone (62%). The effect of two blocks depends on which one a cell meets first.",
       "sources": [
         "os_bio_10_3"
