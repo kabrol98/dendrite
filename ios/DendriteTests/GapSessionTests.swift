@@ -716,6 +716,21 @@ import UIKit
         #expect(try reply("You are right that the row grows.") == "You are right that the row grows.")
     }
 
+    /// Both real replies were refused because of "wait your turn".
+    @Test func aStatementAboutTurnsIsNoQuestion() async throws {
+        let (_, _, gaps) = try await weak()
+        let prompt = GapPrompt(material: try #require(gaps.material("enzymes")), style: .studyPartner)
+        func reply(_ text: String) throws -> String { try prompt.reply(String(decoding: MockProvider.json(["reply": text]), as: UTF8.self)) }
+        for text in [
+            "You’re right that you can learn to wait your turn even when nobody writes it in the lesson plan. In this example, cooperation is the hidden lesson because you pick it up through daily classroom routines. Biology is part of the planned curriculum.",
+            "You’re right that you can learn to wait your turn even when nobody writes it in the lesson plan. The lesson you didn’t name is cooperation. It’s hidden because you pick it up through daily classroom routines.",
+        ] { #expect(try reply(text) == text) }
+        for text in [
+            "Your turn.", "That is right. Your turn: name the next number.", "That is right. Now it’s your turn.", "That is right, and now it's your turn to count.", "That is right. Now your turn.",
+            "That is right. Okay, your turn!", "That is right — your turn.", "That is right. Next, it is your turn.", "That is right. Tell me why.", "That is right. Now explain it in your own words.",
+        ] { #expect(throws: GapFault.self, "\(text)") { try reply(text) } }
+    }
+
     @Test func oneBadReplyIsAskedForAgainQuietly() async throws {
         let (_, _, gaps) = try await weak()
         tutor.script = [.text("nonsense")]
