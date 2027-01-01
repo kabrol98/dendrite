@@ -11,7 +11,7 @@ extension TopicStrength {
         case .strong: "Strong"
         }
     }
-    fileprivate var color: Color {
+    var color: Color {
         switch self {
         case .notEnough: .canvas
         case .needsWork: .apricot
@@ -24,6 +24,8 @@ extension TopicStrength {
 /// The first card in Progress: what to work on, and the way to every topic.
 struct TopicStrengthCard: View {
     let model: TopicStrengthModel
+    let gaps: GapModel
+    let guided: GuidedLessonShelf
     @State private var showsAll = false
     private static let limit = 4
 
@@ -34,10 +36,15 @@ struct TopicStrengthCard: View {
                 Text("Topics to work on").font(.display(25)).accessibilityAddTraits(.isHeader)
                 Text("From answers you gave without help, and mistakes you logged from practice exams.").foregroundStyle(Color.quiet)
                 RewatchNotice(model: model)
+                // Otherwise its own row below continues it.
+                if let open = gaps.open, !overview.toWorkOn.prefix(Self.limit).contains(where: { $0.id == open.topicID }) {
+                    GapContinue(gaps: gaps, guided: guided, session: open)
+                    Color.line.frame(height: 1)
+                }
                 if overview.toWorkOn.isEmpty { Text(Self.empty(overview)).accessibilityIdentifier("no-topics-to-work-on") }
                 BlockedNote(overview: overview, rows: Array(overview.toWorkOn.prefix(Self.limit)))
                 ForEach(overview.toWorkOn.prefix(Self.limit)) { row in
-                    TopicStrengthRow(model: model, row: row, openSession: overview.openSession)
+                    TopicStrengthRow(model: model, gaps: gaps, guided: guided, row: row, openSession: overview.openSession)
                     Color.line.frame(height: 1)
                 }
                 if !overview.toWorkOn.isEmpty, overview.waiting > 0 {
@@ -105,17 +112,27 @@ private struct BlockedNote: View {
 /// One topic: its label, what that rests on, and a way to practice it.
 struct TopicStrengthRow: View {
     let model: TopicStrengthModel
+    /// `nil` in the full list, which has no way to start work on a gap.
+    var gaps: GapModel?
+    var guided: GuidedLessonShelf?
     let row: TopicStrengthModel.Row
     let openSession: String?
     /// In the full list: the ratings too, and beside each button that is off, why.
     var isFull = false
     @Environment(Navigation.self) private var navigation
 
+    private var offer: GapModel.Offer? { gaps?.offer(on: row.id) }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .center, spacing: 16) { text.frame(minWidth: 260, maxWidth: .infinity, alignment: .leading); button }
-                VStack(alignment: .leading, spacing: 10) { text; button }
+            if let gaps, let guided, let open = gaps.open, open.topicID == row.id {
+                GapContinue(gaps: gaps, guided: guided, session: open)
+            } else {
+                let offer = offer
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .center, spacing: 16) { text(offer).frame(minWidth: 260, maxWidth: .infinity, alignment: .leading); buttons(offer) }
+                    VStack(alignment: .leading, spacing: 10) { text(offer); buttons(offer) }
+                }
             }
             if let suggestion = row.rewatch ?? row.clearing {
                 VStack(alignment: .leading, spacing: 10) {
@@ -138,14 +155,13 @@ struct TopicStrengthRow: View {
         .accessibilityElement(children: .contain)
     }
 
-    private var text: some View {
+    private func text(_ offer: GapModel.Offer?) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Flow {
                 Text(row.name).font(.body.weight(.semibold))
-                Text(row.standing.strength.title).font(.footnote.weight(.semibold)).padding(.horizontal, 10).padding(.vertical, 3)
-                    .background(row.standing.strength.color, in: .capsule)
+                StrengthLabel(strength: row.standing.strength)
             }
-            ForEach(row.details, id: \.self) { Text($0).font(.subheadline).foregroundStyle(Color.quiet) }
+            ForEach(offer.map { [$0.evidence, $0.exam].compactMap { $0 } } ?? row.details, id: \.self) { Text($0).font(.subheadline).foregroundStyle(Color.quiet) }
             if isFull, let ratings = row.ratings { Text(ratings).font(.subheadline).foregroundStyle(Color.quiet) }
             if case .nothing(let reason) = row.practice, ![.strong, .rightSoFar].contains(row.standing.strength) { Text(reason).font(.subheadline).foregroundStyle(Color.quiet) }
             if isFull, row.practice == .blocked, let openSession {
@@ -156,9 +172,16 @@ struct TopicStrengthRow: View {
         .accessibilityElement(children: .combine)
     }
 
-    @ViewBuilder private var button: some View {
+    private func buttons(_ offer: GapModel.Offer?) -> some View {
+        HStack(spacing: 10) {
+            if let offer { Button(offer.start) { navigation.open(offer) }.buttonStyle(.quiet).fixedSize().accessibilityLabel("\(offer.start): \(row.name)") }
+            if offer?.kind != .check { button(offer) }
+        }
+    }
+
+    @ViewBuilder private func button(_ offer: GapModel.Offer?) -> some View {
         if let title = row.practice.title {
-            Button(title) { model.practice(row, navigation) }.buttonStyle(.quiet).fixedSize().disabled(row.practice == .blocked)
+            Button(offer != nil && [.questions, .blocked].contains(row.practice) ? "Just practice" : title) { model.practice(row, navigation) }.buttonStyle(.quiet).fixedSize().disabled(row.practice == .blocked)
                 .accessibilityLabel("\(title): \(row.name)")
                 .accessibilityHint(row.practice == .blocked ? openSession.map { "Finish your session on \($0) first" } ?? "" : "")
         }

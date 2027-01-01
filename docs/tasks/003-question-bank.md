@@ -10,7 +10,8 @@ Multiple-choice questions stored on the iPad and practiced in sessions on one to
 | Answers | Selecting an option does nothing until Check. The first checked answer counts and cannot be changed. |
 | Missed | A wrong answer, or a hint. It comes back on a later calendar day, not after a number of hours. |
 | Settled | Right without a hint. It does not come back, except for the checks below. |
-| Checks | In each topic, the first 2 questions answered right the first time come back once, after 7 days. Right again settles them; anything else is a miss. This shows whether a topic holds up on a second day. |
+| Checks | In each topic, the first 2 questions answered right the first time come back once, after 7 days. Right again settles them; anything else is a miss. This shows whether a topic holds up on a second day. Every new question she gets right while [working on a gap](../learning.md#working-on-a-gap) gets this check too. |
+| Gone over | A question she went over while working on a gap waits until the next day. |
 | New or review | An answer is new only if the question was never used before. The report counts the two separately. |
 | Order | Up to 2 of every 5 questions are reviews: misses first, then checks, the oldest of each first. The rest are new. A question appears once per session. |
 | Review all | Asks every due question, whatever its topic, in the same order. It has no time limit and nothing new. Each answer counts for its question's own topic. |
@@ -18,7 +19,7 @@ Multiple-choice questions stored on the iPad and practiced in sessions on one to
 | Left open overnight | A session never repeats a question. If nothing is left but one it asked on an earlier day is due again, it ends with its report, so a new review can ask it. |
 | Time | Counts only while the session is on screen with no sheet over it, by a clock that changes to the iPad's date do not affect. After it runs out, the question on screen can still be finished. |
 | Looks wrong | Hides the question everywhere and leaves it out of every result until it is brought back. Undo in the notice returns to it. |
-| Ask the tutor | Offered beside an answered question and in the report, never before an answer. It opens over the session, which pauses. Nothing is sent until the student sends a message. The conversation is saved for that question in that session. |
+| Ask the tutor | Offered beside an answered question and in the report, never before an answer. It opens over the session, which pauses. Nothing is sent until the student sends a message. The conversation is saved for that question in that session. Working on a gap has [its own rules](../tutor.md#working-on-a-gap). |
 | Next step | One of five, chosen from the answers in `SessionReport.nextStep`. |
 
 An open session is saved at every step, including an opened hint, and continues after a relaunch on the question she was on. Whether an answer was right is worked out from the question's key each time, so correcting a key corrects old results.
@@ -35,7 +36,7 @@ A row this version cannot read is left out of sessions but stays in the file, an
 
 A review across topics is an ordinary row in `bank_sessions`, with `review.all` in place of a topic ID (`PracticeSession.allTopics`). It needs no migration. The version just before this one keeps the answers and offers any question left unanswered, but adds no more.
 
-`topic_id` is a syllabus ID with no link to `topics`, which holds the topics the student edits. For the same reason session answers are not in `study_events`, so the tutor’s notes do not include them yet. [Prep goals](../learning.md#goals-before-a-practice-exam) read them from the bank. The tutor gets one answer when the student asks about that question. Progress reads them all for [topic labels](../learning.md#stronger-and-weaker-topics).
+`topic_id` is a syllabus ID with no link to `topics`, which holds the topics the student edits. For the same reason session answers are not in `study_events`, so the tutor’s notes do not include them yet. [Prep goals](../learning.md#goals-before-a-practice-exam) read them from the bank. The tutor gets one answer when the student asks about that question, and the missed ones on one topic when she shares them to work on a gap. Progress reads them all for [topic labels](../learning.md#stronger-and-weaker-topics).
 
 `bank_questions.origin` is `starter` or `generated`. [Question top-ups](007-question-top-ups.md) write `generated`. Updating the shipped files never touches those rows.
 

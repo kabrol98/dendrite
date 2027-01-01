@@ -1,7 +1,7 @@
 import PencilKit
 import SwiftUI
 
-/// A dotted scratchpad for Apple Pencil or touch. Ink is saved on this iPad under `key` and never sent anywhere.
+/// A dotted scratchpad for Apple Pencil or touch. Ink is saved on this iPad under `key`. Only `DrawingChecker` ever sends any, when the student asks.
 struct InkPad: View {
     let study: StudyModel
     let key: String

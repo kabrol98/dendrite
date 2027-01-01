@@ -118,7 +118,7 @@ struct ProfileSheet: View {
                             Button("Erase everything", role: .destructive) { study.eraseEverything() }
                         } message: { Text(EraseWarning.text) }
                 } header: { Text("Help and data") } footer: {
-                    Text("Dendrite \(AppInfo.version). Study data stays on this iPad and in its backups, unless you share your progress or save a backup somewhere else. The log holds no messages, names or sign-in codes. Deleting the app erases your history, so save a backup first.")
+                    Text("Dendrite \(AppInfo.version). Study data stays on this iPad and in its backups, except what you send to ChatGPT, share yourself or back up somewhere else. The log holds no messages, names or sign-in codes. Deleting the app erases your history, so save a backup first.")
                 }
             }
             // Disconnecting puts the sign-in button where Disconnect was.
@@ -165,7 +165,7 @@ struct ProfileSheet: View {
                 Button("Disconnect", role: .destructive) { account.disconnect() }.disabled(!isIdle)
             }
         } header: { Text(account.mode == .mock ? "Connection (demo)" : "Connection") } footer: {
-            Text(ConnectionControls.note)
+            Text(ConnectionControls.note + " Working on your gaps sends what you missed only after you tap Share and start. In other chats, what’s sent is listed under the text field.")
         }
     }
 }
@@ -199,7 +199,7 @@ struct TeachingStylePicker: View {
 
 /// Whether ChatGPT is connected, and the button to connect it. Nothing starts without a tap.
 struct ConnectionControls: View {
-    static let note = "Questions to your tutor use your ChatGPT plan and its limits. Dendrite never turns on paid use. Dendrite is not made or endorsed by OpenAI."
+    static let note = "Questions to your tutor and checks of a drawing use your ChatGPT plan and its limits. A check sends only that drawing and its card. Dendrite never turns on paid use. Dendrite is not made or endorsed by OpenAI."
     let account: AppModel
 
     var body: some View {

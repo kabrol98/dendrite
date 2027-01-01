@@ -1,8 +1,8 @@
 # Dendrite for iPad
 
-The native SwiftUI app. iPadOS 17 or later, iPad only, Swift 6. Built with Xcode 27.3. Its only third-party package is GRDB, through [DendriteCore](../Packages/DendriteCore). It works offline except for questions to the tutor, which use the student's ChatGPT plan.
+The native SwiftUI app. iPadOS 17 or later, iPad only, Swift 6. Built with Xcode 27.3. Its only third-party package is GRDB, through [DendriteCore](../Packages/DendriteCore). It works offline except for questions to the tutor and checks of a drawing, which use the student's ChatGPT plan.
 
-Every build connects to the student's real ChatGPT account. Each request follows a button tap, except [question top-ups](../docs/tasks/007-question-top-ups.md), which run by themselves once the student turns them on. A generation is never retried.
+Every build connects to the student's real ChatGPT account. Each request follows a button tap, except [question top-ups](../docs/tasks/007-question-top-ups.md), which run by themselves once the student turns them on. A request is never repeated by itself, with one exception: while [working on a gap](../docs/tutor.md#working-on-a-gap), a reply the app can't use is asked for once more.
 
 To work on the app without an account, launch a Debug build with the argument `-demo` (Xcode: Product → Scheme → Edit Scheme → Arguments). It uses a fake provider inside the app, labeled "demo", and made-up questions for study sessions, with the real sign-in sheet, loopback listener, ID token checks and Keychain. The two use separate Keychain items. Release builds do not contain the fake.
 
@@ -40,6 +40,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/BackupModel` | Saving a backup, and checking one before a restore |
 | `Study/RecallPlan` | What today's review offers, the forecast and their wording. The one source for every count |
 | `Study/RecallSession` | Answering cards, in the daily review or [on one topic](../docs/learning.md#sessions-on-one-topic) |
+| `Study/DrawingChecker` | [Sends one drawing to be checked](../docs/learning.md#checking-a-drawing-with-chatgpt). The prompt and the reading of the reply are `DrawingCheck` in the core package |
 | `Study/TopicCatalog` | Topics to pick in Recall and Tutor, their search, and the ones used last |
 | `Study/TopicMap` | Correcting topic connections, and what the tutor can use |
 | `Study/ReviewReason` | Why a card is showing, and the reviews coming up |
@@ -58,6 +59,9 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/TopUpLedger` | The switch and the limits, in a file outside the study data |
 | `Study/TopicStrengthModel` | [Stronger and weaker topics, and videos to rewatch](../docs/learning.md#stronger-and-weaker-topics) |
 | `Study/ProgressShare` | [The two files the student can share](#sharing-progress), built field by field |
+| `Study/GapModel` | [Which topic to work on](../docs/learning.md#working-on-a-gap), and the open session on it |
+| `Study/GapSession`, `Study/GapMaterial` | The steps of that session, and what was missed |
+| `Study/GapPrompt` | [Its requests, and the checks on each reply](../docs/tutor.md#working-on-a-gap) |
 | `Study/TodayStep` | [The one thing Today suggests](../docs/learning.md#what-today-suggests), and the question after a practice exam |
 | `Study/PracticeChoices` | The order of topics on the session page, and its search |
 | `Study/PracticeModel`, `Study/StarterBank` | [Study sessions on the question bank](../docs/tasks/003-question-bank.md). Hidden while no questions ship |
@@ -70,7 +74,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `SignIn/DiagnosticLog`, `Failure` | Copyable log and error text |
 | `SignIn/MockProvider` | Fake provider for tests and `-demo` |
 
-The amino acid and functional group decks with their drawings, and the [equations and pathways](../docs/tasks/008-equations-pathways.md), are bundled from [`curriculum/`](../curriculum). So are the topic names, the [starter questions](../curriculum/questions.md), the [fact cards](../curriculum/cards/README.md) and the [guided lessons](../curriculum/lessons_guide.md). The lessons stay in their own folder in the app, because one shares its file name with the amino acid deck. To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
+The amino acid and functional group decks with their drawings, and the [equations and pathways](../docs/tasks/008-equations-pathways.md), are bundled from [`curriculum/`](../curriculum). So are the topic names, the [starter questions](../curriculum/questions.md), the [fact cards](../curriculum/cards/README.md), the idea tags and the [guided lessons](../curriculum/lessons_guide.md). The lessons stay in their own folder in the app, because one shares its file name with the amino acid deck. To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
 
 Topic search is `Syllabus.search` in the core package. The words it knows besides topic names, such as "Krebs cycle" or "blood sugar", are in [`curriculum/search_words.json`](../curriculum/search_words.json): `topics` has each topic's own words, `courses` those of a whole exam discipline, and `shared` lists the words that are meant to be on several broad topics. An exact match always comes before a loose one, and a word of 5 letters or more may have one typo. After a change, run `python3 fixtures/check_search_words.py` and the package tests, which try the searches in [`fixtures/topic_searches.json`](../fixtures/topic_searches.json). Screens that list only broad topics pass `broadOnly: true`. **Browse cards** shows the cards of the topics it finds after the cards that contain the words.
 
@@ -85,6 +89,7 @@ Every shortcut is listed in the **Study** menu: hold Command on iPadOS 17 and 18
 | Question, guided lesson | 1-4 or A-D choose, Return checks, then Return or Space goes on. Escape stops |
 | Recall card | Return types or checks an answer, or shows one that isn't typed. 1-3 rate it. Return or Space goes on. Escape leaves the field, then stops |
 | Putting steps in order | 1-9 pick a step, up and down arrows move it, Return checks |
+| Work on your gaps | 1-3 send a quick reply, Command-Return sends what is typed, Return does the main button. Escape stops a reply, then closes. Questions work as above |
 | Older lesson | 1-4 or A-D answer, Return goes on |
 | Today, a topic, a report | Return does the main button |
 | Tutor chat | Tab goes to the text, Command-Return sends or stops, Escape stops |
@@ -96,6 +101,7 @@ A page passes its keys to `.keys(_:shown:)`, and `Keys.press` decides whether a 
 - While she types in a field, a key without Command belongs to the field. Escape only leaves the field.
 - A held key counts once, and a key does nothing until the page has been there for a moment. So nothing she hasn't read is passed by holding Return. Two presses of one key within 0.7 seconds count as one.
 - A page under a sheet or an alert gets no keys.
+- Nothing that first sends her data has a key: not **Share and start**, and not **Check my drawing** or its question.
 - Nothing that deletes, hides or confirms the exam date has a key, nor do **Show answer** on a typed card, which counts as a miss, and **I was right**.
 
 ## Feature tour
@@ -131,18 +137,21 @@ Left out: tutor chats, drawings, what she typed as answers, topic titles she mad
 
 Study history, settings, drafts, ink and conversations are in one SQLite file in the app's Application Support folder. They are included in the iPad's own backups. Deleting the app erases them. **Erase all study data** clears them and keeps the ChatGPT connection.
 
-Profile → **Back up and restore** saves all of it to one unencrypted `.dendritebackup` file, a compact SQLite copy without the Keychain, UserDefaults or the log. To leave conversations out, change `StudyBackup.includesConversations`. Restoring checks and migrates a private copy of the chosen file, asks, then replaces everything in one transaction. It never merges. A file that is damaged, over 200 MB or from a newer app version is refused, and any failure leaves the data unchanged. A migration that adds a table or column must also add it to `Schema.contents`.
+Profile → **Back up and restore** saves all of it to one unencrypted `.dendritebackup` file, a compact SQLite copy without the Keychain, UserDefaults or the log. To leave conversations out, change `StudyBackup.includesConversations`. That doesn't cover an open session on a gap, which is a setting. Restoring checks and migrates a private copy of the chosen file, asks, then replaces everything in one transaction. It never merges. A file that is damaged, over 200 MB or from a newer app version is refused, and any failure leaves the data unchanged. A migration that adds a table or column must also add it to `Schema.contents`.
 
 Practice exams and their goals are one setting, `exam.plan`, with a version number. What a goal is about is the text in `place` (`GoalPlace`). A version that does not know one keeps the goal but cannot count or open it. For a suggested goal, `isTicked` means it was finished once, so it stays finished, unless `isLowered` says it was finished with fewer than it first asked for. The app ships with none. The MCAT date is separate, in the preferences. A plan that is damaged or from a newer version is left as it is until the student chooses to start a new one. Logged mistakes are in their own tables (`v6-exam-mistakes`), so they outlast the plan. The exams she chose not to log are the setting `today.examLogDismissed`. Unfinished entries are the setting `mistake.drafts`, so backups hold them, like the tutor's drafts.
 
 The place in each unfinished guided lesson is the setting `lessons.open`.
 
 Notes on marked items, for sharing, are the setting `share.notes`. Backups hold them too.
+Work on a gap is settings too: the open session with its conversation (`gaps.open`), what she is typing (`gaps.draft`, `gaps.sideDraft`), topics put off or finished today (`gaps.notToday`, `gaps.finished`), and when she went over each question or card (`gaps.discussed`). Its answers are ordinary session answers.
 
 The Keychain holds the tokens, granted scopes, host ID, issued client ID and account subject. Items are device-only and do not sync. The email and name claims are not stored separately, but the retained ID token contains them. **Disconnect** removes the tokens and keeps the identifiers, so the next sign-in reuses the registration. iPadOS may keep Keychain items after the app is deleted, so disconnect first.
 
 The switch and limits for question top-ups are in a separate file, `TopUps/topups.json`, that no backup includes. Restoring leaves it alone, and erasing or signing out only turns the switch off.
 
-A question top-up sends the topic, Dendrite's own cards on it and prompts already in the bank, then the new questions to be checked. A question in one of the two lessons with a chat sends the conversation, the lesson's subject, the tutor's name and style, any attached screenshot and up to three notes from the study history. Those notes leave out answers in guided lessons, which send nothing themselves. From a study session it sends the practice question, its topic, options, answer and explanation, the student's answer and whether they used a hint instead of the notes. A topic chat sends only the topic's name, its conversation, the tutor's name and style, and any attached screenshot. Ink is never sent.
+A question top-up sends the topic, Dendrite's own cards on it and prompts already in the bank, then the new questions to be checked. A question in one of the two lessons with a chat sends the conversation, the lesson's subject, the tutor's name and style, any attached screenshot and up to three notes from the study history. Those notes leave out answers in guided lessons, which send nothing themselves. From a study session it sends the practice question, its topic, options, answer and explanation, the student's answer and whether they used a hint instead of the notes. A topic chat sends only the topic's name, its conversation, the tutor's name and style, and any attached screenshot. Working on a gap sends [what its start page lists](../docs/tutor.md#working-on-a-gap), after Share and start.
+
+**Check my drawing** sends a picture of that one drawing, what the card asked, and Dendrite's own answer: its name, structure and rule. Nothing else goes with it, and the first time the app says so and asks. It goes to `gpt-6.1-terra`, or to the tutor's model if that isn't offered. That she agreed is the setting `drawing.checkConsent`. No other ink is ever sent.
 
 The log takes only fixed text, numbers, and codes whose shape was checked. An unfamiliar provider code can therefore show as `unrecognized`.

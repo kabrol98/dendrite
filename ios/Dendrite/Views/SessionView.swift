@@ -30,7 +30,7 @@ struct SessionView: View {
                 .onChange(of: model.attempt) { scroll.scrollTo("card", anchor: .top) }
             }
             // Next, ratings and the next card's buttons take the place of what was tapped.
-            .ignoresTapsAtFirst(model.attempt).ignoresTapsAtFirst(model.result).ignoresTapsAtFirst(model.isRevealed).ignoresTapsAtFirst(model.notice)
+            .ignoresTapsAtFirst(model.attempt).ignoresTapsAtFirst(model.result).ignoresTapsAtFirst(model.isRevealed).ignoresTapsAtFirst(model.drawingCheck).ignoresTapsAtFirst(model.notice)
         }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { room = $0 }
         .onAppear {
@@ -66,7 +66,8 @@ extension RecallSession {
         guard let card else { return [] }
         let actions = actions
         if isRevealed { return zip("123", actions).map { number, action in KeyAction(title: action.title, key: KeyEquivalent(number), run: action.run) } }
-        guard let first = actions.first else { return [] }
+        // Sending a drawing is always a tap. Return would be expected to do that, so it doesn't show the example instead.
+        guard !offersCheck || result != nil, let first = actions.first else { return [] }
         if result != nil || !card.isTyped { return KeyAction.go(first.title, first.run) }
         if first.isEnabled { return KeyAction.go(first.title, space: false, first.run) }
         return card.exercise == .order ? [] : KeyAction.go("Type your answer", space: false, type)

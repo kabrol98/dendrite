@@ -6,6 +6,7 @@ struct GuidedLessonPage: View {
     let model: GuidedLessonModel
     let topic: String
     let session: RecallSession
+    let gaps: GapModel
     @Environment(Navigation.self) private var navigation
     @Environment(\.dynamicTypeSize) private var type
     @Environment(\.horizontalSizeClass) private var width
@@ -32,7 +33,7 @@ struct GuidedLessonPage: View {
             ScrollViewReader { scroll in
                 Page {
                     if isCramped { header.padding(.horizontal, width == .compact ? -18 : -40) }
-                    Group { if model.isOver { GuidedLessonEnd(model: model, topic: topic, session: session, isWide: isWide) } else { question } }
+                    Group { if model.isOver { GuidedLessonEnd(model: model, topic: topic, session: session, gaps: gaps, isWide: isWide) } else { question } }
                         .id(Part.top).accessibilityFocused($focus, equals: .top)
                     if isCramped, !model.isOver { buttons }
                 }
@@ -49,6 +50,7 @@ struct GuidedLessonPage: View {
         .onGeometryChange(for: CGSize.self) { $0.size } action: { room = $0 }
         .onDisappear { model.leave() }
         .keys(model.questionKeys + [.escape("Close") { navigation.back() }], shown: Moment(model))
+        .onChange(of: model.isOver) { _, isOver in if isOver { gaps.lessonFinished(on: model.lesson.topicID) } }
     }
 
     private var header: some View {
@@ -259,6 +261,7 @@ private struct GuidedLessonEnd: View {
     let model: GuidedLessonModel
     let topic: String
     let session: RecallSession
+    let gaps: GapModel
     let isWide: Bool
     @Environment(Navigation.self) private var navigation
     @State private var showsSources = false
@@ -266,7 +269,7 @@ private struct GuidedLessonEnd: View {
     var body: some View {
         Group { if isWide { ColumnLayout(ratio: 1.1, spacing: 22) { result; summary } } else { VStack(spacing: 22) { result; summary } } }
             .ignoresTapsAtFirst(true)
-            .keys(model.cards.isEmpty ? KeyAction.go("Done") { navigation.back() } : KeyAction.go("Start cards", startCards))
+            .keys(keys)
     }
 
     private var result: some View {
@@ -274,6 +277,12 @@ private struct GuidedLessonEnd: View {
         return VStack(alignment: .leading, spacing: 20) {
             Text("You’ve finished the lesson").font(.display(34, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
             Text("\(Text("\(model.right) of \(model.lesson.transfer.count) right on your own.").bold()) \(counting)")
+            if let count = newQuestions {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 15) { about("\(TopicCatalog.items(count, "new question"))", "On your own. Dendrite grades \(count == 1 ? "it" : "them").", "list.bullet", .mint); Spacer(minLength: 0); tryThem(count).fixedSize() }
+                    VStack(alignment: .leading, spacing: 14) { about("\(TopicCatalog.items(count, "new question"))", "On your own. Dendrite grades \(count == 1 ? "it" : "them").", "list.bullet", .mint); tryThem(count) }
+                }
+            }
             if !cards.isEmpty {
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 15) { about(cards.count); Spacer(minLength: 0); start.fixedSize() }
@@ -299,19 +308,36 @@ private struct GuidedLessonEnd: View {
         }
     }
 
-    private func about(_ count: Int) -> some View {
+    /// She came here from work on her gaps, which goes on with new questions.
+    private var newQuestions: Int? {
+        guard let open = gaps.open, open.topicID == model.lesson.topicID, open.place.way == .lesson, open.place.step == .questions else { return nil }
+        return open.run.flatMap { $0.ids.isEmpty ? nil : $0.ids.count }
+    }
+
+    private var keys: [KeyAction] {
+        if let count = newQuestions { return KeyAction.go(tryTitle(count)) { navigation.startGap() } }
+        return model.cards.isEmpty ? KeyAction.go("Done") { navigation.back() } : KeyAction.go("Start cards", startCards)
+    }
+
+    private func tryTitle(_ count: Int) -> String { count == 1 ? "Try it" : "Try them" }
+    private func tryThem(_ count: Int) -> some View { Button(tryTitle(count)) { navigation.startGap() }.buttonStyle(.primary) }
+
+    private func about(_ count: Int) -> some View { about("Its \(TopicCatalog.items(count, "card"))", "They join your daily review.", "rectangle.on.rectangle", .apricot) }
+
+    private func about(_ title: String, _ detail: String, _ icon: String, _ color: Color) -> some View {
         HStack(spacing: 15) {
-            IconTile(icon: "rectangle.on.rectangle", color: .apricot)
+            IconTile(icon: icon, color: color)
             VStack(alignment: .leading, spacing: 3) {
-                Text("Its \(TopicCatalog.items(count, "card"))").font(.body.weight(.semibold))
-                Text("They join your daily review.").font(.subheadline).foregroundStyle(Color.quiet)
+                Text(title).font(.body.weight(.semibold))
+                Text(detail).font(.subheadline).foregroundStyle(Color.quiet)
             }
         }
         .accessibilityElement(children: .combine)
     }
 
-    private var start: some View {
-        Button("Start cards", action: startCards).buttonStyle(.primary)
+    @ViewBuilder private var start: some View {
+        let button = Button("Start cards", action: startCards)
+        if newQuestions == nil { button.buttonStyle(.primary) } else { button.buttonStyle(.quiet) }
     }
 
     private func startCards() {

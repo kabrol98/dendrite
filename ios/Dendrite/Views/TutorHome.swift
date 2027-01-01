@@ -85,6 +85,7 @@ struct GuidedLessonRow: View {
 /// The tutor on one topic.
 struct TutorTopicPage: View {
     let study: StudyModel
+    let gaps: GapModel
     let account: AppModel
     let chat: TopicChat
     let catalog: TopicCatalog
@@ -98,6 +99,7 @@ struct TutorTopicPage: View {
         ScrollViewReader { scroll in
             Page {
                 PageTitle(title: chat.topic)
+                GapTopicCard(gaps: gaps, guided: guided, topicID: chat.topicID)
                 let lessons = lessons.filter { TopicLessons.on(chat.topicID).contains($0.lesson) }, guided = [guided.lesson(on: chat.topicID)].compactMap { $0 }
                 LessonsCard(title: lessons.count + guided.count == 1 ? "Lesson" : "Lessons", shelf: self.guided, guided: guided, lessons: lessons)
                 Columns {

@@ -28,7 +28,25 @@ Today shows one main suggestion. It is the first of these that applies, worked o
 7. **What follows that lesson** (`LessonNextStep`): questions on its topic, or else the operon lesson.
 8. **Any topic with new questions**, or else Recall, to pick a topic.
 
-Today's review has its own card below when it isn't the suggestion. The other ways in are short rows: recall, questions or the tutor for one topic, and the topics used last, with the latest [guided lesson](#guided-lessons) still open. The lessons in points 4, 6 and 7 are the two older ones on gene regulation.
+Today's review has its own card below when it isn't the suggestion. Under it is [one topic to work on](#working-on-a-gap), or the work in progress. The other ways in are short rows: recall, questions or the tutor for one topic, and the topics used last, with the latest [guided lesson](#guided-lessons) still open. The lessons in points 4, 6 and 7 are the two older ones on gene regulation.
+
+## Working on a gap
+
+One weak topic at a time: find the mix-up, fix it, then answer new questions without help. The app picks the topic, runs the steps, grades and sets the label. [The tutor](tutor.md#working-on-a-gap) only writes the text of a step.
+
+**Which topic.** Today offers the topic with the lowest share right among those that need work and have something to go over and a question left. Without one, it offers a topic missed on a practice exam with too few answers for a label, and asks up to 3 new questions first. Progress and the topic's page in Tutor offer the same for any such topic. **Not today** hides it on Today until tomorrow. A topic finished today isn't offered again that day.
+
+**Ways.** With the tutor, with the topic's guided lesson, or going over what she missed alone. The last two work offline and signed out. She can leave the tutor for the last one at any step.
+
+**New questions.** Up to 3 that she has never used: first on the same idea as the one she missed, then on other ideas she missed, then any on the topic. Ideas come from `curriculum/ideas/`. Without tags, any question on the topic will do. Her first checked answer counts like any other.
+
+**What changes in her record:**
+
+- What she went over is held back until the next day, also in the daily review and its retries. Its due date stays. A right answer to it that day doesn't count, for the label or for the review. A lesson holds nothing back, because it doesn't show what she missed.
+- A new question she gets right comes back once after a week, to check that it stuck. This is on top of the topic's two checks.
+- The label moves only by [the usual rules](#working-out-a-label-by-hand). Talking with the tutor never changes it.
+
+**Saved** at every step, as the setting `gaps.open`, so it continues after a relaunch or a restored backup. Only one can be open, and none can start or ask questions while a study session is open. If a study session is waiting for an answer to something she is going over, the page says to finish that session first instead of showing the answer.
 
 ## Guided lessons
 
@@ -53,6 +71,25 @@ The student draws a side chain or a functional group, compares it with the refer
 | Missed it | After 3 other cards, then the next day; intervals start over |
 
 Progress shows the latest rating of each drawing and labels it as the student's own.
+
+### Checking a drawing with ChatGPT
+
+When the student is signed in and online, **Check my drawing** asks a ChatGPT model whether the drawing looks right. The example shows beside it at once.
+
+It uses `gpt-6.1-terra`. If the plan doesn't offer that, it uses the tutor's model, which may be slower. If that is a small one, such as `gpt-6-luna`, the app says checking isn't available and sends nothing.
+
+| The reply | What is preselected |
+|---|---|
+| Looks right | Got it |
+| Looks wrong, one difference in a side chain | Partly |
+| Looks wrong, more differences or a functional group | Missed it |
+| Can't tell, or an answer that contradicts itself or gives no reason | Nothing |
+
+- It is a suggestion. She confirms or changes it with one tap, and only her own rating is saved. The reply is never stored, scored or counted toward topic strength.
+- Each check is one tap and one request. It is stopped 20 seconds after the drawing is sent, or after 10 if it can't be sent, and never repeated or queued. She can rate or cancel at any moment. Without an answer, one line says why and she rates the drawing herself.
+- Rotated, mirrored, condensed or messy drawings are fine. Side chains are asked for at physiological pH, so their charge counts.
+- On 2026-12-31 the real prompt was run on 220 computer-made drawings it was not tuned on, two right and two wrong for each card. `gpt-6.1-terra` passed 3 of 110 wrong ones and rejected 1 of 110 right ones. `gpt-6-luna` passed 20 and rejected 14, so it is not used. No real handwriting was tested.
+- Its weak spot is carbons drawn as bare lines: it passed a phenylalanine without its CH₂ and a leucine one carbon short.
 
 Any other self-rated card must use the same rule: `SelfGrade.outcome` in DendriteCore, with `ReviewQueue(reviews:)`. [Fact cards](tasks/004-fact-cards.md) do.
 
@@ -219,6 +256,7 @@ These don't count:
 - an answer after a hint, or after the answer was shown
 - a skip, or a rating the student gave, including "I was right"
 - fact cards that aren't in the reviews: skipped with "I know this already", or removed
+- an answer on the day she [went over that question or card](#working-on-a-gap) with the right answer in view, if it came after
 - anything hidden with "Looks wrong", and questions or cards that no longer ship
 
 An answer is marked by the question's current key. A question with corrected wording keeps its answers; one that asks something else has a new ID and starts empty.

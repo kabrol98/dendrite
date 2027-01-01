@@ -56,6 +56,11 @@ struct CardView: View {
             if case .molecule(let answer) = result { shownPart = answer.firstShown }
             answered()
         }
+        .alert(DrawingChecker.question, isPresented: $model.asksToSend) {
+            Button("Send and check") { model.agreeToSend() }
+            Button("Not now", role: .cancel) {}
+        } message: { Text(DrawingChecker.disclosure) }
+        .onChange(of: model.drawingCheck) { _, check in if let text = check?.spoken { AccessibilityNotification.Announcement(text).post() } }
         .onChange(of: model.isRevealed) { _, isRevealed in if isRevealed { answered() } }
         .onAppear { if case .molecule(let answer) = model.result { shownPart = answer.firstShown } }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidHideNotification)) { _ in if isAnswered { showAnswer() } }
@@ -308,15 +313,62 @@ struct CardView: View {
                 pad
                 if model.isRevealed { example.accessibilityFocused($readsResult).id("answer") }
             }
-            if model.isRevealed { rating } else { ActionButtons(actions: model.actions) }
+            if model.isRevealed {
+                if model.drawingCheck != nil { check }
+                rating
+            } else {
+                ActionButtons(actions: model.actions)
+                if model.offersCheck {
+                    Text("Check my drawing sends only this drawing and this card to ChatGPT.").font(.footnote).foregroundStyle(Color.quiet)
+                }
+            }
         }
     }
 
     @ViewBuilder private var pad: some View {
         if let key = model.inkKey {
             let attempt = model.attempt
-            InkPad(study: study, key: key, height: isWide ? 300 : 260, isCurrent: { model.attempt == attempt }, onInk: { model.padHasInk = $0 }).id(attempt)
+            InkPad(study: study, key: key, height: isWide ? 300 : 260, isCurrent: { model.attempt == attempt }, onInk: { if model.padHasInk != $0 { model.padHasInk = $0 } }).id(attempt)
+                // What was sent stays as it was, beside what was said about it.
+                .disabled(isChecked)
         }
+    }
+
+    private var isChecked: Bool {
+        switch model.drawingCheck {
+        case .checking, .done: true
+        case nil, .failed: false
+        }
+    }
+
+    /// What ChatGPT made of the drawing. Words say what the colors do.
+    @ViewBuilder private var check: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            switch model.drawingCheck {
+            case nil: EmptyView()
+            case .checking:
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text("Checking your drawing. You can rate it without waiting.")
+                    Button("Cancel") { model.stopChecking() }.frame(minWidth: 44, minHeight: 44).accessibilityLabel("Cancel the check")
+                }
+            case .failed(let line): Label(line, systemImage: "info.circle").foregroundStyle(Color.sideChain)
+            case .done(let reply):
+                switch reply.verdict {
+                case .right: Label("ChatGPT thinks this looks right.", systemImage: "checkmark.circle").font(.body.weight(.semibold)).foregroundStyle(Color.ring)
+                case .wrong:
+                    Label("ChatGPT sees a difference.", systemImage: "exclamationmark.circle").font(.body.weight(.semibold)).foregroundStyle(Color.sideChain)
+                    ForEach(reply.differences, id: \.self) { Text("• \(ChemicalText.typeset($0))") }
+                case .unclear: Label("ChatGPT can’t tell from this drawing. Compare it with the example.", systemImage: "questionmark.circle").foregroundStyle(Color.sideChain)
+                }
+                if let suggestion = reply.suggestion {
+                    Text("It suggests “\(suggestion.title)”. It can be wrong, so compare the two and choose.").font(.subheadline)
+                }
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        // Combining would hide Cancel.
+        .accessibilityElement(children: model.drawingCheck == .checking ? .contain : .combine).accessibilityIdentifier("drawing-check")
     }
 
     @ViewBuilder private var example: some View {
@@ -324,6 +376,22 @@ struct CardView: View {
         case .sideChain(let acid): AnswerCard(aminoAcid: acid, showsStructure: true, note: study.deck.contrast(for: acid.id))
         case .groupDrawing(let group): GroupCard(group: group, showsStructure: true)
         default: EmptyView()
+        }
+    }
+}
+
+private extension DrawingChecker.State {
+    /// For VoiceOver, when an answer arrives.
+    var spoken: String? {
+        switch self {
+        case .checking: nil
+        case .failed(let line): line
+        case .done(let reply):
+            switch reply.verdict {
+            case .right: "ChatGPT thinks this looks right."
+            case .wrong: "ChatGPT sees a difference. " + reply.differences.joined(separator: " ")
+            case .unclear: "ChatGPT can’t tell from this drawing."
+            }
         }
     }
 }
