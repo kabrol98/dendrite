@@ -179,7 +179,7 @@
       },
       "key": "d",
       "hint": "Look at what happened in the group for which the tone signaled nothing.",
-      "explanation": "Freezing rose to 70% in the paired group, which looks like classical conditioning. But it rose to 68% in the unpaired group, for which the tone said nothing about when a blast would come. Learning a link between tone and blast can't explain that. What the groups shared was the blasts, which seem to have made the voles jumpy. Repeating the tone without blasts lowered freezing in blocks 1 to 4.",
+      "explanation": "Freezing rose to 70% in the paired group, which looks like classical conditioning. But it rose to 68% in the unpaired group, for which the tone said nothing about when a blast would come. A tone that reliably comes before a blast usually produces much more freezing than an unrelated one. What both groups shared was the blasts, which seem to have made the voles jumpy. The results show little sign of an extra effect of pairing, though they can't rule out a small one.",
       "sources": [
         "os_psy_6_2",
         "os_psy_2_3"
@@ -199,7 +199,7 @@
       },
       "key": "a",
       "hint": "Compare the two sounds with each other, and then with voles that had never had a blast.",
-      "explanation": "The voles froze about as much to the hiss, which is nothing like the training tone, as to the nearby 5 kHz tone, 51% and 52%. Both are well above the 30% seen in voles that had never had a blast. In stimulus generalization, a learned response is stronger for sounds that are more like the original, so 5 kHz should have stood out.",
+      "explanation": "The voles froze about as much to the hiss, which is nothing like the training tone, as to the nearby 5 kHz tone, 51% and 52%. Both are well above the 30% seen in voles that had never had a blast. In stimulus generalization, a learned response is usually stronger for sounds that are more like the original, so 5 kHz should have stood out.",
       "sources": [
         "os_psy_6_2"
       ]
@@ -218,7 +218,7 @@
       },
       "key": "c",
       "hint": "What is the last value for each group before the break?",
-      "explanation": "Spontaneous recovery is the return of a faded response after a rest. Both groups were at 7% in block 12, and after two weeks they were at 8% and 7%, so nothing had come back. Recovery is common after a conditioned response has been extinguished, which makes the paired group a tempting choice. But this response doesn't look like a conditioned one in the first place.",
+      "explanation": "Spontaneous recovery is the return of a faded response after a rest. Both groups were at 7% in block 12, and after two weeks they were at 8% and 7%, so nothing had come back. Recovery is common after extinction, which makes the paired group a tempting choice. It is common after habituation too, so a drop that lasts like this one is unusual.",
       "sources": [
         "os_psy_6_2"
       ]
@@ -226,18 +226,18 @@
     {
       "id": "ps.p.voles_and_the_tone.q4",
       "topic": "habituation",
-      "subtopic": "Habituation and extinction",
+      "subtopic": "Dishabituation",
       "needs_passage": false,
-      "prompt": "An animal freezes when it first hears a harmless tone and freezes less each time the tone is repeated. Nothing has ever followed the tone. Which process is this?",
+      "prompt": "A kitten no longer looks up at a phone that buzzes every few minutes. A tray crashes to the floor. At the next buzz, the kitten looks up again. What is the return of this response called?",
       "options": {
-        "a": "Acquisition, because the animal has linked the tone with being safe",
-        "b": "Habituation, because the response to a repeated stimulus has faded",
-        "c": "Extinction, because the response to an unpaired stimulus has faded",
-        "d": "Discrimination, because the tone has been told apart from real threats"
+        "a": "Extinction",
+        "b": "Dishabituation",
+        "c": "Spontaneous recovery",
+        "d": "Generalization"
       },
       "key": "b",
-      "hint": "Had the animal learned to freeze at the tone, or did it do so from the start?",
-      "explanation": "The animal froze without any training and then responded less to a repeated stimulus that had no consequence. That is habituation. Extinction is the loss of a response that had been learned through pairing, and no pairing had taken place here.",
+      "hint": "What happened just before the response came back?",
+      "explanation": "The response to the buzz had faded through habituation. A different stimulus then restored it, which is dishabituation. Spontaneous recovery is a return after a rest, with no new event. Generalization is responding to a stimulus because it is like a familiar one, but here the response was to the old buzz itself. Extinction is the fading of a learned response.",
       "sources": [
         "os_bio_45_7",
         "os_psy_6_2"

@@ -25,11 +25,11 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Sociologists studied two secondary schools in the same city that respond differently when a student first breaks a rule, for example by skipping class or writing on a wall. At the first school, the student attends a formal hearing, and their name goes on a list that all staff receive. At the second school, a teacher speaks with the student in private, and no list is kept. The sociologists followed 300 students at each school for two years after a first recorded offense. Before the study, the two schools had had similar numbers of offenses."
+      "text": "Sociologists studied two secondary schools in the same city that respond differently when a student first breaks a rule, for example by skipping class or writing on a wall. At school A, a teacher speaks with the student in private, and no list is kept. At school B, the student attends a formal hearing, and their name goes on a list that all staff receive. The sociologists followed 300 students at each school for two years after a first recorded offense. Before the study, the two schools had had similar numbers of offenses."
     },
     {
       "kind": "text",
-      "text": "In interviews at the end of the two years, 35% of the students at the first school described themselves as “a troublemaker” or used a similar phrase, compared with 9% at the second. Over the same period, 26% of the students at the first school were recorded breaking a rule again. At the second, the figure was 38%."
+      "text": "Shortly before and shortly after the school's response, students described themselves in private interviews. At school A, 9% newly called themselves “a troublemaker” or used a similar phrase. At school B, 35% did. Over the next two years, 26% of the students at school A and 38% of the students at school B were recorded breaking a rule again."
     },
     {
       "kind": "text",
@@ -46,16 +46,16 @@
       "topic": "norms_and_deviance",
       "subtopic": "Labeling theory",
       "needs_passage": true,
-      "prompt": "Labeling theory predicts that a public label changes how people see themselves and then how they act. How do the results for the school with hearings compare with this?",
+      "prompt": "Compared with school A, what did school B have, and does this fit labeling theory?",
       "options": {
-        "a": "The label went with a changed self-image, but not with more repeat offenses",
-        "b": "The label went with both a changed self-image and more repeat offenses",
-        "c": "The label went with more repeat offenses, but not with a changed self-image",
-        "d": "The label went with neither a changed self-image nor more repeat offenses"
+        "a": "More students with a new deviant self-image and more repeat offenses, which fits",
+        "b": "Fewer students with a new deviant self-image but more repeat offenses, which does not fit",
+        "c": "More students with a new deviant self-image but fewer repeat offenses, which does not fit",
+        "d": "Fewer students with a new deviant self-image and fewer repeat offenses, which fits"
       },
       "key": "a",
-      "hint": "Treat the prediction as two steps, and compare the two schools on each one.",
-      "explanation": "Students at the first school were far more likely to call themselves troublemakers, 35% against 9%, so the first step fits. But they repeated offenses less often, 26% against 38%, so the second step doesn't. It is easy to assume that the change in self-image must have shown up in behavior. The students weren't assigned to schools by chance, so other differences could also have played a part.",
+      "hint": "Find out which school labels students publicly. Then compare the two schools on each result.",
+      "explanation": "School B names students publicly. There, 35% newly called themselves troublemakers, against 9% at school A, and 38% were recorded breaking a rule again, against 26%. Labeling theory predicts both: a public label can change how people see themselves and then how they act. This doesn't prove the theory. Students weren't assigned to the schools by chance, and the schools may differ in which offenses get recorded.",
       "sources": [
         "os_soc_7_2"
       ]
@@ -104,18 +104,18 @@
       "topic": "norms_and_deviance",
       "subtopic": "Labeling theory",
       "needs_passage": false,
-      "prompt": "After being publicly named as a rule breaker, a student starts to see himself as one and begins to skip class more often. What is this change called?",
+      "prompt": "Teenagers skateboard on the library steps in two towns. People in one town call it sport, and people in the other call it delinquency. What would labeling theory say about the act?",
       "options": {
-        "a": "Strain",
-        "b": "Anomie",
-        "c": "Primary deviance",
-        "d": "Secondary deviance"
+        "a": "It is deviant only if the teenagers lack legal ways to succeed",
+        "b": "It is deviant in neither town, because it harms no one",
+        "c": "It is deviant in both towns, because the act is the same",
+        "d": "It is deviant only where other people define it as deviant"
       },
       "key": "d",
-      "hint": "Did the later rule breaking come before or after the change in how he saw himself?",
-      "explanation": "When a person takes on a deviant label and begins to act it out, the further rule breaking is secondary deviance. The first offense, before it had any effect on his self-image, was primary deviance. Anomie is a state in which social norms have weakened or are unclear. Strain is the gap between accepted goals and the accepted means of reaching them.",
+      "hint": "In this theory, does deviance lie in the act or in the response to it?",
+      "explanation": "Labeling theory holds that an act becomes deviant when others define it that way, so the same act can be deviant in one town and not in the other. Explaining deviance by a lack of legal ways to succeed is strain theory.",
       "sources": [
-        "os_soc_7_2"
+        "os_soc_7_1"
       ]
     }
   ]

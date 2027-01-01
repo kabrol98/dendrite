@@ -88,7 +88,7 @@
       },
       "key": "c",
       "hint": "If they had learned the method, what would day 2 show that the closed-box group would not?",
-      "explanation": "The number of these birds that opened the box rose from 6 to 15, which looks like learning that had been held back. But it rose from 7 to 14 in birds that had seen no one open it, so visible food explains the rise. If they had learned the method, most would have used the flap. Only 7 of 15 did, about the same as 7 of 14.",
+      "explanation": "The number of these birds that opened the box rose from 6 to 15, which looks like learning that had been held back. But it rose from 7 to 14 in birds that had seen no one open it, so a rise alone isn't evidence of learning from the model. Only 7 of 15 used the flap, about the same as 7 of 14. Usually, animals that see a model punished do learn and only hold back. These results give no sign of that, though lasting caution about the flap could be hiding it.",
       "sources": [
         "os_psy_6_3"
       ]
@@ -98,16 +98,16 @@
       "topic": "observational_learning",
       "subtopic": "Evidence for observational learning",
       "needs_passage": true,
-      "prompt": "What do the results suggest that birds needed to see on day 1 in order to pick up the flap method?",
+      "prompt": "What was the simplest thing to see on day 1 that led most openers to use the flap?",
       "options": {
-        "a": "Another bird lifting the flap and then eating the food",
-        "b": "The flap opening to show food, with or without another bird",
-        "c": "The closed box, for long enough to become used to it",
-        "d": "Another bird lifting the flap, whatever happened afterward"
+        "a": "A bird lifting the flap and then being startled",
+        "b": "The flap opening to show food, with no bird there",
+        "c": "The closed box, with no bird and no movement",
+        "d": "A bird lifting the flap and then eating the food"
       },
       "key": "b",
       "hint": "Find the groups that used the flap most of the time. What had they all seen?",
-      "explanation": "The flap was used by 14 of 16 openers that had watched a crow eat and by 13 of 15 that had seen the flap move by itself. So the movement and the food were enough, and a model wasn't needed. Results from the first group alone would look like imitation of the crow. Birds that saw a model lift the flap and get startled used it only half of the time.",
+      "explanation": "The flap was used by 14 of 16 openers that had watched a crow eat, and by 13 of 15 that had seen the flap move by itself. So the movement and the food were enough, and adding a model made little difference. Results from the first group alone would look like imitation of the crow, which is a common way for animals to learn. Birds that saw a closed box or a startled model used the flap only about half of the time.",
       "sources": [
         "os_psy_6_4"
       ]
@@ -134,21 +134,20 @@
     {
       "id": "ps.p.crows_and_a_puzzle_box.q4",
       "topic": "observational_learning",
-      "subtopic": "Learning and performance",
+      "subtopic": "Steps in modeling",
       "needs_passage": false,
-      "prompt": "A child sees a classmate scolded for opening a drawer with a trick, and does not try it. A week later, offered a reward, the child does the trick perfectly at once. What does this show?",
+      "prompt": "A trainee watches a knot being tied and copies it correctly at once. A week later the trainee tries hard but can tie it only while looking at a diagram. Which step in modeling has most likely failed?",
       "options": {
-        "a": "The child learned by trial and error once there was a reason to practice",
-        "b": "The child learned from the reward, and watching had taught the child nothing",
-        "c": "The child forgot the scolding, which had kept the trick from being learned",
-        "d": "The child learned by watching, and the scolding had affected only performance"
+        "a": "Reproduction",
+        "b": "Attention",
+        "c": "Motivation",
+        "d": "Retention"
       },
       "key": "d",
-      "hint": "To do the trick perfectly at the first attempt, what must the child already have had?",
-      "explanation": "The child couldn't have done the trick at once without having learned it earlier, by watching. Seeing a model punished lowers the motivation to copy, not the knowledge of how. The reward changed the motivation. Learning and performing are separate.",
+      "hint": "What do the early success and the success with a diagram each rule out?",
+      "explanation": "Copying the knot at once shows that the trainee had paid attention and could make the movements. Trying hard shows motivation. What is missing is the memory of the steps, which the diagram supplies. That step is retention.",
       "sources": [
-        "os_psy_6_4",
-        "os_psy_6_3"
+        "os_psy_6_4"
       ]
     }
   ]
