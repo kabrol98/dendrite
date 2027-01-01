@@ -43,23 +43,45 @@ public struct IntervalScheduler: ReviewScheduler {
     }
 
     public func plan(for history: [Review]) -> ReviewPlan? {
-        guard var anchor = history.first?.moment else { return nil }
-        var step = 0
-        var followsMiss = false
-        for (index, review) in history.enumerated() {
+        guard let first = history.first else { return nil }
+        var state = State(first)
+        for review in history.dropFirst() { state.take(review, intervalDays) }
+        return state.plan(self)
+    }
+
+    /// Where one card stands after some of its reviews.
+    struct State {
+        private var anchor: StudyMoment
+        private var step = 0
+        private var followsMiss: Bool
+        private(set) var awaitsRetry: Bool
+
+        init(_ first: Review) {
+            (anchor, followsMiss, awaitsRetry) = (first.moment, first.outcome != .success, first.outcome == .miss)
+        }
+
+        mutating func take(_ review: Review, _ intervalDays: [Int]) {
             let moment = review.moment
             if review.outcome != .success {
                 (anchor, step, followsMiss) = (moment, 0, true)
-            } else if index > 0, moment.days(since: anchor) >= intervalDays[step] {
+            } else if moment.days(since: anchor) >= intervalDays[step] {
                 (anchor, step, followsMiss) = (moment, min(step + 1, intervalDays.count - 1), false)
             } else if moment.millisecondsSince1970 < anchor.millisecondsSince1970 {
                 anchor = moment
             }
+            awaitsRetry = review.outcome == .miss
         }
-        let awaitsRetry = history.last?.outcome == .miss
-        return ReviewPlan(
-            anchor: anchor, dueAfterDays: intervalDays[step],
-            retryAfterCards: awaitsRetry ? interveningCards : nil, followsMiss: followsMiss)
+
+        /// Neither due nor waiting for a retry then.
+        func isEarly(_ moment: StudyMoment, _ intervalDays: [Int]) -> Bool {
+            !awaitsRetry && 0..<intervalDays[step] ~= moment.days(since: anchor)
+        }
+
+        func plan(_ scheduler: IntervalScheduler) -> ReviewPlan {
+            ReviewPlan(
+                anchor: anchor, dueAfterDays: scheduler.intervalDays[step],
+                retryAfterCards: awaitsRetry ? scheduler.interveningCards : nil, followsMiss: followsMiss)
+        }
     }
 }
 

@@ -13,8 +13,7 @@ final class TopicStrengthModel {
         case resume
         /// Only one session can be open, and it is on another topic.
         case blocked
-        case factCards
-        case aminoAcids(AminoAcidDeck.Exercise)
+        case cards
         /// Nothing now. The text says why.
         case nothing(String)
 
@@ -22,7 +21,7 @@ final class TopicStrengthModel {
             switch self {
             case .questions, .blocked: "Practice"
             case .resume: "Resume"
-            case .factCards, .aminoAcids: "Practice cards"
+            case .cards: "Practice cards"
             case .nothing: nil
             }
         }
@@ -79,7 +78,6 @@ final class TopicStrengthModel {
 
     private let study: StudyModel
     private let sessions: PracticeModel
-    private let facts: FactModel
     private let exams: ExamPlanModel
     private(set) var notice: Notice?
     /// The day each topic's suggestion was last dismissed, as `yyyy-MM-dd`.
@@ -87,8 +85,8 @@ final class TopicStrengthModel {
     private static let dismissedKey = "topics.rewatchDismissed"
     @ObservationIgnored private lazy var syllabus = study.starter?.syllabus ?? study.factCards?.syllabus ?? CardLibrary.bundledSyllabus()
 
-    init(study: StudyModel, sessions: PracticeModel, facts: FactModel, exams: ExamPlanModel) {
-        (self.study, self.sessions, self.facts, self.exams) = (study, sessions, facts, exams)
+    init(study: StudyModel, sessions: PracticeModel, exams: ExamPlanModel) {
+        (self.study, self.sessions, self.exams) = (study, sessions, exams)
         dismissed = study.load(Self.dismissedKey) ?? [:]
     }
 
@@ -96,7 +94,7 @@ final class TopicStrengthModel {
     var overview: Overview? {
         guard let syllabus else { return nil }
         let strengths = TopicStrengths(
-            syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: sessions.bank, facts: facts.schedule, mistakes: exams.mistakes.log,
+            syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: sessions.bank, cards: study.schedule, mistakes: exams.mistakes.log,
             // A day still to come was saved while the clock was wrong.
             dismissed: dismissed.compactMapValues(LocalDay.init).filter { $0.value <= sessions.now.localDay })
         let standings = sessions.bank.standings(at: sessions.now), hidden = Set(sessions.bank.hidden.map(\.topicID))
@@ -168,22 +166,18 @@ final class TopicStrengthModel {
     private func practice(_ standing: TopicStrengths.Standing, _ left: QuestionBank.Standing?, _ open: String?, isHidden: Bool) -> Practice {
         if open == standing.id { return .resume }
         if let left, left.unused + left.due > 0 { return open == nil ? .questions : .blocked }
-        // The missed cards themselves come back in Recall, once it has something to show.
-        for item in standing.missed.reversed() {
+        // A topic's cards can be practiced at any time.
+        let missed = standing.missed.contains { item in
             switch item {
-            case .factCard(let id):
-                if let schedule = facts.schedule, let card = schedule.card(id), schedule.isScheduled(card), !schedule.queue.offeredCardIDs(at: sessions.now, from: [id]).isEmpty {
-                    return .factCards
-                }
-            case .aminoAcidCard(let id):
-                if let exercise = study.deck.questions.first(where: { $0.value.contains { $0.id == id } })?.key, study.readyCount(exercise) > 0 { return .aminoAcids(exercise) }
-            case .question, .lessonStep: break
+            case .factCard(let id), .structureCard(let id): study.schedule.map { schedule in schedule.card(id).map(schedule.isScheduled) ?? false } ?? false
+            case .question, .lessonStep: false
             }
         }
+        if missed { return .cards }
         if let waiting = left?.waiting, waiting > 0 { return .nothing("\(waiting) \(waiting == 1 ? "question comes" : "questions come") back tomorrow") }
         let reason = left != nil ? "You’ve used every question here." : isHidden ? "You’ve hidden every question here. You can bring them back in Study session, on Today." : "No questions on this yet."
         // Nothing is left to ask, so what is left is a card.
-        return .nothing(standing.hasMore ? reason + " Its cards come up in Recall." : reason)
+        return .nothing(standing.hasMore ? reason + " You can practice its cards in Recall." : reason)
     }
 
     func practice(_ row: Row, _ navigation: Navigation) {
@@ -192,8 +186,7 @@ final class TopicStrengthModel {
             sessions.suggest(row.id)
             navigation.openPractice()
         case .resume: navigation.openPractice()
-        case .factCards: navigation.practiceFacts()
-        case .aminoAcids(let exercise): navigation.practice(exercise)
+        case .cards: navigation.openTopic(row.id)
         case .blocked, .nothing: break
         }
     }

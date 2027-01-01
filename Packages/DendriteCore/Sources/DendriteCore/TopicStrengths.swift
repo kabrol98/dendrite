@@ -21,12 +21,12 @@ public struct TopicStrengths: Sendable {
 
     /// Something that can be answered again.
     public enum Item: Hashable, Sendable {
-        case question(String), lessonStep(String), factCard(String), aminoAcidCard(String)
+        case question(String), lessonStep(String), factCard(String), structureCard(String)
 
         var isCard: Bool {
             switch self {
             case .question, .lessonStep: false
-            case .factCard, .aminoAcidCard: true
+            case .factCard, .structureCard: true
             }
         }
     }
@@ -99,10 +99,10 @@ public struct TopicStrengths: Sendable {
         return standings.enumerated().filter(\.element.needsAttention).sorted { rank($0) < rank($1) }.map(\.element)
     }
 
-    /// `curriculum` names the topics lessons were logged under. `facts` is `nil` when there are no fact cards.
+    /// `curriculum` names the topics lessons were logged under. `cards` is `nil` when their answers cannot be read.
     /// `dismissed` is the day the student last dismissed a broad topic's rewatch suggestion.
     public init(
-        syllabus: Syllabus, curriculum: Curriculum, history: StudyHistory, bank: QuestionBank, facts: FactSchedule?, mistakes: MistakeLog,
+        syllabus: Syllabus, curriculum: Curriculum, history: StudyHistory, bank: QuestionBank, cards: CardSchedule?, mistakes: MistakeLog,
         dismissed: [String: LocalDay] = [:]
     ) {
         let lessonTopics = LessonTopics(syllabus), broad = lessonTopics.broad
@@ -131,7 +131,7 @@ public struct TopicStrengths: Sendable {
             case .drawingSelfGrade(let itemID, let grade): note(observation.topicID) { $0.rated[itemID] = grade == .matched }
             case .retraction: break
             case .attempt(let attempt):
-                let item = attempt.cardID.map(Item.aminoAcidCard) ?? .lessonStep(attempt.itemID)
+                let item = attempt.cardID.map(Item.structureCard) ?? .lessonStep(attempt.itemID)
                 var counts = attempt.countsTowardStrength && (entry.evidence == .independentAnswer || entry.evidence == .delayedIndependentAnswer)
                 if item.isCard, attempt.response != .skipped {
                     // Showing the answer is not recalling it.
@@ -159,9 +159,9 @@ public struct TopicStrengths: Sendable {
             }
         }
 
-        for review in facts?.record.reviews ?? [] {
-            guard let facts, let card = facts.card(review.cardID), !facts.has(.flagged, card.id) else { continue }
-            let isScheduled = facts.isScheduled(card)
+        for review in cards?.record.reviews ?? [] {
+            guard let cards, let card = cards.card(review.cardID), !cards.has(.flagged, card.id) else { continue }
+            let isScheduled = cards.isScheduled(card)
             let item = Item.factCard(card.id), isFresh = isFresh(item, review.moment)
             /// A shown answer was not recalled.
             var isRight: Bool? {
@@ -180,9 +180,9 @@ public struct TopicStrengths: Sendable {
 
         for mistake in mistakes.loggedTopics where mistake.reason.suggestsTopicGap { note(mistake.topicID) { $0.examMistakes.append(mistake) } }
 
-        // Every amino acid card keeps coming back.
-        let typedCards = facts?.scheduled.filter { $0.typedItem != nil }.map(\.topicID) ?? []
-        let open = Set((bank.unsettledTopics.union(typedCards).union([AminoAcidDeck.topicID])).compactMap { broad[$0] })
+        // Every structure card keeps coming back.
+        let typedCards = cards?.scheduled.filter(\.isTyped).map(\.topicID) ?? []
+        let open = Set(bank.unsettledTopics.union(typedCards).union([AminoAcidDeck.topicID, FunctionalGroupDeck.topicID]).compactMap { broad[$0] })
         standings = syllabus.topics.filter { $0.parentID == nil }.map { topic in
             var standing = Standing(topic: topic)
             standing.hasMore = open.contains(topic.id)

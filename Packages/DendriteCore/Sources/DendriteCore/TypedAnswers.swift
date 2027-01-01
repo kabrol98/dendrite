@@ -23,6 +23,11 @@ public struct TypedAnswers: Sendable {
     public init(library: CardLibrary, deck: AminoAcidDeck) {
         var texts = library.cards.flatMap { [$0.prompt, $0.answer, $0.explanation] + ($0.typedItem?.acceptedAnswers ?? []) }
         texts += library.syllabus.topics.map(\.name) + deck.aminoAcids.flatMap(\.names)
+        self.init(terms: texts)
+    }
+
+    /// For a deck that brings its own terms.
+    init(terms texts: [String]) {
         words = Set(texts.flatMap(Self.words(in:)) + Self.lookalikes)
         byLength = Dictionary(grouping: words, by: \.count)
     }

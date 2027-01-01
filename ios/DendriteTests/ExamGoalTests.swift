@@ -22,7 +22,7 @@ import Testing
         let study = try StudyModel(store: store, deck: StudyModel.bundledDeck(), starter: starter ?? .demo(), factCards: library, now: { [clock] in clock.now })
         let models = ScreenModels(study: study, account: Harness().app())
         // The app makes this with its first screen.
-        _ = models.facts
+        _ = models.plan
         return models
     }
     private func day(_ text: String) -> LocalDay { LocalDay(text)! }
@@ -63,7 +63,7 @@ import Testing
     // MARK: Order
 
     @Test func theFirstThreeWithSomethingToDoAreChosen() {
-        #expect(GoalChoice.allCases == [.missedQuestions, .topic, .factCards, .startedLesson, .aminoAcidReview, .newAminoAcids, .missedLessonQuestions, .newLesson])
+        #expect(GoalChoice.allCases == [.missedQuestions, .topic, .dueCards, .startedLesson, .aminoAcidReview, .newAminoAcids, .missedLessonQuestions, .newLesson])
         for mask in 0..<(1 << 8) {
             let present = GoalChoice.allCases.enumerated().filter { mask >> $0.offset & 1 == 1 }.map(\.element)
             let options = Dictionary(uniqueKeysWithValues: present.map { ($0, PrepGoal(title: "\($0)")) })
@@ -90,7 +90,7 @@ import Testing
         models.tutor.showHint(models.tutor.lesson.steps[0])
         models.exams.add("Trial", on: day("2027-01-09"))
         let goals = try #require(models.exams.next).goals
-        #expect(goals.map(\.title) == ["Get 5 missed questions right", "Get 3 new questions right on “How enzymes work”", "Type 1 fact card right"])
+        #expect(goals.map(\.title) == ["Get 5 missed questions right", "Get 3 new questions right on “How enzymes work”", "Get 1 due card right"])
         #expect(goals[0].why == "5 were due when this was set." && goals[1].why == "It was on your list of topics to work on when this was set.")
         #expect(goals[2].check?.items == ["1A.t0"], "a card the student rates cannot complete a goal")
         clock.advance(minutes: 1)
@@ -185,14 +185,14 @@ import Testing
         clock.advance(minutes: 10)
         try review("1A.t1", .typed("Zymogen", isRight: true))
         try review("1A.t3", .typed("Zymogen", isRight: true))
-        #expect(try progress(launch(cards: 6), .factCards) == .init(done: 1, needed: 6), "an answer just seen is not recalled")
+        #expect(try progress(launch(cards: 6), .dueCards) == .init(done: 1, needed: 6), "an answer just seen is not recalled")
         clock.advance(days: 1)
         try review("1A.t1", .typed("Zymogen", isRight: true))
-        #expect(try progress(launch(cards: 6), .factCards).done == 2)
+        #expect(try progress(launch(cards: 6), .dueCards).done == 2)
         // A right answer keeps counting when its card is hidden. A skipped one lowers what is needed only if there are too few left.
         store.setMark(.flagged, "1A.t0", clock.now)
         store.setMark(.known, "1A.t4", clock.now)
-        let after = try progress(launch(cards: 6), .factCards)
+        let after = try progress(launch(cards: 6), .dueCards)
         #expect(after.done == 2 && after.missing == 1 && !after.isDone)
     }
 
@@ -201,7 +201,7 @@ import Testing
         clock.advance(days: 1)
         let models = try launch(cards: 14)
         models.exams.add("Trial", on: day("2027-01-09"))
-        let check = try #require(goal(models, .factCards).goal.check)
+        let check = try #require(goal(models, .dueCards).goal.check)
         #expect(check.needed == 10 && check.items.count == 14)
     }
 
@@ -269,13 +269,13 @@ import Testing
         clock.advance(days: 1)
         var models = try launch(cards: 14)
         models.exams.add("Trial", on: day("2027-01-09"))
-        let (goal, exam) = try goal(models, .factCards), items = try #require(goal.check?.items)
+        let (goal, exam) = try goal(models, .dueCards), items = try #require(goal.check?.items)
         clock.advance(minutes: 1)
         for id in items.prefix(10) { try review(id, .typed("Zymogen", isRight: true)) }
-        #expect(try progress(launch(cards: 14), .factCards).isDone)
+        #expect(try progress(launch(cards: 14), .dueCards).isDone)
         for id in items.prefix(10).suffix(3) { store.setMark(mark, id, clock.now) }
-        #expect(try progress(launch(cards: 14), .factCards).isDone)
-        #expect(try progress(launch(cards: 2), .factCards).isDone, "the cards were withdrawn")
+        #expect(try progress(launch(cards: 14), .dueCards).isDone)
+        #expect(try progress(launch(cards: 2), .dueCards).isDone, "the cards were withdrawn")
         clock.advance(days: 30)
         models = try launch(cards: 14)
         #expect(models.exams.progress(of: goal, in: exam).isDone)
@@ -296,19 +296,19 @@ import Testing
         try onSevenDays("1A.t1")
         let models = try launch(cards: 2)
         models.exams.add("Trial", on: day("2027-01-04"))
-        #expect(try goal(models, .factCards).goal.check?.needed == 2)
+        #expect(try goal(models, .dueCards).goal.check?.needed == 2)
         clock.advance(minutes: 1)
-        models.facts.refresh()
-        models.facts.text = "other"
-        models.facts.check()
-        models.facts.claim()
-        models.facts.next()
-        #expect(try !progress(models, .factCards).isDone && progress(models, .factCards).missing == 1)
-        #expect(try step(models, .factCards).title == "Practice fact cards")
-        models.facts.text = "Zymogen"
-        models.facts.check()
-        models.facts.next()
-        #expect(try progress(models, .factCards).isDone && step(models, .factCards).note?.contains("after the exam") == true)
+        models.daily.refresh()
+        models.daily.text = "other"
+        models.daily.check()
+        models.daily.claim()
+        models.daily.next()
+        #expect(try !progress(models, .dueCards).isDone && progress(models, .dueCards).missing == 1)
+        #expect(try step(models, .dueCards).title == "Open today’s review")
+        models.daily.text = "Zymogen"
+        models.daily.check()
+        models.daily.next()
+        #expect(try progress(models, .dueCards).isDone && step(models, .dueCards).note?.contains("after the exam") == true)
     }
 
     @Test func aCardAnsweredTooSoonAfterMidnightLowersTheGoal() throws {
@@ -317,13 +317,13 @@ import Testing
         clock.advance(minutes: 15)
         let models = try launch(cards: 1)
         models.exams.add("Trial", on: day("2027-01-02"))
-        #expect(try step(models, .factCards).title == nil && step(models, .factCards).note != nil, "an answer now would not count")
+        #expect(try step(models, .dueCards).title == nil && step(models, .dueCards).note != nil, "an answer now would not count")
         clock.advance(minutes: 6)
-        models.facts.refresh()
-        models.facts.text = "Zymogen"
-        models.facts.check()
-        models.facts.next()
-        #expect(try progress(models, .factCards).isClosed && step(models, .factCards).note?.contains("after the exam") == true)
+        models.daily.refresh()
+        models.daily.text = "Zymogen"
+        models.daily.check()
+        models.daily.next()
+        #expect(try progress(models, .dueCards).isClosed && step(models, .dueCards).note?.contains("after the exam") == true)
     }
 
     @Test func aMissOnTheExamsOwnDayDoesNotFinishAGoal() throws {
@@ -335,8 +335,8 @@ import Testing
         try review("1A.t0", .typed("Zymogen", isRight: true))
         try review("1A.t1", .typed("other", isRight: false))
         models = try launch(cards: 2)
-        #expect(try !progress(models, .factCards).isDone && step(models, .factCards).note?.contains("after the exam") == true)
-        let (goal, exam) = try goal(models, .factCards)
+        #expect(try !progress(models, .dueCards).isDone && step(models, .dueCards).note?.contains("after the exam") == true)
+        let (goal, exam) = try goal(models, .dueCards)
         clock.advance(days: 5)
         #expect(try !launch(cards: 2).exams.progress(of: goal, in: exam).isDone, "nor does time passing")
     }
@@ -346,7 +346,7 @@ import Testing
         clock.advance(days: 1)
         let models = try launch(cards: 2)
         models.exams.add("Trial", on: day("2027-01-01"))
-        let (goal, exam) = try goal(models, .factCards)
+        let (goal, exam) = try goal(models, .dueCards)
         clock.advance(minutes: 1)
         try review("1A.t0", .typed("Zymogen", isRight: true))
         clock.advance(days: 5)
@@ -362,13 +362,13 @@ import Testing
         clock.advance(days: 1)
         let models = try launch(cards: 3, rated: 110)
         models.exams.add("Trial", on: day("2026-12-31"))
-        #expect(try #require(models.exams.next).goals.allSatisfy { $0.check?.place != GoalPlace.factCards.rawValue })
+        #expect(try #require(models.exams.next).goals.allSatisfy { $0.check?.place != GoalPlace.dueCards.rawValue })
         // With more days they are expected, but not today.
         models.exams.move(models.exams.exams[0].id, to: day("2027-01-20"))
         models.exams.delete(models.exams.exams[0].id)
         models.exams.add("Later", on: day("2027-01-09"))
-        #expect(try goal(models, .factCards).goal.check?.needed == 3)
-        #expect(try step(models, .factCards).title == nil && step(models, .factCards).note?.contains("waiting") == true)
+        #expect(try goal(models, .dueCards).goal.check?.needed == 3)
+        #expect(try step(models, .dueCards).title == nil && step(models, .dueCards).note?.contains("waiting") == true)
     }
 
     @Test func aCorrectedKeyThatSettlesAQuestionLowersTheGoal() throws {
@@ -432,15 +432,16 @@ import Testing
         let folder = URL.temporaryDirectory.appending(path: UUID().uuidString), path = folder.appending(path: "study.sqlite").path(percentEncoded: false)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
-        let place = table == "bank_uses" ? GoalPlace.missedQuestions : .factCards
+        let place = table == "bank_uses" ? GoalPlace.missedQuestions : .dueCards
         let saved = ExamPlan(exams: [PracticeExam(name: "Trial", day: day("2027-01-09"), goals: [PrepGoal(title: "Goal", check: .init(since: 0, items: ["a"], needed: 1, place: place.rawValue))])])
         let study = try StudyModel(store: SQLiteStudyStore(path: path), deck: StudyModel.bundledDeck(), starter: .demo(), factCards: CardLibrary.bundled(nil), now: { [clock] in clock.now })
         try study.store.saveSetting(ExamPlanModel.key, JSONEncoder().encode(saved))
         var database: OpaquePointer?
         #expect(sqlite3_open(path, &database) == SQLITE_OK && sqlite3_exec(database, "ALTER TABLE \(table) RENAME TO gone", nil, nil, nil) == SQLITE_OK)
         sqlite3_close(database)
-        let models = ScreenModels(study: study, account: Harness().app())
-        _ = models.facts
+        let models = ScreenModels(
+            study: try StudyModel(store: study.store, deck: study.deck, starter: .demo(), factCards: study.factCards, now: { [clock] in clock.now }), account: Harness().app())
+        _ = models.plan
         #expect(try step(models, place).title == nil && step(models, place).note?.contains("can’t be read") == true)
         #expect(models.exams.goalCount(try #require(models.exams.next)).total == 0)
     }
@@ -468,17 +469,17 @@ import Testing
         let models = try launch(cards: 2)
         models.exams.add("Trial", on: day("2027-01-04"))
         clock.advance(minutes: 1)
-        models.facts.refresh()
-        models.facts.text = "Zymogen"
-        models.facts.check()
-        models.facts.next()
-        models.facts.text = "other"
-        models.facts.check()
-        models.facts.claim()
-        #expect(try progress(models, .factCards).isDone)
-        models.facts.takeBackClaim(on: "1A.t1")
-        #expect(try !progress(models, .factCards).isDone && !progress(launch(cards: 2), .factCards).isDone)
-        #expect(try step(models, .factCards).note == "The rest come back tomorrow.")
+        models.daily.refresh()
+        models.daily.text = "Zymogen"
+        models.daily.check()
+        models.daily.next()
+        models.daily.text = "other"
+        models.daily.check()
+        models.daily.claim()
+        #expect(try progress(models, .dueCards).isDone)
+        models.daily.press("Undo “I was right”")
+        #expect(try !progress(models, .dueCards).isDone && !progress(launch(cards: 2), .dueCards).isDone)
+        #expect(try step(models, .dueCards).note == "The rest come back tomorrow.")
     }
 
     @Test func aLoweredGoalStaysDoneOnceTheExamIsOver() throws {
@@ -514,7 +515,7 @@ import Testing
         clock.advance(days: 1)
         models.practice.refresh()
         #expect(models.practice.screen == .report && models.practice.report?.items.count == 2)
-        #expect(TodayStep.next(lessons: [], sessions: models.practice, facts: models.facts, examLog: models.examLog) == .reviewDue(2))
+        #expect(TodayStep.next(lessons: [], sessions: models.practice, plan: models.plan, examLog: models.examLog) == .reviewDue(2))
         #expect(try step(models, .missedQuestions).title == "Review questions")
         models.practice.startReview()
         #expect(models.practice.question != nil)
@@ -568,17 +569,20 @@ import Testing
             }
         }
         func settle() {
-            models.practice.refresh(); models.facts.refresh(); models.exams.refresh()
+            models.practice.refresh(); models.daily.refresh(); models.exams.refresh()
             latest = max(latest, clock.date)
         }
         func answerFact(_ choice: Int) {
-            guard let card = models.facts.card else { return }
-            if card.typedItem == nil { models.facts.reveal(); models.facts.rate(choice == 0 ? .missed : .matched); return }
-            if choice == 1 { models.facts.reveal(); models.facts.next(); return }
-            models.facts.text = choice == 0 || choice == 2 ? "banana" : "Zymogen"
-            models.facts.check()
-            if choice == 2 { models.facts.claim() }
-            models.facts.next()
+            guard let card = models.daily.card else {
+                if models.daily.session.card != nil { models.daily.session.answerAndMoveOn(choice != 0) }
+                return
+            }
+            if card.typedItem == nil { models.daily.reveal(); models.daily.rate(choice == 0 ? .missed : .matched); return }
+            if choice == 1 { models.daily.reveal(); models.daily.next(); return }
+            models.daily.text = choice == 0 || choice == 2 ? "banana" : "Zymogen"
+            models.daily.check()
+            if choice == 2 { models.daily.claim() }
+            models.daily.next()
         }
         func answerQuestion(right: Bool) {
             guard let content = models.practice.question?.content else { return }
@@ -598,7 +602,7 @@ import Testing
             case 8: endSession()
             case 9: if let question = models.practice.bank.questions.randomElement(using: &random) { models.practice.hide(question.id) }
             case 10: if let question = models.practice.bank.hidden.randomElement(using: &random) { models.practice.bringBack(question.id) }
-            case 11: models.facts.set(Bool.random(using: &random) ? .known : .flagged, "1A.t\(Int.random(in: 0..<12, using: &random))", Bool.random(using: &random))
+            case 11: models.daily.set(Bool.random(using: &random) ? .known : .flagged, "1A.t\(Int.random(in: 0..<12, using: &random))", Bool.random(using: &random))
             case 12:
                 clock.advance(minutes: [5, 30, 400, 700].randomElement(using: &random)!)
                 settle()
@@ -623,7 +627,7 @@ import Testing
         while let exam = models.exams.exam(id), clock.now.localDay <= exam.day {
             settle()
             endSession()
-            let open = exam.goals.filter { [.missedQuestions, .topic("enzymes"), .factCards].contains(GoalPlace(rawValue: $0.check?.place ?? "")) }
+            let open = exam.goals.filter { [.missedQuestions, .topic("enzymes"), .dueCards].contains(GoalPlace(rawValue: $0.check?.place ?? "")) }
             let before = open.map { models.exams.progress(of: $0, in: exam) }, steps = open.map { models.exams.step(for: $0, in: exam) }
             models.practice.startReview()
             while models.practice.question != nil { answerQuestion(right: true) }
@@ -631,7 +635,7 @@ import Testing
             models.practice.start("enzymes", .freestyle)
             while models.practice.question != nil { answerQuestion(right: true) }
             endSession()
-            while models.facts.card != nil || models.facts.moreCount > 0 { if models.facts.card == nil { models.facts.askForMore() }; answerFact(5) }
+            while models.daily.session.card != nil || models.daily.moreCount > 0 { if models.daily.session.card == nil { models.daily.askForMore() }; answerFact(5) }
             check()
             for (goal, (before, step)) in zip(open, zip(before, steps)) where step.title != nil {
                 #expect(models.exams.progress(of: goal, in: exam).done > before.done, "“\(step.title!)” led nowhere for \(goal.title)")
@@ -641,7 +645,7 @@ import Testing
         clock.advance(days: -1)
         settle()
         let last = try #require(models.exams.exam(id))
-        for goal in last.goals where [.missedQuestions, .topic("enzymes"), .factCards].contains(GoalPlace(rawValue: goal.check?.place ?? "")) {
+        for goal in last.goals where [.missedQuestions, .topic("enzymes"), .dueCards].contains(GoalPlace(rawValue: goal.check?.place ?? "")) {
             let progress = models.exams.progress(of: goal, in: last)
             #expect(progress.isDone || progress.isClosed, "\(goal.title) cannot be finished: \(progress), \(models.exams.step(for: goal, in: last).note ?? "no note")")
         }
@@ -689,12 +693,11 @@ import Testing
         try session(models, "enzymes", [false, false, false, false, false])
         clock.advance(days: 1)
         models.exams.add("Trial", on: day("2027-01-09"))
-        _ = models.facts
-        models.facts.refresh()
-        try step(models, .factCards).run(navigation)
-        #expect(navigation.destination == .recall && navigation.showsFacts)
+        models.plan.refresh()
+        try step(models, .dueCards).run(navigation)
+        #expect(navigation.destination == .recall && navigation.screen == .review)
         try step(models, .topic("enzymes")).run(navigation)
-        #expect(navigation.showsPractice && models.practice.suggestedTopicID == "enzymes")
+        #expect(navigation.screen == .practice && models.practice.suggestedTopicID == "enzymes")
 
         models.practice.start("transcription", .five)
         #expect(try step(models, .topic("enzymes")).title == "Finish your open session")
@@ -709,7 +712,7 @@ import Testing
     @Test func placesAreSavedTheSameWayForever() {
         let places: [(GoalPlace, String)] = [
             (.lesson(.operons), "lesson.operons"), (.lesson(.geneExpression), "lesson.gene_expression"), (.aminoAcids(.structure), "structure"), (.aminoAcids(.code), "code"),
-            (.missedQuestions, "questions.missed"), (.topic("enzymes"), "topic.enzymes"), (.factCards, "facts.due"),
+            (.missedQuestions, "questions.missed"), (.topic("enzymes"), "topic.enzymes"), (.dueCards, "facts.due"),
         ]
         for (place, text) in places { #expect(place.rawValue == text && GoalPlace(rawValue: text) == place) }
         #expect(GoalPlace(rawValue: "later") == nil)
@@ -736,7 +739,7 @@ import Testing
         #expect(models.exams.goalCount(exam) == (2, 3))
         let navigation = Navigation()
         try step(models, .aminoAcids(.structure)).run(navigation)
-        #expect(navigation.destination == .recall && navigation.exercise == .structure)
+        #expect(navigation.destination == .recall && navigation.screen == .topic(AminoAcidDeck.topicID, .name))
     }
 
     @Test func aPlaceFromALaterVersionIsKeptAndSaysSo() throws {

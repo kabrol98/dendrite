@@ -8,7 +8,8 @@ enum GoalPlace: RawRepresentable, Equatable {
     case missedQuestions
     /// New session questions on one broad topic.
     case topic(String)
-    case factCards
+    /// Cards that were due. Saved goals call them fact cards, which they were at first.
+    case dueCards
 
     private static let topicPrefix = "topic."
 
@@ -19,8 +20,8 @@ enum GoalPlace: RawRepresentable, Equatable {
             self = .aminoAcids(exercise)
         } else if rawValue == Self.missedQuestions.rawValue {
             self = .missedQuestions
-        } else if rawValue == Self.factCards.rawValue {
-            self = .factCards
+        } else if rawValue == Self.dueCards.rawValue {
+            self = .dueCards
         } else if rawValue.hasPrefix(Self.topicPrefix) {
             self = .topic(String(rawValue.dropFirst(Self.topicPrefix.count)))
         } else {
@@ -34,7 +35,7 @@ enum GoalPlace: RawRepresentable, Equatable {
         case .aminoAcids(let exercise): exercise.rawValue
         case .missedQuestions: "questions.missed"
         case .topic(let id): Self.topicPrefix + id
-        case .factCards: "facts.due"
+        case .dueCards: "facts.due"
         }
     }
 }
@@ -42,7 +43,7 @@ enum GoalPlace: RawRepresentable, Equatable {
 /// Which goals to suggest. docs/learning.md has the order in words.
 enum GoalChoice: CaseIterable {
     /// The most useful first.
-    case missedQuestions, topic, factCards, startedLesson, aminoAcidReview, newAminoAcids, missedLessonQuestions, newLesson
+    case missedQuestions, topic, dueCards, startedLesson, aminoAcidReview, newAminoAcids, missedLessonQuestions, newLesson
 
     static let maximum = 3
 
@@ -64,20 +65,13 @@ enum GoalChoice: CaseIterable {
     }
 }
 
-/// Answers to session questions and fact cards. All others are in the study history.
+/// Answers to session questions and cards. Lesson answers are in the study history.
 struct GoalRecord {
     /// `nil` when the saved answers cannot be read.
     var bank: QuestionBank?
-    var facts: Facts
-    enum Facts {
-        case unreadable
-        /// No card file ships or could be read.
-        case none
-        case schedule(FactSchedule)
-    }
-    var schedule: FactSchedule? { if case .schedule(let schedule) = facts { schedule } else { nil } }
+    var schedule: CardSchedule?
     /// Goals are suggested once, so they wait until everything can be read.
-    var isReadable: Bool { if case .unreadable = facts { false } else { bank != nil } }
+    var isReadable: Bool { bank != nil && schedule != nil }
 }
 
 /// What a goal's cards or questions have come to.
@@ -111,10 +105,7 @@ extension StudyModel {
     }
 
     func goalRecord() -> GoalRecord {
-        let facts = try? store.facts()
-        return GoalRecord(bank: (try? store.bank()).map(QuestionBank.init), facts: facts.map { record in
-            factCards.map { .schedule(FactSchedule(library: $0, record: record)) } ?? .none
-        } ?? .unreadable)
+        GoalRecord(bank: (try? store.bank()).map(QuestionBank.init), schedule: (try? store.facts()).map { CardSchedule(cards: cards, record: $0, history: history) })
     }
 
     /// Different items answered correctly since the goal was set, up to and including the exam day.
@@ -143,7 +134,7 @@ extension StudyModel {
             let used = bank.used { $0.millisecondsSince1970 < check.since }
             let later = bank.record.questions.filter { $0.topicID == id && !$0.isRetired && !used.contains($0.id) }.map(\.id)
             return questionState(items.union(later), bank, counts)
-        case .factCards:
+        case .dueCards:
             guard let facts = (record ?? goalRecord()).schedule else { return nil }
             var state = GoalState(right: facts.answeredRight(where: counts).intersection(items), open: [])
             let (now, pending) = (now(), Dictionary(facts.pending.map { ($0.cardID, $0) }) { first, _ in first })
@@ -174,7 +165,7 @@ extension StudyModel {
     func addsNewWork(_ check: PrepGoal.Check) -> Bool {
         switch GoalPlace(rawValue: check.place) {
         case .topic, nil: return true
-        case .missedQuestions, .factCards: return false
+        case .missedQuestions, .dueCards: return false
         case .aminoAcids, .lesson:
             let met = Set(history.entries.compactMap { entry in if case .attempt(let attempt) = entry.observation.body { attempt.cardID ?? attempt.itemID } else { nil } })
             return !met.isSuperset(of: check.items)
@@ -187,14 +178,14 @@ extension StudyModel {
         return suggestedGoals(from: goalRecord(), before: day, exams: [day])
     }
 
-    /// `exams` are the days of every practice exam, which fact cards are planned around.
+    /// `exams` are the days of every practice exam, which reviews are planned around.
     func suggestedGoals(from record: GoalRecord, before day: LocalDay, exams: [LocalDay]) -> [PrepGoal] {
         guard record.isReadable, let bank = record.bank else { return [] }
-        let cards = cardGoal()
+        let cards = aminoAcidGoal(record.schedule)
         var options: [GoalChoice: PrepGoal] = [:]
         options[.missedQuestions] = missedQuestionGoal(bank)
         options[.topic] = topicGoal(bank, record.schedule)
-        options[.factCards] = record.schedule.flatMap { factGoal($0, before: day, exams: exams) }
+        options[.dueCards] = record.schedule.flatMap { dueCardGoal($0, before: day, exams: exams) }
         options[.startedLesson] = lessonGoal(started: true)
         options[.aminoAcidReview] = cards
         options[.newAminoAcids] = newCardGoal(except: Set(cards?.check?.items ?? []))
@@ -211,10 +202,10 @@ extension StudyModel {
                     "\(due.count) \(due.count == 1 ? "was" : "were") due when this was set.", due, needed: needed, at: .missedQuestions)
     }
 
-    private func topicGoal(_ bank: QuestionBank, _ facts: FactSchedule?) -> PrepGoal? {
+    private func topicGoal(_ bank: QuestionBank, _ cards: CardSchedule?) -> PrepGoal? {
         guard let syllabus = starter?.syllabus ?? factCards?.syllabus ?? CardLibrary.bundledSyllabus() else { return nil }
         let log = (try? store.mistakeLog()) ?? MistakeLog(), lastExam = log.loggedTopics.map(\.examDay).max()
-        let strengths = TopicStrengths(syllabus: syllabus, curriculum: curriculum, history: history, bank: bank, facts: facts, mistakes: log)
+        let strengths = TopicStrengths(syllabus: syllabus, curriculum: curriculum, history: history, bank: bank, cards: cards, mistakes: log)
         let left = bank.standings(at: now())
         let topic = GoalChoice.topic(from: strengths.toWorkOn.map { standing in
             .init(id: standing.id, name: standing.topic.name, unused: left[standing.id]?.unused ?? 0,
@@ -229,16 +220,16 @@ extension StudyModel {
     }
 
     /// From the cards the daily time is expected to reach by the exam.
-    private func factGoal(_ facts: FactSchedule, before day: LocalDay, exams: [LocalDay]) -> PrepGoal? {
-        let due = facts.typedCoreDue(at: now())
+    private func dueCardGoal(_ cards: CardSchedule, before day: LocalDay, exams: [LocalDay]) -> PrepGoal? {
+        let due = cards.typedDue(at: now())
         guard !due.isEmpty else { return nil }
-        let days = FactModel.reviewDays(facts, self, exams: exams), left = day.days(since: now().localDay)
+        let days = RecallPlan.reviewDays(cards, self, exams: exams), left = day.days(since: now().localDay)
         let expected = due.filter { days[$0].map { $0 <= left } ?? false }
         guard !expected.isEmpty else { return nil }
         let needed = min(expected.count, Self.cardLimit)
-        return goal("Type \(needed) fact card\(needed == 1 ? "" : "s") right",
-                    "\(due.count) core card\(due.count == 1 ? "" : "s") with typed answers \(due.count == 1 ? "was" : "were") due when this was set. The first try each day counts.",
-                    expected, needed: needed, at: .factCards)
+        return goal("Get \(needed) due card\(needed == 1 ? "" : "s") right",
+                    "\(due.count) fact and functional group card\(due.count == 1 ? "" : "s") with typed answers \(due.count == 1 ? "was" : "were") due when this was set. The first try each day counts.",
+                    expected, needed: needed, at: .dueCards)
     }
 
     private func goal(_ title: String, _ why: String, _ items: [String], needed: Int, allowsHelp: Bool = false, at place: GoalPlace) -> PrepGoal {
@@ -247,11 +238,11 @@ extension StudyModel {
     }
 
     /// Cards missed last time or due now, for the exercise with more of them.
-    private func cardGoal() -> PrepGoal? {
+    private func aminoAcidGoal(_ schedule: CardSchedule?) -> PrepGoal? {
         let moment = now()
         let options = [AminoAcidDeck.Exercise.structure, .code].map { exercise in
             let ids = Set((deck.questions[exercise] ?? []).map(\.id))
-            let cards = queue.pending.filter { ids.contains($0.cardID) }
+            let cards = (schedule?.queue.pending ?? []).filter { ids.contains($0.cardID) }
             let missed = cards.filter { $0.cardsUntilRetry != nil }.map(\.cardID)
             let due = cards.filter { $0.cardsUntilRetry == nil && $0.isReady(at: moment) }.map(\.cardID)
             return (exercise: exercise, missed: missed, due: due)
@@ -354,7 +345,7 @@ extension ExamPlanModel {
         if progress.isUnreadable { return GoalStep(note: progress.isDone ? nil : Self.unreadableNote) }
         guard let state = study.goalState(check, before: exam.day, in: record) else { return GoalStep() }
         let isOne = check.items.count == 1, why = Self.phrase(state.reasons, place, isOne: progress.isClosed && isOne)
-        if progress.isClosed { return GoalStep(note: "Nothing is left to do for this goal. Its \(place == .factCards ? "card" : "question")\(isOne ? "" : "s") \(why).") }
+        if progress.isClosed { return GoalStep(note: "Nothing is left to do for this goal. Its \(place == .dueCards ? "card" : "question")\(isOne ? "" : "s") \(why).") }
         if progress.isDone { return GoalStep(note: progress.missing > 0 && progress.done < progress.needed ? "The rest \(why)." : nil) }
         guard let place else { return GoalStep(note: "This goal is from another version of Dendrite.") }
         if isRestDay, study.addsNewWork(check) {
@@ -362,8 +353,8 @@ extension ExamPlanModel {
         }
         var step = switch place {
         case .lesson(let lesson): GoalStep(title: "Open the lesson") { $0.open(lesson) }
-        case .aminoAcids(let exercise): GoalStep(title: "Practice amino acids") { $0.practice(exercise) }
-        case .factCards: factStep(state.open, exam.day)
+        case .aminoAcids(let exercise): GoalStep(title: "Practice amino acids") { $0.openTopic(AminoAcidDeck.topicID, exercise.recall) }
+        case .dueCards: dueCardStep(state.open, exam.day)
         case .missedQuestions, .topic: sessionStep(place, state.open, exam.day)
         }
         if progress.missing > 0 { step.note = ["\(progress.needed - progress.missing) is enough now. Some \(why).", step.note].compactMap { $0 }.joined(separator: " ") }
@@ -373,18 +364,18 @@ extension ExamPlanModel {
     private static func phrase(_ reasons: Set<GoalState.Reason>, _ place: GoalPlace?, isOne: Bool) -> String {
         GoalState.Reason.allCases.filter(reasons.contains).map { reason in
             switch reason {
-            case .hidden: (isOne ? "was " : "were ") + (place == .factCards ? "hidden, skipped or withdrawn" : "hidden or withdrawn")
+            case .hidden: (isOne ? "was " : "were ") + (place == .dueCards ? "hidden, skipped or withdrawn" : "hidden or withdrawn")
             case .settled: "no longer need\(isOne ? "s" : "") an answer"
             case .afterExam: "\(isOne ? "isn’t" : "aren’t") due again until after the exam"
             }
         }.joined(separator: ", or ")
     }
 
-    private func factStep(_ open: Set<String>, _ day: LocalDay) -> GoalStep {
-        guard let facts, let schedule = facts.schedule, let offer = facts.offer else { return GoalStep(note: Self.unreadableNote) }
+    private func dueCardStep(_ open: Set<String>, _ day: LocalDay) -> GoalStep {
+        guard let recall, let schedule = recall.schedule, let offer = recall.offer else { return GoalStep(note: Self.unreadableNote) }
         let now = study.now(), pending = schedule.pending.filter { open.contains($0.cardID) }
         let due = pending.filter { $0.daysUntilDue(at: now) == 0 }.map(\.cardID), fresh = due.filter { schedule.isFresh($0, at: now) }
-        if !Set(fresh).isDisjoint(with: offer.due) { return GoalStep(title: "Practice fact cards") { $0.practiceFacts() } }
+        if !Set(fresh).isDisjoint(with: offer.due) { return GoalStep(title: "Open today’s review") { $0.openReview() } }
         if !fresh.isEmpty { return GoalStep(note: "The rest are waiting, because today’s reviews are full. They come up on a later day, or when you ask for more in Recall.") }
         if !due.isEmpty {
             let isAhead = due.contains { schedule.lastReviewed($0)!.millisecondsSince1970 > now.millisecondsSince1970 }
@@ -415,6 +406,16 @@ extension ExamPlanModel {
 private extension AttemptResponse {
     /// Right, with or without help.
     var isCorrect: Bool { if case .answered(_, isCorrect: true, _) = self { true } else { false } }
+}
+
+extension AminoAcidDeck.Exercise {
+    var recall: RecallExercise {
+        switch self {
+        case .structure: .name
+        case .code: .code
+        case .drawing: .draw
+        }
+    }
 }
 
 private extension AminoAcidDeck.Exercise {

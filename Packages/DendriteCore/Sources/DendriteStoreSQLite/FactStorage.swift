@@ -38,7 +38,7 @@ extension SQLiteStudyStore {
         return FactReview(id: id, cardID: cardID, response: response, moment: moment)
     }
 
-    public func append(_ review: FactReview) throws {
+    public func append(_ review: FactReview, with change: MarkChange?) throws {
         var kind = "shown", answer: String?, isRight: Bool?, isClaimed = false, grade: String?
         switch review.response {
         case .shown: break
@@ -55,23 +55,28 @@ extension SQLiteStudyStore {
                     review.id, review.cardID, kind, answer, isRight, isClaimed, grade, review.moment.millisecondsSince1970, review.moment.timeZoneID,
                     review.moment.localDay.description,
                 ])
+            try Self.apply(change, db)
         }
     }
 
-    public func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws {
+    public func setClaimed(_ isClaimed: Bool, _ reviewID: String, with change: MarkChange?) throws {
         try database.write { db in
             try db.execute(sql: "UPDATE fact_reviews SET is_claimed = ? WHERE id = ? AND kind = 'typed' AND is_correct = 0", arguments: [isClaimed, reviewID])
             guard db.changesCount == 1 else { throw StudyStoreError.unknownReview(reviewID) }
+            try Self.apply(change, db)
         }
     }
 
     public func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) throws {
-        try database.write { db in
-            try db.execute(sql: "DELETE FROM fact_marks WHERE card_id = ? AND mark = ?", arguments: [cardID, mark.rawValue])
-            guard let moment else { return }
-            try db.execute(
-                sql: "INSERT INTO fact_marks (card_id, mark, marked_ms, marked_zone, marked_day) VALUES (?, ?, ?, ?, ?)",
-                arguments: [cardID, mark.rawValue, moment.millisecondsSince1970, moment.timeZoneID, moment.localDay.description])
-        }
+        try database.write { try Self.apply((mark, cardID, moment), $0) }
+    }
+
+    private static func apply(_ change: MarkChange?, _ db: Database) throws {
+        guard let change else { return }
+        try db.execute(sql: "DELETE FROM fact_marks WHERE card_id = ? AND mark = ?", arguments: [change.cardID, change.mark.rawValue])
+        guard let moment = change.at else { return }
+        try db.execute(
+            sql: "INSERT INTO fact_marks (card_id, mark, marked_ms, marked_zone, marked_day) VALUES (?, ?, ?, ?, ?)",
+            arguments: [change.cardID, change.mark.rawValue, moment.millisecondsSince1970, moment.timeZoneID, moment.localDay.description])
     }
 }

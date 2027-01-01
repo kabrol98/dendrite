@@ -127,7 +127,9 @@ extension StudyModel {
     var unconnectedTopics: [Topic] {
         let connected = Set(curriculum.edges.flatMap { [$0.from, $0.to] })
         let used = Set(history.entries.map(\.observation.topicID))
-        let loose = curriculum.topics.filter { !connected.contains($0.id) }
+        // A topic that came with the app is not missing anything until she has used it.
+        let shipped = Set(Self.startingCurriculum.topics.map(\.id)).subtracting(used)
+        let loose = curriculum.topics.filter { !connected.contains($0.id) && !shipped.contains($0.id) }
         return loose.filter { used.contains($0.id) } + loose.filter { !used.contains($0.id) }
     }
 

@@ -83,8 +83,8 @@ final class ExamPlanModel {
     let mistakes: MistakeLogModel
     /// What goals are counted from and opened with. Until both are there, the saved answers are read instead.
     let sessions: PracticeModel?
-    /// Fact cards depend on the exam days, so their model sets this itself.
-    @ObservationIgnored weak var facts: FactModel?
+    /// The review depends on the exam days, so its plan sets this itself.
+    @ObservationIgnored weak var recall: RecallPlan?
     /// Erasing or restoring all data ends this model.
     @ObservationIgnored private let generation: Int
     private(set) var plan = ExamPlan()
@@ -284,8 +284,8 @@ final class ExamPlanModel {
 
     /// The answers on screen, or else the saved ones.
     var record: GoalRecord {
-        guard let sessions, let facts, !sessions.isUnreadable, !facts.isUnreadable else { return study.goalRecord() }
-        return GoalRecord(bank: sessions.bank, facts: facts.schedule.map { .schedule($0) } ?? .none)
+        guard let sessions, recall != nil, !sessions.isUnreadable, let schedule = study.schedule else { return study.goalRecord() }
+        return GoalRecord(bank: sessions.bank, schedule: schedule)
     }
 
     /// Notes each goal that is finished now. One finished with all it first asked for is never looked at again.

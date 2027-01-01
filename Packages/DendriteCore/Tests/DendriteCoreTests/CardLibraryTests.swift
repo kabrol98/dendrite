@@ -137,17 +137,23 @@ private func cardsJSON(_ old: String = "", _ new: String = "") -> Data {
     """#, old, new)
 }
 
+/// Every card that ships.
+func loadCards() throws -> RecallCards { RecallCards(library: try loadLibrary(), aminoAcids: try loadDeck(), groups: try loadGroups()) }
+
 private func edited(_ json: String, _ old: String, _ new: String) -> Data {
     precondition(old.isEmpty || json.contains(old))
     return Data((old.isEmpty ? json : json.replacingOccurrences(of: old, with: new)).utf8)
 }
 
 @Suite struct CardOrderTests {
-    private let library: CardLibrary
-    init() throws { library = try loadLibrary() }
+    private let library: CardLibrary, cards: RecallCards
+    init() throws {
+        library = try loadLibrary()
+        cards = RecallCards(library: library)
+    }
 
     @Test func everyCategoryIsReachedEarlyAndEvenly() {
-        let core = library.cards.filter(\.isCore), sorted = library.order.sorted(library.cards)
+        let core = library.cards.filter(\.isCore), sorted = cards.order.sorted(cards.all).compactMap(\.fact)
         #expect(Set(sorted.prefix(core.count)) == Set(core), "core cards come before the others")
         let totals = Dictionary(grouping: core, by: \.categoryID).mapValues(\.count)
         for share in [0.25, 0.5, 0.75] {
@@ -157,15 +163,15 @@ private func edited(_ json: String, _ old: String, _ new: String) -> Data {
     }
 
     @Test func topicsTakeTurnsWithinACategory() {
-        for (_, cards) in Dictionary(grouping: library.order.sorted(library.cards.filter(\.isCore)), by: \.categoryID) {
+        for (_, cards) in Dictionary(grouping: cards.order.sorted(cards.all).compactMap(\.fact).filter(\.isCore), by: \.categoryID) {
             let topics = Set(cards.map(\.topicID))
             #expect(Set(cards.prefix(topics.count).map(\.topicID)) == topics)
         }
     }
 
     @Test func watchedLessonsComeFirstAndTheRestKeepsItsOrder() {
-        let watched = library.syllabus.topics(forLesson: "user.1", title: "Glycolysis"), order = CardOrder(library, watched: watched)
-        let sorted = order.sorted(library.cards.filter(\.isCore)), first = sorted.prefix { watched.contains($0.topicID) }
+        let watched = library.syllabus.topics(forLesson: "user.1", title: "Glycolysis"), order = CardOrder(cards, watched: watched)
+        let sorted = order.sorted(cards.all).compactMap(\.fact).filter(\.isCore), first = sorted.prefix { watched.contains($0.topicID) }
         #expect(!first.isEmpty && !sorted.dropFirst(first.count).contains { watched.contains($0.topicID) })
         #expect(Set(sorted) == Set(library.cards.filter(\.isCore)))
     }

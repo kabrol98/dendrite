@@ -1,4 +1,4 @@
-# Handoff, 2026-12-30
+# Handoff, 2026-12-31
 
 For the agent continuing Dendrite on another Mac. This file is public: keep personal details, dates of travel, account details and signing IDs out of it. The owner will supply those in chat.
 
@@ -9,19 +9,22 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Area | State | Read |
 |---|---|---|
 | ChatGPT sign-in | Works live on the owner's iPad (Pro) and the student's iPad (Plus). | [Results](tasks/000-results.md), [contract](tasks/000-contract.md) |
-| Student app, version 0.1.3 | Today, Tutor, Recall and Progress work. Runs on both iPads with live ChatGPT. | [App](../ios/README.md), [design notes](design/README.md) |
+| Student app, version 0.3.0 | Today, Tutor, Recall and Progress work. The student's iPad still has 0.1.3; the owner tests newer versions through TestFlight. | [App](../ios/README.md), [design notes](design/README.md) |
 | Core logic and storage | Used by the app; tested on macOS and in the simulator | [Package](../Packages/DendriteCore) |
 | Amino acid deck | 20 structures and 40 code cards. Fact-checked, but stays "pending human review" until the student has used it. | [Deck](../curriculum/amino_acids.json), [drawings](../curriculum/amino_acid_structures.json), [review sheet](../curriculum/amino_acids_review.md) |
+| Functional group deck | 35 groups, 27 of them core, and 15 molecules, with drawings. Two models agreed with every key without seeing it, but it stays "pending human review". In Recall: name, draw, and find the groups in a molecule. Tried in the simulator only. | [Review sheet and answer rule](../curriculum/functional_groups_review.md), [deck](../curriculum/functional_groups.json) |
 | Operon exercise | Six offline questions in Today and Tutor. Fact-checked, but stays "pending human review" until a person has reviewed it. | [Review sheet](operons-review.md) |
-| Practice exam calendar | The student adds exams, and gets up to three goals before the next one: missed questions, a weak topic, due fact cards, lessons and amino acids. Opens from Today. Tried in the simulator only. | [Goal rules](learning.md#goals-before-a-practice-exam) |
+| Practice exam calendar | The student adds exams, and gets up to three goals before the next one: missed questions, a weak topic, due cards, lessons and amino acids. Opens from Today. Tried in the simulator only. | [Goal rules](learning.md#goals-before-a-practice-exam) |
 | Exam mistake log | From an exam’s own day, the student logs each missed question: section, topic, reason and an optional note. Tried in the simulator only. | [Rules](learning.md#mistakes-on-a-practice-exam) |
 | Stronger and weaker topics | Progress labels each broad topic from answers without help, lists what to work on, and suggests rewatching a video after misses on two days. Tried in the simulator only. | [Rules](learning.md#stronger-and-weaker-topics) |
 | Topic connections and review reasons | The student can rename and connect topics, and sees why each recall card is showing and what is coming up. Tried in the simulator only. | [App](../ios/README.md#code-map) |
 | Topic map and fact cards | 452 topics and 1,244 cards across all 31 categories, pending human review. Each card is tied to an OpenStax passage, and 786 are marked core. Every set had a blind check and a second model's review, and [the fixes are in](../curriculum/cards/review.md). Recall schedules the core cards and lets the student browse the rest. Tried in the simulator only. | [Cards](../curriculum/cards/README.md), [app](tasks/004-fact-cards.md) |
 | Question bank | 1,371 questions, about 10 for each of 139 broad topics, pending human review. Two models answered each one without the key, and all were compared with published textbook exercises. | [Review sheet](../curriculum/questions_review.md), [sessions](tasks/003-question-bank.md) |
+| Recall and Tutor by topic | One daily review joins facts, amino acids and functional groups. Any topic can be practiced on its own, and has its own saved tutor chat. Tried in the simulator, with the fake tutor only. | [Rules](learning.md#one-daily-review) |
+| Guided lessons | 139 lessons of 5 to 10 minutes, one for every broad topic but Functional groups, with 40 pictures. Source-checked by two models, not by a person. Tried in the simulator only. | [Rules](learning.md#guided-lessons), [format](../curriculum/lessons_guide.md) |
 | Question top-ups | Off until the student turns them on. Adds source-checked questions made in three ChatGPT requests. Has only run against a fake provider. | [Top-ups](tasks/007-question-top-ups.md), [generator](tasks/002-study-sessions.md) |
 | Backup export and import | Saving and restoring work on an iPad. Restoring after a reinstall has only been tried in the simulator, and restoring under another bundle ID is untested. | [Stored data](../ios/README.md#stored-data) |
-| TestFlight rehearsal | Not started; waiting on Apple Developer enrollment | [Task](tasks/001-release.md) |
+| TestFlight | Uploads work, and the owner has installed 0.2.0 from it. The student hasn't moved to it yet. | [Task](tasks/001-release.md) |
 | CI | Runs the tests and an unsigned Release build on every pull request | [Workflow](../.github/workflows/tests.yml) |
 
 `ios/` is the student app. It grew out of the sign-in test app and keeps that code in `SignIn/`. `spikes/loopback/` is the earlier callback test, kept only for repeating it on another iPad.
@@ -32,8 +35,8 @@ Done on both iPads. [The results](tasks/000-results.md) list what is still unkno
 
 ## Next work
 
-1. **TestFlight rehearsal** as soon as enrollment is done. Move the history from the test build with a backup. It needs the student's iPad, which is available only for a short time, so it comes before more features.
-2. **Test version 0.1** with VoiceOver, a hardware keyboard and iPadOS 17.
+1. **Move the student to TestFlight.** It installs beside the test build, so her history moves with a backup. It needs the student's iPad, which is available only for a short time.
+2. **Test** with VoiceOver, a hardware keyboard and iPadOS 17.
 
 ## Decisions already made
 
@@ -41,10 +44,10 @@ Done on both iPads. [The results](tasks/000-results.md) list what is still unkno
 - **Way of working:** one lead thread plans, briefs, reviews and merges. Larger work goes to sub-agents, each in its own worktree. Small review fixes are made directly.
 - **Policy:** sign-in works technically, so treat it as permitted. Do not contact OpenAI or reopen this without new evidence.
 - **Accepted sign-in limits:** no paid fallback, shared plan usage limits, regional refusals, history resent with each request, no output-length parameter, and signing in again after 30 idle days.
-- **Recall:** crossing midnight counts as delayed. Correct cards return after 1, 3, 7 and 14 days, then every 30. Amino acid cards have no daily limit. New fact cards do: see [the rules](tasks/004-fact-cards.md#new-cards).
+- **Recall:** crossing midnight counts as delayed. Correct cards return after 1, 3, 7 and 14 days, then every 30. All cards share [one daily review](learning.md#one-daily-review) of about 30 minutes. In a topic session, a right answer moves a review only if the card is due, and a miss always brings the card back.
 - **Tutor context:** incoming topic links stay off. Suggest turning on `followsIncomingEdges` after some real sessions.
 - **Topic names:** renaming keeps the old name as an alias, so logging it still finds the topic. The tutor is not told how a connection is worded.
-- **Recall answers:** Structure and Code are typed and scored. Drawings are self-rated and kept apart from scores. Since 2026-12-30 the ratings bring drawings back [on the typed cards' intervals](learning.md#self-rated-drawings).
+- **Recall answers:** Names, codes and the groups in a molecule are typed and scored. Drawings are self-rated and kept apart from scores. Since 2026-12-30 the ratings bring drawings back [on the typed cards' intervals](learning.md#self-rated-drawings).
 - **Practice exams:** kept in the app only, with no calendar access or notifications. No scores or readiness claims. Logged mistakes are kept when their exam is deleted, moved or cannot be read. Never store an exam question’s text.
 - **Deletion:** "delete all" also erases edited topics.
 - **Backups:** include tutor conversations, never the ChatGPT sign-in. A restore replaces everything and never merges.
@@ -87,11 +90,12 @@ Then check that everything runs, from the repo root:
 ```sh
 python3 fixtures/check.py
 python3 fixtures/check_amino_acids.py
+python3 fixtures/check_functional_groups.py
 python3 fixtures/check_cards.py
 cd ios && ./test.sh
 ```
 
-Expect all three checks and every package and app test to pass. No test contacts OpenAI.
+Expect all four checks and every package and app test to pass. No test contacts OpenAI.
 
 ## Suggested skills
 

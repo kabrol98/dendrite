@@ -28,7 +28,7 @@ import UIKit
     }
 
     private func step(_ models: ScreenModels) -> TodayStep {
-        .next(lessons: [models.tutor, models.operons], sessions: models.practice, facts: models.facts, examLog: models.examLog)
+        .next(lessons: [models.tutor, models.operons], sessions: models.practice, plan: models.plan, examLog: models.examLog)
     }
 
     private func answer(_ model: PracticeModel, right: Bool = true) throws {
@@ -101,7 +101,7 @@ import UIKit
         try answer(models.practice)
         models.practice.finish()
         models.practice.closeReport()
-        let days = { models.practice.study.upcomingReviews(with: nil, questions: models.practice.bank.reviews(at: self.clock.now)) }
+        let days = { models.practice.study.upcomingReviews(expected: [:], questions: models.practice.bank.reviews(at: self.clock.now)) }
         #expect(days().map(\.daysAway) == [7] && days()[0].reasons == ["You got 1 question right earlier today without help. The next check is 7 days later."])
         clock.advance(days: 7)
         models = try launch()
@@ -243,7 +243,7 @@ import UIKit
 
     @Test func comingUpCountsMissedQuestions() throws {
         let models = try launch(), study = models.practice.study
-        func days() -> [ReviewDay] { study.upcomingReviews(with: models.facts, questions: models.practice.bank.reviews(at: clock.now)) }
+        func days() -> [ReviewDay] { study.upcomingReviews(expected: models.plan.reviewDays, questions: models.practice.bank.reviews(at: clock.now)) }
         #expect(days().isEmpty)
         try miss(models.practice, "transcription")
         try miss(models.practice, "enzymes")
@@ -297,14 +297,14 @@ import UIKit
         #expect(step(try launch("study", StarterBank(files: []))) == .recall)
     }
 
-    @Test func dueFactCardsComeAfterALessonInProgress() throws {
+    @Test func dueCardsComeAfterALessonInProgress() throws {
         let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), factCards: #require(CardLibrary.bundled(nil)), now: { [clock] in clock.now })
         let models = models(study)
-        if models.facts.card?.typedItem == nil { models.facts.reveal(); models.facts.rate(.missed) } else { models.facts.reveal(); models.facts.next() }
+        models.daily.reveal()
+        if models.review.isRevealed { models.daily.rate(.missed) } else { models.daily.next() }
         clock.advance(days: 1)
-        models.facts.refresh()
-        let due = try #require(models.facts.offer?.due.count)
-        #expect(due > 0 && step(models) == .factCards(due: due))
+        models.plan.refresh()
+        #expect(models.plan.offer?.due.count == 1 && step(models) == .review)
         models.tutor.showHint(models.tutor.lesson.steps[0])
         #expect(step(models) == .lesson(.geneExpression, hasStarted: true))
     }
@@ -380,7 +380,7 @@ import UIKit
         #expect(choices.suggested.map(\.reason) == ["You logged this earlier today", "You practiced this earlier today"])
         #expect(choices.sections.map(\.name) == ["Bio/Biochem", "Chem/Phys", "Psych/Soc"])
         let all = choices.due.map(\.id) + choices.suggested.map(\.id) + choices.sections.flatMap(\.groups).flatMap(\.topics).map(\.id)
-        #expect(all.count == 139 && Set(all).count == 139)
+        #expect(all.count == 140 && Set(all).count == 140)
         #expect(choices.selected(nil)?.id == "circuits" && choices.selected("skin")?.id == "skin")
 
         model.suggest("skin")

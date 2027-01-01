@@ -53,6 +53,19 @@ private let folder = URL(filePath: #filePath).deletingLastPathComponent().append
         }
     }
 
+    /// The names in the lessons and the images in the app's asset catalog are the same set, each with a light and a dark file.
+    @Test func everyPictureIsInTheApp() throws {
+        let catalog = folder.appending(path: "../../ios/Dendrite/Assets.xcassets/Lessons").standardized
+        let images = try FileManager.default.contentsOfDirectory(atPath: catalog.path()).filter { $0.hasSuffix(".imageset") }
+        let pictures = try GuidedLessons(library: library, files: files, includingUnchecked: true).lessons.flatMap(\.steps).compactMap(\.picture)
+        #expect(!pictures.isEmpty && pictures.map { $0.name + ".imageset" }.sorted() == images.sorted())
+        for name in pictures.map(\.name) {
+            for file in ["\(name).svg", "\(name)_dark.svg"] {
+                #expect(FileManager.default.fileExists(atPath: catalog.appending(path: "\(name).imageset/\(file)").path()), "\(file)")
+            }
+        }
+    }
+
     @Test func aLessonWaitingForItsBlindCheckIsLeftOut() throws {
         let waiting = try edited { $0["content_status"] = "awaiting-blind-check" }
         #expect(try GuidedLessons(library: library, files: [waiting]).lessons.isEmpty)
@@ -70,7 +83,24 @@ private let folder = URL(filePath: #filePath).deletingLastPathComponent().append
         #expect(lesson.steps[1].question.table?.rows.count == 4 && lesson.transfer[1].scenario != nil)
         #expect(lesson.questions.map(\.item.skill) == Array(repeating: "guided_step", count: 5) + ["transfer", "transfer"])
         #expect(lesson.questions.map(\.countsTowardStrength) == Array(repeating: false, count: 5) + [true, true])
+        #expect(lesson.steps.map { $0.picture?.name } == [nil, "excretory_system_nephron", nil, nil, nil])
+        #expect(lesson.steps[1].picture?.afterAnswer == false && lesson.steps[1].picture?.alt.isEmpty == false)
         #expect(lesson.steps[0].question.replies["c"]?.hasPrefix("Yes.") == true)
+    }
+
+    /// The tutor may be told about answers in the two built-in lessons, as its screen says. These lessons promise to send nothing.
+    @Test func theTutorIsNeverToldAboutAnswersInGuidedLessons() throws {
+        let now = StudyMoment(.now, in: .current)
+        func context(_ itemID: String) throws -> [ContextItem] {
+            let item = try ObjectiveItem(id: itemID, skill: "transfer", format: "choice", optionIDs: ["a", "b"], keyID: "a")
+            let observation = StudyObservation(
+                id: "one", topicID: "gene_regulation", source: .practice, occurred: now, body: .attempt(try item.grade(.answer("b"))))
+            return ContextSelector().select(
+                startingAt: "gene_regulation", curriculum: Curriculum(topics: [Topic(id: "gene_regulation")], edges: []),
+                history: StudyHistory([observation]), now: now)
+        }
+        #expect(try context("lesson.gene_regulation.two_noes").isEmpty && context("lesson.gene_expression_x.one").isEmpty)
+        #expect(try context("lesson.gene_expression.turnover").count == 1 && context("lesson.operons.trp").count == 1)
     }
 
     // MARK: Broken files
@@ -109,6 +139,8 @@ private let folder = URL(filePath: #filePath).deletingLastPathComponent().append
             (.badReplies(first), options({ $0["d"] = "Yes. It is." }, in: "replies")),
             (.badReplies(first), options({ $0["c"] = "Not quite. It is." }, in: "replies")),
             (.badTable(first), question { $0["table"] = ["columns": ["A", "B"], "rows": [["1"]]] as JSON }),
+            (.badPicture(first), step { $0["picture"] = ["name": "fluids_pipe", "alt": "A pipe.", "after_answer": false] as JSON }),
+            (.badPicture(first), step { $0["picture"] = ["name": "excretory_system_pipe", "alt": " ", "after_answer": false] as JSON }),
             (.badText(first), question { $0["hint"] = " " }),
             (.badText(first), options({ $0["a"] = "Not quite. The answer is C." }, in: "replies")),
             (.badText(id), { $0["goal"] = "See https://example.org." }),
@@ -182,7 +214,7 @@ private let folder = URL(filePath: #filePath).deletingLastPathComponent().append
         func standing(_ history: StudyHistory, _ mistakes: MistakeLog = MistakeLog()) throws -> TopicStrengths.Standing {
             let strengths = TopicStrengths(
                 syllabus: library.syllabus, curriculum: Curriculum(), history: history, bank: QuestionBank(BankSnapshot()),
-                facts: FactSchedule(library: library, record: FactRecord()), mistakes: mistakes)
+                cards: CardSchedule(cards: RecallCards(library: library)), mistakes: mistakes)
             #expect(strengths.standings.filter(\.isCovered).map(\.id) == [lesson.topicID])
             return try #require(strengths.standings.first { $0.id == lesson.topicID })
         }

@@ -69,6 +69,19 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Se
         }
     }
 
+    /// Otherwise trying again would save the answer twice.
+    @Test func anAnswerAndItsMarkAreSavedTogetherOrNotAtAll() throws {
+        let file = try TemporaryDatabase(), store = try SQLiteStudyStore(path: file.path)
+        try store.append(review("c1", missed, noon(7), id: "f1"), with: (.added, "c1", noon(7)))
+        try store.setClaimed(true, "f1", with: (.added, "c1", nil))
+        #expect(try store.facts().marks.isEmpty && store.facts().reviews.map(\.response) == [.claimed("no")])
+        let before = try store.facts()
+        try store.database.write { try $0.execute(sql: "CREATE TRIGGER full BEFORE INSERT ON fact_marks BEGIN SELECT RAISE(ABORT, 'full'); END") }
+        #expect(throws: (any Error).self) { try store.append(review("c2", missed, noon(8), id: "f2"), with: (.added, "c2", noon(8))) }
+        #expect(throws: (any Error).self) { try store.setClaimed(false, "f1", with: (.added, "c1", noon(8))) }
+        #expect(try store.facts() == before)
+    }
+
     /// The update from the version with the question bank only adds tables.
     @Test func theMigrationKeepsVersion4() throws {
         let file = try TemporaryDatabase()
@@ -156,12 +169,12 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Se
     }
 }
 
-@Suite struct FactScheduleTests {
+@Suite struct CardScheduleTests {
     private var record = FactRecord()
     private let exams: [LocalDay] = []
 
-    private func schedule(_ library: CardLibrary) -> FactSchedule { FactSchedule(library: library, record: record) }
-    private func offer(_ schedule: FactSchedule, _ at: StudyMoment, exams: [LocalDay] = [], extra: ExtraCards? = nil) -> FactSchedule.Offer {
+    private func schedule(_ library: CardLibrary) -> CardSchedule { CardSchedule(cards: RecallCards(library: library), record: record) }
+    private func offer(_ schedule: CardSchedule, _ at: StudyMoment, exams: [LocalDay] = [], extra: ExtraCards? = nil) -> CardSchedule.Offer {
         schedule.offer(at: at, mcat: nil, practiceExams: exams, extra: extra)
     }
     private mutating func answer(_ id: String, _ response: FactReview.Response, _ at: StudyMoment) { record.reviews.append(review(id, response, at)) }
@@ -320,14 +333,14 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Se
         let days = schedule.reviewDays(offer, at: noon(9))
         #expect(days.count == 264 && offer.due.allSatisfy { days[$0] == 0 } && offer.waiting.allSatisfy { days[$0]! > 0 })
         for (day, ids) in Dictionary(grouping: days.keys, by: { days[$0]! }) {
-            #expect(ids.reduce(0) { $0 + FactSchedule.seconds(schedule.card($1), isNew: false) } <= 1_800, "day \(day)")
+            #expect(ids.reduce(0) { $0 + CardSchedule.seconds(schedule.card($1), isNew: false) } <= 1_800, "day \(day)")
         }
         #expect(schedule.pending == before, "due dates stay")
 
         // Doing the day's cards leaves none, until she asks.
         let first = offer.due
         while let next = schedule.next(in: offer, at: noon(9)) {
-            answer(next.id, next.typedItem == nil ? .rated(.matched) : known, noon(9))
+            answer(next.id, next.isTyped == false ? .rated(.matched) : known, noon(9))
             schedule = self.schedule(library)
             offer = self.offer(schedule, noon(9))
         }
@@ -413,7 +426,7 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Se
 
     @Test mutating func theForecastFollowsHerOwnPace() throws {
         let library = try library(typed: 300), mcat = noon(1).localDay.adding(days: 50)
-        func forecast(_ day: Int, _ mcat: LocalDay?) -> FactForecast? { schedule(library).forecast(at: noon(day), mcat: mcat, practiceExams: []) }
+        func forecast(_ day: Int, _ mcat: LocalDay?) -> CardForecast? { schedule(library).forecast(at: noon(day), mcat: mcat, practiceExams: []) }
         #expect(forecast(1, nil) == nil && forecast(1, noon(1).localDay.adding(days: -1)) == nil)
         #expect(forecast(1, noon(1).localDay.adding(days: 14))?.met == 0, "the last two weeks have no new cards")
         let start = try #require(forecast(1, mcat))
@@ -428,15 +441,15 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Se
 
     @Test mutating func workAfterABreakNeverLowersThePace() throws {
         let library = try library(typed: 400), mcat = noon(1).localDay.adding(days: 90)
-        func forecast(_ day: Int) -> FactForecast { schedule(library).forecast(at: noon(day), mcat: mcat, practiceExams: [])! }
+        func forecast(_ day: Int) -> CardForecast { schedule(library).forecast(at: noon(day), mcat: mcat, practiceExams: [])! }
         for n in 1...45 { answer("t\(n)", known, noon(1)); answer("t\(n + 45)", known, noon(2)); answer("t\(n + 90)", known, noon(3)) }
         // The first gap never counts. From four days on, the wording says that she was away.
         #expect(forecast(7).basis == .recent && forecast(8).basis == .restarting && [4, 7, 8].allSatisfy { forecast($0).minutesPerDay == 30 })
         let back = forecast(12)
         #expect(back.basis == .restarting && back.minutesPerDay == 30 && back.met > 135)
         for day in 12...16 {
-            // 29 minutes, since another card would not fit.
-            for n in 1...87 { answer("t\(n)", known, noon(day, n / 2)) }
+            let today = offer(schedule(library), noon(day))
+            for id in today.due + today.new { answer(id, known, noon(day)) }
             let next = forecast(day + 1)
             #expect(next.basis == (day < 14 ? .restarting : .recent) && next.minutesPerDay == 30 && next.met >= 135, "day \(day)")
         }

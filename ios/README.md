@@ -38,15 +38,19 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 |---|---|
 | `Study/StudyModel` | Saved history, settings, lessons and milestones |
 | `Study/BackupModel` | Saving a backup, and checking one before a restore |
-| `Study/RecallModel` | Typed recall and self-rated drawing |
+| `Study/RecallPlan` | What today's review offers, the forecast and their wording. The one source for every count |
+| `Study/RecallSession` | Answering cards, in the daily review or [on one topic](../docs/learning.md#sessions-on-one-topic) |
+| `Study/TopicCatalog` | Topics to pick in Recall and Tutor, their search, and the ones used last |
 | `Study/TopicMap` | Correcting topic connections, and what the tutor can use |
 | `Study/ReviewReason` | Why a card is showing, and the reviews coming up |
-| `Study/Lesson`, `Study/OperonLesson` | The lessons’ fixed text, answer keys and saved progress |
+| `Study/GuidedLessonModel` | [Guided lessons](../docs/learning.md#guided-lessons): loading them, the place in each, and answering |
+| `Study/Lesson`, `Study/OperonLesson` | The two older lessons’ fixed text, answer keys and saved progress |
 | `Study/TutorChat` | A tutor conversation: draft, messages and sending |
-| `Study/TutorModel`, `Study/LessonNextStep` | One lesson’s answers and conversation, and what to do after it |
-| `Study/QuestionChat` | A conversation about one answered session question |
+| `Study/TutorModel`, `Study/LessonNextStep` | One older lesson’s answers and conversation, and what to do after it |
+| `Study/QuestionChat`, `Study/TopicChat` | A conversation about one answered session question, or about one topic |
+| `Study/Connectivity` | Whether the iPad is offline, so the chat can say so |
+| `Study/Navigation` | Which screen is showing, and where Back leads |
 | `Study/ExamPlan`, `Study/PrepGoals` | Practice exams, and the goals suggested before each |
-| `Study/FactModel` | [Fact cards in Recall](../docs/tasks/004-fact-cards.md) |
 | `Study/MistakeLogModel` | [Questions missed on practice exams](../docs/learning.md#mistakes-on-a-practice-exam) |
 | `Study/SessionGenerator`, `Study/SessionPrompt` | [Makes source-checked questions](../docs/tasks/002-study-sessions.md) |
 | `Study/TopUpModel` | [Adds those questions to the bank](../docs/tasks/007-question-top-ups.md), within a limit |
@@ -63,7 +67,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `SignIn/DiagnosticLog`, `Failure` | Copyable log and error text |
 | `SignIn/MockProvider` | Fake provider for tests and `-demo` |
 
-The amino acid deck and drawings are bundled from [`curriculum/`](../curriculum). So are the topic names, the [starter questions](../curriculum/questions.md) and the [fact cards](../curriculum/cards/README.md). To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
+The amino acid and functional group decks and their drawings are bundled from [`curriculum/`](../curriculum). So are the topic names, the [starter questions](../curriculum/questions.md), the [fact cards](../curriculum/cards/README.md) and the [guided lessons](../curriculum/lessons_guide.md). The lessons stay in their own folder in the app, because one shares its file name with the amino acid deck. To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
 
 Topic search is `Syllabus.search` in the core package. The everyday names it knows, such as "Krebs cycle", are in `Syllabus.everydayNames` in `TopicSearch.swift`. Screens that list only broad topics pass `broadOnly: true`. **Browse cards** shows the cards of the topics it finds after the cards that contain the words.
 
@@ -75,10 +79,12 @@ Profile → **Back up and restore** saves all of it to one unencrypted `.dendrit
 
 Practice exams and their goals are one setting, `exam.plan`, with a version number. What a goal is about is the text in `place` (`GoalPlace`). A version that does not know one keeps the goal but cannot count or open it. For a suggested goal, `isTicked` means it was finished once, so it stays finished, unless `isLowered` says it was finished with fewer than it first asked for. The app ships with none. The MCAT date is separate, in the preferences. A plan that is damaged or from a newer version is left as it is until the student chooses to start a new one. Logged mistakes are in their own tables (`v6-exam-mistakes`), so they outlast the plan. The exams she chose not to log are the setting `today.examLogDismissed`. Unfinished entries are the setting `mistake.drafts`, so backups hold them, like the tutor's drafts.
 
+The place in each unfinished guided lesson is the setting `lessons.open`.
+
 The Keychain holds the tokens, granted scopes, host ID, issued client ID and account subject. Items are device-only and do not sync. The email and name claims are not stored separately, but the retained ID token contains them. **Disconnect** removes the tokens and keeps the identifiers, so the next sign-in reuses the registration. iPadOS may keep Keychain items after the app is deleted, so disconnect first.
 
 The switch and limits for question top-ups are in a separate file, `TopUps/topups.json`, that no backup includes. Restoring leaves it alone, and erasing or signing out only turns the switch off.
 
-A question top-up sends the topic, Dendrite's own cards on it and prompts already in the bank, then the new questions to be checked. A tutor question sends the conversation, the lesson's subject, the tutor's name and style, any attached screenshot and up to three notes from the study history. From a study session it sends the practice question, its topic, options, answer and explanation, the student's answer and whether they used a hint instead of the notes. Ink is never sent.
+A question top-up sends the topic, Dendrite's own cards on it and prompts already in the bank, then the new questions to be checked. A question in one of the two lessons with a chat sends the conversation, the lesson's subject, the tutor's name and style, any attached screenshot and up to three notes from the study history. Those notes leave out answers in guided lessons, which send nothing themselves. From a study session it sends the practice question, its topic, options, answer and explanation, the student's answer and whether they used a hint instead of the notes. A topic chat sends only the topic's name, its conversation, the tutor's name and style, and any attached screenshot. Ink is never sent.
 
 The log takes only fixed text, numbers, and codes whose shape was checked. An unfamiliar provider code can therefore show as `unrecognized`.

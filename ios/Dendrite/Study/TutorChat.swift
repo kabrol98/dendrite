@@ -18,6 +18,8 @@ class TutorChat {
     @ObservationIgnored let study: StudyModel
     @ObservationIgnored private let service: any TutorService
     private(set) var conversationID: String
+    /// Changes when the conversation is cleared, so a late reply to the old one is dropped.
+    @ObservationIgnored private var round = 0
     private(set) var messages: [ChatMessage] = []
     private(set) var notice: String?
     private(set) var isReplying = false
@@ -25,7 +27,9 @@ class TutorChat {
         didSet { if draft != oldValue, !wasErased { study.save(draftKey, draft.isEmpty ? nil : draft) } }
     }
     /// JPEG chosen for the next message. Held in memory only and discarded after sending.
-    var screenshot: Data?
+    var screenshot: Data? { didSet { picks += 1 } }
+    /// Counts every new choice, removal and clearing, so an image that is still loading is dropped.
+    @ObservationIgnored private var picks = 0
     @ObservationIgnored private(set) var task: Task<Void, Never>?
     /// Erasing or restoring all data ends this model. Anything still arriving must not be saved again.
     @ObservationIgnored private let generation: Int
@@ -52,6 +56,8 @@ class TutorChat {
     var disclosure: String { "" }
     /// Whether notes from the study history are sent too.
     var usesHistory: Bool { false }
+    /// Questions to start with, one tap each.
+    var starters: [String] { [] }
 
     /// The rules every conversation shares.
     func instructions(subject: String, material: String = "", record: String) -> String {
@@ -76,12 +82,23 @@ class TutorChat {
         !isReplying && !isTooLong && (screenshot != nil || !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
     }
 
+    /// Attaches an image once it has loaded, unless the screenshot was replaced, removed or cleared by then.
+    /// False if it could not be read.
+    func attach(_ load: () async -> Data?) async -> Bool {
+        picks += 1
+        let pick = picks
+        let image = await load()
+        guard pick == picks, !wasErased else { return true }
+        screenshot = image
+        return image != nil
+    }
+
     func send() {
         guard canSend else { return }
         let typed = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         let image = screenshot
         let question = typed.isEmpty ? "Help me understand this screenshot." : typed
-        let conversation = conversationID
+        let (conversation, round) = (conversationID, round)
         let history = messages.filter { $0.status == .complete }.suffix(Self.maximumHistory).map { ChatPrompt.Turn(isStudent: $0.role == .student, text: $0.text) }
         let prompt = ChatPrompt(instructions: instructions, turns: history + [.init(isStudent: true, text: question)], jpeg: image)
 
@@ -95,7 +112,7 @@ class TutorChat {
             var failure: String?
             do {
                 try await service.reply(to: prompt) { [self] text in
-                    guard !wasErased, conversationID == conversation else { return }
+                    guard !wasErased, conversationID == conversation, self.round == round else { return }
                     answer.text += text
                     if messages.last?.id == answer.id { messages[messages.count - 1] = answer } else { messages.append(answer) }
                 }
@@ -107,14 +124,14 @@ class TutorChat {
             } catch {
                 failure = "Something went wrong. Your message is still here."
             }
-            finish(student, answer, draft: typed, image: image, failure: failure)
+            finish(student, answer, round: round, draft: typed, image: image, failure: failure)
         }
     }
 
-    private func finish(_ student: ChatMessage, _ answer: ChatMessage, draft typed: String, image: Data?, failure: String?) {
+    private func finish(_ student: ChatMessage, _ answer: ChatMessage, round: Int, draft typed: String, image: Data?, failure: String?) {
         isReplying = false
         guard !wasErased else { messages = []; return }
-        guard conversationID == student.conversationID else { return }
+        guard conversationID == student.conversationID, self.round == round else { return }
         var student = student
         messages.removeAll { $0.id == student.id || $0.id == answer.id }
         if failure == nil, !answer.text.isEmpty {
@@ -122,7 +139,7 @@ class TutorChat {
             messages += [student, answer]
             // Text typed while waiting is kept.
             if draft.trimmingCharacters(in: .whitespacesAndNewlines) == typed { draft = "" }
-            if screenshot == image { screenshot = nil }
+            if image != nil, screenshot == image { screenshot = nil }
             save([student, answer])
         } else if !answer.text.isEmpty {
             // A partial answer is shown as incomplete and never sent back as history.
@@ -141,6 +158,7 @@ class TutorChat {
     /// Leaves the old conversation, which the caller has deleted, for an empty one.
     func startOver(as newID: String) {
         cancel()
+        round += 1
         draft = ""
         (messages, notice, screenshot) = ([], nil, nil)
         conversationID = newID

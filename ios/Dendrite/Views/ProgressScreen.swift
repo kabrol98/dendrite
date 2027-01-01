@@ -3,7 +3,7 @@ import SwiftUI
 
 struct ProgressScreen: View {
     let study: StudyModel
-    let facts: FactModel
+    let plan: RecallPlan
     let sessions: PracticeModel
     let strengths: TopicStrengthModel
     @Environment(Navigation.self) private var navigation
@@ -16,10 +16,10 @@ struct ProgressScreen: View {
             TopicStrengthCard(model: strengths)
             Columns { lessons } trailing: { recall }
             Columns { drawings } trailing: { upcoming }
-            if facts.hasCards { Columns { factCards } trailing: { topics } } else { topics }
+            Columns { cards } trailing: { topics }
         }
         // Cards can become due while another screen is open.
-        .onAppear { facts.refresh(); strengths.appeared() }
+        .onAppear { plan.refresh(); strengths.appeared() }
     }
 
     private var lessons: some View {
@@ -55,7 +55,7 @@ struct ProgressScreen: View {
     /// Not private, so a test can measure it.
     var upcoming: some View {
         VStack(alignment: .leading, spacing: 10) {
-            let days = study.upcomingReviews(with: facts, questions: sessions.bank.reviews(at: sessions.now)), new = study.newCardCount
+            let days = study.upcomingReviews(expected: plan.reviewDays, questions: sessions.bank.reviews(at: sessions.now))
             Text("Coming up").font(.display(25)).accessibilityAddTraits(.isHeader)
             Text(days.isEmpty ? "No reviews yet. Cards you’ve practiced and some questions come back on their own." : "Reviews come back on their own. Open a day to see why.").foregroundStyle(Color.quiet)
             ForEach(days.prefix(Self.daysShown)) { day in
@@ -72,8 +72,7 @@ struct ProgressScreen: View {
                 }
             }
             if days.count > Self.daysShown { Text("\(Self.reviews(days.dropFirst(Self.daysShown).map(\.count).reduce(0, +))) after that.").foregroundStyle(Color.quiet) }
-            if let newFacts = facts.newSummary { Text(newFacts).font(.footnote).foregroundStyle(Color.quiet).accessibilityIdentifier("new-facts") }
-            if new > 0 { Text("\(new) new amino acid \(new == 1 ? "card" : "cards") whenever you like.").font(.footnote).foregroundStyle(Color.quiet) }
+            if let new = plan.newSummary { Text(new).font(.footnote).foregroundStyle(Color.quiet).accessibilityIdentifier("new-cards") }
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .card()
@@ -91,7 +90,7 @@ struct ProgressScreen: View {
             if let first = loose.first {
                 Text(loose.count == 1 ? "\(study.title(of: first.id)) isn’t connected yet." : "\(loose.count) topics you logged aren’t connected yet.")
             }
-            Button("View connections") { navigation.openTopics() }.buttonStyle(.quiet)
+            Button("View connections") { navigation.openConnections() }.buttonStyle(.quiet)
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .card()
@@ -102,31 +101,36 @@ struct ProgressScreen: View {
         VStack(alignment: .leading, spacing: 12) {
             let standing = study.drawingStanding
             Text("Drawings").font(.display(25)).accessibilityAddTraits(.isHeader)
-            Text("Your own latest rating of each side chain, kept apart from scored answers.").foregroundStyle(Color.quiet)
+            Text("Your own latest rating of each side chain and functional group, kept apart from scored answers.").foregroundStyle(Color.quiet)
             ForEach([SelfGrade.matched, .partial, .missed, nil], id: \.self) { grade in
-                fact(grade?.title ?? "Not drawn yet", standing[grade]?.count ?? 0, study.deck.aminoAcids.count)
+                fact(grade?.title ?? "Not drawn yet", standing[grade]?.count ?? 0, study.drawings.count)
             }
             let redo = [SelfGrade.missed, .partial].flatMap { standing[$0] ?? [] }
             if !redo.isEmpty {
                 Text("\(Text("To redo:").bold()) \(redo.map(\.name).formatted(.list(type: .and)))").fixedSize(horizontal: false, vertical: true)
             }
-            Button("Draw") { navigation.practice(.drawing) }.buttonStyle(.quiet).padding(.top, 6)
+            Flow {
+                Button("Draw side chains") { navigation.openTopic(AminoAcidDeck.topicID, .draw) }
+                if study.groups != nil { Button("Draw functional groups") { navigation.openTopic(FunctionalGroupDeck.topicID, .draw) } }
+            }
+            .buttonStyle(.quiet).padding(.top, 6)
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .card()
         .accessibilityElement(children: .contain)
     }
 
-    private var factCards: some View {
+    private var cards: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Fact cards").font(.display(25)).accessibilityAddTraits(.isHeader)
+            Text("Your cards").font(.display(25)).accessibilityAddTraits(.isHeader)
+            if plan.isUnreadable { Text(RecallPlan.unreadableNote) }
             Text("By your latest answer to each card. Cards you hid are left out.").foregroundStyle(Color.quiet)
-            Text("\(FactModel.coreNote) \(facts.planNote)").font(.subheadline).foregroundStyle(Color.quiet).accessibilityIdentifier("core-cards")
-            ForEach(facts.scoredRows) { fact($0.title, $0.count, $0.total) }
+            Text("\(RecallPlan.coreNote) \(plan.planNote)").font(.subheadline).foregroundStyle(Color.quiet).accessibilityIdentifier("core-cards")
+            ForEach(plan.scoredRows) { fact($0.title, $0.count, $0.total) }
             Divider()
             Text("Your own ratings, kept apart from typed answers").font(.subheadline).foregroundStyle(Color.quiet)
-            ForEach(facts.ratingRows) { fact($0.title, $0.count, $0.total) }
-            Button("Practice fact cards") { navigation.practiceFacts() }.buttonStyle(.quiet).padding(.top, 6)
+            ForEach(plan.ratingRows) { fact($0.title, $0.count, $0.total) }
+            Button("Open today’s review") { navigation.openReview() }.buttonStyle(.quiet).padding(.top, 6)
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .card()
@@ -140,7 +144,7 @@ struct ProgressScreen: View {
             fact("Structures recalled on a later day", study.milestone(.structure).retained, 20)
             fact("Codes recalled, both directions", study.milestone(.code).known, study.milestone(.code).total)
             Text(source).font(.footnote).foregroundStyle(Color.quiet)
-            Button("Practice") { navigation.practice(.structure) }.buttonStyle(.primary)
+            Button("Practice") { navigation.openTopic(AminoAcidDeck.topicID, .name) }.buttonStyle(.primary)
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .card()

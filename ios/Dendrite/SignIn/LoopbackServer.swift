@@ -131,9 +131,9 @@ final class LoopbackServer {
         }
     }
 
-    static func isAlive(port: UInt16) async -> Bool {
+    static func isAlive(port: UInt16, timeout: Duration = .seconds(3)) async -> Bool {
         // A second try covers a timer that ran out while the app was suspended.
-        if await get(port: port, target: alivePath) == 200 { return true }
-        return await get(port: port, target: alivePath) == 200
+        if await get(port: port, target: alivePath, timeout: timeout) == 200 { return true }
+        return await get(port: port, target: alivePath, timeout: timeout) == 200
     }
 }

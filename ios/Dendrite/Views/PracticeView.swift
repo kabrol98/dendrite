@@ -73,7 +73,7 @@ private struct PracticeChooser: View {
         Page {
             // The keyboard leaves little room in landscape, so while typing the results come right below the search.
             if !isSearching {
-                Button("Today", systemImage: "chevron.left") { navigation.destination = .today }.buttonStyle(.quiet).accessibilityLabel("Back to Today")
+                BackButton()
                 Title("Study session")
                 Notice(model: model)
                 TopUpNote(model: topUps)

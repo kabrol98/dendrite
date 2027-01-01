@@ -13,12 +13,9 @@ import Testing
         try StudyModel(store: store ?? self.store, deck: StudyModel.bundledDeck(), now: { [clock] in clock.now })
     }
     private func day(_ text: String) -> LocalDay { LocalDay(text)! }
-    private func answer(_ recall: RecallModel, right: Bool = true) throws {
-        let acid = try #require(recall.aminoAcid), question = try #require(recall.question)
-        recall.text = question.asksForCode ? (right ? acid.code1 : acid.code1 == "G" ? "K" : "G") : (right ? acid.name : acid.code1 == "G" ? "lysine" : "glycine")
-        recall.check()
-        #expect(recall.result?.isCorrect == right)
-        recall.advance()
+    private func answer(_ recall: RecallSession, _ exercise: RecallExercise = .name, right: Bool = true) {
+        if recall.card == nil { recall.start(topicID: AminoAcidDeck.topicID, exercise, length: 20) }
+        recall.answerAndMoveOn(right)
     }
     private func solve(_ lesson: Lesson, _ study: StudyModel, missing: Int = 0) {
         let tutor = TutorModel(lesson, study: study, service: FakeTutor())
@@ -114,7 +111,7 @@ import Testing
         clock.advance(days: 1)
         plan.refresh()
         // Practice after an exam does not count toward it.
-        try answer(RecallModel(.structure, study: study))
+        answer(topicSession(study, .name))
         #expect(plan.progress(of: plan.past[0].goals[0], in: plan.past[0]).done == 0)
         let next = try #require(plan.next)
         #expect(plan.progress(of: next.goals[0], in: next).done == 1)
@@ -141,27 +138,30 @@ import Testing
 
     @Test func missedAndDueCardsAreSuggestedAndCompleteWithoutHelpOnly() throws {
         let study = try study()
-        let recall = RecallModel(.structure, study: study)
-        try answer(recall, right: false)
-        try answer(recall)
+        let recall = topicSession(study, .name)
+        answer(recall, right: false)
+        answer(recall)
         clock.advance(days: 1)
         let plan = ExamPlanModel(study: study)
         plan.add("Trial", on: day("2027-01-09"))
         let goal = try #require(plan.next?.goals.first)
         #expect(goal.title == "Get 2 amino acid structures right" && goal.why == "When this was set: 1 missed last time, 1 due for review.")
         #expect(goal.check?.place == "structure")
-        recall.refresh()
         clock.advance(minutes: 1)
-        #expect(recall.aminoAcid?.code1 == "K", "the card already showing stays")
-        try answer(recall)
+        let other = try #require(study.deck.questions[.structure]?.last).item
+        study.record(other.grade(.answer(other.acceptedAnswers[0])), topicID: AminoAcidDeck.topicID)
         func done() -> Int { plan.next.map { plan.progress(of: $0.goals[0], in: $0).done } ?? -1 }
         #expect(done() == 0, "another card does not count")
+        recall.start(topicID: AminoAcidDeck.topicID, .name, length: 2)
         recall.reveal()
-        recall.advance()
+        recall.next()
         #expect(done() == 0, "a shown answer does not count")
-        for _ in 0..<20 where done() < 2 { try answer(recall) }
+        answer(recall)
+        recall.retryMissed()
+        answer(recall)
         #expect(done() == 2)
-        try answer(recall, right: false)
+        recall.start(topicID: AminoAcidDeck.topicID, .name, length: 2)
+        study.record(study.deck.questions[.structure]![0].item.grade(.reveal), topicID: AminoAcidDeck.topicID)
         #expect(done() == 2, "a later miss does not undo it")
     }
 
@@ -196,13 +196,13 @@ import Testing
 
     @Test func theMilestoneMovesFromStructuresToCodesAndThenNothingIsLeft() throws {
         let study = try study()
-        let structure = RecallModel(.structure, study: study)
-        for _ in 0..<18 { try answer(structure) }
+        let structure = topicSession(study, .name)
+        for _ in 0..<18 { answer(structure) }
         #expect(study.suggestedGoals()[0].title == "Recall 2 more amino acid structures" && study.suggestedGoals()[0].why.hasPrefix("18 of the 20"))
-        for _ in 0..<2 { try answer(structure) }
+        for _ in 0..<2 { answer(structure) }
         #expect(study.suggestedGoals()[0].title == "Recall 5 amino acid codes")
-        let code = RecallModel(.code, study: study)
-        for _ in 0..<40 { try answer(code) }
+        let code = topicSession(study, .code)
+        for _ in 0..<40 { answer(code, .code) }
         Lesson.allCases.forEach { solve($0, study) }
         #expect(study.suggestedGoals().isEmpty)
         let plan = ExamPlanModel(study: study)
@@ -212,7 +212,7 @@ import Testing
 
     @Test func atMostThreeGoalsAreSuggested() throws {
         let study = try study()
-        try answer(RecallModel(.code, study: study), right: false)
+        answer(topicSession(study, .code), right: false)
         solve(.geneExpression, study, missing: 1)
         TutorModel(.operons, study: study, service: FakeTutor()).answer(OperonLesson.steps[0], OperonLesson.steps[0].item.keyID)
         #expect(study.suggestedGoals().map { $0.check?.place } == [Lesson.operons.rawValue, "code", "structure"])
@@ -227,9 +227,9 @@ import Testing
         plan.refresh()
         let goals = try #require(plan.next).goals
         #expect(goals.count == 2)
-        let recall = RecallModel(.structure, study: study)
-        try answer(recall, right: false)
-        for _ in 0..<5 { try answer(recall) }
+        let recall = topicSession(study, .name)
+        answer(recall, right: false)
+        for _ in 0..<5 { answer(recall) }
         clock.advance(days: 2)
         let reopened = ExamPlanModel(study: try self.study())
         let next = try #require(reopened.next)

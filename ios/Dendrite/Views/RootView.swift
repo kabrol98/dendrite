@@ -1,89 +1,45 @@
 import DendriteCore
 import SwiftUI
 
-enum Destination: String, CaseIterable, Identifiable {
-    case today = "Today", tutor = "Tutor", recall = "Recall", progress = "Progress"
-    var id: Self { self }
-    var icon: String {
-        switch self {
-        case .today: "house"
-        case .tutor: "text.bubble"
-        case .recall: "rectangle.on.rectangle"
-        case .progress: "chart.bar"
-        }
-    }
-}
-
-/// Which screen and sheet are showing.
-@MainActor @Observable
-final class Navigation {
-    enum Sheet: Hashable, Identifiable { case log, profile, exams, examLog(String), question(AnsweredQuestion); var id: Self { self } }
-    var destination = Destination.today { didSet { (showsTopics, showsPractice) = (false, false) } }
-    /// Topic connections, opened from Progress. Choosing any tab closes it.
-    private(set) var showsTopics = false
-    /// Study sessions, opened from Today. Choosing any tab closes it.
-    private(set) var showsPractice = false
-    var exercise = AminoAcidDeck.Exercise.structure
-    /// Recall shows the fact cards instead of `exercise`.
-    var showsFacts = false
-    var lesson = Lesson.geneExpression
-    var sheet: Sheet?
-
-    func practice(_ exercise: AminoAcidDeck.Exercise) {
-        self.exercise = exercise
-        showsFacts = false
-        destination = .recall
-    }
-
-    func practiceFacts() {
-        showsFacts = true
-        destination = .recall
-    }
-
-    func open(_ lesson: Lesson) {
-        self.lesson = lesson
-        destination = .tutor
-    }
-
-    func openTopics() {
-        destination = .progress
-        showsTopics = true
-    }
-
-    func openPractice() {
-        destination = .today
-        showsPractice = true
-    }
-}
-
 /// The screens' models, each created once on first use. SwiftUI may create `RootView` many times.
 @MainActor final class ScreenModels {
     private let study: StudyModel
     private let account: AppModel
     lazy var tutor = TutorModel(study: study, service: account)
     lazy var operons = TutorModel(.operons, study: study, service: account)
-    lazy var structure = RecallModel(.structure, study: study)
-    lazy var code = RecallModel(.code, study: study)
-    lazy var drawing = DrawingModel(study: study)
+    /// Both older lessons, in order.
+    var lessons: [TutorModel] { [tutor, operons] }
+    lazy var guided = GuidedLessonShelf(study: study)
+    lazy var catalog = TopicCatalog(study: study, practice: practice)
     lazy var exams = ExamPlanModel(study: study, sessions: practice)
     lazy var practice = PracticeModel(study: study)
-    lazy var facts = FactModel(study: study, exams: exams)
+    lazy var plan = RecallPlan(study: study, exams: exams)
+    lazy var review = RecallSession(.review, study: study, plan: plan)
+    lazy var session = RecallSession(.topic, study: study, plan: plan)
     lazy var topUps = TopUpModel(study: study, practice: practice, account: account)
     lazy var examLog = ExamLogPrompt(study: study, exams: exams)
-    lazy var strengths = TopicStrengthModel(study: study, sessions: practice, facts: facts, exams: exams)
+    lazy var strengths = TopicStrengthModel(study: study, sessions: practice, exams: exams)
+    let network: Connectivity
 
-    private var chats: [String: QuestionChat] = [:]
+    private var chats: [String: TutorChat] = [:]
 
-    init(study: StudyModel, account: AppModel) {
-        self.study = study
-        self.account = account
+    init(study: StudyModel, account: AppModel, network: Connectivity = Connectivity()) {
+        (self.study, self.account, self.network) = (study, account, network)
     }
 
     /// The same one each time, so an answer still arriving when its sheet closes is there on the way back.
     func chat(about answered: AnsweredQuestion) -> QuestionChat {
-        if let chat = chats[answered.conversationID] { return chat }
-        let chat = QuestionChat(answered, study: study, service: account)
-        chats[answered.conversationID] = chat
+        kept(answered.conversationID) { QuestionChat(answered, study: study, service: account) }
+    }
+
+    func chat(on topicID: String) -> TopicChat {
+        kept("topic." + topicID) { TopicChat(topicID: topicID, topic: plan.name(of: topicID), study: study, service: account) }
+    }
+
+    private func kept<Chat: TutorChat>(_ id: String, _ make: () -> Chat) -> Chat {
+        if let chat = chats[id] as? Chat { return chat }
+        let chat = make()
+        chats[id] = chat
         return chat
     }
 
@@ -112,14 +68,8 @@ struct RootView: View {
         _models = State(initialValue: models ?? ScreenModels(study: study, account: account))
     }
 
-    private var tutor: TutorModel { models.tutor }
-    private var operons: TutorModel { models.operons }
-    private var structure: RecallModel { models.structure }
-    private var code: RecallModel { models.code }
-    private var drawing: DrawingModel { models.drawing }
     private var exams: ExamPlanModel { models.exams }
     private var practice: PracticeModel { models.practice }
-    private var facts: FactModel { models.facts }
     private var topUps: TopUpModel { models.topUps }
 
     private var isCompact: Bool { width == .compact || type.isAccessibilitySize }
@@ -129,7 +79,7 @@ struct RootView: View {
             header
             screen.frame(maxWidth: .infinity, maxHeight: .infinity)
                 // The button that led here is gone, and something else is in its place.
-                .ignoresTapsAtFirst(navigation.destination).ignoresTapsAtFirst([navigation.showsPractice, navigation.showsTopics])
+                .ignoresTapsAtFirst(navigation.destination).ignoresTapsAtFirst(navigation.screen)
             // Above the keyboard it would cover what is being typed.
             if isCompact, !isKeyboardUp { tabs.padding(.vertical, 6).frame(maxWidth: .infinity).background(Color.paper).overlay(alignment: .top) { Color.line.frame(height: 1) } }
         }
@@ -141,6 +91,7 @@ struct RootView: View {
         .tint(.evergreen)
         .preferredColorScheme(.light)
         .environment(navigation)
+        .environment(models.network)
         .sheet(item: $navigation.sheet) { sheet in
             Group {
                 switch sheet {
@@ -148,7 +99,7 @@ struct RootView: View {
                 case .profile: ProfileSheet(study: study, account: account, topUps: topUps)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
                 case .examLog(let id): ExamPlanSheet(plan: exams, navigation: navigation, path: [.mistakes(id)])
-                case .question(let answered): QuestionTutorSheet(study: study, account: account, topUps: topUps, chat: models.chat(about: answered)).environment(navigation)
+                case .question(let answered): QuestionTutorSheet(study: study, account: account, topUps: topUps, chat: models.chat(about: answered)).environment(navigation).environment(models.network)
                 }
             }
             .preferredColorScheme(.light).tint(.evergreen)
@@ -161,7 +112,10 @@ struct RootView: View {
         .task {
             // Made before anything is sent, so a limit the tutor meets is noted.
             _ = topUps
+            models.network.start()
+            async let lessons: Void = models.guided.load()
             await account.load()
+            await lessons
         }
         // Erasing or restoring all data replaces this view, so stop any answer still arriving.
         .onDisappear { models.cancelReplies(); topUps.cancel() }
@@ -173,9 +127,8 @@ struct RootView: View {
         // Midnight, or a new time zone.
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             exams.refresh()
-            drawing.refresh()
             practice.refresh()
-            facts.refresh()
+            refreshCards()
             topUps.run()
         }
         // Session time stops under Profile and the other sheets.
@@ -183,14 +136,16 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { practice.pause(); return }
             practice.refresh()
-            structure.refresh()
-            code.refresh()
-            drawing.refresh()
             exams.refresh()
-            facts.refresh()
+            refreshCards()
             topUps.run()
             Task { await account.returnedToForeground() }
         }
+    }
+
+    private func refreshCards() {
+        models.review.refresh()
+        models.session.refresh()
     }
 
     /// Not the shortcut bar of a hardware keyboard, nor another app's keyboard. One that is leaving keeps its height, but below the screen.
@@ -251,19 +206,32 @@ struct RootView: View {
     }
 
     @ViewBuilder private var screen: some View {
+        switch navigation.screen {
+        case nil: firstPage
+        case .practice: PracticeView(model: practice, topUps: topUps)
+        case .connections: TopicsScreen(study: study)
+        case .subject(let subject): SubjectPage(catalog: models.catalog, subject: subject)
+        case .topic(let id, let exercise):
+            TopicPage(study: study, plan: models.plan, session: models.session, practice: practice, catalog: models.catalog, guided: models.guided, topicID: id, exercise: exercise).id(navigation.screen)
+        case .review: SessionView(study: study, model: models.review).id(RecallSession.Scope.review)
+        case .session: SessionView(study: study, model: models.session).id(RecallSession.Scope.topic)
+        case .tutorTopic(let id):
+            TutorTopicPage(study: study, account: account, chat: models.chat(on: id), catalog: models.catalog, practice: practice, guided: models.guided, lessons: models.lessons).id(id)
+        case .lesson(let lesson):
+            // Each lesson has its own conversation and ink, so nothing on the page carries over.
+            LessonPage(study: study, account: account, tutor: lesson == .operons ? models.operons : models.tutor, lessons: models.lessons, sessions: practice).id(lesson)
+        case .guidedLesson(let id):
+            if let lesson = models.guided.model(id) { GuidedLessonPage(model: lesson, topic: models.plan.name(of: lesson.lesson.topicID), session: models.session).id(id) }
+        }
+    }
+
+    @ViewBuilder private var firstPage: some View {
         switch navigation.destination {
         case .today:
-            if navigation.showsPractice {
-                PracticeView(model: practice, topUps: topUps)
-            } else {
-                TodayView(study: study, tutor: tutor, operons: operons, drawing: drawing, exams: exams, sessions: practice, facts: facts, examLog: models.examLog)
-            }
-        case .tutor:
-            // Each lesson has its own conversation and ink, so nothing on the page carries over.
-            TutorView(study: study, account: account, tutor: navigation.lesson == .operons ? operons : tutor, lessons: [tutor, operons], sessions: practice)
-                .id(navigation.lesson)
-        case .recall: RecallView(study: study, structure: structure, code: code, drawing: drawing, facts: facts)
-        case .progress: if navigation.showsTopics { TopicsScreen(study: study) } else { ProgressScreen(study: study, facts: facts, sessions: practice, strengths: models.strengths) }
+            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog)
+        case .tutor: TutorHome(catalog: models.catalog, guided: models.guided, lessons: models.lessons)
+        case .recall: RecallHome(study: study, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog)
+        case .progress: ProgressScreen(study: study, plan: models.plan, sessions: practice, strengths: models.strengths)
         }
     }
 }

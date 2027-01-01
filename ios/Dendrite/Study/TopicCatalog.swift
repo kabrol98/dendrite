@@ -1,0 +1,186 @@
+import DendriteCore
+import Foundation
+import Observation
+
+/// The exam's three sections, as Recall and Tutor list them. The raw value is the syllabus's own.
+enum Subject: String, CaseIterable, Identifiable {
+    case biology = "BB", chemistry = "CP", psychology = "PS"
+    var id: Self { self }
+    var title: String {
+        switch self {
+        case .biology: "Biology and biochemistry"
+        case .chemistry: "Chemistry and physics"
+        case .psychology: "Psychology and sociology"
+        }
+    }
+}
+
+/// Every topic there is to recall or ask about, how to find one, and those opened lately.
+@MainActor @Observable
+final class TopicCatalog {
+    struct Topic: Identifiable, Hashable {
+        let id, name, category: String
+        let subject: Subject
+    }
+    struct Found: Identifiable {
+        let topic: Topic
+        /// Why it matches, when its name doesn't say so.
+        let reason: String?
+        var id: String { topic.id }
+    }
+    struct Category: Identifiable {
+        let id, name: String
+        let topics: [Topic]
+    }
+    /// A group, molecule or amino acid with its other names, so that searching for one finds its topic.
+    private struct Term { let topicID, name: String; let others: [String] }
+    /// A name, and its text as `search` compares it.
+    private struct Name { let shown, text: String }
+
+    private let study: StudyModel
+    private let practice: PracticeModel
+    private let syllabus: Syllabus?
+    /// By category, as in the syllabus. Narrower topics are part of these.
+    let topics: [Topic]
+    private let byID: [String: Topic]
+    private let terms: [Term]
+    /// The names of the narrower topics under each broad one. Built on the first search, to keep launch fast.
+    @ObservationIgnored private lazy var narrower = (syllabus?.topics ?? []).filter { $0.parentID != nil }.reduce(into: [String: [Name]]()) { names, topic in
+        if let broad = syllabus?.broadTopic(of: topic.id)?.id { names[broad, default: []].append(Name(shown: topic.name, text: Self.plain(topic.name))) }
+    }
+    @ObservationIgnored private lazy var plainNames = byID.mapValues { Self.plain($0.name) }
+    /// By topic. Another name for a group shows as it was typed: "benzene ring", not only "arene".
+    @ObservationIgnored private lazy var termNames = Dictionary(grouping: terms, by: \.topicID).mapValues { terms in
+        terms.flatMap { term in
+            let plain = Self.plain(term.name)
+            return ([term.name] + term.others).map { (term: Name(shown: term.name, text: plain), other: Name(shown: $0, text: Self.plain($0))) }
+        }
+    }
+    /// Topics opened in Recall or Tutor, the latest first.
+    private(set) var recents: [String]
+    private static let recentsKey = "topics.recent"
+
+    init(study: StudyModel, practice: PracticeModel) {
+        (self.study, self.practice) = (study, practice)
+        let syllabus = study.starter?.syllabus ?? study.factCards?.syllabus ?? CardLibrary.bundledSyllabus()
+        self.syllabus = syllabus
+        let categories = Dictionary((syllabus?.categories ?? []).map { ($0.id, $0) }) { first, _ in first }
+        topics = (syllabus?.topics ?? []).filter { $0.parentID == nil }.compactMap { topic in
+            guard let category = categories[topic.categoryID], let subject = Subject(rawValue: category.section) else { return nil }
+            return Topic(id: topic.id, name: topic.name, category: category.name, subject: subject)
+        }
+        byID = Dictionary(topics.map { ($0.id, $0) }) { first, _ in first }
+        terms = study.deck.aminoAcids.map { Term(topicID: AminoAcidDeck.topicID, name: $0.name, others: $0.aliases) }
+            + (study.groups?.groups ?? []).map { Term(topicID: FunctionalGroupDeck.topicID, name: $0.name, others: $0.names) }
+            + (study.groups?.molecules ?? []).map { Term(topicID: FunctionalGroupDeck.topicID, name: $0.name, others: []) }
+        recents = study.load(Self.recentsKey) ?? []
+    }
+
+    func topic(_ id: String) -> Topic? { byID[id] }
+    func topics(in subject: Subject) -> [Topic] { topics.filter { $0.subject == subject } }
+
+    func categories(in subject: Subject) -> [Category] {
+        let topics = Dictionary(grouping: topics(in: subject), by: \.category)
+        return (syllabus?.categories ?? []).compactMap { category in
+            topics[category.name].map { Category(id: category.id, name: category.name, topics: $0) }
+        }
+    }
+
+    // MARK: Recent topics
+
+    func opened(_ id: String) {
+        guard byID[id] != nil, recents.first != id else { return }
+        recents = [id] + recents.filter { $0 != id }
+        study.save(Self.recentsKey, recents)
+    }
+
+    /// Opened in Recall or Tutor, the latest first.
+    func recent(_ count: Int) -> [Topic] { Array(recents.compactMap(topic).prefix(count)) }
+
+    /// Recent topics, filled up with the two that have their own exercises and the latest lesson logged.
+    func suggested(_ count: Int, except: String? = nil) -> [Topic] {
+        let logged = syllabus.flatMap { syllabus in
+            study.lessons.lazy.compactMap { lesson in
+                self.study.curriculum.topics.first { $0.id == lesson.topicID }.flatMap(TopicStrengths.LessonTopics(syllabus).broadTopic)
+            }.first
+        }
+        var seen = Set([except].compactMap { $0 })
+        let ids = recents + [FunctionalGroupDeck.topicID, AminoAcidDeck.topicID] + [logged].compactMap { $0 }
+        return Array(ids.filter { seen.insert($0).inserted }.compactMap(topic).prefix(count))
+    }
+
+    func isNew(_ topic: Topic) -> Bool { topic.id == FunctionalGroupDeck.topicID && !recents.contains(topic.id) }
+
+    // MARK: What a topic has
+
+    func cardCount(_ id: String) -> Int { study.cards.cards(topicID: id).count }
+
+    /// For example "35 groups · 3 exercises".
+    func detail(_ id: String) -> String {
+        let cards = study.cards.cards(topicID: id)
+        switch id {
+        case FunctionalGroupDeck.topicID: return "\(study.groups?.groups.count ?? 0) groups · \(Set(cards.map(\.exercise)).count) exercises"
+        case AminoAcidDeck.topicID:
+            let facts = cards.count { $0.fact != nil }
+            return "\(study.deck.aminoAcids.count) amino acids" + (facts == 0 ? "" : " · \(Self.items(facts, "card"))")
+        default: return Self.items(cards.count, "card")
+        }
+    }
+
+    /// For Tutor's lists, such as "10 questions · 9 cards".
+    func tutorDetail(_ id: String) -> String {
+        [practice.bank.counts[id].map { Self.items($0, "question") }, detail(id)].compactMap { $0 }.joined(separator: " · ")
+    }
+
+    static func items(_ count: Int, _ name: String) -> String { "\(count) \(name)\(count == 1 ? "" : "s")" }
+
+    // MARK: Search
+
+    /// Topics named like this, then those with a group, molecule or amino acid that is, then the rest the syllabus finds.
+    func search(_ text: String) -> [Found] {
+        let typed = Self.plain(text)
+        guard !typed.isEmpty, let syllabus else { return [] }
+        let found = syllabus.search(text, broadOnly: true).compactMap { topic($0.id) }
+        let named = found.filter { plainNames[$0.id]?.contains(typed) == true }.map { Found(topic: $0, reason: nil) }
+        let holders = typed.count < 3 ? [] : [FunctionalGroupDeck.topicID, AminoAcidDeck.topicID].compactMap { id in
+            topic(id).flatMap { topic in term(typed, in: id).map { Found(topic: topic, reason: "Includes \($0.lowercasedFirst)") } }
+        }
+        let others = found.map { topic in Found(topic: topic, reason: narrower[topic.id]?.first { $0.text.contains(typed) }.map { "Includes \($0.shown.lowercasedFirst)" }) }
+        var seen = Set<String>()
+        return (named + holders + others).filter { seen.insert($0.id).inserted }
+    }
+
+    /// The closest name: exactly this, or else one that has a word starting with it.
+    private func term(_ typed: String, in topicID: String) -> String? {
+        let names = termNames[topicID] ?? []
+        let match = names.first { $0.other.text == typed } ?? names.first { (" " + $0.other.text).contains(" " + typed) }
+        return match.map { $0.term.text.contains(typed) ? $0.term.shown : $0.other.shown }
+    }
+
+    private static func plain(_ text: String) -> String {
+        text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil).split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
+    }
+}
+
+extension String {
+    /// For use inside a sentence. Abbreviations such as "DNA" and "NADH" keep their capitals.
+    var lowercasedFirst: String {
+        guard let second = dropFirst().first, second.isLowercase || second == " " || second == "-" else { return self }
+        return prefix(1).lowercased() + dropFirst()
+    }
+}
+
+extension String {
+    /// For the start of a line: "Carboxylic acid".
+    var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
+}
+
+extension AminoAcidDeck.AminoAcid {
+    /// The drawing in words, without the name.
+    var spoken: String { "Structure. Side chain: \(sideChain)" }
+}
+
+/// The two lessons with their own chat, from before there was a guided lesson on every topic. They are listed beside those.
+enum TopicLessons {
+    static func on(_ topicID: String) -> [Lesson] { Lesson.allCases.filter { $0.topicID == topicID } }
+}

@@ -164,6 +164,8 @@ public struct QuestionBank: Sendable {
     public let record: BankSnapshot
     /// Neither hidden by the student nor withdrawn.
     public let questions: [BankQuestion]
+    /// How many of `questions` each topic has. A topic without any is missing.
+    public let counts: [String: Int]
     private let byID: [String: BankQuestion]
     private let spent: [String: [QuestionUse]]
     /// Questions that come back after a right answer. One that has come back keeps its place, so no other takes it.
@@ -172,6 +174,7 @@ public struct QuestionBank: Sendable {
     public init(_ record: BankSnapshot) {
         self.record = record
         questions = record.questions.filter { !$0.isRetired && record.flags[$0.id] == nil }
+        counts = questions.reduce(into: [:]) { $0[$1.topicID, default: 0] += 1 }
         byID = Dictionary(questions.map { ($0.id, $0) }) { first, _ in first }
         let spent = Dictionary(grouping: record.uses.filter(\.isSpent), by: \.questionID)
         self.spent = spent

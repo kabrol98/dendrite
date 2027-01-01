@@ -24,7 +24,8 @@ public protocol StudyStore: MistakeStore {
     /// Inserts cards, or updates those whose ID exists. Changing a card's topic does not move
     /// its past observations.
     func saveCards(_ cards: [ReviewCard]) throws
-    func append(_ observations: [StudyObservation]) throws
+    /// Saves them together with the setting, or nothing.
+    func append(_ observations: [StudyObservation], with setting: SettingChange?) throws
     /// Permanently removes an observation with everything it corrects or that corrects it.
     func deleteObservation(id: String) throws
     /// Permanently removes everything: history, edited topic mappings, settings, messages, the question bank, fact card reviews
@@ -57,15 +58,19 @@ public protocol StudyStore: MistakeStore {
 
     /// Answers to fact cards, and the student's marks on them. A card needs no record here first.
     func facts() throws -> FactRecord
-    func append(_ review: FactReview) throws
-    /// Marks a typed miss as right by the student's own word, or takes that back.
-    func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws
+    /// Saves the answer and the mark that comes with it, or neither.
+    func append(_ review: FactReview, with change: MarkChange?) throws
+    /// Marks a typed miss as right by the student's own word, or takes that back. Saves the mark that comes with it too, or neither.
+    func setClaimed(_ isClaimed: Bool, _ reviewID: String, with change: MarkChange?) throws
     /// `nil` removes the mark.
     func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) throws
 }
 
 extension StudyStore {
     public func saveSession(_ session: PracticeSession, use: QuestionUse?) throws { try saveSession(session, use: use, hiding: nil) }
+    public func append(_ observations: [StudyObservation]) throws { try append(observations, with: nil) }
+    public func append(_ review: FactReview) throws { try append(review, with: nil) }
+    public func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws { try setClaimed(isClaimed, reviewID, with: nil) }
 
     /// Checked before anything is written.
     package func generated(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion] {
@@ -173,7 +178,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
         }
     }
 
-    public func append(_ observations: [StudyObservation]) throws {
+    public func append(_ observations: [StudyObservation], with setting: SettingChange?) throws {
         try write { state in
             for observation in observations {
                 if state.observations.contains(where: { $0.id == observation.id }) {
@@ -193,6 +198,8 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
                 }
                 state.observations.append(observation)
             }
+            // Nothing below can fail, so a refused answer leaves the setting alone.
+            if let setting { settings[setting.key] = setting.value }
         }
     }
 
@@ -292,15 +299,19 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
 
     public func facts() -> FactRecord { lock.withLock { factRecord } }
 
-    public func append(_ review: FactReview) throws {
+    public func append(_ review: FactReview, with change: MarkChange?) throws {
         try lock.withLock {
             guard !factRecord.reviews.contains(where: { $0.id == review.id }) else { throw StudyStoreError.duplicateID(review.id) }
             factRecord.reviews.append(review)
+            factRecord.apply(change)
         }
     }
 
-    public func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws {
-        guard lock.withLock({ factRecord.setClaimed(isClaimed, reviewID) }) else { throw StudyStoreError.unknownReview(reviewID) }
+    public func setClaimed(_ isClaimed: Bool, _ reviewID: String, with change: MarkChange?) throws {
+        try lock.withLock {
+            guard factRecord.setClaimed(isClaimed, reviewID) else { throw StudyStoreError.unknownReview(reviewID) }
+            factRecord.apply(change)
+        }
     }
 
     public func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) {

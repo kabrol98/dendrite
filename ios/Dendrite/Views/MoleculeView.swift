@@ -4,24 +4,27 @@ import SwiftUI
 /// Draws a molecule from its verified coordinates. Never mirrored, because that would change its stereochemistry.
 struct MoleculeView: View {
     let structure: MolecularStructure
-    /// Describes the drawing without naming the amino acid.
-    let description: String
-    /// Every drawing uses one scale, so chain lengths can be compared.
+    /// Describes the drawing without naming what it shows.
+    let label: String
+    /// Every drawing uses one scale, so chain lengths can be compared. Only one that doesn't fit is drawn smaller.
     var maximumBond = 46.0
+    /// Draws what is highlighted with heavier lines too, so it doesn't rest on color alone.
+    var emphasizes = false
     @State private var isZoomed = false
 
     var body: some View {
-        Button { isZoomed = true } label: { MoleculeCanvas(structure: structure, maximumBond: maximumBond) }
+        Button { isZoomed = true } label: { MoleculeCanvas(structure: structure, maximumBond: maximumBond, emphasizes: emphasizes) }
             .buttonStyle(.plain)
-            .accessibilityLabel("Structure. Side chain: \(description)")
+            .accessibilityLabel(label)
             .accessibilityHint("Opens a larger view")
-            .sheet(isPresented: $isZoomed) { ZoomedMolecule(structure: structure, description: description) }
+            .sheet(isPresented: $isZoomed) { ZoomedMolecule(structure: structure, label: label, emphasizes: emphasizes) }
     }
 }
 
 private struct ZoomedMolecule: View {
     let structure: MolecularStructure
-    let description: String
+    let label: String
+    let emphasizes: Bool
     @Environment(\.dismiss) private var dismiss
     @State private var zoom = 1.0
     @GestureState private var pinch = 1.0
@@ -30,7 +33,7 @@ private struct ZoomedMolecule: View {
         NavigationStack {
             GeometryReader { space in
                 ScrollView([.horizontal, .vertical]) {
-                    MoleculeCanvas(structure: structure, maximumBond: 120)
+                    MoleculeCanvas(structure: structure, maximumBond: 120, emphasizes: emphasizes)
                         .frame(width: space.size.width * scale, height: space.size.height * scale)
                 }
                 // Zooming keeps the middle of the drawing in view.
@@ -39,7 +42,7 @@ private struct ZoomedMolecule: View {
             .gesture(MagnifyGesture().updating($pinch) { value, state, _ in state = value.magnification }
                 .onEnded { zoom = min(4, max(1, zoom * $0.magnification)) })
             .background(Color.paper)
-            .accessibilityElement().accessibilityLabel("Structure. Side chain: \(description)")
+            .accessibilityElement().accessibilityLabel(label)
             .toolbar {
                 ToolbarItemGroup(placement: .topBarLeading) {
                     Button("Zoom out", systemImage: "minus.magnifyingglass") { zoom = max(1, zoom / 1.5) }.disabled(zoom <= 1)
@@ -55,6 +58,19 @@ private struct ZoomedMolecule: View {
 struct MoleculeCanvas: View {
     let structure: MolecularStructure
     let maximumBond: Double
+    var emphasizes = false
+
+    /// The smallest writing, in points. In a large molecule the atoms' names shrink less than its bonds.
+    static let minimumText = 13.0
+    static func textSize(bond: Double) -> Double { max(bond * 0.4, min(minimumText, bond * 0.62)) }
+    /// How far to each side of the bond's middle its lines are, in line widths.
+    static func lines(order: Int) -> [Double] {
+        switch order {
+        case 2: [-1, 1]
+        case 3: [-2.1, 0, 2.1]
+        default: [0]
+        }
+    }
 
     /// Room for atom labels, in bond lengths.
     private static let margin = CGSize(width: 0.95, height: 0.65)
@@ -77,16 +93,16 @@ struct MoleculeCanvas: View {
         let bond = min(size.width / box.width, size.height / box.height)
         let origin = CGPoint(x: (size.width - box.width * bond) / 2 - box.minX * bond, y: (size.height - box.height * bond) / 2 - box.minY * bond)
         let points = structure.atoms.map { CGPoint(x: origin.x + $0.x * bond, y: origin.y + $0.y * bond) }
-        let line = StrokeStyle(lineWidth: max(1.6, bond * 0.055), lineCap: .round, lineJoin: .round)
+        // Short of written atoms, which take more of a small drawing.
+        let gap = Self.textSize(bond: bond) * 0.675
 
         for item in structure.bonds {
             let color = item.sideChain ? Color.sideChain : .molecule
+            let line = StrokeStyle(lineWidth: max(1.6, bond * 0.055) * (emphasizes && item.sideChain ? 1.35 : 1), lineCap: .round, lineJoin: .round)
             var (a, b) = (points[item.from], points[item.to])
             let length = hypot(b.x - a.x, b.y - a.y)
             let along = CGVector(dx: (b.x - a.x) / length, dy: (b.y - a.y) / length)
             let across = CGVector(dx: -along.dy, dy: along.dx)
-            // Stop short of written atoms.
-            let gap = bond * 0.27
             if structure.atoms[item.from].element != "C" { a = a + along * gap }
             if structure.atoms[item.to].element != "C" { b = b - along * gap }
 
@@ -102,7 +118,7 @@ struct MoleculeCanvas: View {
                     context.stroke(Path { $0.move(to: center + half); $0.addLine(to: center - half) }, with: .color(color), style: line)
                 }
             case nil:
-                for offset in item.order == 2 ? [-1.0, 1.0] : [0] {
+                for offset in Self.lines(order: item.order) {
                     let shift = across * (offset * bond * 0.055)
                     context.stroke(Path { $0.move(to: a + shift); $0.addLine(to: b + shift) }, with: .color(color), style: line)
                 }
@@ -116,7 +132,7 @@ struct MoleculeCanvas: View {
     /// The element sits exactly on its atom. Hydrogens and charge go on the side away from the bonds.
     private func label(_ atom: MolecularStructure.Atom, _ index: Int, at point: CGPoint, _ bond: Double, _ context: inout GraphicsContext) {
         let color = atom.sideChain ? Color.sideChain : .molecule
-        let size = bond * 0.4
+        let size = Self.textSize(bond: bond)
         func text(_ string: String, _ scale: Double = 1) -> GraphicsContext.ResolvedText {
             context.resolve(Text(verbatim: string).font(.custom("Arial", fixedSize: size * scale)).foregroundStyle(color))
         }

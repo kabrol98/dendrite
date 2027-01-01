@@ -1,25 +1,25 @@
 # 004: Fact cards in Recall
 
-The [syllabus cards](../../curriculum/cards/README.md), beside the amino acid exercises. Everything is local and offline.
+The [syllabus cards](../../curriculum/cards/README.md), in [one daily review](../learning.md#one-daily-review) with the amino acids and functional groups. Everything is local and offline.
 
 ## Scheduling
 
 | Subject | Rule |
 |---|---|
 | Scheduled | Core cards, any other card the student adds, and [cards that left the core](../../curriculum/cards/README.md#format) after the student started them. The rest can be browsed by topic. |
-| Typed cards | Right when due: back after 1, 3, 7, 14, then every 30 days. Wrong or shown: after 3 other fact cards, then the next day. |
+| Typed cards | Right when due: back after 1, 3, 7, 14, then every 30 days. Wrong or shown: after 3 other cards, then the next day. |
 | Cards the student rates | The [drawing rule](../learning.md#self-rated-drawings). Ratings never count as typed answers or towards a milestone. |
-| I was right | After a typed miss. The answer then counts as the student's own "Got it", never as a typed success. |
-| Order | Due cards, then cards she added, then new core cards, in [this order](../learning.md#daily-load-of-fact-cards). |
-| I know this already | Stops scheduling the card. Its results stay. |
+| I was right | After a typed miss. It changes only the answer on screen, even if the card was answered again since. The answer then counts as the student's own "Got it", never as a typed success. |
+| Order | Due cards, then cards she added, then new core cards, in [this order](../learning.md#daily-load). |
+| I know this already | Stops scheduling the card, and leaves it out of the session’s retries. Its results stay. |
 | Looks wrong | Hides the card and leaves it out of every result. |
 | Undo | In the notice, or later from Hidden and skipped. The card returns to where it was. "I was right" can be undone later from Browse cards. |
 
-Today, Recall and Coming up all count from one `FactSchedule.Offer`, which also picks the next card. Browse cards lists every card by topic, and can search questions, answers and topic names.
+Today, Recall and Coming up all count from one `CardSchedule.Offer`, which also picks the next card. Browse cards lists every card by topic, and can search questions, answers and topic names.
 
 ## New cards
 
-How many come each day, and in what order, is in [the daily load](../learning.md#daily-load-of-fact-cards). `FactSchedule.offer` applies it, `NewCardPlan` holds the limits, `CardOrder` the order, and `FactForecast` the estimate on screen.
+How many come each day, and in what order, is in [the daily load](../learning.md#daily-load). `CardSchedule.offer` applies it, `NewCardPlan` holds the limits, `CardOrder` the order, and `CardForecast` the estimate on screen.
 
 She can ask for 10 more at a time, on any day: reviews that are waiting, or else new cards. The request is saved in the `facts.extra` setting, lasts until midnight and survives a relaunch.
 
@@ -60,7 +60,7 @@ A card file that cannot be read is left out. If none can be read, the app opens 
 
 ## Buttons
 
-`FactModel` holds each button's title and action, and the views only draw them. The tests press the same buttons, so a swapped or missing action fails a test.
+`RecallSession` holds each button's title and action, and the views only draw them. The tests press the same buttons, so a swapped or missing action fails a test.
 
 ## Not done
 

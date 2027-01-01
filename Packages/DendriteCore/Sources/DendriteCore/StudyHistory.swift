@@ -115,6 +115,25 @@ public struct StudyHistory: Sendable {
         }
     }
 
+    /// Every answer to a card and every rated drawing, in the order they were logged.
+    var cardAnswers: [FactReview] {
+        logged.compactMap { entry in
+            let observation = entry.observation
+            switch observation.body {
+            case .attempt(let attempt):
+                guard let cardID = attempt.cardID else { return nil }
+                let response: FactReview.Response = switch attempt.response {
+                case .answered(let text, _, _): .typed(text, isRight: attempt.response.isIndependentSuccess)
+                case .skipped, .revealed: .shown
+                }
+                return FactReview(id: observation.id, cardID: cardID, response: response, moment: observation.occurred)
+            case .drawingSelfGrade(let itemID, let grade):
+                return FactReview(id: observation.id, cardID: itemID, response: .rated(grade), moment: observation.occurred)
+            case .exposure, .retraction: return nil
+            }
+        }
+    }
+
     /// In the order they were logged.
     public var selfRatings: [SelfRating] {
         logged.compactMap { entry in
