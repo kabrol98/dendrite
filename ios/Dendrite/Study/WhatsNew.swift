@@ -13,7 +13,7 @@ extension WhatsNew {
     static let released = [drillsAndChecks, weekAndPassages, examScores]
 
     /// Changes to what the tour covers. They are news only to someone who knew it before.
-    private static let changes: Set<String> = ["questions", "weak-first"]
+    private static let changes: Set<String> = ["questions", "weak-first", "more-passages"]
     /// What to show someone new.
     var forNew: [TourFeature] { items.filter { !Self.changes.contains($0.id) } }
 
@@ -37,6 +37,7 @@ extension WhatsNew {
 
     static let examScores = WhatsNew(id: "exam-scores", items: [
         TourFeature(id: "exam-scores", title: "Practice exam scores", text: "Enter your scores after each practice exam, and see each section from one exam to the next in Progress. They stay on this iPad and in its backups.", icon: "chart.xyaxis.line", place: .tab(.progress)),
+        TourFeature(id: "more-passages", title: "More science passages", text: "There are now 159, up from 90, so you can do more timed sections before they run out.", icon: "doc.text", place: .practice),
     ])
 }
 
