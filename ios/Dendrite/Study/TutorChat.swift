@@ -4,8 +4,9 @@ import Observation
 
 /// What the tutor needs from the sign-in and inference code.
 @MainActor protocol TutorService: AnyObject {
-    /// Sends exactly one request and returns once the answer is complete.
-    func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws
+    /// Sends exactly one request and returns once the answer is complete. Signing in again and finding the model come first and can take
+    /// a while. `willSend` runs just before it goes out, and stops it by throwing.
+    func reply(to chat: ChatPrompt, willSend: @escaping @MainActor () throws -> Void, onText: @escaping @MainActor (String) -> Void) async throws
 }
 
 /// One conversation with the tutor. Subclasses say what it is about. Messages and the draft are saved, so a relaunch
@@ -115,7 +116,10 @@ class TutorChat {
         task = Task {
             var failure: String?
             do {
-                try await service.reply(to: prompt) { [self] text in
+                try await service.reply(to: prompt) { [self] in
+                    // Erased, restored or cleared in the meantime.
+                    guard !Task.isCancelled, !wasErased, conversationID == conversation, self.round == round else { throw CancellationError() }
+                } onText: { [self] text in
                     guard !wasErased, conversationID == conversation, self.round == round else { return }
                     answer.text += text
                     if messages.last?.id == answer.id { messages[messages.count - 1] = answer } else { messages.append(answer) }
