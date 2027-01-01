@@ -29,7 +29,7 @@ import SwiftUI
     lazy var strengths = TopicStrengthModel(study: study, sessions: practice, exams: exams)
     lazy var week = WeekModel(study: study, exams: exams, sessions: practice, recall: plan, guided: guided, session: session, gaps: gaps)
     lazy var tour = TourModel(study: study) { [unowned self] in hasStudied }
-    lazy var whatsNew = WhatsNewModel(study: study, tour: tour) { hasStudied }
+    lazy var whatsNew = WhatsNewModel(study: study, tour: tour)
     /// Answers that can't be read are still answers.
     private var hasStudied: Bool { !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty }
     /// Restoring from the tour's first step.
@@ -152,7 +152,7 @@ struct RootView: View {
                 case .log: LogLessonSheet(study: study)
                 case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, news: WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: practice, navigation: navigation), share: models.share)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
-                case .whatsNew: WhatsNewSheet(list: WhatsNewList(items: models.whatsNew.unseen, model: models.whatsNew, sessions: practice, navigation: navigation))
+                case .whatsNew: WhatsNewSheet(list: WhatsNewList(items: models.whatsNew.unseen, title: models.whatsNew.title, model: models.whatsNew, sessions: practice, navigation: navigation))
                 case .shortcuts: ShortcutList()
                 case .share: ShareProgressSheet(model: models.share())
                 case .addExams: ExamPlanSheet(plan: exams, navigation: navigation, path: [.add])

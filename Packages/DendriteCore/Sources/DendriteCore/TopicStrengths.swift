@@ -67,6 +67,8 @@ public struct TopicStrengths: Sendable {
         /// The latest exam with one. Only a lesson after its day makes up for it.
         public internal(set) var lastExam: LocalDay?
         public internal(set) var rewatch: Rewatch?
+        /// When each lesson on it was logged, oldest first.
+        public internal(set) var lessons: [StudyMoment] = []
         /// There would be a `rewatch` if the student had not dismissed it.
         public internal(set) var isRewatchDismissed = false
         /// A question not yet settled, or a typed card in the reviews. Without one there is nothing to check the topic on.
@@ -257,6 +259,7 @@ public struct TopicStrengths: Sendable {
             (standing.questions, standing.cards) = (tally(counted[0]), tally(counted[1]))
             standing.isCovered = isPracticed || !lessons.isEmpty || !rated.isEmpty
             standing.lastAnswered = latest.last?.moment
+            standing.lessons = lessons.map(\.occurred).sorted { $0.millisecondsSince1970 < $1.millisecondsSince1970 }
             let right = Set(counted.joined().filter(\.isRight).map(\.item)), missed = Set(counted.joined().map(\.item)).subtracting(right)
             standing.missed = latest.map(\.item).filter(missed.contains)
             standing.rightDays = days(answers.filter { $0.isRight && right.contains($0.item) }).count

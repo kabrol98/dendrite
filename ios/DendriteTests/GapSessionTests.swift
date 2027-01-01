@@ -262,6 +262,8 @@ import UIKit
         let (study, models, gaps) = try await launch(), week = week(study, models, gaps)
         try practice(models, "enzymes", [false, false, false, false, false])
         try practice(models, "protein_structure", [false, false])
+        // So that something still asks for the made-up items.
+        study.logLesson("Transcription")
         clock.advance(days: 1)
         models.practice.refresh()
         func day(_ review: Int, _ items: [(String, Int)], extra: (String, Int)? = nil) throws -> WeekDay {
@@ -279,6 +281,8 @@ import UIKit
         #expect(try ids(day(300, [cards, others])) == [[gap, cards.0], [others.0], ["2", "0"]], "never more than two things")
         #expect(try ids(day(1_000, [cards])) == [[gap, cards.0], [], ["0", "2"]])
         #expect(try ids(day(1_790, [cards], extra: (gap, 900))) == [[gap, cards.0], [], ["0", "2"]])
+        // Nothing asks for the first any more, so it takes no room from the second.
+        #expect(try ids(day(300, [("practice:protein_structure", 300), questions])) == [[gap, questions.0], ["practice:protein_structure"], ["2", "0"]])
         // Planned with its time, so everything else fits as it was.
         #expect(try ids(day(300, [(gap, 900), questions])) == [[gap, questions.0], [], ["2", "0"]])
         #expect(try ids(day(600, [(gap, 500), questions])) == [[gap, questions.0], [], ["2", "0"]])

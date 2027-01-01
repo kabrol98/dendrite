@@ -396,7 +396,7 @@ struct ReportPage: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("From your week").font(.subheadline).foregroundStyle(Color.quiet)
                     Text(verbatim: next.title).font(.body.weight(.semibold))
-                    Text(verbatim: next.item.why).font(.subheadline)
+                    Text(verbatim: next.why).font(.subheadline)
                     Text(next.detail).font(.subheadline).foregroundStyle(Color.quiet)
                 }
                 .accessibilityElement(children: .combine).accessibilityIdentifier("next-step")

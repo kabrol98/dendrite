@@ -209,6 +209,84 @@ import Testing
         #expect(week.next == nil)
     }
 
+    /// The plan stays, but not as something she must do, and its words agree with Progress.
+    @Test func whatSheImprovedOnTodayIsOnlyThereIfSheHasTime() async throws {
+        let models = try await weak(), week = models.week, plan = try #require(week.plan), day = plan.days[0], planned = try #require(day.items.first)
+        #expect(planned.activity == .gap("enzymes") && week.today(day).rows.map(\.why) == ["You missed 5 of your last 5 questions on this."])
+        week.startReview(navigation)
+        for index in 0..<3 {
+            if index > 0 { models.practice.next() }
+            try answer(models, right: true)
+            let missed = week.rows([planned])[0].why, standing = try #require(models.gaps.standing("enzymes"))
+            #expect(missed == (index < 2 ? "You missed \(standing.missed.count) of your last 5 questions on this." : "You’ve improved on this today. It’s still here if you want more practice."))
+        }
+        let today = week.today(day), isSame = week.plan == plan
+        #expect(today.rows.isEmpty && today.extra.map(\.id) == [planned.id] && week.next == nil)
+        #expect(isSame && models.gaps.offer(on: "enzymes")?.id == nil, "the plan stays, and Progress agrees")
+        // What is done stays where it was.
+        let done = try self.today(week, day, holding: item("practice:enzymes"))
+        #expect(done.rows.map(\.isDone) == [true] && done.extra.isEmpty)
+    }
+    /// A day with only this in it.
+    private func today(_ week: WeekModel, _ day: WeekDay, holding item: WeekItem) throws -> WeekModel.Today {
+        var fields = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(day)) as? [String: Any])
+        fields["items"] = [try JSONSerialization.jsonObject(with: JSONEncoder().encode(item))]
+        return try week.today(JSONDecoder().decode(WeekDay.self, from: JSONSerialization.data(withJSONObject: fields)))
+    }
+
+    /// Five questions on "enzymes" missed two days ago, three never asked, and a goal about those.
+    private func goalOnEnzymes(isDismissed: Bool) async throws -> (models: ScreenModels, examID: String) {
+        try session(launch(), "enzymes", [false, false, false, false, false])
+        clock.advance(days: 2)
+        let models = try launch()
+        #expect(models.exams.add("Trial", on: clock.now.localDay.adding(days: 10)))
+        let exam = try #require(models.exams.next), goal = try #require(exam.goals.first { $0.check?.place == GoalPlace.topic("enzymes").rawValue })
+        if isDismissed { models.exams.dismissGoal(goal.id, in: exam.id) }
+        await models.week.update()
+        return (models, exam.id)
+    }
+
+    @Test func aGoalBroughtBackCountsAgain() async throws {
+        let (models, examID) = try await goalOnEnzymes(isDismissed: true), day = try #require(models.week.plan?.days.first)
+        func goal() -> String? { models.week.today(day).rows.first { $0.id == "gap:enzymes" }?.goal }
+        #expect(day.items.map(\.id) == ["gap:enzymes"] && goal() == nil)
+        models.exams.bringBackGoals(in: examID)
+        #expect(goal() == "Trial")
+    }
+
+    @Test func aGapWithNothingNewToAskDoesNotCountTowardTheGoal() async throws {
+        let (models, _) = try await goalOnEnzymes(isDismissed: false), day = try #require(models.week.plan?.days.first)
+        func row() -> WeekModel.Row? { models.week.today(day).rows.first { $0.id == "gap:enzymes" } }
+        #expect(row()?.goal == "Trial")
+        models.practice.start("enzymes", .freestyle)
+        for _ in 0..<8 where models.practice.question != nil { try answer(models, right: false); models.practice.next() }
+        models.practice.finish()
+        models.practice.closeReport()
+        #expect(models.practice.bank.unused.count { $0.topicID == "enzymes" } == 0)
+        #expect(row()?.why.hasPrefix("You missed 8 of") == true && row()?.goal == nil)
+    }
+
+    /// Most topics have no questions here, and so no label.
+    @Test func aCheckUpWithNothingToAskStepsAside() async throws {
+        let models = try launch(), week = models.week
+        await week.update()
+        let item = try item("checkup", target: 3)
+        #expect(item.activity == .checkUp && week.rows([item]).map(\.isNeeded) == [true])
+        await week.startCheckUp(navigation)
+        #expect(week.rows([item]).map(\.isNeeded) == [true], "while it is open")
+        models.practice.finish()
+        models.practice.closeReport()
+        for topic in ["enzymes", "protein_structure", "transcription"] {
+            models.practice.start(topic, .freestyle)
+            for _ in 0..<8 where models.practice.question != nil { try answer(models, right: true); models.practice.next() }
+            models.practice.finish()
+            models.practice.closeReport()
+        }
+        let row = week.rows([item])[0], today = try self.today(week, #require(week.plan?.days.first), holding: item)
+        #expect(!row.isNeeded && row.why == "Every topic with new questions has enough answers, so there is nothing to check.")
+        #expect(today.rows.isEmpty && today.extra.map(\.id) == [item.id])
+    }
+
     @Test func aPlannedSessionTakesThePlaceOfTheReport() async throws {
         let models = try await weak()
         models.week.startReview(navigation)
