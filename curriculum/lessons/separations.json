@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.separations",
+  "category": "5C",
+  "topic": "separations",
+  "title": "Find the difference first",
+  "minutes": 8,
+  "goal": "Choose a separation by the property in which two compounds differ, and create a difference when there isn’t one.",
+  "mix_up": "Picking a method by habit, or expecting more time or more runs to fix it. A method can only separate compounds that differ in the property it uses.",
+  "conventions": [
+    "Ether stands for any organic solvent that doesn’t mix with water.",
+    "The amines, acids, ketones, alcohols and hydrocarbons here have eight or more carbons. Uncharged, they dissolve well in ether and hardly at all in water."
+  ],
+  "sources": [
+    {
+      "id": "os_chem_11_4",
+      "title": "Chemistry 2e, 11.4 Colligative Properties",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+    },
+    {
+      "id": "os_org_26_5",
+      "title": "Organic Chemistry, 26.5 Amino Acid Analysis of Peptides",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-5-amino-acid-analysis-of-peptides"
+    },
+    {
+      "id": "os_org_24_3",
+      "title": "Organic Chemistry, 24.3 Basicity of Amines",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-3-basicity-of-amines"
+    },
+    {
+      "id": "os_org_20_2",
+      "title": "Organic Chemistry, 20.2 Structure and Properties of Carboxylic Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-2-structure-and-properties-of-carboxylic-acids"
+    },
+    {
+      "id": "os_bio_17_1",
+      "title": "Biology 2e, 17.1 Biotechnology",
+      "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
+    },
+    {
+      "id": "os_org_26_2",
+      "title": "Organic Chemistry, 26.2 Amino Acids and the Henderson–Hasselbalch Equation: Isoelectric Points",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.separations.claim.distill",
+      "text": "Distillation separates liquids with different vapor pressures. The more volatile one is richer in the vapor.",
+      "sources": [
+        "os_chem_11_4"
+      ]
+    },
+    {
+      "id": "lesson.separations.claim.stick",
+      "text": "In column chromatography, compounds separate because they stick to the packing to different extents.",
+      "sources": [
+        "os_org_26_5"
+      ]
+    },
+    {
+      "id": "lesson.separations.claim.amine",
+      "text": "Aqueous acid turns an amine into a charged salt, which moves into the water layer. A neutral compound stays in the organic layer.",
+      "sources": [
+        "os_org_24_3"
+      ]
+    },
+    {
+      "id": "lesson.separations.claim.acid",
+      "text": "Aqueous base turns a carboxylic acid into a salt that often dissolves well in water. Acid then brings the carboxylic acid back.",
+      "sources": [
+        "os_org_20_2"
+      ]
+    },
+    {
+      "id": "lesson.separations.claim.size",
+      "text": "In gel electrophoresis, DNA moves toward the positive electrode, and smaller pieces move faster.",
+      "sources": [
+        "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "lesson.separations.claim.pi",
+      "text": "A protein is negative above its isoelectric point and positive below it, so the buffer’s pH decides which way it moves.",
+      "sources": [
+        "os_org_26_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Every method sorts by something",
+      "teach": [
+        "Each way of separating a mixture uses one kind of difference. Distillation uses how easily a liquid turns to vapor. Shaking with two liquids that don’t mix, called extraction, uses which liquid each compound dissolves in better. A column uses how strongly each compound sticks to the packing.",
+        "So start with the compounds, not the method. Ask what is different about them. If they are alike in the property that a method uses, they will travel together."
+      ],
+      "claims": [
+        "lesson.separations.claim.distill",
+        "lesson.separations.claim.stick",
+        "lesson.separations.claim.amine"
+      ],
+      "question": {
+        "id": "lesson.separations.plain_water_and_ether",
+        "prompt": "A chemist shakes a mixture with ether and plain water, then separates the two layers. Which mixture would this split?",
+        "options": {
+          "a": "Octane and decane",
+          "b": "Table salt and glucose",
+          "c": "Octane and glucose",
+          "d": "Octane and 1-chlorooctane"
+        },
+        "key": "c",
+        "hint": "For each compound, decide between ether and water. Then look for a pair that disagree.",
+        "replies": {
+          "a": "Not quite. These boil at different temperatures. But which layer would each one choose?",
+          "b": "Not quite. They are very different substances. But which layer would each one choose?",
+          "c": "Yes. Octane is nonpolar and goes into the ether. Glucose has many OH groups and stays in the water. The two differ in just the property that this method uses.",
+          "d": "Not quite. One of these has a polar bond. Is that enough to take such a long molecule into water?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "No difference? Make one",
+      "teach": [
+        "Sometimes two compounds both prefer ether. You can still separate them if you can give just one of them a charge, because its salt moves into the water.",
+        "Amines pick up a proton from acid. Carboxylic acids lose one to base. Ketones, alcohols and hydrocarbons do neither in dilute acid or base."
+      ],
+      "worked_example": [
+        "Ether holds an amine and a hydrocarbon. Both are uncharged. How can you split them?",
+        "What’s the same: both stay in ether, so plain water won’t help.",
+        "What can change: only the amine can pick up a proton.",
+        "Shake with dilute HCl. The amine becomes a charged salt and moves into the water. The hydrocarbon stays in the ether.",
+        "Drain off the water layer, and the two are apart."
+      ],
+      "claims": [
+        "lesson.separations.claim.amine",
+        "lesson.separations.claim.acid"
+      ],
+      "question": {
+        "id": "lesson.separations.one_wash_with_base",
+        "prompt": "Each pair is dissolved in ether. Which pair would be split by one wash with plenty of dilute NaOH?",
+        "options": {
+          "a": "A carboxylic acid and a ketone",
+          "b": "An amine and a ketone",
+          "c": "Two different carboxylic acids",
+          "d": "An alcohol and a hydrocarbon"
+        },
+        "key": "a",
+        "hint": "You need a wash that charges exactly one of the two.",
+        "replies": {
+          "a": "Yes. Base takes a proton from the carboxylic acid, and its salt moves into the water. The ketone has no charge in dilute base, so it stays in the ether.",
+          "b": "Not quite. An amine can become charged. But does it gain its charge from acid or from base?",
+          "c": "Not quite. Base does act here. But does it act on only one of the pair?",
+          "d": "Not quite. Which of these would dilute base turn into a salt?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Two methods, two differences",
+      "teach": [
+        "One method may not be enough for a mixture of three. Some pair may be alike in the property it uses.",
+        "Then use a second method that depends on a different property. Work through the compounds pair by pair, and ask which method tells each pair apart."
+      ],
+      "claims": [
+        "lesson.separations.claim.distill",
+        "lesson.separations.claim.stick"
+      ],
+      "question": {
+        "id": "lesson.separations.three_liquids",
+        "scenario": "Three uncharged liquids are mixed. None of them reacts with acid or base. The table shows made-up results for each one alone. On the column, peaks less than 1 minute apart overlap. The still can’t separate liquids that boil within 5 °C of each other.",
+        "table": {
+          "columns": [
+            "Liquid",
+            "Boils at (°C)",
+            "Leaves the column at (min)"
+          ],
+          "rows": [
+            [
+              "J",
+              "151",
+              "4.0"
+            ],
+            [
+              "K",
+              "153",
+              "9.5"
+            ],
+            [
+              "L",
+              "212",
+              "4.2"
+            ]
+          ]
+        },
+        "prompt": "Which plan gives all three pure?",
+        "options": {
+          "a": "Distill the mixture several times with the same still",
+          "b": "Run the mixture through the same column several times",
+          "c": "Shake with dilute acid, then with dilute base, in ether",
+          "d": "Distill to separate L, then run the rest down the column"
+        },
+        "key": "d",
+        "hint": "Take J and K, then J and L, then K and L. Which column of the table tells each pair apart?",
+        "replies": {
+          "a": "Not quite. That works for one of them. But look at J and K. What does distilling again change about their boiling points?",
+          "b": "Not quite. That works for one of them. But look at J and L. Will they stop overlapping?",
+          "c": "Not quite. What does the scenario say about how these three react?",
+          "d": "Yes. J and K come over together and L stays behind, because it boils much higher. The column then splits J from K, because K sticks more. Each method does what the other can’t."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Sorting in an electric field",
+      "teach": [
+        "An electric field pulls charged molecules. All DNA is negative, so every piece heads for the positive end. In a gel, short pieces slip through the pores faster, so DNA is sorted by length.",
+        "For proteins, the charge itself can be the difference. At a pH above its isoelectric point, or pI, a protein is negative. Below it, the protein is positive. So you can choose the charge by choosing the pH."
+      ],
+      "claims": [
+        "lesson.separations.claim.size",
+        "lesson.separations.claim.pi"
+      ],
+      "question": {
+        "id": "lesson.separations.same_length_dna",
+        "scenario": "A tube holds two kinds of DNA. Both are straight pieces 800 base pairs long, but their sequences differ. On a gel they make one band.",
+        "prompt": "What would let the same kind of gel tell them apart?",
+        "options": {
+          "a": "Running the gel for twice as long",
+          "b": "First adding an enzyme that cuts only one of them",
+          "c": "Loading twice as much of the DNA",
+          "d": "Swapping the positive and negative ends"
+        },
+        "key": "b",
+        "hint": "What does this gel sort by? How could you make the two kinds differ in that?",
+        "replies": {
+          "a": "Not quite. Both would go farther. But would one get ahead of the other?",
+          "b": "Yes. The gel sorts by length, and the two lengths match. Cutting one of them makes shorter pieces, which run ahead of the 800 base pair band. That creates the difference the gel needs.",
+          "c": "Not quite. The band would be stronger. Would it become two bands?",
+          "d": "Not quite. Both kinds of DNA are negative. What would each of them do?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Every method sorts by a property. Compounds that are alike in it travel together.",
+    "Distillation uses volatility, extraction uses solubility, and a column uses sticking.",
+    "Acid gives an amine a charge, and base gives a carboxylic acid one. The charged salt moves into water.",
+    "If one method can’t split a pair, use one that depends on another property.",
+    "Gels sort DNA by length. For proteins, the pH sets the charge."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.separations.claim.stick"
+      ],
+      "question": {
+        "id": "lesson.separations.one_peak",
+        "scenario": "A chemist sends a sample through a column and sees a single sharp peak. “So the sample is one pure compound,” the chemist says.",
+        "prompt": "Which extra test would best challenge that claim?",
+        "options": {
+          "a": "Sending a second sample down the same column, to see if it repeats",
+          "b": "Sending a sample down a column with a different kind of packing",
+          "c": "Sending a larger sample down the same column, for a taller peak",
+          "d": "Weighing the sample before and after it goes down the same column"
+        },
+        "key": "b",
+        "hint": "What property does this column sort by? Could two compounds match in it?",
+        "replies": {
+          "a": "Not quite. A repeat shows that the result is reliable. But if two compounds left together the first time, what will they do the second time?",
+          "b": "Yes. One peak shows only that nothing in the sample differs in how it sticks to this packing. Two compounds that leave together here may stick differently to another material. Two peaks there would disprove the claim.",
+          "c": "Not quite. A taller peak means more material. Does it tell you how many compounds are in the peak?",
+          "d": "Not quite. That would show whether any was lost. Would the mass tell you how many compounds there were?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.separations.claim.pi"
+      ],
+      "question": {
+        "id": "lesson.separations.a_ph_in_between",
+        "scenario": "Two proteins are about the same size. One has a pI of 5.0 and the other has a pI of 6.4. On a wet strip at pH 9, both move toward the positive end and end up close together.",
+        "prompt": "Which buffer would send them in opposite directions?",
+        "options": {
+          "a": "One at pH 4.0",
+          "b": "One at pH 7.4",
+          "c": "One at pH 5.7",
+          "d": "One at pH 10.5"
+        },
+        "key": "c",
+        "hint": "You need one protein to be positive and the other negative. Where must the pH lie?",
+        "replies": {
+          "a": "Not quite. Compare 4.0 with each pI. Are the two proteins’ charges different in sign?",
+          "b": "Not quite. This is closer to both pI values than pH 9 is. But is it below either of them?",
+          "c": "Yes. This is above 5.0, so the first protein is negative. It is below 6.4, so the second is positive. They head for opposite ends. The pH created the difference.",
+          "d": "Not quite. Going higher adds negative charge. What sign would each protein have?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5c.distillation_property",
+    "5c.extraction_layer_choice",
+    "5c.extract_carboxylic_acid",
+    "5c.amine_extraction_reagent",
+    "5c.fixed_phase_name",
+    "5c.silica_polarity_order",
+    "5c.size_exclusion_first",
+    "5c.how_to_resolve"
+  ]
+}

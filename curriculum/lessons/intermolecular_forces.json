@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.intermolecular_forces",
+  "category": "5B",
+  "topic": "intermolecular_forces",
+  "title": "What holds one molecule to the next?",
+  "minutes": 8,
+  "goal": "Work out which attractions act between molecules, and use fair comparisons to predict or explain boiling points.",
+  "mix_up": "Seeing an OH group or a heavy molecule and ranking on that alone. Ask what each molecule can do with its neighbors, and whether the sizes are alike.",
+  "conventions": [
+    "All boiling points are at normal air pressure.",
+    "“Hydrogen bond” here means the strong, ordinary kind, with hydrogen on N, O or F. Weaker kinds exist."
+  ],
+  "sources": [
+    {
+      "id": "os_chem_10_1",
+      "title": "Chemistry 2e, 10.1 Intermolecular Forces",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+    },
+    {
+      "id": "os_org_2_12",
+      "title": "Organic Chemistry, 2.12 Noncovalent Interactions between Molecules",
+      "url": "https://openstax.org/books/organic-chemistry/pages/2-12-noncovalent-interactions-between-molecules"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.intermolecular_forces.claim.between",
+      "text": "Covalent bonds hold a molecule together. Weaker attractions between molecules decide many physical properties, such as boiling point.",
+      "sources": [
+        "os_chem_10_1"
+      ]
+    },
+    {
+      "id": "lesson.intermolecular_forces.claim.hbond",
+      "text": "A hydrogen bond needs a hydrogen on a very electronegative atom, such as O or N, and a lone pair on another such atom.",
+      "sources": [
+        "os_org_2_12"
+      ]
+    },
+    {
+      "id": "lesson.intermolecular_forces.claim.dipole",
+      "text": "Polar molecules attract each other because their opposite partial charges attract. A hydrogen bond is a very strong version of this.",
+      "sources": [
+        "os_org_2_12"
+      ]
+    },
+    {
+      "id": "lesson.intermolecular_forces.claim.all",
+      "text": "Dispersion forces act between all neighboring molecules.",
+      "sources": [
+        "os_org_2_12"
+      ]
+    },
+    {
+      "id": "lesson.intermolecular_forces.claim.size",
+      "text": "Larger molecules have stronger dispersion forces.",
+      "sources": [
+        "os_chem_10_1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Within a molecule, or between two?",
+      "teach": [
+        "Covalent bonds hold the atoms of one molecule together. Much weaker attractions act between one molecule and the next.",
+        "When a substance made of small molecules melts or boils, only the attractions between molecules give way. The molecules themselves stay whole. So a high boiling point tells you that molecules hold on to their neighbors strongly. It doesn’t tell you that their covalent bonds are strong."
+      ],
+      "claims": [
+        "lesson.intermolecular_forces.claim.between"
+      ],
+      "question": {
+        "id": "lesson.intermolecular_forces.candle_changes",
+        "scenario": "Three things happen when a candle is lit. Solid wax near the flame melts. Some liquid wax turns into vapor. The vapor burns in the flame, which makes carbon dioxide and water.",
+        "prompt": "In which of these steps do the wax molecules’ covalent bonds break?",
+        "options": {
+          "a": "Only when the vapor burns",
+          "b": "In all three of the steps",
+          "c": "When it turns to vapor and when it burns",
+          "d": "Only when the solid wax melts"
+        },
+        "key": "a",
+        "hint": "After each step, ask whether the substance is still wax.",
+        "replies": {
+          "a": "Yes. Burning makes new substances, so bonds within the wax molecules have to break. Melting and turning to vapor only free the molecules from one another.",
+          "b": "Not quite. Liquid wax that cools is wax again. What does that say about its molecules after melting?",
+          "c": "Not quite. If the bonds broke as the wax turned to vapor, would the vapor still be wax?",
+          "d": "Not quite. Melting frees molecules to slide past each other. Is the liquid a new substance?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Can it bond with its own kind?",
+      "teach": [
+        "A hydrogen bond needs two things. One molecule brings a hydrogen that is attached to N, O or F. The other brings a lone pair on one of those atoms.",
+        "So an oxygen in the formula isn’t enough. Look at where the hydrogens are. In a pure liquid, every molecule has the same formula, so the same molecule must be able to bring both things."
+      ],
+      "worked_example": [
+        "Can acetamide, CH₃CONH₂, hydrogen-bond with its own kind?",
+        "Hydrogens: three are on carbon, and they don’t count. Two are on nitrogen, and they do.",
+        "Lone pairs: oxygen has two.",
+        "So an N–H of one molecule can bond to the oxygen of the next. Yes.",
+        "Swap both N–H hydrogens for CH₃, and the lone pairs are still there but no suitable hydrogen is left. Then the answer is no."
+      ],
+      "claims": [
+        "lesson.intermolecular_forces.claim.hbond"
+      ],
+      "question": {
+        "id": "lesson.intermolecular_forces.own_kind",
+        "prompt": "Which pure liquid has hydrogen bonds between its molecules?",
+        "options": {
+          "a": "Dimethyl ether, CH₃OCH₃",
+          "b": "Fluoromethane, CH₃F",
+          "c": "Dimethylamine, CH₃NHCH₃",
+          "d": "Acetaldehyde, CH₃CHO"
+        },
+        "key": "c",
+        "hint": "Draw each molecule and find what every hydrogen is attached to.",
+        "replies": {
+          "a": "Not quite. Its oxygen has lone pairs. But what is each hydrogen attached to?",
+          "b": "Not quite. Fluorine is electronegative enough. But is any hydrogen attached to it?",
+          "c": "Yes. One hydrogen is on nitrogen, and nitrogen also has a lone pair. So each molecule can bring either half of a hydrogen bond.",
+          "d": "Not quite. The formula ends in HO. But draw it out. Is that last hydrogen on oxygen or on carbon?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Make the comparison fair",
+      "teach": [
+        "Three kinds of attraction matter here. Dispersion acts between all molecules, and it is stronger for larger ones. Polar molecules add dipole–dipole attraction. Molecules that can hydrogen-bond add a stronger attraction still.",
+        "To see what one kind contributes, compare molecules that differ in that one thing and are alike in the rest."
+      ],
+      "claims": [
+        "lesson.intermolecular_forces.claim.all",
+        "lesson.intermolecular_forces.claim.size",
+        "lesson.intermolecular_forces.claim.dipole",
+        "lesson.intermolecular_forces.claim.hbond"
+      ],
+      "question": {
+        "id": "lesson.intermolecular_forces.fairest_pair",
+        "scenario": "“Self H-bonds” tells you whether the molecules can hydrogen-bond with their own kind.",
+        "table": {
+          "columns": [
+            "Liquid",
+            "Molar mass (g/mol)",
+            "Polar?",
+            "Self H-bonds?",
+            "Boils at (°C)"
+          ],
+          "rows": [
+            [
+              "Butane",
+              "58",
+              "No",
+              "No",
+              "0"
+            ],
+            [
+              "Propanal",
+              "58",
+              "Yes",
+              "No",
+              "48"
+            ],
+            [
+              "1-Propanol",
+              "60",
+              "Yes",
+              "Yes",
+              "97"
+            ],
+            [
+              "1-Hexanol",
+              "102",
+              "Yes",
+              "Yes",
+              "157"
+            ]
+          ]
+        },
+        "prompt": "Which pair gives the fairest idea of how much hydrogen bonding raises a boiling point?",
+        "options": {
+          "a": "Butane and 1-propanol, 97 °C apart",
+          "b": "Propanal and 1-propanol, 49 °C apart",
+          "c": "1-Propanol and 1-hexanol, 60 °C apart",
+          "d": "Butane and propanal, 48 °C apart"
+        },
+        "key": "b",
+        "hint": "Find a pair with the same entry in every column except the hydrogen-bond one.",
+        "replies": {
+          "a": "Not quite. These two do differ in hydrogen bonding. What else does the table say is different?",
+          "b": "Yes. They have almost the same mass and both are polar, so the main difference left is hydrogen bonding. Part of butane’s larger gap comes from polarity.",
+          "c": "Not quite. Look at the hydrogen-bond column. Do these two differ there?",
+          "d": "Not quite. These are well matched in size. But which kind of attraction does propanal add?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "When the kind alone can’t decide",
+      "teach": [
+        "Naming the strongest kind of attraction ranks molecules fairly only when their sizes are similar. Dispersion adds up over a whole molecule, so in a big one it can amount to a lot.",
+        "So use two steps. Are the sizes close? Then compare the kinds. Are the kinds the same? Then compare the sizes. If size points one way and kind points the other, you need measurements."
+      ],
+      "claims": [
+        "lesson.intermolecular_forces.claim.size",
+        "lesson.intermolecular_forces.claim.all",
+        "lesson.intermolecular_forces.claim.hbond"
+      ],
+      "question": {
+        "id": "lesson.intermolecular_forces.safe_to_predict",
+        "prompt": "For which pair can you safely predict that the first one boils higher, without looking it up?",
+        "options": {
+          "a": "Methanol, CH₃OH, and dodecane, C₁₂H₂₆",
+          "b": "Ammonia, NH₃, and hexane, C₆H₁₄",
+          "c": "Pentane, C₅H₁₂, and 1-butanol, C₄H₉OH",
+          "d": "1-Pentanol, C₅H₁₁OH, and ethanol, C₂H₅OH"
+        },
+        "key": "d",
+        "hint": "Look for a pair where size and kind don’t pull in opposite directions.",
+        "replies": {
+          "a": "Not quite. Methanol can hydrogen-bond. But how do the sizes compare?",
+          "b": "Not quite. Ammonia has the stronger kind of attraction. Is this a pair of similar size?",
+          "c": "Not quite. These are close in size, so you can compare the kinds. Which of the two can hydrogen-bond?",
+          "d": "Yes. Each has one OH group, so the kinds match. 1-Pentanol is larger, so its dispersion forces are stronger. Nothing points the other way."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Melting and boiling separate small molecules from each other. They don’t break covalent bonds.",
+    "A hydrogen bond needs a hydrogen on N, O or F and a lone pair on another such atom.",
+    "Dispersion acts between all molecules and is stronger for larger ones.",
+    "At similar sizes, compare the kinds of attraction. With the same kinds, compare the sizes.",
+    "If size and kind disagree, look for measurements."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.intermolecular_forces.claim.hbond",
+        "lesson.intermolecular_forces.claim.between"
+      ],
+      "question": {
+        "id": "lesson.intermolecular_forces.bonded_to_itself",
+        "scenario": "Two isomers each have a benzene ring with one OH group and one NO₂ group. In isomer 1, the groups sit side by side, and the OH hydrogen-bonds to the NO₂ of its own molecule. In isomer 2, they are at opposite ends of the ring, too far apart for that.",
+        "prompt": "Which isomer should boil at the higher temperature, and why?",
+        "options": {
+          "a": "Isomer 1, because its hydrogen bond makes each molecule stronger",
+          "b": "Isomer 1, because it is the only one that forms hydrogen bonds",
+          "c": "Isomer 2, because its OH groups bond to neighboring molecules",
+          "d": "Isomer 2, because its molecules are larger and heavier"
+        },
+        "key": "c",
+        "hint": "For each isomer, ask whether the hydrogen bond ties a molecule to itself or to a neighbor.",
+        "replies": {
+          "a": "Not quite. It may well hold its own shape more firmly. But does boiling pull a molecule apart, or pull molecules from each other?",
+          "b": "Not quite. Isomer 2 has an OH and an NO₂ as well. If they can’t reach each other, what else could they bond to?",
+          "c": "Yes. Those bonds hold one molecule to the next, and boiling has to overcome them. In isomer 1, the OH is mostly busy within its own molecule, so less holds the neighbors together.",
+          "d": "Not quite. They are isomers. What does that tell you about their masses?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.intermolecular_forces.claim.hbond",
+        "lesson.intermolecular_forces.claim.size",
+        "lesson.intermolecular_forces.claim.between"
+      ],
+      "question": {
+        "id": "lesson.intermolecular_forces.heavier_but_easier_to_boil",
+        "scenario": "A sugar has five OH groups. When heated, it breaks down before it can turn into vapor. A chemist replaces the hydrogen of every OH group with CH₃. The new molecule is heavier, but it turns into vapor at a temperature that it can survive.",
+        "prompt": "Why is the heavier molecule easier to turn into vapor?",
+        "options": {
+          "a": "The CH₃ groups weaken the covalent bonds of the ring",
+          "b": "It can’t hydrogen-bond with its own kind any more",
+          "c": "It has weaker dispersion forces, because it is larger",
+          "d": "It no longer has any oxygen atoms with lone pairs"
+        },
+        "key": "b",
+        "hint": "List what a molecule needs for a hydrogen bond. Which part did the chemist take away?",
+        "replies": {
+          "a": "Not quite. Does turning into vapor require those bonds to break?",
+          "b": "Yes. All of its hydrogens are now on carbon, so the molecules lose many hydrogen bonds to their neighbors. The added CH₃ groups do strengthen dispersion, but here the loss counts for more.",
+          "c": "Not quite. Check the direction. What does greater size do to dispersion forces?",
+          "d": "Not quite. Only hydrogens were replaced. So what is still there on each oxygen, and what is missing?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5b.universal_attraction",
+    "5b.hydrogen_bond_donor_atoms",
+    "5b.force_strength_order",
+    "5b.size_and_boiling_point"
+  ]
+}

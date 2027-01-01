@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.covalent_bonding",
+  "category": "5B",
+  "topic": "covalent_bonding",
+  "title": "Count directions, not bonds",
+  "minutes": 8,
+  "goal": "From a Lewis structure, work out an atom’s shape and hybridization, and whether the whole molecule is polar.",
+  "mix_up": "Reading shape from the number of bonds or from a flat drawing. What counts is how many directions the electrons point in, lone pairs included.",
+  "conventions": [
+    "“Region” means one direction in which electrons point from an atom: a lone pair, or a bond of any kind.",
+    "This lesson covers two to four regions. Some lone pairs are shared with a neighboring double bond, and those need extra care later."
+  ],
+  "sources": [
+    {
+      "id": "os_chem_7_6",
+      "title": "Chemistry 2e, 7.6 Molecular Structure and Polarity",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+    },
+    {
+      "id": "os_chem_8_2",
+      "title": "Chemistry 2e, 8.2 Hybrid Atomic Orbitals",
+      "url": "https://openstax.org/books/chemistry-2e/pages/8-2-hybrid-atomic-orbitals"
+    },
+    {
+      "id": "os_chem_8_3",
+      "title": "Chemistry 2e, 8.3 Multiple Bonds",
+      "url": "https://openstax.org/books/chemistry-2e/pages/8-3-multiple-bonds"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.covalent_bonding.claim.repel",
+      "text": "Regions of electrons around an atom repel, so they sit as far apart as they can.",
+      "sources": [
+        "os_chem_7_6"
+      ]
+    },
+    {
+      "id": "lesson.covalent_bonding.claim.count",
+      "text": "Each bonded neighbor makes one region, whether its bond is single, double or triple. Each lone pair makes one too.",
+      "sources": [
+        "os_chem_7_6",
+        "os_chem_8_2"
+      ]
+    },
+    {
+      "id": "lesson.covalent_bonding.claim.layouts",
+      "text": "Two regions point in opposite directions, three make a flat triangle, and four point to the corners of a tetrahedron.",
+      "sources": [
+        "os_chem_7_6"
+      ]
+    },
+    {
+      "id": "lesson.covalent_bonding.claim.shape",
+      "text": "Lone pairs help set the layout, but the molecule’s shape is named from its atoms only.",
+      "sources": [
+        "os_chem_7_6"
+      ]
+    },
+    {
+      "id": "lesson.covalent_bonding.claim.squeeze",
+      "text": "A lone pair takes up more room than a bond, so it narrows the angles between the bonds.",
+      "sources": [
+        "os_chem_7_6"
+      ]
+    },
+    {
+      "id": "lesson.covalent_bonding.claim.add",
+      "text": "A molecule’s dipole is the sum of its bond dipoles in three dimensions. If they cancel, the molecule is nonpolar.",
+      "sources": [
+        "os_chem_7_6"
+      ]
+    },
+    {
+      "id": "lesson.covalent_bonding.claim.hybrid",
+      "text": "An atom with two regions is sp, with three is sp², and with four is sp³.",
+      "sources": [
+        "os_chem_8_2"
+      ]
+    },
+    {
+      "id": "lesson.covalent_bonding.claim.leftover",
+      "text": "A π bond forms from the p orbitals that were left out of the hybrids.",
+      "sources": [
+        "os_chem_8_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "One direction, one region",
+      "teach": [
+        "Electrons repel each other. So the groups of electrons around an atom spread out as far as they can, and that decides the shape.",
+        "To use this, count the directions in which electrons point. Each direction is one region. The two or three pairs of a double or triple bond all point at the same neighbor, so they make one region. A lone pair points somewhere too, so it also counts as one."
+      ],
+      "claims": [
+        "lesson.covalent_bonding.claim.repel",
+        "lesson.covalent_bonding.claim.count"
+      ],
+      "question": {
+        "id": "lesson.covalent_bonding.three_directions",
+        "prompt": "Which of these atoms has exactly three regions of electrons around it?",
+        "options": {
+          "a": "The N in CH₃NH₂, which has three single bonds and one lone pair",
+          "b": "The C in HCN, which has one single bond and one triple bond",
+          "c": "The O in CH₃OCH₃, which has two single bonds and two lone pairs",
+          "d": "The C in Cl₂C=O, which has two single bonds and one double bond"
+        },
+        "key": "d",
+        "hint": "For each atom, count the neighbors it is bonded to. Then add its lone pairs.",
+        "replies": {
+          "a": "Not quite. Three bonds make three regions. But what else on this nitrogen points in its own direction?",
+          "b": "Not quite. The bonds are made of four pairs of electrons here. But how many neighbors do they point at?",
+          "c": "Not quite. Each lone pair points its own way. Add those to the two bonds.",
+          "d": "Yes. Both pairs of the double bond point at oxygen, so they make one region. Two chlorines and one oxygen give three. Counting bonds would have given four."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Layout first, shape second",
+      "teach": [
+        "Two regions point in opposite directions, 180° apart. Three make a flat triangle, 120° apart. Four point to the corners of a tetrahedron, 109.5° apart.",
+        "The layout includes lone pairs. The shape doesn’t: it describes only where the atoms are. And a lone pair takes up more room than a bond, so it pushes the bonds a little closer together."
+      ],
+      "worked_example": [
+        "What shape is OF₂? Oxygen has two single bonds and two lone pairs.",
+        "Regions: 2 bonds + 2 lone pairs = 4.",
+        "Layout: four regions point to the corners of a tetrahedron.",
+        "Shape: atoms sit at only two of the corners, so F–O–F is bent.",
+        "Angle: a little less than 109.5°, because of the lone pairs."
+      ],
+      "claims": [
+        "lesson.covalent_bonding.claim.layouts",
+        "lesson.covalent_bonding.claim.shape",
+        "lesson.covalent_bonding.claim.squeeze",
+        "lesson.covalent_bonding.claim.count"
+      ],
+      "question": {
+        "id": "lesson.covalent_bonding.angle_in_nitrite",
+        "prompt": "In the nitrite ion, NO₂⁻, nitrogen is bonded to two oxygens and has one lone pair. Count each N–O bond as one region. What is the shape of the ion?",
+        "options": {
+          "a": "Straight, with an angle of 180°",
+          "b": "Bent, with an angle a little less than 109.5°",
+          "c": "Bent, with an angle a little less than 120°",
+          "d": "A flat triangle, with angles of 120°"
+        },
+        "key": "c",
+        "hint": "First the regions, then the layout, then cover up the lone pair.",
+        "replies": {
+          "a": "Not quite. Two atoms would lie opposite each other if nothing else were around nitrogen. What else is there?",
+          "b": "Not quite. Bent is right. For the angle, count the regions again. How many are there, and what layout do they make?",
+          "c": "Yes. Two bonds and one lone pair make three regions, which form a flat triangle. Only two corners hold atoms, so the ion is bent. The lone pair squeezes the angle slightly.",
+          "d": "Not quite. That is the layout of the regions. But the shape is named from the atoms. How many corners of the triangle hold an atom?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Do the pulls cancel?",
+      "teach": [
+        "In a polar bond, one atom pulls the shared electrons toward itself. Think of each polar bond as a pull in its own direction. A molecule is polar if the pulls don’t cancel.",
+        "So you need two things: the shape, which tells you the directions, and the sizes of the pulls."
+      ],
+      "claims": [
+        "lesson.covalent_bonding.claim.add",
+        "lesson.covalent_bonding.claim.layouts"
+      ],
+      "question": {
+        "id": "lesson.covalent_bonding.swapping_the_halogens",
+        "scenario": "Each molecule below has a central carbon with four single bonds and no lone pairs. Fluorine and chlorine both pull electrons from carbon, but fluorine pulls harder. A dipole of 0 means that the molecule is nonpolar.",
+        "table": {
+          "columns": [
+            "Molecule",
+            "Measured dipole (D)"
+          ],
+          "rows": [
+            [
+              "CF₄",
+              "0"
+            ],
+            [
+              "CF₃Cl",
+              "0.50"
+            ],
+            [
+              "CF₂Cl₂",
+              "0.51"
+            ],
+            [
+              "CFCl₃",
+              "0.46"
+            ],
+            [
+              "CCl₄",
+              "0"
+            ]
+          ]
+        },
+        "prompt": "Why do only the three in the middle have a dipole?",
+        "options": {
+          "a": "Only these three have bonds that are polar",
+          "b": "Only these three have pulls of different sizes",
+          "c": "Only these three have a lone pair on carbon",
+          "d": "Only these three have a flat shape around carbon"
+        },
+        "key": "b",
+        "hint": "What is the same in all five molecules? Then compare the four pulls within each one.",
+        "replies": {
+          "a": "Not quite. Fluorine and chlorine both pull electrons from carbon. So are the bonds in CF₄ polar or not?",
+          "b": "Yes. All five have the same layout. Four equal pulls toward the corners of a tetrahedron cancel. If one or more are stronger than the rest, something is left over.",
+          "c": "Not quite. Check the scenario. What does it say about lone pairs in these molecules?",
+          "d": "Not quite. Every carbon here has four regions. What layout do four regions make, whichever atoms are on the corners?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The same count gives hybridization",
+      "teach": [
+        "An atom needs one hybrid orbital for each region. Two regions need two hybrids, which are called sp. Three need sp², and four need sp³.",
+        "Each set is made from one s orbital and some of the three p orbitals. The p orbitals that are left over are free to form π bonds, the second and third bonds of a double or triple bond. So a bond’s extra pairs don’t need hybrids of their own."
+      ],
+      "claims": [
+        "lesson.covalent_bonding.claim.hybrid",
+        "lesson.covalent_bonding.claim.leftover",
+        "lesson.covalent_bonding.claim.count"
+      ],
+      "question": {
+        "id": "lesson.covalent_bonding.nitrogen_of_an_imine",
+        "prompt": "In CH₂=NH, nitrogen has a double bond to carbon, a single bond to hydrogen and one lone pair. What is its hybridization?",
+        "options": {
+          "a": "sp², because it has three regions",
+          "b": "sp³, because it has three bonds and a lone pair",
+          "c": "sp, because it is bonded to two atoms",
+          "d": "sp³, because nitrogen in ammonia is sp³"
+        },
+        "key": "a",
+        "hint": "List every direction in which electrons point from nitrogen.",
+        "replies": {
+          "a": "Yes. The double bond, the N–H bond and the lone pair each point one way. Three regions need three hybrids, and the p orbital left over forms the π bond.",
+          "b": "Not quite. You counted the double bond as two. Do its two pairs point in different directions?",
+          "c": "Not quite. It does have two neighbors. But is that everything that needs a hybrid orbital on this nitrogen?",
+          "d": "Not quite. Hybridization belongs to an atom in a particular molecule, not to an element. How many regions does this nitrogen have?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Count regions: each neighbor is one, whatever the bond, and each lone pair is one.",
+    "Two regions are 180° apart, three make a flat triangle, and four make a tetrahedron.",
+    "Name the shape from the atoms only. Lone pairs narrow the angle a little.",
+    "A molecule is nonpolar if its pulls cancel. That takes the right directions and equal sizes.",
+    "The same count gives hybridization: two is sp, three is sp², four is sp³."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.covalent_bonding.claim.layouts",
+        "lesson.covalent_bonding.claim.add"
+      ],
+      "question": {
+        "id": "lesson.covalent_bonding.flat_on_paper",
+        "scenario": "A student draws dibromomethane, CH₂Br₂, as a flat cross. Carbon is in the center, the two bromines are opposite each other, and so are the two hydrogens. The student says, “The two C–Br pulls cancel, so the molecule is nonpolar.”",
+        "prompt": "What is wrong with this?",
+        "options": {
+          "a": "The pulls do cancel, but the lone pairs on carbon make it polar",
+          "b": "C–Br bonds aren’t polar, so there are no pulls that could cancel",
+          "c": "The bromines are 180° apart in the molecule, but only for an instant",
+          "d": "The bromines are never opposite each other in the real molecule"
+        },
+        "key": "d",
+        "hint": "How many regions does carbon have? Picture their real layout, not the one on paper.",
+        "replies": {
+          "a": "Not quite. Carbon has four bonds here. Does that leave it any lone pairs?",
+          "b": "Not quite. Bromine does pull electrons from carbon. So there are two pulls. In which directions do they really point?",
+          "c": "Not quite. Atoms do move, but four regions settle into one layout. Are any two of its corners opposite each other?",
+          "d": "Yes. Carbon’s four regions point to the corners of a tetrahedron, and any two corners are about 110° apart. Both C–Br pulls lean to one side, so they add up. The molecule is polar."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.covalent_bonding.claim.shape",
+        "lesson.covalent_bonding.claim.squeeze",
+        "lesson.covalent_bonding.claim.layouts",
+        "lesson.covalent_bonding.claim.count"
+      ],
+      "question": {
+        "id": "lesson.covalent_bonding.plus_and_minus",
+        "scenario": "Two ions have one carbon bonded to three hydrogens by single bonds. In CH₃⁺, carbon has no lone pair. In CH₃⁻, carbon has one lone pair.",
+        "prompt": "What are the H–C–H angles?",
+        "options": {
+          "a": "120° in both, because carbon has three bonds in both",
+          "b": "120° in CH₃⁺, and a little less than 109.5° in CH₃⁻",
+          "c": "A little less than 109.5° in CH₃⁺, and 120° in CH₃⁻",
+          "d": "109.5° in both, because carbon always forms a tetrahedron"
+        },
+        "key": "b",
+        "hint": "Count the regions around carbon in each ion, lone pair included.",
+        "replies": {
+          "a": "Not quite. The bonds match. But is that all there is around carbon in CH₃⁻?",
+          "b": "Yes. CH₃⁺ has three regions, so it is a flat triangle. CH₃⁻ has four, and its lone pair pushes the three bonds together into a low pyramid. Two electrons change the whole shape.",
+          "c": "Not quite. You have two different shapes, as you should. Count the regions in each one again. Which has more?",
+          "d": "Not quite. Carbon forms a tetrahedron when it has four regions. Does it have four in both ions?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5b.three_region_hybridization",
+    "5b.ammonia_shape",
+    "5b.water_shape",
+    "5b.carbon_dioxide_nonpolar",
+    "5b.alkyne_hybridization",
+    "5b.tetrahedral_angle",
+    "5b.triple_bond_pi_count"
+  ]
+}
