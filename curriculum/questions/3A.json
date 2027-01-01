@@ -2102,7 +2102,7 @@
       },
       "key": "d",
       "hint": "Which molecule actually binds to the DNA, and where is it now?",
-      "explanation": "A steroid can enter the cell, but it doesn't find genes by itself. Its receptor does that: once the hormone binds, the receptor attaches to certain stretches of DNA in the nucleus. Here the receptor binds the hormone but is stuck outside, so the genes stay off. Moving it to the surface doesn't let it make cAMP, because that takes a receptor that can activate a G protein.",
+      "explanation": "A steroid can enter the cell, but it doesn't find genes by itself. Its receptor does that: once the hormone binds, the receptor attaches to certain stretches of DNA in the nucleus. Here the receptor binds the hormone but is stuck outside, so the genes stay off. Being at the surface doesn't link it to cAMP either. In the usual cAMP pathway, a receptor activates a G protein, which turns on adenylyl cyclase, and this receptor isn't built to do that.",
       "sources": [
         "os_bio_9_1",
         "os_bio_37_2"
@@ -2150,7 +2150,7 @@
       "id": "3a.q.receptors_nearly_full",
       "topic": "hormone_action",
       "subtopic": "Receptor number",
-      "prompt": "In certain cells, the response to a hormone is proportional to the number of receptors that hold it. At the usual hormone level, 95% of the receptors hold the hormone. The level then rises tenfold, and the number of receptors stays the same. What happens to the response?",
+      "prompt": "In certain cells, the response to a hormone is proportional to the number of receptors that hold it. At the usual hormone level, 95% of the receptors hold the hormone. At ten times that level, 99.5% do. The number of receptors stays the same. What happens to the response when the level rises tenfold?",
       "options": {
         "a": "It rises tenfold, because there is ten times as much hormone",
         "b": "It falls by about 5%, because the extra hormone blocks receptors",
@@ -2159,7 +2159,7 @@
       },
       "key": "d",
       "hint": "How many receptors are left for the extra hormone to bind?",
-      "explanation": "Only 5% of the receptors were free, so the share in use can rise only from 95% to nearly 100%. That is a rise of about 5%, however much hormone is added. Once nearly all the receptors are in use, the number of receptors limits the response, not the amount of hormone.",
+      "explanation": "The response follows the share of receptors in use. Going from 95% to 99.5% is a rise of 4.5/95, or about 5%. Even if every receptor held the hormone, the response could rise by only 5/95, which is also about 5%. When nearly all the receptors are in use, their number limits the response, not the amount of hormone.",
       "sources": [
         "os_bio_37_2"
       ]

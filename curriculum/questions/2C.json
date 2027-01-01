@@ -1005,7 +1005,7 @@
       },
       "key": "a",
       "hint": "What does the dish with no signal show, and what do the other two dishes test?",
-      "explanation": "With no signal, both kinds form pigment cells, so that is the plan each already had. The other dishes test whether a signal can change the plan. It can for X, so X's fate was still open. Y keeps its plan whatever the signal, so its fate was set. They looked alike, so you can't tell a set fate from a cell's appearance.",
+      "explanation": "With no signal, both kinds form pigment cells, so that is the plan each already had. The other dishes test whether a signal can change the plan. It can for X, so X's fate was still open. Y keeps to its plan against both signals, which suggests that its fate was already set. They looked alike, so appearance alone didn't show this difference.",
       "sources": [
         "os_bio_27_2"
       ]
@@ -1014,7 +1014,7 @@
       "id": "2c.q.two_speeds_one_limit",
       "topic": "development",
       "subtopic": "Telomeres and cell division",
-      "prompt": "A line of normal human cells stops for good after about 60 divisions. Two new dishes are started from it. In dish 1, the cells divide once a day. In dish 2, they are kept cooler and divide once every 3 days. After 30 days, about how many divisions does each dish have left?",
+      "prompt": "Normal human cells that can divide about 60 more times are split between two dishes. In dish 1, the cells divide once a day. In dish 2, they are kept cooler and divide once every 3 days. After 30 days, about how many divisions does each dish have left?",
       "options": {
         "a": "60 in both dishes",
         "b": "30 in both dishes",
@@ -1023,7 +1023,7 @@
       },
       "key": "c",
       "hint": "Does the limit depend on how many days have passed, or on something that changes with each division?",
-      "explanation": "The ends of the chromosomes get a little shorter each time the DNA is copied, and the cells stop when the ends are too short. Dish 1 has divided 30 times, so 60 − 30 = 30 are left. Dish 2 has divided 30/3 = 10 times, so 60 − 10 = 50 are left. Both dishes would have the same number left if time set the limit.",
+      "explanation": "The ends of the chromosomes get a little shorter each time the DNA is copied, and the cells stop when the ends are too short. Dish 1 has divided 30 times, so 60 − 30 = 30 are left. Dish 2 has divided 30/3 = 10 times, so 60 − 10 = 50 are left. The same number of days has passed in both dishes, but they have used up different numbers of divisions.",
       "sources": [
         "os_bio_14_5"
       ]
