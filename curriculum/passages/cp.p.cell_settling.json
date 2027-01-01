@@ -25,7 +25,7 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Two types of blood cell, called P and Q here, can be separated without labels if their densities differ. Researchers measured how single cells moved in liquids made by mixing water, salt and a large sugar polymer. Every liquid had the same salt concentration as plasma, so the cells neither swelled nor shrank. The polymer had been chosen so that all the liquids also had the same viscosity. Only their density changed."
+      "text": "Two types of blood cell, called P and Q here, can be separated without labels if their densities differ. Researchers measured how single cells moved in liquids of different density. Each liquid was blended from several ingredients so that all of them had the same viscosity and the same osmotic pressure as plasma. The researchers confirmed that the viscosities matched and that the cells kept their original volume in every liquid."
     },
     {
       "kind": "text",
@@ -153,8 +153,8 @@
         "d": "160 µm/s toward the top"
       },
       "key": "c",
-      "hint": "Read the velocity at normal gravity first, with its sign. How does the net force on the cell scale with gravity?",
-      "explanation": "At 1.06 g/mL, Q moves down at 0.8 µm/s under normal gravity. Stronger effective gravity raises the cell's weight and the buoyant force by the same factor, so the net force and the steady velocity grow 200 times, to 160 µm/s, in the same direction. It is P, not Q, that matches this liquid's density and stays still.",
+      "hint": "Read the velocity at normal gravity first, with its sign. How does the cell's weight minus the buoyant force change, and what has to balance it?",
+      "explanation": "At 1.06 g/mL, Q moves down at 0.8 µm/s under normal gravity. Stronger effective gravity raises the cell's weight and the buoyant force 200 times, so the difference between them also grows 200 times. Drag is proportional to speed, so it balances this larger difference at 200 × 0.8 = 160 µm/s, still downward. The net force is zero at each steady velocity. It is P, not Q, that matches this liquid's density and stays still.",
       "sources": [
         "os_phys_11_7",
         "os_phys_12_6"

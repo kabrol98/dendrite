@@ -29,7 +29,7 @@
     },
     {
       "kind": "text",
-      "text": "Surgeons sometimes want to use magnesium screws to hold a titanium plate. Titanium is covered by a thin, stable oxide and doesn't itself corrode in body fluid, but electrons can still pass between the metal and the liquid. To see how the two metals affect each other, researchers placed identical magnesium screws in a salt solution at 37 °C for seven days under four conditions. The solution was stirred and contained a weak buffer. The hydrogen that formed was collected in a tube above each sample, and its volume was corrected for water vapor. Under the conditions of collection, one mole of gas occupied 25 L. In every condition the gas formed at a steady rate. Table 1 gives the volumes."
+      "text": "Surgeons sometimes want to use magnesium screws to hold a titanium plate. Titanium is covered by a thin, stable oxide that limits its corrosion in body fluid, but electrons can still pass between the metal and the liquid. To see how the two metals affect each other, researchers placed identical magnesium screws in a salt solution at 37 °C for seven days under four conditions. The solution was stirred and contained a weak buffer. The hydrogen that formed was collected in a tube above each sample, and its volume was corrected for water vapor. Under the conditions of collection, one mole of gas occupied 25 L. In every condition the gas formed at a steady rate. Table 1 gives the volumes."
     },
     {
       "kind": "text",
@@ -112,7 +112,7 @@
       "topic": "electrochemistry",
       "subtopic": "Effect of a coating",
       "needs_passage": true,
-      "prompt": "Touching the plate caused extra hydrogen beyond that from a screw alone. What share of this extra hydrogen did the oxide coating prevent?",
+      "prompt": "The bare screw touching the plate made more hydrogen than the bare screw alone. What share of this gap was closed by coating the screw that touched the plate?",
       "options": {
         "a": "25%",
         "b": "40%",
@@ -121,7 +121,7 @@
       },
       "key": "d",
       "hint": "Subtract the amount for a screw alone before you compare.",
-      "explanation": "Contact raised the hydrogen from 5.0 to 25 mL, an extra 20 mL. With the coating it was 10 mL, only 5 mL extra. The coating prevented 15 of 20 mL, or 75%. Comparing the totals, 15 of 25 mL, gives 60%, but that includes the 5.0 mL that forms without any contact. The value 25% is the share that remained.",
+      "explanation": "The gap between the bare screw alone and the bare screw touching the plate is 25 − 5.0 = 20 mL. With the coating, the screw touching the plate made 10 mL, which is 15 mL less. That closes 15 of 20 mL, or 75%. Comparing with the whole 25 mL gives 60%, and 25% is the share of the gap that remained. No coated screw was tested alone, so the results can't show how much of the 15 mL comes from slower corrosion of the screw in general.",
       "sources": [
         "os_chem_17_6"
       ]

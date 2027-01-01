@@ -19,7 +19,7 @@
     },
     {
       "kind": "text",
-      "text": "Physiologists used this effect to follow sarcomere length without touching the fiber. They mounted one fiber between two hooks in a salt solution, in a chamber with flat glass walls. The laser had a wavelength of 600 nm in the solution. They stretched the relaxed fiber to three lengths and measured the angle θ between the central spot and the first spot beside it, called the first-order spot. Table 1 gives the sine of this angle, with the sarcomere length calculated from it. Lengths are given as a percentage of the length of the fiber when it was just taut."
+      "text": "Physiologists used this effect to follow sarcomere length without touching the fiber. They mounted one fiber between two hooks in a salt solution, in a chamber with flat glass walls. The laser had a wavelength of 600 nm in the solution. They stretched the relaxed fiber to three lengths and found θ, the angle in the solution between the central beam and the beam that forms the first spot beside it, called the first-order spot. Angles seen on the screen were corrected for the bending of light as it left the chamber. Table 1 gives the sine of θ, with the sarcomere length calculated from it. Lengths are given as a percentage of the length of the fiber when it was just taut."
     },
     {
       "kind": "table",
@@ -63,16 +63,16 @@
       "topic": "light",
       "subtopic": "Grating spacing and angle",
       "needs_passage": true,
-      "prompt": "At another length, the same fiber gives a first-order spot with sin θ = 0.24. What is the sarcomere length?",
+      "prompt": "At another length, the same relaxed fiber gives a first-order spot with sin θ = 0.24. What is the length of the fiber, as a percentage of its taut length?",
       "options": {
-        "a": "0.14 µm",
-        "b": "0.25 µm",
-        "c": "2.5 µm",
-        "d": "4.0 µm"
+        "a": "80%",
+        "b": "115%",
+        "c": "125%",
+        "d": "140%"
       },
       "key": "c",
-      "hint": "The stripes act as the lines of a grating. How are the spacing, the angle and the wavelength related for the first order?",
-      "explanation": "For the first bright spot, d sin θ = λ, so d = 0.600 µm ÷ 0.24 = 2.5 µm. This lies between the table's values of 2.4 µm for 0.25 and 3.0 µm for 0.20. Multiplying 0.600 by 0.24 gives 0.14 µm, which is far too short for a sarcomere.",
+      "hint": "The stripes act as the lines of a grating. Find their spacing first. Then compare it with the spacing in the taut fiber.",
+      "explanation": "For the first bright spot, d sin θ = λ, so d = 0.600 µm ÷ 0.24 = 2.5 µm. The taut fiber has sarcomeres of 2.0 µm, and the fiber's length changes in step with them, so this is 2.5 ÷ 2.0 = 125%. Dividing 0.24 by 0.30 gives 80%, but a smaller angle means a longer fiber. The answer must lie between 120%, where sin θ is 0.25, and 150%, where it is 0.20.",
       "sources": [
         "os_phys_27_3"
       ]

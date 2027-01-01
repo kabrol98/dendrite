@@ -131,7 +131,7 @@
     },
     {
       "kind": "text",
-      "text": "The technicians repeated the measurement in a tank of pure water. There, the level fell by 2 dB over 8 cm at all three frequencies, because the beam spread out slightly in the same way as in the block. Water itself takes up almost no energy over this distance."
+      "text": "The technicians repeated the measurement in a tank of pure water, with the beam spreading in the same way as in the block. They corrected these readings for the small amount of energy that the water itself takes up, which grows with frequency. The loss that remained, due to the spreading of the beam, was 2 dB over 8 cm at all three frequencies."
     },
     {
       "kind": "text",
@@ -161,18 +161,18 @@
     {
       "id": "cp.p.ultrasound_depth.q2",
       "topic": "sound",
-      "subtopic": "Echo time and depth",
+      "subtopic": "Echo time and imaging limit",
       "needs_passage": true,
-      "prompt": "The echo from a thread in the second block returns to the probe 80 µs after the pulse leaves it. How deep is the thread?",
+      "prompt": "At 10 MHz, what is the longest time between sending a pulse and receiving an echo from a thread that can still be imaged?",
       "options": {
-        "a": "4 cm",
-        "b": "6 cm",
-        "c": "8 cm",
-        "d": "12 cm"
+        "a": "50 µs",
+        "b": "67 µs",
+        "c": "100 µs",
+        "d": "200 µs"
       },
-      "key": "a",
-      "hint": "What path has the sound covered by the time the echo arrives? Check the speed for this material.",
-      "explanation": "In 80 µs, sound at 1,000 m/s covers 0.080 m, or 8 cm. That is the distance down and back, so the thread is 4 cm deep. The answer 6 cm uses about 1,500 m/s, the usual speed in soft tissue, which doesn't apply to this rubber.",
+      "key": "c",
+      "hint": "Find the deepest thread that meets the limit first. What path does the sound then cover?",
+      "explanation": "At 10 MHz the level falls 5 dB per cm, so the 25 dB limit is reached at 5.0 cm. The path down and back is 10 cm, or 0.10 m, and at 1,000 m/s it takes 0.00010 s, or 100 µs. One way alone takes 50 µs. The value 67 µs uses 1,500 m/s, the usual speed in soft tissue, and 200 µs is the limit at 5 MHz.",
       "sources": [
         "os_phys_17_7"
       ]
@@ -211,7 +211,7 @@
       },
       "key": "c",
       "hint": "What does the water measurement tell you about losses that have nothing to do with the phantom's material?",
-      "explanation": "The level in water fell 2 dB over 8 cm at each frequency, which shows the part due to the spreading of the beam. Removing it leaves 20 − 2 = 18 dB at 5 MHz and 8 − 2 = 6 dB at 2 MHz, a ratio of 3.0. Without the correction, 20 ÷ 8 gives 2.5. Correcting only one of the two gives 2.3 or 3.3.",
+      "explanation": "After the correction for water, the tank shows the part due to the spreading of the beam: 2 dB over 8 cm at each frequency. Removing it leaves 20 − 2 = 18 dB at 5 MHz and 8 − 2 = 6 dB at 2 MHz, a ratio of 3.0. Leaving the spreading in gives 20 ÷ 8 = 2.5. Removing it from only one of the two gives 2.3 or 3.3.",
       "sources": [
         "os_phys_17_3",
         "os_bio_1_1"

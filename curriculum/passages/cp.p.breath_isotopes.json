@@ -120,7 +120,7 @@
     },
     {
       "kind": "text",
-      "text": "The researchers concluded that the cycling group had oxidized more of the glucose in the drink. They noted one complication. During exercise, the body burns more of its own stored glycogen and fat as well, and these stores don't have exactly the same proportion of carbon-13 as each other. A change in the mixture of fuels could therefore shift the ratio a little, even in someone who had drunk no label at all. To check this, both groups returned a week later and repeated the session with ordinary glucose. At 120 min, the ratio had risen by 0.10 percentage points in the cycling group and hadn't changed in the resting group."
+      "text": "The researchers concluded that the label made up a larger share of the CO₂ breathed out by the cycling group. To find the total amount of labeled glucose oxidized, they would also have had to measure how much CO₂ each person produced. They noted one complication. During exercise, the body burns more of its own stored glycogen and fat as well, and these stores don't have exactly the same proportion of carbon-13 as each other. A change in the mixture of fuels could therefore shift the ratio a little, even in someone who had drunk no label at all. To check this, both groups returned a week later and repeated the session with ordinary glucose. At 120 min, the ratio had risen by 0.02 percentage points in the cycling group and hadn't changed in the resting group."
     }
   ],
   "questions": [
@@ -189,7 +189,7 @@
       "topic": "nucleus_of_the_atom",
       "subtopic": "Overlap in a mass spectrum",
       "needs_passage": true,
-      "prompt": "One cycling sample had the group's mean ratio at 60 min but also contained N₂O. The N₂O⁺ ions gave a current one tenth as large as that of CO₂⁺ at mass 44. What ratio did the instrument report? (Most common isotopes: N is 14 u, O is 16 u.)",
+      "prompt": "Before N₂O got into it, a cycling sample matched the group's mean ratio at 60 min. The N₂O⁺ ions then added a current equal to 10% of the CO₂⁺ current at mass 44. What ratio did the instrument report? (Count only nitrogen of mass 14 u and oxygen of mass 16 u.)",
       "options": {
         "a": "1.20%",
         "b": "1.32%",
@@ -198,7 +198,7 @@
       },
       "key": "a",
       "hint": "Add up the mass of N₂O. Which current does it join, and is that the top or the bottom of the fraction?",
-      "explanation": "N₂O has a mass of 14 + 14 + 16 = 44 u, so its ions reach the slit with ordinary CO₂ and raise the current at mass 44 by a factor of 1.1. That current is the bottom of the fraction, so the ratio falls from 1.32% to 1.32 ÷ 1.1 = 1.20%. Multiplying by 1.1 gives 1.45%, which would be right if the contaminant had a mass of 45 u and the same proportion.",
+      "explanation": "N₂O has a mass of 14 + 14 + 16 = 44 u, so its ions reach the slit with ordinary CO₂. If CO₂⁺ gives 100 units of current at mass 44 and 1.32 at mass 45, the contaminant adds 10 units to the bottom of the fraction. The ratio falls to 1.32 ÷ 110, or 1.20%. A result of 1.45% would need the current at mass 45 to rise by a tenth instead.",
       "sources": [
         "os_phys_22_11"
       ]
@@ -210,14 +210,14 @@
       "needs_passage": true,
       "prompt": "At 120 min, how much of the difference between the two groups' ratios remains once the change seen with ordinary glucose is subtracted from each group?",
       "options": {
-        "a": "0.10 percentage points",
-        "b": "0.12 percentage points",
+        "a": "0.02 percentage points",
+        "b": "0.20 percentage points",
         "c": "0.22 percentage points",
-        "d": "0.30 percentage points"
+        "d": "0.24 percentage points"
       },
       "key": "b",
       "hint": "Correct each group with its own trial of ordinary glucose before comparing them.",
-      "explanation": "The uncorrected difference is 1.50 − 1.28 = 0.22 points. With ordinary glucose, cycling alone raised the ratio by 0.10 and rest left it unchanged. Correcting the cycling group gives 1.40, and 1.40 − 1.28 = 0.12 points. So nearly half of the apparent effect came from exercise itself and not from the labeled drink.",
+      "explanation": "The uncorrected difference is 1.50 − 1.28 = 0.22 points. With ordinary glucose, the ratio rose by 0.02 in the cycling group and didn't change at rest. Correcting the cycling group gives 1.48, and 1.48 − 1.28 = 0.20 points. Adding the correction instead of subtracting it gives 0.24.",
       "sources": [
         "os_bio_1_1"
       ]

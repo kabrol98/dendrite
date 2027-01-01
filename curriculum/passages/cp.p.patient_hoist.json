@@ -22,11 +22,6 @@
       "url": "https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem"
     },
     {
-      "id": "os_phys_7_3",
-      "title": "College Physics 2e, 7.3 Gravitational Potential Energy",
-      "url": "https://openstax.org/books/college-physics-2e/pages/7-3-gravitational-potential-energy"
-    },
-    {
       "id": "os_phys_9_2",
       "title": "College Physics 2e, 9.2 The Second Condition for Equilibrium",
       "url": "https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium"
@@ -108,18 +103,18 @@
     {
       "id": "cp.p.patient_hoist.q3",
       "topic": "fluids",
-      "subtopic": "Pressure in a hydraulic lift",
+      "subtopic": "Volume moved by a pump",
       "needs_passage": true,
-      "prompt": "During a lift, the ram pushes up with 3,000 N and rises 2.0 cm. Ignoring friction, what force must be applied to the pump piston, and over what total distance?",
+      "prompt": "Each stroke moves the pump piston 4.0 cm. About how many strokes raise the sling by 40 cm, if the boom stays close to level?",
       "options": {
-        "a": "600 N, over 10 cm",
-        "b": "150 N, over 40 cm",
-        "c": "150 N, over 2.0 cm",
-        "d": "60 N, over 100 cm"
+        "a": "10 strokes",
+        "b": "50 strokes",
+        "c": "200 strokes",
+        "d": "800 strokes"
       },
       "key": "b",
-      "hint": "The pressure is the same in both places. Then think about the volume of oil that moves.",
-      "explanation": "Both pistons feel the same oil pressure. The pump piston has 0.50 ÷ 10 = 1/20 of the ram's area, so it needs 3,000 ÷ 20 = 150 N. The oil that enters the cylinder must come from the pump, so the smaller piston has to sweep 20 × 2.0 = 40 cm, over several strokes. Moving only 2.0 cm with 150 N would supply far less work than the ram does.",
+      "hint": "How far does the boom rise at the point where the ram pushes? Then find the volume of oil that this takes.",
+      "explanation": "The ram pushes at 0.30 m from the hinge and the sling hangs at 1.20 m, so the ram rises only a quarter as far as the sling, about 10 cm. That takes 10 cm² × 10 cm = 100 cm³ of oil. Each stroke supplies 0.50 cm² × 4.0 cm = 2.0 cm³, so about 50 strokes are needed. Letting the ram rise the full 40 cm gives 200, and ignoring both the lever and the areas gives 10.",
       "sources": [
         "os_phys_11_5",
         "os_phys_9_5"
@@ -147,21 +142,20 @@
     {
       "id": "cp.p.patient_hoist.q5",
       "topic": "work",
-      "subtopic": "Net work at constant speed",
+      "subtopic": "Work while slowing down",
       "needs_passage": false,
-      "prompt": "A hoist raises a person who weighs 600 N by 0.50 m at constant speed. What is the net work done on the person during the rise?",
+      "prompt": "A sling lowers a person who weighs 600 N by 0.50 m, and they slow down on the way. Ignoring air resistance, how much work does the sling do on them?",
       "options": {
-        "a": "300 J, because they gain potential energy",
-        "b": "300 J, because the sling pulls them upward",
-        "c": "600 J, because the sling and gravity both do work",
-        "d": "Zero, because their kinetic energy doesn't change"
+        "a": "Between −300 J and zero",
+        "b": "Exactly −300 J",
+        "c": "More negative than −300 J",
+        "d": "Exactly +300 J"
       },
-      "key": "d",
-      "hint": "Net work counts every force on the person. Which quantity does it change?",
-      "explanation": "The sling does +300 J of work and gravity does −300 J, so the net work is zero. This matches the work-energy theorem: at constant speed, kinetic energy stays the same. The 300 J of potential energy gained equals the work done by the sling alone, which isn't the net work.",
+      "key": "c",
+      "hint": "What sign must the net work have if the person loses speed? Gravity's share is easy to find.",
+      "explanation": "Gravity does 600 N × 0.50 m = +300 J of work on the person. Their kinetic energy falls, so the net work is negative, and the sling must do more than 300 J of negative work to outweigh gravity. Exactly −300 J would leave the speed unchanged. The sling pulls up while the person moves down, so its work can't be positive.",
       "sources": [
-        "os_phys_7_2",
-        "os_phys_7_3"
+        "os_phys_7_2"
       ]
     }
   ]

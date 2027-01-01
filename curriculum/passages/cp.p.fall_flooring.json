@@ -142,7 +142,7 @@
     },
     {
       "kind": "text",
-      "text": "An early report, written before the 80 cm drops were complete, ranked foam A as the most protective of the three floorings. The authors noted that the hip of a tall person may start a fall from about 80 cm, and that a fall can also begin from a bed or a chair. They had not tested how steadily people could walk on any of the samples."
+      "text": "An early report, written before the 80 cm drops were complete, ranked foam A as the most protective of the three floorings. The authors noted that the hip of a tall person may start a fall from about 80 cm, and that a fall can also begin from a bed or a chair. Video of the 80 cm drops later showed that foam A reached the limit of its compression while the form was still moving down. Foam B never reached its limit. The authors had not tested how steadily people could walk on any of the samples."
     }
   ],
   "questions": [
@@ -189,7 +189,7 @@
       "topic": "work",
       "subtopic": "Work done while stopping",
       "needs_passage": true,
-      "prompt": "In the 45 cm drop onto foam A, what average upward force acted on the form between first contact and its lowest point?",
+      "prompt": "For the 45 cm drop onto foam A, what was the mean upward contact force over the 6.0 cm compression distance?",
       "options": {
         "a": "200 N",
         "b": "1,500 N",
@@ -210,14 +210,14 @@
       "needs_passage": true,
       "prompt": "One of the foams could be made twice as thick, from the same material. Which choice should lower the peak force from 80 cm the most, and why?",
       "options": {
-        "a": "Foam A, because it was fully flattened before the form had stopped",
-        "b": "Foam B, because it was fully flattened before the form had stopped",
-        "c": "Foam A, because it was still far from flat when the form had stopped",
+        "a": "Foam A, because it ran out of travel before the form had stopped",
+        "b": "Foam B, because it ran out of travel before the form had stopped",
+        "c": "Foam A, because it still had travel left when the form had stopped",
         "d": "Foam B, because it sent the form back to a greater height"
       },
       "key": "a",
-      "hint": "For each foam, look at how the peak force changes from 45 to 80 cm. Which one stops following the earlier trend?",
-      "explanation": "From 45 to 80 cm the peak force rose by about a third on vinyl and foam B but almost tripled on foam A, from 3.4 to 9.8 kN. That jump is what you would see if foam A had no thickness left and the form had to stop over very little further distance. Extra thickness would give it that distance. Foam B was still following its trend, so it had thickness to spare.",
+      "hint": "What did the video add to the peak forces at 80 cm? Which foam would use the extra thickness?",
+      "explanation": "The video showed foam A reaching the limit of its compression while the form was still moving down. What speed was left had to be lost over very little further distance, which fits the jump in peak force from 3.4 to 9.8 kN. A thicker layer of foam A could slow the form over more distance. Foam B never reached its limit, and its peak force was already lower, so extra thickness has less to offer there.",
       "sources": [
         "os_phys_7_3"
       ]

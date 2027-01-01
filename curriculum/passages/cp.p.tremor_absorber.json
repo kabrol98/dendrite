@@ -56,27 +56,43 @@
           "points": [
             {
               "x": 3,
-              "y": 1.6
+              "y": 1.2
             },
             {
               "x": 4,
-              "y": 3.2
+              "y": 2.2
+            },
+            {
+              "x": 4.3,
+              "y": 2.9
+            },
+            {
+              "x": 4.6,
+              "y": 4.5
             },
             {
               "x": 5,
               "y": 8.0
             },
             {
-              "x": 6,
-              "y": 3.6
+              "x": 5.4,
+              "y": 4.0
             },
             {
-              "x": 7,
+              "x": 5.7,
+              "y": 2.5
+            },
+            {
+              "x": 6,
               "y": 1.8
             },
             {
+              "x": 7,
+              "y": 0.8
+            },
+            {
               "x": 8,
-              "y": 1.1
+              "y": 0.5
             }
           ]
         },
@@ -85,27 +101,43 @@
           "points": [
             {
               "x": 3,
-              "y": 1.9
+              "y": 1.3
             },
             {
               "x": 4,
-              "y": 4.4
+              "y": 3.4
+            },
+            {
+              "x": 4.3,
+              "y": 7.8
+            },
+            {
+              "x": 4.6,
+              "y": 2.6
             },
             {
               "x": 5,
-              "y": 1.0
+              "y": 0.2
+            },
+            {
+              "x": 5.4,
+              "y": 1.9
+            },
+            {
+              "x": 5.7,
+              "y": 5.2
             },
             {
               "x": 6,
-              "y": 4.6
+              "y": 3.5
             },
             {
               "x": 7,
-              "y": 2.2
+              "y": 1.0
             },
             {
               "x": 8,
-              "y": 1.2
+              "y": 0.6
             }
           ]
         },
@@ -114,27 +146,43 @@
           "points": [
             {
               "x": 3,
-              "y": 1.8
+              "y": 1.3
             },
             {
               "x": 4,
-              "y": 4.0
+              "y": 2.9
+            },
+            {
+              "x": 4.3,
+              "y": 3.9
+            },
+            {
+              "x": 4.6,
+              "y": 3.2
             },
             {
               "x": 5,
-              "y": 5.2
+              "y": 2.1
+            },
+            {
+              "x": 5.4,
+              "y": 2.0
+            },
+            {
+              "x": 5.7,
+              "y": 2.0
             },
             {
               "x": 6,
-              "y": 3.0
+              "y": 1.8
             },
             {
               "x": 7,
-              "y": 1.7
+              "y": 0.9
             },
             {
               "x": 8,
-              "y": 1.1
+              "y": 0.5
             }
           ]
         }
@@ -142,7 +190,7 @@
     },
     {
       "kind": "text",
-      "text": "The team then recorded tremor in volunteers. In some, the frequency stayed within 0.2 Hz of 5 Hz throughout the day. In others, it wandered between 4 and 6 Hz as they became tired or changed posture. The engineers also pointed out that any band adds mass to the wrist, and that added mass alone might change how a forearm responds to a given force. They therefore clamped the 50 g mass to the band without gel, so that it couldn't swing, and repeated the test at 5 Hz. The amplitude was 6.0 mm. They had not yet asked the volunteers to wear the band, so its comfort and its effect on real tasks such as writing were unknown."
+      "text": "The team then recorded tremor in volunteers. In some, the frequency stayed within 0.2 Hz of 5 Hz throughout the day. In others, it wandered between 4 and 6 Hz as they became tired or changed posture. The engineers also pointed out that any band adds mass to the wrist, and that added mass alone might change how a forearm responds to a given force. They therefore clamped the 50 g mass to the band without gel, so that it couldn't swing, and repeated the test at 5 Hz. The amplitude was 6.2 mm. They had not yet asked the volunteers to wear the band, so its comfort and its effect on real tasks such as writing were unknown."
     }
   ],
   "questions": [
@@ -151,16 +199,16 @@
       "topic": "waves_basics",
       "subtopic": "Resonance and tuning",
       "needs_passage": true,
-      "prompt": "A person's tremor shifts from 5 Hz to 6 Hz while they wear the band without gel. Judging by Figure 1, how does their hand motion at 6 Hz compare with wearing no band?",
+      "prompt": "At 6 Hz, how does the amplitude of the artificial hand with the band without gel compare with its amplitude with no band?",
       "options": {
-        "a": "It is smaller, by about 1 mm",
-        "b": "It is smaller, by about 7 mm",
+        "a": "It is smaller, by 1.7 mm",
+        "b": "It is smaller, by 7.8 mm",
         "c": "It is the same, within 0.1 mm",
-        "d": "It is larger, by about 1 mm"
+        "d": "It is larger, by 1.7 mm"
       },
       "key": "d",
-      "hint": "Read both conditions at the new frequency, not at the one the band was set for.",
-      "explanation": "At 6 Hz the amplitude is 4.6 mm with the band and 3.6 mm without it, so the band makes the motion worse by 1.0 mm. The 7 mm reduction, from 8.0 to 1.0 mm, applies only at 5 Hz, the frequency the band was set to.",
+      "hint": "Read both conditions at this frequency, not at the one the band was set for.",
+      "explanation": "At 6 Hz the amplitude is 3.5 mm with the band and 1.8 mm without it, so the band makes the motion larger by 1.7 mm. The 7.8 mm reduction, from 8.0 to 0.2 mm, applies only at 5 Hz, the frequency the band was set to.",
       "sources": [
         "os_phys_16_8"
       ]
@@ -189,16 +237,16 @@
       "topic": "waves_basics",
       "subtopic": "Damping and resonance",
       "needs_passage": true,
-      "prompt": "For volunteers whose tremor wanders between 4 and 6 Hz, which choice keeps the largest amplitude in that range as small as possible, and why?",
+      "prompt": "Among the frequencies tested from 4 to 6 Hz, which condition has the smallest worst value, and what is that value?",
       "options": {
-        "a": "The band without gel, because its highest value there is 4.6 mm",
-        "b": "The band with gel, because its value at 6 Hz is the lowest of the three",
-        "c": "No band, because its values at 4 and 6 Hz are below those of the plain band",
-        "d": "The band with gel, because its values change least as the frequency changes"
+        "a": "The band with gel, 3.9 mm",
+        "b": "No band, 2.2 mm",
+        "c": "The band without gel, 3.5 mm",
+        "d": "The band with gel, 2.1 mm"
       },
       "key": "a",
-      "hint": "For each condition, find the worst value between 4 and 6 Hz.",
-      "explanation": "Between 4 and 6 Hz the worst values are 8.0 mm with no band, 4.6 mm with the plain band and 5.2 mm with the gel, so the plain band is the best choice by this measure. The gel does give the lowest value at 6 Hz, 3.0 mm, but these volunteers also pass through 5 Hz. With no band, the values at 4 and 6 Hz are low, but the one at 5 Hz is the highest of all.",
+      "hint": "For each condition, find the largest amplitude between 4 and 6 Hz, not the one at a favorite frequency.",
+      "explanation": "Between 4 and 6 Hz, the largest recorded values are 8.0 mm with no band, 7.8 mm with the plain band and 3.9 mm with the gel. The plain band nearly stops the motion at 5 Hz but lets it grow on either side. The gel gives up some of the benefit at 5 Hz, where the value is 2.1 mm, and keeps both side peaks low. The values of 3.5 and 2.2 mm are for the plain band at 6 Hz and no band at 4 Hz, not the worst in the range.",
       "sources": [
         "os_phys_16_8"
       ]
@@ -210,14 +258,14 @@
       "needs_passage": true,
       "prompt": "Of the drop in hand amplitude that the band without gel gives at 5 Hz, how much depends on the mass being free to swing?",
       "options": {
-        "a": "1.0 mm",
-        "b": "2.0 mm",
-        "c": "5.0 mm",
-        "d": "7.0 mm"
+        "a": "1.8 mm",
+        "b": "6.0 mm",
+        "c": "6.2 mm",
+        "d": "7.8 mm"
       },
-      "key": "c",
+      "key": "b",
       "hint": "The clamped band has the same weight as the free one. Which two measurements differ only in the swinging?",
-      "explanation": "The clamped and free bands add the same weight to the wrist, so the difference between them comes from the swinging: 6.0 − 1.0 = 5.0 mm. The full drop, from 8.0 to 1.0 mm, is 7.0 mm. The other 2.0 mm, from 8.0 to 6.0 mm, appears even when the mass can't swing.",
+      "explanation": "The clamped and free bands add the same weight to the wrist, so the difference between them comes from the swinging: 6.2 − 0.2 = 6.0 mm. The full drop, from 8.0 to 0.2 mm, is 7.8 mm. The other 1.8 mm, from 8.0 to 6.2 mm, appears even when the mass can't swing.",
       "sources": [
         "os_bio_1_1"
       ]

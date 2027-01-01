@@ -24,11 +24,11 @@
     },
     {
       "kind": "text",
-      "text": "They used a tracer that emits beta particles (β⁻) and has a physical half-life of 6.0 days. Two groups of eight rats received the same dose. One group had been given the compound for two weeks beforehand, and its treatment continued during the study. The other group received an injection of salt water on the same schedule. Measurements began once the amount of tracer in bone had stopped rising, and this time was called day 0. On that day, both groups had 40% of the injected activity in bone."
+      "text": "They used a tracer that emits both beta particles (β⁻) and gamma rays and has a physical half-life of 6.0 days. Two groups of eight rats received the same dose. One group had been given the compound for two weeks beforehand, and its treatment continued during the study. The other group received an injection of salt water on the same schedule. Measurements began once the amount of tracer in bone had stopped rising, and this time was called day 0. On that day, both groups had 40% of the injected activity in bone."
     },
     {
       "kind": "text",
-      "text": "The activity in bone was measured every four days by a detector outside the body. A sealed vial of the same tracer was kept beside the cages and measured at the same times. A second vial, in which the tracer was mixed with the compound, gave the same readings as the first. Figure 1 shows the results, with no correction for decay. The vial's activity is given as a percentage of its value on day 0."
+      "text": "The activity in bone was measured every four days by a gamma-ray detector outside the body. A sealed vial of the same tracer was kept beside the cages and measured at the same times. A second vial, in which the tracer was mixed with the compound, gave the same readings as the first. Figure 1 shows the results, with no correction for decay. The vial's activity is given as a percentage of its value on day 0."
     },
     {
       "kind": "chart",
@@ -170,7 +170,7 @@
       },
       "key": "a",
       "hint": "The particle carries away one unit of negative charge. What must happen to the charge left behind?",
-      "explanation": "In β⁻ decay a neutron turns into a proton and an electron, and the electron leaves. The atomic number rises by one, and the total of protons and neutrons is unchanged. Losing a proton and gaining a neutron happens in positron emission or electron capture, and losing two of each is alpha decay.",
+      "explanation": "In β⁻ decay a neutron turns into a proton, and an electron and an antineutrino leave the nucleus. The atomic number rises by one, and the total of protons and neutrons is unchanged. Losing a proton and gaining a neutron happens in positron emission or electron capture, and losing two of each is alpha decay.",
       "sources": [
         "os_chem_21_3"
       ]
@@ -180,7 +180,7 @@
       "topic": "nucleus_of_the_atom",
       "subtopic": "Decay and removal together",
       "needs_passage": true,
-      "prompt": "Suppose the same study used a tracer that the body handles in the same way but that has a physical half-life of 12 days. What activity would be left in the bones of the salt-water rats on day 12, as a percentage of the injected activity?",
+      "prompt": "Another tracer is cleared by the body in the same way but has a physical half-life of 12 days. On day 0, the bones of the salt-water rats again hold 40% of the injected activity. What percentage of the injected activity is left there on day 12?",
       "options": {
         "a": "5%",
         "b": "10%",

@@ -30,7 +30,7 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Lithium salts are used to treat some mood disorders, and the amount in the blood must be kept within a narrow range. One way to measure it is to spray a sample into a hot flame. The heat breaks the salts into separate atoms and excites some of them. The atoms then give off light of particular wavelengths, and a filter passes only the line of the element being measured to a detector. The flame also ionizes a fraction of the atoms. Table 1 lists properties of three metals in the flame used here, each sprayed alone."
+      "text": "Lithium salts are used to treat some mood disorders, and the amount in the blood must be kept within a narrow range. One way to measure it is to spray a sample into a hot flame. The heat breaks the salts into separate atoms and excites some of them. The atoms then give off light of particular wavelengths, and a filter selects the line of the element being measured for a detector. The flame also ionizes a fraction of the atoms. Table 1 lists properties of three metals in the flame used here, each sprayed alone."
     },
     {
       "kind": "table",
@@ -228,14 +228,14 @@
       "needs_passage": true,
       "prompt": "Which metal's measured light comes from the largest drop in energy by an electron?",
       "options": {
-        "a": "Potassium, because its light has the longest wavelength",
+        "a": "Potassium, because its light has the shortest wavelength",
         "b": "Sodium, because its light has the shortest wavelength",
-        "c": "Lithium, because its first ionization energy is the highest",
-        "d": "Potassium, because the largest share of its atoms is ionized"
+        "c": "Lithium, because its light has the shortest wavelength",
+        "d": "Potassium, because its light has the longest wavelength"
       },
       "key": "b",
       "hint": "How is the energy of a photon related to its wavelength? Then find the right column of the table.",
-      "explanation": "The energy of the photon equals the drop in energy of the electron, and it is inversely proportional to the wavelength. Sodium's 589 nm is the shortest of the three, so its electron makes the largest drop. Ionization energy is the energy needed to remove the electron completely, which is a different gap from the one that produces this light.",
+      "explanation": "The energy of the photon equals the drop in energy of the electron, and it is inversely proportional to the wavelength. Sodium's 589 nm is the shortest of the three, so its electron makes the largest drop. Potassium's 766 nm is the longest, so its drop is the smallest.",
       "sources": [
         "os_phys_29_3",
         "os_chem_6_2"

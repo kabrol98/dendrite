@@ -131,7 +131,7 @@
     },
     {
       "kind": "text",
-      "text": "In both lines, more than 90% of the cells that took up dye at the middle of the range were still dividing a day later. At the highest fields, many were not. Because current flows through the solution during a pulse, the sample also warms slightly, by an amount that grows with the energy released. A reviewer therefore asked whether heat, and not the field, had opened the membranes. The researchers repeated the 0.6 kV/cm pulse on large cells while cooling the plates, so that the sample didn't warm, and 45% of the cells took up dye. When large cells were warmed by the usual amount without a pulse, 2% did."
+      "text": "In both lines, more than 90% of the cells that took up dye at the middle of the range were still dividing a day later. At the highest fields, many were not. Because current flows through the solution during a pulse, the sample also warms slightly, by an amount that grows with the energy released. To see whether temperature matters, the researchers repeated the 0.6 kV/cm pulse on large cells in a sample chilled beforehand, so that it only reached the usual starting temperature by the end of the pulse. In this sample, 45% of the cells took up dye. When large cells were warmed from the usual starting temperature by the usual amount without a pulse, 2% did."
     }
   ],
   "questions": [
@@ -140,16 +140,16 @@
       "topic": "electrostatics",
       "subtopic": "Field between parallel plates",
       "needs_passage": true,
-      "prompt": "The large cells are moved to a cuvette with plates 0.30 cm apart. What voltage across the plates should make about 62% of them take up dye?",
+      "prompt": "With plates 0.30 cm apart, what voltage gives the same field that led 62% of the large cells to take up dye?",
       "options": {
-        "a": "20 V",
+        "a": "18 V",
         "b": "120 V",
         "c": "180 V",
-        "d": "200 V"
+        "d": "360 V"
       },
       "key": "c",
-      "hint": "Find the field that gives this result. Then link field, voltage and plate separation.",
-      "explanation": "For large cells, 62% took up dye at 0.6 kV/cm, or 600 V/cm. Between parallel plates, voltage equals field times separation, so 600 V/cm × 0.30 cm = 180 V. The value 120 V is right for the original 0.20 cm gap. Dividing the field or the gap the wrong way gives the other values.",
+      "hint": "Find the field that gave this result. Then link field, voltage and plate separation.",
+      "explanation": "For large cells, 62% took up dye at 0.6 kV/cm, or 600 V/cm. Between parallel plates, voltage equals field times separation, so 600 V/cm × 0.30 cm = 180 V. The value 120 V is right for the original 0.20 cm gap, and 360 V gives the field that small cells needed for the same result.",
       "sources": [
         "os_phys_19_2"
       ]
@@ -197,16 +197,16 @@
       "topic": "circuits",
       "subtopic": "Energy stored in a capacitor",
       "needs_passage": true,
-      "prompt": "A capacitor is charged so that 86% of the large cells take up dye. By what factor must its stored energy change, in the same cuvette, for 86% of the small cells to do so?",
+      "prompt": "A capacitor is charged so that 20% of the large cells take up dye. By what factor must its stored energy change, in the same cuvette, for 62% of the small cells to do so?",
       "options": {
-        "a": "0.25 times",
-        "b": "2 times",
+        "a": "2.25 times",
+        "b": "3 times",
         "c": "4 times",
-        "d": "16 times"
+        "d": "9 times"
       },
-      "key": "c",
+      "key": "d",
       "hint": "Find the two fields from the figure. How does the capacitor's voltage follow them, and how does its energy follow the voltage?",
-      "explanation": "Large cells reach 86% at 0.8 kV/cm and small cells at 1.6 kV/cm. In the same cuvette, twice the field needs twice the voltage. The stored energy is ½CV², so it must be 2² = 4 times as large. A factor of 2 is the change in voltage, and 0.25 would be right if small cells needed the weaker field.",
+      "explanation": "Large cells reach 20% at 0.4 kV/cm, and small cells reach 62% at 1.2 kV/cm. In the same cuvette, three times the field needs three times the voltage. The stored energy is ½CV², so it must be 3² = 9 times as large. A factor of 3 is the change in voltage. The factor 2.25 would take large cells to 62%, and 4 would take small cells only to 20%.",
       "sources": [
         "os_phys_19_7",
         "os_phys_19_2"
@@ -217,16 +217,16 @@
       "topic": "circuits",
       "subtopic": "Testing field against heat",
       "needs_passage": true,
-      "prompt": "What do the cooled pulses and the warmed samples together suggest about dye uptake at 0.6 kV/cm?",
+      "prompt": "What do the chilled sample and the warmed sample together suggest about dye uptake?",
       "options": {
-        "a": "The field and the warming each open many cells, even when the other is absent",
-        "b": "The field opens cells only by warming them, and cooling takes its effect away",
-        "c": "The field opens the cells by itself, and warming during the pulse makes no difference",
-        "d": "The field opens many cells by itself, and warming during the pulse adds to its effect"
+        "a": "The field and warming each open many cells, even when the other is absent",
+        "b": "The field works only by warming, and chilling the cells takes its effect away",
+        "c": "The field opens many cells, and temperature seems to make no difference",
+        "d": "The field opens many cells, and a higher temperature seems to help it"
       },
       "key": "d",
-      "hint": "Compare the cooled pulse with the normal pulse, and then the warmed sample with no treatment at all.",
-      "explanation": "Without warming, the same field still opened 45% of the cells, far above the 2% seen with no pulse, so the field doesn't work only through heat. Yet 45% is clearly less than 62%, so warming adds to the effect. Warming without a pulse gave 2%, the same as no treatment, so it doesn't open cells by itself.",
+      "hint": "Compare the chilled sample with the usual pulse, and then the warmed sample with no treatment at all.",
+      "explanation": "In the chilled sample the same field still opened 45% of the cells, against 2% with no pulse, so the field matters even when the cells are cooler. Yet 45% is clearly less than the usual 62%, which suggests that a higher temperature helps. Warming without a pulse gave 2%, the same as no treatment. The chilled sample also started colder, so the test can't show whether the starting temperature or the warming during the pulse made the difference.",
       "sources": [
         "os_bio_1_1"
       ]

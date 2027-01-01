@@ -30,11 +30,11 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Many older adults can no longer focus on near objects and need different lens powers for different distances. One design uses a single lens whose power can be changed by the wearer. A clear, flexible film is stretched over a flat, rigid window, and the space between them is filled with oil of refractive index 1.50. A small screw pushes more oil in, so that the film bulges outward, or draws oil out, so that the film curves inward. The film is so thin that it doesn't affect the light itself."
+      "text": "Many older adults can no longer focus on near objects and need different lens powers for different distances. One design uses a single lens whose power can be changed by the wearer. A clear, flexible film is stretched over a flat, rigid window, and the space between them is filled with silicone oil of refractive index 1.40. A small screw pushes more oil in, so that the film bulges outward, or draws oil out, so that the film curves inward. The film is so thin that it doesn't affect the light itself."
     },
     {
       "kind": "text",
-      "text": "Engineers measured the power of one lens as oil was added or removed. Power is given in diopters (D), the inverse of the focal length in meters. They measured it twice for each setting: once with a narrow beam through the center of the lens, and once with a narrow beam through a point 3 mm from the center. Table 1 shows the results. A negative volume means that oil was removed from the flat state."
+      "text": "Engineers measured the power of one lens as oil was added or removed. Power is given in diopters (D), the inverse of the focal length in meters. For a fixed shape in air, it is proportional to the refractive index of the filling minus 1. They measured it twice for each setting: once with a narrow beam through the center of the lens, and once with a narrow beam through a point 3 mm from the center. Table 1 shows the results. A negative volume means that oil was removed from the flat state."
     },
     {
       "kind": "table",
@@ -112,13 +112,13 @@
       "prompt": "A lens set to 3.0 D has its oil replaced by water of refractive index 1.33, and the film keeps the same shape. About what is the new power at the center?",
       "options": {
         "a": "2.0 D",
-        "b": "2.7 D",
-        "c": "3.0 D",
-        "d": "4.5 D"
+        "b": "2.5 D",
+        "c": "2.9 D",
+        "d": "3.6 D"
       },
-      "key": "a",
+      "key": "b",
       "hint": "The light bends where it passes between the filling and air. Which difference decides how much?",
-      "explanation": "For a given shape in air, the power is proportional to the index of the filling minus 1, the index of air. It falls from 0.50 to 0.33, or about two thirds, so the power is about 2.0 D. Using the ratio of the indexes themselves, 1.33 ÷ 1.50, gives 2.7 D, but a filling with an index of 1.00 would then still bend light, which it can't.",
+      "explanation": "For a fixed shape in air, the power is proportional to the index of the filling minus 1. This falls from 0.40 for the oil to 0.33 for water, so the power is 3.0 × 0.33 ÷ 0.40, or about 2.5 D. Using the ratio of the indexes themselves, 1.33 ÷ 1.40, gives 2.9 D. Turning the ratio upside down gives 3.6 D, but a lower index bends light less, not more.",
       "sources": [
         "os_phys_25_3"
       ]
@@ -126,19 +126,20 @@
     {
       "id": "cp.p.liquid_lens.q3",
       "topic": "optics",
-      "subtopic": "Correcting nearsightedness",
+      "subtopic": "Changing focus between distances",
       "needs_passage": true,
-      "prompt": "A nearsighted volunteer sees clearly only up to 50 cm away. Assuming the trend in Table 1 continues, which setting would let this volunteer see distant objects?",
+      "prompt": "With 0.20 mL removed from the flat state, a volunteer's relaxed eye sees a distant sign clearly. What change lets the same relaxed eye see a sign 50 cm away?",
       "options": {
-        "a": "Remove 0.40 mL, so that the film curves inward",
-        "b": "Add 0.40 mL, so that the film bulges outward",
-        "c": "Remove 0.20 mL, so that the film curves inward",
-        "d": "Add 0.20 mL, so that the film bulges outward"
+        "a": "Add 0.40 mL, so that the film ends up bulging outward",
+        "b": "Remove another 0.40 mL, so that the film curves further inward",
+        "c": "Add 0.20 mL, so that the film ends up flat",
+        "d": "Remove another 0.20 mL, so that the film curves further inward"
       },
       "key": "a",
-      "hint": "Must the lens make light from far away converge or spread out? Then find the focal length this eye needs.",
-      "explanation": "The lens must make light from a distant object seem to come from 50 cm away, so it must spread the light, with a focal length of −0.50 m and a power of −2.0 D. The table gives −1.0 D when 0.20 mL is removed, so −2.0 D needs 0.40 mL removed. An outward bulge makes light converge, which would make distance vision worse.",
+      "hint": "Light from the nearer sign spreads out more. How much power does it take to cancel that?",
+      "explanation": "A relaxed eye needs the light to reach it with the same spread in both cases. Light from 0.50 m away needs 1/0.50 = 2.0 D more power than light from far away. The lens starts at −1.0 D, so it must reach +1.0 D. In Table 1 that means going from −0.20 to 0.20 mL, which takes 0.40 mL of oil. Adding 0.20 mL gives only 1.0 D more.",
       "sources": [
+        "os_phys_25_6",
         "os_phys_26_2"
       ]
     },

@@ -100,7 +100,7 @@
       },
       "key": "c",
       "hint": "What does a larger input resistance do to the current in the whole loop? Then apply Ohm's law to the contacts.",
-      "explanation": "Amplifier 2's input resistance is 100 times larger, so the current around the loop is much smaller. The voltage lost in each contact is current times resistance, and with 1,000 kΩ of contacts in a total of 101,000 kΩ it is only about 1% of the signal. The contacts themselves are unchanged. An amplifier can magnify what reaches its input, but it can't restore the share lost before it.",
+      "explanation": "Amplifier 2's input resistance is 100 times larger, so the current around the loop is much smaller. The voltage lost in each contact is current times resistance, and each steel contact takes only 500 of 101,000 kΩ, or about 0.5% of the signal. The two together take about 1%, which leaves 99% at the input. The contacts themselves are unchanged, and the amplifier adds nothing to the voltage that reaches its input.",
       "sources": [
         "os_phys_21_4",
         "os_phys_21_1"
