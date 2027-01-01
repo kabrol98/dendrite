@@ -93,8 +93,8 @@
       "kind": "concept",
       "title": "Every method sorts by something",
       "teach": [
-        "Each way of separating a mixture uses one kind of difference. Distillation uses how easily a liquid turns to vapor. Shaking with two liquids that don’t mix, called extraction, uses which liquid each compound dissolves in better. A column uses how strongly each compound sticks to the packing.",
-        "So start with the compounds, not the method. Ask what is different about them. If they are alike in the property that a method uses, they will travel together."
+        "Each way of separating a mixture uses one kind of difference. Distillation uses how easily a liquid turns to vapor. Shaking with two liquids that don’t mix, called extraction, uses which liquid each compound dissolves in better: ions and molecules with many OH groups favor water, and hydrocarbon chains favor ether. The columns here use how strongly each compound sticks to the packing.",
+        "Start with the compounds and ask what is different about them. If they are alike in the property that a method uses, they will travel together."
       ],
       "claims": [
         "lesson.separations.claim.distill",
@@ -139,21 +139,22 @@
         "lesson.separations.claim.acid"
       ],
       "question": {
-        "id": "lesson.separations.one_wash_with_base",
-        "prompt": "Each pair is dissolved in ether. Which pair would be split by one wash with plenty of dilute NaOH?",
+        "id": "lesson.separations.four_in_one_wash",
+        "scenario": "Ether holds two different carboxylic acids and two different hydrocarbons. It is shaken once with plenty of dilute NaOH, and the two layers are drained into separate flasks.",
+        "prompt": "How far has this separated the four compounds?",
         "options": {
-          "a": "A carboxylic acid and a ketone",
-          "b": "An amine and a ketone",
-          "c": "Two different carboxylic acids",
-          "d": "An alcohol and a hydrocarbon"
+          "a": "Into two pairs, with the acids in water and the hydrocarbons in ether",
+          "b": "Into two pairs, with the hydrocarbons in water and the acids in ether",
+          "c": "Into four, because all of them are different compounds",
+          "d": "Not at all, because all four compounds prefer ether to water"
         },
         "key": "a",
-        "hint": "You need a wash that charges exactly one of the two.",
+        "hint": "For each compound, ask whether base gives it a charge. Then ask which flask it ends up in.",
         "replies": {
-          "a": "Yes. Base takes a proton from the carboxylic acid, and its salt moves into the water. The ketone has no charge in dilute base, so it stays in the ether.",
-          "b": "Not quite. An amine can become charged. But does it gain its charge from acid or from base?",
-          "c": "Not quite. Base does act here. But does it act on only one of the pair?",
-          "d": "Not quite. Which of these would dilute base turn into a salt?"
+          "a": "Yes. Base charges both acids, so their salts move into the water together. Neither hydrocarbon changes, so they stay together too. To split a pair, you need a second method and another difference.",
+          "b": "Not quite. Which of the two kinds can lose a proton to base? Where does a charged compound go?",
+          "c": "Not quite. They do differ from each other. But how many kinds of behavior does this wash sort by?",
+          "d": "Not quite. That was true before the wash. Which of them does base change?"
         }
       }
     },
@@ -170,7 +171,7 @@
       ],
       "question": {
         "id": "lesson.separations.three_liquids",
-        "scenario": "Three uncharged liquids are mixed. None of them reacts with acid or base. The table shows made-up results for each one alone. On the column, peaks less than 1 minute apart overlap. The still can’t separate liquids that boil within 5 °C of each other.",
+        "scenario": "Three liquids are mixed. None reacts with acid or base. The table shows made-up results for each one. This column can’t split compounds that leave less than 1 minute apart. This still can’t split liquids that boil within 5 °C of each other. Repeat runs don’t change either limit.",
         "table": {
           "columns": [
             "Liquid",
@@ -206,7 +207,7 @@
         "hint": "Take J and K, then J and L, then K and L. Which column of the table tells each pair apart?",
         "replies": {
           "a": "Not quite. That works for one of them. But look at J and K. What does distilling again change about their boiling points?",
-          "b": "Not quite. That works for one of them. But look at J and L. Will they stop overlapping?",
+          "b": "Not quite. That works for one of them. But look at J and L. Is the gap between them wide enough for this column?",
           "c": "Not quite. What does the scenario say about how these three react?",
           "d": "Yes. J and K come over together and L stays behind, because it boils much higher. The column then splits J from K, because K sticks more. Each method does what the other can’t."
         }
@@ -270,7 +271,7 @@
         "hint": "What property does this column sort by? Could two compounds match in it?",
         "replies": {
           "a": "Not quite. A repeat shows that the result is reliable. But if two compounds left together the first time, what will they do the second time?",
-          "b": "Yes. One peak shows only that nothing in the sample differs in how it sticks to this packing. Two compounds that leave together here may stick differently to another material. Two peaks there would disprove the claim.",
+          "b": "Yes. One peak shows only that nothing in the sample differs enough in how it sticks to this packing. Two compounds that leave almost together here may stick differently to another material. Two peaks there would disprove the claim.",
           "c": "Not quite. A taller peak means more material. Does it tell you how many compounds are in the peak?",
           "d": "Not quite. That would show whether any was lost. Would the mass tell you how many compounds there were?"
         }
@@ -281,22 +282,22 @@
         "lesson.separations.claim.pi"
       ],
       "question": {
-        "id": "lesson.separations.a_ph_in_between",
-        "scenario": "Two proteins are about the same size. One has a pI of 5.0 and the other has a pI of 6.4. On a wet strip at pH 9, both move toward the positive end and end up close together.",
-        "prompt": "Which buffer would send them in opposite directions?",
+        "id": "lesson.separations.charged_packing",
+        "scenario": "The packing in a column carries fixed positive charges. It holds negative proteins, and the rest wash straight through. Protein 1 has a pI of 4.6, and protein 2 has a pI of 8.3.",
+        "prompt": "Which buffer would make the column hold one protein and let the other wash through?",
         "options": {
-          "a": "One at pH 4.0",
-          "b": "One at pH 7.4",
-          "c": "One at pH 5.7",
-          "d": "One at pH 10.5"
+          "a": "One at pH 2.0",
+          "b": "One at pH 3.5",
+          "c": "One at pH 6.5",
+          "d": "One at pH 9.5"
         },
         "key": "c",
-        "hint": "You need one protein to be positive and the other negative. Where must the pH lie?",
+        "hint": "Find the sign of each protein at each pH. Which sign does this packing hold?",
         "replies": {
-          "a": "Not quite. Compare 4.0 with each pI. Are the two proteins’ charges different in sign?",
-          "b": "Not quite. This is closer to both pI values than pH 9 is. But is it below either of them?",
-          "c": "Yes. This is above 5.0, so the first protein is negative. It is below 6.4, so the second is positive. They head for opposite ends. The pH created the difference.",
-          "d": "Not quite. Going higher adds negative charge. What sign would each protein have?"
+          "a": "Not quite. Compare 2.0 with each pI. What sign does each protein have, and does the packing hold that sign?",
+          "b": "Not quite. Is 3.5 above or below each pI? So what sign does each protein have, and does the packing hold that sign?",
+          "c": "Yes. This is above 4.6, so protein 1 is negative and the packing holds it. It is below 8.3, so protein 2 is positive and washes through. The pH created the difference.",
+          "d": "Not quite. Compare 9.5 with each pI. What sign does each protein have, and would either one wash through?"
         }
       }
     }
@@ -305,10 +306,8 @@
     "5c.distillation_property",
     "5c.extraction_layer_choice",
     "5c.extract_carboxylic_acid",
-    "5c.amine_extraction_reagent",
-    "5c.fixed_phase_name",
     "5c.silica_polarity_order",
     "5c.size_exclusion_first",
-    "5c.how_to_resolve"
+    "5c.cation_exchange_binding"
   ]
 }

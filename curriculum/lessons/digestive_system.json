@@ -9,6 +9,7 @@
   "goal": "Follow a nutrient through three stages (cutting, crossing and carrying), and work out which stage has failed.",
   "mix_up": "Mixing up digestion with absorption. Breaking food down happens in the gut’s own space. Nothing has entered your body until it crosses the gut’s lining.",
   "conventions": [
+    "“Fat” here means the usual long-chain kind. Shorter fatty acids can go straight into the blood.",
     "“The gut” here means the tube from mouth to anus. Small peptides can enter the lining’s cells too, where most are cut into amino acids. This lesson speaks only of amino acids."
   ],
   "sources": [
@@ -50,7 +51,7 @@
     },
     {
       "id": "lesson.digestive_system.claim.no_enzyme",
-      "text": "People make no enzymes for most fibrous polysaccharides, so these pass along the gut undigested.",
+      "text": "People make no enzymes for most fibrous polysaccharides, so these leave the small intestine undigested. Bacteria farther along can break some of them down.",
       "sources": [
         "os_ap_23_7"
       ]
@@ -101,11 +102,11 @@
       ],
       "question": {
         "id": "lesson.digestive_system.chicory_root",
-        "prompt": "Chicory root is rich in inulin, a long chain made mostly of fructose, a sugar that the gut can absorb. Human enzymes can’t cut inulin. What happens to most of the inulin that a person eats?",
+        "prompt": "Chicory root is rich in inulin, a long chain made mostly of fructose, a sugar that the gut can absorb. Human enzymes can’t cut inulin. What happens to most of it in the small intestine?",
         "options": {
           "a": "It is absorbed whole, and the liver cuts it into fructose",
           "b": "It is absorbed as fructose, because fructose can cross the lining",
-          "c": "It stays in the gut and moves on, because it is never cut up",
+          "c": "It moves on along the gut, because nothing there cuts it up",
           "d": "It enters the blood slowly, because long chains take time to cross"
         },
         "key": "c",
@@ -114,7 +115,7 @@
           "a": "Not quite. The liver does handle many absorbed nutrients. But to reach the liver, inulin would first have to cross the lining. Is a long chain able to do that?",
           "b": "Not quite. Single fructose units can cross. But in inulin they are joined in a chain. What would have to happen first?",
           "c": "Yes. It is made of a sugar that we could use, but it stays too big to cross. Being made of something useful isn’t enough. Bacteria farther along can use it, and it counts as fiber.",
-          "d": "Not quite. Time isn’t the obstacle. Nothing in the gut shortens the chain, so what would be different after a few more hours?"
+          "d": "Not quite. Time isn’t the obstacle. Human enzymes don’t shorten the chain, so what would be different after a few more hours?"
         }
       }
     },
@@ -159,7 +160,7 @@
       "kind": "data",
       "title": "Is it the cutting or the crossing?",
       "teach": [
-        "If a meal doesn’t nourish someone, either stage could be at fault. There is a neat way to tell them apart: give the nutrient already cut. If the small units get in and the large ones don’t, crossing works, and the trouble is in the cutting."
+        "If a meal doesn’t nourish someone, any of the three stages could be at fault. Suppose the carrying is fine. There is a neat way to tell the other two apart: give the nutrient already cut. If the small units get in and the large ones don’t, crossing works, and the trouble is in the cutting."
       ],
       "claims": [
         "lesson.digestive_system.claim.starch",
@@ -168,7 +169,7 @@
       ],
       "question": {
         "id": "lesson.digestive_system.two_drinks_two_people",
-        "scenario": "Two people each drink a starch solution one day and a glucose solution another day, with the same mass of carbohydrate. The table shows the largest rise in blood glucose. Their bodies handle glucose normally once it is in the blood.",
+        "scenario": "Two people each drink a starch solution one day and a glucose solution another day, with the same mass of carbohydrate. The table shows the largest rise in blood glucose. Once glucose has crossed the gut’s lining, their bodies handle it normally.",
         "table": {
           "columns": [
             "Person",
@@ -293,8 +294,8 @@
         "hint": "The liquid skips the cutting stage. What would normally come out of it?",
         "replies": {
           "a": "Not quite. That is what a meal contains. But the liquid skips the gut. Which stage happens there and not in the blood?",
-          "b": "Not quite. Glucose is right. In what form does the protein from a meal normally get across the gut’s lining?",
-          "c": "Not quite. Amino acids are right. In what form does the starch from a meal normally get across the gut’s lining?",
+          "b": "Not quite. This pair treats the two nutrients differently. In what form does each one normally cross the gut’s lining?",
+          "c": "Not quite. Follow each nutrient from the plate to the blood. What has to happen to it before it can cross the lining?",
           "d": "Yes. These are the small units that are left after cutting. Since the liquid goes around the gut, the cutting has to be done beforehand."
         }
       }
@@ -302,10 +303,7 @@
   ],
   "next_cards": [
     "3b.villi_role",
-    "3b.fat_absorption_route",
-    "3b.bile_role",
     "3b.pepsinogen_cells",
-    "3b.pancreatic_bicarbonate",
     "3b.secretin_vs_cck"
   ]
 }

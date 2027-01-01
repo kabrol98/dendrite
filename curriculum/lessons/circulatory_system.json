@@ -70,7 +70,7 @@
     },
     {
       "id": "lesson.circulatory_system.claim.arterioles",
-      "text": "Arterioles are small arteries that lead to capillaries. Muscle in their walls sets their width, and they have the greatest resistance of all the vessels.",
+      "text": "Arterioles are small arteries that lead to capillaries. Muscle in their walls sets their width. Together they have more resistance than any other type of vessel.",
       "sources": [
         "os_ap_20_1",
         "os_ap_20_2"
@@ -170,7 +170,7 @@
       "title": "Look at the drops, not the pressures",
       "teach": [
         "The same rule works for each section of the loop. The pressure lost in a section equals the flow through it times its own resistance.",
-        "So to find out where resistance has changed, don’t look for the place where pressure is high. Subtract: how much pressure is lost between the start and the end of each section?"
+        "So to find out where resistance has changed, don’t look for the place where pressure is high. Subtract: how much pressure is lost between the start and the end of each section? At the same flow, a section that loses more pressure has more resistance."
       ],
       "diagram_wanted": "The body’s loop as four sections in a row: large arteries, arterioles, capillaries, veins. Label each join between sections with a small pressure gauge, without numbers.",
       "claims": [
@@ -301,7 +301,7 @@
   "summary": [
     "Flow = pressure difference ÷ resistance. Narrower vessels resist more.",
     "Pressure is used up along the way. Subtract to see how much each section uses.",
-    "If the heart’s flow is fixed, narrowing the arterioles raises the pressure before them and leaves the pressure after them alone.",
+    "If the flow and the pressure at the far end are fixed, narrowing one section raises the pressure before it, not after it.",
     "If an organ’s artery and vein pressures are fixed, narrowing its arterioles cuts its flow and lowers its capillary pressure.",
     "Ask first what is held fixed: the flow, or the pressure?"
   ],
@@ -325,10 +325,10 @@
         "key": "c",
         "hint": "Find the flow first, from the whole path. Then ask how much pressure the first arteriole takes at that flow.",
         "replies": {
-          "a": "Not quite. The flow does fall. For the pressure, look at the first arteriole. With less flow through it, does it use up more pressure or less?",
-          "b": "Not quite. The pressure does rise. But there is now more resistance along the path, with the same pressure at each end. What does that do to the flow?",
+          "a": "Not quite. Is the whole path easier or harder to get through now? At that flow, does the first arteriole use up more pressure or less?",
+          "b": "Not quite. Both ends are held at the same pressure, and one part of the path now resists more. What does that do to the flow through all of it?",
           "c": "Yes. The path resists more, so less blood gets through. Less flow means less pressure lost in the first arteriole, so more is left in the capillaries. Here the narrow part comes after them, so they are on the side that rises.",
-          "d": "Not quite. Both need another look. Is the whole path easier or harder to get through now? And are the capillaries before or after the narrow part?"
+          "d": "Not quite. Trace the whole path to find the flow. Then trace it only as far as the capillaries. Are they before or after the narrow part?"
         }
       }
     },

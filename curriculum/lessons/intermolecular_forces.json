@@ -73,22 +73,22 @@
         "lesson.intermolecular_forces.claim.between"
       ],
       "question": {
-        "id": "lesson.intermolecular_forces.candle_changes",
-        "scenario": "Three things happen when a candle is lit. Solid wax near the flame melts. Some liquid wax turns into vapor. The vapor burns in the flame, which makes carbon dioxide and water.",
-        "prompt": "In which of these steps do the wax molecules’ covalent bonds break?",
+        "id": "lesson.intermolecular_forces.ammonia_over_a_catalyst",
+        "scenario": "A plant stores ammonia, NH₃, as a cold liquid. It warms the liquid until it boils. Then it passes the vapor over a hot catalyst, and a mixture of nitrogen, N₂, and hydrogen, H₂, comes out.",
+        "prompt": "When do the N–H bonds break?",
         "options": {
-          "a": "Only when the vapor burns",
-          "b": "In all three of the steps",
-          "c": "When it turns to vapor and when it burns",
-          "d": "Only when the solid wax melts"
+          "a": "Only over the catalyst",
+          "b": "Both on boiling and over the catalyst",
+          "c": "Only on boiling",
+          "d": "In neither step"
         },
         "key": "a",
-        "hint": "After each step, ask whether the substance is still wax.",
+        "hint": "After each step, ask what the molecules are made of. Are they still NH₃?",
         "replies": {
-          "a": "Yes. Burning makes new substances, so bonds within the wax molecules have to break. Melting and turning to vapor only free the molecules from one another.",
-          "b": "Not quite. Liquid wax that cools is wax again. What does that say about its molecules after melting?",
-          "c": "Not quite. If the bonds broke as the wax turned to vapor, would the vapor still be wax?",
-          "d": "Not quite. Melting frees molecules to slide past each other. Is the liquid a new substance?"
+          "a": "Yes. New substances come out there, so atoms have changed partners. Boiling only pulled whole NH₃ molecules away from one another.",
+          "b": "Not quite. Both steps need heat. But if N–H bonds broke on boiling, would the vapor still be ammonia?",
+          "c": "Not quite. Boiling pulls something apart. Is it the atoms of one molecule, or one molecule from the next?",
+          "d": "Not quite. Every atom is still there at the end. But is each one still joined to the same partners?"
         }
       }
     },
@@ -191,7 +191,7 @@
           "d": "Butane and propanal, 48 °C apart"
         },
         "key": "b",
-        "hint": "Find a pair with the same entry in every column except the hydrogen-bond one.",
+        "hint": "You want hydrogen bonding to differ. Mass and polarity should be as alike as the table allows.",
         "replies": {
           "a": "Not quite. These two do differ in hydrogen bonding. What else does the table say is different?",
           "b": "Yes. They have almost the same mass and both are polar, so the main difference left is hydrogen bonding. Part of butane’s larger gap comes from polarity.",
@@ -246,21 +246,21 @@
         "lesson.intermolecular_forces.claim.between"
       ],
       "question": {
-        "id": "lesson.intermolecular_forces.bonded_to_itself",
-        "scenario": "Two isomers each have a benzene ring with one OH group and one NO₂ group. In isomer 1, the groups sit side by side, and the OH hydrogen-bonds to the NO₂ of its own molecule. In isomer 2, they are at opposite ends of the ring, too far apart for that.",
+        "id": "lesson.intermolecular_forces.close_enough_to_itself",
+        "scenario": "Two isomers have similar shapes and are about equally polar. Each has one OH group and one oxygen that joins two carbons. In isomer 1 these sit close together, and most OH groups hydrogen-bond to the other oxygen of their own molecule. In isomer 2 they are too far apart for that.",
         "prompt": "Which isomer should boil at the higher temperature, and why?",
         "options": {
-          "a": "Isomer 1, because its hydrogen bond makes each molecule stronger",
+          "a": "Isomer 1, because its hydrogen bond holds each molecule together",
           "b": "Isomer 1, because it is the only one that forms hydrogen bonds",
-          "c": "Isomer 2, because its OH groups bond to neighboring molecules",
-          "d": "Isomer 2, because its molecules are larger and heavier"
+          "c": "Isomer 2, because more of its OH groups bond to neighboring molecules",
+          "d": "Isomer 2, because its molecules are larger and heavier than the others"
         },
         "key": "c",
         "hint": "For each isomer, ask whether the hydrogen bond ties a molecule to itself or to a neighbor.",
         "replies": {
           "a": "Not quite. It may well hold its own shape more firmly. But does boiling pull a molecule apart, or pull molecules from each other?",
-          "b": "Not quite. Isomer 2 has an OH and an NO₂ as well. If they can’t reach each other, what else could they bond to?",
-          "c": "Yes. Those bonds hold one molecule to the next, and boiling has to overcome them. In isomer 1, the OH is mostly busy within its own molecule, so less holds the neighbors together.",
+          "b": "Not quite. Isomer 2 has an OH and a second oxygen as well. If they can’t reach each other, what else could they bond to?",
+          "c": "Yes. Those bonds hold one molecule to the next, and boiling has to overcome them. In isomer 1, most OH groups are busy within their own molecule, so less holds the neighbors together.",
           "d": "Not quite. They are isomers. What does that tell you about their masses?"
         }
       }
@@ -295,7 +295,6 @@
   "next_cards": [
     "5b.universal_attraction",
     "5b.hydrogen_bond_donor_atoms",
-    "5b.force_strength_order",
-    "5b.size_and_boiling_point"
+    "5b.force_strength_order"
   ]
 }

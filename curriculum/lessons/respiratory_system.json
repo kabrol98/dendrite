@@ -9,7 +9,7 @@
   "goal": "Follow a breath from the chest muscles to the blood, and say which pressure difference moves the air and which moves each gas.",
   "mix_up": "Thinking that one pressure drives everything. Total pressure moves air in and out. O₂ and CO₂ each cross into or out of the blood by their own pressure.",
   "conventions": [
-    "Pressures in the lungs are given relative to the air outside: 0 means equal to it, and −1 mm Hg means slightly below it."
+    "Total pressure in the lungs is given relative to the air outside: 0 means equal to it, and −1 mm Hg means slightly below it. Partial pressures are actual values."
   ],
   "sources": [
     {
@@ -31,6 +31,11 @@
       "id": "os_ap_22_6",
       "title": "Anatomy and Physiology 2e, 22.6 Modifications in Respiratory Functions",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-6-modifications-in-respiratory-functions"
+    },
+    {
+      "id": "os_bio_39_3",
+      "title": "Biology 2e, 39.3 Breathing",
+      "url": "https://openstax.org/books/biology-2e/pages/39-3-breathing"
     },
     {
       "id": "os_bio_5_2",
@@ -97,7 +102,7 @@
     },
     {
       "id": "lesson.respiratory_system.claim.slow_breathing",
-      "text": "Breathing too little raises CO₂ in the blood. The CO₂ forms carbonic acid, and the pH falls.",
+      "text": "Too little fresh air for the CO₂ being made raises CO₂ in the blood. The CO₂ forms carbonic acid, and the pH falls.",
       "sources": [
         "os_ap_26_4"
       ]
@@ -107,6 +112,13 @@
       "text": "Breathing more to match a higher demand hardly changes blood O₂ or CO₂. Breathing more than the body needs lowers CO₂.",
       "sources": [
         "os_ap_22_6"
+      ]
+    },
+    {
+      "id": "lesson.respiratory_system.claim.no_air",
+      "text": "Blood that flows past alveoli without fresh air gets little O₂ there, so the O₂ in the blood leaving the lungs falls.",
+      "sources": [
+        "os_bio_39_3"
       ]
     },
     {
@@ -138,7 +150,7 @@
           "a": "Below the pressure outside, because your chest is still wide",
           "b": "The same as the pressure outside, because air has stopped moving",
           "c": "Above the pressure outside, because your lungs are full of air",
-          "d": "Zero, because all the force in your chest comes from the muscles"
+          "d": "There is none, because all the force in your chest comes from the muscles"
         },
         "key": "b",
         "hint": "The airway is open and nothing is flowing. What must be true of the two pressures?",
@@ -213,7 +225,7 @@
       "kind": "worked_example",
       "title": "Each gas follows its own pressure",
       "teach": [
-        "Inside the alveoli, diffusion takes over. O₂ and CO₂ molecules wander across the thin wall both ways, and more of them leave the side that has more.",
+        "Inside the alveoli, diffusion takes over. O₂ and CO₂ molecules wander across the thin wall both ways. For each gas, more molecules leave the side where that gas has the higher pressure.",
         "So each gas needs its own number, its partial pressure. That is the share of the total pressure that comes from that gas alone. Each gas moves toward the side where its own partial pressure is lower."
       ],
       "worked_example": [
@@ -250,7 +262,7 @@
             ]
           ]
         },
-        "prompt": "What happens as blood flows past these alveoli?",
+        "prompt": "What begins to happen as blood reaches these alveoli?",
         "options": {
           "a": "O₂ enters the blood, and CO₂ leaves it, as in any healthy part of the lung",
           "b": "Neither gas moves overall, because there is too little fresh air here",
@@ -263,7 +275,7 @@
           "a": "Not quite. That is the usual pattern, but it comes from the usual numbers. Check each row here. Is there a difference to follow in both?",
           "b": "Not quite. Little fresh air makes the differences smaller. Has it wiped out both of them? Check one row at a time.",
           "c": "Not quite. Blood always holds some O₂ already. What matters is whether the two sides differ. Compare the two numbers in each row.",
-          "d": "Yes. O₂ has a difference of 15 mm Hg to follow, smaller than the usual 64. CO₂ has none, so as much goes one way as the other. Each gas is judged only by its own row."
+          "d": "Yes. O₂ has a difference of 15 mm Hg to follow. CO₂ has none, so as much goes one way as the other. Each gas is judged only by its own row."
         }
       }
     },
@@ -272,7 +284,7 @@
       "title": "Fresh air keeps the differences alive",
       "teach": [
         "Blood keeps dropping CO₂ into the alveoli and taking O₂ out. If nothing changed the air, both differences would fade. Breathing clears the CO₂ and brings new O₂.",
-        "So the CO₂ level depends on a balance: how fast the body makes it, and how fast breathing clears it. If breathing slows while the body makes as much as before, CO₂ builds up in the alveoli and then in the blood. There it forms carbonic acid, and the pH falls."
+        "So the CO₂ level depends on a balance: how fast the body makes it, and how much fresh air reaches the alveoli each minute to clear it. If fresh air falls while the body makes as much as before, CO₂ builds up in the alveoli and then in the blood. There it forms carbonic acid, and the pH falls."
       ],
       "claims": [
         "lesson.respiratory_system.claim.fresh_air",
@@ -291,10 +303,10 @@
         "key": "a",
         "hint": "Two things set the CO₂ level. What happened to each of them?",
         "replies": {
-          "a": "Yes. Three times the CO₂ is carried off by three times the air, so the level holds. Breathing hard isn’t the same as breathing too much. CO₂ falls only when you breathe more than your body needs.",
-          "b": "Not quite. Faster breathing does clear more. But how much more CO₂ is arriving to be cleared?",
+          "a": "Yes. Three times the CO₂ is carried off by three times the air, so the level holds. CO₂ falls only when you breathe more than your body needs.",
+          "b": "Not quite. More fresh air does clear more CO₂. But how much more CO₂ is arriving to be cleared?",
           "c": "Not quite. More CO₂ does reach the lungs. That would raise the level if breathing stayed as it was. Did it?",
-          "d": "Not quite. Breathing affects it a great deal: if the cyclist’s breathing slowed now, CO₂ would climb. Something else explains this case. What changed along with breathing?"
+          "d": "Not quite. If the cyclist got less fresh air now, CO₂ would climb. So breathing does matter. What else went up along with it?"
         }
       }
     },
@@ -303,11 +315,12 @@
       "title": "Which part has failed?",
       "teach": [
         "Low O₂ in the blood can start in two places. Too little fresh air may reach the alveoli, so the alveolar air itself goes wrong. Or that air is normal, but too little O₂ gets from it into the blood.",
-        "The wall works because it is very thin and its total area is huge. If it thickens, gas crosses more slowly, even when the difference in pressure is normal."
+        "The wall works because it is very thin and its total area is huge. A thicker wall slows the gas. And blood that flows past alveoli with no air in them picks up almost no O₂."
       ],
       "claims": [
         "lesson.respiratory_system.claim.fresh_air",
         "lesson.respiratory_system.claim.thin_wall",
+        "lesson.respiratory_system.claim.no_air",
         "lesson.respiratory_system.claim.usual_numbers",
         "lesson.respiratory_system.claim.slow_breathing"
       ],
@@ -349,8 +362,8 @@
         "hint": "Fresh air changes the alveolar rows. Compare those with normal before you look at the blood.",
         "replies": {
           "a": "Not quite. Low O₂ in the blood is where both end up, but it can start in two places. Look at the alveoli first. Is the air there normal in both?",
-          "b": "Yes. These alveoli are short of O₂ and loaded with CO₂, as happens when air isn’t renewed. Person 1’s alveolar air is normal, so the trouble there comes later, between that air and the blood.",
-          "c": "Not quite. That gap is a good clue, but to something else. Plenty of O₂ is waiting in those alveoli. What is it failing to do?",
+          "b": "Yes. These alveoli are short of O₂ and loaded with CO₂, because their air isn’t renewed. In person 1 the air is normal, but too little of its O₂ reaches the blood. The wall may be thick, or some blood may miss the working alveoli.",
+          "c": "Not quite. That gap is a clue to something else. Plenty of O₂ is waiting in those alveoli. What is it failing to do?",
           "d": "Not quite. That shows only which way O₂ moves. Compare each person’s alveolar air with the normal values given."
         }
       }
@@ -361,7 +374,7 @@
     "Air moves only while the pressures inside and outside differ.",
     "O₂ and CO₂ cross the alveolar wall by diffusion, each down its own partial pressure difference.",
     "Blood CO₂ depends on how much the body makes and how fast breathing clears it.",
-    "When blood O₂ is low, check the alveolar air first. If it is normal, the trouble lies between the air and the blood."
+    "When blood O₂ is low, check the alveolar air first. If it is normal, too little of its O₂ is getting into the blood."
   ],
   "transfer": [
     {
@@ -385,7 +398,7 @@
         "replies": {
           "a": "Not quite. Air does flow toward lower pressure. But here it comes from the machine, not from the room. Lower than what, then?",
           "b": "Not quite. In a normal breath, muscles widen the chest and that lowers the pressure. These muscles are relaxed. So what is making the chest rise?",
-          "c": "Yes. This is the reverse of a normal breath. The machine’s pressure is higher still, so air flows in, and its push widens the chest.",
+          "c": "Yes. This is the reverse of a normal breath. The machine’s pressure is higher still, so air flows in and widens the chest.",
           "d": "Not quite. The tube leads to the machine, not to the open room. What must the machine’s pressure be, to push air in?"
         }
       }
@@ -398,7 +411,7 @@
       "question": {
         "id": "lesson.respiratory_system.artificial_lung",
         "scenario": "In a lab device, blood flows along one side of a thin membrane and a gas mixture along the other. The blood has an O₂ pressure of 40 mm Hg and a CO₂ pressure of 45 mm Hg. Every mixture is topped up with nitrogen to the same total pressure.",
-        "prompt": "The engineers want to remove CO₂ and leave O₂ as it is. Which mixture should they use?",
+        "prompt": "As the blood arrives, which mixture would draw out CO₂ with no overall movement of O₂?",
         "options": {
           "a": "O₂ at 40 mm Hg and CO₂ at 0",
           "b": "O₂ at 40 mm Hg and CO₂ at 45 mm Hg",
@@ -409,7 +422,7 @@
         "hint": "Set each gas separately. What must be true for a gas to stay put?",
         "replies": {
           "a": "Yes. CO₂ has a large difference to follow, from 45 to 0, so it leaves. O₂ is 40 on both sides, so there is no overall movement.",
-          "b": "Not quite. You have O₂ right. Now compare CO₂ on the two sides. Is there any difference to move it?",
+          "b": "Not quite. Compare the two sides for each gas in turn. Would either one move? Is that what the question asks for?",
           "c": "Not quite. CO₂ would leave. But apply the same test to O₂: with 40 in the blood and none in the gas, what would it do?",
           "d": "Not quite. CO₂ would leave, and healthy lungs hold about that much O₂. But the engineers don’t want to add any. Which way would O₂ go here?"
         }
@@ -418,10 +431,7 @@
   ],
   "next_cards": [
     "3b.inhalation_mechanism",
-    "3b.quiet_exhalation",
     "3b.alveolar_gas_direction",
-    "3b.breathing_drive_gas",
-    "3b.hyperventilation_ph",
     "3b.surfactant_name"
   ]
 }

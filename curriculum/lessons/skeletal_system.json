@@ -136,22 +136,22 @@
         "lesson.skeletal_system.claim.trapped"
       ],
       "question": {
-        "id": "lesson.skeletal_system.two_pins",
-        "scenario": "Two tiny metal pins are fixed in the shaft of a young lamb’s leg bone, 3 cm apart. Both are well away from the growth plates. Months later, the bone is 5 cm longer.",
-        "prompt": "How far apart are the pins now?",
+        "id": "lesson.skeletal_system.screw_below_the_plate",
+        "scenario": "A small screw is left in the shaft of a child’s shin bone after an operation. It sits 2 cm below the growth plate at the top of the bone. Two years later the bone has grown longer, and the screw is still fixed in the same piece of bone.",
+        "prompt": "How far is the screw from that growth plate now?",
         "options": {
-          "a": "A little more than 3 cm, because all of the shaft stretches",
-          "b": "8 cm, because all the new length forms in the middle",
-          "c": "Less than 3 cm, because the shaft is used up to build the ends",
-          "d": "3 cm, because no length is added between them"
+          "a": "Still 2 cm, because the screw and the plate are both fixed in bone",
+          "b": "Less than 2 cm, because the plate moves toward the shaft as it grows",
+          "c": "More than 2 cm, because the hard bone between them has stretched",
+          "d": "More than 2 cm, because new bone has formed between them"
         },
         "key": "d",
-        "hint": "Mark the pins and the growth plates on a sketch. Where is new length added?",
+        "hint": "Sketch the end, the plate, the shaft and the screw. Where does the new bone go?",
         "replies": {
-          "a": "Not quite. This would be true of a rubber band. Is there a way for hard matrix between the pins to stretch?",
-          "b": "Not quite. The middle of the shaft is hard bone. Where is the tissue whose cells can divide and push?",
-          "c": "Not quite. The shaft isn’t used up to build the ends. What happens on the side of the growth plate that faces it?",
-          "d": "Yes. Both pins are in hard bone. All the new length was added at the growth plates, beyond the pins at either end."
+          "a": "Not quite. The screw is fixed. But what has been happening on the side of the plate that faces it?",
+          "b": "Not quite. Cartilage is replaced by bone on that side. Is the old bone there used up, or is more added to it?",
+          "c": "Not quite. Is there a way for hard matrix between the screw and the plate to stretch?",
+          "d": "Yes. On the side facing the shaft, cartilage keeps being replaced by bone. That new bone lies between the plate and the screw, so the plate moves away."
         }
       }
     },
@@ -184,10 +184,10 @@
         "key": "c",
         "hint": "Use the outside number for the overall width. Use both numbers for the wall.",
         "replies": {
-          "a": "Not quite. The wall is right. But what sets the overall width: the outer surface or the inner one? Which way did the outer one move?",
-          "b": "Not quite. Wider is right. For the wall, check which number is added and which is taken away.",
+          "a": "Not quite. What sets the overall width: the outer surface or the inner one? Which way did that surface move?",
+          "b": "Not quite. Sketch the two surfaces and move each one as described. What does each move do to the distance between them?",
           "c": "Yes. The wall is 5 + 4 − 6 = 3 mm. The outside moved outward by 4 mm, so the bone is wider although its wall is thinner. Width alone doesn’t tell you how much bone is there.",
-          "d": "Not quite. Take the two surfaces one at a time. Did the outside gain bone or lose it? Then work out the wall again."
+          "d": "Not quite. Take the two surfaces one at a time. Which one gained bone, and which one lost it?"
         }
       }
     },
@@ -308,9 +308,6 @@
   "next_cards": [
     "3b.bone_building_cell",
     "3b.bone_breakdown_cell",
-    "3b.bone_matrix_parts",
-    "3b.cartilage_healing",
-    "3b.bone_to_bone_tissue",
-    "3b.muscle_to_bone_tissue"
+    "3b.cartilage_healing"
   ]
 }

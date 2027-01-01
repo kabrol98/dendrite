@@ -97,10 +97,10 @@
       ],
       "question": {
         "id": "lesson.immune_system.two_dishes",
-        "scenario": "Two dishes of cells get the same dose of a virus. Dish 1 gets antibodies to the virus’s coat together with the virus. In dish 2, the virus enters the cells first. Then the leftover virus is washed away, and the same antibodies are added.",
+        "scenario": "Two dishes of cells get the same dose of a virus. Dish 1 gets it together with antibodies that cover the part it uses to attach. In dish 2, the virus enters the cells first. Then the leftover virus is washed away, and the same antibodies are added.",
         "prompt": "Infected cells are counted before any new viruses come out. What is the likely result?",
         "options": {
-          "a": "Few infected cells in both, because the antibodies fit the coat in both dishes",
+          "a": "Few infected cells in both, because the antibodies fit the virus in both dishes",
           "b": "Many infected cells in both, because antibodies act only inside a whole animal",
           "c": "Few infected cells in dish 2 only, because the virus there has been washed away",
           "d": "Few infected cells in dish 1 only, because the virus there is in the open"
@@ -108,8 +108,8 @@
         "key": "d",
         "hint": "For each dish, ask where the virus is when the antibodies arrive.",
         "replies": {
-          "a": "Not quite. The antibodies do fit this virus. But in dish 2, where is the virus by the time they arrive? Can they get to it?",
-          "b": "Not quite. Antibodies just need to touch their target, and they can do that in a dish. What is in their way in dish 2?",
+          "a": "Not quite. They do fit it in both. But in dish 2, where is the virus by the time they arrive? Can they get to it?",
+          "b": "Not quite. Antibodies can cover a virus in a dish too. What is in their way in dish 2?",
           "c": "Not quite. Washing removes the virus that is still in the fluid. What about the virus that got in before the wash?",
           "d": "Yes. In dish 1, antibodies can cover the virus before it attaches. In dish 2, the virus is already behind a membrane that the antibodies can’t cross."
         }
@@ -120,7 +120,7 @@
       "title": "Cells show samples of what they make",
       "teach": [
         "Then how does the body notice a virus inside a cell? The cell gives it away. Nearly every cell keeps cutting up samples of its own proteins and holding the pieces up on its surface, on a protein called MHC class I. An infected cell makes viral proteins, so viral pieces go up too.",
-        "A killer T cell checks those pieces. If one fits its receptor, it makes the cell destroy itself, often before new viruses are ready."
+        "A killer T cell checks each piece together with the MHC molecule that holds it. If the pair fits its receptor, it makes the cell destroy itself, often before new viruses are ready."
       ],
       "diagram_wanted": "A cell with a protein being cut into pieces inside. One piece travels to the surface and sits in an MHC class I molecule. Beside the cell, a T cell with its receptor facing that piece.",
       "claims": [
@@ -196,8 +196,8 @@
         "key": "a",
         "hint": "Take one germ at a time. Which treatment reached it, and where does that treatment work?",
         "replies": {
-          "a": "Yes. Antibodies hardly touched P, but killer T cells cut it about 2,000-fold, so it must be inside cells that can display it. Q shows the reverse: open to antibodies, and out of the killer T cells’ sight.",
-          "b": "Not quite. Check P against antibodies. They had it nearly all to themselves for a week, and it barely fell. Would that happen if it were in the open?",
+          "a": "Yes. Killer T cells cut P about 2,000-fold and antibodies barely touched it, which suggests that it is inside cells that display its pieces. Q shows the reverse, so it probably spends its time in the open.",
+          "b": "Not quite. Check P against antibodies. Its number barely fell. Is that what you’d expect if it were in the open?",
           "c": "Not quite. Each was controlled by one, but not by the same one. Which treatment acts on infected cells, and which acts in the fluid?",
           "d": "Not quite. Equal numbers show that both germs grow well without treatment. They don’t show where. Compare the other two rows."
         }
@@ -225,7 +225,7 @@
       ],
       "question": {
         "id": "lesson.immune_system.glowing_muscle",
-        "prompt": "Researchers give some of a mouse’s muscle cells a gene for a jellyfish protein. The cells make the protein and keep it inside. What is the mouse’s immune system most likely to do to these cells?",
+        "prompt": "Some of a mouse’s muscle cells are given a gene for a jellyfish protein. They make it and keep it inside. The mouse has already been immunized against this protein. What is most likely to happen to these muscle cells?",
         "options": {
           "a": "Helper T cells see the protein on class II and kill the muscle cells",
           "b": "Antibodies enter the muscle cells and mark the protein for removal",
@@ -236,7 +236,7 @@
         "hint": "Was the protein made in the cell or taken in from outside? Follow that to the window and then to the T cell.",
         "replies": {
           "a": "Not quite. Two things to check. Did the muscle cells swallow this protein or make it? And is killing what helper T cells do?",
-          "b": "Not quite. The mouse may well make antibodies to it. But the protein stays inside the cells. Can an antibody get there?",
+          "b": "Not quite. An immunized mouse probably has antibodies to it. But the protein stays inside the cells. Can an antibody get there?",
           "c": "Yes. The cells make the protein, so pieces of it go up on class I like those of any other protein they make. To the mouse it looks foreign, just as a viral protein would.",
           "d": "Not quite. A T cell can’t tell what a protein does, or whether it’s dangerous. It responds to the shape of a displayed piece. Is this shape one that the mouse normally makes?"
         }
@@ -303,7 +303,7 @@
           "a": "Not quite. A worm is far too large to swallow, but that isn’t how killer T cells work on any target. What do they need to see on a cell first?",
           "b": "Yes. A T cell recognizes a piece only together with the body’s own MHC. The worm’s cells may be full of this protein, but nothing holds it up. Other defenses, such as antibodies, can bind the worm’s surface.",
           "c": "Not quite. The gut has plenty of immune cells. And the problem would be the same anywhere in the body. What is missing from the worm’s cells?",
-          "d": "Not quite. The mouse made T cells that fit a piece, so some cell must have cut it. What has to happen to a piece before a T cell can see it?"
+          "d": "Not quite. Suppose the worm’s cells did cut the protein up. How would a piece have to be held before this mouse’s T cell could recognize it?"
         }
       }
     },
@@ -338,9 +338,6 @@
     "3b.antibody_functions",
     "3b.mhc_classes",
     "3b.helper_t_role",
-    "3b.innate_vs_adaptive",
-    "3b.antibody_secreting_cell",
-    "3b.clonal_selection",
-    "3b.viral_warning_proteins"
+    "3b.innate_vs_adaptive"
   ]
 }

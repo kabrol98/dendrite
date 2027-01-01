@@ -76,7 +76,7 @@
       "title": "A chain with four links",
       "teach": [
         "The chain starts in the brain. The hypothalamus sends GnRH to the pituitary gland just below it. The pituitary then puts FSH and LH into the blood.",
-        "FSH and LH act on the ovaries. The ovaries answer with estrogen and progesterone, and those two act on the lining of the uterus. So the lining doesn’t respond to FSH or LH directly. The message has to be passed on by an ovary."
+        "FSH and LH act on the ovaries. FSH makes follicles grow there, which are small sacs that each hold an egg. The ovaries answer with estrogen and progesterone, and those two act on the lining of the uterus. So the lining doesn’t respond to FSH or LH directly. The message has to be passed on by an ovary."
       ],
       "claims": [
         "lesson.reproductive_system.claim.chain",
@@ -188,7 +188,7 @@
         "options": {
           "a": "It is shed when the corpus luteum is gone, whatever the blood contains",
           "b": "It is shed about 28 days after the last period, whatever the blood contains",
-          "c": "It stays as long as progesterone stays high, whatever its source",
+          "c": "It stayed in place while progesterone was high, whatever its source",
           "d": "It stays as long as the pituitary is active, whatever the ovary does"
         },
         "key": "c",
@@ -205,7 +205,7 @@
       "kind": "concept",
       "title": "The ovary talks back",
       "teach": [
-        "The chain also works in reverse. Estrogen and progesterone travel in the blood to the brain as well, and there they hold back GnRH, FSH and LH. This is negative feedback.",
+        "The chain also works in reverse. In the hypothalamus and the pituitary, estrogen and progesterone from the blood hold back GnRH, FSH and LH. This is negative feedback.",
         "So when the ovary makes little hormone, the brake comes off and FSH rises. That makes FSH useful to measure. It shows how hard the pituitary is calling."
       ],
       "claims": [
@@ -279,44 +279,42 @@
         "hint": "Handle the uterus and the ovary separately. What does each one respond to?",
         "replies": {
           "a": "Yes. The patch stands in for the ovary’s estrogen, so the lining responds. Ovulation needs the pituitary’s LH, and nothing in the patch replaces that.",
-          "b": "Not quite. The lining part is right. Now check ovulation. Which hormone triggers it, and where would that hormone come from here?",
-          "c": "Not quite. Ovulation is right. Now look at the lining. Which hormone does it respond to, and is that hormone in the blood?",
+          "b": "Not quite. Take the lining and the ovary separately. Which hormone triggers ovulation, and where would it come from here?",
+          "c": "Not quite. Take the lining and the ovary separately. Which hormone makes the lining grow, and by what routes could it get into the blood here?",
           "d": "Not quite. Take the links one at a time. What does the lining need, and what does the ovary need? Which of the two does this person have?"
         }
       }
     },
     {
       "claims": [
-        "lesson.reproductive_system.claim.feedback",
         "lesson.reproductive_system.claim.chain",
-        "lesson.reproductive_system.claim.follicle"
+        "lesson.reproductive_system.claim.lining",
+        "lesson.reproductive_system.claim.fall"
       ],
       "question": {
-        "id": "lesson.reproductive_system.one_ovary_left",
-        "scenario": "One of a rat’s two ovaries is removed. In the following days, FSH in the blood rises. At the next ovulation, the remaining ovary releases about as many eggs as the two used to release together.",
-        "prompt": "What best explains this?",
+        "id": "lesson.reproductive_system.moved_lining",
+        "scenario": "Researchers move a small piece of the lining of a monkey’s uterus to a place under the skin of her belly. Blood vessels grow into it, but no nerves do. Her ovaries and uterus work normally, and her cycle is like a human one.",
+        "prompt": "What does the moved piece do during her next cycle?",
         "options": {
-          "a": "The remaining ovary made extra FSH to replace the lost ovary",
-          "b": "The uterus noticed the loss and called for more eggs",
-          "c": "The pituitary sent as much FSH as before, and one ovary got it all",
-          "d": "Less ovarian hormone reached the brain, so more FSH was released"
+          "a": "It stays thin, because the ovaries send their signal only to the uterus",
+          "b": "It thickens and then stays thick, because the corpus luteum is too far away",
+          "c": "It thickens whenever FSH rises, because it now answers the pituitary directly",
+          "d": "It thickens and breaks down in step with the uterus, as both get the same blood"
         },
         "key": "d",
-        "hint": "What do hormones from the ovaries normally do to FSH? What changes when half of their source is gone?",
+        "hint": "How does the ovary’s message travel to the lining of the uterus?",
         "replies": {
-          "a": "Not quite. The remaining ovary did work harder. But which gland makes FSH?",
-          "b": "Not quite. The uterus is at the far end of the chain. It answers hormones from the ovary. Which part of the chain listens to the ovaries and then sends FSH?",
-          "c": "Not quite. That sounds reasonable, but compare it with what was measured. Did FSH stay the same?",
-          "d": "Yes. With one ovary gone, the brake on FSH is weaker. FSH rises, and more follicles in the remaining ovary go on growing."
+          "a": "Not quite. The ovaries don’t aim their hormones at one organ. What carries those hormones, and does it reach this piece?",
+          "b": "Not quite. Distance doesn’t matter to something carried in the blood. What happens to progesterone when the corpus luteum breaks down?",
+          "c": "Not quite. Moving the tissue doesn’t change which hormones it responds to. Which organ do FSH and LH act on?",
+          "d": "Yes. Estrogen and progesterone travel in the blood, so they reach the moved piece too. It thickens as they rise, and it breaks down when progesterone falls."
         }
       }
     }
   ],
   "next_cards": [
-    "3b.ovulation_trigger",
     "3b.corpus_luteum_role",
     "3b.fsh_roles",
-    "3b.pregnancy_test_hormone",
     "3b.testosterone_cells"
   ]
 }

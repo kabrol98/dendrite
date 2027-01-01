@@ -162,7 +162,7 @@
         "replies": {
           "a": "Not quite. Spare ATP is gone. But this head split its ATP earlier. Is the trap already set?",
           "b": "Yes. Calcium opens the sites, and the head uses the energy it stored when it was cocked. Then it would need a new ATP to let go, and there is none. So the energy of ATP goes in before the pull, not during it.",
-          "c": "Not quite. One pull is right, because the head was already cocked. What makes a head let go afterward?",
+          "c": "Not quite. What does a head need before it can let go of actin? Check whether any of it is left around here.",
           "d": "Not quite. Calcium keeps the sites open. But what does a head need between one pull and the next?"
         }
       }
@@ -227,7 +227,8 @@
       "kind": "concept",
       "title": "Letting go costs energy too",
       "teach": [
-        "In a living muscle, relaxing also takes ATP. When the nerve signal stops, pumps push calcium back into its store, and they run on ATP. The sites are covered again. Heads that are still attached need ATP to let go, and then they have nowhere to grab."
+        "In a living muscle, relaxing also takes ATP. When the nerve signal stops, pumps push calcium back into its store, and they run on ATP. The sites are covered again. Heads that are still attached need ATP to let go, and then they have nowhere to grab.",
+        "The heads in a fiber don’t move in step. At any moment, some are pulling while others are being set again."
       ],
       "claims": [
         "lesson.muscle_system.claim.relax",
@@ -236,21 +237,22 @@
         "lesson.muscle_system.claim.release"
       ],
       "question": {
-        "id": "lesson.muscle_system.holding_a_tray",
-        "prompt": "You hold a heavy tray perfectly still for a minute. Your arm muscles stay tense, but they don’t shorten. Are they using much ATP?",
+        "id": "lesson.muscle_system.fixed_posts",
+        "scenario": "A muscle fiber without its outer membrane is tied between two posts that can’t move. Its bath has calcium and plenty of ATP. The fiber pulls on the posts with a steady force for a minute, but it can’t get shorter.",
+        "prompt": "What happens to the ATP in the bath during that minute?",
         "options": {
-          "a": "No, because the tray isn’t moving, so no work is being done",
-          "b": "No, because the heads lock on and hold the tray for free",
-          "c": "Yes, because ATP pushes the filaments apart to keep them tense",
-          "d": "Yes, because heads keep letting go and grabbing again"
+          "a": "It stays the same, because the fiber isn’t getting any shorter",
+          "b": "It stays the same, because the heads lock on and hold the force",
+          "c": "It falls only after the minute is over, when the fiber relaxes",
+          "d": "It falls all the time, because heads keep letting go and grabbing"
         },
         "key": "d",
-        "hint": "Think of a single head in a tense muscle that has plenty of ATP. Does it just sit there?",
+        "hint": "Think of a single head in this bath, just after it has pulled. What happens to it next?",
         "replies": {
-          "a": "Not quite. In physics, no work is done on a tray that stays still. But look inside the muscle. Is every head holding on without a break?",
-          "b": "Not quite. Locked heads would hold for free, but that is what happens when ATP runs out. Your muscle has ATP. What does ATP do to an attached head?",
-          "c": "Not quite. Nothing pushes the filaments apart. Where does ATP bind, and what happens next?",
-          "d": "Yes. The tension comes from heads that attach, pull and let go in turn, and each round costs an ATP. Pumping calcium uses ATP as well. So holding still burns fuel."
+          "a": "Not quite. The fiber’s length is fixed. Does that mean that every head stays in one place?",
+          "b": "Not quite. Locked heads would hold a force for free. But what has to be missing for heads to stay locked?",
+          "c": "Not quite. Relaxing does need ATP. But what do the heads do while the force lasts?",
+          "d": "Yes. Heads take turns holding the force, and each round costs an ATP. So holding still burns fuel."
         }
       }
     }
@@ -258,33 +260,34 @@
   "summary": [
     "Calcium uncovers the sites on actin. It isn’t the fuel.",
     "Binding ATP makes a head let go. Splitting ATP sets it for the next pull.",
-    "No calcium: the heads can’t grab, and the fiber is loose.",
-    "No ATP: the heads can’t let go, and the fiber is stiff.",
+    "With ATP but no calcium, the heads let go and can’t grab again, so the fiber is loose.",
+    "Without ATP, attached heads can’t let go, so the fiber is stiff.",
     "Relaxing needs ATP as well, to free the heads and to pump calcium away."
   ],
   "transfer": [
     {
       "claims": [
         "lesson.muscle_system.claim.release",
-        "lesson.muscle_system.claim.cycling"
+        "lesson.muscle_system.claim.cover",
+        "lesson.muscle_system.claim.uncover"
       ],
       "question": {
-        "id": "lesson.muscle_system.gliding_filaments",
-        "scenario": "Myosin heads are glued to a glass slide. Bare actin filaments, without troponin or tropomyosin, glide over them in a liquid with ATP. The liquid is then replaced with one that has no ATP.",
-        "prompt": "What do the filaments do?",
+        "id": "lesson.muscle_system.unlocking_a_fiber",
+        "scenario": "A muscle fiber without its outer membrane has locked. Its bath has calcium but no ATP. First, a researcher washes all the calcium away. Ten minutes later, the researcher adds ATP, still without calcium. The fiber is tugged gently the whole time.",
+        "prompt": "When does the fiber become easy to stretch?",
         "options": {
-          "a": "They float away from the slide, because nothing holds them any more",
-          "b": "They keep gliding, because there is no tropomyosin to stop them",
-          "c": "They stop and stay stuck to the slide, held by the heads",
-          "d": "They glide backward, because the heads return to where they started"
+          "a": "When the ATP is added, because the heads can then let go",
+          "b": "When the calcium is washed away, because the sites are then covered",
+          "c": "At neither step, because a fiber that has locked stays locked",
+          "d": "At neither step, because adding ATP makes the fiber pull again"
         },
-        "key": "c",
-        "hint": "Follow one head to the end of its last pull. What would it need next?",
+        "key": "a",
+        "hint": "Start with a head that is attached. Follow it through each step in turn.",
         "replies": {
-          "a": "Not quite. Something does hold them for part of every round: the heads. What does a head need before it can let go?",
-          "b": "Not quite. No cover means that heads can always grab. But gliding needs them to let go as well. What does that take?",
-          "c": "Yes. Each head finishes its pull and stays attached, because no ATP comes to free it. The filaments are held in place.",
-          "d": "Not quite. A head does swing back, but only after it lets go and splits an ATP. Can that happen here?"
+          "a": "Yes. Taking calcium away covers the sites, but it doesn’t free heads that are already attached. ATP does. Once they let go, the covered sites keep them from grabbing again.",
+          "b": "Not quite. Calcium decides whether a free head can grab. But what about heads that are already attached?",
+          "c": "Not quite. It stays locked for as long as the heads stay attached. What would free them?",
+          "d": "Not quite. A head that has been set again is ready to pull. But what must it find on actin first?"
         }
       }
     },
@@ -299,17 +302,17 @@
         "scenario": "A chemical makes the calcium store of a resting muscle fiber leak. Calcium pours out faster than the pumps can return it. No nerve signal arrives. The fiber has normal ATP at the start.",
         "prompt": "What happens to the fiber at first, and to its use of ATP?",
         "options": {
-          "a": "It stays relaxed, and its ATP use doesn’t change",
-          "b": "It stays relaxed, and its ATP use rises because of the pumps",
-          "c": "It locks at once, and its ATP use falls to nothing",
+          "a": "It stays relaxed, and its ATP use stays the same",
+          "b": "It stays relaxed, and its ATP use rises",
+          "c": "It contracts, and its ATP use falls",
           "d": "It contracts, and its ATP use rises"
         },
         "key": "d",
-        "hint": "The heads can’t tell why calcium is there. What do they do once the sites are open?",
+        "hint": "Follow the calcium out of the store. Which proteins does it meet, and what has to run to bring it back?",
         "replies": {
           "a": "Not quite. No nerve signal arrives. But what does a nerve signal do to the calcium, and has that already happened in another way?",
-          "b": "Not quite. The pumps do work harder. But what does calcium do to the cover on actin while it is out?",
-          "c": "Not quite. Locking happens when heads can’t let go. Does this fiber have what they need for that?",
+          "b": "Not quite. This looks at the pumps alone. What else in the fiber does loose calcium act on?",
+          "c": "Not quite. List everything in the fiber that uses ATP. Is each one busier or less busy once calcium pours out?",
           "d": "Yes. Calcium uncovers the sites whatever caused its release. The heads start their rounds, and the pumps run as well, so ATP is used faster."
         }
       }
@@ -320,7 +323,6 @@
     "3b.site_covering_protein",
     "3b.muscle_calcium_store",
     "3b.sarcomere_bands",
-    "3b.motor_unit_name",
-    "3b.fiber_types"
+    "3b.motor_unit_name"
   ]
 }
