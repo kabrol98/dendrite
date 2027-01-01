@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.faint_vibrations",
+  "section": "PS",
+  "title": "Detecting Faint Vibration Under Different Payoffs",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_36_2",
+      "title": "Biology 2e, 36.2 Somatosensation",
+      "url": "https://openstax.org/books/biology-2e/pages/36-2-somatosensation"
+    },
+    {
+      "id": "os_psy_5_1",
+      "title": "Psychology 2e, 5.1 Sensation versus Perception",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Twenty-four adults rested one fingertip on a small metal plate. In each block of 200 trials, the plate vibrated faintly at 250 Hz on 100 trials and stayed still on the other 100, in random order. After each trial, participants said whether they had felt a vibration. A “yes” on a vibration trial was scored as a hit, and a “yes” on a still trial as a false alarm. The strength of the vibration never changed."
+    },
+    {
+      "kind": "text",
+      "text": "Every participant completed four blocks, in an order set by chance. In the neutral block, answers had no consequences. In the gain block, each hit earned money and false alarms cost nothing. In the loss block, each false alarm cost money and hits earned nothing. In the padded block, answers again had no consequences, but a thin foam pad lay between the fingertip and the plate. Table 1 gives the average results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Average “yes” answers in each block, out of 100 trials of each kind",
+      "columns": [
+        "Block",
+        "Hits",
+        "False alarms"
+      ],
+      "rows": [
+        [
+          "Neutral",
+          "70",
+          "20"
+        ],
+        [
+          "Gain",
+          "85",
+          "37"
+        ],
+        [
+          "Loss",
+          "50",
+          "9"
+        ],
+        [
+          "Padded",
+          "55",
+          "35"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a second session, the researchers measured the weakest movement of the bare plate that the same participants could detect, first at 250 Hz and then at 10 Hz. The plate next vibrated strongly at 250 Hz for 10 minutes without a break, and both thresholds were measured again at once. The threshold at 250 Hz had tripled. The threshold at 10 Hz was unchanged. After five minutes of rest, the threshold at 250 Hz was back to its starting value."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers concluded that a report of a faint touch reflects both how well the skin and nervous system register it and how willing the person is to say that it happened."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.faint_vibrations.q1",
+      "topic": "sensation",
+      "subtopic": "Signal detection",
+      "needs_passage": true,
+      "prompt": "Compared with the neutral block, what did the gain block change?",
+      "options": {
+        "a": "Participants told the two kinds of trial apart better, and also said “yes” more readily",
+        "b": "Participants said “yes” less readily, but told the two kinds of trial apart better",
+        "c": "Participants told the two kinds of trial apart better, but said “yes” about as readily",
+        "d": "Participants said “yes” more readily, but told the two kinds of trial apart about as well"
+      },
+      "key": "d",
+      "hint": "Look at what happened to the “yes” answers on the still trials as well.",
+      "explanation": "Hits rose from 70 to 85, but false alarms rose too, from 20 to 37. “Yes” became more common whether or not the plate moved, which is a shift in willingness to answer. Better detection would have raised hits without that rise in false alarms. Correct answers overall hardly moved: 150 of 200 in the neutral block and 148 in the gain block.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "ps.p.faint_vibrations.q2",
+      "topic": "sensation",
+      "subtopic": "Signal detection",
+      "needs_passage": true,
+      "prompt": "Which result best shows that the pad made the vibration harder to detect, instead of making participants more cautious about saying “yes”?",
+      "options": {
+        "a": "Hits fell from the neutral level, while false alarms rose",
+        "b": "Hits fell although answers had no consequences in either block",
+        "c": "Hits fell from the neutral level, close to those in the loss block",
+        "d": "Hits in the padded block were still more common than false alarms"
+      },
+      "key": "a",
+      "hint": "What would a more cautious person do on the trials when the plate was still?",
+      "explanation": "A more cautious person says “yes” less often on every kind of trial, as in the loss block, where hits and false alarms both fell. With the pad, hits fell from 70 to 55 while false alarms rose from 20 to 35, so the two kinds of trial became harder to tell apart. The fall in hits alone can't settle it, because caution also lowers hits.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "ps.p.faint_vibrations.q3",
+      "topic": "other_senses",
+      "subtopic": "Touch receptors",
+      "needs_passage": true,
+      "prompt": "What best explains the thresholds measured right after the 10 minutes of strong vibration?",
+      "options": {
+        "a": "Participants had become less willing to report any vibration that they felt",
+        "b": "One set of receptors responds to both frequencies, and it had adapted to both",
+        "c": "Separate receptors respond to the two frequencies, and only one set had adapted",
+        "d": "The brain had stopped processing touch signals that came from that fingertip"
+      },
+      "key": "c",
+      "hint": "Would each explanation affect one frequency or both?",
+      "explanation": "Only the threshold at 250 Hz rose, and it recovered with rest, which fits adaptation in receptors tuned to fast vibration. Pacinian corpuscles respond to high-frequency vibration, and Meissner’s corpuscles respond to low-frequency vibration, so the second set was spared. Less willingness to answer, or a loss of signals from the whole fingertip, would have raised the threshold at 10 Hz too.",
+      "sources": [
+        "os_bio_36_2"
+      ]
+    },
+    {
+      "id": "ps.p.faint_vibrations.q4",
+      "topic": "sensation",
+      "subtopic": "Absolute threshold",
+      "needs_passage": true,
+      "prompt": "A reader notes that participants in the loss block felt the vibration on 50 of 100 trials, and concludes that its strength equals their absolute threshold. What is the best objection?",
+      "options": {
+        "a": "The absolute threshold is the strength that is detected on every trial",
+        "b": "The share detected changed with the payoffs, though the vibration did not",
+        "c": "The absolute threshold is the smallest difference between two vibrations",
+        "d": "The share detected must be measured with a stimulus that lasts longer"
+      },
+      "key": "b",
+      "hint": "Look down the column of hits. Was the strength of the vibration different in any block?",
+      "explanation": "The absolute threshold is the strength detected half of the time, so the reader has the definition right. But the same vibration on the bare plate was detected on 50, 70 or 85 trials, depending on the payoffs. A single percentage therefore mixes sensitivity with willingness to say “yes.” The smallest noticeable change between two stimuli is the difference threshold, a separate measure.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    }
+  ]
+}

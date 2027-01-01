@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.night_watch_light",
+  "section": "PS",
+  "title": "Lighting Before a Night Watch",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_14_1",
+      "title": "Anatomy and Physiology 2e, 14.1 Sensory Perception",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+    },
+    {
+      "id": "os_bio_36_5",
+      "title": "Biology 2e, 36.5 Vision",
+      "url": "https://openstax.org/books/biology-2e/pages/36-5-vision"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_psy_5_3",
+      "title": "Psychology 2e, 5.3 Vision",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-3-vision"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Lookouts on ships leave a lit cabin and must soon see faint objects at sea. Researchers compared two kinds of cabin light. Forty lookouts with typical vision were assigned by chance to sit for 10 minutes in white light or in deep red light. The two lights were set to look equally bright. Each lookout then entered a completely dark room and kept their gaze on a tiny marker, and their pupils were widened with eye drops so that the same share of the light always entered."
+    },
+    {
+      "kind": "text",
+      "text": "At set times, a small blue-green spot flashed 20 degrees to one side of the marker. The researchers recorded the threshold, the weakest spot that the lookout could detect, so a lower value means greater sensitivity. Lookouts who had sat in white light were tested a second time on another night, with the spot flashed at the point they were looking at, so that its image fell on the center of the fovea. Figure 1 shows the average thresholds."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Weakest spot detected after the light was switched off. “Side” and “center” give the position of the spot.",
+      "style": "line",
+      "x": {
+        "label": "Time in the dark",
+        "unit": "min",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Threshold",
+        "unit": "relative units",
+        "scale": "log"
+      },
+      "series": [
+        {
+          "name": "White, side",
+          "points": [
+            {
+              "x": 0,
+              "y": 100000
+            },
+            {
+              "x": 2,
+              "y": 10000
+            },
+            {
+              "x": 5,
+              "y": 3000
+            },
+            {
+              "x": 8,
+              "y": 2500
+            },
+            {
+              "x": 10,
+              "y": 1000
+            },
+            {
+              "x": 15,
+              "y": 100
+            },
+            {
+              "x": 20,
+              "y": 20
+            },
+            {
+              "x": 30,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "name": "White, center",
+          "points": [
+            {
+              "x": 0,
+              "y": 100000
+            },
+            {
+              "x": 2,
+              "y": 10000
+            },
+            {
+              "x": 5,
+              "y": 3000
+            },
+            {
+              "x": 8,
+              "y": 2500
+            },
+            {
+              "x": 10,
+              "y": 2500
+            },
+            {
+              "x": 15,
+              "y": 2500
+            },
+            {
+              "x": 20,
+              "y": 2500
+            },
+            {
+              "x": 30,
+              "y": 2500
+            }
+          ]
+        },
+        {
+          "name": "Red, side",
+          "points": [
+            {
+              "x": 0,
+              "y": 1000
+            },
+            {
+              "x": 2,
+              "y": 200
+            },
+            {
+              "x": 5,
+              "y": 50
+            },
+            {
+              "x": 8,
+              "y": 25
+            },
+            {
+              "x": 10,
+              "y": 20
+            },
+            {
+              "x": 15,
+              "y": 12
+            },
+            {
+              "x": 20,
+              "y": 10
+            },
+            {
+              "x": 30,
+              "y": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Lookouts also described the spot. In the first eight minutes after white light, they called it blue-green. Later on, spots near the threshold at the side looked gray, although they could still be seen."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers advised ships to use red light in cabins next to the lookout post. They also noted a cost: under red light, lookouts had trouble reading charts printed in several colors, because many of the lines looked alike. Some crews now print their charts in black, with solid, dashed and dotted lines."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.night_watch_light.q1",
+      "topic": "vision",
+      "subtopic": "Rods and cones",
+      "needs_passage": true,
+      "prompt": "Why do the two curves for white light separate after about eight minutes?",
+      "options": {
+        "a": "Cones at the side go on gaining sensitivity after the cones of the fovea have stopped",
+        "b": "Cones of the fovea lose sensitivity in the dark, and the cones at the side keep theirs",
+        "c": "Rods at the side become more sensitive than cones, and the central fovea has very few rods",
+        "d": "Rods of the fovea regain their pigment first, and the rods at the side follow them later"
+      },
+      "key": "c",
+      "hint": "The spot looked blue-green early and gray later. What does that say about which cells were detecting it?",
+      "explanation": "Early on, both positions follow the same curve and the spot has a color, so cones are detecting it. The cones level off near 2,500 units. At the side, rods then take over and the threshold falls to 10 units, where the spot looks gray. The center can't follow, because it has almost no rods. Its curve stays flat and doesn't rise, so its cones aren't losing sensitivity.",
+      "sources": [
+        "os_psy_5_3",
+        "os_bio_36_5"
+      ]
+    },
+    {
+      "id": "ps.p.night_watch_light.q2",
+      "topic": "vision",
+      "subtopic": "Rods and cones",
+      "needs_passage": true,
+      "prompt": "Twenty minutes after white light, a spot of 200 units appears in the dark. What would a lookout most likely report?",
+      "options": {
+        "a": "Seeing it beside the point they look at, but losing it when they look straight at it",
+        "b": "Seeing it in both positions, in color at the center and in gray at the side",
+        "c": "Seeing it in neither position until ten more minutes have passed",
+        "d": "Seeing it when they look straight at it, but losing it when they look to one side"
+      },
+      "key": "a",
+      "hint": "Read both white-light curves at 20 minutes, and compare each value with 200.",
+      "explanation": "At 20 minutes the threshold is 20 units at the side and 2,500 units at the center. A spot of 200 is ten times brighter than the side needs but far too weak for the center. So it is visible off to one side and vanishes when looked at directly. Looking straight at an object helps in bright light, when cones do the work.",
+      "sources": [
+        "os_bio_36_5"
+      ]
+    },
+    {
+      "id": "ps.p.night_watch_light.q3",
+      "topic": "vision",
+      "subtopic": "Phototransduction",
+      "needs_passage": true,
+      "prompt": "What best explains the low thresholds soon after red light?",
+      "options": {
+        "a": "Red light looked dimmer than white light, so all of the pigments were spared",
+        "b": "Cone pigment absorbs deep red light poorly, so the cones were ready to respond",
+        "c": "Rod pigment absorbs deep red light strongly, so it was renewed during the exposure",
+        "d": "Rod pigment absorbs deep red light poorly, so most of it stayed ready to respond"
+      },
+      "key": "d",
+      "hint": "What has to happen to a pigment molecule before it stops responding for a while?",
+      "explanation": "A pigment that absorbs light is bleached and can't respond again until its retinal is restored. Rods absorb deep red light only weakly, so little of their pigment was bleached and they could detect the spot almost from the start. Cones do respond to red, which is why the light was still useful for seeing. The two lights were set to look equally bright, so dimness isn't the reason.",
+      "sources": [
+        "os_ap_14_1",
+        "os_bio_36_5"
+      ]
+    },
+    {
+      "id": "ps.p.night_watch_light.q4",
+      "topic": "vision",
+      "subtopic": "Rods and cones",
+      "needs_passage": true,
+      "prompt": "Which discovery would most weaken the conclusion that the color of the cabin light caused the difference between groups?",
+      "options": {
+        "a": "The red-light group and the white-light group had both been tested with a spot of the same blue-green color",
+        "b": "The red-light group had waited in a dim hallway beforehand, and the white-light group on a sunny deck",
+        "c": "The white-light group had been tested at two positions, and the red-light group at the side only",
+        "d": "The white-light group had called the spot blue-green at first, and had called it gray later on"
+      },
+      "key": "b",
+      "hint": "Look for something besides the cabin light that differed between the groups and could change the rods.",
+      "explanation": "Bright sun bleaches rod pigment, and a dim hallway lets it recover. If the groups had come from such different places, they would have entered the cabins with different amounts of working pigment, and the cabin light might not be the cause. The center test was an extra measurement and doesn't affect the comparison of the two side curves. Using one test spot for both groups makes the comparison fairer.",
+      "sources": [
+        "os_psy_2_3",
+        "os_ap_14_1"
+      ]
+    }
+  ]
+}
