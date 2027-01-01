@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.cell_theory",
+  "category": "2B",
+  "topic": "cell_theory",
+  "title": "What does cell theory claim, and could you check it?",
+  "minutes": 9,
+  "goal": "State the three claims of the cell theory, and work out what is hiding a cell or its parts from view.",
+  "mix_up": "Thinking that turning up the magnification is the cure for anything you can't see through a microscope.",
+  "conventions": [
+    "“Resolving distance” here is the smallest gap at which two points still look separate. A smaller number is better.",
+    "Most of this lesson is about the microscope, because the evidence for the cell theory came from it."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_4_1",
+      "title": "Biology 2e, 4.1 Studying Cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+    },
+    {
+      "id": "lt_light",
+      "title": "Microbiology, 2.1: The Properties of Light (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(OpenStax)/02%3A_How_We_See_the_Invisible_World/2.01%3A_The_Properties_of_Light"
+    },
+    {
+      "id": "lt_instruments",
+      "title": "Microbiology, 2.3: Instruments of Microscopy (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(OpenStax)/02%3A_How_We_See_the_Invisible_World/2.03%3A_Instruments_of_Microscopy"
+    },
+    {
+      "id": "wp_resolution",
+      "title": "Optical resolution (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Optical_resolution"
+    },
+    {
+      "id": "wp_microscope",
+      "title": "Optical microscope (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Optical_microscope"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.cell_theory.claim.theory",
+      "text": "The cell theory: living things are made of one or more cells, cells are the basic units of life, and every new cell comes from a cell that was already there.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "lesson.cell_theory.claim.two_numbers",
+      "text": "Magnification is how much an object is enlarged. Resolving power is how well two neighboring points can be told apart.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "lesson.cell_theory.claim.wavelength",
+      "text": "Shorter wavelengths resolve smaller details. Resolution also depends on the lens.",
+      "sources": [
+        "lt_light",
+        "wp_resolution"
+      ]
+    },
+    {
+      "id": "lesson.cell_theory.claim.light_limit",
+      "text": "A typical light microscope resolves about 200 nm, or 0.2 µm.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "lesson.cell_theory.claim.electrons",
+      "text": "Electrons have much shorter wavelengths than light, so electron microscopes resolve more. The sample has to be dead.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "lesson.cell_theory.claim.transparent",
+      "text": "Most single cells are transparent, so their parts are hard to see without added contrast.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "lesson.cell_theory.claim.phase",
+      "text": "A phase-contrast microscope adds contrast without a stain, so it suits living cells.",
+      "sources": [
+        "lt_instruments",
+        "wp_microscope"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "data",
+      "title": "What the theory claims",
+      "teach": [
+        "Microscopes led to the cell theory. It makes three claims. Every living thing is made of one or more cells. Life's basic unit is the cell: nothing smaller is alive by itself. And each new cell comes only from a cell that already exists.",
+        "Each claim can be tested, but only if you can see the evidence. To test the third, it isn't enough to show that new cells appeared. You have to show which cells they came from."
+      ],
+      "claims": [
+        "lesson.cell_theory.claim.theory"
+      ],
+      "question": {
+        "id": "lesson.cell_theory.cells_in_the_gap",
+        "scenario": "Every cell in a sheet gets a permanent mark, which passes only to the cells it divides into. A strip of the sheet is then scraped away completely, and fluid fills the gap. Two days later, the gap is full of cells. A film shows that none of the old cells moved into it.",
+        "prompt": "Which result would best show that the new cells came from existing cells in the sheet?",
+        "options": {
+          "a": "The fluid holds the same proteins and lipids as the cells",
+          "b": "The fluid in the gap has no mark in it",
+          "c": "The cells in the gap are as large as the others",
+          "d": "The cells in the gap carry the mark"
+        },
+        "key": "d",
+        "hint": "Where else could these cells have come from? Which result would rule that out?",
+        "replies": {
+          "a": "Not quite. That shows what the fluid is made of. Does it show where the new cells came from?",
+          "b": "Not quite. That tells you about the fluid. What would you need to check in the new cells themselves?",
+          "c": "Not quite. Cells could match in size wherever they came from. What would link them to the sheet?",
+          "d": "Yes. The mark passes only from a cell to the cells it divides into, so marked cells in the gap came from the sheet. Cells that formed from the fluid would have no mark. This is the theory's third claim."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Every point becomes a small blur",
+      "teach": [
+        "Light spreads a little as it passes through a lens. So even a perfect point shows up as a small, fuzzy spot. Two points that lie close together give two spots that overlap, and they look like one.",
+        "How close is too close? That is the microscope's resolving distance. It depends on the lens, and on the wavelength: shorter waves spread less. Electrons have very short waves, so electron microscopes show finer detail, but only in dead samples. Magnification is a separate number. It says how large the picture is, not how sharp."
+      ],
+      "claims": [
+        "lesson.cell_theory.claim.two_numbers",
+        "lesson.cell_theory.claim.wavelength",
+        "lesson.cell_theory.claim.electrons"
+      ],
+      "question": {
+        "id": "lesson.cell_theory.same_size_picture",
+        "prompt": "Two dark granules in a cell are 0.5 µm apart. Microscope 1 has a resolving distance of 0.2 µm, and microscope 2 has one of 1 µm. Both are set to 400×. How will the two pictures differ?",
+        "options": {
+          "a": "Only microscope 1 will show two separate granules",
+          "b": "Only microscope 2 will show two separate granules",
+          "c": "They won't, because both pictures are enlarged 400 times",
+          "d": "The granules will look farther apart in microscope 2"
+        },
+        "key": "a",
+        "hint": "Compare 0.5 µm with each resolving distance, one microscope at a time.",
+        "replies": {
+          "a": "Yes. The gap is wider than 0.2 µm but narrower than 1 µm. So the spots stay apart in microscope 1 and run together in microscope 2. Two pictures of the same size can hold very different amounts of detail.",
+          "b": "Not quite. You may have read the larger number as the better one. What does a resolving distance of 1 µm say about a gap of 0.5 µm?",
+          "c": "Not quite. The pictures will be the same size. But size is only one of the two numbers. Which microscope can keep these granules apart?",
+          "d": "Not quite. Distances in the picture are set by the magnification, and that is the same in both. What is different about these two microscopes?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "What magnification is for",
+      "teach": [
+        "If magnification adds no detail, why have it? Because your eye has a resolving distance too, and it is much worse. The lens may separate two points, but the picture still has to be large enough for you to see the gap.",
+        "So magnify until the smallest gap that the lens can separate is wide enough for your eye. Beyond that, the picture grows but shows nothing new."
+      ],
+      "worked_example": [
+        "A lens has a resolving distance of 0.2 µm. Suppose that your eye can separate two dots 0.1 mm apart. What magnification do you need to see everything the lens can show?",
+        "Use the same units: 0.1 mm = 100 µm.",
+        "The 0.2 µm gap must become 100 µm wide: 100 ÷ 0.2 = 500. So you need about 500×.",
+        "At 100×, the gap would be only 20 µm wide, and you would miss detail that the lens has captured. At 2,000×, you would see a larger picture with the same detail."
+      ],
+      "claims": [
+        "lesson.cell_theory.claim.two_numbers",
+        "lesson.cell_theory.claim.light_limit"
+      ],
+      "question": {
+        "id": "lesson.cell_theory.enough_enlargement",
+        "prompt": "A cheaper lens has a resolving distance of 0.4 µm. The eye still needs 0.1 mm (100 µm). What is the least magnification that shows everything this lens can separate?",
+        "options": {
+          "a": "40×",
+          "b": "250×",
+          "c": "500×",
+          "d": "1,000×"
+        },
+        "key": "b",
+        "hint": "The smallest gap has to grow from 0.4 µm to 100 µm. How many times larger is that?",
+        "replies": {
+          "a": "Not quite. Try it: 0.4 µm enlarged 40 times is 16 µm. Is that wide enough for the eye? Divide 100 by 0.4 again.",
+          "b": "Yes. 100 ÷ 0.4 = 250. The gap is twice as wide as the one in the example, so half the magnification is enough. A poorer lens runs out of useful magnification sooner.",
+          "c": "Not quite. That was the answer for a 0.2 µm gap. It would work here too, but is it the least you need? Is a wider gap harder or easier to make visible?",
+          "d": "Not quite. This may come from doubling the example's result because the resolving distance doubled. But a wider gap needs less enlarging. Work it out from the two distances."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Large enough, but see-through",
+      "teach": [
+        "There is a third way to miss something. Most of a cell is clear. If light passes through a part in the same way as through its surroundings, that part looks just like the background, however large and sharp the picture is.",
+        "What is missing is contrast, a difference in brightness or color. A stain can add it. Some microscopes add it without a stain, so they suit living cells. A phase-contrast microscope turns small differences in how light passes through the cell into light and dark."
+      ],
+      "claims": [
+        "lesson.cell_theory.claim.transparent",
+        "lesson.cell_theory.claim.phase"
+      ],
+      "question": {
+        "id": "lesson.cell_theory.hidden_boundary",
+        "prompt": "Two clear parts of a living cell lie side by side, each 5 µm wide. They let through equal amounts of light, but one slows it more. At 400×, with a resolving distance of 0.2 µm, they look like one part. What would show the boundary?",
+        "options": {
+          "a": "A brighter lamp, with everything else the same",
+          "b": "A larger picture of the same view, at 1,000×",
+          "c": "A lens with a smaller resolving distance, at 400×",
+          "d": "A phase-contrast microscope, at the same 400×"
+        },
+        "key": "d",
+        "hint": "First name the problem: size, resolving distance or contrast? Then find the change that deals with it.",
+        "replies": {
+          "a": "Not quite. More light would brighten both parts equally. What has to differ between them before you can tell them apart?",
+          "b": "Not quite. At 400×, each part is already 2 mm wide in the picture. So it isn't too small. What else can hide it?",
+          "c": "Not quite. That helps when two things lie closer together than the lens can separate. How does 5 µm compare with that limit?",
+          "d": "Yes. The parts are large enough and far above the resolving distance. They match in brightness, so contrast is the problem. Phase contrast turns the difference in how much they slow light into light and dark."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Cell theory: every living thing is made of cells, the cell is life's basic unit, and each new cell comes from another cell.",
+    "Magnification makes the picture larger. Resolving distance says how close two points can be and still look separate.",
+    "Magnify until your eye can use all the detail that the lens has captured. More than that adds nothing.",
+    "Shorter wavelengths resolve closer points. That is the advantage of electrons.",
+    "If something is large but clear, add contrast. Phase contrast does it without a stain."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.cell_theory.claim.wavelength",
+        "lesson.cell_theory.claim.two_numbers"
+      ],
+      "question": {
+        "id": "lesson.cell_theory.red_to_violet",
+        "prompt": "A student photographs a stained cell in red light, then in violet light, which has a shorter wavelength. The lens and the magnification stay the same, and the stain is dark in both. What does the violet light change?",
+        "options": {
+          "a": "The whole cell looks larger than before",
+          "b": "The clear parts of the cell become visible",
+          "c": "Some close points that were separate now merge",
+          "d": "Points can lie closer together and still look separate"
+        },
+        "key": "d",
+        "hint": "Which of the microscope's two numbers depends on wavelength?",
+        "replies": {
+          "a": "Not quite. The size of the picture comes from the magnification. Did that change? Think about what shorter waves do to each fuzzy spot.",
+          "b": "Not quite. Clear parts need contrast. Nothing in the question says that they take up violet light. What does wavelength change for the parts that are already dark?",
+          "c": "Not quite. Do shorter waves spread more or less than longer ones? Think about what that does to each fuzzy spot.",
+          "d": "Yes. Shorter waves spread less, so each point makes a smaller spot, and close spots overlap less. An electron microscope takes the same idea much further."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.cell_theory.claim.transparent",
+        "lesson.cell_theory.claim.light_limit",
+        "lesson.cell_theory.claim.two_numbers"
+      ],
+      "question": {
+        "id": "lesson.cell_theory.jelly_with_no_cells",
+        "scenario": "A student puts a thin slice of a fresh, colorless sea animal under an ordinary light microscope at 400×. No stain is used. Its cells would be about 15 µm wide. The student sees an even, blank field and reports that it has no cells.",
+        "prompt": "Which doubt should be checked first?",
+        "options": {
+          "a": "The cells may lie too close together to separate",
+          "b": "The cells' edges may be too clear to show up",
+          "c": "The cells may be too small to show up at 400×",
+          "d": "The cells may have died while they were being watched"
+        },
+        "key": "b",
+        "hint": "Too small, too close together or too clear? At 400×, how wide would a cell of 15 µm look?",
+        "replies": {
+          "a": "Not quite. Touching cells do lie close. But the centers of cells this wide are 15 µm apart. How does that compare with 0.2 µm?",
+          "b": "Yes. The cells would be large in the picture and far above the resolving distance. But most cells are transparent, and nothing was done to add contrast. Not seeing something isn't evidence that it is absent, until you know that you could have seen it.",
+          "c": "Not quite. A cell 15 µm wide would be 6 mm wide in the picture. Would you miss that because of its size?",
+          "d": "Not quite. Even a dead cell has edges. What could hide the edges of a whole sheet of cells, living or dead?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "2b.cell_theory_points"
+  ]
+}

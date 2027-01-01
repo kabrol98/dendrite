@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.other_senses",
+  "category": "6A",
+  "topic": "other_senses",
+  "title": "Touch and heat cross in different places",
+  "minutes": 9,
+  "goal": "Trace touch and temperature from the skin to the brain, and use what is lost to work out where a pathway is broken.",
+  "mix_up": "Thinking that everything you feel on one side of the body crosses over at the same place. Fine touch and pain take different routes.",
+  "conventions": [
+    "Pain and temperature signals often climb a level or two before they have fully crossed. We leave that out.",
+    "A broader, less exact kind of touch uses the pain and temperature route. Here “touch” means fine touch."
+  ],
+  "sources": [
+    {
+      "id": "os_ap_14_2",
+      "title": "Anatomy and Physiology 2e, 14.2 Central Processing",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+    },
+    {
+      "id": "os_ap_16_4",
+      "title": "Anatomy and Physiology 2e, 16.4 The Sensory and Motor Exams",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-4-the-sensory-and-motor-exams"
+    },
+    {
+      "id": "os_ap_16_2",
+      "title": "Anatomy and Physiology 2e, 16.2 The Mental Status Exam",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-2-the-mental-status-exam"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.other_senses.claim.jobs",
+      "text": "One pathway carries mostly fine touch and body position. Another carries mostly pain and temperature.",
+      "sources": [
+        "os_ap_14_2"
+      ]
+    },
+    {
+      "id": "lesson.other_senses.claim.touch_route",
+      "text": "Fine touch goes up the spinal cord on the side where it came in. It crosses in the medulla, the lowest part of the brainstem.",
+      "sources": [
+        "os_ap_16_4"
+      ]
+    },
+    {
+      "id": "lesson.other_senses.claim.pain_route",
+      "text": "Pain and temperature cross in the spinal cord, close to the level where they come in. They go up on the other side.",
+      "sources": [
+        "os_ap_16_4"
+      ]
+    },
+    {
+      "id": "lesson.other_senses.claim.meet",
+      "text": "After both have crossed, they go to the thalamus and on to the somatosensory cortex, on the side opposite to where the skin was touched.",
+      "sources": [
+        "os_ap_14_2",
+        "os_ap_16_2"
+      ]
+    },
+    {
+      "id": "lesson.other_senses.claim.half_cord",
+      "text": "Damage to one half of the cord leaves pain but not fine touch on the damaged side, below the damage. On the other side it is the reverse.",
+      "sources": [
+        "os_ap_16_4"
+      ]
+    },
+    {
+      "id": "lesson.other_senses.claim.apart",
+      "text": "In the cord the two pathways lie in different places. Fine touch is at the back, in the dorsal columns. Pain and temperature go up in the column at the side.",
+      "sources": [
+        "os_ap_16_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two routes up",
+      "teach": [
+        "Pick up a warm spoon with your right hand. You feel its edges, and you feel its warmth. These two messages end up in the same side of your brain, the left. But they don't cross over at the same place.",
+        "Warmth, cold and pain cross in the spinal cord, close to where they come in. Fine touch goes straight up on its own side and crosses later, in the brainstem. Your sense of where your limbs are takes the same route as fine touch."
+      ],
+      "claims": [
+        "lesson.other_senses.claim.jobs",
+        "lesson.other_senses.claim.touch_route",
+        "lesson.other_senses.claim.pain_route"
+      ],
+      "question": {
+        "id": "lesson.other_senses.signals_in_the_neck",
+        "prompt": "You step on a cold, rough stone with your right foot. Both messages are now passing through the spinal cord in your neck. Which side is each one on?",
+        "options": {
+          "a": "Cold is on the left side, and rough is on the right",
+          "b": "Both are on the right side",
+          "c": "Cold is on the right side, and rough is on the left",
+          "d": "Both are on the left side"
+        },
+        "key": "a",
+        "hint": "The neck is above where the foot's signals come in, and below the brainstem. Which message has already passed its crossing point?",
+        "replies": {
+          "a": "Yes. Cold crossed low in the cord, close to where signals from the foot come in. Rough is fine touch, so it is still on its own side until the brainstem.",
+          "b": "Not quite. This would be so if nothing crossed in the cord. Does either of the two cross there?",
+          "c": "Not quite. Each message starts on the right, the side of the foot. Which of the two crosses early, in the cord, and which one crosses later?",
+          "d": "Not quite. Both will be on the left by the time they reach the top of the brainstem. In the neck, has the rough feeling crossed yet?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Follow the break",
+      "teach": [
+        "To predict what a break does, take one message at a time. Ask whether its path goes through the damaged spot. Signals that come in above the spot never pass through it.",
+        "Remember the crossing points. Below its crossing, a message is on the same side as the skin it came from. Above its crossing, it is on the other side."
+      ],
+      "worked_example": [
+        "The right half of the cord is cut through in the middle of the back. What happens to feeling in the legs?",
+        "Fine touch from the right leg goes up on the right. It meets the damage, so it is lost.",
+        "Heat from the right leg has crossed to the left. It gets past.",
+        "Fine touch from the left leg goes up on the left. It gets past.",
+        "Heat from the left leg has crossed to the right. It is lost."
+      ],
+      "claims": [
+        "lesson.other_senses.claim.touch_route",
+        "lesson.other_senses.claim.pain_route",
+        "lesson.other_senses.claim.half_cord",
+        "lesson.other_senses.claim.meet"
+      ],
+      "question": {
+        "id": "lesson.other_senses.left_thalamus",
+        "prompt": "Both pathways stop at the thalamus, in the middle of the brain, on the way to the cortex. Suppose the left thalamus can't pass on any of these signals. What is lost?",
+        "options": {
+          "a": "Fine touch and heat, both on the right of the body",
+          "b": "Fine touch on the right of the body, and heat on the left",
+          "c": "Fine touch on the left of the body, and heat on the right",
+          "d": "Fine touch and heat, both on the left of the body"
+        },
+        "key": "a",
+        "hint": "Is the thalamus above or below each of the two crossing points?",
+        "replies": {
+          "a": "Yes. Both messages have crossed by now, so the left thalamus gets both from the right side. Here it passes on neither, so the two are lost together.",
+          "b": "Not quite. Take heat from the left foot. It crosses in the cord. Which thalamus does it reach?",
+          "c": "Not quite. This pattern comes from damage in the cord, where only one of the two has crossed. Is the thalamus below or above the crossings?",
+          "d": "Not quite. Signals from the left side of the body do cross over. By the time they reach the thalamus, which side are they on?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Where is the damage?",
+      "teach": [
+        "Now work the other way. Look at what was lost and find a spot that explains all of it. Two clues help. Are the two kinds of feeling lost on the same side of the body, or on opposite sides? And how high up does the loss start?"
+      ],
+      "claims": [
+        "lesson.other_senses.claim.half_cord",
+        "lesson.other_senses.claim.touch_route",
+        "lesson.other_senses.claim.pain_route"
+      ],
+      "question": {
+        "id": "lesson.other_senses.read_the_exam",
+        "scenario": "A volunteer has one old injury. It cuts through a whole half of the cord, or stops all of these signals in one side of the brain. With eyes closed, they are tested with two blunt points held close together, and with a warm rod.",
+        "table": {
+          "columns": [
+            "Where",
+            "Feels two separate points",
+            "Feels the warmth"
+          ],
+          "rows": [
+            [
+              "Left arm",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Right arm",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Left leg",
+              "No",
+              "Yes"
+            ],
+            [
+              "Right leg",
+              "Yes",
+              "No"
+            ]
+          ]
+        },
+        "prompt": "One damaged area explains all of these results. Where is it?",
+        "options": {
+          "a": "In the right half of the cord, between the arm and leg levels",
+          "b": "In the right side of the brain, above where both of them cross",
+          "c": "In the left half of the cord, in the neck above the arm levels",
+          "d": "In the left half of the cord, between the arm and leg levels"
+        },
+        "key": "d",
+        "hint": "Start with the lost fine touch. It stays on its own side in the cord, so it gives you the side of the damage.",
+        "replies": {
+          "a": "Not quite. Test this with fine touch from the left leg. Which side of the cord does it go up? Would it meet this damage?",
+          "b": "Not quite. Up there, both kinds of feeling come from the same side of the body. Is that what the table shows?",
+          "c": "Not quite. Test this with the arms. Their signals would have to pass this spot on the way up. Were the arms affected?",
+          "d": "Yes. Fine touch from the left leg goes up on the left and heat from the right leg crosses to the left, so both meet the damage. Signals from the arms come in higher up and miss it."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "When only one message is missing",
+      "teach": [
+        "The two pathways also lie in different parts of the cord. Fine touch goes up at the back of the cord. Pain and temperature go up farther forward, at the side. So a small injury can stop one and spare the other.",
+        "To find the smallest break that fits, first name the pathway that fails. Then decide which side it runs on at that height."
+      ],
+      "claims": [
+        "lesson.other_senses.claim.jobs",
+        "lesson.other_senses.claim.apart",
+        "lesson.other_senses.claim.pain_route",
+        "lesson.other_senses.claim.touch_route"
+      ],
+      "question": {
+        "id": "lesson.other_senses.bath_water",
+        "prompt": "In the bath, a person feels the texture of a washcloth on both legs. But they can't tell with the right leg that the water is hot. Which damage in the spinal cord, at chest level, could explain this?",
+        "options": {
+          "a": "Damage to the temperature pathway on the right side",
+          "b": "Damage to the temperature pathway on the left side",
+          "c": "Damage to the fine touch pathway on the right side",
+          "d": "Damage to the fine touch pathway on the left side"
+        },
+        "key": "b",
+        "hint": "Name the feeling that is missing. Then ask where its signals are after they have crossed.",
+        "replies": {
+          "a": "Not quite. Follow heat from the right leg. By this height in the cord, has it crossed? So which side is it on?",
+          "b": "Yes. Heat from the right leg crosses soon after it comes in, and then goes up on the left. The fine touch pathway is in another part of the cord, so it can be spared.",
+          "c": "Not quite. Fine touch from the right leg does go up on the right. Is fine touch what they have lost?",
+          "d": "Not quite. Which kind of feeling is missing in this person? Does this pathway carry it?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Fine touch and body position go up on their own side and cross in the brainstem.",
+    "Pain and temperature cross in the spinal cord, close to where they come in.",
+    "For damage on one side: lost on opposite sides means between the two crossings, usually in the cord. Both lost on the same side means above both crossings.",
+    "Signals that come in above the damage are spared."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.other_senses.claim.touch_route",
+        "lesson.other_senses.claim.pain_route",
+        "lesson.other_senses.claim.half_cord"
+      ],
+      "question": {
+        "id": "lesson.other_senses.coin_in_the_hand",
+        "prompt": "The left half of someone's spinal cord is cut through high in the neck, above where signals from the arms come in. With eyes closed, they are handed a hot coin in the left hand. What do they notice?",
+        "options": {
+          "a": "Both the edges of the coin and its heat",
+          "b": "The edges of the coin, but not its heat",
+          "c": "Neither the edges of the coin nor its heat",
+          "d": "The heat of the coin, but not its edges"
+        },
+        "key": "d",
+        "hint": "There are two messages from one hand. Which one is still on the left when it reaches the upper neck?",
+        "replies": {
+          "a": "Not quite. Signals from the hand come in below this damage. Does either of them go up on the left?",
+          "b": "Not quite. Follow the edges first. They are fine touch from the left hand. Which side of the cord do they go up?",
+          "c": "Not quite. One of these messages leaves the left side of the cord before it reaches the damage. Which one?",
+          "d": "Yes. Heat crosses to the right side and gets past the damage. The fine touch that gives the shape of the coin goes up on the left and is stopped."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.other_senses.claim.jobs",
+        "lesson.other_senses.claim.touch_route",
+        "lesson.other_senses.claim.pain_route"
+      ],
+      "question": {
+        "id": "lesson.other_senses.stimulate_the_cord",
+        "prompt": "During an operation, a small current is applied to the left side of an awake person's spinal cord, in the neck. It activates fine touch axons and temperature axons that come from the legs. Where should the person feel something?",
+        "options": {
+          "a": "Touch and warmth or cold, both felt only in the right leg",
+          "b": "Touch in the left leg, and warmth or cold in the right leg",
+          "c": "Touch in the right leg, and warmth or cold in the left leg",
+          "d": "Touch and warmth or cold, both felt only in the left leg"
+        },
+        "key": "b",
+        "hint": "For each kind of axon on the left side of the neck, ask which leg it came from.",
+        "replies": {
+          "a": "Not quite. This would be right in the brain, above both crossings. Where is the current applied?",
+          "b": "Yes. Activating an axon feels as if its usual skin had been stimulated. On the left side of the neck, the touch axons come from the left leg and the temperature axons from the right leg.",
+          "c": "Not quite. Take one kind of axon at a time. Which of them goes up on its own side, and which one has crossed before it reaches the neck?",
+          "d": "Not quite. That is right for one of them. Has the other one already crossed when it reaches the neck?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "6a.pain_vs_touch_crossing",
+    "6a.pain_receptor_name",
+    "6a.limb_position_sense",
+    "6a.savory_taste"
+  ]
+}

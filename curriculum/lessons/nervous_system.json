@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.nervous_system",
+  "category": "3A",
+  "topic": "nervous_system",
+  "title": "Does “fight or flight” speed everything up?",
+  "minutes": 10,
+  "goal": "Predict what an organ does when either division of the autonomic nervous system becomes more or less active.",
+  "mix_up": "Thinking that sympathetic signals speed every organ up and parasympathetic signals calm every organ down.",
+  "conventions": [
+    "Blood vessels in the sex organs do get parasympathetic fibers, and those in skeletal muscle follow different rules. This lesson leaves both out."
+  ],
+  "sources": [
+    {
+      "id": "os_ap_15_2",
+      "title": "Anatomy and Physiology 2e, 15.2 Autonomic Reflexes and Homeostasis",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-2-autonomic-reflexes-and-homeostasis"
+    },
+    {
+      "id": "os_ap_15_1",
+      "title": "Anatomy and Physiology 2e, 15.1 Divisions of the Autonomic Nervous System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system"
+    },
+    {
+      "id": "os_ap_23_1",
+      "title": "Anatomy and Physiology 2e, 23.1 Overview of the Digestive System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system"
+    },
+    {
+      "id": "os_ap_15_4",
+      "title": "Anatomy and Physiology 2e, 15.4 Drugs that Affect the Autonomic System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-4-drugs-that-affect-the-autonomic-system"
+    },
+    {
+      "id": "os_ap_25_7",
+      "title": "Anatomy and Physiology 2e, 25.7 Regulation of Renal Blood Flow",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-7-regulation-of-renal-blood-flow"
+    },
+    {
+      "id": "os_ap_25_2",
+      "title": "Anatomy and Physiology 2e, 25.2 Gross Anatomy of Urine Transport",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.nervous_system.claim.two_jobs",
+      "text": "Sympathetic activity prepares the body for effort and parasympathetic activity suits rest and digestion. Both act on the heart, smooth muscle and glands.",
+      "sources": [
+        "os_ap_15_2",
+        "os_ap_15_1"
+      ]
+    },
+    {
+      "id": "lesson.nervous_system.claim.gut",
+      "text": "Sympathetic activation slows movement in the gut, and parasympathetic activation increases it.",
+      "sources": [
+        "os_ap_23_1"
+      ]
+    },
+    {
+      "id": "lesson.nervous_system.claim.messengers",
+      "text": "Most sympathetic fibers release norepinephrine onto the organ. Parasympathetic fibers release acetylcholine, which binds muscarinic receptors there.",
+      "sources": [
+        "os_ap_15_2",
+        "os_ap_15_1"
+      ]
+    },
+    {
+      "id": "lesson.nervous_system.claim.receptor",
+      "text": "The effect of a messenger depends on the receptor it binds, not on the messenger alone.",
+      "sources": [
+        "os_ap_15_4"
+      ]
+    },
+    {
+      "id": "lesson.nervous_system.claim.sweat",
+      "text": "Sympathetic fibers to sweat glands release acetylcholine, which acts on muscarinic receptors. Sweat glands get no parasympathetic input.",
+      "sources": [
+        "os_ap_15_2"
+      ]
+    },
+    {
+      "id": "lesson.nervous_system.claim.heart",
+      "text": "Without parasympathetic input the heart would beat about 100 times a minute. Parasympathetic signals hold the resting rate below that, and sympathetic signals raise it.",
+      "sources": [
+        "os_ap_15_2"
+      ]
+    },
+    {
+      "id": "lesson.nervous_system.claim.intrinsic",
+      "text": "Heart muscle makes its own action potentials. Autonomic signals change its pace but do not cause the beat.",
+      "sources": [
+        "os_ap_15_4"
+      ]
+    },
+    {
+      "id": "lesson.nervous_system.claim.vessels",
+      "text": "Most blood vessels get no significant parasympathetic input. Norepinephrine from sympathetic fibers narrows many of them, and less sympathetic activity lets them widen.",
+      "sources": [
+        "os_ap_15_2",
+        "os_ap_25_7"
+      ]
+    },
+    {
+      "id": "lesson.nervous_system.claim.pupil",
+      "text": "Sympathetic signals widen the pupil and parasympathetic signals narrow it.",
+      "sources": [
+        "os_ap_15_2"
+      ]
+    },
+    {
+      "id": "lesson.nervous_system.claim.bladder",
+      "text": "Parasympathetic signals make the muscle in the bladder wall contract, and sympathetic signals suppress that contraction.",
+      "sources": [
+        "os_ap_25_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Getting ready means turning some things down",
+      "teach": [
+        "The autonomic nervous system controls the heart, the glands and the smooth muscle in the walls of organs. It has two divisions. Sympathetic signals prepare the body for effort. Parasympathetic signals are stronger when the body is at rest.",
+        "Hard effort uses a lot of oxygen, and blood carries it. Blood that goes to one place can't go to another. So sympathetic signals make some organs work harder, and make others, whose jobs can wait, work less."
+      ],
+      "claims": [
+        "lesson.nervous_system.claim.two_jobs",
+        "lesson.nervous_system.claim.gut",
+        "lesson.nervous_system.claim.pupil"
+      ],
+      "question": {
+        "id": "lesson.nervous_system.slip_on_the_rock",
+        "prompt": "A climber's foot slips, and the rope catches them. In the next few seconds, which of these most likely becomes less active?",
+        "options": {
+          "a": "The sweat glands in the palms of the hands",
+          "b": "The cells that set the pace of the heart",
+          "c": "The muscle that pulls the pupils wide open",
+          "d": "The muscle that pushes food along the gut"
+        },
+        "key": "d",
+        "hint": "For each one, ask whether it helps someone who may have to move hard in the next minute.",
+        "replies": {
+          "a": "Not quite. Sweat glands become more active. A scare can make the palms sweat even before any hard work starts. Which of these jobs can wait?",
+          "b": "Not quite. These cells speed up. Muscles that may have to work need more blood each minute. Which of these jobs could wait until the climb is over?",
+          "c": "Not quite. This muscle contracts more, which lets in more light. Being able to see well helps during a climb. Which job here has nothing to do with the climb?",
+          "d": "Yes. Digestion can wait, so sympathetic signals slow the gut. The other three become more active. One division can speed some organs up and slow others at the same time."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The receptor decides the effect",
+      "teach": [
+        "How can one division do opposite things? Its fibers release a messenger onto each organ. For most sympathetic fibers it is norepinephrine. For parasympathetic fibers it is acetylcholine, which binds to muscarinic receptors on the organ.",
+        "The messenger is only a molecule that fits a receptor. What happens next depends on which receptor a cell has, and on what that receptor does inside the cell. So “sympathetic” tells you where the signal came from. It doesn't tell you what the organ will do."
+      ],
+      "claims": [
+        "lesson.nervous_system.claim.messengers",
+        "lesson.nervous_system.claim.receptor",
+        "lesson.nervous_system.claim.sweat"
+      ],
+      "question": {
+        "id": "lesson.nervous_system.sweat_gland_surprise",
+        "prompt": "Sweat glands get sympathetic fibers and no parasympathetic ones. A drug that blocks muscarinic receptors, and no others, stops sweating. What does this show?",
+        "options": {
+          "a": "Sweat glands make sweat without a signal from any nerve",
+          "b": "The drug stops sympathetic fibers from firing",
+          "c": "Sympathetic fibers to sweat glands release norepinephrine",
+          "d": "Sympathetic fibers to sweat glands release acetylcholine"
+        },
+        "key": "d",
+        "hint": "Which messenger normally binds to the blocked receptor? Which fibers are there to release it?",
+        "replies": {
+          "a": "Not quite. If that were so, blocking a receptor for a nerve's messenger shouldn't stop the sweat. What does a muscarinic receptor normally wait for?",
+          "b": "Not quite. The drug acts on muscarinic receptors only, and here those are on the gland. So the fibers can still fire. What must they be releasing?",
+          "c": "Not quite. That is the usual rule for sympathetic fibers. But this drug doesn't touch the receptors for norepinephrine. What normally binds to the receptors that it does block?",
+          "d": "Yes. Muscarinic receptors respond to acetylcholine, and the only fibers there are sympathetic. So these fibers must release it. They are an exception to the usual rule, which is why it helps to ask about the receptor and not just the division."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "The heart gets both signals at once",
+      "teach": [
+        "The cells that set the heart's pace fire by themselves. With no nerve signals, they would make the heart beat about 100 times a minute. At rest both divisions send some signals all the time, but the parasympathetic ones have the larger effect. So the resting rate is lower than 100.",
+        "This means that there are two ways to speed a heart up. It can get more sympathetic signals, or fewer parasympathetic ones."
+      ],
+      "worked_example": [
+        "At rest, someone's heart beats 68 times a minute. A drug blocks only its receptors for norepinephrine. What happens to the rate?",
+        "Without nerves the rate would be about 100. It is 68, so the parasympathetic effect is the larger one.",
+        "The drug takes away the sympathetic effect, which was small at rest. So the rate may fall a little.",
+        "The parasympathetic effect is still there, so the rate stays well below 100."
+      ],
+      "claims": [
+        "lesson.nervous_system.claim.heart",
+        "lesson.nervous_system.claim.intrinsic",
+        "lesson.nervous_system.claim.messengers"
+      ],
+      "question": {
+        "id": "lesson.nervous_system.brake_released",
+        "prompt": "Someone else rests at 60 beats a minute. A drug blocks only the muscarinic receptors in their heart, and sympathetic signals stay as they were. What happens to their heart rate?",
+        "options": {
+          "a": "It rises to about 100 or a little more",
+          "b": "It stays at 60, because sympathetic signals haven't changed",
+          "c": "It falls, because acetylcholine is what makes the heart beat",
+          "d": "It rises to about 70, which is a normal resting rate"
+        },
+        "key": "a",
+        "hint": "What pace does the heart set without nerves? Which signal was holding it below that?",
+        "replies": {
+          "a": "Yes. Parasympathetic signals were holding the rate down, and now the heart can't respond to them. It returns to its own pace, and the sympathetic signals that remain may add a little. The rate rose although no nerve sent more signals.",
+          "b": "Not quite. Sympathetic signals are only one of two influences. What was the other one doing to the rate before the drug?",
+          "c": "Not quite. The heart makes its own beat. Acetylcholine only changes the pace. In which direction does it change it?",
+          "d": "Not quite. A normal resting rate is what you get with parasympathetic signals still acting. What pace does the heart keep without them?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "When an organ gets only one kind of signal",
+      "teach": [
+        "Many organs get fibers from both divisions, as the heart does. Most blood vessels don't. They get sympathetic fibers and almost no parasympathetic ones.",
+        "Norepinephrine makes the smooth muscle around many of these vessels contract, so the vessel gets narrower. That explains how nerves can narrow a vessel. The measurements below show how they can also widen one."
+      ],
+      "claims": [
+        "lesson.nervous_system.claim.vessels"
+      ],
+      "question": {
+        "id": "lesson.nervous_system.one_wire_artery",
+        "scenario": "A small artery in the gut wall gets only sympathetic fibers. Researchers set how often the fibers fire and measure its width. Nothing else changes.",
+        "table": {
+          "columns": [
+            "Signals per second",
+            "Width of the artery"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.50 mm"
+            ],
+            [
+              "1",
+              "0.40 mm"
+            ],
+            [
+              "2",
+              "0.30 mm"
+            ],
+            [
+              "8",
+              "0.15 mm"
+            ]
+          ]
+        },
+        "prompt": "In the resting animal, this artery is 0.30 mm wide. How could nerves make it 0.40 mm wide?",
+        "options": {
+          "a": "They couldn't, because nerves only narrow it",
+          "b": "By sending it more sympathetic signals",
+          "c": "By sending it fewer sympathetic signals",
+          "d": "By sending it parasympathetic signals"
+        },
+        "key": "c",
+        "hint": "Find the resting width in the table. What is different in the row where the artery is 0.40 mm wide?",
+        "replies": {
+          "a": "Not quite. Each signal does act to narrow it. But look at the first two rows. Why is the artery wider there than it is at rest?",
+          "b": "Not quite. Follow the table down. As the fibers fire more often, does the artery get wider or narrower?",
+          "c": "Yes. At rest the fibers fire twice a second, which keeps the muscle partly contracted. At one signal a second, it contracts less and the artery widens. A signal that is always on can be turned down as well as up.",
+          "d": "Not quite. Check which fibers reach this artery. Could the signal in this option get there?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Check a second organ",
+      "teach": [
+        "A faster heart could mean more sympathetic signals or fewer parasympathetic ones. So one organ alone may not tell you which division has changed.",
+        "To find out, pick a second organ for which the two explanations predict different things. Sympathetic signals widen the pupils and slow the gut. Parasympathetic signals do the opposite. For each explanation, ask which fibers reach the organ and which receptor they use."
+      ],
+      "claims": [
+        "lesson.nervous_system.claim.sweat",
+        "lesson.nervous_system.claim.heart",
+        "lesson.nervous_system.claim.gut",
+        "lesson.nervous_system.claim.pupil"
+      ],
+      "question": {
+        "id": "lesson.nervous_system.two_drugs_one_pulse",
+        "scenario": "Two volunteers rest in a warm room. Each takes a different drug, and both their heart rates rise to 110. Drug 1 makes sympathetic fibers all over the body fire more. Drug 2 blocks muscarinic receptors all over the body.",
+        "prompt": "Which measurement would best tell the two drugs apart?",
+        "options": {
+          "a": "How wide the pupils are",
+          "b": "How fast the heart beats",
+          "c": "How fast the gut moves food",
+          "d": "How much sweat the skin makes"
+        },
+        "key": "d",
+        "hint": "Take each organ in turn and write up or down for drug 1, then for drug 2.",
+        "replies": {
+          "a": "Not quite. Work it out for each drug. Sympathetic signals widen the pupils, and parasympathetic signals narrow them. Do the two drugs push the pupils in different directions?",
+          "b": "Not quite. The scenario says that both drugs raise the heart rate to the same value. Look for something that one drug raises and the other lowers.",
+          "c": "Not quite. Work it out for each drug. More sympathetic signals slow the gut. What does losing the parasympathetic signals do to it?",
+          "d": "Yes. Drug 1 makes the fibers to the sweat glands fire more, so sweating goes up. Drug 2 blocks the receptors that sweat glands use, so sweating goes down. Both drugs widen the pupils and slow the gut, so those can't separate them."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Sympathetic and parasympathetic don't mean up and down. Each division raises the activity of some organs and lowers that of others.",
+    "The effect depends on the receptor that the messenger binds to.",
+    "Many organs get some signal even at rest. So an organ can change because one signal grows or because the other fades.",
+    "Most blood vessels get only sympathetic fibers. Fewer signals let them widen.",
+    "If one organ doesn't show which division changed, check another."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.nervous_system.claim.bladder",
+        "lesson.nervous_system.claim.messengers"
+      ],
+      "question": {
+        "id": "lesson.nervous_system.full_bladder",
+        "scenario": "The bladder empties when the smooth muscle in its wall contracts. Parasympathetic signals make this muscle contract. Sympathetic signals quiet it.",
+        "prompt": "A volunteer with a full bladder takes a drug that blocks muscarinic receptors. What is the most likely effect?",
+        "options": {
+          "a": "The bladder empties as usual, because it gets signals from both divisions",
+          "b": "The bladder empties more easily, because nothing is keeping the muscle relaxed",
+          "c": "The bladder is harder to empty, because its muscle contracts less strongly",
+          "d": "The bladder is harder to empty, because its muscle can't stop contracting"
+        },
+        "key": "c",
+        "hint": "Which of the two signals uses muscarinic receptors? What does that signal do to this muscle?",
+        "replies": {
+          "a": "Not quite. Having two kinds of signal doesn't protect it. The two do opposite things here. Which one is lost, and what did it do?",
+          "b": "Not quite. It is the sympathetic signals that quiet this muscle, and the drug doesn't block those. Which signal does the drug take away?",
+          "c": "Yes. Parasympathetic fibers release acetylcholine, and here it makes the muscle contract. With its receptors blocked, the push is weaker. This is an organ that parasympathetic signals make more active.",
+          "d": "Not quite. Check what the drug does to the signal for contraction. After the drug, does the muscle respond to more of that signal or to less?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.nervous_system.claim.heart",
+        "lesson.nervous_system.claim.intrinsic"
+      ],
+      "question": {
+        "id": "lesson.nervous_system.fifty_and_seventy_six",
+        "scenario": "At rest, one person's heart beats 50 times a minute and another's beats 76 times. Both then get drugs that block the heart's receptors for norepinephrine and its muscarinic receptors. Now both hearts beat 102 times a minute.",
+        "prompt": "What best explains why the first person's heart is slower at rest?",
+        "options": {
+          "a": "By itself, the first person's heart keeps a slower pace",
+          "b": "Overall, nerve signals slow the first person's heart by more",
+          "c": "The first person's heart gets more sympathetic signals",
+          "d": "The second person's heart gets no parasympathetic signals"
+        },
+        "key": "b",
+        "hint": "What does the rate after the drugs tell you about each heart on its own?",
+        "replies": {
+          "a": "Not quite. That is a good idea to test, and the drug tests it. What pace does each heart keep once it can't respond to nerves?",
+          "b": "Yes. Without nerve signals the two hearts keep the same pace, so the difference must come from the signals. They lower the first heart's rate by 52 beats and the second's by 26.",
+          "c": "Not quite. On their own, more sympathetic signals would raise the rate. Compare how far each heart is below 102 at rest. Which kind of signal lowers it?",
+          "d": "Not quite. Without them, this heart would beat at about its own pace or faster. Compare 76 with the rate after the drugs."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "3a.postganglionic_transmitters",
+    "3a.autonomic_effects",
+    "3a.preganglionic_transmitter",
+    "3a.parasympathetic_ganglia",
+    "3a.adrenal_medulla_input"
+  ]
+}

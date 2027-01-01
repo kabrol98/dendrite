@@ -14,7 +14,10 @@ line, then the text:
 
 Evidence: {"evidence": [{"item": "1a.x", "section": "made-up-biology:1-2", "quote": "..."}]}
 An item may have several entries, and every one must hold.
-Items: JSON files with a "cards" or "questions" list, such as curriculum/cards/1A.json.
+Items: JSON files with a "cards" or "questions" list, such as curriculum/cards/1A.json, or
+lessons, such as curriculum/lessons/fluids.json. In a lesson, the items are the claims that
+cite an OpenStax page. The library holds only those books, so check_lessons.py asks for two
+other sources when a claim cites none of them.
 
 Keep the library and the evidence out of git. Messages name items and sections but never
 print the quoted text.
@@ -77,9 +80,13 @@ def read_items(files):
     ids = []
     for path in files:
         content = json.loads(Path(path).read_text(encoding="utf-8"))
-        found = [i.get("id") for key in ("cards", "questions") for i in content.get(key, [])]
+        if "steps" in content:
+            books = {s["id"] for s in content["sources"] if s["url"].startswith("https://openstax.org/")}
+            found = [c.get("id") for c in content["claims"] if books & set(c["sources"])]
+        else:
+            found = [i.get("id") for key in ("cards", "questions") for i in content.get(key, [])]
         if not found or not all(map(text, found)):
-            raise ValueError(f"{path}: needs a cards or questions list, with an ID on every item")
+            raise ValueError(f"{path}: needs a cards or questions list, or a lesson, with an ID on every item")
         ids += found
     return ids
 
@@ -155,6 +162,14 @@ def self_test():
         broken("no item ID", entry(item=""))
         # One good quote doesn't excuse a bad one.
         broken("quote not found", entry(), entry(quote="Zorbs are made of old cheese"))
+
+        # A lesson's claims need evidence only when they cite a book that is in the library.
+        (root / "items.json").write_text(json.dumps({
+            "steps": [], "sources": [{"id": "book", "url": "https://openstax.org/books/made"}, {"id": "site", "url": "https://example.org/a"}],
+            "claims": [{"id": "a", "sources": ["book", "site"]}, {"id": "b", "sources": ["site"]}]}))
+        assert problems(entry()) == []
+        broken("item a: no evidence")
+        broken("item b: has evidence but is not", entry(), entry(item="b"))
 
         copy = root / "library/copy.txt"
         copy.write_text(page, encoding="utf-8")

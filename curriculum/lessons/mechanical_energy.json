@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.mechanical_energy",
+  "category": "4A",
+  "topic": "mechanical_energy",
+  "title": "Add up the energy before you judge it",
+  "minutes": 8,
+  "goal": "Track kinetic plus potential energy from place to place, spot where energy leaves or enters, and tell energy from power.",
+  "mix_up": "Watching speed instead of the total: thinking that something speeding up must be gaining energy, or that more energy means more power.",
+  "sources": [
+    {
+      "id": "os_phys_7_4",
+      "title": "College Physics 2e, 7.4 Conservative Forces and Potential Energy",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy"
+    },
+    {
+      "id": "os_phys_7_3",
+      "title": "College Physics 2e, 7.3 Gravitational Potential Energy",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-3-gravitational-potential-energy"
+    },
+    {
+      "id": "os_phys_7_5",
+      "title": "College Physics 2e, 7.5 Nonconservative Forces",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-5-nonconservative-forces"
+    },
+    {
+      "id": "os_phys_7_7",
+      "title": "College Physics 2e, 7.7 Power",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-7-power"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.mechanical_energy.claim.total",
+      "text": "Mechanical energy is kinetic energy plus potential energy. It stays constant when only conservative forces, such as gravity, do work.",
+      "sources": [
+        "os_phys_7_4"
+      ]
+    },
+    {
+      "id": "lesson.mechanical_energy.claim.height",
+      "text": "A change in height h changes gravitational potential energy by mgh, and the zero level can be chosen freely.",
+      "sources": [
+        "os_phys_7_3"
+      ]
+    },
+    {
+      "id": "lesson.mechanical_energy.claim.other_forces",
+      "text": "Mechanical energy changes by exactly the work done by nonconservative forces. Friction usually takes it out, and a motor can put it in.",
+      "sources": [
+        "os_phys_7_5"
+      ]
+    },
+    {
+      "id": "lesson.mechanical_energy.claim.friction",
+      "text": "Friction, including air resistance, turns mechanical energy into thermal energy.",
+      "sources": [
+        "os_phys_7_5"
+      ]
+    },
+    {
+      "id": "lesson.mechanical_energy.claim.power",
+      "text": "Power is work, or energy delivered, divided by the time taken. One watt is one joule per second.",
+      "sources": [
+        "os_phys_7_7"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "One total, two forms",
+      "teach": [
+        "An object has kinetic energy, ½mv², because it moves, and potential energy, mgh, because of its height. Add them, and you get its mechanical energy.",
+        "If only gravity does work, this total stays the same. Whatever one form loses, the other gains. You choose the height that counts as zero, so potential energy can be negative. Kinetic energy can't, because v² is never below zero."
+      ],
+      "claims": [
+        "lesson.mechanical_energy.claim.total",
+        "lesson.mechanical_energy.claim.height"
+      ],
+      "question": {
+        "id": "lesson.mechanical_energy.bead_on_a_wire",
+        "scenario": "A bead slides along a bent wire without friction. Right now it has 5 J of potential energy and 3 J of kinetic energy.",
+        "prompt": "Ahead of it the wire slopes down to the first of four marks, then only rises. At the marks its potential energy would be −2 J, 6 J, 7 J and 9 J, in that order. Which mark can the bead not reach?",
+        "options": {
+          "a": "The third, because it needs more than the 5 J it has now",
+          "b": "The first, because its energy can't be below zero",
+          "c": "The second, because it is higher than where the bead is now",
+          "d": "The fourth, because its kinetic energy would be below zero"
+        },
+        "key": "d",
+        "hint": "Find the bead's total first. What would be left for kinetic energy at each mark?",
+        "replies": {
+          "a": "Not quite. The bead doesn't have only its potential energy to spend. Add up everything it has.",
+          "b": "Not quite. Potential energy is measured from a level that someone chose, so it can be below zero. Which form of energy can't be?",
+          "c": "Not quite. Higher places aren't out of reach, as long as there is kinetic energy to trade. How much does this climb need, and how much is there?",
+          "d": "Yes. The total is 5 + 3 = 8 J, and it stays 8 J. At the fourth mark, kinetic energy would have to be 8 − 9 = −1 J, which is impossible. At the first it would be 8 − (−2) = 10 J."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Energy first, speed last",
+      "teach": [
+        "To find a speed, write the total energy at two places and set them equal. Every term has the mass in it, so the mass cancels. That leaves ½v² + gh with the same value at both places.",
+        "Work with v² all the way through. Half the energy of motion isn't half the speed."
+      ],
+      "worked_example": [
+        "A skateboarder rolls at 6.0 m/s and then goes down a ramp that drops 3.2 m. Ignore friction. How fast are they going at the bottom? (g = 10 m/s²)",
+        "At the top: ½ × 6.0² + 10 × 3.2 = 18 + 32 = 50.",
+        "At the bottom: ½v² + 0 = 50.",
+        "So v² = 100 and v = 10 m/s.",
+        "The 3.2 m drop alone would give 8.0 m/s from rest. You can't add 6.0 and 8.0, because energies add and speeds don't."
+      ],
+      "claims": [
+        "lesson.mechanical_energy.claim.total",
+        "lesson.mechanical_energy.claim.height"
+      ],
+      "question": {
+        "id": "lesson.mechanical_energy.water_jet_rises",
+        "prompt": "A fountain shoots water straight up at 20 m/s. Air resistance can be ignored. How high is the water when its speed has dropped to 10 m/s? (g = 10 m/s²)",
+        "options": {
+          "a": "5 m",
+          "b": "10 m",
+          "c": "15 m",
+          "d": "20 m"
+        },
+        "key": "c",
+        "hint": "Write ½v² + gh at the bottom and at the height you want. Only h is unknown.",
+        "replies": {
+          "a": "Not quite. This is how much farther the water will rise from there. The question asks how far it has come from the bottom.",
+          "b": "Not quite. This is half the top height of 20 m, for half the speed. But is half the kinetic energy gone when the speed has halved?",
+          "c": "Yes. ½ × 20² = ½ × 10² + 10h, so 200 = 50 + 10h, and h = 15 m. At half the speed only a quarter of the kinetic energy is left, so the water has made three quarters of its climb.",
+          "d": "Not quite. At this height the water has stopped for an instant. Here it is still moving at 10 m/s, so some energy hasn't been traded yet."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "When the total changes",
+      "teach": [
+        "Other forces can change the total. Friction takes mechanical energy out and turns it into heat. A motor can put some in.",
+        "To see this, don't look at the speed or the height alone. Each can change while the total stays the same. Add the two forms at each place, and compare the totals."
+      ],
+      "claims": [
+        "lesson.mechanical_energy.claim.other_forces",
+        "lesson.mechanical_energy.claim.friction",
+        "lesson.mechanical_energy.claim.total"
+      ],
+      "question": {
+        "id": "lesson.mechanical_energy.mine_cart",
+        "scenario": "A mine cart rolls along a hilly track. Its energy is found at five places, in the order it passes them.",
+        "table": {
+          "columns": [
+            "Place",
+            "Potential energy",
+            "Kinetic energy"
+          ],
+          "rows": [
+            [
+              "P",
+              "500 J",
+              "0 J"
+            ],
+            [
+              "Q",
+              "200 J",
+              "300 J"
+            ],
+            [
+              "R",
+              "350 J",
+              "150 J"
+            ],
+            [
+              "S",
+              "100 J",
+              "330 J"
+            ],
+            [
+              "T",
+              "250 J",
+              "250 J"
+            ]
+          ]
+        },
+        "prompt": "On which stretch is mechanical energy lost overall?",
+        "options": {
+          "a": "From Q to R, where the cart slows down",
+          "b": "From R to S, where the cart speeds up",
+          "c": "From S to T, where kinetic energy falls by 80 J",
+          "d": "From P to Q, where potential energy falls by 300 J"
+        },
+        "key": "b",
+        "hint": "Add a third column for the total. Between which two places does it drop?",
+        "replies": {
+          "a": "Not quite. The cart slows because it is climbing. Is the lost kinetic energy gone, or is it in the other column?",
+          "b": "Yes. The total goes from 500 J at R to 430 J at S, so 70 J of mechanical energy is gone. The cart still gains speed: it loses 250 J of potential energy and gains 180 J of kinetic energy. The table doesn't say what took the rest. Friction is the usual suspect.",
+          "c": "Not quite. Kinetic energy does fall here. Add the potential energy at both ends before you decide which way the total went.",
+          "d": "Not quite. Potential energy does fall. But where did it go? Look at the other column over the same stretch."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "How much, and how fast",
+      "teach": [
+        "Energy tells you how much was delivered. Power tells you how fast: power = energy ÷ time. One watt is one joule each second.",
+        "For a steady lift, the energy delivered is weight × height. Power alone doesn't tell you the size of a job, and the size of a job doesn't tell you the power. With the right gears, a weak motor can lift a heavy load. It just takes longer."
+      ],
+      "claims": [
+        "lesson.mechanical_energy.claim.power",
+        "lesson.mechanical_energy.claim.height"
+      ],
+      "question": {
+        "id": "lesson.mechanical_energy.two_pulleys",
+        "prompt": "Kim uses a pulley to raise 200 N of bricks by 3.0 m in 4.0 s. Lou raises 300 N of bricks by 3.0 m in 9.0 s. Both lift at a steady speed. Who gives the bricks more energy, and who delivers it with more power?",
+        "options": {
+          "a": "Kim does both, because the bricks go up in less time",
+          "b": "Kim gives more energy, and Lou delivers it with more power",
+          "c": "Lou gives more energy, and Kim delivers it with more power",
+          "d": "Lou does both, because more bricks go up"
+        },
+        "key": "c",
+        "hint": "Take the two questions one at a time. Which one doesn't need the times?",
+        "replies": {
+          "a": "Not quite. This lets the time settle both questions. Write down how to work out each quantity. Does the time appear in both?",
+          "b": "Not quite. Energy is the whole amount, and power is the amount per second. Work out the energy for each person before you use the times.",
+          "c": "Yes. Lou gives 300 × 3.0 = 900 J and Kim gives 600 J. But Kim's 600 ÷ 4.0 = 150 W beats Lou's 900 ÷ 9.0 = 100 W. The bigger job was done more slowly.",
+          "d": "Not quite. This lets the weight settle both questions. Write down how to work out each quantity. What else do you need besides weight and height?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Mechanical energy = kinetic + potential. If only gravity does work, the total stays the same.",
+    "Use the total to find v², and take the square root last. Speeds don't add, and half the speed is a quarter of the kinetic energy.",
+    "If the total drops, something took energy out, often friction. That can happen even while the object speeds up.",
+    "Energy is how much. Power is how much per second."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.mechanical_energy.claim.total",
+        "lesson.mechanical_energy.claim.friction",
+        "lesson.mechanical_energy.claim.other_forces"
+      ],
+      "question": {
+        "id": "lesson.mechanical_energy.drifting_seed",
+        "prompt": "A seed with a tuft of fine hairs drifts straight down through still air at a steady speed. What is happening to its mechanical energy?",
+        "options": {
+          "a": "It falls, because the seed's height is dropping",
+          "b": "It stays the same, because the speed is steady",
+          "c": "It rises, because gravity does work on the seed",
+          "d": "It stays the same, because potential energy turns into kinetic energy"
+        },
+        "key": "a",
+        "hint": "Look at each form in turn. Is it going up, going down or staying the same?",
+        "replies": {
+          "a": "Yes. Kinetic energy stays the same and potential energy falls, so the total falls. The lost energy warms the air and the seed slightly, through air resistance. If nothing took energy out, the seed would speed up.",
+          "b": "Not quite. Steady speed fixes one of the two forms. What is happening to the other one?",
+          "c": "Not quite. Gravity does do work on it. But that work comes out of its potential energy. And what does the air do?",
+          "d": "Not quite. That would happen in a fall without air. But then the seed would be speeding up. Is it?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.mechanical_energy.claim.power",
+        "lesson.mechanical_energy.claim.height"
+      ],
+      "question": {
+        "id": "lesson.mechanical_energy.same_motor_heavier_load",
+        "prompt": "A hoist raises a load from the ground to a roof at a steady speed. The next load weighs twice as much and makes the same trip, also at a steady speed. The hoist delivers the same useful power both times. How does the second lift compare with the first?",
+        "options": {
+          "a": "It gives the load the same energy, in twice the time",
+          "b": "It gives the load twice the energy, in twice the time",
+          "c": "It gives the load the same energy, in the same time",
+          "d": "It gives the load twice the energy, in the same time"
+        },
+        "key": "b",
+        "hint": "Find the energy from the weight and the height. Then use the power to find the time.",
+        "replies": {
+          "a": "Not quite. Check whether the two halves fit together. At the same power, can a longer lift deliver the same energy?",
+          "b": "Yes. Twice the weight to the same height takes twice the energy. At the same number of joules each second, that takes twice as long, so the load rises at half the speed.",
+          "c": "Not quite. The same power means the same number of joules each second. Does a load twice as heavy need the same number in total?",
+          "d": "Not quite. Check whether the two halves fit together. To deliver twice as much in the same time, what would the power have to be?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4a.mechanical_energy_conserved",
+    "4a.kinetic_energy_scaling",
+    "4a.work_from_power"
+  ]
+}

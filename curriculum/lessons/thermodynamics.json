@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.thermodynamics",
+  "category": "5E",
+  "topic": "thermodynamics",
+  "title": "Heat went in. Did it get hotter?",
+  "minutes": 8,
+  "goal": "Use heat and work together to tell whether the internal energy and the temperature of a sample go up, go down or stay the same.",
+  "mix_up": "Thinking that heat going in always raises the temperature, and that a steady temperature means no heat is flowing.",
+  "conventions": [
+    "U is internal energy, Q is heat into the sample, and W is work done by the sample, so ΔU = Q − W. Many chemistry books count work done on the sample instead, and write ΔU = Q + W."
+  ],
+  "sources": [
+    {
+      "id": "os_phys_15_1",
+      "title": "College Physics 2e, 15.1 The First Law of Thermodynamics",
+      "url": "https://openstax.org/books/college-physics-2e/pages/15-1-the-first-law-of-thermodynamics"
+    },
+    {
+      "id": "os_phys_14_1",
+      "title": "College Physics 2e, 14.1 Heat",
+      "url": "https://openstax.org/books/college-physics-2e/pages/14-1-heat"
+    },
+    {
+      "id": "os_phys_15_2",
+      "title": "College Physics 2e, 15.2 The First Law of Thermodynamics and Some Simple Processes",
+      "url": "https://openstax.org/books/college-physics-2e/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes"
+    },
+    {
+      "id": "os_phys_14_3",
+      "title": "College Physics 2e, 14.3 Phase Change and Latent Heat",
+      "url": "https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.thermodynamics.claim.first_law",
+      "text": "The change in internal energy is the heat put in minus the work done by the system.",
+      "sources": [
+        "os_phys_15_1"
+      ]
+    },
+    {
+      "id": "lesson.thermodynamics.claim.heat",
+      "text": "Heat is energy moving from one thing to another because their temperatures differ.",
+      "sources": [
+        "os_phys_14_1"
+      ]
+    },
+    {
+      "id": "lesson.thermodynamics.claim.u",
+      "text": "Internal energy is the kinetic energy plus the potential energy of the atoms and molecules.",
+      "sources": [
+        "os_phys_15_1"
+      ]
+    },
+    {
+      "id": "lesson.thermodynamics.claim.state",
+      "text": "Internal energy depends only on the state of the sample, and not on how it got there.",
+      "sources": [
+        "os_phys_15_1"
+      ]
+    },
+    {
+      "id": "lesson.thermodynamics.claim.ideal",
+      "text": "In a monatomic ideal gas, all of the internal energy is kinetic, so it depends only on the temperature and the amount of gas.",
+      "sources": [
+        "os_phys_15_2"
+      ]
+    },
+    {
+      "id": "lesson.thermodynamics.claim.pressure_work",
+      "text": "A gas that expands at constant pressure does work PΔV. At constant volume it does none.",
+      "sources": [
+        "os_phys_15_2"
+      ]
+    },
+    {
+      "id": "lesson.thermodynamics.claim.phase",
+      "text": "During a phase change of a pure substance at a fixed pressure, energy goes in or out while the temperature stays the same. It goes into pulling the molecules apart, or comes out as they come together.",
+      "sources": [
+        "os_phys_14_3"
+      ]
+    },
+    {
+      "id": "lesson.thermodynamics.claim.freezing",
+      "text": "Freezing and condensing give off energy.",
+      "sources": [
+        "os_phys_14_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Heat is only one of two ways in",
+      "teach": [
+        "Internal energy, U, is the kinetic and potential energy of all the molecules in a sample. Heat is energy on its way in or out because of a temperature difference. Work is the other way in or out: a gas that pushes a piston outward gives energy away.",
+        "So ΔU = Q − W. In a monatomic ideal gas such as helium, U is all kinetic energy. So its temperature goes up when U goes up, and down when U goes down."
+      ],
+      "diagram_wanted": "A gas cylinder with a piston and two arrows: heat Q going into the gas, and work W going out through the piston. No numbers.",
+      "claims": [
+        "lesson.thermodynamics.claim.first_law",
+        "lesson.thermodynamics.claim.heat",
+        "lesson.thermodynamics.claim.u",
+        "lesson.thermodynamics.claim.ideal"
+      ],
+      "question": {
+        "id": "lesson.thermodynamics.heated_and_pushing",
+        "prompt": "Helium in a cylinder takes in 300 J of heat. Over the same time it pushes the piston out and does 450 J of work. What happens to its temperature?",
+        "options": {
+          "a": "It falls, because more energy left than came in",
+          "b": "It rises, because heat went in",
+          "c": "It stays the same, because the heat became work",
+          "d": "It rises, because 750 J was exchanged in all"
+        },
+        "key": "a",
+        "hint": "Count the energy that came in and the energy that went out. What is ΔU?",
+        "replies": {
+          "a": "Yes. ΔU = 300 − 450 = −150 J. The gas paid for part of the work from its own energy, so it cooled, even though heat was going in the whole time.",
+          "b": "Not quite. Heat did go in. But what else happened to the gas’s energy over the same time?",
+          "c": "Not quite. That would be so if the two amounts were equal. Compare them.",
+          "d": "Not quite. One of these amounts came in, and the other went out. Should they be added?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "How much of the heat stays",
+      "teach": [
+        "When a gas expands against a steady pressure, it does work W = PΔV. With pressure in kPa and volume in L, the answer comes out in J. If the piston is locked, the volume can’t change, so W = 0."
+      ],
+      "worked_example": [
+        "Helium at 100 kPa takes in 500 J of heat. The piston moves freely, and the gas grows by 2.0 L.",
+        "Work done by the gas: W = 100 × 2.0 = 200 J.",
+        "Energy that stays: ΔU = 500 − 200 = 300 J.",
+        "So the helium gets warmer, but only 300 J of the 500 J went into warming it."
+      ],
+      "claims": [
+        "lesson.thermodynamics.claim.first_law",
+        "lesson.thermodynamics.claim.pressure_work",
+        "lesson.thermodynamics.claim.ideal",
+        "lesson.thermodynamics.claim.state"
+      ],
+      "question": {
+        "id": "lesson.thermodynamics.locked_piston",
+        "scenario": "Helium in a cylinder takes in 500 J of heat and does 200 J of work as its piston moves out. The helium is then brought back to its first temperature and volume, and the piston is locked.",
+        "prompt": "How much heat will now warm the helium to the same final temperature as before?",
+        "options": {
+          "a": "200 J",
+          "b": "300 J",
+          "c": "500 J",
+          "d": "700 J"
+        },
+        "key": "b",
+        "hint": "The gas has the same start and end temperatures as before. So what is ΔU? And what is W this time?",
+        "replies": {
+          "a": "Not quite. That was the work done by the moving piston. What does a locked piston do?",
+          "b": "Yes. The same change in temperature means the same ΔU, 300 J. A locked piston does no work, so all of the heat stays in the gas, and 300 J is enough.",
+          "c": "Not quite. That much was needed while the piston moved. Part of it left as work. Does that happen now?",
+          "d": "Not quite. That adds the work on top of the heat. How much work does the gas do if its volume can’t change?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "When the energy isn’t kinetic",
+      "teach": [
+        "U has a second part, potential energy, which comes from the attractions between molecules. It takes energy to pull molecules apart.",
+        "While a pure solid melts at a fixed pressure, the heat going in does just this. The molecules’ potential energy rises, and their average kinetic energy doesn’t. So the temperature holds still until the last of the solid is gone, although U is rising all along."
+      ],
+      "diagram_wanted": "Two boxes of particles, a solid with neat rows and a liquid with loose ones. An arrow labeled “heat in” goes from solid to liquid. Don’t show the reverse.",
+      "claims": [
+        "lesson.thermodynamics.claim.u",
+        "lesson.thermodynamics.claim.phase",
+        "lesson.thermodynamics.claim.freezing",
+        "lesson.thermodynamics.claim.heat"
+      ],
+      "question": {
+        "id": "lesson.thermodynamics.hardening_in_a_cool_room",
+        "prompt": "A pure compound melts at 44 °C. A beaker of it, all liquid at 44 °C, stands in a room at 20 °C. It slowly turns solid, and a thermometer in it reads 44 °C for an hour. What is going on?",
+        "options": {
+          "a": "Heat leaves it, and its molecules’ kinetic energy falls",
+          "b": "No heat leaves it, because its temperature is steady",
+          "c": "Heat leaves it, and its molecules’ potential energy falls",
+          "d": "Heat enters it from the room, which keeps it at 44 °C"
+        },
+        "key": "c",
+        "hint": "The beaker is hotter than the room. Which way must heat flow? Then ask which part of U pays for it.",
+        "replies": {
+          "a": "Not quite. Average kinetic energy goes with temperature. What does the thermometer say about it?",
+          "b": "Not quite. Heat flows whenever there is a temperature difference. Is there one between the beaker and the room?",
+          "c": "Yes. The beaker is hotter than the room, so heat leaves. As the molecules settle into the solid, they come under stronger attraction and lose potential energy. That supplies the heat, so the temperature can hold still.",
+          "d": "Not quite. Heat flows from hot to cold by itself. Which is hotter here?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Read heat and work together",
+      "teach": [
+        "The signs matter. A negative Q means that heat left the gas. A negative W means that something pushed the gas inward and did work on it, which puts energy in."
+      ],
+      "claims": [
+        "lesson.thermodynamics.claim.first_law",
+        "lesson.thermodynamics.claim.ideal"
+      ],
+      "question": {
+        "id": "lesson.thermodynamics.which_warms_most",
+        "scenario": "The same sample of helium, always starting from the same state, goes through four separate changes.",
+        "table": {
+          "columns": [
+            "Change",
+            "Heat into the gas, Q",
+            "Work done by the gas, W"
+          ],
+          "rows": [
+            [
+              "1",
+              "+400 J",
+              "+100 J"
+            ],
+            [
+              "2",
+              "+200 J",
+              "+350 J"
+            ],
+            [
+              "3",
+              "−100 J",
+              "−500 J"
+            ],
+            [
+              "4",
+              "0 J",
+              "−250 J"
+            ]
+          ]
+        },
+        "prompt": "In which change does the helium’s temperature rise the most?",
+        "options": {
+          "a": "Change 1, which takes in the most heat",
+          "b": "Change 2, which has the most work done by the gas",
+          "c": "Change 4, because it loses no heat",
+          "d": "Change 3, although it gives off heat"
+        },
+        "key": "d",
+        "hint": "Work out Q − W for each row. Take care with the rows where W is negative.",
+        "replies": {
+          "a": "Not quite. It takes in 400 J, but 100 J goes out again as work. Does any other row have a larger ΔU?",
+          "b": "Not quite. Work done by the gas takes energy out of it. Find ΔU for this row.",
+          "c": "Not quite. It does warm up, by way of work. But compare its ΔU with the other rows.",
+          "d": "Yes. ΔU = −100 − (−500) = +400 J. The work done on the gas puts in far more than the heat takes out. Change 1 gives +300 J, change 4 gives +250 J, and change 2 gives −150 J."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "ΔU = Q − W. Heat and work both change the internal energy, so look at both.",
+    "The temperature of helium, or any monatomic ideal gas, follows U. It can fall while heat goes in, or rise while heat goes out.",
+    "With a locked piston, no work is done, and all of the heat stays in the gas.",
+    "While a pure substance melts or freezes at a fixed pressure, heat flows but the temperature holds still, because the potential energy changes."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.thermodynamics.claim.first_law",
+        "lesson.thermodynamics.claim.phase",
+        "lesson.thermodynamics.claim.u",
+        "lesson.thermodynamics.claim.pressure_work"
+      ],
+      "question": {
+        "id": "lesson.thermodynamics.liquid_to_vapor",
+        "scenario": "One gram of a pure liquid at its boiling point sits under a freely moving piston. It takes in 840 J of heat and just turns completely into vapor. The vapor does 60 J of work as it pushes the piston up.",
+        "prompt": "What happens to the internal energy and the temperature of the sample?",
+        "options": {
+          "a": "U rises by 780 J, and the temperature stays the same",
+          "b": "U rises by 900 J, and the temperature stays the same",
+          "c": "U rises by 840 J, and the temperature rises",
+          "d": "U doesn’t change, and the temperature stays the same"
+        },
+        "key": "a",
+        "hint": "First find ΔU from the heat and the work. Then ask which kind of energy the molecules gain as they separate.",
+        "replies": {
+          "a": "Yes. ΔU = 840 − 60 = 780 J. The molecules are pulled apart, so that energy is potential. The temperature stays at the boiling point while both liquid and vapor are there.",
+          "b": "Not quite. The temperature is right. But did the work bring energy in, or take it out?",
+          "c": "Not quite. The vapor pushed the piston, so some energy left. And what does the temperature do during a phase change?",
+          "d": "Not quite. The temperature is right. But U also includes potential energy. What happens to that as molecules separate?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.thermodynamics.claim.first_law",
+        "lesson.thermodynamics.claim.ideal",
+        "lesson.thermodynamics.claim.pressure_work",
+        "lesson.thermodynamics.claim.state"
+      ],
+      "question": {
+        "id": "lesson.thermodynamics.back_to_the_start",
+        "scenario": "Helium in a sealed metal bellows expands. It does 250 J of work and takes in 90 J of heat. A latch then fixes the volume, and a heater brings the helium back to its starting temperature.",
+        "prompt": "How much heat does the heater supply?",
+        "options": {
+          "a": "90 J",
+          "b": "160 J",
+          "c": "250 J",
+          "d": "340 J"
+        },
+        "key": "b",
+        "hint": "Work out ΔU for the first stage. What must ΔU be for the second stage, if the temperature ends where it began?",
+        "replies": {
+          "a": "Not quite. That is the heat that came in during the first stage. What else happened to the gas’s energy then?",
+          "b": "Yes. In the first stage, ΔU = 90 − 250 = −160 J, so the helium cooled although heat was going in. In the second stage the volume is fixed and no work is done, so 160 J of heat brings U and the temperature back.",
+          "c": "Not quite. That is the work done in the first stage. Did any heat come in to pay for part of it?",
+          "d": "Not quite. This adds the first lot of heat to the work. Did that heat make the loss of energy larger or smaller?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5e.first_law_equation",
+    "5e.no_heat_process",
+    "5e.isothermal_energy",
+    "5e.rigid_container_work",
+    "5e.temperature_while_melting"
+  ]
+}

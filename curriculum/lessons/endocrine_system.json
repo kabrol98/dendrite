@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.endocrine_system",
+  "category": "3A",
+  "topic": "endocrine_system",
+  "title": "Who is giving the order?",
+  "minutes": 9,
+  "goal": "Given one change in a chain of hormones, predict whether each of the others rises or falls.",
+  "mix_up": "Expecting all the hormones in a chain to rise and fall together. Feedback often pushes the ones above a change the opposite way.",
+  "conventions": [
+    "Cortisol stands for the whole group here. Aldosterone, from the same glands, is controlled mostly in other ways."
+  ],
+  "sources": [
+    {
+      "id": "os_ap_17_6",
+      "title": "Anatomy and Physiology 2e, 17.6 The Adrenal Glands",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands"
+    },
+    {
+      "id": "os_ap_17_2",
+      "title": "Anatomy and Physiology 2e, 17.2 Hormones",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones"
+    },
+    {
+      "id": "os_ap_17_4",
+      "title": "Anatomy and Physiology 2e, 17.4 The Thyroid Gland",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-4-the-thyroid-gland"
+    },
+    {
+      "id": "os_bio_37_1",
+      "title": "Biology 2e, 37.1 Types of Hormones",
+      "url": "https://openstax.org/books/biology-2e/pages/37-1-types-of-hormones"
+    },
+    {
+      "id": "os_bio_37_4",
+      "title": "Biology 2e, 37.4 Regulation of Hormone Production",
+      "url": "https://openstax.org/books/biology-2e/pages/37-4-regulation-of-hormone-production"
+    },
+    {
+      "id": "os_ap_17_3",
+      "title": "Anatomy and Physiology 2e, 17.3 The Pituitary Gland and Hypothalamus",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-3-the-pituitary-gland-and-hypothalamus"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.endocrine_system.claim.chain",
+      "text": "The hypothalamus releases CRH, which makes the anterior pituitary release ACTH, which makes the adrenal cortex release cortisol.",
+      "sources": [
+        "os_ap_17_6"
+      ]
+    },
+    {
+      "id": "lesson.endocrine_system.claim.feedback",
+      "text": "Rising cortisol makes the hypothalamus and the pituitary signal less, so less cortisol is released.",
+      "sources": [
+        "os_ap_17_2"
+      ]
+    },
+    {
+      "id": "lesson.endocrine_system.claim.remove_brake",
+      "text": "When the last hormone in a chain is low because its own gland makes too little, the signals above it increase.",
+      "sources": [
+        "os_ap_17_4"
+      ]
+    },
+    {
+      "id": "lesson.endocrine_system.claim.receptors",
+      "text": "Hormones act only through their receptors in target cells.",
+      "sources": [
+        "os_bio_37_1"
+      ]
+    },
+    {
+      "id": "lesson.endocrine_system.claim.drug",
+      "text": "Some medicines contain glucocorticoids, the group of hormones that cortisol belongs to.",
+      "sources": [
+        "os_ap_17_6"
+      ]
+    },
+    {
+      "id": "lesson.endocrine_system.claim.direct",
+      "text": "Some glands respond directly to a substance in the blood. High glucose makes the pancreas release insulin, which lowers glucose.",
+      "sources": [
+        "os_bio_37_4"
+      ]
+    },
+    {
+      "id": "lesson.endocrine_system.claim.tropic",
+      "text": "TSH, ACTH, FSH and LH from the anterior pituitary control other endocrine glands.",
+      "sources": [
+        "os_ap_17_3"
+      ]
+    },
+    {
+      "id": "lesson.endocrine_system.claim.stress",
+      "text": "Stress makes the hypothalamus release more CRH, which raises ACTH and cortisol.",
+      "sources": [
+        "os_ap_17_6"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "A chain with a brake",
+      "teach": [
+        "Cortisol sits at the end of a chain. The hypothalamus releases CRH. CRH makes the pituitary release ACTH. ACTH makes the adrenal glands release cortisol.",
+        "Cortisol in the blood also acts back on the hypothalamus and the pituitary, and there it reduces CRH and ACTH. This is negative feedback. It works like a brake that the last hormone puts on the first two. So when cortisol falls, the brake is released."
+      ],
+      "claims": [
+        "lesson.endocrine_system.claim.chain",
+        "lesson.endocrine_system.claim.feedback",
+        "lesson.endocrine_system.claim.remove_brake"
+      ],
+      "question": {
+        "id": "lesson.endocrine_system.one_gland_left",
+        "prompt": "One of an animal's two adrenal glands is removed. Cortisol drops at first. Some days later it is nearly back to normal. What best explains this?",
+        "options": {
+          "a": "The gland that is left made more cortisol without any change in ACTH",
+          "b": "Less cortisol meant more ACTH, which drives the gland that is left",
+          "c": "Less cortisol meant less ACTH, which spares the gland that is left",
+          "d": "The pituitary began to make cortisol in place of the missing gland"
+        },
+        "key": "b",
+        "hint": "What does cortisol do to ACTH? So what happens to ACTH when cortisol drops?",
+        "replies": {
+          "a": "Not quite. It does make more. But the adrenal cortex makes cortisol in response to a signal. What happened to that signal when cortisol dropped?",
+          "b": "Yes. With less cortisol the brake is weaker, so the pituitary releases more ACTH. The one gland gets a stronger signal and makes more than it used to.",
+          "c": "Not quite. A weaker signal would make the remaining gland release less. What does cortisol normally do to ACTH? So what happens when there is less cortisol?",
+          "d": "Not quite. The pituitary makes ACTH, and cortisol comes from the adrenal cortex. How could the pituitary get more out of the gland that is left?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Below the change, and above it",
+      "teach": [
+        "To predict a chain, find the place where something changed first. The hormones after that place follow the change, because each one is driven by the one before it.",
+        "The hormones before that place depend on feedback. They respond to how much cortisol acts on the hypothalamus and the pituitary. More cortisol acting there lowers them, and less raises them."
+      ],
+      "worked_example": [
+        "A group of pituitary cells starts to release ACTH all the time. These cells don't respond to cortisol. What happens to cortisol and to CRH?",
+        "Where is the first change? At ACTH, in the pituitary.",
+        "Below it: more ACTH makes the adrenal glands release more cortisol. Cortisol rises.",
+        "Above it: the extra cortisol acts on the hypothalamus. CRH falls.",
+        "So CRH is low while ACTH and cortisol are high."
+      ],
+      "claims": [
+        "lesson.endocrine_system.claim.chain",
+        "lesson.endocrine_system.claim.feedback",
+        "lesson.endocrine_system.claim.receptors"
+      ],
+      "question": {
+        "id": "lesson.endocrine_system.blocked_in_muscle",
+        "prompt": "A drug blocks the receptors for cortisol in skeletal muscle and nowhere else. What happens to the blood levels of ACTH and cortisol?",
+        "options": {
+          "a": "Both rise, because muscle can't detect the cortisol",
+          "b": "Both fall, because muscle no longer uses the cortisol",
+          "c": "Neither changes much, because the brake still works",
+          "d": "ACTH rises and cortisol falls, because the chain is cut"
+        },
+        "key": "c",
+        "hint": "Which organs have to detect cortisol for feedback to work?",
+        "replies": {
+          "a": "Not quite. Which cells respond to cortisol by releasing less CRH and ACTH? Does this drug affect their receptors?",
+          "b": "Not quite. Muscle responds to cortisol, but it doesn't control the chain. Which organs decide how much ACTH is released?",
+          "c": "Yes. The hypothalamus and the pituitary still detect cortisol, so they release about as much CRH and ACTH as before. Only the effect in muscle is lost. A normal level in the blood doesn't mean a normal effect in every tissue.",
+          "d": "Not quite. The drug doesn't touch the receptor for ACTH, so the adrenal glands still respond to it. Does anything here change ACTH?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Reading a whole set of hormones",
+      "teach": [
+        "You can also work backward. Look down the chain for the place where the pattern flips, from low to high or from high to low. The first change is usually there.",
+        "If nothing flips, the change may have come from the top of the chain."
+      ],
+      "claims": [
+        "lesson.endocrine_system.claim.chain",
+        "lesson.endocrine_system.claim.feedback",
+        "lesson.endocrine_system.claim.remove_brake"
+      ],
+      "question": {
+        "id": "lesson.endocrine_system.four_groups",
+        "scenario": "Guinea pigs are divided into four groups and treated in different ways for a week. In one group, a small pump gives a high dose of ACTH without a break. At the end, levels are shown as a multiple of normal. They include any hormone still being given.",
+        "table": {
+          "columns": [
+            "Group",
+            "CRH",
+            "ACTH",
+            "Cortisol"
+          ],
+          "rows": [
+            [
+              "1",
+              "3",
+              "4",
+              "0.2"
+            ],
+            [
+              "2",
+              "0.3",
+              "0.3",
+              "3"
+            ],
+            [
+              "3",
+              "0.3",
+              "4",
+              "3"
+            ],
+            [
+              "4",
+              "0.2",
+              "0.3",
+              "0.3"
+            ]
+          ]
+        },
+        "prompt": "Which group was given ACTH?",
+        "options": {
+          "a": "Group 1",
+          "b": "Group 2",
+          "c": "Group 3",
+          "d": "Group 4"
+        },
+        "key": "c",
+        "hint": "If ACTH is given, which two numbers must be high? What does that do to the third?",
+        "replies": {
+          "a": "Not quite. ACTH is high here, but cortisol is low. What should extra ACTH do to healthy adrenal glands?",
+          "b": "Not quite. Cortisol is high here, which fits a strong signal to the adrenal glands. But look at ACTH itself. What should it be if the pump is still giving it?",
+          "c": "Yes. ACTH is high because it was given, and it drives cortisol up. The extra cortisol acts on the hypothalamus, so CRH falls. The pattern flips between CRH and ACTH, and that is where the change came in.",
+          "d": "Not quite. Everything is low here. If a pump were giving ACTH, which of these numbers couldn't be low?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Hormone from outside also counts",
+      "teach": [
+        "Feedback doesn't depend on where a hormone came from. Some medicines act just as cortisol does. The hypothalamus and the pituitary respond to them too, so CRH and ACTH fall. The animal's own glands then get little signal.",
+        "As long as the medicine is there, its effects hide this. The tissues get enough of a cortisol-like signal. What matters is what happens when the supply changes."
+      ],
+      "claims": [
+        "lesson.endocrine_system.claim.feedback",
+        "lesson.endocrine_system.claim.drug",
+        "lesson.endocrine_system.claim.chain"
+      ],
+      "question": {
+        "id": "lesson.endocrine_system.sudden_stop",
+        "prompt": "Guinea pigs get a large dose of a cortisol-like drug every day for months. Then it is stopped all at once. When the last dose has worn off, how much cortisol-like signal do their tissues get at first?",
+        "options": {
+          "a": "The usual amount, because the drug never affected their own glands",
+          "b": "Too much, because their own glands were working all along",
+          "c": "The usual amount, because ACTH rises as soon as the drug is gone",
+          "d": "Too little, because their own glands had been getting little ACTH"
+        },
+        "key": "d",
+        "hint": "How much cortisol were their own glands making on the last day of the drug?",
+        "replies": {
+          "a": "Not quite. The drug didn't act on the adrenal glands first. But it did act on the brain and the pituitary. What follows from that?",
+          "b": "Not quite. While the drug was there, what happened to ACTH? So how hard were their own glands working?",
+          "c": "Not quite. ACTH can rise again once the drug is gone. But the question is about the first moments. How much cortisol is being made by then?",
+          "d": "Yes. The drug did the work of cortisol, so ACTH was low and the animals made little of their own. When the drug goes, neither source is enough at first."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Some glands answer to the blood",
+      "teach": [
+        "Not every gland is at the end of a chain like this one. The anterior pituitary controls the thyroid, the adrenal cortex, the ovaries and the testes.",
+        "Other glands detect something in the blood for themselves, such as glucose or calcium. Their hormone then changes the amount of that same substance. That is negative feedback too, but without a pituitary hormone giving the signal."
+      ],
+      "claims": [
+        "lesson.endocrine_system.claim.direct",
+        "lesson.endocrine_system.claim.tropic"
+      ],
+      "question": {
+        "id": "lesson.endocrine_system.no_anterior_pituitary",
+        "prompt": "An animal's anterior pituitary is removed. Which response would change the least?",
+        "options": {
+          "a": "The release of insulin after a meal",
+          "b": "The release of cortisol during a long illness",
+          "c": "The release of testosterone by the testes",
+          "d": "The release of thyroid hormone in cold weather"
+        },
+        "key": "a",
+        "hint": "Which of these glands can detect for itself what it needs to respond to?",
+        "replies": {
+          "a": "Yes. The pancreas responds to the glucose itself, so it still gets its signal. The thyroid, the adrenal cortex and the testes all lose the pituitary hormone that drives them.",
+          "b": "Not quite. Cortisol is at the end of the chain you have just studied. Which signal would be missing?",
+          "c": "Not quite. The testes are driven by a hormone as well. Where does it come from?",
+          "d": "Not quite. The thyroid waits for a signal too. Which gland sends it?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "In a chain, each hormone drives the next, and the last one holds back the first two.",
+    "Find the first change. Hormones below it follow it. Hormones above it respond to feedback.",
+    "Feedback works through receptors in the hypothalamus and the pituitary. Other tissues don't set the brake.",
+    "A hormone given as a medicine also gives feedback, so the body's own supply falls.",
+    "Some glands skip the chain and respond to the blood directly."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.endocrine_system.claim.chain",
+        "lesson.endocrine_system.claim.feedback",
+        "lesson.endocrine_system.claim.remove_brake"
+      ],
+      "question": {
+        "id": "lesson.endocrine_system.blocked_route",
+        "scenario": "Some animals are born without an enzyme needed to make cortisol. ACTH still drives their adrenal glands to make an earlier compound, P, which is also used to make androgens. The route to cortisol is blocked, so more P goes into androgens, and their androgens are high.",
+        "prompt": "Giving these newborn animals cortisol lowers their androgens. How?",
+        "options": {
+          "a": "Cortisol turns the androgens that were made back into P",
+          "b": "Cortisol repairs the missing enzyme, so less P builds up",
+          "c": "Cortisol raises ACTH, so the adrenal glands use up more P",
+          "d": "Cortisol lowers ACTH, so the adrenal glands make less P"
+        },
+        "key": "d",
+        "hint": "How much ACTH do these animals have before the treatment, and why?",
+        "replies": {
+          "a": "Not quite. Nothing in the scenario does that. Look at what was driving the glands to make so much P.",
+          "b": "Not quite. Hormone treatment doesn't replace the enzyme. What else can cortisol do, higher up in the chain?",
+          "c": "Not quite. The glands can't use P to make cortisol without the enzyme. And which way does cortisol push ACTH?",
+          "d": "Yes. Without cortisol, ACTH was high and kept pushing the glands to make P, which spilled over into androgens. Cortisol puts the brake back on. The cause was in the gland, but the fix works through the pituitary."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.endocrine_system.claim.stress",
+        "lesson.endocrine_system.claim.chain",
+        "lesson.endocrine_system.claim.feedback"
+      ],
+      "question": {
+        "id": "lesson.endocrine_system.everything_rises",
+        "scenario": "A sudden loud noise startles an animal. Within half an hour, its CRH, ACTH and cortisol have all risen. A classmate says, “Cortisol should lower the other two. So its feedback must be broken.”",
+        "prompt": "What is wrong with the classmate's conclusion?",
+        "options": {
+          "a": "Cortisol rose first here, and it then raised CRH and ACTH",
+          "b": "The change began at the top, and the brake only limits the rise",
+          "c": "ACTH must have been high before the noise, so nothing has changed",
+          "d": "Cortisol has no effect on ACTH during stress, so there is no brake"
+        },
+        "key": "b",
+        "hint": "Where does a sudden noise act first? What does each hormone below that point do?",
+        "replies": {
+          "a": "Not quite. Cortisol lowers CRH and ACTH. Which of the three responds to signals from the brain?",
+          "b": "Yes. The noise drives the hypothalamus harder, and everything below it follows. Cortisol holds CRH and ACTH back, so they rise less than they would without it. But holding back isn't the same as stopping.",
+          "c": "Not quite. The scenario says that all three rose after the noise. What could raise all of them at once?",
+          "d": "Not quite. Feedback still works during stress. Without it, the rise would be larger. Where in the chain did this change begin?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "3a.hpa_axis_order",
+    "3a.tropic_hormones",
+    "3a.tsh_in_thyroid_failure"
+  ]
+}

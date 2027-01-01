@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.periodic_table",
+  "category": "4E",
+  "topic": "periodic_table",
+  "title": "More electrons, smaller atom?",
+  "minutes": 8,
+  "goal": "Compare the sizes of atoms, and how tightly they hold their outer electrons, from two things: the net pull and the distance.",
+  "mix_up": "Thinking that an atom with more protons and electrons must be bigger, or must hold its outer electrons tighter. Shells and net pull decide.",
+  "conventions": [
+    "“Net pull” here is a quick count: protons minus inner electrons. Real shielding isn't that exact, so real values differ somewhat.",
+    "This is about the main groups. A few neighbors, such as nitrogen and oxygen, break the ionization trend for reasons left out here."
+  ],
+  "sources": [
+    {
+      "id": "os_chem_6_5",
+      "title": "Chemistry 2e, 6.5 Periodic Variations in Element Properties",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    },
+    {
+      "id": "os_chem_7_2",
+      "title": "Chemistry 2e, 7.2 Covalent Bonding",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.periodic_table.claim.shield",
+      "text": "Inner electrons shield outer ones from much of the nucleus's pull. Electrons in the same shell shield each other less well.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "lesson.periodic_table.claim.across",
+      "text": "From left to right across a period, each step adds a proton and an outer electron. The net pull rises and the atoms generally get smaller.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "lesson.periodic_table.claim.down",
+      "text": "Down a group, the outer electrons are in a shell farther from the nucleus, so the atoms get bigger.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "lesson.periodic_table.claim.ionization",
+      "text": "Ionization energy is the energy needed to remove the most loosely held electron. It generally rises across a period and falls down a group.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "lesson.periodic_table.claim.electronegativity",
+      "text": "Electronegativity is how strongly an atom pulls on shared electrons. It generally rises across a period and falls down a group.",
+      "sources": [
+        "os_chem_7_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "data",
+      "title": "Inner electrons stand in the way",
+      "teach": [
+        "Electrons sit in shells around the nucleus. An electron in the outermost shell is pulled in by all the protons, but the inner electrons push it outward. They are mostly nearer to the nucleus, so each one cancels nearly one proton.",
+        "So a rough count of the net pull on an outer electron is protons minus inner electrons. Outer electrons hardly block each other, because they are all about equally far out."
+      ],
+      "claims": [
+        "lesson.periodic_table.claim.shield"
+      ],
+      "question": {
+        "id": "lesson.periodic_table.four_net_pulls",
+        "table": {
+          "columns": [
+            "Atom",
+            "Protons",
+            "Inner electrons"
+          ],
+          "rows": [
+            [
+              "Aluminum",
+              "13",
+              "10"
+            ],
+            [
+              "Sulfur",
+              "16",
+              "10"
+            ],
+            [
+              "Calcium",
+              "20",
+              "18"
+            ],
+            [
+              "Bromine",
+              "35",
+              "28"
+            ]
+          ]
+        },
+        "prompt": "By the quick count, which atom has the largest net pull on an outer electron?",
+        "options": {
+          "a": "Bromine",
+          "b": "Sulfur",
+          "c": "Calcium",
+          "d": "Aluminum"
+        },
+        "key": "a",
+        "hint": "Add a column to the table: what is left of the protons after the inner electrons have canceled their share?",
+        "replies": {
+          "a": "Yes. 35 − 28 leaves about 7. The others have about 3, 6 and 2. The number left over matches the number of outer electrons, so for a neutral atom you can read the net pull from the group.",
+          "b": "Not quite. About 6 is strong. Check whether any other atom in the table has more left over.",
+          "c": "Not quite. It has more protons than aluminum or sulfur. But how many of its 20 are canceled by inner electrons?",
+          "d": "Not quite. 13 protons minus 10 inner electrons leaves about 3. Work out the same number for the others."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Same shell, stronger pull",
+      "teach": [
+        "Move one place to the right in a row. The nucleus gains a proton, and the atom gains an electron. But the new electron joins the shell that is already outermost. No new layer is added, and the inner electrons are as many as before.",
+        "So the whole outer shell is pulled harder and drawn in."
+      ],
+      "claims": [
+        "lesson.periodic_table.claim.across",
+        "lesson.periodic_table.claim.shield"
+      ],
+      "question": {
+        "id": "lesson.periodic_table.silicon_and_chlorine",
+        "prompt": "Silicon (14 protons) and chlorine (17 protons) are in the same row. Which atom is smaller, and why?",
+        "options": {
+          "a": "Silicon, because its outer electrons repel each other less",
+          "b": "Chlorine, because its extra protons pull on the same outer shell",
+          "c": "Chlorine, because its outer electrons are in a lower shell",
+          "d": "Silicon, because it has three fewer electrons to make room for"
+        },
+        "key": "b",
+        "hint": "What is different about the two atoms, and what is the same: protons, inner electrons, number of shells?",
+        "replies": {
+          "a": "Not quite. It's true that fewer electrons repel each other less. But compare that with what three more protons do to the whole shell.",
+          "b": "Yes. Both atoms have 10 inner electrons and use the same outer shell. The net pull is about 7 in chlorine and 4 in silicon, so chlorine's shell sits closer in, even though it holds more electrons.",
+          "c": "Not quite. Elements in one row share the same outermost shell. So what does differ between these two atoms?",
+          "d": "Not quite. Electrons don't fill an atom the way marbles fill a bag. What decides how far out they sit?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "A new shell, farther out",
+      "teach": [
+        "Now go down a column instead. Each step adds many protons, but also a full layer of inner electrons that cancels them. The net count hardly changes. What changes is the distance, because the outer electrons now sit in a shell farther from the nucleus.",
+        "Electric attraction fades quickly with distance. So the atom is bigger, and its outer electrons are easier to take away. The energy that takes is called the ionization energy."
+      ],
+      "claims": [
+        "lesson.periodic_table.claim.down",
+        "lesson.periodic_table.claim.ionization"
+      ],
+      "question": {
+        "id": "lesson.periodic_table.same_distance_test",
+        "scenario": "Magnesium has 12 protons and 10 inner electrons. Barium, in the same column, has 56 protons and 54 inner electrons. In reality, barium gives up an outer electron more easily.",
+        "prompt": "Imagine that the outer electrons of both atoms were at the same distance from the nucleus. By the quick count, which atom would hold them more tightly?",
+        "options": {
+          "a": "Magnesium, because it has fewer inner electrons",
+          "b": "Neither by much, because both have about the same net pull",
+          "c": "Neither, because all of the protons would be canceled in both",
+          "d": "Barium, because its nucleus has 44 more protons"
+        },
+        "key": "b",
+        "hint": "Distance has been taken out of the comparison. What is left that could make a difference, and how big is it for each atom?",
+        "replies": {
+          "a": "Not quite. It has fewer. But each of those goes with a proton that magnesium also lacks. What is left over in each atom?",
+          "b": "Yes. By the quick count, both come to 2. So the real difference must come from distance. Barium's outer shell is the sixth and magnesium's is the third, which is why barium gives up its electrons more easily.",
+          "c": "Not quite. Most are canceled, but not all. Subtract for each atom. What is left?",
+          "d": "Not quite. It does have 44 more protons. How many more inner electrons does it have?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Shells and pull together",
+      "teach": [
+        "You can often rank atoms in two moves. First compare rows: more shells usually means larger and looser. Then, within a row, compare net pull: farther right means smaller and tighter.",
+        "If two atoms differ in both row and column, the order is safe only if the two moves agree. If not, either can win: lithium has fewer shells than chlorine, but it is larger."
+      ],
+      "worked_example": [
+        "Rank phosphorus, sulfur and arsenic from smallest to largest. Phosphorus and sulfur are neighbors in row 3. Arsenic is below phosphorus.",
+        "Shells: arsenic has one more, so it is the largest.",
+        "Pull: sulfur is to the right of phosphorus, so its net pull is 6 against 5, and it is smaller.",
+        "Order: sulfur, phosphorus, arsenic."
+      ],
+      "claims": [
+        "lesson.periodic_table.claim.across",
+        "lesson.periodic_table.claim.down",
+        "lesson.periodic_table.claim.ionization"
+      ],
+      "question": {
+        "id": "lesson.periodic_table.easiest_to_hardest",
+        "scenario": "Magnesium (12 protons) and chlorine (17) are in row 3. Calcium (20) is in row 4, directly below magnesium.",
+        "prompt": "Put these atoms in order of ionization energy, from lowest to highest.",
+        "options": {
+          "a": "Magnesium, chlorine, calcium",
+          "b": "Calcium, chlorine, magnesium",
+          "c": "Calcium, magnesium, chlorine",
+          "d": "Chlorine, magnesium, calcium"
+        },
+        "key": "c",
+        "hint": "Which atom has an extra shell? Place that one, and then compare the two that share a row.",
+        "replies": {
+          "a": "Not quite. This is the order of the number of protons. Most protons are canceled by inner electrons. Which atom holds its outer electrons farthest out?",
+          "b": "Not quite. Compare the two atoms that share a row. What are their net pulls: 12 − 10 and 17 − 10?",
+          "c": "Yes. Calcium has one more shell, so it holds its electrons most loosely. Magnesium and chlorine share a row, and chlorine's net pull is about 7 against 2.",
+          "d": "Not quite. This is the order of size, smallest first. Does a small atom give up an electron easily?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Inner electrons cancel most of the protons. What is left is the net pull on an outer electron.",
+    "Across a row: same shell, more net pull, smaller atom, tighter hold.",
+    "Down a column: about the same net pull from farther away, so a larger atom and a looser hold.",
+    "If shells and net pull point the same way, the order is safe. If they don't, either can win."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.periodic_table.claim.shield"
+      ],
+      "question": {
+        "id": "lesson.periodic_table.missing_inner_electron",
+        "scenario": "An X-ray knocks one of the inner electrons out of a sodium atom. Sodium has 11 protons, 10 inner electrons and 1 outer electron. The outer electron stays.",
+        "prompt": "Before the gap is filled, how is the outer electron affected?",
+        "options": {
+          "a": "It feels a stronger net pull, but it gets easier to remove",
+          "b": "It feels a stronger net pull and becomes harder to remove",
+          "c": "It feels a weaker net pull and moves outward, because the atom lost an electron",
+          "d": "It feels the same net pull as before, because the nucleus hasn't changed"
+        },
+        "key": "b",
+        "hint": "Count protons and inner electrons before and after the X-ray hits.",
+        "replies": {
+          "a": "Not quite. Count protons minus inner electrons before and after. What does that change do to the energy needed to remove the electron?",
+          "b": "Yes. The count goes from 11 − 10 = 1 to 11 − 9 = 2. With one blocker gone, more of the nucleus's charge reaches the outer electron. So it is drawn in and held tighter, though the atom has fewer electrons.",
+          "c": "Not quite. Losing an electron changes the count. But what was that inner electron doing to the outer one?",
+          "d": "Not quite. The nucleus is the same. But the net pull depends on two numbers. Which one has changed?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.periodic_table.claim.electronegativity",
+        "lesson.periodic_table.claim.down",
+        "lesson.periodic_table.claim.shield"
+      ],
+      "question": {
+        "id": "lesson.periodic_table.iodine_chloride",
+        "scenario": "In the molecule ICl, an iodine atom and a chlorine atom share a pair of electrons. Chlorine is two rows above iodine in the same column.",
+        "prompt": "Which atom pulls the shared electrons closer to itself, and why?",
+        "options": {
+          "a": "Chlorine, because the shared pair is closer to its nucleus",
+          "b": "Neither, because both atoms have the same net pull",
+          "c": "Iodine, because its nucleus has far more protons",
+          "d": "Chlorine, because it has more outer electrons than iodine"
+        },
+        "key": "a",
+        "hint": "Compare the two atoms in the same two ways as before: the net count and the distance.",
+        "replies": {
+          "a": "Yes. Both have a net count of about 7. But chlorine's outer shell is the third and iodine's is the fifth, so the shared pair sits nearer to chlorine's nucleus. This pull on shared electrons is called electronegativity.",
+          "b": "Not quite. The net counts do match. What else decides how strongly a charge pulls?",
+          "c": "Not quite. It has 53. But how many of them are canceled before their pull reaches the outer shell?",
+          "d": "Not quite. The two atoms are in one column. How do their numbers of outer electrons compare?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4e.radius_and_ionization_trends",
+    "4e.most_electronegative",
+    "4e.one_plus_family",
+    "4e.halogens_name"
+  ]
+}

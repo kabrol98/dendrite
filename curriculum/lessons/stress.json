@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.stress",
+  "category": "6C",
+  "topic": "stress",
+  "title": "Two stress signals: one by nerve, one by relay",
+  "minutes": 8,
+  "goal": "Predict when adrenaline and cortisol rise and fall after a stressful event, and what happens when one step is changed.",
+  "mix_up": "Treating adrenaline and cortisol as one “stress hormone” that arrives all at once and is switched on the same way.",
+  "conventions": [
+    "Both routes start at about the same time. “Fast” and “slow” describe how soon each hormone rises in the blood."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_14_1",
+      "title": "Psychology 2e, 14.1 What Is Stress?",
+      "url": "https://openstax.org/books/psychology-2e/pages/14-1-what-is-stress"
+    },
+    {
+      "id": "os_ap_17_6",
+      "title": "Anatomy and Physiology 2e, 17.6 The Adrenal Glands",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands"
+    },
+    {
+      "id": "os_ap_17_2",
+      "title": "Anatomy and Physiology 2e, 17.2 Hormones",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones"
+    },
+    {
+      "id": "os_bio_37_1",
+      "title": "Biology 2e, 37.1 Types of Hormones",
+      "url": "https://openstax.org/books/biology-2e/pages/37-1-types-of-hormones"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.stress.claim.fast",
+      "text": "In the fast route, sympathetic nerves carry signals from the hypothalamus to the adrenal medulla, which releases adrenaline (epinephrine) into the blood.",
+      "sources": [
+        "os_ap_17_6"
+      ]
+    },
+    {
+      "id": "lesson.stress.claim.slow",
+      "text": "In the slow route, the HPA axis, the hypothalamus releases CRH, the pituitary then releases ACTH, and the adrenal cortex then releases cortisol.",
+      "sources": [
+        "os_ap_17_6"
+      ]
+    },
+    {
+      "id": "lesson.stress.claim.speed",
+      "text": "The HPA axis works much more slowly than the sympathetic nervous system.",
+      "sources": [
+        "os_psy_14_1"
+      ]
+    },
+    {
+      "id": "lesson.stress.claim.clearing",
+      "text": "Adrenaline is cleared from the blood within minutes. Cortisol stays much longer: about half is still there after an hour or more.",
+      "sources": [
+        "os_bio_37_1"
+      ]
+    },
+    {
+      "id": "lesson.stress.claim.feedback",
+      "text": "When cortisol rises, the hypothalamus and pituitary reduce their signals to the adrenal glands.",
+      "sources": [
+        "os_ap_17_2"
+      ]
+    },
+    {
+      "id": "lesson.stress.claim.fuel",
+      "text": "Cortisol promotes the breakdown of stored nutrients, which keeps fuel available.",
+      "sources": [
+        "os_ap_17_6"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The fast route is a nerve",
+      "teach": [
+        "You miss a stair, and your heart is pounding before you have steadied yourself. Something that quick can't wait for hormones to pass messages from gland to gland.",
+        "The hypothalamus, a small region low in the brain, sends signals down the spinal cord and out along sympathetic nerves. Some go straight to the heart. Others go to the adrenal medulla, the inner part of the gland above each kidney. It releases adrenaline, also called epinephrine, into the blood. That spreads the same message around the body."
+      ],
+      "claims": [
+        "lesson.stress.claim.fast"
+      ],
+      "question": {
+        "id": "lesson.stress.slow_the_start",
+        "prompt": "Which change would do the most to delay the pounding heart after a missed stair?",
+        "options": {
+          "a": "Slower clearing of adrenaline from the blood",
+          "b": "Slower signals along the sympathetic nerves",
+          "c": "Slower making of hormones in the outer adrenal gland",
+          "d": "Slower release of hormones from the pituitary gland"
+        },
+        "key": "b",
+        "hint": "Trace the path from the brain to the heart. Which of these is a step on it?",
+        "replies": {
+          "a": "Not quite. That would make the response last longer. What would make it start later?",
+          "b": "Yes. Both the heart and the adrenal medulla get their orders by nerve, so a slower nerve signal would hold up the whole fast response.",
+          "c": "Not quite. Hormones from the outer part come into the story later. Which part of the adrenal gland releases adrenaline, and what tells it to?",
+          "d": "Not quite. The pituitary does take part in stress, as you'll see. But is it on the path you have just read about?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The slow route is a relay",
+      "teach": [
+        "At the same time, the hypothalamus starts a second route, the HPA axis. It releases a hormone called CRH. CRH makes the pituitary release ACTH. ACTH travels in the blood to the adrenal cortex, the outer part of the same gland. The cortex then makes and releases cortisol.",
+        "Each step waits for the one before, so cortisol arrives later. It helps keep fuel available by breaking down stored nutrients, which matters if the trouble goes on."
+      ],
+      "claims": [
+        "lesson.stress.claim.slow",
+        "lesson.stress.claim.speed",
+        "lesson.stress.claim.fuel"
+      ],
+      "question": {
+        "id": "lesson.stress.order_of_rise",
+        "prompt": "A sudden fright starts both routes. In what order should these levels start to rise in the blood?",
+        "options": {
+          "a": "Adrenaline, then ACTH, then cortisol",
+          "b": "Adrenaline, then cortisol, then ACTH",
+          "c": "ACTH, then cortisol, then adrenaline",
+          "d": "Cortisol, then ACTH, then adrenaline"
+        },
+        "key": "a",
+        "hint": "Which one is released on a nerve signal? Of the other two, which one triggers the other?",
+        "replies": {
+          "a": "Yes. A nerve signal releases adrenaline within seconds. ACTH has to come before cortisol, because ACTH is what triggers it.",
+          "b": "Not quite. What makes the adrenal cortex release cortisol? Could cortisol rise before that signal arrives?",
+          "c": "Not quite. Which of the three is released on a nerve signal? How does that compare in speed with a relay of hormones?",
+          "d": "Not quite. Cortisol is the end of the relay. What has to reach the adrenal cortex before it releases any?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "What you find depends on when you look",
+      "teach": [
+        "The two hormones also differ in how fast they leave. Once its release stops, most of the adrenaline is cleared from the blood within a few minutes. Cortisol lasts far longer: about half of it is still there after an hour or more. So a single blood sample is a snapshot. To read it, you need to know when it was taken."
+      ],
+      "claims": [
+        "lesson.stress.claim.clearing",
+        "lesson.stress.claim.speed"
+      ],
+      "question": {
+        "id": "lesson.stress.one_late_sample",
+        "scenario": "A volunteer holds one hand in ice water for a minute. Blood is taken before and after. Each level is shown as a percentage of its starting level.",
+        "table": {
+          "columns": [
+            "Time after the start",
+            "Adrenaline",
+            "Cortisol"
+          ],
+          "rows": [
+            [
+              "0 minutes",
+              "100%",
+              "100%"
+            ],
+            [
+              "1 minute",
+              "400%",
+              "100%"
+            ],
+            [
+              "10 minutes",
+              "110%",
+              "140%"
+            ],
+            [
+              "30 minutes",
+              "100%",
+              "210%"
+            ],
+            [
+              "90 minutes",
+              "100%",
+              "130%"
+            ]
+          ]
+        },
+        "prompt": "A second volunteer does the same test, but after the start only one sample is taken, at 30 minutes. In it, adrenaline is at this person’s own resting level. An assistant says, “This person wasn’t stressed.” What is the best answer?",
+        "options": {
+          "a": "The assistant is right, because cortisol would be normal too",
+          "b": "The assistant is right, because adrenaline lasts for hours",
+          "c": "An early rise in adrenaline could be over by then, so test cortisol",
+          "d": "Adrenaline hasn’t had time to rise by then, so wait longer"
+        },
+        "key": "c",
+        "hint": "Look at the row for 30 minutes. What would you expect even in someone who did react?",
+        "replies": {
+          "a": "Not quite. Check the cortisol column at 30 minutes. Is it at the starting level?",
+          "b": "Not quite. Compare the adrenaline at 1 minute and at 10 minutes. Does it last for hours?",
+          "c": "Yes. The first volunteer did react, and their adrenaline was also back at its starting level at 30 minutes. Cortisol was still high then, so it is the better clue at that time.",
+          "d": "Not quite. Look at the 1-minute row. Is adrenaline the one that rises late?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Cortisol turns down its own signal",
+      "teach": [
+        "The relay has a brake. When cortisol in the blood rises, the hypothalamus and pituitary respond by releasing less CRH and less ACTH. With less ACTH, the adrenal cortex makes less cortisol. This is negative feedback: the product lowers its own signal.",
+        "So to predict a change, go around the loop. Start with what happens to cortisol, and then ask what the brain and pituitary will do."
+      ],
+      "worked_example": [
+        "Someone takes a medicine that acts like cortisol, every day for weeks.",
+        "The hypothalamus and pituitary respond to it just as they would to cortisol.",
+        "So CRH falls, and ACTH falls.",
+        "With little ACTH, the adrenal cortex makes less cortisol of its own.",
+        "The cortex isn't damaged. It is getting less of a signal."
+      ],
+      "diagram_wanted": "A column: hypothalamus, pituitary, adrenal cortex. Arrows down labeled CRH, then ACTH. An arrow out of the cortex labeled cortisol, with two dashed lines back up to the hypothalamus and the pituitary, each marked with a minus sign.",
+      "claims": [
+        "lesson.stress.claim.feedback",
+        "lesson.stress.claim.slow"
+      ],
+      "question": {
+        "id": "lesson.stress.blocked_last_step",
+        "prompt": "A drug blocks the enzyme that makes cortisol in the adrenal cortex. After some hours, what should happen to the other two hormones of the relay?",
+        "options": {
+          "a": "CRH rises and ACTH falls, because ACTH is used up",
+          "b": "CRH and ACTH both rise, because the brake is weaker",
+          "c": "CRH and ACTH both fall, because the relay is blocked",
+          "d": "CRH and ACTH don’t change, because they come earlier"
+        },
+        "key": "b",
+        "hint": "First decide what happens to cortisol. Then ask what cortisol normally does to the other two.",
+        "replies": {
+          "a": "Not quite. CRH makes the pituitary release ACTH. So if one goes up, which way should the other go?",
+          "b": "Yes. Cortisol falls, so there is less to hold back the hypothalamus and pituitary. They release more, although the cortex can't answer.",
+          "c": "Not quite. The last step is blocked, but the glands above it still work. What was holding them back, and is it still there?",
+          "d": "Not quite. They do come earlier. But the end of this relay acts back on the start. What does cortisol do to them?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Fast route: a nerve signal to the adrenal medulla, which releases adrenaline within seconds.",
+    "Slow route: CRH, then ACTH, then cortisol from the adrenal cortex.",
+    "Adrenaline clears within minutes once its release stops. Cortisol rises later and lasts longer.",
+    "Cortisol lowers CRH and ACTH. So less cortisol means more of both.",
+    "Before you read a blood test, ask how long ago the event was."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.stress.claim.slow",
+        "lesson.stress.claim.feedback",
+        "lesson.stress.claim.fast"
+      ],
+      "question": {
+        "id": "lesson.stress.acth_injection",
+        "prompt": "A healthy volunteer is resting calmly and is injected with ACTH. What should happen over the next hour?",
+        "options": {
+          "a": "Adrenaline and cortisol both rise, as in a fright",
+          "b": "Cortisol rises, and the release of CRH rises too",
+          "c": "Adrenaline rises, and the release of CRH falls",
+          "d": "Cortisol rises, and the release of CRH falls"
+        },
+        "key": "d",
+        "hint": "Which part of the adrenal gland does ACTH act on? Then follow the product back to the brain.",
+        "replies": {
+          "a": "Not quite. In a fright, the brain starts both routes. Here the volunteer is calm, and the injection joins partway down just one of them. Which one?",
+          "b": "Not quite. This follows the relay downward, as if nothing came back up. Go around the whole loop. What reaches the hypothalamus afterward?",
+          "c": "Not quite. Adrenaline is part of a fright. But does ACTH bring it out, or does it wait for a nerve signal?",
+          "d": "Yes. ACTH acts on the adrenal cortex, so cortisol rises. The extra cortisol then holds back the hypothalamus. Adrenaline has no reason to change much, because no nerve signal was sent."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.stress.claim.speed",
+        "lesson.stress.claim.fast"
+      ],
+      "question": {
+        "id": "lesson.stress.catching_goats",
+        "scenario": "Researchers want to know the resting hormone levels of goats in a field. The goats are calm until one is caught without warning, which frightens it. The team can take blood one minute after the fright begins.",
+        "prompt": "Which resting levels can they measure this way?",
+        "options": {
+          "a": "Adrenaline only, because it is cleared from the blood so fast",
+          "b": "Both, because one minute is too short for any stress response",
+          "c": "Cortisol only, because it hasn’t had time to rise yet",
+          "d": "Neither, because both hormones rise as soon as a goat is caught"
+        },
+        "key": "c",
+        "hint": "For each hormone, ask whether one minute is long enough for it to rise.",
+        "replies": {
+          "a": "Not quite. It is cleared fast, but the goat is still being held. What is happening to its release during that minute?",
+          "b": "Not quite. A minute is short. But how fast does a nerve signal work?",
+          "c": "Yes. Being caught sets off both routes, but the relay takes some minutes to raise cortisol. Adrenaline climbs within seconds, so its resting level has already been lost.",
+          "d": "Not quite. One of them does. But how many steps does the other have to go through first?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "6c.gas_stages",
+    "6c.primary_vs_secondary_appraisal",
+    "6c.coping_types"
+  ]
+}

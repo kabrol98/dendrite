@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.mechanical_equilibrium",
+  "category": "4A",
+  "topic": "mechanical_equilibrium",
+  "title": "Strong enough, or far enough?",
+  "minutes": 10,
+  "goal": "Decide whether an object will stay put by checking its forces and its torques, and measure the right distance for each torque.",
+  "mix_up": "Comparing forces when the torques decide, and measuring the distance along the object instead of straight across to the line of the force.",
+  "sources": [
+    {
+      "id": "os_phys_9_2",
+      "title": "College Physics 2e, 9.2 The Second Condition for Equilibrium",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium"
+    },
+    {
+      "id": "os_phys_10_4",
+      "title": "College Physics 2e, 10.4 Rotational Kinetic Energy: Work and Energy Revisited",
+      "url": "https://openstax.org/books/college-physics-2e/pages/10-4-rotational-kinetic-energy-work-and-energy-revisited"
+    },
+    {
+      "id": "os_phys_9_1",
+      "title": "College Physics 2e, 9.1 The First Condition for Equilibrium",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-1-the-first-condition-for-equilibrium"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.mechanical_equilibrium.claim.torque",
+      "text": "Torque measures how well a force turns something. It depends on the size of the force and on where and in which direction it acts.",
+      "sources": [
+        "os_phys_9_2"
+      ]
+    },
+    {
+      "id": "lesson.mechanical_equilibrium.claim.work",
+      "text": "The work done by a push at right angles to the radius is the force times the length of the arc it moves through. The torque is larger when the lever arm is longer.",
+      "sources": [
+        "os_phys_10_4",
+        "os_phys_9_2"
+      ]
+    },
+    {
+      "id": "lesson.mechanical_equilibrium.claim.lever_arm",
+      "text": "Torque = force × lever arm. The lever arm is the shortest distance from the pivot to the line along which the force acts.",
+      "sources": [
+        "os_phys_9_2"
+      ]
+    },
+    {
+      "id": "lesson.mechanical_equilibrium.claim.center",
+      "text": "For torques, an object's weight can be treated as acting at one point, its center of gravity.",
+      "sources": [
+        "os_phys_9_2"
+      ]
+    },
+    {
+      "id": "lesson.mechanical_equilibrium.claim.two_tests",
+      "text": "An object is in equilibrium only if the net force on it is zero and the net torque on it is zero.",
+      "sources": [
+        "os_phys_9_1",
+        "os_phys_9_2"
+      ]
+    },
+    {
+      "id": "lesson.mechanical_equilibrium.claim.any_point",
+      "text": "In equilibrium the torques balance about any point you choose. A force that acts at the chosen point has no torque about it.",
+      "sources": [
+        "os_phys_9_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Distance counts as much as force",
+      "teach": [
+        "A push on something that can turn has a turning effect, called torque. It depends on how hard you push and on how far from the pivot you push. At right angles to the object, torque = force × distance from the pivot.",
+        "Far from the pivot, your hands travel a longer arc for the same amount of turning. So a smaller push out there can match a bigger push close in."
+      ],
+      "claims": [
+        "lesson.mechanical_equilibrium.claim.torque",
+        "lesson.mechanical_equilibrium.claim.work"
+      ],
+      "question": {
+        "id": "lesson.mechanical_equilibrium.two_on_a_beam",
+        "scenario": "A long, level beam is free to turn about a post at one end. One person pushes it clockwise with 150 N, 2.0 m from the post. Another pushes it counterclockwise with 250 N, 1.0 m from the post. Both push at right angles to the beam.",
+        "prompt": "Which way does the beam start to turn?",
+        "options": {
+          "a": "Clockwise, because 150 N has the larger turning effect",
+          "b": "Neither way, because the post holds the beam in place",
+          "c": "Counterclockwise, because a push near the post turns it more",
+          "d": "Counterclockwise, because 250 N is the larger force"
+        },
+        "key": "a",
+        "hint": "What is the turning effect of each push? Multiply before you compare.",
+        "replies": {
+          "a": "Yes. The torques are 150 × 2.0 = 300 N·m clockwise and 250 × 1.0 = 250 N·m counterclockwise. The smaller force wins, because it acts twice as far from the post.",
+          "b": "Not quite. The post keeps the beam's end from moving away. But the beam can still turn around it. What decides which way?",
+          "c": "Not quite. Try it with a door: is it easier to open from near the hinges or from far away? Then work out both turning effects.",
+          "d": "Not quite. It is the larger force. But it acts closer to the post. Work out the turning effect of each push before you compare them."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Measure straight across",
+      "teach": [
+        "The distance that counts isn't always the length of the lever. Draw the line along which the force acts, and extend it both ways. Then measure from the pivot straight across to that line. This shortest distance is the lever arm.",
+        "For something pulled straight down, the line is vertical. So only the sideways distance counts, and not how far up or down the force is."
+      ],
+      "worked_example": [
+        "A lever slopes up from its pivot. Its end is 0.30 m to the side of the pivot and 0.40 m above it, so the lever is 0.50 m long. A 50 N force pulls straight down on the end. What is the torque?",
+        "The force acts along a vertical line through the end of the lever.",
+        "The shortest way from the pivot to that line is level: 0.30 m.",
+        "Torque: 50 × 0.30 = 15 N·m. The 0.50 m and the 0.40 m aren't needed."
+      ],
+      "claims": [
+        "lesson.mechanical_equilibrium.claim.lever_arm"
+      ],
+      "question": {
+        "id": "lesson.mechanical_equilibrium.bag_at_arms_length",
+        "scenario": "Someone holds a 30 N bag with a straight arm, partly raised. The bag hangs from a hand that is 0.20 m to the side of the shoulder and 0.57 m below it. Along the arm, that is 0.60 m.",
+        "prompt": "What is the torque of the bag's weight about the shoulder?",
+        "options": {
+          "a": "6.0 N·m",
+          "b": "12 N·m",
+          "c": "17 N·m",
+          "d": "18 N·m"
+        },
+        "key": "a",
+        "hint": "Which way does the bag pull? Draw that line, and find the shortest way to it from the shoulder.",
+        "replies": {
+          "a": "Yes. The bag pulls straight down, so its line is vertical and 0.20 m to the side of the shoulder: 30 × 0.20 = 6.0 N·m. That is why a bag is easy on the shoulder when your arm hangs down, and hard on it when you hold your arm straight out.",
+          "b": "Not quite. This uses 0.40 m, which comes from subtracting the two lengths. Draw the vertical line through the hand. How far is the shoulder from that line?",
+          "c": "Not quite. This uses 0.57 m, how far down the hand is. But the force also points down. Sliding it along its own line doesn't change its turning effect.",
+          "d": "Not quite. This uses 0.60 m, the length of the arm. That would be right for a force at right angles to the arm. Is the bag's pull at right angles to it?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Balanced doesn't mean equal",
+      "teach": [
+        "An object's own weight turns it too. For torque, treat the whole weight as if it acted at one point, the center of gravity. For a straight, uniform rod, that is its middle.",
+        "When something balances on a support, the torques on the two sides match. The weights on the two sides don't have to, because their distances can differ."
+      ],
+      "claims": [
+        "lesson.mechanical_equilibrium.claim.center",
+        "lesson.mechanical_equilibrium.claim.torque"
+      ],
+      "question": {
+        "id": "lesson.mechanical_equilibrium.clay_on_a_paddle",
+        "prompt": "A wooden canoe paddle has a wide blade and a long, thin handle. It balances level on a finger at a point close to the blade. Two equal lumps of clay are then stuck on, one at each end. What happens?",
+        "options": {
+          "a": "The blade end goes down, because that is the heavier end",
+          "b": "The handle end goes down, because its lump is farther from the finger",
+          "c": "It stays level, because the two lumps weigh the same",
+          "d": "The blade end goes down, because its lump is closer to the finger"
+        },
+        "key": "b",
+        "hint": "The paddle alone was balanced, so look only at what the lumps add. What is each lump's distance from the finger?",
+        "replies": {
+          "a": "Not quite. The paddle balanced before the clay was added. So what do the two lumps change?",
+          "b": "Yes. The paddle's own torques still cancel, so only the lumps matter. Their weights are equal, but the one on the long handle acts farther from the finger, so its torque is larger. Equal weights balance only at equal distances.",
+          "c": "Not quite. The lumps add equal weights. But what has to match for the paddle to stay level?",
+          "d": "Not quite. Does a weight close to the finger have a larger turning effect than the same weight far away, or a smaller one?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Two tests, not one",
+      "teach": [
+        "To stay put, an object has to pass two tests. The forces on it must add to zero, or it starts to move. The torques on it must add to zero, or it starts to turn.",
+        "Passing one test says nothing about the other. Use plus and minus for up and down, and again for clockwise and counterclockwise."
+      ],
+      "claims": [
+        "lesson.mechanical_equilibrium.claim.two_tests"
+      ],
+      "question": {
+        "id": "lesson.mechanical_equilibrium.four_trials",
+        "scenario": "A very light rod, 1.0 m long, is at rest and level. Three forces then act on it at the same moment, at the places shown. Its own weight can be ignored.",
+        "table": {
+          "columns": [
+            "Trial",
+            "At the left end (0 m)",
+            "At 0.40 m",
+            "At the right end (1.0 m)"
+          ],
+          "rows": [
+            [
+              "1",
+              "5 N down",
+              "10 N up",
+              "5 N down"
+            ],
+            [
+              "2",
+              "6 N down",
+              "12 N up",
+              "4 N down"
+            ],
+            [
+              "3",
+              "4 N down",
+              "10 N up",
+              "6 N down"
+            ],
+            [
+              "4",
+              "6 N down",
+              "10 N up",
+              "4 N down"
+            ]
+          ]
+        },
+        "prompt": "In which trial does the rod stay at rest?",
+        "options": {
+          "a": "Trial 1",
+          "b": "Trial 2",
+          "c": "Trial 3",
+          "d": "Trial 4"
+        },
+        "key": "d",
+        "hint": "Strike out any trial in which the forces don't cancel. Then check torques about the 0.40 m mark.",
+        "replies": {
+          "a": "Not quite. The forces do cancel here, which is one of the two tests. Now work out the torques about the 0.40 m mark. The two ends are at different distances from it.",
+          "b": "Not quite. You may have checked the torques about the 0.40 m mark, and they do match. But that is one of two tests. Add up the forces.",
+          "c": "Not quite. The forces cancel. For the torques, check which end is farther from the 0.40 m mark, and whether that end has the larger pull or the smaller one.",
+          "d": "Yes. Forces: 6 + 4 = 10 N down and 10 N up. Torques about the 0.40 m mark: 6 × 0.40 = 2.4 N·m one way and 4 × 0.60 = 2.4 N·m the other way. It passes both tests. Trial 2 has the same two torques, but 2 N is left over upward, so that rod can't stay at rest."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Pick the point that helps you",
+      "teach": [
+        "If an object stays at rest, it doesn't start to turn about any point. So the torques balance about every point, even one where nothing is hinged. You can choose the point.",
+        "A force that acts right at your chosen point has no distance from it, so its torque is zero. That force drops out. So put your point where a force acts that you don't know and don't need."
+      ],
+      "claims": [
+        "lesson.mechanical_equilibrium.claim.any_point",
+        "lesson.mechanical_equilibrium.claim.center"
+      ],
+      "question": {
+        "id": "lesson.mechanical_equilibrium.two_carry_a_ladder",
+        "prompt": "Two people hold a uniform 5 m ladder level and at rest, one at each end. Both push straight up. The person at the back then moves their hands 1 m closer to the middle. The front person stays put. How do they share the weight now?",
+        "options": {
+          "a": "The front person carries more than half",
+          "b": "Both carry more, because they are closer together",
+          "c": "The back person carries more than half",
+          "d": "Each carries half, because the weight hasn't changed"
+        },
+        "key": "c",
+        "hint": "Use the front person's hands as your point. Which two forces still have a torque about it?",
+        "replies": {
+          "a": "Not quite. Moving toward the middle may look like moving toward an easier spot. Take the front person's hands as your point. The back person's push now has a shorter distance to work with.",
+          "b": "Not quite. The two pushes together must still equal the weight of the ladder. So can both of them go up?",
+          "c": "Yes. Measure from the front person's hands. The ladder's weight still has the same torque, and the back person now balances it from a shorter distance, so they must push harder. The total is unchanged, so the front person carries less.",
+          "d": "Not quite. The total hasn't changed, that's right. But does it have to be shared equally? Measure distances from the front person's hands."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Torque = force × lever arm. A small force far out can beat a large force close in.",
+    "The lever arm is the shortest distance from the pivot to the line of the force. It often isn't the length of the object.",
+    "An object's weight acts at its center of gravity. Balancing means equal torques, not equal weights.",
+    "To stay at rest, an object needs forces that add to zero and torques that add to zero. Check both.",
+    "You can take torques about any point. Choose one that removes a force you don't need."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.mechanical_equilibrium.claim.lever_arm",
+        "lesson.mechanical_equilibrium.claim.torque"
+      ],
+      "question": {
+        "id": "lesson.mechanical_equilibrium.tipping_wardrobe",
+        "prompt": "Someone pushes a tall wardrobe across a floor with a level push near its top. Its back legs start to lift, and it begins to tip over its front edge. They keep pushing equally hard, and level. What would make it less likely to tip?",
+        "options": {
+          "a": "Nothing about the height, because the push is equally strong",
+          "b": "Pushing lower, because the push then has a shorter lever arm",
+          "c": "Pushing higher, because the push then acts farther from the floor",
+          "d": "Pushing lower, because the push then becomes a larger force"
+        },
+        "key": "b",
+        "hint": "Around which point does the wardrobe turn? For a level push, which distance from that point counts?",
+        "replies": {
+          "a": "Not quite. The force is the same at any height. Is its turning effect the same too? Find the point that the wardrobe tips around.",
+          "b": "Yes. The wardrobe tips around its front bottom edge. The push is level, so its lever arm is its height above that edge. Lower down, the same push has less torque, and the wardrobe's weight can hold it down.",
+          "c": "Not quite. Farther from the floor also means farther from the edge it tips over. What does that do to the turning effect of the push?",
+          "d": "Not quite. The question says that they push equally hard, so the force doesn't change. What about the push does change with its height?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.mechanical_equilibrium.claim.lever_arm",
+        "lesson.mechanical_equilibrium.claim.two_tests"
+      ],
+      "question": {
+        "id": "lesson.mechanical_equilibrium.lamp_on_a_boom",
+        "scenario": "A very light pole, 2.0 m long, is hinged to a wall at its lower end and slopes up and out. Its top end is 1.2 m out from the wall and 1.6 m above the hinge. A 50 N lamp hangs from the top end. A level cable from the top end to the wall keeps the pole still.",
+        "prompt": "How hard does the cable pull?",
+        "options": {
+          "a": "30 N",
+          "b": "38 N",
+          "c": "50 N",
+          "d": "67 N"
+        },
+        "key": "b",
+        "hint": "Take torques about the hinge. Each force has its own lever arm, because the forces point in different directions.",
+        "replies": {
+          "a": "Not quite. This uses 2.0 m, the length of the pole, for the cable. But the cable doesn't pull at right angles to the pole. Which way does it pull?",
+          "b": "Yes. The lamp pulls straight down, so its lever arm is the sideways distance: 50 × 1.2 = 60 N·m. The cable pulls sideways, so its lever arm is the height: 60 ÷ 1.6 = 37.5, or about 38 N. Two forces at one point can have different lever arms.",
+          "c": "Not quite. Both forces act at the same end of the pole, so it's tempting to call them equal. But they pull in different directions. Find the lever arm of each.",
+          "d": "Not quite. This swaps the two distances. Draw the line of each force. For a force that pulls straight down, which distance from the hinge counts?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4a.torque_equation",
+    "4a.equilibrium_conditions",
+    "4a.seesaw_balance"
+  ]
+}

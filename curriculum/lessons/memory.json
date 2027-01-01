@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.memory",
+  "category": "6B",
+  "topic": "memory",
+  "title": "Which memory is lost, the old or the new?",
+  "minutes": 9,
+  "goal": "Place each memory before or after the event that caused the trouble, and name the kind of forgetting.",
+  "mix_up": "Mixing up proactive and retroactive interference, and anterograde and retrograde amnesia.",
+  "sources": [
+    {
+      "id": "os_psy_8_3",
+      "title": "Psychology 2e, 8.3 Problems with Memory",
+      "url": "https://openstax.org/books/psychology-2e/pages/8-3-problems-with-memory"
+    },
+    {
+      "id": "os_psy_8_1",
+      "title": "Psychology 2e, 8.1 How Memory Functions",
+      "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions"
+    },
+    {
+      "id": "os_psy_8_2",
+      "title": "Psychology 2e, 8.2 Parts of the Brain Involved with Memory",
+      "url": "https://openstax.org/books/psychology-2e/pages/8-2-parts-of-the-brain-involved-with-memory"
+    },
+    {
+      "id": "lt_forgetting",
+      "title": "Psychology (Noba), 5.4: Forgetting and Amnesia (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Psychology/Introductory_Psychology/Psychology_(Noba)/Chapter_5:_Learning_and_Memory/5.4:_Forgetting_and_Amnesia"
+    },
+    {
+      "id": "wp_interference",
+      "title": "Interference theory (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Interference_theory"
+    },
+    {
+      "id": "wp_retrograde",
+      "title": "Retrograde amnesia (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Retrograde_amnesia"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.memory.claim.interference",
+      "text": "In interference, a memory is stored, but another memory gets in the way of reaching it.",
+      "sources": [
+        "os_psy_8_3",
+        "lt_forgetting"
+      ]
+    },
+    {
+      "id": "lesson.memory.claim.directions",
+      "text": "In proactive interference, old learning hinders newer memories. In retroactive interference, newer learning hinders older memories.",
+      "sources": [
+        "os_psy_8_3"
+      ]
+    },
+    {
+      "id": "lesson.memory.claim.similar",
+      "text": "Retroactive interference is stronger when the two sets of material are alike.",
+      "sources": [
+        "wp_interference",
+        "lt_forgetting"
+      ]
+    },
+    {
+      "id": "lesson.memory.claim.amnesias",
+      "text": "In anterograde amnesia, new facts and events from after the injury are hard to retain. In retrograde amnesia, events from before it are hard to recall.",
+      "sources": [
+        "os_psy_8_3"
+      ]
+    },
+    {
+      "id": "lesson.memory.claim.consolidation",
+      "text": "New memories take time to become stable, which is called consolidation. The hippocampus takes part in this.",
+      "sources": [
+        "os_psy_8_1",
+        "os_psy_8_2"
+      ]
+    },
+    {
+      "id": "lesson.memory.claim.gradient",
+      "text": "In retrograde amnesia, the memories made shortly before the injury are often the ones lost, while much older ones are often kept.",
+      "sources": [
+        "lt_forgetting",
+        "wp_retrograde"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two memories compete",
+      "teach": [
+        "Sometimes a memory is stored, but a similar one keeps coming up in its place. This is interference. The two kinds are named for the direction in which the trouble travels.",
+        "“Pro” means forward. In proactive interference, older learning reaches forward in time and gets in the way of something newer. “Retro” means back. In retroactive interference, newer learning reaches back and gets in the way of something older. So to name it, first ask which memory is hard to reach."
+      ],
+      "claims": [
+        "lesson.memory.claim.interference",
+        "lesson.memory.claim.directions"
+      ],
+      "question": {
+        "id": "lesson.memory.same_song",
+        "prompt": "A dancer learned one routine to a song last year. This year they learn a different routine to the same song. At a rehearsal of this year’s routine, last year’s steps keep coming out. What is happening?",
+        "options": {
+          "a": "Last year’s routine is hard to reach: retroactive interference",
+          "b": "Last year’s routine is hard to reach: proactive interference",
+          "c": "This year’s routine is hard to reach: proactive interference",
+          "d": "This year’s routine is hard to reach: retroactive interference"
+        },
+        "key": "c",
+        "hint": "Which routine is the dancer trying to do? Was it learned first or second?",
+        "replies": {
+          "a": "Not quite. Last year's steps are the ones that keep appearing. Which routine can't the dancer bring out?",
+          "b": "Not quite. Last year's steps come out easily, so that memory isn't the one in trouble. Which routine is the dancer trying to do?",
+          "c": "Yes. The dancer wants the newer routine, and the older one gets in its way. The trouble travels forward in time, from old to new.",
+          "d": "Not quite. “Retro” means that newer learning gets in the way of something older. Which steps keep coming out: the newer routine's or the older one's?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "How would you show it?",
+      "teach": [
+        "Interference is a claim about cause: one set of learning makes another harder to recall. To test it, compare two groups that differ only in whether they had the learning that is supposed to interfere. Then test both on the memory that is supposed to suffer."
+      ],
+      "worked_example": [
+        "Question: does learning list B harm memory for list A, learned earlier?",
+        "Group 1 learns A, then B. Group 2 learns A, then rests for the same time.",
+        "Both groups are tested on A. Group 1 recalls 50%, and group 2 recalls 70%.",
+        "The groups differ only in B, so learning B made A harder to recall.",
+        "B is newer and A is older, so the trouble traveled back: retroactive interference."
+      ],
+      "claims": [
+        "lesson.memory.claim.directions"
+      ],
+      "question": {
+        "id": "lesson.memory.show_proactive",
+        "prompt": "Which plan would best show proactive interference, with A learned before B?",
+        "options": {
+          "a": "Group 1 learns A then B. Test the same people on A and then on B.",
+          "b": "Group 1 learns A then B. Group 2 rests then learns B. Test both on B.",
+          "c": "Group 1 learns A then rests. Group 2 rests then learns B. Test both on A.",
+          "d": "Group 1 learns A then B. Group 2 learns A then rests. Test both on A."
+        },
+        "key": "b",
+        "hint": "In proactive interference, which list should suffer? Which list should the second group do without?",
+        "replies": {
+          "a": "Not quite. Lists A and B might differ in difficulty, and nobody did without the other list. Which group would show how well B is recalled when nothing came before it?",
+          "b": "Yes. Both groups learn B at the same time and are tested on it. Only group 1 has A behind it. If group 1 does worse, older learning has hindered newer learning.",
+          "c": "Not quite. Group 2 never learned A, so testing it on A says nothing about interference. Which list should both groups have learned?",
+          "d": "Not quite. That is the plan from the example. It shows whether B harms the older list. Which list should suffer when the trouble travels forward?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "What kind of learning gets in the way?",
+      "teach": [
+        "If forgetting were only a matter of time passing, it wouldn't matter what you did in between. But memories are found with cues, such as the sound of a bird's song. When two memories have similar cues, a cue can bring up the wrong one. So what you do in between may matter."
+      ],
+      "claims": [
+        "lesson.memory.claim.similar",
+        "lesson.memory.claim.interference"
+      ],
+      "question": {
+        "id": "lesson.memory.bird_songs",
+        "table": {
+          "columns": [
+            "During the hour",
+            "Bird names recalled"
+          ],
+          "rows": [
+            [
+              "Rest",
+              "82%"
+            ],
+            [
+              "Math problems",
+              "78%"
+            ],
+            [
+              "Learning to name frogs from their calls",
+              "55%"
+            ]
+          ]
+        },
+        "prompt": "Three groups, picked at random, learn to name the same 20 birds from their songs and are tested on them one hour later. Which explanation fits best?",
+        "options": {
+          "a": "Any mental work in that hour does the same harm to the bird names",
+          "b": "The bird names get in the way of learning the frog names",
+          "c": "The bird names fade with time, whatever people do in that hour",
+          "d": "The bird names are harder to reach after learning something similar"
+        },
+        "key": "d",
+        "hint": "The time is the same for everyone. What changes down the table, and how large is each change?",
+        "replies": {
+          "a": "Not quite. Compare the second row with the third. Both groups worked for the hour. Did it cost them the same?",
+          "b": "Not quite. That may also happen. But everyone here was tested on the birds. What does the table show about those?",
+          "c": "Not quite. Time alone would affect all three groups equally, since each waited one hour. Do they score the same?",
+          "d": "Yes. Math hardly lowers the score, but learning frog calls lowers it a lot. The cues are alike, so one name can come up in place of another. Newer learning hinders older here, so this is retroactive."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "An injury draws a line in time",
+      "teach": [
+        "Amnesia is different. The cause isn't another memory but an injury or illness that affects memory itself. Here the names say on which side of the injury the missing memories lie.",
+        "In anterograde amnesia, the problem runs forward from the injury: new facts and events don't last in memory. In retrograde amnesia, it runs back: events from before the injury can't be recalled. Many people have some of both."
+      ],
+      "claims": [
+        "lesson.memory.claim.amnesias",
+        "lesson.memory.claim.interference"
+      ],
+      "question": {
+        "id": "lesson.memory.cyclist_june",
+        "prompt": "A cyclist hits their head on June 10. In August, they can describe moving house years ago and everything they did in July. They can’t recall the week before the crash. Which term fits the missing week?",
+        "options": {
+          "a": "Anterograde amnesia, because the injury came first",
+          "b": "Proactive interference, because older memories block it",
+          "c": "Retrograde amnesia, because it came before the injury",
+          "d": "Retroactive interference, because July blocks it"
+        },
+        "key": "c",
+        "hint": "Draw a line at June 10. On which side is the missing week?",
+        "replies": {
+          "a": "Not quite. The injury did cause the loss. But the name depends on when the missing events happened. Were they before or after June 10?",
+          "b": "Not quite. Nothing suggests that older memories are coming up in its place. What happened on June 10, and which side of it is the gap on?",
+          "c": "Yes. The gap lies before the injury. July is remembered well, so new memories are forming again, and this isn't anterograde.",
+          "d": "Not quite. Interference means that one memory gets in the way of another. Does July come up when the cyclist tries to recall that week?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Why the newest memories are fragile",
+      "teach": [
+        "A new memory of a fact or an event isn't finished at once. It takes time to become stable, a process called consolidation. Parts of it take hours, and parts take weeks or longer. The hippocampus is needed while it goes on. Later, many memories depend on it less.",
+        "An injury to the hippocampus can therefore do two things. It can interrupt memories that are still being made stable, and it can make it hard to keep new facts and events."
+      ],
+      "claims": [
+        "lesson.memory.claim.consolidation",
+        "lesson.memory.claim.gradient",
+        "lesson.memory.claim.amnesias"
+      ],
+      "question": {
+        "id": "lesson.memory.safest_memory",
+        "prompt": "At noon today, a 50-year-old’s hippocampus is badly damaged. Which memory is most likely to survive?",
+        "options": {
+          "a": "A concert that they went to last weekend",
+          "b": "What they talked about over breakfast today",
+          "c": "The name of a doctor they will meet tomorrow",
+          "d": "The house they lived in as a small child"
+        },
+        "key": "d",
+        "hint": "For each one, ask how long it has had to become stable.",
+        "replies": {
+          "a": "Not quite. That has had some days. But the process can take weeks or longer. Is there a memory that has had more time?",
+          "b": "Not quite. That is only a few hours old. Is that long enough for a memory to become fully stable?",
+          "c": "Not quite. That hasn't happened yet, so it would have to be a new memory. What does a new long-term memory need?",
+          "d": "Yes. It has had decades to become stable, so it depends less on the hippocampus. Loss often falls mostly on recent memories, though in severe cases older ones can go too."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "First find the memory that is missing or hard to reach. Is it older or newer?",
+    "Interference: another memory gets in the way. Proactive means old hinders new. Retroactive means new hinders old.",
+    "Interference is stronger when the two memories are alike.",
+    "Amnesia: an injury or illness draws a line. Retrograde is before it, and anterograde is after it.",
+    "Recent memories are often the most fragile, because consolidation takes time."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.memory.claim.directions",
+        "lesson.memory.claim.interference"
+      ],
+      "question": {
+        "id": "lesson.memory.trumpet_and_horn",
+        "scenario": "A musician played the trumpet for years and then took up the French horn. In the first month on the horn, trumpet fingerings kept slipping in. Today, after a year of only the horn, they pick up the trumpet, and horn fingerings come out.",
+        "prompt": "What kind of interference happened at each time?",
+        "options": {
+          "a": "Retroactive in the first month, and proactive today",
+          "b": "Proactive in the first month, and retroactive today",
+          "c": "Retroactive both times, because horn was learned second",
+          "d": "Proactive both times, because trumpet was learned first"
+        },
+        "key": "b",
+        "hint": "Take one time at a time. What is the player trying to remember, and was it learned first or second?",
+        "replies": {
+          "a": "Not quite. Take the first month. Which fingerings did the player want, and which ones got in the way? Which of the two were learned first?",
+          "b": "Yes. In the first month, old trumpet fingerings hindered the new horn ones. Today the newer horn fingerings hinder the older trumpet ones. The same two skills can interfere in both directions.",
+          "c": "Not quite. The order of learning is right. But look at which fingerings the player wanted in the first month. Were those the older or the newer ones?",
+          "d": "Not quite. The order of learning hasn't changed. But the memory that is hard to reach has. Which instrument does the player want to play today?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.memory.claim.amnesias",
+        "lesson.memory.claim.interference"
+      ],
+      "question": {
+        "id": "lesson.memory.not_just_crowding",
+        "scenario": "Since an illness that damaged her hippocampus, a woman doesn’t recognize the staff who care for her every day. Her brother says, “She knows so many people already. The old names are blocking the new ones.”",
+        "prompt": "Which fact is the best evidence against the brother’s idea?",
+        "options": {
+          "a": "She forgets new people and events of every kind within minutes",
+          "b": "She recalls the names of her teachers from school",
+          "c": "She sometimes mixes up two of the new nurses’ names",
+          "d": "She had met many people before her illness"
+        },
+        "key": "a",
+        "hint": "If similar old memories were the cause, which new things should she still be able to remember?",
+        "replies": {
+          "a": "Yes. Old names getting in the way wouldn't explain forgetting new events that have nothing to do with names. Trouble keeping new facts and events of every kind points to anterograde amnesia.",
+          "b": "Not quite. That shows that old memories are still there. The brother would agree, and he thinks that they are the cause. What would he have trouble explaining?",
+          "c": "Not quite. Two new names might compete with each other. Would that rule out his idea about the old names?",
+          "d": "Not quite. Most people have met many others, and they can still learn new names. Does this fact count against his idea, or fit with it?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "6b.proactive_interference",
+    "6b.new_memory_amnesia",
+    "6b.semantic_vs_episodic",
+    "6b.skill_memory"
+  ]
+}

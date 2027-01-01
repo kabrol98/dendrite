@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.demographics",
+  "category": "9B",
+  "topic": "demographics",
+  "title": "Made by society, and still real",
+  "minutes": 9,
+  "goal": "Separate a fact about people from the meaning a society gives it, and explain how a made category can change real lives.",
+  "mix_up": "Hearing “socially constructed” as “not real” or “doesn’t matter”. People drew the line, but where it falls can decide who gets what.",
+  "conventions": [
+    "Sex and gender are used here as sociologists use them: sex for bodily traits, and gender for what a society links with them. People’s own gender identity is a further question, which this lesson doesn’t cover.",
+    "The countries and figures are made up."
+  ],
+  "sources": [
+    {
+      "id": "os_soc_13_1",
+      "title": "Introduction to Sociology 3e, 13.1 Who Are the Elderly? Aging in Society",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/13-1-who-are-the-elderly-aging-in-society"
+    },
+    {
+      "id": "os_soc_12_1",
+      "title": "Introduction to Sociology 3e, 12.1 Sex, Gender, Identity, and Expression",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/12-1-sex-gender-identity-and-expression"
+    },
+    {
+      "id": "os_soc_11_1",
+      "title": "Introduction to Sociology 3e, 11.1 Racial, Ethnic, and Minority Groups",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/11-1-racial-ethnic-and-minority-groups"
+    },
+    {
+      "id": "wp_racialization",
+      "title": "Racialization (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Racialization"
+    },
+    {
+      "id": "os_soc_4_3",
+      "title": "Introduction to Sociology 3e, 4.3 Social Constructions of Reality",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/4-3-social-constructions-of-reality"
+    },
+    {
+      "id": "os_soc_11_3",
+      "title": "Introduction to Sociology 3e, 11.3 Prejudice, Discrimination, and Racism",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/11-3-prejudice-discrimination-and-racism"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.demographics.claim.age",
+      "text": "Who counts as old is partly a shared idea, and it can differ between people and societies.",
+      "sources": [
+        "os_soc_13_1"
+      ]
+    },
+    {
+      "id": "lesson.demographics.claim.sex_gender",
+      "text": "Sex refers to bodily traits. Gender refers to the behavior and social positions that a society links with being female or male, and it can vary between societies.",
+      "sources": [
+        "os_soc_12_1"
+      ]
+    },
+    {
+      "id": "lesson.demographics.claim.race",
+      "text": "Race is based on superficial physical differences that a particular society treats as significant. Research suggests that racial categories aren’t biological divisions.",
+      "sources": [
+        "os_soc_11_1"
+      ]
+    },
+    {
+      "id": "lesson.demographics.claim.ethnicity",
+      "text": "Ethnicity is based on shared culture, such as language, religion and traditions. One racial category can take in many ethnic groups.",
+      "sources": [
+        "os_soc_11_1"
+      ]
+    },
+    {
+      "id": "lesson.demographics.claim.racialization",
+      "text": "Racialization is the process by which a society comes to treat a group as a race.",
+      "sources": [
+        "os_soc_11_1",
+        "wp_racialization"
+      ]
+    },
+    {
+      "id": "lesson.demographics.claim.consequences",
+      "text": "When people act on a shared idea as if it were real, it has real effects. Racist practices, for example, have affected wealth, jobs and housing.",
+      "sources": [
+        "os_soc_4_3",
+        "os_soc_11_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Move the person, not the facts",
+      "teach": [
+        "Forms and surveys sort people by age, sex, gender, race and ethnicity. Some of what they record is a fact about a person. Some of it is a meaning that a society has attached to that fact. When people in a society decide where a category begins and what it means, sociologists call it socially constructed.",
+        "Here is a test. Imagine moving the person to another society overnight, with the same body and the same past. Whatever could change on arrival comes from the society."
+      ],
+      "claims": [
+        "lesson.demographics.claim.age"
+      ],
+      "question": {
+        "id": "lesson.demographics.the_same_sixty_two",
+        "scenario": "Rosa is 62. Imagine her at this same moment in a society with very different customs.",
+        "prompt": "Which of these must be the same there?",
+        "options": {
+          "a": "Whether the people around her call her “old”",
+          "b": "How many years have passed since she was born",
+          "c": "Whether she is expected to stop working soon",
+          "d": "Whether younger people turn to her for advice"
+        },
+        "key": "b",
+        "hint": "Rosa brings her body and her past with her. What does she leave behind?",
+        "replies": {
+          "a": "Not quite. Her age hasn’t changed. But who decides at what age someone is old, and would a new society have to agree?",
+          "b": "Yes. This is a fact about Rosa, and it travels with her. Being “old”, being due to retire and being asked for advice are meanings that societies attach to her years, and they can differ.",
+          "c": "Not quite. This feels tied to her age. Would every society expect it at the same age, or expect it at all?",
+          "d": "Not quite. Her experience comes with her. But is it up to Rosa alone whether people of her age are asked for advice?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Find the link that society added",
+      "teach": [
+        "Real life mixes the two kinds of statement together. A bodily difference gets a meaning, and the meaning leads to different treatment. By the end, the treatment can look as if nature had caused it.",
+        "The difference between sex and gender works like this. Sex is about bodies. Gender is what a society makes of them: who should do what, and who is suited to what. Pull the chain apart and ask of each link: would it have to be so in every society?"
+      ],
+      "worked_example": [
+        "In one town, only men announce the news. People say, “It’s natural.”",
+        "Link 1: on average, men’s voices are lower. This is about bodies. Sex.",
+        "Link 2: people assume that only a man can sound trustworthy. This is a meaning. Gender.",
+        "Link 3: so only men are hired. This is a result of link 2.",
+        "In a town without that assumption, the same bodies could lead to a different result."
+      ],
+      "claims": [
+        "lesson.demographics.claim.sex_gender",
+        "lesson.demographics.claim.consequences"
+      ],
+      "question": {
+        "id": "lesson.demographics.gray_hair_judges",
+        "prompt": "In one region, hair turns gray with age. Gray hair is seen as a sign of fairness, so only gray-haired people become judges, and they earn well. Which link could be missing in another region where people’s bodies age in just the same way?",
+        "options": {
+          "a": "People getting older as the years go by",
+          "b": "Seeing gray hair as a sign of fairness",
+          "c": "Hair turning gray as people get older",
+          "d": "Nothing, because each link follows from the last"
+        },
+        "key": "b",
+        "hint": "Look for the link that is an opinion shared by people, and not a change in the body or a result of something earlier.",
+        "replies": {
+          "a": "Not quite. Could any society’s customs change this? Look further along the chain.",
+          "b": "Yes. Hair turns gray in both regions, but it needn’t be seen as a sign of anything. Without that meaning, this region’s reason for choosing judges by their hair would be gone.",
+          "c": "Not quite. What does the question say about how bodies age in the other region?",
+          "d": "Not quite. It can feel that way from the inside. Does gray hair, by itself, make anybody think about fairness?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Once a line has been drawn",
+      "teach": [
+        "If a line is drawn by people, can we ignore it? Look at what happens once people and institutions act on it, in jobs, schooling and safety.",
+        "Race is the clearest case. Research suggests that racial categories don’t mark biological divisions. They pick out some visible traits that a society has decided to care about. Yet people sorted by them have been treated very differently, with effects on their wealth, work and housing."
+      ],
+      "claims": [
+        "lesson.demographics.claim.race",
+        "lesson.demographics.claim.consequences"
+      ],
+      "question": {
+        "id": "lesson.demographics.the_freckle_law",
+        "scenario": "In 1900, a country declares people with freckles a separate race and bars them from buying or inheriting land. Freckles are the only bodily difference between the two groups.",
+        "table": {
+          "columns": [
+            "Share of families who own land",
+            "1890",
+            "1930"
+          ],
+          "rows": [
+            [
+              "With freckles",
+              "40%",
+              "7%"
+            ],
+            [
+              "Without freckles",
+              "40%",
+              "44%"
+            ]
+          ]
+        },
+        "prompt": "What do the figures show?",
+        "options": {
+          "a": "The two groups had always been different, as the law said",
+          "b": "Something about freckles makes people less able to farm",
+          "c": "A category made by law changed lives, though bodies didn’t",
+          "d": "The category was made up, so the law had little effect"
+        },
+        "key": "c",
+        "hint": "Compare the two groups before the law. Then ask what changed between the dates and what didn’t.",
+        "replies": {
+          "a": "Not quite. Look at the 1890 column. Is there a difference for the law to point to?",
+          "b": "Not quite. Freckles were there in 1890 too. How did the two groups compare then?",
+          "c": "Yes. In 1890 the groups owned land at the same rate. Their bodies didn’t change, but the law treated them as different, and by 1930 they were very unequal. The line was invented. Its effects weren’t.",
+          "d": "Not quite. The category was made up. Does the first row look as if that protected anyone?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Who draws the line?",
+      "teach": [
+        "Race and ethnicity are both social, but they rest on different things. Ethnicity is about shared culture: language, religion, traditions, a sense of common history. Race rests on physical traits that a society treats as important, and it is often a label that others put on people.",
+        "So the two needn’t match. One racial label can lump together many ethnic groups. And a society can start treating people as a race who weren’t seen that way before. That process is called racialization."
+      ],
+      "claims": [
+        "lesson.demographics.claim.ethnicity",
+        "lesson.demographics.claim.racialization",
+        "lesson.demographics.claim.race"
+      ],
+      "question": {
+        "id": "lesson.demographics.who_counts_as_valley",
+        "scenario": "In one city, “valley people” has always meant people who come from one region.",
+        "prompt": "Which change is the clearest case of racialization?",
+        "options": {
+          "a": "Employers begin to pay less to anyone who is new to the city",
+          "b": "People from the valley set up classes in their own language",
+          "c": "Officials begin to register babies as “valley people” by their looks",
+          "d": "Families from the valley start a festival for the whole region"
+        },
+        "key": "c",
+        "hint": "For each change, ask what now decides who counts as “valley people”, and who decides it.",
+        "replies": {
+          "a": "Not quite. Unequal pay matters, and it could hit people from the valley. But what are the employers sorting people by?",
+          "b": "Not quite. Classes can keep a culture going. But do they change how others decide who belongs to the group?",
+          "c": "Yes. The label used to say where someone came from. Now officials give it at birth, by physical traits. A group has been turned into a race, though its customs and its members’ bodies are the same as before.",
+          "d": "Not quite. A shared festival can build a shared identity. Is that identity based on culture, or on looks?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "To find the social part, imagine the same person in another society and ask what could change.",
+    "Age in years and bodily sex are facts about people. “Old” and gender also depend on what a society makes of them.",
+    "Race rests on traits that a society treats as important. Ethnicity rests on shared culture.",
+    "Racialization is a society coming to treat a group as a race.",
+    "A line drawn by people can still change lives, because people and institutions act on it."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.demographics.claim.consequences",
+        "lesson.demographics.claim.sex_gender"
+      ],
+      "question": {
+        "id": "lesson.demographics.the_pay_survey",
+        "prompt": "An office is planning a pay survey. Someone says: “Gender is a social construct, so we should leave it out. It can’t affect anything real.” What is the best reply?",
+        "options": {
+          "a": "What people expect of each gender can still affect who is paid what",
+          "b": "Gender used to affect pay, but it stops once people call it a construct",
+          "c": "Gender isn’t a social construct, because pay really does differ",
+          "d": "Only sex can affect pay, so the survey should ask about that instead"
+        },
+        "key": "a",
+        "hint": "Agree with the first half. Does the second half follow from it?",
+        "replies": {
+          "a": "Yes. Calling gender a construct says where the expectations come from. Employers can act on them all the same. If nobody measures gender, any effect on pay stays hidden.",
+          "b": "Not quite. Would knowing that the idea came from people make everyone stop acting on it?",
+          "c": "Not quite. Pay may well differ. But does a real effect prove that the cause comes from nature? Think of a line that people drew and then acted on.",
+          "d": "Not quite. Bodies differ, but would they be enough to set pay in an office? What sits between the body and the pay?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.demographics.claim.age",
+        "lesson.demographics.claim.consequences"
+      ],
+      "question": {
+        "id": "lesson.demographics.the_ministers_speech",
+        "scenario": "A country’s pension law says that old age begins at 60. One night this changes to 70. People aged 60 to 69 lose their pensions. The next day a minister says: “Our population has become much younger.”",
+        "prompt": "What did the change in the law really do?",
+        "options": {
+          "a": "It moved a line, and that changed the lives of some people",
+          "b": "It made the population younger, as the minister says",
+          "c": "It changed a label only, so it made no difference to anyone",
+          "d": "It corrected a mistake about the age at which bodies become old"
+        },
+        "key": "a",
+        "hint": "Take two questions separately. Did anyone’s age change? Did anyone’s life change?",
+        "replies": {
+          "a": "Yes. Nobody grew younger. The state moved the point where “old” begins, and people of 60 to 69 lost money because of it. The line is a human choice, and its effects are real.",
+          "b": "Not quite. Fewer people are called old today. Is anyone fewer years from birth than yesterday?",
+          "c": "Not quite. It did change a label, and nobody’s body changed. But look at what came with the label for someone aged 65.",
+          "d": "Not quite. Is there one age at which every body becomes old? Who chose 60, and who chose 70?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "9b.sex_vs_gender",
+    "9b.doing_gender",
+    "9b.race_vs_ethnicity",
+    "9b.racialization"
+  ]
+}

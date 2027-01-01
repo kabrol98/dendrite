@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.prokaryotic_cells",
+  "category": "2B",
+  "topic": "prokaryotic_cells",
+  "title": "No organelles, so where does the work happen?",
+  "minutes": 9,
+  "goal": "Say where a bacterium does a job that a eukaryotic cell does in an organelle, and predict what stops when that place is damaged.",
+  "mix_up": "Thinking that a bacterium can't do a job, such as respiration with oxygen, because it lacks the organelle for it.",
+  "conventions": [
+    "“Organelle” here means a compartment wrapped in its own membrane. By that meaning, a ribosome isn't one.",
+    "The examples are typical bacteria. Some species have extra compartments, and a few drive their flagella with Na⁺ instead of H⁺.",
+    "“H⁺ difference” means everything that drives H⁺ into the cell: the difference in concentration, and the voltage across the membrane."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_4_2",
+      "title": "Biology 2e, 4.2 Prokaryotic Cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
+    },
+    {
+      "id": "os_bio_7_4",
+      "title": "Biology 2e, 7.4 Oxidative Phosphorylation",
+      "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"
+    },
+    {
+      "id": "os_phys_12_7",
+      "title": "College Physics 2e, 12.7 Molecular Transport Phenomena: Diffusion, Osmosis, and Related Processes",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-7-molecular-transport-phenomena-diffusion-osmosis-and-related-processes"
+    },
+    {
+      "id": "lt_respiration",
+      "title": "Microbiology, 8.3: Cellular Respiration (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(OpenStax)/08%3A_Microbial_Metabolism/8.03%3A_Cellular_Respiration"
+    },
+    {
+      "id": "lt_surface",
+      "title": "Microbiology (Bruslind), 6: Bacteria - Surface Structures (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Bruslind)/06%3A_Bacteria_-_Surface_Structures"
+    },
+    {
+      "id": "wp_chemiosmosis",
+      "title": "Chemiosmosis (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Chemiosmosis"
+    },
+    {
+      "id": "wp_flagellum",
+      "title": "Flagellum (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Flagellum"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.prokaryotic_cells.claim.shared_parts",
+      "text": "Typical cells have a plasma membrane, cytoplasm, DNA and ribosomes. Prokaryotes lack a nucleus and other organelles with membranes, and their DNA lies in a region called the nucleoid.",
+      "sources": [
+        "os_bio_4_2"
+      ]
+    },
+    {
+      "id": "lesson.prokaryotic_cells.claim.chain_place",
+      "text": "The electron transport chain is in the inner membrane of mitochondria in eukaryotes, and in the plasma membrane of prokaryotes.",
+      "sources": [
+        "os_bio_7_4"
+      ]
+    },
+    {
+      "id": "lesson.prokaryotic_cells.claim.proton_flow",
+      "text": "In prokaryotes, the chain pumps H⁺ to the outside of the plasma membrane. H⁺ flows back through ATP synthase, which makes ATP.",
+      "sources": [
+        "lt_respiration",
+        "wp_chemiosmosis"
+      ]
+    },
+    {
+      "id": "lesson.prokaryotic_cells.claim.small",
+      "text": "Prokaryotic cells are mostly 0.1 to 5 µm wide, and eukaryotic cells 10 to 100 µm. In a small cell, substances quickly diffuse from one part to another.",
+      "sources": [
+        "os_bio_4_2"
+      ]
+    },
+    {
+      "id": "lesson.prokaryotic_cells.claim.square",
+      "text": "The typical distance a molecule diffuses grows with the square root of time, so the time grows with the square of the distance.",
+      "sources": [
+        "os_phys_12_7"
+      ]
+    },
+    {
+      "id": "lesson.prokaryotic_cells.claim.flagellum",
+      "text": "A bacterial flagellum is turned by H⁺ flowing back in across the membrane through its motor.",
+      "sources": [
+        "lt_surface",
+        "wp_flagellum"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "What is missing, and what isn't",
+      "teach": [
+        "A bacterium has no nucleus, no ER and no mitochondria. What it lacks is inner compartments, each wrapped in a membrane. The molecules that do the work are still there.",
+        "Its DNA sits in the middle of the cell, in a region called the nucleoid, with no membrane around it. Its ribosomes are in the cytoplasm. Many of its enzymes are dissolved there too. So don't ask which organelle a job needs. Ask which molecules it needs, and where they are."
+      ],
+      "claims": [
+        "lesson.prokaryotic_cells.claim.shared_parts"
+      ],
+      "question": {
+        "id": "lesson.prokaryotic_cells.after_the_spin",
+        "prompt": "Researchers gently break bacteria open and remove every piece of membrane. Which of these would you expect to find in large amounts in what is left?",
+        "options": {
+          "a": "Ribosomes, but not DNA",
+          "b": "Neither DNA nor ribosomes",
+          "c": "Both DNA and ribosomes",
+          "d": "DNA, but not ribosomes"
+        },
+        "key": "c",
+        "hint": "For each one, ask whether a bacterium keeps it inside or attached to a membrane.",
+        "replies": {
+          "a": "Not quite. Is there a membrane around a bacterium's DNA that would take it away?",
+          "b": "Not quite. A bacterium grows and divides, so it must copy genes and make proteins. Which molecules does it need for that, and where are they?",
+          "c": "Yes. Neither is enclosed in a membrane. The DNA lies in the nucleoid, and the ribosomes are in the cytoplasm. A nucleus is a container for DNA, and a cell can have the contents without the container.",
+          "d": "Not quite. Were you picturing ribosomes attached to an ER? Think about where a bacterium's ribosomes are."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "One membrane, many jobs",
+      "teach": [
+        "Some work does need a membrane. In respiration with oxygen, electrons pass along a chain of proteins to oxygen, and the chain pumps H⁺ across a membrane. The H⁺ then flows back through ATP synthase, and the flow drives the making of ATP. That works only if something keeps the H⁺ on one side.",
+        "In your cells, that membrane is the inner one of the mitochondria. A bacterium has the same kind of chain in its plasma membrane. The H⁺ collects just outside the cell, and flows back in."
+      ],
+      "claims": [
+        "lesson.prokaryotic_cells.claim.chain_place",
+        "lesson.prokaryotic_cells.claim.proton_flow"
+      ],
+      "question": {
+        "id": "lesson.prokaryotic_cells.acid_outside",
+        "prompt": "A thick paste of bacteria is kept without oxygen in water with no buffer. A little oxygen is let in. For a short time, the water becomes more acidic. What best explains this?",
+        "options": {
+          "a": "ATP synthase sends H⁺ out of the cells as it makes ATP",
+          "b": "The chain in the plasma membrane pumps H⁺ out of the cells",
+          "c": "Oxygen reacts with water, and that sets H⁺ free",
+          "d": "Mitochondria in the bacteria pump H⁺ into their inner space"
+        },
+        "key": "b",
+        "hint": "Oxygen lets the chain run. What does the chain move, and to which side of which membrane?",
+        "replies": {
+          "a": "Not quite. ATP synthase does sit in that membrane. But which way does H⁺ flow through it when it makes ATP?",
+          "b": "Yes. Oxygen accepts the electrons, so the chain runs and pumps H⁺ out into the water. Once the oxygen is used up, the H⁺ drifts back in. In your cells, the H⁺ would go into the space between a mitochondrion's two membranes.",
+          "c": "Not quite. Oxygen just dissolving in water doesn't make it acidic. What changes inside the bacteria once they can use oxygen?",
+          "d": "Not quite. Do bacteria have mitochondria? Ask which membrane they do have, and what it could do with oxygen."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Small enough to skip the delivery",
+      "teach": [
+        "If the work is done at the edge, its products have to reach the rest of the cell. Large cells move many things along tracks. Most bacteria are only a few µm across, so diffusion is fast enough for most molecules.",
+        "Distance matters more than you might expect. A diffusing molecule wanders back and forth, so its progress slows down the farther it has to go. The time grows with the square of the distance."
+      ],
+      "worked_example": [
+        "A molecule takes about 0.5 ms to diffuse 1 µm, across a small bacterium. How long does it take to diffuse 10 µm, partway across one of your cells?",
+        "The distance is 10 times greater.",
+        "The time is greater by the square of that: 10 × 10 = 100 times.",
+        "100 × 0.5 ms = 50 ms.",
+        "So a cell that is 10 times wider has to wait 100 times as long."
+      ],
+      "claims": [
+        "lesson.prokaryotic_cells.claim.small",
+        "lesson.prokaryotic_cells.claim.square"
+      ],
+      "question": {
+        "id": "lesson.prokaryotic_cells.farther_to_go",
+        "prompt": "A molecule takes about 0.5 ms to diffuse 1 µm. About how long would it take to diffuse 20 µm in the same fluid?",
+        "options": {
+          "a": "About 10 ms",
+          "b": "About 20 ms",
+          "c": "About 50 ms",
+          "d": "About 200 ms"
+        },
+        "key": "d",
+        "hint": "How many times farther is it? Then remember that time follows the square of the distance.",
+        "replies": {
+          "a": "Not quite. That is 20 times longer, which would be right for something that moves in a straight line at a steady speed. What does wandering do to the time?",
+          "b": "Not quite. This doubles the distance ratio. The square of 20 is 20 × 20. Try it again from there.",
+          "c": "Not quite. This is the answer for 10 µm, as in the example. Here the distance is 20 µm.",
+          "d": "Yes. 20 times the distance takes 20² = 400 times as long, and 400 × 0.5 ms = 200 ms. In a small bacterium this is no trouble. In a large cell, waiting for diffusion becomes slow."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "The same flow turns a motor",
+      "teach": [
+        "A store of H⁺ outside the plasma membrane can do more than make ATP. A bacterium's flagellum is a stiff thread turned by a motor set in that membrane. H⁺ flows in through the motor, and the flow turns it.",
+        "So two machines sit side by side in one membrane and draw on the same H⁺. This also means that there is more than one way to stop a bacterium from swimming."
+      ],
+      "claims": [
+        "lesson.prokaryotic_cells.claim.flagellum",
+        "lesson.prokaryotic_cells.claim.proton_flow"
+      ],
+      "question": {
+        "id": "lesson.prokaryotic_cells.what_drives_the_swim",
+        "scenario": "Swimming bacteria get two treatments that don't harm the flagellum itself. Treatment 1 uses up their ATP but keeps the H⁺ difference across the membrane. Treatment 2 removes the H⁺ difference but supplies ATP.",
+        "table": {
+          "columns": [
+            "Cells",
+            "ATP",
+            "H⁺ difference",
+            "Swimming"
+          ],
+          "rows": [
+            [
+              "Untreated",
+              "High",
+              "Large",
+              "Yes"
+            ],
+            [
+              "Treatment 1",
+              "None",
+              "Large",
+              "Yes"
+            ],
+            [
+              "Treatment 2",
+              "High",
+              "None",
+              "No"
+            ]
+          ]
+        },
+        "prompt": "What do these results show about the flagellum's motor?",
+        "options": {
+          "a": "It runs on ATP, and the H⁺ difference isn't needed",
+          "b": "It can run on either one, as long as one is present",
+          "c": "It needs both ATP and the H⁺ difference to turn",
+          "d": "It runs on the H⁺ difference, and ATP isn't needed"
+        },
+        "key": "d",
+        "hint": "Compare each treatment with the untreated cells. Which change goes along with a change in swimming?",
+        "replies": {
+          "a": "Not quite. Look at treatment 2. The cells have plenty of ATP there. Do they swim?",
+          "b": "Not quite. That would fit treatment 1. But in treatment 2, one of them is still present. What happens?",
+          "c": "Not quite. Treatment 1 tests this. Which of the two is missing there, and do the cells still swim?",
+          "d": "Yes. With no ATP, the cells still swim. With plenty of ATP but no H⁺ difference, they stop. So the motor is driven by the flow of H⁺. A cilium on one of your cells is different: it runs on ATP."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A bacterium lacks inner compartments, but it still has the molecules that do the work.",
+    "Its plasma membrane holds the electron transport chain and ATP synthase, and H⁺ collects outside the cell.",
+    "The same H⁺ flow turns the flagellum's motor.",
+    "Diffusion time grows with the square of the distance, so a small cell needs no delivery system for most molecules."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.prokaryotic_cells.claim.small",
+        "lesson.prokaryotic_cells.claim.square"
+      ],
+      "question": {
+        "id": "lesson.prokaryotic_cells.giant_with_a_bubble",
+        "scenario": "One giant bacterium is 200 µm wide. Nearly all of it is a fluid-filled space in the middle. Its cytoplasm is a layer 2 µm thick, just under the plasma membrane. It has no tracks or motors for moving nutrients.",
+        "prompt": "How can a bacterium this wide still rely on diffusion?",
+        "options": {
+          "a": "Its DNA is spread out, so fewer molecules need to move",
+          "b": "The space in the middle pumps molecules around the cell",
+          "c": "The living part is a thin layer close to the membrane",
+          "d": "Its large size makes molecules diffuse at a higher speed"
+        },
+        "key": "c",
+        "hint": "How far is any part of its cytoplasm from the plasma membrane?",
+        "replies": {
+          "a": "Not quite. The position of the DNA may help with some things. But nutrients must still get in from the membrane. How far do they have to go?",
+          "b": "Not quite. Nothing in the description says that it pumps. What does it do just by taking up room?",
+          "c": "Yes. No part of the cytoplasm is more than 2 µm from the plasma membrane, so the trips are as short as in an ordinary bacterium. What limits diffusion is the distance, not the width of the whole cell.",
+          "d": "Not quite. The size of the cell doesn't change how fast a molecule wanders. What in this cell's layout keeps the trips short?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.prokaryotic_cells.claim.flagellum",
+        "lesson.prokaryotic_cells.claim.proton_flow"
+      ],
+      "question": {
+        "id": "lesson.prokaryotic_cells.acid_restarts_swimming",
+        "prompt": "Bacteria run out of fuel and stop swimming, with no voltage and the same pH on both sides of the membrane. A little acid is then added to the water, and they swim again for a short time. What best explains this?",
+        "options": {
+          "a": "The acid is a fuel, so the cells make ATP for the motor",
+          "b": "H⁺ flows out through the motor into the more acidic water",
+          "c": "The acid makes the water thinner, so swimming is easier",
+          "d": "H⁺ flows in through the motor from the more acidic water"
+        },
+        "key": "d",
+        "hint": "What turns this motor? What does the acid change on one side of the membrane?",
+        "replies": {
+          "a": "Not quite. Recall the two treatments in the last step. Was ATP what the motor ran on?",
+          "b": "Not quite. Which side has more H⁺ once the acid is in the water? Which way will H⁺ move?",
+          "c": "Not quite. Nothing here suggests that. Think about what acid adds to the water, and what the motor runs on.",
+          "d": "Yes. The acid puts more H⁺ outside than inside, so H⁺ flows in through the motor again. The motor doesn't need the chain itself, only the difference that the chain normally builds. As the H⁺ evens out, the cells stop."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "2b.prokaryote_vs_eukaryote",
+    "2b.prokaryotic_domains",
+    "2b.bacterial_wall_material",
+    "2b.gram_positive_vs_negative",
+    "2b.rod_shape_name"
+  ]
+}

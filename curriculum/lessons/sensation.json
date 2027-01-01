@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.sensation",
+  "category": "6A",
+  "topic": "sensation",
+  "title": "Sharper senses, or quicker to say yes?",
+  "minutes": 8,
+  "goal": "Use hits and false alarms together to tell a better detector from someone who says yes more easily.",
+  "mix_up": "Thinking that the person who catches the most signals must have the sharpest senses. They may just say yes more often.",
+  "conventions": [
+    "Comparing the gap between hits and false alarms is a quick check. Researchers use a more exact measure, called d′ (“d-prime”)."
+  ],
+  "sources": [
+    {
+      "id": "lt_sd",
+      "title": "Introduction to Psychology, 4.1 We Experience Our World Through Sensation (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Psychology/Introductory_Psychology/Introduction_to_Psychology_(LibreTexts)/04:_Sensing_and_Perceiving/4.01:_We_Experience_Our_World_Through_Sensation"
+    },
+    {
+      "id": "wp_dt",
+      "title": "Detection theory (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Detection_theory"
+    },
+    {
+      "id": "os_psy_5_1",
+      "title": "Psychology 2e, 5.1 Sensation versus Perception",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.sensation.claim.four",
+      "text": "Each trial has one of four results. Yes to a signal is a hit, and no to a signal is a miss. Yes to nothing is a false alarm, and no to nothing is a correct rejection.",
+      "sources": [
+        "lt_sd",
+        "wp_dt"
+      ]
+    },
+    {
+      "id": "lesson.sensation.claim.two_measures",
+      "text": "Sensitivity is how well someone can tell a signal from no signal. Response bias is how ready they are to say yes. The two are separate.",
+      "sources": [
+        "lt_sd",
+        "wp_dt",
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "lesson.sensation.claim.costs",
+      "text": "People shift their response bias with what each kind of mistake costs.",
+      "sources": [
+        "lt_sd",
+        "wp_dt"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Count the yeses to nothing",
+      "teach": [
+        "Suppose you have to say whether a very faint smell is in a jar. Sometimes it is, and sometimes the jar is empty. You aren't sure, but you have to answer.",
+        "If the smell is there and you say yes, that is a hit. If you say no, it is a miss. If the jar is empty and you say yes, that is a false alarm. If you say no, it is a correct rejection.",
+        "Someone who says yes to every jar gets every hit. So hits alone can't tell you how good their nose is."
+      ],
+      "claims": [
+        "lesson.sensation.claim.four",
+        "lesson.sensation.claim.two_measures"
+      ],
+      "question": {
+        "id": "lesson.sensation.always_yes",
+        "prompt": "Noor says yes to 49 of the 50 jars that have the smell. What else do you most need to know before you say that Noor has a sharp nose?",
+        "options": {
+          "a": "How often Noor said yes to the jars that were empty",
+          "b": "How sure Noor felt about each of the 49 correct answers",
+          "c": "How many of the 50 jars with the smell Noor missed",
+          "d": "How strong the smell was compared with everyday smells"
+        },
+        "key": "a",
+        "hint": "Imagine someone with no sense of smell who says yes every time. What would give them away?",
+        "replies": {
+          "a": "Yes. If Noor said yes to nearly all of those too, the 49 hits mean very little. If Noor almost never did, they mean a lot.",
+          "b": "Not quite. People can feel sure and still be wrong. What would show whether Noor can tell the two kinds of jar apart?",
+          "c": "Not quite. You can already work that out: 50 minus 49. Which jars haven't you heard about?",
+          "d": "Not quite. This would help you compare the test with others. But would it show that Noor isn't just saying yes to everything?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Two people, two reasons",
+      "teach": [
+        "Two things decide your answers. Sensitivity is how well you can tell a signal from no signal. Response bias is how ready you are to say yes when you aren't sure.",
+        "If bias alone changes, hits and false alarms go up together or down together. If sensitivity rises, a person can get more hits without more false alarms, or fewer false alarms without losing hits."
+      ],
+      "worked_example": [
+        "A hearing test has 100 faint sounds and 100 silent trials, in mixed order.",
+        "First test: 60 hits and 10 false alarms.",
+        "Before the second test, the person is told that missing a sound is the worst mistake. Result: 80 hits and 40 false alarms.",
+        "Hits rose by 20. False alarms rose by 30.",
+        "Both went up. So this looks like a readier yes, and the result gives no sign of better hearing."
+      ],
+      "claims": [
+        "lesson.sensation.claim.two_measures"
+      ],
+      "question": {
+        "id": "lesson.sensation.who_changed_how",
+        "prompt": "A month later, the same person is tested again with the same sounds. They now have 80 hits and 10 false alarms. Compared with the second test, what has changed?",
+        "options": {
+          "a": "They tell the sounds from silence better than before",
+          "b": "They are now readier to say yes when they aren't sure",
+          "c": "They are now less ready to say yes, and nothing else",
+          "d": "Nothing has changed, since the hits are the same"
+        },
+        "key": "a",
+        "hint": "Look at each number separately. Did both move the same way?",
+        "replies": {
+          "a": "Yes. The hits stayed at 80, but the false alarms fell from 40 to 10. They catch just as many sounds, with fewer mistakes on the silent trials.",
+          "b": "Not quite. That would push both numbers up. Which way did the false alarms go?",
+          "c": "Not quite. Saying yes less often would lower false alarms. But with the same hearing, what would it do to hits?",
+          "d": "Not quite. The hits are only half of the picture. Compare the false alarms in the two tests."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Which sniffer dog?",
+      "teach": [
+        "The same two numbers work for animals and machines. All you need is a set of trials with the signal and a set without it. Then read across the row, and don't stop at the first column."
+      ],
+      "claims": [
+        "lesson.sensation.claim.four",
+        "lesson.sensation.claim.two_measures"
+      ],
+      "question": {
+        "id": "lesson.sensation.best_dog",
+        "scenario": "Three dogs are trained to sit when they smell fruit in a bag. Each is tested on 100 bags with fruit and 100 bags without.",
+        "table": {
+          "columns": [
+            "Dog",
+            "Sat at bags with fruit",
+            "Sat at bags without fruit"
+          ],
+          "rows": [
+            [
+              "Dog 1",
+              "95 of 100",
+              "70 of 100"
+            ],
+            [
+              "Dog 2",
+              "85 of 100",
+              "5 of 100"
+            ],
+            [
+              "Dog 3",
+              "40 of 100",
+              "2 of 100"
+            ]
+          ]
+        },
+        "prompt": "Which dog is best at telling the two kinds of bag apart?",
+        "options": {
+          "a": "Dog 3, because it made fewer mistakes at the bags without fruit",
+          "b": "Dogs 1 and 3 equally, because each one is the best in one column",
+          "c": "Dog 2, because it finds most of the fruit and rarely sits by mistake",
+          "d": "Dog 1, because it found more of the bags with fruit than the others"
+        },
+        "key": "c",
+        "hint": "For each dog, find the gap between the two columns. Which dog acts most differently at the two kinds of bag?",
+        "replies": {
+          "a": "Not quite. It made only 2. But how much of the fruit did it find? A dog that never sat down would make none at all.",
+          "b": "Not quite. Each one leads in a column. Could a dog do that simply by sitting almost always, or almost never?",
+          "c": "Yes. It sits at 85 of the bags with fruit and at only 5 without. Dog 1 finds 10 more but has 65 more false alarms, so it is mostly sitting more often.",
+          "d": "Not quite. It found 95. But look at how often it also sat down at a bag with no fruit."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Which mistake costs more?",
+      "teach": [
+        "No setting is right for every job. If a miss would be a disaster and a false alarm costs little, it makes sense to say yes at the smallest hint. If a false alarm is very costly, it makes sense to wait until you are almost sure.",
+        "A change like this moves you between two kinds of mistake. It doesn't remove mistakes. To have fewer of both, you need a clearer signal or a better detector."
+      ],
+      "claims": [
+        "lesson.sensation.claim.costs",
+        "lesson.sensation.claim.two_measures"
+      ],
+      "question": {
+        "id": "lesson.sensation.stop_the_line",
+        "prompt": "Workers listen for a faint rattle that means a machine part is loose. They are told that stopping the line for nothing is now a serious problem. Their hearing and the machine stay the same. What should happen?",
+        "options": {
+          "a": "More false alarms and more misses, because they feel pressure",
+          "b": "Fewer false alarms and more misses, because they say yes less",
+          "c": "Fewer false alarms and fewer misses, because they try harder",
+          "d": "More false alarms and fewer misses, because they are on alert"
+        },
+        "key": "b",
+        "hint": "Which answer do they now give less often? Apply that to trials with a rattle and to trials without one.",
+        "replies": {
+          "a": "Not quite. Both could rise if they became worse at hearing the rattle. Nothing here says that they did. What happens when people say yes less often?",
+          "b": "Yes. They now wait for stronger evidence. This cuts the needless stops, and some real but faint rattles go unreported.",
+          "c": "Not quite. Trying harder may help a little in real life. But with the same ears and the same sound, what does being more careful about saying yes do to real rattles?",
+          "d": "Not quite. This would follow if missing a rattle were the serious problem. Which mistake did they hear about?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A hit is a yes to a real signal. A false alarm is a yes to nothing. You need both numbers.",
+    "Sensitivity is how well someone tells signal from no signal. Response bias is how ready they are to say yes.",
+    "Both numbers up, or both down: look for a change in bias. Hits up with no more false alarms: better sensitivity.",
+    "Bias trades one kind of mistake for the other. Only better detection can cut both."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.sensation.claim.two_measures",
+        "lesson.sensation.claim.costs"
+      ],
+      "question": {
+        "id": "lesson.sensation.owl_recordings",
+        "prompt": "Volunteers listen to 200 night recordings. An owl calls faintly in 100 of them. They do this again with new headphones. Which result would best show that the headphones help them tell the two kinds of recording apart?",
+        "options": {
+          "a": "More yeses in total over all of the 200 recordings",
+          "b": "More yeses when there is an owl, and no more when there is none",
+          "c": "More yeses when there is an owl, and more when there is none",
+          "d": "Fewer yeses when there is no owl, and fewer when there is one"
+        },
+        "key": "b",
+        "hint": "For each result, ask whether people could get it just by changing how easily they say yes.",
+        "replies": {
+          "a": "Not quite. A total mixes the two kinds of recording. Which kind did the extra yeses come from?",
+          "b": "Yes. A readier yes would have raised both. Here hits rose alone, so people are telling the recordings apart better.",
+          "c": "Not quite. Both numbers rose. Could that happen with the old headphones, if people simply said yes more easily?",
+          "d": "Not quite. Both numbers fell. What would happen if people simply became less ready to say yes?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.sensation.claim.four",
+        "lesson.sensation.claim.two_measures"
+      ],
+      "question": {
+        "id": "lesson.sensation.words_from_a_list",
+        "prompt": "You study 50 words. Later you see them mixed with 50 new ones and say which you studied. You say yes to 45 studied words and 44 new ones. What does this show?",
+        "options": {
+          "a": "You remember the studied words well, since you got 45 of 50",
+          "b": "You can tell the two kinds apart, but you say yes too rarely",
+          "c": "You have forgotten nearly every word, so you say no a lot",
+          "d": "You can hardly tell the two kinds apart, and you say yes a lot"
+        },
+        "key": "d",
+        "hint": "Treat a studied word as the signal. What are the hits, and what are the false alarms?",
+        "replies": {
+          "a": "Not quite. Now look at the new words. How differently did you treat the two kinds?",
+          "b": "Not quite. Count the yeses. Out of 100 words, how many did you say yes to?",
+          "c": "Not quite. Your memory of the list may well be weak. But how often did you actually say no?",
+          "d": "Yes. You said yes at almost the same rate to both. The same analysis works for memory: a studied word is the signal, and yes to a new word is a false alarm."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "6a.signal_detection_errors",
+    "6a.absolute_threshold_percent",
+    "6a.transduction_name"
+  ]
+}

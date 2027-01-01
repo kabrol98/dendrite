@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.dna_replication",
+  "category": "1B",
+  "topic": "dna_replication",
+  "title": "Why is one strand copied in pieces?",
+  "minutes": 10,
+  "goal": "Draw a replication fork and work out which new strand is made in one piece, which in fragments, and where the newest fragment is.",
+  "mix_up": "Thinking that the leading and lagging strands are fixed, or that the lagging strand grows from 3' to 5'.",
+  "conventions": [
+    "Real forks make both new strands at about the same time. The examples take the pieces one by one to keep the directions clear."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_14_4",
+      "title": "Biology 2e, 14.4 DNA Replication in Prokaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes"
+    },
+    {
+      "id": "os_bio_3_5",
+      "title": "Biology 2e, 3.5 Nucleic Acids",
+      "url": "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.dna_replication.claim.grows_at_3",
+      "text": "DNA polymerase adds nucleotides only to a free 3' end, so a new strand grows from 5' to 3'.",
+      "sources": [
+        "os_bio_14_4"
+      ]
+    },
+    {
+      "id": "lesson.dna_replication.claim.antiparallel",
+      "text": "The two strands of a double helix run in opposite directions.",
+      "sources": [
+        "os_bio_3_5"
+      ]
+    },
+    {
+      "id": "lesson.dna_replication.claim.leading",
+      "text": "Only the new strand on the 3' to 5' template can be made continuously toward the fork. It is the leading strand.",
+      "sources": [
+        "os_bio_14_4"
+      ]
+    },
+    {
+      "id": "lesson.dna_replication.claim.lagging",
+      "text": "The other new strand grows away from the fork in short Okazaki fragments, each with its own primer.",
+      "sources": [
+        "os_bio_14_4"
+      ]
+    },
+    {
+      "id": "lesson.dna_replication.claim.joined",
+      "text": "DNA ligase seals the breaks between finished pieces.",
+      "sources": [
+        "os_bio_14_4"
+      ]
+    },
+    {
+      "id": "lesson.dna_replication.claim.two_forks",
+      "text": "Two forks leave each origin in opposite directions.",
+      "sources": [
+        "os_bio_14_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "A new strand has one growing end",
+      "teach": [
+        "DNA polymerase can't start a strand. It needs a primer, a short strand that is already paired with the template. It adds nucleotides only to the 3' end, where it uses the OH group to make the new bond. So every new strand grows from 5' to 3'.",
+        "The new strand also runs opposite to its template. Put those together: while the new strand grows 5' to 3', the polymerase moves along the template from the template's 3' end toward its 5' end."
+      ],
+      "claims": [
+        "lesson.dna_replication.claim.grows_at_3",
+        "lesson.dna_replication.claim.antiparallel"
+      ],
+      "question": {
+        "id": "lesson.dna_replication.which_way_from_the_primer",
+        "prompt": "A single template strand lies on the page with its 3' end on the left and its 5' end on the right. A short primer is paired with the middle of it. Which way will polymerase extend the primer?",
+        "options": {
+          "a": "Both ways from the primer",
+          "b": "To the left only",
+          "c": "To the right only",
+          "d": "Neither way, without a second primer"
+        },
+        "key": "c",
+        "hint": "Write in the two ends of the primer, opposite to the template. Which end can grow?",
+        "replies": {
+          "a": "Not quite. A strand has two ends, but they are different. Which of them has the OH group that polymerase needs?",
+          "b": "Not quite. Label the primer's ends first. If the template's 3' end is on the left, which end of the primer is on the left?",
+          "c": "Yes. The primer runs opposite to the template, so its 5' end is on the left and its 3' end is on the right. It grows from the 3' end, toward the template's 5' end.",
+          "d": "Not quite. One primer is enough to start one strand. What does a primer offer that polymerase needs?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The fork opens one way",
+      "teach": [
+        "At a replication fork, helicase opens the double helix and moves along it. Behind it are two single template strands, and they run in opposite directions.",
+        "On one template, a new strand can grow in the same direction as the fork moves. It follows along in one piece, and it is called the leading strand. On the other template, a new strand can only grow away from the fork. So polymerase has to start again each time the fork opens a fresh stretch."
+      ],
+      "claims": [
+        "lesson.dna_replication.claim.antiparallel",
+        "lesson.dna_replication.claim.leading",
+        "lesson.dna_replication.claim.lagging",
+        "lesson.dna_replication.claim.grows_at_3"
+      ],
+      "question": {
+        "id": "lesson.dna_replication.fork_moving_right",
+        "prompt": "A fork is moving to the right. The top template strand runs 5' to 3' from left to right, and the bottom one runs 3' to 5' from left to right. Which one is copied in one piece?",
+        "options": {
+          "a": "The top one, because it runs 5' to 3' toward the fork",
+          "b": "Both of them, because helicase opens both at once",
+          "c": "The bottom one, because its new strand grows toward the fork",
+          "d": "The top one, because its new strand grows away from the fork"
+        },
+        "key": "c",
+        "hint": "On each template, draw the new strand running the opposite way. Put an arrowhead on its 3' end.",
+        "replies": {
+          "a": "Not quite. Here 5' to 3' describes the template. What matters is the direction in which the new strand grows. Which way does a new strand on the top template run?",
+          "b": "Not quite. Helicase does open both. But the two templates run opposite ways, and polymerase can build in only one direction. Draw both new strands.",
+          "c": "Yes. A new strand on the bottom template runs 5' to 3' from left to right, so its growing end points at the fork. It can keep following as the fork opens.",
+          "d": "Not quite. You have the direction right. But if it grows away from the fork, what happens when the fork opens more template behind its starting point?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Where is the newest fragment?",
+      "teach": [
+        "The strand made in pieces is the lagging strand, and its pieces are called Okazaki fragments. Each piece still grows from 5' to 3'. Only the order in which pieces are started follows the fork.",
+        "The example uses round numbers, and pretends that each piece is finished before the next begins."
+      ],
+      "worked_example": [
+        "A fork starts at position 0 and moves right. Look at the template on which new strands can grow only to the left.",
+        "The fork reaches 1,000. A primer is laid near 1,000, and the first fragment grows left to 0.",
+        "The fork reaches 2,000. A new primer is laid near 2,000, and the second fragment grows left until it meets the first, at 1,000.",
+        "So each fragment grows away from the fork, but every new one starts closer to it than the last."
+      ],
+      "claims": [
+        "lesson.dna_replication.claim.lagging",
+        "lesson.dna_replication.claim.grows_at_3",
+        "lesson.dna_replication.claim.antiparallel"
+      ],
+      "question": {
+        "id": "lesson.dna_replication.third_fragment",
+        "prompt": "The same fork reaches position 3,000, and a third fragment is made. Where is this fragment, and which of its ends is nearest the fork?",
+        "options": {
+          "a": "Between 2,000 and 3,000, with its 5' end nearest the fork",
+          "b": "Between 0 and 1,000, with its 3' end nearest the fork",
+          "c": "Between 0 and 1,000, with its 5' end nearest the fork",
+          "d": "Between 2,000 and 3,000, with its 3' end nearest the fork"
+        },
+        "key": "a",
+        "hint": "Draw the fork at each of its three stops. Add an arrow for each fragment, in the direction in which it grows.",
+        "replies": {
+          "a": "Yes. The primer goes down near the fork, at about 3,000, and becomes the fragment's 5' end. The fragment then grows back to 2,000, where the previous one began. So the newest fragment is always the one nearest the fork.",
+          "b": "Not quite. That stretch was copied first. Find the newest one, and then work out which end it started from.",
+          "c": "Not quite. That stretch was copied first, when the fork had only reached 1,000. Which stretch has just been opened?",
+          "d": "Not quite. Draw a growth arrow for the third fragment. Is its tail or its head nearer the fork, and which end is that?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Seeing the pieces",
+      "teach": [
+        "In a cell the fragments don't stay separate for long. Once the primers have been replaced with DNA, an enzyme called ligase seals the breaks between neighbors. That is why finished DNA has two unbroken strands.",
+        "If you leave ligase out, the pieces stay separate. Then you can see how the DNA was made."
+      ],
+      "claims": [
+        "lesson.dna_replication.claim.joined",
+        "lesson.dna_replication.claim.leading",
+        "lesson.dna_replication.claim.lagging"
+      ],
+      "question": {
+        "id": "lesson.dna_replication.half_in_short_pieces",
+        "scenario": "DNA is copied in a test tube by purified proteins, with or without ligase. In both tubes, all of the DNA is copied and the primers are replaced with DNA. The new strands are then separated from their templates and sorted by length.",
+        "table": {
+          "columns": [
+            "Tube",
+            "New DNA in long strands",
+            "New DNA in short pieces"
+          ],
+          "rows": [
+            [
+              "With ligase",
+              "98%",
+              "2%"
+            ],
+            [
+              "Without ligase",
+              "49%",
+              "51%"
+            ]
+          ]
+        },
+        "prompt": "What do the results suggest about copying in this system?",
+        "options": {
+          "a": "Each fork makes one of its new strands in short pieces",
+          "b": "Each fork stops when it is halfway along the DNA",
+          "c": "Each fork makes both of its new strands in short pieces",
+          "d": "Each fork copies only one of the two template strands"
+        },
+        "key": "a",
+        "hint": "If ligase is missing, which pieces stay short? What share of the new DNA are they?",
+        "replies": {
+          "a": "Yes. About half of the new DNA is in short pieces when nothing joins them. That fits one strand made in fragments and one made in a single run. With ligase, the fragments are joined, so the short pieces nearly vanish.",
+          "b": "Not quite. The scenario says that all of the DNA was copied in both tubes. What else could divide the new DNA into two equal halves?",
+          "c": "Not quite. Then what would the last column look like without ligase? Compare that with 51%.",
+          "d": "Not quite. The scenario says that all of the DNA was copied. So each template has a new partner. How might the two partners have been made differently?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The other side of the origin",
+      "teach": [
+        "Copying starts at an origin, and two forks leave it in opposite directions. The template strands don't change direction at the origin. The forks do.",
+        "So look again at a single template strand. On one side of the origin, its new strand grows toward the fork. On the other side, the fork moves the opposite way, so its new strand grows away from the fork. “Leading” and “lagging” describe a new strand at one particular fork. They aren't names for the two strands of a chromosome."
+      ],
+      "claims": [
+        "lesson.dna_replication.claim.two_forks",
+        "lesson.dna_replication.claim.antiparallel",
+        "lesson.dna_replication.claim.leading",
+        "lesson.dna_replication.claim.lagging"
+      ],
+      "question": {
+        "id": "lesson.dna_replication.left_of_the_origin",
+        "prompt": "To the right of an origin, the top template strand is copied in pieces. How is the same top strand copied to the left of the origin?",
+        "options": {
+          "a": "In one piece, because the strand turns around at the origin",
+          "b": "In pieces, because it runs in the same direction all along",
+          "c": "In pieces, because every fork makes fragments",
+          "d": "In one piece, because the fork there moves the other way"
+        },
+        "key": "d",
+        "hint": "What is different on the left: the direction of the template, or the direction of the fork?",
+        "replies": {
+          "a": "Not quite. Follow one template strand across the origin. Does its 5' to 3' direction change there? If not, what does?",
+          "b": "Not quite. The template does keep its direction. What else has to be compared with it, and is that the same on both sides?",
+          "c": "Not quite. Every fork does make fragments, on one of its two templates. Is it the same one on the left as on the right?",
+          "d": "Yes. A new strand on the top template always grows to the left. On the left side the fork is moving left too, so the strand can follow it. There it is the bottom template that is copied in pieces."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "New DNA always grows at its 3' end, in both new strands.",
+    "At a fork, one new strand can grow toward the fork and is made in one piece. The other grows away from it and is made in fragments.",
+    "The newest fragment is nearest the fork, and its 5' end is the one that faces the fork.",
+    "On the other side of the origin, the two templates swap roles."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.dna_replication.claim.two_forks",
+        "lesson.dna_replication.claim.leading",
+        "lesson.dna_replication.claim.lagging"
+      ],
+      "question": {
+        "id": "lesson.dna_replication.moved_origin",
+        "scenario": "A bacterial gene lies to the right of the only origin nearby, and a fork from that origin copies it. Researchers remove the origin and place it to the right of the gene instead. The gene is still copied by a fork from the nearby origin. You follow one of its two template strands.",
+        "prompt": "The strand you are following was copied in pieces at this gene. How is it copied in the changed chromosome?",
+        "options": {
+          "a": "In pieces, because the gene's sequence hasn't changed",
+          "b": "In pieces, because this strand is the lagging strand",
+          "c": "In one piece, because the gene is farther from the origin",
+          "d": "In one piece, because the fork now comes from the other side"
+        },
+        "key": "d",
+        "hint": "Before the change, which way did the fork pass through the gene? And after it?",
+        "replies": {
+          "a": "Not quite. Its sequence and direction are the same as before. What else decides how a template is copied?",
+          "b": "Not quite. “Lagging” belongs to a strand at one fork. Which fork passes through the gene now?",
+          "c": "Not quite. Two points on the same side of an origin are copied the same way, near or far. From which side does the fork reach the gene in each case?",
+          "d": "Yes. The fork used to enter the gene from the left. Now it comes from the right. The strand still runs the same way, so its new strand now grows toward the fork."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.dna_replication.claim.grows_at_3",
+        "lesson.dna_replication.claim.antiparallel",
+        "lesson.dna_replication.claim.lagging",
+        "lesson.dna_replication.claim.leading"
+      ],
+      "question": {
+        "id": "lesson.dna_replication.copying_from_one_end",
+        "scenario": "A virus copies its linear DNA without an origin in the middle. Copying starts at the left end, and one fork runs to the right end. The new strand grows along with the fork. The other template strand is left bare. Only when the fork has finished does its copying begin, from its 3' end.",
+        "prompt": "How are the two new strands made?",
+        "options": {
+          "a": "The first in one piece and the second in fragments",
+          "b": "Both in one piece, one after the other",
+          "c": "Both in fragments, one after the other",
+          "d": "The first in fragments and the second in one piece"
+        },
+        "key": "b",
+        "hint": "For the second strand, ask whether it has to wait for more template to be uncovered while it grows.",
+        "replies": {
+          "a": "Not quite. This is what happens at an ordinary fork. But reread when the second copy begins. How much of its template is already open?",
+          "b": "Yes. The first strand follows the fork. The second starts at the free 3' end of a template that is already fully open, so it too can run straight to the end. Fragments are needed only when a strand must be made while its template is still being uncovered from the wrong side.",
+          "c": "Not quite. Why does an ordinary lagging strand need a new start every so often? Is that reason present for either strand here?",
+          "d": "Not quite. The first new strand grows in the same direction as the fork moves. Does it have any reason to stop and start again?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1b.synthesis_direction",
+    "1b.why_a_primer",
+    "1b.leading_vs_lagging",
+    "1b.fragment_joining_enzyme",
+    "1b.strand_separating_enzyme"
+  ]
+}

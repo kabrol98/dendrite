@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.excretory_system",
+  "category": "3B",
+  "topic": "excretory_system",
+  "title": "Save water, or save salt?",
+  "minutes": 10,
+  "goal": "Look at what has changed in the blood, and predict which hormone rises and what happens to the urine.",
+  "mix_up": "Mixing up ADH and aldosterone. Both help the body keep water, but ADH saves water itself, and aldosterone saves sodium.",
+  "conventions": [
+    "A large drop in blood volume also raises ADH, and high blood potassium also raises aldosterone. This lesson leaves both out, so that each hormone has one main job."
+  ],
+  "sources": [
+    {
+      "id": "os_ap_25_5",
+      "title": "Anatomy and Physiology 2e, 25.5 Physiology of Urine Formation",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation"
+    },
+    {
+      "id": "os_ap_25_6",
+      "title": "Anatomy and Physiology 2e, 25.6 Tubular Reabsorption",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption"
+    },
+    {
+      "id": "os_ap_25_9",
+      "title": "Anatomy and Physiology 2e, 25.9 Regulation of Fluid Volume and Composition",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-9-regulation-of-fluid-volume-and-composition"
+    },
+    {
+      "id": "os_ap_26_1",
+      "title": "Anatomy and Physiology 2e, 26.1 Body Fluids and Fluid Compartments",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-1-body-fluids-and-fluid-compartments"
+    },
+    {
+      "id": "os_ap_26_2",
+      "title": "Anatomy and Physiology 2e, 26.2 Water Balance",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-2-water-balance"
+    },
+    {
+      "id": "os_ap_26_3",
+      "title": "Anatomy and Physiology 2e, 26.3 Electrolyte Balance",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-3-electrolyte-balance"
+    },
+    {
+      "id": "os_ap_17_3",
+      "title": "Anatomy and Physiology 2e, 17.3 The Pituitary Gland and Hypothalamus",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-3-the-pituitary-gland-and-hypothalamus"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.excretory_system.claim.filtered",
+      "text": "The kidneys filter up to about 180 L a day, and about 99% of the water is taken back.",
+      "sources": [
+        "os_ap_25_6",
+        "os_ap_25_5"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.daily_urine",
+      "text": "An average person makes about 1.5 L of urine a day.",
+      "sources": [
+        "os_ap_26_2"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.secreted",
+      "text": "The tubules also move some substances from the blood into the urine, such as potassium.",
+      "sources": [
+        "os_ap_25_6",
+        "os_ap_26_3"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.descending",
+      "text": "In the descending limb, water leaves by osmosis, and the fluid rises from about 300 to about 1,200 mOsm/kg.",
+      "sources": [
+        "os_ap_25_6"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.ascending",
+      "text": "The thick ascending limb moves salt out but doesn't let water through. The fluid becomes dilute, about 100 mOsm/kg, and the medulla becomes salty.",
+      "sources": [
+        "os_ap_25_6"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.adh_channels",
+      "text": "ADH puts water channels into collecting duct cells, and water is then drawn out into the salty medulla by osmosis. With less ADH there are fewer channels.",
+      "sources": [
+        "os_ap_25_6"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.adh_trigger",
+      "text": "Sensors in the hypothalamus detect blood that is too concentrated, and ADH is released from the posterior pituitary.",
+      "sources": [
+        "os_ap_26_2"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.adh_dilutes",
+      "text": "The water that ADH brings back dilutes the blood. When blood becomes less concentrated, ADH falls.",
+      "sources": [
+        "os_ap_26_2",
+        "os_ap_17_3"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.thirst",
+      "text": "Concentrated blood also makes you thirsty, and drinking replaces the water.",
+      "sources": [
+        "os_ap_26_2"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.water_moves",
+      "text": "Water moves by osmosis toward the more concentrated side, into or out of cells.",
+      "sources": [
+        "os_ap_26_1"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.salty_meal",
+      "text": "A very salty meal raises the blood's concentration, and ADH rises.",
+      "sources": [
+        "os_ap_17_3"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.renin",
+      "text": "When blood pressure falls, the kidney releases renin. This leads to angiotensin II, which triggers the release of aldosterone.",
+      "sources": [
+        "os_ap_25_9",
+        "os_ap_25_6"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.aldosterone",
+      "text": "Aldosterone makes the collecting duct take back more sodium, and water follows the sodium. Potassium moves the other way, into the urine.",
+      "sources": [
+        "os_ap_25_6"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.volume",
+      "text": "By saving sodium, and water with it, aldosterone raises blood volume and supports blood pressure.",
+      "sources": [
+        "os_ap_26_3",
+        "os_ap_25_6"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.aldosterone_off",
+      "text": "When extra sodium makes body fluids more concentrated, less aldosterone is released.",
+      "sources": [
+        "os_ap_26_3"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.salt_volume",
+      "text": "Extra sodium in the body holds extra water, which raises blood volume and pressure.",
+      "sources": [
+        "os_ap_25_9"
+      ]
+    },
+    {
+      "id": "lesson.excretory_system.claim.low_sodium",
+      "text": "Low blood sodium is usually due to extra water in the body, which dilutes the sodium.",
+      "sources": [
+        "os_ap_26_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Filter a lot, take nearly all of it back",
+      "teach": [
+        "Each day the kidneys filter about 180 L of fluid out of the blood, with useful things such as glucose in it. Then they take most of it back, including about 99% of the water. They also add a few things to the urine, such as extra potassium.",
+        "For water, though, urine is simply what was not taken back. To change how much urine you make, the kidney mainly changes how much water it takes back."
+      ],
+      "claims": [
+        "lesson.excretory_system.claim.filtered",
+        "lesson.excretory_system.claim.daily_urine",
+        "lesson.excretory_system.claim.secreted"
+      ],
+      "question": {
+        "id": "lesson.excretory_system.one_percent",
+        "prompt": "Suppose the kidneys filter 180 L in a day and 1.5 L of it normally becomes urine. One day, an extra 1% of the filtered water isn't taken back. How much urine is there that day?",
+        "options": {
+          "a": "1.5 L",
+          "b": "1.8 L",
+          "c": "3.3 L",
+          "d": "18 L"
+        },
+        "key": "c",
+        "hint": "1% of which number? Then remember the urine that was there anyway.",
+        "replies": {
+          "a": "Not quite. 1% sounds too small to matter. But it is 1% of everything that was filtered, and that is a huge amount. Work out how many liters it is.",
+          "b": "Not quite. 1.8 L is the extra water that stays behind: 1% of 180 L. Some urine was already there.",
+          "c": "Yes. 1% of 180 L is 1.8 L, and 1.5 + 1.8 = 3.3 L, more than double. This is why a small change in how much water is taken back makes such a difference to the urine.",
+          "d": "Not quite. That is 10% of what was filtered, not 1%. Work out 1% of 180 L, then add it to the usual urine."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Water needs a pull and a path",
+      "teach": [
+        "The kidney doesn't pump water. It moves salt and lets water follow by osmosis, if there is a path. The descending limb of the loop has one, so water leaves and the fluid gets concentrated. The ascending limb has none. Its thick part pumps salt out, so the fluid becomes dilute and the tissue around it, the medulla, becomes salty.",
+        "Later, the collecting duct carries the fluid back down through that salty tissue. So there is a pull on the water. The path is a set of water channels, and the kidney can add or remove them."
+      ],
+      "diagram_wanted": "One nephron with a long loop, then the distal tubule, then a collecting duct. Shade the medulla darker toward the bottom. Arrows: water out of the descending limb, salt pumped out of the thick ascending limb, water out of the collecting duct only where channels are drawn.",
+      "claims": [
+        "lesson.excretory_system.claim.descending",
+        "lesson.excretory_system.claim.ascending",
+        "lesson.excretory_system.claim.adh_channels"
+      ],
+      "question": {
+        "id": "lesson.excretory_system.two_kidneys",
+        "scenario": "Fluid is sampled along one nephron in each of two kidneys. The same amount enters each nephron, and the two collecting ducts handle salt in the same way. The numbers show how concentrated the fluid is, in mOsm/kg. Blood is about 300.",
+        "table": {
+          "columns": [
+            "Where the fluid was sampled",
+            "Kidney A",
+            "Kidney B"
+          ],
+          "rows": [
+            [
+              "Start of the loop",
+              "300",
+              "300"
+            ],
+            [
+              "Bottom of the loop",
+              "1,200",
+              "1,200"
+            ],
+            [
+              "Start of the collecting duct",
+              "100",
+              "100"
+            ],
+            [
+              "End of the collecting duct",
+              "1,000",
+              "100"
+            ]
+          ]
+        },
+        "prompt": "Where do these two kidneys work differently?",
+        "options": {
+          "a": "In how salty the tissue around the loop is",
+          "b": "In how much salt the ascending limb pumps out",
+          "c": "In how much water leaves the descending limb",
+          "d": "In how much water leaves the collecting duct"
+        },
+        "key": "d",
+        "hint": "Read down both columns together. At which point do they first disagree, and what happens just before it?",
+        "replies": {
+          "a": "Not quite. Fluid at the bottom of the loop has come to match the tissue around it, and both kidneys read 1,200 there. So the pull is equally strong in both.",
+          "b": "Not quite. That limb takes the fluid from 1,200 down to 100. Compare the two kidneys at that point. Are they different yet?",
+          "c": "Not quite. Water leaving there takes the fluid from 300 up to 1,200, and that happens in both kidneys. Find the first row where the numbers differ.",
+          "d": "Yes. The readings first differ at the end of the collecting duct. With salt handled alike, the rise in A points to more water leaving its duct than B's. B likely has fewer water channels there."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "ADH answers “too concentrated”",
+      "teach": [
+        "ADH is the hormone that adds those water channels. Sensors in the hypothalamus check how concentrated the blood is. If it is too concentrated, the posterior pituitary releases ADH.",
+        "More channels let more water go from the collecting duct back to the blood, and salt doesn't go with it. That is just what concentrated blood needs. But ADH can only save water. Replacing what was lost takes a drink, which is why you also get thirsty."
+      ],
+      "claims": [
+        "lesson.excretory_system.claim.adh_trigger",
+        "lesson.excretory_system.claim.adh_channels",
+        "lesson.excretory_system.claim.adh_dilutes",
+        "lesson.excretory_system.claim.thirst"
+      ],
+      "question": {
+        "id": "lesson.excretory_system.a_dose_of_adh",
+        "prompt": "A healthy volunteer sips water at a steady rate all day. At noon they are given a dose of ADH, and they keep sipping at the same rate. What changes over the next few hours?",
+        "options": {
+          "a": "More urine, and the blood becomes more dilute",
+          "b": "More urine, and the blood becomes more concentrated",
+          "c": "Less urine, and the blood becomes more dilute",
+          "d": "Less urine, and the blood becomes more concentrated"
+        },
+        "key": "c",
+        "hint": "ADH adds water channels to the collecting duct. Which way does the water go, and does salt go with it?",
+        "replies": {
+          "a": "Not quite. Put the two halves together. If more water left in the urine, could the blood also gain water?",
+          "b": "Not quite. Trace water through an ADH channel. Which compartment gains that water?",
+          "c": "Yes. ADH adds channels, so more water goes back to the blood and less becomes urine. The water comes without salt, and the volunteer keeps drinking, so the blood becomes more dilute. Normally the sensors would then lower ADH.",
+          "d": "Not quite. Follow the water that crosses the duct wall. How much salt travels with it, and what happens where it arrives?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Aldosterone answers “too little volume”",
+      "teach": [
+        "Aldosterone solves a different problem: too little blood, or low pressure. The kidney senses low pressure and releases renin. That leads to angiotensin II, which makes the adrenal glands release aldosterone.",
+        "Aldosterone moves salt, not water. It makes the end of the nephron take back sodium, and water follows through whatever channels are open. Salt and water return together, so there is more blood, but it isn't more dilute. In exchange, potassium goes out in the urine."
+      ],
+      "worked_example": [
+        "You eat a very salty meal and drink very little. What happens to each hormone?",
+        "First question: is the blood too concentrated? Yes, from the extra salt. So ADH rises, and the kidney saves water.",
+        "Second question: is the volume too low? No. The extra salt pulls water out of your cells and into the blood, so blood volume tends to go up. So aldosterone falls, and more sodium leaves in the urine.",
+        "Here the two hormones go in opposite directions, because they answer different questions."
+      ],
+      "claims": [
+        "lesson.excretory_system.claim.renin",
+        "lesson.excretory_system.claim.aldosterone",
+        "lesson.excretory_system.claim.volume",
+        "lesson.excretory_system.claim.salty_meal",
+        "lesson.excretory_system.claim.salt_volume",
+        "lesson.excretory_system.claim.aldosterone_off",
+        "lesson.excretory_system.claim.water_moves",
+        "lesson.excretory_system.claim.adh_channels"
+      ],
+      "question": {
+        "id": "lesson.excretory_system.after_giving_blood",
+        "prompt": "Someone gives blood. They now have less blood, but what is left is no more concentrated than before. Their aldosterone rises. How does that help?",
+        "options": {
+          "a": "The kidney puts more sodium in the urine, which draws water out",
+          "b": "The kidney takes back more sodium, and water follows it",
+          "c": "The kidney takes back more water, and sodium stays in the urine",
+          "d": "The kidney filters more blood, so there is more water to take back"
+        },
+        "key": "b",
+        "hint": "Which substance does aldosterone act on directly? Which way must it go to help someone who has lost volume?",
+        "replies": {
+          "a": "Not quite. That would lose even more volume. Turn it around: which way must sodium go to bring water back to the blood?",
+          "b": "Yes. Sodium goes back to the blood and water goes with it, so the volume recovers without making the blood more dilute. That fits the problem: the volume was low, but the concentration was fine.",
+          "c": "Not quite. That is mainly how ADH works, and on its own it would dilute the blood. Which substance does aldosterone move first?",
+          "d": "Not quite. Aldosterone doesn't work on the filter. It acts later, in the last part of the nephron. What does it move there?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Telling the two apart",
+      "teach": [
+        "Both hormones act on the same duct, and both can leave you with less urine. So look at the blood instead. A sodium test measures concentration, so it depends on water as well as sodium.",
+        "ADH returns water without sodium. Too much of it, in someone who keeps drinking, makes the blood dilute. Aldosterone returns sodium along with water and sends potassium out. Too much of it means more blood volume and higher pressure, and often less potassium."
+      ],
+      "claims": [
+        "lesson.excretory_system.claim.adh_dilutes",
+        "lesson.excretory_system.claim.aldosterone",
+        "lesson.excretory_system.claim.volume",
+        "lesson.excretory_system.claim.low_sodium",
+        "lesson.excretory_system.claim.water_moves"
+      ],
+      "question": {
+        "id": "lesson.excretory_system.two_patients",
+        "table": {
+          "columns": [
+            "Blood test",
+            "Patient 1",
+            "Patient 2"
+          ],
+          "rows": [
+            [
+              "Sodium",
+              "Low",
+              "Normal"
+            ],
+            [
+              "Potassium",
+              "Normal",
+              "Low"
+            ],
+            [
+              "Blood pressure",
+              "Normal",
+              "High"
+            ]
+          ]
+        },
+        "prompt": "One patient makes far too much ADH, and the other makes far too much aldosterone. Which is which?",
+        "options": {
+          "a": "You can't tell, because patient 2's sodium should be very high",
+          "b": "Patient 1 has too much aldosterone, and patient 2 too much ADH",
+          "c": "You can't tell, because both hormones make the body keep water",
+          "d": "Patient 1 has too much ADH, and patient 2 too much aldosterone"
+        },
+        "key": "d",
+        "hint": "Which hormone would dilute the blood? Which one sends potassium into the urine?",
+        "replies": {
+          "a": "Not quite. Aldosterone does save sodium, but water follows it. So the amount in the body goes up much more than the concentration does. Use the potassium row.",
+          "b": "Not quite. Start with the potassium and blood pressure rows. Which hormone sends potassium into the urine and raises blood volume? Which patient fits that?",
+          "c": "Not quite. Both do keep water. But only one of them saves sodium with it, and only one gets rid of potassium. Use those two rows.",
+          "d": "Yes. In patient 1, extra water has diluted the sodium, which points to ADH. Much of that water moves into the cells, so pressure hardly changes. In patient 2, low potassium and high pressure point to aldosterone. Sodium looks normal there because water came back with it."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "The water in urine is what the kidney didn't take back, so small changes in reabsorption matter a lot.",
+    "The loop makes the medulla salty. That is the pull. ADH's water channels are the path.",
+    "Blood too concentrated: ADH rises, and water comes back without salt.",
+    "Volume or pressure too low: aldosterone rises, sodium comes back, water follows, and potassium leaves.",
+    "Ask two questions every time. Is the blood too concentrated? Is there too little of it?"
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.excretory_system.claim.adh_channels",
+        "lesson.excretory_system.claim.aldosterone",
+        "lesson.excretory_system.claim.low_sodium"
+      ],
+      "question": {
+        "id": "lesson.excretory_system.choosing_a_drug",
+        "scenario": "A patient's body holds on to too much water, and their blood is too dilute. They have a normal amount of sodium, and both hormones are active. Drug A stops ADH from acting on the collecting duct. Drug B stops aldosterone from acting there.",
+        "prompt": "Which drug fits the problem better?",
+        "options": {
+          "a": "Drug A, because it makes water leave without much sodium",
+          "b": "Either one, because both of them increase the urine",
+          "c": "Drug B, because it keeps more potassium in the blood",
+          "d": "Drug B, because it makes sodium leave and water follow"
+        },
+        "key": "a",
+        "hint": "The blood has too much water for its salt. For each drug, what leaves the body along with the water?",
+        "replies": {
+          "a": "Yes. Without ADH's channels, water stays in the duct and leaves as dilute urine. The sodium stays behind, so the blood becomes more concentrated again. Drug B would also cost the patient sodium.",
+          "b": "Not quite. Both do, but the urine isn't the same. Ask what leaves with the water in each case, and what that does to the blood.",
+          "c": "Not quite. It does keep potassium, but potassium isn't the problem here. Which drug would make the blood less dilute?",
+          "d": "Not quite. Drug B costs the patient sodium too. What happens to concentration if salt and water leave together?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.excretory_system.claim.adh_trigger",
+        "lesson.excretory_system.claim.adh_dilutes",
+        "lesson.excretory_system.claim.adh_channels"
+      ],
+      "question": {
+        "id": "lesson.excretory_system.two_drinks",
+        "scenario": "Two matched groups of healthy volunteers take part in an experiment. One drinks 1 L of water. The other drinks 1 L of a salty drink exactly as concentrated as blood.",
+        "prompt": "Which group passes more urine over the next two hours, and why?",
+        "options": {
+          "a": "Both groups the same, because they drank the same volume",
+          "b": "The salty drink group, because salt always pulls water into the urine",
+          "c": "The water group, because only their blood became more dilute",
+          "d": "The water group, because the extra water made their ADH rise"
+        },
+        "key": "c",
+        "hint": "Which drink changes how concentrated the blood is? Then follow ADH.",
+        "replies": {
+          "a": "Not quite. The volumes match, but ADH responds quickly to concentration. Which drink changes that?",
+          "b": "Not quite. Salt stays in the urine only if the kidney leaves it there. Start with the blood: which drink changes its concentration?",
+          "c": "Yes. Plain water dilutes the blood, so ADH falls, water channels are removed and the extra water leaves quickly. The salty drink adds volume but doesn't change the concentration, so ADH has little reason to fall.",
+          "d": "Not quite. Trace the proposed rise in ADH. What would it do to water channels and urine volume?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "3b.glomerulus_filter",
+    "3b.nephron_order",
+    "3b.salt_pumping_limb",
+    "3b.adh_mechanism",
+    "3b.renin_angiotensin_order",
+    "3b.atrial_hormone"
+  ]
+}

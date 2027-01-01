@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.observational_learning",
+  "category": "7C",
+  "topic": "observational_learning",
+  "title": "They saw it, so why don't they do it?",
+  "minutes": 8,
+  "goal": "Find out which step is missing when someone doesn't copy a model, and tell whose consequence is doing the work.",
+  "mix_up": "Treating “did they copy it?” as the whole question. Not copying can have several causes, and a reward can act on the person who gets it or on someone watching.",
+  "sources": [
+    {
+      "id": "os_psy_6_4",
+      "title": "Psychology 2e, 6.4 Observational Learning (Modeling)",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-4-observational-learning-modeling"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.observational_learning.claim.watching",
+      "text": "People can learn by watching others, without being rewarded themselves.",
+      "sources": [
+        "os_psy_6_4"
+      ]
+    },
+    {
+      "id": "lesson.observational_learning.claim.four",
+      "text": "Bandura described four steps: attention, retention, reproduction and motivation.",
+      "sources": [
+        "os_psy_6_4"
+      ]
+    },
+    {
+      "id": "lesson.observational_learning.claim.vicarious",
+      "text": "Seeing a model rewarded makes an observer more motivated to copy, and seeing a model punished makes the observer less motivated.",
+      "sources": [
+        "os_psy_6_4"
+      ]
+    },
+    {
+      "id": "lesson.observational_learning.claim.own",
+      "text": "Once the observer performs the behavior, the consequences they get themselves help to decide whether they repeat it.",
+      "sources": [
+        "os_psy_6_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Watching leaves something behind",
+      "teach": [
+        "Much of what we learn from our own actions comes from their results. Learning by watching is different. You see someone else, the model, do something. You don't have to do it yourself, and nobody has to reward you.",
+        "What you gain is a memory of how it goes. Nothing on the outside may change yet. So to find out whether someone has learned, look for signs of that memory, and not only for copying."
+      ],
+      "claims": [
+        "lesson.observational_learning.claim.watching"
+      ],
+      "question": {
+        "id": "lesson.observational_learning.wrong_loop",
+        "prompt": "Priya watches a climber tie a safety knot. She hasn't tied one herself. Which finding best shows that she has already learned something about tying it?",
+        "options": {
+          "a": "She asks the climber to show her the knot again",
+          "b": "She has owned a rope of her own for several years",
+          "c": "She points out the wrong loop when a friend ties it",
+          "d": "She says that the knot looks strong and very useful"
+        },
+        "key": "c",
+        "hint": "For each finding, ask whether it would be possible without a memory of how the knot goes.",
+        "replies": {
+          "a": "Not quite. That shows interest. It might even mean that some of it didn't stick. What would show that it did?",
+          "b": "Not quite. Having a rope makes practice possible. But it was true before she watched anything. What changed because she watched?",
+          "c": "Yes. To spot the wrong loop, she needs to remember how the right one goes. She has learned that by watching, although her own hands have done nothing yet.",
+          "d": "Not quite. She could say that from seeing the finished knot. Does it need a memory of the steps?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Four steps, and four ways to fail",
+      "teach": [
+        "Albert Bandura described four steps. Two of them get the behavior in: attention, which is taking it in, and retention, which is remembering it. Two get it out: reproduction, which is being able to do it, and motivation, which is having a reason to.",
+        "So “she didn't copy it” is only a start. Any one of the four could have failed, and each failure calls for a different kind of help."
+      ],
+      "claims": [
+        "lesson.observational_learning.claim.four"
+      ],
+      "question": {
+        "id": "lesson.observational_learning.four_cooks",
+        "scenario": "Four cooks watch closely as a chef folds a dumpling in a new way. The next day, each one is tested.",
+        "table": {
+          "columns": [
+            "Cook",
+            "Can say the steps",
+            "Can fold it alone",
+            "Can fold as steps are read out",
+            "Folds that way unasked"
+          ],
+          "rows": [
+            [
+              "Ari",
+              "Yes",
+              "No",
+              "No",
+              "No"
+            ],
+            [
+              "Bea",
+              "No",
+              "No",
+              "Yes",
+              "No"
+            ],
+            [
+              "Cal",
+              "Yes",
+              "Yes",
+              "Yes",
+              "No"
+            ],
+            [
+              "Dev",
+              "Yes",
+              "Yes",
+              "Yes",
+              "Yes"
+            ]
+          ]
+        },
+        "prompt": "Whose trouble is most likely with retention?",
+        "options": {
+          "a": "Bea",
+          "b": "Ari",
+          "c": "Dev",
+          "d": "Cal"
+        },
+        "key": "a",
+        "hint": "What would someone be like who could do it, but had forgotten how it goes?",
+        "replies": {
+          "a": "Yes. Bea can make each fold when someone reads out the step. Without that, she can neither say nor show what comes next. She is able to do it, but the order didn't stay with her.",
+          "b": "Not quite. Ari remembers every step. But look at what happens when the steps are read out. Which part is hard for Ari?",
+          "c": "Not quite. Dev passes every test and folds without being asked. Look for someone who fails the test of memory.",
+          "d": "Not quite. Cal remembers the steps and can do them. So what might be missing when nobody asks?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "What happens to the model matters",
+      "teach": [
+        "Motivation is partly set by what happens to the model. If you see someone praised for a behavior, you are more likely to try it. That is vicarious reinforcement. “Vicarious” means through someone else. If you see them punished, you are less likely to try it. That is vicarious punishment.",
+        "One event can touch two people in two ways, so always name the person first."
+      ],
+      "worked_example": [
+        "Two cyclists often ride through a red light. One day, one of them is fined for it and the other sees it. Both stop at red lights from then on.",
+        "The cyclist who paid: the fine followed that cyclist's own act. That is direct punishment.",
+        "The cyclist who watched: this one paid nothing, but saw what it led to for someone else. That is vicarious punishment.",
+        "It was one fine, and it taught two people in two different ways."
+      ],
+      "claims": [
+        "lesson.observational_learning.claim.vicarious",
+        "lesson.observational_learning.claim.watching"
+      ],
+      "question": {
+        "id": "lesson.observational_learning.singing_at_the_cafe",
+        "prompt": "Rui and Lena serve at the same café. One day Rui sings as he works. Customers tip him extra for it, and he sings more. Lena sees the tips and, for the first time, starts to sing too. How was each person's singing strengthened at first?",
+        "options": {
+          "a": "Both by vicarious reinforcement, because both saw the tips",
+          "b": "Both by direct reinforcement, because both now sing more often",
+          "c": "Rui's by direct reinforcement, and Lena's by vicarious reinforcement",
+          "d": "Rui's by vicarious reinforcement, and Lena's by direct reinforcement"
+        },
+        "key": "c",
+        "hint": "Take one person at a time. Whose singing earned the tips?",
+        "replies": {
+          "a": "Not quite. Both saw them. But one of them was being tipped, and the other was looking on. Does that change what it is for each?",
+          "b": "Not quite. Both do sing more. But direct reinforcement needs a consequence for your own behavior. What had Lena been given for singing when she began?",
+          "c": "Yes. Rui's own singing was tipped, so for him it is ordinary reinforcement. Lena had been given nothing herself. She saw what singing led to for someone else.",
+          "d": "Not quite. Look at Rui first. Did he see someone else get the tips, or did he get them himself?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Then your own results count",
+      "teach": [
+        "Watching can get you to try something. From then on, you have results of your own. They also help to decide whether you keep it up.",
+        "So learning from a model and learning from consequences aren't rivals. Often the first starts a behavior, and the second then feeds it or starves it."
+      ],
+      "claims": [
+        "lesson.observational_learning.claim.own",
+        "lesson.observational_learning.claim.vicarious"
+      ],
+      "question": {
+        "id": "lesson.observational_learning.customers_wince",
+        "prompt": "Lena began to sing at work after seeing Rui tipped for it. But when she sings, customers wince and leave early. This goes on for weeks, while Rui still gets extra tips. What will most likely happen to her singing?",
+        "options": {
+          "a": "It drops, because she no longer remembers how the songs go",
+          "b": "It keeps growing, because she still sees Rui being tipped",
+          "c": "It drops, because of how customers respond to her own singing",
+          "d": "It stays the same, because what she learned can't change now"
+        },
+        "key": "c",
+        "hint": "Lena now has two sources of information. Which one is about her?",
+        "replies": {
+          "a": "Not quite. She has been singing for weeks, so she has hardly forgotten how. Which of the four steps do the winces act on?",
+          "b": "Not quite. Rui's tips are what started it. But she now knows something that she didn't know then. What happens when she sings?",
+          "c": "Yes. Seeing Rui tipped gave her a reason to try. Her own results now give her a reason to stop. What a model gets tells you what might happen to you. What you get tells you what does.",
+          "d": "Not quite. She does still know how. But knowing how to do something and doing it are different things. What affects the second?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Watching can leave a memory of how something is done, before there is any copying.",
+    "Attention and retention get it in. Reproduction and motivation get it out. Test each one to find what is missing.",
+    "Vicarious means through someone else. First name the person, then ask who got the consequence.",
+    "A model's result can start a behavior. Your own results help to decide whether it lasts."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.observational_learning.claim.four",
+        "lesson.observational_learning.claim.vicarious"
+      ],
+      "question": {
+        "id": "lesson.observational_learning.hand_signals",
+        "scenario": "A city wants cyclists to signal before they turn. In a survey, 96% can describe the signals and 94% can make them correctly, but only 12% use them. Most of the rest say that they see no point. Film 1 shows the signals slowly and clearly. Film 2 shows drivers waving thanks to riders who signal.",
+        "prompt": "Which film is more likely to help, and why?",
+        "options": {
+          "a": "Film 2, because riders know the signals but lack a reason to use them",
+          "b": "Film 1, because riders need to remember what the signals look like",
+          "c": "Film 2, because riders can't learn a signal until they are rewarded",
+          "d": "Film 1, because riders need practice before they can make the signals"
+        },
+        "key": "a",
+        "hint": "Use the survey to cross off the steps that are already working. Which one is left?",
+        "replies": {
+          "a": "Yes. Nearly all riders remember the signals and can make them, so retention and reproduction are fine. What is missing is motivation. Seeing other riders thanked could give them a reason.",
+          "b": "Not quite. Forgetting would explain riders who don't signal. But what does the survey say about how many can describe the signals?",
+          "c": "Not quite. Does learning a signal need a reward? Check what the survey says that riders can already do.",
+          "d": "Not quite. Practice helps when people can't do something. What does the survey say about how many can?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.observational_learning.claim.vicarious",
+        "lesson.observational_learning.claim.own"
+      ],
+      "question": {
+        "id": "lesson.observational_learning.jokes_in_cards",
+        "scenario": "Ada is about to put a joke in a thank-you card when she sees her brother told off for doing so. She leaves it out. Years later she slips one in, and her aunt phones, laughing with delight. Now all of Ada's cards have jokes.",
+        "prompt": "What held Ada back at first, and what made her jokes more common later?",
+        "options": {
+          "a": "Direct punishment first, and later vicarious reinforcement",
+          "b": "Poor retention first, and later direct reinforcement",
+          "c": "Vicarious punishment first, and later vicarious reinforcement",
+          "d": "Vicarious punishment first, and later direct reinforcement"
+        },
+        "key": "d",
+        "hint": "For each half of the story, ask who did the act and who got the consequence.",
+        "replies": {
+          "a": "Not quite. Check both halves. Who was told off over the first joke? And whose joke made the aunt laugh?",
+          "b": "Not quite. Nothing suggests that she forgot how to write a joke. What did she see happen?",
+          "c": "Not quite. Compare the two reactions. Who was on the receiving end each time?",
+          "d": "Yes. Her brother was told off, not Ada, so that was vicarious. The aunt's laughter was for Ada's own joke, so that was direct. Watching set her starting point, and her own result changed it."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "7c.modeling_steps",
+    "7c.vicarious_reinforcement",
+    "7c.bobo_doll",
+    "7c.mirror_neurons"
+  ]
+}

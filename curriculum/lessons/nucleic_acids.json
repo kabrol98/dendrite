@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.nucleic_acids",
+  "category": "1B",
+  "topic": "nucleic_acids",
+  "title": "What holds two DNA strands together?",
+  "minutes": 9,
+  "goal": "Predict whether a change in the DNA or in the solution around it makes the two strands easier to separate.",
+  "mix_up": "Counting only the bonds that pull the strands together. Their backbones also push each other apart, and the solution decides how hard.",
+  "conventions": [
+    "Tm also depends on the length and amount of DNA. In this lesson, those stay the same in every comparison."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_17_1",
+      "title": "Biology 2e, 17.1 Biotechnology",
+      "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
+    },
+    {
+      "id": "os_org_28_2",
+      "title": "Organic Chemistry, 28.2 Base Pairing in DNA",
+      "url": "https://openstax.org/books/organic-chemistry/pages/28-2-base-pairing-in-dna"
+    },
+    {
+      "id": "lt_2_03",
+      "title": "Forensic DNA Fingerprinting, 2.3: Primary and Secondary Structure of DNA (LibreTexts)",
+      "url": "https://chem.libretexts.org/Courses/Western_Oregon_University/Forensic_DNA_Fingerprinting%3A_A_Guide_to_Laboratory_Techniques%2C_Evidence_Interpretation%2C_and_Scientific_Documentation/02%3A_The_Molecular_and_Cellular_Foundations_of_Forensic_DNA_Analysis/2.03%3A_Primary_and_Secondary_Structure_of_DNA"
+    },
+    {
+      "id": "wp_dna",
+      "title": "DNA (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/DNA"
+    },
+    {
+      "id": "wp_probe",
+      "title": "Hybridization probe (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Hybridization_probe"
+    },
+    {
+      "id": "wp_thermo",
+      "title": "Nucleic acid thermodynamics (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Nucleic_acid_thermodynamics"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.nucleic_acids.claim.backbone",
+      "text": "Nucleotides in one strand are joined by covalent phosphodiester bonds.",
+      "sources": [
+        "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "lesson.nucleic_acids.claim.pairing",
+      "text": "The two strands are held together by hydrogen bonds between paired bases, three in G–C and two in A–T.",
+      "sources": [
+        "os_bio_17_1",
+        "os_org_28_2"
+      ]
+    },
+    {
+      "id": "lesson.nucleic_acids.claim.heat_and_cool",
+      "text": "Heat separates the strands, and matching strands pair again when they cool.",
+      "sources": [
+        "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "lesson.nucleic_acids.claim.phosphates",
+      "text": "Each phosphate in the backbone carries a negative charge.",
+      "sources": [
+        "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "lesson.nucleic_acids.claim.repulsion",
+      "text": "The negative backbones repel each other. Positive ions shield them, which makes the double helix more stable.",
+      "sources": [
+        "lt_2_03",
+        "wp_dna"
+      ]
+    },
+    {
+      "id": "lesson.nucleic_acids.claim.tm",
+      "text": "The melting temperature, Tm, is the temperature at which half of the DNA is single-stranded.",
+      "sources": [
+        "lt_2_03",
+        "wp_thermo"
+      ]
+    },
+    {
+      "id": "lesson.nucleic_acids.claim.tm_factors",
+      "text": "More G–C pairs and more salt raise Tm. Mismatched bases lower it.",
+      "sources": [
+        "lt_2_03",
+        "wp_dna",
+        "wp_probe"
+      ]
+    },
+    {
+      "id": "lesson.nucleic_acids.claim.stacking",
+      "text": "Stacking between neighboring bases also holds the helix together.",
+      "sources": [
+        "wp_thermo",
+        "lt_2_03"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two kinds of link",
+      "teach": [
+        "Along each strand, a sugar is joined to the next one through a phosphate. These links are covalent, so hot water doesn't break them in the time a melting experiment takes.",
+        "Between the strands there are only weaker attractions: hydrogen bonds between paired bases, and the stacking of each pair on its neighbors. Each one is easy to break, but there are many. Heat shakes them loose, and the two strands drift apart whole. This is called melting. Cool them, and matching strands can find each other again."
+      ],
+      "claims": [
+        "lesson.nucleic_acids.claim.backbone",
+        "lesson.nucleic_acids.claim.pairing",
+        "lesson.nucleic_acids.claim.heat_and_cool",
+        "lesson.nucleic_acids.claim.stacking"
+      ],
+      "question": {
+        "id": "lesson.nucleic_acids.heated_or_digested",
+        "scenario": "Two samples hold the same DNA. One is heated until its strands separate. The other is kept cool and treated with an enzyme that cuts every phosphodiester bond in both strands. The enzyme is then removed, and both samples are kept at conditions in which matching strands pair.",
+        "prompt": "Which sample can form its original double helix again?",
+        "options": {
+          "a": "Neither, because all of the links were broken",
+          "b": "Only the one given the enzyme, because it was never heated",
+          "c": "Both, because their bases are undamaged",
+          "d": "Only the heated one, because its strands are whole"
+        },
+        "key": "d",
+        "hint": "For each sample, ask which kind of link was broken.",
+        "replies": {
+          "a": "Not quite. Heat separates the strands, so it can look just as destructive. Which links does it leave alone?",
+          "b": "Not quite. Being kept cool doesn't help if the strand has fallen to pieces. What does a phosphodiester bond join?",
+          "c": "Not quite. The bases are fine in both. But what holds them in the right order along a strand, and what did the enzyme do to that?",
+          "d": "Yes. Heat broke only the attractions between the strands. Each strand kept its bases in order, so the two match again. Cutting the phosphodiester bonds leaves loose nucleotides with no order to match."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The strands also push each other away",
+      "teach": [
+        "Every phosphate in the backbone carries a negative charge. So a double helix has two long lines of negative charge lying side by side, and they repel each other. The base pairs have to hold on against that push.",
+        "Salt makes this easier. Its positive ions, such as Na⁺, gather around the phosphates and hide part of the charge. With more ions, the backbones push less, and it takes more heat to separate the strands."
+      ],
+      "claims": [
+        "lesson.nucleic_acids.claim.phosphates",
+        "lesson.nucleic_acids.claim.repulsion",
+        "lesson.nucleic_acids.claim.pairing"
+      ],
+      "question": {
+        "id": "lesson.nucleic_acids.moved_to_pure_water",
+        "scenario": "A short DNA double helix is stable in salty water at 50 °C. It is moved into nearly pure water at the same temperature, and its two strands come apart.",
+        "prompt": "Why do the strands come apart at a temperature they used to withstand?",
+        "options": {
+          "a": "The backbones are now less shielded from each other",
+          "b": "Each base pair now forms fewer hydrogen bonds",
+          "c": "The backbones have gained more negative charge",
+          "d": "The water breaks the bonds along each strand"
+        },
+        "key": "a",
+        "hint": "The DNA itself hasn't changed. What was around it before that is missing now?",
+        "replies": {
+          "a": "Yes. With few positive ions around, the two lines of negative charge repel each other more strongly. The same base pairs now have a stronger push to hold against, so less heat is enough.",
+          "b": "Not quite. The number of hydrogen bonds depends on which bases are paired, and those are the same. What else affects whether the strands stay together?",
+          "c": "Not quite. The number of phosphates is the same, so their charge is too. But something that used to sit around that charge has gone.",
+          "d": "Not quite. The strands come apart whole. Which links were weak enough to lose, and what was helping to keep them together?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Reading a melting temperature",
+      "teach": [
+        "To compare double helices, warm them slowly and record how much has come apart. The melting temperature, Tm, is the temperature at which half has separated.",
+        "A higher Tm means a more stable double helix. Tm belongs to the DNA and its solution together, so the same DNA has a different Tm when the salt changes."
+      ],
+      "worked_example": [
+        "A piece of DNA is warmed in a dilute salt solution. 5% is single-stranded at 58 °C, 50% at 64 °C, and 95% at 70 °C.",
+        "Half has separated at 64 °C, so Tm = 64 °C in this solution.",
+        "Below 64 °C most of it is still paired. Above 64 °C most of it has come apart."
+      ],
+      "claims": [
+        "lesson.nucleic_acids.claim.tm",
+        "lesson.nucleic_acids.claim.tm_factors",
+        "lesson.nucleic_acids.claim.repulsion"
+      ],
+      "question": {
+        "id": "lesson.nucleic_acids.share_apart_in_more_salt",
+        "prompt": "A DNA sample has a Tm of 64 °C. In a saltier solution, its Tm is 9 °C away from that. How much of the DNA is single-stranded at 64 °C in the saltier solution?",
+        "options": {
+          "a": "Exactly half",
+          "b": "More than half",
+          "c": "Less than half",
+          "d": "It can't be known"
+        },
+        "key": "c",
+        "hint": "First decide which way salt moves the Tm. Then compare 64 °C with the new value.",
+        "replies": {
+          "a": "Not quite. It was half in the first solution. Is 64 °C still the Tm when the solution changes?",
+          "b": "Not quite. That would be right if salt made the strands easier to separate. What do extra positive ions do to the push between the backbones?",
+          "c": "Yes. More salt shields the backbones, so the Tm rises from 64 °C to 73 °C. At 64 °C the DNA is now well below its Tm, and most of it is still paired.",
+          "d": "Not quite. You can't give an exact number. But you can say whether 64 °C is above or below the new Tm. What does that tell you?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Change one thing at a time",
+      "teach": [
+        "G–C pairs hold more firmly than A–T pairs, so DNA with more of them has a higher Tm. But salt raises Tm as well. So a high Tm could come from the DNA, from the solution, or from both.",
+        "To learn about the DNA, compare samples in the same solution. To learn about the solution, compare the same DNA."
+      ],
+      "claims": [
+        "lesson.nucleic_acids.claim.tm",
+        "lesson.nucleic_acids.claim.tm_factors"
+      ],
+      "question": {
+        "id": "lesson.nucleic_acids.which_dna_is_tougher",
+        "scenario": "Two DNA double helices have the same length and no mismatches. Their melting temperatures are measured at the same DNA concentration.",
+        "table": {
+          "columns": [
+            "Row",
+            "DNA",
+            "Salt (M)",
+            "Tm"
+          ],
+          "rows": [
+            [
+              "1",
+              "DNA 1",
+              "0.05",
+              "68 °C"
+            ],
+            [
+              "2",
+              "DNA 1",
+              "0.5",
+              "85 °C"
+            ],
+            [
+              "3",
+              "DNA 2",
+              "0.05",
+              "75 °C"
+            ]
+          ]
+        },
+        "prompt": "A student compares rows 2 and 3 and says that DNA 1 must have more G–C pairs. What do the data show?",
+        "options": {
+          "a": "The two can't be compared, because each was tested in different salt",
+          "b": "They are equally stable, because salt accounts for all of the differences",
+          "c": "DNA 2 is more stable, because it melts higher in the same salt",
+          "d": "DNA 1 is more stable, because it has the highest Tm in the table"
+        },
+        "key": "c",
+        "hint": "Find two rows that differ only in the DNA.",
+        "replies": {
+          "a": "Not quite. Rows 2 and 3 can't be compared fairly, that's true. Is there another pair of rows that can?",
+          "b": "Not quite. Salt explains the difference between rows 1 and 2. Is there any difference left between the two DNAs once the salt is the same?",
+          "c": "Yes. Rows 1 and 3 have the same salt, and DNA 2 melts 7 °C higher there. Since the lengths match, DNA 2 probably has more G–C pairs. DNA 1 reached 85 °C only because of the added salt.",
+          "d": "Not quite. That high value came in a stronger salt solution. How do the two compare when the salt is the same?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Bonds along a strand are covalent. The attractions between strands are weaker, so heat separates the strands without cutting them.",
+    "Pairing and stacking pull the strands together. The negative backbones push them apart.",
+    "Positive ions hide the backbone charge, so more salt means a higher Tm.",
+    "Compare the Tm of two DNAs only in the same solution."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.nucleic_acids.claim.repulsion",
+        "lesson.nucleic_acids.claim.tm_factors",
+        "lesson.nucleic_acids.claim.pairing"
+      ],
+      "question": {
+        "id": "lesson.nucleic_acids.washing_off_the_wrong_strand",
+        "scenario": "A labeled DNA strand has paired with two targets on a sheet. One target matches it perfectly. The other has a few wrong bases, so it holds with fewer base pairs. In the current salt solution and at the current temperature, both stay on.",
+        "prompt": "Which wash would best remove the strand from the near match but leave it on the perfect match?",
+        "options": {
+          "a": "A wash with much more salt, at a lower temperature",
+          "b": "A wash with somewhat less salt, at the same temperature",
+          "c": "A wash with much more salt, at the same temperature",
+          "d": "A wash with the same salt, at a lower temperature"
+        },
+        "key": "b",
+        "hint": "Should the wash make all double helices a little more stable, or a little less? Which one would give way first?",
+        "replies": {
+          "a": "Not quite. Both of these changes work in the same direction. Do they make the double helix easier or harder to separate?",
+          "b": "Yes. With less salt the backbones push harder, and the piece held by fewer base pairs gives way first. “Somewhat” matters, because too big a change could strip off the perfect match too.",
+          "c": "Not quite. More positive ions would hide the backbones from each other. Does that loosen the near match or hold it on?",
+          "d": "Not quite. Cooling takes away the heat that shakes strands loose. Would the near match be more likely to leave, or to stay?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.nucleic_acids.claim.phosphates",
+        "lesson.nucleic_acids.claim.repulsion"
+      ],
+      "question": {
+        "id": "lesson.nucleic_acids.a_strand_without_charge",
+        "scenario": "Tube 1 holds an ordinary DNA double helix. In tube 2, one of the two strands has been replaced by a lab-made strand with the same bases but no charge on its backbone.",
+        "prompt": "The salt is lowered a lot in both tubes. How does Tm change?",
+        "options": {
+          "a": "It rises in both tubes by about the same amount",
+          "b": "It falls a lot in tube 1 and changes little in tube 2",
+          "c": "It falls a lot in tube 2 and changes little in tube 1",
+          "d": "It falls in both tubes by about the same amount"
+        },
+        "key": "b",
+        "hint": "What does salt do for an ordinary double helix? Is that needed in tube 2?",
+        "replies": {
+          "a": "Not quite. Less salt means less shielding. Does that help two negative strands to stay together?",
+          "b": "Yes. In tube 1, two negative backbones lose their shield and push apart. In tube 2 one backbone has no charge, so there is little push between the strands for the salt to hide.",
+          "c": "Not quite. Look at each tube in turn. Does it have two negative backbones facing each other?",
+          "d": "Not quite. That would fit if salt helped both equally. What does salt shield in tube 1, and is there the same thing in tube 2?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1b.nucleotide_link",
+    "1b.strand_repairing",
+    "1b.opposite_strand_directions"
+  ]
+}

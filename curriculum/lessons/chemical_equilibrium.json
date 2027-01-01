@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.chemical_equilibrium",
+  "category": "5E",
+  "topic": "chemical_equilibrium",
+  "title": "One constant, many mixtures",
+  "minutes": 8,
+  "goal": "Work out what happens to the amounts, and what happens to K, when a mixture at equilibrium is disturbed.",
+  "mix_up": "Thinking that if K stays the same, the amounts must stay the same too. K fixes only one ratio, and many different mixtures have that ratio.",
+  "conventions": [
+    "Square brackets mean concentration in M, so [A] is the concentration of A. K is written without units."
+  ],
+  "sources": [
+    {
+      "id": "os_chem_13_1",
+      "title": "Chemistry 2e, 13.1 Chemical Equilibria",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-1-chemical-equilibria"
+    },
+    {
+      "id": "os_chem_13_2",
+      "title": "Chemistry 2e, 13.2 Equilibrium Constants",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants"
+    },
+    {
+      "id": "os_chem_13_3",
+      "title": "Chemistry 2e, 13.3 Shifting Equilibria: Le Châtelier’s Principle",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.chemical_equilibrium.claim.dynamic",
+      "text": "At equilibrium the forward and reverse rates are equal, so the concentrations stay constant.",
+      "sources": [
+        "os_chem_13_1"
+      ]
+    },
+    {
+      "id": "lesson.chemical_equilibrium.claim.ratio",
+      "text": "At a given temperature, the reaction quotient Q has the same value, K, in every equilibrium mixture of a reaction, whatever the mixture started from.",
+      "sources": [
+        "os_chem_13_2"
+      ]
+    },
+    {
+      "id": "lesson.chemical_equilibrium.claim.conc",
+      "text": "After a change in concentration, a mixture returns to equilibrium with new concentrations and the same K.",
+      "sources": [
+        "os_chem_13_3"
+      ]
+    },
+    {
+      "id": "lesson.chemical_equilibrium.claim.remove",
+      "text": "Taking out a product makes Q smaller than K, so there is net forward reaction.",
+      "sources": [
+        "os_chem_13_3"
+      ]
+    },
+    {
+      "id": "lesson.chemical_equilibrium.claim.ratio_of_k",
+      "text": "For a one-step reaction, K is the forward rate constant divided by the reverse rate constant.",
+      "sources": [
+        "os_chem_13_3"
+      ]
+    },
+    {
+      "id": "lesson.chemical_equilibrium.claim.temperature",
+      "text": "A change in temperature gives a different K if it changes the two rate constants by different factors.",
+      "sources": [
+        "os_chem_13_3"
+      ]
+    },
+    {
+      "id": "lesson.chemical_equilibrium.claim.heat",
+      "text": "Warming shifts a reaction in the direction that absorbs heat.",
+      "sources": [
+        "os_chem_13_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two starts, one finish",
+      "teach": [
+        "In a closed flask, A turns into B while B turns back into A. At equilibrium the two rates are equal, so the amounts stop changing.",
+        "For A ⇌ B, the ratio [B]/[A] is called Q. It can have any value while the mixture is still changing. At equilibrium, Q always has one particular value for that reaction at that temperature. This value is K."
+      ],
+      "diagram_wanted": "Two empty flasks side by side, one labeled “starts as A only” and one labeled “starts as B only”. No amounts at the end.",
+      "claims": [
+        "lesson.chemical_equilibrium.claim.dynamic",
+        "lesson.chemical_equilibrium.claim.ratio"
+      ],
+      "question": {
+        "id": "lesson.chemical_equilibrium.start_from_either_side",
+        "prompt": "For A ⇌ B, K = 3. Flask 1 starts with 0.80 M A only. Flask 2 starts with 0.80 M B only. Both are at the same temperature. How do they compare once each reaches equilibrium?",
+        "options": {
+          "a": "Flask 2 has more of both, because B has to react backward",
+          "b": "Both have the same [A] and the same [B]",
+          "c": "Each has equal amounts of A and B, 0.40 M of each",
+          "d": "Flask 1 has more A, because it started with A"
+        },
+        "key": "b",
+        "hint": "In each flask, [A] and [B] must add up to 0.80 M. What else must be true of them at equilibrium?",
+        "replies": {
+          "a": "Not quite. Each B that reacts becomes one A, so neither flask can gain extra molecules. What is the total in each?",
+          "b": "Yes. Both flasks hold 0.80 M in all, and both must reach [B]/[A] = 3. Only 0.20 M A and 0.60 M B fits. Flask 1 gets there by going forward, and flask 2 by going back.",
+          "c": "Not quite. It is the two rates that are equal at equilibrium. What does K = 3 say about the two amounts?",
+          "d": "Not quite. The start decides which way the reaction goes first. Does it decide where the reaction settles?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "New amounts, same K",
+      "teach": [
+        "For A + B ⇌ C, Q = [C]/([A][B]). Many sets of three numbers give the same Q. So a disturbed mixture can settle with new amounts and still have the old K.",
+        "Here, a solution is at equilibrium. A solid that binds only C is stirred in and lifted out with all of the C, so fast that A and B have no time to react. The temperature and volume don’t change."
+      ],
+      "worked_example": [
+        "Before: 0.20 M A, 0.20 M B, 0.40 M C. K = 0.40 ÷ (0.20 × 0.20) = 10.",
+        "C is taken out. Now Q = 0, which is less than K, so A and B make more C.",
+        "Say that 0.10 M C forms. That uses up 0.10 M A and 0.10 M B.",
+        "Check: 0.10 ÷ (0.10 × 0.10) = 10. This matches K, so the reaction has settled.",
+        "All three amounts are lower than before, and K is still 10."
+      ],
+      "claims": [
+        "lesson.chemical_equilibrium.claim.ratio",
+        "lesson.chemical_equilibrium.claim.conc",
+        "lesson.chemical_equilibrium.claim.remove"
+      ],
+      "question": {
+        "id": "lesson.chemical_equilibrium.taken_out_twice",
+        "scenario": "For A + B ⇌ C, K = 10. A solution at equilibrium has 0.10 M each of A, B and C. All of the C is quickly taken out. The mixture then settles again at the same temperature and volume.",
+        "prompt": "How much C is there now?",
+        "options": {
+          "a": "0.10 M, because K hasn’t changed",
+          "b": "More than 0.10 M, because the reaction is pushed forward",
+          "c": "Less than 0.10 M, because less A and B are left",
+          "d": "None, because there is no C left to keep K at 10"
+        },
+        "key": "c",
+        "hint": "Suppose that 0.10 M C formed. How much A and B would be left?",
+        "replies": {
+          "a": "Not quite. To make 0.10 M C, all of the A and B would be used up. Could the mixture be at equilibrium with no A or B left?",
+          "b": "Not quite. It does go forward. But how much A and B does it have to make C from?",
+          "c": "Yes. C must form until Q is 10 again, but there is only 0.10 M of A and of B to make it from. The mixture settles at about 0.04 M C. K is the same, and the amounts aren’t.",
+          "d": "Not quite. With no C, Q is 0, and that isn’t equilibrium. Which way does the reaction go from there?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "What does change K",
+      "teach": [
+        "Take a one-step reaction, A ⇌ B. The forward rate is k₁[A], and the reverse rate is k₂[B]. At equilibrium these are equal, so [B]/[A] = k₁/k₂. That ratio is K.",
+        "Adding or removing A or B leaves k₁ and k₂ alone. Warming makes both larger, but usually not by the same factor. The direction that absorbs heat gains more, so K changes."
+      ],
+      "diagram_wanted": "A and B joined by two arrows, the upper labeled k₁ and the lower labeled k₂. No values.",
+      "claims": [
+        "lesson.chemical_equilibrium.claim.ratio_of_k",
+        "lesson.chemical_equilibrium.claim.temperature",
+        "lesson.chemical_equilibrium.claim.heat"
+      ],
+      "question": {
+        "id": "lesson.chemical_equilibrium.both_rates_speed_up",
+        "prompt": "A one-step reaction, A ⇌ B, is at equilibrium. Warming it makes k₁ 4 times as large and k₂ 2 times as large. What happens?",
+        "options": {
+          "a": "K doubles, and the mixture shifts toward B",
+          "b": "K stays the same, because both directions got faster",
+          "c": "K becomes 8 times as large, with a shift toward B",
+          "d": "K doubles, but the amounts stay as they were"
+        },
+        "key": "a",
+        "hint": "Write K in terms of k₁ and k₂, and then put in the two factors.",
+        "replies": {
+          "a": "Yes. K = k₁/k₂, and 4 ÷ 2 = 2. Just after warming, A turns into B faster than B turns back. So B builds up until [B]/[A] has doubled.",
+          "b": "Not quite. Both did get faster, but by the same factor? Compare the two.",
+          "c": "Not quite. This multiplies the two factors together. Go back to how k₁ and k₂ are combined in K.",
+          "d": "Not quite. K is the ratio [B]/[A] at equilibrium. Can that ratio change while the amounts stay put?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Find the constant in the readings",
+      "teach": [
+        "When you are given settled mixtures, don’t compare one substance at a time. Work out the whole ratio for each mixture. Mixtures at one temperature share the same K, however different they look."
+      ],
+      "claims": [
+        "lesson.chemical_equilibrium.claim.ratio",
+        "lesson.chemical_equilibrium.claim.temperature",
+        "lesson.chemical_equilibrium.claim.conc"
+      ],
+      "question": {
+        "id": "lesson.chemical_equilibrium.the_lost_label",
+        "scenario": "Four flasks of A + B ⇌ C started with different amounts, and all have reached equilibrium. Each was kept at 25 °C or at 40 °C. The label on flask 4 is lost.",
+        "table": {
+          "columns": [
+            "Flask",
+            "Temperature",
+            "[A], M",
+            "[B], M",
+            "[C], M"
+          ],
+          "rows": [
+            [
+              "1",
+              "25 °C",
+              "0.10",
+              "0.20",
+              "0.10"
+            ],
+            [
+              "2",
+              "25 °C",
+              "0.40",
+              "0.10",
+              "0.20"
+            ],
+            [
+              "3",
+              "40 °C",
+              "0.20",
+              "0.20",
+              "0.08"
+            ],
+            [
+              "4",
+              "?",
+              "0.50",
+              "0.10",
+              "0.10"
+            ]
+          ]
+        },
+        "prompt": "At which temperature was flask 4 kept?",
+        "options": {
+          "a": "Either one, because the starting amounts aren’t known",
+          "b": "25 °C, because its [C] is the same as in flask 1",
+          "c": "25 °C, because its [B] is the same as in flask 2",
+          "d": "40 °C, because its ratio is the same as in flask 3"
+        },
+        "key": "d",
+        "hint": "Work out [C] ÷ ([A] × [B]) for flasks 1, 2 and 3 first. What do flasks 1 and 2 share?",
+        "replies": {
+          "a": "Not quite. You don’t need the starting amounts. What does every settled flask at one temperature have in common?",
+          "b": "Not quite. One matching amount doesn’t show a matching temperature. Flasks 1 and 2 have different [C], yet they were kept at one temperature.",
+          "c": "Not quite. [B] differs between flasks 1 and 2 as well, at the same temperature. What is the same in those two?",
+          "d": "Yes. K is 5 in flasks 1 and 2, and 2 in flask 3. For flask 4, 0.10 ÷ (0.50 × 0.10) = 2. So it was at 40 °C, although none of its amounts match flask 3."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A reaction reaches the same K at one temperature, whichever side it starts from.",
+    "Adding or removing a substance changes the amounts. The reaction then runs until Q equals K again.",
+    "The same K doesn’t mean the same amounts. Many mixtures share one ratio.",
+    "Temperature changes K when it changes the forward and reverse rate constants by different factors."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.chemical_equilibrium.claim.ratio",
+        "lesson.chemical_equilibrium.claim.conc"
+      ],
+      "question": {
+        "id": "lesson.chemical_equilibrium.less_free_ligand",
+        "scenario": "A protein P binds a small molecule L: P + L ⇌ PL. At equilibrium, a chemist adds a substance that binds L but not P. The temperature doesn’t change. Once the amounts are steady again, free [L] is one-fourth of what it was.",
+        "prompt": "How has the ratio [PL]/[P] changed once everything has settled?",
+        "options": {
+          "a": "It is one-fourth as large",
+          "b": "It is 4 times as large",
+          "c": "It is half as large",
+          "d": "It is the same, because K is the same"
+        },
+        "key": "a",
+        "hint": "Write K for this reaction. Then move [L] to the other side, so that [PL]/[P] stands alone.",
+        "replies": {
+          "a": "Yes. K = [PL]/([P][L]), so [PL]/[P] = K × [L]. K is fixed, and [L] is one-fourth of what it was, so the ratio is too. The protein has let go of some L.",
+          "b": "Not quite. That would need more L bound, with less L around. Which way does the reaction go when L is taken away?",
+          "c": "Not quite. In K, [L] isn’t squared or under a root. What happens to K × [L] when [L] is divided by 4?",
+          "d": "Not quite. K does stay the same. But is [PL]/[P] the whole of K, or only a part of it?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.chemical_equilibrium.claim.ratio",
+        "lesson.chemical_equilibrium.claim.conc",
+        "lesson.chemical_equilibrium.claim.remove"
+      ],
+      "question": {
+        "id": "lesson.chemical_equilibrium.fresh_oil_layer",
+        "scenario": "A dye moves between water and oil: dye in water ⇌ dye in oil, with K = 4. At equilibrium, the water has 0.20 mM dye and the oil has 0.80 mM. The oil is replaced by an equal volume of fresh oil. The layers have equal volumes and settle again at the same temperature.",
+        "prompt": "What is the concentration of the dye in the water now?",
+        "options": {
+          "a": "0.04 mM",
+          "b": "0.05 mM",
+          "c": "0.10 mM",
+          "d": "0.20 mM"
+        },
+        "key": "a",
+        "hint": "Right after the swap, only the dye in the water is left. Share it out so that the ratio comes back to 4.",
+        "replies": {
+          "a": "Yes. The water’s 0.20 mM is shared with the new oil in the ratio 4 to 1. So four-fifths goes into the oil, 0.16 mM, and one-fifth stays. 0.16 ÷ 0.04 = 4, the same K with much less dye.",
+          "b": "Not quite. That divides the dye by 4. But the oil gets 4 parts and the water gets 1. How many parts is that?",
+          "c": "Not quite. That shares the dye equally between the layers. Is that what K = 4 says?",
+          "d": "Not quite. That was the amount before the swap. The new oil has no dye in it, so the ratio is 0 at first. What happens next?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5e.what_is_equal_at_equilibrium",
+    "5e.what_changes_k",
+    "5e.heating_exothermic_equilibrium"
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.stereochemistry",
+  "category": "5B",
+  "topic": "stereochemistry",
+  "title": "What kind of different?",
+  "minutes": 9,
+  "goal": "Work out how two molecules with the same formula are related, and predict which properties they share.",
+  "mix_up": "Treating every pair of isomers as two compounds with different properties. Mirror-image forms share nearly all of theirs, and some pairs are really one compound.",
+  "conventions": [
+    "R and S labels are given here. Working them out is left to your cards.",
+    "“Stereoisomers” here means ones that stay different: turning a single bond can’t make one into the other.",
+    "“Mirror-image forms” always means a pair that don’t match when laid on each other."
+  ],
+  "sources": [
+    {
+      "id": "os_org_5_9",
+      "title": "Organic Chemistry, 5.9 A Review of Isomerism",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-9-a-review-of-isomerism"
+    },
+    {
+      "id": "os_org_3_6",
+      "title": "Organic Chemistry, 3.6 Conformations of Ethane",
+      "url": "https://openstax.org/books/organic-chemistry/pages/3-6-conformations-of-ethane"
+    },
+    {
+      "id": "os_org_4_2",
+      "title": "Organic Chemistry, 4.2 Cis–Trans Isomerism in Cycloalkanes",
+      "url": "https://openstax.org/books/organic-chemistry/pages/4-2-cis-trans-isomerism-in-cycloalkanes"
+    },
+    {
+      "id": "os_org_5_2",
+      "title": "Organic Chemistry, 5.2 The Reason for Handedness in Molecules: Chirality",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-2-the-reason-for-handedness-in-molecules-chirality"
+    },
+    {
+      "id": "os_org_5_7",
+      "title": "Organic Chemistry, 5.7 Meso Compounds",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-7-meso-compounds"
+    },
+    {
+      "id": "os_org_5_6",
+      "title": "Organic Chemistry, 5.6 Diastereomers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-6-diastereomers"
+    },
+    {
+      "id": "os_org_5_3",
+      "title": "Organic Chemistry, 5.3 Optical Activity",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-3-optical-activity"
+    },
+    {
+      "id": "os_org_5_12",
+      "title": "Organic Chemistry, 5.12 Chirality in Nature and Chiral Environments",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-12-chirality-in-nature-and-chiral-environments"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.stereochemistry.claim.connect",
+      "text": "Constitutional isomers have their atoms connected differently.",
+      "sources": [
+        "os_org_5_9"
+      ]
+    },
+    {
+      "id": "lesson.stereochemistry.claim.turning",
+      "text": "Arrangements that differ only by turning around single bonds usually switch too fast to be separated.",
+      "sources": [
+        "os_org_3_6"
+      ]
+    },
+    {
+      "id": "lesson.stereochemistry.claim.ring",
+      "text": "A small ring can’t turn around its bonds without breaking open, so its cis and trans forms are separate compounds.",
+      "sources": [
+        "os_org_4_2"
+      ]
+    },
+    {
+      "id": "lesson.stereochemistry.claim.four",
+      "text": "The usual source of handedness is a tetrahedral carbon with four different groups.",
+      "sources": [
+        "os_org_5_2"
+      ]
+    },
+    {
+      "id": "lesson.stereochemistry.claim.plane",
+      "text": "A molecule with a plane of symmetry is the same as its mirror image, even if it has chirality centers.",
+      "sources": [
+        "os_org_5_7",
+        "os_org_5_2"
+      ]
+    },
+    {
+      "id": "lesson.stereochemistry.claim.mirror",
+      "text": "Enantiomers are opposite at every chirality center. Diastereomers are stereoisomers that aren’t mirror images. When they differ only at chirality centers, they are opposite at some and the same at others.",
+      "sources": [
+        "os_org_5_6"
+      ]
+    },
+    {
+      "id": "lesson.stereochemistry.claim.same",
+      "text": "Enantiomers melt at the same temperature and have the same solubility and density, but rotate light in opposite directions.",
+      "sources": [
+        "os_org_5_7",
+        "os_org_5_3"
+      ]
+    },
+    {
+      "id": "lesson.stereochemistry.claim.others",
+      "text": "A diastereomer is a different compound, with its own physical properties.",
+      "sources": [
+        "os_org_5_7"
+      ]
+    },
+    {
+      "id": "lesson.stereochemistry.claim.body",
+      "text": "Receptors in the body are themselves chiral, so the two enantiomers usually fit them differently.",
+      "sources": [
+        "os_org_5_12"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Ask about connections, then turning",
+      "teach": [
+        "Suppose two molecules have the same formula. First ask whether their atoms are joined in the same order. If not, they are constitutional isomers.",
+        "If the order is the same, ask whether turning around single bonds makes one into the other. If it does, they are two poses of one compound. If it doesn’t, they are stereoisomers. A small ring matters here, because its bonds can’t turn all the way around without breaking it."
+      ],
+      "claims": [
+        "lesson.stereochemistry.claim.connect",
+        "lesson.stereochemistry.claim.turning",
+        "lesson.stereochemistry.claim.ring"
+      ],
+      "question": {
+        "id": "lesson.stereochemistry.which_are_stereoisomers",
+        "prompt": "Which pair are stereoisomers?",
+        "options": {
+          "a": "1-Chloropropane and 2-chloropropane",
+          "b": "1-Propanol before and after a turn around one of its C–C bonds",
+          "c": "Propanal, CH₃CH₂CHO, and acetone, CH₃COCH₃",
+          "d": "cis-1,2-Dichlorocyclopropane and trans-1,2-dichlorocyclopropane"
+        },
+        "key": "d",
+        "hint": "Check the order of the atoms first. Then see whether a single bond could turn to do the job.",
+        "replies": {
+          "a": "Not quite. Follow the chain in each one. Is chlorine joined to the same carbon?",
+          "b": "Not quite. The connections match here. Does a turn like this give a new compound, or the same one in a new pose?",
+          "c": "Not quite. The formulas match. But which carbon holds the oxygen in each one?",
+          "d": "Yes. Both have chlorines on neighboring ring carbons, so the connections match. The ring can’t turn to bring one chlorine around to the other face. So cis can’t become trans without breaking a bond."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Look for four different groups",
+      "teach": [
+        "Some molecules come in two forms that are mirror images and can’t be laid on each other, like your two hands. They are called enantiomers, and each one is chiral.",
+        "The usual cause is a carbon bonded to four different groups, called a chirality center. Compare whole groups, not only the first atom of each."
+      ],
+      "worked_example": [
+        "Is there a chirality center in 3-chlorohexane, CH₃CH₂CHClCH₂CH₂CH₃?",
+        "Skip every CH₃ and CH₂, since their hydrogens are identical.",
+        "Carbon 3 holds H, Cl, CH₂CH₃ and CH₂CH₂CH₃.",
+        "Two of these begin with CH₂, but one has two carbons and the other has three. All four groups differ.",
+        "So carbon 3 is a chirality center."
+      ],
+      "claims": [
+        "lesson.stereochemistry.claim.four"
+      ],
+      "question": {
+        "id": "lesson.stereochemistry.four_different_groups",
+        "prompt": "Which of these has a chirality center?",
+        "options": {
+          "a": "1-Chloro-3-methylbutane, ClCH₂CH₂CH(CH₃)₂",
+          "b": "1-Chloro-2-methylbutane, ClCH₂CH(CH₃)CH₂CH₃",
+          "c": "2-Chloro-2-methylbutane, (CH₃)₂CClCH₂CH₃",
+          "d": "3-Chloropentane, CH₃CH₂CHClCH₂CH₃"
+        },
+        "key": "b",
+        "hint": "In each molecule, find the carbon with the most branches. List its four groups in full.",
+        "replies": {
+          "a": "Not quite. Carbon 3 is the branching point. What does (CH₃)₂ tell you about two of its groups?",
+          "b": "Yes. Carbon 2 holds H, CH₃, CH₂Cl and CH₂CH₃. All four differ, even though three of them begin with carbon.",
+          "c": "Not quite. Carbon 2 has four groups and no hydrogen. Are any two of them the same?",
+          "d": "Not quite. Carbon 3 is the one to check. Write out its groups to the left and to the right. Do they differ?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Opposite everywhere, or only somewhere",
+      "teach": [
+        "The two arrangements at a chirality center are labeled R and S. A mirror swaps them at every center, so enantiomers have opposite labels throughout. If only some centers differ, the two aren’t mirror images. They are diastereomers.",
+        "This decides what they share. Enantiomers have the same melting point, density and solubility in ordinary solvents. They turn polarized light by equal amounts in opposite directions, marked + and −. Diastereomers are different compounds, and each has its own values."
+      ],
+      "claims": [
+        "lesson.stereochemistry.claim.mirror",
+        "lesson.stereochemistry.claim.same",
+        "lesson.stereochemistry.claim.others"
+      ],
+      "question": {
+        "id": "lesson.stereochemistry.find_the_partner",
+        "scenario": "A compound has two chirality centers, and each center holds a different set of groups. So it has four stereoisomers. The made-up table shows all four, each pure and measured in the same way. Sample X is known to be 2R,3S.",
+        "table": {
+          "columns": [
+            "Sample",
+            "Melting point (°C)",
+            "Turns polarized light by"
+          ],
+          "rows": [
+            [
+              "W",
+              "94",
+              "+31°"
+            ],
+            [
+              "X",
+              "121",
+              "−12°"
+            ],
+            [
+              "Y",
+              "94",
+              "−31°"
+            ],
+            [
+              "Z",
+              "121",
+              "+12°"
+            ]
+          ]
+        },
+        "prompt": "Which sample is the 2S,3R form?",
+        "options": {
+          "a": "Sample Y",
+          "b": "Sample W",
+          "c": "It can’t be known without labels for the others",
+          "d": "Sample Z"
+        },
+        "key": "d",
+        "hint": "Compare 2R,3S with 2S,3R, center by center. What is that relationship, and what do such pairs share?",
+        "replies": {
+          "a": "Not quite. Its rotation has the same sign as X’s. Is that what you expect when every center is reversed?",
+          "b": "Not quite. Its rotation does have the opposite sign to X’s. But check its size, and then the melting point.",
+          "c": "Not quite. The table gives no other labels. But what must be true of any pair that are opposite at every center?",
+          "d": "Yes. Both centers are opposite to X’s, so the 2S,3R form is X’s mirror image. That calls for the same melting point and an equal, opposite rotation. Only Z has both."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "When a partner has a hand too",
+      "teach": [
+        "If enantiomers are so alike, why can they act differently in the body? Think of gloves. Your two hands weigh about the same, but only one fits a left glove.",
+        "Proteins such as receptors and enzymes are chiral, like the glove. So they usually treat the two forms differently. An ordinary solvent like water is more like a plain box: both hands fit it equally well."
+      ],
+      "claims": [
+        "lesson.stereochemistry.claim.body",
+        "lesson.stereochemistry.claim.same"
+      ],
+      "question": {
+        "id": "lesson.stereochemistry.another_difference",
+        "scenario": "A drug is sold as a mixture of two enantiomers. A liver enzyme breaks down one of them three times as fast as the other.",
+        "prompt": "Which other difference between the two would be least surprising?",
+        "options": {
+          "a": "They dissolve to different extents in plain water",
+          "b": "One of them has a greater mass per molecule",
+          "c": "One of them binds more tightly to a receptor protein",
+          "d": "They boil at different temperatures when each is pure"
+        },
+        "key": "c",
+        "hint": "For each choice, ask what the two forms are meeting. Does that thing have a hand of its own?",
+        "replies": {
+          "a": "Not quite. Is a water molecule more like a glove or more like a box?",
+          "b": "Not quite. A faster reaction may make the two seem like different substances. But are their atoms any different?",
+          "c": "Yes. A receptor is chiral, like the enzyme, so the two forms can fit it differently. That doesn’t tell you which one fits better, and it needn’t be the one that the enzyme breaks down faster.",
+          "d": "Not quite. Here each form meets only molecules of its own kind. Do two mirror-image samples hold together differently?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Centers that cancel",
+      "teach": [
+        "Chirality belongs to the whole molecule, not to one carbon. Suppose a molecule has two chirality centers with the same set of groups, one R and the other S. Then one half can be the mirror image of the other.",
+        "That molecule has a plane of symmetry. Its mirror image is the same molecule, so it has no enantiomer and doesn’t rotate polarized light. It is called a meso compound."
+      ],
+      "claims": [
+        "lesson.stereochemistry.claim.plane"
+      ],
+      "question": {
+        "id": "lesson.stereochemistry.do_the_halves_match",
+        "prompt": "Each of these chains has one R center and one S center. Which one is a meso compound?",
+        "options": {
+          "a": "ClCH₂–CHF–CHF–CH₂Br",
+          "b": "ClCH₂–CHF–CHF–CH₂Cl",
+          "c": "ClCH₂–CHF–CHBr–CH₂Cl",
+          "d": "BrCH₂–CHF–CHCl–CH₂Br"
+        },
+        "key": "b",
+        "hint": "Imagine a mirror through the middle bond. Would each group on the left see its own kind on the right?",
+        "replies": {
+          "a": "Not quite. The middle looks even. Keep going outward. What sits at each end?",
+          "b": "Yes. Each center holds H, F, CH₂Cl and the other half. With one R and one S, the halves mirror each other, so the molecule has a plane of symmetry.",
+          "c": "Not quite. Start at the bond in the middle and work outward on both sides. What is the first thing on each side?",
+          "d": "Not quite. The ends look even. Now look at the two carbons in the middle. What does each one hold?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Check connections first. If they differ, the two are constitutional isomers.",
+    "If turning a single bond makes one into the other, they are the same compound.",
+    "Enantiomers are opposite at every center. They share melting point and solubility, and rotate light in opposite directions.",
+    "Diastereomers are stereoisomers that aren’t mirror images. Their properties usually differ.",
+    "A chiral partner, such as a protein, can tell enantiomers apart.",
+    "If two halves mirror each other, the molecule isn’t chiral."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.stereochemistry.claim.same",
+        "lesson.stereochemistry.claim.others",
+        "lesson.stereochemistry.claim.mirror"
+      ],
+      "question": {
+        "id": "lesson.stereochemistry.four_forms_in_a_still",
+        "scenario": "A liquid contains all four stereoisomers of a compound: 2R,3R, 2R,3S, 2S,3R and 2S,3S. None of them is meso. A chemist distills it with a very good column that separates any two compounds whose boiling points differ. Nothing chiral is used.",
+        "prompt": "At most, how many separate fractions can the chemist collect?",
+        "options": {
+          "a": "One",
+          "b": "Two",
+          "c": "Four",
+          "d": "Three"
+        },
+        "key": "b",
+        "hint": "Match each form with the one that is opposite at every center.",
+        "replies": {
+          "a": "Not quite. Stereoisomers do have the same connections. But do all four of these have to boil at the same temperature?",
+          "b": "Yes. The four make two pairs of mirror images. Each pair shares one boiling point, so its two members come over together. The pairs are diastereomers of each other, so their boiling points can differ.",
+          "c": "Not quite. There are four different molecules. But which of them have different boiling points?",
+          "d": "Not quite. That would be right if only one pair shared a boiling point. How many mirror-image pairs are there?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.stereochemistry.claim.plane",
+        "lesson.stereochemistry.claim.mirror"
+      ],
+      "question": {
+        "id": "lesson.stereochemistry.could_it_be_one_form",
+        "scenario": "A solution of 3,4-hexanediol, CH₃CH₂CH(OH)–CH(OH)CH₂CH₃, doesn’t rotate polarized light. A student says, “Then it must hold equal amounts of two enantiomers.”",
+        "prompt": "Could the solution hold only the 3R,4S form instead?",
+        "options": {
+          "a": "Yes, because 3R,4S is the same as its own mirror image",
+          "b": "Yes, because 3R,4S has no chirality centers",
+          "c": "No, because it would need an equal amount of 3R,4R",
+          "d": "No, because it would need an equal amount of 3S,4R"
+        },
+        "key": "a",
+        "hint": "Compare the left half of the molecule with the right half.",
+        "replies": {
+          "a": "Yes. Both centers hold H, OH, CH₂CH₃ and the other half, and one is R while the other is S. The halves mirror each other, so this form doesn’t rotate light even when it is pure. An equal mix of 3R,4R and 3S,4S would give zero too.",
+          "b": "Not quite. List the four groups on carbon 3. Are any two of them the same?",
+          "c": "Not quite. Equal amounts of two forms cancel when the forms are mirror images, opposite at every center. Is that true of this pair?",
+          "d": "Not quite. Draw 3S,4R and turn it end to end. What do you have?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5b.different_connectivity_isomers",
+    "5b.enantiomer_properties",
+    "5b.achiral_with_stereocenters",
+    "5b.priority_property",
+    "5b.clockwise_configuration"
+  ]
+}

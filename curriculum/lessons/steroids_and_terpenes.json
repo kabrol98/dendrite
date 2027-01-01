@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.steroids_and_terpenes",
+  "category": "3A",
+  "topic": "steroids_and_terpenes",
+  "title": "Counting carbons in fives",
+  "minutes": 8,
+  "goal": "Use carbon counts and rings to tell what kind of terpenoid a molecule is, and whether it is a steroid.",
+  "mix_up": "Reading “mono” as one five-carbon unit, and thinking that steroids have nothing to do with terpenes because 27 isn't a multiple of five.",
+  "conventions": [
+    "Strictly, a terpene is a hydrocarbon and a terpenoid also contains oxygen or has been changed in other ways. Many books use one word for both.",
+    "Some other long chains made of five-carbon units grow past 25 carbons without being joined. This lesson leaves them out."
+  ],
+  "sources": [
+    {
+      "id": "os_org_27_5",
+      "title": "Organic Chemistry, 27.5 Terpenoids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-5-terpenoids"
+    },
+    {
+      "id": "os_org_27_7",
+      "title": "Organic Chemistry, 27.7 Biosynthesis of Steroids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-7-biosynthesis-of-steroids"
+    },
+    {
+      "id": "wp_chol",
+      "title": "Cholesterol (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Cholesterol"
+    },
+    {
+      "id": "wp_steroid",
+      "title": "Steroid (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Steroid"
+    },
+    {
+      "id": "lt_chol",
+      "title": "Fundamentals of Biochemistry (Jakubowski and Flatt), 21.5 Biosynthesis of Cholesterol and Steroids (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/02:_Unit_II-_Bioenergetics_and_Metabolism/21:_Lipid_Biosynthesis/21.05:_Biosynthesis_of_Cholesterol_and_Steroids"
+    },
+    {
+      "id": "os_bio_3_3",
+      "title": "Biology 2e, 3.3 Lipids",
+      "url": "https://openstax.org/books/biology-2e/pages/3-3-lipids"
+    },
+    {
+      "id": "os_org_27_6",
+      "title": "Organic Chemistry, 27.6 Steroids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-6-steroids"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.steroids_and_terpenes.claim.fives",
+      "text": "Terpenoids are built from five-carbon units, so their skeletons have a multiple of five carbons.",
+      "sources": [
+        "os_org_27_5"
+      ]
+    },
+    {
+      "id": "lesson.steroids_and_terpenes.claim.names",
+      "text": "Monoterpenoids have 10 carbons, sesquiterpenoids 15, diterpenoids 20, triterpenoids 30 and tetraterpenoids 40.",
+      "sources": [
+        "os_org_27_5"
+      ]
+    },
+    {
+      "id": "lesson.steroids_and_terpenes.claim.joining",
+      "text": "Terpenoid chains of up to 25 carbons grow by one five-carbon unit at a time. Terpenoids with 30 or 40 carbons are made by joining two chains of 15 or 20.",
+      "sources": [
+        "os_org_27_5"
+      ]
+    },
+    {
+      "id": "lesson.steroids_and_terpenes.claim.squalene",
+      "text": "Squalene is an open chain of 30 carbons. Enzymes add an oxygen and fold it into lanosterol, which has four rings, and other steroids are made from that.",
+      "sources": [
+        "os_org_27_7"
+      ]
+    },
+    {
+      "id": "lesson.steroids_and_terpenes.claim.trimmed",
+      "text": "On the way from lanosterol, with 30 carbons, to cholesterol, with 27, enzymes remove carbons.",
+      "sources": [
+        "wp_chol",
+        "wp_steroid",
+        "lt_chol"
+      ]
+    },
+    {
+      "id": "lesson.steroids_and_terpenes.claim.rings",
+      "text": "A steroid has four fused rings: three with six carbons and one with five. The number of carbons outside the rings varies.",
+      "sources": [
+        "os_bio_3_3",
+        "os_org_27_6"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "“Mono” means ten",
+      "teach": [
+        "Terpenoids include many of the scents and colors of plants. Cells build all of them from the same small piece, a unit of five carbons. So the carbon skeleton of a terpenoid comes in multiples of five.",
+        "The names hold a trap. “Mono” doesn't mean one unit. It means ten carbons, which is two units. All the other names count from there: “di” is twice as many carbons as “mono”, “tri” is three times as many, and so on."
+      ],
+      "claims": [
+        "lesson.steroids_and_terpenes.claim.fives",
+        "lesson.steroids_and_terpenes.claim.names"
+      ],
+      "question": {
+        "id": "lesson.steroids_and_terpenes.pine_resin",
+        "prompt": "A compound in pine resin has a skeleton of 20 carbons, made from five-carbon units. What kind of terpenoid is it?",
+        "options": {
+          "a": "A monoterpenoid",
+          "b": "A tetraterpenoid",
+          "c": "A diterpenoid",
+          "d": "A triterpenoid"
+        },
+        "key": "c",
+        "hint": "Start from the size that “mono” stands for. How many times does it go into 20?",
+        "replies": {
+          "a": "Not quite. That name is for 10 carbons. This skeleton is twice as large. Which prefix means twice?",
+          "b": "Not quite. It does have four five-carbon units. But the prefix doesn't count units of five. What size does “mono” stand for?",
+          "c": "Yes. “Di” is twice “mono”, and 2 × 10 = 20. It is made from four five-carbon units, so the prefix is always half the number of units.",
+          "d": "Not quite. “Tri” would be three times the size of a monoterpenoid. How many carbons would that be?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Long chains are made by joining halves",
+      "teach": [
+        "Terpenoid chains of 10, 15, 20 and 25 carbons grow at one end, one five-carbon unit at a time. The ones with 30 or 40 carbons are made in another way: the cell makes two equal chains and joins them.",
+        "So for a terpenoid, a count of carbons tells you two things: how many units went in, and how the last step was done."
+      ],
+      "worked_example": [
+        "Patchouli oil contains a sesquiterpenoid. “Sesqui” means one and a half. How many units does it have, and how are they joined?",
+        "“Mono” is 10 carbons, so “sesqui” is 1½ × 10 = 15 carbons.",
+        "15 ÷ 5 = 3 units.",
+        "A chain of 15 grows one unit at a time: 5, then 10, then 15."
+      ],
+      "claims": [
+        "lesson.steroids_and_terpenes.claim.joining",
+        "lesson.steroids_and_terpenes.claim.fives",
+        "lesson.steroids_and_terpenes.claim.names"
+      ],
+      "question": {
+        "id": "lesson.steroids_and_terpenes.orange_pigment",
+        "prompt": "The orange pigment in carrots is a tetraterpenoid. How many five-carbon units does it contain, and how is its long chain put together?",
+        "options": {
+          "a": "4 units, added one at a time",
+          "b": "4 units, as two chains of 10 carbons",
+          "c": "8 units, added one at a time",
+          "d": "8 units, as two chains of 20 carbons"
+        },
+        "key": "d",
+        "hint": "Turn the name into a number of carbons and divide by five. Then recall how a terpenoid of that size is made.",
+        "replies": {
+          "a": "Not quite. “Tetra” does mean four, but four of what? Work out the number of carbons first.",
+          "b": "Not quite. Two chains of 10 would make only 20 carbons. What does “tetra” multiply?",
+          "c": "Not quite. Work out the number of carbons in the chain. Then look back at how the cell makes a terpenoid of that size.",
+          "d": "Yes. “Tetra” is 4 × 10 = 40 carbons, which is 8 units. Terpenoids of this size are made by joining two equal halves."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "From an open chain to a steroid",
+      "teach": [
+        "Squalene is a terpene with 30 carbons and no rings. In animals, enzymes first add an oxygen atom. Then they fold the long chain and join it to itself in several places. The result is lanosterol, a steroid with four rings. All 30 carbons are still there.",
+        "Other steroids are then made from lanosterol. Enzymes change its groups and take some carbons off. In animals, this leads to cholesterol."
+      ],
+      "claims": [
+        "lesson.steroids_and_terpenes.claim.squalene",
+        "lesson.steroids_and_terpenes.claim.trimmed",
+        "lesson.steroids_and_terpenes.claim.fives"
+      ],
+      "question": {
+        "id": "lesson.steroids_and_terpenes.twenty_seven",
+        "prompt": "Cholesterol has 27 carbons. A classmate says, “27 isn't a multiple of five, so cholesterol can't come from five-carbon units.” What is the mistake?",
+        "options": {
+          "a": "Five-carbon units are only used in plants, not in animals",
+          "b": "The skeleton had 30 carbons, and some were removed later",
+          "c": "Cholesterol is made from nine units with three carbons each",
+          "d": "The count should include the oxygen atom in cholesterol"
+        },
+        "key": "b",
+        "hint": "How many carbons are in lanosterol, and what happens between lanosterol and cholesterol?",
+        "replies": {
+          "a": "Not quite. Animals use them too. Squalene is made from them in animals. What happens to the skeleton after the rings form?",
+          "b": "Yes. It was built from six units of five, and then three carbons were cut off. The rule of fives tells you how a skeleton was built. Later changes can hide it.",
+          "c": "Not quite. 3 × 9 is 27, but there is no such unit here. How many carbons did its skeleton have when the rings were first made?",
+          "d": "Not quite. Only carbons count, and one oxygen wouldn't bring 27 up to 30. What could make the number smaller than it was?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "What makes it a steroid",
+      "teach": [
+        "Many terpenoids have rings. What makes a molecule a steroid is one particular set: four rings in a bent row, three with six carbons and then one with five at the end. Each ring shares a side with the next. Chemists call rings that share a side “fused”.",
+        "Neither the number of carbons nor the job that the molecule does makes it a steroid. Some steroids have a long tail and others have none."
+      ],
+      "claims": [
+        "lesson.steroids_and_terpenes.claim.rings",
+        "lesson.steroids_and_terpenes.claim.fives"
+      ],
+      "question": {
+        "id": "lesson.steroids_and_terpenes.four_unknowns",
+        "table": {
+          "columns": [
+            "Molecule",
+            "Carbons",
+            "Rings"
+          ],
+          "rows": [
+            [
+              "1",
+              "27",
+              "Four in a bent row, fused: 6, 6, 6, then 5 carbons"
+            ],
+            [
+              "2",
+              "20",
+              "Three, fused: 6, 6 and 6 carbons"
+            ],
+            [
+              "3",
+              "40",
+              "Two, separate: 6 and 6 carbons"
+            ],
+            [
+              "4",
+              "18",
+              "Four in a bent row, fused: 6, 6, 6, then 5 carbons"
+            ]
+          ]
+        },
+        "prompt": "Which of these molecules are steroids?",
+        "options": {
+          "a": "Only molecule 1",
+          "b": "Molecules 1 and 4",
+          "c": "Molecules 1, 2 and 4",
+          "d": "Molecules 2 and 3"
+        },
+        "key": "b",
+        "hint": "Ignore the carbon column. How many rings does each one have, and what sizes are they?",
+        "replies": {
+          "a": "Not quite. Check each row against the rule. Did you leave any out because of its size? Does the number of carbons matter here?",
+          "b": "Yes. Both have the steroid set of fused rings. Molecule 4 has no long tail, so it has fewer carbons, but the core is the same. Molecule 2 is one ring short, and the rings in molecule 3 don't touch.",
+          "c": "Not quite. All three do have fused rings. Now count the rings in each one and look at their sizes.",
+          "d": "Not quite. These have a multiple of five carbons, so they could be ordinary terpenoids. What does a steroid need?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Terpenoids are built from five-carbon units. “Mono” means 10 carbons, and the other prefixes multiply that.",
+    "Terpenoid chains grow by fives up to 25 carbons. Those with 30 or 40 are two equal halves joined together.",
+    "Steroids come from squalene, which has 30 carbons. Carbons can be removed later, so the count may no longer be a multiple of five.",
+    "A steroid is recognized by its four fused rings, not by its number of carbons."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.steroids_and_terpenes.claim.fives",
+        "lesson.steroids_and_terpenes.claim.names"
+      ],
+      "question": {
+        "id": "lesson.steroids_and_terpenes.from_the_sea_floor",
+        "scenario": "Chemists find a new compound in a microbe from the sea floor. Its skeleton has 25 carbons and one ring, and the molecule contains two oxygen atoms.",
+        "prompt": "What does this tell you about where the compound could come from?",
+        "options": {
+          "a": "It can't be a terpenoid, because it contains oxygen",
+          "b": "It must be a steroid that has lost five of its carbons",
+          "c": "It could be a terpenoid, made from five five-carbon units",
+          "d": "It can't be a terpenoid, because 25 isn't a multiple of ten"
+        },
+        "key": "c",
+        "hint": "Which fact about the compound does the rule for terpenoids use?",
+        "replies": {
+          "a": "Not quite. Many terpenoids contain oxygen, and it doesn't change the count of carbons. What is the count?",
+          "b": "Not quite. Losing carbons does happen to steroids. But what would you expect to see in its rings?",
+          "c": "Yes. 25 is a multiple of five, so the count fits. It isn't proof, because other molecules can have 25 carbons too. Oxygen and the single ring don't matter for this rule.",
+          "d": "Not quite. The names are based on ten, but the building units aren't. How large is one unit?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.steroids_and_terpenes.claim.rings",
+        "lesson.steroids_and_terpenes.claim.squalene",
+        "lesson.steroids_and_terpenes.claim.names"
+      ],
+      "question": {
+        "id": "lesson.steroids_and_terpenes.five_ring_lipid",
+        "scenario": "Some bacteria fold squalene into a lipid with five fused rings, all of six carbons. It keeps all the carbons of squalene. It sits in their membranes and makes them stiffer.",
+        "prompt": "How should this lipid be classified?",
+        "options": {
+          "a": "As a steroid, because it stiffens the membrane",
+          "b": "As a steroid, because it is made from squalene",
+          "c": "As neither one, because it has too many rings",
+          "d": "As a triterpenoid, but not as a steroid"
+        },
+        "key": "d",
+        "hint": "Test the two names separately. What does each one depend on?",
+        "replies": {
+          "a": "Not quite. Cholesterol affects membranes as well. But is a molecule a steroid because of its job or because of its structure?",
+          "b": "Not quite. Steroids are made from squalene too. But does everything made from squalene have to be one? Check the rings.",
+          "c": "Not quite. Each name has its own test. One depends on the set of rings. What does the other depend on?",
+          "d": "Yes. It has the 30 carbons of squalene, from six units of five. But it has no five-carbon ring at the end, so it lacks the steroid core. The same starting chain can be folded in different ways."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "3a.monoterpene_carbons",
+    "3a.steroid_ring_count",
+    "3a.steroid_hormone_precursor"
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.gene_regulation",
+  "category": "1B",
+  "topic": "gene_regulation",
+  "title": "Two noes make a yes",
+  "minutes": 9,
+  "goal": "Predict what happens to a gene when one step in a chain of controls is lost, blocked or stuck on.",
+  "mix_up": "Thinking that losing a control protein always turns a gene down. If the lost protein was a blocker, its target goes up.",
+  "conventions": [
+    "The chains here are simple. Only the links described are there, with no side routes or loops. Real cells often have both."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_16_4",
+      "title": "Biology 2e, 16.4 Eukaryotic Transcription Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-4-eukaryotic-transcription-gene-regulation"
+    },
+    {
+      "id": "os_bio_16_5",
+      "title": "Biology 2e, 16.5 Eukaryotic Post-transcriptional Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-5-eukaryotic-post-transcriptional-gene-regulation"
+    },
+    {
+      "id": "os_bio_16_6",
+      "title": "Biology 2e, 16.6 Eukaryotic Translational and Post-translational Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-6-eukaryotic-translational-and-post-translational-gene-regulation"
+    },
+    {
+      "id": "os_bio_10_4",
+      "title": "Biology 2e, 10.4 Cancer and the Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle"
+    },
+    {
+      "id": "lt_7_4",
+      "title": "Human Biology, 7.4: Mutations and Cancer (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Human_Biology/Human_Biology_(Wakim_and_Grewal)/07%3A_Cell_Reproduction/7.4%3A_Mutations_and_Cancer"
+    },
+    {
+      "id": "wp_tsg",
+      "title": "Tumor suppressor gene (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Tumor_suppressor_gene"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.gene_regulation.claim.repressors",
+      "text": "Some proteins help to start a gene's transcription. Repressors bind near the gene and block it.",
+      "sources": [
+        "os_bio_16_4"
+      ]
+    },
+    {
+      "id": "lesson.gene_regulation.claim.micro",
+      "text": "A microRNA pairs with an mRNA. The mRNA is then translated less or broken down.",
+      "sources": [
+        "os_bio_16_5"
+      ]
+    },
+    {
+      "id": "lesson.gene_regulation.claim.tags",
+      "text": "Cells mark some proteins with ubiquitin, and marked proteins are broken down.",
+      "sources": [
+        "os_bio_16_6"
+      ]
+    },
+    {
+      "id": "lesson.gene_regulation.claim.brakes",
+      "text": "Tumor suppressor genes code for proteins that hold back cell division, and p53 is one of these proteins. Proto-oncogenes code for proteins that push it forward.",
+      "sources": [
+        "os_bio_10_4"
+      ]
+    },
+    {
+      "id": "lesson.gene_regulation.claim.copies",
+      "text": "Usually both copies of a tumor suppressor gene must fail before the brake is lost. One altered copy of a proto-oncogene is often enough to have an effect.",
+      "sources": [
+        "lt_7_4",
+        "wp_tsg"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Losing a blocker",
+      "teach": [
+        "Control proteins come in two kinds. Activators help a gene's transcription to start. Repressors hold it back. Many genes have both at once, and their output is the balance between the two.",
+        "So “a control protein is lost” doesn't tell you enough. Lose an activator and the gene goes down. Lose a repressor and it goes up. Ask as well what exactly was lost: the protein itself, or one place where it binds. A lost protein is missing from all of its genes."
+      ],
+      "claims": [
+        "lesson.gene_regulation.claim.repressors"
+      ],
+      "question": {
+        "id": "lesson.gene_regulation.one_binding_site_lost",
+        "scenario": "In a mouse cell, genes G and H are both partly on. Each has an activator, and the same repressor, R, holds each of them back. A mutation beside gene G changes the DNA site where R binds there. R can no longer bind to that site.",
+        "prompt": "What happens to the two genes?",
+        "options": {
+          "a": "Gene G goes up, and gene H goes up as well",
+          "b": "Gene G goes up, and gene H stays the same",
+          "c": "Gene G goes down, and gene H stays the same",
+          "d": "Gene G goes down, and gene H goes up"
+        },
+        "key": "b",
+        "hint": "Decide whether the lost contact was helping or holding back. Then ask whether repressor R itself has changed.",
+        "replies": {
+          "a": "Not quite. Take the genes one at a time. What has changed for each: its own DNA, or the repressor protein?",
+          "b": "Yes. Gene G is free of its repressor, and its activator is still there, so it rises. The repressor protein is normal and still binds at H, so H stays as it was. A change in the protein itself could have affected both genes.",
+          "c": "Not quite. What did the repressor do at gene G? Was the lost contact a push or a brake?",
+          "d": "Not quite. What was the repressor doing to gene G before the change? Take that away, and which way does G move?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Walk the chain",
+      "teach": [
+        "Control proteins are made from genes too, and something controls them in turn. This gives chains, in which one protein acts on the next.",
+        "Don't guess from the first step. Walk along the chain and write up or down at each link. An activating step keeps the direction. A blocking step turns it around. So two blocking steps in a row cancel out."
+      ],
+      "worked_example": [
+        "Protein X blocks Y. Y blocks Z. Z switches a gene on. A cell loses X. What happens to the gene?",
+        "X is gone, so nothing blocks Y: Y goes up.",
+        "Y blocks Z, so Z goes down.",
+        "Z was switching the gene on, so the gene goes down. In this chain X was helping the gene, although X itself only ever blocks."
+      ],
+      "claims": [
+        "lesson.gene_regulation.claim.repressors"
+      ],
+      "question": {
+        "id": "lesson.gene_regulation.walk_a_longer_chain",
+        "prompt": "Protein K activates L. L blocks M. M blocks N. N blocks gene G. A drug makes K more active. Which way does gene G go, and why?",
+        "options": {
+          "a": "Down, because M becomes more active",
+          "b": "Up, because M becomes less active",
+          "c": "Up, because N becomes less active",
+          "d": "Down, because N becomes more active"
+        },
+        "key": "d",
+        "hint": "Start with K up. Write up or down under L, then M, then N, then G.",
+        "replies": {
+          "a": "Not quite. Look at the link between L and M again. L is more active. Does L help M or block it?",
+          "b": "Not quite. You are right that M becomes less active. There are two more links after M. What does that do to N?",
+          "c": "Not quite. If N were less active, G would go up. But N is blocked by M, so what has happened to M?",
+          "d": "Yes. K up, L up, M down, N up, G down. The chain has three blocking steps. An odd number turns the direction around, and an even number would have kept it."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Work out the order",
+      "teach": [
+        "Often the chain is what you don't know. Researchers remove the proteins one at a time, and then two at once, and watch the gene.",
+        "The cell without both is the useful one. If each protein alone gives the opposite result, see which result the double loss looks like. In a simple chain, it looks like the loss of the later protein. That protein acts directly on the gene, so what happens before it no longer matters."
+      ],
+      "claims": [
+        "lesson.gene_regulation.claim.repressors"
+      ],
+      "question": {
+        "id": "lesson.gene_regulation.order_of_two_proteins",
+        "scenario": "A signal from outside turns on gene G in normal cells. Proteins P and Q lie in a chain between the signal and the gene. The table shows whether G is on.",
+        "table": {
+          "columns": [
+            "Cells",
+            "Without the signal",
+            "With the signal"
+          ],
+          "rows": [
+            [
+              "Normal",
+              "Off",
+              "On"
+            ],
+            [
+              "No P",
+              "On",
+              "On"
+            ],
+            [
+              "No Q",
+              "Off",
+              "Off"
+            ],
+            [
+              "No P and no Q",
+              "Off",
+              "Off"
+            ]
+          ]
+        },
+        "prompt": "Which chain fits all four rows?",
+        "options": {
+          "a": "The signal activates P, P activates Q, and Q activates gene G",
+          "b": "The signal blocks P, P blocks Q, and Q activates gene G",
+          "c": "The signal activates Q, Q blocks P, and P blocks gene G",
+          "d": "The signal blocks Q, Q blocks P, and P activates gene G"
+        },
+        "key": "b",
+        "hint": "Test each chain against the cells without P first. Then use the last row to choose between those that are left.",
+        "replies": {
+          "a": "Not quite. In this chain P helps G. Does the gene go off when P is missing?",
+          "b": "Yes. Without P, nothing holds Q back, so G is always on. Without Q, nothing switches G on. Without both, Q is still missing, so G stays off. The double loss looks like the loss of Q, so Q acts later.",
+          "c": "Not quite. This fits the cells without P and those without Q. Now remove both. Would anything still be blocking gene G?",
+          "d": "Not quite. In this chain P is what switches G on. What would then happen to G in cells without P?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "One copy or two?",
+      "teach": [
+        "Body cells carry two copies of most genes, so it matters how many are changed. Take cell division. Some proteins hold it back, and their genes are called tumor suppressors. Others push it forward, and their genes are called proto-oncogenes.",
+        "For any change, ask what the unchanged copy still does. The good copy of a brake gene goes on making brake, and usually enough of it. The good copy of an accelerator gene makes a normal accelerator, which does nothing about a faulty one."
+      ],
+      "claims": [
+        "lesson.gene_regulation.claim.brakes",
+        "lesson.gene_regulation.claim.copies"
+      ],
+      "question": {
+        "id": "lesson.gene_regulation.changed_protein_destroyed",
+        "scenario": "In one cell, a mutation in one of the two copies of a proto-oncogene makes a protein that is always active. A drug destroys the changed protein. It doesn't touch the protein from the normal copy. Cells of this type need only one normal copy to divide normally.",
+        "prompt": "What is the control of division like once the drug has worked?",
+        "options": {
+          "a": "Normal, because the drug has repaired the mutation",
+          "b": "Lost, because the normal copy is now always active",
+          "c": "Normal, because the normal copy still does its job",
+          "d": "Lost, because the cell has no working accelerator left"
+        },
+        "key": "c",
+        "hint": "Ask what each of the two copies still gives the cell once the drug is there.",
+        "replies": {
+          "a": "Not quite. The drug acts on a protein. Does that change the gene?",
+          "b": "Not quite. Each copy is used on its own. Has anything changed the protein that the normal copy makes?",
+          "c": "Yes. The faulty accelerator is gone, and the normal copy makes one that responds to signals. The mutation is still in the DNA, so the drug has to stay.",
+          "d": "Not quite. The drug destroys only one kind of protein. What does the other copy of the gene go on making?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Removing a blocker turns its target up. Removing an activator turns its target down.",
+    "Walk a chain link by link. Each blocking step turns the direction around, so two of them cancel out.",
+    "In a simple chain, losing two proteins at once looks like losing the later one.",
+    "One good copy of a brake gene is usually enough. One overactive accelerator copy can be enough to push division."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.gene_regulation.claim.micro",
+        "lesson.gene_regulation.claim.repressors"
+      ],
+      "question": {
+        "id": "lesson.gene_regulation.microrna_taken_out",
+        "scenario": "In human cells, a microRNA pairs with the mRNA for protein R, so less R is made. Protein R is a repressor of gene G. Researchers add a short RNA that binds to the microRNA and keeps it from pairing with anything else.",
+        "prompt": "What happens to the amounts of protein R and of gene G's mRNA?",
+        "options": {
+          "a": "Protein R falls, and G's mRNA falls",
+          "b": "Protein R falls, and G's mRNA rises",
+          "c": "Protein R rises, and G's mRNA rises",
+          "d": "Protein R rises, and G's mRNA falls"
+        },
+        "key": "d",
+        "hint": "There are two blocking steps between the microRNA and gene G. Take them one at a time.",
+        "replies": {
+          "a": "Not quite. Take the first link again. A microRNA lowers the protein made from the mRNA it pairs with. What happens to R when that stops?",
+          "b": "Not quite. Begin with the first link. What was the microRNA doing to R before it was tied up?",
+          "c": "Not quite. Can these two go together? Ask what protein R does to gene G.",
+          "d": "Yes. The microRNA was lowering the amount of R. With the microRNA tied up, R rises, and R holds gene G back, so G's mRNA falls. In normal cells, then, this microRNA helps gene G."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.gene_regulation.claim.tags",
+        "lesson.gene_regulation.claim.brakes"
+      ],
+      "question": {
+        "id": "lesson.gene_regulation.drug_and_two_cell_lines",
+        "scenario": "Protein p53 holds back cell division. Protein E marks p53 for breakdown, and this is E's only effect on division in these cells. A drug blocks E and does nothing else. Line 1 has normal p53. Line 2 makes no p53 at all.",
+        "prompt": "What should the drug do to cell division in the two cell lines?",
+        "options": {
+          "a": "Speed it up in line 1 but not in line 2",
+          "b": "Slow it in line 1 but not in line 2",
+          "c": "Slow it in line 2 but not in line 1",
+          "d": "Slow it in both lines equally"
+        },
+        "key": "b",
+        "hint": "Walk the chain from the drug to division. Then remove p53 from the chain and walk it again.",
+        "replies": {
+          "a": "Not quite. Count the blocking steps: the drug blocks E, E lowers p53, and p53 holds back division. Is that an odd or an even number?",
+          "b": "Yes. The drug blocks E, so p53 is no longer marked and builds up, and division slows. In line 2 there is no p53 to build up. This is the same reasoning as with a double loss: the later protein decides.",
+          "c": "Not quite. The drug can work only through a protein that the cell makes. Which line makes p53?",
+          "d": "Not quite. If the two lines responded equally, the drug would have to act in some way that doesn't involve p53. What does the scenario say about E?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1b.microrna_action",
+    "1b.oncogene_vs_tumor_suppressor",
+    "1b.damage_sensing_suppressor",
+    "1b.methylated_base"
+  ]
+}

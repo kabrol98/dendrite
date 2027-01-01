@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.neurons",
+  "category": "3A",
+  "topic": "neurons",
+  "title": "What brings the voltage back down?",
+  "minutes": 10,
+  "goal": "Explain each part of an action potential by which channels are open, and say what the sodium–potassium pump does and doesn't do.",
+  "mix_up": "Thinking that the sodium–potassium pump resets the voltage after each action potential. Channels do that. The pump keeps up the gradients they use.",
+  "conventions": [
+    "Some books say that the pump restores the resting voltage after an action potential. It restores the concentrations. Channels bring the voltage back.",
+    "Balance voltage is this lesson's name for what most books call the equilibrium potential. The exact values differ between neurons."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_35_2",
+      "title": "Biology 2e, 35.2 How Neurons Communicate",
+      "url": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"
+    },
+    {
+      "id": "os_ap_12_4",
+      "title": "Anatomy and Physiology 2e, 12.4 The Action Potential",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+    },
+    {
+      "id": "wp_rest",
+      "title": "Resting potential (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Resting_potential"
+    },
+    {
+      "id": "lt_rest",
+      "title": "Foundations of Neuroscience (Henley), 1.4 The Membrane at Rest (LibreTexts)",
+      "url": "https://med.libretexts.org/Bookshelves/Pharmacology_and_Neuroscience/Foundations_of_Neuroscience_(Henley)/01:_Neuron_Structure_and_Function/1.04:_The_Membrane_at_Rest"
+    },
+    {
+      "id": "lt_mp",
+      "title": "Foundations of Neuroscience (Henley), 1.3 Membrane Potential (LibreTexts)",
+      "url": "https://med.libretexts.org/Bookshelves/Pharmacology_and_Neuroscience/Foundations_of_Neuroscience_(Henley)/01:_Neuron_Structure_and_Function/1.03:_Membrane_Potential"
+    },
+    {
+      "id": "os_phys_20_7",
+      "title": "College Physics 2e, 20.7 Nerve Conduction–Electrocardiograms",
+      "url": "https://openstax.org/books/college-physics-2e/pages/20-7-nerve-conduction-electrocardiograms"
+    },
+    {
+      "id": "wp_mp",
+      "title": "Membrane potential (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Membrane_potential"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.neurons.claim.pump",
+      "text": "The sodium–potassium pump uses ATP to move 3 Na⁺ out and 2 K⁺ in, against their gradients. It keeps K⁺ higher inside and Na⁺ higher outside.",
+      "sources": [
+        "os_bio_35_2",
+        "os_ap_12_4"
+      ]
+    },
+    {
+      "id": "lesson.neurons.claim.channels",
+      "text": "Channels let ions cross down their gradients. Opening one needs no ATP for the movement itself.",
+      "sources": [
+        "os_ap_12_4"
+      ]
+    },
+    {
+      "id": "lesson.neurons.claim.rest",
+      "text": "At rest the membrane is much more permeable to K⁺ than to Na⁺. K⁺ leaks out and makes the inside negative. A little Na⁺ leaks in, so the inside is about −70 mV and not −80 mV.",
+      "sources": [
+        "os_ap_12_4",
+        "wp_rest",
+        "lt_rest"
+      ]
+    },
+    {
+      "id": "lesson.neurons.claim.balance",
+      "text": "The balance voltage is about −80 mV for K⁺ and about +60 mV for Na⁺. An open channel moves the membrane toward the balance voltage of its ion, and with several ions the membrane settles between them.",
+      "sources": [
+        "wp_rest",
+        "lt_mp"
+      ]
+    },
+    {
+      "id": "lesson.neurons.claim.rising",
+      "text": "At threshold, about −55 mV, voltage-gated Na⁺ channels open and Na⁺ rushes in, taking the inside to about +30 mV.",
+      "sources": [
+        "os_ap_12_4"
+      ]
+    },
+    {
+      "id": "lesson.neurons.claim.falling",
+      "text": "Near the peak, Na⁺ channels inactivate and voltage-gated K⁺ channels open. K⁺ leaves and the inside becomes negative again.",
+      "sources": [
+        "os_ap_12_4"
+      ]
+    },
+    {
+      "id": "lesson.neurons.claim.overshoot",
+      "text": "The K⁺ channels close late, so K⁺ keeps leaving and the inside is briefly more negative than at rest.",
+      "sources": [
+        "os_ap_12_4"
+      ]
+    },
+    {
+      "id": "lesson.neurons.claim.ready",
+      "text": "Inactivated Na⁺ channels can't open again until the membrane has become negative again and they have reset.",
+      "sources": [
+        "os_ap_12_4"
+      ]
+    },
+    {
+      "id": "lesson.neurons.claim.few",
+      "text": "One action potential moves only a small fraction of the ions, so many can fire before the gradients run down. Over the long term the pump restores them.",
+      "sources": [
+        "os_phys_20_7"
+      ]
+    },
+    {
+      "id": "lesson.neurons.claim.poison",
+      "text": "With the pump blocked, an axon can still fire a great many action potentials before they shrink. The pump plays no significant part in bringing the voltage back down.",
+      "sources": [
+        "os_phys_20_7",
+        "wp_mp"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The pump builds, the channels spend",
+      "teach": [
+        "The sodium–potassium pump uses ATP to push Na⁺ out of the neuron and pull K⁺ in. It works slowly and all the time. So there is always more Na⁺ outside and more K⁺ inside. That difference is a store of energy.",
+        "A channel is only a pore. When it is open, its ion flows through by itself, and no ATP is needed. At rest, some K⁺ channels are open. K⁺ leaks out and leaves the inside negative. By itself this would stop near −80 mV. But a little Na⁺ leaks in, so the inside stays near −70 mV and K⁺ goes on leaking out."
+      ],
+      "claims": [
+        "lesson.neurons.claim.pump",
+        "lesson.neurons.claim.channels",
+        "lesson.neurons.claim.rest"
+      ],
+      "question": {
+        "id": "lesson.neurons.more_open_doors",
+        "prompt": "A neuron rests at −70 mV. Then many more K⁺ channels open, and nothing else changes. What happens first?",
+        "options": {
+          "a": "Nothing, because the pump returns each K⁺ at once",
+          "b": "The inside becomes more negative, because K⁺ leaves",
+          "c": "The inside becomes less negative, because K⁺ leaves",
+          "d": "The inside becomes less negative, because K⁺ enters"
+        },
+        "key": "b",
+        "hint": "K⁺ is more concentrated inside. Which way does it go, and what charge does it take along?",
+        "replies": {
+          "a": "Not quite. The pump does carry K⁺ back in, but slowly. Open channels let ions through far faster than that. Which way will they go?",
+          "b": "Yes. More pores for K⁺ means that more of it leaves down its gradient, and each ion takes a positive charge out. Keep this in mind. It is how the neuron will bring its voltage down later.",
+          "c": "Not quite. Keep the movement and its effect apart. K⁺ carries a positive charge. If it crosses, what happens to the charge on the side that it came from?",
+          "d": "Not quite. K⁺ does carry positive charge. But where is there more of it, inside or outside? So which way does it flow when there are more open pores?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Each open channel pulls toward its own voltage",
+      "teach": [
+        "For each ion there is one voltage at which it stops flowing overall. There, the electrical pull exactly balances the push from its gradient. For K⁺ it is about −80 mV. For Na⁺ it is about +60 mV, because Na⁺ is pushed inward.",
+        "So opening a channel moves the membrane toward that ion's balance voltage. If channels for both are open, the membrane settles somewhere between, closer to the ion that crosses more easily."
+      ],
+      "worked_example": [
+        "A neuron is at −70 mV. A stimulus takes it to −55 mV, and channels that let only Na⁺ through open. What happens?",
+        "The balance voltage for Na⁺ is +60 mV. So the membrane moves up, toward +60.",
+        "Na⁺ enters and brings positive charge in. That is the rising part of an action potential.",
+        "Na⁺ needs no ATP to come in, because the gradient was already there.",
+        "The peak is near +30 mV, not +60, because something happens on the way. That is the next step."
+      ],
+      "claims": [
+        "lesson.neurons.claim.balance",
+        "lesson.neurons.claim.rising"
+      ],
+      "question": {
+        "id": "lesson.neurons.a_channel_for_both",
+        "prompt": "A neuron is at −70 mV. A channel opens that lets Na⁺ and K⁺ through equally easily, and it stays open. Where does the voltage go?",
+        "options": {
+          "a": "Nowhere, because Na⁺ and K⁺ cancel out",
+          "b": "Down to about −80 mV",
+          "c": "Up to about +60 mV",
+          "d": "Up, to somewhere between −80 and +60 mV"
+        },
+        "key": "d",
+        "hint": "Mark −80, −70 and +60 on a line. Which ion pulls harder on a membrane that starts at −70?",
+        "replies": {
+          "a": "Not quite. They move in opposite directions, but not in equal amounts. At −70 mV, which ion is further from its balance voltage?",
+          "b": "Not quite. That is where K⁺ alone would take it, and the neuron is already close to that. What is the other ion doing at the same time?",
+          "c": "Not quite. That is where Na⁺ alone would take it. But K⁺ can cross just as easily. Where does K⁺ pull?",
+          "d": "Yes. Na⁺ pulls toward +60 and K⁺ toward −80, and here neither wins. Na⁺ is much further from its balance voltage at the start, so at first more Na⁺ comes in and the voltage rises."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Two changes near the peak",
+      "teach": [
+        "Near the peak, two things happen almost together. The voltage-gated Na⁺ channels inactivate: a second gate shuts, and no more Na⁺ gets in. And voltage-gated K⁺ channels, which are slower to respond, are now open.",
+        "So the membrane that was open mainly to Na⁺ is now open mainly to K⁺. K⁺ leaves, and the inside becomes negative again. This takes about a thousandth of a second."
+      ],
+      "claims": [
+        "lesson.neurons.claim.falling",
+        "lesson.neurons.claim.overshoot",
+        "lesson.neurons.claim.balance"
+      ],
+      "question": {
+        "id": "lesson.neurons.lower_than_rest",
+        "prompt": "Just after an action potential, the inside is at −77 mV for a moment, which is lower than at rest. Why?",
+        "options": {
+          "a": "Extra K⁺ has come in through its channels and made the inside negative",
+          "b": "The Na⁺ channels have opened again and are letting Na⁺ back out",
+          "c": "The pump has pushed out extra Na⁺ to make up for the Na⁺ that came in",
+          "d": "The voltage-gated K⁺ channels are slow to close, so K⁺ is still leaving"
+        },
+        "key": "d",
+        "hint": "Which ion has a balance voltage close to −77 mV? What would have to be open for the membrane to get that close?",
+        "replies": {
+          "a": "Not quite. K⁺ is positive, so K⁺ coming in would make the inside less negative. Which way does it go, and when does it stop?",
+          "b": "Not quite. Open Na⁺ channels would pull the voltage up toward +60 mV. Which ion has a balance voltage near −77?",
+          "c": "Not quite. The pump does work on that, but much more slowly than this. Which channels were bringing the voltage down, and what are they slow to do?",
+          "d": "Yes. For a moment, more K⁺ channels are open than at rest, so the membrane comes closer to −80 mV. When they close, it returns to −70 mV. It is step 1 again: more open K⁺ channels, more negative inside."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Ready to fire again",
+      "teach": [
+        "An inactivated Na⁺ channel isn't simply closed. A closed channel opens when the membrane reaches threshold. An inactivated one doesn't, however strong the stimulus.",
+        "To reset, the channel needs the membrane to become negative again. Then its second gate opens, its first gate is shut, and it can respond to the next stimulus. The time during which no stimulus can work is the absolute refractory period."
+      ],
+      "claims": [
+        "lesson.neurons.claim.ready",
+        "lesson.neurons.claim.falling"
+      ],
+      "question": {
+        "id": "lesson.neurons.held_at_zero",
+        "prompt": "Right after the peak, a researcher uses an electrode to hold the membrane at 0 mV for 5 ms. The moment they let go, they give a strong stimulus. Why is there no new action potential?",
+        "options": {
+          "a": "The Na⁺ channels stay inactivated while the inside isn't negative",
+          "b": "The K⁺ channels are used up after one action potential",
+          "c": "The pump hasn't yet returned the Na⁺ that came in",
+          "d": "The membrane is at 0 mV, so it is too far below threshold"
+        },
+        "key": "a",
+        "hint": "An action potential starts when one kind of channel opens. What does that channel need before it can open again?",
+        "replies": {
+          "a": "Yes. At 0 mV they can't reset, so no Na⁺ can rush in, whatever the stimulus. Once the membrane is allowed to become negative, K⁺ leaving will do that within about a millisecond, and the channels recover.",
+          "b": "Not quite. Channels aren't used up, and these ones can open again. A new action potential starts with a different channel. What state is it in?",
+          "c": "Not quite. Very little Na⁺ has come in compared with what is still outside, so there is plenty left to enter. What would it enter through?",
+          "d": "Not quite. Threshold is about −55 mV. Is 0 mV above or below that? Then think about what state the channels are in."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "So what is the pump for?",
+      "teach": [
+        "The voltage changes a lot during an action potential, but the concentrations hardly change. Only a small fraction of the ions cross, because it takes very little charge to change the voltage across such a thin membrane.",
+        "That suggests a test. What happens to an axon if its pump stops?"
+      ],
+      "claims": [
+        "lesson.neurons.claim.few",
+        "lesson.neurons.claim.poison",
+        "lesson.neurons.claim.pump"
+      ],
+      "question": {
+        "id": "lesson.neurons.poisoned_pump",
+        "scenario": "These are made-up results for a large axon. A poison blocks its pump completely. Then the axon is made to fire over and over.",
+        "table": {
+          "columns": [
+            "Action potentials since the poison",
+            "Resting voltage",
+            "Peak",
+            "Time to come back down"
+          ],
+          "rows": [
+            [
+              "1",
+              "−70 mV",
+              "+30 mV",
+              "1 ms"
+            ],
+            [
+              "1,000",
+              "−70 mV",
+              "+30 mV",
+              "1 ms"
+            ],
+            [
+              "500,000",
+              "−62 mV",
+              "+15 mV",
+              "1 ms"
+            ]
+          ]
+        },
+        "prompt": "Which conclusion fits the whole table?",
+        "options": {
+          "a": "The pump brings the voltage down after each action potential",
+          "b": "The pump has no effect on an axon, however often it fires",
+          "c": "The pump keeps up the gradients that action potentials use",
+          "d": "The pump lets Na⁺ in when an action potential starts"
+        },
+        "key": "c",
+        "hint": "Compare the rows from top to bottom. What stays the same without the pump, and what slowly gets worse?",
+        "replies": {
+          "a": "Not quite. Look at the last column. The pump is blocked in every row. Does the voltage still come down, and how fast?",
+          "b": "Not quite. That fits the first two rows. What has changed by the last row?",
+          "c": "Yes. Without the pump, the voltage still returns to rest just as fast, so the pump isn't what brings it down. But with each action potential some Na⁺ stays in and some K⁺ stays out. After very many, the gradients are weaker, and so is the signal.",
+          "d": "Not quite. The pump moves Na⁺ out, not in. And it is blocked in every row, yet the peak is still +30 mV at first. So how does Na⁺ get in?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "The pump uses ATP to build the gradients. Open channels let ions run down them, without ATP.",
+    "An open channel pulls the membrane toward its ion's balance voltage: up for Na⁺, down for K⁺.",
+    "Na⁺ coming in makes the rise. K⁺ going out makes the fall.",
+    "Na⁺ channels must reset before the next action potential, and that takes a negative inside.",
+    "One action potential moves few ions. The pump matters over many of them."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.neurons.claim.channels",
+        "lesson.neurons.claim.few",
+        "lesson.neurons.claim.rising",
+        "lesson.neurons.claim.falling"
+      ],
+      "question": {
+        "id": "lesson.neurons.out_of_atp",
+        "prompt": "An isolated axon at rest has normal gradients. Its ATP is suddenly used up, and a moment later it is brought to threshold. What happens?",
+        "options": {
+          "a": "The voltage falls, because the pump no longer brings in Na⁺",
+          "b": "The voltage rises and comes back down as usual",
+          "c": "The voltage rises, then stays high until ATP returns",
+          "d": "Nothing, because Na⁺ channels need ATP to open"
+        },
+        "key": "b",
+        "hint": "Take the rise and the fall separately. For each, is the ion moving down its gradient or up?",
+        "replies": {
+          "a": "Not quite. The pump carries Na⁺ out, and it isn't part of the rise at all. What opens at threshold, and which ion comes through?",
+          "b": "Yes. Both halves use gradients that were built earlier. Na⁺ comes in through open channels, then K⁺ goes out. If the axon kept firing for long without ATP, the gradients would slowly run down.",
+          "c": "Not quite. This would be so if bringing the voltage down took ATP. Which ion brings it down, and does that ion move up or down its gradient?",
+          "d": "Not quite. These channels open when the voltage changes. What drives Na⁺ through them once they are open?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.neurons.claim.pump",
+        "lesson.neurons.claim.few",
+        "lesson.neurons.claim.channels"
+      ],
+      "question": {
+        "id": "lesson.neurons.oxygen_after_firing",
+        "scenario": "A nerve in a dish is made to fire 50 times a second for five minutes. Its use of oxygen rises. A recording shows that the firing ends with the stimulus, but the use of oxygen stays raised for several minutes more.",
+        "prompt": "Why does the nerve go on using extra oxygen after the firing has stopped?",
+        "options": {
+          "a": "Its K⁺ channels are still using ATP to let K⁺ out",
+          "b": "Its axons go on firing for several minutes by themselves",
+          "c": "Its pumps are still moving Na⁺ out and K⁺ back in",
+          "d": "Its Na⁺ channels need ATP to open and close each time"
+        },
+        "key": "c",
+        "hint": "What did thousands of action potentials change, and which protein changes it back?",
+        "replies": {
+          "a": "Not quite. K⁺ leaves down its gradient, and that takes no ATP. What does need ATP after many action potentials?",
+          "b": "Not quite. The recording shows that the firing stopped with the stimulus. What is different inside the axons after thousands of action potentials?",
+          "c": "Yes. Each action potential let a little Na⁺ in and a little K⁺ out. After thousands, that adds up. The pumps go on moving it back after the firing ends. That takes ATP, and a nerve makes most of its ATP with oxygen.",
+          "d": "Not quite. These channels respond to voltage, and ions flow through without ATP. Besides, they are no longer opening. What work is left to do?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "3a.resting_potential_cause",
+    "3a.rising_phase_ion",
+    "3a.falling_phase_ion",
+    "3a.refractory_periods",
+    "3a.conduction_speed_factors"
+  ]
+}

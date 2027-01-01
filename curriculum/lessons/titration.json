@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.titration",
+  "category": "5A",
+  "topic": "titration",
+  "title": "When is a titration finished?",
+  "minutes": 8,
+  "goal": "Keep count of what is in the flask at each stage of a titration, and find the equivalence point from amounts instead of from a neutral pH.",
+  "mix_up": "Thinking that a titration is complete when the pH reaches 7. It is complete when the amounts of acid and base match, and the pH there needn't be 7.",
+  "conventions": [
+    "HA stands for a weak acid with one acidic proton, not the same one in every question, and A⁻ is its conjugate base. B is a weak base that takes one proton.",
+    "Solutions are at 25 °C. 1 mmol is 0.001 mol, so mL × M gives mmol."
+  ],
+  "sources": [
+    {
+      "id": "os_chem_4_5",
+      "title": "Chemistry 2e, 4.5 Quantitative Chemical Analysis",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-5-quantitative-chemical-analysis"
+    },
+    {
+      "id": "os_chem_14_7",
+      "title": "Chemistry 2e, 14.7 Acid-Base Titrations",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations"
+    },
+    {
+      "id": "os_chem_14_6",
+      "title": "Chemistry 2e, 14.6 Buffers",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+    },
+    {
+      "id": "os_chem_3_3",
+      "title": "Chemistry 2e, 3.3 Molarity",
+      "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.titration.claim.equivalence",
+      "text": "At the equivalence point, the titrant added is just enough to react with all of the substance being measured, so its volume gives the amount of that substance.",
+      "sources": [
+        "os_chem_4_5"
+      ]
+    },
+    {
+      "id": "lesson.titration.claim.not_seven",
+      "text": "When a weak acid is titrated with a strong base, the pH at the equivalence point is above 7.",
+      "sources": [
+        "os_chem_14_7"
+      ]
+    },
+    {
+      "id": "lesson.titration.claim.mixture",
+      "text": "Before the equivalence point, a weak acid's flask holds unreacted acid and its conjugate base. Each OH⁻ added turns one HA into one A⁻.",
+      "sources": [
+        "os_chem_14_7"
+      ]
+    },
+    {
+      "id": "lesson.titration.claim.jump",
+      "text": "In these titrations, the pH rises slowly while HA and A⁻ are both plentiful, and very steeply around the equivalence point.",
+      "sources": [
+        "os_chem_14_7"
+      ]
+    },
+    {
+      "id": "lesson.titration.claim.ratio",
+      "text": "A mixture of HA and A⁻ resists changes in pH while both are present in good amounts. When either runs low, the pH changes much more.",
+      "sources": [
+        "os_chem_14_6"
+      ]
+    },
+    {
+      "id": "lesson.titration.claim.water",
+      "text": "Adding water to a solution lowers the concentration, but not the amount of what is dissolved.",
+      "sources": [
+        "os_chem_3_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Matching amounts",
+      "teach": [
+        "You want to know how much acid is in a flask. You add a base of known concentration, the titrant, from a burette, a long tube marked in mL. The base reacts with the acid one to one, and you read off the volume.",
+        "The equivalence point is where the base added just matches the acid that was there. That is a statement about amounts. It says nothing about the pH being neutral. With a weak acid and a strong base, the pH at that point is above 7."
+      ],
+      "claims": [
+        "lesson.titration.claim.equivalence",
+        "lesson.titration.claim.not_seven"
+      ],
+      "question": {
+        "id": "lesson.titration.stopped_at_neutral",
+        "scenario": "A student titrates a weak acid, HA, with NaOH. At the equivalence point the pH would be 8.7. The student stops at exactly pH 7.0, and uses that volume to calculate the acid's concentration.",
+        "prompt": "How does the student's value for the acid concentration come out?",
+        "options": {
+          "a": "Too high, because the HA that was left also made H₃O⁺",
+          "b": "Too low, because the NaOH added had not matched all the HA",
+          "c": "Correct, because the solution was neutral when the student stopped",
+          "d": "Too high, because some NaOH was left over at the end"
+        },
+        "key": "b",
+        "hint": "Which comes first as base goes in: pH 7.0 or pH 8.7?",
+        "replies": {
+          "a": "Not quite. The student uses the NaOH volume to calculate moles of HA. How does it compare with the equivalence volume?",
+          "b": "Yes. The pH passes 7.0 before it gets to 8.7, so the student stopped early and some HA had not reacted. The volume was too small, and so was the amount of acid worked out from it.",
+          "c": "Not quite. The solution was neutral. But is that what the calculation takes for granted about the amounts of acid and base?",
+          "d": "Not quite. Left-over NaOH would mean going past the equivalence point. Was the student before or after it?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Count what is in the flask",
+      "teach": [
+        "Until the equivalence point, each OH⁻ takes a proton from one HA and leaves one A⁻. Almost no OH⁻ stays behind. So with every addition, HA goes down and A⁻ goes up by the amount of base added.",
+        "Count in mmol. Concentrations would mislead you here, because the total volume keeps growing."
+      ],
+      "worked_example": [
+        "A flask holds 40 mL of 0.10 M HA. You add 5.0 mL of 0.20 M NaOH.",
+        "HA at the start: 40 × 0.10 = 4.0 mmol.",
+        "OH⁻ added: 5.0 × 0.20 = 1.0 mmol.",
+        "HA left: 4.0 − 1.0 = 3.0 mmol. A⁻ made: 1.0 mmol.",
+        "All the HA will be used up after 4.0 ÷ 0.20 = 20 mL."
+      ],
+      "claims": [
+        "lesson.titration.claim.mixture"
+      ],
+      "question": {
+        "id": "lesson.titration.fifteen_ml_in",
+        "scenario": "A flask holds 50 mL of 0.080 M HA. So far, 15 mL of 0.20 M NaOH has been added.",
+        "prompt": "What does the flask hold, besides water and Na⁺?",
+        "options": {
+          "a": "1.0 mmol of HA and 3.0 mmol of A⁻",
+          "b": "3.0 mmol of HA and 1.0 mmol of A⁻",
+          "c": "4.0 mmol of HA and 3.0 mmol of A⁻",
+          "d": "1.0 mmol of HA and 3.0 mmol of OH⁻"
+        },
+        "key": "a",
+        "hint": "Work out the mmol of acid at the start and the mmol of base added. Then let them react.",
+        "replies": {
+          "a": "Yes. There were 50 × 0.080 = 4.0 mmol of HA, and 15 × 0.20 = 3.0 mmol of OH⁻ went in. That turned 3.0 mmol of HA into A⁻ and left 1.0 mmol.",
+          "b": "Not quite. How much HA does 3.0 mmol of OH⁻ use up, and how much A⁻ does that make?",
+          "c": "Not quite. Each A⁻ was an HA before. Add up the HA and A⁻ here. Is that what the flask started with?",
+          "d": "Not quite. Can HA and that much OH⁻ sit side by side? What do they turn into?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Look for the jump",
+      "teach": [
+        "If you don't know the amount of acid, the pH can show you where the equivalence point is. The sign isn't a certain pH value. It is the place where the pH rises most for each mL added.",
+        "Compare neighboring readings, and mind the gaps: they may not be the same size. Then turn the volume into an amount of base. With one acidic proton, that is also the amount of acid."
+      ],
+      "claims": [
+        "lesson.titration.claim.jump",
+        "lesson.titration.claim.equivalence"
+      ],
+      "question": {
+        "id": "lesson.titration.five_readings",
+        "scenario": "A flask holds an unknown amount of a weak acid, HA. A student adds 0.10 M NaOH and writes down the pH at five points.",
+        "table": {
+          "columns": [
+            "NaOH added",
+            "pH"
+          ],
+          "rows": [
+            [
+              "8 mL",
+              "7.0"
+            ],
+            [
+              "14 mL",
+              "7.6"
+            ],
+            [
+              "19 mL",
+              "8.5"
+            ],
+            [
+              "21 mL",
+              "11.4"
+            ],
+            [
+              "24 mL",
+              "12.0"
+            ]
+          ]
+        },
+        "prompt": "About how much HA was in the flask at the start?",
+        "options": {
+          "a": "0.80 mmol",
+          "b": "1.4 mmol",
+          "c": "2.0 mmol",
+          "d": "2.4 mmol"
+        },
+        "key": "c",
+        "hint": "Between which two readings does the pH climb fastest for each mL?",
+        "replies": {
+          "a": "Not quite. This uses 8 mL, where the pH is 7.0. How fast is the pH rising there?",
+          "b": "Not quite. This uses 14 mL. Between 8 and 14 mL, the pH rises only 0.6 in 6 mL. Is there a steeper stretch?",
+          "c": "Yes. From 19 to 21 mL, the pH leaps by 2.9. No other stretch is nearly as steep. The equivalence point is near 20 mL, and 20 × 0.10 = 2.0 mmol.",
+          "d": "Not quite. This uses 24 mL, the last reading. By then the curve has become flat again. Where was it steepest?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Why the pH leaps",
+      "teach": [
+        "While the flask holds plenty of both HA and A⁻, the pH is set by the ratio of A⁻ to HA. HA mops up the base that you add, and the pH creeps.",
+        "Each tenfold rise in that ratio lifts the pH by one unit. So ask how much an addition changes the ratio, and not how much base it contains."
+      ],
+      "claims": [
+        "lesson.titration.claim.ratio",
+        "lesson.titration.claim.mixture"
+      ],
+      "question": {
+        "id": "lesson.titration.same_ml_bigger_step",
+        "scenario": "A flask holds 2.0 mmol of HA at the start. A student adds 1 mL portions that contain 0.10 mmol of NaOH. Compare the portion added when 1.0 mmol of HA is left with the one added when 0.20 mmol is left.",
+        "prompt": "Why does the second addition raise the pH more than the first?",
+        "options": {
+          "a": "So little HA is left that the ratio changes far more",
+          "b": "OH⁻ from the earlier additions has been collecting in the flask",
+          "c": "The NaOH from the burette has become more concentrated",
+          "d": "HA becomes a stronger acid as more of it is used up"
+        },
+        "key": "a",
+        "hint": "Work out the mmol of HA and A⁻ before and after each addition.",
+        "replies": {
+          "a": "Yes. The first addition takes the ratio from 1.0 to 1.1 ÷ 0.9, about 1.2. The second takes it from 1.8 ÷ 0.2 = 9 to 1.9 ÷ 0.1 = 19, so it about doubles.",
+          "b": "Not quite. Before the equivalence point, nearly all the OH⁻ added has reacted. What has it reacted with, and how much of that is left?",
+          "c": "Not quite. The burette holds the same solution from start to finish. What is different in the flask?",
+          "d": "Not quite. An acid's strength is fixed at a given temperature. What changes is how much of it there is."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "The equivalence point is where the amount of titrant matches the amount of acid or base in the flask.",
+    "It doesn't have to be at pH 7.",
+    "On the way there, count in mmol: each OH⁻ turns one HA into one A⁻.",
+    "The pH creeps while HA and A⁻ are both plentiful, and leaps when HA is nearly gone.",
+    "Find the steepest part of the curve, read the volume, and turn it into an amount."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.titration.claim.mixture",
+        "lesson.titration.claim.equivalence"
+      ],
+      "question": {
+        "id": "lesson.titration.four_fifths_converted",
+        "scenario": "A flask holds 30 mL of 0.10 M B, a weak base. HCl, a strong acid, is added from a burette. Its concentration is 0.15 M.",
+        "prompt": "What volume of HCl turns four fifths of the B into BH⁺?",
+        "options": {
+          "a": "4.0 mL",
+          "b": "16 mL",
+          "c": "20 mL",
+          "d": "24 mL"
+        },
+        "key": "b",
+        "hint": "How many mmol of B are there at the start, and how many of them have to take a proton?",
+        "replies": {
+          "a": "Not quite. This turns one fifth of the B into BH⁺. Which part is asked for?",
+          "b": "Yes. There are 30 × 0.10 = 3.0 mmol of B, and four fifths is 2.4 mmol. Each H₃O⁺ gives its proton to one B, so you need 2.4 ÷ 0.15 = 16 mL.",
+          "c": "Not quite. This is enough for all of the B. How much of it should still be unreacted?",
+          "d": "Not quite. This is four fifths of the 30 mL in the flask. But the two solutions have different concentrations. What do you get if you count in mmol?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.titration.claim.water",
+        "lesson.titration.claim.equivalence"
+      ],
+      "question": {
+        "id": "lesson.titration.water_for_the_probe",
+        "scenario": "Halfway through titrating a sample of HA with NaOH, a student notices that the liquid is too shallow to cover the tip of the pH probe. The student pours in 20 mL of pure water, then goes on.",
+        "prompt": "How does the water change the volume of NaOH needed to reach the equivalence point?",
+        "options": {
+          "a": "More is needed, because there is more liquid in the flask",
+          "b": "No more or less is needed, because water adds no acid and removes none",
+          "c": "Less is needed, because water brings the pH closer to 7",
+          "d": "Less is needed, because the acid is now more dilute"
+        },
+        "key": "b",
+        "hint": "Count the mmol of HA that still have to react, before and after the water goes in.",
+        "replies": {
+          "a": "Not quite. The volume of liquid did go up. But what does the NaOH react with, and did that go up?",
+          "b": "Yes. The acid is now more spread out, but there are as many mmol of it as before. Matching them takes the same mmol of NaOH, and so the same volume from the burette.",
+          "c": "Not quite. The pH may move a little. But does the equivalence point depend on reaching a certain pH?",
+          "d": "Not quite. The acid is more dilute. But it is also spread through more liquid. Are there fewer HA in the whole flask?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5a.weak_acid_equivalence",
+    "5a.half_equivalence",
+    "5a.indicator_choice"
+  ]
+}
