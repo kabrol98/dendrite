@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "category": "3A",
+  "topics": {
+    "receptor_signaling": [
+      {
+        "id": "outside",
+        "name": "Receptors outside or inside the cell",
+        "mix_up": "Thinks a receptor lets the signal molecule into the cell"
+      },
+      {
+        "id": "g_switch",
+        "name": "Switching G proteins on and off",
+        "mix_up": "Thinks splitting GTP turns a G protein on, when it turns it off"
+      },
+      {
+        "id": "kinase_receptors",
+        "name": "Receptors that are kinases",
+        "mix_up": "Thinks a receptor tyrosine kinase needs a G protein to pass the signal on"
+      },
+      {
+        "id": "channels",
+        "name": "What opens an ion channel",
+        "mix_up": "Mixes up channels opened by a molecule with channels opened by voltage"
+      },
+      {
+        "id": "same_signal",
+        "name": "One signal, different receptors",
+        "mix_up": "Thinks a signal has the same effect on every cell"
+      },
+      {
+        "id": "messengers",
+        "name": "Second messengers",
+        "mix_up": "Thinks the messenger, not the cell's own proteins, sets the response"
+      },
+      {
+        "id": "amplification",
+        "name": "Making a small signal large",
+        "mix_up": "Thinks a full response needs a signal on every receptor"
+      },
+      {
+        "id": "switching_off",
+        "name": "Ending a signal",
+        "mix_up": "Thinks every step stops as soon as the hormone is gone"
+      }
+    ],
+    "nervous_system": [
+      {
+        "id": "two_neurons",
+        "name": "Two neurons and a ganglion",
+        "mix_up": "Mixes up the neuron before the ganglion with the one after it"
+      },
+      {
+        "id": "opposite_effects",
+        "name": "Sympathetic and parasympathetic effects",
+        "mix_up": "Thinks sympathetic signals speed up every organ"
+      },
+      {
+        "id": "heart_alone",
+        "name": "What works without nerves",
+        "mix_up": "Thinks the heart needs a nerve signal for every beat"
+      },
+      {
+        "id": "reflexes",
+        "name": "Reflexes without the brain",
+        "mix_up": "Thinks every reflex has to pass through the brain"
+      },
+      {
+        "id": "roots",
+        "name": "Sensory and motor roots",
+        "mix_up": "Mixes up the dorsal root, which is sensory, with the ventral root"
+      },
+      {
+        "id": "brain_regions",
+        "name": "Jobs of the brain regions",
+        "mix_up": "Thinks the cerebellum starts movements, when it corrects them"
+      },
+      {
+        "id": "feedback",
+        "name": "Feedback that steadies blood pressure",
+        "mix_up": "Thinks sensors fire faster when the blood pressure falls"
+      }
+    ],
+    "neurons": [
+      {
+        "id": "resting",
+        "name": "What sets the resting voltage",
+        "mix_up": "Thinks the pump alone makes the inside negative"
+      },
+      {
+        "id": "gates",
+        "name": "Sodium and potassium gates",
+        "mix_up": "Thinks the sodium–potassium pump ends each action potential"
+      },
+      {
+        "id": "firing_rate",
+        "name": "Firing rate and the refractory period",
+        "mix_up": "Thinks a stronger stimulus makes each action potential taller"
+      },
+      {
+        "id": "summation",
+        "name": "Adding up inputs",
+        "mix_up": "Thinks each excitatory input makes the neuron fire"
+      },
+      {
+        "id": "myelin",
+        "name": "Myelin and glial cells",
+        "mix_up": "Thinks the action potential flows under the myelin at full strength"
+      },
+      {
+        "id": "release",
+        "name": "Passing a signal across the synapse",
+        "mix_up": "Thinks the action potential itself jumps across the gap"
+      },
+      {
+        "id": "clearing",
+        "name": "Clearing the transmitter away",
+        "mix_up": "Thinks the signal ends by itself once the transmitter has bound"
+      }
+    ],
+    "nernst_and_concentration_cells": [
+      {
+        "id": "direction",
+        "name": "Which way the electrons flow",
+        "mix_up": "Thinks two electrodes of the same metal can't give a voltage"
+      },
+      {
+        "id": "logs",
+        "name": "Voltage and the log of concentration",
+        "mix_up": "Thinks ten times the ratio gives ten times the voltage"
+      },
+      {
+        "id": "quotient",
+        "name": "What changes Q and the voltage",
+        "mix_up": "Thinks a bigger electrode or more solution raises the voltage"
+      },
+      {
+        "id": "running_down",
+        "name": "Cells that run to equilibrium",
+        "mix_up": "Thinks the standard voltage is used up as a cell runs"
+      },
+      {
+        "id": "ion_balance",
+        "name": "The balance voltage of an ion",
+        "mix_up": "Thinks an ion always moves toward its lower concentration, whatever the voltage"
+      }
+    ],
+    "steroids_and_terpenes": [
+      {
+        "id": "counting_units",
+        "name": "Counting five-carbon units",
+        "mix_up": "Thinks “mono” in monoterpene means one five-carbon unit"
+      },
+      {
+        "id": "blocked_pathway",
+        "name": "Blocks on the way to cholesterol",
+        "mix_up": "Thinks adding more of a blocked enzyme's substrate gets around the block"
+      },
+      {
+        "id": "closing_rings",
+        "name": "From squalene to four rings",
+        "mix_up": "Thinks the rings form without oxygen"
+      },
+      {
+        "id": "ring_shape",
+        "name": "Shape of the fused rings",
+        "mix_up": "Thinks the fused rings are flat, or can flip like cyclohexane"
+      },
+      {
+        "id": "from_cholesterol",
+        "name": "Hormones made from cholesterol",
+        "mix_up": "Thinks every adrenal hormone is made from cholesterol"
+      },
+      {
+        "id": "water_and_fat",
+        "name": "Steroids in water and in membranes",
+        "mix_up": "Thinks steroids dissolve well in blood because blood carries them"
+      }
+    ],
+    "endocrine_system": [
+      {
+        "id": "anterior_control",
+        "name": "Hypothalamus and anterior pituitary",
+        "mix_up": "Thinks nerves carry the hypothalamus's signals into the anterior pituitary"
+      },
+      {
+        "id": "posterior_release",
+        "name": "Hormones of the posterior pituitary",
+        "mix_up": "Thinks the posterior pituitary makes the hormones it releases"
+      },
+      {
+        "id": "feedback",
+        "name": "Feedback to the pituitary",
+        "mix_up": "Thinks all the hormones in a chain rise and fall together"
+      },
+      {
+        "id": "calcium",
+        "name": "Control of blood calcium",
+        "mix_up": "Thinks parathyroid hormone puts calcium into bone, when it takes it out"
+      },
+      {
+        "id": "glucose",
+        "name": "Control of blood glucose",
+        "mix_up": "Thinks high insulin always means low glucose"
+      },
+      {
+        "id": "salt_water",
+        "name": "Hormones for salt and water",
+        "mix_up": "Mixes up aldosterone, which saves salt, with ADH, which saves water"
+      },
+      {
+        "id": "melatonin",
+        "name": "Light and melatonin",
+        "mix_up": "Thinks the pineal gland needs conscious sight to respond to light"
+      }
+    ],
+    "hormone_action": [
+      {
+        "id": "receptor_place",
+        "name": "Where a hormone finds its receptor",
+        "mix_up": "Thinks a hormone made from an amino acid always acts at the surface"
+      },
+      {
+        "id": "fast_slow",
+        "name": "Fast effects and effects on genes",
+        "mix_up": "Thinks a hormone that works through genes acts within seconds"
+      },
+      {
+        "id": "travel",
+        "name": "How hormones travel and last",
+        "mix_up": "Thinks all hormones dissolve in blood and last equally long"
+      },
+      {
+        "id": "receptor_number",
+        "name": "Changing the number of receptors",
+        "mix_up": "Thinks more hormone always means a bigger response"
+      },
+      {
+        "id": "messengers",
+        "name": "Second messengers",
+        "mix_up": "Thinks the hormone itself carries the message through the cytosol"
+      },
+      {
+        "id": "triggers",
+        "name": "What makes a gland release hormone",
+        "mix_up": "Names the trigger after what is released, not after what starts it"
+      },
+      {
+        "id": "teamwork",
+        "name": "How hormones affect each other",
+        "mix_up": "Mixes up permissive effects with effects that multiply"
+      }
+    ]
+  },
+  "questions": {
+    "3a.q.unsplittable_gtp": "receptor_signaling.g_switch",
+    "3a.q.dead_kinase_domain": "receptor_signaling.kinase_receptors",
+    "3a.q.injected_hormones": "receptor_signaling.outside",
+    "3a.q.swapped_kinase": "receptor_signaling.messengers",
+    "3a.q.isolated_patch": "receptor_signaling.channels",
+    "3a.q.blocked_ganglia": "nervous_system.two_neurons",
+    "3a.q.kick_without_feeling": "nervous_system.reflexes",
+    "3a.q.silenced_interneurons": "nervous_system.reflexes",
+    "3a.q.uncorrected_steps": "nervous_system.brain_regions",
+    "3a.q.denervated_heart": "nervous_system.heart_alone",
+    "3a.q.open_inactivation_gate": "neurons.gates",
+    "3a.q.counting_inputs": "neurons.summation",
+    "3a.q.bare_segment": "neurons.myelin",
+    "3a.q.midpoint_shock": "neurons.gates",
+    "3a.q.no_delay_pair": "neurons.release",
+    "3a.q.silver_pair": "nernst_and_concentration_cells.logs",
+    "3a.q.copper_strips_weighed": "nernst_and_concentration_cells.direction",
+    "3a.q.chloride_only": "nernst_and_concentration_cells.ion_balance",
+    "3a.q.potassium_spill": "nernst_and_concentration_cells.ion_balance",
+    "3a.q.raising_the_voltage": "nernst_and_concentration_cells.quotient",
+    "3a.q.rescue_after_reductase": "steroids_and_terpenes.blocked_pathway",
+    "3a.q.unjoined_farnesyl": "steroids_and_terpenes.blocked_pathway",
+    "3a.q.blocked_aromatic_ring": "steroids_and_terpenes.from_cholesterol",
+    "3a.q.locked_hydroxyl": "steroids_and_terpenes.ring_shape",
+    "3a.q.lost_carrier": "steroids_and_terpenes.water_and_fat",
+    "3a.q.where_the_axis_fails": "endocrine_system.anterior_control",
+    "3a.q.moved_pituitary": "endocrine_system.anterior_control",
+    "3a.q.extra_thyroxine": "endocrine_system.feedback",
+    "3a.q.no_calcitriol": "endocrine_system.calcium",
+    "3a.q.insulin_at_low_glucose": "endocrine_system.glucose",
+    "3a.q.transcription_blocked": "hormone_action.fast_slow",
+    "3a.q.fewer_receptors": "hormone_action.receptor_number",
+    "3a.q.internal_calcium": "hormone_action.messengers",
+    "3a.q.gland_in_a_dish": "hormone_action.triggers",
+    "3a.q.hormone_b_alone": "hormone_action.teamwork",
+    "3a.q.blocked_in_the_dark": "nervous_system.opposite_effects",
+    "3a.q.feeling_without_moving": "nervous_system.roots",
+    "3a.q.stomach_on_its_own": "nervous_system.reflexes",
+    "3a.q.pinched_below_the_sensor": "nervous_system.feedback",
+    "3a.q.tracer_in_the_bladder": "nervous_system.two_neurons",
+    "3a.q.pressing_harder": "neurons.firing_rate",
+    "3a.q.antibodies_against_schwann": "neurons.myelin",
+    "3a.q.longer_chloride_opening": "neurons.summation",
+    "3a.q.glutamate_pumps_blocked": "neurons.clearing",
+    "3a.q.bath_without_calcium": "neurons.release",
+    "3a.q.unequal_beakers": "nernst_and_concentration_cells.running_down",
+    "3a.q.charge_from_voltage": "nernst_and_concentration_cells.logs",
+    "3a.q.fresh_solutions": "nernst_and_concentration_cells.running_down",
+    "3a.q.half_the_sodium": "nernst_and_concentration_cells.ion_balance",
+    "3a.q.silver_taken_away": "nernst_and_concentration_cells.direction",
+    "3a.q.no_gain_step": "receptor_signaling.amplification",
+    "3a.q.mushroom_compound": "receptor_signaling.same_signal",
+    "3a.q.three_channel_tests": "receptor_signaling.channels",
+    "3a.q.diacylglycerol_copy": "receptor_signaling.messengers",
+    "3a.q.phosphate_left_on": "receptor_signaling.switching_off",
+    "3a.q.acetyl_groups_needed": "steroids_and_terpenes.counting_units",
+    "3a.q.stuck_at_five": "steroids_and_terpenes.blocked_pathway",
+    "3a.q.yeast_without_air": "steroids_and_terpenes.closing_rings",
+    "3a.q.hormone_that_survives": "steroids_and_terpenes.from_cholesterol",
+    "3a.q.bent_and_flat": "steroids_and_terpenes.ring_shape",
+    "3a.q.lost_hypothalamic_cells": "endocrine_system.posterior_release",
+    "3a.q.extract_from_the_atria": "endocrine_system.salt_water",
+    "3a.q.high_insulin_high_glucose": "endocrine_system.glucose",
+    "3a.q.cramps_after_surgery": "endocrine_system.calcium",
+    "3a.q.one_eighth_left": "hormone_action.travel",
+    "3a.q.already_on_the_dna": "hormone_action.receptor_place",
+    "3a.q.falling_messenger": "hormone_action.messengers",
+    "3a.q.sodium_free_dish": "hormone_action.travel",
+    "3a.q.more_than_the_sum": "hormone_action.teamwork",
+    "3a.q.find_the_broken_step": "receptor_signaling.g_switch",
+    "3a.q.receptors_to_spare": "receptor_signaling.amplification",
+    "3a.q.paired_without_a_signal": "receptor_signaling.kinase_receptors",
+    "3a.q.two_kinds_of_channel": "receptor_signaling.same_signal",
+    "3a.q.little_to_break_down": "receptor_signaling.switching_off",
+    "3a.q.two_ways_to_open_airways": "nervous_system.opposite_effects",
+    "3a.q.four_cut_ends": "nervous_system.roots",
+    "3a.q.cut_below_the_skull": "nervous_system.heart_alone",
+    "3a.q.cold_spot_in_the_brain": "nervous_system.brain_regions",
+    "3a.q.dizzy_on_standing": "nervous_system.feedback",
+    "3a.q.leaky_to_sodium": "neurons.resting",
+    "3a.q.fastest_possible_firing": "neurons.firing_rate",
+    "3a.q.two_taps_in_time": "neurons.summation",
+    "3a.q.late_or_missing": "neurons.myelin",
+    "3a.q.whom_it_cannot_help": "neurons.clearing",
+    "3a.q.same_cell_but_larger": "nernst_and_concentration_cells.running_down",
+    "3a.q.dilute_everything": "nernst_and_concentration_cells.quotient",
+    "3a.q.three_silver_solutions": "nernst_and_concentration_cells.logs",
+    "3a.q.held_too_negative": "nernst_and_concentration_cells.ion_balance",
+    "3a.q.quiet_until_excited": "nernst_and_concentration_cells.ion_balance",
+    "3a.q.joining_to_twenty": "steroids_and_terpenes.counting_units",
+    "3a.q.cholesterol_is_not_enough": "steroids_and_terpenes.blocked_pathway",
+    "3a.q.two_drugs_one_path": "steroids_and_terpenes.closing_rings",
+    "3a.q.label_on_the_tail": "steroids_and_terpenes.from_cholesterol",
+    "3a.q.capped_cholesterol": "steroids_and_terpenes.water_and_fat",
+    "3a.q.light_at_two_am": "endocrine_system.melatonin",
+    "3a.q.the_other_adrenal": "endocrine_system.feedback",
+    "3a.q.keep_the_gland_small": "endocrine_system.feedback",
+    "3a.q.milk_that_stays_put": "endocrine_system.posterior_release",
+    "3a.q.unheard_aldosterone": "endocrine_system.salt_water",
+    "3a.q.half_of_each_receptor": "hormone_action.receptor_place",
+    "3a.q.message_without_protein": "hormone_action.fast_slow",
+    "3a.q.hormone_as_a_pill": "hormone_action.travel",
+    "3a.q.pulses_or_a_steady_drip": "hormone_action.receptor_number",
+    "3a.q.two_triggers_one_gland": "hormone_action.triggers"
+  },
+  "cards": {
+    "3a.tyrosine_kinase_steps": "receptor_signaling.kinase_receptors",
+    "3a.channel_gating": "receptor_signaling.channels",
+    "3a.nicotinic_vs_muscarinic": "receptor_signaling.same_signal",
+    "3a.gpcr_helices": "receptor_signaling.g_switch",
+    "3a.g_protein_active_nucleotide": "receptor_signaling.g_switch",
+    "3a.g_protein_off_switch": "receptor_signaling.g_switch",
+    "3a.cerebellum_role": "nervous_system.brain_regions",
+    "3a.spinal_roots": "nervous_system.roots",
+    "3a.preganglionic_transmitter": "nervous_system.two_neurons",
+    "3a.postganglionic_transmitters": "nervous_system.opposite_effects",
+    "3a.autonomic_effects": "nervous_system.opposite_effects",
+    "3a.adrenal_medulla_input": "nervous_system.heart_alone",
+    "3a.parasympathetic_ganglia": "nervous_system.two_neurons",
+    "3a.knee_jerk_synapse": "nervous_system.reflexes",
+    "3a.reciprocal_inhibition": "nervous_system.reflexes",
+    "3a.feedback_types": "nervous_system.feedback",
+    "3a.cns_myelin_cell": "neurons.myelin",
+    "3a.pns_myelin_cell": "neurons.myelin",
+    "3a.saltatory_name": "neurons.myelin",
+    "3a.conduction_speed_factors": "neurons.myelin",
+    "3a.cns_macrophage": "neurons.myelin",
+    "3a.vesicle_release_ion": "neurons.release",
+    "3a.epsp_vs_ipsp": "neurons.summation",
+    "3a.summation_types": "neurons.summation",
+    "3a.transmitter_removal": "neurons.clearing",
+    "3a.ach_breakdown_enzyme": "neurons.clearing",
+    "3a.gaba_name": "neurons.summation",
+    "3a.electrical_synapse_channels": "neurons.release",
+    "3a.resting_potential_value": "neurons.resting",
+    "3a.resting_potential_cause": "neurons.resting",
+    "3a.rising_phase_ion": "neurons.gates",
+    "3a.falling_phase_ion": "neurons.gates",
+    "3a.trigger_zone": "neurons.summation",
+    "3a.stimulus_strength_code": "neurons.firing_rate",
+    "3a.refractory_periods": "neurons.firing_rate",
+    "3a.nernst_equation": "nernst_and_concentration_cells.quotient",
+    "3a.concentration_cell_e_standard": "nernst_and_concentration_cells.direction",
+    "3a.concentration_cell_calculation": "nernst_and_concentration_cells.logs",
+    "3a.steroid_ring_count": "steroids_and_terpenes.ring_shape",
+    "3a.steroid_hormone_precursor": "steroids_and_terpenes.from_cholesterol",
+    "3a.monoterpene_carbons": "steroids_and_terpenes.counting_units",
+    "3a.pth_actions": "endocrine_system.calcium",
+    "3a.calcium_lowering_hormone": "endocrine_system.calcium",
+    "3a.sodium_retaining_hormone": "endocrine_system.salt_water",
+    "3a.thyroid_mineral": "endocrine_system.feedback",
+    "3a.darkness_hormone": "endocrine_system.melatonin",
+    "3a.posterior_pituitary": "endocrine_system.posterior_release",
+    "3a.tropic_hormones": "endocrine_system.anterior_control",
+    "3a.pituitary_portal_route": "endocrine_system.anterior_control",
+    "3a.hpa_axis_order": "endocrine_system.anterior_control",
+    "3a.tsh_in_thyroid_failure": "endocrine_system.feedback",
+    "3a.labor_hormone": "endocrine_system.posterior_release",
+    "3a.milk_making_hormone": "endocrine_system.anterior_control",
+    "3a.peptide_vs_steroid_receptors": "hormone_action.receptor_place",
+    "3a.steroid_transport": "hormone_action.travel",
+    "3a.catecholamine_amino_acid": "hormone_action.travel",
+    "3a.thyroid_hormone_receptor": "hormone_action.receptor_place",
+    "3a.fewer_receptors_term": "hormone_action.receptor_number",
+    "3a.camp_enzyme": "hormone_action.messengers",
+    "3a.camp_target": "hormone_action.messengers",
+    "3a.phospholipase_c_products": "hormone_action.messengers",
+    "3a.camp_breakdown_enzyme": "hormone_action.messengers",
+    "3a.signal_amplification": "hormone_action.messengers"
+  }
+}
