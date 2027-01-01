@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "category": "8A",
+  "topics": {
+    "self_concept": [
+      {
+        "id": "ideal_gap",
+        "name": "Real self versus ideal self",
+        "mix_up": "Thinks that liking yourself more is the same as being nearer your ideal"
+      },
+      {
+        "id": "worth_vs_ability",
+        "name": "Self-esteem versus self-efficacy",
+        "mix_up": "Thinks that people who like themselves feel able to do anything"
+      },
+      {
+        "id": "ability_vs_control",
+        "name": "Self-efficacy versus locus of control",
+        "mix_up": "Thinks that believing effort works is the same as believing you can do it"
+      },
+      {
+        "id": "group_source",
+        "name": "Groups as part of the self",
+        "mix_up": "Thinks that the self is made only of private traits, not memberships"
+      },
+      {
+        "id": "where_it_comes_from",
+        "name": "Where self-concept comes from",
+        "mix_up": "Thinks that praise alone builds a self-concept, whatever results and peers show"
+      },
+      {
+        "id": "gender_terms",
+        "name": "Sex, gender identity and orientation",
+        "mix_up": "Thinks that gender identity tells you who a person is attracted to"
+      },
+      {
+        "id": "intersect",
+        "name": "When identities overlap",
+        "mix_up": "Thinks that two identities add up, so each can be studied alone"
+      },
+      {
+        "id": "self_recognition",
+        "name": "Testing for self-recognition",
+        "mix_up": "Thinks that looking at a mirror already shows that a child knows themself"
+      }
+    ],
+    "identity_formation": [
+      {
+        "id": "erikson_tasks",
+        "name": "Finding Erikson's stage",
+        "mix_up": "Thinks that every worry about oneself is a question of identity"
+      },
+      {
+        "id": "identity_vs_confusion",
+        "name": "Identity versus role confusion",
+        "mix_up": "Thinks that a teenager who never doubts must have a strong identity"
+      },
+      {
+        "id": "erikson_vs_freud",
+        "name": "Erikson compared with Freud",
+        "mix_up": "Thinks that Erikson, like Freud, saw personality as settled in childhood"
+      },
+      {
+        "id": "kohlberg_reasons",
+        "name": "Kohlberg looks at reasons",
+        "mix_up": "Thinks that the choice itself, not the reason, shows the moral level"
+      },
+      {
+        "id": "culture_and_thinking",
+        "name": "Vygotsky on culture and help",
+        "mix_up": "Thinks that the mind develops the same way whatever the culture"
+      },
+      {
+        "id": "others_eyes",
+        "name": "Seeing oneself through others",
+        "mix_up": "Thinks that we form a self alone, or from what others really think"
+      },
+      {
+        "id": "reference_groups",
+        "name": "Groups we measure ourselves against",
+        "mix_up": "Thinks that you must belong to a group to measure yourself by it"
+      },
+      {
+        "id": "pride_in_group",
+        "name": "Learning about one's own group",
+        "mix_up": "Thinks that talking about ethnicity with children can only make them insecure"
+      }
+    ]
+  },
+  "questions": {
+    "8a.q.closing_the_gap": "self_concept.ideal_gap",
+    "8a.q.happy_but_cannot_swim": "self_concept.worth_vs_ability",
+    "8a.q.choir_wins_a_prize": "self_concept.group_source",
+    "8a.q.identity_and_attraction": "self_concept.gender_terms",
+    "8a.q.older_immigrant_workers": "self_concept.intersect",
+    "8a.q.mentor_at_fifty": "identity_formation.erikson_tasks",
+    "8a.q.changed_after_sixty": "identity_formation.erikson_vs_freud",
+    "8a.q.reasons_for_breaking_curfew": "identity_formation.kohlberg_reasons",
+    "8a.q.measuring_up_to_pilots": "identity_formation.reference_groups",
+    "8a.q.never_chose_for_themselves": "identity_formation.identity_vs_confusion",
+    "8a.q.sticker_on_the_hat": "self_concept.self_recognition",
+    "8a.q.moved_to_a_music_school": "self_concept.where_it_comes_from",
+    "8a.q.four_ways_to_say_who_i_am": "self_concept.group_source",
+    "8a.q.praise_program_for_grades": "self_concept.where_it_comes_from",
+    "8a.q.general_confidence_survey": "self_concept.worth_vs_ability",
+    "8a.q.worst_reader_in_the_room": "identity_formation.erikson_tasks",
+    "8a.q.unsure_of_self_and_dating": "identity_formation.identity_vs_confusion",
+    "8a.q.wise_answers_padded_hours": "identity_formation.kohlberg_reasons",
+    "8a.q.proud_of_our_languages": "identity_formation.pride_in_group",
+    "8a.q.directions_by_compass": "identity_formation.culture_and_thinking",
+    "8a.q.walking_leaflet": "self_concept.ability_vs_control",
+    "8a.q.form_with_two_boxes": "self_concept.gender_terms",
+    "8a.q.two_programs_on_target": "self_concept.intersect",
+    "8a.q.collapsed_loaves": "self_concept.worth_vs_ability",
+    "8a.q.who_am_i_twice": "self_concept.group_source",
+    "8a.q.equal_applause_two_feelings": "identity_formation.others_eyes",
+    "8a.q.same_remark_two_people": "identity_formation.others_eyes",
+    "8a.q.law_changes_next_month": "identity_formation.kohlberg_reasons",
+    "8a.q.certain_since_ten": "identity_formation.identity_vs_confusion",
+    "8a.q.yarn_sorted_by_fiber": "identity_formation.culture_and_thinking"
+  },
+  "cards": {
+    "8a.self_concept_definition": "self_concept.ideal_gap",
+    "8a.self_efficacy": "self_concept.worth_vs_ability",
+    "8a.external_locus": "self_concept.ability_vs_control",
+    "8a.gender_identity": "self_concept.gender_terms",
+    "8a.intersectionality": "self_concept.intersect",
+    "8a.erikson_adolescence": "identity_formation.identity_vs_confusion",
+    "8a.erikson_first": "identity_formation.erikson_tasks",
+    "8a.erikson_vs_freud": "identity_formation.erikson_vs_freud",
+    "8a.kohlberg_levels": "identity_formation.kohlberg_reasons",
+    "8a.zpd": "identity_formation.culture_and_thinking",
+    "8a.looking_glass_self": "identity_formation.others_eyes",
+    "8a.mead_generalized_other": "identity_formation.others_eyes",
+    "8a.i_and_me": "identity_formation.others_eyes",
+    "8a.reference_group": "identity_formation.reference_groups"
+  }
+}
