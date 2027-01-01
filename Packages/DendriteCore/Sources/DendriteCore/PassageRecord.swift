@@ -64,6 +64,11 @@ public struct PassageRecord: Hashable, Sendable {
 
     /// Every question in any session, answered or not. None of them may come up in a timed section.
     public var usedQuestionIDs: Set<String> { unreadableUses.values.reduce(into: Set(uses.map(\.questionID))) { $0.formUnion($1) } }
+    /// Waiting in a timed section that has not ended. They must not come up anywhere else meanwhile.
+    public var heldQuestionIDs: Set<String> {
+        let open = Set(sessions.filter { $0.kind == .timed && $0.ended == nil }.map(\.id))
+        return Set(uses.filter { open.contains($0.sessionID) }.map(\.questionID)).union(open.flatMap { unreadableUses[$0] ?? [] })
+    }
     public var usedPassageIDs: Set<String> { Set(usedQuestionIDs.compactMap(Passage.id(ofQuestion:))) }
 
     /// Passages never opened or reserved, in file order. `section` is "BB", "CP", "PS", or `nil` for all.
@@ -89,7 +94,7 @@ public struct PassageRecord: Hashable, Sendable {
 public protocol PassageStore: Sendable {
     func passages() throws -> PassageRecord
     /// Saves a new session with the questions it reserves, all of it or none. Throws if the session exists, or if it is timed and
-    /// any of the questions was in an earlier passage session.
+    /// any of the questions was in an earlier passage session, or answered or hinted in an ordinary one.
     func startPassages(_ session: PassageSession, reserving uses: [QuestionUse]) throws
     /// Updates a session, together with one question's use and one flag when given.
     func savePassages(_ session: PassageSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws
@@ -109,14 +114,23 @@ extension BankSnapshot {
         all.flags.merge(record.flags) { first, _ in first }
         all.passageSessions = own.mapValues(\.started)
         all.unreadableUses.merge(record.unreadableUses) { $0.union($1) }
-        // Each list keeps its own order, whatever happened to the iPad's clock.
-        var (merged, rest) = ([QuestionUse](), counted[...])
+        all.heldQuestionIDs = record.heldQuestionIDs
+        // A passage's questions are saved when it starts, so their place says nothing about when they were answered. In an ordinary
+        // session it does, whatever happened to the iPad's clock, so those keep their order.
+        let reserved = counted.filter { own[$0.sessionID] != nil }.enumerated()
+            .sorted { ($0.element.used.millisecondsSince1970, $0.offset) < ($1.element.used.millisecondsSince1970, $1.offset) }.map(\.element)
+        all.uses = Self.merged(Self.merged(uses, counted.filter { own[$0.sessionID] == nil }), reserved)
+        return all
+    }
+
+    /// By time, with each list in its own order.
+    private static func merged(_ uses: [QuestionUse], _ others: [QuestionUse]) -> [QuestionUse] {
+        var (merged, rest) = ([QuestionUse](), others[...])
         for use in uses {
             while let next = rest.first, next.used.millisecondsSince1970 < use.used.millisecondsSince1970 { merged.append(rest.removeFirst()) }
             merged.append(use)
         }
-        all.uses = merged + rest
-        return all
+        return merged + rest
     }
 }
 

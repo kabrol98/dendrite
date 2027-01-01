@@ -46,11 +46,12 @@ struct PassageSplit<Question: View>: View {
             // The same two panes either way, so turning the iPad keeps what is selected and where each is.
             let layout = isWide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
             layout {
-                if isWide || pane != .question {
-                    PassagePane(passage: passage, scroll: scroll, onScroll: onScroll).frame(width: isWide ? (room.width * 0.52).rounded() : nil)
-                }
+                // One that is not shown keeps its place, with no height.
+                let (showsPassage, showsQuestion) = (isWide || pane != .question, isWide || pane != .passage)
+                PassagePane(passage: passage, scroll: scroll, onScroll: onScroll).frame(width: isWide ? (room.width * 0.52).rounded() : nil)
+                    .frame(maxHeight: showsPassage ? .infinity : 0).clipped().opacity(showsPassage ? 1 : 0).accessibilityHidden(!showsPassage)
                 if isWide || pane == .both { Color.line.frame(width: isWide ? 1 : nil, height: isWide ? nil : 2) }
-                if isWide || pane != .passage { question.frame(maxWidth: .infinity, maxHeight: .infinity) }
+                question.frame(maxWidth: .infinity, maxHeight: showsQuestion ? .infinity : 0).clipped().opacity(showsQuestion ? 1 : 0).accessibilityHidden(!showsQuestion)
             }
             .frame(maxHeight: .infinity)
         }
@@ -95,7 +96,8 @@ struct PassagePane: View {
         // Turning the iPad or another text size changes the height, and then the same part should stay in view.
         guard abs(frame.height - place.content) <= 0.5 else { place.content = frame.height; restore(reader); return }
         let hidden = place.content - place.viewport
-        guard hidden > 1, .now >= place.settles else { return }
+        // While the question has the screen, this has no height and its place must not change.
+        guard hidden > 1, place.viewport > 1, .now >= place.settles else { return }
         let fraction = min(max(-frame.minY / hidden, 0), 1)
         place.fraction = fraction
         onScroll(fraction)
@@ -104,7 +106,7 @@ struct PassagePane: View {
     private func restore(_ reader: ScrollViewProxy) {
         let fraction = place.fraction ?? scroll
         place.fraction = fraction
-        guard place.content > place.viewport, place.viewport > 0 else { return }
+        guard place.content > place.viewport, place.viewport > 1 else { return }
         place.settles = .now + .milliseconds(250)
         reader.scrollTo(Self.contentID, anchor: UnitPoint(x: 0, y: fraction))
     }

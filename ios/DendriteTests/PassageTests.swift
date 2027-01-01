@@ -200,6 +200,53 @@ import UIKit
 
     // MARK: Backups and erasing
 
+    @Test func aQuestionAnUpdateAddsIsNotAskedInAnOpenPassage() throws {
+        let old = try launch()
+        old.start()
+        try answer(old)
+        let passage = try #require(old.passage), added = passage.questions[1].id
+        // As if the version that started it didn't have this question.
+        try edit("live", "DELETE FROM passage_uses WHERE question_id = '\(added)'")
+        let model = try launch()
+        #expect(model.passage?.id == passage.id && model.questions.count == passage.questions.count - 1 && !model.questions.contains { $0.id == added })
+        for _ in model.questions.dropFirst() {
+            model.next()
+            #expect(model.question != nil && model.current != nil)
+            try answer(model)
+        }
+        model.next()
+        #expect(model.screen == .results && model.score.total == model.questions.count)
+    }
+
+    @Test func aPassageGoesOnWithoutASavedUseItCannotRead() throws {
+        let model = try launch()
+        model.start()
+        try answer(model)
+        let broken = try #require(model.passage).questions[1].id
+        try edit("live", "UPDATE passage_uses SET option_id = 'e' WHERE question_id = '\(broken)'")
+        let later = try launch()
+        later.next()
+        #expect(later.question?.id == later.passage?.questions[2].id && later.current != nil)
+        // None of them can be read: no open passage, and another can be started.
+        try edit("live", "UPDATE passage_uses SET option_id = 'e'")
+        let none = try launch()
+        #expect(none.screen == .choosing && none.openPassage == nil && none.offer(.init())?.isRepeat == false)
+        none.start()
+        #expect(none.question != nil && none.current != nil)
+    }
+
+    @Test func aPassageWaitingInATimedSectionIsNotRepeated() throws {
+        let study = try study(), all = try #require(study.starter?.passages.filter { $0.section == "BB" })
+        let timed = PassageSession(id: "t", kind: .timed, section: "BB", limitMilliseconds: 60_000, started: clock.now)
+        try study.store.startPassages(timed, reserving: timed.reserve(Array(all.dropFirst())))
+        let model = PassageModel(practice: PracticeModel(study: study))
+        model.filter = .init(section: "BB")
+        #expect(model.offer(model.filter) == .init(passage: all[0], isRepeat: false))
+        model.start()
+        model.finish()
+        #expect(model.offer(model.filter) == .init(passage: all[0], isRepeat: true))
+    }
+
     private func edit(_ name: String, _ sql: String) throws {
         var database: OpaquePointer?
         defer { sqlite3_close(database) }
@@ -320,6 +367,29 @@ import UIKit
         #expect(model.number == 2 && abs(reopened.contentOffset.y / (reopened.contentSize.height - reopened.bounds.height) - 0.5) < 0.05, "\(reopened.contentOffset)")
     }
 
+    @Test func showingOnlyOnePaneKeepsBothPlaces() async throws {
+        let model = try launch()
+        model.start()
+        let window = try await show(PassageView(model: model), size: CGSize(width: 834, height: 1050), type: .accessibility5)
+        defer { window.isHidden = true }
+        func find<V: UIView>(_ type: V.Type, in view: UIView) -> [V] { ((view as? V).map { [$0] } ?? []) + view.subviews.flatMap { find(type, in: $0) } }
+        let picker = try #require(find(UISegmentedControl.self, in: window).first), both = panes(window)
+        try #require(both.count == 2)
+        let (passage, question) = (both[0].view, both[1].view)
+        passage.contentOffset.y = 700
+        question.contentOffset.y = 200
+        try await update(window)
+        let scroll = model.scroll
+        for choice in [1, 2, 1, 0] {
+            picker.selectedSegmentIndex = choice
+            picker.sendActions(for: .valueChanged)
+            try await update(window)
+            #expect(panes(window).count == (choice == 0 ? 2 : 1))
+            #expect(abs(model.scroll - scroll) < 0.01, "\(choice): \(model.scroll) \(scroll)")
+        }
+        #expect(scroll > 0.1 && abs(passage.contentOffset.y - 700) < 4 && abs(question.contentOffset.y - 200) < 4, "\(passage.contentOffset) \(question.contentOffset)")
+    }
+
     /// Processor seconds the main thread uses in the next half second.
     private func mainThreadTime() -> Double {
         func now() -> Double {
@@ -413,6 +483,7 @@ struct PassageChartTests {
         let wide = ChartScale([1e4, 1e9], isLog: true)
         #expect(wide.ticks.count == 6 && wide.ticks.map(wide.label).first == "10⁴" && wide.ticks.map(wide.label).last == "10⁹")
         let small = ChartScale([0.01, 100], isLog: true)
+        #expect([1e6, 2e6, 2.5e7, 1e9].map(ChartScale([1e4, 1e9], isLog: true).label) == ["10⁶", "2×10⁶", "2.5×10⁷", "10⁹"])
         #expect(small.ticks.map(small.label) == ["0.01", "0.1", "1", "10", "100"])
         #expect(ChartScale([2.5, 100], isLog: true).ticks == [2, 5, 10, 20, 50, 100])
         #expect(ChartScale([250, 500, 1000, 4000], isLog: true, labelsValues: true).ticks == [250, 500, 1000, 4000])

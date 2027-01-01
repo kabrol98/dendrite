@@ -100,6 +100,7 @@ private func replacing(_ old: String, _ new: String, in text: String) -> Data {
         guard case .chart(let chart) = try #require(load(Data(text.utf8)).first).blocks[2] else { Issue.record("not a chart"); return }
         #expect(chart.x.scale == nil && chart.series[1].points.map(\.category) == ["Control", "Treated"])
         #expect(throws: PassageError.badExhibit("bb.p.sums", "Figure 1")) { try load(replacing(#""Treated", "y": 4"#, #""Other", "y": 4"#, in: text)) }
+        #expect(throws: PassageError.badExhibit("bb.p.sums", "Figure 1")) { try load(replacing(#""µM/s", "scale": "linear""#, #""µM/s", "scale": "log""#, in: text)) }
     }
 
     @Test func theQuickLoadSkipsOnlyWording() throws {

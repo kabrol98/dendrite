@@ -310,7 +310,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
     public func startPassages(_ session: PassageSession, reserving uses: [QuestionUse]) throws {
         try lock.withLock {
             guard !passageRecord.sessions.contains(where: { $0.id == session.id }) else { throw StudyStoreError.duplicateID(session.id) }
-            let used = session.kind == .timed ? passageRecord.usedQuestionIDs : []
+            let used = session.kind == .timed ? passageRecord.usedQuestionIDs.union(questionBank.uses.filter(\.isSpent).map(\.questionID)) : []
             if let use = uses.first(where: { used.contains($0.questionID) }) { throw StudyStoreError.questionInUse(use.questionID) }
             passageRecord.save(session, uses: uses)
         }

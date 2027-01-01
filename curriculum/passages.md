@@ -52,7 +52,7 @@ Use real symbols, such as 10⁻³ and →. Never use Markdown or LaTeX. Never de
 | `scatter` | The same | `x` and `y` |
 | `bar` | Only `label` | `category` and `y`. Every series has the same categories in the same order. |
 
-`scale` is `linear` or `log`. On a log scale every value is above 0, and so is the low end of its error bar. `error` is how far the bar reaches each way, so the caption has to say what it shows. Give a quantity without a unit, such as pH, the unit `""`.
+`scale` is `linear` or `log`, and always `linear` for bars, which start at zero. On a log scale every value is above 0, and so is the low end of its error bar. `error` is how far the bar reaches each way, so the caption has to say what it shows. Give a quantity without a unit, such as pH, the unit `""`.
 
 ## Checks
 

@@ -81,7 +81,8 @@ extension SQLiteStudyStore {
             guard try !Self.exists(db, "passage_sessions", "id", session.id) else { throw StudyStoreError.duplicateID(session.id) }
             try Self.save(db, session)
             for use in uses {
-                if session.kind == .timed, try Self.exists(db, "passage_uses", "question_id", use.questionID) {
+                if session.kind == .timed, try Self.exists(db, "passage_uses", "question_id", use.questionID) || Bool.fetchOne(
+                    db, sql: "SELECT EXISTS (SELECT 1 FROM bank_uses WHERE question_id = ? AND (was_hinted != 0 OR option_id IS NOT NULL))", arguments: [use.questionID]) == true {
                     throw StudyStoreError.questionInUse(use.questionID)
                 }
                 try Self.savePassageUse(db, use)

@@ -2,7 +2,7 @@ import Charts
 import DendriteCore
 import SwiftUI
 
-/// Color, symbol and dashes together tell a chart's lines apart, so none of them has to on its own.
+/// Color, symbol and dashes together tell a chart's lines apart, and color and stripes its bars, so none of them has to on its own.
 /// The colors were checked for contrast on the paper background and for color blindness. Like the rest of the app, they don't change in dark mode.
 private struct SeriesStyle {
     let color: Color
@@ -10,9 +10,31 @@ private struct SeriesStyle {
     let dash: [CGFloat]
     /// Later ones are drawn on top and smaller, so that equal points all show.
     let size: CGFloat
+    /// How the stripes on its bars run.
+    enum Stripes { case none, rising, level, upright }
+    var stripes = Stripes.none
+    @MainActor var fill: AnyShapeStyle {
+        if stripes == .none { return AnyShapeStyle(color) }
+        let side = 8.0, tile = UIGraphicsImageRenderer(size: CGSize(width: side, height: side)).image { context in
+            UIColor(color).setFill()
+            context.fill(CGRect(x: 0, y: 0, width: side, height: side))
+            let path = UIBezierPath()
+            switch stripes {
+            case .none: break
+            // Past the corners, so that the tiles join.
+            case .rising: for x in [-side, 0, side] { path.move(to: CGPoint(x: x - 2, y: side + 2)); path.addLine(to: CGPoint(x: x + side + 2, y: -2)) }
+            case .level: path.move(to: CGPoint(x: 0, y: side / 2)); path.addLine(to: CGPoint(x: side, y: side / 2))
+            case .upright: path.move(to: CGPoint(x: side / 2, y: 0)); path.addLine(to: CGPoint(x: side / 2, y: side))
+            }
+            UIColor(Color.canvas).setStroke()
+            path.lineWidth = 2
+            path.stroke()
+        }
+        return AnyShapeStyle(ImagePaint(image: Image(uiImage: tile)))
+    }
     static let all = [
-        SeriesStyle(color: Color(hex: 0x158A5E), symbol: .circle, dash: [], size: 120), SeriesStyle(color: Color(hex: 0xB5530F), symbol: .square, dash: [7, 4], size: 60),
-        SeriesStyle(color: Color(hex: 0x4457C9), symbol: .triangle, dash: [2, 3], size: 44), SeriesStyle(color: Color(hex: 0xC04A96), symbol: .diamond, dash: [9, 3, 2, 3], size: 36),
+        SeriesStyle(color: Color(hex: 0x158A5E), symbol: .circle, dash: [], size: 120), SeriesStyle(color: Color(hex: 0xB5530F), symbol: .square, dash: [7, 4], size: 60, stripes: .rising),
+        SeriesStyle(color: Color(hex: 0x4457C9), symbol: .triangle, dash: [2, 3], size: 44, stripes: .level), SeriesStyle(color: Color(hex: 0xC04A96), symbol: .diamond, dash: [9, 3, 2, 3], size: 36, stripes: .upright),
     ]
 }
 
@@ -74,7 +96,7 @@ struct PassageChart: View {
             ForEach(styles, id: \.series.name) { series, style in
                 HStack(spacing: 7) {
                     if chart.style == .bar {
-                        RoundedRectangle(cornerRadius: 3).fill(style.color).frame(width: 14, height: 14)
+                        RoundedRectangle(cornerRadius: 3).fill(style.fill).frame(width: 18, height: 16)
                     } else {
                         ZStack {
                             if chart.style == .line {
@@ -155,7 +177,7 @@ struct PassageChart: View {
 
     @ChartContentBuilder private func bar(_ point: Passage.Chart.Point, _ series: Passage.Chart.Series, _ style: SeriesStyle) -> some ChartContent {
         let x = PlottableValue.value(chart.x.label, point.category ?? ""), group = PlottableValue.value("Group", series.name)
-        BarMark(x: x, y: .value(chart.y.label, point.y)).position(by: group).foregroundStyle(style.color).cornerRadius(3)
+        BarMark(x: x, y: .value(chart.y.label, point.y)).position(by: group).foregroundStyle(style.fill).cornerRadius(3)
         if let error = point.error, error > 0 {
             RuleMark(x: x, yStart: .value(chart.y.label, point.y - error), yEnd: .value(chart.y.label, point.y + error)).position(by: group).foregroundStyle(Color.ink)
                 .lineStyle(StrokeStyle(lineWidth: 1.5))

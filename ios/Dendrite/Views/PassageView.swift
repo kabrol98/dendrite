@@ -133,6 +133,13 @@ private struct PassagePage: View {
                     .ignoresTapsAtFirst(use)
                 }
             }
+        } else {
+            // Never a page without a way out.
+            Page {
+                BackButton()
+                Text("This passage can’t go on, because its saved questions can’t be read or are no longer in the app. Your answers are kept.")
+                Button("Finish now") { model.finish() }.buttonStyle(.primary)
+            }
         }
     }
 

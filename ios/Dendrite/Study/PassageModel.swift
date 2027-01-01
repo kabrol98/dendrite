@@ -84,8 +84,9 @@ final class PassageModel: QuestionAnswering {
         return count == 0 ? "You’ve used them all. You can repeat one." : "A short study with its questions · \(count) new"
     }
 
-    /// The passage's questions, without hidden ones.
-    var questions: [Passage.Question] { passage.map(visible) ?? [] }
+    /// The questions this sitting started with, without hidden ones. One an update added has no saved use, and neither has one whose
+    /// use can't be read, so neither can take an answer.
+    var questions: [Passage.Question] { passage.map(visible)?.filter { use($0.id) != nil } ?? [] }
     var question: Passage.Question? { questions.first { $0.id == questionID } }
     var number: Int { (questions.firstIndex { $0.id == questionID } ?? 0) + 1 }
     var current: QuestionUse? { questionID.flatMap(use) }
@@ -148,7 +149,8 @@ final class PassageModel: QuestionAnswering {
         }
         var last: [String: Int] = [:]
         for (index, use) in record.uses.enumerated() { Passage.id(ofQuestion: use.questionID).map { last[$0] = index } }
-        return pool.min { last[$0.id, default: -1] < last[$1.id, default: -1] }.map { Offer(passage: $0, isRepeat: true) }
+        let held = Set(record.heldQuestionIDs.compactMap(Passage.id(ofQuestion:)))
+        return pool.filter { !held.contains($0.id) }.min { last[$0.id, default: -1] < last[$1.id, default: -1] }.map { Offer(passage: $0, isRepeat: true) }
     }
 
     // MARK: Answering

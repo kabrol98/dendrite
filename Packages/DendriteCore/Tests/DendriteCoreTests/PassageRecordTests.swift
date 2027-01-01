@@ -63,6 +63,47 @@ func fillPassages(_ store: some StudyStore) throws {
         }
     }
 
+    /// Nor one she answered or took a hint on in an ordinary session. Only seeing it is no use of it.
+    @Test(arguments: StoreContractTests.Kind.allCases) func aTimedSectionNeverTakesAnAnsweredQuestion(_ kind: StoreContractTests.Kind) throws {
+        try StoreContractTests().withStore(kind) { store in
+            try store.saveStarterQuestions(["a", "b", "c"].map { sum($0, topic: "enzymes") })
+            try store.saveSession(session("s1", .five, at: noon(4)), use: use("s1", "a", "b", noon(4)))
+            try store.saveSession(session("s1", .five, at: noon(4)), use: use("s1", "b", nil, hinted: true, noon(4)))
+            try store.saveSession(session("s1", .five, at: noon(4)), use: use("s1", "c", noon(4)))
+            let timed = PassageSession(id: "t1", kind: .timed, section: "BB", limitMilliseconds: 60_000, started: noon(6))
+            for id in ["a", "b"] {
+                #expect(throws: StudyStoreError.questionInUse(id)) { try store.startPassages(timed, reserving: timed.reserve([], questionIDs: ["c", id])) }
+                #expect(try store.passages() == PassageRecord())
+            }
+            try store.startPassages(timed, reserving: timed.reserve([], questionIDs: ["c"]))
+            #expect(try store.passages().heldQuestionIDs == ["c"])
+        }
+    }
+
+    @Test func aQuestionWaitingInATimedSectionIsNotOfferedElsewhere() {
+        let own = BankSnapshot(questions: ["a", "b"].map { sum($0, topic: "enzymes") })
+        var record = PassageRecord(sessions: [PassageSession(id: "t1", kind: .timed, section: "BB", started: noon(4))], uses: [use("t1", "a", "b", noon(4, 1))])
+        let held = bank(record, own), practice = session("s1", topic: "enzymes", .five, at: noon(5))
+        #expect(held.standing("enzymes", at: noon(5)) == .init(unused: 1) && held.reviews(at: noon(20)).isEmpty && held.next(in: practice, at: noon(5)) == .question(held.question("b")!))
+        #expect(held.unsettled.map(\.id) == ["b"])
+        // Once the section has ended, the miss comes back.
+        record.sessions[0].ended = noon(4, 2)
+        #expect(record.heldQuestionIDs.isEmpty && bank(record, own).reviews(at: noon(5)).map(\.question.id) == ["a"])
+    }
+
+    /// A passage opened on day 4 and left open, with the same question missed there after it was settled elsewhere.
+    @Test func theLatestAnswerCountsNotTheLatestStart() {
+        var record = PassageRecord(
+            sessions: [PassageSession(id: "p1", kind: .practice, section: "BB", started: noon(1)), PassageSession(id: "p2", kind: .practice, section: "BB", started: noon(4))],
+            uses: [use("p1", q[0], "b", noon(1)), use("p2", q[0], "b", noon(7)), use("s1", q[0], "a", noon(5))])
+        #expect(bank(record).reviews(at: noon(8)).map(\.last.sessionID) == ["p2"])
+        record.uses[1].used = noon(4)
+        #expect(bank(record).reviews(at: noon(8)).isEmpty, "the right answer came last")
+        // Two passages, answered in the other order.
+        record.uses = [use("p1", q[0], "b", noon(6)), use("p2", q[0], "a", noon(5))]
+        #expect(bank(record).reviews(at: noon(8)).map(\.last.sessionID) == ["p1"])
+    }
+
     @Test func aQuestionsIDNamesItsPassage() {
         #expect(Passage.id(ofQuestion: "bb.p.sums.q1") == "bb.p.sums")
         for id in ["1a.q.sum", "bb.p.sums", "bb.p.sums.x1", "bb.p.sums.q", "bb.p.a.b.q1", "", UUID().uuidString] { #expect(Passage.id(ofQuestion: id) == nil, "\(id)") }

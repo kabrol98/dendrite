@@ -40,11 +40,11 @@ struct ChartScale: Equatable {
     /// Without the last digits that binary fractions add, as in 0.30000000000000004.
     private static func clean(_ value: Double) -> Double { Double(String(format: "%.10g", value)) ?? value }
 
-    /// Large powers of ten as such, and the same way along the whole axis.
+    /// Large values as powers of ten, such as 10⁶ and 2×10⁶, and the same way along the whole axis.
     func label(_ tick: Double) -> String {
         guard isLog, domain.upperBound >= 1e6, domain.lowerBound >= 1 else { return Self.text(tick, isGrouped: domain.upperBound >= 10_000) }
-        let power = Int(log10(tick).rounded())
-        return "10" + String(power).map { String("⁰¹²³⁴⁵⁶⁷⁸⁹".dropFirst($0.wholeNumberValue ?? 0).first!) }.joined()
+        let power = Int(floor(log10(tick) + 1e-9)), share = Self.clean(tick / pow(10, Double(power)))
+        return (share == 1 ? "" : Self.text(share) + "×") + "10" + String(power).map { String("⁰¹²³⁴⁵⁶⁷⁸⁹".dropFirst($0.wholeNumberValue ?? 0).first!) }.joined()
     }
 
     /// Digits are grouped only from 10,000, so a year reads as one.

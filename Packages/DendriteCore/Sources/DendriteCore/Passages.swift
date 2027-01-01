@@ -189,7 +189,8 @@ extension Passage.Chart {
         }) else { return false }
         if style == .bar {
             let categories = series[0].points.map(\.category)
-            return x.unit == nil && x.scale == nil && points.count > 1 && Set(categories).count == categories.count
+            // A bar's length has to start at zero, which a log scale doesn't have.
+            return yScale == .linear && x.unit == nil && x.scale == nil && points.count > 1 && Set(categories).count == categories.count
                 && series.allSatisfy { $0.points.map(\.category) == categories }
         }
         guard x.unit != nil, let xScale = x.scale, xScale == .linear || points.allSatisfy({ $0.x! > 0 }) else { return false }
