@@ -62,8 +62,8 @@ import Testing
         try #require(sqlite3_exec(database, sql, nil, nil, nil) == SQLITE_OK)
     }
 
-    private func stall(_ path: String) -> Gate {
-        let gate = Gate()
+    private func stall(_ path: String) -> ConsentGate {
+        let gate = ConsentGate()
         harness.provider.respond = { request in
             if request.url!.path().hasSuffix(path) { await gate.pass() }
             return nil
@@ -271,7 +271,7 @@ import Testing
 }
 
 /// Holds requests until it opens.
-@MainActor private final class Gate {
+@MainActor private final class ConsentGate {
     private var isOpen = false
     private var waiting: [CheckedContinuation<Void, Never>] = []
     var isHolding: Bool { !waiting.isEmpty }
