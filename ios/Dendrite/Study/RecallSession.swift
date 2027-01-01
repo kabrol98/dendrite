@@ -203,13 +203,20 @@ final class RecallSession {
     /// The missed cards once more, or those of the review that are waiting for other cards.
     func retryMissed() {
         plan.refresh()
-        let cards = scope == .topic ? missed : plan.retries
+        let cards = toRetry
         guard !cards.isEmpty else { return }
         (round.retries, round.isRetrying, round.isOver) = (cards.map(\.id), true, false)
         advance()
     }
 
-    var retryCount: Int { scope == .topic ? missed.count : plan.retries.count }
+    var retryCount: Int { toRetry.count }
+
+    /// In the review, those missed in it. Without any, those missed elsewhere that are still waiting.
+    private var toRetry: [RecallCard] {
+        guard scope == .review else { return missed }
+        let (waiting, own) = (plan.retries, Set(missed))
+        return own.isDisjoint(with: waiting) ? waiting : waiting.filter(own.contains)
+    }
 
     /// Follows the schedule after time has passed, or after an exam or a mark changed. Never replaces a card in progress.
     func refresh() {

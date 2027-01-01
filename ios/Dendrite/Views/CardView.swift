@@ -59,7 +59,7 @@ struct CardView: View {
 
     /// Brings the answer's start into view where it is below the question, and its end where all of it fits.
     private func showAnswer() {
-        guard room.height >= 560, !isSideBySide else { return }
+        guard room.height >= 560, !isSideBySide, !(isDrawing && isWide) else { return }
         withAnimation { scroll.scrollTo("answer", anchor: textSize.isAccessibilitySize || isDrawing ? .top : .bottom) }
     }
 
@@ -151,11 +151,18 @@ struct CardView: View {
 
     private var field: some View {
         HStack(spacing: 6) {
-            TextField(fieldPrompt, text: $model.text)
+            // A list of groups is typed in one go. Only a field that can grow keeps the keyboard, and the next letter, after Return.
+            TextField(fieldPrompt, text: $model.text, axis: card.exercise == .find ? .vertical : .horizontal)
+                .onChange(of: model.text) { _, text in
+                    guard card.exercise == .find, text.contains(where: \.isNewline) else { return }
+                    model.text = text.filter { !$0.isNewline }
+                    model.submitEntry()
+                    isFocused = model.result == nil
+                }
                 .font(.title3).textInputAutocapitalization(asksForCode ? .characters : .never).autocorrectionDisabled().submitLabel(.done)
                 .focused($isFocused)
                 .onSubmit {
-                    if card.exercise == .find { model.submitEntry() } else { model.check() }
+                    model.check()
                     isFocused = model.result == nil
                 }
                 .padding(.leading, 14).frame(minHeight: 52).accessibilityIdentifier("answer")

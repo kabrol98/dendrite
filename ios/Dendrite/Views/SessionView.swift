@@ -47,7 +47,8 @@ struct SessionView: View {
         VStack(spacing: 10) {
             if !model.isOver {
                 ViewThatFits(in: .horizontal) {
-                    ZStack { HStack { stop; Spacer() }; place.fixedSize() }
+                    // The hidden copy keeps the title in the middle and clear of the button.
+                    HStack { stop.fixedSize(); Spacer(); place.fixedSize(); Spacer(); stop.fixedSize().hidden() }
                     VStack(alignment: .leading, spacing: 8) { stop; place }.frame(maxWidth: .infinity, alignment: .leading)
                 }
                 ProgressView(value: model.fraction).tint(.ring).accessibilityHidden(true)

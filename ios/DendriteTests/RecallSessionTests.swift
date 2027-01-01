@@ -161,6 +161,22 @@ import Testing
         #expect(session.result?.isRight == false && session.firstMisses.count == 1 && study.schedule?.waitingForRetry.count == 1)
     }
 
+    @Test func stoppingTheReviewOffersOnlyItsOwnMisses() throws {
+        let study = try study(), models = models(study)
+        models.session.start(topicID: groupsTopic, .name, length: 5)
+        models.session.answerAndMoveOn(false)
+        for _ in 0..<2 { models.session.answerAndMoveOn() }
+        models.session.stop()
+        let review = models.daily.session
+        review.reveal()
+        if review.isRevealed { review.rate(.missed) } else { review.next() }
+        let missed = review.missed
+        review.stop()
+        #expect(models.plan.retries.count == 2 && review.retryCount == 1)
+        review.retryMissed()
+        #expect(review.card == missed.first)
+    }
+
     // MARK: One source for the counts
 
     @Test func everyScreenCountsTheSameCards() throws {

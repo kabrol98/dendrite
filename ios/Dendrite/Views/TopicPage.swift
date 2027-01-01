@@ -69,7 +69,7 @@ struct TopicPage: View {
                     }
                     lengths(schedule.sessionLengths(topicID: topicID, exercise))
                     start(schedule)
-                    Text("Misses come back in your daily review. Right answers here don’t push a review later.").font(.footnote).foregroundStyle(Color.quiet)
+                    Text("Misses come back in your daily review. A right answer moves a review only if the card is due.").font(.footnote).foregroundStyle(Color.quiet)
                 }
             } else {
                 Text(RecallPlan.unreadableNote)
