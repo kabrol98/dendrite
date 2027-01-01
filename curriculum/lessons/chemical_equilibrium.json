@@ -87,7 +87,11 @@
         "In a closed flask, A turns into B while B turns back into A. At equilibrium the two rates are equal, so the amounts stop changing.",
         "For A ⇌ B, the ratio [B]/[A] is called Q. It can have any value while the mixture is still changing. At equilibrium, Q always has one particular value for that reaction at that temperature. This value is K."
       ],
-      "diagram_wanted": "Two empty flasks side by side, one labeled “starts as A only” and one labeled “starts as B only”. No amounts at the end.",
+      "picture": {
+        "name": "chemical_equilibrium_two_starts",
+        "alt": "Two flasks, filled to the same level. One is labeled “starts as A only”, and the other “starts as B only”.",
+        "after_answer": false
+      },
       "claims": [
         "lesson.chemical_equilibrium.claim.dynamic",
         "lesson.chemical_equilibrium.claim.ratio"
@@ -157,7 +161,11 @@
         "Take a one-step reaction, A ⇌ B. The forward rate is k₁[A], and the reverse rate is k₂[B]. At equilibrium these are equal, so [B]/[A] = k₁/k₂. That ratio is K.",
         "Adding or removing A or B leaves k₁ and k₂ alone. Warming makes both larger, but usually not by the same factor. The direction that absorbs heat gains more, so K changes."
       ],
-      "diagram_wanted": "A and B joined by two arrows, the upper labeled k₁ and the lower labeled k₂. No values.",
+      "picture": {
+        "name": "chemical_equilibrium_two_rates",
+        "alt": "A and B with two arrows between them. The arrow from A to B is labeled k₁. The arrow from B to A is labeled k₂.",
+        "after_answer": false
+      },
       "claims": [
         "lesson.chemical_equilibrium.claim.ratio_of_k",
         "lesson.chemical_equilibrium.claim.temperature",

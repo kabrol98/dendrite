@@ -456,7 +456,7 @@ import Testing
         #expect(await chat.attach { study.eraseEverything(); return old } && chat.screenshot == new, "erased")
     }
 
-    @Test func lessonsAreListedOnlyForTopicsThatHaveOne() {
+    @Test func theOlderLessonsStayOnTheirTopic() {
         #expect(TopicLessons.on("enzymes").isEmpty)
         for lesson in Lesson.allCases { #expect(TopicLessons.on(lesson.topicID).contains(lesson)) }
     }

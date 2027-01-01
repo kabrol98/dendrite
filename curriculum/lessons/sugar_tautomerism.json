@@ -119,7 +119,11 @@
         "Open-chain glucose has a C=O group at carbon 1 and an OH on carbon 5. The chain can bend around so that this OH attacks carbon 1. That closes a ring of six atoms, and the C=O oxygen becomes an OH.",
         "The reaction runs both ways, so in water the rings keep opening and closing. No hydrogen on carbon moves, and no C–C bond breaks."
       ],
-      "diagram_wanted": "Open-chain glucose curled so that the OH on carbon 5 is near carbon 1, with carbons numbered 1 to 6. Don’t show the closed ring.",
+      "picture": {
+        "name": "sugar_tautomerism_open_chain",
+        "alt": "Open-chain glucose with its carbons numbered 1 to 6. The chain is curled, so that the OH on carbon 5 is near carbon 1, which has the C=O group. Hydrogens on carbon are left out.",
+        "after_answer": false
+      },
       "claims": [
         "lesson.sugar_tautomerism.claim.ring"
       ],
@@ -188,7 +192,11 @@
         "In the open chain, carbon 2 is right beside C=O. So a base can take H⁺ from carbon 2, which ring opening alone never does. The double bond shifts to sit between carbons 1 and 2, and the oxygen on carbon 1 picks up H⁺ from water. Now both carbons have an OH. This is called an enediol.",
         "When H⁺ comes back to one of these two carbons, the other one becomes C=O. If it comes back to carbon 2, it can join from either side, which gives glucose or mannose."
       ],
-      "diagram_wanted": "Three structures: H–C(=O)–CH(OH)–R, then the enediol HO–CH=C(OH)–R, and then a blank box with a question mark. Label carbons 1 and 2, and mark R as carbons 3 to 6.",
+      "picture": {
+        "name": "sugar_tautomerism_enediol",
+        "alt": "First, carbon 1 is H–C=O, and carbon 2 holds H, OH and R. Next comes the enediol: carbons 1 and 2 share a double bond, and each has an OH. The last box holds only a question mark. Arrows between them run both ways. R stands for carbons 3 to 6.",
+        "after_answer": false
+      },
       "claims": [
         "lesson.sugar_tautomerism.claim.alpha",
         "lesson.sugar_tautomerism.claim.enol",

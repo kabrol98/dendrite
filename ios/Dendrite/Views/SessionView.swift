@@ -44,17 +44,7 @@ struct SessionView: View {
     }
 
     private var header: some View {
-        VStack(spacing: 10) {
-            if !model.isOver {
-                ViewThatFits(in: .horizontal) {
-                    // The hidden copy keeps the title in the middle and clear of the button.
-                    HStack { stop.fixedSize(); Spacer(); place.fixedSize(); Spacer(); stop.fixedSize().hidden() }
-                    VStack(alignment: .leading, spacing: 8) { stop; place }.frame(maxWidth: .infinity, alignment: .leading)
-                }
-                ProgressView(value: model.fraction).tint(.ring).accessibilityHidden(true)
-            }
-        }
-        .padding(.horizontal, 40).padding(.vertical, model.isOver ? 0 : 12)
+        Group { if !model.isOver { PlaceHeader(title: model.title, position: model.position, fraction: model.fraction) { stop } } }
     }
 
     private var stop: some View {
@@ -65,8 +55,30 @@ struct SessionView: View {
         .buttonStyle(.quiet).accessibilityHint(model.hasAnswers ? "Ends the session. Your answers are saved." : "Ends the session.")
     }
 
+}
+
+/// What is open and how far along it is, beside the button that leaves it.
+struct PlaceHeader<Leave: View>: View {
+    let title: String
+    let position: String
+    let fraction: Double
+    @ViewBuilder let leave: Leave
+    @Environment(\.horizontalSizeClass) private var width
+
+    var body: some View {
+        VStack(spacing: 10) {
+            ViewThatFits(in: .horizontal) {
+                // The hidden copy keeps the title in the middle and clear of the button.
+                HStack { leave.fixedSize(); Spacer(); place.fixedSize(); Spacer(); leave.fixedSize().hidden() }
+                VStack(alignment: .leading, spacing: 8) { leave; place }.frame(maxWidth: .infinity, alignment: .leading)
+            }
+            ProgressView(value: fraction).tint(.ring).accessibilityHidden(true)
+        }
+        .padding(.horizontal, width == .compact ? 18 : 40).padding(.vertical, 12)
+    }
+
     private var place: some View {
-        Text("\(Text(model.title).bold()) · \(model.position)").fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("session-position")
+        Text("\(Text(title).bold()) · \(position)").fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("session-position")
     }
 }
 

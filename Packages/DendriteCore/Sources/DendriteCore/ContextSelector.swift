@@ -30,7 +30,7 @@ public struct ContextSelector: Sendable {
     /// Ranks unresolved errors of any age, then the newest other attempt per topic, then the
     /// newest exposure per topic; newest first in each. Other attempts and exposures must fall
     /// within `exposureWindowDays`. With a limit of 2 or more, one slot is kept for the newest
-    /// exposure. An empty result means the tutor must not make personal claims.
+    /// exposure. Answers in guided lessons stay on the iPad, so they are left out. An empty result means the tutor must not make personal claims.
     public func select(
         startingAt topicID: String, curriculum: Curriculum, history: StudyHistory, now: StudyMoment
     ) -> [ContextItem] {
@@ -56,7 +56,7 @@ public struct ContextSelector: Sendable {
         var attempts: [Attempt.Subject: Candidate] = [:]
         for (position, entry) in history.logged.enumerated() where isRelevant(entry.observation.topicID) {
             guard case .attempt(let attempt) = entry.observation.body,
-                  case .answered(_, let isCorrect, _) = attempt.response
+                  case .answered(_, let isCorrect, _) = attempt.response, !GuidedLessons.holds(attempt.itemID)
             else { continue }
             if attempt.response.isError {
                 attempts[attempt.subject] = Candidate(

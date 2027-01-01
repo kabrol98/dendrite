@@ -264,11 +264,20 @@ final class StudyModel {
     @discardableResult
     func record(_ attempt: DendriteCore.Attempt, topicID: String, source: ObservationSource = .practice) -> Bool {
         let isSaved = write {
+            try addTopic(topicID)
             try store.append([StudyObservation(
                 id: UUID().uuidString, topicID: topicID, source: source, occurred: now(), body: .attempt(attempt))])
         }
         if isSaved { onAnswer() }
         return isSaved
+    }
+
+    /// The store takes answers only on topics it has, and starts with a few of the syllabus's. A lesson can be on any of them.
+    private func addTopic(_ id: String) throws {
+        guard !curriculum.topics.contains(where: { $0.id == id }), let topic = factCards?.syllabus.topics.first(where: { $0.id == id }) else { return }
+        var updated = curriculum
+        updated.topics.append(Topic(id: id, aliases: [topic.name]))
+        try store.saveCurriculum(updated)
     }
 
     @discardableResult

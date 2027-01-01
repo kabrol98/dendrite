@@ -33,6 +33,8 @@ final class Navigation {
         case review, session
         case tutorTopic(String)
         case lesson(Lesson)
+        /// By its ID.
+        case guidedLesson(String)
     }
 
     private struct Place { let tab: Destination; var screen: Screen? }
@@ -69,7 +71,7 @@ final class Navigation {
         case .practice: "Study session"
         case .connections: "Topic connections"
         case .lesson(let lesson): lesson.title
-        case .topic, .tutorTopic, .review, .session: "Back"
+        case .topic, .tutorTopic, .review, .session, .guidedLesson: "Back"
         }
     }
 
@@ -78,6 +80,7 @@ final class Navigation {
     func open(_ subject: Subject) { open(.subject(subject), in: destination) }
     func openTopic(_ id: String, _ exercise: RecallExercise? = nil) { open(.topic(id, exercise), in: .recall) }
     func open(_ lesson: Lesson) { open(.lesson(lesson), in: .tutor) }
+    func open(_ lesson: GuidedLesson) { open(.guidedLesson(lesson.id), in: .tutor) }
     func openReview() { open(.review, in: .recall) }
 
     /// The topic's session, over its page so that ending it leads there.

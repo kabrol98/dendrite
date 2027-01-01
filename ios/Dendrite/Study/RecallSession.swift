@@ -188,11 +188,15 @@ final class RecallSession {
 
     /// Replaces any other topic session. Its answers stay.
     func start(topicID: String, _ exercise: RecallExercise?, length: Int) {
-        guard scope == .topic, study.generation == generation, let schedule = study.schedule else { return }
-        clearInk()
+        guard let schedule = study.schedule else { return }
         plan.refresh()
-        let cards = schedule.session(topicID: topicID, exercise, length: length, at: study.now(), order: plan.order)
-        guard !cards.isEmpty else { return }
+        start(topicID: topicID, exercise, cards: schedule.session(topicID: topicID, exercise, length: length, at: study.now(), order: plan.order))
+    }
+
+    /// With exactly these cards, such as those of a lesson.
+    func start(topicID: String, _ exercise: RecallExercise? = nil, cards: [RecallCard]) {
+        guard scope == .topic, study.generation == generation, !cards.isEmpty else { return }
+        clearInk()
         round = Round(day: study.now().localDay.description, topicID: topicID, exercise: exercise, cards: cards.map(\.id))
         notice = nil
         advance()
