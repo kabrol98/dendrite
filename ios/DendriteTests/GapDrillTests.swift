@@ -140,6 +140,53 @@ import Testing
         #expect(try sent(updated(), "circuits", "eq.ohm.solve")?.student_answer == "asked to see the answer")
     }
 
+    /// An enzyme can be asked again without its number, so nothing says which words her answer was for.
+    @Test func withoutAFingerprintHerAnswerIsLeftOut() throws {
+        let all = try weak("glucose_pathways"), id = "path.glycolysis.hexokinase.enzyme"
+        type("aldolase", try open(all, id))
+        #expect(try sent(all, "glucose_pathways", id)?.student_answer == "aldolase")
+        #expect(all.study.save(MissedDrill.key, [String: MissedDrill]()))
+        let old = "A first phosphate traps the sugar in the cell.", new = "The first phosphate keeps the sugar inside the cell."
+        for all in [try launch(), try launch(("pathways", old, new))] {
+            let item = try #require(try sent(all, "glucose_pathways", id))
+            #expect(item.student_answer == "missed, and the answer isn't known" && item.right_answer == "Hexokinase")
+        }
+        #expect(try sent(launch(("pathways", old, new)), "glucose_pathways", id)?.prompt.contains(new) == true)
+    }
+
+    /// Work that was open during an update goes on in place, with the words of now.
+    @Test func openWorkShowsARewordedProblemInItsNewWords() throws {
+        let all = try weak("circuits"), id = "eq.ohm.solve"
+        type("123456", try open(all, id))
+        clock.advance(minutes: 5)
+        let material = try #require(all.gaps.material("circuits"))
+        // A session doesn't hold its model.
+        var launched: [All] = []
+        func updated() throws -> GapSession {
+            launched.append(try launch(("equations", "A current flows through a resistor.", "A resistor carries a current.")))
+            return try #require(launched.last?.gaps.open)
+        }
+
+        // What the tutor was told stays until she leaves that conversation.
+        #expect(all.gaps.start(material, .tutor))
+        let tutored = try updated()
+        #expect(tutored.material == material && tutored.place.step == .mixUp)
+        tutored.goOverAlone()
+        #expect(tutored.place.step == .review && tutored.material.missed.last?.prompt.hasPrefix("A resistor carries a current.") == true && tutored.material.missed.last?.chosen == nil)
+
+        #expect(all.gaps.start(material, .alone))
+        let session = try #require(all.gaps.open)
+        while !session.isLastItem { session.nextItem() }
+        let before = session.place, same = try #require(launch().gaps.open).place
+        #expect(before.item == 5 && session.item.id == id && session.item.chosen?.hasPrefix("123456") == true && same == before)
+        let again = try updated(), item = again.item
+        #expect(item.id == id && item.prompt.hasPrefix("A resistor carries a current.") && item.chosen == nil && item.answer == session.item.answer)
+        #expect(again.place.item == 5 && again.place.id == before.id && again.place.step == .review && again.place.sharing == nil)
+        #expect(again.material.missed.dropLast() == before.material.missed.dropLast())
+        again.nextItem()
+        #expect(again.place.step == .questions && again.run?.ids.isEmpty == false)
+    }
+
     @Test func anEquationSheRatedMissedIsSentWithItsLetters() throws {
         let all = try weak("circuits"), session = try open(all, "eq.ohm.recall", "eq.electric_power.recall", "eq.resistivity.recall")
         session.reveal(); session.rate(.missed)

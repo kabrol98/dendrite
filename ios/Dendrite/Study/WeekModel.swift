@@ -399,6 +399,13 @@ final class WeekModel {
         return review == nil && questions == nil ? "Nothing planned" : [review, questions].compactMap { $0 }.joined(separator: " · ")
     }
 
+    /// What comes before the activities of a later day. Today's misses can fill a day after it was planned.
+    static func load(_ day: WeekDay) -> String? {
+        let parts = [day.reviewSeconds > 0 ? "Daily review, \(minutes(day.reviewSeconds).lowercasedFirst)" : nil,
+                     day.questions > 0 ? "\(day.questions) \(day.questions == 1 ? "question" : "questions") due again\(day.seconds > CardSchedule.dailySeconds ? " if you have time" : "")" : nil].compactMap { $0 }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
     /// True if a timed section is open, which is shown instead.
     private func returnsToSection(_ navigation: Navigation) -> Bool {
         if isInTimedSection { navigation.openTimed() }

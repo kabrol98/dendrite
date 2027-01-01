@@ -259,6 +259,35 @@ import UIKit
         #expect(days()[0].reasons.contains("The iPad’s date has moved back since you answered 3 questions, so they’re ready now."))
     }
 
+    /// A flight right after a late session isn't a new day.
+    @Test func aTopicPracticedJustBeforeTravelIsNotSuggestedAgain() throws {
+        let models = try launch("full", .fullDemo()), practice = models.practice
+        finish(models.tutor)
+        clock.date = try Date("2026-12-31T04:40:00Z", strategy: .iso8601)
+        practice.start("gene_regulation", .five)
+        try answer(practice)
+        practice.finish()
+        practice.closeReport()
+        clock.zone = try #require(TimeZone(identifier: "Europe/London"))
+        practice.refresh()
+        #expect(step(models) == .practice(topicID: "translation"))
+        clock.advance(days: 1)
+        practice.refresh()
+        #expect(step(models) == .practice(topicID: "gene_regulation"))
+    }
+
+    @Test func aHiddenQuestionStillCountsAsPractice() throws {
+        let models = try launch("full", .fullDemo()), practice = models.practice
+        finish(models.tutor)
+        practice.start("gene_regulation", .five)
+        try answer(practice)
+        practice.hide(try #require(practice.current?.questionID))
+        practice.finish()
+        practice.closeReport()
+        #expect(practice.session == nil && practice.bank.hidden.count == 1)
+        #expect(step(models) == .practice(topicID: "translation"))
+    }
+
     /// Your week names the questions, so Progress keeps them apart from the cards.
     @Test func comingUpAndYourWeekSayTheSameAboutTomorrow() async throws {
         let models = try launch(), study = models.practice.study
@@ -472,6 +501,24 @@ import UIKit
         }
     }
 
+    /// Presses a button as VoiceOver does. SwiftUI only builds that tree while something asks for it.
+    private func tap(_ label: String, in window: UIWindow) throws {
+        typealias Switch = @convention(c) (Bool) -> Void
+        if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
+        update(window)
+        var seen: Set<ObjectIdentifier> = []
+        func find(_ object: NSObject, _ depth: Int) -> NSObject? {
+            guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return nil }
+            if object.isAccessibilityElement, object.accessibilityLabel == label, object.accessibilityTraits.contains(.button) { return object }
+            let count = object.accessibilityElementCount(), indexed = count == NSNotFound ? [] : (0..<max(0, count)).compactMap { object.accessibilityElement(at: $0) as? NSObject }
+            let children = indexed + (object.accessibilityElements ?? []).compactMap { $0 as? NSObject } + ((object as? UIView)?.subviews ?? [])
+            for child in children { if let found = find(child, depth + 1) { return found } }
+            return nil
+        }
+        let button = try #require(find(window, 0), "\(label)")
+        #expect(button.accessibilityActivate())
+    }
+
     private func scrollView(_ window: UIWindow) throws -> UIScrollView {
         func find(_ view: UIView) -> [UIScrollView] { ((view as? UIScrollView).map { [$0] } ?? []) + view.subviews.flatMap(find) }
         return try #require(find(window).max { $0.contentSize.height < $1.contentSize.height })
@@ -504,7 +551,7 @@ import UIKit
     }
 
     /// With nothing logged there is no list to see first.
-    @Test func theFirstMissedQuestionOpensTheFormDirectly() throws {
+    @Test func theFirstMissedQuestionOpensTheFormDirectly() async throws {
         let models = try launch(), navigation = Navigation(), study = models.practice.study
         models.tour.finish()
         models.exams.add("Trial", on: clock.now.localDay)
@@ -516,12 +563,14 @@ import UIKit
         update(window)
         func bars(_ view: UIView) -> [UINavigationBar] { ((view as? UINavigationBar).map { [$0] } ?? []) + view.subviews.flatMap(bars) }
         #expect(window.rootViewController?.presentedViewController.flatMap { bars($0.view).first?.topItem?.title } == "Missed question")
+        try tap("Done", in: window)
+        try await wait(for: "the form to close") { navigation.sheet == nil && window.rootViewController?.presentedViewController == nil }
+        #expect(navigation.destination == .today && mistakes.count(exam.id) == 0)
 
         let editor = MistakeEditor(mistakes, examID: exam.id, exam: exam)
         editor.draft.section = .cars
         editor.draft.reason = MistakeReason.allCases.first
         #expect(!editor.save() && mistakes.count(exam.id) == 1)
-        #expect(navigation.sheet == .logMistake(exam.id), "the form stays for the next one")
         navigation.openLog(exam, in: mistakes)
         #expect(navigation.sheet == .examLog(exam.id))
     }

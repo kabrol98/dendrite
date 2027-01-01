@@ -265,7 +265,7 @@ struct WeekPage: View {
                 } else {
                     VStack(alignment: .leading, spacing: 2) {
                         name.accessibilityAddTraits(.isHeader)
-                        if let text = load(day) { Text(text).font(.subheadline).foregroundStyle(Color.quiet) }
+                        if let text = WeekModel.load(day) { Text(text).font(.subheadline).foregroundStyle(Color.quiet) }
                         if day.items.isEmpty { Text(week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 6) }
                         RowStack(items: week.rows(day.items, isToday: false, on: day.day)) { row in WeekItemRow(week: week, row: row) }
                     }
@@ -279,11 +279,6 @@ struct WeekPage: View {
         .accessibilityElement(children: .contain)
     }
 
-    private func load(_ day: WeekDay) -> String? {
-        let parts = [day.reviewSeconds > 0 ? "Daily review, \(WeekModel.minutes(day.reviewSeconds).lowercasedFirst)" : nil,
-                     day.questions > 0 ? "\(day.questions) \(day.questions == 1 ? "question" : "questions") due again" : nil].compactMap { $0 }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
-    }
 }
 
 /// Optional, and there whether or not the week suggests one.

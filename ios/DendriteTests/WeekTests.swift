@@ -481,6 +481,18 @@ import Testing
         #expect(try WeekModel.summary(day(0, 0)) == "Nothing planned")
     }
 
+    /// Today's misses can fill a day that already has something planned. Nothing moves, so the questions are the part that can wait.
+    @Test func questionsThatNoLongerFitBesideThePlanAreForSpareTime() throws {
+        func load(_ questions: Int, seconds: Int) throws -> String? {
+            let item = #"{"activity":"practice:enzymes","topic":"Enzymes","why":"","seconds":\#(seconds),"target":3}"#
+            return WeekModel.load(try JSONDecoder().decode(WeekDay.self, from: Data(#"{"id":"2027-01-05","reviewSeconds":1200,"questions":\#(questions),"items":[\#(item)]}"#.utf8)))
+        }
+        #expect(try load(5, seconds: 300) == "Daily review, about 20 min · 5 questions due again")
+        #expect(try load(6, seconds: 300) == "Daily review, about 20 min · 6 questions due again if you have time")
+        #expect(try load(11, seconds: 0) == "Daily review, about 20 min · 11 questions due again if you have time")
+        #expect(try load(0, seconds: 300) == "Daily review, about 20 min")
+    }
+
     // MARK: Check-up
 
     @Test func aCheckUpThatCannotBeSavedLeavesNothing() async throws {
