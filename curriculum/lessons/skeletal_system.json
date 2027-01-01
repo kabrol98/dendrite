@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.skeletal_system",
+  "category": "3B",
+  "topic": "skeletal_system",
+  "title": "How can something so hard grow?",
+  "minutes": 8,
+  "goal": "Predict where a bone gets longer, where it gets wider, and whether its mass rises or falls.",
+  "mix_up": "Picturing a bone that grows by stretching all along its length, or that stops changing once it is grown.",
+  "conventions": [
+    "This lesson is about long bones, such as the thigh bone.",
+    "“End” means the rounded head of the bone, and “shaft” means the long middle part."
+  ],
+  "sources": [
+    {
+      "id": "os_ap_6_3",
+      "title": "Anatomy and Physiology 2e, 6.3 Bone Structure",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure"
+    },
+    {
+      "id": "os_bio_38_2",
+      "title": "Biology 2e, 38.2 Bone",
+      "url": "https://openstax.org/books/biology-2e/pages/38-2-bone"
+    },
+    {
+      "id": "os_ap_6_4",
+      "title": "Anatomy and Physiology 2e, 6.4 Bone Formation and Development",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-4-bone-formation-and-development"
+    },
+    {
+      "id": "os_ap_6_6",
+      "title": "Anatomy and Physiology 2e, 6.6 Exercise, Nutrition, Hormones, and Bone Tissue",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-6-exercise-nutrition-hormones-and-bone-tissue"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.skeletal_system.claim.trapped",
+      "text": "Bone cells lie trapped in hard, mineral-filled matrix. Osteoblasts and osteocytes don’t divide.",
+      "sources": [
+        "os_ap_6_3"
+      ]
+    },
+    {
+      "id": "lesson.skeletal_system.claim.surface",
+      "text": "Bones get thicker when osteoblasts add bone at the surface.",
+      "sources": [
+        "os_bio_38_2"
+      ]
+    },
+    {
+      "id": "lesson.skeletal_system.claim.plate",
+      "text": "A growing long bone has a cartilage plate near its end. Cartilage is added on the side facing the end, and bone replaces it on the side facing the shaft, so the shaft gets longer.",
+      "sources": [
+        "os_ap_6_4"
+      ]
+    },
+    {
+      "id": "lesson.skeletal_system.claim.closure",
+      "text": "When the plate’s cartilage cells stop dividing and bone replaces the cartilage, the bone stops lengthening. It can still grow thicker.",
+      "sources": [
+        "os_ap_6_4"
+      ]
+    },
+    {
+      "id": "lesson.skeletal_system.claim.inside_out",
+      "text": "As a bone widens, osteoblasts add bone on the outside and osteoclasts remove it from around the central cavity. Both the bone and the cavity get wider.",
+      "sources": [
+        "os_ap_6_4"
+      ]
+    },
+    {
+      "id": "lesson.skeletal_system.claim.turnover",
+      "text": "In adults, old bone is broken down and replaced all the time. Each year, roughly 5 to 10 percent of it is renewed.",
+      "sources": [
+        "os_ap_6_4"
+      ]
+    },
+    {
+      "id": "lesson.skeletal_system.claim.loss",
+      "text": "Bone mass falls when bone is broken down faster than it is formed.",
+      "sources": [
+        "os_ap_6_6"
+      ]
+    },
+    {
+      "id": "lesson.skeletal_system.claim.stress",
+      "text": "Bones become thicker and stronger when they are put under stress.",
+      "sources": [
+        "os_bio_38_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Hard matrix can’t swell",
+      "teach": [
+        "Most tissues grow when their cells divide and push each other apart. Bone can’t do that. Its cells sit in tiny spaces inside hard, mineral-filled matrix, and there is no room to push.",
+        "So new bone is laid on top of bone that is already there. Cells called osteoblasts do it, working on a surface. It is like adding a coat of paint, not like blowing up a balloon."
+      ],
+      "claims": [
+        "lesson.skeletal_system.claim.trapped",
+        "lesson.skeletal_system.claim.surface"
+      ],
+      "question": {
+        "id": "lesson.skeletal_system.one_day_of_dye",
+        "prompt": "A dye sticks only to bone that is being laid down. An adult rabbit gets it for a single day. Later, a thin slice of its leg bone is put under a microscope. Where is the dye?",
+        "options": {
+          "a": "Spread evenly through the bone, because all bone is alive",
+          "b": "In thin lines, where there were bone surfaces that day",
+          "c": "Inside the bone cells, because they take the dye in as they divide",
+          "d": "Nowhere, because an adult’s bones are finished"
+        },
+        "key": "b",
+        "hint": "The dye marks one day’s work. Where can osteoblasts work?",
+        "replies": {
+          "a": "Not quite. Bone does have living cells all through it. But are those cells free to lay down new bone where they sit?",
+          "b": "Yes. Osteoblasts add bone only where there is a surface to build on. That includes the walls of small canals inside the bone, so the lines aren’t all on the outside.",
+          "c": "Not quite. Most bone cells are walled in and don’t divide. And what does this dye stick to?",
+          "d": "Not quite. An adult’s bones don’t get longer. But does that mean that no new bone is laid down at all?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Length comes from cartilage",
+      "teach": [
+        "Then how does a child’s bone get longer? It uses a softer tissue. Near each end is a growth plate made of cartilage. Cartilage cells can divide and push apart, because their matrix gives way.",
+        "New cartilage forms on the side of the plate that faces the end of the bone. On the side that faces the shaft, older cartilage is replaced by bone. So the end is pushed away, and the shaft is extended behind it."
+      ],
+      "diagram_wanted": "The top of a growing long bone cut lengthwise. Label the end, the growth plate (cartilage) and the shaft (bone). No arrows and no labels about growth.",
+      "claims": [
+        "lesson.skeletal_system.claim.plate",
+        "lesson.skeletal_system.claim.trapped"
+      ],
+      "question": {
+        "id": "lesson.skeletal_system.two_pins",
+        "scenario": "Two tiny metal pins are fixed in the shaft of a young lamb’s leg bone, 3 cm apart. Both are well away from the growth plates. Months later, the bone is 5 cm longer.",
+        "prompt": "How far apart are the pins now?",
+        "options": {
+          "a": "A little more than 3 cm, because all of the shaft stretches",
+          "b": "8 cm, because all the new length forms in the middle",
+          "c": "Less than 3 cm, because the shaft is used up to build the ends",
+          "d": "3 cm, because no length is added between them"
+        },
+        "key": "d",
+        "hint": "Mark the pins and the growth plates on a sketch. Where is new length added?",
+        "replies": {
+          "a": "Not quite. This would be true of a rubber band. Is there a way for hard matrix between the pins to stretch?",
+          "b": "Not quite. The middle of the shaft is hard bone. Where is the tissue whose cells can divide and push?",
+          "c": "Not quite. The shaft isn’t used up to build the ends. What happens on the side of the growth plate that faces it?",
+          "d": "Yes. Both pins are in hard bone. All the new length was added at the growth plates, beyond the pins at either end."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Wider outside, hollower inside",
+      "teach": [
+        "A bone also gets wider. Osteoblasts add bone on the outside of the shaft. At the same time, other cells called osteoclasts break bone down on the inside, around the central cavity.",
+        "If bone were only added, a growing leg would become very heavy. Removing some from the inside keeps the wall from getting too thick."
+      ],
+      "worked_example": [
+        "The wall of a bone’s shaft is 3 mm thick. In a year, 1 mm is added to the outside and 0.5 mm is removed from the inside.",
+        "New wall: 3 + 1 − 0.5 = 3.5 mm.",
+        "The wall has thickened by only half a millimeter.",
+        "The central cavity is wider, because its edge has moved outward by 0.5 mm."
+      ],
+      "claims": [
+        "lesson.skeletal_system.claim.inside_out",
+        "lesson.skeletal_system.claim.surface"
+      ],
+      "question": {
+        "id": "lesson.skeletal_system.ten_years_of_width",
+        "prompt": "The wall of a shaft is 5 mm thick. Over ten years, 4 mm is added to the outside and 6 mm is removed from the inside. Which describes the shaft now?",
+        "options": {
+          "a": "Narrower overall, with a wall 3 mm thick",
+          "b": "Wider overall, with a wall 7 mm thick",
+          "c": "Wider overall, with a wall 3 mm thick",
+          "d": "Narrower overall, with a wall 7 mm thick"
+        },
+        "key": "c",
+        "hint": "Use the outside number for the overall width. Use both numbers for the wall.",
+        "replies": {
+          "a": "Not quite. The wall is right. But what sets the overall width: the outer surface or the inner one? Which way did the outer one move?",
+          "b": "Not quite. Wider is right. For the wall, check which number is added and which is taken away.",
+          "c": "Yes. The wall is 5 + 4 − 6 = 3 mm. The outside moved outward by 4 mm, so the bone is wider although its wall is thinner. Width alone doesn’t tell you how much bone is there.",
+          "d": "Not quite. Take the two surfaces one at a time. Did the outside gain bone or lose it? Then work out the wall again."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Grown, but never finished",
+      "teach": [
+        "Once the growth plates have turned to bone, length is fixed. But bone is still broken down and rebuilt all through life. Some of an adult’s skeleton is replaced every year.",
+        "So bone mass is a balance, like the water level in a sink with the tap running and the drain open. To see which way it is heading, you need both rates."
+      ],
+      "claims": [
+        "lesson.skeletal_system.claim.turnover",
+        "lesson.skeletal_system.claim.loss"
+      ],
+      "question": {
+        "id": "lesson.skeletal_system.three_adults",
+        "scenario": "The table shows how much bone mineral three adults build and break down in a year, in made-up units.",
+        "table": {
+          "columns": [
+            "Adult",
+            "Built",
+            "Broken down"
+          ],
+          "rows": [
+            [
+              "1",
+              "100",
+              "100"
+            ],
+            [
+              "2",
+              "160",
+              "190"
+            ],
+            [
+              "3",
+              "60",
+              "70"
+            ]
+          ]
+        },
+        "prompt": "Which statement fits the table?",
+        "options": {
+          "a": "Adult 2 loses bone fastest, although adult 2 also builds the most",
+          "b": "Adult 3 loses bone fastest, because adult 3 builds the least",
+          "c": "Adult 2 gains bone, because adult 2 builds more than the others",
+          "d": "Adult 1 has inactive bone, because its mass doesn’t change"
+        },
+        "key": "a",
+        "hint": "Subtract within each row before you compare the rows.",
+        "replies": {
+          "a": "Yes. Adult 2 loses 190 − 160 = 30 units a year. Adult 3 loses 10, and adult 1 stays level. Fast building doesn’t protect bone if breakdown is faster still.",
+          "b": "Not quite. Building the least sounds worst. But how much does adult 3 break down? Work out the difference for each adult.",
+          "c": "Not quite. Compare what adult 2 builds with what the same person breaks down, not with other people.",
+          "d": "Not quite. The mass stays level. But look at the numbers. Is nothing happening, or are two things canceling out?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Bone’s matrix is too hard to stretch, so new bone is added only at surfaces.",
+    "Length comes from cartilage growth plates near the ends. When they turn to bone, lengthening stops.",
+    "Width comes from adding bone outside, while bone is removed around the central cavity.",
+    "Bone is rebuilt all through life. Mass falls when breakdown is faster than building."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.skeletal_system.claim.plate"
+      ],
+      "question": {
+        "id": "lesson.skeletal_system.half_a_plate",
+        "scenario": "At age 8, an injury turns the inner half of a child’s growth plate, just above the knee, into bone. The outer half still works. The plate at the other end of the bone is normal.",
+        "prompt": "What happens to the thigh bone over the next few years?",
+        "options": {
+          "a": "Near the knee its outer side lengthens more, so it grows crooked",
+          "b": "It stops getting longer at both ends, because the plates work together",
+          "c": "It grows normally, because the outer half adds length for both sides",
+          "d": "It gets wider instead of longer, because the cartilage has turned to bone"
+        },
+        "key": "a",
+        "hint": "Draw the plate as two halves. Push the end of the bone away on one side only.",
+        "replies": {
+          "a": "Yes. Near the knee, the outer half keeps pushing the end away, but the inner half can’t. The end tilts. The plate at the hip still adds length evenly.",
+          "b": "Not quite. Each plate does its work at its own end. What is still happening at the hip end, and in the outer half near the knee?",
+          "c": "Not quite. The outer half does add length. But can it lift the inner side, where bone has already joined the end to the shaft?",
+          "d": "Not quite. Width is added at the surface of the shaft, not by the plate. Which parts of the two plates can still add length?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.skeletal_system.claim.closure",
+        "lesson.skeletal_system.claim.stress",
+        "lesson.skeletal_system.claim.surface"
+      ],
+      "question": {
+        "id": "lesson.skeletal_system.climbers_fingers",
+        "scenario": "A woman starts rock climbing at 30 and trains hard for ten years. X-rays show that the bones of her fingers have become thicker, but no longer.",
+        "prompt": "Why has only the thickness changed?",
+        "options": {
+          "a": "Climbing wears away the growth plates, so they can’t add length",
+          "b": "Climbing stretches the bones sideways but squeezes them lengthwise",
+          "c": "Her growth plates are now bone, but bone can still be added on the surface",
+          "d": "Her osteoblasts turned into cartilage cells, which can only add width"
+        },
+        "key": "c",
+        "hint": "Length and thickness are added in two places. Which of these still exists at 30?",
+        "replies": {
+          "a": "Not quite. Were growth plates still there when she started at 30? Think about what happens to them at the end of growth.",
+          "b": "Not quite. Bone is too hard to be stretched into a new shape like this. How is new bone added?",
+          "c": "Yes. By 30 the cartilage has been replaced, so nothing can push the ends apart. Osteoblasts can still add bone to the outside, and hard use encourages that.",
+          "d": "Not quite. Cartilage cells in growth plates add length, not width. Which cells add bone at a surface?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "3b.bone_building_cell",
+    "3b.bone_breakdown_cell",
+    "3b.bone_matrix_parts",
+    "3b.cartilage_healing",
+    "3b.bone_to_bone_tissue",
+    "3b.muscle_to_bone_tissue"
+  ]
+}
