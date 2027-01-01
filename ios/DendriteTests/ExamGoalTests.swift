@@ -20,10 +20,7 @@ import Testing
         ] as [String: Any])
         let library = cards == 0 ? nil : try CardLibrary(syllabus: #require(CardLibrary.bundledSyllabus()), cardFiles: [file])
         let study = try StudyModel(store: store, deck: StudyModel.bundledDeck(), starter: starter ?? .demo(), factCards: library, now: { [clock] in clock.now })
-        let models = ScreenModels(study: study, account: Harness().app())
-        // The app makes this with its first screen.
-        _ = models.plan
-        return models
+        return ScreenModels(study: study, account: Harness().app())
     }
     private func day(_ text: String) -> LocalDay { LocalDay(text)! }
 
@@ -203,6 +200,15 @@ import Testing
         models.exams.add("Trial", on: day("2027-01-09"))
         let check = try #require(goal(models, .dueCards).goal.check)
         #expect(check.needed == 10 && check.items.count == 14)
+    }
+
+    /// The tour can open the exams before any screen that shows cards, as after a restore.
+    @Test func aCardGoalCanBeOpenedBeforeAnyOtherScreen() throws {
+        for card in 0..<14 { try review("1A.t\(card)", .typed("Zymogen", isRight: true)) }
+        clock.advance(days: 1)
+        try launch(cards: 14).exams.add("Trial", on: day("2027-01-09"))
+        let step = try step(launch(cards: 14), .dueCards)
+        #expect(step.title == "Open today’s review" && step.note != ExamPlanModel.unreadableNote)
     }
 
     // MARK: Running out

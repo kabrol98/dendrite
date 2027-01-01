@@ -203,11 +203,14 @@ import UIKit
 
     @Test func theFirstStepSaysTheSignInIsNotRestoredUnlessConnected() async throws {
         let models = try launch()
-        #expect(!models.tour.welcome(isConnected: false).contains("backup"))
+        #expect(!models.tour.welcome(.signedOut(registered: false)).contains("backup"))
         try await restore(export(launch("old").practice.study), into: models.practice.study)
         let after = self.models(models.practice.study).tour
-        #expect(after.number == 1 && after.welcome(isConnected: false).contains("connect ChatGPT in Profile"))
-        #expect(after.welcome(isConnected: true).contains("comes from the backup") && !after.welcome(isConnected: true).contains("ChatGPT"))
+        #expect(after.number == 1 && after.welcome(.signedOut(registered: true)).contains("connect ChatGPT in Profile"))
+        #expect(after.welcome(.signedIn(plan: true)).contains("comes from the backup") && !after.welcome(.signedIn(plan: true)).contains("ChatGPT"))
+        // Connected, but not allowed to use the plan.
+        let limited = after.welcome(.signedIn(plan: false))
+        #expect(limited.contains("Allow plan use in Profile") && !limited.contains("sign-in") && !limited.contains("connect"))
     }
 
     // MARK: Opening things from it

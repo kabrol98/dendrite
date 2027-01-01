@@ -406,6 +406,50 @@ import Testing
         #expect(try share.files?.id == files.id && FileManager.default.contentsOfDirectory(atPath: work.path(percentEncoded: false)).count == 1)
     }
 
+    /// Erased, or the screen closed, just as the files are finished.
+    @Test(arguments: [true, false]) func filesFinishedTooLateAreDeleted(isErased: Bool) async throws {
+        let models = try flagged(), study = models.practice.study
+        var preparing: Task<Void, Never>?
+        var written = 0
+        func interrupt() {
+            written += 1
+            if isErased { study.eraseEverything() } else { preparing?.cancel() }
+        }
+        let stop: @MainActor @Sendable () -> Void = { interrupt() }
+        let share = ProgressShare(study: study, sessions: models.practice, plan: models.plan, exams: models.exams, folder: work) {
+            let files = try SharedFiles($0, in: $1)
+            await stop()
+            return files
+        }
+        preparing = Task { await share.prepare() }
+        await preparing?.value
+        #expect(written == 1 && share.files == nil && share.notice == nil && !share.isPreparing)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: work.path(percentEncoded: false)).isEmpty)
+    }
+
+    @Test func sharingReadsWhatArrivedSinceTheScreenOpened() async throws {
+        let models = try flagged(), (share, before) = try await loaded(models)
+        models.practice.study.logLesson("Cell cycle")
+        await share.prepare()
+        let json = try read(#require(share.files)).json
+        #expect(share.progress?.loggedLessons.count == before.loggedLessons.count + 1 && json.contains("\"lessonsLogged\" : \(before.loggedLessons.count + 1)"))
+    }
+
+    @Test func examsAreNumberedByTheWholeCalendar() async throws {
+        let models = try launch(), today = clock.now.localDay
+        for (name, days) in [("Second", -5), ("First", -20), ("Third", 20)] { models.exams.add(name, on: today.adding(days: days)) }
+        func log(_ id: String, _ name: String, _ day: LocalDay) throws {
+            try models.practice.study.store.saveMistake(
+                DendriteCore.ExamMistake(id: UUID().uuidString, examID: id, section: .cars, topicID: nil, reason: .misread, logged: clock.now), on: LoggedExam(id: id, name: name, day: day))
+        }
+        let second = try #require(models.exams.exams.first { $0.name == "Second" })
+        try log(second.id, second.name, second.day)
+        #expect(try await loaded(launch()).progress.examMistakes.map(\.exam) == [2])
+        // One that has left the calendar still has its place.
+        try log("removed", "Removed", today.adding(days: -30))
+        #expect(try await loaded(launch()).progress.examMistakes.map(\.exam) == [3, 1])
+    }
+
     @Test func theFilesGoAwayAfterSharing() async throws {
         let share = share(try launch())
         func left() throws -> Int { try FileManager.default.contentsOfDirectory(atPath: work.path(percentEncoded: false)).count }

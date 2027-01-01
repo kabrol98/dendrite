@@ -99,12 +99,13 @@ final class TourModel {
     var opening: Opening { progress.followsRestore ? .restored : hasStudied() ? .updated : .new }
 
     /// The first step's text. After a restore it says what the backup left out, since she may skip the rest.
-    func welcome(isConnected: Bool) -> String {
+    func welcome(_ connection: AppModel.Connection?) -> String {
+        let isConnected = if case .signedIn = connection { true } else { false }
         let what = "Check a few settings, then see what you can do here. You can skip this, and open it again from Profile."
         return switch opening {
         case .new: what
         case .updated: "Your study history and settings are all here. " + what
-        case .restored: BackupModel.restoredMessage(isConnected: isConnected) + " " + what
+        case .restored: BackupModel.restoredMessage(isConnected: isConnected, allowsPlan: connection != .signedIn(plan: false)) + " " + what
         }
     }
 

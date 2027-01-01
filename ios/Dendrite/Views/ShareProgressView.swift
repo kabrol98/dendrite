@@ -3,13 +3,14 @@ import SwiftUI
 /// Says what is in the files and what isn't, then opens the iPad's share sheet.
 struct ShareProgressView: View {
     @State private var model: ProgressShare
+    @State private var preparing: Task<Void, Never>?
 
     init(model: @autoclosure @escaping () -> ProgressShare) { _model = State(wrappedValue: model()) }
 
     var body: some View {
         Form {
             Section {
-                Text("If you want to show Dendrite’s maker how studying is going, this makes two files: a summary you can read, and a data file with the same records. You choose where they go. Nothing leaves this iPad until you do.")
+                Text("If you want to show Dendrite’s maker how studying is going, this makes two files: a short summary you can read, and a data file with more detail. The data file holds each answer, study session and logged lesson. You choose where they go. Nothing leaves this iPad until you do.")
                 if let notice = model.notice { Label(notice, systemImage: "info.circle").foregroundStyle(Color.ring) }
             }
             Section("Included") {
@@ -28,7 +29,7 @@ struct ShareProgressView: View {
                             Text(verbatim: item.question)
                             if !model.hasUnreadableNotes {
                                 TextField("Add a note (optional)", text: Binding(get: { model.note(on: item.key) }, set: { model.setNote($0, on: item.key) }), axis: .vertical)
-                                    .accessibilityLabel("Note on: \(item.question)").frame(minHeight: 44)
+                                    .accessibilityLabel("Note on: \(item.question)").frame(minHeight: 44).disabled(model.isPreparing)
                                 if let length = model.noteLength(on: item.key) { Text(length).font(.subheadline).foregroundStyle(Color.ring) }
                             }
                         }
@@ -48,12 +49,13 @@ struct ShareProgressView: View {
             VStack(spacing: 6) {
                 // The note itself can be out of sight.
                 if model.hasLongNote { Text("A note is over \(ProgressShare.maximumNote) characters. Shorten it to share.").font(.subheadline).foregroundStyle(Color.ring) }
-                Button(model.isPreparing ? "Preparing…" : "Share…") { Task { await model.prepare() } }.buttonStyle(.primary).disabled(!model.canShare)
+                Button(model.isPreparing ? "Preparing…" : "Share…") { preparing = Task { await model.prepare() } }.buttonStyle(.primary).disabled(!model.canShare)
             }
                 .frame(maxWidth: .infinity).padding(.vertical, 8).background(.bar).overlay(alignment: .top) { Divider() }
         }
         .navigationTitle("Share your progress").navigationBarTitleDisplayMode(.inline)
         .task { await model.load() }
+        .onDisappear { preparing?.cancel() }
         .sheet(item: $model.files) { files in
             ShareSheet(files: [files.summary, files.data]) { model.finish(shared: $0) }.ignoresSafeArea()
         }

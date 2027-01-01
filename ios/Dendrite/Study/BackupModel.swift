@@ -117,9 +117,9 @@ final class BackupModel {
     }
 
     /// Shown after a restore. Someone moving from another copy of the app has to connect again.
-    static func restoredMessage(isConnected: Bool) -> String {
+    static func restoredMessage(isConnected: Bool, allowsPlan: Bool = true) -> String {
         "Everything on this iPad now comes from the backup."
-            + (isConnected ? "" : " Your ChatGPT sign-in isn’t part of a backup. To ask your tutor, connect ChatGPT in Profile.")
+            + (isConnected ? allowsPlan ? "" : " To ask your tutor, tap Allow plan use in Profile." : " Your ChatGPT sign-in isn’t part of a backup. To ask your tutor, connect ChatGPT in Profile.")
     }
 
     static func message(for error: any Error) -> String {

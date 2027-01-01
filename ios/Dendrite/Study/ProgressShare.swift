@@ -37,7 +37,7 @@ struct SharedProgress: Encodable, Equatable {
     }
     struct LoggedLesson: Encodable, Equatable { let day: String; let topic: String? }
     struct ExamMistake: Encodable, Equatable {
-        /// Tells exams apart without their names: 1 is the earliest.
+        /// Tells exams apart without their names: 1 is the earliest of all she planned or logged.
         let exam: Int
         let section: String
         let topic: String?
@@ -84,14 +84,17 @@ struct ShareRecords: Sendable {
     var bank = QuestionBank(BankSnapshot())
     var schedule: CardSchedule?
     var mistakes = MistakeLog()
-    var examsPlanned = 0, cardsDue = 0
+    /// The whole calendar, by the exams' IDs.
+    var examDays: [String: LocalDay] = [:]
+    var cardsDue = 0
 }
 
 extension ShareRecords {
     @MainActor init(study: StudyModel, sessions: PracticeModel, plan: RecallPlan, exams: ExamPlanModel) {
         (now, syllabus, shipped) = (study.now(), study.starter?.syllabus ?? study.factCards?.syllabus, study.starter?.questions ?? [])
         (cards, curriculum, history, schedule) = (study.cards, study.curriculum, study.history, study.schedule)
-        (bank, mistakes, examsPlanned) = (sessions.bank, exams.mistakes.log, exams.exams.count)
+        (bank, mistakes) = (sessions.bank, exams.mistakes.log)
+        examDays = Dictionary(exams.exams.map { ($0.id, $0.day) }) { first, _ in first }
         cardsDue = plan.offer.map { $0.due.count + $0.waiting.count(where: study.schedule?.isSeen ?? { _ in false }) } ?? 0
     }
 }
@@ -166,13 +169,15 @@ extension SharedProgress {
         for session in bank.record.sessions { days.formUnion([session.started, session.ended].compactMap { $0?.localDay }) }
         for mistake in log.mistakes { days.insert(mistake.logged.localDay) }
 
-        let examOrder = log.exams.sorted { ($0.day, $0.id) < ($1.day, $1.id) }.map(\.id)
+        // Exams without mistakes count too, so her second exam is never called the first. A log can outlast its exam.
+        let examDays = records.examDays.merging(log.exams.map { ($0.id, $0.day) }) { planned, _ in planned }
+        let examOrder = examDays.sorted { ($0.value, $0.key) < ($1.value, $1.key) }.map(\.key)
         let examNumbers = Dictionary(uniqueKeysWithValues: (examOrder + Set(log.mistakes.map(\.examID)).subtracting(examOrder).sorted()).enumerated().map { ($1, $0 + 1) })
 
         let counts = answers.reduce(into: [:]) { $0[$1.answer.kind, default: 0] += 1 }
         features = Features(
             factCardAnswers: counts[.factCard] ?? 0, structureCardAnswers: counts[.structureCard] ?? 0, drawingsRated: counts[.drawing] ?? 0, lessonAnswers: counts[.lessonQuestion] ?? 0,
-            studySessions: bank.record.sessions.count, lessonsLogged: lessons.count, examMistakesLogged: log.mistakes.count, practiceExamsPlanned: records.examsPlanned,
+            studySessions: bank.record.sessions.count, lessonsLogged: lessons.count, examMistakesLogged: log.mistakes.count, practiceExamsPlanned: records.examDays.count,
             cardsMarkedKnown: schedule?.cards(marked: .known).count ?? 0, questionsAddedByChatGPT: bank.record.questions.count { $0.origin == .generated })
 
         // Topic results already leave out questions and facts that are hidden or withdrawn, but not a withdrawn structure.
@@ -337,6 +342,7 @@ final class ProgressShare {
     private let plan: RecallPlan
     private let exams: ExamPlanModel
     private let folder: URL
+    private let write: @Sendable (SharedProgress, URL) async throws -> SharedFiles
     @ObservationIgnored private let generation: Int
     /// By the ID of what was marked. Kept until the student clears them, like other drafts.
     private var notes: [String: String] = [:]
@@ -344,15 +350,16 @@ final class ProgressShare {
     let hasUnreadableNotes: Bool
     /// The last change to a note could not be saved.
     private(set) var noteSaveFailed = false
-    /// Worked out once, so the screen and both files always say the same.
+    /// The screen and both files are made from this, so they always say the same.
     private var records: SharedProgress?
     private var isReading = false
     private(set) var isPreparing = false
     private(set) var notice: String?
     var files: SharedFiles?
 
-    init(study: StudyModel, sessions: PracticeModel, plan: RecallPlan, exams: ExamPlanModel, folder: URL = workFolder) {
-        (self.study, self.sessions, self.plan, self.exams, self.folder) = (study, sessions, plan, exams, folder)
+    init(study: StudyModel, sessions: PracticeModel, plan: RecallPlan, exams: ExamPlanModel, folder: URL = workFolder,
+         write: @escaping @Sendable (SharedProgress, URL) async throws -> SharedFiles = { try SharedFiles($0, in: $1) }) {
+        (self.study, self.sessions, self.plan, self.exams, self.folder, self.write) = (study, sessions, plan, exams, folder, write)
         generation = study.generation
         do {
             notes = try study.store.setting(Self.notesKey).map { try JSONDecoder().decode([String: String].self, from: $0) } ?? [:]
@@ -363,9 +370,11 @@ final class ProgressShare {
     /// `nil` until the records have been read.
     var progress: SharedProgress? { records?.adding(notes) }
 
-    /// Reads the records, or reads them again on a new day.
-    func load() async {
-        guard !isReading, records?.madeOn != study.now().localDay.description else { return }
+    /// For the screen. Sharing reads the records again.
+    func load() async { if records == nil { await read() } }
+
+    private func read() async {
+        guard !isReading, study.generation == generation else { return }
         isReading = true
         defer { isReading = false }
         sessions.refresh()
@@ -400,10 +409,17 @@ final class ProgressShare {
         isPreparing = true
         defer { isPreparing = false }
         notice = nil
-        await load()
-        guard let progress, !hasLongNote, study.generation == generation else { return }
-        let folder = folder
-        do { files = try await Task.detached { try SharedFiles(progress, in: folder) }.value } catch {
+        // Something may have arrived since the screen opened.
+        await read()
+        /// Nothing was erased or restored meanwhile, and the screen is still open.
+        func isCurrent() -> Bool { study.generation == generation && !Task.isCancelled }
+        guard let progress, !hasLongNote, isCurrent() else { return }
+        let (folder, write) = (folder, write)
+        do {
+            let made = try await Task.detached { try await write(progress, folder) }.value
+            // Files that are not handed on are deleted.
+            if isCurrent() { files = made }
+        } catch {
             notice = "The files could not be made. Check that the iPad has free storage, then try again."
         }
     }

@@ -90,7 +90,7 @@ Profile → **Share your progress** lists what is included, then opens the iPad'
 | File | Holds |
 |---|---|
 | Text | Days used, time in study sessions, results by topic, reviews due, features used, exam mistakes by section, topic and reason, and items marked as looking wrong, including ones ChatGPT wrote, with their ID, text and her optional note of up to 500 characters |
-| JSON, `version` 1 | The same, with each answer's day, kind, topic, item ID and result, each session's day, topic, chosen and spent time and whether it was finished, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order |
+| JSON, `version` 1 | The same, with each answer's day, kind, topic, item ID and result, each session's day, topic, chosen and spent time and whether it was finished, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order among all her exams |
 
 Left out: tutor chats, drawings, what she typed as answers, topic titles she made up, exam names, dates and notes, her name, the tutor's name, the MCAT date, and anything from sign-in.
 
@@ -99,7 +99,7 @@ Left out: tutor chats, drawings, what she typed as answers, topic titles she mad
 - **IDs** are shared only if they ship with the app, or are the random ID of a question ChatGPT wrote. A restored file could hold any text there.
 - **Results** leave out answers to what is hidden, marked as wrong or withdrawn. Those days still count as days used.
 - **Notes** that can't be read, or come from a newer version, are left out and never overwritten.
-- **Speed:** the records are copied on the main thread, and read and written off it, once each time the screen opens.
+- **Speed:** the records are copied on the main thread, and read and written off it, when the screen opens and again on Share.
 - **"Features used"** counts only records the app already keeps.
 
 ## Stored data

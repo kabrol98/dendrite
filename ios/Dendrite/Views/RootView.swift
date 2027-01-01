@@ -11,9 +11,14 @@ import SwiftUI
     var lessons: [TutorModel] { [tutor, operons] }
     lazy var guided = GuidedLessonShelf(study: study)
     lazy var catalog = TopicCatalog(study: study, practice: practice)
-    lazy var exams = ExamPlanModel(study: study, sessions: practice)
+    /// Made together, since an exam's goals ask the recall plan which cards are due.
+    private lazy var plans: (exams: ExamPlanModel, recall: RecallPlan) = {
+        let exams = ExamPlanModel(study: study, sessions: practice)
+        return (exams, RecallPlan(study: study, exams: exams))
+    }()
+    var exams: ExamPlanModel { plans.exams }
     lazy var practice = PracticeModel(study: study)
-    lazy var plan = RecallPlan(study: study, exams: exams)
+    var plan: RecallPlan { plans.recall }
     lazy var review = RecallSession(.review, study: study, plan: plan)
     lazy var session = RecallSession(.topic, study: study, plan: plan)
     lazy var topUps = TopUpModel(study: study, practice: practice, account: account)

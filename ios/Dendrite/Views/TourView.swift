@@ -108,7 +108,7 @@ struct TourView: View {
     }
 
     private var text: String {
-        tour.step.content == .welcome ? tour.welcome(isConnected: account.connection == .signedIn(plan: true)) : tour.step.text
+        tour.step.content == .welcome ? tour.welcome(account.connection) : tour.step.text
     }
 
     @ViewBuilder private var content: some View {
