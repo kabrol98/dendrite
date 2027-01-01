@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.ranger_station",
+  "section": "PS",
+  "title": "Talking Through a Season at a Ranger Station",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_11_7",
+      "title": "Trait Theorists, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-7-trait-theorists"
+    },
+    {
+      "id": "wiki_person_e2_80_93situation_debate",
+      "title": "Person–situation debate, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Person%E2%80%93situation_debate"
+    },
+    {
+      "id": "os_psy_11_4",
+      "title": "Learning Approaches, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-4-learning-approaches"
+    },
+    {
+      "id": "wiki_situational_strength",
+      "title": "Situational strength, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Situational_strength"
+    },
+    {
+      "id": "os_psy_11_9",
+      "title": "Personality Assessment, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-9-personality-assessment"
+    },
+    {
+      "id": "wiki_projective_test",
+      "title": "Projective test, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Projective_test"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Critics of personality tests point out that a person's score often says little about what that person does on a given day. Researchers studied this problem at a remote station where 80 seasonal park rangers lived and worked for five months."
+    },
+    {
+      "kind": "text",
+      "text": "In the first week, the rangers completed a questionnaire with a scale for extroversion. During the season, they wore small recorders that switched on for half an hour at a time and measured only how many minutes each person spent talking. The rangers had agreed to this and could delete any recording. Two kinds of occasion were sampled. Evenings were free, and people could do as they liked. Fire drills followed a script that set out who spoke and when. Each ranger was recorded on 12 evenings and in 12 drills. Table 1 shows how closely the scores for extroversion matched the time spent talking. A correlation of 0 means no relationship, and 1 means a perfect one."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Correlation between extroversion scores and minutes of talking",
+      "columns": [
+        "Occasion",
+        "One occasion",
+        "Average of 12 occasions"
+      ],
+      "rows": [
+        [
+          "Free evening",
+          "0.25",
+          "0.60"
+        ],
+        [
+          "Fire drill",
+          "0.04",
+          "0.07"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Across the rangers, the average time spent talking ranged from 2 to 21 minutes per half hour on free evenings, and from 4 to 6 minutes in drills."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers also noted where people went on free evenings. Rangers in the top quarter for extroversion spent 9 of their 12 evenings in the shared lounge, and those in the bottom quarter spent 3. Everyone talked more in the lounge than elsewhere, whatever their score."
+    },
+    {
+      "kind": "text",
+      "text": "Finally, the station had assigned rangers to two-person cabins by drawing lots. At the end of the season, everyone completed the questionnaire again. Rangers whose cabin partner had scored in the top quarter had gone up by 3 points on average on the 50-point scale. The others had not changed."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.ranger_station.q1",
+      "topic": "personality",
+      "subtopic": "Traits and single actions",
+      "needs_passage": true,
+      "prompt": "What best explains why the correlation for free evenings was so much higher for the average of 12 occasions than for one?",
+      "options": {
+        "a": "Rangers became more extroverted as they spent more evenings together",
+        "b": "Passing influences on single evenings tend to cancel out in an average",
+        "c": "Rangers who talked a lot on one evening talked very little on the next",
+        "d": "Strict rules on most evenings made rangers behave more like one another"
+      },
+      "key": "b",
+      "hint": "What else, apart from a trait, can affect how much someone talks on one evening?",
+      "explanation": "On any one evening, talking also depends on things such as tiredness, mood and who is around. Over 12 evenings, these ups and downs largely cancel, and a person's typical level shows more clearly. Most rangers' scores did not change during the season, and a general rise would not by itself make scores match behavior better. Evenings had no script: the rules applied to drills.",
+      "sources": [
+        "os_psy_11_7",
+        "wiki_person_e2_80_93situation_debate"
+      ]
+    },
+    {
+      "id": "ps.p.ranger_station.q2",
+      "topic": "personality",
+      "subtopic": "Situations that limit traits",
+      "needs_passage": true,
+      "prompt": "Why did averaging over 12 occasions do so little for the correlation in fire drills?",
+      "options": {
+        "a": "The questionnaire measured something other than how much people talk",
+        "b": "The drills made outgoing rangers speak less than reserved ones did",
+        "c": "The drills were recorded too few times for an average to mean anything",
+        "d": "The script left little difference between rangers for a trait to explain"
+      },
+      "key": "d",
+      "hint": "Compare how widely the rangers differed on evenings and in drills.",
+      "explanation": "In drills, all averages fell between 4 and 6 minutes, compared with 2 to 21 minutes on evenings. A script that decides who speaks leaves almost no room for personality to show, so there is little for a score to predict, however many drills are averaged. Twelve occasions were enough on evenings, and the same scores predicted talking well there. A correlation near 0 doesn't mean that the pattern was reversed.",
+      "sources": [
+        "os_psy_11_4",
+        "wiki_situational_strength"
+      ]
+    },
+    {
+      "id": "ps.p.ranger_station.q3",
+      "topic": "personality",
+      "subtopic": "Reciprocal determinism",
+      "needs_passage": true,
+      "prompt": "According to reciprocal determinism, people and their surroundings shape each other. Which finding best shows a ranger's own characteristics shaping the surroundings that the ranger experienced?",
+      "options": {
+        "a": "High scorers spent more of their evenings in the lounge",
+        "b": "All rangers talked for a similar time during the drills",
+        "c": "Rangers with outgoing cabin partners scored higher later",
+        "d": "All rangers talked more in the lounge than elsewhere"
+      },
+      "key": "a",
+      "hint": "In each finding, ask what came first: something about the person, or something about the place.",
+      "explanation": "High scorers chose the lounge three times as often as low scorers (9 and 3 evenings), and so placed themselves where people talk more. The other findings run from surroundings to person: partners were assigned by lot, the lounge increased talking in everyone, and the script set how long people spoke in drills. Reciprocal determinism expects influence in both directions, but the question asks for only one.",
+      "sources": [
+        "os_psy_11_4"
+      ]
+    },
+    {
+      "id": "ps.p.ranger_station.q4",
+      "topic": "personality",
+      "subtopic": "Projective tests and inventories",
+      "needs_passage": false,
+      "prompt": "A psychologist asks people to make up stories about unclear drawings and looks for hidden motives in what they say. Compared with a true-or-false questionnaire, what is the main weakness of this method?",
+      "options": {
+        "a": "It limits people to answers that the psychologist has prepared",
+        "b": "It can be used only with people who are aware of their motives",
+        "c": "Two scorers may reach different conclusions from the same story",
+        "d": "People can easily tell which answers would make them look good"
+      },
+      "key": "c",
+      "hint": "Who decides what an answer means in each kind of test?",
+      "explanation": "This is a projective test. Stories are open, and the scorer has to interpret them, so conclusions can depend on who is scoring. A true-or-false questionnaire is scored in the same way for everyone. The other weaknesses belong more to questionnaires: it is easier to guess which answers look good, people need some insight into themselves, and the choices are fixed.",
+      "sources": [
+        "os_psy_11_9",
+        "wiki_projective_test"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.crane_lever",
+  "section": "PS",
+  "title": "Feeling Changes in a Crane Lever",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_5_1",
+      "title": "Sensation versus Perception, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"
+    },
+    {
+      "id": "wiki_weber_e2_80_93fechner_law",
+      "title": "Weber–Fechner law, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Weber%E2%80%93Fechner_law"
+    },
+    {
+      "id": "wiki_detection_theory",
+      "title": "Detection theory, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Detection_theory"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "The levers of some cranes push back against the hand, so that operators can feel how heavy a load is. Designers need to know how large a change in this force must be before an operator notices it."
+    },
+    {
+      "kind": "text",
+      "text": "Twenty-four operators held a lever that pushed back with a steady force. After two seconds, the force either rose by a small amount or stayed the same, and the operator said whether it had changed. The researchers adjusted the size of the rise until it was noticed on half of the trials on which it occurred. They repeated this at five starting forces, once with bare hands and once with thick work gloves, in an order set by chance. Figure 1 shows the average results."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Rise in force that was noticed on half of the trials",
+      "style": "line",
+      "x": {
+        "label": "Starting force",
+        "unit": "N",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Rise noticed",
+        "unit": "N",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Bare hands",
+          "points": [
+            {
+              "x": 2,
+              "y": 0.5
+            },
+            {
+              "x": 4,
+              "y": 0.5
+            },
+            {
+              "x": 8,
+              "y": 1
+            },
+            {
+              "x": 16,
+              "y": 2
+            },
+            {
+              "x": 32,
+              "y": 4
+            }
+          ]
+        },
+        {
+          "name": "Gloves",
+          "points": [
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 1
+            },
+            {
+              "x": 8,
+              "y": 2
+            },
+            {
+              "x": 16,
+              "y": 4
+            },
+            {
+              "x": 32,
+              "y": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The researchers also measured the weakest force that could be felt at all when the lever began at rest. On average it was 0.2 N with bare hands and 0.4 N with gloves."
+    },
+    {
+      "kind": "text",
+      "text": "Twelve of the operators then practiced the task for two weeks with bare hands and a starting force of 16 N. Afterward, a rise of 1.6 N was enough to be noticed on half of the trials. The weakest force that they could feel at all was still 0.2 N. During both sets of measurements, one fifth of the trials had no change in force. Before practice, these operators said “changed” on 5% of those trials. After practice, they did so on 25% of them. Nobody had been told how many trials would have no change, and nobody was told whether their answers were right."
+    },
+    {
+      "kind": "text",
+      "text": "A designer wants to add an alert that operators can feel. Whenever the wind becomes too strong, the force on the lever would rise by a fixed amount, no matter how heavy the load is. Operators would be told about the alert in advance, but they would not be told when to expect it."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.crane_lever.q1",
+      "topic": "sensation",
+      "subtopic": "Using Weber's law",
+      "needs_passage": true,
+      "prompt": "An operator with bare hands holds the lever while it pushes back with 24 N. If the trend in Figure 1 holds, what rise in force would be noticed about half of the time?",
+      "options": {
+        "a": "1 N",
+        "b": "2 N",
+        "c": "3 N",
+        "d": "6 N"
+      },
+      "key": "c",
+      "hint": "What fraction of the starting force is needed on either side of 24 N?",
+      "explanation": "With bare hands, a rise of 2 N is needed at 16 N and 4 N at 32 N. Both are one eighth of the starting force, as Weber's law predicts. One eighth of 24 N is 3 N. The answer of 6 N is one quarter of the force, which is the fraction for gloves, and 2 N would treat the result for 16 N as if it applied to every force.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "ps.p.crane_lever.q2",
+      "topic": "sensation",
+      "subtopic": "Where Weber's law holds",
+      "needs_passage": true,
+      "prompt": "Over which range of starting forces do the results with bare hands follow Weber's law?",
+      "options": {
+        "a": "2 N to 4 N only",
+        "b": "2 N to 32 N",
+        "c": "4 N to 32 N only",
+        "d": "16 N to 32 N only"
+      },
+      "key": "c",
+      "hint": "Divide each rise by its starting force.",
+      "explanation": "Weber's law says that the rise needed is a constant fraction of the starting force. That fraction is 1/8 at 4, 8, 16 and 32 N, but 1/4 at 2 N. So the law fails at the weakest force. From 2 N to 4 N, the rise itself stays at 0.5 N, which may look like a constant rule, but the fraction changes. Weber's law often breaks down for very weak stimuli.",
+      "sources": [
+        "os_psy_5_1",
+        "wiki_weber_e2_80_93fechner_law"
+      ]
+    },
+    {
+      "id": "ps.p.crane_lever.q3",
+      "topic": "sensation",
+      "subtopic": "Difference thresholds in design",
+      "needs_passage": true,
+      "prompt": "With a light load, the lever pushes back with 10 N, and the alert adds 2 N. Who would probably notice the alert more than half of the time?",
+      "options": {
+        "a": "Neither operators with bare hands nor those with gloves",
+        "b": "Operators with bare hands and operators with gloves",
+        "c": "Operators with gloves, but not those with bare hands",
+        "d": "Operators with bare hands, but not those with gloves"
+      },
+      "key": "d",
+      "hint": "Find the rise that is noticed half of the time at 10 N in each condition.",
+      "explanation": "From 4 N up, the rise noticed half of the time is one eighth of the starting force with bare hands and one quarter with gloves. At 10 N, that is 1.25 N and 2.5 N. A rise of 2 N is above the first value and below the second. It is easy to compare 2 N with the 0.4 N that could be felt through gloves, but that is the weakest force felt from rest, not the smallest change that is noticed.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "ps.p.crane_lever.q4",
+      "topic": "sensation",
+      "subtopic": "Sensitivity and response bias",
+      "needs_passage": true,
+      "prompt": "Why don't the results after two weeks show that practice made the operators more sensitive to changes in force?",
+      "options": {
+        "a": "They also said “changed” more often when nothing had changed",
+        "b": "They could still feel no force weaker than before when at rest",
+        "c": "They had improved by less than the smallest change they noticed",
+        "d": "They had practiced with a different force from the one tested"
+      },
+      "key": "a",
+      "hint": "What else changed in the operators' answers between the two sets of measurements?",
+      "explanation": "The operators said “changed” more often on trials with a rise, but also on trials with none (25%, up from 5%). They may just have become more willing to say “changed,” which would lower the measured threshold without any gain in sensitivity. That the weakest force felt from rest was the same is true, but it concerns the absolute threshold, which can stay fixed while sensitivity to changes improves.",
+      "sources": [
+        "os_psy_5_1",
+        "wiki_detection_theory"
+      ]
+    }
+  ]
+}
