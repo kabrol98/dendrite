@@ -134,6 +134,11 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-3-electrolyte-balance"
     },
     {
+      "id": "os_bio_3_4",
+      "title": "Biology 2e, 3.4 Proteins",
+      "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+    },
+    {
       "id": "os_bio_5_3",
       "title": "Biology 2e, 5.3 Active Transport",
       "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
@@ -192,11 +197,6 @@
       "id": "os_bio_37_4",
       "title": "Biology 2e, 37.4 Regulation of Hormone Production",
       "url": "https://openstax.org/books/biology-2e/pages/37-4-regulation-of-hormone-production"
-    },
-    {
-      "id": "os_bio_37_5",
-      "title": "Biology 2e, 37.5 Endocrine Glands",
-      "url": "https://openstax.org/books/biology-2e/pages/37-5-endocrine-glands"
     },
     {
       "id": "os_bio_39_1",
@@ -1866,7 +1866,7 @@
       "id": "3a.q.held_too_negative",
       "topic": "nernst_and_concentration_cells",
       "subtopic": "Ion equilibrium potentials",
-      "prompt": "K⁺ is ten times as concentrated inside a cell as outside, and its balance voltage is −59 mV. A researcher uses an electrode to hold the inside at −90 mV and opens channels that let only K⁺ through. Which way does K⁺ flow overall?",
+      "prompt": "K⁺ is ten times as concentrated inside a cell as outside, and its balance voltage is −59 mV. With an electrode, a researcher keeps the inside at −90 mV and opens channels that let only K⁺ through. Which way does K⁺ flow overall?",
       "options": {
         "a": "Neither way, because K⁺ is always at balance across a cell membrane",
         "b": "Into the cell, because the voltage pulls harder than the gradient pushes",
@@ -2013,22 +2013,22 @@
       ]
     },
     {
-      "id": "3a.q.the_other_adrenal",
+      "id": "3a.q.made_or_injected",
       "topic": "endocrine_system",
-      "subtopic": "Hormone feedback",
-      "prompt": "A tumor in the left adrenal gland releases large amounts of cortisol and doesn't respond to ACTH. The pituitary and the right adrenal gland are healthy. What happens to the right adrenal gland?",
+      "subtopic": "Blood glucose control",
+      "prompt": "Beta cells make insulin by cutting a piece called C-peptide out of a longer chain, and they release both together. Insulin sold as a medicine contains no C-peptide. A person collapses with very low blood glucose, high insulin and almost no C-peptide. What is the most likely cause?",
       "options": {
-        "a": "It gets more ACTH and makes more cortisol",
-        "b": "It gets less ACTH and makes less cortisol",
-        "c": "It gets less ACTH but makes more cortisol",
-        "d": "It gets the usual ACTH and makes the usual cortisol"
+        "a": "A tumor of the beta cells",
+        "b": "Insulin that was injected",
+        "c": "Cells that resist insulin",
+        "d": "Loss of the beta cells"
       },
       "key": "b",
-      "hint": "What does the pituitary do when cortisol in the blood is high?",
-      "explanation": "Cortisol from the tumor reaches the hypothalamus and the pituitary through the blood and lowers their output, so ACTH falls. The tumor ignores this, but the healthy right gland depends on ACTH, so it makes less cortisol. The brake can't tell which gland the cortisol came from.",
+      "hint": "If the beta cells had released this insulin, what else would be in the blood?",
+      "explanation": "Insulin from the person's own beta cells would come with C-peptide, so a tumor of these cells would raise both. Here only insulin is high, so it must have come from outside. Low glucose then shuts down the person's own release, which is why C-peptide is so low. Loss of the beta cells would also lower C-peptide, but insulin would be low and glucose high.",
       "sources": [
-        "os_ap_17_3",
-        "os_bio_37_5"
+        "os_bio_3_4",
+        "os_bio_37_3"
       ]
     },
     {
