@@ -4,6 +4,8 @@ python3 fixtures/check_lessons.py                check the real files, then repo
 python3 fixtures/check_lessons.py --closest      also show the bank question that each lesson question is most like
 python3 fixtures/check_lessons.py --self-test    prove each rule catches a broken file
 
+It also compares the lesson pictures in the app's asset catalog with curriculum/make_pictures.py, which draws them.
+
 The fields and the writing rules are in curriculum/lessons_guide.md. GuidedLessons.swift applies the rules that the app
 depends on. Lengths, time, answer positions and likeness to the question bank are only checked here.
 
@@ -13,6 +15,7 @@ import copy
 import math
 import re
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -20,17 +23,21 @@ import strict_json
 from check_questions import BY_LETTER, LETTER_VERDICT, SUPPORTING, TRUSTED, fold, on, unpunctuated, usable
 
 root = Path(__file__).resolve().parents[1]
+sys.path.append(str(root / "curriculum"))
+import make_pictures  # noqa: E402
+
 STATUSES = ("awaiting-blind-check", "source-checked")
 LESSON = {"schema_version", "content_status", "id", "category", "topic", "title", "minutes", "goal", "mix_up", "sources", "claims",
           "steps", "summary", "transfer", "next_cards"}
 STEP = {"kind", "title", "teach", "claims", "question"}
 QUESTION = {"id", "prompt", "options", "key", "hint", "replies"}
+PICTURE = {"name", "alt", "after_answer"}
 KINDS = ("concept", "worked_example", "data")
 # The two lessons built into the app already use these item IDs.
 TAKEN = ("lesson.gene_expression", "lesson.operons")
 # The most words in one piece of text.
 LIMITS = dict(title=10, goal=30, mix_up=30, paragraph=65, teach=110, worked_example=110, scenario=60, prompt=50, option=20, hint=35,
-              reply=60, point=30, convention=40, diagram=60)
+              reply=60, point=30, convention=40, alt=65)
 # An estimate for careful reading. Nobody has timed a lesson yet.
 WORDS_PER_MINUTE = 200
 SECONDS_PER_QUESTION = 25
@@ -163,6 +170,21 @@ def too_long(where, sizes):
     return [f"{where}: {name} has {words(text)} words. The limit is {LIMITS[name]}" for name, text in sizes if words(text) > LIMITS[name]]
 
 
+def picture_problems(where, topic, picture, question):
+    if not isinstance(picture, dict) or set(picture) != PICTURE or not isinstance(picture["after_answer"], bool):
+        return [f"{where}: a picture needs a name, an alt text and after_answer, which is true or false"]
+    out, alt = [], picture["alt"]
+    if not re.fullmatch(re.escape(topic) + r"(_[0-9a-z]+)+", str(picture["name"])):
+        out.append(f"{where}: the picture's name must look like {topic}_short_name")
+    if not usable(alt):
+        return out + [f"{where}: the picture's alt is blank, untrimmed, oversized or holds a link"]
+    if BY_LETTER.search(alt) or LETTER_VERDICT.search(alt):
+        out.append(f"{where}: the picture's alt names an option by its letter")
+    if not picture["after_answer"] and fold(question["options"][question["key"]]).lower().rstrip(".") in fold(alt).lower():
+        out.append(f"{where}: the picture's alt gives the answer away")
+    return out + too_long(where, [("alt", alt)])
+
+
 def lesson_problems(name, lesson, syllabus, cards):
     """`cards` maps each card's ID to its topic."""
     if not LESSON <= set(lesson) <= LESSON | {"conventions"}:
@@ -213,7 +235,7 @@ def lesson_problems(name, lesson, syllabus, cards):
     broken = False
     for number, part in enumerate(steps + transfer, 1):
         where = f"{name} step {number}" if number <= len(steps) else f"{name} transfer {number - len(steps)}"
-        allowed = (STEP, STEP | {"worked_example", "diagram_wanted"}) if number <= len(steps) else ({"claims", "question"},) * 2
+        allowed = (STEP, STEP | {"worked_example", "picture"}) if number <= len(steps) else ({"claims", "question"},) * 2
         if not allowed[0] <= set(part) <= allowed[1]:
             out.append(f"{where}: missing or unknown fields {sorted(set(part) ^ allowed[0])}")
             broken = True
@@ -230,7 +252,7 @@ def lesson_problems(name, lesson, syllabus, cards):
     for number, step in enumerate(steps, 1):
         where = f"{name} step {number}"
         example = step.get("worked_example", [])
-        texts = [step["title"], *step["teach"], *example] + ([step["diagram_wanted"]] if "diagram_wanted" in step else [])
+        texts = [step["title"], *step["teach"], *example]
         if step["kind"] not in KINDS:
             out.append(f"{where}: kind must be one of {', '.join(KINDS)}")
         if not step["teach"] or not all(map(usable, texts)):
@@ -240,8 +262,9 @@ def lesson_problems(name, lesson, syllabus, cards):
             out.append(f"{where}: a worked_example step has a worked_example, and no other step does")
         if step["kind"] == "data" and not {"scenario", "table"} & set(step["question"]):
             out.append(f"{where}: a data step needs a scenario or a table to read")
-        out += too_long(where, [("title", step["title"]), ("teach", " ".join(step["teach"])), ("worked_example", " ".join(example)),
-                                ("diagram", step.get("diagram_wanted", ""))] + [("paragraph", p) for p in step["teach"]])
+        out += too_long(where, [("title", step["title"]), ("teach", " ".join(step["teach"])), ("worked_example", " ".join(example))] + [("paragraph", p) for p in step["teach"]])
+        if "picture" in step:
+            out += picture_problems(where, topic, step["picture"], step["question"])
     for kind in ("worked_example", "data"):
         if not any(s["kind"] == kind for s in steps):
             out.append(f"{name}: needs at least one {kind} step")
@@ -287,9 +310,12 @@ def lesson_problems(name, lesson, syllabus, cards):
     return out
 
 
-def problems(syllabus, cards, bank, lessons):
-    """`lessons` maps a file name without its ending to that file's content."""
+def problems(syllabus, cards, bank, lessons, pictures=()):
+    """`lessons` maps a file name without its ending to that file's content. `pictures` names every picture in the app."""
     out, ids = [], Counter()
+    named = [s["picture"].get("name") for f in lessons.values() for s in f.get("steps", []) if isinstance(s.get("picture"), dict)]
+    out += [f"picture {n}: a lesson names it, but nobody has drawn it" for n in named if n not in pictures]
+    out += [f"picture {n}: no lesson uses it" for n in pictures if n not in named]
     for name, lesson in lessons.items():
         found = lesson_problems(name, lesson, syllabus, cards)
         out += found
@@ -358,6 +384,37 @@ def self_test(syllabus):
         assert any(expected in p for p in out), (expected, out)
 
     first = lambda f: f["steps"][0]["question"]
+
+    # Pictures
+    def drawn(change=lambda picture: None, pictures=(f"{topic}_crate",)):
+        file = copy.deepcopy(good)
+        file["steps"][0]["picture"] = dict(name=f"{topic}_crate", alt="A crate with a label.", after_answer=False)
+        change(file["steps"][0]["picture"])
+        return problems(syllabus, cards, bank, {topic: file}, pictures)
+
+    assert drawn() == [], drawn()
+    assert drawn(lambda p: p.update(alt="It holds red 1 boxes.", after_answer=True)) == []
+    for expected, change in (("needs a name, an alt", lambda p: p.pop("alt")), ("needs a name, an alt", lambda p: p.update(note="x")),
+                             ("needs a name, an alt", lambda p: p.update(after_answer="false")), ("name must look like", lambda p: p.update(name="crate")),
+                             ("nobody has drawn it", lambda p: p.update(name=f"{topic}_shelf")), ("no lesson uses it", lambda p: p.update(name=f"{topic}_shelf")),
+                             ("alt is blank", lambda p: p.update(alt=" ")), ("by its letter", lambda p: p.update(alt="A crate. The answer is A.")),
+                             ("alt gives the answer away", lambda p: p.update(alt="It holds red 1 boxes.")), ("alt has", lambda p: p.update(alt=filler + " and more"))):
+        out = drawn(change)
+        assert any(expected in p for p in out), (expected, out)
+    broken("unknown fields", lambda f: f["steps"][0].update(diagram_wanted="A crate."))
+    broken("unknown fields", lambda f: f["transfer"][0].update(picture={}))
+    with tempfile.TemporaryDirectory() as folder:
+        folder, files = Path(folder), make_pictures.made()
+        for path, text in files.items():
+            (folder / path).parent.mkdir(exist_ok=True)
+            (folder / path).write_text(text, encoding="utf-8")
+        assert make_pictures.differences(folder) == []
+        changed, missing = [path for path in files if path.endswith(".svg")][:2]
+        (folder / changed).write_text("<svg/>", encoding="utf-8")
+        (folder / missing).unlink()
+        (folder / "left_over.svg").write_text("<svg/>", encoding="utf-8")
+        assert make_pictures.differences(folder) == sorted([changed, missing, "left_over.svg"])
+
     broken("unknown fields", lambda f: f.update(note="x"))
     broken("unknown fields", lambda f: f.pop("summary"))
     broken("unknown fields", lambda f: f["steps"][0].update(note="x"))
@@ -466,10 +523,11 @@ if __name__ == "__main__":
             for question in questions_in(lesson):
                 score, other = bank.closest(question)
                 print(f"{score:.2f}  {question['id']}\n      {other}: {bank.texts[other]}")
-    found = problems(syllabus, cards, bank, lessons)
+    found = problems(syllabus, cards, bank, lessons, make_pictures.PICTURES)
+    found += [f"{path}: doesn't match curriculum/make_pictures.py. Run that script" for path in make_pictures.differences()]
     if found:
         sys.exit("\n".join(found + [f"{len(found)} problems"]))
     for name, lesson in lessons.items():
         print(f"{name}: about {minutes(lesson):.1f} minutes, {len(lesson['steps'])} steps, {len(lesson['transfer'])} transfer questions"
               + ("" if lesson["content_status"] == "source-checked" else " (awaiting its blind check, so the app won't load it)"))
-    print(f"Lesson checks passed: {len(lessons)} lessons")
+    print(f"Lesson checks passed: {len(lessons)} lessons, {len(make_pictures.PICTURES)} pictures")

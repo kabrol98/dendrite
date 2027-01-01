@@ -235,7 +235,11 @@
         "A typical competitive inhibitor looks enough like the substrate to sit in the active site. While it is there, substrate can't get in. But it comes and goes, and each time the site is empty, either molecule can take it.",
         "So the more substrate there is, the less often the inhibitor gets in. With enough substrate, the rate still climbs toward the same Vmax. It just takes more substrate to get halfway, so Km goes up. The Km you measure with an inhibitor is called the apparent Km."
       ],
-      "diagram_wanted": "Rate against substrate, two curves that level off at the same Vmax. The curve with the competitive inhibitor rises more slowly. Mark half of Vmax and drop a line to each Km.",
+      "picture": {
+        "name": "enzyme_control_competitive",
+        "alt": "Rate against substrate, with two curves that rise toward the same Vmax. The curve with the competitive inhibitor rises more slowly. Each curve is marked where it reaches half of Vmax. Without the inhibitor, that is at Km. With it, that is farther right, at the apparent Km.",
+        "after_answer": true
+      },
       "claims": [
         "lesson.enzyme_control.claim.competitive_site",
         "lesson.enzyme_control.claim.competitive_rates",
@@ -267,7 +271,11 @@
         "A noncompetitive inhibitor binds somewhere else on the enzyme, equally well whether substrate is there or not. Substrate can still enter the active site. But while the inhibitor is on, that enzyme makes no product.",
         "The two aren't fighting over one place, so more substrate doesn't push the inhibitor off. At every substrate level the same share of the enzyme is out of action, as if you had taken it away. What does that do to Vmax and to Km? Here is one case."
       ],
-      "diagram_wanted": "Show only after the answer. Plot rate against substrate with plateaus of 80 µmol/min without X and 40 with X. At 2 mM each curve reaches half its own plateau.",
+      "picture": {
+        "name": "enzyme_control_noncompetitive",
+        "alt": "Rate against substrate, with two curves. Without the inhibitor, the curve rises toward 80 µmol/min and passes 40 at 2 mM. With X, it rises toward 40 µmol/min and passes 20 at 2 mM. So each curve reaches half its own top rate at 2 mM.",
+        "after_answer": true
+      },
       "claims": [
         "lesson.enzyme_control.claim.noncompetitive_site",
         "lesson.enzyme_control.claim.dead_end",

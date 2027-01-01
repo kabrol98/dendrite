@@ -85,7 +85,11 @@
         "The rate of a reaction is how fast the concentration changes, in M per second or per minute. A rate law splits it into two parts. For a reaction that is first order in A, rate = k[A].",
         "[A] says how much there is to react. The rate constant k says how readily it reacts at this temperature. As A is used up, [A] falls and so does the rate. The value of k doesn’t move."
       ],
-      "diagram_wanted": "The expression “rate = k × [A]” with a label under each part: “how fast”, “how readily”, “how much”.",
+      "picture": {
+        "name": "reaction_kinetics_rate_law",
+        "alt": "The expression rate = k × [A], with a label under each part. Under rate: how fast. Under k: how readily. Under [A]: how much.",
+        "after_answer": false
+      },
       "claims": [
         "lesson.reaction_kinetics.claim.law",
         "lesson.reaction_kinetics.claim.k_fixed"
@@ -154,7 +158,11 @@
         "Molecules react only if they collide with enough energy to get over a barrier, the activation energy, Eₐ. The Arrhenius equation puts this into k: k = A × e^(−Eₐ/RT). Here A is a constant for the reaction, and not the reactant.",
         "Warming raises T, so more collisions have enough energy, and k grows. A catalyst opens a path with a lower Eₐ, so k grows too. Adding reactant gives more collisions, but each one is as likely to succeed as before."
       ],
-      "diagram_wanted": "The Arrhenius equation with arrows pointing to T (“warming”) and to Eₐ (“catalyst”).",
+      "picture": {
+        "name": "reaction_kinetics_arrhenius",
+        "alt": "The Arrhenius equation, k = A × e^(−Eₐ/RT). An arrow labeled “warming” points to T. An arrow labeled “catalyst” points to Eₐ.",
+        "after_answer": false
+      },
       "claims": [
         "lesson.reaction_kinetics.claim.barrier",
         "lesson.reaction_kinetics.claim.warm",
