@@ -293,8 +293,8 @@ private struct GuidedLessonEnd: View {
     private var counting: String {
         switch model.counted {
         case model.lesson.transfer.count: "Those count toward \(topic) in Progress. The step questions don’t."
-        case 0: "You had already answered these on the same day, so only your answers from the first time count."
-        case let counted: "Only \(counted) of them \(counted == 1 ? "counts" : "count") toward \(topic) in Progress, because you had already answered the rest on the same day."
+        case 0: "They don’t count toward \(topic) in Progress this time, because you had already answered these questions or gone over them on the same day."
+        case let counted: "Only \(counted) of them \(counted == 1 ? "counts" : "count") toward \(topic) in Progress, because you had already answered the rest or gone over them on the same day."
         }
     }
 

@@ -204,6 +204,15 @@ import UIKit
         #expect(try share(models) == Tally(correct: 2, total: 2))
     }
 
+    /// She went over one of its questions with the answer in view, so that one doesn't count today.
+    @Test func aQuestionJustGoneOverDoesNotCountAtTheEnd() async throws {
+        let study = try study(), models = await models(study), model = try lesson(models)
+        #expect(models.practice.goOver([model.lesson.transfer[0].id]))
+        model.finish()
+        #expect(model.counted == 1)
+        #expect(try share(models).total == model.counted)
+    }
+
     @Test func aFinishedLessonIsGoneAfterARelaunch() async throws {
         try lesson(await models(try study())).finish()
         let models = await models(try study())

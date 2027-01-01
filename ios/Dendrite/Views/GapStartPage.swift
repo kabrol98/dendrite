@@ -10,7 +10,7 @@ struct GapStartPage: View {
     let topicID: String
     /// Fixed while the page is open, so what she reads is what is sent.
     @State private var material: GapMaterial?
-    @State private var showsShared = false
+    @State private var shown: GapShown?
     @Environment(Navigation.self) private var navigation
     @Environment(Connectivity.self) private var network
 
@@ -35,7 +35,7 @@ struct GapStartPage: View {
                 Columns {
                     plan(material)
                 } trailing: {
-                    if canJoin { GapShared(material: material, isDemo: account.mode == .mock) { showsShared = true } } else { nothingShared }
+                    if canJoin { GapShared(material: material, isDemo: account.mode == .mock, isBlocked: gaps.blocking != nil) { shown = gaps.shown(material) } } else { nothingShared }
                 }
             } else {
                 Text("There is nothing to go over on this topic now.").card()
@@ -46,9 +46,7 @@ struct GapStartPage: View {
         .onAppear { if material == nil { material = gaps.material(topicID) } }
         // The lessons can still be loading right after the app opens.
         .onChange(of: guided.lessons.count) { material = gaps.material(topicID) }
-        .sheet(isPresented: $showsShared) {
-            if let material { GapSharedSheet(material: material, request: gaps.firstRequest(material)).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
-        }
+        .sheet(item: $shown) { GapSharedSheet(material: $0.material, request: $0.request).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
     }
 
     private func plan(_ material: GapMaterial) -> some View {
@@ -82,7 +80,8 @@ struct GapStartPage: View {
                 if let open = gaps.open, open.topicID != topicID {
                     Text("This replaces your open work on \(open.material.topic). The answers you gave there stay.").font(.subheadline).foregroundStyle(Color.quiet)
                 }
-                Flow { buttons(material, lesson) }
+                // Right after a restore, the session in the backup is still being looked up.
+                Flow { buttons(material, lesson) }.disabled(!gaps.isReady)
             }
             Text((canJoin ? "About 15 min. " : "") + "You can close it and continue later.").font(.footnote).foregroundStyle(Color.quiet)
         }
@@ -147,6 +146,8 @@ struct GapNote: View {
 struct GapShared: View {
     let material: GapMaterial
     let isDemo: Bool
+    /// A study session is open, and it can ask one of these.
+    var isBlocked = false
     let showAll: () -> Void
 
     var body: some View {
@@ -159,7 +160,10 @@ struct GapShared: View {
                 }
                 .accessibilityElement(children: .combine)
             }
-            Button("See exactly what’s sent", action: showAll).buttonStyle(.quiet)
+            VStack(alignment: .leading, spacing: 6) {
+                Button("See exactly what’s sent", action: showAll).buttonStyle(.quiet).disabled(isBlocked)
+                Text(isBlocked ? "It shows the right answers, so finish your open session first." : "It shows the right answers, so these won’t come up again until tomorrow.").font(.footnote).foregroundStyle(Color.quiet)
+            }
             Text("\(Text("Never sent:").bold()) \(GapDisclosure.never)").font(.subheadline)
                 .padding(15).frame(maxWidth: .infinity, alignment: .leading).background(Color(hex: 0xEBF3E9), in: .rect(cornerRadius: 16))
             Text(GapDisclosure.when + (isDemo ? " In this demo, nothing leaves the iPad." : "")).font(.footnote).foregroundStyle(Color.quiet)
@@ -171,7 +175,7 @@ struct GapShared: View {
 
 /// The words about sharing. Change them together with `GapPrompt`.
 enum GapDisclosure {
-    static let never = "scores, dates, other topics, your exam notes or drawings."
+    static let never = "scores, dates, other topics, your exam notes, drawings or the name you gave your tutor."
     static let when = "It goes to OpenAI through your ChatGPT plan, and only after you tap Share and start."
 
     static func rows(_ material: GapMaterial) -> [(title: String, detail: String)] {
@@ -183,6 +187,13 @@ enum GapDisclosure {
             ("This conversation", "What you type here, and the style you chose for your tutor"),
         ].compactMap { $0 }
     }
+}
+
+/// What the sheet shows, fixed when it opens: only what was recorded as gone over.
+struct GapShown: Identifiable {
+    let material: GapMaterial
+    let request: ChatPrompt
+    let id = UUID()
 }
 
 /// Every item in full, and then the first request word for word.

@@ -54,7 +54,7 @@ Migration `v5-fact-cards` adds `fact_reviews` and `fact_marks` and changes no ot
 
 The cards are not stored. An answer keeps the card's ID and how it was marked at the time, so correcting a key does not change old answers. Answers for a card that no longer ships stay in the file but are not shown.
 
-As with session answers, these are not in `study_events`. The tutor does not see them yet. [Prep goals](../learning.md#goals-before-a-practice-exam) read the typed ones. Progress reads the typed ones for [topic labels](../learning.md#stronger-and-weaker-topics).
+As with session answers, these are not in `study_events`. The tutor sees them only in [work on a gap](../tutor.md#working-on-a-gap), after Share and start: the cards she missed on that one topic, with what she typed. [Prep goals](../learning.md#goals-before-a-practice-exam) read the typed ones. Progress reads the typed ones for [topic labels](../learning.md#stronger-and-weaker-topics).
 
 A card file that cannot be read is left out. If none can be read, the app opens without fact cards and keeps the answers.
 

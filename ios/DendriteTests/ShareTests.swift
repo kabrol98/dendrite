@@ -78,6 +78,32 @@ import Testing
         }
     }
 
+    /// The label in the file is the one Progress shows, also after she went over what she missed.
+    @Test func itsLabelsAreThoseOfProgress() async throws {
+        let models = try launch()
+        func answer(_ right: [Bool]) throws {
+            for isRight in right {
+                let question = try #require(models.practice.question)
+                models.practice.answer(isRight ? question.content.keyID : question.content.options.first { $0.id != question.content.keyID }!.id)
+                models.practice.next()
+            }
+            models.practice.finish()
+            models.practice.closeReport()
+        }
+        models.practice.start("enzymes", .freestyle)
+        try answer([true, true, false, false, false])
+        let study = models.practice.study, library = try #require(study.factCards), under = library.syllabus.topics.filter { $0.parentID == "enzymes" }.map(\.id) + ["enzymes"]
+        let card = try #require(study.cards.all.first { $0.fact?.typedItem != nil && $0.isCore && under.contains($0.topicID) })
+        clock.advance(days: 1)
+        #expect(models.practice.goOver([card.id]))
+        models.session.start(topicID: card.topicID, cards: [card])
+        models.session.text = try #require(card.fact?.typedItem?.acceptedAnswers.first)
+        models.session.check()
+        let standing = try #require(models.strengths.strengths?.standings.first { $0.id == "enzymes" })
+        let topic = try #require(try await loaded(models).progress.topics.first { $0.id == "enzymes" })
+        #expect(topic.label == standing.strength.title && topic.cardsAnswered == standing.cards.total && topic.cardsRight == standing.cards.correct && standing.cards.total == 0)
+    }
+
     @Test func noneOfTheExcludedTextGetsIntoEitherFile() async throws {
         let m = Self.marker
         try study(launch())

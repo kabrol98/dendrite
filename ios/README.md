@@ -52,6 +52,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/Connectivity` | Whether the iPad is offline, so the chat can say so |
 | `Study/Navigation` | Which screen is showing, and where Back leads |
 | `Study/Tour` | [The feature tour](#feature-tour): its steps, and when it shows |
+| `Study/WhatsNew` | [What’s new](#whats-new): what each update added, and who sees it |
 | `Study/ExamPlan`, `Study/PrepGoals` | Practice exams, and the goals suggested before each |
 | `Study/MistakeLogModel` | [Questions missed on practice exams](../docs/learning.md#mistakes-on-a-practice-exam) |
 | `Study/SessionGenerator`, `Study/SessionPrompt` | [Makes source-checked questions](../docs/tasks/002-study-sessions.md) |
@@ -82,13 +83,25 @@ Topic search is `Syllabus.search` in the core package. The everyday names it kno
 
 ## Feature tour
 
-`Tour.features` lists the steps: settings in their real controls, then what the app can do. To change it, edit that list. A later "What's new" can be another `Tour` with its own steps.
+`Tour.features` lists the steps: settings in their real controls, then what the app can do. To change it, edit that list. What later updates add is in [What’s new](#whats-new).
 
 - **Shows** when the app opens, until it is finished or skipped: on a new install, and once for someone who updates with data. A restored backup always starts it again, whatever the backup says. Profile → **Show the tour** replays it. Nothing else brings it up, so it can't interrupt a lesson or session.
 - **Resumes** at the step she left. Each setting is saved as she changes it, by the same code as in Profile and Practice exams. The MCAT date is saved only when she confirms it.
 - **Steps aside** when she opens a screen from it. A bar leads back. Doing so from the last step finishes the tour, so the next launch opens on her work.
 
 Its place is the setting `tour`. Erasing all data keeps only that it was finished.
+
+## What’s new
+
+After an update, one line at the top of Today, **New in this update**, opens a page on what was added, with a way to each. It goes once she opens or closes it. Profile → **What’s new** always has every set.
+
+- **Who sees it:** someone who used the app before the update, once the tour is finished or skipped. Not on a new install, where the tour covers it. After skipped builds, all the new sets are on one page.
+- **After a restore** the tour comes first, then any set that was seen neither in the backup nor on this iPad. Erasing keeps what was seen.
+- **Saved** as the setting `whats-new`, by the ID of each set, so never change or reuse an ID. A damaged value shows the sets once more.
+
+`WhatsNew.released` lists the sets that show, oldest first. To add one for a build, write it in `WhatsNew.swift`, check each line against the code, and add it to the end of that list.
+
+`WhatsNew.weekAndPassages` is written for the next build but isn't in the list. Before switching it on, check that the build has all six things, and point `week` and `check-up` at the page for Your week, which needs a new `TourFeature.Place`.
 
 ## Sharing progress
 

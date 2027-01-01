@@ -52,6 +52,9 @@ final class AppModel {
     @ObservationIgnored var isInTimedSection: @MainActor () -> Bool = { false }
     /// Called when the account goes: at the tap on Disconnect, or when access turns out to be gone.
     @ObservationIgnored var onSignOut: @MainActor () -> Void = {}
+    /// Called whenever what she agreed to share with ChatGPT must be asked for again: at the tap on Disconnect, before any sign-in, since
+    /// it can be another account, and each time the app finds that it may not use the plan. So it can be called more than once.
+    @ObservationIgnored var onAccessGone: @MainActor () -> Void = {}
     @ObservationIgnored private let log: DiagnosticLog
     @ObservationIgnored private let backend: Backend
 
@@ -87,6 +90,7 @@ final class AppModel {
         let askForConsent = connection == .signedIn(plan: false)
         // The account that could not be read may not be the one that signs in now.
         if connection == .unreadable { onSignOut() }
+        if activity == nil { onAccessGone() }
         run(.signIn, .callback) { [self] in
             let credentials = try await backend.signIn.signIn(askForConsent: askForConsent)
             models = []
@@ -95,8 +99,8 @@ final class AppModel {
     }
 
     /// Sends one tutor request, using the first model the provider lists.
-    func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws {
-        try await generating { try await backend.inference.generate(.chat(chat), model: $0, willSend: waitForSection, onText: onText) }
+    func reply(to chat: ChatPrompt, willSend: @escaping @MainActor () throws -> Void = {}, onText: @escaping @MainActor (String) -> Void) async throws {
+        try await generating { try await backend.inference.generate(.chat(chat), model: $0, willSend: { try self.waitForSection(); try willSend() }, onText: onText) }
     }
 
     private func waitForSection() throws { if isInTimedSection() { throw Failure(.app, .busy) } }
@@ -174,6 +178,7 @@ final class AppModel {
         writing?.cancel()
         checkingDrawing?.cancel()
         onSignOut()
+        onAccessGone()
         run(.disconnect, .revoke) { [self] in
             let result = try await backend.vault.disconnect()
             backend.log.ok(.storage, "tokens removed from this iPad")
@@ -247,6 +252,11 @@ final class AppModel {
                 connection = .signedOut(registered: try await backend.vault.registration()?.clientID != nil)
             }
         } catch { connection = .unreadable }
+        switch connection {
+        case .signedOut, .signedIn(plan: false): onAccessGone()
+        // It can't be read at the moment, and nothing can be sent. Signing in again asks.
+        case .signedIn(plan: true), .unreadable: break
+        }
     }
 }
 

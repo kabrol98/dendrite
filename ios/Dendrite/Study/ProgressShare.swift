@@ -92,6 +92,7 @@ struct ShareRecords: Sendable {
     var passages = PassageRecord()
     var schedule: CardSchedule?
     var mistakes = MistakeLog()
+    /// What she went over with the answers in view, which the labels leave out.
     var discussed = Discussions()
     /// The whole calendar, by the exams' IDs.
     var examDays: [String: LocalDay] = [:]
