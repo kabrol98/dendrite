@@ -1,6 +1,6 @@
-import DendriteCore
 import Foundation
 import Testing
+@testable import DendriteCore
 
 /// What going over missed questions with the answers in view changes, and what it must leave alone.
 @Suite struct DiscussionTests {
@@ -91,6 +91,31 @@ import Testing
         #expect(!due(held, noon(5, 20)).contains("t1") && !held.typedDue(at: noon(5, 20)).contains("t1") && due(held, noon(6)).contains("t1"))
         let next = schedule(misses + [review("t1", true, noon(6))], discussed)
         #expect(!due(next, noon(7)).contains("t1"), "the day after, it counts again")
+    }
+
+    /// A right answer just after she went over a card earns nothing anywhere. A wrong one still counts.
+    @Test func aRightAnswerAfterSeeingItEarnsNothing() throws {
+        let cards = try loadCards()
+        let drawing = cards.all.first { (card: RecallCard) -> Bool in card.exercise == .draw && card.topicID == "amino_acids" && card.prerequisites.count == 1 }
+        let name = try #require(drawing?.prerequisites.first)
+        let typed = cards.all.first { (card: RecallCard) -> Bool in card.fact?.isCore == true && card.isTyped }
+        let fact = try #require(typed).id
+        func schedule(_ isRight: Bool, seen: Bool) -> CardSchedule {
+            var (record, discussed) = (FactRecord(), Discussions())
+            if seen { discussed.add([name, fact], at: noon(5)) }
+            record.reviews = [
+                FactReview(id: "1", cardID: fact, response: .typed("x", isRight: false), moment: noon(1)),
+                FactReview(id: "2", cardID: fact, response: .typed("x", isRight: isRight), moment: noon(5, 10)),
+            ]
+            let second: AttemptResponse = isRight ? right : wrong
+            let history = StudyHistory([attempt("1", item: name, card: name, wrong, noon(1)), attempt("2", item: name, card: name, second, noon(5, 10))])
+            return CardSchedule(cards: cards, record: record, history: history, discussed: discussed)
+        }
+        func ready(_ schedule: CardSchedule) -> Int { let offer = schedule.offer(at: noon(6), mcat: nil, practiceExams: []); return offer.available + offer.new.count }
+        let plain = schedule(true, seen: false), seen = schedule(true, seen: true), missed = schedule(false, seen: true)
+        #expect(ready(plain) == ready(missed) + 1 && ready(seen) == ready(missed), "its drawing waits for a name she recalled")
+        #expect(plain.results.typed == Tally(correct: 2, total: 2) && seen.results.typed == Tally(correct: 0, total: 2) && missed.results.typed == Tally(correct: 0, total: 2))
+        #expect(seen.results.core == plain.results.core && seen.answeredRight { _ in true }.isEmpty)
     }
 
     @Test func aDiscussedLessonQuestionWaitsToo() throws {
