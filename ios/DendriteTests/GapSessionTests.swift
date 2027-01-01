@@ -224,6 +224,41 @@ import UIKit
         #expect(first == ["The even idea", "The even idea", "The odd idea"])
     }
 
+    /// The questions, cards and tags that ship, for every topic: two misses on one idea and a later one on another.
+    @Test func realTagsLeadFromTheMissesToTheIdeaAndItsNewQuestions() async throws {
+        let bank = try StarterBank.bundled()
+        let study = try StudyModel(store: store("real"), deck: StudyModel.bundledDeck(), starter: bank, factCards: CardLibrary.bundled(nil), now: { [clock] in clock.now })
+        let models = ScreenModels(study: study, account: Harness().app())
+        let gaps = GapModel(study: study, practice: models.practice, strengths: models.strengths, guided: models.guided, service: tutor)
+        await gaps.load()
+        #expect(gaps.ideas.count == bank.syllabus.categories.count)
+        func idea(_ id: String) -> StudyIdea? { gaps.ideas.lazy.compactMap { $0.idea(for: id) }.first }
+        func wrong(_ question: BankQuestion) -> String { question.content.options.first { $0.id != question.content.keyID }!.id }
+
+        let topics = Dictionary(grouping: bank.questions, by: \.topicID)
+        var expected: [String: (main: StudyIdea, other: StudyIdea)] = [:]
+        for (topic, questions) in topics.sorted(by: { $0.key < $1.key }) {
+            let groups = Dictionary(grouping: questions) { idea($0.id)?.id ?? "" }.sorted { ($0.value.count, $1.key) > ($1.value.count, $0.key) }
+            #expect(groups.allSatisfy { !$0.key.isEmpty } && groups.count > 2, "\(topic)")
+            let main = groups[0].value, other = groups[1].value, last = groups[2].value
+            expected[topic] = (try #require(idea(main[0].id)), try #require(idea(other[0].id)))
+            for question in [main[0], main[1], other[0]] { #expect(models.practice.save(wrong(question), to: question, in: "s.\(topic)")) }
+            for question in last.prefix(1) + groups.dropFirst(3).prefix(1).flatMap({ $0.value.prefix(1) }) { #expect(models.practice.save(question.content.keyID, to: question, in: "s.\(topic)")) }
+        }
+        clock.advance(minutes: 5)
+        for (topic, (main, other)) in expected {
+            let material = try #require(gaps.material(topic), "\(topic)"), first = material.missed[0]
+            #expect(material.missed.count == 3 && first.ideaID == main.id && first.mixUp == main.mixUp && first.chosen != nil, "\(topic)")
+            #expect(gaps.firstRequest(material).instructions.contains(main.name))
+            let new = gaps.newQuestions(on: topic, after: material.missed, count: 3), ideas = new.map { idea($0)?.id }
+            #expect(Set(new).count == 3 && Set(new).isDisjoint(with: material.missed.map(\.id)), "\(topic)")
+            // As many as there are on the same idea, then the other one missed.
+            let left = topics[topic]!.count { idea($0.id)?.id == main.id } - 2
+            #expect(ideas.prefix { $0 == main.id }.count == min(3, left), "\(topic)")
+            if left < 3, topics[topic]!.count(where: { idea($0.id)?.id == other.id }) > 1 { #expect(ideas[left] == other.id, "\(topic)") }
+        }
+    }
+
     @Test func missedCardsGoAlongWithWhatWasTyped() async throws {
         let (study, models, gaps) = try await launch(cards: true)
         try practice(models, "enzymes", [true, false, false, false, false])

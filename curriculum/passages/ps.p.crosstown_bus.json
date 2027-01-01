@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.crosstown_bus",
+  "section": "PS",
+  "title": "A bus route and missed appointments",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_16_5",
+      "title": "The Sociocultural Model and Therapy Utilization, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/16-5-the-sociocultural-model-and-therapy-utilization"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Analyzing Findings, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_soc_20_2",
+      "title": "Urbanization, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/20-2-urbanization"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Eastgate and Millrow are two low-income districts on the edge of a city. A highway built decades ago cuts them off from the center, where the only public hospital stands. Without a car, the journey used to take 90 minutes, and about half of the households in each district have no car. Residents of both districts missed many hospital appointments, all of which were on weekdays between 9 a.m. and 4 p.m."
+    },
+    {
+      "kind": "text",
+      "text": "At the start of year 4 of a study, the city opened a direct bus from Eastgate to the hospital, and the journey fell to 20 minutes. Millrow did not get a bus. Nothing else about the hospital's services changed. Figure 1 shows the percentage of appointments missed by all residents of each district."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Hospital appointments missed by residents",
+      "style": "line",
+      "x": {
+        "label": "Year of study",
+        "unit": "",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Missed",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Eastgate",
+          "points": [
+            {
+              "x": 1,
+              "y": 31
+            },
+            {
+              "x": 2,
+              "y": 30
+            },
+            {
+              "x": 3,
+              "y": 30
+            },
+            {
+              "x": 4,
+              "y": 27
+            },
+            {
+              "x": 5,
+              "y": 25
+            },
+            {
+              "x": 6,
+              "y": 23
+            }
+          ]
+        },
+        {
+          "name": "Millrow",
+          "points": [
+            {
+              "x": 1,
+              "y": 29
+            },
+            {
+              "x": 2,
+              "y": 29
+            },
+            {
+              "x": 3,
+              "y": 28
+            },
+            {
+              "x": 4,
+              "y": 27
+            },
+            {
+              "x": 5,
+              "y": 27
+            },
+            {
+              "x": 6,
+              "y": 26
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The bus had other effects. Eastgate became attractive to people who worked in the center, and its average rent rose by 30% between years 3 and 6, compared with 5% in Millrow. About a quarter of the people who had lived in Eastgate in year 3 had left by year 6. Most of those who replaced them had higher incomes."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers therefore also followed 500 adults in each district who lived there throughout the study. In Eastgate, this group missed 30% of its appointments in year 3 and 28% in year 6. In Millrow, the figures were 28% and 26%. Most of the long-term residents of Eastgate said that the bus was fast and cheap."
+    },
+    {
+      "kind": "text",
+      "text": "In year 7, the hospital began to offer evening appointments to residents of Millrow only. Long-term residents of Millrow then missed 17% of their appointments. Long-term residents of Eastgate, who had the bus but no evening appointments, missed 27%."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.crosstown_bus.q1",
+      "topic": "spatial_inequality",
+      "subtopic": "Measuring the effect of a local change",
+      "needs_passage": true,
+      "prompt": "Using all residents in Figure 1, by how many percentage points did missed appointments fall in Eastgate from year 3 to year 6, beyond the fall in Millrow?",
+      "options": {
+        "a": "3",
+        "b": "5",
+        "c": "7",
+        "d": "9"
+      },
+      "key": "b",
+      "hint": "Find each district's change over the same years, then compare the two changes.",
+      "explanation": "Eastgate fell from 30% to 23%, a drop of 7 points. Millrow fell from 28% to 26%, a drop of 2 points, without a new bus. The extra fall in Eastgate is 7 − 2 = 5 points. Counting only Eastgate's own drop gives 7, comparing the two districts in year 6 alone gives 3, and adding the two drops gives 9.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.crosstown_bus.q2",
+      "topic": "spatial_inequality",
+      "subtopic": "When residents change",
+      "needs_passage": true,
+      "prompt": "What best explains the extra fall in missed appointments among all residents of Eastgate by year 6?",
+      "options": {
+        "a": "A change across the region that reached both districts",
+        "b": "A change in which people lived in the district",
+        "c": "A change in the hours at which the hospital saw patients",
+        "d": "A shorter journey for people who had long lived there"
+      },
+      "key": "b",
+      "hint": "Compare the long-term residents of the two districts with each other.",
+      "explanation": "Long-term residents improved by 2 points in each district. Eastgate's larger overall fall coincided with turnover and higher-income arrivals. A change in who lived there fits the pattern best, but the data cannot separate arrivals, departures and changes in appointment use. Hours changed only in year 7.",
+      "sources": [
+        "os_soc_20_2"
+      ]
+    },
+    {
+      "id": "ps.p.crosstown_bus.q3",
+      "topic": "health_inequality",
+      "subtopic": "Finding the barrier to care",
+      "needs_passage": true,
+      "prompt": "Which barrier to keeping appointments do the results for long-term residents point to most strongly?",
+      "options": {
+        "a": "The value that residents put on their health",
+        "b": "The price of traveling to the hospital",
+        "c": "The length of the journey to the hospital",
+        "d": "The times at which appointments were offered"
+      },
+      "key": "d",
+      "hint": "Two things were changed during the study. After which one did long-term residents miss far fewer appointments?",
+      "explanation": "Distance often limits care, but long-term residents improved equally through year 6 despite Eastgate's much faster trip. After Millrow got evening appointments, its rate fell from 26% to 17%, while Eastgate's went from 28% to 27%. That points most strongly to scheduling. Most long-term residents of Eastgate called the bus cheap, but the study did not test a change in fares. If residents cared little about their health, new hours would not be expected to help so much.",
+      "sources": [
+        "os_psy_16_5"
+      ]
+    },
+    {
+      "id": "ps.p.crosstown_bus.q4",
+      "topic": "health_inequality",
+      "subtopic": "Testing who a service helps",
+      "needs_passage": true,
+      "prompt": "Which comparison would best test whether the bus helped long-term Eastgate residents without cars more than those with cars during its first year?",
+      "options": {
+        "a": "How much each group's rate of missed appointments changed from year 6 to year 7",
+        "b": "How each group's rate of missed appointments compared with the other's in year 4",
+        "c": "How much each group's rate of missed appointments changed from year 3 to year 4",
+        "d": "How each group's rate of missed appointments compared with the other's in year 3"
+      },
+      "key": "c",
+      "hint": "When did the bus start running, and how could the two groups already have differed?",
+      "explanation": "The bus opened at the start of year 4, so its first effects would appear as a change from year 3 to year 4. Comparing that change for residents without cars and with cars shows whether one group gained more. A comparison within a single year can't separate the effect of the bus from a difference that was already there. Years 6 and 7 both came well after the bus opened.",
+      "sources": [
+        "os_psy_16_5",
+        "os_psy_2_3"
+      ]
+    }
+  ]
+}

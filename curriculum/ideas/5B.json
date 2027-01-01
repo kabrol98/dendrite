@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "category": "5B",
+  "topics": {
+    "covalent_bonding": [
+      {
+        "id": "formal_charge",
+        "name": "Formal charge and octets",
+        "mix_up": "Forgets that each atom counts only half of its bonding electrons"
+      },
+      {
+        "id": "resonance",
+        "name": "Resonance",
+        "mix_up": "Thinks a molecule flips back and forth between its resonance forms"
+      },
+      {
+        "id": "polarity",
+        "name": "Polar bonds and polar molecules",
+        "mix_up": "Thinks a molecule with polar bonds must be polar"
+      },
+      {
+        "id": "sigma_pi",
+        "name": "Sigma and pi bonds",
+        "mix_up": "Thinks a double bond is two equal bonds"
+      },
+      {
+        "id": "hybridization",
+        "name": "Hybridization",
+        "mix_up": "Thinks every carbon with a double bond is sp²"
+      },
+      {
+        "id": "shape",
+        "name": "Shapes of molecules",
+        "mix_up": "Counts only the bonds and forgets the lone pairs"
+      }
+    ],
+    "stereochemistry": [
+      {
+        "id": "isomer_kinds",
+        "name": "Kinds of isomers",
+        "mix_up": "Thinks all stereoisomers are mirror images of each other"
+      },
+      {
+        "id": "meso_and_chiral",
+        "name": "Chirality centers and meso compounds",
+        "mix_up": "Thinks any molecule with chirality centers is chiral"
+      },
+      {
+        "id": "rotation",
+        "name": "Rotating polarized light",
+        "mix_up": "Thinks R always rotates light clockwise"
+      },
+      {
+        "id": "r_and_s",
+        "name": "Assigning R and S",
+        "mix_up": "Ranks groups by their size or mass, not atom by atom"
+      },
+      {
+        "id": "e_and_z",
+        "name": "Assigning E and Z",
+        "mix_up": "Treats E and Z as new names for trans and cis"
+      },
+      {
+        "id": "chairs",
+        "name": "Chairs and conformations",
+        "mix_up": "Thinks the trans isomer always has both groups equatorial"
+      }
+    ],
+    "intermolecular_forces": [
+      {
+        "id": "hydrogen_bonds",
+        "name": "Hydrogen bonds",
+        "mix_up": "Thinks any molecule with H and O can hydrogen-bond to itself"
+      },
+      {
+        "id": "dispersion",
+        "name": "Dispersion forces",
+        "mix_up": "Thinks boiling breaks covalent bonds, or that weak forces can't add up"
+      },
+      {
+        "id": "dipoles",
+        "name": "Dipole-dipole forces",
+        "mix_up": "Thinks polar bonds always give dipole-dipole forces"
+      },
+      {
+        "id": "liquid_properties",
+        "name": "Vapor pressure, viscosity, surface tension",
+        "mix_up": "Thinks a low vapor pressure means a low boiling point"
+      },
+      {
+        "id": "mixing",
+        "name": "What mixes with what",
+        "mix_up": "Thinks oil and water repel each other"
+      }
+    ]
+  },
+  "questions": {
+    "5b.q.charge_in_diazomethane": "covalent_bonding.formal_charge",
+    "5b.q.formate_bond_lengths": "covalent_bonding.resonance",
+    "5b.q.polar_bonds_nonpolar_molecule": "covalent_bonding.polarity",
+    "5b.q.counting_bonds_in_acrylonitrile": "covalent_bonding.sigma_pi",
+    "5b.q.locked_double_bond": "covalent_bonding.sigma_pi",
+    "5b.q.where_carbon_is_negative": "covalent_bonding.polarity",
+    "5b.q.carbons_of_ketene": "covalent_bonding.hybridization",
+    "5b.q.ammonia_takes_a_proton": "covalent_bonding.shape",
+    "5b.q.odd_electron_out": "covalent_bonding.formal_charge",
+    "5b.q.best_cyanate_form": "covalent_bonding.resonance",
+    "5b.q.stereoisomers_of_dibromopentane": "stereochemistry.meso_and_chiral",
+    "5b.q.unequal_mixture_rotation": "stereochemistry.rotation",
+    "5b.q.r_label_and_rotation": "stereochemistry.rotation",
+    "5b.q.one_center_changed": "stereochemistry.isomer_kinds",
+    "5b.q.trans_methyls_which_label": "stereochemistry.e_and_z",
+    "5b.q.one_bottle_or_two": "stereochemistry.isomer_kinds",
+    "5b.q.which_ring_is_chiral": "stereochemistry.meso_and_chiral",
+    "5b.q.rotation_in_a_long_tube": "stereochemistry.rotation",
+    "5b.q.oxygen_swapped_for_chlorine": "stereochemistry.r_and_s",
+    "5b.q.methyl_or_hydroxyl_axial": "stereochemistry.chairs",
+    "5b.q.two_amines_same_formula": "intermolecular_forces.hydrogen_bonds",
+    "5b.q.branched_or_straight_octane": "intermolecular_forces.dispersion",
+    "5b.q.heavier_but_less_polar": "intermolecular_forces.dispersion",
+    "5b.q.acetone_and_water": "intermolecular_forces.hydrogen_bonds",
+    "5b.q.glycerol_flows_slowly": "intermolecular_forces.liquid_properties",
+    "5b.q.two_vapor_pressures": "intermolecular_forces.liquid_properties",
+    "5b.q.two_boiling_points_one_formula": "intermolecular_forces.dipoles",
+    "5b.q.waxed_tube": "intermolecular_forces.liquid_properties",
+    "5b.q.hexane_floats_on_water": "intermolecular_forces.mixing",
+    "5b.q.decane_outboils_water": "intermolecular_forces.dispersion",
+    "5b.q.flat_nitrogen_in_an_amide": "covalent_bonding.hybridization",
+    "5b.q.four_bonds_two_shapes": "covalent_bonding.shape",
+    "5b.q.what_the_second_bond_adds": "covalent_bonding.sigma_pi",
+    "5b.q.borane_meets_an_amine": "covalent_bonding.formal_charge",
+    "5b.q.four_nitrogen_oxygen_bonds": "covalent_bonding.resonance",
+    "5b.q.bromine_two_atoms_away": "stereochemistry.e_and_z",
+    "5b.q.both_groups_equatorial": "stereochemistry.chairs",
+    "5b.q.two_swaps_on_a_model": "stereochemistry.r_and_s",
+    "5b.q.a_new_center_forms": "stereochemistry.isomer_kinds",
+    "5b.q.reading_plus_eighty": "stereochemistry.rotation",
+    "5b.q.straight_and_bent": "intermolecular_forces.dipoles",
+    "5b.q.stronger_bond_lower_boiling": "intermolecular_forces.hydrogen_bonds",
+    "5b.q.violet_vapor": "intermolecular_forces.dispersion",
+    "5b.q.longer_alcohols_in_water": "intermolecular_forces.mixing",
+    "5b.q.spray_that_will_not_stick": "intermolecular_forces.liquid_properties"
+  },
+  "cards": {
+    "5b.sigma_bond_name": "covalent_bonding.sigma_pi",
+    "5b.formal_charge_formula": "covalent_bonding.formal_charge",
+    "5b.best_lewis_structure": "covalent_bonding.formal_charge",
+    "5b.resonance_meaning": "covalent_bonding.resonance",
+    "5b.electronegativity_name": "covalent_bonding.polarity",
+    "5b.carbon_dioxide_nonpolar": "covalent_bonding.polarity",
+    "5b.tetrahedral_angle": "covalent_bonding.shape",
+    "5b.three_region_hybridization": "covalent_bonding.hybridization",
+    "5b.alkyne_hybridization": "covalent_bonding.hybridization",
+    "5b.ammonia_shape": "covalent_bonding.shape",
+    "5b.water_shape": "covalent_bonding.shape",
+    "5b.triple_bond_pi_count": "covalent_bonding.sigma_pi",
+    "5b.bond_order_trend": "covalent_bonding.sigma_pi",
+    "5b.double_bond_rotation": "covalent_bonding.sigma_pi",
+    "5b.different_connectivity_isomers": "stereochemistry.isomer_kinds",
+    "5b.non_mirror_stereoisomers": "stereochemistry.isomer_kinds",
+    "5b.enantiomer_properties": "stereochemistry.rotation",
+    "5b.achiral_with_stereocenters": "stereochemistry.meso_and_chiral",
+    "5b.chair_bulky_group": "stereochemistry.chairs",
+    "5b.butane_lowest_energy": "stereochemistry.chairs",
+    "5b.equal_enantiomer_mix": "stereochemistry.rotation",
+    "5b.clockwise_rotation_word": "stereochemistry.rotation",
+    "5b.priority_property": "stereochemistry.r_and_s",
+    "5b.clockwise_configuration": "stereochemistry.r_and_s",
+    "5b.alkene_same_side_letter": "stereochemistry.e_and_z",
+    "5b.universal_attraction": "intermolecular_forces.dispersion",
+    "5b.hydrogen_bond_donor_atoms": "intermolecular_forces.hydrogen_bonds",
+    "5b.force_strength_order": "intermolecular_forces.hydrogen_bonds",
+    "5b.size_and_boiling_point": "intermolecular_forces.dispersion"
+  }
+}

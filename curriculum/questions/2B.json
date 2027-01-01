@@ -102,6 +102,116 @@
       "id": "os_bio_22_5",
       "title": "Biology 2e, 22.5 Beneficial Prokaryotes",
       "url": "https://openstax.org/books/biology-2e/pages/22-5-beneficial-prokaryotes"
+    },
+    {
+      "id": "os_anat_10_2",
+      "title": "Anatomy and Physiology 2e, 10.2 Skeletal Muscle",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle"
+    },
+    {
+      "id": "wp_diffraction_limit",
+      "title": "Diffraction-limited system (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Diffraction-limited_system"
+    },
+    {
+      "id": "os_bio_3_5",
+      "title": "Biology 2e, 3.5 Nucleic Acids",
+      "url": "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids"
+    },
+    {
+      "id": "wp_basophilic",
+      "title": "Basophilic (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Basophilic"
+    },
+    {
+      "id": "wp_tem",
+      "title": "Transmission electron microscopy (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Transmission_electron_microscopy"
+    },
+    {
+      "id": "wp_mycoplasma",
+      "title": "Mycoplasma (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Mycoplasma"
+    },
+    {
+      "id": "os_bio_7_4",
+      "title": "Biology 2e, 7.4 Oxidative Phosphorylation",
+      "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"
+    },
+    {
+      "id": "wp_chromatophore",
+      "title": "Chromatophore (bacteria) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Chromatophore_(bacteria)"
+    },
+    {
+      "id": "wp_gram_stain",
+      "title": "Gram stain (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Gram_stain"
+    },
+    {
+      "id": "wp_capsule",
+      "title": "Bacterial capsule (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Bacterial_capsule"
+    },
+    {
+      "id": "wp_bacterial_growth",
+      "title": "Bacterial growth (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Bacterial_growth"
+    },
+    {
+      "id": "wp_viable_count",
+      "title": "Viable count (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Viable_count"
+    },
+    {
+      "id": "wp_persister",
+      "title": "Persister cells (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Persister_cells"
+    },
+    {
+      "id": "wp_transformation",
+      "title": "Transformation (genetics) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Transformation_(genetics)"
+    },
+    {
+      "id": "os_bio_16_5",
+      "title": "Biology 2e, 16.5 Eukaryotic Post-transcriptional Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-5-eukaryotic-post-transcriptional-gene-regulation"
+    },
+    {
+      "id": "os_bio_13_2",
+      "title": "Biology 2e, 13.2 Chromosomal Basis of Inherited Disorders",
+      "url": "https://openstax.org/books/biology-2e/pages/13-2-chromosomal-basis-of-inherited-disorders"
+    },
+    {
+      "id": "wp_transposon",
+      "title": "Transposable element (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Transposable_element"
+    },
+    {
+      "id": "os_bio_20_3",
+      "title": "Biology 2e, 20.3 Perspectives on the Phylogenetic Tree",
+      "url": "https://openstax.org/books/biology-2e/pages/20-3-perspectives-on-the-phylogenetic-tree"
+    },
+    {
+      "id": "wp_phenotype_mixing",
+      "title": "Phenotype mixing (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Phenotype_mixing"
+    },
+    {
+      "id": "os_bio_16_2",
+      "title": "Biology 2e, 16.2 Prokaryotic Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-2-prokaryotic-gene-regulation"
+    },
+    {
+      "id": "wp_lambda",
+      "title": "Lambda phage (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Lambda_phage"
+    },
+    {
+      "id": "wp_antigenic_shift",
+      "title": "Antigenic shift (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Antigenic_shift"
     }
   ],
   "questions": [
@@ -1000,6 +1110,485 @@
       "sources": [
         "os_bio_21_2",
         "os_bio_21_3"
+      ]
+    },
+    {
+      "id": "2b.q.three_hundred_nuclei",
+      "topic": "cell_theory",
+      "subtopic": "Cells come from cells",
+      "prompt": "A muscle fiber is one very long cell with about 300 nuclei, and it never divides. It formed as about 300 small cells joined together, some of them before birth and some later. A student says that it breaks the rule that new cells come from existing cells. What is the best reply?",
+      "options": {
+        "a": "It fits the rule, because it came from cells that already existed",
+        "b": "It breaks the rule, because no cell divided to form it",
+        "c": "It breaks the rule, because a cell can have only one nucleus",
+        "d": "It fits the rule, because a muscle fiber isn’t really a cell"
+      },
+      "key": "a",
+      "hint": "Read the rule word by word. Does it say how the new cell has to come from the old ones?",
+      "explanation": "The rule says that new cells come from existing cells, and every part of the fiber came from cells that were already there. Division is the usual way to get a new cell, but joining also starts from living cells. The rule would be broken only if a cell formed from material that wasn’t a cell. Nothing in the cell theory limits a cell to one nucleus.",
+      "sources": [
+        "os_bio_4_1",
+        "os_anat_10_2"
+      ]
+    },
+    {
+      "id": "2b.q.thinner_than_the_limit",
+      "topic": "cell_theory",
+      "subtopic": "Magnification and resolution",
+      "prompt": "A light microscope can separate points that are 200 nm apart. A bacterium’s flagellum is only 20 nm thick. When one flagellum is labeled along its length with a glowing dye, it shows up in this microscope as a thin, bright line. How wide will the line look, and why?",
+      "options": {
+        "a": "About 20 nm, because a bright object is always seen at its true size",
+        "b": "About 2,000 nm, because the dye makes the flagellum swell",
+        "c": "About 20 nm, because the dye improves the resolution",
+        "d": "About 200 nm, because light from a tiny source spreads out"
+      },
+      "key": "d",
+      "hint": "Seeing that something is there isn’t the same as seeing its true size. What does a lens do to light from a very small point?",
+      "explanation": "The limit of 200 nm is about telling two nearby points apart. A single bright object can be detected even if it is much smaller, as long as enough light reaches the eye. But its light spreads into a blur about as wide as the limit, so the line looks roughly 200 nm wide. Two glowing flagella 50 nm apart would look like one line. The dye adds brightness, not resolution.",
+      "sources": [
+        "os_bio_4_1",
+        "wp_diffraction_limit"
+      ]
+    },
+    {
+      "id": "2b.q.pale_after_an_enzyme",
+      "topic": "cell_theory",
+      "subtopic": "Staining cells",
+      "prompt": "A dye sticks to both DNA and RNA. In dyed cells, the nucleus and the cytoplasm are both dark. Other cells are first treated with an enzyme that destroys only RNA. After dyeing, their cytoplasm is pale, but their nucleus is still fairly dark. What made the cytoplasm dark in the first cells?",
+      "options": {
+        "a": "Mostly the lipid in membranes",
+        "b": "Mostly the protein in ribosomes",
+        "c": "Mostly DNA that had left the nucleus",
+        "d": "Mostly the RNA in ribosomes"
+      },
+      "key": "d",
+      "hint": "What did the enzyme take away from the cytoplasm? Then ask which part of a cell is rich in that.",
+      "explanation": "The cytoplasm lost its color when RNA was destroyed, so the dye there had been on RNA. Most of a cell’s RNA is in its ribosomes, which are mainly in the cytoplasm. DNA would have kept its dye, as it did in the nucleus. The enzyme doesn’t touch protein or lipid, and the dye doesn’t stick to them, so neither explains the change.",
+      "sources": [
+        "os_bio_4_1",
+        "os_bio_3_5",
+        "wp_basophilic"
+      ]
+    },
+    {
+      "id": "2b.q.enlarged_on_a_screen",
+      "topic": "cell_theory",
+      "subtopic": "Magnification and size",
+      "prompt": "A printed micrograph is marked “2,000×”. It has a scale bar 20 mm long, labeled 10 µm. The print is shown on a large screen, where the scale bar is now 50 mm long. On the screen, a nucleus is 25 mm wide. How wide is the nucleus really?",
+      "options": {
+        "a": "2 µm",
+        "b": "5 µm",
+        "c": "12.5 µm",
+        "d": "25 µm"
+      },
+      "key": "b",
+      "hint": "The whole picture was enlarged. Which still gives the true scale afterward: a printed number of times, or a length drawn in the picture?",
+      "explanation": "On the screen, 50 mm stands for 10 µm, so 25 mm stands for 5 µm. The scale bar grew with the picture, so it still tells the truth. The label doesn’t: the screen image is enlarged 50 mm ÷ 10 µm = 5,000 times. Dividing 25 mm by 2,000 gives 12.5 µm, which is too large because it ignores the second enlargement.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
+    {
+      "id": "2b.q.circles_and_rods",
+      "topic": "cell_theory",
+      "subtopic": "Choosing a microscope",
+      "prompt": "In very thin slices of one cell, seen with a transmission electron microscope, some mitochondria look like circles and others like long rods. When many slices in a row are combined into a 3D model, all of the mitochondria turn out to be long tubes. Why did some look like circles?",
+      "options": {
+        "a": "The slice had turned some tubes into round mitochondria",
+        "b": "The microscope couldn’t resolve the ends of some tubes",
+        "c": "The slice had cut across some tubes and along others",
+        "d": "The microscope showed the outer surface of some tubes"
+      },
+      "key": "c",
+      "hint": "Imagine cutting a pile of cooked spaghetti with one straight cut. What shapes would you see on the cut face?",
+      "explanation": "A thin slice shows only what lies in one plane. A tube cut straight across looks like a circle, and a tube cut along its length looks like a rod. So one flat image can’t give an object’s full shape. This microscope sends electrons through the slice and doesn’t show the cell’s surface. The ends aren’t too small to see, since whole mitochondria are easily resolved.",
+      "sources": [
+        "os_bio_4_1",
+        "wp_tem"
+      ]
+    },
+    {
+      "id": "2b.q.born_without_a_wall",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Cell walls",
+      "prompt": "A group of bacteria has no cell wall at any time in its life. Compared with typical bacteria, what would you expect of these cells?",
+      "options": {
+        "a": "They resist drugs that block wall building, and survive well in fresh water",
+        "b": "They are killed by drugs that block wall building, and burst easily in fresh water",
+        "c": "They resist drugs that block wall building, and burst easily in fresh water",
+        "d": "They are killed by drugs that block wall building, and survive well in fresh water"
+      },
+      "key": "c",
+      "hint": "Take the two parts one at a time. What does the drug need to act on, and what does a wall do when water flows in?",
+      "explanation": "A drug that blocks wall building has nothing to act on here, so it doesn’t harm these cells. But they also lack what keeps other bacteria from bursting when water enters. They do best in surroundings with about as much dissolved material as their own cytoplasm, such as an animal’s body. Losing the wall protects them from one danger and exposes them to another.",
+      "sources": [
+        "os_bio_22_2",
+        "wp_mycoplasma"
+      ]
+    },
+    {
+      "id": "2b.q.brick_or_cube",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Cell size",
+      "prompt": "Two box-shaped cells each have a volume of 8 µm³. Cell 1 is a cube that measures 2 × 2 × 2 µm. Cell 2 is long and thin and measures 1 × 1 × 8 µm. Which cell can take in nutrients faster through its membrane, if all else is equal?",
+      "options": {
+        "a": "Cell 2, because its surface is 34 µm² and cell 1’s is 24 µm²",
+        "b": "Cell 1, because its center is farther from its surface",
+        "c": "Neither, because cells of equal volume have equal surfaces",
+        "d": "Cell 1, because its surface is 34 µm² and cell 2’s is 24 µm²"
+      },
+      "key": "a",
+      "hint": "Work out the area of all six faces of each box. Does the same volume have to mean the same surface?",
+      "explanation": "The cube has 6 faces of 4 µm², which makes 24 µm². The long cell has 4 sides of 8 µm² and 2 ends of 1 µm², which makes 34 µm². It has more membrane for the same volume, so nutrients can enter faster. Getting larger isn’t the only thing that changes the ratio of surface to volume. Shape matters as well, and a long, thin shape helps.",
+      "sources": [
+        "os_bio_4_2"
+      ]
+    },
+    {
+      "id": "2b.q.folds_in_dim_light",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Life without organelles",
+      "prompt": "A bacterium uses light to make ATP. It has no chloroplasts. Its plasma membrane folds inward in many places, and cells kept in dim light have far more of these folds than cells in bright light. What do the extra folds most likely do?",
+      "options": {
+        "a": "They let the cell build chloroplasts when it is dark",
+        "b": "They make the cell wall thicker and stronger",
+        "c": "They hold more of the proteins that capture light",
+        "d": "They keep the chromosome away from the light"
+      },
+      "key": "c",
+      "hint": "What does folding do to the amount of membrane in a cell? Ask why that would matter most when there is little light.",
+      "explanation": "Capturing light needs proteins set in a membrane. In this cell they are in the plasma membrane and its folds, so more folds make room for more of them. That helps most when light is scarce. A cell without chloroplasts can still do this work, because it has the molecules for it. Bacteria don’t build chloroplasts, and a wall isn’t made of membrane.",
+      "sources": [
+        "os_bio_22_2",
+        "os_bio_7_4",
+        "wp_chromatophore"
+      ]
+    },
+    {
+      "id": "2b.q.old_cells_stain_pink",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Gram-positive and Gram-negative",
+      "prompt": "In the Gram stain, a purple dye enters all of the cells. An alcohol wash then removes it from cells with a thin wall, which are stained pink afterward. A pure culture of one Gram-positive species is all purple on day 1. On day 5, many cells are pink. No other species is present. What is the best explanation?",
+      "options": {
+        "a": "The old cells had changed into a different, Gram-negative species",
+        "b": "The walls of many old cells had broken down and let the dye wash out",
+        "c": "The walls of many old cells had grown thicker and trapped the pink dye",
+        "d": "The old cells had gained an outer membrane that kept the purple dye out"
+      },
+      "key": "b",
+      "hint": "What does the color depend on directly: the species, or something about each cell’s wall?",
+      "explanation": "A cell stays purple because its thick, whole wall holds the dye during the wash. In an old culture, many cells are dying and their walls are damaged, so the dye washes out and the cells look pink. The test shows the state of the wall, and it points to the type of bacterium only when the cells are healthy. This is why fresh cultures are used. One species doesn’t become another in four days.",
+      "sources": [
+        "os_bio_22_2",
+        "wp_gram_stain"
+      ]
+    },
+    {
+      "id": "2b.q.right_antibody_wrong_coat",
+      "topic": "prokaryotic_cells",
+      "subtopic": "Capsules",
+      "prompt": "Two strains of one bacterium have the same cell wall but capsules made of different sugars. Both strains kill unvaccinated mice. Mice given a vaccine made from the capsule of strain 1 survive infection with strain 1 but die from strain 2. A mutant of strain 2 that has no capsule kills neither vaccinated nor unvaccinated mice. What do these results show?",
+      "options": {
+        "a": "The vaccine protects against strain 1 only, and capsule 2 helps strain 2 kill",
+        "b": "The vaccine protects against both strains, but strain 2 has a stronger wall",
+        "c": "The vaccine acts inside the bacteria, and capsule 2 is too thin to stop it",
+        "d": "The vaccine acts on the cell wall, which only strain 1 has"
+      },
+      "key": "a",
+      "hint": "Compare vaccinated and unvaccinated mice for each strain. Then ask what changes when strain 2 loses its capsule.",
+      "explanation": "Strain 1 kills unvaccinated mice but not vaccinated ones, so the vaccine protects against it. Vaccinated mice still die from strain 2. The two strains differ in the sugars of their capsules, so protection seems to depend on the kind of capsule. Strain 2 without its capsule no longer kills, so the capsule helps it cause deadly disease. The walls are the same, so the wall can’t explain the results. The likely reason is that antibodies to capsule 1 fit capsule 2 poorly, but this test didn’t measure binding.",
+      "sources": [
+        "os_bio_22_2",
+        "wp_capsule"
+      ]
+    },
+    {
+      "id": "2b.q.same_broth_different_start",
+      "topic": "bacterial_growth",
+      "subtopic": "Growth phases",
+      "prompt": "Bacteria are moved into fresh broth of the kind they were already growing in. Flask 1 gets cells from a culture that was doubling steadily. Flask 2 gets the same number of living cells from a culture that had stopped growing two days before. What should happen first?",
+      "options": {
+        "a": "Flask 1 starts doubling almost at once, and flask 2 starts after a delay",
+        "b": "Flask 2 starts doubling almost at once, and flask 1 starts after a delay",
+        "c": "Both start doubling almost at once, because the broth is the same",
+        "d": "Both start after the same delay, because every new flask has one"
+      },
+      "key": "a",
+      "hint": "What do cells have to do before they can divide in new broth? Which of these cells have already done it?",
+      "explanation": "During the lag phase, cells build the ribosomes and enzymes that they need for growth. Cells taken from steady growth already have them, and the broth is the same, so they hardly pause. Cells from the old culture had cut back on this machinery and must rebuild it. A lag isn’t caused by the new flask itself. Its length depends on how ready the cells are for their new surroundings.",
+      "sources": [
+        "os_bio_10_5",
+        "wp_bacterial_growth"
+      ]
+    },
+    {
+      "id": "2b.q.two_ways_to_count",
+      "topic": "bacterial_growth",
+      "subtopic": "Growth phases",
+      "prompt": "An old culture is counted in two ways. Under a microscope, the number of cells stays at 1 billion per mL from day 3 to day 8. Samples are also spread on plates so thinly that each colony grows from a single cell. The number of cells that form colonies falls from 1 billion to 10 million per mL. What do the two counts show?",
+      "options": {
+        "a": "Cells are bursting, so they can be seen but can no longer be counted",
+        "b": "Most cells can no longer form colonies, but they still show under the microscope",
+        "c": "Cells are dying and being replaced at equal rates, so both counts are right",
+        "d": "Most cells are dividing, but the new cells are too small to form colonies"
+      },
+      "key": "b",
+      "hint": "What must a cell be able to do to be counted on a plate? Is that also needed under a microscope?",
+      "explanation": "A colony forms only if a cell can keep dividing on the plate. A microscope count includes every whole cell, whether or not it can divide. On day 8, only 10 million of the 1 billion cells, or 1%, still form colonies. Many of the others are probably dead, though some could be alive but unable to grow on these plates. If each lost cell were replaced by a new one that could divide, the plate count would stay level too. Bursting by itself would lower the microscope count.",
+      "sources": [
+        "os_bio_10_5",
+        "wp_bacterial_growth",
+        "wp_viable_count"
+      ]
+    },
+    {
+      "id": "2b.q.survivors_still_sensitive",
+      "topic": "bacterial_growth",
+      "subtopic": "Surviving antibiotics",
+      "prompt": "An antibiotic kills all but 1 in 100,000 cells of a culture. The survivors are grown in fresh broth without the drug. When the drug is added to this new culture, it again kills all but about 1 in 100,000. What best describes the cells that survived the first time?",
+      "options": {
+        "a": "They had become resistant by meeting the drug, and passed this on",
+        "b": "They had lived through the drug without passing on resistance",
+        "c": "They were mutants that passed on a gene for resistance",
+        "d": "They had taken in resistance genes from dead cells, and passed them on"
+      },
+      "key": "b",
+      "hint": "Compare the share of cells that lived through each test. What does that say about the descendants of the first survivors?",
+      "explanation": "If the survivors had passed on resistance, most of their descendants would have lived through the second dose. Instead, the same tiny share survived, so what saved the first survivors wasn’t inherited. One likely reason is a temporary resting state, because many drugs act best on growing cells. Such cells can later grow into a culture that is as sensitive as before. This test doesn’t show what state they were in. It does show that surviving a drug once isn’t proof of resistance.",
+      "sources": [
+        "os_bio_22_4",
+        "wp_persister"
+      ]
+    },
+    {
+      "id": "2b.q.left_out_then_chilled",
+      "topic": "bacterial_growth",
+      "subtopic": "Binary fission",
+      "prompt": "A dish of food holds 1,000 bacteria. At room temperature, they double every 30 minutes. In the fridge, they double every 5 hours. The food is left out for 3 hours and then kept in the fridge for 10 hours. If there is no lag and no cells die, about how many bacteria are there at the end?",
+      "options": {
+        "a": "8,000",
+        "b": "68,000",
+        "c": "256,000",
+        "d": "1,024,000"
+      },
+      "key": "c",
+      "hint": "Find the number of doublings in each place. The bacteria in the fridge start from the number left by the first stage.",
+      "explanation": "Three hours outside gives 6 doublings, and 2⁶ = 64, so there are 64,000 cells. Ten hours in the fridge gives 2 more doublings, and 2² = 4, so there are 64,000 × 4 = 256,000. Adding 64 and 4 gives 68,000, but each stage multiplies what the last one left. The fridge slows the cells without stopping them or removing those already there.",
+      "sources": [
+        "os_bio_10_5",
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "2b.q.shaken_and_sealed",
+      "topic": "bacterial_growth",
+      "subtopic": "Oxygen and growth",
+      "prompt": "A bacterium can live with or without oxygen. Equal numbers are put in two flasks with the same small amount of sugar, their only food. Flask 1 is shaken in air. Flask 2 is sealed without oxygen, and the cells ferment. Growth stops in both when the sugar is gone, but flask 1 ends with several times as many cells. Why?",
+      "options": {
+        "a": "Each cell in flask 2 needs more ATP to copy its DNA",
+        "b": "Oxygen gave the cells in flask 1 a second source of carbon",
+        "c": "Flask 2 lost most of its sugar before the cells could take it in",
+        "d": "Each sugar molecule gives more ATP when oxygen is used"
+      },
+      "key": "d",
+      "hint": "Both flasks used the same amount of sugar. What could be different about what the cells got from it?",
+      "explanation": "With oxygen, electrons from the sugar pass along the transport chain, and the cell makes many ATP from each molecule. Fermentation makes only a few, because much of the sugar’s energy stays in the waste products. Building a cell takes about the same energy in either case, so the same sugar supports more cells in flask 1. Oxygen accepts electrons. It doesn’t supply carbon.",
+      "sources": [
+        "os_bio_7_4",
+        "os_bio_7_5"
+      ]
+    },
+    {
+      "id": "2b.q.dna_that_finds_no_match",
+      "topic": "bacterial_genetics",
+      "subtopic": "Transformation",
+      "prompt": "Bacteria that can’t make an amino acid are mixed with short, linear DNA pieces carrying a working gene for it. Pieces from a close relative let some cells make the amino acid for good. Equal amounts of DNA from a distant species enter the cells just as well, and its gene would work there, but no cell is changed for good. What is the best explanation?",
+      "options": {
+        "a": "The distant DNA is written in a genetic code that the cells can’t read",
+        "b": "The distant DNA has to be carried by a phage before it can be used",
+        "c": "The distant DNA can’t pass through the wall and membrane of the cells",
+        "d": "The distant DNA is too different to recombine with the chromosome"
+      },
+      "key": "d",
+      "hint": "A short, linear piece isn’t copied by itself. What has to happen to it before it is inherited, and what does that need?",
+      "explanation": "A short, linear piece is lost unless it becomes part of the chromosome. It usually gets in by recombination, which swaps stretches of DNA with similar sequences. DNA from a close relative matches well enough, while DNA from a distant species mostly doesn’t. The facts given rule out the other answers: the distant DNA did enter, and its gene would have worked. Getting into a cell isn’t the same as being kept.",
+      "sources": [
+        "os_bio_22_2",
+        "wp_transformation"
+      ]
+    },
+    {
+      "id": "2b.q.treated_early_or_late",
+      "topic": "bacterial_genetics",
+      "subtopic": "Mutation and selection",
+      "prompt": "In a certain species, about 1 cell in 100 million is resistant to a drug because of a chance mutation. Patient 1 is treated when the infection has reached 1 million cells. Patient 2 is treated when it has reached 10 billion cells. Before the drug is given, about how many resistant cells should each patient have?",
+      "options": {
+        "a": "Both none, because neither has met the drug",
+        "b": "Patient 1 about 100, and patient 2 probably none",
+        "c": "Patient 1 probably none, and patient 2 about 100",
+        "d": "Patient 1 about 1, and patient 2 about 100"
+      },
+      "key": "c",
+      "hint": "Multiply the number of cells by the chance for each cell. What does an answer much smaller than one mean?",
+      "explanation": "For patient 1, 1 million ÷ 100 million = 0.01 resistant cells on average, so the chance of even one is about 1% at most. For patient 2, 10 billion ÷ 100 million = 100 resistant cells on average, ready to multiply when the others die. These mutations arise by chance before the drug is used. The drug then selects the cells that have them. So a large infection is more likely to hold resistant cells from the start.",
+      "sources": [
+        "os_bio_22_4",
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "2b.q.price_of_resistance",
+      "topic": "bacterial_genetics",
+      "subtopic": "Mutation and selection",
+      "prompt": "A mutation makes a bacterium resistant to a drug but slows its growth. Resistant cells double every 40 minutes, and sensitive cells double every 30 minutes. Equal numbers of both are mixed in broth without the drug. If both grow steadily for 12 hours, how many sensitive cells will there be for each resistant one?",
+      "options": {
+        "a": "2",
+        "b": "6",
+        "c": "24",
+        "d": "64"
+      },
+      "key": "d",
+      "hint": "Count the doublings for each kind in the same time. What does each extra doubling do to the ratio?",
+      "explanation": "In 720 minutes, sensitive cells double 720 ÷ 30 = 24 times and resistant cells 720 ÷ 40 = 18 times. The sensitive cells gain 6 extra doublings, and each one doubles the ratio, so it reaches 2⁶ = 64. Six is the number of extra doublings, not the ratio. A mutation that helps when the drug is there can be a handicap when it isn’t.",
+      "sources": [
+        "os_bio_22_2",
+        "os_bio_10_5"
+      ]
+    },
+    {
+      "id": "2b.q.gene_that_grew_longer",
+      "topic": "bacterial_genetics",
+      "subtopic": "Transposons",
+      "prompt": "A bacterium loses the ability to use a sugar. Its gene for the sugar enzyme still has every one of its original bases, but it is now 1,300 bases longer in the middle. A few of its descendants can use the sugar again, and in them the gene is back to its first length. What most likely happened to the gene?",
+      "options": {
+        "a": "A transposon moved into it and later moved out again",
+        "b": "A plasmid replaced it and was later lost from the cell",
+        "c": "A point mutation changed it and was later reversed",
+        "d": "A phage killed the cell and was later removed from it"
+      },
+      "key": "a",
+      "hint": "Something of a fixed length was added to the gene and later left it. What kind of DNA can do that?",
+      "explanation": "A transposon is a stretch of DNA that can move from place to place. When one lands inside a gene, it splits the coding sequence, and the enzyme isn’t made properly. If it leaves cleanly, the gene works again. A point mutation swaps a single base and wouldn’t make the gene 1,300 bases longer. The original bases were all still there, so the gene hadn’t been replaced.",
+      "sources": [
+        "os_bio_16_5",
+        "os_bio_13_2",
+        "wp_transposon"
+      ]
+    },
+    {
+      "id": "2b.q.same_ends_everywhere",
+      "topic": "bacterial_genetics",
+      "subtopic": "Transposons",
+      "prompt": "The same resistance gene is found in three unrelated bacteria. In one it is on the chromosome, and in the others it is on two different plasmids. In all three, the gene has the same 800 bases on either side of it. Beyond these stretches, the DNA is different in each. What best explains the pattern?",
+      "options": {
+        "a": "The gene arose by separate mutations in each of the three",
+        "b": "The gene and its two flanking stretches moved as one unit",
+        "c": "The gene was carried into all three by the same plasmid",
+        "d": "The gene was passed down from the ancestor of all three"
+      },
+      "key": "b",
+      "hint": "Mark where the matching DNA starts and stops. What does a sharp edge between “same” and “different” tell you?",
+      "explanation": "The match covers the gene and the stretches beside it, and then it stops. This suggests that the whole block moved together into different places, as a transposon does. If one plasmid had simply been passed to all three, the DNA farther out should match as well. Separate mutations are very unlikely to give identical sequences of this length, and a gene inherited from a shared ancestor would usually sit in similar surroundings. The data don’t show how the block got into each cell.",
+      "sources": [
+        "os_bio_13_2",
+        "os_bio_20_3",
+        "wp_transposon"
+      ]
+    },
+    {
+      "id": "2b.q.borrowed_coat",
+      "topic": "viruses",
+      "subtopic": "Virus structure",
+      "prompt": "Phage A infects only bacterium 1, and phage B infects only bacterium 2. In the lab, the genome of phage A is packed into a coat from phage B. The mixed particle is added to bacterium 2, and the phage genome works normally in both bacteria. What happens?",
+      "options": {
+        "a": "It infects bacterium 2, and the new phages can infect only bacterium 2",
+        "b": "It infects bacterium 2, and the new phages can infect both bacteria",
+        "c": "It infects bacterium 2, and the new phages can infect only bacterium 1",
+        "d": "It can’t infect bacterium 2, because the genome comes from phage A"
+      },
+      "key": "c",
+      "hint": "One part of the particle decides which cell it enters. Which part decides what the next generation looks like?",
+      "explanation": "The coat attaches to the cell, and this coat is B’s, so the particle gets into bacterium 2. Inside, the genome gives the instructions, and it is A’s. So the new phages have A’s genome in A’s coat, and they can attach only to bacterium 1. The borrowed coat works just once, because nothing in the particle codes for it.",
+      "sources": [
+        "os_bio_21_1",
+        "os_bio_21_2",
+        "wp_phenotype_mixing"
+      ]
+    },
+    {
+      "id": "2b.q.guarded_by_a_guest",
+      "topic": "viruses",
+      "subtopic": "Phage life cycles",
+      "prompt": "Bacteria that carry the DNA of phage P in their chromosome aren’t harmed when more phage P is added. The new phages attach and inject their DNA, but it stays inactive. Bacteria of the same strain without the phage DNA burst. What most likely protects the first group?",
+      "options": {
+        "a": "The resident phage DNA makes the chromosome impossible to copy",
+        "b": "A protein from the resident phage DNA turns off the newcomer’s genes",
+        "c": "A protein from the resident phage DNA removes the cell’s receptors",
+        "d": "The resident phage DNA leaves no room for more DNA in the cell"
+      },
+      "key": "b",
+      "hint": "The new DNA does get in. What keeps the resident phage quiet, and could the same thing act on a newcomer?",
+      "explanation": "Phage DNA stays quiet in the chromosome because one of its genes makes a repressor, which keeps the genes for new phages turned off. This protein moves freely in the cell, so it binds to matching sites on incoming DNA of the same phage as well. Removed receptors can’t be the reason, because the new phages attached and injected their DNA. A chromosome that couldn’t be copied would harm the cells, and they aren’t harmed.",
+      "sources": [
+        "os_bio_21_2",
+        "os_bio_16_2",
+        "wp_lambda"
+      ]
+    },
+    {
+      "id": "2b.q.drug_on_the_rna_copier",
+      "topic": "viruses",
+      "subtopic": "RNA viruses",
+      "prompt": "A virus has a single-stranded RNA genome that works as mRNA, and it never uses DNA. A drug blocks only the viral enzyme that copies RNA. Cells are given the drug first, and then the virus. What should be found in the cells?",
+      "options": {
+        "a": "Viral proteins made from the genomes that entered, but no new genomes",
+        "b": "New viral genomes, but no viral proteins made from any of them",
+        "c": "Viral DNA copied from the genomes that entered, but no new proteins",
+        "d": "No viral proteins and no viral genomes, because the virus can’t enter"
+      },
+      "key": "a",
+      "hint": "Go through the steps in order. Which step comes first for this kind of genome, and which enzyme or machine does it?",
+      "explanation": "This genome can be read as mRNA, so the cell’s ribosomes translate it as soon as it is free in the cell. That step doesn’t need the blocked enzyme. In fact, the enzyme itself is one of the proteins made. The next step, copying the RNA, does need it, so no new genomes appear. The drug doesn’t affect entry, and this virus has no DNA stage.",
+      "sources": [
+        "os_bio_21_1"
+      ]
+    },
+    {
+      "id": "2b.q.viral_dna_left_loose",
+      "topic": "viruses",
+      "subtopic": "Retroviruses",
+      "prompt": "Cells are given an experimental drug and then exposed to a retrovirus. A day later, they contain complete double-stranded viral DNA, but none of it is joined to their chromosomes. Hardly any new viral RNA is being made. Which step does the drug most likely block?",
+      "options": {
+        "a": "Copying viral RNA into DNA",
+        "b": "Cutting viral proteins to their final size",
+        "c": "Attaching the virus to the cell surface",
+        "d": "Inserting viral DNA into a chromosome"
+      },
+      "key": "d",
+      "hint": "List the steps of a retrovirus infection in order. Which is the last one that worked?",
+      "explanation": "The virus got in, and its RNA was copied into DNA, so attachment and reverse transcription both worked. The next step is joining this DNA to a chromosome, and that didn’t happen. Without it, the cell makes little viral RNA, so later steps hardly begin. A drug that blocks the cutting of viral proteins acts near the end, after the DNA has been inserted.",
+      "sources": [
+        "os_bio_21_1",
+        "os_bio_21_3"
+      ]
+    },
+    {
+      "id": "2b.q.small_steps_or_a_swap",
+      "topic": "viruses",
+      "subtopic": "How viruses change",
+      "prompt": "A flu virus has a genome of separate RNA segments. Two new strains are compared with last year’s. In strain 1, the main surface protein differs at 5 of its 560 or so amino acids. In strain 2, this protein differs at more than 200 and closely matches one from a bird virus, but most of the other proteins match last year’s. How did the two strains most likely arise?",
+      "options": {
+        "a": "Both by mutations, but strain 2 had many more of them in one year",
+        "b": "Both by swapping segments, but strain 1 swapped a much shorter one",
+        "c": "Strain 1 by swapping a segment with a bird virus, and strain 2 by mutations",
+        "d": "Strain 1 by mutations, and strain 2 by swapping a segment with a bird virus"
+      },
+      "key": "d",
+      "hint": "Look at the whole genome of each strain. Which pattern would copying errors make, and which would a mixed infection make?",
+      "explanation": "Copying errors change a few positions at a time, which fits strain 1. In strain 2, one whole protein is replaced by a bird version while the rest is nearly unchanged. That fits a cell infected by both viruses, where a new virus picked up one segment from the bird strain. Hundreds of separate mutations in one gene would be very unlikely to end up matching a bird virus.",
+      "sources": [
+        "os_bio_21_3",
+        "wp_antigenic_shift"
       ]
     }
   ]

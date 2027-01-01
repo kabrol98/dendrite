@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.cohesin_in_aging_oocytes",
+  "section": "BB",
+  "title": "A chromosome protein in aging mouse oocytes",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_27_2",
+      "title": "Anatomy and Physiology 2e, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+    },
+    {
+      "id": "os_bio_11_1",
+      "title": "Biology 2e, 11.1 The Process of Meiosis",
+      "url": "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+    },
+    {
+      "id": "os_bio_13_2",
+      "title": "Biology 2e, 13.2 Chromosomal Basis of Inherited Disorders",
+      "url": "https://openstax.org/books/biology-2e/pages/13-2-chromosomal-basis-of-inherited-disorders"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Eggs from older female mammals more often have the wrong number of chromosomes. Researchers asked whether a newly found protein, C, is involved. Protein C sits along the chromosomes of mouse oocytes. These cells copy their DNA before birth and then pause in meiosis I until shortly before ovulation. In mice this pause can last for more than a year, and it is unclear how the chromosomes are kept in good order during that time."
+    },
+    {
+      "kind": "text",
+      "text": "Oocytes were collected from mice of five ages. The researchers measured the protein C left on the chromosomes, and they counted the eggs that had an abnormal number of chromatids after meiosis I (Figure 1)."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Protein C on oocyte chromosomes, as a percentage of its level at 3 months, and abnormal eggs",
+      "style": "line",
+      "x": {
+        "label": "Age",
+        "unit": "months",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Percentage",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Protein C left",
+          "points": [
+            {
+              "x": 3,
+              "y": 100
+            },
+            {
+              "x": 6,
+              "y": 80
+            },
+            {
+              "x": 9,
+              "y": 55
+            },
+            {
+              "x": 12,
+              "y": 30
+            },
+            {
+              "x": 15,
+              "y": 15
+            }
+          ]
+        },
+        {
+          "name": "Abnormal eggs",
+          "points": [
+            {
+              "x": 3,
+              "y": 5
+            },
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 9,
+              "y": 10
+            },
+            {
+              "x": 12,
+              "y": 25
+            },
+            {
+              "x": 15,
+              "y": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a second experiment, oocytes from 3-month-old mice were injected with an enzyme that cuts protein C. Microscopy confirmed that 30% of it was left on the chromosomes. After meiosis I, 12 of 200 of these eggs were abnormal. Among oocytes of the same age injected with an inactive form of the enzyme, 10 of 200 were."
+    },
+    {
+      "kind": "text",
+      "text": "In a third experiment, the gene for protein C was switched off in half of a group of oocytes at 3 months of age. The treated and untreated oocytes began with equal amounts of the protein, and separate tests showed that they lost old protein C at the same rate. At 6 months, the treated oocytes had 30% as much protein C as untreated ones of the same age."
+    },
+    {
+      "kind": "text",
+      "text": "The abnormal eggs from 15-month-old mice were examined more closely. In most of them, the egg had one chromatid too many or too few. In only a few had it gained or lost a pair of sister chromatids that were still joined. The same pattern had been seen in a smaller sample from 12-month-old mice."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.cohesin_in_aging_oocytes.q1",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Testing a cause",
+      "needs_passage": true,
+      "prompt": "What does the second experiment suggest about the trends in Figure 1?",
+      "options": {
+        "a": "The errors seen at 12 months cause the loss of protein C seen at that age",
+        "b": "Oocytes at 12 months have an enzyme that cuts protein C from chromosomes",
+        "c": "Losing protein C to the 12-month level is not enough to cause the 12-month error rate",
+        "d": "Losing protein C to the 12-month level is enough to cause the 12-month error rate"
+      },
+      "key": "c",
+      "hint": "Compare the error rate in the injected eggs with the rate in Figure 1 at the same level of protein C.",
+      "explanation": "With 30% of protein C left, young oocytes gave 12 abnormal eggs in 200, or 6%, close to the 5% in the control. At 12 months, the same level goes with 25%. So the loss of this protein alone is not enough here, even though the two change together with age. That need not hold for other proteins. In real oocytes, loss of cohesin, which holds sister chromatids together, is thought to contribute to errors with age.",
+      "sources": [
+        "os_bio_13_2"
+      ]
+    },
+    {
+      "id": "bb.p.cohesin_in_aging_oocytes.q2",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Protein turnover",
+      "needs_passage": true,
+      "prompt": "Considering Figure 1 and the third experiment together, what do untreated oocytes do with protein C between 3 and 6 months of age?",
+      "options": {
+        "a": "They add new protein C, but less than they lose",
+        "b": "They add no new protein C during these months",
+        "c": "They add new protein C, and more than they lose",
+        "d": "They add new protein C, exactly as much as they lose"
+      },
+      "key": "a",
+      "hint": "What happens to the level when the gene works, and how does it differ when the gene is off?",
+      "explanation": "Both groups start at 100 on the scale of Figure 1. At 6 months, untreated oocytes have 80 and treated ones have 30% of that, or 24. Treated oocytes can’t make more, so 24 is what is left of the old protein in both groups. The other 56 in untreated oocytes must be new. They lost 76 and added 56, so they added less than they lost.",
+      "sources": [
+        "os_ap_27_2"
+      ]
+    },
+    {
+      "id": "bb.p.cohesin_in_aging_oocytes.q3",
+      "topic": "cell_division",
+      "subtopic": "Chromosome separation",
+      "needs_passage": true,
+      "prompt": "Which event in meiosis I would best explain most of the abnormal eggs from 15-month-old mice?",
+      "options": {
+        "a": "Both homologs of a pair moved to the same side",
+        "b": "A pair of homologs crossed over more than once",
+        "c": "The cell failed to divide after the chromosomes had moved",
+        "d": "The sister chromatids of a chromosome separated too early"
+      },
+      "key": "d",
+      "hint": "In a normal first division, do sister chromatids travel together or apart?",
+      "explanation": "Sister chromatids should stay joined through meiosis I and part only in meiosis II. An egg with one chromatid too many or too few must have had a pair of sisters come apart early. If both homologs had gone to one side, the egg would have gained or lost a joined pair of sister chromatids, which was seen in only a few eggs. A failed division would have doubled the whole set.",
+      "sources": [
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "bb.p.cohesin_in_aging_oocytes.q4",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Errors with age",
+      "needs_passage": true,
+      "prompt": "If 80 eggs were collected from 12-month-old mice and 80 from 6-month-old mice, about how many more abnormal eggs should be found in the older group?",
+      "options": {
+        "a": "4",
+        "b": "16",
+        "c": "20",
+        "d": "24"
+      },
+      "key": "b",
+      "hint": "Find the rate for each age in Figure 1. Be sure to use the right line.",
+      "explanation": "The rate is 25% at 12 months, or 20 of 80 eggs, and 5% at 6 months, or 4 of 80. The difference is 16. The value 20 is the total for the older group, and 4 is the total for the younger one.",
+      "sources": [
+        "os_bio_13_2"
+      ]
+    },
+    {
+      "id": "bb.p.cohesin_in_aging_oocytes.q5",
+      "topic": "reproductive_system",
+      "subtopic": "Polar bodies",
+      "needs_passage": false,
+      "prompt": "After meiosis I, an egg has one chromatid too few. If no DNA was lost from the cell that divided, what should its first polar body contain?",
+      "options": {
+        "a": "One chromatid too many",
+        "b": "One chromatid too few",
+        "c": "One joined pair of sister chromatids too many",
+        "d": "The normal set of chromatids"
+      },
+      "key": "a",
+      "hint": "Where does the rest of the genetic material go when an oocyte divides?",
+      "explanation": "Meiosis I splits the oocyte unevenly into a large cell and a small first polar body, but the DNA is shared out between the two. Whatever is missing from one must be in the other, so the polar body has one extra chromatid. An extra pair of joined sisters would mean that the egg was short of two chromatids, not one.",
+      "sources": [
+        "os_ap_27_2"
+      ]
+    }
+  ]
+}

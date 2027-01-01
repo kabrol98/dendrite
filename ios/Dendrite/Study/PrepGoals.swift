@@ -205,7 +205,7 @@ extension StudyModel {
     private func topicGoal(_ bank: QuestionBank, _ cards: CardSchedule?) -> PrepGoal? {
         guard let syllabus = starter?.syllabus ?? factCards?.syllabus ?? CardLibrary.bundledSyllabus() else { return nil }
         let log = (try? store.mistakeLog()) ?? MistakeLog(), lastExam = log.loggedTopics.map(\.examDay).max()
-        let strengths = TopicStrengths(syllabus: syllabus, curriculum: curriculum, history: history, bank: bank, cards: cards, mistakes: log)
+        let strengths = TopicStrengths(syllabus: syllabus, curriculum: curriculum, history: history, bank: bank, cards: cards, mistakes: log, discussed: discussed)
         let left = bank.standings(at: now())
         let topic = GoalChoice.topic(from: strengths.toWorkOn.map { standing in
             .init(id: standing.id, name: standing.topic.name, unused: left[standing.id]?.unused ?? 0,

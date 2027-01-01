@@ -38,7 +38,7 @@ import Testing
                 on: LoggedExam(id: "e\(exam)", name: "E", day: noon(exam).localDay))
         }
 
-        func strengths() throws -> TopicStrengths {
+        func strengths(before today: StudyMoment? = nil) throws -> TopicStrengths {
             var bank = bank
             bank.questions = questions
             let cards = (1...30).map { ["id": "t\($0)", "topic": "kinetics", "kind": "typed", "prompt": "P\($0)?", "answer": "yes", "accepted_answers": ["yes"], "explanation": "E", "sources": ["s"], "core": cardsAreCore] as [String: Any] }
@@ -48,7 +48,7 @@ import Testing
             let library = try CardLibrary(syllabus: syllabusJSON(), cardFiles: [file])
             return TopicStrengths(
                 syllabus: library.syllabus, curriculum: curriculum, history: StudyHistory(observations), bank: QuestionBank(bank, discussed: discussed),
-                cards: CardSchedule(cards: RecallCards(library: library), record: facts), mistakes: mistakes, dismissed: dismissed, discussed: discussed)
+                cards: CardSchedule(cards: RecallCards(library: library), record: facts), mistakes: mistakes, dismissed: dismissed, discussed: discussed, before: today)
         }
         func enzymes() throws -> TopicStrengths.Standing { try #require(strengths().standings.first { $0.id == "enzymes" }) }
     }
@@ -75,6 +75,32 @@ import Testing
         let strengths = try Evidence().strengths()
         #expect(strengths.standings.map(\.id) == ["enzymes", "cells"], "broad topics only")
         #expect(strengths.standings.allSatisfy { $0.strength == .notEnough && !$0.isCovered && $0.rewatch == nil } && strengths.toWorkOn.isEmpty)
+    }
+
+    /// Which topics' new cards come first.
+    @Test func cardsAreNeededWhereTheLabelOrAnExamSaysSo() throws {
+        func needing(_ change: (inout Evidence) -> Void) throws -> [String] {
+            var evidence = Evidence()
+            change(&evidence)
+            return try evidence.strengths().needingCards
+        }
+        #expect(try needing { _ in }.isEmpty)
+        #expect(try needing { $0.session(noon(1), wrong: ids(1...4)) }.isEmpty, "not enough answers is neither weak nor strong")
+        #expect(try needing { $0.session(noon(1), wrong: ids(1...5)) } == ["enzymes"])
+        #expect(try needing { $0.session(noon(1), right: ids(1...4), wrong: ids(5...6)) }.isEmpty, "getting there")
+        #expect(try needing { $0.session(noon(1), hinted: ids(1...9)) }.isEmpty, "help never counts")
+        #expect(try needing { $0.mistake("kinetics", exam: 1, logged: noon(2)) } == ["enzymes"], "one exam mistake is enough")
+        #expect(try needing { $0.mistake("kinetics", exam: 1, .misread, logged: noon(2)) }.isEmpty)
+        #expect(try needing { $0.mistake("cells", exam: 1, logged: noon(2)); $0.session(noon(1), wrong: ids(1...5)) } == ["enzymes", "cells"])
+    }
+
+    @Test func todayCountsFromTomorrow() throws {
+        var evidence = Evidence()
+        evidence.session(noon(3), wrong: ids(1...5))
+        evidence.mistake("cells", exam: 2, logged: noon(3))
+        #expect(try evidence.strengths(before: noon(3, 30)).needingCards.isEmpty)
+        #expect(try Set(evidence.strengths(before: noon(4)).needingCards) == ["enzymes", "cells"])
+        #expect(try evidence.strengths().needingCards.count == 2)
     }
 
     @Test func helpNeverCountsButTheTopicIsCovered() throws {

@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.magnesium_screw",
+  "section": "CP",
+  "title": "Corrosion of magnesium bone screws",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_14_2",
+      "title": "Chemistry 2e, 14.2 pH and pOH",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+    },
+    {
+      "id": "os_chem_17_6",
+      "title": "Chemistry 2e, 17.6 Corrosion",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-6-corrosion"
+    },
+    {
+      "id": "os_chem_4_3",
+      "title": "Chemistry 2e, 4.3 Reaction Stoichiometry",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Most metal screws used to repair bone are made of titanium and stay in the body for life or need a second operation to remove. Screws made of magnesium slowly corrode and disappear as the bone heals. In salt water at body temperature, the two half-reactions are Mg → Mg²⁺ + 2e⁻ and 2H₂O + 2e⁻ → H₂ + 2OH⁻. The standard reduction potential of Mg²⁺/Mg is −2.37 V."
+    },
+    {
+      "kind": "text",
+      "text": "Surgeons sometimes want to use magnesium screws to hold a titanium plate. Titanium is covered by a thin, stable oxide that limits its corrosion in body fluid, but electrons can still pass between the metal and the liquid. To see how the two metals affect each other, researchers placed identical magnesium screws in a salt solution at 37 °C for seven days under four conditions. The solution was stirred and contained a weak buffer. The hydrogen that formed was collected in a tube above each sample, and its volume was corrected for water vapor. Under the conditions of collection, one mole of gas occupied 25 L. In every condition the gas formed at a steady rate. Table 1 gives the volumes."
+    },
+    {
+      "kind": "text",
+      "text": "In the second and third conditions, the screw passed through a hole in a titanium plate. In the third, a thin plastic sleeve kept the screw from touching the plate, although both were still in the same solution. In the fourth, the screw had been given a dense oxide coating and then touched the plate directly."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Hydrogen collected in seven days",
+      "columns": [
+        "Condition",
+        "H₂ (mL)"
+      ],
+      "rows": [
+        [
+          "Screw alone",
+          "5.0"
+        ],
+        [
+          "Screw touching plate",
+          "25"
+        ],
+        [
+          "Screw and plate with sleeve",
+          "5.5"
+        ],
+        [
+          "Coated screw touching plate",
+          "10"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The titanium plates lost no measurable mass in any condition. In the second condition, most of the pits in the magnesium were close to where the screw met the plate. Small bubbles were seen on the surface of the titanium as well as on the screw. The researchers also noted that a pocket of gas in tissue could slow healing."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.magnesium_screw.q1",
+      "topic": "stoichiometry",
+      "subtopic": "Gas volume to mass",
+      "needs_passage": true,
+      "prompt": "What mass of magnesium (24 g/mol) was lost in seven days from the screw that touched the plate without a coating?",
+      "options": {
+        "a": "12 mg",
+        "b": "24 mg",
+        "c": "48 mg",
+        "d": "600 mg"
+      },
+      "key": "b",
+      "hint": "Turn the gas volume into moles. Then compare the electrons given up and taken in by the two half-reactions.",
+      "explanation": "The 25 mL of hydrogen is 0.025 L ÷ 25 L/mol = 1.0 mmol. Each Mg gives up 2 electrons and each H₂ takes 2, so 1.0 mmol of Mg was lost, and 1.0 mmol × 24 g/mol = 24 mg. Counting two magnesium atoms for each H₂ gives 48 mg, and counting half an atom gives 12 mg.",
+      "sources": [
+        "os_chem_4_3"
+      ]
+    },
+    {
+      "id": "cp.p.magnesium_screw.q2",
+      "topic": "electrochemistry",
+      "subtopic": "Electrons through a metal contact",
+      "needs_passage": true,
+      "prompt": "Suppose that the bare screw touching the plate made as much hydrogen on its own surface as the screw alone did. How many electrons, in millimoles, crossed the contact into the plate in seven days?",
+      "options": {
+        "a": "0.40 mmol",
+        "b": "0.80 mmol",
+        "c": "1.6 mmol",
+        "d": "2.0 mmol"
+      },
+      "key": "c",
+      "hint": "How much hydrogen must have formed on the titanium? Then count the electrons needed for each H₂.",
+      "explanation": "The plate made 25 − 5.0 = 20 mL of hydrogen, which is 20 ÷ 25 = 0.80 mmol. Each H₂ takes 2 electrons, so 1.6 mmol of electrons came from the magnesium through the contact. Stopping at the hydrogen gives 0.80 mmol, and using all 25 mL gives 2.0 mmol.",
+      "sources": [
+        "os_chem_17_6",
+        "os_chem_4_3"
+      ]
+    },
+    {
+      "id": "cp.p.magnesium_screw.q3",
+      "topic": "electrochemistry",
+      "subtopic": "Effect of a coating",
+      "needs_passage": true,
+      "prompt": "The bare screw touching the plate made more hydrogen than the bare screw alone. What share of this gap was closed by coating the screw that touched the plate?",
+      "options": {
+        "a": "25%",
+        "b": "40%",
+        "c": "60%",
+        "d": "75%"
+      },
+      "key": "d",
+      "hint": "Subtract the amount for a screw alone before you compare.",
+      "explanation": "The gap between the bare screw alone and the bare screw touching the plate is 25 − 5.0 = 20 mL. With the coating, the screw touching the plate made 10 mL, which is 15 mL less. That closes 15 of 20 mL, or 75%. Comparing with the whole 25 mL gives 60%, and 25% is the share of the gap that remained. No coated screw was tested alone, so the results can't show how much of the 15 mL comes from slower corrosion of the screw in general.",
+      "sources": [
+        "os_chem_17_6"
+      ]
+    },
+    {
+      "id": "cp.p.magnesium_screw.q4",
+      "topic": "acids_and_bases",
+      "subtopic": "pH change from a half-reaction",
+      "needs_passage": false,
+      "prompt": "If the solution had no buffer and wasn't stirred, how would the pH close to the titanium plate change in the second condition?",
+      "options": {
+        "a": "It would rise, because reducing water leaves OH⁻ behind",
+        "b": "It would rise, because Mg²⁺ ions take up OH⁻ there",
+        "c": "It would fall, because reducing water leaves H⁺ behind",
+        "d": "It would stay at 7, because hydrogen gas is neutral"
+      },
+      "key": "a",
+      "hint": "Which half-reaction takes place on the plate, and what does it make besides the gas?",
+      "explanation": "On the plate, water takes electrons and forms H₂ and OH⁻. Without a buffer or stirring, the OH⁻ builds up there and the pH rises. Ions that took up OH⁻ would lower the pH, not raise it. The gas escapes, but the OH⁻ made with it stays in the liquid.",
+      "sources": [
+        "os_chem_14_2"
+      ]
+    },
+    {
+      "id": "cp.p.magnesium_screw.q5",
+      "topic": "electrochemistry",
+      "subtopic": "Need for metal contact",
+      "needs_passage": true,
+      "prompt": "A bare screw touches the plate for 3.5 days. A plastic sleeve is then added, and the test runs for another 3.5 days. About how much hydrogen should be collected in all?",
+      "options": {
+        "a": "5.5 mL",
+        "b": "12.5 mL",
+        "c": "15 mL",
+        "d": "25 mL"
+      },
+      "key": "c",
+      "hint": "Find the amount for each half separately. Which row of the table applies to each?",
+      "explanation": "The rate in each condition was steady. Half of the 25 mL forms while the metals touch, 12.5 mL. With the sleeve, half of 5.5 mL forms, about 2.8 mL. The total is about 15 mL. Once the sleeve blocks the direct path for electrons, corrosion slows but doesn't stop, so 12.5 mL is too low.",
+      "sources": [
+        "os_chem_17_6"
+      ]
+    }
+  ]
+}

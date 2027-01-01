@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.fall_flooring",
+  "section": "CP",
+  "title": "Compliant flooring and simulated hip impacts",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_2_7",
+      "title": "College Physics 2e, 2.7 Falling Objects",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects"
+    },
+    {
+      "id": "os_phys_4_3",
+      "title": "College Physics 2e, 4.3 Newton’s Second Law of Motion: Concept of a System",
+      "url": "https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system"
+    },
+    {
+      "id": "os_phys_7_2",
+      "title": "College Physics 2e, 7.2 Kinetic Energy and the Work-Energy Theorem",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem"
+    },
+    {
+      "id": "os_phys_7_3",
+      "title": "College Physics 2e, 7.3 Gravitational Potential Energy",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-3-gravitational-potential-energy"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Hip fractures in care homes often follow a sideways fall from standing. Flooring that compresses on impact might reduce the force on the hip, but it must also stay firm enough to walk on. Engineers compared floorings with a 20 kg steel hip form covered by a pad that imitates soft tissue. The form was released from rest and fell vertically onto each sample. Release height was measured from the lowest point of the pad to the top of the flooring, and air resistance was negligible. Take g as 10 m/s²."
+    },
+    {
+      "kind": "text",
+      "text": "A force sensor beneath the sample recorded the contact force, and a camera tracked the form. Compression is the distance the form traveled downward between first contact and its lowest point, and it includes the squeezing of both pad and flooring. The form then rebounded, and its greatest height was measured from the position of first contact. Table 1 gives the results of drops from 45 cm."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Drops from a height of 45 cm",
+      "columns": [
+        "Flooring",
+        "Compression (cm)",
+        "Peak force (kN)",
+        "Rebound height (cm)"
+      ],
+      "rows": [
+        [
+          "Vinyl on concrete",
+          "3.0",
+          "6.4",
+          "9.0"
+        ],
+        [
+          "Foam B under vinyl",
+          "4.5",
+          "4.4",
+          "6.0"
+        ],
+        [
+          "Foam A under vinyl",
+          "6.0",
+          "3.4",
+          "4.5"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The drops were then repeated from 20 cm and 80 cm. Peak forces for all three heights appear in Figure 1. Foams A and B were different materials, and both were 3.5 cm thick before loading. Each point is the mean of ten drops, each onto a fresh sample, and the values within a set differed by less than 5%."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Mean peak force at three release heights",
+      "style": "line",
+      "x": {
+        "label": "Release height",
+        "unit": "cm",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Peak force",
+        "unit": "kN",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Vinyl",
+          "points": [
+            {
+              "x": 20,
+              "y": 4.3
+            },
+            {
+              "x": 45,
+              "y": 6.4
+            },
+            {
+              "x": 80,
+              "y": 8.5
+            }
+          ]
+        },
+        {
+          "name": "Foam B",
+          "points": [
+            {
+              "x": 20,
+              "y": 3.0
+            },
+            {
+              "x": 45,
+              "y": 4.4
+            },
+            {
+              "x": 80,
+              "y": 5.8
+            }
+          ]
+        },
+        {
+          "name": "Foam A",
+          "points": [
+            {
+              "x": 20,
+              "y": 2.3
+            },
+            {
+              "x": 45,
+              "y": 3.4
+            },
+            {
+              "x": 80,
+              "y": 9.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "An early report, written before the 80 cm drops were complete, ranked foam A as the most protective of the three floorings. The authors noted that the hip of a tall person may start a fall from about 80 cm, and that a fall can also begin from a bed or a chair. Video of the 80 cm drops later showed that foam A reached the limit of its compression while the form was still moving down. Foam B never reached its limit. The authors had not tested how steadily people could walk on any of the samples."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.fall_flooring.q1",
+      "topic": "motion",
+      "subtopic": "Falling from rest",
+      "needs_passage": false,
+      "prompt": "A hip form strikes a floor at 5.0 m/s after falling from rest. From what height was it released? (Take g as 10 m/s² and ignore air resistance.)",
+      "options": {
+        "a": "0.25 m",
+        "b": "0.50 m",
+        "c": "1.25 m",
+        "d": "2.50 m"
+      },
+      "key": "c",
+      "hint": "Which equation links speed, distance and acceleration without using time?",
+      "explanation": "For a fall from rest, v² = 2gh, so h = 25 ÷ 20 = 1.25 m. The value 2.50 m comes from leaving out the factor of 2, and 0.50 m is the time of the fall in seconds read as a distance.",
+      "sources": [
+        "os_phys_2_7"
+      ]
+    },
+    {
+      "id": "cp.p.fall_flooring.q2",
+      "topic": "mechanical_energy",
+      "subtopic": "Energy lost in an impact",
+      "needs_passage": true,
+      "prompt": "In the 45 cm drop onto vinyl, how much mechanical energy had the form lost by the time it reached the top of its rebound?",
+      "options": {
+        "a": "18 J",
+        "b": "72 J",
+        "c": "90 J",
+        "d": "108 J"
+      },
+      "key": "b",
+      "hint": "At the release point and at the top of the rebound, what form does all the mechanical energy take?",
+      "explanation": "The form is at rest at both points, so the loss is the drop in gravitational potential energy. It rises to 9.0 cm after starting at 45 cm, a difference of 0.36 m, and 20 kg × 10 m/s² × 0.36 m = 72 J. The 18 J is the energy it kept, and 90 J is all it had at the start.",
+      "sources": [
+        "os_phys_7_3"
+      ]
+    },
+    {
+      "id": "cp.p.fall_flooring.q3",
+      "topic": "work",
+      "subtopic": "Work done while stopping",
+      "needs_passage": true,
+      "prompt": "For the 45 cm drop onto foam A, what was the mean upward contact force over the 6.0 cm compression distance?",
+      "options": {
+        "a": "200 N",
+        "b": "1,500 N",
+        "c": "1,700 N",
+        "d": "3,400 N"
+      },
+      "key": "c",
+      "hint": "Gravity keeps doing work on the form while the foam is being squeezed. Over what total distance does it act?",
+      "explanation": "The form is at rest at the release point and at its lowest point, so the upward force must take out all the energy that gravity put in. Gravity acts over 45 + 6.0 = 51 cm, and 200 N × 0.51 m = 102 J. Removing this over 0.060 m takes 1,700 N. Using only the 45 cm above the floor gives 1,500 N. The 3,400 N in the table is the peak force, not the average.",
+      "sources": [
+        "os_phys_7_2"
+      ]
+    },
+    {
+      "id": "cp.p.fall_flooring.q4",
+      "topic": "forces",
+      "subtopic": "Impact force and stopping distance",
+      "needs_passage": true,
+      "prompt": "One of the foams could be made twice as thick, from the same material. Which choice should lower the peak force from 80 cm the most, and why?",
+      "options": {
+        "a": "Foam A, because it ran out of travel before the form had stopped",
+        "b": "Foam B, because it ran out of travel before the form had stopped",
+        "c": "Foam A, because it still had travel left when the form had stopped",
+        "d": "Foam B, because it sent the form back to a greater height"
+      },
+      "key": "a",
+      "hint": "What did the video add to the peak forces at 80 cm? Which foam would use the extra thickness?",
+      "explanation": "The video showed foam A reaching the limit of its compression while the form was still moving down. What speed was left had to be lost over very little further distance, which fits the jump in peak force from 3.4 to 9.8 kN. A thicker layer of foam A could slow the form over more distance. Foam B never reached its limit, and its peak force was already lower, so extra thickness has less to offer there.",
+      "sources": [
+        "os_phys_7_3"
+      ]
+    },
+    {
+      "id": "cp.p.fall_flooring.q5",
+      "topic": "forces",
+      "subtopic": "Judging evidence from tests",
+      "needs_passage": true,
+      "prompt": "Which statement about the ranking in the early report do the full results support?",
+      "options": {
+        "a": "It holds at 45 and 80 cm, but foam A is the worst of the three at 20 cm",
+        "b": "It holds at all three heights, but foam A's lead is smallest at 80 cm",
+        "c": "It fails at all three heights, because foam B always gives a lower force",
+        "d": "It holds at 20 and 45 cm, but foam A is the worst of the three at 80 cm"
+      },
+      "key": "d",
+      "hint": "Rank the three floorings at each release height in turn.",
+      "explanation": "The early report put foam A first. It gives the lowest force at 20 cm (2.3 kN) and at 45 cm (3.4 kN). At 80 cm it gives 9.8 kN, more than vinyl (8.5 kN) and foam B (5.8 kN). A ranking from lower drops couldn't be carried over to higher ones.",
+      "sources": [
+        "os_phys_4_3"
+      ]
+    }
+  ]
+}

@@ -103,6 +103,8 @@ public struct CardSchedule: Sendable {
     /// Reviews of scheduled cards, due or not, least recently reviewed first.
     public let pending: [PendingReview]
     private let seen, namedRight, scheduledIDs: Set<String>
+    /// The first answer to each core card, in order.
+    private let introductions: [(id: String, isStructure: Bool, moment: StudyMoment)]
     /// Answers to a card that was not due, new or waiting for a retry, by position in `answers`.
     private let extraPractice: Set<Int>
 
@@ -112,8 +114,11 @@ public struct CardSchedule: Sendable {
         let reviews = answers.map(\.review)
         queue = ReviewQueue(reviews: reviews)
         extraPractice = Self.extraPractice(reviews)
-        let seen = Set(answers.map(\.cardID))
-        self.seen = seen
+        var (seen, introductions) = (Set<String>(), [(id: String, isStructure: Bool, moment: StudyMoment)]())
+        for answer in answers where seen.insert(answer.cardID).inserted {
+            if let card = cards.card(answer.cardID), card.isCore { introductions.append((card.id, card.isStructure, answer.moment)) }
+        }
+        (self.seen, self.introductions) = (seen, introductions)
         namedRight = Set(answers.filter { if case .typed(_, isRight: true) = $0.response { true } else { false } }.map(\.cardID))
         let met = Set(cards.all.filter { $0.isStructure && $0.subjects.count == 1 && seen.contains($0.id) }.flatMap(\.subjects))
         let right = namedRight
@@ -190,9 +195,7 @@ public struct CardSchedule: Sendable {
         let today = day(now)
         let unseen = scheduled.filter { !seen.contains($0.id) }
         let planned = order.sorted(unseen.filter(Self.isPlanned)), ready = planned.filter(isUnlocked)
-        let core = CardOrder.thirds(
-            ready.filter { !$0.isStructure }.map(\.id), ready.filter(\.isStructure).map(\.id),
-            givenFacts: today.introduced - today.structures, givenStructures: today.structures)
+        let core = inTurns(ready, order, at: now, today)
         let own = unseen.filter { !Self.isPlanned($0) }.map(\.id)
         let isFromToday = { (id: String) in record.marks[.added]?[id].map { now.days(since: $0) <= 0 } ?? false }
 
@@ -257,7 +260,23 @@ public struct CardSchedule: Sendable {
     }
 
     /// Cards still to come from the plan, in order, whether or not their names are known yet.
-    func unseen(_ order: CardOrder) -> [RecallCard] { order.sorted(scheduled.filter { $0.isCore && !seen.contains($0.id) }) }
+    func unseen(_ order: CardOrder, at now: StudyMoment) -> [RecallCard] {
+        inTurns(order.sorted(scheduled.filter { $0.isCore && !seen.contains($0.id) }), order, at: now, day(now)).compactMap(card)
+    }
+
+    /// New cards as they come: topics that need work get their turns among the facts and among the structures, and a third are
+    /// structures. Only cards that can come use up a turn.
+    private func inTurns(_ cards: [RecallCard], _ order: CardOrder, at now: StudyMoment, _ today: Day) -> [String] {
+        func turns(_ isStructure: Bool) -> [String] {
+            let met = introductions.filter { $0.isStructure == isStructure }
+            // Anything older than two days is not from today, whatever the time zone.
+            let isEarlier = met.map { now.millisecondsSince1970 - $0.moment.millisecondsSince1970 > 2 * 86_400_000 || now.days(since: $0.moment) >= 1 }
+            return order.takingTurns(
+                cards.filter { $0.isStructure == isStructure }.map(\.id), earlier: zip(met, isEarlier).filter(\.1).map(\.0.id),
+                today: zip(met, isEarlier).filter { !$0.1 }.map(\.0.id))
+        }
+        return CardOrder.thirds(turns(false), turns(true), givenFacts: today.introduced - today.structures, givenStructures: today.structures)
+    }
 
     /// The most useful first: the later a review is for its interval, the closer the card is to being forgotten. So one day
     /// late matters more after 1 day than after 30. Then missed cards, then the order cards are learned in.
@@ -270,6 +289,9 @@ public struct CardSchedule: Sendable {
             }
             .map(\.0.cardID)
     }
+
+    /// Whether a core card on a topic that needs work is still to come.
+    public func hasWeakCardsLeft(_ order: CardOrder) -> Bool { scheduled.contains { $0.isCore && !seen.contains($0.id) && order.isWeak($0.id) } }
 
     /// Adds one step to what is offered now: reviews that wait, or else new cards.
     public func more(than offer: Offer, at now: StudyMoment) -> ExtraCards {

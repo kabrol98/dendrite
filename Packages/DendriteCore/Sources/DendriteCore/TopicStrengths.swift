@@ -106,13 +106,19 @@ public struct TopicStrengths: Sendable {
         return standings.enumerated().filter(\.element.needsAttention).sorted { rank($0) < rank($1) }.map(\.element)
     }
 
+    /// Broad topics whose new cards come first: those labeled "Needs work", and those with an exam mistake not made up for, in
+    /// the order of `toWorkOn`. A topic without enough answers is not one of them unless an exam showed a gap.
+    public var needingCards: [String] { toWorkOn.filter { $0.strength == .needsWork || $0.examMistakes > 0 }.map(\.id) }
+
     /// `curriculum` names the topics lessons were logged under. `cards` is `nil` when their answers cannot be read.
     /// `dismissed` is the day the student last dismissed a broad topic's rewatch suggestion. An answer on the day its item was
-    /// `discussed` doesn't count, because she had just seen it.
+    /// `discussed` doesn't count, because she had just seen it. With `today`, only what was recorded on earlier days counts, so
+    /// the result stays the same all day.
     public init(
         syllabus: Syllabus, curriculum: Curriculum, history: StudyHistory, bank: QuestionBank, cards: CardSchedule?, mistakes: MistakeLog,
-        dismissed: [String: LocalDay] = [:], discussed: Discussions = Discussions()
+        dismissed: [String: LocalDay] = [:], discussed: Discussions = Discussions(), before today: StudyMoment? = nil
     ) {
+        func isIncluded(_ moment: StudyMoment) -> Bool { today.map { $0.days(since: moment) >= 1 } ?? true }
         let lessonTopics = LessonTopics(syllabus), broad = lessonTopics.broad
         var records: [String: Record] = [:]
         func note(_ topicID: String, _ change: (inout Record) -> Void) {
@@ -132,7 +138,7 @@ public struct TopicStrengths: Sendable {
             }
         }
 
-        for entry in history.entries {
+        for entry in history.entries where isIncluded(entry.observation.occurred) {
             let observation = entry.observation
             switch observation.body {
             case .exposure:
@@ -160,7 +166,7 @@ public struct TopicStrengths: Sendable {
 
         let started = Dictionary(bank.record.sessions.map { ($0.id, $0.started) }) { first, _ in first }
         for use in bank.record.uses {
-            guard use.isSpent, let question = bank.question(use.questionID) else { continue }
+            guard use.isSpent, isIncluded(use.used), let question = bank.question(use.questionID) else { continue }
             let item = Item.question(question.id), isFresh = isFresh(item, use.used)
             // One sitting is one day, unless it was picked up again on a later one.
             let day = started[use.sessionID].map { Self.isLaterDay(use.used, than: $0) ? use.used : $0 } ?? use.used
@@ -172,7 +178,7 @@ public struct TopicStrengths: Sendable {
         }
 
         for review in cards?.record.reviews ?? [] {
-            guard let cards, let card = cards.card(review.cardID), !cards.has(.flagged, card.id) else { continue }
+            guard isIncluded(review.moment), let cards, let card = cards.card(review.cardID), !cards.has(.flagged, card.id) else { continue }
             let isScheduled = cards.isScheduled(card)
             let item = Item.factCard(card.id), isFresh = isFresh(item, review.moment)
             /// A shown answer was not recalled.
@@ -190,7 +196,7 @@ public struct TopicStrengths: Sendable {
             }
         }
 
-        for mistake in mistakes.loggedTopics where mistake.reason.suggestsTopicGap { note(mistake.topicID) { $0.examMistakes.append(mistake) } }
+        for mistake in mistakes.loggedTopics where mistake.reason.suggestsTopicGap && isIncluded(mistake.logged) { note(mistake.topicID) { $0.examMistakes.append(mistake) } }
 
         // Every structure card keeps coming back.
         let typedCards = cards?.scheduled.filter(\.isTyped).map(\.topicID) ?? []
@@ -306,7 +312,7 @@ public struct TopicStrengths: Sendable {
     /// Which broad syllabus topic a logged lesson counts for.
     public struct LessonTopics: Sendable {
         /// Every topic's broad topic, which is the one directly under a category.
-        fileprivate let broad: [String: String]
+        let broad: [String: String]
         private let byName: [String: String]
 
         public init(_ syllabus: Syllabus) {

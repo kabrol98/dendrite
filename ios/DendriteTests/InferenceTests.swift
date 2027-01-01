@@ -99,7 +99,7 @@ import Testing
         h.provider.streamDelay = .milliseconds(20)
         var text = ""
         let task = Task { try await h.inference.generate(.text, model: "m") { text += $0 } }
-        while text.isEmpty { try await Task.sleep(for: .milliseconds(5)) }
+        try await wait(for: "the first words") { !text.isEmpty }
         task.cancel()
         await #expect(throws: CancellationError.self) { try await task.value }
         #expect(!text.contains("protein"))

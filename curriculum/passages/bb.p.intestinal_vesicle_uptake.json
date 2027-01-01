@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.intestinal_vesicle_uptake",
+  "section": "BB",
+  "title": "Amino acid uptake by intestinal membrane vesicles",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_5_2",
+      "title": "Biology 2e, 5.2 Passive Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+    },
+    {
+      "id": "os_bio_5_3",
+      "title": "Biology 2e, 5.3 Active Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "The membrane that faces the gut lumen can be peeled away from intestinal epithelial cells. Its fragments reseal into small vesicles with the original outer face still outward. The vesicles contain no cytoplasm, organelles or ATP. In one study, vesicles from fish intestine were used to examine how a neutral amino acid, X, crosses this membrane. The makeup of the solution on each side can be set by the experimenter, which is hard to do in a living cell."
+    },
+    {
+      "kind": "text",
+      "text": "Vesicles were filled with a buffer free of Na⁺ and K⁺. At time zero they were mixed with a large volume of solution that held 0.10 mM radioactive X and 100 mM of a salt. Samples were filtered and rinsed at set times, and the X kept by the vesicles was measured (Figure 1). Vesicle volume did not change, X was not broken down, and the concentration of X outside stayed at 0.10 mM. By 60 minutes, X was equally concentrated inside and outside in both solutions."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Amount of X held by vesicles after mixing with NaCl or KCl",
+      "style": "line",
+      "x": {
+        "label": "Time",
+        "unit": "min",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "X in vesicles",
+        "unit": "pmol/mg protein",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "NaCl outside",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0.5,
+              "y": 120
+            },
+            {
+              "x": 1,
+              "y": 190
+            },
+            {
+              "x": 2,
+              "y": 240
+            },
+            {
+              "x": 5,
+              "y": 170
+            },
+            {
+              "x": 10,
+              "y": 110
+            },
+            {
+              "x": 30,
+              "y": 64
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ]
+        },
+        {
+          "name": "KCl outside",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0.5,
+              "y": 6
+            },
+            {
+              "x": 1,
+              "y": 11
+            },
+            {
+              "x": 2,
+              "y": 20
+            },
+            {
+              "x": 5,
+              "y": 36
+            },
+            {
+              "x": 10,
+              "y": 48
+            },
+            {
+              "x": 30,
+              "y": 58
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Uptake in the first 30 seconds was then compared under further conditions (Table 1). Gluconate is a negative ion that does not cross the membrane. Valinomycin lets K⁺, but no other ion, cross membranes freely. Y is a second neutral amino acid and was not radioactive. All of the solutions were matched in osmolarity."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Uptake of 0.10 mM X in the first 30 seconds",
+      "columns": [
+        "Inside vesicles",
+        "Outside vesicles",
+        "Uptake (pmol/mg)"
+      ],
+      "rows": [
+        [
+          "Buffer only",
+          "NaCl",
+          "120"
+        ],
+        [
+          "Buffer only",
+          "Na⁺ gluconate",
+          "12"
+        ],
+        [
+          "KCl",
+          "NaCl",
+          "118"
+        ],
+        [
+          "KCl + valinomycin",
+          "NaCl + valinomycin",
+          "121"
+        ],
+        [
+          "Buffer only",
+          "NaCl + 5 mM Y",
+          "24"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a last test, Y was made radioactive and X was left out. Uptake of Y was slow, and it followed the same course in NaCl as in KCl, without ever rising above its 60-minute level."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.intestinal_vesicle_uptake.q1",
+      "topic": "plasma_membrane",
+      "subtopic": "Active transport",
+      "needs_passage": true,
+      "prompt": "What was the concentration of X inside the vesicles 2 minutes after they were mixed with NaCl?",
+      "options": {
+        "a": "0.10 mM",
+        "b": "0.24 mM",
+        "c": "0.40 mM",
+        "d": "2.4 mM"
+      },
+      "key": "c",
+      "hint": "At which time do you know the concentration inside? Compare the amount held then with the amount held at 2 minutes.",
+      "explanation": "In Figure 1, the 60 pmol/mg held at 60 minutes corresponds to 0.10 mM inside, because the two sides are equal then. Vesicle volume is constant, so 240 pmol/mg at 2 minutes is four times as concentrated, or 0.40 mM. Reading 240 as 0.24 mM mixes an amount per milligram of protein with a concentration.",
+      "sources": [
+        "os_bio_5_2"
+      ]
+    },
+    {
+      "id": "bb.p.intestinal_vesicle_uptake.q2",
+      "topic": "plasma_membrane",
+      "subtopic": "Cotransport",
+      "needs_passage": true,
+      "prompt": "Which ions most likely move through the carrier along with each X?",
+      "options": {
+        "a": "One Na⁺ into the vesicle, and no other ion",
+        "b": "One Na⁺ into the vesicle and one K⁺ out of it",
+        "c": "One K⁺ and one Cl⁻, both into the vesicle",
+        "d": "One Na⁺ and one Cl⁻, both into the vesicle"
+      },
+      "key": "d",
+      "hint": "Compare the two curves in Figure 1. Then see which changes in Table 1 alter uptake and which do not.",
+      "explanation": "In Table 1, uptake fell from 120 to 12 when Cl⁻ was replaced. In Figure 1, it was also low in KCl, so both Na⁺ and Cl⁻ are needed. Loading vesicles with K⁺ changed nothing, so K⁺ is not traded for X. Valinomycin lets K⁺ out and makes the inside negative, yet uptake stayed near 120. A carrier moving Na⁺ alone would have sped up. One Na⁺ with one Cl⁻ carries no net charge.",
+      "sources": [
+        "os_bio_5_3"
+      ]
+    },
+    {
+      "id": "bb.p.intestinal_vesicle_uptake.q3",
+      "topic": "plasma_membrane",
+      "subtopic": "Membrane voltage",
+      "needs_passage": true,
+      "prompt": "Suppose the carrier instead moved two Na⁺ and one Cl⁻ inward with each X. How would the valinomycin row of Table 1 most likely read?",
+      "options": {
+        "a": "Close to 118, because X itself has no net charge",
+        "b": "Well above 118, because the inside becomes negative",
+        "c": "Well below 118, because the inside becomes positive",
+        "d": "Close to 118, because valinomycin does not carry Na⁺"
+      },
+      "key": "b",
+      "hint": "Which way does K⁺ move through valinomycin here, and what net charge would this other carrier move?",
+      "explanation": "The vesicles hold KCl and the outside has little K⁺, so K⁺ leaves and the inside becomes negative. Two Na⁺ with one Cl⁻ is a net charge of +1 per cycle, which a negative interior attracts, so uptake would speed up. X is neutral, but what counts is the charge on everything that crosses together. In the real data uptake did not change, which is why this version can be ruled out.",
+      "sources": [
+        "os_bio_5_3"
+      ]
+    },
+    {
+      "id": "bb.p.intestinal_vesicle_uptake.q4",
+      "topic": "digestive_system",
+      "subtopic": "Absorption in the intestine",
+      "needs_passage": true,
+      "prompt": "Which description of Y fits both the last row of Table 1 and the last test?",
+      "options": {
+        "a": "It binds the carrier for X but is not moved by it",
+        "b": "It is moved by the carrier for X in place of X",
+        "c": "It is moved by a second carrier that also needs Na⁺",
+        "d": "It crosses the membrane without affecting the carrier"
+      },
+      "key": "a",
+      "hint": "If a Na⁺ gradient were driving Y inward, would its uptake look the same in NaCl as in KCl?",
+      "explanation": "Y cut the uptake of X from 120 to 24, which suggests that it competes for the carrier. Yet Y entered just as slowly in NaCl as in KCl, so the Na⁺ gradient gave it no push. That fits a compound that occupies the carrier without riding on it and leaks in by another route. The lack of a peak would not be enough to show this, because slow uptake can miss the time when the gradient is steep.",
+      "sources": [
+        "os_bio_5_2"
+      ]
+    },
+    {
+      "id": "bb.p.intestinal_vesicle_uptake.q5",
+      "topic": "plasma_membrane",
+      "subtopic": "Active transport",
+      "needs_passage": true,
+      "prompt": "If the vesicles in the last row of Table 1 were left for several hours, about how much X would they hold?",
+      "options": {
+        "a": "12 pmol/mg",
+        "b": "24 pmol/mg",
+        "c": "60 pmol/mg",
+        "d": "240 pmol/mg"
+      },
+      "key": "c",
+      "hint": "Does Y change where X ends up, or only how fast it gets there?",
+      "explanation": "Once the ion gradients have run down, X settles at equal concentrations on the two sides. Figure 1 shows that this is 60 pmol/mg, whether X entered fast or slowly. Y slows the carrier, but it doesn’t change the outside concentration of X or the vesicle volume, so the final amount is the same. The 24 pmol/mg is only what had entered in 30 seconds.",
+      "sources": [
+        "os_bio_5_2"
+      ]
+    }
+  ]
+}

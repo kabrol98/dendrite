@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.salt_response_gene",
+  "section": "BB",
+  "title": "How kidney cells control a salt-response gene",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_15_3",
+      "title": "Biology 2e, 15.3 Eukaryotic Transcription",
+      "url": "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription"
+    },
+    {
+      "id": "os_bio_16_3",
+      "title": "Biology 2e, 16.3 Eukaryotic Epigenetic Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation"
+    },
+    {
+      "id": "os_bio_16_4",
+      "title": "Biology 2e, 16.4 Eukaryotic Transcription Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-4-eukaryotic-transcription-gene-regulation"
+    },
+    {
+      "id": "wp_silencer",
+      "title": "Silencer (genetics) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Silencer_%28genetics%29"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Cells deep in the kidney are often surrounded by very salty fluid. They survive by making an enzyme that fills the cytoplasm with a harmless solute. The gene for this enzyme is copied faster when the salt level outside the cell rises."
+    },
+    {
+      "kind": "text",
+      "text": "To find the DNA that controls the gene, researchers joined pieces of the DNA upstream of its start site to a reporter gene whose product gives off light. The full piece held 2,000 base pairs. In one version, region 1, which lies 1,300 to 1,500 base pairs upstream, was cut out. In others, only the 600 or 100 base pairs nearest the start site were kept. In the version called 600 + region 1, the 600-base-pair piece drove the reporter gene, and region 1 was placed after the end of that gene. Each version was carried on a plasmid into cultured kidney cells, which then grew in normal or salty medium for 12 hours. Figure 1 shows the light produced."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Light from each version of the reporter in normal and salty medium. Error bars show the standard deviation",
+      "style": "bar",
+      "x": {
+        "label": "Upstream DNA on the plasmid"
+      },
+      "y": {
+        "label": "Light",
+        "unit": "relative units",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Normal medium",
+          "points": [
+            {
+              "category": "Full",
+              "y": 10,
+              "error": 1
+            },
+            {
+              "category": "Region 1 cut",
+              "y": 80,
+              "error": 5
+            },
+            {
+              "category": "600 kept",
+              "y": 80,
+              "error": 6
+            },
+            {
+              "category": "600 + region 1",
+              "y": 10,
+              "error": 1
+            },
+            {
+              "category": "100 kept",
+              "y": 5,
+              "error": 1
+            },
+            {
+              "category": "No DNA",
+              "y": 1,
+              "error": 0.5
+            }
+          ]
+        },
+        {
+          "name": "Salty medium",
+          "points": [
+            {
+              "category": "Full",
+              "y": 80,
+              "error": 6
+            },
+            {
+              "category": "Region 1 cut",
+              "y": 80,
+              "error": 6
+            },
+            {
+              "category": "600 kept",
+              "y": 80,
+              "error": 5
+            },
+            {
+              "category": "600 + region 1",
+              "y": 80,
+              "error": 7
+            },
+            {
+              "category": "100 kept",
+              "y": 5,
+              "error": 1
+            },
+            {
+              "category": "No DNA",
+              "y": 1,
+              "error": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Region 1 binds a protein called protein Q. In normal medium, protein Q is found in the nucleus. Within 20 minutes of a move to salty medium, protein Q gains phosphate groups and is found in the cytoplasm instead. In a mutant form of protein Q, the amino acids that receive the phosphate groups have been replaced, and the protein stays in the nucleus in both media."
+    },
+    {
+      "kind": "text",
+      "text": "Cultured liver cells were given the same plasmids. The full version gave about 80 units of light in both media, as did the version without region 1. The liver cells' own chromosomal copy of the gene made no mRNA in either medium."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.salt_response_gene.q1",
+      "topic": "gene_regulation",
+      "subtopic": "Promoters and activators",
+      "needs_passage": true,
+      "prompt": "Which conclusion about the DNA between 100 and 600 base pairs upstream is best supported by Figure 1?",
+      "options": {
+        "a": "It lowers transcription about equally in normal and salty medium",
+        "b": "It lowers transcription in normal medium but not in salty medium",
+        "c": "It raises transcription in salty medium but not in normal medium",
+        "d": "It raises transcription about equally in normal and salty medium"
+      },
+      "key": "d",
+      "hint": "Which two versions differ only in this stretch of DNA?",
+      "explanation": "The version with 600 base pairs gives 80 units and the version with 100 gives 5, and each gives the same light in both media. So the stretch between them raises transcription about 16 times whatever the salt level. Neither version responds to salt, so the salt response must depend on DNA farther away.",
+      "sources": [
+        "os_bio_16_4"
+      ]
+    },
+    {
+      "id": "bb.p.salt_response_gene.q2",
+      "topic": "gene_regulation",
+      "subtopic": "Silencers",
+      "needs_passage": true,
+      "prompt": "Which description of region 1 in kidney cells fits Figure 1?",
+      "options": {
+        "a": "It raises transcription in salty medium, from either side of the gene",
+        "b": "It lowers transcription in normal medium, from either side of the gene",
+        "c": "It raises transcription in salty medium, but only from upstream",
+        "d": "It lowers transcription in normal medium, but only from upstream"
+      },
+      "key": "b",
+      "hint": "Compare the full version with the one that lacks region 1, in each medium. Then look at 600 + region 1.",
+      "explanation": "Cutting out region 1 raises light in normal medium from 10 to 80 units and changes nothing in salty medium. So region 1 holds the gene down when salt is low, and the response to salt is a release from that hold. It isn't an enhancer, since salty medium gives 80 units without it. Placed after the gene, it still lowers light to 10 units in normal medium, so it works from there too.",
+      "sources": [
+        "os_bio_16_4",
+        "os_bio_15_3",
+        "wp_silencer"
+      ]
+    },
+    {
+      "id": "bb.p.salt_response_gene.q3",
+      "topic": "gene_regulation",
+      "subtopic": "Transcription factors",
+      "needs_passage": true,
+      "prompt": "Kidney cells are made that contain only the mutant form of protein Q. How much light should the full version give?",
+      "options": {
+        "a": "About 80 units in normal medium and 10 in salty medium",
+        "b": "About 10 units in normal medium and 80 in salty medium",
+        "c": "About 10 units in normal medium and 10 in salty medium",
+        "d": "About 80 units in normal medium and 80 in salty medium"
+      },
+      "key": "c",
+      "hint": "What does protein Q do to the gene while it is in the nucleus?",
+      "explanation": "Protein Q is in the nucleus in normal medium, when region 1 holds the gene down to 10 units. In salty medium it leaves, and light rises to 80. The mutant form can't gain phosphate groups and never leaves, so the gene should stay held down in both media. Light of 80 units in both media is what cells with no protein Q at all should give.",
+      "sources": [
+        "os_bio_16_4"
+      ]
+    },
+    {
+      "id": "bb.p.salt_response_gene.q4",
+      "topic": "gene_regulation",
+      "subtopic": "Transcription factors",
+      "needs_passage": true,
+      "prompt": "Which result would count most strongly against the idea that protein Q acts through region 1?",
+      "options": {
+        "a": "Cells with no protein Q give 10 units from the full version in normal medium",
+        "b": "Cells with no protein Q give 80 units from the full version in salty medium",
+        "c": "Cells with no protein Q give 80 units from the full version in normal medium",
+        "d": "Cells with no protein Q give 80 units from the 600 version in normal medium"
+      },
+      "key": "a",
+      "hint": "Predict what each version should give without protein Q, and look for the result that doesn't fit.",
+      "explanation": "If protein Q is what holds the gene down through region 1, then without it the full version should give 80 units in normal medium, as the version without region 1 does. A reading of 10 units would mean that region 1 still works without protein Q. The other three results are all expected if the idea is right. The 600 version has no region 1, so protein Q shouldn't matter to it.",
+      "sources": [
+        "os_bio_16_4"
+      ]
+    },
+    {
+      "id": "bb.p.salt_response_gene.q5",
+      "topic": "chromosome_organization",
+      "subtopic": "Chromatin and gene access",
+      "needs_passage": true,
+      "prompt": "Which statement about the liver cells fits the results best?",
+      "options": {
+        "a": "Protein Q is not acting on region 1, and something else keeps their own gene silent",
+        "b": "They lack the activators that the plasmid needs, so their own gene is silent",
+        "c": "They lack RNA polymerase II, so neither the plasmid nor their own gene is copied",
+        "d": "Protein Q is acting on region 1, and this also keeps their own gene silent"
+      },
+      "key": "a",
+      "hint": "How much light would the full version give if region 1 were holding it down?",
+      "explanation": "In liver cells the full version gives 80 units even in normal medium, the same as without region 1. So nothing is holding it down through region 1. The plasmid is copied well, which means that the activators and the polymerase are there. Their own copy of the gene must be silent for another reason, such as being packed into chromatin that these proteins can't reach.",
+      "sources": [
+        "os_bio_16_3"
+      ]
+    }
+  ]
+}

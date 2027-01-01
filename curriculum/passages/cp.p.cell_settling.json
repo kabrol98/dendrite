@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.cell_settling",
+  "section": "CP",
+  "title": "Separating two cell types by density",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_11_2",
+      "title": "College Physics 2e, 11.2 Density",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-2-density"
+    },
+    {
+      "id": "os_phys_11_7",
+      "title": "College Physics 2e, 11.7 Archimedes’ Principle",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle"
+    },
+    {
+      "id": "os_phys_12_6",
+      "title": "College Physics 2e, 12.6 Motion of an Object in a Viscous Fluid",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-6-motion-of-an-object-in-a-viscous-fluid"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Two types of blood cell, called P and Q here, can be separated without labels if their densities differ. Researchers measured how single cells moved in liquids of different density. Each liquid was blended from several ingredients so that all of them had the same viscosity and the same osmotic pressure as plasma. The researchers confirmed that the viscosities matched and that the cells kept their original volume in every liquid."
+    },
+    {
+      "kind": "text",
+      "text": "Cells were placed in a still, vertical tube and filmed. Each cell soon reached a steady velocity. A positive velocity means that the cell moved down, and a negative one means that it moved up. Figure 1 shows the mean for 50 cells of each type at each density. Both types were treated as spheres."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Steady velocity of each cell type",
+      "style": "line",
+      "x": {
+        "label": "Density of liquid",
+        "unit": "g/mL",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Downward velocity",
+        "unit": "µm/s",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Type P",
+          "points": [
+            {
+              "x": 1.0,
+              "y": 2.1
+            },
+            {
+              "x": 1.02,
+              "y": 1.4
+            },
+            {
+              "x": 1.04,
+              "y": 0.7
+            },
+            {
+              "x": 1.06,
+              "y": 0.0
+            },
+            {
+              "x": 1.08,
+              "y": -0.7
+            },
+            {
+              "x": 1.1,
+              "y": -1.4
+            }
+          ]
+        },
+        {
+          "name": "Type Q",
+          "points": [
+            {
+              "x": 1.0,
+              "y": 2.0
+            },
+            {
+              "x": 1.02,
+              "y": 1.6
+            },
+            {
+              "x": 1.04,
+              "y": 1.2
+            },
+            {
+              "x": 1.06,
+              "y": 0.8
+            },
+            {
+              "x": 1.08,
+              "y": 0.4
+            },
+            {
+              "x": 1.1,
+              "y": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "For a small sphere moving slowly, the steady velocity is proportional to the square of its radius and to the difference between its density and that of the liquid. It is inversely proportional to the viscosity."
+    },
+    {
+      "kind": "text",
+      "text": "At these speeds, separation would take hours, so a centrifuge is normally used. Spinning acts like a much stronger gravity directed toward the bottom of the tube. In the standard method, a mixed sample is layered on top of a single liquid of a chosen density and then spun. Cells that are less dense than the liquid collect at its upper surface, and denser cells form a pellet."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers warned that the method sorts by density at the moment of the spin. Cells that have been stored in the cold for several days may gain or lose water, and their density then changes even though their protein and salt content may be much the same. They advised testing fresh and stored samples side by side before relying on a single choice of liquid."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.cell_settling.q1",
+      "topic": "separations",
+      "subtopic": "Separating by density",
+      "needs_passage": true,
+      "prompt": "A mixture of fresh P and Q cells is layered on a liquid of density 1.08 g/mL and centrifuged until nothing moves. Where are the cells?",
+      "options": {
+        "a": "P at the liquid's upper surface and Q in the pellet",
+        "b": "Both at the liquid's upper surface, with P lying above Q",
+        "c": "Both in the pellet, with P lying beneath Q",
+        "d": "Q at the liquid's upper surface and P in the pellet"
+      },
+      "key": "a",
+      "hint": "At that density, what is the sign of each cell type's velocity in Figure 1?",
+      "explanation": "At 1.08 g/mL, P has a velocity of −0.7 µm/s, so it moves up, and Q has +0.4 µm/s, so it sinks. P is less dense than this liquid (1.06 against 1.08) and Q is denser (1.10). The similar speeds of the two types in the 1.00 g/mL liquid don't matter here, because both would sink there.",
+      "sources": [
+        "os_phys_11_7"
+      ]
+    },
+    {
+      "id": "cp.p.cell_settling.q2",
+      "topic": "fluids",
+      "subtopic": "Buoyancy and settling speed",
+      "needs_passage": true,
+      "prompt": "A centrifuge acts like 200 times normal gravity. What would be the steady velocity of Q cells in the 1.06 g/mL liquid?",
+      "options": {
+        "a": "Zero, because the densities match",
+        "b": "280 µm/s toward the bottom",
+        "c": "160 µm/s toward the bottom",
+        "d": "160 µm/s toward the top"
+      },
+      "key": "c",
+      "hint": "Read the velocity at normal gravity first, with its sign. How does the cell's weight minus the buoyant force change, and what has to balance it?",
+      "explanation": "At 1.06 g/mL, Q moves down at 0.8 µm/s under normal gravity. Stronger effective gravity raises the cell's weight and the buoyant force 200 times, so the difference between them also grows 200 times. Drag is proportional to speed, so it balances this larger difference at 200 × 0.8 = 160 µm/s, still downward. The net force is zero at each steady velocity. It is P, not Q, that matches this liquid's density and stays still.",
+      "sources": [
+        "os_phys_11_7",
+        "os_phys_12_6"
+      ]
+    },
+    {
+      "id": "cp.p.cell_settling.q3",
+      "topic": "forces",
+      "subtopic": "Forces at steady velocity",
+      "needs_passage": false,
+      "prompt": "A cell sinks through a still liquid at constant velocity. Which statement about the forces on it is correct?",
+      "options": {
+        "a": "Its weight plus the drag equals the buoyant force",
+        "b": "Its weight equals the buoyant force plus the drag",
+        "c": "Its weight is greater than the buoyant force plus the drag",
+        "d": "Its weight equals the drag, and no buoyant force acts"
+      },
+      "key": "b",
+      "hint": "What does constant velocity tell you about the net force? Then decide which way the drag points.",
+      "explanation": "At constant velocity the net force is zero. Weight points down. The buoyant force points up, and so does the drag, because drag opposes the downward motion. The upward pair must balance the weight. If the weight were greater, the cell would still be speeding up; if the drag pointed down, the cell would have to be rising.",
+      "sources": [
+        "os_phys_12_6",
+        "os_phys_11_7"
+      ]
+    },
+    {
+      "id": "cp.p.cell_settling.q4",
+      "topic": "fluids",
+      "subtopic": "Density of a swollen cell",
+      "needs_passage": true,
+      "prompt": "Stored P cells take up water (1.00 g/mL) until their volume has doubled, and lose nothing. In a liquid of what density would they now stay still?",
+      "options": {
+        "a": "1.00 g/mL",
+        "b": "1.03 g/mL",
+        "c": "1.06 g/mL",
+        "d": "1.12 g/mL"
+      },
+      "key": "b",
+      "hint": "Find the density of a fresh P cell from the figure. Then add equal volumes of cell and water.",
+      "explanation": "A fresh P cell stays still in the 1.06 g/mL liquid, so that is its density. Doubling its volume adds an equal volume of water, and the mean of 1.06 and 1.00 is 1.03 g/mL. Water dilutes the cell's contents but doesn't remove them, so the density falls toward 1.00 without reaching it.",
+      "sources": [
+        "os_phys_11_2",
+        "os_phys_11_7"
+      ]
+    },
+    {
+      "id": "cp.p.cell_settling.q5",
+      "topic": "fluids",
+      "subtopic": "What sets settling speed",
+      "needs_passage": true,
+      "prompt": "Using Figure 1 and the relation for a small sphere, the square of a P cell's radius is about how many times that of a Q cell?",
+      "options": {
+        "a": "0.60 times",
+        "b": "1.05 times",
+        "c": "1.75 times",
+        "d": "3.0 times"
+      },
+      "key": "c",
+      "hint": "Divide each cell's velocity in one liquid by its density difference from that liquid.",
+      "explanation": "In the 1.00 g/mL liquid, the density differences are 0.06 for P and 0.10 for Q, read from where each line crosses zero. With equal viscosity, radius squared is proportional to velocity divided by density difference: 2.1 ÷ 0.06 = 35 for P and 2.0 ÷ 0.10 = 20 for Q. The ratio is 1.75. Comparing only the velocities gives 1.05, and comparing only the density differences gives 0.60.",
+      "sources": [
+        "os_phys_12_6"
+      ]
+    }
+  ]
+}

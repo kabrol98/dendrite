@@ -26,7 +26,7 @@ extension CardSchedule {
         let order = order ?? cards.order, today = now.localDay, intervals = IntervalScheduler().intervalDays
         let rhythm = recentRhythm(at: now, mcat: mcat, practiceExams: practiceExams)
         // A drawing that waits for its name only trades places with another new card, so the order alone is close enough.
-        let core = scheduled.filter(\.isCore), unseen = unseen(order)
+        let core = scheduled.filter(\.isCore), unseen = unseen(order, at: now)
         let cards = pending.map { review in
             Card(
                 step: intervals.firstIndex(of: review.intervalDays) ?? 0, day: -max(0, review.daysWaited(at: now)),

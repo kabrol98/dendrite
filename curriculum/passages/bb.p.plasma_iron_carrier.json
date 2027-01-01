@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.plasma_iron_carrier",
+  "section": "BB",
+  "title": "How a fish protein lets go of iron",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_3_4",
+      "title": "Biology 2e, 3.4 Proteins",
+      "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+    },
+    {
+      "id": "os_bio_5_4",
+      "title": "Biology 2e, 5.4 Bulk Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-4-bulk-transport"
+    },
+    {
+      "id": "os_org_20_3",
+      "title": "Organic Chemistry, 20.3 Biological Acids and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-3-biological-acids-and-the-henderson-hasselbalch-equation"
+    },
+    {
+      "id": "os_org_24_5",
+      "title": "Organic Chemistry, 24.5 Biological Amines and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-5-biological-amines-and-the-henderson-hasselbalch-equation"
+    },
+    {
+      "id": "wp_transferrin",
+      "title": "Transferrin (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Transferrin"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "In the blood plasma of a cold-water fish, iron is carried by a protein with two binding sites, each of which holds one Fe³⁺ ion. Iron can't cross the cell membrane by itself. Instead, loaded carrier binds to a receptor on the surface of a cell. The cell then takes in the carrier and receptor together in a vesicle, and pumps protons into the vesicle until its pH is about 5.5. Iron leaves the carrier there and passes into the cytoplasm. The carrier and receptor return to the surface within three minutes."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers put loaded carrier into solutions of different pH for three minutes, with or without the free receptor, and measured how much iron stayed bound. Figure 1 shows the averages for the two sites together. All of the solutions were kept at 10 °C. They then used versions of the carrier in which only one of the sites could bind iron. Table 1 shows the results for each site."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Iron still bound to the carrier after three minutes, as an average of both sites",
+      "style": "line",
+      "x": {
+        "label": "pH",
+        "unit": "",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Iron still bound",
+        "unit": "% of sites",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Carrier alone",
+          "points": [
+            {
+              "x": 5.0,
+              "y": 45
+            },
+            {
+              "x": 5.5,
+              "y": 55
+            },
+            {
+              "x": 6.0,
+              "y": 75
+            },
+            {
+              "x": 6.5,
+              "y": 92
+            },
+            {
+              "x": 7.0,
+              "y": 98
+            },
+            {
+              "x": 7.4,
+              "y": 100
+            }
+          ]
+        },
+        {
+          "name": "Carrier + receptor",
+          "points": [
+            {
+              "x": 5.0,
+              "y": 2
+            },
+            {
+              "x": 5.5,
+              "y": 5
+            },
+            {
+              "x": 6.0,
+              "y": 40
+            },
+            {
+              "x": 6.5,
+              "y": 90
+            },
+            {
+              "x": 7.0,
+              "y": 99
+            },
+            {
+              "x": 7.4,
+              "y": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Iron still bound to each site after three minutes at pH 5.5 (%)",
+      "columns": [
+        "Site",
+        "Carrier alone",
+        "Carrier + receptor"
+      ],
+      "rows": [
+        [
+          "Site 1",
+          "10",
+          "10"
+        ],
+        [
+          "Site 2",
+          "100",
+          "0"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Site 1 contains a lysine whose side chain has a pKa of 6.5, which is unusually low. Site 2 has no such lysine. When the lysine in site 1 was replaced with glutamine, that site kept 96% of its iron at pH 5.5, with or without the receptor."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers also measured how tightly the receptor holds the carrier. At pH 7.4, loaded carrier is half bound at 2 nM, and empty carrier at 2,000 nM. At pH 5.5, empty carrier is half bound at 10 nM. Plasma contains far more loaded carrier than the receptors need."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.plasma_iron_carrier.q1",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Binding and release",
+      "needs_passage": true,
+      "prompt": "What does the receptor do to the release of iron at pH 5.5?",
+      "options": {
+        "a": "It slows release from site 1 and speeds release from site 2",
+        "b": "It speeds release from site 2 and has no effect on site 1",
+        "c": "It speeds release from both of the sites to a similar extent",
+        "d": "It speeds release from site 1 and has no effect on site 2"
+      },
+      "key": "b",
+      "hint": "For each site in Table 1, compare the two columns.",
+      "explanation": "Site 1 keeps 10% of its iron with or without the receptor, so the receptor makes no difference there, and low pH alone releases most of it. Site 2 keeps all of its iron at pH 5.5 when the carrier is alone and loses all of it with the receptor. Figure 1 shows only the average of the two, 55% and 5%, so by itself it could suggest that the receptor acts on both sites.",
+      "sources": [
+        "os_bio_5_4",
+        "wp_transferrin"
+      ]
+    },
+    {
+      "id": "bb.p.plasma_iron_carrier.q2",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Binding and release",
+      "needs_passage": true,
+      "prompt": "In some cells the vesicles reach only pH 6.0. Based on Figure 1, about how many more iron ions does each carrier release in three minutes when the receptor is present than when it is absent?",
+      "options": {
+        "a": "0.35",
+        "b": "0.50",
+        "c": "0.70",
+        "d": "1.20"
+      },
+      "key": "c",
+      "hint": "Find the share released in each case. How many sites does each carrier have?",
+      "explanation": "At pH 6.0, 75% of the sites still hold iron without the receptor, so 25% have let go. With the receptor 40% still hold iron, so 60% have let go. The difference is 35% of the sites. Each carrier has two, so that is 0.70 ions. The answer 0.35 counts only one site, and 1.20 is the whole amount released with the receptor.",
+      "sources": [
+        "os_bio_5_4",
+        "wp_transferrin"
+      ]
+    },
+    {
+      "id": "bb.p.plasma_iron_carrier.q3",
+      "topic": "amino_acids",
+      "subtopic": "Charge and pH",
+      "needs_passage": true,
+      "prompt": "About what fraction of the side chains of the lysine in site 1 carry a positive charge at pH 5.5?",
+      "options": {
+        "a": "9%",
+        "b": "50%",
+        "c": "91%",
+        "d": "99%"
+      },
+      "key": "c",
+      "hint": "How far is the pH from this lysine's pKa, and on which side?",
+      "explanation": "At pH 5.5, one unit below the pKa of 6.5, there are 10 side chains with a proton for each one without. So 10 of 11, or about 91%, are charged. The answer 9% is the uncharged share. A typical lysine has a pKa of about 10.5 and would be almost fully charged at pH 5.5, but this one is unusual.",
+      "sources": [
+        "os_org_24_5",
+        "os_org_20_3"
+      ]
+    },
+    {
+      "id": "bb.p.plasma_iron_carrier.q4",
+      "topic": "amino_acids",
+      "subtopic": "Side chains and function",
+      "needs_passage": true,
+      "prompt": "What does the glutamine variant suggest about the lysine in site 1?",
+      "options": {
+        "a": "It is the point at which the receptor acts on the site",
+        "b": "It is one of the groups that bind the iron directly",
+        "c": "Its positive charge at low pH helps to hold the iron",
+        "d": "Its positive charge at low pH helps to open the site"
+      },
+      "key": "d",
+      "hint": "Which charge can lysine take on at low pH that glutamine can't? What was lost along with it?",
+      "explanation": "Glutamine is about as polar as an uncharged lysine but can't gain a proton in this range. With glutamine in place, site 1 kept 96% of its iron at pH 5.5, not 10%. So the site no longer responds to acid, and the charge that lysine gains seems to drive release. If lysine held the iron, by its charge or directly, replacing it should have made the site lose iron more easily. The receptor has no effect on site 1, with lysine or glutamine there.",
+      "sources": [
+        "os_bio_3_4"
+      ]
+    },
+    {
+      "id": "bb.p.plasma_iron_carrier.q5",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Binding affinity",
+      "needs_passage": true,
+      "prompt": "When does the empty carrier come off the receptor?",
+      "options": {
+        "a": "At the cell surface, because it is held weakly at pH 7.4",
+        "b": "At the cell surface, because it is held tightly at pH 7.4",
+        "c": "In the vesicle, because it is held weakly at pH 5.5",
+        "d": "In the vesicle, because losing iron weakens binding at any pH"
+      },
+      "key": "a",
+      "hint": "A lower concentration at half binding means a tighter hold. Compare empty carrier at the two pH values.",
+      "explanation": "At pH 5.5, empty carrier is half bound at only 10 nM, so the receptor holds it tightly in the vesicle and both return to the surface together. At pH 7.4, it takes 2,000 nM, so the hold is 200 times weaker and the empty carrier comes off. Loaded carrier, which binds well at pH 7.4, takes its place. Losing iron weakens binding at pH 7.4 but not enough to matter in the vesicle.",
+      "sources": [
+        "os_bio_5_4",
+        "wp_transferrin"
+      ]
+    }
+  ]
+}

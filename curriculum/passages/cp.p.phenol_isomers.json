@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.phenol_isomers",
+  "section": "CP",
+  "title": "Hydrogen bonding in three isomers",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_org_17_11",
+      "title": "Organic Chemistry: 17.11 Spectroscopy of Alcohols and Phenols",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-11-spectroscopy-of-alcohols-and-phenols"
+    },
+    {
+      "id": "os_chem_10_3",
+      "title": "Chemistry 2e: 10.3 Phase Transitions",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions"
+    },
+    {
+      "id": "os_chem_11_3",
+      "title": "Chemistry 2e: 11.3 Solubility",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-3-solubility"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Three isomers have a benzene ring carrying one OH group and one acetyl group, CH₃C=O. They differ only in where the groups sit: next to each other on the ring (ortho), one carbon farther apart (meta), or directly opposite (para). Although they share a formula and the same functional groups, their physical properties are far apart. A group studying how small phenols pass from water into oily phases measured several of them. Table 1 gives the results. The partition ratio is the concentration in hexane divided by the concentration in water after the two liquids have been shaken together and allowed to separate. The water was buffered at pH 5, where almost none of the OH groups is ionized."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Properties of the three isomers",
+      "columns": [
+        "Isomer",
+        "Melting point (°C)",
+        "Vapor pressure at 50 °C (Pa)",
+        "Hexane/water partition ratio"
+      ],
+      "rows": [
+        [
+          "Ortho",
+          "5",
+          "90",
+          "19"
+        ],
+        [
+          "Meta",
+          "95",
+          "0.5",
+          "0.05"
+        ],
+        [
+          "Para",
+          "109",
+          "0.2",
+          "0.03"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The group then recorded infrared spectra in carbon tetrachloride, a solvent that neither donates nor accepts hydrogen bonds to any real extent. An O–H bond absorbs at a lower frequency when its hydrogen takes part in a hydrogen bond. Each isomer was examined twice, first as a concentrated solution and then after dilution by a factor of 200. Table 2 gives the position of the O–H absorption. At intermediate concentrations the meta and para isomers showed both absorptions listed for them, and the one at lower frequency faded as the solution was diluted."
+    },
+    {
+      "kind": "table",
+      "label": "Table 2",
+      "caption": "O–H absorption in carbon tetrachloride (cm⁻¹)",
+      "columns": [
+        "Isomer",
+        "Concentrated",
+        "Diluted 200 times"
+      ],
+      "rows": [
+        [
+          "Ortho",
+          "3,080",
+          "3,080"
+        ],
+        [
+          "Meta",
+          "3,350",
+          "3,610"
+        ],
+        [
+          "Para",
+          "3,340",
+          "3,605"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Models suggest that in the ortho isomer the hydrogen of the OH group can lie about 1.7 Å from the oxygen of the carbonyl group, closing a ring of six atoms. In the meta and para isomers the two groups of one molecule can't reach each other."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.phenol_isomers.q1",
+      "topic": "intermolecular_forces",
+      "subtopic": "Hydrogen bonds within and between molecules",
+      "needs_passage": true,
+      "prompt": "A sample in carbon tetrachloride shows two O–H absorptions, at 3,080 and 3,610 cm⁻¹, and no others. What is it most likely to be?",
+      "options": {
+        "a": "A dilute mixture of the ortho and meta isomers",
+        "b": "The meta isomer alone, diluted only partway",
+        "c": "A concentrated mixture of the ortho and meta isomers",
+        "d": "The ortho isomer alone, diluted only partway"
+      },
+      "key": "a",
+      "hint": "Match each absorption to a row and column of Table 2. Which absorption would a partly diluted sample show as well?",
+      "explanation": "In Table 2 only the ortho isomer absorbs at 3,080 cm⁻¹, and it does so at any concentration. The value 3,610 cm⁻¹ belongs to the diluted meta isomer. Both together mean a dilute mixture. In a concentrated mixture the meta isomer would absorb at 3,350 cm⁻¹. Partly diluted meta isomer would show 3,350 and 3,610, and the ortho isomer never gives a second absorption.",
+      "sources": [
+        "os_org_17_11"
+      ]
+    },
+    {
+      "id": "cp.p.phenol_isomers.q2",
+      "topic": "intermolecular_forces",
+      "subtopic": "Vapor pressure",
+      "needs_passage": true,
+      "prompt": "One gram of the ortho isomer and three grams of the meta isomer are sealed in separate boxes of equal volume at 50 °C. Some of each is left once nothing changes any more. What is the ratio of ortho molecules in the air of one box to meta molecules in the air of the other?",
+      "options": {
+        "a": "60 to 1",
+        "b": "180 to 1",
+        "c": "380 to 1",
+        "d": "450 to 1"
+      },
+      "key": "b",
+      "hint": "Does the vapor pressure of a substance depend on how much of it is left in the dish?",
+      "explanation": "While some of a substance remains, its pressure in the air is its vapor pressure, whatever the amount. Table 1 gives 90 Pa for ortho and 0.5 Pa for meta, and at one temperature and volume the molecules are in the same ratio as the pressures: 180 to 1. Dividing by the threefold difference in mass gives 60 to 1, but mass doesn't matter here. The ratio 450 to 1 compares ortho with para.",
+      "sources": [
+        "os_chem_10_3"
+      ]
+    },
+    {
+      "id": "cp.p.phenol_isomers.q3",
+      "topic": "separations",
+      "subtopic": "Partition between two liquids",
+      "needs_passage": true,
+      "prompt": "A solution of the meta isomer in water at pH 5 is shaken once with an equal volume of hexane. About what percentage of the isomer ends up in the hexane?",
+      "options": {
+        "a": "3%",
+        "b": "5%",
+        "c": "19%",
+        "d": "95%"
+      },
+      "key": "b",
+      "hint": "The partition ratio compares the two concentrations. If the water holds 1 part, how much does the same volume of hexane hold?",
+      "explanation": "Table 1 gives a ratio of 0.05 for the meta isomer, so hexane holds 0.05 parts for every 1 part in the water. Its share is 0.05 ÷ 1.05, or about 5%. The ortho isomer, with a ratio of 19, would be 95% in the hexane, and the para isomer about 3%.",
+      "sources": [
+        "os_chem_11_3"
+      ]
+    },
+    {
+      "id": "cp.p.phenol_isomers.q4",
+      "topic": "intermolecular_forces",
+      "subtopic": "Hydrogen bonds within and between molecules",
+      "needs_passage": false,
+      "prompt": "Two isomers each have one OH and one C=O group. Diluting isomer 1 in carbon tetrachloride raises the frequency of its O–H absorption. Isomer 2 absorbs at a low frequency that dilution doesn't change. Why do they differ?",
+      "options": {
+        "a": "Isomer 1's hydrogen bonds are to the solvent, while isomer 2 forms none at all",
+        "b": "Isomer 1's hydrogen bonds are within one molecule, while isomer 2's join separate molecules",
+        "c": "Isomer 1 loses its proton when it is diluted, while isomer 2 keeps its proton",
+        "d": "Isomer 1's hydrogen bonds join separate molecules, while isomer 2's is within one molecule"
+      },
+      "key": "d",
+      "hint": "Dilution moves molecules farther apart. Which kind of hydrogen bond depends on how close the neighbors are?",
+      "explanation": "Hydrogen bonding lowers the frequency of an O–H absorption. Dilution separates the molecules of isomer 1, so bonds between them are lost and the frequency rises. In isomer 2 the OH is bonded to the C=O of its own molecule, which dilution can't move away. Its low frequency shows that it does have a hydrogen bond. In this study the para isomer behaves like isomer 1 and the ortho isomer like isomer 2.",
+      "sources": [
+        "os_org_17_11"
+      ]
+    }
+  ]
+}

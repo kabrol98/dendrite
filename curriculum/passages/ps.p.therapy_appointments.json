@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.therapy_appointments",
+  "section": "PS",
+  "title": "Requests for an appointment at therapy clinics",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_12_5",
+      "title": "Prejudice and Discrimination, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-5-prejudice-and-discrimination"
+    },
+    {
+      "id": "os_psy_14_3",
+      "title": "Stress and Illness, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/14-3-stress-and-illness"
+    },
+    {
+      "id": "os_soc_11_3",
+      "title": "Prejudice, Discrimination, and Racism, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/11-3-prejudice-discrimination-and-racism"
+    },
+    {
+      "id": "os_soc_12_2",
+      "title": "Gender and Gender Inequality, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/12-2-gender-and-gender-inequality"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Researchers sent one e-mail to each of 800 physical therapy clinics in a region, asking for a first appointment for knee pain. The messages were identical except for two details, which were assigned at random. The name of the sender was typical of either the region's majority ethnic group or its largest minority group. The sender also mentioned having either private or public insurance. Each of the four combinations went to 200 clinics, and all of the clinics accepted both types of insurance."
+    },
+    {
+      "kind": "text",
+      "text": "Table 1 shows how many requests led to an offer of an appointment, and the median wait among those that did."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Responses to requests for an appointment",
+      "columns": [
+        "Name",
+        "Insurance",
+        "Offered",
+        "Median wait (days)"
+      ],
+      "rows": [
+        [
+          "Majority",
+          "Private",
+          "80%",
+          "6"
+        ],
+        [
+          "Majority",
+          "Public",
+          "50%",
+          "15"
+        ],
+        [
+          "Minority",
+          "Private",
+          "80%",
+          "14"
+        ],
+        [
+          "Minority",
+          "Public",
+          "30%",
+          "15"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Later, the researchers surveyed the staff who answer messages at these clinics. In the survey, 92% said that a patient's ethnic background made no difference to how they handled requests."
+    },
+    {
+      "kind": "text",
+      "text": "Managers were asked about written rules. At 40% of the clinics, a rule limited the number of new patients with public insurance each month, because public insurance pays clinics less per visit. The rules did not mention ethnicity, and managers said that they applied them to everyone in the same way. In this region, 60% of the minority group and 30% of the majority group have public insurance. Everyone else has private insurance."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers reported the results to the regional health office. The office is now weighing two possible measures. The first would forbid limits on patients with public insurance. The second would hide the sender's name from staff until an appointment has been offered."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.therapy_appointments.q1",
+      "topic": "discrimination",
+      "subtopic": "Testing for discrimination",
+      "needs_passage": true,
+      "prompt": "Among senders with private insurance, how did those with minority names fare compared with those with majority names?",
+      "options": {
+        "a": "They received as many offers, and for similar dates",
+        "b": "They received fewer offers, but for similar dates",
+        "c": "They received as many offers, but for later dates",
+        "d": "They received fewer offers, and for later dates"
+      },
+      "key": "c",
+      "hint": "Use only the two rows with private insurance, and read both result columns.",
+      "explanation": "With private insurance, 80% of requests led to an offer whichever name was used. The median wait was 14 days for minority names and 6 days for majority names. Looking only at offers would miss this difference. Fewer offers for minority names appeared among senders with public insurance (30% and 50%), where waits were the same.",
+      "sources": [
+        "os_psy_12_5"
+      ]
+    },
+    {
+      "id": "ps.p.therapy_appointments.q2",
+      "topic": "discrimination",
+      "subtopic": "Individual and institutional discrimination",
+      "needs_passage": false,
+      "prompt": "A clinic limits new patients with public insurance and applies the limit to everyone alike. Members of a minority group are twice as likely as others to have public insurance. Why might a sociologist call this institutional discrimination?",
+      "options": {
+        "a": "An ordinary rule affects each group equally, because it doesn't mention them",
+        "b": "An ordinary rule shows that the staff who wrote it disliked the minority group",
+        "c": "An ordinary rule puts the group at a disadvantage, whatever the staff may feel",
+        "d": "An ordinary rule is broken by staff whenever a minority patient asks for help"
+      },
+      "key": "c",
+      "hint": "Does anyone need to intend the result?",
+      "explanation": "Institutional discrimination is built into how an organization works. A neutral-looking limit falls more heavily on a group whose members more often have public insurance, even if everybody applies it fairly. It doesn't show dislike, and nobody is breaking the rule. Leaving a group out of the wording doesn't make the effect equal.",
+      "sources": [
+        "os_soc_11_3",
+        "os_soc_12_2"
+      ]
+    },
+    {
+      "id": "ps.p.therapy_appointments.q3",
+      "topic": "discrimination",
+      "subtopic": "Explicit and implicit attitudes",
+      "needs_passage": true,
+      "prompt": "Which comparison in Table 1 is hardest to square with what most staff said in the survey?",
+      "options": {
+        "a": "Offers to the two names with public insurance",
+        "b": "Offers to the two names with private insurance",
+        "c": "Waits for the two names with public insurance",
+        "d": "Waits for majority names with each type of insurance"
+      },
+      "key": "a",
+      "hint": "Staff made a claim about ethnicity. Which comparison tests that claim and disagrees with it?",
+      "explanation": "Staff said that ethnic background made no difference. With public insurance, majority names got offers 50% of the time and minority names 30%, although the messages were otherwise the same. Offers with private insurance (80% each) and waits with public insurance (15 days each) agree with the staff. Comparing types of insurance for one name says nothing about ethnicity. Staff may be sincere and still be influenced by attitudes that they aren't aware of.",
+      "sources": [
+        "os_psy_12_5"
+      ]
+    },
+    {
+      "id": "ps.p.therapy_appointments.q4",
+      "topic": "health_inequality",
+      "subtopic": "Combining sources of unequal access",
+      "needs_passage": true,
+      "prompt": "Suppose that everyone in the minority group sent such a request, all had names typical of the group, and clinics responded at the rates in Table 1. What percentage of these requests would lead to an offer?",
+      "options": {
+        "a": "30%",
+        "b": "50%",
+        "c": "55%",
+        "d": "60%"
+      },
+      "key": "b",
+      "hint": "Weight the two minority rows by how common each type of insurance is in that group.",
+      "explanation": "In the minority group, 60% have public insurance and 40% have private insurance. The overall rate is 0.6 × 30% + 0.4 × 80% = 18% + 32% = 50%. A simple average of 30% and 80% gives 55%, which would be right only if the two types were equally common. The rate for public insurance alone is 30%, and swapping the weights gives 60%.",
+      "sources": [
+        "os_psy_14_3"
+      ]
+    },
+    {
+      "id": "ps.p.therapy_appointments.q5",
+      "topic": "discrimination",
+      "subtopic": "Individual and institutional discrimination",
+      "needs_passage": true,
+      "prompt": "The health office adopts only the first measure. Which difference in Table 1 is this measure least able to change?",
+      "options": {
+        "a": "The fewer offers to minority names than to majority names with private insurance",
+        "b": "The fewer offers to majority names with public insurance than with private insurance",
+        "c": "The fewer offers to minority names with public insurance than with private insurance",
+        "d": "The longer waits for minority names than for majority names with private insurance"
+      },
+      "key": "d",
+      "hint": "Check that the difference is really in the table. Then ask whom the limits affect.",
+      "explanation": "The first measure removes limits on public insurance. Senders with private insurance aren't subject to those limits, so the gap in waits between names (14 and 6 days) has another source. Hiding names is the measure aimed at it. The table shows no gap in offers with private insurance, since both rates are 80%. Differences between types of insurance are what the limits could help to explain.",
+      "sources": [
+        "os_soc_11_3"
+      ]
+    }
+  ]
+}

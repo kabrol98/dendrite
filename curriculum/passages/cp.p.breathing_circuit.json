@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.breathing_circuit",
+  "section": "CP",
+  "title": "Absorbing carbon dioxide in a breathing circuit",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_1_1",
+      "title": "Biology 2e, 1.1 The Science of Biology",
+      "url": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology"
+    },
+    {
+      "id": "os_chem_12_2",
+      "title": "Chemistry 2e, 12.2 Factors Affecting Reaction Rates",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-2-factors-affecting-reaction-rates"
+    },
+    {
+      "id": "os_chem_4_3",
+      "title": "Chemistry 2e, 4.3 Reaction Stoichiometry",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry"
+    },
+    {
+      "id": "os_chem_9_2",
+      "title": "Chemistry 2e, 9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "In a closed breathing circuit, a patient breathes the same gas again and again. Exhaled gas passes through a canister that removes carbon dioxide, and fresh oxygen replaces what the patient uses. The canister holds granules of calcium hydroxide, which react as follows: CO₂ + Ca(OH)₂ → CaCO₃ + H₂O."
+    },
+    {
+      "kind": "text",
+      "text": "Engineers tested granules of three sizes on a bench. A mechanical lung pushed gas around the circuit at a fixed rate, and CO₂ was added to the gas at 0.010 mol/min. Each canister was the same size and held 740 g of Ca(OH)₂ (molar mass 74 g/mol). The circuit included a soft bag that kept the gas at atmospheric pressure, 760 mmHg, and the temperature of the bag was held constant."
+    },
+    {
+      "kind": "text",
+      "text": "CO₂ was measured at the outlet of the canister. At first none was detected. The breakthrough time is the time until its partial pressure at the outlet first reached 4 mmHg, when the canister was removed. The CO₂ left in the circuit at that point was negligible compared with the amount absorbed. The pressure drop, which a patient's breathing muscles would have to overcome, was measured across each canister at the same flow. Table 1 shows the means of five runs."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Performance of three sizes of granule",
+      "columns": [
+        "Granule width (mm)",
+        "Breakthrough time (min)",
+        "Pressure drop (cmH₂O)"
+      ],
+      "rows": [
+        [
+          "6.0",
+          "400",
+          "0.6"
+        ],
+        [
+          "3.0",
+          "700",
+          "1.8"
+        ],
+        [
+          "1.5",
+          "550",
+          "6.0"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "When canisters were opened after the runs, the largest granules had a white crust of carbonate around a core that hadn't reacted. In those canisters, the granules next to the wall had also reacted more than those in the middle. This raised the possibility that gas had slipped along the wall, where large granules pack loosely, and so had missed much of the bed. The engineers added rings that blocked the path along the wall and repeated the runs. The breakthrough time rose to 520 min for the 6.0 mm granules and stayed at 700 min for the 3.0 mm granules. The 1.5 mm granules had stuck together in damp clumps, and the solid inside the clumps hadn't reacted."
+    },
+    {
+      "kind": "text",
+      "text": "They recommended the middle size for patients who breathe without the help of a machine."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.breathing_circuit.q1",
+      "topic": "stoichiometry",
+      "subtopic": "Moles and percent used",
+      "needs_passage": true,
+      "prompt": "What percentage of the Ca(OH)₂ in the canister of 3.0 mm granules had reacted at breakthrough?",
+      "options": {
+        "a": "7%",
+        "b": "40%",
+        "c": "55%",
+        "d": "70%"
+      },
+      "key": "d",
+      "hint": "Turn the mass in the canister into moles. How many moles of CO₂ had been added by that time?",
+      "explanation": "The canister held 740 ÷ 74 = 10 mol of Ca(OH)₂. In 700 min, 700 × 0.010 = 7 mol of CO₂ was added, and almost all of it was absorbed. The reaction is one to one, so 7 of 10 mol was used, or 70%. The value 7% takes the number of moles as the percentage, and 40% and 55% are for the other two sizes.",
+      "sources": [
+        "os_chem_4_3"
+      ]
+    },
+    {
+      "id": "cp.p.breathing_circuit.q2",
+      "topic": "stoichiometry",
+      "subtopic": "Mass change in a reaction",
+      "needs_passage": true,
+      "prompt": "After breakthrough, the solid from a canister of 6.0 mm granules without rings is fully dried and weighed. How much mass has it gained? (Molar masses in g/mol: CO₂ 44, H₂O 18.)",
+      "options": {
+        "a": "72 g",
+        "b": "104 g",
+        "c": "176 g",
+        "d": "182 g"
+      },
+      "key": "b",
+      "hint": "How many moles reacted by then? For each mole, what enters the solid, and what leaves when it is dried?",
+      "explanation": "In 400 min, 400 × 0.010 = 4.0 mol of CO₂ was absorbed. Each mole brings in 44 g, and 18 g of water leaves on drying, so the gain is 26 g per mole, or 104 g. Leaving out the loss of water gives 176 g, and using the 700 min of the 3.0 mm granules gives 182 g.",
+      "sources": [
+        "os_chem_4_3"
+      ]
+    },
+    {
+      "id": "cp.p.breathing_circuit.q3",
+      "topic": "reaction_kinetics",
+      "subtopic": "Particle size and reaction rate",
+      "needs_passage": true,
+      "prompt": "Smaller particles expose more surface per gram. Which comparison shows that something besides surface area affected how long a canister lasted?",
+      "options": {
+        "a": "6.0 mm with 1.5 mm, because the smaller granules broke through later",
+        "b": "3.0 mm with 1.5 mm, because the smaller granules had a higher pressure drop",
+        "c": "3.0 mm with 1.5 mm, because the smaller granules broke through sooner",
+        "d": "6.0 mm with 3.0 mm, because the smaller granules broke through sooner"
+      },
+      "key": "c",
+      "hint": "If surface area were the only factor, in what order would the three sizes last? Find the pair that breaks this order.",
+      "explanation": "With surface area alone, smaller granules would always last longer. From 6.0 to 3.0 mm the time rises from 400 to 700 min, as expected. From 3.0 to 1.5 mm it falls to 550 min, although the surface per gram is larger. The clumps found in that canister suggest that gas couldn't reach all of the solid. The pressure drop tells how hard it is to push gas through, not how long the canister lasts.",
+      "sources": [
+        "os_chem_12_2"
+      ]
+    },
+    {
+      "id": "cp.p.breathing_circuit.q4",
+      "topic": "gases",
+      "subtopic": "Gas volume and moles",
+      "needs_passage": true,
+      "prompt": "A patient on this circuit uses 250 mL/min of oxygen and breathes out 200 mL/min of CO₂, both measured at the bag's temperature and pressure. If the oxygen supply stops while the canister still works fully, how fast does the volume of gas in the circuit fall? Ignore water vapor.",
+      "options": {
+        "a": "50 mL/min",
+        "b": "200 mL/min",
+        "c": "250 mL/min",
+        "d": "450 mL/min"
+      },
+      "key": "c",
+      "hint": "Follow each gas separately. What happens to the CO₂ after it leaves the patient?",
+      "explanation": "At constant temperature and pressure, volume follows the number of moles of gas. Oxygen leaves the gas at 250 mL/min. The CO₂ enters at 200 mL/min but is turned into solid carbonate, so it adds nothing overall. The volume falls by 250 mL/min. The value 50 mL/min would be right if the canister had failed, and 450 mL/min removes the CO₂ without counting that it was added first.",
+      "sources": [
+        "os_chem_9_2"
+      ]
+    },
+    {
+      "id": "cp.p.breathing_circuit.q5",
+      "topic": "reaction_kinetics",
+      "subtopic": "Separating two causes",
+      "needs_passage": true,
+      "prompt": "How much of the gap in breakthrough time between 6.0 and 3.0 mm granules can be put down to gas slipping along the wall?",
+      "options": {
+        "a": "17%",
+        "b": "30%",
+        "c": "40%",
+        "d": "60%"
+      },
+      "key": "c",
+      "hint": "What did the rings change, and for which size? Compare that change with the whole gap.",
+      "explanation": "Without rings the gap is 700 − 400 = 300 min. Blocking the wall raised the time for 6.0 mm granules by 120 min, to 520 min, and didn't change it for 3.0 mm granules. So 120 of 300 min, or 40%, came from gas at the wall. The other 60% remains with the rings in place. Dividing 120 by the starting 400 min gives 30%, which is the gain for one canister, not a share of the gap.",
+      "sources": [
+        "os_bio_1_1"
+      ]
+    }
+  ]
+}

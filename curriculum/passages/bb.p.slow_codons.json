@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.slow_codons",
+  "section": "BB",
+  "title": "Slow codons in a milk protein message",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_15_1",
+      "title": "Biology 2e, 15.1 The Genetic Code",
+      "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
+    },
+    {
+      "id": "os_bio_15_5",
+      "title": "Biology 2e, 15.5 Ribosomes and Protein Synthesis",
+      "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+    },
+    {
+      "id": "os_bio_16_6",
+      "title": "Biology 2e, 16.6 Eukaryotic Translational and Post-translational Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-6-eukaryotic-translational-and-post-translational-gene-regulation"
+    },
+    {
+      "id": "wp_codon",
+      "title": "Codon usage bias (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Codon_usage_bias"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Several codons can stand for the same amino acid, but cells don't hold equal amounts of the tRNAs that read them. A ribosome waits longer at a rare codon, whose tRNA is scarce, than at a common one. Researchers asked whether the position of rare codons matters for a milk protein of 200 amino acids. The finished protein has two separate compact parts: amino acids 1 to 100 form the first, and amino acids 101 to 200 form the second."
+    },
+    {
+      "kind": "text",
+      "text": "They made four versions of the mRNA. All four encode exactly the same amino acids. One has only common codons. In each of the others, 20 codons in a row were changed to rare ones: codons 10 to 29 (early), 130 to 149 (middle) or 175 to 194 (late)."
+    },
+    {
+      "kind": "text",
+      "text": "Each mRNA was added to an extract of mammary gland cells that held plenty of ribosomes. The researchers measured the time a ribosome takes to make one complete chain and, once production was steady, the number of chains finished per mRNA each minute. They also counted the ribosomes on each mRNA. Ribosomes spent less than a second at the stop codon and never queued there. Finally, they measured the share of finished chains that had folded into working protein. Table 1 shows the results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Translation of four mRNA versions that encode the same protein",
+      "columns": [
+        "Rare codons",
+        "Time per chain (s)",
+        "Ribosomes per mRNA",
+        "Chains per mRNA per minute",
+        "Working protein (%)"
+      ],
+      "rows": [
+        [
+          "None",
+          "40",
+          "4",
+          "6",
+          "50"
+        ],
+        [
+          "Early",
+          "50",
+          "5",
+          "6",
+          "50"
+        ],
+        [
+          "Middle",
+          "50",
+          "5",
+          "6",
+          "90"
+        ],
+        [
+          "Late",
+          "50",
+          "5",
+          "6",
+          "50"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "A growing chain passes through a tunnel in the ribosome before it reaches the surrounding fluid. The tunnel hides about 30 amino acids, so amino acid 1 comes out when codon 31 is being read. A chain can't fold into its compact parts until it is outside the tunnel. Chains that had folded wrongly did not recover later."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.slow_codons.q1",
+      "topic": "translation",
+      "subtopic": "Steps of translation",
+      "needs_passage": true,
+      "prompt": "According to Table 1, which process sets the number of chains finished per mRNA each minute?",
+      "options": {
+        "a": "Release of chains at the stop codon",
+        "b": "Delivery of tRNA to rare codons",
+        "c": "Ribosomes moving along the codons",
+        "d": "Ribosomes starting translation"
+      },
+      "key": "d",
+      "hint": "What happened to this number when ribosomes took longer over each chain?",
+      "explanation": "Rare codons made each ribosome take 50 s instead of 40 s, yet the output stayed at 6 chains per minute. So neither movement along the mRNA nor the wait for scarce tRNA sets the output. Release doesn't either: one chain is finished every 10 s, but a ribosome needs less than a second at the stop codon, and no queue forms. That leaves the rate at which ribosomes start. Slower ribosomes simply spend longer on the mRNA, and 5 are found there instead of 4.",
+      "sources": [
+        "os_bio_16_6",
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "bb.p.slow_codons.q2",
+      "topic": "translation",
+      "subtopic": "Steps of translation",
+      "needs_passage": true,
+      "prompt": "A fifth mRNA has rare codons at both the early and the middle positions. If the pattern in Table 1 holds, how many ribosomes should each mRNA carry?",
+      "options": {
+        "a": "4",
+        "b": "5",
+        "c": "6",
+        "d": "10"
+      },
+      "key": "c",
+      "hint": "First find the time per chain. How many ribosomes start during that time?",
+      "explanation": "Each rare stretch adds 10 s, so a chain should take 40 + 10 + 10 = 60 s. Output stays at 6 chains per minute, so one ribosome starts every 10 s. In the 60 s that each ribosome spends on the mRNA, 6 ribosomes start, so 6 are present at once. The same rule gives the values in the table: 40 ÷ 10 = 4 and 50 ÷ 10 = 5. Adding the two values of 5 to get 10 counts the basic 40 s twice.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "bb.p.slow_codons.q3",
+      "topic": "protein_structure",
+      "subtopic": "Folding during synthesis",
+      "needs_passage": true,
+      "prompt": "Which explanation for the higher share of working protein from the middle version fits all of Table 1?",
+      "options": {
+        "a": "The ribosomes sit farther apart, so their growing chains do not touch",
+        "b": "The first part can fold by itself before much of the second part comes out",
+        "c": "The rare codons change a few amino acids, which makes the chain more stable",
+        "d": "The whole chain has more time to fold before the ribosome lets it go"
+      },
+      "key": "b",
+      "hint": "The early and late versions also slow the ribosome. What is different about where the middle version slows it?",
+      "explanation": "All three versions with rare codons take 50 s, but only the middle one gives more working protein. So extra time alone is not enough. While codons 130 to 149 are read, amino acids up to about 100 to 119 are outside the tunnel. The first part is out, and little of the second part is there to interfere. In the late version the pause comes when about half of the second part is already out. All versions encode the same amino acids, and the middle version carries more ribosomes than the one with no rare codons, not fewer.",
+      "sources": [
+        "os_bio_15_5",
+        "wp_codon"
+      ]
+    },
+    {
+      "id": "bb.p.slow_codons.q4",
+      "topic": "translation",
+      "subtopic": "Folding during synthesis",
+      "needs_passage": true,
+      "prompt": "Another protein of 200 amino acids has a first compact part made of amino acids 1 to 60. If it behaves like the milk protein, where should a slow stretch of 20 codons help folding most?",
+      "options": {
+        "a": "Codons 30 to 49",
+        "b": "Codons 60 to 79",
+        "c": "Codons 90 to 109",
+        "d": "Codons 130 to 149"
+      },
+      "key": "c",
+      "hint": "Which codon is being read when amino acid 60 leaves the tunnel?",
+      "explanation": "The tunnel hides about 30 amino acids, so amino acid 60 comes out when about codon 90 is being read. A pause that starts there gives the first part time to fold while little of the rest is outside. In the milk protein, the helpful stretch likewise began 30 codons after the end of the first part. At codons 60 to 79, half of the first part is still hidden when the pause begins. Codons 130 to 149 suit the milk protein, whose first part is longer.",
+      "sources": [
+        "wp_codon",
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "bb.p.slow_codons.q5",
+      "topic": "genetic_code",
+      "subtopic": "Synonymous codons",
+      "needs_passage": true,
+      "prompt": "A large amount of the tRNAs that read the rare codons is added to the extract. What should happen to translation of the middle version?",
+      "options": {
+        "a": "The share of working protein falls, and chains per minute stay the same",
+        "b": "The share of working protein and chains per minute both stay the same",
+        "c": "The share of working protein stays the same, and chains per minute rise",
+        "d": "The share of working protein falls, and chains per minute rise"
+      },
+      "key": "a",
+      "hint": "Once the tRNAs are plentiful, which version in Table 1 does the middle version resemble?",
+      "explanation": "Rare codons are slow only because their tRNAs are scarce. With plenty of tRNA the pause disappears, and the middle version should behave like the one with no rare codons: about 50% working protein. Output was 6 chains per minute with or without the pause, so it should not change. Faster ribosomes don't start any more often. This protein is unusual: for most proteins, swapping one codon for another that means the same amino acid makes little or no difference.",
+      "sources": [
+        "os_bio_15_1",
+        "wp_codon"
+      ]
+    }
+  ]
+}

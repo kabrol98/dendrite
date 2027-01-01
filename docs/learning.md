@@ -119,28 +119,58 @@ The time is filled in this order:
 
 Reviews that don't fit wait for the next days, and Coming up shows them there. Their due dates and past answers never change. She can always ask for 10 more.
 
-**Order of new core cards.** At most one in three is a structure, until the facts run out. Amino acids and functional groups alternate. Among the facts, lessons she has logged come first, with their narrower topics, matched by topic or by the words in the title. The rest follow. Both parts are spread so that every content category, and so every exam section, is about equally far along whenever she stops. Within a category, topics take turns.
+**Order of new core cards** (`CardOrder`):
 
-**What the app promises.** `CardForecast` plays the days ahead with these rules and her rhythm over the last three weeks: how long she practices on a day, and on what share of days. It gives the number of core cards she would meet and what comes first, never fewer than she has met, and says "every core card" only when it reaches them all. Without an MCAT date the screens ask for one.
+1. **Topics that need work.** They supply every second new fact, or every third when such topics are in four or more content categories. A topic is one of these if its [label](#what-to-work-on) is "Needs work", or if a practice exam showed a gap that isn't [made up for](#exam-mistakes). Weak topics take turns, starting with those that have had the fewest cards. Too few answers means neither weak nor strong, so such a topic waits in the groups below.
+2. **Lessons she has logged**, with their narrower topics, matched by topic or by the words in the title. They come first among the other facts.
+3. **Importance.** Within a category, topics take turns, and in each turn the more important topic goes first. Importance is the number of core facts a broad topic has. It is the curriculum's own judgment of how much there is to know, not a statistic about the exam, which the app doesn't have.
+
+Groups 2 and 3 are each spread so that every content category, and so every exam section, moves at the same pace. One weak subject can take half of the new facts, never all of them. Turns carry over from one day to the next, so the others also get theirs when there is room for only one new fact a day. Cards she has met, skipped or hidden use up no turn.
+
+At most one in three new cards is a structure, until the facts run out. If one of the two structure topics needs work, it takes its turns among the structures in the same way. Otherwise amino acids and functional groups alternate, with logged lessons first.
+
+**Nothing moves during the day.** The list of weak topics is worked out once a day, from what was recorded on earlier days, and kept until midnight in the `recall.weakTopics` setting. An answer today, or a change to an older exam mistake, counts from tomorrow, also after a relaunch. A backup brings its own list. Logging a lesson still changes the order at once.
+
+Weak topics only decide which new cards come. Which reviews come first, and which wait, doesn't depend on them, and due dates and past answers never change.
+
+**What the app promises.** `CardForecast` plays the days ahead with these rules, in the same order, and her rhythm over the last three weeks: how long she practices on a day, and on what share of days. It gives the number of core cards she would meet and what comes first, never fewer than she has met, and says "every core card" only when it reaches them all. Without an MCAT date the screens ask for one.
 
 - **Gaps:** the longest gap counts only as long as the second longest. One break changes nothing, however long, and gaps that keep coming back, such as weekdays without practice, count in full.
 - **Little data:** until there are three days with practice, full 30-minute days make up the missing ones, and the number is called a first guess.
 - **Being right:** her own rate, which starts at 85% and is fully hers after 40 answers.
 - **Wording after a break:** when a gap is four or more days longer than usual, the text says "If you pick this up again" until she has practiced on three days. This doesn't change the number.
 
-The forecast is too high in three cases: a pattern whose gap has not come back yet (weekends only, for about three weeks), the start of a long break that the app cannot see coming, and weekends that are also practice exam days.
+The forecast is too high in three cases: a pattern whose gap has not come back yet (weekends only, for about three weeks), the start of a long break that the app cannot see coming, and weekends that are also practice exam days. It can be up to about 30% too low while she works on topics that are hard for her, because it expects as many misses later. The text then adds that the number may rise.
 
 **Does it fit?** Not all of it. `FactLoadTests` plays a made-up student through 77 days with the 934 core cards, 7 practice exams and 85% right:
 
 | Student | Core cards met | Of these, structures (of 148) | Average on days she studies | Longest day | Most due on one day |
 |---|---|---|---|---|---|
-| Every day | 467 | 143 | 27 min | 32 min | 63 |
-| 7 days missed | 438 | 135 | 27 min | 33 min | 66 |
-| Days missed before exams | 437 | 134 | 28 min | 33 min | 69 |
-| Stops at 30 min | 484 | 140 | 27 min | 30 min | 60 |
-| Stops at 15 min | 259 | 70 | 14 min | 16 min | 36 |
+| Every day | 473 | 141 | 27 min | 32 min | 65 |
+| 7 days missed | 436 | 133 | 27 min | 32 min | 66 |
+| Days missed before exams | 425 | 131 | 28 min | 32 min | 66 |
+| Stops at 30 min | 472 | 141 | 27 min | 30 min | 63 |
+| Stops at 15 min | 247 | 68 | 14 min | 16 min | 41 |
 
-Structures take a third of the new cards, so fewer facts are met than when facts had the 30 minutes to themselves: about 324 instead of 473 with daily study.
+These are averages of six runs, with the longest day and the most due of any run. Each run picks every card as the review does, one answer at a time. The tests play one run each, and luck moves that by about 15 cards either way.
+
+Structures take a third of the new cards, so fewer facts are met than when facts had the 30 minutes to themselves: about 330 instead of 473 with daily study.
+
+**What weak topics cost the others.** This student studies every day, missed five practice questions on every topic of some categories before starting, and gets 60% right on those cards. Averages of four runs:
+
+| Weak in | Weak topics supply | Weak facts met | Other facts met | All core cards met |
+|---|---|---|---|---|
+| 1D | No extra turns | 26 of 65 | 39% | 439 |
+| | **Every second** | 65 of 65 | 25% | 349 |
+| | Every third | 65 of 65 | 26% | 351 |
+| 1A, 5D, 7C and 9A | No extra turns | 33 of 118 | 28% | 311 |
+| | Every second | 92 of 118 | 14% | 256 |
+| | **Every third** | 66 of 118 | 20% | 277 |
+| Six categories | No extra turns | 61 of 236 | 26% | 284 |
+| | Every second | 93 of 236 | 17% | 255 |
+| | **Every third** | 66 of 236 | 24% | 278 |
+
+Bold is what the app does. Every second would take half of what the other topics get when four categories are weak, so from four on it is every third, which takes less than a third. With one weak category the choice hardly matters: all its cards are met either way. The loss is spread evenly over the exam sections. Hard cards come back more often, so putting them first means fewer cards in total.
 
 ## Amino acid deck and progress
 

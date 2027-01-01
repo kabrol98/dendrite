@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.purine_supply",
+  "section": "BB",
+  "title": "Two sources of purines in growing cells",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_2_5",
+      "title": "Anatomy and Physiology 2e, 2.5 Organic Compounds Essential to Human Functioning",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/2-5-organic-compounds-essential-to-human-functioning"
+    },
+    {
+      "id": "os_ap_3_4",
+      "title": "Anatomy and Physiology 2e, 3.4 Protein Synthesis",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-4-protein-synthesis"
+    },
+    {
+      "id": "os_bio_3_5",
+      "title": "Biology 2e, 3.5 Nucleic Acids",
+      "url": "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids"
+    },
+    {
+      "id": "os_bio_6_5",
+      "title": "Biology 2e, 6.5 Enzymes",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    },
+    {
+      "id": "wp_purine",
+      "title": "Purine metabolism (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Purine_metabolism"
+    },
+    {
+      "id": "wp_salvage",
+      "title": "Nucleotide salvage (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Nucleotide_salvage"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Cells can get the purine nucleotides AMP and GMP in two ways. In the long route, a base is built piece by piece on a sugar phosphate. Glycine supplies some of its atoms, and the first step is catalyzed by enzyme E1. In the short route, a ready-made base such as hypoxanthine is joined to the sugar phosphate in one step. Both routes lead to the same nucleotide, IMP, which is then turned into AMP or GMP. The breakdown of nucleotides releases hypoxanthine and other bases inside the cell all the time."
+    },
+    {
+      "kind": "text",
+      "text": "To compare the two routes, researchers grew three separate lines of cultured cells in medium with radioactive glycine, with or without hypoxanthine. Line K has no working enzyme for the short route. Line F has a changed E1 but a normal short route. All three lines divided at the same rate in both media, took up the same amount of glycine, and held the same amount of E1. Normal cells and line F took up hypoxanthine quickly, and the concentrations of AMP and GMP inside them rose within an hour. The radioactivity found in purines shows how much was made by the long route. Table 1 gives the results, with normal cells in plain medium set at 100."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Purines made by the long route (relative units)",
+      "columns": [
+        "Cells",
+        "Plain medium",
+        "Medium + hypoxanthine"
+      ],
+      "rows": [
+        [
+          "Normal",
+          "100",
+          "20"
+        ],
+        [
+          "Line K",
+          "160",
+          "160"
+        ],
+        [
+          "Line F",
+          "180",
+          "175"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The researchers then purified E1 from normal cells and from line F. They measured its activity with enough substrate to keep it busy, and with each of the compounds in Table 2 at the concentration found in cells given hypoxanthine."
+    },
+    {
+      "kind": "table",
+      "label": "Table 2",
+      "caption": "Activity of purified E1 (% of activity with nothing added)",
+      "columns": [
+        "Compound added",
+        "Normal E1",
+        "Line F E1"
+      ],
+      "rows": [
+        [
+          "Hypoxanthine",
+          "100",
+          "100"
+        ],
+        [
+          "AMP",
+          "60",
+          "100"
+        ],
+        [
+          "GMP",
+          "50",
+          "100"
+        ],
+        [
+          "AMP and GMP",
+          "10",
+          "98"
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.purine_supply.q1",
+      "topic": "metabolic_regulation",
+      "subtopic": "Feedback inhibition",
+      "needs_passage": true,
+      "prompt": "How does hypoxanthine in the medium lower the output of the long route in normal cells, as seen in Table 1?",
+      "options": {
+        "a": "It is built into purines in place of the glycine",
+        "b": "It uses up the sugar phosphate that E1 needs",
+        "c": "It is turned into nucleotides, and these inhibit E1",
+        "d": "It binds to E1 by itself and lowers its activity"
+      },
+      "key": "c",
+      "hint": "Compare the effect of hypoxanthine on purified E1 with its effect in lines K and F.",
+      "explanation": "Hypoxanthine has no effect on purified E1, so it doesn't inhibit the enzyme itself. In line K, which can't turn it into nucleotides, it has no effect on the long route either. AMP and GMP do inhibit normal E1, strongly when both are present. Line F shows that this is what matters: it can use hypoxanthine, but its E1 ignores AMP and GMP, and its output hardly falls. If hypoxanthine acted by using up sugar phosphate, line F would be affected too.",
+      "sources": [
+        "os_bio_6_5",
+        "wp_purine"
+      ]
+    },
+    {
+      "id": "bb.p.purine_supply.q2",
+      "topic": "enzyme_control",
+      "subtopic": "Allosteric control",
+      "needs_passage": true,
+      "prompt": "If AMP and GMP acted on normal E1 independently, each leaving the same fraction of activity whether or not the other was present, what activity would Table 2 show with both?",
+      "options": {
+        "a": "10%",
+        "b": "30%",
+        "c": "50%",
+        "d": "55%"
+      },
+      "key": "b",
+      "hint": "Take the fraction left by one compound, and apply the other to what remains.",
+      "explanation": "AMP leaves 60% of the activity. If GMP then leaves half of whatever is there, the result is 0.60 × 50% = 30%. The measured value was only 10%, so the two together inhibit E1 more than independent effects would. Averaging the two values gives 55%, and 50% would mean that AMP adds nothing when GMP is present. Subtracting both losses from 100 also gives 10, but independent fractions multiply.",
+      "sources": [
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "bb.p.purine_supply.q3",
+      "topic": "metabolic_regulation",
+      "subtopic": "Feedback inhibition",
+      "needs_passage": true,
+      "prompt": "Why does line K make more purines by the long route than normal cells do in plain medium?",
+      "options": {
+        "a": "It cannot reuse bases from its own nucleotides, so E1 is less inhibited",
+        "b": "It makes a form of E1 that does not respond to either AMP or GMP",
+        "c": "It divides more quickly, so it needs to make more AMP and GMP",
+        "d": "It takes up more glycine, because the medium has no hypoxanthine"
+      },
+      "key": "a",
+      "hint": "Where could hypoxanthine come from if there is none in the medium?",
+      "explanation": "The breakdown of nucleotides releases bases inside the cell. Normal cells return them to the nucleotide pool by the short route, which keeps AMP and GMP high enough to hold E1 back in part. Line K can't do this, so it has to replace the lost purines by the long route, and E1 runs faster with less AMP and GMP around. An E1 that ignores AMP and GMP is the fault in line F. All the lines divide at the same rate. Normal cells also had no hypoxanthine in plain medium.",
+      "sources": [
+        "os_bio_6_5",
+        "wp_salvage"
+      ]
+    },
+    {
+      "id": "bb.p.purine_supply.q4",
+      "topic": "nucleic_acids",
+      "subtopic": "Nucleotide synthesis",
+      "needs_passage": true,
+      "prompt": "A compound that blocks a middle step of the long route is added to medium that contains hypoxanthine. Which cells should stop dividing for lack of purines?",
+      "options": {
+        "a": "Normal cells and line F",
+        "b": "All three kinds of cells",
+        "c": "Line F only",
+        "d": "Line K only"
+      },
+      "key": "d",
+      "hint": "With the long route closed, which cells still have another way to make AMP and GMP?",
+      "explanation": "With the long route blocked, cells depend on the short route, and the medium supplies hypoxanthine for it. Normal cells and line F have a working short route, so both can keep making AMP and GMP. Line K doesn't, so it runs out of purines and can't copy its DNA. Line F's fault lies in the control of E1, which no longer matters once the route is blocked at a later step.",
+      "sources": [
+        "wp_salvage",
+        "os_bio_3_5"
+      ]
+    },
+    {
+      "id": "bb.p.purine_supply.q5",
+      "topic": "nucleic_acids",
+      "subtopic": "DNA and RNA building blocks",
+      "needs_passage": false,
+      "prompt": "Which radioactive compound would label newly made DNA in dividing cells while labeling very little RNA?",
+      "options": {
+        "a": "Adenosine",
+        "b": "Thymidine",
+        "c": "Phosphate",
+        "d": "Uridine"
+      },
+      "key": "b",
+      "hint": "Which base is found in only one of the two nucleic acids?",
+      "explanation": "Thymine is found in DNA, while RNA has uracil in its place. So labeled thymidine goes almost entirely into DNA. Uridine mostly labels RNA. Adenine is found in both, and both have a backbone that contains phosphate, so those two compounds would label DNA and RNA alike.",
+      "sources": [
+        "os_ap_2_5",
+        "os_ap_3_4"
+      ]
+    }
+  ]
+}

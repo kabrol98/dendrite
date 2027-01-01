@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.after_the_mill",
+  "section": "PS",
+  "title": "Finding work after a mill closes",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_2_3",
+      "title": "Analyzing Findings, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_soc_18_3",
+      "title": "Work in the United States, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/18-3-work-in-the-united-states"
+    },
+    {
+      "id": "os_soc_21_2",
+      "title": "Social Movements, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/21-2-social-movements"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A paper mill was the largest employer in its town until it closed. Eighteen months later, sociologists interviewed 360 former workers who had found a new job by hearing about it from another person. They asked who that person was, how long the search had taken, and how the new pay compared with pay at the mill. Table 1 shows the answers separately for former supervisors and former production workers."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "New jobs by the source of the news",
+      "columns": [
+        "Workers",
+        "Source",
+        "Number",
+        "Median search (weeks)",
+        "Median pay change"
+      ],
+      "rows": [
+        [
+          "Supervisors",
+          "Friend or relative",
+          "40",
+          "9",
+          "−8%"
+        ],
+        [
+          "Supervisors",
+          "Acquaintance",
+          "60",
+          "13",
+          "+6%"
+        ],
+        [
+          "Production",
+          "Friend or relative",
+          "140",
+          "12",
+          "−5%"
+        ],
+        [
+          "Production",
+          "Acquaintance",
+          "120",
+          "20",
+          "−18%"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The sociologists also asked about these contacts. Supervisors and production workers named similar numbers of acquaintances who worked outside the mill, with medians of 12 and 11. In both groups, most of these acquaintances did not know one another. Supervisors had met theirs through suppliers, customers and a regional business club, and many were managers at growing firms. Production workers had met theirs through neighborhood and sports clubs, and many worked in shops, kitchens and warehouses that paid less than the mill."
+    },
+    {
+      "kind": "text",
+      "text": "Close friends and relatives of production workers had often worked at the mill too. Before it closed, however, a number of them had moved to a packaging plant in the next valley. The plant used similar skills and paid almost as much as the mill, and it filled most openings by asking its own employees to suggest people."
+    },
+    {
+      "kind": "text",
+      "text": "The two groups of workers had similar scores on tests of reading, arithmetic and technical skill. The sociologists did not measure how confident workers felt when they dealt with managers, or how they presented themselves in interviews."
+    },
+    {
+      "kind": "text",
+      "text": "The town is now planning a program for people who have lost their jobs. An adviser has suggested that it should simply encourage everyone to rely on acquaintances instead of friends and relatives."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.after_the_mill.q1",
+      "topic": "social_structure_of_interaction",
+      "subtopic": "Strong and weak ties",
+      "needs_passage": true,
+      "prompt": "According to Table 1, for which workers did hearing of a job from an acquaintance, and not from a friend or relative, go with both a longer search and a better change in pay?",
+      "options": {
+        "a": "Supervisors only",
+        "b": "Both groups of workers",
+        "c": "Neither group of workers",
+        "d": "Production workers only"
+      },
+      "key": "a",
+      "hint": "Compare the two sources within each group, one column at a time.",
+      "explanation": "Searches through acquaintances were longer: 13 and 9 weeks for supervisors, 20 and 12 for production workers. Pay went opposite ways: +6% and −8% for supervisors, but −18% and −5% for production workers. Weak ties often bring news from outside one's own circle, but its value depends on where those contacts work.",
+      "sources": [
+        "os_soc_21_2"
+      ]
+    },
+    {
+      "id": "ps.p.after_the_mill.q2",
+      "topic": "social_structure_of_interaction",
+      "subtopic": "Strong and weak ties",
+      "needs_passage": true,
+      "prompt": "What best explains why production workers' pay held up better when the news came from friends and relatives?",
+      "options": {
+        "a": "These contacts were more numerous than the workers' outside acquaintances",
+        "b": "These contacts belonged to many circles that had no connection to the mill",
+        "c": "Some of these contacts were managers of firms that were growing at the time",
+        "d": "Some of these contacts worked at a plant that paid about as much as the mill"
+      },
+      "key": "d",
+      "hint": "Where did each kind of contact work by the time the mill closed?",
+      "explanation": "Acquaintances can bring news from outside a close circle, but the jobs they know about may pay less. Here friends and relatives could refer workers to a packaging plant paying nearly mill wages. Managers at growing firms were supervisors' acquaintances. The study gives no count of close ties or evidence that they spanned many circles.",
+      "sources": [
+        "os_soc_18_3"
+      ]
+    },
+    {
+      "id": "ps.p.after_the_mill.q3",
+      "topic": "social_class",
+      "subtopic": "Social capital",
+      "needs_passage": true,
+      "prompt": "Jobs found through acquaintances went with a pay gain for supervisors and a large pay loss for production workers. Which possible reason for this difference do the data count against most clearly?",
+      "options": {
+        "a": "Supervisors had many more outside acquaintances",
+        "b": "Supervisors presented themselves more effectively in interviews",
+        "c": "Supervisors had acquaintances in better-paying workplaces",
+        "d": "Supervisors felt more at ease when they dealt with managers"
+      },
+      "key": "a",
+      "hint": "Three of these either fit the data or were never measured.",
+      "explanation": "Median outside contact counts were 12 and 11, weighing against a large difference in typical network size. Supervisors knew managers at growing firms, which might offer better pay. The study did not compare those firms' wages or measure interview skills or ease with managers.",
+      "sources": [
+        "os_soc_18_3"
+      ]
+    },
+    {
+      "id": "ps.p.after_the_mill.q4",
+      "topic": "social_class",
+      "subtopic": "Testing what ties cause",
+      "needs_passage": false,
+      "prompt": "A survey finds that people who heard of their new job from an acquaintance gained more pay than people who answered advertisements. Which further finding would most weaken the claim that the source of the news caused the gain?",
+      "options": {
+        "a": "Those who used acquaintances had been asked the same questions in the survey",
+        "b": "Those who used acquaintances had more years of training for the new work",
+        "c": "Those who used acquaintances had taken about as long to find their new work",
+        "d": "Those who used acquaintances had been paid about the same before the search"
+      },
+      "key": "b",
+      "hint": "Nobody was assigned a source. Look for something else that could raise pay.",
+      "explanation": "Extra training could lead to better pay whatever the source of the news, and trained people may also know more people in the field. That offers another cause. The other findings say that the two groups were alike in search time, earlier pay and the questions that they were asked. Similarities make the claim stronger, not weaker.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    }
+  ]
+}

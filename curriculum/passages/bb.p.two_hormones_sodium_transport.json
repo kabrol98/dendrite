@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.two_hormones_sodium_transport",
+  "section": "BB",
+  "title": "Two hormones that raise sodium transport",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_17_2",
+      "title": "Anatomy and Physiology 2e, 17.2 Hormones",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones"
+    },
+    {
+      "id": "os_ap_17_6",
+      "title": "The Adrenal Glands",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands"
+    },
+    {
+      "id": "os_bio_37_2",
+      "title": "Biology 2e, 37.2 How Hormones Work",
+      "url": "https://openstax.org/books/biology-2e/pages/37-2-how-hormones-work"
+    },
+    {
+      "id": "os_bio_5_2",
+      "title": "Biology 2e, 5.2 Passive Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Cells from the collecting duct of the kidney can be grown as a sheet on a porous filter. Na⁺ enters through channels in the apical membrane, which faces the urine, and the Na⁺/K⁺ ATPase moves it out through the opposite membrane. The flow of Na⁺ across the sheet can be measured as an electric current. The sheets were kept in the same salt solution on both sides, and the voltage across them was held at zero, so that only changes in the cells could alter the current."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers added one of two hormones at time zero and left it in place (Figure 1). Hormones V and S had been isolated from an amphibian, and their chemical classes were not yet known. Each was given at a dose that has the largest possible effect."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Na⁺ current across sheets of collecting duct cells",
+      "style": "line",
+      "x": {
+        "label": "Time after hormone",
+        "unit": "h",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Na⁺ current",
+        "unit": "µA/cm²",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Hormone V",
+          "points": [
+            {
+              "x": 0,
+              "y": 10
+            },
+            {
+              "x": 0.25,
+              "y": 22
+            },
+            {
+              "x": 0.5,
+              "y": 30
+            },
+            {
+              "x": 1,
+              "y": 31
+            },
+            {
+              "x": 2,
+              "y": 30
+            },
+            {
+              "x": 4,
+              "y": 29
+            },
+            {
+              "x": 6,
+              "y": 28
+            }
+          ]
+        },
+        {
+          "name": "Hormone S",
+          "points": [
+            {
+              "x": 0,
+              "y": 10
+            },
+            {
+              "x": 0.25,
+              "y": 10
+            },
+            {
+              "x": 0.5,
+              "y": 10
+            },
+            {
+              "x": 1,
+              "y": 12
+            },
+            {
+              "x": 2,
+              "y": 24
+            },
+            {
+              "x": 4,
+              "y": 36
+            },
+            {
+              "x": 6,
+              "y": 40
+            }
+          ]
+        },
+        {
+          "name": "No hormone",
+          "points": [
+            {
+              "x": 0,
+              "y": 10
+            },
+            {
+              "x": 0.25,
+              "y": 10
+            },
+            {
+              "x": 0.5,
+              "y": 10
+            },
+            {
+              "x": 1,
+              "y": 10
+            },
+            {
+              "x": 2,
+              "y": 10
+            },
+            {
+              "x": 4,
+              "y": 10
+            },
+            {
+              "x": 6,
+              "y": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In other sheets, an inhibitor of RNA synthesis was added 30 minutes before the hormone. Hormone V still raised the current to 30 µA/cm², but hormone S had no effect. Without any hormone, a form of cyclic AMP (cAMP) that can cross membranes left the current at 11 µA/cm². A drug that releases Ca²⁺ from the ER raised it to 29 µA/cm². Both of these treatments were measured after 30 minutes."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers also counted the Na⁺ channels (Table 1). Without hormone, 20% of the channels in a cell were in the apical membrane. In separate sheets, they had confirmed that all of the current passes through these channels, because a drug that plugs them brought it close to zero in every sheet. The activity of the Na⁺/K⁺ ATPase was not measured."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Na⁺ channels, as a percentage of the number without hormone",
+      "columns": [
+        "Sheet",
+        "In the apical membrane",
+        "In the whole cell"
+      ],
+      "rows": [
+        [
+          "Hormone V, 30 minutes",
+          "101",
+          "100"
+        ],
+        [
+          "Hormone S, 4 hours",
+          "350",
+          "102"
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.two_hormones_sodium_transport.q1",
+      "topic": "receptor_signaling",
+      "subtopic": "Regulation of channels",
+      "needs_passage": true,
+      "prompt": "What is the most likely way in which hormone V raises the current?",
+      "options": {
+        "a": "Channels are removed from the membrane more slowly",
+        "b": "Each channel is open for more of the time",
+        "c": "New channels are made and then inserted",
+        "d": "Stored channels move to the apical membrane"
+      },
+      "key": "b",
+      "hint": "How much did the number of channels in the apical membrane change with hormone V?",
+      "explanation": "In Figure 1, the current tripled within 30 minutes, while the number of channels in the apical membrane rose by only 1%. The channels already there must be passing more Na⁺, for example by staying open longer. Moving stored channels, making new ones or removing them more slowly would each have had to raise the apical count about threefold. It did rise that much with hormone S, but not with V.",
+      "sources": [
+        "os_bio_5_2"
+      ]
+    },
+    {
+      "id": "bb.p.two_hormones_sodium_transport.q2",
+      "topic": "hormone_action",
+      "subtopic": "Gene expression and hormones",
+      "needs_passage": true,
+      "prompt": "Which account of hormone S best fits the data?",
+      "options": {
+        "a": "It leads to new channel proteins that are inserted into the apical membrane",
+        "b": "It shifts existing channels to the apical membrane without any new protein",
+        "c": "It opens channels that are already present in the apical membrane",
+        "d": "It leads to a new protein that shifts existing channels to the apical membrane"
+      },
+      "key": "d",
+      "hint": "S needs RNA synthesis. Does Table 1 show that the RNA is for the channel itself?",
+      "explanation": "S had no effect when RNA synthesis was blocked, so it needs new RNA, most likely to make a protein. Of every 100 channels in a cell without hormone, 20 are in the apical membrane. With S, 350% of 20 is 70 there, but the total is only 102. A new protein that moves existing channels to the membrane, or keeps them there, best explains a gain of 50 there with so little change in the total. If the 50 were newly made, 48 others would have to be lost. The counts alone can’t rule that out, but nothing in the data points to it. Opening channels already present would not change the apical count.",
+      "sources": [
+        "os_bio_37_2"
+      ]
+    },
+    {
+      "id": "bb.p.two_hormones_sodium_transport.q3",
+      "topic": "hormone_action",
+      "subtopic": "Hormone receptors",
+      "needs_passage": true,
+      "prompt": "Each hormone is attached to beads that are too large to enter cells but leave the hormone free to bind its receptor. Which beads would most likely still raise the current?",
+      "options": {
+        "a": "Those with either hormone",
+        "b": "Those with hormone S only",
+        "c": "Those with hormone V only",
+        "d": "Those with neither hormone"
+      },
+      "key": "c",
+      "hint": "Which results hint at a receptor on the cell surface, and which at one inside the cell?",
+      "explanation": "V acts within minutes, needs no new RNA and is matched by a release of Ca²⁺. That is how hormones that bind surface receptors tend to act, and such a receptor can be reached from a bead. S is slow and needs new RNA, which fits a hormone that enters the cell and acts on genes through a receptor inside. On a bead, it could not get there.",
+      "sources": [
+        "os_ap_17_2",
+        "os_bio_37_2"
+      ]
+    },
+    {
+      "id": "bb.p.two_hormones_sodium_transport.q4",
+      "topic": "receptor_signaling",
+      "subtopic": "Second messengers",
+      "needs_passage": true,
+      "prompt": "Which protein does the receptor for hormone V most likely switch on, by way of a G protein?",
+      "options": {
+        "a": "Phospholipase C",
+        "b": "RNA polymerase II",
+        "c": "Adenylyl cyclase",
+        "d": "Phosphodiesterase"
+      },
+      "key": "a",
+      "hint": "Which second messenger copied the effect of V, and which did not?",
+      "explanation": "Releasing Ca²⁺ from the ER copied the effect of V, and cAMP did not. Phospholipase C makes IP₃, which releases Ca²⁺ from the ER. Adenylyl cyclase makes cAMP, and phosphodiesterase breaks it down, so neither fits. V works when RNA synthesis is blocked, so it does not need RNA polymerase II. V is not vasopressin, a fast hormone that acts on these cells through cAMP.",
+      "sources": [
+        "os_ap_17_2"
+      ]
+    },
+    {
+      "id": "bb.p.two_hormones_sodium_transport.q5",
+      "topic": "endocrine_system",
+      "subtopic": "Aldosterone",
+      "needs_passage": false,
+      "prompt": "A tumor of the adrenal cortex releases large amounts of aldosterone. Which set of changes is most likely in the patient?",
+      "options": {
+        "a": "Low blood pressure and low plasma K⁺",
+        "b": "High blood pressure and high plasma K⁺",
+        "c": "High blood pressure and low plasma K⁺",
+        "d": "Low blood pressure and high plasma K⁺"
+      },
+      "key": "c",
+      "hint": "What does aldosterone make the kidney keep, and what does it make the kidney give up?",
+      "explanation": "Aldosterone makes the collecting ducts reabsorb more Na⁺. Water follows, so blood volume and pressure rise. It also makes them secrete more K⁺ into the urine, which lowers K⁺ in the plasma. High plasma K⁺ with low pressure is what a lack of aldosterone would cause.",
+      "sources": [
+        "os_ap_17_6"
+      ]
+    }
+  ]
+}
