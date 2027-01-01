@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.pumping_lymph_vessels",
+  "section": "BB",
+  "title": "How single lymph vessels pump",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_10_8",
+      "title": "Anatomy and Physiology 2e, 10.8 Smooth Muscle",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-8-smooth-muscle"
+    },
+    {
+      "id": "os_ap_20_3",
+      "title": "Anatomy and Physiology 2e, 20.3 Capillary Exchange",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-3-capillary-exchange"
+    },
+    {
+      "id": "os_ap_21_1",
+      "title": "Anatomy and Physiology 2e, 21.1 Anatomy of the Lymphatic and Immune Systems",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Larger lymph vessels have smooth muscle in their walls and valves along their length. Researchers took short pieces of lymph vessel from the membranes that hold the intestine of rats. Each piece held several valves. It was tied between two glass tubes in warm salt solution that contained Ca²⁺. No nerves were attached. The pieces nevertheless contracted in a steady rhythm, and each contraction passed quickly along the whole piece."
+    },
+    {
+      "kind": "text",
+      "text": "The pressure at both ends of the piece was then set to the same value, so that fluid could move only if the vessel pumped it. The researchers raised this filling pressure in steps. They counted the contractions and measured how much fluid each one pushed out at the far end (Table 1)."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Pumping by pieces of lymph vessel at equal pressure at both ends",
+      "columns": [
+        "Filling pressure (cmH₂O)",
+        "Contractions per minute",
+        "Fluid per contraction (nL)"
+      ],
+      "rows": [
+        [
+          "1",
+          "4",
+          "5"
+        ],
+        [
+          "3",
+          "8",
+          "12"
+        ],
+        [
+          "5",
+          "10",
+          "11"
+        ],
+        [
+          "7",
+          "12",
+          "7"
+        ],
+        [
+          "9",
+          "13",
+          "3"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Three more tests were made at a filling pressure of 3 cmH₂O. First, the valves were destroyed with a fine wire. The rate of contraction and the change in diameter stayed the same, but fluid now left equally at both ends. Second, a drug that blocks Ca²⁺ channels in the outer membrane of smooth muscle was added. Contractions stopped. Third, a drug that closes gap junctions was added. Each part of the piece still contracted, but at different times."
+    },
+    {
+      "kind": "text",
+      "text": "The Ca²⁺ channel drug was also given to living rats for a week, at a dose that had little effect on the heart. It widened their arterioles, and their blood pressure fell. Their hind paws swelled slightly. The amount of protein in their plasma did not change, and their veins appeared normal. The researchers didn't measure the flow of lymph in these animals."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.pumping_lymph_vessels.q1",
+      "topic": "lymphatic_system",
+      "subtopic": "Filling pressure and lymph flow",
+      "needs_passage": true,
+      "prompt": "At which filling pressure did the vessels move the most fluid per minute?",
+      "options": {
+        "a": "3 cmH₂O",
+        "b": "5 cmH₂O",
+        "c": "7 cmH₂O",
+        "d": "9 cmH₂O"
+      },
+      "key": "b",
+      "hint": "Flow depends on two columns of Table 1 together.",
+      "explanation": "Flow is the number of contractions per minute times the fluid moved by each. From the lowest pressure to the highest, it is 20, 96, 110, 84 and 39 nL/min. It is greatest at 5 cmH₂O, where neither column is at its highest. The largest amount per contraction comes at 3 cmH₂O, and the fastest rhythm comes at 9 cmH₂O, but there each contraction moves very little.",
+      "sources": [
+        "os_ap_21_1"
+      ]
+    },
+    {
+      "id": "bb.p.pumping_lymph_vessels.q2",
+      "topic": "lymphatic_system",
+      "subtopic": "Valves in lymph vessels",
+      "needs_passage": true,
+      "prompt": "What did the valves contribute to the work of these vessels?",
+      "options": {
+        "a": "They started each contraction",
+        "b": "They made each contraction stronger",
+        "c": "They gave the pumped fluid a direction",
+        "d": "They let the vessel fill at a low pressure"
+      },
+      "key": "c",
+      "hint": "Which results changed when the valves were destroyed, and which did not?",
+      "explanation": "Without valves, the vessels contracted at the same rate and narrowed by the same amount, so the valves neither start contractions nor make them stronger. But fluid left equally at both ends. Valves normally close behind the fluid, so a squeeze can push it only one way. With equal pressure at both ends, a vessel without valves moves no net fluid in either direction.",
+      "sources": [
+        "os_ap_21_1"
+      ]
+    },
+    {
+      "id": "bb.p.pumping_lymph_vessels.q3",
+      "topic": "muscle_system",
+      "subtopic": "Rhythm in smooth muscle",
+      "needs_passage": true,
+      "prompt": "Which view of how these contractions arise and spread fits the results?",
+      "options": {
+        "a": "Cells in the wall start them, and nerve fibers carry them along",
+        "b": "Cells in the wall start them, and ions pass from cell to cell",
+        "c": "Nerve fibers start them, and ions pass from cell to cell",
+        "d": "Stretch by the fluid starts them in every cell at the same moment"
+      },
+      "key": "b",
+      "hint": "What was missing from the dish, and what happened with the gap junctions closed?",
+      "explanation": "The pieces had no working nerve supply, yet they contracted in rhythm, so the signal must start in the wall itself. With the gap junctions closed, each part still contracted but out of step. So gap junctions, through which ions pass between cells, join the parts into one wave. If stretch started every cell at once, closing these junctions would not have upset the timing.",
+      "sources": [
+        "os_ap_10_8"
+      ]
+    },
+    {
+      "id": "bb.p.pumping_lymph_vessels.q4",
+      "topic": "lymphatic_system",
+      "subtopic": "Causes of tissue swelling",
+      "needs_passage": true,
+      "prompt": "Two changes together could explain the swelling in the living rats. Which pair do the results best support?",
+      "options": {
+        "a": "Less filtration from capillaries and a loss of plasma proteins",
+        "b": "Less filtration from capillaries and weaker pumping of lymph",
+        "c": "More filtration from capillaries and a loss of plasma proteins",
+        "d": "More filtration from capillaries and weaker pumping of lymph"
+      },
+      "key": "d",
+      "hint": "What do wide arterioles do to the pressure farther along? What did the drug do in the dish?",
+      "explanation": "Wide arterioles let more of the arterial pressure reach the capillaries, even though pressure in the arteries has fallen. Higher capillary pressure pushes out more fluid. In the dish, the same drug stopped lymph vessels from contracting, so in the animal less of this fluid may be carried away. Plasma protein did not change, which rules out a loss of its pull. The link to lymph is still only likely, because lymph flow was not measured in the rats.",
+      "sources": [
+        "os_ap_20_3"
+      ]
+    },
+    {
+      "id": "bb.p.pumping_lymph_vessels.q5",
+      "topic": "lymphatic_system",
+      "subtopic": "Fat transport in lymph",
+      "needs_passage": false,
+      "prompt": "Lymph that leaves the intestine after a fatty meal carries much of the absorbed fat. Which part of the blood circulation does this fat enter first?",
+      "options": {
+        "a": "Large veins near the heart",
+        "b": "The vein that runs to the liver",
+        "c": "Arteries that supply the intestine",
+        "d": "Capillaries in the intestinal wall"
+      },
+      "key": "a",
+      "hint": "Where do the largest lymph vessels empty?",
+      "explanation": "Absorbed long-chain fats are packed into chylomicrons, which enter lymph vessels of the intestine. This lymph flows through the thoracic duct into the veins near the heart, where the jugular and subclavian veins meet. The fat therefore skips the liver at first. Sugars and amino acids take the other route: they enter intestinal capillaries and reach the liver through the portal vein.",
+      "sources": [
+        "os_ap_21_1"
+      ]
+    }
+  ]
+}

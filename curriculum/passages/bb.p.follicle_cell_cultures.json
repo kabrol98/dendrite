@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.follicle_cell_cultures",
+  "section": "BB",
+  "title": "Hormone output of two follicle cell types",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_27_2",
+      "title": "Anatomy and Physiology 2e, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+    },
+    {
+      "id": "os_org_27_6",
+      "title": "Organic Chemistry, 27.6 Steroids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-6-steroids"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A growing ovarian follicle has two main kinds of hormone-making cell. Theca cells form an outer layer with its own blood vessels. Granulosa cells lie inside this layer, around the oocyte. Researchers separated the two kinds of cell from the follicles of sheep and grew them in dishes, alone or together. Luteinizing hormone (LH) or follicle-stimulating hormone (FSH) was added to some dishes. All dishes contained cholesterol."
+    },
+    {
+      "kind": "text",
+      "text": "After one day, the researchers measured two steroids in the fluid: androstenedione, an androgen with 19 carbons, and estradiol, an estrogen with 18 carbons. Estradiol forms when an androgen loses one methyl group, carbon 19, and its A ring becomes aromatic. Some dishes were also given androstenedione (Table 1)."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Steroids in the fluid after one day (ng per dish)",
+      "columns": [
+        "Cells",
+        "Added",
+        "Androstenedione",
+        "Estradiol"
+      ],
+      "rows": [
+        [
+          "Theca",
+          "LH",
+          "60",
+          "0"
+        ],
+        [
+          "Theca",
+          "FSH",
+          "5",
+          "0"
+        ],
+        [
+          "Granulosa",
+          "LH",
+          "0",
+          "0"
+        ],
+        [
+          "Granulosa",
+          "FSH",
+          "0",
+          "0"
+        ],
+        [
+          "Granulosa",
+          "FSH and androstenedione",
+          "Not measured",
+          "45"
+        ],
+        [
+          "Both",
+          "LH",
+          "57",
+          "3"
+        ],
+        [
+          "Both",
+          "LH and FSH",
+          "18",
+          "40"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Theca cells with nothing added released 5 ng of androstenedione and no estradiol. Granulosa cells given androstenedione but no FSH released 3 ng of estradiol. The number of each kind of cell was the same in every dish that held it, and no cells died during the day."
+    },
+    {
+      "kind": "text",
+      "text": "In further dishes, the cells were grown with both hormones and with cholesterol or androstenedione that carried radioactive carbon at a known position. The label let the researchers follow single carbon atoms into the products. Separate tests showed that both kinds of cell take up androstenedione from the fluid."
+    },
+    {
+      "kind": "text",
+      "text": "The cells came from follicles of medium size. Granulosa cells from the largest follicles, close to ovulation, were studied in one further test. Unlike the others, they bound LH as well as FSH, and either hormone alone let them turn added androstenedione into about 45 ng of estradiol."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.follicle_cell_cultures.q1",
+      "topic": "reproductive_system",
+      "subtopic": "Two cell types make estrogen",
+      "needs_passage": true,
+      "prompt": "What limits estradiol in dishes that hold both kinds of cell and LH alone?",
+      "options": {
+        "a": "Little androstenedione is made from cholesterol",
+        "b": "Little estradiol is released by the theca cells",
+        "c": "Little androstenedione is turned into estradiol",
+        "d": "Little cholesterol is taken up by the theca cells"
+      },
+      "key": "c",
+      "hint": "Is the starting material for estradiol scarce in this dish?",
+      "explanation": "With LH alone, 57 ng of androstenedione was left in the fluid, so the starting material was plentiful. Only 3 ng of estradiol formed. Adding FSH raised estradiol to 40 ng while androstenedione fell to 18. So the step that turns one into the other was slow, and FSH speeds it up in granulosa cells. Theca cells made no estradiol in any dish.",
+      "sources": [
+        "os_ap_27_2"
+      ]
+    },
+    {
+      "id": "bb.p.follicle_cell_cultures.q2",
+      "topic": "reproductive_system",
+      "subtopic": "What granulosa cells lack",
+      "needs_passage": true,
+      "prompt": "Granulosa cells were given cholesterol and FSH but made no estradiol. Which ability do the data show that they lack?",
+      "options": {
+        "a": "Responding to FSH",
+        "b": "Turning androstenedione into estradiol",
+        "c": "Taking up androstenedione from the fluid",
+        "d": "Turning cholesterol into androstenedione"
+      },
+      "key": "d",
+      "hint": "Which added substance let these cells make estradiol?",
+      "explanation": "Every dish contained cholesterol, yet granulosa cells with FSH released no androstenedione and no estradiol. Once androstenedione was supplied, they made 45 ng of estradiol. They can therefore take it up and convert it, and FSH acts on them, because without FSH they made only 3 ng. What they can't do is make the androgen from cholesterol. Theca cells do that for them.",
+      "sources": [
+        "os_ap_27_2"
+      ]
+    },
+    {
+      "id": "bb.p.follicle_cell_cultures.q3",
+      "topic": "steroids_and_terpenes",
+      "subtopic": "Carbon loss when estrogens form",
+      "needs_passage": true,
+      "prompt": "Androstenedione with a radioactive carbon at position 19 is added to granulosa cells with FSH. Where should radioactivity be found after a day?",
+      "options": {
+        "a": "In both leftover androstenedione and estradiol",
+        "b": "In leftover androstenedione but not in estradiol",
+        "c": "In estradiol but not in leftover androstenedione",
+        "d": "In cholesterol and in estradiol"
+      },
+      "key": "b",
+      "hint": "Which atom does the androgen lose on its way to estradiol?",
+      "explanation": "Estradiol has one carbon fewer than androstenedione, and the passage says that the lost one is carbon 19. The labeled atom therefore leaves as a small molecule when the A ring becomes aromatic, and the estradiol carries no label. Androstenedione that has not reacted keeps it. A label at almost any other position would show up in estradiol. The pathway does not run backward to cholesterol.",
+      "sources": [
+        "os_org_27_6"
+      ]
+    },
+    {
+      "id": "bb.p.follicle_cell_cultures.q4",
+      "topic": "reproductive_system",
+      "subtopic": "Follicles close to ovulation",
+      "needs_passage": true,
+      "prompt": "FSH falls shortly before ovulation. What do the cells from the largest follicles suggest about such a follicle when FSH is low and LH is present?",
+      "options": {
+        "a": "It can keep making estradiol, because LH now acts on both kinds of cell",
+        "b": "It stops making estradiol, because LH acts only on theca cells",
+        "c": "It stops making estradiol, because granulosa cells no longer respond to FSH",
+        "d": "It can keep making estradiol, because its theca cells now convert androgens"
+      },
+      "key": "a",
+      "hint": "What new ability did these granulosa cells have?",
+      "explanation": "In the large follicles, granulosa cells bound LH, and LH alone let them turn added androstenedione into about 45 ng of estradiol. LH also makes theca cells release androstenedione. So LH can drive both steps even when FSH is low. In medium follicles, LH acts well only on theca cells, and estradiol would stop. The large-follicle cells still responded to FSH as well, and nothing suggests that theca cells gained the last step.",
+      "sources": [
+        "os_ap_27_2"
+      ]
+    },
+    {
+      "id": "bb.p.follicle_cell_cultures.q5",
+      "topic": "reproductive_system",
+      "subtopic": "Checking that cells are pure",
+      "needs_passage": true,
+      "prompt": "A few theca cells might have stayed among the granulosa cells. Which result in Table 1 speaks most directly against a large number of them?",
+      "options": {
+        "a": "Granulosa cells with FSH released no androstenedione",
+        "b": "Granulosa cells with FSH and androstenedione released estradiol",
+        "c": "Theca cells with FSH released no estradiol",
+        "d": "Granulosa cells with LH released no androstenedione"
+      },
+      "key": "d",
+      "hint": "Under which condition would theca cells give themselves away most clearly?",
+      "explanation": "Theca cells release 60 ng of androstenedione with LH. If many of them were hidden among the granulosa cells, LH would have revealed them, but none was found. FSH is a weaker test, because theca cells release only 5 ng with it. Making estradiol is what granulosa cells do, so that result says nothing about theca cells. The last result is about a dish of theca cells, not about how pure the granulosa cells were.",
+      "sources": [
+        "os_ap_27_2"
+      ]
+    }
+  ]
+}

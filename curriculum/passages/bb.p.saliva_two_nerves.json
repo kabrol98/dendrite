@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.saliva_two_nerves",
+  "section": "BB",
+  "title": "Two nerves that drive a salivary gland",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_15_1",
+      "title": "Anatomy and Physiology 2e, 15.1 Divisions of the Autonomic Nervous System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system"
+    },
+    {
+      "id": "os_ap_15_2",
+      "title": "Anatomy and Physiology 2e, 15.2 Autonomic Reflexes and Homeostasis",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-2-autonomic-reflexes-and-homeostasis"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A salivary gland makes a watery fluid and adds proteins to it. Its secretory cells store these proteins in granules. Both divisions of the autonomic nervous system send nerves to the gland, and the two do not simply oppose each other there. Researchers compared their effects in anesthetized ferrets, in which one gland had been cut off from the brain and spinal cord."
+    },
+    {
+      "kind": "text",
+      "text": "A fine tube in the duct of the gland collected all of its saliva. One electrode was placed on the parasympathetic nerve, close to the point where it leaves the brain stem. A second was placed on the sympathetic fibers that run to the gland from the superior cervical ganglion, a cluster of nerve cells in the neck. This electrode lay between the ganglion and the gland. Each nerve was stimulated for ten minutes, alone or together with the other (Table 1). The gland rested for an hour between tests."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Saliva from one gland during ten minutes of stimulation",
+      "columns": [
+        "Nerve stimulated",
+        "Flow (µL/min)",
+        "Protein (mg/mL)"
+      ],
+      "rows": [
+        [
+          "Neither",
+          "2",
+          "1"
+        ],
+        [
+          "Parasympathetic",
+          "100",
+          "1"
+        ],
+        [
+          "Sympathetic",
+          "10",
+          "12"
+        ],
+        [
+          "Both",
+          "120",
+          "4"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The tests were then repeated after an injection of one of three drugs. Drug G blocks the nicotinic receptors of nerve cells in autonomic ganglia. Drug M blocks muscarinic receptors, and drug B blocks β-adrenergic receptors. With drug G present, stimulating the parasympathetic nerve gave a flow of 2 µL/min, while stimulating the sympathetic fibers still gave 10. Drug M gave the same two results as drug G. With drug B present, the parasympathetic nerve gave its usual flow and protein. The sympathetic fibers still gave a flow of 9 µL/min, but the protein level of this saliva was only 2 mg/mL."
+    },
+    {
+      "kind": "text",
+      "text": "Blood flow through the gland was recorded as well. It rose fivefold when the parasympathetic nerve was stimulated and fell by a third when the sympathetic fibers were stimulated. None of the drugs changed the flow of saliva from unstimulated glands."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.saliva_two_nerves.q1",
+      "topic": "nervous_system",
+      "subtopic": "Two nerves acting on one organ",
+      "needs_passage": true,
+      "prompt": "How does the amount of protein released per minute with both nerves stimulated compare with the amounts released when each is stimulated alone?",
+      "options": {
+        "a": "It is between the two single amounts",
+        "b": "It is equal to the two single amounts added together",
+        "c": "It is more than the two single amounts added together",
+        "d": "It is less than either of the two single amounts"
+      },
+      "key": "c",
+      "hint": "The amount of protein is not the same as its concentration. What else do you need?",
+      "explanation": "The amount per minute is flow times concentration. From Table 1, it is 100 × 1 = 100 µg/min for the parasympathetic nerve and 10 × 12 = 120 µg/min for the sympathetic fibers, which add up to 220. With both it is 120 × 4 = 480 µg/min. The concentration alone misleads, because 4 mg/mL lies between 1 and 12, but that protein is carried in far more fluid.",
+      "sources": [
+        "os_ap_15_2"
+      ]
+    },
+    {
+      "id": "bb.p.saliva_two_nerves.q2",
+      "topic": "nervous_system",
+      "subtopic": "Ganglia and the site of stimulation",
+      "needs_passage": true,
+      "prompt": "Why did drug G stop the response to one nerve but not to the other?",
+      "options": {
+        "a": "Only the sympathetic fibers release norepinephrine on the gland",
+        "b": "Only the parasympathetic electrode lay before the synapse in a ganglion",
+        "c": "Only the sympathetic pathway reaches the gland without a synapse",
+        "d": "Only the parasympathetic pathway has nicotinic receptors in its ganglia"
+      },
+      "key": "b",
+      "hint": "Trace each signal from its electrode to the gland. Which one still has to cross a ganglion?",
+      "explanation": "The parasympathetic nerve was stimulated near the brain stem. Its signal still had to cross a ganglion close to the gland, and drug G blocks that synapse. The sympathetic fibers were stimulated beyond their ganglion, so the signal had already passed the only synapse that drug G can block. Ganglia of both divisions use nicotinic receptors, so the result comes from where the electrodes lay. Stimulating the sympathetic nerve before its ganglion should have shown a block too.",
+      "sources": [
+        "os_ap_15_1"
+      ]
+    },
+    {
+      "id": "bb.p.saliva_two_nerves.q3",
+      "topic": "receptor_signaling",
+      "subtopic": "Receptors and protein release",
+      "needs_passage": true,
+      "prompt": "Which role of β-adrenergic receptors in this gland do the results with drug B support?",
+      "options": {
+        "a": "They carry most of the sympathetic signals for both protein and flow",
+        "b": "They carry most of the sympathetic signal for flow but little of that for protein",
+        "c": "They carry the parasympathetic signal for protein but not that for flow",
+        "d": "They carry most of the sympathetic signal for protein but little of that for flow"
+      },
+      "key": "d",
+      "hint": "Compare sympathetic stimulation with and without drug B, one measure at a time.",
+      "explanation": "With drug B, sympathetic stimulation still gave 9 µL/min instead of 10, so flow hardly depends on β receptors. Protein fell from 12 to 2 mg/mL. The output of protein fell from 120 to 18 µg/min. Some other receptor, perhaps an α-adrenergic one, must cause the small flow. The parasympathetic nerve gave its usual flow and protein with drug B, so its signals don't use β receptors.",
+      "sources": [
+        "os_ap_15_1"
+      ]
+    },
+    {
+      "id": "bb.p.saliva_two_nerves.q4",
+      "topic": "nervous_system",
+      "subtopic": "Muscarinic and nicotinic receptors",
+      "needs_passage": true,
+      "prompt": "A ferret's gland is given drug M. Then acetylcholine is released directly onto its secretory cells. What flow of saliva is expected, in µL/min?",
+      "options": {
+        "a": "2",
+        "b": "10",
+        "c": "100",
+        "d": "120"
+      },
+      "key": "a",
+      "hint": "Where in the pathway does drug M act, and does this test go around that step?",
+      "explanation": "Drug M brought the parasympathetic response down to the resting flow of 2 µL/min. The receptors that it blocks are on the secretory cells, which are the last step of the pathway. Acetylcholine placed on those cells meets the same block, so the flow stays at about 2. The same test with drug G would be different. That drug acts earlier, in the ganglion, so acetylcholine at the gland could still raise the flow.",
+      "sources": [
+        "os_ap_15_1"
+      ]
+    },
+    {
+      "id": "bb.p.saliva_two_nerves.q5",
+      "topic": "circulatory_system",
+      "subtopic": "Blood flow and secretion",
+      "needs_passage": true,
+      "prompt": "A reader suggests that the parasympathetic nerve raises the flow of saliva only because it raises blood flow. Which result would count most strongly against this?",
+      "options": {
+        "a": "Saliva flow rises as usual when blood flow is held at its resting level",
+        "b": "Saliva flow rises less than usual when the artery to the gland is narrowed",
+        "c": "Saliva flow and blood flow rise by the same factor when the nerve is stimulated",
+        "d": "Saliva flow and blood flow both stay at rest when drug M is present"
+      },
+      "key": "a",
+      "hint": "What would the suggestion predict if blood flow could not change?",
+      "explanation": "If more blood flow were the only cause, then saliva flow could not rise while blood flow was held at rest. A normal rise under that condition would rule the idea out. The other results fit the suggestion, or fit both views. In particular, two responses that rise together or stop together could be cause and effect, or could both follow from the same nerve signal.",
+      "sources": [
+        "os_ap_15_2"
+      ]
+    }
+  ]
+}
