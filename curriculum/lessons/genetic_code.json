@@ -9,7 +9,7 @@
   "goal": "Go from a codon to its anticodon and back, in the right direction, and use the codon table on the right sequence.",
   "mix_up": "Looking up the anticodon in the codon table, or lining up codon and anticodon as if they ran the same way.",
   "conventions": [
-    "Every triplet here has its ends marked. Some books print anticodons from 3' to 5' without saying so.",
+    "Every triplet here has its ends marked. Some books print anticodons from 3' to 5' without saying so. Until the last step, use only the ordinary pairs, A–U and G–C.",
     "The wobble table is shortened. Many real tRNAs have other altered bases in the first place of the anticodon, which change what they can read."
   ],
   "sources": [
@@ -158,7 +158,7 @@
       "title": "They meet head to tail",
       "teach": [
         "Two strands that pair run in opposite directions, and this holds for three bases as much as for a whole double helix. So the codon's first base sits across from the anticodon's last base.",
-        "Sequences are normally written from 5' to 3'. To write an anticodon that way, pair each base first and then turn the result around. If you don't turn it, mark the ends, as in 3'-UAC-5'. Both ways are correct. A triplet without marked ends is where the trouble starts."
+        "In RNA, A pairs with U, and G pairs with C. Write each base's partner below it. That gives the anticodon from 3' to 5'. Sequences are normally written from 5' to 3', so turn it around. If you don't, mark the ends, as in 3'-UAC-5'. A triplet without marked ends is where the trouble starts."
       ],
       "claims": [
         "lesson.genetic_code.claim.opposite_ways"
@@ -190,7 +190,7 @@
         "Doing the moves in order protects you from both mistakes, because you never look up anything but a codon written from 5' to 3'."
       ],
       "worked_example": [
-        "A tRNA has the anticodon 5'-GGU-3'. Which codon does it pair with?",
+        "A tRNA has the anticodon 5'-GGU-3'. Which codon does it pair with, using only ordinary pairs?",
         "Pair: G with C, G with C, U with A. That gives 3'-CCA-5'.",
         "Turn it around: 5'-ACC-3'.",
         "Look up ACC, not GGU and not CCA. It stands for threonine."
@@ -289,7 +289,7 @@
         "replies": {
           "a": "Not quite. That one pairs in the ordinary way. Look at the first base of the anticodon, and check the table for what else it can pair with.",
           "b": "Yes. The anticodon's G sits across from the codon's third base, where it can pair with C or U. So one tRNA reads both codons, and both stand for phenylalanine.",
-          "c": "Not quite. You used the wobble rule for G, which is right. But which end of the codon does the anticodon's first base face?",
+          "c": "Not quite. This puts the loose fit at the codon's first base. Which end of the codon does the anticodon's first base face?",
           "d": "Not quite. These start with A, and the first base of the codon sits across from the anticodon's last base. Which base pairs with A there?"
         }
       }
@@ -321,7 +321,7 @@
         "hint": "Make up a template triplet. Write the mRNA below it, and the anticodon below that, marking the ends each time.",
         "replies": {
           "a": "Not quite. One round of pairing gives you partners. How many rounds are there between the template and the anticodon?",
-          "b": "Not quite. You have the right bases. For the order, mark the ends. The mRNA runs opposite to the template, and the anticodon opposite to the mRNA.",
+          "b": "Not quite. Mark the ends at each step. The mRNA runs opposite to the template, and the anticodon opposite to the mRNA.",
           "c": "Yes. For example, template 3'-CTA-5' gives codon 5'-GAU-3', which pairs with anticodon 3'-CUA-5'. Pairing twice brings you back to where you started, both in bases and in direction.",
           "d": "Not quite. Pairing and turning each happen twice. What do you get when you take the partner of a partner?"
         }
@@ -355,9 +355,8 @@
     }
   ],
   "next_cards": [
-    "1b.wobble_position",
     "1b.several_codons_per_amino_acid",
     "1b.start_codon",
-    "1b.stop_codons"
+    "1b.amino_acid_swap_mutation"
   ]
 }

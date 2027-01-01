@@ -9,7 +9,7 @@
   "goal": "Work out how full a protein's binding sites are, and decide whether tight or loose binding suits its job.",
   "mix_up": "Thinking that the protein that binds most tightly is always the best at its job, even when the job is to let go.",
   "conventions": [
-    "The simple formula is for sites that don't affect one another. Hemoglobin's four sites do, so its real numbers don't follow it."
+    "The simple formula is for binding that has reached balance, with identical sites that don't affect one another. Hemoglobin's four sites do affect one another, so its real numbers don't follow it."
   ],
   "sources": [
     {
@@ -67,7 +67,7 @@
     },
     {
       "id": "lesson.nonenzymatic_proteins.claim.fraction",
-      "text": "For independent sites, the share that is filled is the free ligand divided by the sum of the free ligand and the dissociation constant.",
+      "text": "For identical, independent sites at equilibrium, the share that is filled is the free ligand divided by the sum of the free ligand and the dissociation constant.",
       "sources": [
         "lt_5_01",
         "wp_kd"
@@ -110,20 +110,20 @@
       ],
       "question": {
         "id": "lesson.nonenzymatic_proteins.washed_again_and_again",
-        "scenario": "A protein sits in a dye solution, and most of its sites hold dye. The dye isn't covalently bonded. The solution is then swapped for dye-free solution many times over several hours, which doesn't harm the protein.",
+        "scenario": "Most of a protein's sites hold dye, which isn't covalently bonded. On average, a dye molecule stays in its site for about two minutes. For several hours, fresh dye-free solution then flows past the protein, which doesn't harm it.",
         "prompt": "What happens to the bound dye?",
         "options": {
           "a": "It stays, because nothing competes for the sites",
-          "b": "It stays, because bound dye can't come loose",
-          "c": "Most of it leaves, because the wash breaks the protein",
+          "b": "It stays, because the protein isn't harmed",
+          "c": "Most of it leaves, because the flow pulls it off the sites",
           "d": "Most of it leaves, because dye that lets go isn't replaced"
         },
         "key": "d",
         "hint": "Think about a single site that has just lost its dye. What refilled it before the washing, and is that still there?",
         "replies": {
           "a": "Not quite. Nothing else is trying to get in, that's true. But does a dye molecule need to be pushed out before it can leave?",
-          "b": "Not quite. It would be hard to shake off if it were covalently bonded. This dye isn't. What do bound molecules keep doing?",
-          "c": "Not quite. You are right that it leaves. But the scenario says that the protein isn't harmed. What is missing from the fresh solution?",
+          "b": "Not quite. The sites are still in good shape. But how long does one dye molecule stay in a site, and what comes after it?",
+          "c": "Not quite. Dye comes loose in still water too. So what does the flow change around a site that has just emptied?",
           "d": "Yes. Dye was always coming loose. In dye-rich solution another molecule soon took its place. In fresh solution there is hardly any, so the sites slowly empty."
         }
       }
@@ -159,7 +159,7 @@
         "replies": {
           "a": "Not quite. This is the share that is empty, or the two numbers swapped. Since 15 is above the half-full point, should the answer be more or less than half?",
           "b": "Not quite. This is 5 ÷ 15. The bottom of the fraction needs the ligand and the half-full point added together.",
-          "c": "Yes. 15 ÷ (15 + 5) = 0.75. At three times the half-full point, three quarters are filled. Each further rise in ligand fills less and less of what remains.",
+          "c": "Yes. 15 ÷ (15 + 5) = 0.75. At three times the half-full point, three quarters are filled. Equal further rises in ligand fill fewer and fewer sites.",
           "d": "Not quite. Three times the half-full point does sound like plenty. But some sites are always empty for a moment as ligand comes and goes. Use the formula to find how many."
         }
       }
@@ -176,7 +176,7 @@
         "lesson.nonenzymatic_proteins.claim.half_full"
       ],
       "question": {
-        "id": "lesson.nonenzymatic_proteins.which_carrier_delivers",
+        "id": "lesson.nonenzymatic_proteins.which_carrier_leaves_the_most",
         "scenario": "Three oxygen carriers each have the same number of sites. The table shows the share of sites filled in the gills of an animal and in its tissue.",
         "table": {
           "columns": [
@@ -187,13 +187,13 @@
           "rows": [
             [
               "P",
-              "98%",
+              "99%",
               "90%"
             ],
             [
               "Q",
-              "85%",
-              "35%"
+              "80%",
+              "33%"
             ],
             [
               "R",
@@ -202,20 +202,20 @@
             ]
           ]
         },
-        "prompt": "Equal amounts of each carrier make the same trip. What do the numbers show?",
+        "prompt": "Equal amounts of each carrier make the same trip. Which one leaves the most oxygen in the tissue, and why?",
         "options": {
-          "a": "P delivers the most, and P binds most tightly",
-          "b": "Q delivers the most, and P binds most tightly",
-          "c": "Q delivers the most, and R binds most tightly",
-          "d": "R delivers the most, and R binds most tightly"
+          "a": "P, because it picks up the most in the gills",
+          "b": "Q, because its two loads differ the most",
+          "c": "R, because it gives up most of what it picks up",
+          "d": "All the same, because they have equal numbers of sites"
         },
         "key": "b",
-        "hint": "Answer two separate questions. How much does each one drop off? Which one is fullest at the same oxygen pressure?",
+        "hint": "For each carrier, compare its load on arrival with its load on leaving.",
         "replies": {
-          "a": "Not quite. P is the fullest in both places, so it does bind most tightly. Now subtract. How much of its load does P leave in the tissue?",
-          "b": "Yes. Q drops off 50% of a full load, against 8% for P and 25% for R. P is the fullest at either pressure, so it binds most tightly. It holds on so well that little comes off in the tissue.",
-          "c": "Not quite. You have the best delivery. For tightness, compare the three at the same oxygen pressure. Which one still has the most sites filled?",
-          "d": "Not quite. R lets go of most of what it picks up. But how much did it pick up? Subtract to compare the loads, and then compare how full each one is at the same pressure."
+          "a": "Not quite. P does load up best. How much of that load is still on it when it leaves the tissue?",
+          "b": "Yes. Q drops off 47% of a full load, against 9% for P and 25% for R. Loading well isn't enough, and neither is letting go easily. The difference is what the tissue gets.",
+          "c": "Not quite. R does let go of most of its load. But how big was that load to begin with?",
+          "d": "Not quite. The number of sites is the same. Is the number that empty out in the tissue the same too?"
         }
       }
     },
@@ -293,8 +293,8 @@
       ],
       "question": {
         "id": "lesson.nonenzymatic_proteins.keeping_a_vitamin_from_bacteria",
-        "scenario": "A protein in a food binds a vitamin that bacteria need. Bacteria can use only free vitamin. Over several days they bring the free level down from 1 nM to 0.1 nM. The protein's half-full point is now 1 nM.",
-        "prompt": "Which change to the protein would leave the bacteria with the least vitamin?",
+        "scenario": "A protein in a food binds a vitamin that bacteria need. Bacteria can use only free vitamin. Over several days they bring the free level down from 1 nM to 0.1 nM, slowly enough for binding to stay at balance. The protein's half-full point is now 1 nM.",
+        "prompt": "Which change keeps the most vitamin bound when the free level has fallen to 0.1 nM?",
         "options": {
           "a": "Lowering its half-full point to 0.001 nM",
           "b": "Raising its half-full point to 100 nM",
@@ -304,8 +304,8 @@
         "key": "a",
         "hint": "As the bacteria use up free vitamin, the level around the protein drops. What would keep the sites filled at 0.1 nM?",
         "replies": {
-          "a": "Yes. At 0.1 nM of free vitamin, 0.1 ÷ (0.1 + 0.001) = 99% of the sites stay filled. With a half-full point of 1 nM only 9% do, and the rest of the vitamin has come off. Here, unlike in a carrier, tight is right.",
-          "b": "Not quite. This protein would hold little of the vitamin even at the start. What does that leave for the bacteria?",
+          "a": "Yes. At 0.1 nM of free vitamin, 0.1 ÷ (0.1 + 0.001) = 99% of the sites stay filled. With a half-full point of 1 nM, only 9% do. Here, unlike in a carrier, tight is right.",
+          "b": "Not quite. Compare 100 nM with the free level of 0.1 nM. How full would the sites be?",
           "c": "Not quite. Faster in and faster out, in the same proportion, leaves the balance where it was. How full is this protein at 0.1 nM?",
           "d": "Not quite. Slower release may sound like a firmer grip. But over days, the balance depends on the half-full point, and that hasn't changed. How full is this protein at 0.1 nM?"
         }

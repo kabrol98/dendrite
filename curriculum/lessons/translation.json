@@ -94,10 +94,10 @@
         "key": "b",
         "hint": "Where on the message does the ribosome begin? Then ask which group the very first amino acid leaves free.",
         "replies": {
-          "a": "Not quite. You have the right part of the message. Now think of the first amino acid. Which of its two groups is used to join the second one?",
+          "a": "Not quite. Think of the first amino acid. Which of its two groups is used to join the second one?",
           "b": "Yes. The ribosome began near the 5' end and has read the first 50 codons. The first amino acid still has its free amino group, so this piece is the amino end.",
           "c": "Not quite. The ribosome moves toward the 3' end. Has it read those codons yet?",
-          "d": "Not quite. You have the right end of the protein. But which codons has the ribosome passed by the time it has joined 50?"
+          "d": "Not quite. Where does the ribosome begin? Which codons has it passed by the time it has joined 50?"
         }
       }
     },
@@ -150,7 +150,7 @@
       ],
       "question": {
         "id": "lesson.translation.when_is_the_site_complete",
-        "prompt": "At the same speed of 5 amino acids per second, a protein of 400 amino acids is made. A metal ion binds to a site made of amino acids 40 and 210. When are both parts of the site first present?",
+        "prompt": "At the same speed of 5 amino acids per second, a protein of 400 amino acids is made. A metal ion binds to a site made of amino acids 40 and 210. When are both of these amino acids first in the chain?",
         "options": {
           "a": "After 8 seconds",
           "b": "After 34 seconds",
@@ -162,7 +162,7 @@
         "replies": {
           "a": "Not quite. That is when number 40 is joined. Is the other part of the site there yet?",
           "b": "Not quite. This is the time between the two. When did the ribosome start counting?",
-          "c": "Yes. 210 ÷ 5 = 42 seconds. Number 40 has been there since 8 seconds, but the site needs both. The rest of the chain isn't needed for it.",
+          "c": "Yes. 210 ÷ 5 = 42 seconds. Number 40 has been there since 8 seconds, but the site needs both. They are now in the chain, though it may still have to fold before the ion can bind.",
           "d": "Not quite. That is when the whole chain is done. Do the amino acids after 210 belong to the site?"
         }
       }
@@ -171,8 +171,8 @@
       "kind": "data",
       "title": "Order from unfinished chains",
       "teach": [
-        "Many ribosomes read one mRNA at the same time, and each is at a different place. If you stop all of them at once, you get chains of every length.",
-        "All of those chains start at the amino end, and they stop at different points. That makes them useful. A part that is found in nearly every chain must be near the end that is made first."
+        "Many ribosomes read one mRNA at the same time, and each is at a different place. If you stop all of them at once, you get unfinished chains of different lengths.",
+        "All of those chains start at the amino end. So a chain that has a later part must have every earlier part too. Use this to put the parts of a protein in order."
       ],
       "claims": [
         "lesson.translation.claim.many_ribosomes",
@@ -212,7 +212,7 @@
         "hint": "Which part would you find even in a fairly short chain?",
         "replies": {
           "a": "Not quite. That is the order in the table. Use the percentages instead. Which part have most of the chains already made?",
-          "b": "Yes. 94% of the chains contain Q, so it is made early, near the amino end. R comes next, at 58%. Only 21% have got as far as P, so it is nearest the carboxyl end.",
+          "b": "Yes. 94% of the chains contain Q, so it is made first. R comes next, at 58%. Only 21% have got as far as P. Every chain with P must also have R and Q.",
           "c": "Not quite. You have sorted them by percentage, but from the lowest up. Is a rare part made early or late?",
           "d": "Not quite. R is in about half of the chains. Is there a part that is in more of them?"
         }
@@ -222,7 +222,7 @@
   "summary": [
     "The ribosome moves from 5' to 3' on the mRNA and makes the amino end of the protein first.",
     "Each new amino acid uses its amino group to join the chain's carboxyl end.",
-    "An unfinished chain has its amino end already, and its carboxyl end is still to come.",
+    "An unfinished chain has the first part of the protein, and the last part is still to come.",
     "To find when a part is complete, look at its highest-numbered amino acid."
   ],
   "transfer": [
@@ -239,15 +239,15 @@
           "a": "At the amino end, because the tag is then made first",
           "b": "At the amino end, because unfinished chains lack that end",
           "c": "At the carboxyl end, because the tag then slows the ribosome",
-          "d": "At the carboxyl end, because only finished chains have that end"
+          "d": "At the carboxyl end, because the tag is then made last"
         },
         "key": "d",
-        "hint": "Draw a chain whose ribosome fell off halfway. Which end does it have?",
+        "hint": "Sketch a ribosome that falls off halfway. Which codons has it read by then?",
         "replies": {
           "a": "Not quite. It would be made first, that's true. So which chains would carry it: finished ones, unfinished ones, or both?",
           "b": "Not quite. Check with a drawing. Which part of the protein has been made by the time a ribosome falls off halfway?",
-          "c": "Not quite. The right end, but the speed isn't what matters. Which chains would have a tag in that place?",
-          "d": "Yes. A ribosome that falls off early never reaches the codons for the carboxyl end. So a chain that sticks by its tag must be complete at that end. With the tag at the amino end, broken-off chains would stick too."
+          "c": "Not quite. Nothing says that the tag affects the speed. Which codons must be read before a chain has a tag?",
+          "d": "Yes. A ribosome that falls off early never reaches the tag's codons. So any chain that has the tag has all of the protein before it. With the tag at the amino end, shorter chains would stick too."
         }
       }
     },
@@ -280,10 +280,8 @@
   ],
   "next_cards": [
     "1b.ribosome_sites",
-    "1b.finding_the_start",
     "1b.peptide_bond_catalyst",
     "1b.trna_charging_enzyme",
-    "1b.signal_sequence_job",
     "1b.bacterial_ribosome_size"
   ]
 }

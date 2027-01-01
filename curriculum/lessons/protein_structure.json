@@ -178,7 +178,7 @@
         "key": "b",
         "hint": "List the three kinds of bond or attraction in this protein. Which of them does detergent undo?",
         "replies": {
-          "a": "Not quite. Unfolded is right. But check the bond between residues 20 and 90. Has anything been added that could break it?",
+          "a": "Not quite. Check the bond between residues 20 and 90. Has anything been added that could break it?",
           "b": "Yes. The weak attractions are gone, so the fold is lost. The S–S bond still joins residues 20 and 90, so the 69 residues between them stay in a loop.",
           "c": "Not quite. One disulfide bond isn't enough to keep the whole shape. What was holding the rest of the chain in place?",
           "d": "Not quite. Two pieces would need a break in the chain itself. Which bonds join one amino acid to the next?"
@@ -187,7 +187,7 @@
     },
     {
       "kind": "concept",
-      "title": "SDS makes size the only difference",
+      "title": "SDS sorts chains by size",
       "teach": [
         "SDS is the detergent used for protein gels. Its long greasy tails cling all along a chain and unfold it. Each SDS also carries a negative charge, and a longer chain picks up more of them.",
         "This swamps whatever charge the protein had. Every chain is now negative and floppy, so all of them are pulled toward the positive electrode. Small ones slip through the gel faster. Each band sits at the mass of whatever was still joined together by covalent bonds."
@@ -210,9 +210,9 @@
         "key": "a",
         "hint": "After SDS has coated them, what difference between the two proteins is left?",
         "replies": {
-          "a": "Yes. SDS hides the original charges and adds about the same amount of negative charge to each, because the chains are the same length. Without SDS, these two would have moved in opposite directions.",
-          "b": "Not quite. Both do go that way. To be far ahead, one chain would have to slip through the gel more easily. What decides that?",
-          "c": "Not quite. That is what you would expect without SDS. What does a thick coat of negative detergent do to a small positive charge?",
+          "a": "Yes. Two 40 kDa chains bind about the same amount of SDS. Its negative charge swamps their own charges, so they travel together. Without SDS, these two would have moved in opposite directions.",
+          "b": "Not quite. To be far ahead, one chain would have to slip through the gel more easily. What decides that?",
+          "c": "Not quite. This goes by the proteins' own charges. What does a thick coat of negative detergent do to a small positive charge?",
           "d": "Not quite. SDS doesn't bring the charge to zero. It is negative itself, and a lot of it binds. What is the total now?"
         }
       }
@@ -222,7 +222,7 @@
       "title": "Predict the bands",
       "teach": [
         "Now you can predict a gel. Take away whatever the treatment breaks, and see what is still joined. SDS alone separates chains that were held by weak attractions. SDS with a reducing agent also separates chains that were held by S–S bonds.",
-        "Masses are in kilodaltons, kDa. Each different mass gives its own band."
+        "Masses are in kilodaltons, kDa. Assume that these gels separate all of the masses given, so each different mass has its own band."
       ],
       "worked_example": [
         "A protein has two chains of 30 kDa joined by an S–S bond, and a third of 15 kDa held by weak attractions. Together that makes 75 kDa.",
@@ -368,7 +368,7 @@
         "key": "b",
         "hint": "Which bonds does a reducing agent break? Then ask what the single band at the same mass rules out.",
         "replies": {
-          "a": "Not quite. Losing a piece would stop an enzyme. But compare the two lanes of the gel. Is anything shorter?",
+          "a": "Not quite. Losing part of the active site could stop it. But compare the two lanes of the gel. Would a cut chain still run at the same mass?",
           "b": "Yes. The chain is whole, since its band hasn't moved. Without S–S bonds to pin it, the chain no longer keeps the shape that the active site needs.",
           "c": "Not quite. That could stop some enzymes. Reread the first sentence about this one. How many chains does it have?",
           "d": "Not quite. A reducing agent acts on S–S bonds, and the enzyme's charged side chains aren't made of those. What else would change when S–S bonds go?"

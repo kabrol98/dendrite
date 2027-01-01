@@ -5,7 +5,7 @@
   "category": "1B",
   "topic": "nucleic_acids",
   "title": "What holds two DNA strands together?",
-  "minutes": 8,
+  "minutes": 9,
   "goal": "Predict whether a change in the DNA or in the solution around it makes the two strands easier to separate.",
   "mix_up": "Counting only the bonds that pull the strands together. Their backbones also push each other apart, and the solution decides how hard.",
   "conventions": [
@@ -192,7 +192,7 @@
       ],
       "question": {
         "id": "lesson.nucleic_acids.share_apart_in_more_salt",
-        "prompt": "The same DNA is put in a saltier solution, which moves its Tm by 9 °C. How much of it is single-stranded at 64 °C there?",
+        "prompt": "A DNA sample has a Tm of 64 °C. In a saltier solution, its Tm is 9 °C away from that. How much of the DNA is single-stranded at 64 °C in the saltier solution?",
         "options": {
           "a": "More than half",
           "b": "Exactly half",
@@ -297,7 +297,7 @@
         "replies": {
           "a": "Not quite. More positive ions would hide the backbones from each other. Does that loosen the near match or hold it on?",
           "b": "Not quite. Cooling takes away the heat that shakes strands loose. Would the near match be more likely to leave, or to stay?",
-          "c": "Yes. With less salt the backbones push harder, and the piece held by fewer base pairs gives way first. “Somewhat” matters, because with almost no salt both would come off.",
+          "c": "Yes. With less salt the backbones push harder, and the piece held by fewer base pairs gives way first. “Somewhat” matters, because too big a change could strip off the perfect match too.",
           "d": "Not quite. Both of these changes work in the same direction. Do they make the double helix easier or harder to separate?"
         }
       }
@@ -322,7 +322,7 @@
         "replies": {
           "a": "Not quite. That would fit if salt helped both equally. What does salt shield in tube 1, and is there the same thing in tube 2?",
           "b": "Yes. In tube 1, two negative backbones lose their shield and push apart. In tube 2 one backbone has no charge, so there is little push between the strands for the salt to hide.",
-          "c": "Not quite. You see that the tubes should differ. Now ask in which one the two backbones repel each other.",
+          "c": "Not quite. Look at each tube in turn. Does it have two negative backbones facing each other?",
           "d": "Not quite. Less salt means less shielding. Does that help two negative strands to stay together?"
         }
       }
@@ -330,9 +330,7 @@
   ],
   "next_cards": [
     "1b.nucleotide_link",
-    "1b.gc_content_and_melting",
     "1b.strand_repairing",
-    "1b.opposite_strand_directions",
-    "1b.two_ring_bases"
+    "1b.opposite_strand_directions"
   ]
 }

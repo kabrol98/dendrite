@@ -132,7 +132,7 @@
           "a": "Not quite. The sequences of the two are very different. What do all DNA molecules share, whatever their genes are?",
           "b": "Yes. The histones mostly hold the negative phosphates, and these are the same in all DNA. So histones can package nearly any sequence, though they do sit more easily on some than on others.",
           "c": "Not quite. If histones needed a matching sequence, could they package a whole genome? Look for something that is the same all along the DNA.",
-          "d": "Not quite. The winding can be undone without cutting anything. What kind of attraction acts between a positive protein and a negative backbone?"
+          "d": "Not quite. The winding can be undone without cutting anything, so the grip isn't covalent. Which part of the DNA is it on?"
         }
       }
     },
@@ -156,21 +156,22 @@
         "lesson.chromosome_organization.claim.factors"
       ],
       "question": {
-        "id": "lesson.chromosome_organization.open_but_silent",
-        "prompt": "In another cell type, the same gene is intact and its promoter is exposed, just as in the cells that use it. Still, no RNA is made. What is the most likely reason?",
+        "id": "lesson.chromosome_organization.was_opening_needed",
+        "scenario": "A gene is intact but silent in one cell type, and a nucleosome sits on its promoter. Researchers move the nucleosome away, and there is still no RNA. Then they also add a transcription factor that these cells lack, and RNA appears.",
+        "prompt": "Which further test would show whether the gene needed its promoter to be opened at all?",
         "options": {
-          "a": "The gene was deleted when the cell became specialized",
-          "b": "The promoter is wound too tightly for proteins to reach",
-          "c": "A transcription factor that the gene needs is missing",
-          "d": "The histones have been replaced by other proteins"
+          "a": "Move the nucleosome in silent cells, without adding the factor",
+          "b": "Read the gene's sequence after both treatments",
+          "c": "Add the factor to silent cells, without moving the nucleosome",
+          "d": "Take the factor away again after both treatments"
         },
         "key": "c",
-        "hint": "Go through the three questions in the example. Which ones does the prompt already answer?",
+        "hint": "List the treatments that have been tried so far. Which one hasn't been tried alone?",
         "replies": {
-          "a": "Not quite. The prompt says that the gene is intact. Which question comes after that one?",
-          "b": "Not quite. That would stop it. But what does the prompt say about the promoter in these cells?",
-          "c": "Yes. The gene is there and its promoter can be reached, so the third question is left. Polymerase needs the right transcription factors to start. An open gene can be used, but that doesn't mean it is in use.",
-          "d": "Not quite. Nothing in the prompt suggests that. If the promoter is exposed in the same way, does it matter here what the histones are like?"
+          "a": "Not quite. What happened the first time the nucleosome was moved by itself?",
+          "b": "Not quite. A sequence shows whether the gene has changed. Would it show whether RNA is made?",
+          "c": "Yes. If the factor alone gives RNA, the opening wasn't needed. If it gives none, the gene needs both. The two treatments together can't tell you that.",
+          "d": "Not quite. That shows whether the factor has to stay. What would it tell you about the nucleosome?"
         }
       }
     },
@@ -207,7 +208,7 @@
             [
               "20",
               "60%",
-              "3",
+              "0",
               "58%"
             ],
             [
@@ -229,9 +230,9 @@
         "hint": "Compare the two middle columns with the last one. Does opening need RNA to be made?",
         "replies": {
           "a": "Not quite. Look at the row for 20 minutes. Is there RNA yet? And how open is the promoter?",
-          "b": "Not quite. The first half fits. For the second half, look at the last column. What happened to the promoter when no RNA could be made?",
+          "b": "Not quite. Look at the last column. What happened to the promoter when no RNA could be made?",
           "c": "Not quite. RNA does appear. But read down the second column. Does the promoter stay as it was?",
-          "d": "Yes. At 20 minutes the promoter is already open and there is hardly any RNA. With polymerase blocked it opens just as much. So opening doesn't depend on transcription here, and it gives the other proteins a way in."
+          "d": "Yes. At 20 minutes the promoter is already open and no RNA is detected yet. With polymerase blocked it opens just as much. So opening doesn't depend on transcription here, and it gives the other proteins a way in."
         }
       }
     },
@@ -289,7 +290,7 @@
           "d": "Its ions take the negative phosphates out of the backbone"
         },
         "key": "a",
-        "hint": "The DNA and the histones are unharmed afterward. What can salt do to an attraction between opposite charges?",
+        "hint": "Nucleosomes form again once the salt is gone. So what can't have happened to the DNA and the histones?",
         "replies": {
           "a": "Yes. Positive ions gather around the phosphates, and negative ions around the histones. Each side then feels less of the other's charge. Take the salt away and the attraction returns, so the DNA winds up again.",
           "b": "Not quite. If the DNA were cut, would it come back as the same long piece when the salt is removed?",

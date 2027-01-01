@@ -9,7 +9,7 @@
   "goal": "Separate how fast a reaction goes from which way it goes, and predict the direction when an enzyme is added.",
   "mix_up": "Thinking that an enzyme pushes a reaction toward its products. It speeds up both directions, and the amounts present decide which one wins.",
   "conventions": [
-    "These reactions have one substrate and one product, and “ratio” means the amount of P divided by the amount of S at balance."
+    "These reactions have one substrate and one product. “Ratio” means the amount of P divided by the amount of S. At balance, both directions still run, at equal speeds."
   ],
   "sources": [
     {
@@ -37,13 +37,6 @@
     {
       "id": "lesson.enzymes.claim.barrier",
       "text": "Molecules need a certain amount of energy, the activation energy, before they can react. The higher it is, the slower the reaction.",
-      "sources": [
-        "os_bio_6_2"
-      ]
-    },
-    {
-      "id": "lesson.enzymes.claim.heat",
-      "text": "Heating makes molecules move faster and helps more of them reach the transition state.",
       "sources": [
         "os_bio_6_2"
       ]
@@ -89,30 +82,30 @@
       "kind": "concept",
       "title": "A hill between start and finish",
       "teach": [
-        "Before a molecule can react, its bonds have to be bent or stretched into an awkward, high-energy arrangement. Getting there is like climbing a hill. The height of the climb is the activation energy. If few molecules have that much energy, the reaction is slow, even when it would release energy overall.",
+        "Before a molecule can react, its bonds have to be bent or stretched into an awkward, high-energy arrangement. Getting there is like climbing a hill. The height of the climb is the activation energy. At any moment, only some of the molecules have that much energy. The fewer there are, the slower the reaction.",
         "An enzyme lowers the hill. It holds molecules in the right position and strains the right bonds, so the awkward arrangement takes less energy to reach."
       ],
       "claims": [
         "lesson.enzymes.claim.barrier",
-        "lesson.enzymes.claim.heat",
         "lesson.enzymes.claim.lowers"
       ],
       "question": {
-        "id": "lesson.enzymes.two_ways_to_speed_up",
-        "prompt": "You can speed up a slow reaction by warming it gently or by adding an enzyme. What does each one mainly change?",
+        "id": "lesson.enzymes.big_release_high_hill",
+        "scenario": "Two reactions run at the same temperature with no enzyme, and are alike in every other way. Reaction 1 releases a lot of energy but has a high hill. Reaction 2 releases little energy and has a low hill.",
+        "prompt": "Which one is faster, and why?",
         "options": {
-          "a": "Warming gives more molecules enough energy, and the enzyme lowers the energy needed",
-          "b": "Warming lowers the energy needed, and the enzyme gives more molecules enough energy",
-          "c": "Both mainly give the molecules more energy",
-          "d": "Both mainly lower the energy that the molecules need"
+          "a": "Reaction 1, because it releases more energy overall",
+          "b": "Reaction 1, because a high hill gives molecules speed",
+          "c": "Reaction 2, because more molecules can make the climb",
+          "d": "Neither, because both are at the same temperature"
         },
-        "key": "a",
-        "hint": "Keep two things apart: how much energy the molecules have, and how much they need.",
+        "key": "c",
+        "hint": "Which comes first for a molecule: the climb, or the release of energy?",
         "replies": {
-          "a": "Yes. Warm molecules move faster, so more of them can make the climb. An enzyme leaves their energy alone and makes the climb smaller. That is how reactions can run fast at body temperature.",
-          "b": "Not quite. These are the right two effects. Now match them up. Which one makes molecules move faster?",
-          "c": "Not quite. That is what warming does. Does a protein that is at the same temperature as everything around it have spare energy to hand out?",
-          "d": "Not quite. That is what one of them does. When you warm a solution, do the bonds become easier to break, or do the molecules move faster?"
+          "a": "Not quite. The energy is released only after the climb. What decides how many molecules get that far?",
+          "b": "Not quite. The hill is energy that a molecule must already have. What does a higher one do to the number that get over?",
+          "c": "Yes. At one temperature, a lower hill is within reach of more molecules. How much energy comes out on the far side doesn't set the speed.",
+          "d": "Not quite. Their molecules have similar energy. Do they need the same amount in both reactions?"
         }
       }
     },
@@ -144,7 +137,7 @@
           "a": "Not quite. S is the usual starting point. But the enzyme lowers the hill for a molecule coming from either side. What is there in the tube to climb it?",
           "b": "Not quite. A finished reaction would hold the mixture described in the scenario. Does this tube hold that yet?",
           "c": "Yes. P is the only molecule there to react, so the net change is P → S. As S builds up, more of it turns back, until the two directions balance.",
-          "d": "Not quite. P does turn into S. But once some S is there, it can react too. What does the scenario say about the mixture at balance?"
+          "d": "Not quite. Compare this end point with the mixture at balance. Which molecules does the scenario say are in it?"
         }
       }
     },
@@ -180,7 +173,7 @@
         "replies": {
           "a": "Not quite. That would use up all of the S. Work out the ratio at the start, 70 to 10. Is that more or less than 3 to 1?",
           "b": "Yes. The total is 80, so balance is 20 of S and 60 of P. To get there from 10 and 70, 10 mmol of P must turn into S. The enzyme speeds this up even though P is called the product.",
-          "c": "Not quite. You have the right direction. But this would leave equal amounts of S and P. What ratio does this reaction settle at?",
+          "c": "Not quite. This would leave equal amounts of S and P. What ratio does this reaction settle at?",
           "d": "Not quite. P is ahead, and it will stay ahead. But being ahead isn't the same as being at balance. What is 70 to 10 as a ratio?"
         }
       }
@@ -199,44 +192,42 @@
         "lesson.enzymes.claim.ratio"
       ],
       "question": {
-        "id": "lesson.enzymes.second_enzyme",
-        "scenario": "Both flasks start with 100 mmol of S and hold enzyme 1, which speeds up S ⇌ P. Flask 2 also holds enzyme 2, which works only on P and turns nearly all of it into Q. Both are left until nothing more changes.",
+        "id": "lesson.enzymes.second_enzyme_on_s",
+        "scenario": "A flask holds enzyme 1, which speeds up S ⇌ P, and the mixture is at balance. Then enzyme 2 is added. It works only on S and turns nearly all of it into R. Enzyme 1 stays in the flask.",
         "table": {
           "columns": [
-            "Flask",
-            "S left",
-            "P left",
-            "Q made"
+            "Before enzyme 2",
+            "Amount"
           ],
           "rows": [
             [
-              "1: enzyme 1",
-              "25 mmol",
-              "75 mmol",
-              "None"
+              "S",
+              "25 mmol"
             ],
             [
-              "2: enzymes 1 and 2",
-              "Under 1 mmol",
-              "Under 1 mmol",
-              "About 99 mmol"
+              "P",
+              "75 mmol"
+            ],
+            [
+              "R",
+              "None"
             ]
           ]
         },
-        "prompt": "Why is so much more S used up in flask 2?",
+        "prompt": "What happens to the P in the flask?",
         "options": {
-          "a": "Enzyme 2 lowers the hill between S and P even further",
-          "b": "Enzyme 2 changes the ratio of P to S at balance",
-          "c": "Enzyme 2 turns S straight into Q as well",
-          "d": "Enzyme 2 keeps P scarce, so little turns back into S"
+          "a": "It stays at 75 mmol, because enzyme 2 doesn't act on P",
+          "b": "Nearly all of it turns into S, and then into R",
+          "c": "It rises, because enzyme 1 turns S into P",
+          "d": "About a quarter of it turns into S, and then it stops"
         },
-        "key": "d",
-        "hint": "Enzyme 2 acts on P only. So what is different for the molecules of S and P in flask 2?",
+        "key": "b",
+        "hint": "What does losing S do to the ratio? Which way does the net change then go, and does it ever get to stop?",
         "replies": {
-          "a": "Not quite. A lower hill would get flask 2 to its end sooner. But both flasks were left until they stopped. And which molecule does enzyme 2 act on?",
-          "b": "Not quite. Look for S and P at the end of flask 2. They are both scarce, so you can't see a new ratio there. And could an enzyme move the balance point of a reaction?",
-          "c": "Not quite. Then less S would be left, that's true. But read again what enzyme 2 works on.",
-          "d": "Yes. S still turns into P at the speed enzyme 1 allows. But P leaves before much of it can turn back, so the net change keeps going toward P. No enzyme had to push."
+          "a": "Not quite. Enzyme 2 never touches P. But enzyme 1 is still there. Is the mixture still at balance once S is being used up?",
+          "b": "Yes. As S is used up, there is too much P for the balance, so P turns into S. Enzyme 2 takes that S too, so the change goes on until hardly any P is left. Enzyme 1 works in both directions.",
+          "c": "Not quite. Enzyme 1 speeds up both directions. With S being used up, is there too much S for the balance, or too much P?",
+          "d": "Not quite. That could restore the balance once. But what does enzyme 2 do with the S that has just formed?"
         }
       }
     }
@@ -305,10 +296,7 @@
   ],
   "next_cards": [
     "1a.enzyme_lowers",
-    "1a.enzyme_does_not_change",
     "1a.catalytic_strategies",
-    "1a.tightest_bound_state",
-    "1a.temperature_and_enzymes",
     "1a.ph_and_enzymes"
   ]
 }

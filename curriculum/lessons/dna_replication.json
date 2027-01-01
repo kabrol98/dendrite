@@ -72,7 +72,7 @@
       "kind": "concept",
       "title": "A new strand has one growing end",
       "teach": [
-        "DNA polymerase can add a nucleotide only to a 3' end, because it uses the OH group there to make the new bond. So every new strand grows from its 5' end toward its 3' end. There are no exceptions at the fork.",
+        "DNA polymerase can't start a strand. It needs a primer, a short strand that is already paired with the template. It adds nucleotides only to the 3' end, where it uses the OH group to make the new bond. So every new strand grows from 5' to 3'.",
         "The new strand also runs opposite to its template. Put those together: while the new strand grows 5' to 3', the polymerase moves along the template from the template's 3' end toward its 5' end."
       ],
       "claims": [
@@ -103,7 +103,7 @@
       "title": "The fork opens one way",
       "teach": [
         "At a replication fork, helicase opens the double helix and moves along it. Behind it are two single template strands, and they run in opposite directions.",
-        "On one template, a new strand can grow in the same direction as the fork moves. It simply follows along, in one piece. On the other template, a new strand can only grow away from the fork. So polymerase has to start again each time the fork opens a fresh stretch."
+        "On one template, a new strand can grow in the same direction as the fork moves. It follows along in one piece, and it is called the leading strand. On the other template, a new strand can only grow away from the fork. So polymerase has to start again each time the fork opens a fresh stretch."
       ],
       "claims": [
         "lesson.dna_replication.claim.antiparallel",
@@ -158,9 +158,9 @@
           "d": "Between 2,000 and 3,000, with its 5' end nearest the fork"
         },
         "key": "d",
-        "hint": "Which stretch of template has just been uncovered? Then ask where the fragment started, because it started at its 5' end.",
+        "hint": "Draw the fork at each of its three stops. Add an arrow for each fragment, in the direction in which it grows.",
         "replies": {
-          "a": "Not quite. That is the right place. Now think about how it was made. It started close to the fork and grew back. Which end does a strand start with?",
+          "a": "Not quite. Draw a growth arrow for the third fragment. Is its tail or its head nearer the fork, and which end is that?",
           "b": "Not quite. That stretch was copied first, when the fork had only reached 1,000. Which stretch has just been opened?",
           "c": "Not quite. That stretch was copied first. Find the newest one, and then work out which end it started from.",
           "d": "Yes. The primer goes down near the fork, at about 3,000, and becomes the fragment's 5' end. The fragment then grows back to 2,000, where the previous one began. So the newest fragment is always the one nearest the fork."
@@ -246,7 +246,7 @@
           "a": "Not quite. The template does keep its direction. What else has to be compared with it, and is that the same on both sides?",
           "b": "Not quite. Every fork does make fragments, on one of its two templates. Is it the same one on the left as on the right?",
           "c": "Yes. A new strand on the top template always grows to the left. On the left side the fork is moving left too, so the strand can follow it. There it is the bottom template that is copied in pieces.",
-          "d": "Not quite. Your result is right, but not the reason. A strand keeps its 5' to 3' direction from end to end. So what changed at the origin?"
+          "d": "Not quite. Follow one template strand across the origin. Does its 5' to 3' direction change there? If not, what does?"
         }
       }
     }
@@ -280,7 +280,7 @@
           "a": "Not quite. Its sequence and direction are the same as before. What else decides how a template is copied?",
           "b": "Not quite. “Lagging” belongs to a strand at one fork. Which fork passes through the gene now?",
           "c": "Yes. The fork used to enter the gene from the left. Now it comes from the right. The strand still runs the same way, so its new strand now grows toward the fork.",
-          "d": "Not quite. Distance doesn't decide it. Two points on the same side of an origin are copied the same way, near or far. What has the move changed besides distance?"
+          "d": "Not quite. Two points on the same side of an origin are copied the same way, near or far. From which side does the fork reach the gene in each case?"
         }
       }
     },

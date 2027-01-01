@@ -9,7 +9,7 @@
   "goal": "Predict what happens to a gene when one step in a chain of controls is lost, blocked or stuck on.",
   "mix_up": "Thinking that losing a control protein always turns a gene down. If the lost protein was a blocker, its target goes up.",
   "conventions": [
-    "The chains here are simple: each step has one target, and there are no side routes or loops. Real cells often have both."
+    "The chains here are simple. Only the links described are there, with no side routes or loops. Real cells often have both."
   ],
   "sources": [
     {
@@ -105,10 +105,10 @@
         "key": "b",
         "hint": "Decide whether the lost contact was helping or holding back. Then ask whether repressor R itself has changed.",
         "replies": {
-          "a": "Not quite. You have gene G right. Would H go up too? Check whether anything has changed at gene H, or in the repressor.",
-          "b": "Yes. Gene G is free of its repressor, and its activator is still there, so it rises. The repressor protein is normal and still binds at H. Only a change in the protein itself would affect both genes.",
+          "a": "Not quite. Take the genes one at a time. What has changed for each: its own DNA, or the repressor protein?",
+          "b": "Yes. Gene G is free of its repressor, and its activator is still there, so it rises. The repressor protein is normal and still binds at H, so H stays as it was. A change in the protein itself could have affected both genes.",
           "c": "Not quite. What was the repressor doing to gene G before the change? Take that away, and which way does G move?",
-          "d": "Not quite. You are right that H isn't touched. For G, was the lost contact a push or a brake?"
+          "d": "Not quite. What did the repressor do at gene G? Was the lost contact a push or a brake?"
         }
       }
     },
@@ -218,22 +218,22 @@
         "lesson.gene_regulation.claim.copies"
       ],
       "question": {
-        "id": "lesson.gene_regulation.one_changed_copy_each",
-        "scenario": "Cell 1 has lost one of its two copies of a typical tumor suppressor gene. In cell 2, a mutation in one of the two copies of a proto-oncogene makes a protein that is always active.",
-        "prompt": "In which cell is the control of division more likely to change right away?",
+        "id": "lesson.gene_regulation.changed_protein_destroyed",
+        "scenario": "In one cell, a mutation in one of the two copies of a proto-oncogene makes a protein that is always active. A drug destroys the changed protein. It doesn't touch the protein from the normal copy. Cells of this type need only one normal copy to divide normally.",
+        "prompt": "What is the control of division like once the drug has worked?",
         "options": {
-          "a": "Cell 1, because a lost gene does more harm than a changed one",
-          "b": "Cell 1, because its other copy can't make the protein alone",
-          "c": "Cell 2, because its normal copy can't stop the overactive protein",
-          "d": "Cell 2, because both of its copies are now overactive"
+          "a": "Lost, because the cell has no working accelerator left",
+          "b": "Lost, because the normal copy is now always active",
+          "c": "Normal, because the normal copy still does its job",
+          "d": "Normal, because the drug has repaired the mutation"
         },
         "key": "c",
-        "hint": "For each cell, ask what the unchanged copy can still do about the problem.",
+        "hint": "Ask what each of the two copies still gives the cell once the drug is there.",
         "replies": {
-          "a": "Not quite. It depends on what the gene does and on what is left. What does cell 1 still have?",
-          "b": "Not quite. Each copy of a gene is used on its own. What does the undamaged copy in cell 1 go on making?",
-          "c": "Yes. In cell 2 the overactive protein pushes division, whatever the normal copy does. In cell 1 the remaining copy usually makes enough of the brake. Cell 1 has less in reserve, though: one more loss and the brake is gone.",
-          "d": "Not quite. The scenario says how many copies were changed. Is one overactive copy enough to push division?"
+          "a": "Not quite. The drug destroys only one kind of protein. What does the other copy of the gene go on making?",
+          "b": "Not quite. Each copy is used on its own. Has anything changed the protein that the normal copy makes?",
+          "c": "Yes. The faulty accelerator is gone, and the normal copy makes one that responds to signals. The mutation is still in the DNA, so the drug has to stay.",
+          "d": "Not quite. The drug acts on a protein. Does that change the gene?"
         }
       }
     }
@@ -252,7 +252,7 @@
       ],
       "question": {
         "id": "lesson.gene_regulation.microrna_taken_out",
-        "scenario": "In human cells, a microRNA pairs with the mRNA for protein R. Protein R is a repressor of gene G. Researchers add a short RNA that binds to the microRNA and keeps it from pairing with anything else.",
+        "scenario": "In human cells, a microRNA pairs with the mRNA for protein R, so less R is made. Protein R is a repressor of gene G. Researchers add a short RNA that binds to the microRNA and keeps it from pairing with anything else.",
         "prompt": "What happens to the amounts of protein R and of gene G's mRNA?",
         "options": {
           "a": "Protein R rises, and G's mRNA rises",
@@ -263,8 +263,8 @@
         "key": "c",
         "hint": "There are two blocking steps between the microRNA and gene G. Take them one at a time.",
         "replies": {
-          "a": "Not quite. You have the first link. Now, what does protein R do to gene G?",
-          "b": "Not quite. These two fit each other, since less R would mean more G. But what was the microRNA doing to R before it was tied up?",
+          "a": "Not quite. Can these two go together? Ask what protein R does to gene G.",
+          "b": "Not quite. Begin with the first link. What was the microRNA doing to R before it was tied up?",
           "c": "Yes. The microRNA was lowering the amount of R. With the microRNA tied up, R rises, and R holds gene G back, so G's mRNA falls. In normal cells, then, this microRNA helps gene G.",
           "d": "Not quite. Take the first link again. A microRNA lowers the protein made from the mRNA it pairs with. What happens to R when that stops?"
         }
@@ -300,8 +300,6 @@
     "1b.microrna_action",
     "1b.oncogene_vs_tumor_suppressor",
     "1b.damage_sensing_suppressor",
-    "1b.distant_control_sequence",
-    "1b.histone_acetylation",
     "1b.methylated_base"
   ]
 }

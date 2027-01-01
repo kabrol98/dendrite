@@ -57,8 +57,8 @@
       ]
     },
     {
-      "id": "lesson.amino_acids.claim.aspartic_pka",
-      "text": "Aspartic acid's pKa values are 1.88, 9.60 and 3.65 (side chain).",
+      "id": "lesson.amino_acids.claim.glutamic_pka",
+      "text": "Glutamic acid's pKa values are 2.19, 9.67 and 4.25 (side chain).",
       "sources": [
         "os_org_26_1"
       ]
@@ -97,7 +97,7 @@
         "hint": "Look at the group before anything happens. Does an ordinary OH carry a charge?",
         "replies": {
           "a": "Not quite. That is the right size of step, but the wrong starting point. A nitrogen with an extra proton starts at +1. What charge does an OH group start with?",
-          "b": "Not quite. You have the right starting point. But a proton is positive, and here it leaves. Does that take the charge up or down?",
+          "b": "Not quite. A proton is positive, and here it leaves. Does that take the charge up or down?",
           "c": "Yes. OH is neutral while it holds its proton, so losing it leaves O⁻. Tyrosine therefore behaves like a carboxyl group here, just at a much higher pH.",
           "d": "Not quite. OH does start out neutral. But something charged leaves it. What must be left behind?"
         }
@@ -130,7 +130,7 @@
           "a": "Yes. pH 6 is below 9, so the amino group keeps its proton and is positive. It is above 3, so the carboxyl group has lost its proton and is negative. That is how one molecule can carry both charges at once.",
           "b": "Not quite. It is easy to expect an acid to be the one with a proton. But a pKa of 3 means this group already lets go in quite acidic water. Is pH 6 above or below 3?",
           "c": "Not quite. Whether the water is acidic or basic overall doesn't settle it. What counts is where pH 6 lies compared with each group's own pKa.",
-          "d": "Not quite. That works for the group with a pKa of 3. The other group has its own pKa. Compare 6 with that one too."
+          "d": "Not quite. This uses one pKa for both groups. Compare 6 with each group's own pKa."
         }
       }
     },
@@ -139,7 +139,7 @@
       "title": "Add up the charges",
       "teach": [
         "For a whole molecule, take the groups one at a time. Ask two questions of each. Does it hold its proton at this pH? What charge does that give it? Then add.",
-        "This counts each group in its more common form, so it gives the charge on most of the molecules. Close to a pKa, a fair share of them will be different."
+        "This counts each group in its more common form, so it works best when the pH isn't close to any pKa. Near a pKa, expect a mixture."
       ],
       "worked_example": [
         "What is the charge on most cysteine molecules at pH 9.5? The side chain is an SH group, which is neutral while it holds its proton.",
@@ -153,12 +153,12 @@
         "lesson.amino_acids.claim.acid_group",
         "lesson.amino_acids.claim.amine_group",
         "lesson.amino_acids.claim.cysteine_pka",
-        "lesson.amino_acids.claim.aspartic_pka",
+        "lesson.amino_acids.claim.glutamic_pka",
         "lesson.amino_acids.claim.weak_side_chains"
       ],
       "question": {
-        "id": "lesson.amino_acids.aspartic_acid_in_acid",
-        "prompt": "Aspartic acid has two carboxyl groups, with pKa values of 1.9 (on the α carbon) and 3.7 (in the side chain). Its amino group has a pKa of 9.6. What is the net charge on most molecules at pH 2.8?",
+        "id": "lesson.amino_acids.glutamic_acid_in_acid",
+        "prompt": "Glutamic acid has two carboxyl groups, with pKa values of 2.2 (on the α carbon) and 4.3 (in the side chain). Its amino group has a pKa of 9.7. What is the net charge on most molecules at pH 3.2?",
         "options": {
           "a": "−2",
           "b": "−1",
@@ -166,12 +166,12 @@
           "d": "+1"
         },
         "key": "c",
-        "hint": "Take the two carboxyl groups separately. 2.8 lies between their pKa values.",
+        "hint": "Take the two carboxyl groups separately. 3.2 lies between their pKa values.",
         "replies": {
-          "a": "Not quite. This has both carboxyl groups without their protons and no charge on the amino group. Compare 2.8 with 3.7, and then with 9.6.",
-          "b": "Not quite. It is called an acid, so a negative side chain seems natural. But that depends on the pH. Is 2.8 above or below the side chain's pKa?",
-          "c": "Yes. At pH 2.8 the first carboxyl group is −1, the side chain still holds its proton and is 0, and the amino group is +1. An “acidic” amino acid isn't negative at every pH.",
-          "d": "Not quite. This keeps the protons on both carboxyl groups. One of them has a pKa below 2.8. What does that do to its proton?"
+          "a": "Not quite. This has both carboxyl groups without their protons and no charge on the amino group. Compare 3.2 with 4.3, and then with 9.7.",
+          "b": "Not quite. It is called an acid, so a negative side chain seems natural. But that depends on the pH. Is 3.2 above or below the side chain's pKa?",
+          "c": "Yes. One carboxyl group is −1, the other still holds its proton and is 0, and the amino group is +1. An “acidic” amino acid isn't negative at every pH.",
+          "d": "Not quite. This keeps the protons on both carboxyl groups. One of them has a pKa below 3.2. What does that do to its proton?"
         }
       }
     },
@@ -180,7 +180,7 @@
       "title": "Work backward from the charge",
       "teach": [
         "You can also run this the other way. Start an amino acid in strong acid, where every group holds its proton, and raise the pH. Each time the charge falls by 1, one more group has let go.",
-        "So the starting charge tells you how many groups are positive when protonated. The pH at which each drop happens tells you that group's pKa."
+        "So the starting charge tells you how many groups are positive when protonated. Each drop is spread over a range of pH, and the middle of it is that group's pKa."
       ],
       "claims": [
         "lesson.amino_acids.claim.pka_half",
@@ -215,18 +215,18 @@
             ]
           ]
         },
-        "prompt": "What can you conclude about the side chain?",
+        "prompt": "Which side chain fits the table?",
         "options": {
-          "a": "It is an acidic group with a pKa near 4",
-          "b": "It is a basic group with a pKa near 10.5",
-          "c": "It never gains or loses a proton",
-          "d": "It is a basic group with a pKa near 6"
+          "a": "An acidic group with a pKa near 4",
+          "b": "A basic group with a pKa near 10.5",
+          "c": "A group that never gains or loses a proton",
+          "d": "A basic group with a pKa near 6"
         },
         "key": "d",
         "hint": "Start with the charge at pH 1. Which groups must be positive to give it? Then find the one drop that the other two groups can't explain.",
         "replies": {
           "a": "Not quite. An acidic side chain is neutral in strong acid, so it adds nothing to the charge at pH 1. What would the total be then?",
-          "b": "Not quite. A basic side chain does explain the +2. Now test the pKa. With a pKa of 10.5, would this side chain have lost its proton by pH 7.6?",
+          "b": "Not quite. Work out the side chain's charge at each pH in the table from that pKa. Does the total fit every row?",
           "c": "Not quite. Then the amino group would be the only positive group at pH 1. What charge would that give?",
           "d": "Yes. +2 at pH 1 needs two positive groups, so the side chain must be basic. The drop between pH 4 and 7.6 is its own, since the other pKa values are near 2 and 9. Histidine fits this pattern."
         }
@@ -258,7 +258,7 @@
         "key": "b",
         "hint": "What charge did the amino group have at each pH before it was capped?",
         "replies": {
-          "a": "Not quite. That holds at one of the two. Compare 12 with 9.6. What charge did the uncapped group have there?",
+          "a": "Not quite. Did the free amino group carry a charge at both of these pH values? Check each one separately.",
           "b": "Yes. At pH 5 the free amino group would have been +1, so a neutral cap costs one positive charge. At pH 12 the group had already lost its proton and was neutral, so nothing changes.",
           "c": "Not quite. Start with pH 5. Did the uncapped group hold its extra proton there? The cap takes away whatever charge that gave.",
           "d": "Not quite. A neutral cap can't add a positive charge. It can only take away the charge that was there. Work that out for each pH."

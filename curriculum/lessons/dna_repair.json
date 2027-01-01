@@ -7,7 +7,7 @@
   "title": "Damage isn't a mutation yet",
   "minutes": 8,
   "goal": "Tell a repairable fault from a mutation, and predict how the time before copying changes the number of mutations.",
-  "mix_up": "Thinking that DNA damage and mutations are the same thing. Damage can be found and fixed, until copying builds it into both strands.",
+  "mix_up": "Thinking that DNA damage and mutations are the same thing. A fault can still be repaired. A mutation is an ordinary pair, so nothing looks wrong.",
   "conventions": [
     "The steady halving of damage is a simplification that makes the numbers easy. Real repair is quicker for some faults than for others.",
     "Some faults are cleared or passed over correctly even during copying, so not every one becomes a mutation."
@@ -41,7 +41,7 @@
     },
     {
       "id": "lesson.dna_repair.claim.proofreading",
-      "text": "DNA polymerase checks each base as it adds it, and removes it if it is wrong.",
+      "text": "Many DNA polymerases check each base as they add it, and remove it if it is wrong.",
       "sources": [
         "os_bio_14_6"
       ]
@@ -111,8 +111,8 @@
       "kind": "concept",
       "title": "Copying is the deadline",
       "teach": [
-        "So when does a fault turn into a mutation? When the strand that holds it is used as a template. Polymerase builds a new partner for whatever it finds there. After that, the two strands agree with each other, and the evidence is gone.",
-        "Repair before that point can work. Polymerase checks each base as it adds it, and mismatch repair looks over the new DNA soon after. Excision repair removes damaged bases at any time. But all of them have to act before the next copying."
+        "So when does a fault turn into a mutation? When its strand is copied. A wrong base then gets a partner that fits it, so the mismatch is gone and the change stays. A damaged base is hard to read, so polymerase may put a wrong base across from it, and the next copying can make that permanent.",
+        "So repair works best before the next copying. Polymerase usually checks each base as it adds it, and mismatch repair looks over the new DNA soon after. Excision repair can remove damaged bases at any time, but the sooner it does, the fewer are copied."
       ],
       "claims": [
         "lesson.dna_repair.claim.proofreading",
@@ -121,22 +121,22 @@
         "lesson.dna_repair.claim.copying_fixes_it"
       ],
       "question": {
-        "id": "lesson.dna_repair.switched_on_too_late",
-        "scenario": "A cell's mismatch repair proteins are switched off. While copying its DNA, polymerase leaves one wrong base in a new strand. The cell then copies all of its DNA a second time, without any new errors.",
-        "prompt": "The proteins are switched back on after the second copying. What can they do about the wrong base from the first?",
+        "id": "lesson.dna_repair.two_days_without_repair",
+        "scenario": "UV light damages a few bases in a cell that has stopped dividing and no longer copies its DNA. A drug blocks all of the cell's repair enzymes for two days. Then the drug is washed out.",
+        "prompt": "What can the repair enzymes do about the damage now?",
         "options": {
-          "a": "Correct it, because they can compare it with the original gene",
-          "b": "Correct it, because a wrong base always bends the helix",
-          "c": "Little, because mismatch repair works only while polymerase is moving",
-          "d": "Little, because the strand with the wrong base now has a matching partner"
+          "a": "Little, because damage this old can't be recognized",
+          "b": "Little, because the damage is a mutation by now",
+          "c": "Remove it, because no strand has been copied since",
+          "d": "Remove it, because they keep a record of the old sequence"
         },
-        "key": "d",
-        "hint": "After the second copying, what lies across from the wrong base?",
+        "key": "c",
+        "hint": "What turns a fault into a mutation? Has that happened in this cell?",
         "replies": {
-          "a": "Not quite. The original strand was separated from it at the second copying. Is there anything else in the cell for them to compare with?",
-          "b": "Not quite. It was wrong because of what it was paired with. Is it still paired with the same base?",
-          "c": "Not quite. They work after polymerase has passed, so that isn't the limit. What do they look for, and is it still there?",
-          "d": "Yes. When the strand was copied, polymerase put in the partner that fits the wrong base. There is no mismatch left to recognize, so the change stays."
+          "a": "Not quite. Repair enzymes bind to a wrong shape or fit. Does that go away with time?",
+          "b": "Not quite. Time alone doesn't make a mutation. What has to happen to the strand that holds the fault?",
+          "c": "Yes. What matters is whether the DNA has been copied, and not how many hours have passed. The damaged bases still have the wrong shape, and the other strand is still there as the pattern.",
+          "d": "Not quite. They have no such record. What do they recognize, and what do they use as a pattern?"
         }
       }
     },
@@ -192,7 +192,7 @@
       ],
       "question": {
         "id": "lesson.dna_repair.a_day_of_waiting",
-        "scenario": "Cells of two strains get the same dose of UV light. One strain lacks nucleotide excision repair. The dose is low, so nearly all of the cells survive. The table shows new mutants per million surviving cells.",
+        "scenario": "Cells of two strains get the same dose of UV light. One strain lacks nucleotide excision repair. No cells die during the wait, and mutants survive as well as other cells. The table shows new mutants per million surviving cells.",
         "table": {
           "columns": [
             "Strain",
@@ -224,7 +224,7 @@
         "replies": {
           "a": "Yes. With excision repair, a day of waiting cuts mutations from 120 to 10. Without it, waiting changes almost nothing. So the wait itself isn't what helps. It gives repair time to work before copying.",
           "b": "Not quite. Check the second row. If the damage faded without repair, what would a day do for the strain without excision repair?",
-          "c": "Not quite. If that were the reason, what would you expect in the second strain, which has the most mutations to lose?",
+          "c": "Not quite. Losing mutants would lower the count. But what does the scenario say about which cells survive?",
           "d": "Not quite. That fits one of the two rows. What happens in the other one?"
         }
       }
@@ -233,7 +233,7 @@
   "summary": [
     "Damage and mismatches can be found because something about them doesn't fit.",
     "A mutation is an ordinary pair with the wrong sequence, so repair enzymes have nothing to notice.",
-    "A fault can turn into a mutation when its strand is copied. Repair has to come first.",
+    "A fault can turn into a mutation when its strand is copied. Repair works best before that.",
     "What matters is how much damage is left when copying starts. That depends on how fast repair works and how long it has."
   ],
   "transfer": [
