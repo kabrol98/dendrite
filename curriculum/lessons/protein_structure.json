@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.protein_structure",
+  "category": "1A",
+  "topic": "protein_structure",
+  "title": "Unfolded, pulled apart or cut?",
+  "minutes": 10,
+  "goal": "Work out which bonds a treatment breaks, and use a gel to tell how a protein is put together.",
+  "mix_up": "Thinking that heat, detergent or a reducing agent takes a protein fully apart, when each one breaks only certain bonds.",
+  "sources": [
+    {
+      "id": "os_org_26_9",
+      "title": "Organic Chemistry, 26.9 Protein Structure",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-9-protein-structure"
+    },
+    {
+      "id": "os_org_26_4",
+      "title": "Organic Chemistry, 26.4 Peptides and Proteins",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-4-peptides-and-proteins"
+    },
+    {
+      "id": "os_bio_3_4",
+      "title": "Biology 2e, 3.4 Proteins",
+      "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+    },
+    {
+      "id": "lt_3_03",
+      "title": "Fundamentals of Biochemistry, 3.3: Protein Purification (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/03%3A_Amino_Acids_Peptides_and_Proteins/3.03%3A_Protein_Purification"
+    },
+    {
+      "id": "wp_sds",
+      "title": "SDS-PAGE (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/SDS-PAGE"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.protein_structure.claim.weak_fold",
+      "text": "A globular protein's fold is held mostly by many weak attractions, so a modest change in temperature or pH can undo it.",
+      "sources": [
+        "os_org_26_9"
+      ]
+    },
+    {
+      "id": "lesson.protein_structure.claim.chain_intact",
+      "text": "When a protein is denatured under mild conditions, its chain and sequence stay intact.",
+      "sources": [
+        "os_org_26_9"
+      ]
+    },
+    {
+      "id": "lesson.protein_structure.claim.one_free_end",
+      "text": "Each polypeptide chain has one free amino end and one free carboxyl end.",
+      "sources": [
+        "os_bio_3_4"
+      ]
+    },
+    {
+      "id": "lesson.protein_structure.claim.disulfide",
+      "text": "Two cysteines can join through a disulfide bond, which is covalent. Mild reduction breaks it.",
+      "sources": [
+        "os_org_26_4"
+      ]
+    },
+    {
+      "id": "lesson.protein_structure.claim.disulfide_places",
+      "text": "A disulfide bond can link two chains, or close a loop within one chain.",
+      "sources": [
+        "os_org_26_4"
+      ]
+    },
+    {
+      "id": "lesson.protein_structure.claim.subunits_weak",
+      "text": "In many proteins, separate chains are held together by weak interactions.",
+      "sources": [
+        "os_bio_3_4"
+      ]
+    },
+    {
+      "id": "lesson.protein_structure.claim.shape_matters",
+      "text": "Most enzymes stop working when they lose their folded shape.",
+      "sources": [
+        "os_org_26_9"
+      ]
+    },
+    {
+      "id": "lesson.protein_structure.claim.sds_unfolds",
+      "text": "The detergent SDS unfolds most proteins, and chains held together only by weak attractions come apart.",
+      "sources": [
+        "lt_3_03",
+        "wp_sds"
+      ]
+    },
+    {
+      "id": "lesson.protein_structure.claim.sds_charge",
+      "text": "Bound SDS hides a protein's own charge and gives every protein a large negative charge, about in proportion to its mass.",
+      "sources": [
+        "lt_3_03",
+        "wp_sds"
+      ]
+    },
+    {
+      "id": "lesson.protein_structure.claim.sds_mass",
+      "text": "On an SDS gel, proteins move toward the positive electrode at speeds that depend on their mass.",
+      "sources": [
+        "lt_3_03",
+        "wp_sds"
+      ]
+    },
+    {
+      "id": "lesson.protein_structure.claim.sds_keeps_ss",
+      "text": "SDS doesn't break disulfide bonds. They are cut only if a reducing agent is added.",
+      "sources": [
+        "wp_sds",
+        "lt_3_03"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The fold is weak, the chain is strong",
+      "teach": [
+        "A protein's amino acids are joined by peptide bonds. These are covalent, so they are strong. Its folded shape is mostly held by something much weaker: thousands of small attractions between parts of the chain.",
+        "Gentle heat makes the atoms jiggle harder. That is enough to shake the weak attractions loose, so the chain unfolds. It isn't nearly enough to break peptide bonds, so the chain itself stays in one piece, with one free amino end and one free carboxyl end."
+      ],
+      "claims": [
+        "lesson.protein_structure.claim.weak_fold",
+        "lesson.protein_structure.claim.chain_intact",
+        "lesson.protein_structure.claim.one_free_end"
+      ],
+      "question": {
+        "id": "lesson.protein_structure.count_the_free_ends",
+        "scenario": "A clear solution of whey protein is warmed gently until it turns cloudy. Its proteins have unfolded and clumped. A test that counts the free amino ends of chains is done before and after. Clumping doesn't hide any ends from the test.",
+        "prompt": "How does the number of free amino ends after warming compare with the number before?",
+        "options": {
+          "a": "It is higher, because the chains have broken up",
+          "b": "It is lower, because clumping joins chains end to end",
+          "c": "It is the same, because every chain is still whole",
+          "d": "It is zero, because no protein is left"
+        },
+        "key": "c",
+        "hint": "What would have to break, or form, for the number of ends to change?",
+        "replies": {
+          "a": "Not quite. More ends would mean more pieces. Which bonds would have to break to cut a chain, and is gentle warming enough for that?",
+          "b": "Not quite. Clumped chains do stick together. But joining them end to end would take new peptide bonds. Is that what sticking means here?",
+          "c": "Yes. Cloudiness shows that the protein unfolded and clumped. It doesn't show that any chain was cut. One free amino end per chain before, and one per chain after.",
+          "d": "Not quite. The protein has lost its shape, and perhaps its job. Are its amino acids still joined in a chain?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Some proteins also have staples",
+      "teach": [
+        "There is one important exception to “the fold is weak”. Two cysteine side chains can join through their sulfur atoms. This disulfide bond, written S–S, is covalent, like a staple through the fold.",
+        "It can staple one chain to another, or pin two parts of the same chain together. Heat or detergent can shake off the weak attractions around it, but the staple holds. To remove it you need a reducing agent, which turns S–S back into two SH groups."
+      ],
+      "claims": [
+        "lesson.protein_structure.claim.disulfide",
+        "lesson.protein_structure.claim.disulfide_places",
+        "lesson.protein_structure.claim.weak_fold",
+        "lesson.protein_structure.claim.sds_unfolds",
+        "lesson.protein_structure.claim.sds_keeps_ss"
+      ],
+      "question": {
+        "id": "lesson.protein_structure.loop_in_detergent",
+        "scenario": "A protein is one chain of 120 amino acids, with a disulfide bond between residues 20 and 90. It is heated in a strong detergent. No reducing agent is added.",
+        "prompt": "What is the protein like afterward?",
+        "options": {
+          "a": "An unfolded chain that is open from end to end",
+          "b": "An unfolded chain that still has a closed loop",
+          "c": "A chain in its usual folded shape",
+          "d": "Two separate pieces of chain"
+        },
+        "key": "b",
+        "hint": "List the three kinds of bond or attraction in this protein. Which of them does detergent undo?",
+        "replies": {
+          "a": "Not quite. Unfolded is right. But check the bond between residues 20 and 90. Has anything been added that could break it?",
+          "b": "Yes. The weak attractions are gone, so the fold is lost. The S–S bond still joins residues 20 and 90, so the 69 residues between them stay in a loop.",
+          "c": "Not quite. One disulfide bond isn't enough to keep the whole shape. What was holding the rest of the chain in place?",
+          "d": "Not quite. Two pieces would need a break in the chain itself. Which bonds join one amino acid to the next?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "SDS makes size the only difference",
+      "teach": [
+        "SDS is the detergent used for protein gels. Its long greasy tails cling all along a chain and unfold it. Each SDS also carries a negative charge, and a longer chain picks up more of them.",
+        "This swamps whatever charge the protein had. Every chain is now negative and floppy, so all of them are pulled toward the positive electrode. Small ones slip through the gel faster. Each band sits at the mass of whatever was still joined together by covalent bonds."
+      ],
+      "claims": [
+        "lesson.protein_structure.claim.sds_unfolds",
+        "lesson.protein_structure.claim.sds_charge",
+        "lesson.protein_structure.claim.sds_mass"
+      ],
+      "question": {
+        "id": "lesson.protein_structure.opposite_charges_same_mass",
+        "scenario": "Two proteins are single chains of 40 kDa each. At the pH of the gel, one is negative and the other is positive. Both are treated with SDS and run on the same gel.",
+        "prompt": "Where do the two proteins go?",
+        "options": {
+          "a": "Toward the positive electrode, side by side",
+          "b": "Toward the positive electrode, with one far ahead",
+          "c": "Toward opposite electrodes, at the same speed",
+          "d": "Nowhere, because SDS cancels their charges"
+        },
+        "key": "a",
+        "hint": "After SDS has coated them, what difference between the two proteins is left?",
+        "replies": {
+          "a": "Yes. SDS hides the original charges and adds about the same amount of negative charge to each, because the chains are the same length. Without SDS, these two would have moved in opposite directions.",
+          "b": "Not quite. Both do go that way. To be far ahead, one chain would have to slip through the gel more easily. What decides that?",
+          "c": "Not quite. That is what you would expect without SDS. What does a thick coat of negative detergent do to a small positive charge?",
+          "d": "Not quite. SDS doesn't bring the charge to zero. It is negative itself, and a lot of it binds. What is the total now?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Predict the bands",
+      "teach": [
+        "Now you can predict a gel. Take away whatever the treatment breaks, and see what is still joined. SDS alone separates chains that were held by weak attractions. SDS with a reducing agent also separates chains that were held by S–S bonds.",
+        "Masses are in kilodaltons, kDa. Each different mass gives its own band."
+      ],
+      "worked_example": [
+        "A protein has two chains of 30 kDa joined by an S–S bond, and a third of 15 kDa held by weak attractions. Together that makes 75 kDa.",
+        "SDS alone: the 15 comes off, and the two 30s stay joined. Bands at 60 and 15.",
+        "SDS and a reducing agent: the S–S bond breaks too. Bands at 30 and 15.",
+        "The two 30s give one band, because they have the same mass. So counting bands doesn't count chains."
+      ],
+      "claims": [
+        "lesson.protein_structure.claim.sds_unfolds",
+        "lesson.protein_structure.claim.sds_mass",
+        "lesson.protein_structure.claim.sds_keeps_ss",
+        "lesson.protein_structure.claim.disulfide",
+        "lesson.protein_structure.claim.disulfide_places",
+        "lesson.protein_structure.claim.subunits_weak"
+      ],
+      "question": {
+        "id": "lesson.protein_structure.bands_without_reducer",
+        "scenario": "A protein has four chains. Two are 20 kDa each, and an S–S bond joins them to each other. Two are 45 kDa each, and only weak attractions hold them to the rest.",
+        "prompt": "The protein is treated with SDS but no reducing agent. Which bands appear?",
+        "options": {
+          "a": "One band at 130 kDa",
+          "b": "One band at 65 kDa",
+          "c": "Bands at 20 and 45 kDa",
+          "d": "Bands at 40 and 45 kDa"
+        },
+        "key": "d",
+        "hint": "Draw the four chains. Cross out every weak attraction, and keep every S–S bond.",
+        "replies": {
+          "a": "Not quite. That is the whole protein, with nothing broken. What does SDS do to the weak attractions between chains?",
+          "b": "Not quite. That would be one chain of each kind, still joined. What holds a 20 to a 45 in this protein, and does it survive SDS?",
+          "c": "Not quite. These are the masses of single chains. Is every chain on its own, if S–S bonds are still there?",
+          "d": "Yes. The two small chains stay stapled, which makes 40. Each large chain was held only by weak attractions, so it runs alone at 45. A reducing agent would move the 40 band down to 20."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Read the gel backward",
+      "teach": [
+        "More often you see the bands first and have to work out the protein. Compare two lanes at a time. A change between them comes from the one thing that was different about the treatment.",
+        "Then check the total. The chains you propose must add up to the mass of the whole protein."
+      ],
+      "claims": [
+        "lesson.protein_structure.claim.sds_mass",
+        "lesson.protein_structure.claim.sds_unfolds",
+        "lesson.protein_structure.claim.sds_keeps_ss",
+        "lesson.protein_structure.claim.subunits_weak",
+        "lesson.protein_structure.claim.disulfide"
+      ],
+      "question": {
+        "id": "lesson.protein_structure.how_many_chains",
+        "scenario": "A gentle method, which breaks nothing, gives the mass of a whole protein. The protein is then run on two gels.",
+        "table": {
+          "columns": [
+            "Treatment",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Gentle method",
+              "150 kDa"
+            ],
+            [
+              "SDS",
+              "Bands at 100 and 50 kDa"
+            ],
+            [
+              "SDS and a reducing agent",
+              "One band at 50 kDa"
+            ]
+          ]
+        },
+        "prompt": "How is this protein built?",
+        "options": {
+          "a": "One chain of 150 kDa, which the treatments cut up",
+          "b": "Two chains, one of 100 kDa and one of 50 kDa",
+          "c": "Three chains of 50 kDa, two of them joined by S–S bonds",
+          "d": "Three chains of 50 kDa, all joined by S–S bonds"
+        },
+        "key": "c",
+        "hint": "Look at what the reducing agent did to the 100 kDa band. Then make the masses add up to 150.",
+        "replies": {
+          "a": "Not quite. Neither SDS nor a reducing agent breaks peptide bonds. So each band must be made of whole chains.",
+          "b": "Not quite. That fits the second row. But in the last row there is no 100 kDa band any more. What was it made of?",
+          "c": "Yes. The 100 kDa band became 50, so it was two chains held by S–S. The third chain came off with SDS alone, so only weak attractions held it. 50 + 50 + 50 = 150.",
+          "d": "Not quite. Then SDS alone would leave all three together. Which band would you expect in the second row?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Heat and SDS undo weak attractions. The chain itself stays whole.",
+    "A disulfide bond is covalent. It takes a reducing agent to break it.",
+    "SDS gives every chain a negative coat, so bands are sorted by mass and not by the protein's own charge.",
+    "A band shows what was still joined together. Identical chains share one band, so check that the masses add up."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.protein_structure.claim.disulfide",
+        "lesson.protein_structure.claim.disulfide_places",
+        "lesson.protein_structure.claim.sds_keeps_ss",
+        "lesson.protein_structure.claim.sds_mass"
+      ],
+      "question": {
+        "id": "lesson.protein_structure.where_was_the_cut",
+        "scenario": "A protein is one chain of 270 amino acids, with an S–S bond between residues 40 and 200. An enzyme that cuts peptide bonds cuts it in exactly one place. With SDS alone, the cut protein still gives one band at full mass. With SDS and a reducing agent, it gives two smaller bands.",
+        "prompt": "Where did the enzyme cut?",
+        "options": {
+          "a": "Before residue 40",
+          "b": "Between residues 40 and 200",
+          "c": "After residue 200",
+          "d": "At the S–S bond itself"
+        },
+        "key": "b",
+        "hint": "Sketch the chain with its S–S bond. Try a cut in each place, and ask whether anything still joins the two pieces.",
+        "replies": {
+          "a": "Not quite. Try it on your sketch. A cut there frees the first part of the chain. Does the S–S bond hold on to it?",
+          "b": "Yes. A cut inside the loop makes two pieces, but the S–S bond still joins them, so they run as one. The reducing agent breaks that last link and both pieces show.",
+          "c": "Not quite. Try it on your sketch. A cut there frees the last part of the chain. Does the S–S bond hold on to it?",
+          "d": "Not quite. This enzyme cuts peptide bonds. And breaking the S–S bond alone would leave a single chain. How many bands would that give with a reducing agent?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.protein_structure.claim.disulfide",
+        "lesson.protein_structure.claim.disulfide_places",
+        "lesson.protein_structure.claim.shape_matters",
+        "lesson.protein_structure.claim.sds_mass",
+        "lesson.protein_structure.claim.chain_intact"
+      ],
+      "question": {
+        "id": "lesson.protein_structure.quiet_but_whole",
+        "scenario": "An enzyme is a single chain with several S–S bonds inside it. After mild treatment with a reducing agent, which is then washed away, it hardly works. Treated and untreated samples are run on a gel with SDS and a reducing agent. Each gives one band, at the same mass.",
+        "prompt": "What most likely happened to the treated enzyme?",
+        "options": {
+          "a": "Its chain was cut, so a piece of the active site was lost",
+          "b": "Its S–S bonds were broken, so its folded shape changed",
+          "c": "Its two chains came apart, so neither could work alone",
+          "d": "It lost its own charges, so the substrate couldn't bind"
+        },
+        "key": "b",
+        "hint": "Which bonds does a reducing agent break? Then ask what the single band at the same mass rules out.",
+        "replies": {
+          "a": "Not quite. Losing a piece would stop an enzyme. But compare the two lanes of the gel. Is anything shorter?",
+          "b": "Yes. The chain is whole, since its band hasn't moved. Without S–S bonds to pin it, the chain no longer keeps the shape that the active site needs.",
+          "c": "Not quite. That could stop some enzymes. Reread the first sentence about this one. How many chains does it have?",
+          "d": "Not quite. A reducing agent acts on S–S bonds, and the enzyme's charged side chains aren't made of those. What else would change when S–S bonds go?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1a.bonds_by_level",
+    "1a.what_denaturing_means",
+    "1a.level_kept_after_denaturing",
+    "1a.tertiary_interactions",
+    "1a.subunit_structure_level",
+    "1a.myoglobin_vs_hemoglobin_structure",
+    "1a.sds_page_principle"
+  ]
+}
