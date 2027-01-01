@@ -107,8 +107,6 @@ public struct CardLibrary: Sendable {
     public let syllabus: Syllabus
     /// In file order.
     public let cards: [FactCard]
-    /// The order to learn cards in before any lesson is logged.
-    public let order: CardOrder
     private let byTopic: [String: [FactCard]]
     private let byCategory: [String: [FactCard]]
     private let subtopics: [String: [String]]
@@ -138,7 +136,6 @@ public struct CardLibrary: Sendable {
             }
         }
         self.syllabus = syllabus
-        order = CardOrder(cards, watched: [])
         byTopic = Dictionary(grouping: cards, by: \.topicID)
         byCategory = Dictionary(grouping: cards, by: \.categoryID)
         subtopics = Dictionary(grouping: syllabus.topics.filter { $0.parentID != nil }) { $0.parentID! }
@@ -171,40 +168,6 @@ public struct CardLibrary: Sendable {
         }
         let found = Set(matches.map(\.id))
         return matches + syllabus.search(text, ownNamesOnly: true).flatMap { byTopic[$0.id] ?? [] }.filter { !found.contains($0.id) }
-    }
-}
-
-/// Which cards come first: core cards of the lessons she has watched, then the other core cards, then the rest. Core cards
-/// are spread so that every category, and so every exam section, is equally far along whenever she stops.
-public struct CardOrder: Hashable, Sendable {
-    private let ranks: [String: Int]
-
-    init(_ cards: [FactCard], watched: Set<String>) {
-        let core = cards.filter(\.isCore)
-        let ordered = Self.spread(core.filter { watched.contains($0.topicID) }) + Self.spread(core.filter { !watched.contains($0.topicID) })
-            + cards.filter { !$0.isCore }
-        ranks = Dictionary(uniqueKeysWithValues: ordered.enumerated().map { ($1.id, $0) })
-    }
-
-    /// - Parameter watched: topics, from `Syllabus.topics(forLesson:title:)`.
-    public init(_ library: CardLibrary, watched: Set<String>) { self.init(library.cards, watched: watched) }
-
-    func rank(_ cardID: String) -> Int { ranks[cardID] ?? .max }
-    public func sorted(_ cards: [FactCard]) -> [FactCard] { cards.sorted { rank($0.id) < rank($1.id) } }
-
-    /// Within a category, the first card of each topic, then the second of each. Then each category's cards at even steps.
-    private static func spread(_ cards: [FactCard]) -> [FactCard] {
-        var (categories, used): ([String: [(card: FactCard, turn: Int)]], [String: Int]) = ([:], [:])
-        for card in cards {
-            categories[card.categoryID, default: []].append((card, used[card.topicID, default: 0]))
-            used[card.topicID, default: 0] += 1
-        }
-        let steps = categories.sorted { $0.key < $1.key }.flatMap { _, cards in
-            // Sorting with the index keeps file order within a turn.
-            cards.enumerated().sorted { ($0.element.turn, $0.offset) < ($1.element.turn, $1.offset) }.enumerated()
-                .map { (card: $1.element.card, step: (Double($0) + 0.5) / Double(cards.count)) }
-        }
-        return steps.enumerated().sorted { ($0.element.step, $0.offset) < ($1.element.step, $1.offset) }.map(\.element.card)
     }
 }
 

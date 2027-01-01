@@ -47,7 +47,7 @@ import Testing
             let library = try CardLibrary(syllabus: syllabusJSON(), cardFiles: [file])
             return TopicStrengths(
                 syllabus: library.syllabus, curriculum: curriculum, history: StudyHistory(observations), bank: QuestionBank(bank),
-                facts: FactSchedule(library: library, record: facts), mistakes: mistakes, dismissed: dismissed)
+                cards: CardSchedule(cards: RecallCards(library: library), record: facts), mistakes: mistakes, dismissed: dismissed)
         }
         func enzymes() throws -> TopicStrengths.Standing { try #require(strengths().standings.first { $0.id == "enzymes" }) }
     }

@@ -1,5 +1,5 @@
 /// How many core cards she would meet before the last two weeks if she carries on as she has been. An estimate, not a promise.
-public struct FactForecast: Hashable, Sendable {
+public struct CardForecast: Hashable, Sendable {
     public enum Basis: Hashable, Sendable {
         /// A first guess: fewer than three days of answers, so it also counts on days of the full daily time.
         case assumed
@@ -16,24 +16,24 @@ public struct FactForecast: Hashable, Sendable {
     public var meetsAll: Bool { met >= total }
 }
 
-extension FactSchedule {
+extension CardSchedule {
     /// Days of answers that `forecast` looks back over.
     static let recentDays = 21
 
     /// Plays the days ahead with the rules in `offer`. `nil` without an MCAT date ahead, when there is nothing to count against.
-    public func forecast(at now: StudyMoment, mcat: LocalDay?, practiceExams: [LocalDay], order: CardOrder? = nil) -> FactForecast? {
+    public func forecast(at now: StudyMoment, mcat: LocalDay?, practiceExams: [LocalDay], order: CardOrder? = nil) -> CardForecast? {
         guard let mcat, mcat >= now.localDay else { return nil }
-        let order = order ?? library.order, today = now.localDay, intervals = IntervalScheduler().intervalDays
+        let order = order ?? cards.order, today = now.localDay, intervals = IntervalScheduler().intervalDays
         let rhythm = recentRhythm(at: now, mcat: mcat, practiceExams: practiceExams)
-        let started = Set(record.reviews.map(\.cardID)), core = scheduled.filter(\.isCore)
-        let unseen = order.sorted(core.filter { !started.contains($0.id) })
+        // A drawing that waits for its name only trades places with another new card, so the order alone is close enough.
+        let core = scheduled.filter(\.isCore), unseen = unseen(order)
         let cards = pending.map { review in
             Card(
                 step: intervals.firstIndex(of: review.intervalDays) ?? 0, day: -max(0, review.daysWaited(at: now)),
                 seconds: Self.seconds(card(review.cardID), isNew: false))
         }
         // Her own rate. It starts at 85% right, which 40 real answers replace.
-        let recent = record.reviews.suffix(300), right = Double(recent.count { $0.response.outcome == .success })
+        let recent = recentOutcomes(300), right = Double(recent.count { $0 })
         let assumed = Double(max(0, 40 - recent.count))
         let missRate = min(0.9, 1 - (right + assumed * 0.85) / (Double(recent.count) + assumed))
         let current = offer(at: now, mcat: mcat, practiceExams: practiceExams, order: order)
@@ -82,7 +82,7 @@ extension FactSchedule {
         }
         // The seeds are fixed, so the same answers always give the same number. One run alone would jump about.
         let runs = 5, left = unseen.isEmpty ? 0 : (1...runs).reduce(0) { $0 + play(UInt64($1)) } / runs
-        return FactForecast(
+        return CardForecast(
             met: core.count - left, total: core.count, minutesPerDay: max(1, Int((Double(rhythm.session) * rhythm.share / 60).rounded())), basis: rhythm.basis)
     }
 
@@ -91,23 +91,18 @@ extension FactSchedule {
     private struct Rhythm {
         /// Seconds on a day with practice, and the share of days that have any.
         let session: Int, share: Double
-        let basis: FactForecast.Basis
+        let basis: CardForecast.Basis
     }
 
     /// Her last three weeks, without today, which isn't over. The longest gap counts only as long as the second longest. So one
     /// break changes nothing, however long it is, and gaps that keep coming back count in full.
     private func recentRhythm(at now: StudyMoment, mcat: LocalDay, practiceExams: [LocalDay]) -> Rhythm {
-        var (known, spent, introduced): (Set<String>, [Int: Int], [Int: Int]) = ([], [:], [:])
-        for review in record.reviews {
-            let isNew = known.insert(review.cardID).inserted, card = card(review.cardID), ago = now.days(since: review.moment)
-            spent[ago, default: 0] += Self.seconds(card, isNew: isNew)
-            if isNew, card?.isCore == true { introduced[ago, default: 0] += 1 }
-        }
-        var unseen = scheduled.count { $0.isCore && !known.contains($0.id) } + introduced[0, default: 0]
+        let done = days(until: now, back: Self.recentDays)
+        var unseen = scheduled.count { $0.isCore && !isSeen($0.id) } + (done[0]?.introduced ?? 0)
         var (sessions, practiced, gaps, sinceLongest): ([Int], Int, [Int], Int) = ([], 0, [0], 0)
-        for ago in stride(from: 1, through: min(Self.recentDays, spent.keys.max() ?? 0), by: 1) {
-            unseen += introduced[ago, default: 0]
-            guard let seconds = spent[ago] else {
+        for ago in stride(from: 1, through: min(Self.recentDays, answers.map { now.days(since: $0.moment) }.max() ?? 0), by: 1) {
+            unseen += done[ago]?.introduced ?? 0
+            guard let day = done[ago] else {
                 gaps[gaps.count - 1] += 1
                 if gaps.last == gaps.max() { sinceLongest = practiced }
                 continue
@@ -118,8 +113,8 @@ extension FactSchedule {
             // Exam days have few cards, so they say nothing about her time.
             guard plan.pause == nil else { continue }
             // A day when she met every new card on offer is a full one: she ran out of cards, not of time.
-            let isFull = seconds >= Self.dailySeconds - 60 || (plan.limit > 0 && introduced[ago, default: 0] >= plan.limit)
-            sessions.append(isFull ? max(seconds, Self.dailySeconds) : seconds)
+            let isFull = day.spent >= Self.dailySeconds - 60 || (plan.limit > 0 && day.introduced >= plan.limit)
+            sessions.append(isFull ? max(day.spent, Self.dailySeconds) : day.spent)
         }
         gaps.sort(by: >)
         let longest = gaps[0], usual = gaps.count > 1 ? gaps[1] : 0

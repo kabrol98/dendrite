@@ -5,11 +5,15 @@ import Testing
 private let folder = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../../curriculum").standardized
 private func file(_ name: String) throws -> Data { try Data(contentsOf: folder.appending(path: name)) }
 
+func loadGroups() throws -> FunctionalGroupDeck {
+    try FunctionalGroupDeck(deck: file("functional_groups.json"), structures: file("functional_group_structures.json"))
+}
+
 @Suite struct FunctionalGroupTests {
     private let deck: FunctionalGroupDeck
 
     init() throws {
-        deck = try FunctionalGroupDeck(deck: file("functional_groups.json"), structures: file("functional_group_structures.json"))
+        deck = try loadGroups()
     }
 
     private func read(_ text: String, _ group: String) throws -> FunctionalGroupDeck.Reading {
