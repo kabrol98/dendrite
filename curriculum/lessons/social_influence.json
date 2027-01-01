@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.social_influence",
+  "category": "7B",
+  "topic": "social_influence",
+  "title": "Why a group speeds you up or slows you down",
+  "minutes": 9,
+  "goal": "Predict whether being around other people will raise or lower what someone does, and say why.",
+  "mix_up": "Thinking that other people always push you to do better, or always let you slack. What matters is whether your part shows, and whether the task is easy for you.",
+  "conventions": [
+    "Why others raise arousal is still debated. It may be their presence, the fear of being judged, or distraction. This lesson uses Zajonc's account.",
+    "Loafing is described here for easy work, where it is most typical."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_12_4",
+      "title": "Psychology 2e, 12.4 Conformity, Compliance, and Obedience",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience"
+    },
+    {
+      "id": "os_psy_12_6",
+      "title": "Psychology 2e, 12.6 Aggression",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-6-aggression"
+    },
+    {
+      "id": "lt_group",
+      "title": "Principles of Social Psychology, 11.2 Group Process (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Psychology/Social_Psychology_and_Personality/Principles_of_Social_Psychology/11:_Working_Groups-_Performance_and_Decision_Making/11.02:_Group_Process_-_The_Pluses_and_Minuses_of_Working_Together"
+    },
+    {
+      "id": "wp_facil",
+      "title": "Social facilitation (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Social_facilitation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.social_influence.claim.arousal",
+      "text": "In Zajonc's account, having other people around raises arousal, and arousal makes a person's most likely response even more likely.",
+      "sources": [
+        "lt_group",
+        "wp_facil"
+      ]
+    },
+    {
+      "id": "lesson.social_influence.claim.easy_hard",
+      "text": "Other people's presence tends to help on easy or well-practiced tasks and to hurt on hard or new ones.",
+      "sources": [
+        "lt_group",
+        "wp_facil"
+      ]
+    },
+    {
+      "id": "lesson.social_influence.claim.loafing",
+      "text": "When people's contributions are pooled and nobody can judge each person's share, people tend to put in less effort, mostly on easy tasks.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "lesson.social_influence.claim.bystander",
+      "text": "In general, the more bystanders there are, the less likely any one of them is to help, because responsibility is spread across the group.",
+      "sources": [
+        "os_psy_12_6"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "An audience turns up your habits",
+      "teach": [
+        "When other people are around, most of us become more alert and keyed up. Psychologists call this arousal. You might expect it to make us more careful. One well-known account, from Robert Zajonc, says something different.",
+        "Arousal strengthens whatever you are already most likely to do. That is called your dominant response. It can be a good habit or a bad one. The audience doesn't pick the right action for you. It makes the strongest one come out more easily."
+      ],
+      "claims": [
+        "lesson.social_influence.claim.arousal"
+      ],
+      "question": {
+        "id": "lesson.social_influence.old_keyboard",
+        "prompt": "Ines typed on one keyboard layout for years. Last week she switched to a layout with the letters in new places. Today three coworkers stand behind her as she types. What is most likely to increase?",
+        "options": {
+          "a": "Her fingers going to where the letters are now",
+          "b": "Her fingers going to where the letters used to be",
+          "c": "Random slips, spread evenly over all of the keys",
+          "d": "Pauses, as she stops to check every key by eye"
+        },
+        "key": "b",
+        "hint": "What are her fingers most likely to do when she isn't thinking about it?",
+        "replies": {
+          "a": "Not quite. That is what she is trying to do, and watchers may make her try harder. But one week of practice competes with years of it. Which habit is stronger?",
+          "b": "Yes. Years of typing made the old positions her dominant response. Arousal strengthens that response, even though it is now the wrong one. Trying hard doesn't protect her from it.",
+          "c": "Not quite. Arousal can make people clumsy, so this is a fair guess. But on this account it doesn't add noise. It strengthens one particular response. Which one?",
+          "d": "Not quite. She might do that if she were calm. But arousal favors what comes out automatically. What do her fingers do on their own?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Is the habit the right answer?",
+      "teach": [
+        "So an audience can help or hurt. It depends on whether your dominant response is the correct one. On an easy or well-practiced task, it usually is, so people do better. This is social facilitation.",
+        "On a hard or new task, the first thing that comes out is often a mistake. Now arousal strengthens the mistake, and people do worse."
+      ],
+      "worked_example": [
+        "A waiter carries two plates every night. Today they try four plates for the first time. The restaurant is full of people watching.",
+        "Two plates: the usual grip is the right grip. Arousal strengthens it, so the waiter should be quicker and steadier than in an empty room.",
+        "Four plates: the usual grip comes out first, and it is the wrong one. Arousal strengthens that too, so plates are more likely to slip."
+      ],
+      "claims": [
+        "lesson.social_influence.claim.arousal",
+        "lesson.social_influence.claim.easy_hard"
+      ],
+      "question": {
+        "id": "lesson.social_influence.juggler",
+        "prompt": "A juggler has done three balls for years and started five balls last week. Alone, out of 100 throws, they drop 4 with three balls and 12 with five. Which result would you expect in front of a crowd?",
+        "options": {
+          "a": "2 drops with three balls, 7 with five",
+          "b": "7 drops with three balls, 7 with five",
+          "c": "7 drops with three balls, 19 with five",
+          "d": "2 drops with three balls, 19 with five"
+        },
+        "key": "d",
+        "hint": "Take one trick at a time. Is the move that comes out most easily the right one?",
+        "replies": {
+          "a": "Not quite. You have a crowd helping both tricks. That fits the one they know well. After one week of five balls, is the move that comes out first usually the right one?",
+          "b": "Not quite. That treats the crowd as making every trick the same. Start with three balls: after years of practice, should arousal add mistakes or remove them?",
+          "c": "Not quite. You have a crowd hurting both tricks. That fits the new one. But with three balls, the juggler's habit is the right move. What happens when that habit gets stronger?",
+          "d": "Yes. With three balls the habit is right, so strengthening it cuts mistakes. With five, the habits are still wrong ones, so mistakes rise. It is the same crowd and the same arousal, with opposite results."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "When nobody can see your part",
+      "teach": [
+        "Everything so far assumed that the others could see what you did. Now suppose that everyone's work goes into one total. Nobody can judge your share, so you have less reason to push, and less to be nervous about.",
+        "On easy work, people in that position tend to try less. This is social loafing. So two people can work in the same room, beside the same others, and one speeds up while the other slows down."
+      ],
+      "claims": [
+        "lesson.social_influence.claim.loafing",
+        "lesson.social_influence.claim.easy_hard"
+      ],
+      "question": {
+        "id": "lesson.social_influence.bread_rolls",
+        "scenario": "Trained bakers shape bread rolls, an easy job for them. Each baker works in all three settings, in a random order, on three different mornings.",
+        "table": {
+          "columns": [
+            "Setting",
+            "Rolls per baker in an hour"
+          ],
+          "rows": [
+            [
+              "Alone, with your own tray",
+              "60"
+            ],
+            [
+              "Six together, each with their own tray",
+              "68"
+            ],
+            [
+              "Six together, all filling one shared tray",
+              "49"
+            ]
+          ]
+        },
+        "prompt": "What best explains the gap between the second row and the third?",
+        "options": {
+          "a": "Whether people had others working near them",
+          "b": "Whether the work was easy or hard for them",
+          "c": "Whether each person's rolls could be told apart",
+          "d": "Whether people were rested when they started"
+        },
+        "key": "c",
+        "hint": "Compare only those two rows. What stayed the same, and what changed?",
+        "replies": {
+          "a": "Not quite. Having others near explains the first row against the second. But people had others near them in both of the rows you are comparing. What else changed?",
+          "b": "Not quite. How hard a task is does matter with an audience. But shaping rolls is the same job in every row. Look at where the rolls went.",
+          "c": "Yes. Six people stood together in both rows, doing the same job. Only the trays changed. With their own tray people sped up, and with a shared tray they slowed down, below what they did alone.",
+          "d": "Not quite. Being tired could slow people down. But the scenario says something about who was in each setting, and when. What is left that differs?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Responsibility can be shared out too",
+      "teach": [
+        "Effort isn't the only thing that shrinks in a group. So does the feeling that it is up to you. If you alone see someone in trouble, the duty to act is all yours. If twenty people see it, each can think that somebody else must have called for help.",
+        "This is called diffusion of responsibility. The result is the bystander effect: in general, the more people who are watching, the less likely any one of them is to help. It doesn't require anyone to be uncaring."
+      ],
+      "claims": [
+        "lesson.social_influence.claim.bystander"
+      ],
+      "question": {
+        "id": "lesson.social_influence.burst_pipe",
+        "prompt": "Four people each see water pouring from a burst pipe, each on a different street. All of them care about it equally. Who is most likely to report it?",
+        "options": {
+          "a": "A man who sees it from a packed tram stopped beside it",
+          "b": "A woman whose neighbors are all out looking at it with her",
+          "c": "A student who sees it in a photo sent to a group of fifty",
+          "d": "A night worker who passes it on an empty street at 4 a.m."
+        },
+        "key": "d",
+        "hint": "For each person, ask how many others they could expect to make the call.",
+        "replies": {
+          "a": "Not quite. He has a good view of it. But so does everyone else on the tram. What might he assume about them?",
+          "b": "Not quite. Neighbors have a good reason to act. But each one can see all the others standing there. What could each of them be thinking?",
+          "c": "Not quite. The photo does tell the student about the leak. But it told many other people at the same moment. How much of the duty feels like the student's?",
+          "d": "Yes. Nobody else is there, so the night worker can't assume that someone has already called. The duty isn't shared with anyone. The other three may care just as much, but each has others to leave it to."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Being watched raises arousal, and arousal strengthens whatever you are most likely to do.",
+    "If that habit is right, as on an easy task, an audience helps. If it is wrong, as on a new task, an audience hurts.",
+    "If your part disappears into a total, the audience can't judge you. On easy work, people then tend to try less.",
+    "Responsibility is shared out as well. The more people who could act, the less each one feels that they must."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.social_influence.claim.easy_hard",
+        "lesson.social_influence.claim.arousal"
+      ],
+      "question": {
+        "id": "lesson.social_influence.museum_guides",
+        "prompt": "New museum guides spend ten weeks learning a long, complicated tour. By week 10 they can give it without thinking. Their trainer can stand and watch in week 1, in week 10, in both or in neither. When should watching help them give a better tour?",
+        "options": {
+          "a": "In week 10 only, because by then their habits are right",
+          "b": "In week 1 only, because that is when they need to try hardest",
+          "c": "In both weeks, because being watched makes people try harder",
+          "d": "In neither week, because being watched makes people nervous"
+        },
+        "key": "a",
+        "hint": "What changes between week 1 and week 10? It isn't the trainer.",
+        "replies": {
+          "a": "Yes. By week 10 the right words come out first, and arousal strengthens them. In week 1, wrong turns and forgotten lines come out easily, so a watcher would tend to make the tour worse.",
+          "b": "Not quite. They do need the most effort in week 1. But effort isn't all that arousal adds. What comes out most easily when the tour is still new?",
+          "c": "Not quite. They may well try harder in both weeks. But trying harder didn't save the typist with the new keyboard. In which week does the right response come out first?",
+          "d": "Not quite. Being nervous is arousal, and it doesn't always hurt. What does it do for someone who knows the tour by heart?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.social_influence.claim.easy_hard",
+        "lesson.social_influence.claim.loafing",
+        "lesson.social_influence.claim.arousal"
+      ],
+      "question": {
+        "id": "lesson.social_influence.two_studies",
+        "prompt": "Two well-run studies ask people to do easy sums, alone and then with five others in the room. In study 1, people are faster with the others there. In study 2, they are slower. Which difference between the studies could explain this?",
+        "options": {
+          "a": "In study 2, the others watched each person more closely",
+          "b": "In study 2, all six wrote their answers on one unsigned sheet",
+          "c": "In study 2, people had practiced the sums for much longer",
+          "d": "In study 2, each person's time was read aloud to the room"
+        },
+        "key": "b",
+        "hint": "For each option, decide whether it would make people faster or slower at easy sums.",
+        "replies": {
+          "a": "Not quite. Closer watching would matter. But these sums are easy, so which way should extra arousal push the speed?",
+          "b": "Yes. On one unsigned sheet, nobody can tell who did what, so people can ease off. In study 1 they could still be judged, and on easy sums that speeds people up. The number of people in the room was the same.",
+          "c": "Not quite. Practice does change what an audience does. But it makes the right answer come out even more easily. Would that slow people down?",
+          "d": "Not quite. That would make people feel judged. On easy sums, does feeling judged speed people up or slow them down?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "7b.social_facilitation",
+    "7b.social_loafing",
+    "7b.bystander_effect",
+    "7b.deindividuation",
+    "7b.conformity_compliance_obedience"
+  ]
+}
