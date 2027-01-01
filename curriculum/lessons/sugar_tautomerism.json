@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_status": "awaiting-blind-check",
+  "content_status": "source-checked",
   "id": "lesson.sugar_tautomerism",
   "category": "5D",
   "topic": "sugar_tautomerism",
@@ -75,7 +75,7 @@
     },
     {
       "id": "lesson.sugar_tautomerism.claim.alpha",
-      "text": "Only hydrogens on the carbon beside a C=O group are acidic enough for base to remove.",
+      "text": "To form an enediol, base takes a hydrogen from the carbon beside the C=O group.",
       "sources": [
         "os_org_22_1"
       ]
@@ -227,7 +227,7 @@
       ],
       "question": {
         "id": "lesson.sugar_tautomerism.which_swap_blocks_it",
-        "scenario": "Two pure sugars are left in the same dilute base for the same short time.",
+        "scenario": "S is glucose with one group swapped for another. Pure glucose and pure S are left in the same dilute base for the same short time.",
         "table": {
           "columns": [
             "Start",
@@ -244,7 +244,7 @@
             ]
           ]
         },
-        "prompt": "Which swap could explain the result for S?",
+        "prompt": "Which swap best explains the result for S?",
         "options": {
           "a": "CH₃ in place of the H on carbon 2",
           "b": "H in place of the OH on carbon 6",
@@ -252,7 +252,7 @@
           "d": "F in place of the OH on carbon 4"
         },
         "key": "a",
-        "hint": "β-S did form. So which of the two changes still works in S, and which one fails? What does the one that fails need?",
+        "hint": "β-S did form. Which of the two changes does that show? What does the other change need?",
         "replies": {
           "a": "Yes. β-S appears, so the ring of S opens and its C=O group forms. But base then needs a hydrogen on carbon 2, and S has CH₃ there. No enediol can form, so no new sugar does.",
           "b": "Not quite. Carbon 6 is far from the C=O group. Does either of the two changes use it?",
@@ -289,7 +289,7 @@
         "hint": "Say where C=O is in the open chain of glucose, and in fructose. Which carbons are its neighbors?",
         "replies": {
           "a": "Not quite. Carbon 4 holds an H and an OH, just as carbon 2 does. What is different about its surroundings?",
-          "b": "Yes. Base can take a hydrogen only from a carbon next to C=O. In glucose, C=O is on carbon 1, and in fructose it is on carbon 2. Carbon 4 isn’t next to either, so its arrangement stays as it was.",
+          "b": "Yes. To form an enediol, base takes a hydrogen from a carbon next to C=O. In glucose, C=O is on carbon 1, and in fructose it is on carbon 2. Carbon 4 isn’t next to either, so its arrangement stays as it was.",
           "c": "Not quite. Closing a ring can change only the C=O carbon. It couldn’t change carbon 4.",
           "d": "Not quite. In the open chain there is no ring to hold it. Look at how far carbon 4 is from C=O."
         }
