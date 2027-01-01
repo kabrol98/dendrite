@@ -209,6 +209,9 @@ public struct WeekPlanner: Sendable {
         return exams.first { $0.day.adding(days: 1) == day }.map { (.dayAfterExam, $0.name) }
     }
 
+    /// Days from today on which nothing is planned.
+    var resting: Set<Int> { Set((0..<Self.length).filter { rest(today.adding(days: $0)) != nil }) }
+
     /// The last two weeks, when the daily review has no new cards either.
     private func isFinal(_ day: LocalDay) -> Bool { mcat.map { $0 >= today && $0.days(since: day) <= NewCardPlan.finalDays } ?? false }
 

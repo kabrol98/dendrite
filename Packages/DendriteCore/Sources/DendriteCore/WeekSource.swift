@@ -47,10 +47,14 @@ public struct WeekSource: Sendable {
     }
 
     public func planner() -> WeekPlanner {
+        var planner = WeekPlanner(today: now.localDay)
+        (planner.mcat, planner.exams) = (mcat, exams.map { ($0.name, $0.day) })
+        // She is told to rest then, so what is due waits for the next other day.
+        let resting = planner.resting
         let strengths = TopicStrengths(syllabus: syllabus, curriculum: curriculum, history: history, bank: bank, cards: schedule, mistakes: mistakes, discussed: discussed, before: now)
         let lessonTopics = TopicStrengths.LessonTopics(syllabus), broad = lessonTopics.broad
         let standings = Dictionary(uniqueKeysWithValues: strengths.standings.map { ($0.id, $0) })
-        let reviewDays = schedule.reviewDays(offer, at: now, order: order), reviews = bank.reviews(at: now), unused = bank.unused
+        let reviewDays = schedule.reviewDays(offer, at: now, order: order, resting: resting), reviews = bank.reviews(at: now), unused = bank.unused
         // A missed passage question is planned only with the questions due again, where its passage has its time.
         let left = Dictionary(grouping: unused + reviews.filter { $0.isDue && $0.question.passageID == nil }.map(\.question), by: \.topicID).mapValues(\.count)
         var inReview = Array(repeating: Set<String>(), count: WeekPlanner.length)
@@ -125,11 +129,10 @@ public struct WeekSource: Sendable {
             topics.append(topic)
         }
 
-        var planner = WeekPlanner(today: now.localDay)
-        (planner.mcat, planner.exams, planner.topics, planner.skipped) = (mcat, exams.map { ($0.name, $0.day) }, topics, skipped)
+        (planner.topics, planner.skipped) = (topics, skipped)
         planner.open = open
-        planner.reviewSeconds = schedule.expectedSeconds(offer, reviewDays, at: now, mcat: mcat, practiceExams: exams.map(\.day), days: WeekPlanner.length)
-        let due = (0..<WeekPlanner.length).map { day in reviews.filter { $0.daysAway == day } }
+        planner.reviewSeconds = schedule.expectedSeconds(offer, reviewDays, at: now, mcat: mcat, practiceExams: exams.map(\.day), days: WeekPlanner.length, resting: resting)
+        let asked = Dictionary(grouping: reviews) { review in (review.daysAway...).first { !resting.contains($0) }! }, due = (0..<WeekPlanner.length).map { asked[$0] ?? [] }
         (planner.questions, planner.passages) = (due.map(\.count), due.map(\.passages))
         // One taken today stays in today's plan, as done.
         let isRecent = bank.record.sessions.contains { $0.isCheckUp && ($0.ended == nil || !bank.report(on: $0).items.isEmpty) && (1..<WeekPlanner.daysBetweenCheckUps).contains(now.days(since: $0.started)) }
@@ -193,17 +196,20 @@ public struct WeekSource: Sendable {
 extension CardSchedule {
     /// What the daily review should take on each of the next days, counting new cards and when those come back. Rough, like
     /// every time in the app, and never above the daily limit except today.
-    func expectedSeconds(_ offer: Offer, _ reviewDays: [String: Int], at now: StudyMoment, mcat: LocalDay?, practiceExams: [LocalDay], days: Int) -> [Int] {
+    func expectedSeconds(_ offer: Offer, _ reviewDays: [String: Int], at now: StudyMoment, mcat: LocalDay?, practiceExams: [LocalDay], days: Int, resting: Set<Int> = []) -> [Int] {
         var load = Array(repeating: 0, count: days)
         load[0] = offer.spent + offer.seconds
         for (id, day) in reviewDays where (1..<days).contains(day) { load[day] += Self.seconds(card(id), isNew: false) }
         let unmet = scheduled.filter { $0.isCore && !isSeen($0.id) }
         func average(_ isNew: Bool) -> Int { unmet.isEmpty ? 40 : max(1, unmet.reduce(0) { $0 + Self.seconds($1, isNew: isNew) } / unmet.count) }
         let (new, review) = (average(true), average(false))
-        var (left, introduced) = (offer.later, [offer.new.count])
+        var (left, introduced, waiting) = (offer.later, [resting.contains(0) ? 0 : offer.new.count], 0)
         for day in 1..<max(1, days) {
             // A card that goes well comes back after 1 day, and then after 3 more.
-            load[day] += (introduced[day - 1] + (day >= 4 ? introduced[day - 4] : 0)) * review
+            waiting += introduced[day - 1] + (day >= 4 ? introduced[day - 4] : 0)
+            if resting.contains(day) { introduced.append(0); continue }
+            load[day] += waiting * review
+            waiting = 0
             let limit = NewCardPlan(unseen: left, today: now.localDay.adding(days: day), mcat: mcat, practiceExams: practiceExams).limit
             let count = max(0, min(limit, (Self.dailySeconds - load[day]) / new))
             load[day] = min(Self.dailySeconds, load[day] + count * new)
