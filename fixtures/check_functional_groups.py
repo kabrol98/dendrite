@@ -215,10 +215,11 @@ def check(deck, structures):
         also, notes = m["also_right"], [n["group_id"] for n in m["notes"]]
         need(set(listed + also + notes) <= known and len(set(listed + also + notes)) == len(listed + also + notes),
              f"{slug}: a group is unknown or listed twice")
-        # One name may count for two groups, but is never both right and partial.
+        # One name may count for two groups, but is never both right and partial, and one that always asks again is neither.
         right = [{n.lower() for n in g["specific_names"]} for g in m["groups"]] + [{n.lower() for n in m["also_right_names"]}]
         need(all(len(r) == len(g["specific_names"]) for r, g in zip(right, m["groups"])) and not right[-1] & set().union(*right[:-1])
-             and not {n.lower() for n in m["partial_names"]} & set().union(*right), f"{slug}: a name is listed twice")
+             and not {n.lower() for n in m["partial_names"]} & set().union(*right)
+             and not {n.lower() for n in m["ask_again_names"]} & {n.lower() for n in m["partial_names"]}.union(*right), f"{slug}: a name is listed twice")
         need(all(n["note"].endswith(".") for n in m["notes"]), f"{slug}: empty note")
         need(re.fullmatch(r"[A-Z]{14}-[A-Z]{10}-N", m["inchikey_uncharged"]), f"{slug}: bad InChIKey")
         mol = parsed(slug, m["smiles"])
