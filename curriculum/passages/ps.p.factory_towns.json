@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.factory_towns",
+  "section": "PS",
+  "title": "Attitudes in Towns That Lost a Factory",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_12_5",
+      "title": "Psychology 2e, 12.5 Prejudice and Discrimination",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-5-prejudice-and-discrimination"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_soc_11_3",
+      "title": "Introduction to Sociology 3e, 11.3 Prejudice, Discrimination, and Racism",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/11-3-prejudice-discrimination-and-racism"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Sociologists asked 4,000 adults in 40 towns how warmly they felt toward people who had recently immigrated to the country, on a scale from 0 (very cold) to 100 (very warm). They returned two years later and asked the same people again. In the meantime, the main factory had closed in 20 of the towns, because its owner had moved production abroad. In half of these towns, and in half of the others, a noticeable number of immigrants had arrived during the two years. Table 1 shows the results for the four kinds of town, with 1,000 people in each."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Mean warmth toward immigrants in four kinds of town",
+      "columns": [
+        "Factory",
+        "Immigrants arrived?",
+        "Before",
+        "After"
+      ],
+      "rows": [
+        [
+          "Closed",
+          "Yes",
+          "58",
+          "46"
+        ],
+        [
+          "Closed",
+          "No",
+          "58",
+          "44"
+        ],
+        [
+          "Stayed open",
+          "Yes",
+          "58",
+          "60"
+        ],
+        [
+          "Stayed open",
+          "No",
+          "58",
+          "58"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In the towns that had lost their factory, warmth fell by about the same amount among people who had lost their own job and people who had not. The immigrants who arrived in these towns mostly worked on farms. Few residents had ever worked on a farm, and few said that they wanted to."
+    },
+    {
+      "kind": "text",
+      "text": "In 10 of the 20 towns with a closed factory, hosts on the local radio station often said that immigrants were to blame for the town’s troubles. Warmth fell by 20 points in these towns. It fell by 6 points in the other 10. The stations had chosen their own topics."
+    },
+    {
+      "kind": "text",
+      "text": "The sociologists also examined the records of 60 shops and building firms in the towns with a closed factory and some new immigrants. The owners answered the same question about warmth, and their mean fell from 57 to 45. Before the closures, 18% of applicants who were immigrants were hired, compared with 18% of other applicants with similar experience. Two years later, the figures were 12% and 12%."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.factory_towns.q1",
+      "topic": "prejudice",
+      "subtopic": "Economic stress and prejudice",
+      "needs_passage": true,
+      "prompt": "In Table 1, which condition was linked to a fall in warmth toward immigrants?",
+      "options": {
+        "a": "The closing of a factory, but only where immigrants also arrived",
+        "b": "The closing of a factory, whether or not immigrants arrived",
+        "c": "The arrival of immigrants, but only where no factory closed",
+        "d": "The arrival of immigrants, whether or not a factory closed"
+      },
+      "key": "b",
+      "hint": "Hold one of the two conditions steady and change the other.",
+      "explanation": "Warmth fell where a factory closed, by 12 points with new immigrants and by 14 without. Where the factory stayed open it didn’t fall: it rose by 2 points with new immigrants and didn’t change without them. One might expect the largest fall where job losses and newcomers came together, but the arrival of immigrants added nothing to it.",
+      "sources": [
+        "os_soc_11_3"
+      ]
+    },
+    {
+      "id": "ps.p.factory_towns.q2",
+      "topic": "prejudice",
+      "subtopic": "Scapegoating and group competition",
+      "needs_passage": true,
+      "prompt": "Which account of the change in attitudes fits all of the evidence from towns with a closed factory best?",
+      "options": {
+        "a": "People blamed a group that had not caused the loss they were facing",
+        "b": "People competed directly with the newcomers for the same scarce jobs",
+        "c": "People who met the newcomers often came to like them less over time",
+        "d": "People who had lost their own job turned against those who had taken it"
+      },
+      "key": "a",
+      "hint": "Which accounts need immigrants to be present, or to be after the same jobs?",
+      "explanation": "The factories closed because production moved abroad, and warmth fell even where no immigrants had come. That fits scapegoating, in which a frustrated group blames an out-group that isn’t responsible. Direct competition and unpleasant contact both need newcomers in the town, and those who came did farm work that few residents wanted. People who kept their jobs cooled just as much as people who lost theirs.",
+      "sources": [
+        "os_psy_12_5"
+      ]
+    },
+    {
+      "id": "ps.p.factory_towns.q3",
+      "topic": "prejudice",
+      "subtopic": "Prejudice and discrimination",
+      "needs_passage": true,
+      "prompt": "What do the records of the shops and building firms show about their owners?",
+      "options": {
+        "a": "Neither prejudice nor discrimination in hiring shows any sign of a rise",
+        "b": "Discrimination in hiring rose, but there is no sign that prejudice rose",
+        "c": "Prejudice rose, and discrimination in hiring rose along with it",
+        "d": "Prejudice rose, but there is no sign that discrimination in hiring rose"
+      },
+      "key": "d",
+      "hint": "One of these is a feeling and the other is an action. Look for a separate measure of each.",
+      "explanation": "Prejudice is an attitude, and the owners’ warmth fell from 57 to 45. Discrimination is unequal treatment, and immigrants and other applicants with similar experience were hired at equal rates both before (18%) and after (12%). The lower rate for immigrants might look like discrimination, but it fell by just as much for everyone. Attitudes and actions don’t always change together.",
+      "sources": [
+        "os_psy_12_5"
+      ]
+    },
+    {
+      "id": "ps.p.factory_towns.q4",
+      "topic": "prejudice",
+      "subtopic": "Media and the direction of cause",
+      "needs_passage": true,
+      "prompt": "A reader concludes that the radio hosts made people in their towns colder toward immigrants. Which finding would weaken this conclusion most?",
+      "options": {
+        "a": "Warmth fell by 6 points in towns where the hosts talked about other things",
+        "b": "Warmth fell most among the residents who listened to the station most often",
+        "c": "Warmth had fallen by most of the 20 points before the hosts took up the topic",
+        "d": "Warmth had been the same in both sets of towns before the factories closed"
+      },
+      "key": "c",
+      "hint": "The stations chose their own topics. What might have led them to choose this one?",
+      "explanation": "A cause has to come before its effect. If most of the fall came first, the hosts may have been repeating what listeners already felt. A larger fall among frequent listeners would fit the conclusion, though it wouldn’t prove it. The 6-point fall elsewhere shows that something besides radio matters, but it leaves the extra 14 points unexplained. Equal warmth at the start makes the comparison fairer.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    }
+  ]
+}

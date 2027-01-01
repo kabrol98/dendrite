@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.telling_coworkers",
+  "section": "PS",
+  "title": "Telling Coworkers About Epilepsy",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_soc_19_1",
+      "title": "Introduction to Sociology 3e, 19.1 The Social Construction of Health",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/19-1-the-social-construction-of-health"
+    },
+    {
+      "id": "os_soc_7_2",
+      "title": "Introduction to Sociology 3e, 7.2 Theoretical Perspectives on Deviance and Crime",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/7-2-theoretical-perspectives-on-deviance-and-crime"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "People with epilepsy have repeated seizures. Between seizures, other people usually can’t tell that someone has it. Researchers surveyed 300 employed adults with epilepsy, none of whom had had a seizure at work in the past year. Of these, 200 had told their coworkers about the condition and 100 had not. The two groups were similar in age, type of job and number of seizures. Table 1 shows their answers. The questions about unfair treatment referred only to treatment because of epilepsy."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Answers about epilepsy from people who had and had not told coworkers",
+      "columns": [
+        "Measure",
+        "Told",
+        "Not told"
+      ],
+      "rows": [
+        [
+          "Worried about unfair treatment at work",
+          "28%",
+          "74%"
+        ],
+        [
+          "Treated unfairly in the past year",
+          "9%",
+          "Not applicable"
+        ],
+        [
+          "Effort spent on hiding it (mean, 0–10)",
+          "1",
+          "7"
+        ],
+        [
+          "Exhaustion after work (mean, 0–10)",
+          "4",
+          "7"
+        ],
+        [
+          "Has adjusted shifts",
+          "46%",
+          "0%"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In the region studied, sleep loss makes seizures more likely for many people with epilepsy, and employers must adjust the shifts of anyone whose condition makes this necessary. An employee has to report the condition to the employer in order to ask for the change."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers also interviewed 30 people who had told their coworkers. An accountant described an unexpected result. “Before, I was the one who fixed the budget,” she said. “Now, if I lose my place in a meeting, they ask if I’m having a seizure. If I’m sharp, they say how well I’m doing, considering.” She added that nobody had been unkind and that her pay and duties had not changed."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers contacted the 100 people who had kept their condition private one year later. By then, 40 of them had decided to tell their coworkers. In this group, 75% had been worried about unfair treatment in the first survey, and 35% were worried now. Among the 60 who still had not told anyone, 73% had been worried in the first survey, and 73% were worried now. The researchers wrote that telling coworkers reduces worry."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.telling_coworkers.q1",
+      "topic": "prejudice",
+      "subtopic": "Felt and enacted stigma",
+      "needs_passage": true,
+      "prompt": "How did the worry of people who had not told their coworkers compare with what people who had told them reported?",
+      "options": {
+        "a": "It was far more common than the unfair treatment that the others reported",
+        "b": "It was less common than the worry that the others reported",
+        "c": "It was about as common as the unfair treatment that the others reported",
+        "d": "It was about as common as the worry that the others reported"
+      },
+      "key": "a",
+      "hint": "Compare one cell in the second column with both of the percentages in the first.",
+      "explanation": "Of those who hadn’t told, 74% worried about unfair treatment. Among those who had told, 9% reported such treatment and 28% still worried. Expecting rejection is called felt stigma, and actually being treated badly is enacted stigma. Here the first was much more common than the second. This doesn’t show that the worry was mistaken, since people may have kept quiet because their own workplaces were less friendly.",
+      "sources": [
+        "os_soc_19_1"
+      ]
+    },
+    {
+      "id": "ps.p.telling_coworkers.q2",
+      "topic": "social_structure_of_interaction",
+      "subtopic": "Master status",
+      "needs_passage": true,
+      "prompt": "Which concept describes the change in how coworkers saw the accountant?",
+      "options": {
+        "a": "Role strain, because the different demands of her job had become hard to meet together",
+        "b": "Self-fulfilling prophecy, because their expectations had made her work get worse",
+        "c": "Master status, because one status came to color how everything about her was seen",
+        "d": "Status inconsistency, because her income no longer matched the prestige of her work"
+      },
+      "key": "c",
+      "hint": "What did coworkers now refer to, both when she did badly and when she did well?",
+      "explanation": "A master status is one that outweighs a person’s others. Coworkers had seen her as the expert on the budget. Afterward they read both lapses and successes through her epilepsy. Her duties and pay were unchanged, which argues against role strain and status inconsistency. A self-fulfilling prophecy would need her performance to have declined, and the passage doesn’t say that it did.",
+      "sources": [
+        "os_soc_7_2"
+      ]
+    },
+    {
+      "id": "ps.p.telling_coworkers.q3",
+      "topic": "health_inequality",
+      "subtopic": "Stigma as a barrier to health support",
+      "needs_passage": true,
+      "prompt": "Judging by the survey and the rules in the region, how could stigma lead to worse health even for people who are never treated unfairly?",
+      "options": {
+        "a": "Stigma makes employers refuse to adjust the shifts of people who ask for it",
+        "b": "Fear of stigma leads some people to report seizures that they have not had",
+        "c": "Stigma makes people more likely to take jobs in which they can’t sleep enough",
+        "d": "Fear of stigma keeps some people from asking for shifts that let them sleep"
+      },
+      "key": "d",
+      "hint": "What must a person do to have shifts changed, and who in Table 1 has done it?",
+      "explanation": "Sleep loss can bring on seizures, and adjusted shifts protect sleep, but only for people who report the condition. Of those who kept it private, 74% feared unfair treatment and none had adjusted shifts, while 46% of those who had told did. So the expectation of stigma can block access to support. Employers must grant the change when it’s needed, and the two groups had similar jobs and numbers of seizures.",
+      "sources": [
+        "os_soc_19_1"
+      ]
+    },
+    {
+      "id": "ps.p.telling_coworkers.q4",
+      "topic": "prejudice",
+      "subtopic": "Selection in a follow-up study",
+      "needs_passage": true,
+      "prompt": "Which possibility is the most serious problem for the researchers’ conclusion from the second survey?",
+      "options": {
+        "a": "People who told their coworkers may have had more seizures in the first year",
+        "b": "People may have told their coworkers after their workplace became friendlier",
+        "c": "People who did not tell their coworkers had become more worried by then",
+        "d": "People who told their coworkers had been less worried in the first survey"
+      },
+      "key": "b",
+      "hint": "Who decided which people would tell? Then check each option against the numbers.",
+      "explanation": "People chose for themselves whether to tell. If some did so because a new manager or colleague made the workplace feel safer, the safer workplace could have lowered worry and also led them to tell. The numbers rule out two options: the groups began with nearly equal worry (75% and 73%), and worry among those who didn’t tell stayed at 73%. More seizures would be expected to raise worry, not to lower it.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    }
+  ]
+}
