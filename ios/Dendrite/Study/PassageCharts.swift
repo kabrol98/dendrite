@@ -66,11 +66,11 @@ extension Passage.Chart {
         ChartScale(series.flatMap { $0.points.flatMap { [$0.y - ($0.error ?? 0), $0.y + ($0.error ?? 0)] } }, isLog: y.scale == .log, startsAtZero: style == .bar)
     }
 
-    /// What VoiceOver says first.
+    /// What VoiceOver says after the title.
     var spokenSummary: String {
         let kind = switch style { case .line: "Line chart"; case .scatter: "Scatter plot"; case .bar: "Bar chart" }
         let errors = series.contains { $0.points.contains { ($0.error ?? 0) > 0 } } ? " With error bars." : ""
-        return "\(label). \(caption) \(kind). Horizontal axis: \(x.title). Vertical axis: \(y.title).\(errors)"
+        return "\(kind) in \(label). Horizontal axis: \(x.title). Vertical axis: \(y.title).\(errors)"
     }
 
     /// Every value of a series, as "0: 12; 5: 20 ± 3".

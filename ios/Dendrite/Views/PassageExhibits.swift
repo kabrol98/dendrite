@@ -36,7 +36,7 @@ struct PassageChart: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            ExhibitTitle(label: chart.label, caption: chart.caption).accessibilityHidden(true)
+            ExhibitTitle(label: chart.label, caption: chart.caption)
             VStack(alignment: .leading, spacing: 8) {
                 if chart.series.count > 1 { legend }
                 Text(verbatim: chart.y.title).fontWeight(.semibold).padding(.bottom, 4)

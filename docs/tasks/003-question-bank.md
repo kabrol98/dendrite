@@ -23,6 +23,8 @@ Multiple-choice questions stored on the iPad and practiced in sessions on one to
 
 An open session is saved at every step, including an opened hint, and continues after a relaunch on the question she was on. Whether an answer was right is worked out from the question's key each time, so correcting a key corrects old results.
 
+Missed questions from a [science passage](009-passages.md) come back in these sessions too, beside their passage.
+
 ## Choosing a topic
 
 Topics with due questions come first, then up to two suggestions with new questions left, then the rest by exam section. A topic is listed once. Suggestions are the topic a lesson or Progress led here for, then lessons logged in the last 14 days, then topics practiced in the last 14 days. Search also knows everyday names, such as "Krebs" (`Syllabus.everydayNames`). The topic, length and Start stay in a bar below the list, which hides while she types.

@@ -59,6 +59,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/TodayStep` | [The one thing Today suggests](../docs/learning.md#what-today-suggests), and the question after a practice exam |
 | `Study/PracticeChoices` | The order of topics on the session page, and its search |
 | `Study/PracticeModel`, `Study/StarterBank` | [Study sessions on the question bank](../docs/tasks/003-question-bank.md). Hidden while no questions ship |
+| `Study/PassageModel`, `Study/PassageCharts` | [Science passages](../docs/tasks/009-passages.md): choosing, answering and results, and chart scales and descriptions |
 | `Views/` | Garden screens. `Theme` has the colors and type, `MoleculeView` draws structures |
 | `SignIn/SignInFlow`, `OAuth`, `IDToken` | Sign-in steps, OAuth requests, ID token verification |
 | `SignIn/CallbackReceiver`, `LoopbackServer` | Sheet and `127.0.0.1` callback |
@@ -67,7 +68,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `SignIn/DiagnosticLog`, `Failure` | Copyable log and error text |
 | `SignIn/MockProvider` | Fake provider for tests and `-demo` |
 
-The amino acid and functional group decks and their drawings are bundled from [`curriculum/`](../curriculum). So are the topic names, the [starter questions](../curriculum/questions.md), the [fact cards](../curriculum/cards/README.md) and the [guided lessons](../curriculum/lessons_guide.md). The lessons stay in their own folder in the app, because one shares its file name with the amino acid deck. To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
+The amino acid and functional group decks and their drawings are bundled from [`curriculum/`](../curriculum). So are the topic names, the [starter questions](../curriculum/questions.md), the [fact cards](../curriculum/cards/README.md), the [guided lessons](../curriculum/lessons_guide.md) and the [passages](../curriculum/passages.md). The lessons and passages stay in their own folders in the app, because one lesson shares its file name with the amino acid deck. To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
 
 Topic search is `Syllabus.search` in the core package. The everyday names it knows, such as "Krebs cycle", are in `Syllabus.everydayNames` in `TopicSearch.swift`. Screens that list only broad topics pass `broadOnly: true`. **Browse cards** shows the cards of the topics it finds after the cards that contain the words.
 
@@ -79,7 +80,7 @@ Profile → **Back up and restore** saves all of it to one unencrypted `.dendrit
 
 Practice exams and their goals are one setting, `exam.plan`, with a version number. What a goal is about is the text in `place` (`GoalPlace`). A version that does not know one keeps the goal but cannot count or open it. For a suggested goal, `isTicked` means it was finished once, so it stays finished, unless `isLowered` says it was finished with fewer than it first asked for. The app ships with none. The MCAT date is separate, in the preferences. A plan that is damaged or from a newer version is left as it is until the student chooses to start a new one. Logged mistakes are in their own tables (`v6-exam-mistakes`), so they outlast the plan. The exams she chose not to log are the setting `today.examLogDismissed`. Unfinished entries are the setting `mistake.drafts`, so backups hold them, like the tutor's drafts.
 
-The place in each unfinished guided lesson is the setting `lessons.open`.
+The place in each unfinished guided lesson is the setting `lessons.open`, and the place in an open passage is `passage.place`.
 
 The Keychain holds the tokens, granted scopes, host ID, issued client ID and account subject. Items are device-only and do not sync. The email and name claims are not stored separately, but the retained ID token contains them. **Disconnect** removes the tokens and keeps the identifiers, so the next sign-in reuses the registration. iPadOS may keep Keychain items after the app is deleted, so disconnect first.
 

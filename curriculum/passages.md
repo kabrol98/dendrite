@@ -2,7 +2,7 @@
 
 Original science passages, each an invented study with 4 to 7 questions. One JSON file per passage in `passages/`, named after its ID. Put nothing else in that folder. If it is empty or missing, there are no passages.
 
-The app has no screen for them yet, and doesn't ship the folder.
+The app ships the folder and shows them in [Science passage](../docs/tasks/009-passages.md).
 
 ## Format
 

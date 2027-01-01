@@ -28,7 +28,7 @@ Today shows one main suggestion. It is the first of these that applies, worked o
 7. **What follows that lesson** (`LessonNextStep`): questions on its topic, or else the operon lesson.
 8. **Any topic with new questions**, or else Recall, to pick a topic.
 
-Today's review has its own card below when it isn't the suggestion. The other ways in are short rows: recall, questions or the tutor for one topic, and the topics used last, with the latest [guided lesson](#guided-lessons) still open. The lessons in points 4, 6 and 7 are the two older ones on gene regulation.
+Today's review has its own card below when it isn't the suggestion. The other ways in are short rows: a [science passage](tasks/009-passages.md) still open, recall, questions or the tutor for one topic, and the topics used last, with the latest [guided lesson](#guided-lessons) still open. The lessons in points 4, 6 and 7 are the two older ones on gene regulation.
 
 ## Guided lessons
 
@@ -174,7 +174,7 @@ Progress labels each of the 140 broad topics: the syllabus's 139 and Functional 
 
 ### Which answers count
 
-An answer counts if it was given without help, the first time that question or card came up that day. That covers study session questions, lesson questions, typed fact cards, and typed amino acid and functional group cards. In a [guided lesson](../curriculum/lessons_guide.md), only the transfer questions at the end count. Each step asks about what it has just taught, so its answers are saved and make the topic covered, but they never change its label, add a miss or make up for an exam mistake. They are stored with the skill `guided_step`, which is how `TopicStrengths` leaves them out. For a card:
+An answer counts if it was given without help, the first time that question or card came up that day. That covers study session questions, [science passage](tasks/009-passages.md) questions, lesson questions, typed fact cards, and typed amino acid and functional group cards. In a [guided lesson](../curriculum/lessons_guide.md), only the transfer questions at the end count. Each step asks about what it has just taught, so its answers are saved and make the topic covered, but they never change its label, add a miss or make up for an exam mistake. They are stored with the skill `guided_step`, which is how `TopicStrengths` leaves them out. For a card:
 
 - "Show answer" counts as not right, because the answer wasn't recalled.
 - At least 6 hours must have passed since it last came up, so a retry just after midnight doesn't replace a miss. This is only for cards: a question answered right never comes back, so its answer has to count.

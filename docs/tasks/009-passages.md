@@ -1,0 +1,39 @@
+# 009: Science passages
+
+A passage and its questions, side by side. Opens from **Science passage** in Study session. Everything is on the iPad and nothing is sent to ChatGPT. If the app ships no passages, it shows no way in. The file format is in [curriculum/passages.md](../../curriculum/passages.md).
+
+## Rules
+
+| Subject | Rule |
+|---|---|
+| Choosing | Any passage, a section, or a topic in it. Unused passages come first. When all that fit are used, one is offered again and the screen says so. |
+| Invented | The chooser and every passage say that the study and its numbers are invented for practice. |
+| Layout | Side by side in landscape. Stacked in portrait and at the accessibility text sizes, where she can also show only the passage or only the question. Each part scrolls on its own. |
+| Answers | As in a [study session](003-question-bank.md#rules): the first checked answer counts, and **Looks wrong** hides a question, with Undo. |
+| Topic labels | A first answer without help counts towards the question's own topic. |
+| Missed | Follows the rule for missed practice questions. It returns in an ordinary study session or review, with its passage beside it. |
+| Used | Starting a passage uses up all its questions, answered or not. |
+| Tutor | Not offered on passage questions, and top-ups never send their prompts. |
+
+An open passage is saved at every step and shows on Today as **Continue your passage**. It returns to the same question and place in the passage, even after the app was closed. A missed question that returns in a study session starts its passage at the top after a relaunch.
+
+## Charts and tables
+
+`PassageExhibits` draws charts with Swift Charts: line, scatter and bar, with linear or log axes and error bars. VoiceOver reads the kind of chart and its axes, then every value of each series. At the accessibility text sizes, **Show the numbers** lists them on screen. Chart labels stop growing at the second accessibility size, so that they fit.
+
+`PassageSplit` takes its width from a `GeometryReader`. Don't measure the panes and set their widths from the result: that once laid the screen out endlessly. `thePassageRestsWhenLeftAlone` guards against it.
+
+## Storage
+
+Migration `v9-passages` adds `passage_sessions`, `passage_uses` and `passage_flags`, and changes no other table. It works whichever of migrations 7, 8 and 10 are present. All three tables are in backups, and an older backup restores with them empty. **Erase all study data** clears them. The place in the open passage is the setting `passage.place`.
+
+`BankSnapshot.including` adds the answered and hidden passage questions to the question bank, so returning questions, topic labels and hidden questions need no rules of their own.
+
+## For timed sections
+
+- `PassageRecord.unused(_:section:)` lists the passages never opened or reserved.
+- `PassageSession.reserve(_:questionIDs:)` makes the rows for a session's passages and any single questions.
+- `PassageStore.startPassages(_:reserving:)` saves them together or not at all. It throws if a `timed` session would reuse a question from an earlier passage session.
+- Answers in a `timed` session count once it has ended.
+
+To look at every chart and table, run the test `gallery()` with `TEST_RUNNER_PASSAGE_GALLERY` set to a folder. It saves each as an image, at the normal and largest text sizes.
