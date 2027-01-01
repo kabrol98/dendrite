@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.shaping_loaves",
+  "section": "PS",
+  "title": "Learning to Shape Loaves by Watching",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_6_4",
+      "title": "Observational Learning (Modeling), Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-4-observational-learning-modeling"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Analyzing Findings, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Bakeries often train new staff with films. Most films show an expert who makes no mistakes. Researchers wondered whether people might learn more from watching a beginner who goes wrong and is put right."
+    },
+    {
+      "kind": "text",
+      "text": "They recruited 120 adults who had never shaped bread dough and assigned 30 of them by chance to each of four kinds of training, all 12 minutes long. The first group watched an expert shape loaves without a mistake. The second watched a beginner make common mistakes, which a teacher pointed out and corrected, until the loaves were good. The third watched the same film as the first, but also counted quiet beeps that came at irregular moments. The fourth read written instructions and saw no film. Nobody handled any dough during the training."
+    },
+    {
+      "kind": "text",
+      "text": "Straight afterward, each person shaped three loaves. A week later, they shaped three more. They had been asked not to practice in between, and all of them said that they had not. Judges who did not know how anyone had been trained scored the loaves from 0 to 100. At the end, each person looked at ten loaves that had been shaped by other people, each with one fault, and tried to find the fault. Table 1 shows the average results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Average results for each kind of training",
+      "columns": [
+        "Training",
+        "Loaves, same day",
+        "Loaves, a week later",
+        "Faults found (of 10)"
+      ],
+      "rows": [
+        [
+          "Expert film",
+          "72",
+          "60",
+          "5"
+        ],
+        [
+          "Beginner film",
+          "64",
+          "68",
+          "8"
+        ],
+        [
+          "Expert film, beeps",
+          "51",
+          "46",
+          "4"
+        ],
+        [
+          "Written steps",
+          "50",
+          "45",
+          "4"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "On the first day, people were also asked how well they expected to do a week later. Those who had watched the expert alone expected an average score of 78, and those who had watched the beginner expected 62. The third group counted the beeps correctly 90% of the time."
+    },
+    {
+      "kind": "text",
+      "text": "The two films had been made in the same kitchen, with the same dough and the same camera. The expert shaped nine loaves in 12 minutes, and the beginner shaped five."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.shaping_loaves.q1",
+      "topic": "observational_learning",
+      "subtopic": "When learning is tested",
+      "needs_passage": true,
+      "prompt": "Which conclusion about the four kinds of training depends on when the loaves were scored?",
+      "options": {
+        "a": "Whether the expert film did better than written steps",
+        "b": "Which of the two films gave better loaves",
+        "c": "Whether the beginner film did better than written steps",
+        "d": "Whether counting beeps lowered the value of the expert film"
+      },
+      "key": "b",
+      "hint": "Compare each pair of groups on the same day, and then again a week later.",
+      "explanation": "On the same day, loaves were better after the expert film (72 and 64), but a week later they were better after the beginner film (68 and 60). Each of the other comparisons comes out the same way at both times: either film alone beats written steps, and counting beeps lowers the scores for the expert film. Judging training only by results on the same day would have favored the wrong film for lasting skill.",
+      "sources": [
+        "os_psy_6_4"
+      ]
+    },
+    {
+      "id": "ps.p.shaping_loaves.q2",
+      "topic": "observational_learning",
+      "subtopic": "Steps in modeling",
+      "needs_passage": true,
+      "prompt": "Which step in learning from a model did counting the beeps most likely disrupt?",
+      "options": {
+        "a": "Attention, because the loaves were already poor on the first day",
+        "b": "Reproduction, because the beeps went on while people shaped loaves",
+        "c": "Motivation, because people stopped trying to do either task well",
+        "d": "Retention, because the loaves were much worse after a week"
+      },
+      "key": "a",
+      "hint": "When were the beeps played, and how large was the gap from the expert film at each test?",
+      "explanation": "The beeps were played during the film, and the loaves were far worse straight afterward (51 and 72). That suggests that little was taken in to begin with. If people had learned well and then forgotten, the first score would have been high, followed by a steep fall. In fact the fall over the week was only 5 points, compared with 12 for the expert film alone. Counting was 90% correct, so people were trying.",
+      "sources": [
+        "os_psy_6_4"
+      ]
+    },
+    {
+      "id": "ps.p.shaping_loaves.q3",
+      "topic": "observational_learning",
+      "subtopic": "Alternative explanations for a training effect",
+      "needs_passage": true,
+      "prompt": "The researchers want to conclude that seeing mistakes corrected is what made the beginner film useful a week later. Which fact about the study most weakens this conclusion?",
+      "options": {
+        "a": "The people who watched the beginner expected to get lower scores",
+        "b": "The people who watched the beginner were better at finding faults",
+        "c": "The beginner worked more slowly, so each step was on screen for longer",
+        "d": "The judges did not know which kind of training anyone had received"
+      },
+      "key": "c",
+      "hint": "Look for a second way in which the two films differed.",
+      "explanation": "The expert shaped nine loaves in 12 minutes and the beginner only five, so the films differed in pace as well as in mistakes. A slower look at each step could have helped people remember, with or without mistakes. A slow film of an expert would test this. Being better at finding faults fits the researchers' idea, and judges who don't know the training make the result more trustworthy.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.shaping_loaves.q4",
+      "topic": "observational_learning",
+      "subtopic": "Vicarious punishment",
+      "needs_passage": false,
+      "prompt": "A new lifeguard sees a colleague lose a weekend shift for using a phone on duty. The new lifeguard, who used to check a phone now and then, stops doing so. Which process does this show?",
+      "options": {
+        "a": "Direct punishment",
+        "b": "Vicarious reinforcement",
+        "c": "Negative reinforcement",
+        "d": "Vicarious punishment"
+      },
+      "key": "d",
+      "hint": "Who received the consequence, and did the behavior become more or less frequent?",
+      "explanation": "The consequence happened to the colleague, not to the observer, so the learning is vicarious. The observer's behavior became less frequent, which makes it punishment. Vicarious reinforcement would make a behavior more likely after seeing someone rewarded for it. Negative reinforcement also makes a behavior more frequent, by removing something unpleasant.",
+      "sources": [
+        "os_psy_6_4"
+      ]
+    }
+  ]
+}

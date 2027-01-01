@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.words_for_clay",
+  "section": "PS",
+  "title": "Words for Clay in Two Languages",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_7_2",
+      "title": "Language, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/7-2-language"
+    },
+    {
+      "id": "os_psy_8_1",
+      "title": "How Memory Functions, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions"
+    },
+    {
+      "id": "wiki_linguistic_relativity",
+      "title": "Linguistic relativity, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Linguistic_relativity"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Languages divide up the world in different ways. Speakers of language L use one everyday word for smooth clay and another for gritty clay, and they agree closely about where one ends and the other begins. Speakers of language M use a single word for both, although they can add a description if they need to."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers asked whether this difference goes along with a difference in how people compare clay by touch. They made samples with six grades of grit, from grade 1 (the smoothest) to grade 6. In language L, grades 1 to 3 are called by the first word and grades 4 to 6 by the second. Forty speakers of each language took part. None of them worked with clay, and the two groups had similar ages and years of schooling."
+    },
+    {
+      "kind": "text",
+      "text": "On each trial, a person reached behind a screen, felt one sample, and then felt two more and said which of them matched the first. The two samples to choose from were always one grade apart. On “same word” trials, both belonged to the same word in language L, as grades 2 and 3 do. On “two word” trials, they were grades 3 and 4. People did the task in three ways: with nothing else to do, while repeating a string of digits under their breath, and while remembering a pattern of dots. Table 1 shows how long they took to choose."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Average time to choose, in seconds",
+      "columns": [
+        "Speakers and extra task",
+        "Same word",
+        "Two words"
+      ],
+      "rows": [
+        [
+          "L, no extra task",
+          "1.6",
+          "1.3"
+        ],
+        [
+          "L, repeating digits",
+          "1.8",
+          "1.8"
+        ],
+        [
+          "L, remembering dots",
+          "1.8",
+          "1.5"
+        ],
+        [
+          "M, no extra task",
+          "1.6",
+          "1.6"
+        ],
+        [
+          "M, repeating digits",
+          "1.8",
+          "1.8"
+        ],
+        [
+          "M, remembering dots",
+          "1.8",
+          "1.8"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Choices were correct on 93% of the trials, and this figure was the same for both groups of speakers, for both kinds of trial and for all three ways of doing the task. People were never asked to name the samples. Afterward, most speakers of language L said that they had not thought about the words at all."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.words_for_clay.q1",
+      "topic": "language",
+      "subtopic": "Language and comparison",
+      "needs_passage": true,
+      "prompt": "What best explains why speakers of language L chose faster on some “two word” trials than on “same word” trials?",
+      "options": {
+        "a": "Their fingertips were more sensitive to grit at that boundary",
+        "b": "They used the words silently to help tell the samples apart",
+        "c": "The samples on those trials were farther apart in their grit",
+        "d": "They remembered samples of all kinds better than others did"
+      },
+      "key": "b",
+      "hint": "Under which extra task did the advantage disappear, and what does that task keep busy?",
+      "explanation": "The advantage was 0.3 seconds with no extra task and with the dots, but it vanished when people repeated digits. Repeating digits keeps inner speech busy, so the advantage seems to have depended on words. More sensitive fingertips would have helped whatever the extra task was. Better memory would have helped on “same word” trials too. All of the pairs were one grade apart.",
+      "sources": [
+        "os_psy_7_2",
+        "os_psy_8_1",
+        "wiki_linguistic_relativity"
+      ]
+    },
+    {
+      "id": "ps.p.words_for_clay.q2",
+      "topic": "language",
+      "subtopic": "Strong and weak linguistic relativity",
+      "needs_passage": true,
+      "prompt": "The strongest version of the Sapir-Whorf hypothesis says that people can't perceive a difference for which their language has no word. Which result counts most clearly against it?",
+      "options": {
+        "a": "Speakers of L were faster when two words applied",
+        "b": "Speakers of L lost their advantage with digits",
+        "c": "Speakers of M were slowed by the extra tasks",
+        "d": "Speakers of M were as accurate as speakers of L"
+      },
+      "key": "d",
+      "hint": "What should have happened to speakers of M with grades 3 and 4 if this version were true?",
+      "explanation": "Language M has one word for all of the samples. If its speakers couldn't perceive differences without words for them, they should have been guessing, but they were right 93% of the time, as often as speakers of L. The faster choices by speakers of L fit a weaker version, in which language affects how people think without setting limits on it. Both groups were slowed by the extra tasks, which doesn't bear on the question.",
+      "sources": [
+        "os_psy_7_2"
+      ]
+    },
+    {
+      "id": "ps.p.words_for_clay.q3",
+      "topic": "language",
+      "subtopic": "Predicting the effect of new words",
+      "needs_passage": true,
+      "prompt": "Suppose that speakers of M learned two words that divide the grades as in language L, and used them daily until they came easily. If words work as they seem to in Table 1, which pattern would their times on “two word” trials show?",
+      "options": {
+        "a": "Faster than “same word” trials, except when repeating digits",
+        "b": "Faster than “same word” trials, except when remembering dots",
+        "c": "Faster than “same word” trials, whatever the extra task",
+        "d": "No faster than “same word” trials, whatever the extra task"
+      },
+      "key": "a",
+      "hint": "Which group would these speakers come to resemble?",
+      "explanation": "With the two words available, these speakers should come to resemble speakers of L. That group was faster on “two word” trials with no extra task (1.3 and 1.6 seconds) and while remembering dots (1.5 and 1.8), but not while repeating digits (1.8 and 1.8). If times did not change at all, the cause of the original difference would more likely be something other than the words.",
+      "sources": [
+        "os_psy_7_2",
+        "wiki_linguistic_relativity"
+      ]
+    },
+    {
+      "id": "ps.p.words_for_clay.q4",
+      "topic": "language",
+      "subtopic": "Overgeneralizing a rule",
+      "needs_passage": false,
+      "prompt": "A child of three used to say “we went,” and now often says “we goed.” No adult around the child says this. What does the change most likely show?",
+      "options": {
+        "a": "The child is imitating speech that was heard less clearly",
+        "b": "The child is being reinforced for using the wrong form",
+        "c": "The child has learned a rule and applies it too widely",
+        "d": "The child has passed the end of the critical period"
+      },
+      "key": "c",
+      "hint": "How could a child produce a word that nobody has said to them?",
+      "explanation": "“Goed” adds the regular ending to an irregular verb. A child who has never heard it must be building it from a rule, so the error is a sign of progress with grammar. This is called overgeneralization. Imitation can't explain a form that no one uses. At three, children are still well within the period when language is learned easily, and nothing suggests that adults reward the error.",
+      "sources": [
+        "os_psy_7_2"
+      ]
+    }
+  ]
+}
