@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.alcohols",
+  "category": "5D",
+  "topic": "alcohols",
+  "title": "Which bond of the alcohol breaks?",
+  "minutes": 9,
+  "goal": "For any reaction of an alcohol, say which bond breaks, and so where the oxygen and the hydrogens end up.",
+  "mix_up": "Treating every alcohol reaction as “the OH comes off”, when often the oxygen stays and only a hydrogen leaves.",
+  "conventions": [
+    "C₆H₅– is a benzene ring attached through one of its carbons."
+  ],
+  "sources": [
+    {
+      "id": "os_org_18_2",
+      "title": "Organic Chemistry, 18.2 Preparing Ethers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/18-2-preparing-ethers"
+    },
+    {
+      "id": "os_org_17_6",
+      "title": "Organic Chemistry, 17.6 Reactions of Alcohols",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-6-reactions-of-alcohols"
+    },
+    {
+      "id": "os_org_11_4",
+      "title": "Organic Chemistry, 11.4 The SN1 Reaction",
+      "url": "https://openstax.org/books/organic-chemistry/pages/11-4-the-sn1-reaction"
+    },
+    {
+      "id": "os_org_11_2",
+      "title": "Organic Chemistry, 11.2 The SN2 Reaction",
+      "url": "https://openstax.org/books/organic-chemistry/pages/11-2-the-sn2-reaction"
+    },
+    {
+      "id": "os_org_17_7",
+      "title": "Organic Chemistry, 17.7 Oxidation of Alcohols",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-7-oxidation-of-alcohols"
+    },
+    {
+      "id": "os_org_17_10",
+      "title": "Organic Chemistry, 17.10 Reactions of Phenols",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-10-reactions-of-phenols"
+    },
+    {
+      "id": "os_org_29_4",
+      "title": "Organic Chemistry, 29.4 Biosynthesis of Fatty Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-4-biosynthesis-of-fatty-acids"
+    },
+    {
+      "id": "os_org_29_3",
+      "title": "Organic Chemistry, 29.3 Catabolism of Triacylglycerols: β-Oxidation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-3-catabolism-of-triacylglycerols-b-oxidation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.alcohols.claim.alkoxide",
+      "text": "A strong base such as sodium hydride takes the hydrogen from an alcohol’s oxygen. This leaves an alkoxide ion, RO⁻.",
+      "sources": [
+        "os_org_18_2"
+      ]
+    },
+    {
+      "id": "lesson.alcohols.claim.ether",
+      "text": "An alkoxide’s oxygen attacks a primary halide or a tosylate in an SN2 reaction, which gives an ether.",
+      "sources": [
+        "os_org_18_2"
+      ]
+    },
+    {
+      "id": "lesson.alcohols.claim.poor_leaving",
+      "text": "Hydroxide is too poor a leaving group to be pushed out by a nucleophile.",
+      "sources": [
+        "os_org_17_6"
+      ]
+    },
+    {
+      "id": "lesson.alcohols.claim.acid",
+      "text": "Acid puts a proton on the oxygen of a tertiary alcohol. Water then leaves, and a nucleophile joins the carbocation that is left.",
+      "sources": [
+        "os_org_17_6",
+        "os_org_11_4"
+      ]
+    },
+    {
+      "id": "lesson.alcohols.claim.primary_resists",
+      "text": "Primary alcohols resist this acid route much more than tertiary alcohols do.",
+      "sources": [
+        "os_org_17_6"
+      ]
+    },
+    {
+      "id": "lesson.alcohols.claim.tosylate",
+      "text": "Making a tosylate breaks only the O–H bond of the alcohol. The C–O bond stays whole.",
+      "sources": [
+        "os_org_17_6"
+      ]
+    },
+    {
+      "id": "lesson.alcohols.claim.sn2",
+      "text": "In an SN2 reaction, the nucleophile bonds to carbon as the halide or tosylate group leaves from the other side.",
+      "sources": [
+        "os_org_11_2"
+      ]
+    },
+    {
+      "id": "lesson.alcohols.claim.oxidation",
+      "text": "Dess–Martin periodinane turns primary alcohols into aldehydes and secondary alcohols into ketones. Tertiary alcohols don’t react with most oxidizing agents.",
+      "sources": [
+        "os_org_17_7"
+      ]
+    },
+    {
+      "id": "lesson.alcohols.claim.needs_h",
+      "text": "The usual oxidation of an alcohol needs a hydrogen on the carbon that holds the OH.",
+      "sources": [
+        "os_org_17_10"
+      ]
+    },
+    {
+      "id": "lesson.alcohols.claim.dehydration",
+      "text": "When an alcohol loses water to form an alkene, the OH leaves one carbon and a proton leaves the neighboring carbon.",
+      "sources": [
+        "os_org_17_6"
+      ]
+    },
+    {
+      "id": "lesson.alcohols.claim.fat_pathways",
+      "text": "A β-hydroxy thioester is dehydrated to an alkene when cells build fatty acids, and a similar one is oxidized to a ketone when they break fatty acids down.",
+      "sources": [
+        "os_org_29_4",
+        "os_org_29_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The easy one: O–H",
+      "teach": [
+        "Three kinds of bond matter in an alcohol. Two are on the oxygen: O–H and C–O. The third is C–H, on the carbon that holds the OH, if that carbon has a hydrogen. Each reaction breaks some of them and leaves the rest alone.",
+        "A strong base such as sodium hydride, NaH, takes only the hydrogen on oxygen, as H⁺. The oxygen keeps the electrons of that bond and becomes O⁻. It can then attack the carbon of a halide such as CH₃Br and push out the halide ion."
+      ],
+      "diagram_wanted": "Ethanol drawn in full, with three bonds in three colors: O–H, C–O, and the two C–H bonds on the carbon that holds the OH. No reaction shown.",
+      "claims": [
+        "lesson.alcohols.claim.alkoxide",
+        "lesson.alcohols.claim.ether"
+      ],
+      "question": {
+        "id": "lesson.alcohols.heavy_oxygen_ether",
+        "scenario": "1-Butanol, CH₃CH₂CH₂CH₂–OH, is treated with NaH. Then iodomethane, CH₃I, is added.",
+        "prompt": "The oxygen of this alcohol is ¹⁸O, a heavier form that reacts in the same way. Where is the ¹⁸O at the end?",
+        "options": {
+          "a": "In the ether, between the two carbon groups",
+          "b": "In water, because the base takes the whole OH",
+          "c": "In methanol, because oxygen moves to the CH₃",
+          "d": "In both ether and water, in equal amounts"
+        },
+        "key": "a",
+        "hint": "Follow the oxygen one step at a time. Which of its bonds does NaH break, and which is left alone?",
+        "replies": {
+          "a": "Yes. NaH takes only the H from oxygen. The C–O bond is never touched, so the same oxygen attacks CH₃I and ends up in CH₃CH₂CH₂CH₂–¹⁸O–CH₃. Iodide is what leaves.",
+          "b": "Not quite. A base takes H⁺, not OH. After that, the oxygen has a negative charge. What is it still attached to?",
+          "c": "Not quite. The oxygen does bond to the CH₃ group. But does anything make it let go of the butyl group first?",
+          "d": "Not quite. That would need the C–O bond to break in half of the molecules. Look at what NaH takes, and ask whether anything here pushes the oxygen off its carbon."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The stubborn one: C–O",
+      "teach": [
+        "To swap the OH for something else, the C–O bond has to break. Left alone, it won’t. The OH would have to leave as HO⁻, and HO⁻ is a poor leaving group: it is a strong base, unstable on its own compared with an ion like Br⁻.",
+        "Strong acid changes what leaves. It puts H⁺ on the oxygen, which gives R–OH₂⁺. When the C–O bond breaks, the oxygen takes both electrons and leaves as water, which is stable and has no charge. This works best with tertiary alcohols."
+      ],
+      "claims": [
+        "lesson.alcohols.claim.acid",
+        "lesson.alcohols.claim.poor_leaving"
+      ],
+      "question": {
+        "id": "lesson.alcohols.acid_used_up",
+        "scenario": "2-Methyl-2-propanol, (CH₃)₃C–OH, quickly becomes (CH₃)₃C–Br in cold, concentrated HBr. In a second flask, all of the HBr is neutralized with NaOH before the alcohol goes in. Plenty of Br⁻ is still there.",
+        "prompt": "What happens to the alcohol in the second flask?",
+        "options": {
+          "a": "It forms the bromide, because Br⁻ is still there to attack",
+          "b": "It forms the bromide faster, because base frees the oxygen",
+          "c": "It loses its OH as HO⁻, and then Br⁻ takes the empty place",
+          "d": "It mostly stays as it is, because its OH has no good way to leave"
+        },
+        "key": "d",
+        "hint": "Br⁻ isn’t the only thing the reaction needs. What did the acid do for the alcohol in the first flask?",
+        "replies": {
+          "a": "Not quite. Br⁻ has to join the carbon, so it matters. But the carbon already has four bonds. What must happen to one of them first?",
+          "b": "Not quite. Base takes a hydrogen from oxygen, if it does anything. Would that make it easier or harder for the oxygen to leave carbon with two more electrons?",
+          "c": "Not quite. This is the step to check. How willing is HO⁻ to leave by itself, compared with water?",
+          "d": "Yes. Without acid, the oxygen could leave only as HO⁻, a poor leaving group. Having plenty of Br⁻ doesn’t help. When an OH has to go, look first for whatever makes it a better leaving group."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "First one bond, then the other",
+      "teach": [
+        "Strong acid doesn’t suit every molecule, and primary alcohols resist it. Another way to make the OH a good leaving group is to attach a tosyl group, written Ts, to its oxygen. The product, R–O–Ts, is called a tosylate.",
+        "This uses both ideas. The O–H bond breaks in the first step, and the C–O bond in the second."
+      ],
+      "worked_example": [
+        "Turn 1-propanol, CH₃CH₂CH₂–OH, into CH₃CH₂CH₂–CN.",
+        "Step 1: add Ts–Cl, with pyridine as a base. The oxygen loses its H and gains Ts. The C–O bond is still whole.",
+        "Step 2: add cyanide, CN⁻. It attacks the carbon from the side opposite the oxygen.",
+        "As the new C–C bond forms, the C–O bond breaks. TsO⁻ leaves, and it is a stable ion.",
+        "Count what broke: O–H in step 1, C–O in step 2."
+      ],
+      "claims": [
+        "lesson.alcohols.claim.tosylate",
+        "lesson.alcohols.claim.sn2",
+        "lesson.alcohols.claim.ether",
+        "lesson.alcohols.claim.primary_resists"
+      ],
+      "question": {
+        "id": "lesson.alcohols.two_oxygens_one_ether",
+        "scenario": "The oxygen of 1-butanol is ¹⁸O. The alcohol is turned into its tosylate. Then ethoxide, CH₃CH₂–O⁻, is added. All of its oxygen is ordinary.",
+        "prompt": "The product is the ether CH₃CH₂CH₂CH₂–O–CH₂CH₃. Where is the ¹⁸O now?",
+        "options": {
+          "a": "In the ether, because the butyl group keeps its oxygen",
+          "b": "In the ion that left, attached to the tosyl group",
+          "c": "In ethanol, because ethoxide picks the oxygen up",
+          "d": "In the ether in half of it, since both bring oxygen"
+        },
+        "key": "b",
+        "hint": "Follow two oxygens: the one from the alcohol and the one in ethoxide. In the last step, which one attacks, and which one leaves?",
+        "replies": {
+          "a": "Not quite. That was true when the butyl oxygen was the attacker. Which oxygen does the attacking here?",
+          "b": "Yes. Ethoxide attacks the butyl carbon, and the old C–O bond breaks. The heavy oxygen leaves in TsO⁻. The ether looks like one made with NaH and iodoethane, but its oxygen has come from the other alcohol.",
+          "c": "Not quite. Ethoxide brings an oxygen of its own and bonds to carbon. Look at what the butyl carbon has to let go of.",
+          "d": "Not quite. Both starting molecules do have an oxygen, but they have different jobs. Every ether molecule forms in the same way, so choose one oxygen for all of them."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "The one people forget: C–H",
+      "teach": [
+        "Oxidation is different from everything so far. The oxygen stays on its carbon, and the single bond between them becomes a double bond, C=O.",
+        "Carbon can hold only four bonds. If it gains a second bond to oxygen, it has to give one up. The results below show which one."
+      ],
+      "claims": [
+        "lesson.alcohols.claim.oxidation",
+        "lesson.alcohols.claim.needs_h"
+      ],
+      "question": {
+        "id": "lesson.alcohols.what_reactive_ones_share",
+        "table": {
+          "columns": [
+            "Alcohol",
+            "Product"
+          ],
+          "rows": [
+            [
+              "CH₃CH₂CH₂–OH",
+              "CH₃CH₂–CHO"
+            ],
+            [
+              "(CH₃)₂CH–OH",
+              "(CH₃)₂C=O"
+            ],
+            [
+              "(CH₃)₃C–OH",
+              "No reaction"
+            ]
+          ]
+        },
+        "prompt": "Each alcohol gets the same mild oxidant. Judging by the results, which bond must break, besides O–H, for the oxidation to work?",
+        "options": {
+          "a": "The C–O bond that holds the OH",
+          "b": "A C–C bond beside the OH",
+          "c": "A C–H bond on the OH’s carbon",
+          "d": "A C–H bond on a CH₃ group"
+        },
+        "key": "c",
+        "hint": "List the four bonds of the carbon that holds the OH, for each alcohol. What do the first two have that the third doesn’t?",
+        "replies": {
+          "a": "Not quite. All three alcohols have that bond, and one of them doesn’t react. And C=O needs the oxygen to stay. Look for something the third alcohol lacks.",
+          "b": "Not quite. The third alcohol has more of those than the others, and it is the one that doesn’t react. Look for a bond that it lacks.",
+          "c": "Yes. The first has two such hydrogens, the second has one, and the third has none. Without a C–H bond to give up, that carbon has no room for a second bond to oxygen.",
+          "d": "Not quite. The third alcohol has nine hydrogens of that kind and still doesn’t react. Look closer to the oxygen."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Which carbon loses the hydrogen?",
+      "teach": [
+        "Warm some alcohols with acid and they lose water to form an alkene, C=C. A hydrogen on carbon is lost here too, so it is easy to confuse this with oxidation.",
+        "Compare the places. To make C=O, the hydrogen comes from the same carbon as the OH, and the oxygen stays. To make C=C, the OH leaves one carbon and the hydrogen leaves the carbon next door."
+      ],
+      "diagram_wanted": "Propan-2-ol twice. Left, marked “to C=O”: the O–H bond and the C–H bond on the middle carbon are highlighted. Right, marked “to C=C”: the C–O bond and one C–H bond on an end carbon are highlighted.",
+      "claims": [
+        "lesson.alcohols.claim.dehydration",
+        "lesson.alcohols.claim.needs_h",
+        "lesson.alcohols.claim.oxidation"
+      ],
+      "question": {
+        "id": "lesson.alcohols.ketone_or_alkene",
+        "prompt": "Which alcohol can be oxidized to a C=O compound but has no way to lose water to a neighboring carbon and form C=C?",
+        "options": {
+          "a": "(CH₃)₂CH–CH₂–OH",
+          "b": "C₆H₅–CH₂–OH",
+          "c": "CH₃–CH(OH)–CH₂–CH₃",
+          "d": "(CH₃)₂C(OH)–CH₂–CH₃"
+        },
+        "key": "b",
+        "hint": "Check two places in each molecule: the carbon that holds the OH, and the carbons right beside it. Where are the hydrogens?",
+        "replies": {
+          "a": "Not quite. This one can be oxidized. But look at the CH beside the CH₂–OH. Does it have a hydrogen to give?",
+          "b": "Yes. The CH₂ has hydrogens, so oxidation gives an aldehyde. Its only carbon neighbor is a ring carbon with no hydrogen, so there is nothing next door to lose.",
+          "c": "Not quite. It can be oxidized, to a ketone. But count the hydrogens on the carbons on both sides of the OH carbon.",
+          "d": "Not quite. This is the reverse case. It has plenty of hydrogens next door, but what about the carbon that holds the OH?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Before you predict a product, ask which bond breaks: O–H, C–O or C–H.",
+    "Strong base breaks O–H only. The oxygen stays on its carbon and can attack something else.",
+    "C–O breaks only after the OH is made a better leaving group, by strong acid or as a tosylate.",
+    "Oxidation to C=O keeps the oxygen and takes a hydrogen from the carbon that holds it.",
+    "Losing water to form C=C takes the OH from one carbon and a hydrogen from the next."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.alcohols.claim.acid",
+        "lesson.alcohols.claim.primary_resists"
+      ],
+      "question": {
+        "id": "lesson.alcohols.heavy_water_and_acid",
+        "scenario": "Two alcohols sit in water made with ¹⁸O, with a little strong acid. After a while, much of the (CH₃)₃C–OH has become (CH₃)₃C–¹⁸OH. Under the same conditions, 1-propanol still has nearly all its ordinary oxygen.",
+        "prompt": "Which bond must be breaking in the first alcohol, and how does the heavy oxygen get in?",
+        "options": {
+          "a": "O–H. Heavy water trades hydrogens with the alcohol",
+          "b": "C–H. The oxidized carbon picks up heavy oxygen",
+          "c": "C–O. Water leaves, and heavy water joins the carbon",
+          "d": "C–C. A CH₃ group leaves and heavy water joins"
+        },
+        "key": "c",
+        "hint": "The alcohol’s own oxygen has been replaced. What had to happen to it before another one could take its place?",
+        "replies": {
+          "a": "Not quite. Hydrogens do trade places easily in water. But that wouldn’t change which oxygen is attached to the carbon.",
+          "b": "Not quite. Nothing here oxidizes the alcohol, and it is still the same alcohol at the end. Only its oxygen is new. Which bond held the old one?",
+          "c": "Yes. Acid turns the OH into ordinary water, which leaves. Any water molecule can then join the carbon, and here nearly all of them are heavy. 1-Propanol hardly changes, because a primary alcohol doesn’t lose its water this way so easily.",
+          "d": "Not quite. The product is the same alcohol, with all of its CH₃ groups. Only one atom has been replaced. What was it attached to?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.alcohols.claim.fat_pathways",
+        "lesson.alcohols.claim.dehydration",
+        "lesson.alcohols.claim.needs_h"
+      ],
+      "question": {
+        "id": "lesson.alcohols.two_enzymes_one_alcohol",
+        "scenario": "Cells handle a chain with the part –CH(OH)–CH₂–CO–S– in two ways. While building fat, an enzyme turns it into –CH=CH–CO–S–. While burning fat, another enzyme turns it into –CO–CH₂–CO–S–.",
+        "prompt": "Which comparison of the two reactions is right?",
+        "options": {
+          "a": "Building breaks C–O. Burning breaks C–H on the OH’s carbon",
+          "b": "Building breaks C–H on the OH’s carbon. Burning breaks C–O",
+          "c": "Both break C–O, and both make water from the OH",
+          "d": "Both keep the oxygen, and both take a hydrogen from CH₂"
+        },
+        "key": "a",
+        "hint": "For each product, look for the oxygen that was in the OH group. Is it still there?",
+        "replies": {
+          "a": "Yes. Building loses the OH and a hydrogen from the carbon next door, so C=C forms. Burning keeps the oxygen and takes a hydrogen from its own carbon, so C=O forms. One alcohol, two different sets of broken bonds.",
+          "b": "Not quite. In each product, look for the oxygen that was in the OH group. If it is still on its carbon, did C–O break?",
+          "c": "Not quite. That fits only one of them. Count the oxygens in the product of burning.",
+          "d": "Not quite. Count the oxygens in the product of building. Then ask where the C=O in the other product came from."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5d.why_tosylate",
+    "5d.strong_oxidation_product",
+    "5d.sn1_intermediate",
+    "5d.sn2_stereochemistry"
+  ]
+}

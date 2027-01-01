@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.nucleotide_roles",
+  "category": "5D",
+  "topic": "nucleotide_roles",
+  "title": "How ATP gets work done, and when it isn’t fuel",
+  "minutes": 10,
+  "goal": "Explain how ATP drives a reaction, and tell when a nucleotide acts as fuel and when it acts as a signal.",
+  "mix_up": "Picturing ATP as a store of energy that bursts out when a bond snaps and somehow reaches whatever needs it.",
+  "conventions": [
+    "Many books say that energy is “released when the phosphate bond is broken”. That is short for the whole reaction with water, in which new bonds form too.",
+    "Here, ATP drives a reaction by passing on a phosphate. Some enzymes pass on the AMP part of ATP instead."
+  ],
+  "sources": [
+    {
+      "id": "os_chem_7_5",
+      "title": "Chemistry 2e, 7.5 Strengths of Ionic and Covalent Bonds",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds"
+    },
+    {
+      "id": "os_bio_6_4",
+      "title": "Biology 2e, 6.4 ATP: Adenosine Triphosphate",
+      "url": "https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate"
+    },
+    {
+      "id": "os_bio_7_1",
+      "title": "Biology 2e, 7.1 Energy in Living Systems",
+      "url": "https://openstax.org/books/biology-2e/pages/7-1-energy-in-living-systems"
+    },
+    {
+      "id": "os_org_29_1",
+      "title": "Organic Chemistry, 29.1 An Overview of Metabolism and Biochemical Energy",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-1-an-overview-of-metabolism-and-biochemical-energy"
+    },
+    {
+      "id": "os_org_21_8",
+      "title": "Organic Chemistry, 21.8 Chemistry of Thioesters and Acyl Phosphates: Biological Carboxylic Acid Derivatives",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-8-chemistry-of-thioesters-and-acyl-phosphates-biological-carboxylic-acid-derivatives"
+    },
+    {
+      "id": "os_bio_9_2",
+      "title": "Biology 2e, 9.2 Propagation of the Signal",
+      "url": "https://openstax.org/books/biology-2e/pages/9-2-propagation-of-the-signal"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.nucleotide_roles.claim.bonds",
+      "text": "Breaking bonds takes energy in, and forming bonds gives energy out.",
+      "sources": [
+        "os_chem_7_5"
+      ]
+    },
+    {
+      "id": "lesson.nucleotide_roles.claim.products_lower",
+      "text": "ADP and phosphate have much less free energy than ATP and water. The negative phosphates in ATP repel each other.",
+      "sources": [
+        "os_bio_6_4",
+        "os_bio_7_1"
+      ]
+    },
+    {
+      "id": "lesson.nucleotide_roles.claim.heat",
+      "text": "If ATP simply reacts with water, it gives off heat and does no useful work.",
+      "sources": [
+        "os_bio_6_4"
+      ]
+    },
+    {
+      "id": "lesson.nucleotide_roles.claim.transfer",
+      "text": "When ATP drives a reaction, its last phosphate is usually passed to another molecule.",
+      "sources": [
+        "os_bio_6_4"
+      ]
+    },
+    {
+      "id": "lesson.nucleotide_roles.claim.coupled",
+      "text": "Two reactions are often coupled through a shared intermediate, made in the first and used in the second.",
+      "sources": [
+        "os_org_29_1"
+      ]
+    },
+    {
+      "id": "lesson.nucleotide_roles.claim.leaving",
+      "text": "Joining a group to phosphate makes it a much better leaving group.",
+      "sources": [
+        "os_org_29_1"
+      ]
+    },
+    {
+      "id": "lesson.nucleotide_roles.claim.acyl_phosphate",
+      "text": "In living things, acyl phosphates, R–CO–O–PO₃²⁻, can undergo substitution at their C=O carbon.",
+      "sources": [
+        "os_org_21_8"
+      ]
+    },
+    {
+      "id": "lesson.nucleotide_roles.claim.pump",
+      "text": "The sodium–potassium pump changes shape after ATP’s phosphate is transferred to it.",
+      "sources": [
+        "os_bio_6_4"
+      ]
+    },
+    {
+      "id": "lesson.nucleotide_roles.claim.camp",
+      "text": "Cells make cyclic AMP from ATP. It binds to an enzyme called A-kinase and switches it on. A-kinase then puts phosphates on other proteins.",
+      "sources": [
+        "os_bio_9_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Where the energy comes from",
+      "teach": [
+        "Pulling two bonded atoms apart always takes energy. So a bond can’t release energy just by breaking. Energy comes out when new bonds form. If that is more than it took to break the old ones, the whole reaction gives out energy.",
+        "When ATP reacts with water, one P–O bond breaks and others form. The products, ADP and phosphate, are much more stable than ATP was. One reason is that ATP holds several negative charges close together, and they push each other apart."
+      ],
+      "claims": [
+        "lesson.nucleotide_roles.claim.bonds",
+        "lesson.nucleotide_roles.claim.products_lower"
+      ],
+      "question": {
+        "id": "lesson.nucleotide_roles.made_up_molecule",
+        "scenario": "A made-up molecule X–Y reacts with water to give X–OH and Y–H. Breaking the old bonds takes 450 kJ per mole. Forming the new ones gives out 480 kJ per mole. So 30 kJ is released.",
+        "prompt": "Where does the 30 kJ come from?",
+        "options": {
+          "a": "From snapping X–Y, which sets its stored energy free",
+          "b": "From forming X–O and Y–H, which gives out more than breaking took in",
+          "c": "From the water, which always gives out heat when it reacts",
+          "d": "From snapping both of the old bonds, which gives out 450 kJ for each mole"
+        },
+        "key": "b",
+        "hint": "Put a sign on each number: energy going in, or energy coming out. Then add them.",
+        "replies": {
+          "a": "Not quite. Breaking X–Y is part of the 450 kJ that has to go in. Which step gives energy out?",
+          "b": "Yes. 450 kJ goes in to break the old bonds, and 480 kJ comes out as the new ones form. The difference is 30 kJ. ATP works in the same way: what matters is the whole reaction, not the one bond that breaks.",
+          "c": "Not quite. Water is a partner here, and one of its bonds has to be broken too. Look at the total for everything that breaks and everything that forms.",
+          "d": "Not quite. 450 kJ is the right number for the old bonds, but it has the wrong sign. Do you need to pull bonded atoms apart, or do they fly apart?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Nearby isn’t enough",
+      "teach": [
+        "Suppose ATP reacts with water in one corner of a cell, and a difficult reaction waits in another corner. The first can’t power the second. It only gives off heat.",
+        "To link them, an enzyme has to join the two into one process. Usually, it passes ATP’s last phosphate to one of the starting materials. That makes a new, more reactive molecule, and the next step uses it up. The whole process can run if ATP’s drop in free energy is bigger than the climb."
+      ],
+      "claims": [
+        "lesson.nucleotide_roles.claim.heat",
+        "lesson.nucleotide_roles.claim.transfer",
+        "lesson.nucleotide_roles.claim.coupled"
+      ],
+      "question": {
+        "id": "lesson.nucleotide_roles.two_enzymes_one_tube",
+        "scenario": "A tube holds A and B, which hardly join by themselves, because A–B has more free energy than they do. Enzyme G joins A to B but can’t use ATP. Enzyme H only splits ATP with water. The tube is kept at a steady temperature.",
+        "prompt": "ATP is added. What happens to the amount of A–B?",
+        "options": {
+          "a": "It rises, because H sets free the energy that G needs",
+          "b": "It rises, because ATP speeds up every enzyme",
+          "c": "It stays very low, because nothing links H’s reaction to G’s",
+          "d": "It stays very low, because H uses up the A and the B"
+        },
+        "key": "c",
+        "hint": "Follow the phosphate that leaves ATP. Which molecule receives it, and does G ever meet that product?",
+        "replies": {
+          "a": "Not quite. H does set energy free. But how would it get from H to G? Look for a molecule that both reactions share.",
+          "b": "Not quite. ATP isn’t a general booster. The scenario says what H and G can each do with it.",
+          "c": "Yes. H passes the phosphate to water, which only gives off heat. H makes nothing that G could use to join A to B.",
+          "d": "Not quite. H works on ATP and water only. A and B are still there. Why don’t they join?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Follow the phosphate through",
+      "teach": [
+        "A cell often has to join an acid, R–CO₂H, to an amine. An OH is a poor leaving group, so the C=O carbon won’t let it go.",
+        "ATP solves this by giving the acid a phosphate. Now the acid’s oxygen leaves together with the phosphate, as a stable ion."
+      ],
+      "worked_example": [
+        "Step 1: R–CO–O⁻ + ATP → R–CO–O–PO₃²⁻ + ADP.",
+        "Step 2: an amine attacks the C=O carbon, and the whole O–PO₃ group leaves as phosphate.",
+        "Result: R–CO–NH–R′, ADP and phosphate.",
+        "Shared molecule: R–CO–O–PO₃²⁻. Step 1 makes it, and step 2 uses it.",
+        "ATP ends up as if it had met water. But water never attacked it."
+      ],
+      "diagram_wanted": "Two steps in a row with R–CO–O–PO₃²⁻ in the middle, circled. ATP enters and ADP leaves above step 1. The amine enters and phosphate leaves above step 2. Don’t mark the oxygens.",
+      "claims": [
+        "lesson.nucleotide_roles.claim.leaving",
+        "lesson.nucleotide_roles.claim.acyl_phosphate",
+        "lesson.nucleotide_roles.claim.coupled",
+        "lesson.nucleotide_roles.claim.transfer"
+      ],
+      "question": {
+        "id": "lesson.nucleotide_roles.heavy_oxygens_in_the_acid",
+        "scenario": "An acid, R–CO₂⁻, takes the last phosphate of ATP and becomes R–CO–O–PO₃²⁻. An amine then attacks the C=O carbon, and the O–PO₃ group leaves. Both oxygens of the starting acid are ¹⁸O. All the others are ordinary.",
+        "prompt": "Where are the two heavy oxygens after both steps?",
+        "options": {
+          "a": "Both in the amide",
+          "b": "One in the amide, one in the phosphate",
+          "c": "Both in the phosphate",
+          "d": "One in the amide, one in water"
+        },
+        "key": "b",
+        "hint": "In step 1, one of the acid’s oxygens becomes attached to phosphorus. In step 2, which side does it go with?",
+        "replies": {
+          "a": "Not quite. An amide has room for only one oxygen on its C=O carbon. What happened to the other?",
+          "b": "Yes. One heavy oxygen stays as C=O. The other joined the phosphate in step 1 and left with it in step 2. Finding it there is good evidence that the acid really did carry the phosphate.",
+          "c": "Not quite. Follow the two oxygens one at a time: the one in C=O, and the one between carbon and phosphorus. Which bonds break?",
+          "d": "Not quite. That would happen if the oxygen left as water. What was it attached to when it left here?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Is having ATP there enough?",
+      "teach": [
+        "This gives a clear prediction. If an enzyme has to pass on ATP’s last phosphate, then a molecule that looks like ATP but can’t give up that phosphate should be useless to it.",
+        "Such look-alikes exist. They fit into the same place on the enzyme as ATP does, but their last phosphate can’t be transferred."
+      ],
+      "claims": [
+        "lesson.nucleotide_roles.claim.transfer",
+        "lesson.nucleotide_roles.claim.coupled"
+      ],
+      "question": {
+        "id": "lesson.nucleotide_roles.four_tubes",
+        "scenario": "An enzyme joins A to B. Every tube holds the enzyme, A and B. The look-alike binds as ATP does, but its last phosphate can’t be transferred.",
+        "table": {
+          "columns": [
+            "Tube",
+            "Also added",
+            "A–B made",
+            "ATP used"
+          ],
+          "rows": [
+            [
+              "1",
+              "Nothing",
+              "0 µmol",
+              "–"
+            ],
+            [
+              "2",
+              "ATP",
+              "5.0 µmol",
+              "5.1 µmol"
+            ],
+            [
+              "3",
+              "Look-alike",
+              "0 µmol",
+              "–"
+            ],
+            [
+              "4",
+              "ADP and phosphate",
+              "0 µmol",
+              "–"
+            ]
+          ]
+        },
+        "prompt": "Which conclusion do the four tubes support best?",
+        "options": {
+          "a": "The enzyme works once anything shaped like ATP has bound",
+          "b": "The enzyme needs free phosphate, and ATP is one source of it",
+          "c": "The enzyme needs ADP, which is what ATP turns into",
+          "d": "The enzyme needs ATP that can give up its last phosphate"
+        },
+        "key": "d",
+        "hint": "Compare tube 2 with tube 3, and then with tube 4. What is missing each time?",
+        "replies": {
+          "a": "Not quite. Tube 3 tests exactly that. The look-alike binds in ATP’s place. What did it do for the product?",
+          "b": "Not quite. Tube 4 has plenty of free phosphate. Did that help?",
+          "c": "Not quite. Look for a tube that has ADP but no ATP. How much product did it make?",
+          "d": "Yes. The look-alike fits but can’t give up its phosphate, and nothing is made. ADP with free phosphate does nothing either. About one ATP is used for each A–B. The tubes don’t show which molecule receives the phosphate."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The same nucleotide as a message",
+      "teach": [
+        "Nucleotides do other jobs too. Cells can turn ATP into cyclic AMP, or cAMP, by cutting off two phosphates and closing the third into a ring.",
+        "cAMP isn’t fuel. It is a signal. It binds to A-kinase, also called protein kinase A or PKA, and the protein changes shape and switches on. A kinase is an enzyme that moves a phosphate from ATP to another molecule. A-kinase moves it to proteins."
+      ],
+      "claims": [
+        "lesson.nucleotide_roles.claim.camp",
+        "lesson.nucleotide_roles.claim.transfer"
+      ],
+      "question": {
+        "id": "lesson.nucleotide_roles.count_what_is_used_up",
+        "scenario": "In a tube, A-kinase stays switched on, with cAMP bound to it the whole time. It adds one phosphate to each of 40 protein molecules. Nothing else reacts.",
+        "prompt": "How many molecules of ATP and of cAMP are used up by these reactions?",
+        "options": {
+          "a": "40 ATP and no cAMP",
+          "b": "40 ATP and 40 cAMP",
+          "c": "No ATP and 40 cAMP",
+          "d": "1 ATP and 1 cAMP"
+        },
+        "key": "a",
+        "hint": "Ask of each nucleotide: is it changed into something else each time, or does it only stay bound?",
+        "replies": {
+          "a": "Yes. Each phosphate that is added costs one ATP. cAMP only holds the switch on, and it isn’t changed by doing so. So the same kind of molecule can be a supply or a signal.",
+          "b": "Not quite. Does a molecule that only stays bound have to be replaced for each new protein?",
+          "c": "Not quite. Follow one phosphate onto one protein. Which molecule did it leave?",
+          "d": "Not quite. One enzyme can work many times. What does it need afresh each time?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A bond doesn’t give out energy by breaking. ATP’s reaction gives out energy because the products are more stable.",
+    "ATP can drive an uphill reaction when an enzyme links the two, usually through a molecule that carries ATP’s phosphate for a moment.",
+    "If the phosphate goes straight to water, ATP gives off heat and drives nothing else.",
+    "cAMP is a signal. It works by binding, and it doesn’t pass on its phosphate."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.nucleotide_roles.claim.pump",
+        "lesson.nucleotide_roles.claim.heat",
+        "lesson.nucleotide_roles.claim.coupled"
+      ],
+      "question": {
+        "id": "lesson.nucleotide_roles.a_leaky_pump",
+        "scenario": "The pump that moves Na⁺ out of cells normally takes a phosphate from ATP onto itself, and this changes its shape. In a changed version of the pump, every phosphate goes straight to water. The pump never carries one.",
+        "prompt": "What does the changed pump do when ATP is added?",
+        "options": {
+          "a": "It moves Na⁺ as before, because ATP is still split",
+          "b": "It uses up ATP and gives out heat, but moves no Na⁺",
+          "c": "It doesn’t use ATP, because it can’t move any Na⁺",
+          "d": "It moves Na⁺ half as fast, because half the energy is lost"
+        },
+        "key": "b",
+        "hint": "What makes the normal pump change shape? Does that still happen here?",
+        "replies": {
+          "a": "Not quite. ATP is split in both pumps. But what has to receive the phosphate before the pump changes shape?",
+          "b": "Yes. The pump itself has to carry the phosphate for a moment, because that is what changes its shape. When the phosphate goes straight to water, the link is gone. ATP falls, and only heat comes out.",
+          "c": "Not quite. Read what the changed pump does with the phosphate. Is ATP still being split?",
+          "d": "Not quite. Nothing here says that some of the phosphates still reach the pump. What happens to all of them?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.nucleotide_roles.claim.camp",
+        "lesson.nucleotide_roles.claim.transfer"
+      ],
+      "question": {
+        "id": "lesson.nucleotide_roles.a_tougher_messenger",
+        "scenario": "Compound M has nearly the same shape as cAMP. It binds A-kinase at the same place and makes the same contacts with it. Its phosphate can’t be removed by any enzyme.",
+        "prompt": "What is compound M most likely to do to A-kinase, and why?",
+        "options": {
+          "a": "Nothing, because it can’t give its own phosphate to A-kinase",
+          "b": "Nothing, because it can’t be turned back into ATP",
+          "c": "Switch it on, because M gives it more energy than cAMP",
+          "d": "Switch it on, because M only has to bind in the right way"
+        },
+        "key": "d",
+        "hint": "The look-alike of ATP failed in the four tubes. Before you say the same here, ask what job cAMP does.",
+        "replies": {
+          "a": "Not quite. That was the problem for the look-alike of ATP. Does cAMP’s job involve giving away a phosphate?",
+          "b": "Not quite. cAMP acts on A-kinase as it is. What does it do when it gets there?",
+          "c": "Not quite. This treats cAMP and M as fuel. What does the lesson say that cAMP is for?",
+          "d": "Yes. A signal works by fitting its protein and changing the protein’s shape. M makes the same contacts as cAMP, so it most likely causes the same change. Fitting the place alone wouldn’t be enough: some look-alikes bind and only block it."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5d.nucleotide_jobs"
+  ]
+}
