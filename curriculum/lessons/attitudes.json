@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.attitudes",
+  "category": "7A",
+  "topic": "attitudes",
+  "title": "When a small reason changes your mind",
+  "minutes": 9,
+  "goal": "Predict when acting against an attitude will change it, by asking whether the person has a good outside reason for what they did.",
+  "mix_up": "Thinking that a bigger reward for acting against an attitude always changes the attitude more.",
+  "sources": [
+    {
+      "id": "os_psy_12_3",
+      "title": "Psychology 2e, 12.3 Attitudes and Persuasion",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-3-attitudes-and-persuasion"
+    },
+    {
+      "id": "lt_attitudes",
+      "title": "Principles of Social Psychology, 5.3: Changing Attitudes by Changing Behavior (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Psychology/Social_Psychology_and_Personality/Principles_of_Social_Psychology/05:_Attitudes_Behavior_and_Persuasion/5.03:_Changing_Attitudes_by_Changing_Behavior"
+    },
+    {
+      "id": "wp_insufficient",
+      "title": "Insufficient justification (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Insufficient_justification"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.attitudes.claim.dissonance",
+      "text": "Cognitive dissonance is the discomfort of holding inconsistent attitudes, or of acting against an attitude. People are motivated to reduce it.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "lesson.attitudes.claim.ways",
+      "text": "People can reduce dissonance by changing the behavior, changing a belief or adding a new thought.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "lesson.attitudes.claim.large",
+      "text": "A large outside reward justifies the act, so there is less dissonance and less change in attitude.",
+      "sources": [
+        "lt_attitudes",
+        "wp_insufficient"
+      ]
+    },
+    {
+      "id": "lesson.attitudes.claim.small",
+      "text": "When the outside reason is just enough to get the behavior but seems too small to explain it, people tend to bring their attitude into line with the behavior.",
+      "sources": [
+        "lt_attitudes",
+        "wp_insufficient"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The clash, and a way out",
+      "teach": [
+        "People usually think that attitudes lead to actions. It can also go the other way. Suppose that you do something that goes against what you believe. The two don't fit together, and that is uncomfortable. The discomfort is called cognitive dissonance.",
+        "People try to reduce it. They can change what they do, change what they believe, or find a thought that makes the two fit. One thought works especially well: “I had a good reason from outside.” Then there is little left to explain."
+      ],
+      "claims": [
+        "lesson.attitudes.claim.dissonance",
+        "lesson.attitudes.claim.ways",
+        "lesson.attitudes.claim.large"
+      ],
+      "question": {
+        "id": "lesson.attitudes.flight_to_party",
+        "prompt": "Kofi cares a great deal about the climate. He takes a long flight for a two-day event. Which extra fact would leave him with the least dissonance?",
+        "options": {
+          "a": "He could have joined the event by video",
+          "b": "He would have lost his job if he hadn’t gone",
+          "c": "He chose the event himself from a long list",
+          "d": "He has often asked friends to fly less"
+        },
+        "key": "b",
+        "hint": "Which fact lets him explain the flight without questioning what he cares about?",
+        "replies": {
+          "a": "Not quite. That makes the flight harder to explain, because he had an easy way to avoid it. Which fact makes it easier to explain?",
+          "b": "Yes. The threat to his job explains the flight. He can go on caring about the climate and say that he had little choice.",
+          "c": "Not quite. If the choice was all his own, what can he point to outside himself?",
+          "d": "Not quite. That makes the clash sharper, because he has told others to do the opposite. What would soften it?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Why less can do more",
+      "teach": [
+        "Now suppose that two people do the same thing against their attitude. One has a large outside reason, and the other has a small one. The large reason explains the act, so the attitude can stay as it was.",
+        "The small reason was enough to get the person to act, but it seems too small to explain why they did. Something still has to give. The act is done, so the easiest thing to change may be the attitude: “Perhaps I don't mind it that much.”"
+      ],
+      "worked_example": [
+        "Two neighbors mildly dislike a plan for a new road. Each puts up a sign in favor of it.",
+        "Neighbor 1 did it for a free pen. Neighbor 2 did it for a year of free parking.",
+        "“Why did I put it up?” Neighbor 2 has an answer: the parking. Little dissonance, so little change.",
+        "Neighbor 1's answer, a pen, is weak. More dissonance is left.",
+        "So neighbor 1 is more likely to end up thinking that the road isn't such a bad idea."
+      ],
+      "claims": [
+        "lesson.attitudes.claim.small",
+        "lesson.attitudes.claim.large"
+      ],
+      "question": {
+        "id": "lesson.attitudes.cold_showers",
+        "prompt": "People who dislike cold showers agree to take one every morning for two weeks. Group 1 was asked politely. Group 2 was promised $400. Everyone finishes. According to dissonance theory, who will now dislike cold showers less than before?",
+        "options": {
+          "a": "Mostly group 1, because a polite request hardly explains two weeks of it",
+          "b": "Mostly group 1, because people who are paid do not notice discomfort",
+          "c": "Mostly group 2, because the money makes the showers more pleasant",
+          "d": "Both groups equally, because they took the same number of showers"
+        },
+        "key": "a",
+        "hint": "Imagine that someone asks each group, “Why did you do it?” Who has an easy answer?",
+        "replies": {
+          "a": "Yes. “Someone asked me” is a thin reason for 14 cold showers, so their view of cold showers tends to soften. Group 2 can say, “For $400,” and leave it at that.",
+          "b": "Not quite. You have the right group. But the reason has to be about explaining the act. What can group 2 say that group 1 can't?",
+          "c": "Not quite. Money is pleasant, and you might expect that to rub off. But in dissonance theory, what does a large payment do to the need to explain yourself?",
+          "d": "Not quite. The showers were the same, but the reasons for taking them weren't. What does each group have to explain?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Small warnings work the same way",
+      "teach": [
+        "The same reasoning covers threats. If a severe threat stops you from doing something, the threat explains why you stopped. You may want to do it as much as ever. If a mild warning was enough, it explains less, and you may decide that you didn't want to do it that much anyway.",
+        "There is a limit. The reason has to be big enough to change the behavior in the first place. If nobody acts differently, there is nothing to explain."
+      ],
+      "claims": [
+        "lesson.attitudes.claim.small",
+        "lesson.attitudes.claim.large"
+      ],
+      "question": {
+        "id": "lesson.attitudes.plastic_cups",
+        "prompt": "A manager wants staff to stop using plastic cups, and also to come to care about it. In a trial, each plan is tested on a different team. Which plan looks best for both aims?",
+        "options": {
+          "a": "A $100 fine for each cup: every person stops",
+          "b": "A note on the wall: nobody changes anything",
+          "c": "A $50 prize each week for not using them: every person stops",
+          "d": "A short, friendly request: nearly every person stops"
+        },
+        "key": "d",
+        "hint": "Rule out any plan that doesn’t change the behavior. Of the others, which gives the weakest outside reason?",
+        "replies": {
+          "a": "Not quite. It changes the behavior. But if you ask the staff why they stopped, what will they say?",
+          "b": "Not quite. It is certainly mild. But has anyone done anything that needs explaining?",
+          "c": "Not quite. It changes the behavior too. What will the staff give as their reason, and what happens when the prizes end?",
+          "d": "Yes. People stopped, and a friendly request doesn't fully explain it. That leaves room for “I suppose I do care.” It is the smallest push that still worked."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Look at the change, not the final score",
+      "teach": [
+        "To test this, researchers measure an attitude, get people to act against it for a small or a large reward, and measure it again. What matters is how far each group moved. The final score alone can mislead you, because the groups may not have started at the same place."
+      ],
+      "claims": [
+        "lesson.attitudes.claim.small",
+        "lesson.attitudes.claim.large"
+      ],
+      "question": {
+        "id": "lesson.attitudes.uniform_essay",
+        "scenario": "Support for uniforms is rated from 0 (fully against) to 10 (fully in favor). Each school used one reward, and every student who was asked wrote an essay.",
+        "table": {
+          "columns": [
+            "Reward for writing",
+            "Average before",
+            "Average after"
+          ],
+          "rows": [
+            [
+              "A $2 book token",
+              "2.0",
+              "4.5"
+            ],
+            [
+              "A $200 prize",
+              "4.5",
+              "5.0"
+            ]
+          ]
+        },
+        "prompt": "Students at two schools write essays in favor of uniforms. Which reading of the results is best?",
+        "options": {
+          "a": "Attitudes moved more in the large-reward group, because its final score is higher",
+          "b": "Attitudes moved more in the small-reward group, because its score rose further",
+          "c": "Attitudes moved equally in both groups, because the final scores are close",
+          "d": "Attitudes didn’t move in either group, because both end below 10"
+        },
+        "key": "b",
+        "hint": "Work out the change for each group before you compare them.",
+        "replies": {
+          "a": "Not quite. 5.0 is a little higher than 4.5. But where did that group start?",
+          "b": "Yes. The small-reward group moved by 2.5 points, and the large-reward group by 0.5. That fits the theory, but it isn't proof: these are two different schools, so something else could differ between them.",
+          "c": "Not quite. The final scores are close. Were the starting scores?",
+          "d": "Not quite. Neither group ends up fully in favor. But the question is whether they moved. Did they?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Acting against an attitude is uncomfortable. That discomfort is cognitive dissonance.",
+    "A good outside reason takes the discomfort away, so the attitude can stay as it is.",
+    "If a small reason was enough to get the act, the attitude is more likely to shift.",
+    "The same goes for threats: a mild warning that works can change minds more than a severe one.",
+    "Compare the change, not just the final score."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.attitudes.claim.large",
+        "lesson.attitudes.claim.dissonance"
+      ],
+      "question": {
+        "id": "lesson.attitudes.phone_seller",
+        "scenario": "For a year, a salesperson has told customers that a phone is excellent. Privately, she thinks that it is poor, and she still does. She earns a very large commission on each one.",
+        "prompt": "What would dissonance theory say about why her opinion hasn’t moved?",
+        "options": {
+          "a": "She has praised it so often that the praise no longer has any meaning",
+          "b": "Her opinion can’t change, because she knows too much about phones",
+          "c": "The commission explains the praise, so nothing else has to change",
+          "d": "The commission is too small, so she feels no conflict at all"
+        },
+        "key": "c",
+        "hint": "If you asked her why she praises the phone, what would she say?",
+        "replies": {
+          "a": "Not quite. Repeating something might dull it. But this theory asks whether there is a clash left to settle. Is there one?",
+          "b": "Not quite. Experts change their minds too. Look at what she gains from praising the phone. What does that do to the clash?",
+          "c": "Yes. “It's my job, and it pays very well” is a full answer. With a strong outside reason there is little dissonance, so her private opinion can stay where it was.",
+          "d": "Not quite. Check the size in the story. And would a small reason leave more of a clash, or less?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.attitudes.claim.small"
+      ],
+      "question": {
+        "id": "lesson.attitudes.compost_volunteers",
+        "scenario": "A council offers half the homes in a town $1 to try composting, and the other half $100. Few accept the $1, and most accept the $100. A month later, those who joined for $1 like composting more. The council concludes, “The small reward changed their minds.”",
+        "prompt": "What is the best reason to doubt the council’s conclusion?",
+        "options": {
+          "a": "People who already liked composting may be the ones who accepted $1",
+          "b": "People who were paid $100 must have disliked composting more afterward",
+          "c": "A reward of $1 is too large to produce any dissonance in most people",
+          "d": "An attitude can’t be measured once a person has changed what they do"
+        },
+        "key": "a",
+        "hint": "Look at who ended up in each group. Was everyone who got the offer included?",
+        "replies": {
+          "a": "Yes. For $1, only the keen may have joined, and for $100, nearly anyone would. So the difference could have been there from the start. Measuring attitudes before, as well as after, would help.",
+          "b": "Not quite. Nothing in the story shows that. What do you know about who was willing to join for each amount?",
+          "c": "Not quite. One dollar is a small reason by most standards, so the theory could apply. Look instead at how the two groups were formed.",
+          "d": "Not quite. It can be, and the council did so. But when did it measure, and whom?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "7a.cognitive_dissonance",
+    "7a.attitude_components",
+    "7a.justification_of_effort"
+  ]
+}

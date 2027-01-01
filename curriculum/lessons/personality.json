@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.personality",
+  "category": "7A",
+  "topic": "personality",
+  "title": "What happens to the feeling?",
+  "minutes": 8,
+  "goal": "Tell Freud’s defense mechanisms apart by asking whose the feeling is, who it is aimed at, and what form it takes.",
+  "mix_up": "Mixing up defense mechanisms, above all projection with displacement, and reaction formation with sublimation.",
+  "conventions": [
+    "These are Freud’s ideas and are hard to test. The lesson teaches how the terms are used. It doesn’t claim that minds work this way."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_11_2",
+      "title": "Psychology 2e, 11.2 Freud and the Psychodynamic Perspective",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-2-freud-and-the-psychodynamic-perspective"
+    },
+    {
+      "id": "lt_defense",
+      "title": "Contemporary Health Issues, 2.3: Challenges to our Mental Health (LibreTexts)",
+      "url": "https://med.libretexts.org/Courses/Ohlone_College/HLTH-101%3A_Contemporary_Health_Issues/02%3A__Managing_Emotional_and_Mental_Health/2.03%3A_Challenges_to_our_Mental_Health"
+    },
+    {
+      "id": "wp_displacement",
+      "title": "Displacement (psychology) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Displacement_(psychology)"
+    },
+    {
+      "id": "wp_sublimation",
+      "title": "Sublimation (psychology) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Sublimation_(psychology)"
+    },
+    {
+      "id": "wp_rationalization",
+      "title": "Rationalization (psychology) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Rationalization_(psychology)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.personality.claim.defenses",
+      "text": "In Freud’s theory, defense mechanisms are unconscious. They reduce anxiety when the ego can’t settle a conflict, and they distort reality.",
+      "sources": [
+        "os_psy_11_2"
+      ]
+    },
+    {
+      "id": "lesson.personality.claim.projection",
+      "text": "In projection, a person doesn’t recognize their own feeling and sees it in someone else.",
+      "sources": [
+        "os_psy_11_2"
+      ]
+    },
+    {
+      "id": "lesson.personality.claim.displacement",
+      "text": "In displacement, a feeling is moved from its real target to a safer one.",
+      "sources": [
+        "lt_defense",
+        "wp_displacement"
+      ]
+    },
+    {
+      "id": "lesson.personality.claim.reaction",
+      "text": "In reaction formation, a person expresses the opposite of the hidden feeling.",
+      "sources": [
+        "os_psy_11_2"
+      ]
+    },
+    {
+      "id": "lesson.personality.claim.sublimation",
+      "text": "In sublimation, an unacceptable urge is turned into an activity that others accept or value.",
+      "sources": [
+        "lt_defense",
+        "wp_sublimation"
+      ]
+    },
+    {
+      "id": "lesson.personality.claim.rationalization",
+      "text": "In rationalization, a person gives a reasonable-sounding explanation in place of the real reason.",
+      "sources": [
+        "lt_defense",
+        "wp_rationalization"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "A defense isn’t a decision",
+      "teach": [
+        "In Freud's theory, the ego has to satisfy the id's urges without offending the superego, which acts as a conscience. When it can't, the result is anxiety. Defense mechanisms lower that anxiety by hiding or changing the feeling behind it.",
+        "They are unconscious. The person doesn't know that they are doing it, and what they say seems true to them. So choosing to keep quiet or calm down isn't a defense mechanism in this sense."
+      ],
+      "claims": [
+        "lesson.personality.claim.defenses"
+      ],
+      "question": {
+        "id": "lesson.personality.which_is_unconscious",
+        "prompt": "Four people are angry with a friend. Who is most likely using a defense mechanism?",
+        "options": {
+          "a": "One who counts to ten before she answers the friend",
+          "b": "One who says he’ll talk about it once he has calmed down",
+          "c": "One who pretends to be fine, so as not to spoil the party",
+          "d": "One who slams doors but truly believes that he isn’t angry"
+        },
+        "key": "d",
+        "hint": "Who doesn’t know what is going on inside them?",
+        "replies": {
+          "a": "Not quite. She knows that she is angry and is handling it on purpose. Whose anger is hidden from themselves?",
+          "b": "Not quite. He can name the feeling, and he has a plan for it. Is anything being kept from him?",
+          "c": "Not quite. Hiding a feeling from others is different from hiding it from yourself. Does this person know how they feel?",
+          "d": "Yes. The anger shows in what he does, but he can't see it. Keeping a feeling out of awareness like this is the starting point for the defenses that follow."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Whose feeling, and aimed at whom?",
+      "teach": [
+        "Two defenses are often confused because in both of them a feeling seems to move. Ask what moved.",
+        "In projection, the owner changes. The feeling is mine, but I see it in you. In displacement, the owner stays the same and the target changes. The feeling is still mine, but it comes out at someone or something safer than the real cause."
+      ],
+      "claims": [
+        "lesson.personality.claim.projection",
+        "lesson.personality.claim.displacement"
+      ],
+      "question": {
+        "id": "lesson.personality.angry_at_landlord",
+        "prompt": "Lena is furious with her landlord, who could evict her, and she says nothing to him. That evening she shouts at the referee on television and kicks over a trash can. Which defense does this fit, and why?",
+        "options": {
+          "a": "Displacement, because her anger has found a safer target",
+          "b": "Displacement, because she thinks that the referee is angry",
+          "c": "Projection, because her anger has found a safer target",
+          "d": "Projection, because she thinks that the landlord is angry"
+        },
+        "key": "a",
+        "hint": "Who is angry in the evening? Is it the same person as before?",
+        "replies": {
+          "a": "Yes. Lena is the angry one all along. Only the target has changed, from someone who could harm her to things that can't.",
+          "b": "Not quite. You have the right name. But does she say anything about how the referee feels?",
+          "c": "Not quite. Your reason describes what happened. Now check the name. In projection, what changes: the target or the owner?",
+          "d": "Not quite. If she claimed that, it would fit. But read the story again. Does she say anything about how he feels?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Turned around, or put to use?",
+      "teach": [
+        "Two more defenses change the form of the feeling. In reaction formation, the person shows its opposite, often more strongly than the situation calls for. In sublimation, the urge isn't reversed. It goes into something that other people accept or even admire.",
+        "So look at what the person does, and compare it with the hidden feeling. Is it the opposite of the feeling, or an accepted outlet for it?"
+      ],
+      "worked_example": [
+        "Hidden feeling: a woman has a strong urge to pick fights, and she isn't aware of it.",
+        "What she does: she trains as a lawyer and argues hard in court.",
+        "Is it the opposite of the urge? No. She is still fighting.",
+        "Is it accepted? Yes. Her work depends on it.",
+        "So it fits sublimation. If she had become overly sweet to everyone, it would fit reaction formation."
+      ],
+      "claims": [
+        "lesson.personality.claim.reaction",
+        "lesson.personality.claim.sublimation"
+      ],
+      "question": {
+        "id": "lesson.personality.daughters_dog",
+        "prompt": "Without realizing it, a man resents having to look after his daughter’s dog. He tells everyone that it is the finest dog alive, and he buys it far more gifts than it could use. Which defense does this fit?",
+        "options": {
+          "a": "Sublimation",
+          "b": "Displacement",
+          "c": "Reaction formation",
+          "d": "Projection"
+        },
+        "key": "c",
+        "hint": "Put the hidden feeling beside what he shows. How do they compare?",
+        "replies": {
+          "a": "Not quite. Buying gifts is certainly acceptable. But is his resentment being put to use here, or covered up?",
+          "b": "Not quite. In that case his resentment would come out at someone else. Does any resentment show at all?",
+          "c": "Yes. He feels resentment and shows devotion, which is its opposite. The excess is a typical sign.",
+          "d": "Not quite. Then he would say that the dog, or his daughter, is the resentful one. What does he say instead?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "One urge, four outcomes",
+      "teach": [
+        "One more defense works on the explanation, not on the feeling or the target. In rationalization, a person has already acted, and then gives a reason that sounds sensible in place of the real one. They believe the reason themselves.",
+        "With this, you can take one hidden urge and see how the same urge could come out in different ways."
+      ],
+      "claims": [
+        "lesson.personality.claim.rationalization",
+        "lesson.personality.claim.sublimation",
+        "lesson.personality.claim.reaction",
+        "lesson.personality.claim.projection"
+      ],
+      "question": {
+        "id": "lesson.personality.urge_to_smash",
+        "scenario": "Each person has a strong urge to smash things when upset, and none of them is aware of it.",
+        "table": {
+          "columns": [
+            "Person",
+            "What they do or say"
+          ],
+          "rows": [
+            [
+              "1",
+              "Says that a calm coworker is always about to smash something"
+            ],
+            [
+              "2",
+              "Becomes an expert at knocking down old buildings safely"
+            ],
+            [
+              "3",
+              "Speaks very softly and is shocked by any loud noise"
+            ],
+            [
+              "4",
+              "Breaks a plate and says that it was chipped and unsafe anyway"
+            ]
+          ]
+        },
+        "prompt": "Which defenses do persons 2 and 4 fit best?",
+        "options": {
+          "a": "2: sublimation. 4: rationalization.",
+          "b": "2: rationalization. 4: sublimation.",
+          "c": "2: reaction formation. 4: projection.",
+          "d": "2: displacement. 4: reaction formation."
+        },
+        "key": "a",
+        "hint": "For each one, ask whether the urge is put to use, reversed, moved to another owner or explained away.",
+        "replies": {
+          "a": "Yes. Person 2 still breaks things, but in work that people need. Person 4 has broken something and covers the real reason with a sensible one.",
+          "b": "Not quite. Both belong in the answer, but check which is which. Who is giving a reason for something already done?",
+          "c": "Not quite. Both of those are in the table, in other rows. Does person 2 show the opposite of the urge? Does person 4 say that someone else has it?",
+          "d": "Not quite. Person 2's outlet has one special feature: it is useful to others. And does person 4 show the opposite of the urge?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Defense mechanisms are unconscious. A deliberate choice isn’t one.",
+    "Projection changes the owner: my feeling, seen in you.",
+    "Displacement changes the target: my feeling, aimed at something safer.",
+    "Reaction formation shows the opposite. Sublimation puts the urge to an accepted use.",
+    "Rationalization changes the explanation: a sensible reason hides the real one."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.personality.claim.projection",
+        "lesson.personality.claim.displacement"
+      ],
+      "question": {
+        "id": "lesson.personality.two_nurses",
+        "scenario": "Two nurses are irritated with their manager, and neither is aware of it. Nurse 1 keeps saying, “The manager is so irritated with me.” Nurse 2 snaps at the person who delivers the supplies.",
+        "prompt": "Which defense does each nurse’s behavior fit?",
+        "options": {
+          "a": "Both nurses: displacement",
+          "b": "Nurse 1: projection. Nurse 2: displacement.",
+          "c": "Both nurses: projection",
+          "d": "Nurse 1: displacement. Nurse 2: projection."
+        },
+        "key": "b",
+        "hint": "For each nurse, ask two things. Who is said to be irritated, and who is on the receiving end?",
+        "replies": {
+          "a": "Not quite. That fits one of them, whose irritation lands on someone safer. In the other case, who is said to have the feeling?",
+          "b": "Yes. Nurse 1 sees their own irritation in the manager, so the owner has changed. Nurse 2 is the irritated one, but it lands on someone who didn't cause it.",
+          "c": "Not quite. That fits one of them, who sees the feeling in someone else. Does the other nurse say anything about what other people feel?",
+          "d": "Not quite. You have seen that they differ. Now match them up. Which nurse talks about someone else's feelings?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.personality.claim.reaction",
+        "lesson.personality.claim.projection",
+        "lesson.personality.claim.defenses"
+      ],
+      "question": {
+        "id": "lesson.personality.cakes_for_neighbor",
+        "scenario": "A man strongly dislikes his new neighbor but isn’t aware of it. Every week he brings her a cake, and he tells everyone how wonderful she is.",
+        "prompt": "Which change to the story would make projection fit better?",
+        "options": {
+          "a": "He knows that he dislikes her and is only being polite",
+          "b": "He takes up boxing and becomes very good at it",
+          "c": "He shouts at his own brother after seeing her",
+          "d": "He says that she can’t stand him, though she likes him"
+        },
+        "key": "d",
+        "hint": "In projection, where does the person see their own feeling?",
+        "replies": {
+          "a": "Not quite. Then the feeling would be conscious and the politeness deliberate. Would that be a defense mechanism at all?",
+          "b": "Not quite. That would put the energy into an accepted activity. In projection, who would seem to have the dislike?",
+          "c": "Not quite. That would move the dislike to a safer target. In projection, does the target change, or the owner?",
+          "d": "Yes. The dislike is his, but now he sees it in her. As the story stands, his cakes and praise are the opposite of what he feels, which fits reaction formation."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "7a.id_ego_superego",
+    "7a.projection",
+    "7a.reaction_formation"
+  ]
+}

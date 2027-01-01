@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.motivation",
+  "category": "7A",
+  "topic": "motivation",
+  "title": "Pushed by a need, or pulled by a reward?",
+  "minutes": 8,
+  "goal": "Work out whether a behavior is driven by an inner need, drawn by an outside reward, or both.",
+  "mix_up": "Using drive reduction to explain everything, even when the person has no need to satisfy.",
+  "conventions": [
+    "“Need” here means something the body requires, such as water, warmth or sleep. Other theories use the word for social needs too."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_10_1",
+      "title": "Psychology 2e, 10.1 Motivation",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-1-motivation"
+    },
+    {
+      "id": "os_psy_10_2",
+      "title": "Psychology 2e, 10.2 Hunger and Eating",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-2-hunger-and-eating"
+    },
+    {
+      "id": "lt_hall",
+      "title": "Introduction to Biological Psychology, 5.3: Motivated behaviour: nutrition and feeding (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Psychology/Biological_Psychology/Introduction_to_Biological_Psychology_(Hall_Ed.)/05:_Interacting_with_the_world/5.03:_Motivated_behaviour-_nutrition_and_feeding"
+    },
+    {
+      "id": "lt_keys",
+      "title": "Biological Psychology, 11.1: Motivation - Foundation Theories (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Courses/Sacramento_City_College/Psyc_310:_Biological_Psychology_(Keys)/11:_Motivation_-_General_Theories_and_Ingestive_Behavior_Models/11.01:_Motivation_-_Foundation_Theories"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.motivation.claim.drive",
+      "text": "In drive theory, a departure from the body’s balance creates a need. The need creates a drive, such as hunger, which directs behavior that restores the balance.",
+      "sources": [
+        "os_psy_10_1"
+      ]
+    },
+    {
+      "id": "lesson.motivation.claim.ends",
+      "text": "When the need is met, the drive goes away.",
+      "sources": [
+        "os_psy_10_1",
+        "os_psy_10_2"
+      ]
+    },
+    {
+      "id": "lesson.motivation.claim.incentive",
+      "text": "In incentive theory, the prospect of an outside reward draws behavior.",
+      "sources": [
+        "os_psy_10_1",
+        "lt_hall"
+      ]
+    },
+    {
+      "id": "lesson.motivation.claim.limit",
+      "text": "Drive theory has trouble explaining behavior that meets no bodily need, such as eating when not hungry.",
+      "sources": [
+        "os_psy_10_1",
+        "lt_keys"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The push: a need creates a drive",
+      "teach": [
+        "The body keeps some things within limits, such as its temperature and how much water it holds. When one of them drifts, there is a need. In drive theory, the need produces a drive, an unpleasant state such as thirst. The drive pushes you to act, and the action restores the balance.",
+        "Then the drive fades, and so does the reason to go on. So drive theory makes a clear prediction: meet the need in any way at all, and the behavior should stop."
+      ],
+      "claims": [
+        "lesson.motivation.claim.drive",
+        "lesson.motivation.claim.ends"
+      ],
+      "question": {
+        "id": "lesson.motivation.water_by_tube",
+        "prompt": "A volunteer is thirsty after hours without water. Water is then put straight into their stomach through a tube, enough to restore their balance. Half an hour later they are offered a glass of plain water. What does drive theory predict?",
+        "options": {
+          "a": "They drink more than before, since they never tasted any water",
+          "b": "They drink as much as before, since they still haven’t drunk",
+          "c": "They drink little, since the need behind the thirst has gone",
+          "d": "They drink little, since a drive can only be satisfied once"
+        },
+        "key": "c",
+        "hint": "In this theory, what causes the drinking? Is that cause still there?",
+        "replies": {
+          "a": "Not quite. Taste may matter in real life. But in this theory, what makes someone drink: a missing taste or a missing balance?",
+          "b": "Not quite. They haven't swallowed any. But does this theory care how the water got in?",
+          "c": "Yes. The balance has been restored, so the drive fades. In this theory, what matters is that the need was met and not how.",
+          "d": "Not quite. The amount is right. But thirst will return when the body runs short again. Why is there little drive now?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The pull: a reward draws you in",
+      "teach": [
+        "But people also act when nothing is out of balance. Someone who isn't hungry may still reach for popcorn. Drive theory has trouble here, because there is no need and so no push.",
+        "Incentive theory looks outside the person. It says that the prospect of a reward draws behavior toward it. The reward might be a taste, money or praise. Learning matters as well, because you have to know that the reward is there to be had."
+      ],
+      "claims": [
+        "lesson.motivation.claim.incentive",
+        "lesson.motivation.claim.limit"
+      ],
+      "question": {
+        "id": "lesson.motivation.hard_for_drive",
+        "prompt": "Which of these would be hardest for drive theory to explain?",
+        "options": {
+          "a": "A cold hiker puts on a coat when the wind picks up",
+          "b": "A rested student stays up late to win concert tickets",
+          "c": "A tired driver pulls over and sleeps for an hour",
+          "d": "A dog that has been running goes to its water bowl"
+        },
+        "key": "b",
+        "hint": "For each one, ask which bodily need the behavior would meet.",
+        "replies": {
+          "a": "Not quite. Losing heat is a clear bodily need, and the coat meets it. Look for a case with no need like that.",
+          "b": "Yes. Staying up late meets no bodily need. It may even create one, since the student loses sleep. The tickets are an outside reward that draws the student on.",
+          "c": "Not quite. Lack of sleep is a need, and sleeping meets it. Where is there no such need?",
+          "d": "Not quite. Running uses up water, and drinking replaces it. Which behavior doesn't bring anything back into balance?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Push and pull can add up",
+      "teach": [
+        "The two theories don't have to compete. A need can push while a reward pulls. To see what each one does, researchers can change one and keep the other the same. They can set the need by choosing when an animal was last fed, and the incentive by choosing what it can earn."
+      ],
+      "claims": [
+        "lesson.motivation.claim.drive",
+        "lesson.motivation.claim.incentive",
+        "lesson.motivation.claim.limit"
+      ],
+      "question": {
+        "id": "lesson.motivation.pellets",
+        "table": {
+          "columns": [
+            "Lever presses in 10 minutes",
+            "Plain pellets",
+            "Sweet pellets"
+          ],
+          "rows": [
+            [
+              "Hungry rats",
+              "40",
+              "65"
+            ],
+            [
+              "Rats that have just eaten",
+              "5",
+              "30"
+            ]
+          ]
+        },
+        "prompt": "Rats press a lever to earn food pellets. Which conclusion fits all four results?",
+        "options": {
+          "a": "Only the need matters, because hungry rats press more than fed rats",
+          "b": "Only the reward matters, because sweet pellets always win",
+          "c": "The reward matters only when there is a need, as drive theory says",
+          "d": "Each one raises pressing, and the reward works even without hunger"
+        },
+        "key": "d",
+        "hint": "Compare two cells at a time. Keep the pellet the same, then keep the hunger the same.",
+        "replies": {
+          "a": "Not quite. Hungry rats do press more for the same pellet. Now stay in the row for fed rats. Does the kind of pellet make a difference?",
+          "b": "Not quite. Sweet pellets do win in each row. Now stay in one column. Does hunger make a difference?",
+          "c": "Not quite. Look at the rats with no hunger. Do they press equally for both kinds of pellet?",
+          "d": "Yes. Down each column, hunger raises pressing. Across each row, sweetness does. Fed rats press 30 times for sweet pellets, which drive theory alone can't easily explain."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Find out which one changed",
+      "teach": [
+        "When a behavior changes, don't ask only what it is for. Ask what is different now. If something inside the person has changed, such as how much water or sleep they have had, suspect a drive. If what is on offer has changed, suspect an incentive."
+      ],
+      "worked_example": [
+        "A worker finishes a full lunch and walks past a bakery without stopping.",
+        "The next day they finish the same lunch, and the baker is handing out warm samples. They stop and eat two.",
+        "Inside the person: they have just had the same lunch both times, so the need is the same.",
+        "Outside: samples are on offer only on the second day.",
+        "The offer changed and the need didn't, so this points to an incentive."
+      ],
+      "claims": [
+        "lesson.motivation.claim.drive",
+        "lesson.motivation.claim.incentive"
+      ],
+      "question": {
+        "id": "lesson.motivation.iced_tea",
+        "prompt": "A café sells its usual iced tea at the usual price. One day the temperature jumps, and it sells three times as much. Regular customers say that they arrived very thirsty. What best explains the rise?",
+        "options": {
+          "a": "A stronger drive, because the customers need more water",
+          "b": "A stronger incentive, because the tea is a better reward",
+          "c": "A stronger incentive, because the tea is cheaper to buy",
+          "d": "A weaker drive, because the heat meets their need for water"
+        },
+        "key": "a",
+        "hint": "What is different that day: the customers’ bodies, or what the café offers?",
+        "replies": {
+          "a": "Yes. The tea and its price haven't changed. The customers have lost water in the heat, so the push is stronger.",
+          "b": "Not quite. Cold tea may well seem more attractive on a hot day. But what is that due to: a change in the tea, or in the customers?",
+          "c": "Not quite. Check the story. Has the price changed?",
+          "d": "Not quite. What does heat do to the body's water? Does it add to it or use it up?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Drive theory: a need pushes, and the behavior should stop once the need is met.",
+    "Incentive theory: the prospect of an outside reward pulls, even when there is no need.",
+    "Both can act at the same time.",
+    "When a behavior changes, ask what is different: the person’s need, or what is on offer?"
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.motivation.claim.drive",
+        "lesson.motivation.claim.incentive"
+      ],
+      "question": {
+        "id": "lesson.motivation.toddler_dinner",
+        "scenario": "A toddler hardly touches dinner. Plan 1 is to stop giving a large snack an hour before. Plan 2 is to keep the snack but put the toddler’s favorite sauce on the dinner.",
+        "prompt": "How does each plan work?",
+        "options": {
+          "a": "Both raise the drive, because both end with the toddler eating",
+          "b": "Plan 1 raises the incentive, and plan 2 raises the drive",
+          "c": "Plan 1 raises the drive, and plan 2 raises the incentive",
+          "d": "Both raise the incentive, because dinner is the reward"
+        },
+        "key": "c",
+        "hint": "For each plan, ask what it changes: the toddler, or the dinner?",
+        "replies": {
+          "a": "Not quite. Both may end with more dinner eaten. But one of the plans doesn't make the toddler any hungrier. Which?",
+          "b": "Not quite. You have seen that they differ. Now check which plan changes the food, and which changes how hungry the toddler is.",
+          "c": "Yes. Without the late snack, the toddler comes to the table hungrier, so the push is stronger. A favorite sauce makes the same meal more attractive, so the pull is stronger.",
+          "d": "Not quite. Dinner can be a reward. But plan 1 leaves the dinner just as it was. What does it change?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.motivation.claim.ends",
+        "lesson.motivation.claim.incentive",
+        "lesson.motivation.claim.limit"
+      ],
+      "question": {
+        "id": "lesson.motivation.no_thirst_drug",
+        "prompt": "A drug takes away thirst but leaves taste and mood as they were. Which kind of drinking should it reduce the least?",
+        "options": {
+          "a": "Accepting hot chocolate that is handed around at a party",
+          "b": "Drinking from a bottle after carrying boxes in the heat",
+          "c": "Getting up for a glass of water after very salty soup",
+          "d": "Stopping at a drinking fountain halfway through a long run"
+        },
+        "key": "a",
+        "hint": "Which of these would happen even if the person wasn’t thirsty?",
+        "replies": {
+          "a": "Yes. Taste and company draw people to it, and it doesn't depend on thirst. The other three are mostly pushed by a need for water.",
+          "b": "Not quite. Hard work in the heat uses up water. What makes the person reach for the bottle?",
+          "c": "Not quite. Salt makes the body's fluids more concentrated, and that brings on thirst. Which one doesn't start with thirst?",
+          "d": "Not quite. Halfway through a run, what sends most people to a fountain? Look for a case with a different reason."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "7a.drive_reduction",
+    "7a.incentive_theory",
+    "7a.overjustification",
+    "7a.yerkes_dodson",
+    "7a.maslow_order"
+  ]
+}
