@@ -15,6 +15,9 @@ final class RecallSession {
             var isRight: Bool
             /// The saved answer, for a fact, an equation or a pathway.
             var reviewID: String?
+            /// She had gone over the card that day, so a right answer isn't in the score. `nil` is no.
+            var isHeld: Bool?
+            var isExtra: Bool { isRight && isHeld == true }
         }
         /// `yyyy-MM-dd`
         var day: String
@@ -187,7 +190,11 @@ final class RecallSession {
         let given = Set(round.answered.map(\.id))
         return round.cards.count { counts($0) && (given.contains($0) || !isSkipped($0)) }
     }
-    var right: Int { answered.count(where: \.isRight) }
+    /// Right answers to cards she had just gone over. They are practice, and count for nothing.
+    var extra: Int { answered.count(where: \.isExtra) }
+    /// The answers the score is out of.
+    var scored: Int { done - extra }
+    var right: Int { answered.count { $0.isRight && !$0.isExtra } }
     var missed: [RecallCard] { round.missed.filter { counts($0) && !isSkipped($0) }.compactMap(study.cards.card) }
     /// Cards missed the first time that will come back in the daily review.
     var firstMisses: [RecallCard] { answered.filter { !$0.isRight }.compactMap { study.cards.card($0.id) }.filter { plan.schedule?.isScheduled($0) != false } }
@@ -336,7 +343,11 @@ final class RecallSession {
         guard let card else { return }
         // Hidden or skipped somewhere else. An answer to it would not count, so nothing of it is kept.
         if !card.isStructure, !counts(card.id) || isSkipped(card.id) { advance(); return }
-        guard !isInProgress else { return }
+        guard !isInProgress else {
+            // She can have gone over it elsewhere since, and then it doesn't count any more.
+            if result == nil { explain() }
+            return
+        }
         // She has just gone over it with its answer in view.
         if scope == .review, plan.schedule?.isHeld(card.id, at: study.now()) == true { advance(); return }
         // Something due may now go before a new card that hasn't been touched.
@@ -645,7 +656,7 @@ final class RecallSession {
         guard let id = round.current else { return }
         (notice, hint) = (nil, nil)
         round.day = study.now().localDay.description
-        if !round.answered.contains(where: { $0.id == id }) { round.answered.append(.init(id: id, isRight: isRight, reviewID: round.reviewID)) }
+        if !round.answered.contains(where: { $0.id == id }) { round.answered.append(.init(id: id, isRight: isRight, reviewID: round.reviewID, isHeld: study.schedule?.isHeld(id, at: study.now()) == true ? true : nil)) }
         round.missed.removeAll { $0 == id }
         if !isRight { round.missed.append(id) }
     }

@@ -15,7 +15,8 @@ import UIKit
     private(set) var prompts: [ChatPrompt] = []
     var names: [String] { prompts.map { $0.format?.name ?? "" } }
 
-    func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws {
+    func reply(to chat: ChatPrompt, willSend: @escaping @MainActor () throws -> Void, onText: @escaping @MainActor (String) -> Void) async throws {
+        try willSend()
         prompts.append(chat)
         during()
         let name = try #require(chat.format?.name)
@@ -715,6 +716,36 @@ import UIKit
         #expect(try reply("You are right that the row grows.") == "You are right that the row grows.")
     }
 
+    /// Both real replies were refused because of "wait your turn".
+    @Test func aStatementAboutTurnsIsNoQuestion() async throws {
+        let (_, _, gaps) = try await weak()
+        let prompt = GapPrompt(material: try #require(gaps.material("enzymes")), style: .studyPartner)
+        func reply(_ text: String) throws -> String { try prompt.reply(String(decoding: MockProvider.json(["reply": text]), as: UTF8.self)) }
+        for text in [
+            "You’re right that you can learn to wait your turn even when nobody writes it in the lesson plan. In this example, cooperation is the hidden lesson because you pick it up through daily classroom routines. Biology is part of the planned curriculum.",
+            "You’re right that you can learn to wait your turn even when nobody writes it in the lesson plan. The lesson you didn’t name is cooperation. It’s hidden because you pick it up through daily classroom routines.",
+        ] { #expect(try reply(text) == text) }
+        for text in [
+            "Your turn.", "That is right. Your turn: name the next number.", "That is right. Now it’s your turn.", "That is right, and now it's your turn to count.", "That is right. Now your turn.",
+            "That is right. Okay, your turn!", "That is right — your turn.", "That is right. Next, it is your turn.", "That is right. Tell me why.", "That is right. Now explain it in your own words.",
+        ] { #expect(throws: GapFault.self, "\(text)") { try reply(text) } }
+    }
+
+    @Test func notKnowingWhetherTheStudentIsReadyIsNoClaim() async throws {
+        let (_, _, gaps) = try await weak()
+        let prompt = GapPrompt(material: try #require(gaps.material("enzymes")), style: .studyPartner)
+        func reply(_ text: String) throws -> String { try prompt.reply(String(decoding: MockProvider.json(["reply": text]), as: UTF8.self)) }
+        for text in [
+            "Focus on setting up the coefficient ratio correctly. I can’t tell yet whether you’re ready for the exam. You identified why you treated the rates as equal. Now practice converting between formation and disappearance rates without help.",
+            "I can’t tell yet whether you’re ready for the exam. Your next target is to use coefficient ratios consistently. Practice converting between formation and disappearance rates without treating them as equal.",
+            "I can't know if you've mastered this.",
+        ] { #expect(try reply(text) == text) }
+        for text in [
+            "You’re ready for the exam.", "I can’t tell yet whether you’re ready for the exam, but you’ve mastered this.", "I can't tell you more: you're ready for the exam.",
+            "I can’t tell whether others are, but you’re ready for your test.", "I don't know if you're ready for the exam. You have mastered rates.",
+        ] { #expect(throws: GapFault.self, "\(text)") { try reply(text) } }
+    }
+
     @Test func oneBadReplyIsAskedForAgainQuietly() async throws {
         let (_, _, gaps) = try await weak()
         tutor.script = [.text("nonsense")]
@@ -843,6 +874,7 @@ import UIKit
         #expect(other.study.generation == 1 && other.gaps.open == nil)
         let models = ScreenModels(study: other.study, account: Harness().app())
         let after = GapModel(study: other.study, practice: models.practice, strengths: models.strengths, guided: models.guided, service: tutor)
+        await after.load()
         let open = try #require(after.open), sent = tutor.prompts.count
         #expect(other.study.discussed == study.discussed && open.place.id == session.place.id)
         // Agreeing on another iPad, or before the restore, counts for nothing here.
@@ -877,7 +909,9 @@ import UIKit
             (place.way, place.step) = (way, way == .tutor ? .mixUp : .review)
             study.save(GapSession.key, place)
             study.save(GapModel.restoredKey, true)
-            let again = GapModel(study: study, practice: models.practice, strengths: models.strengths, guided: models.guided, service: tutor), open = try #require(again.open)
+            let again = GapModel(study: study, practice: models.practice, strengths: models.strengths, guided: models.guided, service: tutor)
+            await again.load()
+            let open = try #require(again.open)
             #expect(open.material.missed == real.missed && open.material.topic == real.topic && open.material.examReasons.isEmpty && open.place.opening == nil && open.place.said == nil)
             #expect((open.place.sharing == .restored) == (way == .tutor))
             if way == .tutor { open.share(); await open.task?.value; #expect(!tutor.prompts.last!.instructions.contains("FORGED")) }

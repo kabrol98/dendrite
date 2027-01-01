@@ -24,4 +24,10 @@ public struct Discussions: Hashable, Sendable, Codable {
     public func last(_ itemID: String, upTo moment: StudyMoment? = nil) -> StudyMoment? {
         moments[itemID]?.last { stored in moment.map { stored.at <= $0.millisecondsSince1970 } ?? true }?.moment
     }
+
+    /// The one rule for what going over something holds back: its answer was in view too recently for a right answer at this moment to
+    /// prove anything. That lasts until the next day, and for a card at least some hours too, so a minute past midnight is not enough.
+    public func holds(_ itemID: String, isCard: Bool = true, at moment: StudyMoment) -> Bool {
+        last(itemID, upTo: moment).map { isCard ? !TopicStrengths.isLaterDay(moment, than: $0) : moment.days(since: $0) < 1 } ?? false
+    }
 }

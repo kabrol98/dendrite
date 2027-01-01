@@ -133,9 +133,8 @@ public struct TopicStrengths: Sendable {
         /// so a retry just past midnight does not count. A question answered right never comes back, so its first answer must count.
         func isFresh(_ item: Item, _ moment: StudyMoment) -> Bool {
             defer { last[item] = moment }
-            return [last[item], discussed.last(item.id, upTo: moment)].allSatisfy { seen in
-                seen.map { item.isCard ? Self.isLaterDay(moment, than: $0) : moment.days(since: $0) >= 1 } ?? true
-            }
+            return last[item].map { item.isCard ? Self.isLaterDay(moment, than: $0) : moment.days(since: $0) >= 1 } ?? true
+                && !discussed.holds(item.id, isCard: item.isCard, at: moment)
         }
 
         for entry in history.entries where isIncluded(entry.observation.occurred) {
@@ -152,8 +151,8 @@ public struct TopicStrengths: Sendable {
                 if item.isCard, attempt.response != .skipped {
                     // Showing the answer is not recalling it.
                     counts = isFresh(item, observation.occurred) && entry.evidence != .assistedPractice
-                } else if counts, let seen = discussed.last(item.id, upTo: observation.occurred) {
-                    counts = observation.occurred.days(since: seen) >= 1
+                } else if counts {
+                    counts = !discussed.holds(item.id, isCard: false, at: observation.occurred)
                 }
                 note(observation.topicID) {
                     $0.isPracticed = true

@@ -204,8 +204,11 @@ final class StudyModel {
         (try? store.setting(key)).flatMap { $0 }.flatMap { try? JSONDecoder().decode(T.self, from: $0) }
     }
 
-    func save(_ key: String, _ value: (some Encodable)?) {
-        do { try store.saveSetting(key, value.map { try JSONEncoder().encode($0) }) } catch { saveFailed = true }
+    /// False if it could not be saved. The student is told.
+    @discardableResult
+    func save(_ key: String, _ value: (some Encodable)?) -> Bool {
+        do { try store.saveSetting(key, value.map { try JSONEncoder().encode($0) }) } catch { saveFailed = true; return false }
+        return true
     }
 
     func update(_ change: (inout Preferences) -> Void) {
@@ -347,8 +350,13 @@ final class StudyModel {
         return writeFacts({ try store.setMark(mark, cardID, moment) }, then: { $0.set(mark, cardID, moment) })
     }
 
+    /// Right without help, but just after she went over it with the answer in view, so it earns nothing.
+    func isAfterSeeing(_ attempt: DendriteCore.Attempt, at moment: StudyMoment) -> Bool {
+        attempt.response.isIndependentSuccess && discussed.holds(attempt.cardID ?? attempt.itemID, isCard: attempt.cardID != nil, at: moment)
+    }
+
     struct Milestone: Equatable {
-        /// Cards whose latest answer was right, without help.
+        /// Cards whose latest answer was right, without help. One given just after she went over the card is passed over.
         var known = 0
         var total = 0
         /// Known cards last answered on a later day than the time before.
@@ -360,7 +368,7 @@ final class StudyModel {
         let ids = Set((deck.questions[exercise] ?? []).map(\.id))
         var latest: [String: (known: Bool, retained: Bool)] = [:]
         for entry in history.entries {
-            guard case .attempt(let attempt) = entry.observation.body, let card = attempt.cardID, ids.contains(card) else { continue }
+            guard case .attempt(let attempt) = entry.observation.body, let card = attempt.cardID, ids.contains(card), !isAfterSeeing(attempt, at: entry.observation.occurred) else { continue }
             let known = attempt.response.isIndependentSuccess
             // An early repeat on the same day does not undo a delayed success.
             let retained = known && (entry.evidence == .delayedIndependentAnswer || (entry.evidence == .sameDayRepeat && latest[card]?.retained == true))

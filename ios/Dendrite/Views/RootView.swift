@@ -33,7 +33,11 @@ import SwiftUI
     lazy var backup = BackupModel(study: study)
     /// Made again each time, since it holds a copy of the records.
     func share() -> ProgressShare { ProgressShare(study: study, sessions: practice, plan: plan, exams: exams) }
-    lazy var gaps = GapModel(study: study, practice: practice, strengths: strengths, guided: guided, service: account)
+    lazy var gaps: GapModel = {
+        let gaps = GapModel(study: study, practice: practice, strengths: strengths, guided: guided, service: account)
+        account.onAccessGone = { [weak gaps] in gaps?.endSharing() }
+        return gaps
+    }()
     let network: Connectivity
 
     private var chats: [String: TutorChat] = [:]
@@ -132,8 +136,9 @@ struct RootView: View {
             Text("Nothing changed. Check that the iPad has free storage, then try again.")
         }
         .task {
-            // Made before anything is sent, so a limit the tutor meets is noted.
-            _ = topUps
+            // Made before anything is sent, so a limit the tutor meets is noted, and before the account is read, so that what she agreed
+            // to share ends if it is gone.
+            _ = (topUps, models.gaps)
             models.network.start()
             async let content: Void = models.gaps.load()
             await account.load()

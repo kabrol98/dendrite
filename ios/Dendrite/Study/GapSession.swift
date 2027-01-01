@@ -140,6 +140,8 @@ final class GapSession {
         case changed
         /// It came from a backup, where agreeing to share doesn't count.
         case restored
+        /// ChatGPT was disconnected, or access to it was withdrawn. The next sign-in can be another account.
+        case signedOut
     }
 
     /// Why there is no reply. Not saved: after a relaunch, a request without one counts as not answered. Another try is always
@@ -272,6 +274,16 @@ final class GapSession {
         }
     }
 
+    /// The account is gone, or may change. Nothing more is sent until she agrees again, also after a relaunch. The steps without the
+    /// tutor go on.
+    func endSharing() {
+        guard isCurrent, place.way == .tutor, place.step == .mixUp || place.step == .fix else { return }
+        // Saved once more, in case the iPad was full the first time.
+        guard place.sharing == nil else { change { _ in }; return }
+        stop()
+        askAgain(.signedOut, material)
+    }
+
     /// The lessons and tags have loaded, so what would be shared is complete. Nothing is sent.
     func prepareToShare() async {
         await gaps?.load()
@@ -347,7 +359,11 @@ final class GapSession {
                     // Before every request, since she can hide something while she waits.
                     guard maySend() else { trouble = nil; break }
                     var text = ""
-                    try await service.reply(to: chat(pending, after: fault)) { text += $0 }
+                    // And again when it is about to leave: renewing access or finding the model can take long enough for her to hide
+                    // something, open a session on it, disconnect or erase.
+                    try await service.reply(to: chat(pending, after: fault)) { [self] in
+                        guard !Task.isCancelled, self.round == round, isCurrent, place.sharing == nil, !isGivingAway, maySend() else { throw CancellationError() }
+                    } onText: { text += $0 }
                     guard self.round == round, isCurrent else { return }
                     do {
                         try take(text, for: pending)
@@ -357,6 +373,8 @@ final class GapSession {
                 }
             } catch let error as Failure { trouble = Self.trouble(error) } catch {}
             guard self.round == round else { return }
+            // She has to agree again, and the page says why.
+            if place.pending == nil { trouble = nil }
             (isWaiting, self.trouble) = (false, trouble)
             if trouble != nil { say(troubleText) }
         }
