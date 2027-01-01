@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.treefrog_call_muscle",
+  "section": "BB",
+  "title": "Calling and jumping muscles in a treefrog",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_10_2",
+      "title": "Anatomy and Physiology 2e, 10.2 Skeletal Muscle",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle"
+    },
+    {
+      "id": "os_ap_10_4",
+      "title": "Anatomy and Physiology 2e, 10.4 Nervous System Control of Muscle Tension",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension"
+    },
+    {
+      "id": "os_ap_10_5",
+      "title": "Anatomy and Physiology 2e, 10.5 Types of Muscle Fibers",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-5-types-of-muscle-fibers"
+    },
+    {
+      "id": "os_ap_10_6",
+      "title": "Anatomy and Physiology 2e, 10.6 Exercise and Muscle Performance",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-6-exercise-and-muscle-performance"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Male treefrogs of one species call for hours each night. Each call is driven by several quick contractions of muscles in the wall of the trunk, which push air from the lungs over the vocal cords. A male may call more than 5,000 times in a night. He jumps far less often, by means of large muscles in the thigh. Researchers compared small bundles of fibers from a trunk muscle and a thigh muscle of the same males."
+    },
+    {
+      "kind": "text",
+      "text": "Each bundle was held at its best length in salt solution at 25 °C, supplied with O₂ and stimulated directly with electric pulses. The researchers measured the largest steady force and divided it by the cross-section of the bundle. They also timed how quickly force fell after a single pulse. Electron microscope pictures showed how much of the fiber volume was filled by myofibrils, by mitochondria and by sarcoplasmic reticulum (Table 1)."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Muscle fibers of male treefrogs",
+      "columns": [
+        "Measure",
+        "Trunk muscle",
+        "Thigh muscle"
+      ],
+      "rows": [
+        [
+          "Largest force (kN/m²)",
+          "150",
+          "210"
+        ],
+        [
+          "Time for force to halve (ms)",
+          "15",
+          "45"
+        ],
+        [
+          "Myofibrils (% of volume)",
+          "60",
+          "84"
+        ],
+        [
+          "Mitochondria (% of volume)",
+          "21",
+          "3"
+        ],
+        [
+          "Sarcoplasmic reticulum (% of volume)",
+          "15",
+          "7"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Other bundles were made to contract twice a second for ten minutes (Figure 1). When the solution was supplied with nitrogen instead of O₂, the force of trunk fibers fell to 30% of its starting value within ten minutes. The force of thigh fibers then fell to 18%."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Force during ten minutes of repeated contractions with O₂",
+      "style": "line",
+      "x": {
+        "label": "Time",
+        "unit": "min",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Force",
+        "unit": "% of start",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Trunk muscle",
+          "points": [
+            {
+              "x": 0,
+              "y": 100
+            },
+            {
+              "x": 2,
+              "y": 98
+            },
+            {
+              "x": 4,
+              "y": 96
+            },
+            {
+              "x": 6,
+              "y": 94
+            },
+            {
+              "x": 10,
+              "y": 90
+            }
+          ]
+        },
+        {
+          "name": "Thigh muscle",
+          "points": [
+            {
+              "x": 0,
+              "y": 100
+            },
+            {
+              "x": 2,
+              "y": 70
+            },
+            {
+              "x": 4,
+              "y": 45
+            },
+            {
+              "x": 6,
+              "y": 32
+            },
+            {
+              "x": 10,
+              "y": 22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Females of the species do not call. Their thigh fibers gave the same results as those of males. Their trunk fibers contained 6% mitochondria by volume, and their force fell to 45% after ten minutes with O₂. Young males that had not yet begun to call were not studied. All of the frogs had been caught at the same pond in the calling season and were used within two days."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.treefrog_call_muscle.q1",
+      "topic": "muscle_system",
+      "subtopic": "Force and myofibrils",
+      "needs_passage": true,
+      "prompt": "What best accounts for the difference in largest force between the trunk and thigh fibers?",
+      "options": {
+        "a": "Trunk fibers were fatigued by the many calls made before they were removed",
+        "b": "Trunk fibers relax sooner, so each pulse adds less to the force that came before",
+        "c": "Myofibrils pull equally for their area, but they fill less of each trunk fiber",
+        "d": "Each myofibril pulls less in trunk fibers, because they have more mitochondria"
+      },
+      "key": "c",
+      "hint": "Divide each force by the share of the fiber that can produce force.",
+      "explanation": "Myofibrils produce the force. In trunk fibers, 150 kN/m² from 60% of the volume is 250 for pure myofibril. In thigh fibers, 210 from 84% is also 250. The machinery is equally strong, and trunk fibers simply hold less of it, since mitochondria and sarcoplasmic reticulum take up the space. If each myofibril pulled less, the two results would differ. Quick relaxation lowers the sum of separate pulses, but the value given is the largest steady force.",
+      "sources": [
+        "os_ap_10_2"
+      ]
+    },
+    {
+      "id": "bb.p.treefrog_call_muscle.q2",
+      "topic": "muscle_system",
+      "subtopic": "Oxidative and glycolytic fibers",
+      "needs_passage": true,
+      "prompt": "What do the tests with O₂ and with nitrogen show about the ATP supply of the two muscles?",
+      "options": {
+        "a": "Thigh fibers depend much more on O₂ than trunk fibers do",
+        "b": "Neither can contract for ten minutes without O₂",
+        "c": "Both depend on O₂ to about the same degree",
+        "d": "Trunk fibers depend much more on O₂ than thigh fibers do"
+      },
+      "key": "d",
+      "hint": "For each muscle, how far apart are the two values at ten minutes?",
+      "explanation": "After ten minutes in Figure 1, trunk fibers kept 90% of their force with O₂ but only 30% without it. Thigh fibers kept 22% with O₂ and 18% without it, so O₂ made little difference to them. This fits fibers that are packed with mitochondria and fibers that rely mainly on glycolysis. Both muscles still produced some force after ten minutes in nitrogen, so neither stopped completely.",
+      "sources": [
+        "os_ap_10_5"
+      ]
+    },
+    {
+      "id": "bb.p.treefrog_call_muscle.q3",
+      "topic": "muscle_system",
+      "subtopic": "Calcium and relaxation",
+      "needs_passage": true,
+      "prompt": "Which feature in Table 1 best explains how soon the trunk fibers are ready for another separate contraction?",
+      "options": {
+        "a": "Their largest force",
+        "b": "Their amount of sarcoplasmic reticulum",
+        "c": "Their amount of mitochondria",
+        "d": "Their amount of myofibrils"
+      },
+      "key": "b",
+      "hint": "What has to be removed from the cytoplasm before a fiber can relax?",
+      "explanation": "A fiber relaxes when Ca²⁺ is pumped out of the cytoplasm and back into the sarcoplasmic reticulum. Trunk fibers have about twice as much of it (15% against 7%), which gives room for more pumps, and their force halves in a third of the time. Mitochondria supply ATP over the long run and explain why the force lasts, but they don't take up most of the Ca²⁺ after each pulse. Having fewer myofibrils lowers the force but does not remove Ca²⁺.",
+      "sources": [
+        "os_ap_10_4"
+      ]
+    },
+    {
+      "id": "bb.p.treefrog_call_muscle.q4",
+      "topic": "muscle_system",
+      "subtopic": "Twitches and steady force",
+      "needs_passage": true,
+      "prompt": "The pulses are sent closer and closer together until the force no longer drops between them. Which muscle needs the higher pulse rate, and why?",
+      "options": {
+        "a": "The trunk muscle, because its force falls sooner after each pulse",
+        "b": "The trunk muscle, because its largest force is smaller",
+        "c": "The thigh muscle, because it loses force sooner when contracting again and again",
+        "d": "The thigh muscle, because its force falls later after each pulse"
+      },
+      "key": "a",
+      "hint": "How long does each muscle leave for the next pulse to arrive?",
+      "explanation": "Contractions join into one when the next pulse comes before the force has had time to fall. Force halves in 15 ms in trunk fibers and in 45 ms in thigh fibers. The trunk muscle therefore needs pulses that are closer together. The slower fall in thigh fibers makes their contractions join at a lower rate. Fatigue and largest force don't set this limit.",
+      "sources": [
+        "os_ap_10_4"
+      ]
+    },
+    {
+      "id": "bb.p.treefrog_call_muscle.q5",
+      "topic": "muscle_system",
+      "subtopic": "Training or sex difference",
+      "needs_passage": true,
+      "prompt": "Which finding would best support the idea that calling itself causes the large amount of mitochondria in male trunk fibers?",
+      "options": {
+        "a": "Males kept from calling for a season have about 6% mitochondria there",
+        "b": "Young males have as many mitochondria there before they first call",
+        "c": "Females of a related silent species also have about 6% there",
+        "d": "Males that call the most have the most mitochondria there"
+      },
+      "key": "a",
+      "hint": "Could having more mitochondria help a male call more often?",
+      "explanation": "The data compare males with females, and the sexes differ in many ways besides calling, such as their hormones. Keeping males from calling changes the suspected cause while sex stays the same. If their mitochondria then fell to the female level, calling would be needed for the difference. A link between calling and mitochondria among males could run the other way, since males with more mitochondria may be able to call more. High values before the first call would speak against the idea.",
+      "sources": [
+        "os_ap_10_6"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.seal_blood_flow_dive",
+  "section": "BB",
+  "title": "Where a seal's blood goes during a dive",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_10_3",
+      "title": "Anatomy and Physiology 2e, 10.3 Muscle Fiber Contraction and Relaxation",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation"
+    },
+    {
+      "id": "os_ap_19_4",
+      "title": "Anatomy and Physiology 2e, 19.4 Cardiac Physiology",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology"
+    },
+    {
+      "id": "os_ap_20_2",
+      "title": "Anatomy and Physiology 2e, 20.2 Blood Flow, Blood Pressure, and Resistance",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance"
+    },
+    {
+      "id": "os_ap_20_4",
+      "title": "Anatomy and Physiology 2e, 20.4 Homeostatic Regulation of the Vascular System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A seal holds its breath when it dives. Researchers trained seals to lower their heads into a tank of water for eight minutes and to stay relaxed. Small sensors recorded heart rate, arterial pressure and the flow of blood to several organs, first at rest in air and then in the fifth minute of a dive (Table 1). Arterial pressure averaged 100 mmHg both times. Pressure in the large veins was close to zero."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Heart rate and blood flow in seals",
+      "columns": [
+        "Measure",
+        "Rest",
+        "Dive"
+      ],
+      "rows": [
+        [
+          "Heart rate (beats/min)",
+          "100",
+          "20"
+        ],
+        [
+          "Total flow (L/min)",
+          "20",
+          "4"
+        ],
+        [
+          "Brain (L/min)",
+          "1.0",
+          "1.0"
+        ],
+        [
+          "Heart muscle (L/min)",
+          "1.5",
+          "0.5"
+        ],
+        [
+          "Kidneys (L/min)",
+          "4.0",
+          "0.2"
+        ],
+        [
+          "Skeletal muscle (L/min)",
+          "6.0",
+          "0.6"
+        ],
+        [
+          "Other organs (L/min)",
+          "7.5",
+          "1.7"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Blood was also sampled from an artery. Lactate rose from 1.0 to only 1.5 mM during the eight minutes. Three minutes after the seal began to breathe again, lactate reached 9 mM. By then, flow to skeletal muscle was twice its resting value."
+    },
+    {
+      "kind": "text",
+      "text": "On other days, the seals dived after receiving one of two drugs. With a drug that blocks muscarinic receptors, heart rate stayed at 100 beats per minute during the dive, and arterial pressure rose well above 100 mmHg. With a drug that blocks α-adrenergic receptors on blood vessels, heart rate still fell to 20 beats per minute, but arterial pressure dropped to 40 mmHg and the seals lifted their heads after two minutes. Neither drug changed the resting values by much."
+    },
+    {
+      "kind": "text",
+      "text": "A seal's muscles hold a great deal of myoglobin, which stores O₂. The O₂ content of muscle was not followed in this study."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.seal_blood_flow_dive.q1",
+      "topic": "circulatory_system",
+      "subtopic": "Heart rate and stroke volume",
+      "needs_passage": true,
+      "prompt": "How did the volume pumped by each heartbeat change from rest to dive?",
+      "options": {
+        "a": "It rose from 40 to 200 mL",
+        "b": "It stayed at 200 mL",
+        "c": "It fell from 200 to 40 mL",
+        "d": "It stayed at 50 mL"
+      },
+      "key": "b",
+      "hint": "Total flow is the product of two things. One of them is in Table 1.",
+      "explanation": "Volume per beat is total flow divided by heart rate. At rest, it is 20 L/min ÷ 100 beats/min = 0.2 L, or 200 mL. In the dive, it is 4 ÷ 20 = 0.2 L as well. All of the fall in total flow came from the slower heart rate. The value 40 comes from dividing the flow in the dive by the heart rate at rest.",
+      "sources": [
+        "os_ap_19_4"
+      ]
+    },
+    {
+      "id": "bb.p.seal_blood_flow_dive.q2",
+      "topic": "circulatory_system",
+      "subtopic": "Resistance and pressure",
+      "needs_passage": true,
+      "prompt": "What happened to the total resistance of the blood vessels during the dive?",
+      "options": {
+        "a": "It rose fivefold",
+        "b": "It rose twofold",
+        "c": "It fell to one fifth",
+        "d": "It did not change"
+      },
+      "key": "a",
+      "hint": "Which two quantities set the resistance, and which of them changed?",
+      "explanation": "Resistance is the pressure difference divided by the flow. Pressure stayed at 100 mmHg while total flow fell from 20 to 4 L/min, so resistance went from 5 to 25 mmHg per L/min, a fivefold rise. Steady pressure does not mean steady resistance. It means that the rise in resistance matched the fall in flow.",
+      "sources": [
+        "os_ap_20_2"
+      ]
+    },
+    {
+      "id": "bb.p.seal_blood_flow_dive.q3",
+      "topic": "circulatory_system",
+      "subtopic": "Sharing out the blood flow",
+      "needs_passage": true,
+      "prompt": "With the α-adrenergic blocker, what most likely made it hard for the seals to stay under water?",
+      "options": {
+        "a": "The vessels of muscle constricted, so the muscles ran out of O₂",
+        "b": "The heart rate could not fall, so the heart used more O₂",
+        "c": "Flow to the brain fell, because its driving pressure dropped",
+        "d": "Flow to the brain fell, because its own vessels constricted"
+      },
+      "key": "c",
+      "hint": "What holds up arterial pressure in a normal dive, when the heart pumps so little?",
+      "explanation": "In a normal dive, sympathetic nerves narrow the vessels of the kidneys, muscles and other organs through α-adrenergic receptors. This keeps pressure at 100 mmHg, and the brain still gets its usual 1.0 L/min. With the blocker, those vessels stay wider and take a larger share of the small output. Pressure fell to 40 mmHg, probably too low to drive normal flow through the brain, although this flow wasn't measured with the drug. Heart rate still fell to 20, and vessels can't constrict through blocked receptors.",
+      "sources": [
+        "os_ap_20_4"
+      ]
+    },
+    {
+      "id": "bb.p.seal_blood_flow_dive.q4",
+      "topic": "circulatory_system",
+      "subtopic": "Lactate after a dive",
+      "needs_passage": true,
+      "prompt": "Why did arterial lactate peak after the dive and not during it?",
+      "options": {
+        "a": "Muscle began to make lactate only when the seal breathed again",
+        "b": "The kidneys released stored lactate once their blood flow returned",
+        "c": "The liver turned glucose into lactate only when O₂ was plentiful",
+        "d": "Lactate made in muscle was washed out once its blood flow returned"
+      },
+      "key": "d",
+      "hint": "How much blood passed through the muscles during the dive, and how much afterward?",
+      "explanation": "Flow to skeletal muscle fell to a tenth during the dive, from 6.0 to 0.6 L/min. Lactate made there without enough O₂ mostly stayed there, so little reached the arteries. After the dive, flow rose to twice the resting value and carried the lactate into the blood. A low arterial level therefore doesn't show that little was being made. Muscle makes less lactate, not more, once O₂ returns.",
+      "sources": [
+        "os_ap_10_3"
+      ]
+    },
+    {
+      "id": "bb.p.seal_blood_flow_dive.q5",
+      "topic": "nervous_system",
+      "subtopic": "Autonomic control in a dive",
+      "needs_passage": true,
+      "prompt": "Which set of changes in autonomic signals accounts for a normal dive?",
+      "options": {
+        "a": "Fewer parasympathetic signals to the heart and more sympathetic signals to vessels",
+        "b": "More parasympathetic signals to the heart and fewer sympathetic signals to vessels",
+        "c": "More parasympathetic signals to the heart and more sympathetic signals to vessels",
+        "d": "Fewer sympathetic signals both to the heart and to vessels"
+      },
+      "key": "c",
+      "hint": "What did each drug prevent?",
+      "explanation": "Blocking muscarinic receptors stopped the heart from slowing, so the slowing depends on acetylcholine from parasympathetic fibers. Blocking α-adrenergic receptors let the pressure fall, so the narrowing of vessels depends on norepinephrine from sympathetic fibers. Both divisions are therefore active at once, on different targets. Less sympathetic activity alone would not fit, because then the muscarinic blocker would have had little effect on heart rate.",
+      "sources": [
+        "os_ap_19_4"
+      ]
+    }
+  ]
+}
