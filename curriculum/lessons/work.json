@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.work",
+  "category": "4A",
+  "topic": "work",
+  "title": "One force's work, or the net work?",
+  "minutes": 8,
+  "goal": "Find the work done by one force, with its sign, then the net work, and use the net work to find a speed.",
+  "mix_up": "Judging work by effort, and expecting any work done on an object to change its speed. Only the net work sets the change in kinetic energy.",
+  "sources": [
+    {
+      "id": "os_phys_7_1",
+      "title": "College Physics 2e, 7.1 Work: The Scientific Definition",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition"
+    },
+    {
+      "id": "os_phys_7_2",
+      "title": "College Physics 2e, 7.2 Kinetic Energy and the Work-Energy Theorem",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.work.claim.definition",
+      "text": "The work a steady force does is the part of the force along the motion times the distance moved. It transfers energy to or from the object.",
+      "sources": [
+        "os_phys_7_1"
+      ]
+    },
+    {
+      "id": "lesson.work.claim.negative",
+      "text": "A force that points against the motion does negative work. It takes energy from the object.",
+      "sources": [
+        "os_phys_7_1"
+      ]
+    },
+    {
+      "id": "lesson.work.claim.net",
+      "text": "To find the net work, add up what every force on the object does, with its sign.",
+      "sources": [
+        "os_phys_7_2"
+      ]
+    },
+    {
+      "id": "lesson.work.claim.theorem",
+      "text": "Net work equals the change in kinetic energy, ½mv² at the end minus ½mv² at the start.",
+      "sources": [
+        "os_phys_7_2"
+      ]
+    },
+    {
+      "id": "lesson.work.claim.squared",
+      "text": "Kinetic energy is proportional to speed squared.",
+      "sources": [
+        "os_phys_7_2"
+      ]
+    },
+    {
+      "id": "lesson.work.claim.friction",
+      "text": "Friction that opposes an object's motion does negative work on it and turns some of its energy into thermal energy.",
+      "sources": [
+        "os_phys_7_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Work moves energy, in or out",
+      "teach": [
+        "In physics, work isn't effort. It is energy that a force passes to an object as the object moves. Only the part of the force along the motion counts. If a steady force points straight along the line of motion, work = force × distance.",
+        "If the force points the way the object moves, it puts energy in, and the work is positive. If the force points against the motion, it takes energy out, and the work is negative."
+      ],
+      "claims": [
+        "lesson.work.claim.definition",
+        "lesson.work.claim.negative"
+      ],
+      "question": {
+        "id": "lesson.work.tug_and_barge",
+        "scenario": "A river carries a barge downstream. A tugboat behind it holds it back with a level rope that pulls upstream with 200 N. The barge drifts 30 m downstream at a steady speed.",
+        "prompt": "What work does the rope do on the barge during this drift?",
+        "options": {
+          "a": "+6,000 J",
+          "b": "−6,000 J",
+          "c": "0 J, because the speed doesn't change",
+          "d": "0 J, because the rope only holds the barge back"
+        },
+        "key": "b",
+        "hint": "Look only at the rope. Does the barge move while the rope pulls, and which way?",
+        "replies": {
+          "a": "Not quite. The size is force × distance, and that part is done. Now compare the direction of the rope's pull with the direction the barge moves.",
+          "b": "Yes. The barge moves downstream and the rope pulls upstream, so the rope takes energy out: −200 × 30 = −6,000 J. The speed is steady only because the current puts the same amount in.",
+          "c": "Not quite. The barge's energy of motion is steady, that's true. But that is the result of all the forces together. The question is about the rope alone.",
+          "d": "Not quite. Holding back something that isn't moving would do no work. Does this barge move while the rope pulls on it?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Add up every force's work",
+      "teach": [
+        "Several forces can work on one object at once. Add what each one does, with its sign. The total is the net work, and that is what changes the energy of motion, called kinetic energy.",
+        "So a force can do plenty of work while the object gets no faster. Another force may be taking the energy out just as quickly."
+      ],
+      "claims": [
+        "lesson.work.claim.net",
+        "lesson.work.claim.theorem",
+        "lesson.work.claim.friction"
+      ],
+      "question": {
+        "id": "lesson.work.robot_and_crate",
+        "scenario": "A robot drags a crate in a straight line across a level floor in three stages. The crate keeps moving forward the whole time.",
+        "table": {
+          "columns": [
+            "Stage",
+            "Robot's pull forward",
+            "Friction backward",
+            "Distance"
+          ],
+          "rows": [
+            [
+              "First",
+              "50 N",
+              "30 N",
+              "2.0 m"
+            ],
+            [
+              "Second",
+              "30 N",
+              "30 N",
+              "5.0 m"
+            ],
+            [
+              "Third",
+              "10 N",
+              "30 N",
+              "1.0 m"
+            ]
+          ]
+        },
+        "prompt": "In which stage does the robot do the most work on the crate, and what happens to the crate's kinetic energy in that stage?",
+        "options": {
+          "a": "The first stage, and it rises by 40 J",
+          "b": "The first stage, and it rises by 100 J",
+          "c": "The second stage, and it stays the same",
+          "d": "The second stage, and it rises by 150 J"
+        },
+        "key": "c",
+        "hint": "Work out pull × distance for each stage first. Then, for the stage you choose, do the same for friction.",
+        "replies": {
+          "a": "Not quite. The 40 J is right for this stage. But check the robot's own work in every stage. It is pull × distance, and the distances differ.",
+          "b": "Not quite. The robot does 100 J of work here. Is that the most of the three? And where does friction come in?",
+          "c": "Yes. The robot does 30 × 5.0 = 150 J, more than the 100 J and 10 J of the other stages. Friction does −150 J. The net work is zero, so the crate moves at a steady speed, and the robot's 150 J ends up as heat.",
+          "d": "Not quite. Kinetic energy follows the net work, not the work of one force. Which other force acts on the crate, and what does it do?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "From net work to speed",
+      "teach": [
+        "Kinetic energy is ½mv². The net work is the change in it: what the object has at the end minus what it had at the start.",
+        "So never turn net work straight into a speed unless the object started from rest. Add it to the kinetic energy that was there already, and find the speed last."
+      ],
+      "worked_example": [
+        "A 4.0 kg box slides along a level floor at 5.0 m/s. Over the next 3.0 m, friction of 14 N acts on it, and nothing pushes it. How fast is it then?",
+        "At the start: ½ × 4.0 × 5.0² = 50 J.",
+        "Net work: −14 × 3.0 = −42 J.",
+        "At the end: 50 − 42 = 8 J.",
+        "½ × 4.0 × v² = 8, so v² = 4 and v = 2.0 m/s."
+      ],
+      "claims": [
+        "lesson.work.claim.theorem",
+        "lesson.work.claim.net"
+      ],
+      "question": {
+        "id": "lesson.work.sled_already_moving",
+        "prompt": "An 8.0 kg sled slides over level ground at 2.0 m/s. Someone pushes it forward with 32 N for 4.0 m while 20 N of friction acts on it. How fast is it going at the end?",
+        "options": {
+          "a": "3.5 m/s",
+          "b": "5.5 m/s",
+          "c": "6.0 m/s",
+          "d": "4.0 m/s"
+        },
+        "key": "d",
+        "hint": "You need three energies: what it starts with, what goes in, and what comes out.",
+        "replies": {
+          "a": "Not quite. This turns the net work of 48 J straight into a speed. That would work from rest. What did the sled have before the push?",
+          "b": "Not quite. This finds the speed that 48 J would give from rest and adds 2.0 m/s. Energies add up, but speeds don't. Add the energies first.",
+          "c": "Not quite. This counts the push and the energy at the start, but leaves something out. What else did work over those 4.0 m?",
+          "d": "Yes. Net work: (32 − 20) × 4.0 = 48 J. At the start it had ½ × 8.0 × 2.0² = 16 J, so it ends with 64 J. Then v² = 2 × 64 ÷ 8.0 = 16, and v = 4.0 m/s."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The same work, a smaller gain in speed",
+      "teach": [
+        "Kinetic energy grows with the square of speed. So equal steps in speed don't take equal amounts of work. The faster something already goes, the more work each extra meter per second takes.",
+        "The reason is distance. Take the same net force each time. The same gain in speed then takes the same time. But a faster object covers more ground in that time, so the force does more work."
+      ],
+      "claims": [
+        "lesson.work.claim.squared",
+        "lesson.work.claim.theorem"
+      ],
+      "question": {
+        "id": "lesson.work.second_step_up",
+        "prompt": "A scooter goes from rest to 3 m/s, which takes net work W. Then it goes from 3 m/s to 6 m/s. How much net work does this second stage take?",
+        "options": {
+          "a": "W",
+          "b": "2W",
+          "c": "3W",
+          "d": "4W"
+        },
+        "key": "c",
+        "hint": "Compare the kinetic energy at 6 m/s with the kinetic energy at 3 m/s. Then find the difference.",
+        "replies": {
+          "a": "Not quite. The gain in speed is the same, 3 m/s. But work goes with the change in v². Work that out for each part.",
+          "b": "Not quite. Twice the speed doesn't mean twice the energy. How does kinetic energy depend on speed?",
+          "c": "Yes. At 6 m/s the speed is doubled, so the kinetic energy is four times as large, 4W. One W was already there at 3 m/s, so the second part takes 3W.",
+          "d": "Not quite. This is all the energy the scooter has at 6 m/s. How much of it was already there at 3 m/s?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Work = force × distance along the force. It counts energy passed on, not effort.",
+    "A force against the motion does negative work: it takes energy out.",
+    "Add the work of all the forces. Only this net work changes the kinetic energy.",
+    "Net work is added to the kinetic energy already there. Find the speed last.",
+    "Kinetic energy goes with speed squared, so the next meter per second always costs more than the last."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.work.claim.definition",
+        "lesson.work.claim.theorem"
+      ],
+      "question": {
+        "id": "lesson.work.three_pushes",
+        "prompt": "Three identical carts stand on a level track with no friction. Cart 1 is pushed with 20 N for 6.0 m, cart 2 with 40 N for 3.0 m, and cart 3 with 30 N for 4.0 m. Which one ends up fastest?",
+        "options": {
+          "a": "None, because all three gain the same kinetic energy",
+          "b": "Cart 1, because it is pushed the farthest and the longest",
+          "c": "Cart 2, because it is pushed the hardest and speeds up most quickly",
+          "d": "Cart 3, because it has the best balance of force and distance"
+        },
+        "key": "a",
+        "hint": "Kinetic energy comes from the net work. What is it for each cart?",
+        "replies": {
+          "a": "Yes. Each push does 120 J of work, and there is no friction to take any out. Equal masses with equal kinetic energy have equal speeds. The forces differ, but so do the distances.",
+          "b": "Not quite. It does get the longest push. But its push is also the weakest. Which quantity takes both into account?",
+          "c": "Not quite. It does have the largest acceleration. But it has that for the shortest distance. Work out how much energy each cart receives.",
+          "d": "Not quite. There is a way to combine force and distance. Multiply them for each cart, and compare."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.work.claim.squared",
+        "lesson.work.claim.theorem",
+        "lesson.work.claim.friction"
+      ],
+      "question": {
+        "id": "lesson.work.halfway_to_a_stop",
+        "prompt": "A curling stone slides along level ice and comes to rest after 20 m. Friction on it is steady all the way. It started at 2.0 m/s. How fast was it going at the 10 m mark?",
+        "options": {
+          "a": "0.5 m/s",
+          "b": "1.4 m/s",
+          "c": "1.0 m/s",
+          "d": "2.0 m/s"
+        },
+        "key": "b",
+        "hint": "What does steady friction take away in each meter: a fixed amount of speed, or a fixed amount of energy?",
+        "replies": {
+          "a": "Not quite. This divides the speed by four. What fraction of the kinetic energy would that leave? Compare it with the fraction of the slide that is left.",
+          "b": "Yes. Steady friction takes out the same energy in every meter, so half the kinetic energy is left at 10 m. Half the energy means v² is halved: v = 2.0 ÷ √2, about 1.4 m/s. Most of the speed is lost near the end.",
+          "c": "Not quite. Something is half gone at the halfway mark. Friction does the same work in every meter, so is that the speed or the energy?",
+          "d": "Not quite. Friction has been acting since the start, so some energy has gone. How much work has friction done by the 10 m mark, compared with the whole slide?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4a.work_energy_theorem",
+    "4a.perpendicular_force_work",
+    "4a.machine_tradeoff"
+  ]
+}

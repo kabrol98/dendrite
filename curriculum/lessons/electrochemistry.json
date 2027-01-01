@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.electrochemistry",
+  "category": "4C",
+  "topic": "electrochemistry",
+  "title": "Name the electrode by its job, not its sign",
+  "minutes": 8,
+  "goal": "Find the anode and cathode of any cell from what happens there, and work out their signs and where electrons go.",
+  "mix_up": "Learning that the anode is negative, or positive, as if the sign defined it. The job defines it, and the sign depends on who drives the cell.",
+  "sources": [
+    {
+      "id": "os_chem_17_2",
+      "title": "Chemistry 2e, 17.2 Galvanic Cells",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells"
+    },
+    {
+      "id": "os_chem_17_7",
+      "title": "Chemistry 2e, 17.7 Electrolysis",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis"
+    },
+    {
+      "id": "os_chem_17_5",
+      "title": "Chemistry 2e, 17.5 Batteries and Fuel Cells",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells"
+    },
+    {
+      "id": "os_chem_18_9",
+      "title": "Chemistry 2e, 18.9 Occurrence, Preparation, and Compounds of Oxygen",
+      "url": "https://openstax.org/books/chemistry-2e/pages/18-9-occurrence-preparation-and-compounds-of-oxygen"
+    },
+    {
+      "id": "os_chem_17_3",
+      "title": "Chemistry 2e, 17.3 Electrode and Cell Potentials",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.electrochemistry.claim.jobs",
+      "text": "In every electrochemical cell, oxidation happens at the anode and reduction at the cathode.",
+      "sources": [
+        "os_chem_17_2"
+      ]
+    },
+    {
+      "id": "lesson.electrochemistry.claim.metal",
+      "text": "A metal atom that is oxidized gives up electrons and goes into solution as an ion. A metal ion that is reduced can settle on an electrode as metal.",
+      "sources": [
+        "os_chem_17_2"
+      ]
+    },
+    {
+      "id": "lesson.electrochemistry.claim.galvanic",
+      "text": "In a galvanic cell the reaction runs by itself and sends electrons through the outside circuit. Its anode is the negative terminal.",
+      "sources": [
+        "os_chem_17_7",
+        "os_chem_17_5"
+      ]
+    },
+    {
+      "id": "lesson.electrochemistry.claim.driven",
+      "text": "In an electrolytic cell an outside voltage drives a reaction that wouldn't run by itself. Oxidation happens at the positive electrode, and electrons reach the negative one through the outside circuit.",
+      "sources": [
+        "os_chem_17_7",
+        "os_chem_18_9"
+      ]
+    },
+    {
+      "id": "lesson.electrochemistry.claim.potential",
+      "text": "The standard cell potential is the cathode's standard reduction potential minus the anode's. At standard conditions, it is positive in a cell that runs by itself.",
+      "sources": [
+        "os_chem_17_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The job comes first",
+      "teach": [
+        "At one electrode, something gives up electrons. That is oxidation, and that electrode is the anode. At the other, something takes electrons. That is reduction, and that electrode is the cathode. These names hold for every cell.",
+        "So don't ask which electrode is plus or minus. Ask what happens at its surface. Metal atoms that turn into positive ions have left electrons behind. Positive ions that turn into metal have picked some up."
+      ],
+      "claims": [
+        "lesson.electrochemistry.claim.jobs",
+        "lesson.electrochemistry.claim.metal"
+      ],
+      "question": {
+        "id": "lesson.electrochemistry.thinning_strip",
+        "prompt": "You see a cell at work but can't see what it is connected to. One metal strip is getting thinner, because its atoms go into the solution as positive ions. Nothing else reacts there. What can you say about that strip?",
+        "options": {
+          "a": "It is the anode, whether the cell drives itself or is driven",
+          "b": "It is the cathode, because positive ions come from it",
+          "c": "It is the anode, but only if the cell drives itself",
+          "d": "You can't tell, because its plus or minus sign isn't known"
+        },
+        "key": "a",
+        "hint": "Write down what one metal atom does as it leaves. Where do its electrons go?",
+        "replies": {
+          "a": "Yes. Each atom leaves as a positive ion and its electrons stay in the metal, so this is oxidation. That makes the strip the anode in any kind of cell. You would need to know more to give its sign.",
+          "b": "Not quite. The ions are positive, that's true. But look at the atom before it left. Did it gain electrons to become a positive ion, or lose them?",
+          "c": "Not quite. This adds a condition. Go back to what makes an electrode an anode. Does that mention what drives the cell?",
+          "d": "Not quite. The sign would be a clue only if you knew the kind of cell. What can you see directly that decides it?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Who takes the electrons?",
+      "teach": [
+        "Join two half-cells, and electrons go to the side that takes them more readily. A standard reduction potential, E°, tells you how readily at standard conditions. It is only a comparison with hydrogen, which is set at zero. So a negative E° doesn't stop a half-cell from being the cathode. It just has to be the higher of the two.",
+        "The standard voltage is the difference: E°(cathode) − E°(anode)."
+      ],
+      "worked_example": [
+        "A cell at standard conditions runs by itself. It is built from Cu²⁺/Cu (E° = +0.34 V) and Co²⁺/Co (E° = −0.28 V). What happens at each strip?",
+        "Copper's E° is higher, so copper ions take the electrons. Copper is the cathode, and its strip gains metal.",
+        "Cobalt gives the electrons. It is the anode, and its strip loses metal.",
+        "Standard voltage: 0.34 − (−0.28) = 0.62 V. It is positive, as it must be for a cell that runs by itself at standard conditions."
+      ],
+      "claims": [
+        "lesson.electrochemistry.claim.potential",
+        "lesson.electrochemistry.claim.metal"
+      ],
+      "question": {
+        "id": "lesson.electrochemistry.unknown_metal",
+        "prompt": "At standard conditions, a cell that runs by itself joins Ni²⁺/Ni, with E° = −0.26 V, to an unknown metal in a solution of its ions. The nickel strip gains mass, and the cell's voltage is 0.50 V. What is the unknown metal's E°?",
+        "options": {
+          "a": "+0.24 V",
+          "b": "+0.76 V",
+          "c": "−0.24 V",
+          "d": "−0.76 V"
+        },
+        "key": "d",
+        "hint": "What job does a strip have if it gains mass? Put nickel's E° in that place in the formula.",
+        "replies": {
+          "a": "Not quite. With this value, the unknown metal's ions would take the electrons. Which strip gained mass?",
+          "b": "Not quite. Test it: would a half-cell at +0.76 V give electrons to nickel ions, or take them?",
+          "c": "Not quite. Test it: how far apart are −0.24 and −0.26 on a number line, and how far apart should the two values be?",
+          "d": "Yes. Nickel gains mass, so it is the cathode: −0.26 − E° = 0.50, and E° = −0.76 V. Nickel's own E° is negative, and it is still the cathode, because the other one is lower."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The sign depends on who drives",
+      "teach": [
+        "A galvanic cell runs by itself. Oxidation keeps feeding electrons into the anode, and they move off through the wire to the cathode. So the anode is the negative terminal.",
+        "An electrolytic cell has to be driven by an outside supply, because its reaction wouldn't run by itself. The supply works like a pump for electrons: it draws them out of one electrode and pushes them into the other."
+      ],
+      "claims": [
+        "lesson.electrochemistry.claim.galvanic",
+        "lesson.electrochemistry.claim.driven",
+        "lesson.electrochemistry.claim.jobs"
+      ],
+      "question": {
+        "id": "lesson.electrochemistry.sign_when_driven",
+        "prompt": "In a cell that is driven by an outside supply, what is the sign of the anode, and why?",
+        "options": {
+          "a": "Negative, because oxidation leaves its electrons there",
+          "b": "Positive, because the supply draws electrons out of it",
+          "c": "Positive, because positive ions collect on its surface",
+          "d": "Negative, because the supply pushes electrons into it"
+        },
+        "key": "b",
+        "hint": "Oxidation means giving up electrons. Which electrode does the pump take electrons from?",
+        "replies": {
+          "a": "Not quite. That is how it goes in a cell that runs by itself. Here there is a pump. What does it do with the electrons?",
+          "b": "Yes. Oxidation happens where electrons are taken away, and the supply takes them from the electrode joined to its positive terminal. So the anode is positive here. In a galvanic cell it was negative. The job stayed the same.",
+          "c": "Not quite. Think about which ions could lose electrons, and what the sign on an electrode says about its electrons. Who sets that sign here?",
+          "d": "Not quite. The supply does that to one of the two electrodes. Which job needs electrons delivered: oxidation or reduction?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Read a cell from its clues",
+      "teach": [
+        "Now put it together in two steps. First find the job: an electrode that loses metal is the anode, and one that gains metal is the cathode.",
+        "Then find the driver. If the cell powers something, it is galvanic. If something powers the cell, it is electrolytic. Only then give the sign."
+      ],
+      "claims": [
+        "lesson.electrochemistry.claim.jobs",
+        "lesson.electrochemistry.claim.galvanic",
+        "lesson.electrochemistry.claim.driven",
+        "lesson.electrochemistry.claim.metal"
+      ],
+      "question": {
+        "id": "lesson.electrochemistry.which_are_negative",
+        "scenario": "Two cells each have two metal strips that dip into solutions of their own ions. All that happens at the strips is that metal dissolves or settles. Cell 1 lights a small lamp. Cell 2 is driven by a power supply. The strips are weighed before and after.",
+        "table": {
+          "columns": [
+            "Cell",
+            "Strip",
+            "Change in mass"
+          ],
+          "rows": [
+            [
+              "1",
+              "P",
+              "Loses 0.33 g"
+            ],
+            [
+              "1",
+              "Q",
+              "Gains 0.32 g"
+            ],
+            [
+              "2",
+              "R",
+              "Gains 0.22 g"
+            ],
+            [
+              "2",
+              "S",
+              "Loses 0.11 g"
+            ]
+          ]
+        },
+        "prompt": "Which two strips are at the negative end of their cell?",
+        "options": {
+          "a": "P and S",
+          "b": "Q and R",
+          "c": "P and R",
+          "d": "Q and S"
+        },
+        "key": "c",
+        "hint": "For each cell, find the anode first. Then ask who drives the cell.",
+        "replies": {
+          "a": "Not quite. Both of these lose metal, so both are anodes. But does an anode have the same sign in both of these cells?",
+          "b": "Not quite. Both of these gain metal, so both are cathodes. But does a cathode have the same sign in both of these cells?",
+          "c": "Yes. P is the anode of a cell that runs by itself, so oxidation feeds electrons into it. R is the cathode of a driven cell, so the supply pushes electrons into it. They have different jobs and the same sign.",
+          "d": "Not quite. One of these gains metal and the other loses it. For each one, ask which way electrons move through the wire: toward the strip or away from it? And what makes them move?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Oxidation happens at the anode and reduction at the cathode, in every cell.",
+    "Metal that dissolves marks the anode. Metal that builds up marks the cathode.",
+    "At standard conditions, a cell that runs by itself has the higher E° at its cathode. Standard voltage = E°(cathode) − E°(anode).",
+    "Galvanic: oxidation feeds electrons into the anode, so it is negative.",
+    "Electrolytic: the supply draws electrons from the anode, so it is positive."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.electrochemistry.claim.jobs",
+        "lesson.electrochemistry.claim.galvanic"
+      ],
+      "question": {
+        "id": "lesson.electrochemistry.sugar_sensor",
+        "prompt": "A small sensor makes its own current from sugar. At electrode 1, glucose loses electrons. At electrode 2, oxygen gains electrons. No battery is attached. Which way do electrons go through the wire, and which electrode is negative?",
+        "options": {
+          "a": "From electrode 2 to electrode 1, and electrode 1 is negative",
+          "b": "From electrode 1 to electrode 2, and electrode 2 is negative",
+          "c": "From electrode 2 to electrode 1, and electrode 2 is negative",
+          "d": "From electrode 1 to electrode 2, and electrode 1 is negative"
+        },
+        "key": "d",
+        "hint": "Where are electrons set free, and where are they used up? Does anything outside drive this cell?",
+        "replies": {
+          "a": "Not quite. Electrons are set free at one electrode and used up at the other. At which one are they set free, and where do they go from there?",
+          "b": "Not quite. Think about what electrons do to the electrode where they are set free. In a cell that runs by itself, which end do they leave from?",
+          "c": "Not quite. This would fit if oxygen gave up the electrons. Read again what happens at each electrode.",
+          "d": "Yes. Glucose is oxidized at electrode 1, so that is the anode. The sensor runs by itself, so its anode is negative, and electrons flow from there through the wire to the oxygen. No metal dissolves, but the same rules hold."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.electrochemistry.claim.driven",
+        "lesson.electrochemistry.claim.jobs",
+        "lesson.electrochemistry.claim.metal"
+      ],
+      "question": {
+        "id": "lesson.electrochemistry.leads_the_wrong_way",
+        "scenario": "Someone wants to coat a silver ring with copper. The ring and a copper bar hang in a solution of Cu²⁺ ions. By mistake, the ring is joined to the supply's positive terminal and the bar to its negative terminal. The supply is strong enough to drive the cell, and only the two metals and their ions react.",
+        "prompt": "What happens at first, when the supply is switched on?",
+        "options": {
+          "a": "Copper settles on the ring, only more slowly than planned",
+          "b": "The ring loses silver, and copper settles on the copper bar",
+          "c": "Copper settles on the ring, and the copper bar loses metal",
+          "d": "Nothing, because current can't flow when leads are swapped"
+        },
+        "key": "b",
+        "hint": "Start at the ring. Does the supply bring electrons to it or take them away?",
+        "replies": {
+          "a": "Not quite. The planned result needs copper ions to gain electrons at the ring. Which way does the supply move electrons at the ring now?",
+          "b": "Yes. The supply draws electrons out of the ring, so the ring is the anode, and silver atoms leave it as ions. At the bar, electrons are pushed in, and the copper ions around it take them. To coat the ring, it has to be the cathode, at the negative terminal.",
+          "c": "Not quite. That was the plan. But the leads are swapped. What does the positive terminal do with the electrons of whatever is joined to it?",
+          "d": "Not quite. The supply can push electrons either way around. Which electrode gives them up now?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4c.oxidation_electrode",
+    "4c.electrode_signs",
+    "4c.electron_flow_direction",
+    "4c.nonspontaneous_cell",
+    "4c.salt_bridge_job"
+  ]
+}

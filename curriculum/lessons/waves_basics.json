@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.waves_basics",
+  "category": "4A",
+  "topic": "waves_basics",
+  "title": "Who sets the speed of a wave?",
+  "minutes": 9,
+  "goal": "Say what sets a wave's speed, its frequency and its wavelength, and tell the wave's motion from the motion of the rope or air.",
+  "mix_up": "Thinking that shaking harder or faster makes a wave travel faster, and mixing up the wave's speed with the speed of the stuff it passes through.",
+  "conventions": [
+    "The waves here are small waves on a rope or string, and sound in open air. Their speed hardly depends on how often the source swings. For ripples on water it can."
+  ],
+  "sources": [
+    {
+      "id": "os_phys_16_9",
+      "title": "College Physics 2e, 16.9 Waves",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-9-waves"
+    },
+    {
+      "id": "os_phys_16_5",
+      "title": "College Physics 2e, 16.5 Energy and the Simple Harmonic Oscillator",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-5-energy-and-the-simple-harmonic-oscillator"
+    },
+    {
+      "id": "os_phys_17_2",
+      "title": "College Physics 2e, 17.2 Speed of Sound, Frequency, and Wavelength",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength"
+    },
+    {
+      "id": "os_phys_16_10",
+      "title": "College Physics 2e, 16.10 Superposition and Interference",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-10-superposition-and-interference"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.waves_basics.claim.disturbance",
+      "text": "A wave is a disturbance that travels. The material it passes through moves about its own place and isn't carried along with the wave.",
+      "sources": [
+        "os_phys_16_9"
+      ]
+    },
+    {
+      "id": "lesson.waves_basics.claim.amplitude",
+      "text": "The amplitude of a wave is the size of the disturbance. It doesn't affect how fast the wave travels.",
+      "sources": [
+        "os_phys_16_9"
+      ]
+    },
+    {
+      "id": "lesson.waves_basics.claim.material_speed",
+      "text": "For something that swings back and forth in simple harmonic motion, a larger amplitude at the same frequency means a higher top speed.",
+      "sources": [
+        "os_phys_16_5"
+      ]
+    },
+    {
+      "id": "lesson.waves_basics.claim.equation",
+      "text": "Wave speed = frequency × wavelength, for every kind of wave.",
+      "sources": [
+        "os_phys_16_9"
+      ]
+    },
+    {
+      "id": "lesson.waves_basics.claim.medium",
+      "text": "The material sets the wave speed. A tighter string carries waves faster. The speed of sound in open air rises with temperature and hardly depends on frequency.",
+      "sources": [
+        "os_phys_17_2",
+        "os_phys_16_10"
+      ]
+    },
+    {
+      "id": "lesson.waves_basics.claim.source",
+      "text": "The source sets the frequency of its waves, which is how many of them go by each second.",
+      "sources": [
+        "os_phys_17_2"
+      ]
+    },
+    {
+      "id": "lesson.waves_basics.claim.standing",
+      "text": "On a string fixed at both ends, the ends can't move. The longest wavelength that fits is twice the length of the string, and it gives the lowest frequency.",
+      "sources": [
+        "os_phys_16_10"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two speeds, not one",
+      "teach": [
+        "Shake one end of a long rope up and down, and a wave runs along it. Two things move here. The wave travels along the rope. Each bit of rope just goes up and down about its own place.",
+        "So there are two speeds. The wave's speed is set by the rope, because each bit has to pull the next one into motion. A bit's own speed depends on how far it must go in each swing, and how often."
+      ],
+      "claims": [
+        "lesson.waves_basics.claim.disturbance",
+        "lesson.waves_basics.claim.amplitude",
+        "lesson.waves_basics.claim.material_speed"
+      ],
+      "question": {
+        "id": "lesson.waves_basics.bigger_shakes",
+        "prompt": "You shake a long rope up and down, making small waves. Then you make each swing twice as high, still small, and keep the same number of swings per second. What changes?",
+        "options": {
+          "a": "The wave travels faster, and each bit of rope moves as before",
+          "b": "The wave travels as before, and each bit of rope moves faster",
+          "c": "The wave travels faster, and each bit of rope moves faster too",
+          "d": "Neither changes, because you swing the rope just as often"
+        },
+        "key": "b",
+        "hint": "Ask two separate questions. Is the rope any different? How far does one bit have to move in each swing?",
+        "replies": {
+          "a": "Not quite. Take the two speeds one at a time. What sets the speed of the wave? And how far does a bit of rope go now in each swing?",
+          "b": "Yes. Each bit now covers twice the distance in the same time, so it moves faster. But the rope itself is the same, and it hands the motion on just as quickly. The wave arrives no sooner.",
+          "c": "Not quite. This gives both speeds the same cause. But they depend on different things. What sets each one, and did it change?",
+          "d": "Not quite. The frequency is the same, that's true. But look at one bit of rope. How far does it move in one swing, compared with before?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Wavelength takes what is left",
+      "teach": [
+        "The source sets the frequency: one swing of your hand makes one wave. The material sets the speed. Warm air, for example, carries sound faster than cold air. The wavelength then follows from the two: it is how far one wave gets before the next one starts. Speed = frequency × wavelength.",
+        "So neither of them sets the wavelength directly. It takes whatever the other two leave."
+      ],
+      "worked_example": [
+        "A drill hums steadily at 200 Hz, which is 200 waves a second. Sound travels through the air around it at 340 m/s. What is the wavelength?",
+        "In one second, the first wave gets 340 m away.",
+        "In that second, 200 waves start.",
+        "So each wave takes up 340 ÷ 200 = 1.7 m.",
+        "The drill set the 200 and the air set the 340. The 1.7 m followed."
+      ],
+      "claims": [
+        "lesson.waves_basics.claim.equation",
+        "lesson.waves_basics.claim.medium",
+        "lesson.waves_basics.claim.source"
+      ],
+      "question": {
+        "id": "lesson.waves_basics.waves_on_the_line",
+        "prompt": "A hand shakes one end of a 12 m rope 2.5 times a second. Waves travel along the rope at 5.0 m/s. How many wavelengths fit along the rope?",
+        "options": {
+          "a": "2",
+          "b": "2.4",
+          "c": "6",
+          "d": "30"
+        },
+        "key": "c",
+        "hint": "Find the length of one wave first. Then compare it with the rope.",
+        "replies": {
+          "a": "Not quite. This is the length of one wave in meters, 5.0 ÷ 2.5. You are one step away. How many of those fit along 12 m?",
+          "b": "Not quite. This is 12 ÷ 5.0, the time in seconds that a wave takes to reach the far end. How many waves start in that time?",
+          "c": "Yes. Each wave gets 5.0 ÷ 2.5 = 2.0 m before the next one starts, and 12 ÷ 2.0 = 6. Or count by time: a wave needs 2.4 s to cross, and in that time the hand starts 2.5 × 2.4 = 6 waves.",
+          "d": "Not quite. This multiplies the length by the frequency. How far apart are two neighboring waves? Find that first."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Find out what was changed",
+      "teach": [
+        "Now work backward. If someone gives you a frequency and a wavelength, multiply them to get the speed. Then ask who changed what.",
+        "On one and the same rope, the speed tells you who made the change. Same speed: only the source changed, in how often or how far it moves. New speed: something happened to the rope. A tighter rope carries waves faster, because each bit pulls harder on the next."
+      ],
+      "claims": [
+        "lesson.waves_basics.claim.equation",
+        "lesson.waves_basics.claim.medium"
+      ],
+      "question": {
+        "id": "lesson.waves_basics.who_touched_the_rope",
+        "scenario": "Someone shakes the end of the same long rope each time, and a camera records the waves. There are four trials, in this order.",
+        "table": {
+          "columns": [
+            "Trial",
+            "Swings per second",
+            "Wavelength",
+            "Height of the waves"
+          ],
+          "rows": [
+            [
+              "1",
+              "3.0",
+              "2.0 m",
+              "4 cm"
+            ],
+            [
+              "2",
+              "5.0",
+              "1.2 m",
+              "4 cm"
+            ],
+            [
+              "3",
+              "5.0",
+              "1.2 m",
+              "8 cm"
+            ],
+            [
+              "4",
+              "4.0",
+              "2.0 m",
+              "4 cm"
+            ]
+          ]
+        },
+        "prompt": "Between two of these trials, someone pulled the rope tighter. Which trial was the first one with the tighter rope?",
+        "options": {
+          "a": "Trial 2, when the waves got closer together",
+          "b": "Trial 3, when the waves got taller",
+          "c": "Trial 4, when the waves got longer again",
+          "d": "None of them, because the speed stayed the same"
+        },
+        "key": "c",
+        "hint": "Work out one more column: the speed of the waves in each trial.",
+        "replies": {
+          "a": "Not quite. They are closer together, but the hand also moved more often. Did the speed of the waves change?",
+          "b": "Not quite. The height is what the hand does. Does the height of a wave tell you anything about its speed?",
+          "c": "Yes. Frequency × wavelength gives 6.0 m/s in trials 1, 2 and 3, and 8.0 m/s in trial 4. The hand can change how often and how high the rope swings, but a new speed means that the rope itself changed.",
+          "d": "Not quite. Check it: multiply frequency and wavelength in every row."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "When the length is fixed",
+      "teach": [
+        "Sometimes the source doesn't choose the frequency. Pluck a string whose two ends are held still, and waves run back and forth along it and add up to a standing wave. Only waves that fit can last, because the ends can't move. The longest one that fits is twice as long as the string.",
+        "So here the length sets the wavelength, and the material still sets the speed. This time the frequency takes what is left: speed ÷ wavelength."
+      ],
+      "claims": [
+        "lesson.waves_basics.claim.standing",
+        "lesson.waves_basics.claim.medium",
+        "lesson.waves_basics.claim.equation"
+      ],
+      "question": {
+        "id": "lesson.waves_basics.harp_string_tightened",
+        "prompt": "A harp string is tightened, and waves now travel along it 1.2 times as fast. Its length between the fixed ends is the same. What happens to the standing wave of its lowest note, on the string?",
+        "options": {
+          "a": "The wavelength is the same, and the frequency is 1.2 times as high",
+          "b": "The wavelength is 1.2 times as long, and the frequency is the same",
+          "c": "Both the wavelength and the frequency are 1.2 times as large",
+          "d": "The wavelength is shorter by a factor of 1.2, and the frequency is the same"
+        },
+        "key": "a",
+        "hint": "Which quantity can't change, because of the two fixed ends? Then see which one is left.",
+        "replies": {
+          "a": "Yes. The lowest note's wave is still twice the length of the string, so the wavelength on the string can't change. The same wavelength at a higher speed means more swings per second, and a higher note.",
+          "b": "Not quite. That happens when a source fixes the frequency, as your hand does with a rope. What is fixed here?",
+          "c": "Not quite. Multiply those two: how much faster would the waves have to be? Then ask what sets the wavelength on this string.",
+          "d": "Not quite. Check this with speed = frequency × wavelength. Would the waves be faster or slower? And what decides which waves fit?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "The wave travels. The material only moves about its own place.",
+    "The material sets the speed. Shaking harder or more often doesn't change it.",
+    "If a source sets the frequency, the wavelength follows: speed ÷ frequency.",
+    "If fixed ends set the wavelength, the frequency follows: speed ÷ wavelength.",
+    "To see what changed, work out the speed first."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.waves_basics.claim.disturbance"
+      ],
+      "question": {
+        "id": "lesson.waves_basics.bead_on_a_slope",
+        "scenario": "A photo shows a wave on a level rope. The wave travels to the right. A bead is fixed to the rope halfway between a crest, on its left, and the next trough, on its right.",
+        "prompt": "Which way is the bead moving at the moment of the photo?",
+        "options": {
+          "a": "To the right, along with the wave",
+          "b": "It isn't moving, because it is at middle height",
+          "c": "Down, because the rope slopes down to the right",
+          "d": "Up, because the crest on its left is on its way"
+        },
+        "key": "d",
+        "hint": "Picture the same rope a moment later, with the whole shape moved a little to the right. What is the height at the bead?",
+        "replies": {
+          "a": "Not quite. The wave is moving to the right. Is the rope, or a bead fixed to it, carried along with it?",
+          "b": "Not quite. Middle height is where a swinging thing passes its resting place. Is that where it stops, or where it moves fastest?",
+          "c": "Not quite. The slope shows the shape of the rope at one moment, not a hill to slide down. Shift the whole shape slightly to the right. How high is the rope at the bead now?",
+          "d": "Yes. Slide the whole wave slightly to the right, and keep the bead at its own place along the rope. The crest gets closer, so the rope there is higher. The bead is moving straight up."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.waves_basics.claim.medium",
+        "lesson.waves_basics.claim.amplitude",
+        "lesson.waves_basics.claim.source"
+      ],
+      "question": {
+        "id": "lesson.waves_basics.drum_across_a_valley",
+        "prompt": "A drum is played on one side of a valley, and people listen on the other side. The air is still. Which change would make each beat reach them sooner?",
+        "options": {
+          "a": "Hitting the drum harder, so that the sound is louder",
+          "b": "Playing when the air is warmer, with the same drum",
+          "c": "Using a smaller drum, so that the sound is higher",
+          "d": "Hitting the drum more often, so that beats come faster"
+        },
+        "key": "b",
+        "hint": "The distance is fixed. So what would have to change for a sound to arrive sooner, and who sets that?",
+        "replies": {
+          "a": "Not quite. A louder sound has a larger amplitude. Does that change how fast it crosses the valley?",
+          "b": "Yes. Sound crosses warm air faster than cold air. The drum has no say in that: once the sound is on its way, only the air decides how fast it goes. A louder or higher sound crosses at practically the same speed.",
+          "c": "Not quite. A higher sound has a higher frequency. That is set by the drum. What sets the speed on the way?",
+          "d": "Not quite. The beats then follow each other more closely. But how long does any one of them take to cross?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4a.wave_speed_equation",
+    "4a.transverse_vs_longitudinal",
+    "4a.standing_wave_node"
+  ]
+}
