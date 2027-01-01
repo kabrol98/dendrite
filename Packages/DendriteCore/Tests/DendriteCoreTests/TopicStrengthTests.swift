@@ -13,6 +13,7 @@ import Testing
         var curriculum = Curriculum()
         var mistakes = MistakeLog()
         var dismissed: [String: LocalDay] = [:]
+        var discussed = Discussions()
         /// Otherwise a card is in the reviews only once it is added.
         var cardsAreCore = true
 
@@ -46,8 +47,8 @@ import Testing
             ] as [String: Any])
             let library = try CardLibrary(syllabus: syllabusJSON(), cardFiles: [file])
             return TopicStrengths(
-                syllabus: library.syllabus, curriculum: curriculum, history: StudyHistory(observations), bank: QuestionBank(bank),
-                cards: CardSchedule(cards: RecallCards(library: library), record: facts), mistakes: mistakes, dismissed: dismissed)
+                syllabus: library.syllabus, curriculum: curriculum, history: StudyHistory(observations), bank: QuestionBank(bank, discussed: discussed),
+                cards: CardSchedule(cards: RecallCards(library: library), record: facts), mistakes: mistakes, dismissed: dismissed, discussed: discussed)
         }
         func enzymes() throws -> TopicStrengths.Standing { try #require(strengths().standings.first { $0.id == "enzymes" }) }
     }

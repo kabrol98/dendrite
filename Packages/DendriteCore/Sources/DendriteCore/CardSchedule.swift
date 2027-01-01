@@ -93,6 +93,7 @@ public struct CardSchedule: Sendable {
     public let cards: RecallCards
     /// Answers to fact cards, and the student's marks.
     public let record: FactRecord
+    private let discussed: Discussions
     /// Every answer to any card, in the order given.
     public let answers: [FactReview]
     /// Reviews of every kind of card, since they are practiced in one round.
@@ -105,8 +106,8 @@ public struct CardSchedule: Sendable {
     /// Answers to a card that was not due, new or waiting for a retry, by position in `answers`.
     private let extraPractice: Set<Int>
 
-    public init(cards: RecallCards, record: FactRecord = FactRecord(), history: StudyHistory = StudyHistory([])) {
-        (self.cards, self.record) = (cards, record)
+    public init(cards: RecallCards, record: FactRecord = FactRecord(), history: StudyHistory = StudyHistory([]), discussed: Discussions = Discussions()) {
+        (self.cards, self.record, self.discussed) = (cards, record, discussed)
         answers = Self.joined(history.cardAnswers, record.reviews)
         let reviews = answers.map(\.review)
         queue = ReviewQueue(reviews: reviews)
@@ -327,7 +328,9 @@ public struct CardSchedule: Sendable {
     public func answeredRight(where counts: (StudyMoment) -> Bool) -> Set<String> {
         var (last, right) = ([String: StudyMoment](), Set<String>())
         for answer in answers {
-            let isFresh = last[answer.cardID].map { TopicStrengths.isLaterDay(answer.moment, than: $0) } ?? true
+            let isFresh = [last[answer.cardID], discussed.last(answer.cardID, upTo: answer.moment)].allSatisfy { seen in
+                seen.map { TopicStrengths.isLaterDay(answer.moment, than: $0) } ?? true
+            }
             last[answer.cardID] = answer.moment
             if isFresh, case .typed(_, isRight: true) = answer.response, counts(answer.moment) { right.insert(answer.cardID) }
         }
