@@ -92,6 +92,11 @@
       "id": "os_ap_16_4",
       "title": "Anatomy and Physiology 2e, 16.4 The Sensory and Motor Exams",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-4-the-sensory-and-motor-exams"
+    },
+    {
+      "id": "os_psy_7_1",
+      "title": "Psychology 2e, 7.1 What Is Cognition?",
+      "url": "https://openstax.org/books/psychology-2e/pages/7-1-what-is-cognition"
     }
   ],
   "questions": [
@@ -320,13 +325,13 @@
       "prompt": "A headset shows pilots a small symbol that stays at exactly the same spot on the retina, and it soon fades from view. Engineers find two cures. One lets the symbol slide a little as the eyes make their tiny natural movements. The other makes the symbol tremble slightly, at the same brightness. Why do both cures work?",
       "options": {
         "a": "Both send more light into the eye than a still symbol does",
-        "b": "Both keep the light on each receptor changing over time",
+        "b": "Both keep changing the light on receptors at the symbol's edges",
         "c": "Both rest the eye muscles, so the lens stays in focus",
         "d": "Both move the symbol out of the eye's blind spot"
       },
       "key": "b",
-      "hint": "Before the cure, what does each receptor under the symbol get from one second to the next?",
-      "explanation": "A pattern that never moves on the retina gives each receptor the same light without a break, and the response to it dies down. This is adaptation. Both cures slide the symbol's edges back and forth across receptors, so their light keeps changing and the response is refreshed. The brightness is the same as before, so extra light can't be the reason.",
+      "hint": "Before the cure, what does the retina get from one second to the next?",
+      "explanation": "A pattern that never moves on the retina gives each receptor the same light without a break, and the response to it dies down. This is adaptation. Both cures slide the symbol's edges back and forth. Receptors there go from light to dark and back, and this keeps the symbol visible. The brightness is the same as before, so extra light can't be the reason.",
       "sources": [
         "os_psy_5_1",
         "os_bio_36_5"
@@ -563,7 +568,7 @@
       },
       "key": "a",
       "hint": "Which kind of cell does the star's image reach in each place? What does a bright sky do to each kind?",
-      "explanation": "Looking straight at the star puts its image on the fovea, which is packed with cones. At 10° the image reaches many rods, which respond to much dimmer light. In bright light the rods' pigment is used up and they stop being useful, so the side loses its advantage. The blind spot is a tempting answer, but it lies to the side of the fovea, not at the center.",
+      "explanation": "Looking straight at the star puts its image on the fovea, whose center has only cones. At 10° the image reaches many rods, which respond to much dimmer light. A bright sky already drives the rods as far as they can respond, so a faint star adds almost nothing, and the side loses its advantage. The blind spot is a tempting answer, but it lies to the side of the fovea, not at the center.",
       "sources": [
         "os_bio_36_5",
         "os_ap_14_1"
@@ -1660,21 +1665,22 @@
       ]
     },
     {
-      "id": "6a.q.asked_to_sniff",
+      "id": "6a.q.parcel_on_the_way_home",
       "topic": "attention",
-      "subtopic": "Inattention and adaptation",
-      "prompt": "Lena smelled burnt toast when she walked into a kitchen an hour ago. The smell is still just as strong. Omar came in two minutes ago, staring at his phone. Neither of them notices it now. Each is asked to sniff the air. Lena smells nothing, and Omar smells it at once. What had kept each of them from noticing?",
+      "subtopic": "Effort and practice",
+      "prompt": "Priya has driven home from work the same way for years. This week she has to turn off early to collect a parcel. On which drive is she most likely to miss the turn and go straight home?",
       "options": {
-        "a": "Adaptation for Lena, and lack of attention for Omar",
-        "b": "Adaptation in both of them",
-        "c": "Lack of attention for Lena, and adaptation for Omar",
-        "d": "Lack of attention in both of them"
+        "a": "One on a clear, quiet road, while she plans a speech",
+        "b": "One in thick fog, when she checks every street sign",
+        "c": "One on which she says \"parcel\" aloud at each crossing",
+        "d": "One on a detour through streets she has never seen"
       },
       "key": "a",
-      "hint": "Being asked to sniff turns a person's attention to the smell. Whom does that help, and whom doesn't it help?",
-      "explanation": "The request turns both people's attention to the air. Omar then smells the toast at once, so his nose was working and only his attention was elsewhere. Lena could smell it an hour ago and can't now, though it is just as strong and she is attending to it. She has adapted to it. Both had failed to notice the smell, but turning attention to it can undo only one of the two causes.",
+      "hint": "The drive home runs almost by itself. What does she need in order to break the pattern, and when is it in short supply?",
+      "explanation": "After years of practice, the usual drive needs little attention. Leaving it for a new turn does need attention, at the right moment. Planning a speech uses that attention, so the old route simply runs on. Fog and unknown streets seem riskier, but they make her attend to where she is going. Saying \"parcel\" keeps the new plan in mind.",
       "sources": [
-        "os_psy_5_1"
+        "os_psy_8_1",
+        "os_psy_7_1"
       ]
     },
     {

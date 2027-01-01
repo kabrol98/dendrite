@@ -1714,7 +1714,7 @@
       },
       "key": "a",
       "hint": "The thiol has to replace something on the C=O carbon. What would it have to push off before ATP reacts, and what after?",
-      "explanation": "Without ATP, the thiol would have to push off an oxygen that carries a full negative charge and leaves very poorly. Once AMP is attached, it can leave as a stable phosphate ion, and the C=O carbon is easier to attack. So ATP helps by joining the acid for a moment. Splitting ATP nearby would only release heat. A proton would make the thiol a weaker attacker, not a stronger one.",
+      "explanation": "Without ATP, the thiol would have to push off an oxygen that carries a full negative charge and leaves very poorly. Once AMP is attached, the whole AMP can leave in one piece, and its phosphate group spreads the negative charge over several oxygens. So ATP helps by reacting with the acid itself. Splitting ATP separately would leave the acid just as unreactive. A proton would make the thiol a weaker attacker, not a stronger one.",
       "sources": [
         "os_org_21_3"
       ]
@@ -3279,13 +3279,13 @@
       "prompt": "Part of a protein holds CH₃CONH₂ by accepting one hydrogen bond from it. CH₃CONHCH₃ is held the same way. CH₃CON(CH₃)₂ fits into the same space but isn't held. What has the last amide lost?",
       "options": {
         "a": "A positive charge on its nitrogen at neutral pH",
-        "b": "A hydrogen on nitrogen that it can give away in a hydrogen bond",
+        "b": "An N–H group that can donate a hydrogen bond",
         "c": "A nitrogen that is bonded to the C=O carbon",
         "d": "A C=O oxygen that can accept a hydrogen bond"
       },
       "key": "b",
       "hint": "In this pair, the protein accepts. What must the amide bring, and how much of it does each molecule have?",
-      "explanation": "The protein accepts the hydrogen bond, so the amide must supply a hydrogen on its nitrogen. The three amides have two, one and no such hydrogens. One is enough, which is why the second amide still binds. The last one can still accept a hydrogen bond at its C=O oxygen, but that is the wrong role here. All three are uncharged amides.",
+      "explanation": "The protein accepts the hydrogen bond, so the amide must donate it, and that takes a hydrogen on its nitrogen. The three amides have two, one and no such hydrogens. One is enough, which is why the second amide still binds. The last one can still accept a hydrogen bond at its C=O oxygen, but that is the wrong role here. All three are uncharged amides.",
       "sources": [
         "os_org_2_12"
       ]
