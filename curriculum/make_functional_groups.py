@@ -65,7 +65,7 @@ QUERIES = {group: Chem.MolFromSmarts(smarts) for group, smarts in PATTERNS.items
 DEGREES = {
     "primary alcohol": "[CX4;H2,H3][OX2H]", "secondary alcohol": "[CX4;H1]([#6])([#6])[OX2H]", "tertiary alcohol": "[CX4;H0]([#6])([#6])([#6])[OX2H]",
     "primary amine": "[NX3H2;!$(NC=O)]", "secondary amine": "[NX3H1;!$(NC=O)]", "tertiary amine": "[NX3H0;!$(NC=O)]",
-    "primary amide": "[NX3H2]C=O", "secondary amide": "[NX3H1;!R]C=O", "tertiary amide": "[NX3H0]C=O",
+    "primary amide": "[NX3H2]C=O", "secondary amide": "[NX3H1;!R]C=O", "tertiary amide": "[NX3H0;!R]C=O",
 }
 # A group that lies wholly inside one of these is part of it, such as the C=C of an enol.
 WITHIN = {
