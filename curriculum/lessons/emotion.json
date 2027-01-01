@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.emotion",
+  "category": "6C",
+  "topic": "emotion",
+  "title": "Where does the thinking come in?",
+  "minutes": 8,
+  "goal": "Tell four theories of emotion apart by asking what each one puts first: the body, the thought or the feeling.",
+  "mix_up": "Mixing up the Schachter-Singer and Lazarus theories. Both involve thinking, but at different points.",
+  "conventions": [
+    "Labeling arousal is sometimes called a kind of appraisal too. Here “appraisal” means judging what the event itself means. The theory of Lazarus is also called cognitive-mediational theory."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_10_4",
+      "title": "Psychology 2e, 10.4 Emotion",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-4-emotion"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.emotion.claim.parts",
+      "text": "An emotion includes body arousal, a judgment about the situation and a feeling.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "lesson.emotion.claim.james_lange",
+      "text": "James-Lange: the body reacts first, and the feeling follows from that reaction. Each emotion has its own body pattern.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "lesson.emotion.claim.cannon_bard",
+      "text": "Cannon-Bard: arousal and feeling occur at the same time, and neither causes the other.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "lesson.emotion.claim.schachter",
+      "text": "Schachter-Singer: arousal comes first and is much alike across emotions. The person then labels it from the situation, and the label decides the feeling.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "lesson.emotion.claim.lazarus",
+      "text": "Lazarus: a judgment about what the event means comes first, often without awareness, and the emotional response depends on it.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "lesson.emotion.claim.debate",
+      "text": "The order of these parts is still debated.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two theories without a thought",
+      "teach": [
+        "An emotion has several parts. The body is aroused: the heart speeds up and the palms sweat. There is a feeling, such as fear. And there is often a thought about what is going on. The theories disagree about how these fit together.",
+        "James-Lange says that the body reacts first, in a different pattern for each emotion, and the feeling comes from sensing that pattern. Cannon-Bard says that arousal and feeling happen at the same time, and neither one causes the other."
+      ],
+      "claims": [
+        "lesson.emotion.claim.parts",
+        "lesson.emotion.claim.james_lange",
+        "lesson.emotion.claim.cannon_bard"
+      ],
+      "question": {
+        "id": "lesson.emotion.body_signals_blocked",
+        "prompt": "Imagine a harmless drug that keeps people from sensing anything their own body does, though the body still reacts. They watch a scary film. What does each theory predict?",
+        "options": {
+          "a": "James-Lange: weaker fear. Cannon-Bard: the usual fear.",
+          "b": "James-Lange: the usual fear. Cannon-Bard: weaker fear.",
+          "c": "Both: weaker fear, because the body’s reaction goes unnoticed.",
+          "d": "Both: the usual fear, because the body still reacts."
+        },
+        "key": "a",
+        "hint": "In which theory does the feeling depend on sensing the body?",
+        "replies": {
+          "a": "Yes. In James-Lange, the feeling comes from sensing the body, so blocking that should weaken it. In Cannon-Bard, the feeling doesn't depend on the body's reaction, so it should be unchanged.",
+          "b": "Not quite. Take James-Lange first. If the feeling comes from sensing the body, what happens when nothing can be sensed?",
+          "c": "Not quite. That fits one of them. But one theory says that feeling and arousal run side by side. Would blocking one change the other?",
+          "d": "Not quite. The body does react. But in one theory, is a reaction enough if the person can't sense it?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Schachter-Singer: first arousal, then a label",
+      "teach": [
+        "Schachter and Singer thought that arousal is much the same from one emotion to the next. A pounding heart could be fear, anger or delight. So arousal alone can't tell you what you feel.",
+        "In their theory, you become aroused, and then you look for the reason. What you find in the situation becomes the label, and the label makes the feeling. The thought comes after the arousal, and it is about the arousal: “Why is my heart pounding?”"
+      ],
+      "claims": [
+        "lesson.emotion.claim.schachter"
+      ],
+      "question": {
+        "id": "lesson.emotion.behind_the_curtain",
+        "prompt": "Two friends wait behind a curtain to sing on stage. Their bodies are equally aroused. One is thrilled, and the other is frightened. How would Schachter and Singer explain this?",
+        "options": {
+          "a": "Each friend’s body showed a different pattern of arousal",
+          "b": "Each friend gave the same arousal a different label",
+          "c": "Each friend’s feeling arose without any link to arousal",
+          "d": "Each friend felt the emotion first and then became aroused"
+        },
+        "key": "b",
+        "hint": "In this theory, what do the two friends share? So where must the difference come from?",
+        "replies": {
+          "a": "Not quite. That is closer to James-Lange, where each emotion has its own pattern. What did Schachter and Singer think about arousal in different emotions?",
+          "b": "Yes. The arousal is alike, so it can't be the difference. One friend reads it as excitement, and the other reads it as danger.",
+          "c": "Not quite. That sounds like Cannon-Bard, where the two run side by side. In this theory, does arousal matter to the feeling?",
+          "d": "Not quite. Check the order. In this theory, what gets the process started?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Lazarus: first a judgment",
+      "teach": [
+        "Lazarus also gave thinking a big part, but he put it earlier. In his theory, you first judge what the event means for you. This is called appraisal. It can be instant, and you may not notice it. The emotional response, including what the body does, depends on that judgment.",
+        "So the thought is about the event, “Is this good or bad for me?”, and not about a pounding heart."
+      ],
+      "worked_example": [
+        "A letter arrives from a court. Follow it through each theory.",
+        "James-Lange: the stomach tightens. Sensing that is the fear.",
+        "Cannon-Bard: the stomach tightens and fear appears, both at once.",
+        "Schachter-Singer: the stomach tightens. “Why? That letter scares me.” The label, fear, makes the feeling.",
+        "Lazarus: “This could be bad for me.” Then the fear and the tight stomach follow."
+      ],
+      "claims": [
+        "lesson.emotion.claim.lazarus",
+        "lesson.emotion.claim.schachter"
+      ],
+      "question": {
+        "id": "lesson.emotion.we_need_to_talk",
+        "prompt": "Two people get the same message: “We need to talk.” One person’s heart races, and the other stays calm. Which theory most directly explains why even their bodies reacted differently?",
+        "options": {
+          "a": "James-Lange, because each body decides which feeling follows",
+          "b": "Cannon-Bard, because the body and the feeling react together",
+          "c": "Lazarus, because each judged what the message meant for them",
+          "d": "Schachter-Singer, because each labeled a racing heart differently"
+        },
+        "key": "c",
+        "hint": "The difference is already there in the body. Which theory has something that comes before the body’s reaction?",
+        "replies": {
+          "a": "Not quite. That would explain why their feelings differ once their bodies do. But what made the bodies differ in the first place?",
+          "b": "Not quite. That says when things happen, but not why one person reacted and the other didn't. What could come before both?",
+          "c": "Yes. One may have read the message as a threat, and the other as ordinary. In this theory, that judgment comes first, so it can shape the body's reaction too.",
+          "d": "Not quite. Only one of them has a racing heart to label. Which theory puts the thought before the arousal?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "A test that separates them",
+      "teach": [
+        "To tell these theories apart, researchers can change one part and watch the others. For example, change what people believe about an event before it happens. If thoughts come in only after arousal, then the first burst of arousal shouldn't depend on that belief.",
+        "No single study settles the question. Psychologists still debate the order, and it may not be the same every time."
+      ],
+      "claims": [
+        "lesson.emotion.claim.lazarus",
+        "lesson.emotion.claim.schachter",
+        "lesson.emotion.claim.debate"
+      ],
+      "question": {
+        "id": "lesson.emotion.same_siren",
+        "table": {
+          "columns": [
+            "What people were told first",
+            "Average rise in heart rate, first seconds",
+            "Average fear (0 to 10)"
+          ],
+          "rows": [
+            [
+              "“A siren will sound. It’s a routine test.”",
+              "5 beats per minute",
+              "2"
+            ],
+            [
+              "“If a siren sounds, the danger is real.”",
+              "24 beats per minute",
+              "7"
+            ]
+          ]
+        },
+        "prompt": "People are put in one of two groups at random. They sit still and hear the same siren at the same volume. Which conclusion fits the results best?",
+        "options": {
+          "a": "The siren’s loudness set how strongly people’s bodies reacted",
+          "b": "What people were told changed how they felt but not their arousal",
+          "c": "People’s arousal was alike, and only their labels were different",
+          "d": "What people were told shaped both their arousal and their fear"
+        },
+        "key": "d",
+        "hint": "What did the two groups share, and what set them apart? Then compare them in each column.",
+        "replies": {
+          "a": "Not quite. The loudness was the same for everyone. Could it explain a difference between the groups?",
+          "b": "Not quite. The fear ratings do differ. Now compare the heart rates. Are they alike?",
+          "c": "Not quite. That is what you would expect if labeling came after equal arousal. Is the arousal equal in this table?",
+          "d": "Yes. The groups differed only in what they had been told, and both columns changed. That fits a judgment made before the reaction, as Lazarus proposed. One study can't prove the order, though."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "James-Lange: the body first. The feeling comes from sensing it.",
+    "Cannon-Bard: body and feeling together, and neither causes the other.",
+    "Schachter-Singer: arousal first, then a label. The thought is about the arousal.",
+    "Lazarus: a judgment first. The thought is about the event, and the response follows from it.",
+    "To tell them apart, ask what comes first, and what the thought is about."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.emotion.claim.schachter",
+        "lesson.emotion.claim.james_lange",
+        "lesson.emotion.claim.cannon_bard",
+        "lesson.emotion.claim.lazarus"
+      ],
+      "question": {
+        "id": "lesson.emotion.missing_wallet",
+        "prompt": "Four people tell how they found that their wallet was gone. Whose account fits the Schachter-Singer theory?",
+        "options": {
+          "a": "“I was shaking. I noticed the shaking, and that was the fear.”",
+          "b": "“I saw that it was gone, and I shook and felt afraid at once.”",
+          "c": "“I thought, that was my rent. Then I shook and felt afraid.”",
+          "d": "“I was shaking. Why? I saw the empty bag, and then felt afraid.”"
+        },
+        "key": "d",
+        "hint": "Put each account in order. Where is the thought, and what is it about?",
+        "replies": {
+          "a": "Not quite. Here sensing the body is the feeling, with no search for a reason. Which theory is that? Look for a thought that explains the shaking.",
+          "b": "Not quite. Here the body and the feeling come together. Which account puts arousal first and then explains it?",
+          "c": "Not quite. There is a thought here, but it comes before the shaking and is about the event. In Schachter-Singer, what does the thought come after?",
+          "d": "Yes. Arousal comes first, then a reason found in the situation, and then the feeling. The thought is about the shaking."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.emotion.claim.lazarus",
+        "lesson.emotion.claim.schachter"
+      ],
+      "question": {
+        "id": "lesson.emotion.two_coaches",
+        "scenario": "Two coaches help people who dread job interviews. Coach 1 says, “The night before, think of it as a chat to see whether the job suits you.” Coach 2 says, “When your heart starts to race, tell yourself: this is excitement.”",
+        "prompt": "Which theory does each coach’s advice fit best?",
+        "options": {
+          "a": "Coach 1: Schachter-Singer. Coach 2: Lazarus.",
+          "b": "Coach 1: Lazarus. Coach 2: Schachter-Singer.",
+          "c": "Coach 1: Lazarus. Coach 2: James-Lange.",
+          "d": "Coach 1: Cannon-Bard. Coach 2: Schachter-Singer."
+        },
+        "key": "b",
+        "hint": "For each coach, ask whether the advice works before the body reacts or after it.",
+        "replies": {
+          "a": "Not quite. What does coach 1 ask people to rethink? Compare that with what coach 2 asks them to rethink.",
+          "b": "Yes. Coach 1 changes how people judge the interview. Coach 2 changes the label they give a racing heart.",
+          "c": "Not quite. James-Lange does start from the body. But it has no step where a person names the arousal. What does coach 2 tell people to do once the heart is racing?",
+          "d": "Not quite. Coach 1 is trying to change a thought the night before. Does Cannon-Bard give a thought a role in causing the emotion?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "6c.james_lange_order",
+    "6c.cannon_bard_claim",
+    "6c.two_factor_theory",
+    "6c.appraisal_theory_emotion"
+  ]
+}

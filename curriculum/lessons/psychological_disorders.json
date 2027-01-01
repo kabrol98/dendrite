@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.psychological_disorders",
+  "category": "7A",
+  "topic": "psychological_disorders",
+  "title": "What is the fear about?",
+  "minutes": 8,
+  "goal": "Tell the main patterns of anxiety disorder apart by asking what the person fears, and why a panic attack alone doesn’t settle it.",
+  "mix_up": "Taking any panic attack as a sign of panic disorder, and sorting anxiety disorders by how the fear feels.",
+  "conventions": [
+    "This lesson compares simplified patterns from the DSM-5. It leaves out some criteria, and it isn’t a way to diagnose anyone."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_15_4",
+      "title": "Psychology 2e, 15.4 Anxiety Disorders",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-4-anxiety-disorders"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.psychological_disorders.claim.disorder",
+      "text": "Anxiety is normal. It suggests a disorder when it is excessive, lasting and disrupts someone’s life.",
+      "sources": [
+        "os_psy_15_4"
+      ]
+    },
+    {
+      "id": "lesson.psychological_disorders.claim.phobia_social",
+      "text": "In a specific phobia, the fear is about one kind of object or situation. In social anxiety disorder, it is about being judged badly by others.",
+      "sources": [
+        "os_psy_15_4"
+      ]
+    },
+    {
+      "id": "lesson.psychological_disorders.claim.attack",
+      "text": "A panic attack is a sudden surge of extreme fear that peaks within minutes, with several symptoms. It isn’t a disorder in itself, and it can be set off by a known trigger.",
+      "sources": [
+        "os_psy_15_4"
+      ]
+    },
+    {
+      "id": "lesson.psychological_disorders.claim.panic",
+      "text": "Panic disorder involves repeated unexpected panic attacks and at least a month of worry about more attacks, or harmful changes in behavior because of them.",
+      "sources": [
+        "os_psy_15_4"
+      ]
+    },
+    {
+      "id": "lesson.psychological_disorders.claim.agoraphobia",
+      "text": "In agoraphobia, a person fears situations, such as transport, crowds or open spaces, that would be hard to escape, or where help might not come, if symptoms of panic began.",
+      "sources": [
+        "os_psy_15_4"
+      ]
+    },
+    {
+      "id": "lesson.psychological_disorders.claim.gad",
+      "text": "In generalized anxiety disorder, worry spreads over many everyday things and is present on most days for at least six months.",
+      "sources": [
+        "os_psy_15_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The same body, a different fear",
+      "teach": [
+        "Everyone is anxious at times, and that can be useful. It points to a disorder when it is far greater than the danger, lasts, and gets in the way of a person's life.",
+        "A racing heart, sweating and trembling can appear in any anxiety disorder. So these signs don't tell you which one it is. What the person is afraid of tells you more. In a specific phobia, it is one kind of thing, such as snakes. In social anxiety disorder, it is being judged badly by other people."
+      ],
+      "claims": [
+        "lesson.psychological_disorders.claim.disorder",
+        "lesson.psychological_disorders.claim.phobia_social"
+      ],
+      "question": {
+        "id": "lesson.psychological_disorders.two_avoid_restaurants",
+        "prompt": "Omar and Lee both avoid restaurants, and both tremble if they have to go in. What would help most to tell their fears apart?",
+        "options": {
+          "a": "How fast each one’s heart beats in a restaurant",
+          "b": "How many restaurants each one has avoided",
+          "c": "What each one thinks might happen there",
+          "d": "Which of them trembles more at the door"
+        },
+        "key": "c",
+        "hint": "Two people can do the same thing for different reasons. Which answer gives you a reason?",
+        "replies": {
+          "a": "Not quite. A fast heart goes with many kinds of fear. Would the number tell you what the fear is about?",
+          "b": "Not quite. That may show how much it affects their lives. But does it show what they are afraid of?",
+          "c": "Yes. One may dread being watched while he eats, and the other may dread a dog that lives there. They act the same, but the fears are different.",
+          "d": "Not quite. That compares how strong the reactions are. Could two different fears be equally strong?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "An attack isn’t a diagnosis",
+      "teach": [
+        "A panic attack is a sudden surge of extreme fear that peaks within minutes. Signs can include a pounding heart, trouble breathing and a fear of dying. Many people have one at some point without having any disorder.",
+        "Panic disorder is more than that. The person has repeated attacks that come without any clear trigger. For a month or more, they also worry about the next one, or change how they live in a harmful way because of it. The attack itself has become the thing they fear."
+      ],
+      "claims": [
+        "lesson.psychological_disorders.claim.attack",
+        "lesson.psychological_disorders.claim.panic"
+      ],
+      "question": {
+        "id": "lesson.psychological_disorders.only_near_needles",
+        "prompt": "Dana has had five panic attacks. Each began as a nurse brought out a needle. She never has one at any other time, and between clinic visits she doesn’t think about them. Why doesn’t this fit panic disorder?",
+        "options": {
+          "a": "Each of her attacks reached a peak within minutes",
+          "b": "Each of her attacks was set off by a known trigger",
+          "c": "She has had too few attacks for panic disorder",
+          "d": "She feels the attacks mainly in her body"
+        },
+        "key": "b",
+        "hint": "Look at when the attacks come, and at what Dana thinks about on ordinary days.",
+        "replies": {
+          "a": "Not quite. That is how panic attacks usually go, in any condition. What is missing that panic disorder needs?",
+          "b": "Yes. A needle always comes first, so none of her attacks is unexpected. Panic disorder needs repeated unexpected ones. To say more, we would have to ask Dana what she fears.",
+          "c": "Not quite. The pattern needs more than one attack, and she has had five. Is the number the problem, or the way they begin?",
+          "d": "Not quite. Strong body symptoms are part of any panic attack. They can't rule panic disorder out. What about how her attacks begin?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Ask for the reason",
+      "teach": [
+        "Two more patterns. In agoraphobia, the fear is of being somewhere hard to leave, or far from help, if panic or similar symptoms begin. It spreads over different kinds of place, such as buses, crowds and open spaces. In generalized anxiety disorder, there is no single focus. Worry moves from one everyday matter to another, on most days, for at least six months.",
+        "So when someone avoids a place, ask what they fear would happen there."
+      ],
+      "worked_example": [
+        "Three people avoid taking the bus. Ask each one what they fear would happen.",
+        "“People would stare at me and think I look foolish.” The fear is of being judged: social anxiety.",
+        "“There might be a wasp on board.” The fear is of one thing: specific phobia.",
+        "“On a bus or in a crowd, I might panic and not get out.” The fear is of being trapped, in more than one kind of place: agoraphobia.",
+        "The behavior is the same each time. The reason tells them apart."
+      ],
+      "claims": [
+        "lesson.psychological_disorders.claim.agoraphobia",
+        "lesson.psychological_disorders.claim.gad",
+        "lesson.psychological_disorders.claim.phobia_social"
+      ],
+      "question": {
+        "id": "lesson.psychological_disorders.middle_seat",
+        "prompt": "For a year, Ruth has avoided movie theaters, crowded trains and long lines. She says, “If I started to panic, I couldn’t get out.” She doesn’t mind being looked at, and she isn’t worried about other things. Which pattern is closest?",
+        "options": {
+          "a": "Agoraphobia",
+          "b": "Social anxiety disorder",
+          "c": "Generalized anxiety disorder",
+          "d": "A specific phobia of movie theaters"
+        },
+        "key": "a",
+        "hint": "What do the three places have in common, in her own words?",
+        "replies": {
+          "a": "Yes. What links the places is that it would be hard to get out if panic began. The places differ, but the fear is the same.",
+          "b": "Not quite. All three places are full of people. But what does she say about being looked at?",
+          "c": "Not quite. She does avoid several things. But does her worry move from topic to topic, or does one fear run through all of it?",
+          "d": "Not quite. Theaters are on her list. What about the trains and the lines? Look for a fear that covers all three."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Read the whole pattern",
+      "teach": [
+        "A single moment rarely tells you much. Clinicians look at what the worry is about, how often it comes and how long it has gone on, and at what else could explain it. A real diagnosis needs a full assessment by a trained person. Here you are only matching patterns."
+      ],
+      "claims": [
+        "lesson.psychological_disorders.claim.gad",
+        "lesson.psychological_disorders.claim.disorder",
+        "lesson.psychological_disorders.claim.panic"
+      ],
+      "question": {
+        "id": "lesson.psychological_disorders.four_diaries",
+        "table": {
+          "columns": [
+            "Person",
+            "What the worry is about",
+            "How often, and for how long"
+          ],
+          "rows": [
+            [
+              "1",
+              "Flying",
+              "The days before a trip, for 3 years"
+            ],
+            [
+              "2",
+              "One difficult exam",
+              "Every day, for 3 weeks"
+            ],
+            [
+              "3",
+              "Money, health, work, being late",
+              "Most days, for 9 months"
+            ],
+            [
+              "4",
+              "Having another panic attack",
+              "Every day, for 2 months"
+            ]
+          ]
+        },
+        "prompt": "Each person finds the worry hard to control and very tiring. Whose diary is closest to generalized anxiety disorder?",
+        "options": {
+          "a": "Person 1",
+          "b": "Person 2",
+          "c": "Person 3",
+          "d": "Person 4"
+        },
+        "key": "c",
+        "hint": "Check two things in each row: how many topics there are, and how long it has lasted.",
+        "replies": {
+          "a": "Not quite. The worry is strong, but it has one topic and comes only before trips. What should the range of topics look like?",
+          "b": "Not quite. The worry comes every day. But how long has it lasted, and will it still be there after the exam?",
+          "c": "Yes. The worry moves among everyday matters, comes on most days, and has lasted more than six months. Each of the other three has a single focus.",
+          "d": "Not quite. This person worries daily, but about one thing: another attack. Which pattern does that belong to?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Body signs such as a racing heart don’t tell anxiety disorders apart. Ask what the fear is about.",
+    "One kind of thing: specific phobia. Being judged: social anxiety. Being trapped or without help, in several kinds of place: agoraphobia.",
+    "Many everyday matters, most days, for six months or more: generalized anxiety.",
+    "A panic attack isn’t a disorder in itself. It can occur in many conditions, or in none.",
+    "Panic disorder means repeated unexpected attacks, plus a month or more of worry or harmful changes in behavior."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.psychological_disorders.claim.attack",
+        "lesson.psychological_disorders.claim.phobia_social",
+        "lesson.psychological_disorders.claim.panic"
+      ],
+      "question": {
+        "id": "lesson.psychological_disorders.attacks_at_talks",
+        "scenario": "Raj has had two panic attacks, both as he stood up to give a talk. For a year he has turned down talks and avoided meetings. He says, “Everyone will think I’m stupid.” A friend says, “You’ve had panic attacks, so you have panic disorder.”",
+        "prompt": "What is the best reply to the friend?",
+        "options": {
+          "a": "That’s right, because two attacks are enough for panic disorder",
+          "b": "That’s right, because his attacks change how he behaves at work",
+          "c": "Not so fast: the attacks were too short to count as panic attacks",
+          "d": "Not so fast: both had a trigger, and his fear is of being judged"
+        },
+        "key": "d",
+        "hint": "What came just before each attack? What does Raj say he is afraid of?",
+        "replies": {
+          "a": "Not quite. Two is more than one. But what else has to be true of the attacks themselves?",
+          "b": "Not quite. He does avoid talks. But why? Is he afraid of another attack, or of something else?",
+          "c": "Not quite. Panic attacks peak within minutes, so being short doesn't rule them out. What else about them matters?",
+          "d": "Yes. Talks set off both attacks, and what he dreads is how others will see him. That is closer to social anxiety, where panic attacks can happen too."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.psychological_disorders.claim.panic",
+        "lesson.psychological_disorders.claim.attack"
+      ],
+      "question": {
+        "id": "lesson.psychological_disorders.what_is_missing",
+        "scenario": "Noor has had three panic attacks this year. Nothing seemed to set them off. She says, “They’re horrible at the time, but then I forget about them.” She lives just as she did before.",
+        "prompt": "What is missing from the pattern of panic disorder?",
+        "options": {
+          "a": "Lasting worry about more attacks, or a harmful change in how she lives",
+          "b": "A known trigger that comes shortly before each one of the attacks",
+          "c": "More attacks, because three are too few to count as repeated",
+          "d": "A second fear, such as being judged, along with the attacks"
+        },
+        "key": "a",
+        "hint": "Go through what the pattern needs, one part at a time. Which parts does Noor’s story already have?",
+        "replies": {
+          "a": "Yes. Her attacks are repeated and unexpected, but between them she doesn't dread the next one or live differently. The pattern needs a month or more of one or the other.",
+          "b": "Not quite. Would a known trigger make the attacks more like panic disorder, or less?",
+          "c": "Not quite. Repeated means more than one. What does the pattern need in the weeks between attacks?",
+          "d": "Not quite. Fear of being judged belongs to another pattern. In panic disorder, what does the person come to fear?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "7a.gad_duration",
+    "7a.obsession_vs_compulsion",
+    "7a.somatic_vs_illness_anxiety"
+  ]
+}
