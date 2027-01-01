@@ -413,6 +413,8 @@ import Testing
         await backup.open(.success(file))
         backup.restore()
         let new = screens(study)
+        // As the app does at launch: a session from a backup waits for the lessons.
+        await new.gaps.load()
         #expect(backup.notice == nil && study.discussed == old.study.discussed && new.practice.isInTimedSection && new.gaps.open != nil)
         #expect(new.practice.bank.reviews(at: clock.now).first { $0.question.id == missed.id }?.daysAway == 1)
         #expect(!new.gaps.newQuestions(on: held.topicID, after: [], count: 9).contains(held.id))
