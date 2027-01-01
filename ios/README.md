@@ -50,6 +50,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/QuestionChat`, `Study/TopicChat` | A conversation about one answered session question, or about one topic |
 | `Study/Connectivity` | Whether the iPad is offline, so the chat can say so |
 | `Study/Navigation` | Which screen is showing, and where Back leads |
+| `Study/Tour` | [The feature tour](#feature-tour): its steps, and when it shows |
 | `Study/ExamPlan`, `Study/PrepGoals` | Practice exams, and the goals suggested before each |
 | `Study/MistakeLogModel` | [Questions missed on practice exams](../docs/learning.md#mistakes-on-a-practice-exam) |
 | `Study/SessionGenerator`, `Study/SessionPrompt` | [Makes source-checked questions](../docs/tasks/002-study-sessions.md) |
@@ -70,6 +71,16 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 The amino acid and functional group decks and their drawings are bundled from [`curriculum/`](../curriculum). So are the topic names, the [starter questions](../curriculum/questions.md), the [fact cards](../curriculum/cards/README.md) and the [guided lessons](../curriculum/lessons_guide.md). The lessons stay in their own folder in the app, because one shares its file name with the amino acid deck. To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
 
 Topic search is `Syllabus.search` in the core package. The everyday names it knows, such as "Krebs cycle", are in `Syllabus.everydayNames` in `TopicSearch.swift`. Screens that list only broad topics pass `broadOnly: true`. **Browse cards** shows the cards of the topics it finds after the cards that contain the words.
+
+## Feature tour
+
+`Tour.features` lists the steps: settings in their real controls, then what the app can do. To change it, edit that list. A later "What's new" can be another `Tour` with its own steps.
+
+- **Shows** when the app opens, until it is finished or skipped: on a new install, and once for someone who updates with data. A restored backup always starts it again, whatever the backup says. Profile → **Show the tour** replays it. Nothing else brings it up, so it can't interrupt a lesson or session.
+- **Resumes** at the step she left. Each setting is saved as she changes it, by the same code as in Profile and Practice exams. The MCAT date is saved only when she confirms it.
+- **Steps aside** when she opens a screen from it. A bar leads back.
+
+Its place is the setting `tour`. Erasing all data keeps only that it was finished.
 
 ## Stored data
 

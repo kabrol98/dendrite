@@ -85,8 +85,6 @@ final class StudyModel {
     private(set) var preferences = Preferences()
     /// Set when a write failed. Nothing was saved in that case.
     var saveFailed = false
-    /// Set after a restore, to tell the student.
-    var wasRestored = false
     /// Changes when all data is erased or replaced, so screens drop what they hold. Work that can finish later
     /// must compare it before saving.
     private(set) var generation = 0
@@ -366,6 +364,7 @@ final class StudyModel {
         // Off first, so new questions never start arriving again after an erase.
         let before = topUps.record
         guard topUps.save({ $0.turnOff() }) else { saveFailed = true; return }
+        let tour: TourProgress? = load(TourModel.key)
         do { try store.deleteAll() } catch {
             topUps.save { $0 = before }
             saveFailed = true
@@ -375,6 +374,8 @@ final class StudyModel {
         preferences = Preferences()
         show(StudySnapshot(curriculum: Self.startingCurriculum))
         try? prepare()
+        // She has seen the tour, and can open it from Profile.
+        if tour?.isFinished == true { save(TourModel.key, tour) }
         generation += 1
     }
 
@@ -384,6 +385,8 @@ final class StudyModel {
     func restore(_ backup: StudyBackup) throws {
         guard let store = store as? SQLiteStudyStore else { throw BackupError.unavailable }
         try Self.addMissing(to: backup.store, cards, starter)
+        // Shows the tour again, whatever the backup or this iPad says about it. It also tells the student that the restore worked.
+        try backup.store.saveSetting(TourModel.key, JSONEncoder().encode(TourProgress(followsRestore: true)))
         let snapshot = try backup.store.snapshot()
         let restored: Preferences? = Self.load("preferences", from: backup.store)
         try store.replaceEverything(with: backup)
@@ -394,6 +397,6 @@ final class StudyModel {
         // The file may have been edited, so the name follows the same rules as typing it.
         preferences.rename(preferences.tutorName)
         show(snapshot)
-        (saveFailed, wasRestored) = (false, true)
+        saveFailed = false
     }
 }

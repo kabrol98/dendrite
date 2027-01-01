@@ -58,7 +58,7 @@ import Testing
         #expect([summary.lessons, summary.answers, summary.drawings, summary.messages] == [1, 1, 1, 2] && summary.latestActivity == clock.now)
         #expect(pending.current.lessons == 1 && new.title(of: new.lessons[0].topicID) == "Replaced" && new.generation == 0)
         model.restore()
-        #expect(new.generation == 1 && new.wasRestored && model.pending == nil && model.notice == nil)
+        #expect(new.generation == 1 && model.pending == nil && model.notice == nil)
         #expect(new.lessons == old.lessons && new.curriculum == old.curriculum && new.preferences == old.preferences)
         #expect(new.milestone(.code).known == 1 && new.drawingGrades.count == 1 && new.schedule?.pending == old.schedule?.pending)
         let restored = TutorModel(study: new, service: service)
@@ -128,7 +128,7 @@ import Testing
         let path = folder.appending(path: "live.sqlite").path(percentEncoded: false)
         try Lock(path).hold { model.restore() }
         #expect(model.notice?.contains("Nothing on this iPad changed") == true)
-        #expect(study.generation == 0 && !study.wasRestored && study.title(of: study.lessons[0].topicID) == "Mine")
+        #expect(study.generation == 0 && study.title(of: study.lessons[0].topicID) == "Mine")
         #expect(study.logLesson("Still works") && study.lessons.count == 2)
     }
 
