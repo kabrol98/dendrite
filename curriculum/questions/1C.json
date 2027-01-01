@@ -97,6 +97,76 @@
       "id": "os_org_26_4",
       "title": "Organic Chemistry, 26.4 Peptides and Proteins",
       "url": "https://openstax.org/books/organic-chemistry/pages/26-4-peptides-and-proteins"
+    },
+    {
+      "id": "os_bio_15_1",
+      "title": "Biology 2e, 15.1 The Genetic Code",
+      "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
+    },
+    {
+      "id": "os_bio_21_1",
+      "title": "Biology 2e, 21.1 Viral Evolution, Morphology, and Classification",
+      "url": "https://openstax.org/books/biology-2e/pages/21-1-viral-evolution-morphology-and-classification"
+    },
+    {
+      "id": "wp_penetrance",
+      "title": "Penetrance (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Penetrance"
+    },
+    {
+      "id": "wp_complementation",
+      "title": "Complementation (genetics) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Complementation_(genetics)"
+    },
+    {
+      "id": "wp_three_point",
+      "title": "Three-point cross (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Three-point_cross"
+    },
+    {
+      "id": "os_bio_45_7",
+      "title": "Biology 2e, 45.7 Behavioral Biology: Proximate and Ultimate Causes of Behavior",
+      "url": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+    },
+    {
+      "id": "wp_kin_selection",
+      "title": "Kin selection (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Kin_selection"
+    },
+    {
+      "id": "os_bio_17_4",
+      "title": "Biology 2e, 17.4 Applying Genomics",
+      "url": "https://openstax.org/books/biology-2e/pages/17-4-applying-genomics"
+    },
+    {
+      "id": "wp_molecular_clock",
+      "title": "Molecular clock (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Molecular_clock"
+    },
+    {
+      "id": "wp_genetic_drift",
+      "title": "Genetic drift (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Genetic_drift"
+    },
+    {
+      "id": "os_bio_11_2",
+      "title": "Biology 2e, 11.2 Sexual Reproduction",
+      "url": "https://openstax.org/books/biology-2e/pages/11-2-sexual-reproduction"
+    },
+    {
+      "id": "wp_mosaic",
+      "title": "Mosaic (genetics) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Mosaic_(genetics)"
+    },
+    {
+      "id": "os_anat_24_4",
+      "title": "Anatomy and Physiology 2e, 24.4 Protein Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-4-protein-metabolism"
+    },
+    {
+      "id": "wp_bottleneck",
+      "title": "Population bottleneck (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Population_bottleneck"
     }
   ],
   "questions": [
@@ -976,6 +1046,476 @@
       "explanation": "The person is healthy because the two altered chromosomes together hold all of the genes. They can separate in meiosis. A gamete with the altered 5 and a normal 9 has too much of one end piece and too little of the other. A gamete that gets both altered chromosomes is balanced, like the parent.",
       "sources": [
         "os_bio_13_2"
+      ]
+    },
+    {
+      "id": "1c.q.same_percentages_same_species",
+      "topic": "dna_as_genetic_material",
+      "subtopic": "Base composition",
+      "prompt": "DNA from bacterium 1 and DNA from bacterium 2 each contain 25% A, 25% T, 25% G and 25% C. A student concludes that the two bacteria must belong to the same species. What is wrong with this conclusion?",
+      "options": {
+        "a": "DNAs with equal shares of each base can’t come from living cells",
+        "b": "DNAs from one species should differ in their shares of each base",
+        "c": "DNAs with equal shares of each base can have different base orders",
+        "d": "DNAs from two species should have the same shares of each base"
+      },
+      "key": "c",
+      "hint": "Percentages tell you how many of each base there are. What about the DNA do they leave out?",
+      "explanation": "Genetic information is in the order of the bases, and percentages say nothing about order. Two very different DNAs can both have a quarter of each base. Base shares often differ between species, so a clear difference can be a clue that two samples come from different ones. But unrelated species can happen to have the same shares, so a match can’t prove that two samples come from the same species.",
+      "sources": [
+        "os_bio_14_1",
+        "os_bio_15_1"
+      ]
+    },
+    {
+      "id": "1c.q.both_labels_get_inside",
+      "topic": "dna_as_genetic_material",
+      "subtopic": "Labeling experiments",
+      "prompt": "An animal virus made only of DNA and protein is taken into cells whole. Labels on its DNA and on its protein are both found inside. Which further result would best show that the DNA carries the virus’s instructions?",
+      "options": {
+        "a": "Its DNA is found near the nucleus soon after the virus enters",
+        "b": "Its protein is needed for the virus to attach to the cell surface",
+        "c": "Its protein alone, put into cells, stays there for many hours",
+        "d": "Its DNA alone, put into cells, gives rise to complete new viruses"
+      },
+      "key": "d",
+      "hint": "The labels can’t separate the two molecules, because both get in. What test would use only one of them?",
+      "explanation": "If pure DNA makes cells produce whole viruses, protein coats included, then the DNA must hold the instructions for both parts. No viral protein was there to supply them. Finding the DNA near the nucleus shows where it goes, not what it does. Protein that helps the virus attach matters for getting in, but that doesn’t make it the instructions.",
+      "sources": [
+        "os_bio_21_1",
+        "os_bio_21_2"
+      ]
+    },
+    {
+      "id": "1c.q.critic_of_the_enzyme",
+      "topic": "dna_as_genetic_material",
+      "subtopic": "Transformation",
+      "prompt": "An extract can change bacteria from type 1 to type 2. It still works after its protein is destroyed, and it still works after its RNA is destroyed. It fails after treatment with a DNA-destroying enzyme. A critic says that this enzyme was impure, and that a trace of a protein-destroying enzyme in it ruined the extract. Which result best answers the critic?",
+      "options": {
+        "a": "The extract still works after its protein is destroyed",
+        "b": "The bacteria stay type 1 when no extract is added",
+        "c": "The extract fails after treatment with the DNA-destroying enzyme",
+        "d": "The extract still works after its RNA is destroyed"
+      },
+      "key": "a",
+      "hint": "Suppose the critic is right about the impurity. What would it have done to the extract, and has that been tested?",
+      "explanation": "The critic says that losing protein is what stopped the extract. But an extract without its protein was tested, and it still worked. So even if the enzyme did destroy some protein, that can’t explain the failure. Repeating that the DNA-destroying enzyme stops the extract doesn’t help, because that is the very result the critic explains in another way.",
+      "sources": [
+        "os_bio_14_1"
+      ]
+    },
+    {
+      "id": "1c.q.two_faulty_strains_mix",
+      "topic": "dna_as_genetic_material",
+      "subtopic": "Transformation",
+      "prompt": "Bacteria need both gene J and gene K to make a certain vitamin. Strain 1 has a faulty J and strain 2 has a faulty K, so neither can grow without the vitamin. DNA is purified from strain 1 and mixed with living cells of strain 2. A few cells can now grow without the vitamin. What did those cells gain?",
+      "options": {
+        "a": "A supply of the vitamin itself",
+        "b": "A working copy of gene K",
+        "c": "A working enzyme made from gene J",
+        "d": "A working copy of gene J"
+      },
+      "key": "b",
+      "hint": "List which genes work in the living strain and which work in the strain that gave the DNA. What was the living strain missing?",
+      "explanation": "Strain 2 already has a working J. It lacks a working K, and strain 1 has one. A cell of strain 2 that takes up K from strain 1 has both working genes. The J gene in the added DNA is the faulty one, so it couldn’t help. Purified DNA also brings no enzyme, and strain 1 can’t make the vitamin, so there is none to pass on.",
+      "sources": [
+        "os_bio_14_1"
+      ]
+    },
+    {
+      "id": "1c.q.short_dna_many_messages",
+      "topic": "dna_as_genetic_material",
+      "subtopic": "Storing information",
+      "prompt": "Some early scientists thought that DNA, with only four bases, was too simple to hold genetic information. A chain of 3 amino acids, chosen from 20 kinds, can have 20 × 20 × 20 different orders. What is the shortest single strand of DNA that can have at least that many orders?",
+      "options": {
+        "a": "3 bases",
+        "b": "7 bases",
+        "c": "15 bases",
+        "d": "60 bases"
+      },
+      "key": "b",
+      "hint": "How does the number of possible orders grow each time you add one more base? Compare it with the total for the amino acids.",
+      "explanation": "The amino acids give 20 × 20 × 20 = 8,000 orders. Each added base multiplies the number for DNA by 4. Six bases give 4,096, which is too few, and seven give 16,384. So a slightly longer chain makes up for having fewer kinds of unit. Fifteen comes from adding 5 bases for each amino acid, but the number of orders multiplies and doesn’t add.",
+      "sources": [
+        "os_bio_14_1"
+      ]
+    },
+    {
+      "id": "1c.q.dominant_but_often_hidden",
+      "topic": "mendelian_genetics",
+      "subtopic": "Penetrance",
+      "prompt": "A disorder is caused by a dominant allele that isn’t on a sex chromosome. Only 80% of people who have the allele ever show the disorder. One parent has one copy of the allele, and the other has none. What is the probability that their child will show the disorder?",
+      "options": {
+        "a": "20%",
+        "b": "40%",
+        "c": "50%",
+        "d": "80%"
+      },
+      "key": "b",
+      "hint": "Two things must both happen before the child shows the disorder. Find the chance of each.",
+      "explanation": "The child must inherit the allele, with a chance of 1/2, and must then also show the disorder, with a chance of 0.8. So the probability is 0.5 × 0.8 = 0.4, or 40%. An answer of 50% is the chance of inheriting the allele. The 80% figure applies only to people who already have it.",
+      "sources": [
+        "os_bio_12_1",
+        "os_ap_28_7",
+        "wp_penetrance"
+      ]
+    },
+    {
+      "id": "1c.q.healthy_link_in_the_chain",
+      "topic": "mendelian_genetics",
+      "subtopic": "Penetrance",
+      "prompt": "A very rare disorder is known to be caused by a dominant allele that isn’t on a sex chromosome. A man has it. His daughter stays healthy all her life, but two of her three children have it. Her partner comes from a family without the disorder. What is the most likely explanation?",
+      "options": {
+        "a": "She has the allele, but it is recessive in women",
+        "b": "She has two normal alleles, and her partner has the allele",
+        "c": "She has the allele but doesn’t show the disorder",
+        "d": "She has two normal alleles, and both children have new mutations"
+      },
+      "key": "c",
+      "hint": "Two affected children need a source for the allele. Compare how likely each possible source is.",
+      "explanation": "The allele almost certainly came down from the grandfather through his daughter, who has it without showing it. This is called incomplete penetrance. A healthy look doesn’t prove that she lacks the allele. Two separate new mutations in one family, or a partner who happens to have the same very rare allele, would be much less likely. Dominance doesn’t switch off in one sex here, since nothing suggests it.",
+      "sources": [
+        "os_ap_28_7",
+        "wp_penetrance"
+      ]
+    },
+    {
+      "id": "1c.q.affected_parents_healthy_children",
+      "topic": "mendelian_genetics",
+      "subtopic": "Gene interaction",
+      "prompt": "Two people have the same kind of inherited deafness. Each has a form that is recessive and is caused by a single gene. All seven of their children can hear. What is the best explanation?",
+      "options": {
+        "a": "The parents’ deafness comes from faults in different genes",
+        "b": "The parents’ alleles mutated back to normal in each child",
+        "c": "The parents each have one normal allele of the same gene",
+        "d": "The parents’ deafness comes from the same fault in one gene"
+      },
+      "key": "a",
+      "hint": "Suppose both parents had two faulty alleles of the same gene. What could they pass on? Then change that assumption.",
+      "explanation": "If both parents had faults in the same gene, every child would get two faulty alleles and be deaf. If the faults are in different genes, each parent supplies a normal allele of the gene that is faulty in the other. Every child then has one normal allele of each gene and can hear. The same trait can have different genetic causes. Seven changes back to normal would be far less likely.",
+      "sources": [
+        "os_bio_12_3",
+        "os_bio_12_2",
+        "wp_complementation"
+      ]
+    },
+    {
+      "id": "1c.q.second_child_of_affected_parent",
+      "topic": "mendelian_genetics",
+      "subtopic": "Pedigrees",
+      "prompt": "A man has an autosomal recessive disorder. His wife is healthy, and no one in her family is known to have had it. Their first child has the disorder. What is the probability that their second child will have it?",
+      "options": {
+        "a": "1/4",
+        "b": "1/2",
+        "c": "2/3",
+        "d": "1"
+      },
+      "key": "b",
+      "hint": "What does the first child tell you about the mother? Now write down the alleles of both parents.",
+      "explanation": "The first child has two disorder alleles, one from each parent, so the healthy mother must be a carrier. The father has two disorder alleles and always passes one on. The mother passes hers on half of the time, so the chance is 1/2. A chance of 1/4 applies when both parents are carriers, but this father is affected.",
+      "sources": [
+        "os_ap_28_7"
+      ]
+    },
+    {
+      "id": "1c.q.seeds_that_never_sprout",
+      "topic": "mendelian_genetics",
+      "subtopic": "Lethal alleles",
+      "prompt": "Seeds with two copies of allele w never sprout. A plant with one copy fertilizes itself. All of the plants that grow from its seeds then fertilize themselves, and each makes the same number of seeds. What fraction of this last set of seeds won’t sprout?",
+      "options": {
+        "a": "1/8",
+        "b": "1/6",
+        "c": "1/4",
+        "d": "1/3"
+      },
+      "key": "b",
+      "hint": "First find which genotypes grow into plants, and in what shares. Only some of them can make ww seeds.",
+      "explanation": "The first plant’s seeds are 1 WW : 2 Ww : 1 ww, and the ww seeds don’t sprout. So of the plants that grow, 1/3 are WW and 2/3 are Ww. Only Ww plants make ww seeds, and a quarter of theirs are ww: 2/3 × 1/4 = 1/6. Using 1/2 for the share of Ww plants gives 1/8, because it forgets that the ww seeds are no longer there.",
+      "sources": [
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "1c.q.one_generation_of_selection",
+      "topic": "genetic_analysis",
+      "subtopic": "Hardy-Weinberg",
+      "prompt": "In a large population, alleles D and d are equally common, and mating is random. In one generation, every dd individual dies before it can breed. All the others survive equally well. What is the frequency of allele d among the survivors?",
+      "options": {
+        "a": "0%",
+        "b": "About 25%",
+        "c": "About 33%",
+        "d": "About 50%"
+      },
+      "key": "c",
+      "hint": "Start with 100 newborns and sort them by genotype. Remove one group, and then count alleles, not individuals.",
+      "explanation": "Of 100 newborns, 25 are DD, 50 are Dd and 25 are dd. Without the dd group, 75 individuals remain, and they hold 150 alleles. The 50 Dd survivors carry 50 copies of d, and 50 ÷ 150 is about 33%. The allele doesn’t fall to zero, because heterozygotes shelter it.",
+      "sources": [
+        "os_bio_19_1",
+        "os_bio_19_3"
+      ]
+    },
+    {
+      "id": "1c.q.carrier_meets_a_stranger",
+      "topic": "genetic_analysis",
+      "subtopic": "Hardy-Weinberg",
+      "prompt": "An autosomal recessive disorder affects 1 person in 10,000 in a country where people choose partners without regard to this gene. A healthy woman knows that she is a carrier. Her partner is healthy and unrelated, and nothing is known about his genes. About how likely is their first child to have the disorder?",
+      "options": {
+        "a": "1 in 4",
+        "b": "1 in 50",
+        "c": "1 in 200",
+        "d": "1 in 10,000"
+      },
+      "key": "c",
+      "hint": "Three things are needed: he carries the allele, he passes it on, and she passes it on. How common are carriers here?",
+      "explanation": "Since q² = 1/10,000, q = 1/100, and the share of carriers is 2pq, about 2 × 1/100 = 1/50. The child is affected if the partner is a carrier and both parents pass the allele on: 1/50 × 1/2 × 1/2 = 1/200. A chance of 1 in 4 would hold only if he were known to be a carrier. The 1 in 10,000 figure is for two people about whom nothing is known.",
+      "sources": [
+        "os_bio_19_1",
+        "os_ap_28_7"
+      ]
+    },
+    {
+      "id": "1c.q.linked_genes_selfed",
+      "topic": "genetic_analysis",
+      "subtopic": "Recombination frequency",
+      "prompt": "Two genes are 20 map units apart. A plant has AB on one chromosome and ab on the other, and it fertilizes itself. Recombination is equally common in eggs and pollen. What percentage of its offspring should be aabb?",
+      "options": {
+        "a": "1%",
+        "b": "6%",
+        "c": "16%",
+        "d": "40%"
+      },
+      "key": "c",
+      "hint": "First find what share of its eggs carry ab. Then ask what the pollen must carry as well.",
+      "explanation": "With 20% recombinant gametes, 80% are parental, split between AB and ab, so 40% of eggs and 40% of pollen carry ab. An aabb plant needs both: 0.4 × 0.4 = 0.16, or 16%. About 6%, which is 1/16, would be right for genes that assort independently. Linkage keeps a and b together and makes this class more common.",
+      "sources": [
+        "os_bio_13_1",
+        "os_bio_12_1"
+      ]
+    },
+    {
+      "id": "1c.q.rarest_class_finds_middle",
+      "topic": "genetic_analysis",
+      "subtopic": "Gene mapping",
+      "prompt": "A plant got alleles D, E and F from one parent and d, e and f from the other. The three genes are on one chromosome. In a test cross, most of its gametes prove to be DEF or def. The rarest types are DEf and deF, which form only when two crossovers happen at once. Which gene is in the middle?",
+      "options": {
+        "a": "Gene E",
+        "b": "None, because the data fit every order",
+        "c": "Gene D",
+        "d": "Gene F"
+      },
+      "key": "d",
+      "hint": "Draw two chromosomes with three genes, and put one crossover on each side of the middle gene. Which allele changes places?",
+      "explanation": "With one crossover on each side of the middle gene, the outer alleles stay together and only the middle allele is swapped. Compared with DEF, the rare gamete DEf has just F exchanged. So F lies between D and E. Two crossovers in the same small region are less likely than one, which is why this class is the rarest.",
+      "sources": [
+        "os_bio_13_1",
+        "wp_three_point"
+      ]
+    },
+    {
+      "id": "1c.q.only_two_kinds_of_young",
+      "topic": "genetic_analysis",
+      "subtopic": "Test cross",
+      "prompt": "Genes A and B are on different chromosomes, and capital letters are fully dominant. A plant that shows both dominant traits is crossed with an aabb plant. Of 300 offspring, 148 show both dominant traits, and 152 show only the trait of allele A. What is the genotype of the first plant?",
+      "options": {
+        "a": "AABb",
+        "b": "AaBB",
+        "c": "AABB",
+        "d": "AaBb"
+      },
+      "key": "a",
+      "hint": "Take one gene at a time. What does the absence of a class of offspring tell you about each gene?",
+      "explanation": "Every one of the offspring shows the A trait, so the plant gives A to all of them and is almost certainly AA. Half lack the B trait, so it gives b half of the time and is Bb. An AaBb plant would give four classes in equal numbers, and two are missing here. AaBB would give the opposite pattern, with every one showing the B trait.",
+      "sources": [
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "1c.q.breeding_stops_working",
+      "topic": "evolution",
+      "subtopic": "Heritable variation",
+      "prompt": "Each year, a fish farm breeds only its fastest-growing fish and keeps food and water the same. Average growth rises for 15 years and then levels off. Some fish still grow faster than others, but breeding from them no longer raises the average. What is the most likely reason?",
+      "options": {
+        "a": "The fish have reached the growth rate that the species needs",
+        "b": "The fish no longer pass any of their genes for growth to their young",
+        "c": "The fastest fish now have fewer genes than the slowest fish",
+        "d": "The remaining differences in growth are mostly not inherited"
+      },
+      "key": "d",
+      "hint": "Selection needs a certain kind of difference among individuals. What has years of selection done to it?",
+      "explanation": "Each year of choosing made alleles for fast growth more common, until most fish carried the same ones. What differences remain come mostly from chance and surroundings, and these aren’t passed on. Choosing the fastest fish then changes nothing. The fish still pass on genes for growth, but these are now much the same in every parent. Selection doesn’t stop because a species has what it needs.",
+      "sources": [
+        "os_bio_19_2"
+      ]
+    },
+    {
+      "id": "1c.q.cost_of_a_warning_call",
+      "topic": "evolution",
+      "subtopic": "Kin selection",
+      "prompt": "An allele makes a bird call when it sees a hawk. Calling costs the bird 1 of its own young on average, but its full brothers and sisters nearby raise 4 more young between them. Full siblings share half of their alleles by descent, on average. What should happen to the allele?",
+      "options": {
+        "a": "It should be lost, because only a bird’s own young can carry its alleles",
+        "b": "It can spread, because birds act for the good of the whole species",
+        "c": "It can spread, because the siblings’ extra young carry more copies than are lost",
+        "d": "It should be lost, because a caller leaves fewer young than a bird that is silent"
+      },
+      "key": "c",
+      "hint": "Count copies of the allele, not young. How often does a sibling’s young carry it, compared with the caller’s own?",
+      "explanation": "A sibling has a 1/2 chance of sharing the allele, so its young count for half as much as the caller’s own. Four extra young are then worth 4 × 1/2 = 2 of the caller’s young, and only 1 was lost. So the allele gains overall. The cost to the caller is real, but relatives carry the same allele. It spreads because of this, not because it helps the species.",
+      "sources": [
+        "os_bio_45_7",
+        "wp_kin_selection"
+      ]
+    },
+    {
+      "id": "1c.q.blind_fish_in_two_caves",
+      "topic": "evolution",
+      "subtopic": "Convergent evolution",
+      "prompt": "Fish in two separate caves are blind, while their relatives in nearby rivers can see. In both caves the same eye gene is broken. In cave 1 the gene is missing a large piece. In cave 2 it is full length but has an early stop codon. What do these facts suggest?",
+      "options": {
+        "a": "Sight was lost once, in an ancestor of both groups",
+        "b": "Sight was lost because the fish stopped using their eyes",
+        "c": "Sight was gained in the rivers by fish from the caves",
+        "d": "Sight was lost separately in the two caves"
+      },
+      "key": "d",
+      "hint": "If both groups had inherited the broken gene from one ancestor, what would you expect to see in its sequence?",
+      "explanation": "A broken gene inherited from one blind ancestor should carry the same break in both caves. Here the breaks are different, and the gene in cave 2 still has the piece that is missing in cave 1. So each group most likely lost its sight on its own. Sharing the same broken gene looks like a sign of shared descent, but the details of the break show otherwise. Not using an eye doesn’t by itself break a gene.",
+      "sources": [
+        "os_bio_18_1",
+        "os_bio_19_2"
+      ]
+    },
+    {
+      "id": "1c.q.choose_the_right_clock",
+      "topic": "evolution",
+      "subtopic": "Molecular clock",
+      "prompt": "DNA region F collects changes quickly, and gene S collects them very slowly. Pair 1 is two animal species that split about 2 million years ago. Pair 2 split about 600 million years ago. Which sequence should be used to estimate each split?",
+      "options": {
+        "a": "Gene S for both pairs",
+        "b": "Region F for pair 1 and gene S for pair 2",
+        "c": "Gene S for pair 1 and region F for pair 2",
+        "d": "Region F for both pairs"
+      },
+      "key": "b",
+      "hint": "Imagine too few changes, and then so many that the same position has changed several times. What would each do to an estimate?",
+      "explanation": "Over 2 million years, gene S might show almost no differences, so there would be nothing to count. Region F would show enough. Over 600 million years, region F would have changed at many positions more than once, which hides earlier changes and makes the split look too recent. Gene S would still show a useful number. A good clock has to tick at a speed that suits the time being measured.",
+      "sources": [
+        "os_bio_22_2",
+        "os_bio_17_4",
+        "wp_molecular_clock"
+      ]
+    },
+    {
+      "id": "1c.q.slightly_harmful_allele_wins",
+      "topic": "evolution",
+      "subtopic": "Genetic drift",
+      "prompt": "An allele slightly lowers survival. It starts at a frequency of 10% in many separate populations, which all live in the same conditions. In populations of 200,000 it always becomes rare. In populations of 20, it sometimes becomes the only allele left. Why can this happen in the small populations?",
+      "options": {
+        "a": "Chance changes there can outweigh weak selection",
+        "b": "Mutations there turn the other alleles into this one",
+        "c": "Gene flow there brings in more copies of this allele",
+        "d": "Selection there favors alleles that lower survival"
+      },
+      "key": "a",
+      "hint": "Both forces act in every population. Which of them depends strongly on the number of individuals?",
+      "explanation": "In each generation, luck decides part of who breeds. Among 20 individuals, this can move allele frequencies a long way, and a slightly harmful allele can drift up to 100%. Among 200,000, luck averages out, so even weak selection wins. The allele is harmful in the small populations as well. Separate populations get no alleles from outside, so gene flow can’t be the reason.",
+      "sources": [
+        "os_bio_19_2",
+        "wp_genetic_drift"
+      ]
+    },
+    {
+      "id": "1c.q.five_chromosomes_lined_up",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Stages of meiosis",
+      "prompt": "The body cells of an insect have 10 chromosomes. In one dividing cell from its testis, 5 chromosomes are lined up singly at the middle, and each is made of two joined chromatids. What will each of the two new cells get from this division?",
+      "options": {
+        "a": "5 chromosomes, each a single chromatid",
+        "b": "10 chromosomes, each a single chromatid",
+        "c": "5 chromosomes, each with two chromatids",
+        "d": "2 or 3 chromosomes, each with two chromatids"
+      },
+      "key": "a",
+      "hint": "Does this cell still have homologous pairs? Use the count of 5 to work out which division you are looking at.",
+      "explanation": "The cell has half of the body’s number and no pairs, so meiosis I has already happened. This is meiosis II, in which the two chromatids of each chromosome separate, and each new cell gets 5 single chromatids. In meiosis I, you would see 5 pairs lined up, and each new cell would get chromosomes that still had two chromatids. Chromosome number isn’t halved a second time.",
+      "sources": [
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "1c.q.some_cells_have_an_extra",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Nondisjunction",
+      "prompt": "A child was conceived from a normal egg and a normal sperm. About a fifth of the child’s body cells have 47 chromosomes, with an extra chromosome 21. The others tested have the usual 46. When did the error most likely happen?",
+      "options": {
+        "a": "In a mitotic division of one cell in the early embryo",
+        "b": "In meiosis II while the sperm was being formed",
+        "c": "In the fusion of the egg and sperm at fertilization",
+        "d": "In meiosis I while the egg was being formed"
+      },
+      "key": "a",
+      "hint": "If the error had been there from the first cell, which of the child’s cells would have it?",
+      "explanation": "All of the child’s cells come from the fertilized egg by mitosis. An error in the egg or sperm would have been in that first cell, so at first every cell would carry it, and this egg and sperm were normal. Here only some cells have the extra chromosome. So it most likely appeared when the chromatids of one embryo cell failed to separate, and only that cell’s descendants have it.",
+      "sources": [
+        "os_bio_11_2",
+        "os_bio_13_2",
+        "wp_mosaic"
+      ]
+    },
+    {
+      "id": "1c.q.harmed_despite_a_working_gene",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Inborn errors of metabolism",
+      "prompt": "A woman has two faulty alleles for an enzyme that breaks down P, a substance in food. As an adult she stops her low-P diet. Her first baby is born with harm typical of high P, although the baby has one working allele. She goes back to the diet before her second pregnancy. That baby has the same genotype and is healthy. What harmed the first baby?",
+      "options": {
+        "a": "A lack of working enzyme passed from mother to baby",
+        "b": "P that the baby’s own faulty enzyme had failed to break down",
+        "c": "P that reached the baby from the mother’s blood",
+        "d": "A new mutation in the baby’s only working allele"
+      },
+      "key": "c",
+      "hint": "The two babies have the same genotype, so what was different? Ask whose body had too much P.",
+      "explanation": "The babies’ genes were alike, so the difference was in the mother’s diet. Without it, P built up in her blood and crossed the placenta, and it harmed the baby before birth. One working allele is enough to protect a person from their own P, but the baby couldn’t cope with the large amount that came from the mother. An inherited disorder can harm a child who doesn’t have it.",
+      "sources": [
+        "os_anat_24_4"
+      ]
+    },
+    {
+      "id": "1c.q.one_carrier_among_founders",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Genetic drift",
+      "prompt": "Twenty-five people settle on an empty island. One of them is a carrier of a recessive allele for a rare disorder, and no one else has the allele. The population grows large, mates at random and has no newcomers, and the frequency of the allele doesn’t change. About how many people will have the disorder?",
+      "options": {
+        "a": "1 in 25",
+        "b": "1 in 50",
+        "c": "1 in 625",
+        "d": "1 in 2,500"
+      },
+      "key": "d",
+      "hint": "Count the copies of this gene among the founders, not the founders themselves. Then ask what an affected person needs.",
+      "explanation": "The 25 founders hold 50 copies of the gene, and one of them is the disorder allele, so its frequency is 1/50. An affected person needs two copies: 1/50 × 1/50 = 1/2,500. Using 1/25 counts people instead of copies and leads to 1 in 625. If the allele is much rarer on the mainland, the disorder will now be far more common on the island, purely because of who happened to settle there.",
+      "sources": [
+        "os_bio_19_2",
+        "os_bio_19_1"
+      ]
+    },
+    {
+      "id": "1c.q.many_animals_little_variety",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Genetic drift",
+      "prompt": "A disease reduced a population of wild goats to about 20 animals. A hundred years later there are 100,000 goats, with no arrivals from elsewhere. Yet they have far fewer alleles per gene than similar species. Why hasn’t the variety come back with the numbers?",
+      "options": {
+        "a": "Natural selection can’t act until all of the lost alleles return",
+        "b": "Growth removes alleles, because larger populations have more drift",
+        "c": "Crossing over stops when closely related animals breed together",
+        "d": "Growth copies the alleles that survived, and new ones arise slowly"
+      },
+      "key": "d",
+      "hint": "Ask where a lost allele could come from. Which of the possible sources is available here, and how fast is it?",
+      "explanation": "The 20 survivors carried only some of the original alleles, and their descendants can inherit only those. New alleles come from mutation, which is slow, or from other populations, and no goats arrived. Crossing over and the mixing of chromosomes still happen, but they only rearrange alleles that are already there. Drift gets weaker as a population grows, so size now slows further loss without undoing it.",
+      "sources": [
+        "os_bio_19_2",
+        "wp_bottleneck"
       ]
     }
   ]

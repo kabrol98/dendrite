@@ -20,6 +20,16 @@ import Testing
             store: SQLiteStudyStore(path: folder.appending(path: name + ".sqlite").path(percentEncoded: false)), deck: StudyModel.bundledDeck(), factCards: Self.facts,
             equations: drills ? Self.equations.get() : nil, pathways: drills ? Self.pathways.get() : nil, now: { [clock] in clock.now })
     }
+    /// The same student after an update that changed this text in one of the files.
+    private func updated(_ file: String, _ old: String, _ new: String) throws -> StudyModel {
+        let url = try #require(Bundle.main.url(forResource: file, withExtension: "json")), text = try String(contentsOf: url, encoding: .utf8)
+        #expect(text.contains(old))
+        let data = Data(text.replacing(old, with: new).utf8), topics = Set(try #require(Self.syllabus).topics.filter { $0.parentID == nil }.map(\.id))
+        return try StudyModel(
+            store: SQLiteStudyStore(path: folder.appending(path: "study.sqlite").path(percentEncoded: false)), deck: StudyModel.bundledDeck(), factCards: Self.facts,
+            equations: file == "equations" ? EquationDeck(data, topics: topics) : Self.equations.get(), pathways: file == "pathways" ? PathwayDeck(data, topics: topics) : Self.pathways.get(),
+            now: { [clock] in clock.now })
+    }
     private func models(_ study: StudyModel) -> ScreenModels { ScreenModels(study: study, account: Harness().app()) }
     private func open(_ study: StudyModel, _ ids: String...) throws -> RecallSession {
         let cards = try ids.map { try #require(study.cards.card($0)) }, session = models(study).session
@@ -240,6 +250,53 @@ import Testing
         let again = self.models(try self.study()).review
         again.startReview()
         #expect(again.card == models.review.card, "a relaunch doesn't bring it back")
+    }
+
+    // MARK: After an update
+
+    private static let ohm = ("A current flows through a resistor.", "A resistor carries a current.")
+
+    /// The text is gone, and the rest of the session stays.
+    @Test func textNeverShowsAgainstAnotherProblem() throws {
+        let session = try open(study(), "eq.work.solve", "eq.ohm.solve", "eq.wave_speed.solve")
+        session.reveal(); session.next()
+        session.text = "12"
+        var next = models(try updated("equations", "Links the voltage", "Joins the voltage")).session
+        #expect(next.card?.id == "eq.ohm.solve" && next.text == "12", "a change that she can't see here drops nothing")
+        next = models(try updated("equations", Self.ohm.0, Self.ohm.1)).session
+        #expect(next.card?.id == "eq.ohm.solve" && next.text.isEmpty && next.result == nil && next.problem?.setup == Self.ohm.1)
+        #expect(next.isPaused && next.done == 1 && next.total == 3)
+        next.text = "5"
+        #expect(models(try updated("equations", Self.ohm.0, Self.ohm.1)).session.text == "5", "only once")
+    }
+
+    @Test func aVerdictNeverShowsAgainstAnotherProblem() throws {
+        let session = try open(study(), "eq.ohm.solve", "eq.work.solve")
+        type("123456", session)
+        let study = try updated("equations", Self.ohm.0, Self.ohm.1), next = models(study).session
+        #expect(next.card?.id == "eq.work.solve" && next.result == nil && next.text.isEmpty && next.note == nil)
+        #expect(next.done == 1 && next.right == 0 && next.missed.map(\.id) == ["eq.ohm.solve"], "the answer stays in the score")
+        #expect(try responses(study) == [.typed("123456", isRight: false)])
+    }
+
+    @Test func anOrderNeverShowsAgainstOtherSteps() throws {
+        let session = try open(study(), "path.glycolysis.order")
+        session.moveStep(session.steps[0].id, to: 3)
+        let next = models(try updated("pathways", "The aldose sugar turns into a ketose.", "An aldose becomes a ketose.")).session
+        #expect(next.card?.id == "path.glycolysis.order" && next.entries.isEmpty && next.steps == next.ordering?.shuffled)
+    }
+
+    @Test func theReviewAlsoDropsOnlyWhatIsUnfinished() throws {
+        let study = try study(), first = try open(study, "eq.ohm.solve")
+        first.reveal()
+        clock.advance(days: 1)
+        let review = models(study).review
+        review.startReview()
+        #expect(review.card?.id == "eq.ohm.solve")
+        review.text = "12"
+        let next = models(try updated("equations", Self.ohm.0, Self.ohm.1)).review
+        next.startReview()
+        #expect(next.card?.id == "eq.ohm.solve" && next.text.isEmpty)
     }
 
     // MARK: The daily review

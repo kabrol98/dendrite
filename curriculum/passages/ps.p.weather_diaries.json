@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.weather_diaries",
+  "section": "PS",
+  "title": "Paying People to Copy Old Diaries",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_10_1",
+      "title": "Psychology 2e, 10.1 Motivation",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-1-motivation"
+    },
+    {
+      "id": "os_psy_12_3",
+      "title": "Psychology 2e, 12.3 Attitudes and Persuasion",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-3-attitudes-and-persuasion"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "An online project asks volunteers to copy handwritten weather diaries so that scientists can search them. Its organizers wondered whether rewards would help, or whether they would spoil people's interest. They followed 200 regular volunteers, assigned by chance to four groups of 50, for nine weeks. Nothing changed in weeks 1 to 3."
+    },
+    {
+      "kind": "text",
+      "text": "Group 1 worked as usual throughout. In weeks 4 to 6, group 2 earned a small sum for every page, as they had been told beforehand, and group 3 received a short personal note each week about the accuracy of their work. Group 4 was treated like group 1 until the end of week 6, when its members received a thank-you payment that no one had mentioned before. It equaled the average total earned by group 2. In weeks 7 to 9, no one was offered anything, and everyone had been told so. Figure 1 shows the average number of pages copied."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Average pages copied per volunteer in each week. Payments and notes were given in weeks 4 to 6.",
+      "style": "line",
+      "x": {
+        "label": "Week",
+        "unit": "",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Pages copied",
+        "unit": "pages",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Group 1",
+          "points": [
+            {
+              "x": 1,
+              "y": 20
+            },
+            {
+              "x": 2,
+              "y": 21
+            },
+            {
+              "x": 3,
+              "y": 20
+            },
+            {
+              "x": 4,
+              "y": 20
+            },
+            {
+              "x": 5,
+              "y": 21
+            },
+            {
+              "x": 6,
+              "y": 20
+            },
+            {
+              "x": 7,
+              "y": 19
+            },
+            {
+              "x": 8,
+              "y": 20
+            },
+            {
+              "x": 9,
+              "y": 20
+            }
+          ]
+        },
+        {
+          "name": "Group 2",
+          "points": [
+            {
+              "x": 1,
+              "y": 20
+            },
+            {
+              "x": 2,
+              "y": 21
+            },
+            {
+              "x": 3,
+              "y": 20
+            },
+            {
+              "x": 4,
+              "y": 30
+            },
+            {
+              "x": 5,
+              "y": 31
+            },
+            {
+              "x": 6,
+              "y": 30
+            },
+            {
+              "x": 7,
+              "y": 15
+            },
+            {
+              "x": 8,
+              "y": 14
+            },
+            {
+              "x": 9,
+              "y": 15
+            }
+          ]
+        },
+        {
+          "name": "Group 3",
+          "points": [
+            {
+              "x": 1,
+              "y": 21
+            },
+            {
+              "x": 2,
+              "y": 20
+            },
+            {
+              "x": 3,
+              "y": 20
+            },
+            {
+              "x": 4,
+              "y": 25
+            },
+            {
+              "x": 5,
+              "y": 26
+            },
+            {
+              "x": 6,
+              "y": 25
+            },
+            {
+              "x": 7,
+              "y": 25
+            },
+            {
+              "x": 8,
+              "y": 25
+            },
+            {
+              "x": 9,
+              "y": 24
+            }
+          ]
+        },
+        {
+          "name": "Group 4",
+          "points": [
+            {
+              "x": 1,
+              "y": 20
+            },
+            {
+              "x": 2,
+              "y": 20
+            },
+            {
+              "x": 3,
+              "y": 21
+            },
+            {
+              "x": 4,
+              "y": 20
+            },
+            {
+              "x": 5,
+              "y": 21
+            },
+            {
+              "x": 6,
+              "y": 20
+            },
+            {
+              "x": 7,
+              "y": 21
+            },
+            {
+              "x": 8,
+              "y": 20
+            },
+            {
+              "x": 9,
+              "y": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The organizers also studied 60 people who were new to the project. All of them took the same four-hour training, which was repetitive and dull. Team X, half of them chosen by chance, completed it during hours already set aside for the project. Team Y were asked to give up a free Saturday for it, were told that they could refuse, and agreed. A week later, everyone rated how worthwhile the project was, from 0 to 10. The average was 4.6 in team X and 6.3 in team Y. The two teams did equally well on a test of copying skill."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.weather_diaries.q1",
+      "topic": "motivation",
+      "subtopic": "Rewards and intrinsic motivation",
+      "needs_passage": true,
+      "prompt": "Which result is the best evidence that a reward undermined people's interest in copying?",
+      "options": {
+        "a": "Group 3 copied fewer pages in weeks 7 to 9 than in weeks 1 to 3",
+        "b": "Group 2 copied fewer pages in weeks 7 to 9 than in weeks 1 to 3",
+        "c": "Group 4 copied fewer pages in weeks 7 to 9 than in weeks 1 to 3",
+        "d": "Group 2 copied fewer pages in weeks 7 to 9 than in weeks 4 to 6"
+      },
+      "key": "b",
+      "hint": "Interest is what people show when no reward is on offer. Which weeks should be compared?",
+      "explanation": "The test for lost interest is whether people do less than they did before they were ever rewarded. Group 2 copied about 20 pages a week in weeks 1 to 3 and only about 15 in weeks 7 to 9, when nobody was paid in either period. This is the overjustification effect. The fall from 30 pages is weaker evidence, because simply losing the extra pages would have brought the group back to 20. Groups 3 and 4 didn't end below their starting levels.",
+      "sources": [
+        "os_psy_10_1"
+      ]
+    },
+    {
+      "id": "ps.p.weather_diaries.q2",
+      "topic": "motivation",
+      "subtopic": "Rewards and intrinsic motivation",
+      "needs_passage": true,
+      "prompt": "Which group or groups copied clearly more pages in weeks 7 to 9 than in weeks 1 to 3?",
+      "options": {
+        "a": "Group 4 only",
+        "b": "Group 2 only",
+        "c": "Group 3 only",
+        "d": "Groups 2 and 3"
+      },
+      "key": "c",
+      "hint": "Ignore weeks 4 to 6, and compare the two ends of each line.",
+      "explanation": "Group 3, which received notes about its accuracy, went from about 20 pages to about 25 and stayed there after the notes stopped. Group 2 rose while it was being paid and then fell below its starting level. Group 4 stayed at about 20 throughout. Its payment came after the work, so it couldn't have become the reason for doing that work.",
+      "sources": [
+        "os_psy_10_1"
+      ]
+    },
+    {
+      "id": "ps.p.weather_diaries.q3",
+      "topic": "attitudes",
+      "subtopic": "Justification of effort",
+      "needs_passage": true,
+      "prompt": "Which team, if either, gave ratings that fit the idea that people justify an effort by valuing what it was for?",
+      "options": {
+        "a": "Team Y, because its members rated the project higher than team X did",
+        "b": "Team X, because its members rated the project higher than team Y did",
+        "c": "Neither team, because those who gave up more rated the project lower",
+        "d": "Neither team, because their ratings of the project were about the same"
+      },
+      "key": "a",
+      "hint": "Find out which team had freely given up more. Then check which rating was higher.",
+      "explanation": "Freely giving up something for dull training should create dissonance, and raising one's opinion of the project would reduce it. Team Y chose to give up a Saturday, and it rated the project higher, 6.3 against 4.6. Team X gave up nothing extra, so it had less to justify. Equal skill shows that better learning isn't the reason for the difference.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "ps.p.weather_diaries.q4",
+      "topic": "motivation",
+      "subtopic": "Rewards and intrinsic motivation",
+      "needs_passage": false,
+      "prompt": "A club pays its members to solve puzzles. Which measure would best show whether they still enjoy puzzles for their own sake?",
+      "options": {
+        "a": "How many points they earn when their scores are posted for everyone",
+        "b": "How many puzzles they solve each week while they are paid a fixed fee",
+        "c": "How hard the puzzles are that they pick when a prize is on offer",
+        "d": "How long they spend on puzzles in private after all rewards have ended"
+      },
+      "key": "d",
+      "hint": "Which situation leaves people with no outside reason to go on?",
+      "explanation": "Intrinsic motivation comes from the activity itself, so it shows best when pay, prizes and an audience are all gone. In each of the other situations, people might keep going for money, recognition or a prize even if they found the puzzles dull.",
+      "sources": [
+        "os_psy_10_1"
+      ]
+    }
+  ]
+}

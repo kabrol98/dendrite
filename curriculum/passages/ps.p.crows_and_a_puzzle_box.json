@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.crows_and_a_puzzle_box",
+  "section": "PS",
+  "title": "Crows Watching a Puzzle Box",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_6_3",
+      "title": "Psychology 2e, 6.3 Operant Conditioning",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning"
+    },
+    {
+      "id": "os_psy_6_4",
+      "title": "Psychology 2e, 6.4 Observational Learning (Modeling)",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-4-observational-learning-modeling"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A wooden box holding food can be opened in two ways: by lifting a flap on the left or by pulling a tab on the right. Both are equally easy for a crow. Researchers gave the box to 80 crows that had never seen it, in four groups of 20. Each bird was tested alone for 10 minutes on each of two days, and the box was wiped clean and refilled before each test."
+    },
+    {
+      "kind": "text",
+      "text": "Before the test on day 1, the first group watched a trained crow lift the flap and eat. The second group watched a trained crow lift the flap and be startled by a loud clap, which made it fly off without eating. The third group saw the flap lifted by a hidden thread, with no other crow present, and could see the food inside. The fourth group saw only the closed box. No clap was ever used during the tests. On day 2, no bird watched anything, but the front of the box was replaced with clear plastic, so that food was in full view. Table 1 shows how many birds opened the box."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Birds out of 20 that opened the box, and how many of those used the flap",
+      "columns": [
+        "Group",
+        "Opened, day 1",
+        "Used flap, day 1",
+        "Opened, day 2",
+        "Used flap, day 2"
+      ],
+      "rows": [
+        [
+          "Model ate",
+          "16",
+          "14",
+          "18",
+          "16"
+        ],
+        [
+          "Model startled",
+          "6",
+          "3",
+          "15",
+          "7"
+        ],
+        [
+          "Flap moved alone",
+          "15",
+          "13",
+          "17",
+          "15"
+        ],
+        [
+          "Closed box",
+          "7",
+          "3",
+          "14",
+          "7"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a later experiment, 30 crows that now used the flap easily were trained in two sets. In one set, every lift of the flap gave food. In the other, food came after an unpredictable number of lifts, averaging five. The assistant who scored the test was told only that the sets were called Gray and White. After a week, the food was removed from all of the boxes. In the next 30 minutes, birds from the Gray set lifted the flap 14 times on average, and the last lift came about 5 minutes into the test. Birds from the White set lifted it 52 times on average, and the last lift came about 24 minutes into the test."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.crows_and_a_puzzle_box.q1",
+      "topic": "observational_learning",
+      "subtopic": "Learning and performance",
+      "needs_passage": true,
+      "prompt": "Did birds that saw the model startled learn the method by watching, and simply hold back on day 1?",
+      "options": {
+        "a": "Probably not, because on day 2 they opened the box less often than birds that saw a closed box",
+        "b": "Probably so, because on day 2 many more of them opened the box than had done so on day 1",
+        "c": "Probably not, because on day 2 they used the flap no more than birds that saw a closed box",
+        "d": "Probably so, because on day 2 most of those that opened the box did so by lifting the flap"
+      },
+      "key": "c",
+      "hint": "If they had learned the method, what would day 2 show that the closed-box group would not?",
+      "explanation": "The number of these birds that opened the box rose from 6 to 15, which looks like learning that had been held back. But it rose from 7 to 14 in birds that had seen no one open it, so a rise alone isn't evidence of learning from the model. Only 7 of 15 used the flap, about the same as 7 of 14. Seeing a model punished can keep an observer from copying an act that it has learned, and a clear preference for the flap on day 2 would have pointed to that. There was none here, though lasting caution about the flap could be hiding some learning.",
+      "sources": [
+        "os_psy_6_3"
+      ]
+    },
+    {
+      "id": "ps.p.crows_and_a_puzzle_box.q2",
+      "topic": "observational_learning",
+      "subtopic": "Evidence for observational learning",
+      "needs_passage": true,
+      "prompt": "What was the simplest thing to see on day 1 that led most openers to use the flap?",
+      "options": {
+        "a": "A bird lifting the flap and then being startled",
+        "b": "The flap opening to show food, with no bird there",
+        "c": "The closed box, with no bird and no movement",
+        "d": "A bird lifting the flap and then eating the food"
+      },
+      "key": "b",
+      "hint": "Find the groups that used the flap most of the time. What had they all seen?",
+      "explanation": "The flap was used by 14 of 16 openers that had watched a crow eat, and by 13 of 15 that had seen the flap move by itself. So the movement and the food were enough, and adding a model made little difference. Results from the first group alone would look like imitation of the crow, which is a common way for animals to learn. The flap was used by only 3 of 7 openers that had seen a closed box, and by exactly half, 3 of 6, of those that had seen a startled model.",
+      "sources": [
+        "os_psy_6_4"
+      ]
+    },
+    {
+      "id": "ps.p.crows_and_a_puzzle_box.q3",
+      "topic": "associative_learning",
+      "subtopic": "Schedules of reinforcement",
+      "needs_passage": true,
+      "prompt": "In the later experiment, which set had most likely been given food after an unpredictable number of lifts?",
+      "options": {
+        "a": "The White set, because its birds kept lifting the flap for longer",
+        "b": "The Gray set, because its birds kept lifting the flap for longer",
+        "c": "The White set, because its birds gave up lifting the flap sooner",
+        "d": "The Gray set, because its birds gave up lifting the flap sooner"
+      },
+      "key": "a",
+      "hint": "First decide how a history of unpredictable food affects behavior once the food stops. Then find the set that behaved that way.",
+      "explanation": "Food after an unpredictable number of responses is a variable-ratio schedule, which is the most resistant to extinction. Birds used to several empty lifts in a row have little reason to notice that the food has stopped. After the food was removed, the White set went on for about 24 minutes and the Gray set for only about 5, so the White set fits. The White set also lifted the flap more times, 52 against 14.",
+      "sources": [
+        "os_psy_6_3"
+      ]
+    },
+    {
+      "id": "ps.p.crows_and_a_puzzle_box.q4",
+      "topic": "observational_learning",
+      "subtopic": "Steps in modeling",
+      "needs_passage": false,
+      "prompt": "A trainee watches a knot being tied and copies it correctly at once. A week later the trainee tries hard but can tie it only while looking at a diagram. Which step in modeling has most likely failed?",
+      "options": {
+        "a": "Reproduction",
+        "b": "Attention",
+        "c": "Motivation",
+        "d": "Retention"
+      },
+      "key": "d",
+      "hint": "What do the early success and the success with a diagram each rule out?",
+      "explanation": "Copying the knot at once shows that the trainee had paid attention and could make the movements. Trying hard shows motivation. What is missing is the memory of the steps, which the diagram supplies. That step is retention.",
+      "sources": [
+        "os_psy_6_4"
+      ]
+    }
+  ]
+}

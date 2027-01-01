@@ -50,7 +50,7 @@ public struct IntervalScheduler: ReviewScheduler {
     }
 
     /// Where one card stands after some of its reviews.
-    struct State {
+    struct State: Sendable {
         private var anchor: StudyMoment
         private var step = 0
         private var followsMiss: Bool
@@ -170,6 +170,8 @@ public struct ReviewQueue: Sendable {
             }
     }
 
+    fileprivate init(pending: [PendingReview], reviewedCardIDs: Set<String>) { (self.pending, self.reviewedCardIDs) = (pending, reviewedCardIDs) }
+
     /// Those of `cardIDs` that can be practiced now: due, waiting for a retry, or never seen before.
     public func offeredCardIDs(at now: StudyMoment, from cardIDs: [String]) -> [String] {
         let waiting = Set(pending.filter { !$0.isOffered(at: now) }.map(\.cardID))
@@ -184,5 +186,44 @@ public struct ReviewQueue: Sendable {
         let ready = pending.filter { requested.contains($0.cardID) && $0.isReady(at: now) }
         return (ready.first { $0.isRetryReady(at: now) } ?? ready.first)?.cardID
             ?? cardIDs.first { !reviewedCardIDs.contains($0) }
+    }
+}
+
+/// `ReviewQueue(reviews:)` with the usual intervals, one review at a time. It also tells which ones were extra practice.
+struct ReviewTracker: Sendable {
+    private struct Card {
+        var state: IntervalScheduler.State
+        /// Its latest review, by position.
+        var last: Int
+        var lastID: String
+        /// Its latest review that was not a success.
+        var missID: String?
+    }
+    private let scheduler = IntervalScheduler()
+    private var cards: [String: Card] = [:]
+    private var count = 0
+
+    /// Returns whether the card was not due, new or waiting for a retry.
+    mutating func take(_ review: Review) -> Bool {
+        defer { count += 1 }
+        let missID = review.outcome == .success ? nil : review.observationID
+        guard var card = cards[review.cardID] else {
+            cards[review.cardID] = Card(state: .init(review), last: count, lastID: review.observationID, missID: missID)
+            return false
+        }
+        let isExtra = card.state.isEarly(review.moment, scheduler.intervalDays)
+        card.state.take(review, scheduler.intervalDays)
+        (card.last, card.lastID, card.missID) = (count, review.observationID, missID ?? card.missID)
+        cards[review.cardID] = card
+        return isExtra
+    }
+
+    var queue: ReviewQueue {
+        ReviewQueue(pending: cards.sorted { $0.value.last < $1.value.last }.map { id, card in
+            let plan = card.state.plan(scheduler)
+            return PendingReview(
+                cardID: id, reasonObservationID: plan.followsMiss ? card.missID ?? card.lastID : card.lastID, plan: plan,
+                cardsUntilRetry: plan.retryAfterCards.map { max(0, $0 - (count - 1 - card.last)) })
+        }, reviewedCardIDs: Set(cards.keys))
     }
 }

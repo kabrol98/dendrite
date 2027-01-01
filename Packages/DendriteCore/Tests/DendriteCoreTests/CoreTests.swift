@@ -75,6 +75,15 @@ import Testing
         #expect(LocalDay("1969-12-31")!.days(since: LocalDay("1970-01-01")!) == -1)
     }
 
+    /// Two moments in one zone use the days they were given. Working the days out again gives the same, also when clocks change.
+    @Test(arguments: ["America/New_York", "Australia/Lord_Howe", "Asia/Kathmandu", "GMT"]) func daysInOneZoneMatchTheCalendar(_ id: String) throws {
+        let zone = try #require(TimeZone(identifier: id)), start = try Date("2026-01-01T00:00:00Z", strategy: .iso8601)
+        let moments = (0..<400).map { StudyMoment(start + Double($0) * 79_000, in: zone) }
+        for (a, b) in zip(moments, moments.dropFirst(3) + moments.prefix(3)) {
+            #expect(b.days(since: a) == LocalDay(containing: b.instant, in: zone).days(since: LocalDay(containing: a.instant, in: zone)))
+        }
+    }
+
     @Test(arguments: ["2026-02-30", "2026-1-05", "", "2026-12", "x-y-z"])
     func rejectsInvalidDays(_ text: String) { #expect(LocalDay(text) == nil) }
 }

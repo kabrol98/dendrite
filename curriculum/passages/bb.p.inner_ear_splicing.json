@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.inner_ear_splicing",
+  "section": "BB",
+  "title": "Three mutations in an inner ear gene",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_14_6",
+      "title": "Biology 2e, 14.6 DNA Repair",
+      "url": "https://openstax.org/books/biology-2e/pages/14-6-dna-repair"
+    },
+    {
+      "id": "os_bio_15_4",
+      "title": "Biology 2e, 15.4 RNA Processing in Eukaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+    },
+    {
+      "id": "os_bio_16_5",
+      "title": "Biology 2e, 16.5 Eukaryotic Post-transcriptional Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-5-eukaryotic-post-transcriptional-gene-regulation"
+    },
+    {
+      "id": "os_bio_17_1",
+      "title": "Biology 2e, 17.1 Biotechnology",
+      "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
+    },
+    {
+      "id": "os_bio_3_4",
+      "title": "Biology 2e, 3.4 Proteins",
+      "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Young fish use sensory cells in the inner ear to stay upright. These cells need an enzyme that works only as a pair of identical chains. Its active site lies between the two chains and needs parts of both, so one faulty chain can spoil a pair. Its gene has four exons, with the start codon in exon 1 and the stop codon in exon 4. Exon 2 is 100 base pairs long and exon 3 is 120. Introns 1, 2 and 3 are 200, 90 and 350 base pairs long."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers found three lines of fish, each with a different single-base substitution in both copies of the gene. Line 1 has a change in the first base of intron 3. Line 2 has a change in intron 2, 30 bases past the end of exon 2. Line 3 has a change in the last base of intron 1, just before exon 2. All the bases of exons 2 and 3 are unchanged in all three lines."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers collected RNA from the inner ear, copied it into DNA with reverse transcriptase, and amplified the copies by PCR. One primer paired with a site in exon 1 and the other with a site in exon 4. In normal fish, the product held all of exons 2 and 3, plus 150 base pairs from exons 1 and 4. They also measured the length of the enzyme and its activity. An antibody that binds the part encoded by exon 1 was used to find the enzyme. Table 1 shows the results. Each line gave only one PCR product."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "RNA product and enzyme in fish with two mutant copies, and activity in fish with one",
+      "columns": [
+        "Fish",
+        "PCR product (base pairs)",
+        "Enzyme length (amino acids)",
+        "Activity, two copies (%)",
+        "Activity, one copy (%)"
+      ],
+      "rows": [
+        [
+          "Normal",
+          "370",
+          "410",
+          "100",
+          "Not applicable"
+        ],
+        [
+          "Line 1",
+          "250",
+          "370",
+          "4",
+          "52"
+        ],
+        [
+          "Line 2",
+          "400",
+          "420",
+          "15",
+          "36"
+        ],
+        [
+          "Line 3",
+          "290",
+          "None found",
+          "0",
+          "50"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Fish with one mutant and one normal copy of the gene stayed upright if they came from line 1 or line 3. Those from line 2 swam on their sides. In all of these fish, both copies were transcribed equally."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.inner_ear_splicing.q1",
+      "topic": "transcription",
+      "subtopic": "Splicing",
+      "needs_passage": true,
+      "prompt": "Which part of the gene is missing from the mature mRNA of line 1, or added to it?",
+      "options": {
+        "a": "Part of exon 3 is missing",
+        "b": "All of exon 2 is missing",
+        "c": "All of intron 3 is added",
+        "d": "All of exon 3 is missing"
+      },
+      "key": "d",
+      "hint": "By how many base pairs does the product in Table 1 differ from normal?",
+      "explanation": "The product in line 1 is 370 − 250 = 120 base pairs shorter, which is the full length of exon 3. With the start of intron 3 spoiled, the splicing machinery joins the end of exon 2 straight to exon 4. Losing exon 2 would shorten the product by 100. Keeping intron 3, which would also be a reasonable result of this mutation, would lengthen it by 350.",
+      "sources": [
+        "os_bio_15_4",
+        "os_bio_16_5"
+      ]
+    },
+    {
+      "id": "bb.p.inner_ear_splicing.q2",
+      "topic": "transcription",
+      "subtopic": "Splicing",
+      "needs_passage": true,
+      "prompt": "Which event best explains the results for line 2?",
+      "options": {
+        "a": "The whole of intron 2 stays in the mRNA",
+        "b": "The first 30 bases of intron 2 stay in the mRNA",
+        "c": "The first 30 bases of exon 3 are left out of the mRNA",
+        "d": "The last 30 bases of exon 2 are left out of the mRNA"
+      },
+      "key": "b",
+      "hint": "Is the product longer or shorter than normal, and by how much?",
+      "explanation": "The product is 30 base pairs longer and the enzyme is 10 amino acids longer, so 30 extra bases are read in the normal frame. The mutation lies 30 bases into intron 2. It can create a new sequence there that is taken for the start of the intron, so the bases before it stay in the mRNA. Keeping all of intron 2 would add 90 base pairs, and losing part of an exon would shorten the product.",
+      "sources": [
+        "os_bio_15_4"
+      ]
+    },
+    {
+      "id": "bb.p.inner_ear_splicing.q3",
+      "topic": "transcription",
+      "subtopic": "Splicing",
+      "needs_passage": true,
+      "prompt": "Which explanation best fits all the results for line 3?",
+      "options": {
+        "a": "The first 80 bases of exon 2 are left out, which shifts the reading frame",
+        "b": "All of intron 1 stays in the mRNA, which shifts the reading frame",
+        "c": "The first 80 bases of exon 2 are left out, which keeps the reading frame",
+        "d": "All of exon 2 is left out, which shifts the reading frame"
+      },
+      "key": "a",
+      "hint": "How much shorter is the product? Is that the whole of an exon, and is it a multiple of three?",
+      "explanation": "The product is 370 − 290 = 80 base pairs shorter. The mutation spoils the normal end of intron 1, so the splicing machinery seems to use a similar sequence 80 bases into exon 2 instead. The bases before it are removed along with the intron. Because 80 is not a multiple of three, later codons are misread. An early stop codon is then likely, and the shortened protein may be broken down quickly, which would explain why none was found. Leaving out all of exon 2 would remove 100 bases, and keeping intron 1 would add 200.",
+      "sources": [
+        "os_bio_15_4",
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "bb.p.inner_ear_splicing.q4",
+      "topic": "biotechnology",
+      "subtopic": "RT-PCR",
+      "needs_passage": true,
+      "prompt": "The same primers are used on chromosomal DNA from line 2. How long should the product be?",
+      "options": {
+        "a": "370 base pairs",
+        "b": "400 base pairs",
+        "c": "1,010 base pairs",
+        "d": "1,040 base pairs"
+      },
+      "key": "c",
+      "hint": "What does chromosomal DNA contain that mature mRNA does not, and does a substitution change its length?",
+      "explanation": "Chromosomal DNA still holds the introns, so the product is 370 + 200 + 90 + 350 = 1,010 base pairs. Line 2 carries a substitution, which swaps one base for another and leaves the DNA the same length as in normal fish. The extra 30 bases appear only when the RNA is spliced, and in DNA they are already counted as part of intron 2. Adding them again gives 1,040.",
+      "sources": [
+        "os_bio_17_1",
+        "os_bio_15_4"
+      ]
+    },
+    {
+      "id": "bb.p.inner_ear_splicing.q5",
+      "topic": "protein_structure",
+      "subtopic": "Quaternary structure",
+      "needs_passage": true,
+      "prompt": "Lines 1 and 2 both make a stable enzyme. What would best explain why fish with one mutant copy have more activity in line 1 than in line 2?",
+      "options": {
+        "a": "The normal copy in line 2 is spliced in the same way as the mutant copy",
+        "b": "Without the part from exon 3, a chain pairs but cannot bind substrate",
+        "c": "Without the part from exon 3, a chain rarely pairs with a normal one",
+        "d": "The line 1 chain has more activity by itself than the line 2 chain"
+      },
+      "key": "c",
+      "hint": "How much activity would be left if mutant chains never paired with normal ones?",
+      "explanation": "Suppose each copy of the gene yields the same number of stable chains. If normal and mutant chains pair only with their own kind, activity should be halfway between that of normal fish and that of fish with two mutant copies. For line 1 that is (100 + 4) ÷ 2 = 52%, just as measured. For line 2 it would be 57.5%, but only 36% was found. This suggests that line 2 chains tie up normal chains in pairs that work poorly. A line 1 chain that paired but couldn't bind substrate should do the same. One that rarely pairs with normal chains would leave them free to work.",
+      "sources": [
+        "os_bio_3_4"
+      ]
+    }
+  ]
+}

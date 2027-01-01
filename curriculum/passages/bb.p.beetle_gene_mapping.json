@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.beetle_gene_mapping",
+  "section": "BB",
+  "title": "Mapping three genes in a wood-boring beetle",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_11_1",
+      "title": "Biology 2e, 11.1 The Process of Meiosis",
+      "url": "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+    },
+    {
+      "id": "os_bio_12_3",
+      "title": "Biology 2e, 12.3 Laws of Inheritance",
+      "url": "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance"
+    },
+    {
+      "id": "os_bio_13_1",
+      "title": "Biology 2e, 13.1 Chromosomal Theory and Genetic Linkage",
+      "url": "https://openstax.org/books/biology-2e/pages/13-1-chromosomal-theory-and-genetic-linkage"
+    },
+    {
+      "id": "wp_linkage",
+      "title": "Genetic linkage (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Genetic_linkage"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "In a wood-boring beetle, three genes on the same autosome affect appearance. Each has a fully dominant and a recessive allele. The body is shiny (S) or dull (s), the antennae are smooth (N) or knobbed (n), and the legs are long (L) or short (l)."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers crossed two true-breeding lines and obtained females that were heterozygous for all three genes. They mated these females with males that were dull, knobbed and short-legged. Since such a male can pass on only recessive alleles, the appearance of each offspring shows which alleles came from its mother. They scored 1,000 offspring. Table 1 groups them in pairs. The two classes in a pair are opposite in all three traits."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Offspring of females heterozygous for all three genes",
+      "columns": [
+        "First class",
+        "Number",
+        "Opposite class",
+        "Number in opposite class"
+      ],
+      "rows": [
+        [
+          "Shiny, knobbed, long",
+          "358",
+          "Dull, smooth, short",
+          "352"
+        ],
+        [
+          "Shiny, smooth, short",
+          "46",
+          "Dull, knobbed, long",
+          "44"
+        ],
+        [
+          "Shiny, knobbed, short",
+          "97",
+          "Dull, smooth, long",
+          "93"
+        ],
+        [
+          "Shiny, smooth, long",
+          "6",
+          "Dull, knobbed, short",
+          "4"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The researchers then did the cross the other way around. Males that were heterozygous for all three genes, and that came from the same two lines, were mated with dull, knobbed, short-legged females. All 1,000 offspring were either shiny, knobbed and long-legged or dull, smooth and short-legged, in nearly equal numbers."
+    },
+    {
+      "kind": "text",
+      "text": "Under the microscope, developing egg cells in meiosis I showed homologous chromosomes joined at one or more crossover points. Developing sperm cells showed no such points. In these cells, the homologs were held side by side along their whole length by a set of proteins that is not found in egg cells. The proteins disappeared just before the homologs moved apart. Both sexes produced gametes with the normal number of chromosomes, and about the same share of eggs hatched in both crosses."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.beetle_gene_mapping.q1",
+      "topic": "genetic_analysis",
+      "subtopic": "Gene mapping",
+      "needs_passage": true,
+      "prompt": "Based on the offspring of the heterozygous females in Table 1, what is the order of the three genes?",
+      "options": {
+        "a": "Antenna gene in the middle, between body and leg genes",
+        "b": "Body gene in the middle, between antenna and leg genes",
+        "c": "No fixed order, because the three genes sort independently",
+        "d": "Leg gene in the middle, between body and antenna genes"
+      },
+      "key": "a",
+      "hint": "Which pair of classes needs two exchanges? Compare it with the most common pair.",
+      "explanation": "The most common pair shows the two original chromosomes: S n L and s N l. The rarest pair, S N L and s n l, comes from two exchanges at once, which swap only the gene in the middle. Going from S n L to S N L changes only the antenna allele, so that gene lies between the other two. Genes that sort independently would give all eight classes in about equal numbers.",
+      "sources": [
+        "os_bio_12_3",
+        "os_bio_13_1"
+      ]
+    },
+    {
+      "id": "bb.p.beetle_gene_mapping.q2",
+      "topic": "genetic_analysis",
+      "subtopic": "Recombination frequency",
+      "needs_passage": true,
+      "prompt": "In the heterozygous females, what is the recombination frequency between the body gene and the antenna gene?",
+      "options": {
+        "a": "9%",
+        "b": "10%",
+        "c": "20%",
+        "d": "28%"
+      },
+      "key": "b",
+      "hint": "Which offspring carry a new pairing of body and antenna alleles? Check every row.",
+      "explanation": "The original chromosomes pair S with n and s with N. New pairings, S with N and s with n, appear in the second and fourth rows of the table: 46 + 44 + 6 + 4 = 100 of 1,000, or 10%. Leaving out the rarest pair gives 9%. The figure for antenna and leg is 20%, and that for body and leg, counting offspring with a new pairing of those two traits, is 28%.",
+      "sources": [
+        "os_bio_13_1",
+        "wp_linkage"
+      ]
+    },
+    {
+      "id": "bb.p.beetle_gene_mapping.q3",
+      "topic": "genetic_analysis",
+      "subtopic": "Linkage and recombination",
+      "needs_passage": true,
+      "prompt": "Heterozygous females and heterozygous males, all from the same two true-breeding lines, are mated with each other. What fraction of their offspring should be both dull and knobbed?",
+      "options": {
+        "a": "0%",
+        "b": "0.25%",
+        "c": "5%",
+        "d": "6.25%"
+      },
+      "key": "a",
+      "hint": "Dull, knobbed offspring need the same combination of alleles from both parents. Can each parent supply it?",
+      "explanation": "A dull, knobbed insect must get s and n together from each parent. The original chromosomes carry S with n and s with N, so s with n arises only by an exchange. Females make it in about 5% of eggs. Males gave only the two original combinations among 1,000 offspring, so their sperm never carry it, and no offspring can be both dull and knobbed. An answer of 0.25% assumes that males recombine as females do, and 6.25% assumes that the genes sort independently.",
+      "sources": [
+        "os_bio_13_1"
+      ]
+    },
+    {
+      "id": "bb.p.beetle_gene_mapping.q4",
+      "topic": "meiosis_and_variation",
+      "subtopic": "Crossing over and segregation",
+      "needs_passage": true,
+      "prompt": "A mutation in this beetle prevents cells from making the set of proteins that holds homologs side by side along their length. In which sex should it cause many gametes to have the wrong number of chromosomes?",
+      "options": {
+        "a": "Both sexes",
+        "b": "Females only",
+        "c": "Neither sex",
+        "d": "Males only"
+      },
+      "key": "d",
+      "hint": "What holds homologs together in each sex until they are pulled apart?",
+      "explanation": "Each pair of homologs must stay together until the spindle pulls its members to opposite poles. In egg cells, crossover points do this job, and the proteins aren't there to begin with. Developing sperm have no crossover points and rely on the proteins. Without them, the homologs in males would part early and move to the poles at random. This beetle is unusual. In most animals, both sexes make crossovers, and the crossover points hold homologs together in both.",
+      "sources": [
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "bb.p.beetle_gene_mapping.q5",
+      "topic": "genetic_analysis",
+      "subtopic": "Linkage and recombination",
+      "needs_passage": true,
+      "prompt": "Suppose that, in the heterozygous females, an exchange between one pair of neighboring genes had no effect on the chance of an exchange between the other pair. How many of the 1,000 offspring should have come from two exchanges?",
+      "options": {
+        "a": "5",
+        "b": "10",
+        "c": "20",
+        "d": "30"
+      },
+      "key": "c",
+      "hint": "Find the recombination frequency for each pair of neighbors, then combine the two chances.",
+      "explanation": "The antenna gene is in the middle. New combinations of body and antenna alleles make up 46 + 44 + 6 + 4 = 100, or 10%. Those of antenna and leg alleles make up 97 + 93 + 6 + 4 = 200, or 20%. If the two are independent, both happen in 0.10 × 0.20 = 2% of eggs, or 20 of 1,000. The actual number is 6 + 4 = 10, so an exchange in one place seems to make another nearby less likely.",
+      "sources": [
+        "os_bio_13_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.isomerase_balance",
+  "section": "CP",
+  "title": "Reaching equilibrium from both sides",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_13_2",
+      "title": "Chemistry 2e: 13.2 Equilibrium Constants",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants"
+    },
+    {
+      "id": "os_chem_13_3",
+      "title": "Chemistry 2e: 13.3 Shifting Equilibria: Le Châtelier’s Principle",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+    },
+    {
+      "id": "os_bio_6_5",
+      "title": "Biology 2e: 6.5 Enzymes",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    },
+    {
+      "id": "os_chem_16_4",
+      "title": "Chemistry 2e: 16.4 Free Energy",
+      "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "An enzyme from a soil bacterium interconverts two sugar phosphates, S and P, which are isomers. The reaction is S ⇌ P, with no other reactant or product. Biochemists wanted to know how far it goes and what decides its direction inside the cell."
+    },
+    {
+      "kind": "text",
+      "text": "They prepared two solutions in the same buffer at 25 °C. One held only S and the other only P, each at 0.10 mM. This is far below the concentration at which the enzyme approaches its maximum rate, so the rate in each direction was proportional both to the enzyme concentration and to the amount of S or P. The same amount of enzyme was added to each solution at time zero. Samples were removed at intervals, the enzyme in them was destroyed with acid, and S and P were measured. Figure 1 shows the percentage of the sugar phosphate present as P."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Share present as P after adding enzyme at 25 °C",
+      "style": "line",
+      "x": {
+        "label": "Time",
+        "unit": "min",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Present as P",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Started with S",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 40
+            },
+            {
+              "x": 4,
+              "y": 60
+            },
+            {
+              "x": 6,
+              "y": 70
+            },
+            {
+              "x": 8,
+              "y": 75
+            },
+            {
+              "x": 12,
+              "y": 79
+            },
+            {
+              "x": 20,
+              "y": 80
+            }
+          ]
+        },
+        {
+          "name": "Started with P",
+          "points": [
+            {
+              "x": 0,
+              "y": 100
+            },
+            {
+              "x": 2,
+              "y": 90
+            },
+            {
+              "x": 4,
+              "y": 85
+            },
+            {
+              "x": 6,
+              "y": 82.5
+            },
+            {
+              "x": 8,
+              "y": 81
+            },
+            {
+              "x": 12,
+              "y": 80
+            },
+            {
+              "x": 20,
+              "y": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In control solutions without enzyme, no change could be detected in 24 hours. In a further run at 45 °C, started from S alone, the mixture settled at 67% P. Fresh enzyme added to this mixture caused no further change. When the mixture was cooled to 25 °C, it returned to 80% P over several minutes."
+    },
+    {
+      "kind": "text",
+      "text": "The group then estimated the amounts of S and P in growing cells of the bacterium at 25 °C. They found 1.0 mM S and 6.0 mM P. In the cell, S is made from a sugar taken up from the soil, and P is used by a later enzyme. They noted that such measurements are averages over many cells and that some of the S or P may be bound to proteins, which would make the free concentrations lower than the totals."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.isomerase_balance.q1",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Equilibrium constant from composition",
+      "needs_passage": true,
+      "prompt": "What is the equilibrium constant for S ⇌ P at 25 °C?",
+      "options": {
+        "a": "0.25",
+        "b": "0.80",
+        "c": "4.0",
+        "d": "20"
+      },
+      "key": "c",
+      "hint": "At equilibrium, what percentage is P and what percentage is S?",
+      "explanation": "Both curves in Figure 1 level off at 80% P, which leaves 20% S. The equilibrium constant is [P]/[S] = 80/20 = 4.0. The value 0.25 is for the reverse reaction, and 0.80 is the share of P in the whole mixture, not its ratio to S.",
+      "sources": [
+        "os_chem_13_2"
+      ]
+    },
+    {
+      "id": "cp.p.isomerase_balance.q2",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Catalysts and equilibrium",
+      "needs_passage": true,
+      "prompt": "The run that started with S is repeated with twice as much enzyme. What is the percentage of P after 3 minutes, and what is it at the end?",
+      "options": {
+        "a": "18% after 3 minutes, and 20% at the end",
+        "b": "70% after 3 minutes, and 80% at the end",
+        "c": "70% after 3 minutes, and 90% at the end",
+        "d": "35% after 3 minutes, and 80% at the end"
+      },
+      "key": "b",
+      "hint": "How long did it take to reach each point with the original amount of enzyme? What does an enzyme leave unchanged?",
+      "explanation": "The rate in each direction is proportional to the enzyme, so twice as much halves the time to reach any composition. Figure 1 shows 70% at 6 minutes, which now comes at 3 minutes. An enzyme lowers the energy barrier in both directions but leaves the free energy difference between S and P unchanged, so the mixture still settles at 80% P.",
+      "sources": [
+        "os_chem_13_3",
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "cp.p.isomerase_balance.q3",
+      "topic": "thermodynamics",
+      "subtopic": "Temperature and the equilibrium constant",
+      "needs_passage": true,
+      "prompt": "What do the results at 45 °C show about the conversion of S to P?",
+      "options": {
+        "a": "It releases heat, because warming lowers the share of P at equilibrium",
+        "b": "It absorbs heat, because warming raises the share of P at equilibrium",
+        "c": "It absorbs heat, because the reaction was faster at the higher temperature",
+        "d": "It can't be judged, because the enzyme had lost activity at 45 °C"
+      },
+      "key": "a",
+      "hint": "Does the equilibrium constant rise or fall on warming? Is heat then acting like a reactant or a product?",
+      "explanation": "The share of P at equilibrium falls from 80% to 67% on warming, so the equilibrium constant falls from 4 to about 2. This happens when the forward reaction releases heat. A faster reaction at higher temperature says nothing about the sign of the heat. Loss of enzyme activity would change only the speed, and adding fresh enzyme made no difference.",
+      "sources": [
+        "os_chem_13_3"
+      ]
+    },
+    {
+      "id": "cp.p.isomerase_balance.q4",
+      "topic": "bioenergetics",
+      "subtopic": "Direction of a reaction in a cell",
+      "needs_passage": true,
+      "prompt": "If the measured amounts are the free concentrations, which way does the reaction run overall in these cells?",
+      "options": {
+        "a": "From S to P, because the equilibrium constant is greater than 1",
+        "b": "From S to P, because the ratio of P to S is below its equilibrium value",
+        "c": "In neither direction, because a living cell holds the reaction at equilibrium",
+        "d": "From P to S, because the ratio of P to S is above its equilibrium value"
+      },
+      "key": "d",
+      "hint": "Compare the ratio of P to S in the cell with the ratio at equilibrium.",
+      "explanation": "In the cell [P]/[S] is 6.0/1.0 = 6.0, above the equilibrium value of 4 (80% to 20%). The reaction quotient exceeds K, so ΔG for S to P is positive and the net change is from P to S. An equilibrium constant above 1 means that P is favored from equal amounts of the two, but it doesn't settle the direction when there is already a large excess of P.",
+      "sources": [
+        "os_chem_16_4"
+      ]
+    },
+    {
+      "id": "cp.p.isomerase_balance.q5",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Evidence that equilibrium was reached",
+      "needs_passage": false,
+      "prompt": "An enzyme interconverts isomers S and P. One run starts with only S and another with only P, and both settle at the same mixture. What does the second run add?",
+      "options": {
+        "a": "Evidence that S also turns slowly into P when there is no enzyme in the solution",
+        "b": "Evidence that the enzyme binds P more tightly than S, and so works better in reverse",
+        "c": "Evidence that the mixture is an equilibrium, not where the enzyme stopped working",
+        "d": "Evidence that the total amount of S and P stays the same while the reaction runs"
+      },
+      "key": "c",
+      "hint": "If the enzyme had died early in both runs, where would each one have stopped?",
+      "explanation": "If the enzyme had simply lost its activity, the run from S would have stopped with too little P and the run from P with too much. Two runs that meet at one composition from opposite sides are what equilibrium predicts. The second run says nothing direct about how tightly each isomer binds, and the reaction without enzyme needs its own control.",
+      "sources": [
+        "os_chem_13_2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.trees_for_parking",
+  "section": "PS",
+  "title": "A Recorded Message About Street Trees",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_12_3",
+      "title": "Psychology 2e, 12.3 Attitudes and Persuasion",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-3-attitudes-and-persuasion"
+    },
+    {
+      "id": "os_psy_12_4",
+      "title": "Psychology 2e, 12.4 Conformity, Compliance, and Obedience",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A town was considering a plan to replace some curbside parking with trees. Researchers asked 240 residents to rate their support on a scale from 0 to 10, and then played them a recorded message in favor of the plan. Four versions of the message were made. The arguments were either strong, with figures on heat and flooding, or weak, with vague claims about charm. The speaker was introduced either as an engineer who had designed many streets or as a student doing a class project. The voice was the same in every version."
+    },
+    {
+      "kind": "text",
+      "text": "One third of the listeners simply listened. Another third also counted soft beeps that were mixed into the recording. The last third did mental arithmetic while they listened. Versions and listening conditions were assigned by chance, in equal numbers. Listeners then rated their support again. Table 1 shows the average change, first by the strength of the arguments and then by the speaker."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Average change in support, in points on the 10-point scale",
+      "columns": [
+        "Condition",
+        "Strong arguments",
+        "Weak arguments",
+        "Engineer",
+        "Student"
+      ],
+      "rows": [
+        [
+          "Listening only",
+          "+3.1",
+          "−0.1",
+          "+1.6",
+          "+1.4"
+        ],
+        [
+          "Counting beeps",
+          "+2.9",
+          "+0.1",
+          "+1.6",
+          "+1.4"
+        ],
+        [
+          "Arithmetic",
+          "+1.7",
+          "+1.3",
+          "+2.6",
+          "+0.4"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Six weeks later, the researchers approached 100 people whose ratings were clearly in favor of the plan, and asked them to sign a petition for it. Half, chosen by chance, were asked alone at their front door, and 29 signed. The other half were asked aloud at a neighborhood meeting where most of those present opposed the plan, and 28 signed. Ratings given in private later that day were still in favor in both groups."
+    },
+    {
+      "kind": "text",
+      "text": "The town used the results to plan its own announcements, which would be read on the radio and at the train station."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.trees_for_parking.q1",
+      "topic": "persuasion",
+      "subtopic": "Central and peripheral routes",
+      "needs_passage": true,
+      "prompt": "Which route to persuasion did listeners who counted beeps mostly follow?",
+      "options": {
+        "a": "Central, because the arguments mattered more to them than the speaker did",
+        "b": "Peripheral, because a second task took their attention from the arguments",
+        "c": "Peripheral, because the speaker mattered more to them than the arguments did",
+        "d": "Central, because they changed their ratings more than any other listeners did"
+      },
+      "key": "a",
+      "hint": "In the row for these listeners, compare the gap between strong and weak arguments with the gap between the speakers.",
+      "explanation": "For people counting beeps, strong arguments beat weak ones by 2.8 points, while the engineer beat the student by only 0.2. They were weighing the arguments, which is the central route. Distraction usually pushes people toward the peripheral route, and arithmetic did so here, but counting soft beeps was evidently too easy to have that effect.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "ps.p.trees_for_parking.q2",
+      "topic": "persuasion",
+      "subtopic": "Source, message and audience",
+      "needs_passage": true,
+      "prompt": "Averaged over strong and weak arguments, how much more did the engineer raise support than the student did among people counting beeps?",
+      "options": {
+        "a": "About 0.2 points",
+        "b": "About 1.5 points",
+        "c": "About 2.2 points",
+        "d": "About 2.8 points"
+      },
+      "key": "a",
+      "hint": "Pick the right row first, and then the two columns that differ only in the speaker.",
+      "explanation": "In the row for counting beeps, the average change was 1.6 with the engineer and 1.4 with the student, a gap of 0.2. The gap of 2.2 belongs to people doing arithmetic, who leaned on the speaker. The gap of 2.8 is the effect of stronger arguments on people counting beeps, and 1.5 is the average change in that row, not a difference. The table doesn't show whether the speaker mattered equally with strong and with weak arguments.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "ps.p.trees_for_parking.q3",
+      "topic": "persuasion",
+      "subtopic": "Central and peripheral routes",
+      "needs_passage": true,
+      "prompt": "Consider only people who heard the engineer give strong arguments. Whose change in support would be expected to last longer, that of people counting beeps or that of people doing arithmetic, and why?",
+      "options": {
+        "a": "The people counting beeps, because they had relied on the speaker",
+        "b": "The people doing arithmetic, because they had weighed the arguments",
+        "c": "Neither group's, because neither of them had weighed the arguments",
+        "d": "The people counting beeps, because they had weighed the arguments"
+      },
+      "key": "d",
+      "hint": "Use the whole row for each group to work out what had moved them.",
+      "explanation": "The message was the same, so what matters is how each group tended to handle messages. Among people counting beeps, strong arguments beat weak ones by 2.8 points and the speaker made a difference of only 0.2, so they weighed the reasons. Among people doing arithmetic, the arguments made a difference of 0.4 and the speaker 2.2, so they leaned on a surface cue. Change that comes from weighing strong arguments tends to last longer.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "ps.p.trees_for_parking.q4",
+      "topic": "attitudes",
+      "subtopic": "Attitudes and public behavior",
+      "needs_passage": true,
+      "prompt": "What do the results of the petition suggest about being asked in front of people who opposed the plan?",
+      "options": {
+        "a": "It stopped many people from acting on their attitudes",
+        "b": "It changed the attitudes of many of the people asked",
+        "c": "It hardly stopped people from acting on attitudes",
+        "d": "It made people more willing to act on their attitudes"
+      },
+      "key": "c",
+      "hint": "Each half had 50 people. Compare the two counts.",
+      "explanation": "At the front door 29 of 50 signed, and at the meeting 28 of 50 did, so the share who signed was almost the same. Private ratings were still in favor in both groups. Group pressure often discourages people from acting openly on an unpopular view, so a clear drop at the meeting would have been the usual result. This study is unusual in finding almost none, though it can't show what any one person would have done in the other setting.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.trees_for_parking.q5",
+      "topic": "persuasion",
+      "subtopic": "Central and peripheral routes",
+      "needs_passage": false,
+      "prompt": "A researcher claims that a distracting task keeps listeners from thinking about a message. A critic replies that it only keeps them from hearing the words. Which finding would best support the researcher?",
+      "options": {
+        "a": "Distracted listeners perform the second task quickly and accurately",
+        "b": "Distracted and undistracted listeners can repeat the arguments well",
+        "c": "Distracted listeners say that they found the message hard to follow",
+        "d": "Distracted and undistracted listeners can describe the speaker well"
+      },
+      "key": "b",
+      "hint": "Which finding would show that the words themselves had got through?",
+      "explanation": "If both groups can repeat the arguments, the words were heard, and the difference must lie in what people did with them. Naming the speaker shows only that the introduction was heard. Doing the second task well fits the critic's view as easily as the researcher's.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    }
+  ]
+}

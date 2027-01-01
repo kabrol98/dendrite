@@ -301,7 +301,7 @@ import Testing
     @Test func aTopicSessionTakesItsCardsOffTheReview() throws {
         let study = try study(), models = models(study)
         models.session.start(topicID: groupsTopic, .name, length: 5)
-        while models.session.card != nil { models.session.answerAndMoveOn() }
+        try repeatWhile({ models.session.card != nil }) { models.session.answerAndMoveOn() }
         models.session.close()
         clock.advance(days: 1)
         models.plan.refresh()
@@ -309,7 +309,7 @@ import Testing
         models.session.start(topicID: groupsTopic, .name, length: 5)
         let due = models.plan.offer?.due ?? []
         #expect(Set(models.session.round.cards) == Set(due), "due cards come first")
-        while models.session.card != nil { models.session.answerAndMoveOn() }
+        try repeatWhile({ models.session.card != nil }) { models.session.answerAndMoveOn() }
         #expect(models.plan.offer?.due.isEmpty == true && study.schedule?.pending.allSatisfy { $0.intervalDays == 3 } == true)
     }
 
@@ -365,7 +365,7 @@ import Testing
             try store.writeBackup(to: copy)
             await restore.open(.success(copy))
             restore.restore()
-            #expect(restore.notice == nil && study.wasRestored)
+            #expect(restore.notice == nil && study.generation > 0)
         }
         let new = Dictionary(uniqueKeysWithValues: try #require(study.schedule).pending.map { ($0.cardID, $0) })
         #expect(old.count == new.count && old.count > (hasFacts ? 20 : 12))

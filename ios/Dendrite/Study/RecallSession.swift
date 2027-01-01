@@ -47,6 +47,8 @@ final class RecallSession {
         /// How many answers an equation or pathway card had when it came up. Its question follows from this, so it stays the
         /// same after a relaunch, or when the other session asks the same card meanwhile.
         var number: Int?
+        /// The question and answer that `current` had when it was shown. An update can change them.
+        var wording: String?
     }
 
     enum Result: Codable, Equatable {
@@ -116,7 +118,35 @@ final class RecallSession {
         let today = study.now().localDay.description
         let saved: Round? = study.load("recall.\(scope.rawValue)")
         round = saved ?? Round(day: today)
-        if round.day != today || (round.current != nil && card == nil) { drop() } else if result == nil { explain() }
+        if round.day != today || (round.current != nil && card == nil) { drop() } else {
+            dropOldWording()
+            if card != nil, result == nil { explain() }
+        }
+    }
+
+    /// An update changed the card on screen, so what she typed and its verdict no longer fit. The saved answer, the score and the
+    /// reviews stay. Sessions saved earlier don't say which wording it was, so there only a verdict goes.
+    private func dropOldWording() {
+        guard let card, round.wording != wording(card), round.wording != nil || result != nil else { return }
+        if result != nil { advance() } else { show(card) }
+    }
+
+    /// For a problem or an ordering, `round.number` says which one.
+    private func wording(_ card: RecallCard) -> String {
+        let parts: [String] = switch card.kind {
+        case .fact(let fact): [fact.prompt, fact.answer] + (fact.typedItem?.acceptedAnswers ?? [])
+        case .aminoAcid(let question): question.item.acceptedAnswers
+        case .group(let group): group.item.acceptedAnswers
+        case .molecule(let molecule): [molecule.name] + molecule.item.acceptedAnswers
+        case .equation(let equation, .recall): [equation.name, equation.use, equation.equation]
+        case .equation(_, .solve):
+            problem.map { [$0.setup] + $0.givens.map(\.text) + $0.constants.map(\.text) + [$0.question, $0.answer.text] + $0.steps.map(\.text) } ?? []
+        case .pathwayOrder(let pathway): [pathway.name] + (ordering.map { $0.shuffled + $0.solution } ?? []).flatMap { [$0.id, $0.event] }
+        case .pathwayStep(let question):
+            [question.step.event, question.step.reaction ?? ""] + (question.step.enzyme?.accepted ?? []) + question.step.activators + ["/"] + question.step.inhibitors
+        case .sideChain, .groupDrawing: []
+        }
+        return parts.joined(separator: "\n")
     }
 
     private func save() {
@@ -290,7 +320,7 @@ final class RecallSession {
             let current = isInProgress ? round.current : nil
             if scope == .review {
                 // An open answer is kept, and the rest is built again from what is due.
-                round = Round(day: today, current: current, text: round.text, entries: round.entries, result: round.result, note: round.note, reviewID: round.reviewID, wasAdded: round.wasAdded, number: round.number)
+                round = Round(day: today, current: current, text: round.text, entries: round.entries, result: round.result, note: round.note, reviewID: round.reviewID, wasAdded: round.wasAdded, number: current == nil ? nil : round.number, wording: current == nil ? nil : round.wording)
                 if current == nil, isOpen { advance() }
             } else {
                 round.day = today
@@ -330,12 +360,13 @@ final class RecallSession {
         clearCard()
         (round.current, round.text, round.entries) = (next.id, "", [])
         round.number = next.isDrill ? study.schedule?.timesAnswered(next.id) ?? 0 : nil
+        round.wording = wording(next)
         explain()
     }
 
     private func clearCard() {
         attempt += 1
-        (round.result, round.note, round.reviewID, round.wasAdded, round.number) = (nil, nil, nil, nil, nil)
+        (round.result, round.note, round.reviewID, round.wasAdded, round.number, round.wording) = (nil, nil, nil, nil, nil, nil)
         (isRevealed, hint, unclear, padHasInk) = (false, nil, [], false)
     }
 

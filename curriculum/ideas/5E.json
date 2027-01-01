@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "category": "5E",
+  "topics": {
+    "thermodynamics": [
+      {
+        "id": "first_law",
+        "name": "Heat, work and internal energy",
+        "mix_up": "Thinks that no heat transfer means no temperature change"
+      },
+      {
+        "id": "pv_work",
+        "name": "Work on a pressure-volume graph",
+        "mix_up": "Thinks work depends only on the start and the end"
+      },
+      {
+        "id": "entropy",
+        "name": "Entropy, equilibrium and heat engines",
+        "mix_up": "Thinks a system's own entropy can never fall"
+      },
+      {
+        "id": "calorimetry",
+        "name": "Measuring heat by temperature change",
+        "mix_up": "Thinks equal heat gives equal temperature changes"
+      },
+      {
+        "id": "heat_transfer",
+        "name": "How heat travels",
+        "mix_up": "Uses Celsius ratios, or thinks heat can't cross empty space"
+      },
+      {
+        "id": "enthalpy",
+        "name": "Enthalpy and bond energies",
+        "mix_up": "Thinks breaking bonds releases energy"
+      },
+      {
+        "id": "phase_changes",
+        "name": "Phase changes",
+        "mix_up": "Thinks added heat always raises the temperature"
+      }
+    ],
+    "reaction_kinetics": [
+      {
+        "id": "rate_laws",
+        "name": "Rate laws and orders",
+        "mix_up": "Takes the orders from the coefficients of the equation"
+      },
+      {
+        "id": "half_life",
+        "name": "Half-life and order",
+        "mix_up": "Thinks the same amount is lost in every half-life"
+      },
+      {
+        "id": "mechanisms",
+        "name": "Steps, intermediates and the slow step",
+        "mix_up": "Writes the rate law from the overall equation"
+      },
+      {
+        "id": "barriers",
+        "name": "Activation energy, heat and catalysts",
+        "mix_up": "Thinks heating lowers the barrier, or a catalyst changes ΔH"
+      },
+      {
+        "id": "control",
+        "name": "Faster product or stabler product",
+        "mix_up": "Thinks the product that forms fastest must be the most stable"
+      }
+    ],
+    "chemical_equilibrium": [
+      {
+        "id": "q_and_k",
+        "name": "Comparing Q with K",
+        "mix_up": "Judges the direction by which side has more, not by Q"
+      },
+      {
+        "id": "k_rules",
+        "name": "Writing and calculating K",
+        "mix_up": "Multiplies K by a coefficient instead of raising it to a power"
+      },
+      {
+        "id": "shifts",
+        "name": "Shifts from concentration and volume",
+        "mix_up": "Thinks adding a reactant makes K larger"
+      },
+      {
+        "id": "temperature",
+        "name": "Temperature and K",
+        "mix_up": "Thinks heating always gives more product at equilibrium"
+      },
+      {
+        "id": "dynamic",
+        "name": "Equilibrium keeps moving",
+        "mix_up": "Thinks the reactions stop, or the amounts are equal, at equilibrium"
+      },
+      {
+        "id": "free_energy",
+        "name": "Free energy and equilibrium",
+        "mix_up": "Thinks a positive ΔG° means a reaction can never run forward"
+      }
+    ]
+  },
+  "questions": {
+    "5e.q.melt_then_warm": "thermodynamics.phase_changes",
+    "5e.q.two_routes_on_pv": "thermodynamics.pv_work",
+    "5e.q.strands_that_pair_up": "thermodynamics.entropy",
+    "5e.q.bond_energy_estimate": "thermodynamics.enthalpy",
+    "5e.q.fast_compression": "thermodynamics.first_law",
+    "5e.q.solid_warmed_at_low_pressure": "thermodynamics.phase_changes",
+    "5e.q.metal_against_water": "thermodynamics.calorimetry",
+    "5e.q.around_the_triangle": "thermodynamics.pv_work",
+    "5e.q.glowing_twice_as_hot": "thermodynamics.heat_transfer",
+    "5e.q.how_cold_is_the_second_block": "thermodynamics.entropy",
+    "5e.q.initial_rates": "reaction_kinetics.rate_laws",
+    "5e.q.drug_half_lives": "reaction_kinetics.half_life",
+    "5e.q.what_a_catalyst_changes": "reaction_kinetics.barriers",
+    "5e.q.slow_first_step": "reaction_kinetics.mechanisms",
+    "5e.q.product_switches_on_warming": "reaction_kinetics.control",
+    "5e.q.product_forms_faster": "reaction_kinetics.rate_laws",
+    "5e.q.half_life_that_grows": "reaction_kinetics.half_life",
+    "5e.q.small_warming_big_effect": "reaction_kinetics.barriers",
+    "5e.q.made_or_returned": "reaction_kinetics.mechanisms",
+    "5e.q.two_peaks_on_the_diagram": "reaction_kinetics.barriers",
+    "5e.q.which_way_from_here": "chemical_equilibrium.q_and_k",
+    "5e.q.k_for_the_rewritten_equation": "chemical_equilibrium.k_rules",
+    "5e.q.squeezing_with_a_solid": "chemical_equilibrium.shifts",
+    "5e.q.k_falls_on_heating": "chemical_equilibrium.temperature",
+    "5e.q.keeping_product_low": "chemical_equilibrium.free_energy",
+    "5e.q.labeled_molecules_at_equilibrium": "chemical_equilibrium.dynamic",
+    "5e.q.finding_k_from_one_reading": "chemical_equilibrium.k_rules",
+    "5e.q.more_of_one_reactant": "chemical_equilibrium.shifts",
+    "5e.q.free_energy_from_k": "chemical_equilibrium.free_energy",
+    "5e.q.four_times_as_concentrated": "chemical_equilibrium.k_rules",
+    "5e.q.ice_into_warm_water": "thermodynamics.calorimetry",
+    "5e.q.adding_up_a_route": "thermodynamics.enthalpy",
+    "5e.q.wall_on_a_colder_night": "thermodynamics.heat_transfer",
+    "5e.q.two_ways_to_double": "thermodynamics.first_law",
+    "5e.q.engine_for_sale": "thermodynamics.entropy",
+    "5e.q.squeezed_to_half": "reaction_kinetics.rate_laws",
+    "5e.q.doubling_two_doses": "reaction_kinetics.half_life",
+    "5e.q.fast_step_before_slow": "reaction_kinetics.mechanisms",
+    "5e.q.hot_then_kept_cold": "reaction_kinetics.control",
+    "5e.q.twice_the_barrier": "reaction_kinetics.barriers",
+    "5e.q.four_flasks_one_k": "chemical_equilibrium.q_and_k",
+    "5e.q.complex_diluted_with_water": "chemical_equilibrium.shifts",
+    "5e.q.rate_of_the_way_back": "chemical_equilibrium.dynamic",
+    "5e.q.little_product_very_fast": "chemical_equilibrium.temperature",
+    "5e.q.pulled_along_by_another": "chemical_equilibrium.free_energy"
+  },
+  "cards": {
+    "5e.first_law_equation": "thermodynamics.first_law",
+    "5e.second_law_whole": "thermodynamics.entropy",
+    "5e.area_under_pv_curve": "thermodynamics.pv_work",
+    "5e.no_heat_process": "thermodynamics.first_law",
+    "5e.isothermal_energy": "thermodynamics.first_law",
+    "5e.rigid_container_work": "thermodynamics.pv_work",
+    "5e.heat_to_warm_water": "thermodynamics.calorimetry",
+    "5e.heat_through_vacuum": "thermodynamics.heat_transfer",
+    "5e.coffee_cup_heat": "thermodynamics.calorimetry",
+    "5e.adding_enthalpy_steps": "thermodynamics.enthalpy",
+    "5e.enthalpy_from_bond_energies": "thermodynamics.enthalpy",
+    "5e.element_formation_enthalpy": "thermodynamics.enthalpy",
+    "5e.temperature_while_melting": "thermodynamics.phase_changes",
+    "5e.solid_to_gas": "thermodynamics.phase_changes",
+    "5e.three_phase_point": "thermodynamics.phase_changes",
+    "5e.water_melting_slope": "thermodynamics.phase_changes",
+    "5e.order_from_doubling": "reaction_kinetics.rate_laws",
+    "5e.first_order_half_life": "reaction_kinetics.half_life",
+    "5e.slowest_step_name": "reaction_kinetics.mechanisms",
+    "5e.catalyst_vs_intermediate": "reaction_kinetics.mechanisms",
+    "5e.why_heat_speeds_reactions": "reaction_kinetics.barriers",
+    "5e.reverse_barrier": "reaction_kinetics.barriers",
+    "5e.faster_product_control": "reaction_kinetics.control",
+    "5e.when_stable_product_wins": "reaction_kinetics.control",
+    "5e.what_is_equal_at_equilibrium": "chemical_equilibrium.dynamic",
+    "5e.left_out_of_k": "chemical_equilibrium.k_rules",
+    "5e.what_changes_k": "chemical_equilibrium.temperature",
+    "5e.heating_exothermic_equilibrium": "chemical_equilibrium.temperature",
+    "5e.compressing_gas_equilibrium": "chemical_equilibrium.shifts",
+    "5e.engine_efficiency_calc": "thermodynamics.entropy",
+    "5e.no_perfect_engine": "thermodynamics.entropy",
+    "5e.carnot_limit_calc": "thermodynamics.entropy",
+    "5e.zeroth_law": "thermodynamics.entropy",
+    "5e.entropy_by_phase": "thermodynamics.entropy",
+    "5e.arrhenius_equation": "reaction_kinetics.barriers"
+  }
+}

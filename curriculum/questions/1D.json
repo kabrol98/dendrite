@@ -4,6 +4,11 @@
   "category": "1D",
   "sources": [
     {
+      "id": "os_ap_5_1",
+      "title": "Anatomy and Physiology 2e, 5.1 Layers of the Skin",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
+    },
+    {
       "id": "os_ap_10_3",
       "title": "Anatomy and Physiology 2e, 10.3 Muscle Fiber Contraction and Relaxation",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation"
@@ -47,6 +52,11 @@
       "id": "os_ap_24_5",
       "title": "Anatomy and Physiology 2e, 24.5 Metabolic States of the Body",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-5-metabolic-states-of-the-body"
+    },
+    {
+      "id": "os_ap_24_7",
+      "title": "Anatomy and Physiology 2e, 24.7 Nutrition and Diet",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-7-nutrition-and-diet"
     },
     {
       "id": "os_bio_3_2",
@@ -134,6 +144,11 @@
       "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis"
     },
     {
+      "id": "os_chem_13_3",
+      "title": "Chemistry 2e, 13.3 Shifting Equilibria: Le Châtelier’s Principle",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+    },
+    {
       "id": "os_chem_16_4",
       "title": "Chemistry 2e, 16.4 Free Energy",
       "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
@@ -177,6 +192,11 @@
       "id": "os_org_25_9",
       "title": "Organic Chemistry, 25.9 Polysaccharides and Their Synthesis",
       "url": "https://openstax.org/books/organic-chemistry/pages/25-9-polysaccharides-and-their-synthesis"
+    },
+    {
+      "id": "os_org_26_10",
+      "title": "Organic Chemistry, 26.10 Enzymes and Coenzymes",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-10-enzymes-and-coenzymes"
     },
     {
       "id": "os_org_29_1",
@@ -1674,6 +1694,753 @@
       "sources": [
         "os_bio_3_2",
         "os_org_25_6"
+      ]
+    },
+    {
+      "id": "1d.q.apart_when_warm",
+      "topic": "bioenergetics",
+      "subtopic": "Enthalpy and entropy",
+      "prompt": "For the binding of two proteins, ΔG° is negative at 5 °C and positive at 45 °C. Assume that ΔH° and ΔS° stay constant between these temperatures. What are their signs?",
+      "options": {
+        "a": "ΔH° is positive, and ΔS° is negative",
+        "b": "ΔH° is positive, and ΔS° is positive",
+        "c": "ΔH° is negative, and ΔS° is positive",
+        "d": "ΔH° is negative, and ΔS° is negative"
+      },
+      "key": "d",
+      "hint": "Which term of ΔG° = ΔH° − TΔS° grows as the temperature rises, and which way must it push here?",
+      "explanation": "ΔG° goes from negative to positive on warming, so the −TΔS° term must be positive and growing. That means ΔS° is negative. ΔG° is still negative at 5 °C, so ΔH° must be negative to outweigh that term. If both were positive, warming would make ΔG° fall. If the signs were different, ΔG° would have the same sign at every temperature.",
+      "sources": [
+        "os_chem_16_4"
+      ]
+    },
+    {
+      "id": "1d.q.coupled_constant",
+      "topic": "bioenergetics",
+      "subtopic": "Coupled reactions",
+      "prompt": "Turning A into B has a ΔG°′ of +11.4 kJ/mol. An enzyme couples it to a second reaction with a ΔG°′ of −28.5 kJ/mol. What is the equilibrium constant of the coupled reaction at 25 °C? (At 25 °C, each factor of 10 in K is worth 5.7 kJ/mol.)",
+      "options": {
+        "a": "10⁻³",
+        "b": "10²",
+        "c": "10³",
+        "d": "10⁵"
+      },
+      "key": "c",
+      "hint": "What is ΔG°′ for the two reactions together, and how many steps of 5.7 kJ/mol does it hold?",
+      "explanation": "The free energy changes add: +11.4 − 28.5 = −17.1 kJ/mol. That is 3 × 5.7, and a negative ΔG°′ goes with a K above 1, so K = 10³. An answer of 10⁵ uses the −28.5 kJ/mol alone and forgets that turning A into B costs 11.4 of it.",
+      "sources": [
+        "os_org_29_1",
+        "os_chem_16_4"
+      ]
+    },
+    {
+      "id": "1d.q.faster_both_ways",
+      "topic": "bioenergetics",
+      "subtopic": "Enzymes and equilibrium",
+      "prompt": "At equilibrium, a solution holds 4 times as much B as A. An enzyme is found that makes A turn into B 1,000 times faster at any given concentration. What does it do to the reverse reaction and to the final mixture?",
+      "options": {
+        "a": "B turns into A as slowly as before, and there is 4,000 times as much B as A",
+        "b": "B also turns into A 1,000 times faster, and there is still 4 times as much B as A",
+        "c": "B turns into A more slowly than before, and almost no A is left at the end",
+        "d": "B also turns into A 1,000 times faster, and A and B end up in equal amounts"
+      },
+      "key": "b",
+      "hint": "Both directions pass over the same energy barrier. What happens to each when the barrier is lowered?",
+      "explanation": "An enzyme lowers the barrier, and both directions cross it, so both speed up by the same factor. The free energies of A and B don't change, so neither does the equilibrium constant, which stays at 4. If only the forward reaction sped up, the enzyme would be changing how favorable the reaction is, and enzymes can't do that.",
+      "sources": [
+        "os_chem_13_3",
+        "os_org_26_10"
+      ]
+    },
+    {
+      "id": "1d.q.lactate_in_the_heart",
+      "topic": "bioenergetics",
+      "subtopic": "Redox reactions",
+      "prompt": "The standard reduction potential (E°′) is −0.19 V for pyruvate/lactate and −0.32 V for NAD⁺/NADH. Yet in a heart cell, NAD⁺ steadily oxidizes lactate to pyruvate. What makes this possible?",
+      "options": {
+        "a": "The enzyme lowers ΔG°′ for the direction the heart needs",
+        "b": "Pyruvate has the higher potential, so lactate gives up electrons easily",
+        "c": "Pyruvate and NADH are kept scarce, so the actual ΔG is negative",
+        "d": "Lactate and NAD⁺ are kept scarce, so the actual ΔG is negative"
+      },
+      "key": "c",
+      "hint": "Under standard conditions, which way would the electrons go? What could reverse that in a cell?",
+      "explanation": "The higher potential belongs to pyruvate, so under standard conditions NADH would reduce pyruvate to lactate. The heart runs the reaction the other way. That needs a small ratio of products to reactants, and here the products are pyruvate and NADH. Mitochondria use up the pyruvate. Shuttles pass on the electrons from NADH, which can't easily enter mitochondria itself. An enzyme can't change ΔG°′.",
+      "sources": [
+        "os_chem_17_4",
+        "os_chem_17_3",
+        "os_org_26_10"
+      ]
+    },
+    {
+      "id": "1d.q.four_carriers_mixed",
+      "topic": "bioenergetics",
+      "subtopic": "Redox reactions",
+      "prompt": "Four electron carriers, P, Q, R and S, each carry two electrons. They are tested in pairs under standard conditions. Reduced P passes electrons to oxidized Q. Reduced S passes electrons to oxidized P. Reduced R passes none to oxidized Q, but reduced Q passes electrons to oxidized R. Which pairing would release the most free energy?",
+      "options": {
+        "a": "Reduced S with oxidized R",
+        "b": "Reduced S with oxidized Q",
+        "c": "Reduced R with oxidized S",
+        "d": "Reduced P with oxidized R"
+      },
+      "key": "a",
+      "hint": "Put the four in order of reduction potential. Which two are farthest apart?",
+      "explanation": "Electrons pass to the carrier with the higher reduction potential. The tests show that P is above S, Q is above P, and R is above Q, so the order from lowest to highest is S, P, Q, R. The largest gap is from S to R, and a larger gap releases more free energy. Reduced R with oxidized S has the same gap, but electrons won't flow that way.",
+      "sources": [
+        "os_chem_17_3",
+        "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "1d.q.galactose_in_ethanol",
+      "topic": "carbohydrates",
+      "subtopic": "Glycosidic bonds",
+      "prompt": "Pure α-D-galactopyranose is dissolved in ethanol with a little acid. Two products with six-membered rings form. Neither reacts with Benedict's reagent, and they rotate light by different amounts. What are they?",
+      "options": {
+        "a": "Acetals with an ethoxy group at C1, one D and one L",
+        "b": "Acetals with an ethoxy group at C1, one α and one β",
+        "c": "Hemiacetals with an OH group at C1, one α and one β",
+        "d": "Acetals with an ethoxy group at C4, one α and one β"
+      },
+      "key": "b",
+      "hint": "Which carbon reacts when a cyclic sugar meets an alcohol and acid? Which arrangements can that carbon end up in?",
+      "explanation": "Acid lets the alcohol replace the OH on the anomeric carbon, C1, which turns the hemiacetal into an acetal. An acetal ring can't open to an aldehyde in Benedict's reagent, so there is no reaction. The new group can sit in either position at C1, so both α and β forms appear. Hemiacetals would still react. The other chirality centers aren't touched, so no L sugar forms.",
+      "sources": [
+        "os_org_25_6"
+      ]
+    },
+    {
+      "id": "1d.q.carbonyl_moves_over",
+      "topic": "carbohydrates",
+      "subtopic": "Sugar stereoisomers",
+      "prompt": "In base, the C=O group of a ketohexose can move from C2 to C1. This gives two aldohexoses, which explains why the ketose tests positive with Benedict's reagent. How do the two aldohexoses differ?",
+      "options": {
+        "a": "In their arrangement at every chirality center",
+        "b": "Only in their arrangement at C1",
+        "c": "Only in their arrangement at C5",
+        "d": "Only in their arrangement at C2"
+      },
+      "key": "d",
+      "hint": "Which carbon was flat in the ketose and holds four different groups in the products?",
+      "explanation": "In the ketose, C2 is the C=O carbon, so it isn't a chirality center. When the C=O moves to C1, C2 gains a hydrogen and an OH, which can be arranged in two ways. C3, C4 and C5 don't change, so the products match there. C1 is an aldehyde in the open chain and isn't a chirality center. If every center differed, the two would be mirror images.",
+      "sources": [
+        "os_org_25_6",
+        "os_org_25_5"
+      ]
+    },
+    {
+      "id": "1d.q.order_of_three_sugars",
+      "topic": "carbohydrates",
+      "subtopic": "Disaccharides",
+      "prompt": "A trisaccharide reacts with Benedict's reagent. An enzyme that removes only a β-linked galactose from the end of a chain splits it into galactose and maltose. What is the order of the units, ending with the one whose anomeric carbon is free?",
+      "options": {
+        "a": "Galactose, glucose, glucose",
+        "b": "Glucose, glucose, galactose",
+        "c": "Glucose, galactose, glucose",
+        "d": "Galactose, glucose, fructose"
+      },
+      "key": "a",
+      "hint": "What is maltose made of? Which end of the chain can the enzyme have worked on?",
+      "explanation": "Maltose is two glucose units, so the trisaccharide is one galactose and two glucoses. The enzyme cuts the bond from galactose's own anomeric carbon, so galactose was at the end without a free one. If galactose came last, its anomeric carbon would be free and not part of a bond. With galactose in the middle, removing it would leave separate glucoses, not maltose.",
+      "sources": [
+        "os_org_25_8"
+      ]
+    },
+    {
+      "id": "1d.q.plant_without_branches",
+      "topic": "carbohydrates",
+      "subtopic": "Polysaccharides",
+      "prompt": "A mutant plant can't form α(1→6) bonds between glucose units. It still forms α(1→4) and β(1→4) bonds as usual. Which polymers can it make in their normal form?",
+      "options": {
+        "a": "Amylose and cellulose",
+        "b": "Amylose and amylopectin",
+        "c": "Amylopectin and cellulose",
+        "d": "Cellulose only"
+      },
+      "key": "a",
+      "hint": "Which polymers are straight chains, and which have branches?",
+      "explanation": "The α(1→6) bond is the one that starts a branch. Amylopectin, the larger part of starch, needs it. Amylose is a straight chain of α(1→4) bonds, and cellulose is a straight chain of β(1→4) bonds, so the plant can make both. Starch isn't lost altogether, because amylose is part of it.",
+      "sources": [
+        "os_bio_3_2",
+        "os_org_25_9"
+      ]
+    },
+    {
+      "id": "1d.q.same_solution_next_day",
+      "topic": "carbohydrates",
+      "subtopic": "Anomers and mutarotation",
+      "prompt": "Four aldohexose rings each have a free OH on C1. Rings 1 and 2 differ only at C1. Rings 3 and 4 differ only at C4. Each is dissolved alone in water and left for a day. Which solutions end up with the same contents?",
+      "options": {
+        "a": "Those of rings 3 and 4 only",
+        "b": "Those of rings 1 and 2 only",
+        "c": "Neither pair",
+        "d": "Both pairs"
+      },
+      "key": "b",
+      "hint": "When a ring opens in water, which of these two differences disappears?",
+      "explanation": "In water, each ring opens to its chain and closes again. C1 is the C=O carbon in the chain, so rings 1 and 2 open to the same chain and settle into the same mixture of α and β. Opening a ring doesn't touch C4, so 3 and 4 stay different sugars, as glucose and galactose do.",
+      "sources": [
+        "os_org_25_5"
+      ]
+    },
+    {
+      "id": "1d.q.phosphate_lost_to_water",
+      "topic": "glucose_pathways",
+      "subtopic": "ATP bookkeeping",
+      "prompt": "In a cell-free extract, a compound makes all of the 1,3-bisphosphoglycerate lose a phosphate to water before it can react with ADP. This turns it into 3-phosphoglycerate. Every other step of glycolysis works. What is the net yield when one glucose becomes two pyruvate?",
+      "options": {
+        "a": "2 ATP and no NADH",
+        "b": "No ATP and 2 NADH",
+        "c": "2 ATP and 2 NADH",
+        "d": "No ATP and no NADH"
+      },
+      "key": "b",
+      "hint": "Which ATP-making step is skipped? Does the step that makes NADH come before or after it?",
+      "explanation": "Normally, 1,3-bisphosphoglycerate passes this phosphate to ADP, which gives 2 ATP per glucose. Those 2 are lost. The last step still makes 2, but the first half spent 2, so the net is zero. NADH forms one step earlier, when 1,3-bisphosphoglycerate is made, so that yield is still 2.",
+      "sources": [
+        "os_bio_7_2"
+      ]
+    },
+    {
+      "id": "1d.q.co2_without_mitochondria",
+      "topic": "glucose_pathways",
+      "subtopic": "Pentose phosphate pathway",
+      "prompt": "Mature red blood cells are given glucose with a radioactive carbon at position 1. They release a little of the label as CO₂, in a step that passes electrons to NADP⁺. A drug that oxidizes glutathione makes the release of labeled CO₂ rise several times. What best explains the rise?",
+      "options": {
+        "a": "Restoring glutathione uses up NADPH, so more glucose enters the pathway that remakes it",
+        "b": "The drug blocks lactate production, so pyruvate is broken down to CO₂ instead",
+        "c": "Restoring glutathione uses up ATP, so more glucose goes through the citric acid cycle",
+        "d": "The drug takes electrons from NADH, so glycolysis speeds up and releases CO₂"
+      },
+      "key": "a",
+      "hint": "Which electron carrier restores glutathione, and which pathway makes that carrier?",
+      "explanation": "NADPH restores glutathione that has been oxidized. The drug makes the cells use NADPH faster, so more NADP⁺ is free to accept electrons, and more glucose 6-phosphate enters the pentose phosphate pathway. That pathway removes carbon 1 as CO₂. The citric acid cycle can't be the source, because it runs in mitochondria, which these cells don't have. Glycolysis releases no CO₂.",
+      "sources": [
+        "os_chem_12_7",
+        "os_bio_7_2"
+      ]
+    },
+    {
+      "id": "1d.q.pyruvate_kept_out",
+      "topic": "glucose_pathways",
+      "subtopic": "Energy yield",
+      "prompt": "In a mutant cell, pyruvate can't enter the mitochondria and is released from the cell unchanged. Electrons from the NADH made in glycolysis still reach the electron transport chain, and each NADH gives 2.5 ATP. About how many ATP does the cell get from each glucose?",
+      "options": {
+        "a": "2",
+        "b": "5",
+        "c": "7",
+        "d": "32"
+      },
+      "key": "c",
+      "hint": "What does glycolysis itself yield, in ATP and in NADH?",
+      "explanation": "Glycolysis gives a net 2 ATP and 2 NADH for each glucose. The 2 NADH give 2 × 2.5 = 5 ATP, so the total is 2 + 5 = 7. An answer of 2 leaves out the NADH, and 5 leaves out the ATP made directly. About 32 would need the pyruvate to be fully oxidized.",
+      "sources": [
+        "os_bio_7_2"
+      ]
+    },
+    {
+      "id": "1d.q.two_trapping_enzymes",
+      "topic": "glucose_pathways",
+      "subtopic": "Control of glycolysis",
+      "prompt": "Enzymes H and G both add a phosphate to glucose, and both follow Michaelis-Menten kinetics. H reaches half its top speed at 0.1 mM glucose, and G does so at 8 mM. After a meal, glucose rises from 4 to 8 mM. How do the two rates change?",
+      "options": {
+        "a": "Both double, because their substrate doubled",
+        "b": "Neither changes, because both are already full",
+        "c": "H speeds up by half, and G barely changes",
+        "d": "G speeds up by half, and H barely changes"
+      },
+      "key": "d",
+      "hint": "How full is each enzyme at 4 mM glucose?",
+      "explanation": "At 4 mM, H is far above its half-speed concentration, so it already works at nearly top speed. G goes from 4/(8 + 4), or a third of its top speed, to 8/(8 + 8), or a half, so its rate rises by half. An enzyme like G suits the liver, which takes up more glucose when blood glucose is high. H suits tissues that need a steady supply.",
+      "sources": [
+        "os_ap_24_2"
+      ]
+    },
+    {
+      "id": "1d.q.no_oxaloacetate_from_pyruvate",
+      "topic": "glucose_pathways",
+      "subtopic": "Gluconeogenesis",
+      "prompt": "An infant's liver can't turn pyruvate into oxaloacetate. During a fast, which of these could this liver still turn into a useful amount of new glucose?",
+      "options": {
+        "a": "Lactate",
+        "b": "Glycerol",
+        "c": "Alanine",
+        "d": "Palmitate"
+      },
+      "key": "b",
+      "hint": "Which of these has to pass through pyruvate, and which joins the pathway later?",
+      "explanation": "Lactate and alanine both become pyruvate first, and pyruvate has to become oxaloacetate on its way to glucose. Glycerol becomes dihydroxyacetone phosphate, which joins after the block. Palmitate avoids the block too, but it gives only acetyl CoA, which can't be turned into net glucose.",
+      "sources": [
+        "os_ap_24_2",
+        "os_ap_24_3"
+      ]
+    },
+    {
+      "id": "1d.q.meals_for_weak_dehydrogenase",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Sources of acetyl CoA",
+      "prompt": "A child's pyruvate dehydrogenase works poorly, and their blood lactate rises after starchy meals. Which change in diet should supply acetyl CoA while adding the least to lactate?",
+      "options": {
+        "a": "More starch and less fat",
+        "b": "More fruit and less fat",
+        "c": "More sugar and less protein",
+        "d": "More fat and less carbohydrate"
+      },
+      "key": "d",
+      "hint": "Which fuels reach acetyl CoA without going through pyruvate?",
+      "explanation": "Sugar and starch are broken down to pyruvate. When pyruvate dehydrogenase works poorly, less pyruvate becomes acetyl CoA and more of it turns into lactate. Fatty acids give acetyl CoA through β-oxidation, which doesn't use this enzyme, so they feed the cycle without adding pyruvate. Fruit sounds healthy, but it adds sugar.",
+      "sources": [
+        "os_ap_24_4",
+        "os_ap_24_3"
+      ]
+    },
+    {
+      "id": "1d.q.oxygen_for_four_pyruvate",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Link to electron transport",
+      "prompt": "Mitochondria fully oxidize 4 pyruvate with pyruvate dehydrogenase and the citric acid cycle. All the NADH and FADH₂ then pass their electrons to the transport chain. Each O₂ accepts 4 electrons. How many O₂ are used?",
+      "options": {
+        "a": "5",
+        "b": "8",
+        "c": "10",
+        "d": "12"
+      },
+      "key": "c",
+      "hint": "How many electron carriers does one pyruvate fill, and how many electrons does each one hold?",
+      "explanation": "One pyruvate gives 4 NADH (1 before the cycle and 3 in it) and 1 FADH₂. That is 5 carriers with 2 electrons each, or 10 electrons. Four pyruvate give 40 electrons, which need 40/4 = 10 O₂. An answer of 8 leaves out the NADH made before the cycle. An answer of 12 counts the CO₂ released. That number depends on the carbons, but the O₂ used depends on the electrons.",
+      "sources": [
+        "os_bio_7_3",
+        "os_bio_7_4"
+      ]
+    },
+    {
+      "id": "1d.q.no_gradient_one_source",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Products of the cycle",
+      "prompt": "A compound makes the inner mitochondrial membrane so leaky that no proton gradient remains. Electrons still flow to oxygen, and the citric acid cycle keeps turning. Which step in the mitochondria can still make GTP or ATP?",
+      "options": {
+        "a": "Succinyl CoA to succinate",
+        "b": "Succinate to fumarate",
+        "c": "Malate to oxaloacetate",
+        "d": "Isocitrate to α-ketoglutarate"
+      },
+      "key": "a",
+      "hint": "Which step makes GTP or ATP directly, without using the electron transport chain?",
+      "explanation": "When succinyl CoA becomes succinate, its high-energy bond is used to make GTP or ATP directly. That is substrate-level phosphorylation and needs no gradient. The other three steps load electrons onto NADH or FADH₂. Those electrons still reach oxygen, but without a gradient they make no ATP.",
+      "sources": [
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "1d.q.half_a_turn",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Products of the cycle",
+      "prompt": "In a cell extract, one α-ketoglutarate is carried through the citric acid cycle as far as oxaloacetate and no farther. What is produced on the way?",
+      "options": {
+        "a": "1 CO₂, 1 NADH, 1 FADH₂ and 1 GTP",
+        "b": "1 CO₂, 2 NADH, 1 FADH₂ and 1 GTP",
+        "c": "No CO₂, 1 NADH, 1 FADH₂ and 1 GTP",
+        "d": "2 CO₂, 3 NADH, 1 FADH₂ and 1 GTP"
+      },
+      "key": "b",
+      "hint": "List the steps from five carbons to four. Which of them are oxidations?",
+      "explanation": "α-Ketoglutarate to succinyl CoA releases 1 CO₂ and makes 1 NADH. Succinyl CoA to succinate makes 1 GTP. Succinate to fumarate makes 1 FADH₂. Malate to oxaloacetate makes 1 more NADH. The answer with 2 CO₂ and 3 NADH is a whole turn, which also includes the oxidation of isocitrate.",
+      "sources": [
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "1d.q.muscle_saves_pyruvate",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Control of pyruvate dehydrogenase",
+      "prompt": "During a long fast, muscle burns fatty acids, and acetyl CoA and NADH build up in its mitochondria. What happens to its pyruvate dehydrogenase, and how does this help the body?",
+      "options": {
+        "a": "It slows, which saves acetyl CoA that the liver can use to make glucose",
+        "b": "It speeds up, which clears the extra acetyl CoA from the mitochondria",
+        "c": "It speeds up, which makes more of the NAD⁺ that burning fat requires",
+        "d": "It slows, which saves pyruvate that the liver can use to make glucose"
+      },
+      "key": "d",
+      "hint": "Acetyl CoA and NADH are products of this enzyme. How does it respond when they pile up?",
+      "explanation": "Acetyl CoA and NADH both lower the activity of pyruvate dehydrogenase. Pyruvate is then not turned into acetyl CoA, a step that can't be undone. It can leave the muscle, also as lactate or alanine, and the liver can make glucose from it. Acetyl CoA can't be made into net glucose, so saving it wouldn't help.",
+      "sources": [
+        "os_bio_7_7",
+        "os_ap_24_5"
+      ]
+    },
+    {
+      "id": "1d.q.blood_after_cyanide",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Poisoning of respiration",
+      "prompt": "A person has been poisoned with cyanide, which blocks complex IV. They are breathing well, and plenty of oxygen reaches their tissues. Compared with normal, what should the blood leaving the tissues contain?",
+      "options": {
+        "a": "Less oxygen and less lactate",
+        "b": "More oxygen and less lactate",
+        "c": "Less oxygen and more lactate",
+        "d": "More oxygen and more lactate"
+      },
+      "key": "d",
+      "hint": "What normally happens to the oxygen at complex IV? How do cells make ATP when that stops?",
+      "explanation": "Complex IV is where electrons are passed to oxygen. When it is blocked, the cells can't use the oxygen that arrives, so more of it stays in the blood. The cells then depend on glycolysis and turn pyruvate into lactate to get NAD⁺ back. A lack of oxygen in the air would also raise lactate, but it would leave less oxygen in the blood.",
+      "sources": [
+        "os_bio_7_4",
+        "os_bio_7_5"
+      ]
+    },
+    {
+      "id": "1d.q.heavy_oxygen",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Fate of oxygen",
+      "prompt": "A mouse breathes air in which the O₂ is made of a heavy isotope of oxygen. In its cells, which molecule does the electron transport chain put this heavy oxygen into?",
+      "options": {
+        "a": "Carbon dioxide",
+        "b": "Water",
+        "c": "Pyruvate",
+        "d": "ATP"
+      },
+      "key": "b",
+      "hint": "What does oxygen turn into when it takes up electrons and protons?",
+      "explanation": "At the end of the chain, oxygen takes up electrons and protons and becomes water. The CO₂ that the mouse breathes out forms earlier, in steps that don't use O₂, so its oxygen comes from other molecules. ATP synthase joins a phosphate to ADP and uses no O₂.",
+      "sources": [
+        "os_bio_7_4",
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "1d.q.mixed_fuel_share",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "ATP yield of carriers",
+      "prompt": "Mitochondria make 5 ATP for each O₂ used when all the electrons come from NADH, and 3 when all of them come from FADH₂. With fuel Z, they make 4.5 ATP for each O₂. What share of fuel Z's electrons comes from NADH?",
+      "options": {
+        "a": "25%",
+        "b": "50%",
+        "c": "75%",
+        "d": "90%"
+      },
+      "key": "c",
+      "hint": "Where does 4.5 lie between the two pure values?",
+      "explanation": "The yield goes from 3 with no NADH to 5 with only NADH, a range of 2. A yield of 4.5 is 1.5 above the bottom, and 1.5/2 = 75%. Dividing 4.5 by 5 gives 90%, but that treats electrons from FADH₂ as if they made no ATP. They make less because they enter after complex I.",
+      "sources": [
+        "os_bio_7_4"
+      ]
+    },
+    {
+      "id": "1d.q.voltage_removed",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Proton gradient and ATP synthase",
+      "prompt": "Pumping protons leaves the matrix negative and less acidic than the space outside it. A carrier lets K⁺, but not H⁺, enter the matrix until the voltage is gone. The pH difference stays the same, and it is large enough to keep some ATP synthesis going by itself. What happens to ATP synthesis?",
+      "options": {
+        "a": "It slows, because the voltage no longer helps to drive protons in",
+        "b": "It speeds up, because K⁺ now passes through ATP synthase as well",
+        "c": "It stays the same, because only the pH difference drives protons in",
+        "d": "It stops, because protons move only toward a negative charge"
+      },
+      "key": "a",
+      "hint": "What sets how much energy a proton gives up when it enters the matrix?",
+      "explanation": "Protons are driven into the matrix by its negative charge and by its lower H⁺ concentration. K⁺ cancels the charge, so each proton gives up less energy as it enters. Here the pH difference still supplies enough energy to make ATP, so synthesis goes on more slowly. With a smaller pH difference, synthesis could stop, or ATP synthase could even run backward.",
+      "sources": [
+        "os_bio_7_4"
+      ]
+    },
+    {
+      "id": "1d.q.inside_out_sacs",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Proton gradient and ATP synthase",
+      "prompt": "Pieces of inner mitochondrial membrane are sealed into small sacs that are inside out. The side that normally faces the matrix now faces the solution around the sacs. NADH, O₂, ADP and phosphate are added to that solution. What happens?",
+      "options": {
+        "a": "Protons are pumped into the sacs, and ATP forms inside them",
+        "b": "Protons are pumped out of the sacs, and ATP forms inside them",
+        "c": "Protons are pumped out of the sacs, and ATP forms in the solution",
+        "d": "Protons are pumped into the sacs, and ATP forms in the solution"
+      },
+      "key": "d",
+      "hint": "In a whole mitochondrion, on which side are protons taken up, and on which side is ATP made?",
+      "explanation": "Normally, protons are pumped away from the matrix side, and ATP is made on the matrix side as they flow back. Here the matrix side faces the solution. Protons are therefore pumped from the solution into the sacs and flow back out through ATP synthase, which releases ATP into the solution. Pumping out of the sacs would be right only if the membrane faced its usual way.",
+      "sources": [
+        "os_bio_7_4"
+      ]
+    },
+    {
+      "id": "1d.q.eight_carbon_yield",
+      "topic": "fat_and_protein_metabolism",
+      "subtopic": "Beta-oxidation",
+      "prompt": "An 8-carbon saturated fatty acyl CoA is fully oxidized. Count 2.5 ATP for each NADH and 1.5 for each FADH₂ from β-oxidation, and 10 for each acetyl CoA that goes through the citric acid cycle. What is the total?",
+      "options": {
+        "a": "40",
+        "b": "42",
+        "c": "52",
+        "d": "56"
+      },
+      "key": "c",
+      "hint": "How many cuts turn an eight-carbon chain into two-carbon pieces?",
+      "explanation": "Three rounds cut 8 carbons into 4 acetyl CoA, because the last round gives two. Each round makes 1 NADH and 1 FADH₂, worth 4 ATP, so the rounds give 12. The 4 acetyl CoA give 40, and the total is 52. Counting four rounds gives 56. Counting only three acetyl CoA gives 42.",
+      "sources": [
+        "os_org_29_3"
+      ]
+    },
+    {
+      "id": "1d.q.counting_from_the_other_end",
+      "topic": "fat_and_protein_metabolism",
+      "subtopic": "Fatty acid structure",
+      "prompt": "A fatty acid has 18 carbons. Counting the carboxyl carbon as 1, its double bonds start at carbons 6, 9 and 12. Which name fits it?",
+      "options": {
+        "a": "Omega-3",
+        "b": "Omega-6",
+        "c": "Omega-9",
+        "d": "Omega-12"
+      },
+      "key": "b",
+      "hint": "From which end of the chain is the omega number counted?",
+      "explanation": "The omega number is counted from the end farthest from the carboxyl group, to the first double bond met from there. That is the one between carbons 12 and 13. Carbon 18 is number 1 from that end, so carbon 13 is number 6. Omega-12 uses the count from the carboxyl end, and omega-3 would need a double bond between carbons 15 and 16.",
+      "sources": [
+        "os_bio_3_3"
+      ]
+    },
+    {
+      "id": "1d.q.oxaloacetate_drawn_off",
+      "topic": "fat_and_protein_metabolism",
+      "subtopic": "Ketone bodies",
+      "prompt": "In a long fast, the liver spends much of its oxaloacetate on making glucose, while fatty acids keep arriving from fat tissue. How does this lead to ketone bodies?",
+      "options": {
+        "a": "Fatty acids can't be cut into acetyl CoA without oxaloacetate",
+        "b": "New glucose is broken down into ketone bodies as fast as it forms",
+        "c": "Oxaloacetate is turned into ketone bodies as well as into glucose",
+        "d": "Acetyl CoA forms faster than it can join the citric acid cycle"
+      },
+      "key": "d",
+      "hint": "What does oxaloacetate normally combine with in the mitochondria?",
+      "explanation": "Acetyl CoA enters the citric acid cycle by joining oxaloacetate. With little oxaloacetate and a steady supply of fatty acids, acetyl CoA piles up, and the liver turns the extra into ketone bodies. β-Oxidation doesn't use oxaloacetate, so it goes on. The carbon in ketone bodies comes from acetyl CoA, not from oxaloacetate or glucose.",
+      "sources": [
+        "os_ap_24_3",
+        "os_ap_24_2"
+      ]
+    },
+    {
+      "id": "1d.q.nitrogen_stuck_on_glutamate",
+      "topic": "fat_and_protein_metabolism",
+      "subtopic": "Nitrogen disposal",
+      "prompt": "In liver cells, the aminotransferases work normally, but the enzyme that sets ammonium free from glutamate is blocked. The cells are given a large supply of amino acids. What happens?",
+      "options": {
+        "a": "Glutamate builds up, and less urea is made",
+        "b": "Glutamate runs low, and more urea is made",
+        "c": "Ammonium builds up, and less urea is made",
+        "d": "Ammonium builds up, and more urea is made"
+      },
+      "key": "a",
+      "hint": "Where do aminotransferases put the amino groups, and what has to happen before urea can form?",
+      "explanation": "Aminotransferases pass the amino groups of many amino acids to α-ketoglutarate, which becomes glutamate. That still works, so nitrogen collects on glutamate. The next step normally frees it as ammonium, which the urea cycle uses. With that step blocked, less ammonium forms and less urea is made. Ammonium would build up if the urea cycle itself were blocked.",
+      "sources": [
+        "os_org_29_9",
+        "os_ap_24_4"
+      ]
+    },
+    {
+      "id": "1d.q.two_amino_acids_in_a_fast",
+      "topic": "fat_and_protein_metabolism",
+      "subtopic": "Carbon skeletons of amino acids",
+      "prompt": "Animals with no glycogen left are each given one amino acid. Amino acid X raises their blood glucose. Amino acid Y doesn't, but it raises their ketone bodies. What do the carbon skeletons most likely become?",
+      "options": {
+        "a": "X becomes pyruvate, and Y becomes α-ketoglutarate",
+        "b": "X becomes acetyl CoA, and Y becomes pyruvate",
+        "c": "X becomes oxaloacetate, and Y becomes acetyl CoA",
+        "d": "X becomes acetyl CoA, and Y becomes oxaloacetate"
+      },
+      "key": "c",
+      "hint": "Which of these compounds can the liver build into net glucose, and which is the source of ketone bodies?",
+      "explanation": "Oxaloacetate, pyruvate and compounds of the citric acid cycle can all lead to new glucose. Acetyl CoA can't, because its two carbons are balanced by two lost as CO₂, but it is what ketone bodies are made from. So X must give a compound such as oxaloacetate, and Y must give acetyl CoA. If Y became α-ketoglutarate, it would raise glucose too.",
+      "sources": [
+        "os_ap_24_4",
+        "os_ap_24_3"
+      ]
+    },
+    {
+      "id": "1d.q.breath_shows_the_fuel",
+      "topic": "fuel_integration",
+      "subtopic": "Fuel use in a fast",
+      "prompt": "Burning glucose releases 1.0 CO₂ for each O₂ used, and burning fat releases 0.7. A resting volunteer who has skipped breakfast uses 300 mL of O₂ and releases 240 mL of CO₂ each minute. Ignoring protein, about what share of the O₂ is used to burn fat?",
+      "options": {
+        "a": "20%",
+        "b": "33%",
+        "c": "67%",
+        "d": "80%"
+      },
+      "key": "c",
+      "hint": "What is the volunteer's ratio of CO₂ to O₂, and where does it fall between the two fuels?",
+      "explanation": "The ratio is 240/300 = 0.8. It falls from 1.0 with only glucose to 0.7 with only fat, a range of 0.3. This volunteer is 0.2 below 1.0, and 0.2/0.3 is about 67%. That fits a fast, when many tissues turn from glucose to fatty acids. An answer of 33% is the share used for glucose.",
+      "sources": [
+        "os_ap_24_5"
+      ]
+    },
+    {
+      "id": "1d.q.two_low_readings",
+      "topic": "fuel_integration",
+      "subtopic": "Diabetes",
+      "prompt": "Two people have equally low blood glucose. One has eaten nothing for days. The other took far too much insulin. Person 1 has high ketone bodies, and person 2 has almost none. Who took the insulin, and how can you tell?",
+      "options": {
+        "a": "Person 2, because insulin keeps stored fat from being broken down",
+        "b": "Person 1, because insulin makes the liver turn glucose into ketone bodies",
+        "c": "Person 1, because insulin makes stored fat break down faster",
+        "d": "Person 2, because insulin makes the liver burn its ketone bodies"
+      },
+      "key": "a",
+      "hint": "What are ketone bodies made from, and what does insulin do to that supply?",
+      "explanation": "Ketone bodies form when a lot of stored fat is broken down and sent to the liver. That happens in a long fast, when insulin is low. Insulin promotes storage and holds back the breakdown of fat, so a large dose lowers glucose without raising ketone bodies. Low glucose alone therefore doesn't show the cause. The ketone bodies do.",
+      "sources": [
+        "os_bio_37_3",
+        "os_ap_24_3"
+      ]
+    },
+    {
+      "id": "1d.q.meal_of_pure_protein",
+      "topic": "fuel_integration",
+      "subtopic": "Hormones and fuel",
+      "prompt": "After a meal of almost pure protein, insulin rises and helps muscle take up amino acids. Glucagon rises as well, though after a sugary meal it would fall. Which problem does the extra glucagon help to prevent?",
+      "options": {
+        "a": "The storage of amino acids as protein",
+        "b": "The release of glucose by the liver",
+        "c": "A rise in blood glucose",
+        "d": "A fall in blood glucose"
+      },
+      "key": "d",
+      "hint": "The meal brought almost no glucose. What else does the rise in insulin do?",
+      "explanation": "Insulin makes cells take up glucose as well as amino acids. The meal supplied almost no glucose to replace it, so blood glucose could drop too low. Glucagon makes the liver release glucose, which balances this. After a sugary meal, glucose arrives from the gut, and glucagon isn't needed.",
+      "sources": [
+        "os_bio_37_3",
+        "os_ap_24_5"
+      ]
+    },
+    {
+      "id": "1d.q.large_store_not_shared",
+      "topic": "fuel_integration",
+      "subtopic": "Tissue fuel use",
+      "prompt": "A person's muscles hold several times as much glycogen as their liver. Yet overnight, it is the liver's glycogen that keeps blood glucose steady. What best explains why muscle doesn't release glucose from its store?",
+      "options": {
+        "a": "Muscle turns its glycogen into fatty acids before they enter the blood",
+        "b": "Muscle joins its glycogen with β bonds, which human enzymes can't cut",
+        "c": "Muscle can cut its glycogen only while insulin is high, as after a meal",
+        "d": "Muscle lacks the enzyme that removes the phosphate from glucose 6-phosphate"
+      },
+      "key": "d",
+      "hint": "Glycogen breakdown gives a sugar phosphate. What has to happen before it can leave a cell?",
+      "explanation": "Glycogen breakdown leads to glucose 6-phosphate, and a sugar with a phosphate can't leave the cell. The liver has glucose 6-phosphatase, which frees the glucose. Muscle doesn't, so it uses its glycogen for its own contraction. Muscle does break down glycogen, and the bonds are the same as in the liver.",
+      "sources": [
+        "os_bio_7_6",
+        "os_bio_7_7",
+        "os_ap_24_2"
+      ]
+    },
+    {
+      "id": "1d.q.same_bmi_two_bodies",
+      "topic": "fuel_integration",
+      "subtopic": "Body mass index",
+      "prompt": "Two adults are both 1.8 m tall, and each has a BMI of 31. Body fat makes up 14% of one person's mass and 38% of the other's. What follows from these numbers?",
+      "options": {
+        "a": "They have the same mass but very different amounts of fat",
+        "b": "They have the same amount of fat but very different masses",
+        "c": "The person with 14% body fat can't really have a BMI of 31",
+        "d": "The person with 38% body fat must have the larger mass"
+      },
+      "key": "a",
+      "hint": "Which two measurements go into BMI, and is body fat one of them?",
+      "explanation": "BMI is mass in kilograms divided by the square of height in meters. With the same height and BMI, the two must have the same mass. BMI doesn't show what the mass is made of, so one person can carry far more fat and the other more muscle. That is why a high BMI alone doesn't prove that someone has too much fat.",
+      "sources": [
+        "os_ap_24_7",
+        "os_ap_5_1"
+      ]
+    },
+    {
+      "id": "1d.q.levels_on_each_side",
+      "topic": "metabolic_regulation",
+      "subtopic": "Pathway flux",
+      "prompt": "A drug slows glycolysis in living cells. Soon after it is added, glucose 6-phosphate and fructose 6-phosphate are above normal. Fructose 1,6-bisphosphate and every compound after it are below normal. Which enzyme does the drug most likely inhibit?",
+      "options": {
+        "a": "Phosphofructokinase",
+        "b": "Hexokinase",
+        "c": "Aldolase",
+        "d": "Pyruvate kinase"
+      },
+      "key": "a",
+      "hint": "Compounds pile up before a slow step and run low after it. Between which two does the change come?",
+      "explanation": "The change from high to low comes between fructose 6-phosphate and fructose 1,6-bisphosphate, and phosphofructokinase joins the two. If hexokinase were blocked, glucose 6-phosphate would be low. If aldolase were blocked, fructose 1,6-bisphosphate would pile up. If pyruvate kinase were blocked, the compounds just before pyruvate would pile up.",
+      "sources": [
+        "os_bio_7_7",
+        "os_bio_7_2"
+      ]
+    },
+    {
+      "id": "1d.q.small_changes_large_effect",
+      "topic": "metabolic_regulation",
+      "subtopic": "Opposing pathways",
+      "prompt": "In a resting cell, one enzyme makes fructose 1,6-bisphosphate from fructose 6-phosphate at 10 units a minute, and a second enzyme turns it back at 8 units a minute. A signal raises the first rate to 12 and lowers the second to 4. How many times larger does the net flow toward pyruvate become?",
+      "options": {
+        "a": "1.2 times",
+        "b": "2 times",
+        "c": "4 times",
+        "d": "8 times"
+      },
+      "key": "c",
+      "hint": "What is the net flow before the signal, and what is it after?",
+      "explanation": "The net flow is the forward rate minus the reverse rate. It goes from 10 − 8 = 2 to 12 − 4 = 8 units a minute, which is 4 times as much. The first enzyme alone became only 1.2 times as fast. Controlling two opposing enzymes in opposite ways turns small changes into a large one.",
+      "sources": [
+        "os_bio_7_7",
+        "os_ap_24_2"
+      ]
+    },
+    {
+      "id": "1d.q.cramps_without_lactate",
+      "topic": "metabolic_regulation",
+      "subtopic": "Glycogen and blood glucose",
+      "prompt": "During hard exercise, a patient's muscles cramp early, and their blood lactate doesn't rise. A glucose drip lets them exercise longer. Their muscles hold extra glycogen, and their blood glucose stays normal in a fast. Which enzyme is most likely missing?",
+      "options": {
+        "a": "Glycogen phosphorylase in muscle",
+        "b": "Glucose 6-phosphatase in the liver",
+        "c": "Glycogen synthase in muscle",
+        "d": "Glycogen phosphorylase in the liver"
+      },
+      "key": "a",
+      "hint": "Which organ's store is failing, and is the problem in building it or in using it?",
+      "explanation": "Lactate doesn't rise because the muscle can't feed its own glycogen into glycolysis. Glucose from the drip gets around this, so glycolysis itself works. The glycogen is there but can't be broken down, which points to glycogen phosphorylase in muscle. A missing liver enzyme would let blood glucose fall in a fast. Without glycogen synthase, muscle would have little glycogen.",
+      "sources": [
+        "os_bio_9_3",
+        "os_bio_34_2",
+        "os_ap_24_5"
+      ]
+    },
+    {
+      "id": "1d.q.yeast_given_air",
+      "topic": "metabolic_regulation",
+      "subtopic": "Control of glycolysis",
+      "prompt": "Yeast cells are fermenting glucose without oxygen. When air is let in, they use glucose much more slowly, though they need as much ATP as before. What best explains this?",
+      "options": {
+        "a": "Respiration uses ATP faster, and low ATP slows phosphofructokinase",
+        "b": "Respiration yields more ATP per glucose, and high ATP slows phosphofructokinase",
+        "c": "Oxygen takes up the cell's NAD⁺, and the early steps of glycolysis need it",
+        "d": "Oxygen turns ethanol back into glucose, so less has to be taken up"
+      },
+      "key": "b",
+      "hint": "How does the ATP yield of each glucose change when oxygen is there? What does that do to the main control point?",
+      "explanation": "With oxygen, each glucose yields far more ATP, so the cells need less glucose to cover the same demand. ATP, along with citrate from the citric acid cycle, lowers the activity of phosphofructokinase, which holds glycolysis back. Oxygen helps turn NADH back into NAD⁺, so NAD⁺ isn't short. Low ATP would speed the enzyme up.",
+      "sources": [
+        "os_bio_7_7"
+      ]
+    },
+    {
+      "id": "1d.q.phosphates_left_on",
+      "topic": "metabolic_regulation",
+      "subtopic": "Glycogen control",
+      "prompt": "Insulin activates a phosphatase in liver cells that removes phosphate groups from the enzymes of glycogen metabolism. A drug blocks this phosphatase. What happens after a sugary meal?",
+      "options": {
+        "a": "Less glycogen is stored, and blood glucose rises less than usual",
+        "b": "Less glycogen is stored, and blood glucose rises more than usual",
+        "c": "More glycogen is stored, and blood glucose rises less than usual",
+        "d": "More glycogen is stored, and blood glucose rises more than usual"
+      },
+      "key": "b",
+      "hint": "What does a phosphate do to glycogen synthase, and what does it do to glycogen phosphorylase?",
+      "explanation": "A phosphate switches glycogen synthase off and keeps glycogen phosphorylase on. With the phosphatase blocked, both stay as they are in a fast, so the liver stores little glucose even though insulin is high. The glucose it doesn't store stays in the blood, so the level rises more. Storing more glycogen would need the phosphates to come off.",
+      "sources": [
+        "os_bio_9_3",
+        "os_bio_37_3"
       ]
     }
   ]

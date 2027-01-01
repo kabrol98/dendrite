@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.signal_dose_and_cell_fate",
+  "section": "BB",
+  "title": "One signal and three fates in stem cells",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_28_2",
+      "title": "Anatomy and Physiology 2e, 28.2 Embryonic Development",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development"
+    },
+    {
+      "id": "os_ap_3_6",
+      "title": "Anatomy and Physiology 2e, 3.6 Cellular Differentiation",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-6-cellular-differentiation"
+    },
+    {
+      "id": "os_bio_43_7",
+      "title": "Biology 2e, 43.7 Organogenesis and Vertebrate Axis Formation",
+      "url": "https://openstax.org/books/biology-2e/pages/43-7-organogenesis-and-vertebrate-axis-formation"
+    },
+    {
+      "id": "os_bio_9_1",
+      "title": "Biology 2e, 9.1 Signaling Molecules and Cellular Receptors",
+      "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Human pluripotent stem cells can be grown as a flat sheet and guided toward the three germ layers. Researchers added a secreted protein, N, to such sheets at two doses and for different lengths of time. N was then washed away, and all sheets were examined 120 hours after the start. Each cell was scored by the marker proteins it made. Some cells made no clear marker, so the rows of Table 1 do not add up to 100%."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Cells that made markers of each germ layer, as a percentage of all cells",
+      "columns": [
+        "Dose of N (ng/mL)",
+        "Hours with N",
+        "Ectoderm",
+        "Mesoderm",
+        "Endoderm"
+      ],
+      "rows": [
+        [
+          "0",
+          "0",
+          "90",
+          "2",
+          "1"
+        ],
+        [
+          "10",
+          "12",
+          "74",
+          "18",
+          "2"
+        ],
+        [
+          "10",
+          "48",
+          "24",
+          "62",
+          "6"
+        ],
+        [
+          "10",
+          "120",
+          "12",
+          "76",
+          "5"
+        ],
+        [
+          "100",
+          "12",
+          "10",
+          "9",
+          "74"
+        ],
+        [
+          "100",
+          "48",
+          "6",
+          "8",
+          "80"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In each row, at least 2,000 cells were scored, from three sheets grown on different days. N acts by binding a receptor on the cell surface. To learn how the signal spreads through a sheet, the researchers mixed one part of mutant cells with nine parts of normal cells. The mutant cells had no receptor for N but were otherwise normal. The mixed sheet was given 100 ng/mL of N for 48 hours. About 78% of the normal cells made endoderm markers, and so did 70% of the mutant cells. When a sheet made only of mutant cells was given the same treatment, 91% made ectoderm markers. The mutant and normal cells could be told apart by a fluorescent label."
+    },
+    {
+      "kind": "text",
+      "text": "In a final test, cells were given 10 ng/mL of N for 48 hours and then 100 ng/mL for another 48 hours, after which N was washed away. Each cell was followed under the microscope throughout, and few divided or died. Of all the cells, 71% made mesoderm markers at 48 hours and endoderm markers at 120 hours. Another 11% made mesoderm markers at both times."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.signal_dose_and_cell_fate.q1",
+      "topic": "development",
+      "subtopic": "Dose and time of a signal",
+      "needs_passage": true,
+      "prompt": "Which feature of the treatment decides whether cells become mostly mesoderm or mostly endoderm?",
+      "options": {
+        "a": "The dose multiplied by the time",
+        "b": "The dose of N",
+        "c": "The time left after N is washed away",
+        "d": "The time spent with N"
+      },
+      "key": "b",
+      "hint": "Find two rows in Table 1 in which dose multiplied by time is the same. Do the cells in them have the same fate?",
+      "explanation": "At 10 ng/mL, longer exposure raised the share of mesoderm but never gave much endoderm. At 100 ng/mL, even 12 hours gave mostly endoderm. Multiplying dose by time gives 1,200 for both 10 ng/mL for 120 hours and 100 ng/mL for 12 hours, yet the first gave 76% mesoderm and the second gave 74% endoderm. So the total exposure does not set the fate.",
+      "sources": [
+        "os_bio_43_7"
+      ]
+    },
+    {
+      "id": "bb.p.signal_dose_and_cell_fate.q2",
+      "topic": "development",
+      "subtopic": "Direct and relayed signals",
+      "needs_passage": true,
+      "prompt": "What best explains the fate of the mutant cells in the mixed sheet?",
+      "options": {
+        "a": "They respond to a second signal made by the normal cells",
+        "b": "They take their usual fate, as they do without any N",
+        "c": "They become endoderm in sheets of either kind",
+        "d": "They take up N from the normal cells next to them"
+      },
+      "key": "a",
+      "hint": "Compare the mutant cells in the mixed sheet with those in a sheet of their own.",
+      "explanation": "In a sheet of their own, 91% of the mutant cells made ectoderm markers although N was present. In the mixed sheet, 70% of the mutant cells made endoderm markers, close to the 78% of the normal cells around them. Mutant cells have no receptor for N, so handing N to them would not help. The result favors a second signal from the normal cells, acting through another receptor.",
+      "sources": [
+        "os_bio_9_1"
+      ]
+    },
+    {
+      "id": "bb.p.signal_dose_and_cell_fate.q3",
+      "topic": "embryogenesis",
+      "subtopic": "Fates of the germ layers",
+      "needs_passage": true,
+      "prompt": "The researchers want cells that could go on to form kidney. Which treatment in Table 1 is the best starting point?",
+      "options": {
+        "a": "100 ng/mL for 48 hours",
+        "b": "No added N",
+        "c": "10 ng/mL for 120 hours",
+        "d": "10 ng/mL for 12 hours"
+      },
+      "key": "c",
+      "hint": "Which germ layer does the kidney come from?",
+      "explanation": "The kidney comes from mesoderm, along with muscle, bone and blood vessels. The sheet given 10 ng/mL for 120 hours had 76% mesoderm, the most of any. A high dose gave mostly endoderm, which forms the lining of the gut and lungs, the liver and the pancreas. Cells with no N, or with little for a short time, went mostly to ectoderm.",
+      "sources": [
+        "os_ap_28_2"
+      ]
+    },
+    {
+      "id": "bb.p.signal_dose_and_cell_fate.q4",
+      "topic": "development",
+      "subtopic": "Commitment of cells",
+      "needs_passage": true,
+      "prompt": "What was the state of most cells after the first 48 hours of the final test?",
+      "options": {
+        "a": "Making endoderm markers, but not committed to endoderm",
+        "b": "Making mesoderm markers, and committed to mesoderm",
+        "c": "Making ectoderm markers, and committed to ectoderm",
+        "d": "Making mesoderm markers, but not committed to mesoderm"
+      },
+      "key": "d",
+      "hint": "Did the cells hold on to their fate when the dose changed?",
+      "explanation": "Together, 82% of the cells were making mesoderm markers at 48 hours. A committed cell would have kept that fate at a higher dose. Instead, 71% of all the cells were seen to switch to endoderm. Because each cell was followed, this can’t be put down to one kind of cell dying and another multiplying. So making a marker showed the path the cells were on, not that the path was fixed.",
+      "sources": [
+        "os_ap_3_6"
+      ]
+    }
+  ]
+}

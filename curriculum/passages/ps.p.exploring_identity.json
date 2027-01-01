@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.exploring_identity",
+  "section": "PS",
+  "title": "Exploring and committing in two regions",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_2_2",
+      "title": "Approaches to Research, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"
+    },
+    {
+      "id": "os_psy_9_2",
+      "title": "Lifespan Theories, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/9-2-lifespan-theories"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Two regions of one country differ in how young people enter adult life. In the trade region, most people leave school at 16 and join a family business. In the study region, most stay in education until about 22. Researchers surveyed 800 young people on a single day, 100 at each of four ages in each region."
+    },
+    {
+      "kind": "text",
+      "text": "Two scores were calculated from the answers, each from 0 to 10. The exploration score reflects how actively a person is trying out different jobs, beliefs and social groups. The commitment score reflects how settled a person says they are about who they are and what they will do. Figure 1 shows the means."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Mean exploration and commitment scores by age and region",
+      "style": "line",
+      "x": {
+        "label": "Age",
+        "unit": "years",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Score",
+        "unit": "0 to 10",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Trade, exploration",
+          "points": [
+            {
+              "x": 13,
+              "y": 3
+            },
+            {
+              "x": 16,
+              "y": 2
+            },
+            {
+              "x": 19,
+              "y": 8
+            },
+            {
+              "x": 22,
+              "y": 4
+            }
+          ]
+        },
+        {
+          "name": "Trade, commitment",
+          "points": [
+            {
+              "x": 13,
+              "y": 4
+            },
+            {
+              "x": 16,
+              "y": 8
+            },
+            {
+              "x": 19,
+              "y": 4
+            },
+            {
+              "x": 22,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "name": "Study, exploration",
+          "points": [
+            {
+              "x": 13,
+              "y": 3
+            },
+            {
+              "x": 16,
+              "y": 6
+            },
+            {
+              "x": 19,
+              "y": 5
+            },
+            {
+              "x": 22,
+              "y": 3
+            }
+          ]
+        },
+        {
+          "name": "Study, commitment",
+          "points": [
+            {
+              "x": 13,
+              "y": 3
+            },
+            {
+              "x": 16,
+              "y": 4
+            },
+            {
+              "x": 19,
+              "y": 6
+            },
+            {
+              "x": 22,
+              "y": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Interviews added detail. In the trade region, most 16-year-olds with high commitment scores said that their parents had chosen their work, and that they had never thought about any other path. Many 19-year-olds there had left the business for a time, or were thinking of leaving. Most 22-year-olds with high scores had either returned after trying something else or settled into a different trade. In the study region, most 19- and 22-year-olds with high scores said that they had compared several courses and jobs before choosing."
+    },
+    {
+      "kind": "text",
+      "text": "Participants aged 22 also described their closest relationship, and trained raters scored how open and trusting it was, from 0 to 10. In both regions, the mean was about 7.5 among those who had explored several paths and then committed themselves. It was also about 7.5 among the smaller number who had committed without exploring. Among those who were still undecided, it was about 4."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers proposed that the timing of identity development depends partly on a community's social timetable. They noted, however, that the people at each age were different people."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.exploring_identity.q1",
+      "topic": "identity_formation",
+      "subtopic": "Exploring and settling an identity",
+      "needs_passage": true,
+      "prompt": "In which group of Figure 1 does mean exploration exceed mean commitment by the most?",
+      "options": {
+        "a": "16-year-olds in the study region",
+        "b": "19-year-olds in the trade region",
+        "c": "16-year-olds in the trade region",
+        "d": "19-year-olds in the study region"
+      },
+      "key": "b",
+      "hint": "At each age, compare the two scores for the same region and note which one is higher.",
+      "explanation": "In the trade region at 19, exploration is 8 and commitment is 4, a gap of 4 points. In the study region at 16, the gap is 2 points (6 and 4), and by 19 commitment is higher (5 and 6). In the trade region at 16 the gap is wide, 6 points, but commitment is the higher score.",
+      "sources": [
+        "os_psy_9_2"
+      ]
+    },
+    {
+      "id": "ps.p.exploring_identity.q2",
+      "topic": "identity_formation",
+      "subtopic": "Erikson on identity",
+      "needs_passage": true,
+      "prompt": "Four groups had fairly high commitment scores. In Erikson's account, for which one is the score the weakest evidence of a well-formed identity?",
+      "options": {
+        "a": "22-year-olds in the study region",
+        "b": "16-year-olds in the trade region",
+        "c": "22-year-olds in the trade region",
+        "d": "19-year-olds in the study region"
+      },
+      "key": "b",
+      "hint": "Erikson cared about how people reach a commitment. What did the interviews say about each group?",
+      "explanation": "Erikson thought that young people who don't search, or who are pressed into their parents' plans, risk a weak sense of self. Most committed 16-year-olds in the trade region had followed their parents' choice without considering anything else. In the other three groups, most people with high scores had tried or compared alternatives first.",
+      "sources": [
+        "os_psy_9_2"
+      ]
+    },
+    {
+      "id": "ps.p.exploring_identity.q3",
+      "topic": "identity_formation",
+      "subtopic": "Age differences and cohorts",
+      "needs_passage": false,
+      "prompt": "On one day, a survey finds that 22-year-olds are more settled than 19-year-olds. Which study would best test whether individuals become more settled over those three years?",
+      "options": {
+        "a": "Survey the same people at 19 and again when they are 22",
+        "b": "Survey 22-year-olds about how they remember being 19",
+        "c": "Survey a larger number of people who are 19 or 22 now",
+        "d": "Survey people who are 19 or 22 now in several regions"
+      },
+      "key": "a",
+      "hint": "The first survey compared different people. What can't that show?",
+      "explanation": "The first survey was cross-sectional, so the 22-year-olds may differ because they were born earlier, not because they are older. Following the same people, a longitudinal design, shows change within individuals. A larger sample or more regions would keep the same weakness, and memories of an earlier self may be inaccurate.",
+      "sources": [
+        "os_psy_2_2"
+      ]
+    },
+    {
+      "id": "ps.p.exploring_identity.q4",
+      "topic": "identity_formation",
+      "subtopic": "Identity and close relationships",
+      "needs_passage": true,
+      "prompt": "Erikson held that people need a settled identity before they can form close relationships. What do the ratings of 22-year-olds' relationships add to this idea?",
+      "options": {
+        "a": "Having explored went with closeness, whether or not people were now settled",
+        "b": "Neither being settled nor having explored was clearly related to closeness",
+        "c": "Being settled went with closeness only among people who had explored first",
+        "d": "Being settled went with closeness, whether or not people had explored first"
+      },
+      "key": "d",
+      "hint": "Compare the three means. Which two are equal, and what do those two groups share?",
+      "explanation": "The mean was about 7.5 both for people who had explored and then committed and for people who had committed without exploring. It was about 4 for those still undecided. Closeness therefore went with being settled, and having explored made no visible difference. The data fit Erikson's order, but they show a link at one age, not a cause.",
+      "sources": [
+        "os_psy_9_2"
+      ]
+    }
+  ]
+}

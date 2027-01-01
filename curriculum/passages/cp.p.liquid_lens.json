@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.liquid_lens",
+  "section": "CP",
+  "title": "Spectacles with a liquid-filled lens",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_25_3",
+      "title": "College Physics 2e, 25.3 The Law of Refraction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction"
+    },
+    {
+      "id": "os_phys_25_6",
+      "title": "College Physics 2e, 25.6 Image Formation by Lenses",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses"
+    },
+    {
+      "id": "os_phys_26_2",
+      "title": "College Physics 2e, 26.2 Vision Correction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/26-2-vision-correction"
+    },
+    {
+      "id": "os_phys_26_6",
+      "title": "College Physics 2e, 26.6 Aberrations",
+      "url": "https://openstax.org/books/college-physics-2e/pages/26-6-aberrations"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Many older adults can no longer focus on near objects and need different lens powers for different distances. One design uses a single lens whose power can be changed by the wearer. A clear, flexible film is stretched over a flat, rigid window, and the space between them is filled with silicone oil of refractive index 1.40. A small screw pushes more oil in, so that the film bulges outward, or draws oil out, so that the film curves inward. The film is so thin that it doesn't affect the light itself."
+    },
+    {
+      "kind": "text",
+      "text": "Engineers measured the power of one lens as oil was added or removed. Power is given in diopters (D), the inverse of the focal length in meters. For a fixed shape in air, it is proportional to the refractive index of the filling minus 1. They measured it twice for each setting: once with a narrow beam through the center of the lens, and once with a narrow beam through a point 3 mm from the center. Table 1 shows the results. A negative volume means that oil was removed from the flat state."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Lens power at each oil setting",
+      "columns": [
+        "Oil added (mL)",
+        "Power at center (D)",
+        "Power at 3 mm (D)"
+      ],
+      "rows": [
+        [
+          "−0.20",
+          "−1.0",
+          "−1.0"
+        ],
+        [
+          "0",
+          "0.0",
+          "0.0"
+        ],
+        [
+          "0.20",
+          "1.0",
+          "1.0"
+        ],
+        [
+          "0.40",
+          "2.0",
+          "2.1"
+        ],
+        [
+          "0.60",
+          "3.0",
+          "3.3"
+        ],
+        [
+          "0.80",
+          "4.0",
+          "4.6"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Volunteers with different needs then tried the lenses. Each wore one over one eye and turned the screw until a page of print held 25 cm away looked sharpest. The lens sat close to the eye, so the gap between them can be ignored. Volunteers were tested in a bright room and again in a dim one. In the dim room, those who used the highest powers reported that the print looked less sharp, even after they had adjusted the screw again. Those who used powers of 1 D or less noticed little difference between the rooms. The ink, paper and distance were the same in both."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.liquid_lens.q1",
+      "topic": "optics",
+      "subtopic": "Lens power for reading",
+      "needs_passage": true,
+      "prompt": "A volunteer can't focus on anything closer than 50 cm without a lens. How much oil should be added so that this volunteer can just focus on the page?",
+      "options": {
+        "a": "0.20 mL",
+        "b": "0.40 mL",
+        "c": "0.60 mL",
+        "d": "0.80 mL"
+      },
+      "key": "b",
+      "hint": "Where must the lens place the image of the page so that this eye can see it?",
+      "explanation": "The page is 0.25 m away, and its virtual image must be 0.50 m away on the same side. The power needed is 1/0.25 − 1/0.50 = 4 − 2 = 2.0 D, which Table 1 gives at 0.40 mL. Using 1/0.25 alone gives 4.0 D and 0.80 mL, but that would put the image infinitely far away and ignores what this eye can do for itself.",
+      "sources": [
+        "os_phys_26_2",
+        "os_phys_25_6"
+      ]
+    },
+    {
+      "id": "cp.p.liquid_lens.q2",
+      "topic": "optics",
+      "subtopic": "Refractive index and lens power",
+      "needs_passage": true,
+      "prompt": "A lens set to 3.0 D has its oil replaced by water of refractive index 1.33, and the film keeps the same shape. About what is the new power at the center?",
+      "options": {
+        "a": "2.0 D",
+        "b": "2.5 D",
+        "c": "2.9 D",
+        "d": "3.6 D"
+      },
+      "key": "b",
+      "hint": "The light bends where it passes between the filling and air. Which difference decides how much?",
+      "explanation": "For a fixed shape in air, the power is proportional to the index of the filling minus 1. This falls from 0.40 for the oil to 0.33 for water, so the power is 3.0 × 0.33 ÷ 0.40, or about 2.5 D. Using the ratio of the indexes themselves, 1.33 ÷ 1.40, gives 2.9 D. Reversing the correct factor, to 0.40 ÷ 0.33, gives 3.6 D, but a lower index bends light less, not more.",
+      "sources": [
+        "os_phys_25_3"
+      ]
+    },
+    {
+      "id": "cp.p.liquid_lens.q3",
+      "topic": "optics",
+      "subtopic": "Changing focus between distances",
+      "needs_passage": true,
+      "prompt": "With 0.20 mL removed from the flat state, a volunteer's relaxed eye sees a distant sign clearly. What change lets the same relaxed eye see a sign 50 cm away?",
+      "options": {
+        "a": "Add 0.40 mL, so that the film ends up bulging outward",
+        "b": "Remove another 0.40 mL, so that the film curves further inward",
+        "c": "Add 0.20 mL, so that the film ends up flat",
+        "d": "Remove another 0.20 mL, so that the film curves further inward"
+      },
+      "key": "a",
+      "hint": "Light from the nearer sign spreads out more. How much power does it take to cancel that?",
+      "explanation": "A relaxed eye needs the light to reach it with the same spread in both cases. Light from 0.50 m away needs 1/0.50 = 2.0 D more power than light from far away. The lens starts at −1.0 D, so it must reach +1.0 D. In Table 1 that means going from −0.20 to 0.20 mL, which takes 0.40 mL of oil. Adding 0.20 mL gives only 1.0 D more.",
+      "sources": [
+        "os_phys_25_6",
+        "os_phys_26_2"
+      ]
+    },
+    {
+      "id": "cp.p.liquid_lens.q4",
+      "topic": "optics",
+      "subtopic": "Lens aberration and pupil size",
+      "needs_passage": false,
+      "prompt": "What best explains why print looked less sharp in the dim room at high powers?",
+      "options": {
+        "a": "Wider pupils let in more light, which makes the lens bend all of the rays more strongly",
+        "b": "Dim light bends less at the film, which lowers the power at the center of the lens",
+        "c": "Dim light has a longer wavelength, which the oil brings to a focus at a different distance",
+        "d": "Wider pupils let in light from the outer part of the lens, which focuses at a different distance"
+      },
+      "key": "d",
+      "hint": "Compare the two columns of power at high and low settings. What changes in the eye when a room gets dark?",
+      "explanation": "At 4.0 D the power 3 mm from the center is 4.6 D, so light from the outer part comes to a focus closer than light from the center. At 1.0 D the two are equal. In dim light the pupil widens and accepts light from more of the lens, so no single setting makes all of it sharp. Brightness doesn't change wavelength or how strongly light bends.",
+      "sources": [
+        "os_phys_26_6"
+      ]
+    }
+  ]
+}

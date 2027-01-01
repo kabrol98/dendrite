@@ -738,10 +738,9 @@
       "kind": "reveal",
       "prompt": "Why does 1-propanol boil almost 100 °C higher than butane, which has a similar mass?",
       "answer": "Alcohol molecules hydrogen-bond to each other through their OH groups. Butane has only dispersion forces.",
-      "explanation": "Carboxylic acids boil higher still, because two molecules can pair up through two hydrogen bonds.",
+      "explanation": "These attractions must be overcome before a molecule can leave the liquid.",
       "sources": [
-        "os_17-2-properties-of-alcohols-and-phenols",
-        "os_20-2-structure-and-properties-of-carboxylic-acids"
+        "os_17-2-properties-of-alcohols-and-phenols"
       ]
     },
     {
@@ -1003,9 +1002,9 @@
       "id": "5d.phenol_vs_alcohol_acidity",
       "topic": "phenols_and_quinones",
       "kind": "reveal",
-      "prompt": "Why is phenol about a million times more acidic than an ordinary alcohol such as cyclohexanol?",
-      "answer": "Its conjugate base, phenoxide, spreads the negative charge into the aromatic ring by resonance.",
-      "explanation": "NaOH is strong enough to remove phenol's proton, so phenol dissolves in aqueous NaOH. Most alcohols are not acidic enough for that.",
+      "prompt": "Which is more acidic, phenol or an ordinary alcohol, and by about how much?",
+      "answer": "Phenol, by a factor of about a million.",
+      "explanation": "Phenol's pKa is about 10, compared with about 16 for ethanol.",
       "sources": [
         "os_17-2-properties-of-alcohols-and-phenols"
       ],
@@ -1015,7 +1014,7 @@
       "id": "5d.reduced_quinone",
       "topic": "phenols_and_quinones",
       "kind": "typed",
-      "prompt": "What compound forms when both C=O groups of 1,4-benzoquinone are reduced to OH groups?",
+      "prompt": "When a quinone is reduced, what type of compound does it become?",
       "answer": "Hydroquinone",
       "accepted_answers": [
         "Hydroquinone",
@@ -1037,7 +1036,7 @@
         "para-dihydroxybenzene",
         "para-benzenediol"
       ],
-      "explanation": "The change is easily reversed, so quinones can carry electrons. Coenzyme Q uses the same chemistry in mitochondria.",
+      "explanation": "The change is easily reversed, so quinones can carry electrons.",
       "sources": [
         "os_17-10-reactions-of-phenols",
         "wp_Hydroquinone"
@@ -1074,9 +1073,9 @@
       "id": "5d.pyridine_vs_pyrrole_basicity",
       "topic": "aromatic_heterocycles",
       "kind": "reveal",
-      "prompt": "Why is pyridine much more basic than pyrrole, though both are aromatic rings with one nitrogen?",
-      "answer": "Pyridine's lone pair lies outside the pi system, so it can take a proton. Pyrrole's lone pair is part of the six aromatic electrons.",
-      "explanation": "Protonating pyrrole's nitrogen would destroy its aromaticity. Histidine's ring has one nitrogen of each kind.",
+      "prompt": "Which is the stronger base, pyridine or pyrrole, and what decides it?",
+      "answer": "Pyridine. What matters is whether nitrogen's lone pair is free to take a proton or is already one of the ring's aromatic pairs.",
+      "explanation": "Pyrrole's nitrogen is hardly basic at all.",
       "sources": [
         "os_15-5-aromatic-heterocycles-pyridine-and-pyrrole",
         "os_24-9-heterocyclic-amines"

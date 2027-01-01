@@ -92,35 +92,76 @@ public struct CardSchedule: Sendable {
 
     public let cards: RecallCards
     /// Answers to fact cards, and the student's marks.
-    public let record: FactRecord
+    public private(set) var record: FactRecord
     /// Every answer to any card, in the order given.
-    public let answers: [FactReview]
+    public private(set) var answers: [FactReview] = []
     /// Reviews of every kind of card, since they are practiced in one round.
-    public let queue: ReviewQueue
+    public private(set) var queue = ReviewQueue(reviews: [])
     /// In the reviews, or waiting to be introduced, and neither known already nor hidden.
-    public let scheduled: [RecallCard]
+    public private(set) var scheduled: [RecallCard] = []
     /// Reviews of scheduled cards, due or not, least recently reviewed first.
-    public let pending: [PendingReview]
-    private let seen, namedRight, scheduledIDs: Set<String>
-    private let counts: [String: Int]
-    /// Answers to a card that was not due, new or waiting for a retry, by position in `answers`.
-    private let extraPractice: Set<Int>
+    public private(set) var pending: [PendingReview] = []
+    private var seen: Set<String> = [], namedRight: Set<String> = [], scheduledIDs: Set<String> = []
+    /// Scheduled cards without an answer, in the order of `scheduled`.
+    private var unseen: [RecallCard] = []
+    /// The first answer to each core card, in order.
+    private var introductions: [(id: String, isStructure: Bool, moment: StudyMoment)] = []
+    /// First answers to any card, and answers to one that was not due, new or waiting for a retry, by position in `answers`.
+    private var firstAnswers: Set<Int> = [], extraPractice: Set<Int> = []
+    /// How many answers each card has.
+    private var counts: [String: Int] = [:]
+    private var tracker = ReviewTracker()
+    private let history: StudyHistory
+    /// When the latest answer in `history` was given, by the clock.
+    private let historyEnd: Int64?
 
     public init(cards: RecallCards, record: FactRecord = FactRecord(), history: StudyHistory = StudyHistory([])) {
-        (self.cards, self.record) = (cards, record)
-        answers = Self.joined(history.cardAnswers, record.reviews)
-        let reviews = answers.map(\.review)
-        queue = ReviewQueue(reviews: reviews)
-        extraPractice = Self.extraPractice(reviews)
-        counts = Dictionary(answers.map { ($0.cardID, 1) }, uniquingKeysWith: +)
-        let seen = Set(counts.keys)
-        self.seen = seen
-        namedRight = Set(answers.filter { if case .typed(_, isRight: true) = $0.response { true } else { false } }.map(\.cardID))
+        (self.cards, self.record, self.history) = (cards, record, history)
+        let others = history.cardAnswers
+        historyEnd = others.map(\.moment.millisecondsSince1970).max()
+        for answer in Self.joined(others, record.reviews) { _ = take(answer) }
+        updateScheduled()
+        updatePending()
+    }
+
+    /// The same as a new schedule with this answer at the end of the record, without going through all the others again.
+    mutating func append(_ answer: FactReview) {
+        // By time it belongs before others, so everything after it changes.
+        if let historyEnd, historyEnd > answer.moment.millisecondsSince1970 {
+            record.reviews.append(answer)
+            self = CardSchedule(cards: cards, record: record, history: history)
+            return
+        }
+        record.reviews.append(answer)
+        if take(answer) { updateScheduled() }
+        updatePending()
+    }
+
+    /// Returns whether it can change which cards are scheduled: a first answer, or the first right one.
+    private mutating func take(_ answer: FactReview) -> Bool {
+        let isNew = seen.insert(answer.cardID).inserted
+        counts[answer.cardID, default: 0] += 1
+        if isNew {
+            firstAnswers.insert(answers.count)
+            if let card = cards.card(answer.cardID), card.isCore { introductions.append((card.id, card.isStructure, answer.moment)) }
+        }
+        if tracker.take(answer.review) { extraPractice.insert(answers.count) }
+        answers.append(answer)
+        guard case .typed(_, isRight: true) = answer.response else { return isNew }
+        return namedRight.insert(answer.cardID).inserted || isNew
+    }
+
+    private mutating func updateScheduled() {
+        let (record, seen, right) = (record, seen, namedRight)
         let met = Set(cards.all.filter { $0.isStructure && $0.subjects.count == 1 && seen.contains($0.id) }.flatMap(\.subjects))
-        let right = namedRight
         scheduled = cards.all.filter { Self.isScheduled($0, record, seen, met: met, right) }
-        let ids = Set(scheduled.map(\.id))
-        scheduledIDs = ids
+        scheduledIDs = Set(scheduled.map(\.id))
+        unseen = scheduled.filter { !seen.contains($0.id) }
+    }
+
+    private mutating func updatePending() {
+        queue = tracker.queue
+        let ids = scheduledIDs
         pending = queue.pending.filter { ids.contains($0.cardID) }
     }
 
@@ -132,17 +173,6 @@ public struct CardSchedule: Sendable {
             joined.append(first.moment.millisecondsSince1970 <= second.moment.millisecondsSince1970 ? a.removeFirst() : b.removeFirst())
         }
         return joined + a + b
-    }
-
-    private static func extraPractice(_ reviews: [Review]) -> Set<Int> {
-        var (states, extra): ([String: IntervalScheduler.State], Set<Int>) = ([:], [])
-        let intervals = IntervalScheduler().intervalDays
-        for (index, review) in reviews.enumerated() {
-            guard let state = states[review.cardID] else { states[review.cardID] = .init(review); continue }
-            if state.isEarly(review.moment, intervals) { extra.insert(index) }
-            states[review.cardID]?.take(review, intervals)
-        }
-        return extra
     }
 
     private static func isScheduled(_ card: RecallCard, _ record: FactRecord, _ seen: Set<String>, met: Set<String>, _ right: Set<String>) -> Bool {
@@ -191,11 +221,8 @@ public struct CardSchedule: Sendable {
     ) -> Offer {
         let order = order ?? cards.order, extra = extra?.day == now.localDay.description ? extra : nil
         let today = day(now)
-        let unseen = scheduled.filter { !seen.contains($0.id) }
         let planned = order.sorted(unseen.filter(Self.isPlanned)), ready = planned.filter(isUnlocked)
-        let core = CardOrder.thirds(
-            ready.filter { !$0.isStructure }.map(\.id), ready.filter(\.isStructure).map(\.id),
-            givenFacts: today.introduced - today.structures, givenStructures: today.structures)
+        let core = inTurns(ready, order, at: now, today)
         let own = unseen.filter { !Self.isPlanned($0) }.map(\.id)
         let isFromToday = { (id: String) in record.marks[.added]?[id].map { now.days(since: $0) <= 0 } ?? false }
 
@@ -242,11 +269,9 @@ public struct CardSchedule: Sendable {
     func days(until now: StudyMoment, back: Int) -> [Int: Day] {
         // A quick check first, since working out a calendar day takes time.
         let start = now.millisecondsSince1970 - Int64(back + 2) * 86_400_000
-        var (known, days): (Set<String>, [Int: Day]) = ([], [:])
-        for (index, answer) in answers.enumerated() {
-            let isNew = known.insert(answer.cardID).inserted
-            guard answer.moment.millisecondsSince1970 > start, !extraPractice.contains(index) else { continue }
-            let card = card(answer.cardID)
+        var days: [Int: Day] = [:]
+        for index in answers.indices where answers[index].moment.millisecondsSince1970 > start && !extraPractice.contains(index) {
+            let answer = answers[index], (isNew, card) = (firstAnswers.contains(index), card(answer.cardID))
             let isIntroduced = isNew && card.map(Self.isPlanned) == true
             let change = Day(spent: Self.seconds(card, isNew: isNew), introduced: isIntroduced ? 1 : 0, structures: isIntroduced && card!.isStructure ? 1 : 0)
             days[now.days(since: answer.moment), default: Day()].add(change)
@@ -260,7 +285,23 @@ public struct CardSchedule: Sendable {
     }
 
     /// Cards still to come from the plan, in order, whether or not their names are known yet.
-    func unseen(_ order: CardOrder) -> [RecallCard] { order.sorted(scheduled.filter { $0.isCore && !seen.contains($0.id) }) }
+    func unseen(_ order: CardOrder, at now: StudyMoment) -> [RecallCard] {
+        inTurns(order.sorted(unseen.filter(\.isCore)), order, at: now, day(now)).compactMap(card)
+    }
+
+    /// New cards as they come: topics that need work get their turns among the facts and among the structures, and a third are
+    /// structures. Only cards that can come use up a turn.
+    private func inTurns(_ cards: [RecallCard], _ order: CardOrder, at now: StudyMoment, _ today: Day) -> [String] {
+        func turns(_ isStructure: Bool) -> [String] {
+            let met = introductions.filter { $0.isStructure == isStructure }
+            // Anything older than two days is not from today, whatever the time zone.
+            let isEarlier = met.map { now.millisecondsSince1970 - $0.moment.millisecondsSince1970 > 2 * 86_400_000 || now.days(since: $0.moment) >= 1 }
+            return order.takingTurns(
+                cards.filter { $0.isStructure == isStructure }.map(\.id), earlier: zip(met, isEarlier).filter(\.1).map(\.0.id),
+                today: zip(met, isEarlier).filter { !$0.1 }.map(\.0.id))
+        }
+        return CardOrder.thirds(turns(false), turns(true), givenFacts: today.introduced - today.structures, givenStructures: today.structures)
+    }
 
     /// The most useful first: the later a review is for its interval, the closer the card is to being forgotten. So one day
     /// late matters more after 1 day than after 30. Then missed cards, then the order cards are learned in.
@@ -273,6 +314,9 @@ public struct CardSchedule: Sendable {
             }
             .map(\.0.cardID)
     }
+
+    /// Whether a core card on a topic that needs work is still to come.
+    public func hasWeakCardsLeft(_ order: CardOrder) -> Bool { unseen.contains { $0.isCore && order.isWeak($0.id) } }
 
     /// Adds one step to what is offered now: reviews that wait, or else new cards.
     public func more(than offer: Offer, at now: StudyMoment) -> ExtraCards {

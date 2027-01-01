@@ -107,6 +107,11 @@
       "id": "os_chem_7_1",
       "title": "Chemistry 2e, 7.1 Ionic Bonding",
       "url": "https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding"
+    },
+    {
+      "id": "os_chem_4_1",
+      "title": "Chemistry 2e, 4.1 Writing and Balancing Chemical Equations",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations"
     }
   ],
   "questions": [
@@ -839,6 +844,369 @@
       "sources": [
         "os_chem_4_2",
         "os_chem_4_5"
+      ]
+    },
+    {
+      "id": "5a.q.same_base_hotter_water",
+      "topic": "acids_and_bases",
+      "subtopic": "Water ionization and temperature",
+      "prompt": "In water at 60 °C, Kw is about 1.0 × 10⁻¹³. What is the pH of 0.010 M NaOH at 60 °C?",
+      "options": {
+        "a": "2.0",
+        "b": "11.0",
+        "c": "12.0",
+        "d": "13.0"
+      },
+      "key": "b",
+      "hint": "NaOH sets the hydroxide concentration at any temperature. How do you get from there to hydronium when Kw has changed?",
+      "explanation": "NaOH is a strong base, so [OH⁻] = 1.0 × 10⁻² M. Then [H₃O⁺] = 1.0 × 10⁻¹³ ÷ 1.0 × 10⁻² = 1.0 × 10⁻¹¹ M, and the pH is 11.0. The value 12.0 comes from pH + pOH = 14, which holds only when Kw is 1.0 × 10⁻¹⁴, at 25 °C. The value 2.0 is the pOH.",
+      "sources": [
+        "os_chem_14_2"
+      ]
+    },
+    {
+      "id": "5a.q.thinner_but_more_ionized",
+      "topic": "acids_and_bases",
+      "subtopic": "pH of a weak acid",
+      "prompt": "A 1.0 M solution of a weak acid with Ka = 1.0 × 10⁻⁶ is diluted with water to 0.010 M. What happens to the concentration of H₃O⁺ and to the percentage of the acid that is ionized?",
+      "options": {
+        "a": "H₃O⁺ falls to 1/100, and the percentage stays the same",
+        "b": "H₃O⁺ falls to 1/10, and the percentage stays the same",
+        "c": "H₃O⁺ falls to 1/100, and the percentage falls to 1/10",
+        "d": "H₃O⁺ falls to 1/10, and the percentage rises tenfold"
+      },
+      "key": "d",
+      "hint": "Work out the H₃O⁺ concentration before and after from Ka. Then divide each by the acid's own concentration.",
+      "explanation": "With [H₃O⁺] = x, x² ≈ Ka × C. At 1.0 M, x = 1.0 × 10⁻³ M, which is 0.10% of the acid. At 0.010 M, x² = 1.0 × 10⁻⁸ and x = 1.0 × 10⁻⁴ M, which is 1.0%. So H₃O⁺ falls only tenfold although the acid is diluted a hundredfold, because a larger share of the molecules ionizes. A fall to 1/100 would fit a strong acid, which is fully ionized all along.",
+      "sources": [
+        "os_chem_14_3"
+      ]
+    },
+    {
+      "id": "5a.q.two_drugs_at_ph_seven",
+      "topic": "acids_and_bases",
+      "subtopic": "Ionization at a given pH",
+      "prompt": "Drug P is a weak acid with a pKa of 5.0. Drug Q is a weak base, and its conjugate acid has a pKa of 9.0. Each drug is uncharged before it gains or loses a proton, and each has only one group that can do so. Both are dissolved in a solution held at pH 7.0. In what form is most of each drug?",
+      "options": {
+        "a": "P is negative, and Q is positive",
+        "b": "P is negative, and Q is uncharged",
+        "c": "P is uncharged, and Q is positive",
+        "d": "P is uncharged, and Q is uncharged"
+      },
+      "key": "a",
+      "hint": "For each pKa, is the pH above it or below it? Does that favor the form with the proton or without it? Then ask which charge that form has.",
+      "explanation": "The pH is 2 units above the pKa of P, so about 99% of P has lost its proton and is a negative ion. The pH is 2 units below the pKa of the conjugate acid of Q, so about 99% of Q holds the extra proton and is a positive ion. Being weak doesn't keep them uncharged: in a solution held at a fixed pH, the gap between pH and pKa decides.",
+      "sources": [
+        "os_chem_14_6"
+      ]
+    },
+    {
+      "id": "5a.q.which_acid_wins",
+      "topic": "acids_and_bases",
+      "subtopic": "Conjugate acids and bases",
+      "prompt": "For the reaction HX + Y⁻ ⇌ X⁻ + HY in water, the equilibrium constant is 100. The pKa of HX is 4.0. What is the pKa of HY?",
+      "options": {
+        "a": "0.040",
+        "b": "2.0",
+        "c": "4.0",
+        "d": "6.0"
+      },
+      "key": "d",
+      "hint": "Which side is favored, and what does that say about which acid is stronger? How many pKa units is a factor of 100?",
+      "explanation": "The products are favored, so HX gives up its proton more readily than HY does. HX is the stronger acid, and its Ka is 100 times as large. A factor of 100 is 2 units of pKa, and the weaker acid has the higher pKa, so HY has a pKa of 6.0. A pKa of 2.0 would make HY the stronger acid, and the reaction would then favor the reactants.",
+      "sources": [
+        "os_chem_14_3"
+      ]
+    },
+    {
+      "id": "5a.q.blood_left_uncovered",
+      "topic": "acids_and_bases",
+      "subtopic": "Blood buffer",
+      "prompt": "A tube of blood is left open to the air before its pH is measured, and some dissolved CO₂ escapes. Dissolved CO₂ is in equilibrium with H₂CO₃. How does the measured pH compare with that of fresh blood?",
+      "options": {
+        "a": "The same, because a buffer keeps its pH when a part of it is removed",
+        "b": "Higher, because the escaping CO₂ carries HCO₃⁻ away with it",
+        "c": "Higher, because H₃O⁺ is used up as HCO₃⁻ forms more H₂CO₃",
+        "d": "Lower, because HCO₃⁻ gives off H₃O⁺ to replace the lost CO₂"
+      },
+      "key": "c",
+      "hint": "Write the chain of equilibria from CO₂ to H₃O⁺. Which way does it shift when the first member is removed?",
+      "explanation": "The chain is CO₂ + H₂O ⇌ H₂CO₃, and H₂CO₃ + H₂O ⇌ HCO₃⁻ + H₃O⁺. Losing CO₂ pulls both steps back toward CO₂. HCO₃⁻ combines with H₃O⁺, so H₃O⁺ falls and the pH rises. A buffer resists added acid or base, but its pH still depends on the ratio of HCO₃⁻ to H₂CO₃, and here the H₂CO₃ falls while most of the HCO₃⁻ stays.",
+      "sources": [
+        "os_chem_14_6",
+        "os_chem_15_3"
+      ]
+    },
+    {
+      "id": "5a.q.ions_in_a_simulation",
+      "topic": "ions_in_water",
+      "subtopic": "Hydration of ions",
+      "prompt": "In a computer model of a salt solution, the water molecules closest to ion P have their oxygen atoms 0.24 nm from it and their hydrogen atoms farther out. Around ion Q, the hydrogen atoms are closest, and the oxygen atoms are farther out. Which salt could be dissolved there, with P and Q named in that order?",
+      "options": {
+        "a": "Calcium chloride, with P as Ca²⁺ and Q as Cl⁻",
+        "b": "Ammonium iodide, with P as I⁻ and Q as NH₄⁺",
+        "c": "Potassium bromide, with P as Br⁻ and Q as K⁺",
+        "d": "Sodium nitrate, with P as NO₃⁻ and Q as Na⁺"
+      },
+      "key": "a",
+      "hint": "Which end of a water molecule is partly negative? Which kind of ion would it face?",
+      "explanation": "Oxygen carries the partial negative charge in water, so it faces positive ions. P must be a cation. The hydrogens carry partial positive charge and face negative ions, so Q is an anion. Only calcium chloride is listed with the cation as P. The other three have the two ions the wrong way around.",
+      "sources": [
+        "os_chem_11_2"
+      ]
+    },
+    {
+      "id": "5a.q.two_dim_bulbs",
+      "topic": "ions_in_water",
+      "subtopic": "Strong and weak electrolytes",
+      "prompt": "A bulb in a conductivity tester glows dimly in 0.10 M acetic acid and dimly in 0.10 M ammonia. When equal volumes of the two are mixed, the bulb glows brightly. Why?",
+      "options": {
+        "a": "Each solution dilutes the other, so more of both solutes ionizes",
+        "b": "The two react and form a salt, whose ions stay free in the water",
+        "c": "The mixture holds twice as many molecules as either solution did",
+        "d": "The two react and form water, which conducts better than they do"
+      },
+      "key": "b",
+      "hint": "Each solution alone has few ions. What could happen between an acid and a base that makes many?",
+      "explanation": "Acetic acid gives a proton to ammonia, and almost all of both turns into acetate and ammonium ions: CH₃COOH + NH₃ → CH₃COO⁻ + NH₄⁺. These ions stay apart in the water and carry the current. Dilution does raise the fraction of a weak acid that ionizes, but only slightly here, and it can't give a bright glow. Molecules without a charge don't carry current, and pure water conducts very poorly.",
+      "sources": [
+        "os_chem_11_2"
+      ]
+    },
+    {
+      "id": "5a.q.sodium_from_two_salts",
+      "topic": "ions_in_water",
+      "subtopic": "Counting ions",
+      "prompt": "Equal volumes of 0.10 M Na₂SO₄ and 0.10 M NaCl are mixed, and nothing precipitates. What is the concentration of Na⁺ in the mixture?",
+      "options": {
+        "a": "0.10 M",
+        "b": "0.15 M",
+        "c": "0.20 M",
+        "d": "0.30 M"
+      },
+      "key": "b",
+      "hint": "How much Na⁺ does each solution bring? What does mixing do to the volume?",
+      "explanation": "Take 1 L of each. The Na₂SO₄ brings 0.20 mol of Na⁺, because each unit gives two, and the NaCl brings 0.10 mol. The total of 0.30 mol is now in 2 L, which is 0.15 M. The value 0.30 M forgets that the volume has doubled, and 0.10 M counts only one Na⁺ for each Na₂SO₄.",
+      "sources": [
+        "os_chem_3_3",
+        "os_chem_11_2"
+      ]
+    },
+    {
+      "id": "5a.q.vinegar_and_lye",
+      "topic": "ions_in_water",
+      "subtopic": "Net ionic equations",
+      "prompt": "Acetic acid, CH₃COOH, at 0.10 M is mixed with NaOH solution. Which net ionic equation best describes the reaction?",
+      "options": {
+        "a": "CH₃COO⁻ + Na⁺ → CH₃COONa",
+        "b": "H₃O⁺ + OH⁻ → 2H₂O",
+        "c": "CH₃COOH + Na⁺ → CH₃COONa + H⁺",
+        "d": "CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O"
+      },
+      "key": "d",
+      "hint": "In what form is most of the acetic acid before the reaction? Which ion is the same before and after?",
+      "explanation": "Acetic acid is a weak acid, so nearly all of it is present as whole molecules, and that is how it is written. Hydroxide takes a proton from it, which leaves acetate and water. Na⁺ is unchanged and is left out, and sodium acetate stays as separate ions. The equation with H₃O⁺ and OH⁻ fits a strong acid, which is already ionized before the base arrives.",
+      "sources": [
+        "os_chem_4_1",
+        "os_chem_4_2"
+      ]
+    },
+    {
+      "id": "5a.q.from_sulfate_to_phosphate",
+      "topic": "ions_in_water",
+      "subtopic": "Formulas of ionic compounds",
+      "prompt": "A metal M forms only one kind of ion. The formula of its sulfate is M₂(SO₄)₃. What is the formula of its phosphate?",
+      "options": {
+        "a": "M₂PO₄",
+        "b": "M₃(PO₄)₂",
+        "c": "MPO₄",
+        "d": "M₃PO₄"
+      },
+      "key": "c",
+      "hint": "What charge must M have for the sulfate to be neutral? What is the charge of phosphate?",
+      "explanation": "Three sulfate ions carry 3 × 2− = 6−, so two M ions carry 6+, and each is M³⁺. Phosphate is PO₄³⁻, so one of each balances: MPO₄. The formula M₃(PO₄)₂ needs an ion with a charge of 2+, and M₃PO₄ needs one with 1+.",
+      "sources": [
+        "os_chem_2_6"
+      ]
+    },
+    {
+      "id": "5a.q.which_beaker_turns_cloudy",
+      "topic": "solubility",
+      "subtopic": "Predicting precipitation",
+      "prompt": "Solid MX₂ has Ksp = 1.0 × 10⁻⁹. Four beakers are prepared so that they would hold M²⁺ and X⁻ at the values below, in that order, if everything stayed dissolved. Which beaker turns cloudy?",
+      "options": {
+        "a": "1.0 × 10⁻⁴ M and 1.0 × 10⁻² M",
+        "b": "1.0 × 10⁻² M and 1.0 × 10⁻⁴ M",
+        "c": "1.0 × 10⁻⁵ M and 1.0 × 10⁻² M",
+        "d": "1.0 × 10⁻³ M and 1.0 × 10⁻⁴ M"
+      },
+      "key": "a",
+      "hint": "Write the ion product for MX₂. Which of the two concentrations counts more heavily?",
+      "explanation": "The ion product is Q = [M²⁺][X⁻]². With 10⁻⁴ M of M²⁺ and 10⁻² M of X⁻, Q = 10⁻⁴ × 10⁻⁴ = 10⁻⁸, which is above Ksp, so a solid forms. With the two values swapped, Q is only 10⁻² × 10⁻⁸ = 10⁻¹⁰. The one with 10⁻⁵ M of M²⁺ has Q = 10⁻⁹, exactly Ksp, so it is saturated but forms no solid. With 10⁻³ M of M²⁺ and 10⁻⁴ M of X⁻, Q is 10⁻¹¹.",
+      "sources": [
+        "os_chem_15_1"
+      ]
+    },
+    {
+      "id": "5a.q.which_shared_ion_matters_more",
+      "topic": "solubility",
+      "subtopic": "Common ion effect",
+      "prompt": "The salt MX₂ has a very small Ksp. Solid MX₂ is stirred into four liquids at the same temperature until each is saturated. In which liquid does the least MX₂ dissolve?",
+      "options": {
+        "a": "0.10 M NaNO₃",
+        "b": "0.10 M M(NO₃)₂",
+        "c": "0.10 M NaX",
+        "d": "Pure water"
+      },
+      "key": "c",
+      "hint": "Two of the liquids already hold one of the salt's ions. How does each of those ions enter the Ksp expression?",
+      "explanation": "Ksp = [M²⁺][X⁻]². With X⁻ at 0.10 M, [M²⁺] can reach only Ksp/0.010, which is 100 × Ksp. With M²⁺ at 0.10 M, [X⁻]² can reach 10 × Ksp, so [X⁻] is the square root of a very small number, which is much larger. For a Ksp of 4 × 10⁻¹², the amounts dissolved are 4 × 10⁻¹⁰ M and about 3 × 10⁻⁶ M. Both ions lower the solubility, but not equally. NaNO₃ shares no ion with the salt.",
+      "sources": [
+        "os_chem_15_1"
+      ]
+    },
+    {
+      "id": "5a.q.breathing_under_pressure",
+      "topic": "solubility",
+      "subtopic": "Solubility of gases",
+      "prompt": "Near the surface, a diver breathes air at 1.0 atm in which 80% of the molecules are N₂. Deeper down, the diver breathes a gas mixture at 4.0 atm in which 40% of the molecules are N₂. At the same temperature, how does the amount of N₂ that can dissolve in the diver's blood compare with its amount near the surface?",
+      "options": {
+        "a": "Half as much",
+        "b": "Twice as much",
+        "c": "Three times as much",
+        "d": "Four times as much"
+      },
+      "key": "b",
+      "hint": "Does a gas dissolve according to the total pressure or to its own share of it?",
+      "explanation": "The solubility of a gas is proportional to its own partial pressure. For N₂ that is 0.80 × 1.0 = 0.80 atm near the surface and 0.40 × 4.0 = 1.6 atm deeper down, so twice as much can dissolve. Four times as much would follow from the total pressure alone, and half as much from the percentage alone.",
+      "sources": [
+        "os_chem_11_3"
+      ]
+    },
+    {
+      "id": "5a.q.two_glucose_solutions",
+      "topic": "solubility",
+      "subtopic": "Mixing and dilution",
+      "prompt": "A nurse mixes 100 mL of 1.0 M glucose with 300 mL of 0.20 M glucose. What is the concentration of the mixture, if the volumes add up?",
+      "options": {
+        "a": "0.30 M",
+        "b": "0.40 M",
+        "c": "0.60 M",
+        "d": "1.2 M"
+      },
+      "key": "b",
+      "hint": "Concentrations can't be added or simply averaged here. What can be added?",
+      "explanation": "Add up the moles: 0.100 L × 1.0 M = 0.10 mol, and 0.300 L × 0.20 M = 0.060 mol. The 0.16 mol is in 0.400 L, which is 0.40 M. The value 0.60 M is the plain average of the two concentrations, but there is three times as much of the weaker solution, so the result lies closer to 0.20 M.",
+      "sources": [
+        "os_chem_3_3"
+      ]
+    },
+    {
+      "id": "5a.q.hydroxide_in_two_buffers",
+      "topic": "solubility",
+      "subtopic": "Solubility and pH",
+      "prompt": "The hydroxide M(OH)₂ is only slightly soluble. Solid M(OH)₂ is stirred into a buffer at pH 10.0 and into another at pH 9.0, both at 25 °C. The buffers don't react with M²⁺ and keep their pH. How many times as high is [M²⁺] in the pH 9.0 buffer, once both are saturated?",
+      "options": {
+        "a": "0.10",
+        "b": "1.0",
+        "c": "10",
+        "d": "100"
+      },
+      "key": "d",
+      "hint": "How does [OH⁻] differ between the two buffers? How does it enter the Ksp expression?",
+      "explanation": "At pH 9.0, [OH⁻] is 10⁻⁵ M, one tenth of its value at pH 10.0. Since Ksp = [M²⁺][OH⁻]² doesn't change, a tenth of the OH⁻, squared, leaves room for 100 times as much M²⁺. The value 10 forgets that there are two OH⁻ ions in each unit. The value 0.10 has the direction backward: with less OH⁻ in the solution, more of the solid can dissolve.",
+      "sources": [
+        "os_chem_15_3"
+      ]
+    },
+    {
+      "id": "5a.q.ph_of_what_is_left",
+      "topic": "titration",
+      "subtopic": "pH at the equivalence point",
+      "prompt": "A 0.20 M solution of a weak acid, HA, with Ka = 1.0 × 10⁻⁵ is titrated with 0.20 M NaOH at 25 °C. What is the pH at the equivalence point?",
+      "options": {
+        "a": "5.0",
+        "b": "7.0",
+        "c": "9.0",
+        "d": "13.0"
+      },
+      "key": "c",
+      "hint": "What is the only solute left that affects the pH, and what is its concentration after mixing? Which constant describes its reaction with water?",
+      "explanation": "At the equivalence point all of the HA has become A⁻, and the volume has doubled, so [A⁻] = 0.10 M. A⁻ is a weak base with Kb = 10⁻¹⁴ ÷ 10⁻⁵ = 10⁻⁹. Then [OH⁻]² = 0.10 × 10⁻⁹ = 10⁻¹⁰, [OH⁻] = 10⁻⁵ M, and pH = 9.0. The value 5.0 is the pKa, which is the pH halfway through. A pH of 7.0 would need an A⁻ that doesn't react with water.",
+      "sources": [
+        "os_chem_14_7"
+      ]
+    },
+    {
+      "id": "5a.q.either_indicator_works",
+      "topic": "titration",
+      "subtopic": "Choosing an indicator",
+      "prompt": "When 0.10 M HNO₃ is titrated with 0.10 M KOH, methyl red (which changes at pH 4.4 to 6.2) and phenolphthalein (8.3 to 10.0) give almost the same result. Why does the choice matter so little here?",
+      "options": {
+        "a": "The indicators react with the acid in equal amounts",
+        "b": "Both indicators change color at a pH of exactly 7",
+        "c": "A strong acid needs less base than a weak one does",
+        "d": "Very little base carries the pH through both ranges"
+      },
+      "key": "d",
+      "hint": "Picture the curve near the equivalence point. How much base does it take to go from pH 4 to pH 10?",
+      "explanation": "Near the equivalence point of this strong acid and strong base, the pH climbs almost straight up, from about 4 to about 10 within a very small volume. Both color changes fall on this steep part, so they come at nearly the same volume, although neither range includes 7. With a weak acid such as acetic acid, the steep part is shorter and starts higher, and methyl red would change well before the equivalence point.",
+      "sources": [
+        "os_chem_14_7"
+      ]
+    },
+    {
+      "id": "5a.q.two_curves_that_merge",
+      "topic": "titration",
+      "subtopic": "pH past the equivalence point",
+      "prompt": "Equal volumes of 0.10 M HNO₃ and 0.10 M formic acid, a weak acid, are each titrated with 0.10 M NaOH. Plotted together, the two curves start far apart, but after the equivalence point they run almost on top of each other. Why?",
+      "options": {
+        "a": "Extra OH⁻ sets the pH in both, and its amount is the same",
+        "b": "The water added with the base makes both solutions neutral",
+        "c": "Formic acid becomes a strong acid once enough base is added",
+        "d": "Both flasks hold the same salt after the equivalence point"
+      },
+      "key": "a",
+      "hint": "After the equivalence point, what is being added that no longer has anything to react with?",
+      "explanation": "Both flasks held the same number of moles of acid, so both reach the equivalence point at the same volume. From then on, each extra drop leaves the same amount of OH⁻ in the same volume. Formate is such a weak base that it adds hardly any OH⁻ beside this excess. The salts differ: one flask holds sodium nitrate and the other sodium formate. The pH there is well above 7, so neither solution is neutral.",
+      "sources": [
+        "os_chem_14_7"
+      ]
+    },
+    {
+      "id": "5a.q.naming_a_solid_acid",
+      "topic": "titration",
+      "subtopic": "Half-equivalence point",
+      "prompt": "A 0.61 g sample of a pure solid acid with one acidic proton is titrated with 0.10 M NaOH. The equivalence point comes at 50 mL, where the pH is 8.5. At 25 mL the pH is 4.2. Which acid is it?",
+      "options": {
+        "a": "One with a molar mass of 122 g/mol and a pKa of 4.2",
+        "b": "One with a molar mass of 61 g/mol and a pKa of 8.5",
+        "c": "One with a molar mass of 61 g/mol and a pKa of 4.2",
+        "d": "One with a molar mass of 122 g/mol and a pKa of 8.5"
+      },
+      "key": "a",
+      "hint": "How many moles of base had been added at the equivalence point? And at which volume are HA and A⁻ equal?",
+      "explanation": "The base added was 0.050 L × 0.10 M = 0.0050 mol, which equals the moles of acid. So the molar mass is 0.61 ÷ 0.0050 = 122 g/mol. Halfway there, at 25 mL, half of the acid has become its conjugate base, so the pH of 4.2 is the pKa. The pH of 8.5 belongs to the conjugate base alone. A molar mass of 61 would need twice as many moles of acid as of base.",
+      "sources": [
+        "os_chem_14_7"
+      ]
+    },
+    {
+      "id": "5a.q.uneven_jumps",
+      "topic": "titration",
+      "subtopic": "Titration curves of diprotic acids",
+      "prompt": "A solution may contain the weak acid H₂A, its salt NaHA, or both. When it is titrated with NaOH, the pH jumps sharply at 10 mL and again at 30 mL. What did the solution contain at the start?",
+      "options": {
+        "a": "HA⁻ and half as much H₂A",
+        "b": "H₂A, and no HA⁻",
+        "c": "HA⁻, and no H₂A",
+        "d": "Equal amounts of the two"
+      },
+      "key": "d",
+      "hint": "For H₂A alone, how would the two volumes compare? What does the base react with between the two jumps?",
+      "explanation": "The first 10 mL of base turns H₂A into HA⁻, so the amount of H₂A matches 10 mL. The next 20 mL turns all of the HA⁻ into A²⁻. Of this HA⁻, 10 mL worth came from the H₂A, so the other 10 mL worth was there from the start. H₂A alone would give equally spaced jumps, at 10 and 20 mL, and HA⁻ alone would give only one. The 2 to 1 ratio compares the volumes, not the starting amounts.",
+      "sources": [
+        "os_chem_14_5"
       ]
     }
   ]

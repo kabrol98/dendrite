@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.night_watch_light",
+  "section": "PS",
+  "title": "Lighting Before a Night Watch",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_36_5",
+      "title": "Biology 2e, 36.5 Vision",
+      "url": "https://openstax.org/books/biology-2e/pages/36-5-vision"
+    },
+    {
+      "id": "os_psy_5_3",
+      "title": "Psychology 2e, 5.3 Vision",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-3-vision"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Lookouts on ships leave a lit cabin and must soon see faint objects at sea. Researchers compared two kinds of cabin light. Forty lookouts with typical vision were assigned by chance to sit for 10 minutes in white light or in deep red light. Separate tests had shown that the two lights raised the thresholds of cones for the blue-green test spot by about the same amount. Each lookout then entered a completely dark room and kept their gaze on a tiny marker. Their pupils were widened with eye drops so that the same share of the light always entered."
+    },
+    {
+      "kind": "text",
+      "text": "At set times, a small blue-green spot flashed 20 degrees to one side of the marker. The researchers recorded the threshold, the weakest spot that the lookout could detect, so a lower value means greater sensitivity. Lookouts who had sat in white light were tested a second time on another night, with the spot flashed at the point they were looking at, so that its image fell on the center of the fovea. Figure 1 shows the average thresholds."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Weakest spot detected after the light was switched off. “Side” and “center” give the position of the spot.",
+      "style": "line",
+      "x": {
+        "label": "Time in the dark",
+        "unit": "min",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Threshold",
+        "unit": "relative units",
+        "scale": "log"
+      },
+      "series": [
+        {
+          "name": "White, side",
+          "points": [
+            {
+              "x": 0,
+              "y": 100000
+            },
+            {
+              "x": 2,
+              "y": 10000
+            },
+            {
+              "x": 5,
+              "y": 3000
+            },
+            {
+              "x": 8,
+              "y": 2500
+            },
+            {
+              "x": 10,
+              "y": 1000
+            },
+            {
+              "x": 15,
+              "y": 100
+            },
+            {
+              "x": 20,
+              "y": 20
+            },
+            {
+              "x": 30,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "name": "White, center",
+          "points": [
+            {
+              "x": 0,
+              "y": 100000
+            },
+            {
+              "x": 2,
+              "y": 10000
+            },
+            {
+              "x": 5,
+              "y": 3000
+            },
+            {
+              "x": 8,
+              "y": 2500
+            },
+            {
+              "x": 10,
+              "y": 2500
+            },
+            {
+              "x": 15,
+              "y": 2500
+            },
+            {
+              "x": 20,
+              "y": 2500
+            },
+            {
+              "x": 30,
+              "y": 2500
+            }
+          ]
+        },
+        {
+          "name": "Red, side",
+          "points": [
+            {
+              "x": 0,
+              "y": 1000
+            },
+            {
+              "x": 2,
+              "y": 200
+            },
+            {
+              "x": 5,
+              "y": 50
+            },
+            {
+              "x": 8,
+              "y": 25
+            },
+            {
+              "x": 10,
+              "y": 20
+            },
+            {
+              "x": 15,
+              "y": 12
+            },
+            {
+              "x": 20,
+              "y": 10
+            },
+            {
+              "x": 30,
+              "y": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Lookouts also described the spot. In the first eight minutes after white light, they called it blue-green at either position. Later on, spots near the threshold at the side looked gray, although they could still be seen."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers advised ships to use red light in cabins next to the lookout post. They also noted a cost: under red light, lookouts had trouble reading charts printed in several colors, because many of the lines looked alike."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.night_watch_light.q1",
+      "topic": "vision",
+      "subtopic": "Rods and cones",
+      "needs_passage": true,
+      "prompt": "How long did lookouts from white light need in the dark to become as sensitive at the side as lookouts from red light were when they first entered it?",
+      "options": {
+        "a": "About 2 minutes",
+        "b": "About 5 minutes",
+        "c": "About 10 minutes",
+        "d": "About 20 minutes"
+      },
+      "key": "c",
+      "hint": "Find the first point on the curve for red light. Then look for the same height on the other side curve.",
+      "explanation": "Lookouts from red light began at a threshold of 1,000 units. The side curve for white light reaches 1,000 at 10 minutes. At 5 minutes it was still at 3,000. At 20 minutes it had reached 20, which is where the curve for red light was at 10 minutes, so that answer compares the two curves at the wrong point.",
+      "sources": [
+        "os_psy_5_3"
+      ]
+    },
+    {
+      "id": "ps.p.night_watch_light.q2",
+      "topic": "vision",
+      "subtopic": "Rods and cones",
+      "needs_passage": true,
+      "prompt": "Twenty minutes after white light, a spot of 4,000 units is flashed once at each position. Where would a typical lookout detect it?",
+      "options": {
+        "a": "At both positions",
+        "b": "At the center only",
+        "c": "At neither position",
+        "d": "At the side only"
+      },
+      "key": "a",
+      "hint": "Read both white-light curves at 20 minutes, and compare each value with the spot.",
+      "explanation": "At 20 minutes the thresholds are 20 units at the side and 2,500 at the center. A spot of 4,000 is above both, so it can be seen in either place. The rule that faint objects vanish when looked at directly holds only for spots between the two thresholds, such as one of 200 units. This one is bright enough for cones.",
+      "sources": [
+        "os_bio_36_5"
+      ]
+    },
+    {
+      "id": "ps.p.night_watch_light.q3",
+      "topic": "vision",
+      "subtopic": "Rods and cones",
+      "needs_passage": true,
+      "prompt": "A person whose rods do not work, but whose cones are typical, sits in the red light. About what threshold would they have at the side after 30 minutes in the dark?",
+      "options": {
+        "a": "10 units",
+        "b": "100 units",
+        "c": "1,000 units",
+        "d": "2,500 units"
+      },
+      "key": "d",
+      "hint": "Which curve shows what cones can do without help from rods?",
+      "explanation": "This person detects the spot with cones only. At the center of the fovea there are almost no rods, so that curve shows cones alone, and it levels off at 2,500 units. Cones at the side followed the same curve for the first eight minutes, so they should level off at about the same value. The 10 units reached by other lookouts at the side depends on rods, whichever light came first.",
+      "sources": [
+        "os_bio_36_5"
+      ]
+    },
+    {
+      "id": "ps.p.night_watch_light.q4",
+      "topic": "vision",
+      "subtopic": "Rods and cones",
+      "needs_passage": false,
+      "prompt": "Why does a very faint light seen from the corner of a dark-adapted eye look gray, whatever its wavelength?",
+      "options": {
+        "a": "Only cones respond to it, and too few of them are active at once",
+        "b": "Rods and cones both respond to it, and their signals cancel out",
+        "c": "Rods respond to it, and they send no signals to the visual cortex",
+        "d": "Only rods respond to it, and they all contain the same pigment"
+      },
+      "key": "d",
+      "hint": "How does the eye normally tell one wavelength from another?",
+      "explanation": "Color depends on comparing the activity of cone types that have different pigments. A very faint light reaches the threshold of rods but not of cones. All rods have the same pigment, so they can signal only how much light they caught, not its wavelength. Their signals do reach the cortex, or the light wouldn't be seen.",
+      "sources": [
+        "os_bio_36_5"
+      ]
+    }
+  ]
+}

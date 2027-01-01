@@ -132,6 +132,21 @@
       "id": "os_org_25_3",
       "title": "Organic Chemistry, 25.3 D,L Sugars",
       "url": "https://openstax.org/books/organic-chemistry/pages/25-3-d-l-sugars"
+    },
+    {
+      "id": "os_org_26_4",
+      "title": "Organic Chemistry, 26.4 Peptides and Proteins",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-4-peptides-and-proteins"
+    },
+    {
+      "id": "os_chem_15_2",
+      "title": "Chemistry 2e, 15.2 Lewis Acids and Bases",
+      "url": "https://openstax.org/books/chemistry-2e/pages/15-2-lewis-acids-and-bases"
+    },
+    {
+      "id": "os_org_4_6",
+      "title": "Organic Chemistry, 4.6 Axial and Equatorial Bonds in Cyclohexane",
+      "url": "https://openstax.org/books/organic-chemistry/pages/4-6-axial-and-equatorial-bonds-in-cyclohexane"
     }
   ],
   "questions": [
@@ -683,6 +698,280 @@
       "explanation": "Dispersion forces act wherever molecules touch, and they grow with the size of the molecule. Decane has 32 atoms along a long chain, so its total attraction is greater than that of a tiny water molecule. Contact for contact, a hydrogen bond is still the stronger one. Covalent bonds don't matter here, because boiling doesn't break them.",
       "sources": [
         "os_chem_10_1"
+      ]
+    },
+    {
+      "id": "5b.q.flat_nitrogen_in_an_amide",
+      "topic": "covalent_bonding",
+      "subtopic": "Hybridization",
+      "prompt": "The nitrogen in an amide, R–CO–NH₂, has three single bonds and a lone pair in its usual Lewis structure. Measurements show that its bonds lie in one plane, with angles near 120°, and that its bond to the C=O carbon is shorter than a normal C–N single bond. What explains this?",
+      "options": {
+        "a": "The nitrogen is sp², and its lone pair has moved onto the hydrogens",
+        "b": "The nitrogen is sp³, and its lone pair pushes the bonds flat",
+        "c": "The nitrogen is sp², and its lone pair is shared with the C=O group",
+        "d": "The nitrogen is sp, and its lone pair forms a triple bond to carbon"
+      },
+      "key": "c",
+      "hint": "Which hybridization fits three bonds in a plane? Where does that leave the lone pair, and what lies next to it?",
+      "explanation": "Three bonds at 120° in a plane mean sp² hybridization. The lone pair then sits in a p orbital, side by side with the p orbitals of the C=O group, and overlaps with them. This gives the C–N bond some double-bond character, which shortens it. Counting four regions from the Lewis structure would give sp³ and a pyramid, as in an ordinary amine, but one drawing doesn't show the sharing.",
+      "sources": [
+        "os_org_26_4"
+      ]
+    },
+    {
+      "id": "5b.q.four_bonds_two_shapes",
+      "topic": "covalent_bonding",
+      "subtopic": "Molecular shape",
+      "prompt": "In each of the ions BF₄⁻ and BrF₄⁻, a central atom has single bonds to four fluorines. Boron has 3 valence electrons as a free atom, and bromine has 7. What shapes do the ions have?",
+      "options": {
+        "a": "Both are tetrahedral, because both have four bonds",
+        "b": "Both are flat squares, because both have four bonds",
+        "c": "BF₄⁻ is a flat square, and BrF₄⁻ is tetrahedral",
+        "d": "BF₄⁻ is tetrahedral, and BrF₄⁻ is a flat square"
+      },
+      "key": "d",
+      "hint": "After four bonds are made, how many electrons does each central atom have left over?",
+      "explanation": "Boron's 3 electrons plus 1 for the charge are all used in its four bonds. With four regions of electrons, BF₄⁻ is tetrahedral. Bromine has 7 + 1 = 8 electrons, so four are left over as two lone pairs. That makes six regions, and the lone pairs take opposite positions, which leaves the four fluorines in a square. Counting only the bonds makes the two look alike.",
+      "sources": [
+        "os_chem_7_6"
+      ]
+    },
+    {
+      "id": "5b.q.what_the_second_bond_adds",
+      "topic": "covalent_bonding",
+      "subtopic": "Sigma and pi bonds",
+      "prompt": "The average bond energies between two carbon atoms are about 350 kJ/mol for a single bond, 610 kJ/mol for a double bond and 840 kJ/mol for a triple bond. What do these values show about the π bonds?",
+      "options": {
+        "a": "Each π bond adds less strength than the σ bond",
+        "b": "The π bonds add no strength, only a shorter length",
+        "c": "Each π bond adds more strength than the σ bond",
+        "d": "Each π bond adds the same strength as the σ bond"
+      },
+      "key": "a",
+      "hint": "How much does each extra bond add to the total?",
+      "explanation": "The σ bond alone is worth about 350 kJ/mol. Going to a double bond adds 260, and going to a triple bond adds another 230. Both are less than 350, which fits the weaker side-by-side overlap of p orbitals. The double bond is still stronger than the single bond as a whole, but it isn't twice as strong, and that is why many reactions of alkenes break only the π bond.",
+      "sources": [
+        "os_chem_7_5",
+        "os_chem_8_2"
+      ]
+    },
+    {
+      "id": "5b.q.borane_meets_an_amine",
+      "topic": "covalent_bonding",
+      "subtopic": "Formal charge",
+      "prompt": "BH₃ and trimethylamine, (CH₃)₃N, join to form one molecule with a new bond between boron and nitrogen. Nitrogen supplies both electrons of the bond. What are the formal charges on boron and nitrogen in the product, in that order?",
+      "options": {
+        "a": "−1 and +1",
+        "b": "−3 and +3",
+        "c": "+1 and −1",
+        "d": "0 and 0"
+      },
+      "key": "a",
+      "hint": "Count the bonds on each atom in the product. In formal charge, how are the two electrons of each bond shared out?",
+      "explanation": "In the product, boron and nitrogen each have four bonds and no lone pair. Half of the bonding electrons gives each atom 4. Boron starts with 3 valence electrons, so 3 − 4 = −1. Nitrogen starts with 5, so 5 − 4 = +1. Nitrogen gave up half of its lone pair in the count, so it becomes positive, not negative. The two cancel, as they must in a neutral molecule.",
+      "sources": [
+        "os_chem_7_4",
+        "os_chem_15_2"
+      ]
+    },
+    {
+      "id": "5b.q.four_nitrogen_oxygen_bonds",
+      "topic": "covalent_bonding",
+      "subtopic": "Resonance",
+      "prompt": "Going by the average bond order, which list puts these in order from the shortest nitrogen-oxygen bond to the longest? Every nitrogen and oxygen atom in them can be drawn with an octet.",
+      "options": {
+        "a": "NO₂⁻, NO⁺, NO₃⁻, H₂N–OH",
+        "b": "NO⁺, NO₂⁻, NO₃⁻, H₂N–OH",
+        "c": "NO⁺, NO₃⁻, NO₂⁻, H₂N–OH",
+        "d": "H₂N–OH, NO₃⁻, NO₂⁻, NO⁺"
+      },
+      "key": "b",
+      "hint": "Draw each one. Where a double bond can sit in several places, over how many bonds is it spread?",
+      "explanation": "NO⁺ has a triple bond. In NO₂⁻, one double bond is shared by two positions, for an average of 1½ bonds. In NO₃⁻, one double bond is shared by three positions, for an average of 1⅓. H₂N–OH has only a single bond. More bonding between two atoms makes a bond shorter, so the order follows these averages. Putting NO₃⁻ ahead of NO₂⁻ assumes that more oxygens mean more bonding for each one.",
+      "sources": [
+        "os_chem_7_4",
+        "os_chem_7_5"
+      ]
+    },
+    {
+      "id": "5b.q.bromine_two_atoms_away",
+      "topic": "stereochemistry",
+      "subtopic": "E and Z alkenes",
+      "prompt": "In an alkene, one carbon of the double bond holds Cl, drawn on top, and CH₂OH, drawn below. The other carbon holds CHO, drawn on top, and CH₂Br, drawn below. Is the alkene E or Z?",
+      "options": {
+        "a": "Z, because Cl and CHO are on the same side",
+        "b": "E, because Cl and CH₂Br are across from each other",
+        "c": "E, because CH₂OH and CHO are across from each other",
+        "d": "Z, because the two groups with oxygen are across from each other"
+      },
+      "key": "b",
+      "hint": "Rank the two groups on each carbon separately. If the first atoms tie, what do you compare next?",
+      "explanation": "On the first carbon, Cl outranks CH₂OH, because chlorine comes later than carbon in atomic number. On the second, both groups start with carbon, so look at the next atoms: (O, O, H) for CHO and (Br, H, H) for CH₂Br. At the first difference, bromine beats oxygen, so CH₂Br ranks higher. The two higher groups are on opposite sides, which is E. Counting CHO's oxygen twice doesn't help it, because the highest atom is compared first.",
+      "sources": [
+        "os_org_7_5"
+      ]
+    },
+    {
+      "id": "5b.q.both_groups_equatorial",
+      "topic": "stereochemistry",
+      "subtopic": "Cyclohexane chairs",
+      "prompt": "For which of these compounds does the ring have a chair in which both methyl groups are equatorial?",
+      "options": {
+        "a": "cis-1,4-Dimethylcyclohexane",
+        "b": "cis-1,3-Dimethylcyclohexane",
+        "c": "cis-1,2-Dimethylcyclohexane",
+        "d": "trans-1,3-Dimethylcyclohexane"
+      },
+      "key": "b",
+      "hint": "Going around the ring, equatorial positions tilt slightly up, then down, then up. Which pairs of them are on the same face?",
+      "explanation": "Equatorial positions alternate between slightly up and slightly down from one carbon to the next. Carbons 1 and 3 are two steps apart, so their equatorial positions tilt the same way, and a cis pair can use both. For carbons 1 and 2, or 1 and 4, they tilt opposite ways, so the trans isomer has the chair with both equatorial. “Trans” isn't always the more stable isomer: it depends on the positions.",
+      "sources": [
+        "os_org_4_6",
+        "os_org_4_8"
+      ]
+    },
+    {
+      "id": "5b.q.two_swaps_on_a_model",
+      "topic": "stereochemistry",
+      "subtopic": "Assigning R and S",
+      "prompt": "A model shows a chirality center with four different groups and the R configuration. A student pulls off two of the groups and puts each in the other's place. Then the student picks two groups again, at least one of them different from the first two, and swaps them too. What is the configuration now?",
+      "options": {
+        "a": "It can't be known without the ranks of the swapped groups",
+        "b": "S, because the groups aren't where they started",
+        "c": "R, because swapping groups never changes the configuration",
+        "d": "R, because each swap reverses the configuration"
+      },
+      "key": "d",
+      "hint": "What does one swap do to the direction in which the ranked groups run? What does a second swap do to that?",
+      "explanation": "Exchanging any two groups on a chirality center turns it into its mirror image, whatever their ranks are. The first swap changes R to S, and the second changes S back to R. The groups point in new directions, but turning the whole molecule brings each one back to where it began. So groups that look out of place don't prove that the configuration has changed.",
+      "sources": [
+        "os_org_5_5"
+      ]
+    },
+    {
+      "id": "5b.q.a_new_center_forms",
+      "topic": "stereochemistry",
+      "subtopic": "Enantiomers and diastereomers",
+      "prompt": "A ketone has one chirality center, and every molecule of the sample is R there. An achiral reagent reduces the C=O group to CH–OH, which creates a second chirality center. Some molecules become R at the new center, and others become S. The first center isn't touched. What is the product?",
+      "options": {
+        "a": "Two diastereomers, which may be separated by distillation",
+        "b": "A racemic mixture, which can be separated by distillation",
+        "c": "A racemic mixture, which can't be separated by distillation",
+        "d": "Two enantiomers in unequal amounts, which rotate no light"
+      },
+      "key": "a",
+      "hint": "Compare the two kinds of product molecule, one center at a time. Are they opposite at both?",
+      "explanation": "All the product molecules have the same arrangement at the old center, and they come in both arrangements at the new one. The two kinds match at one center and differ at the other, so they aren't mirror images. They are diastereomers, and diastereomers have different physical properties, such as boiling points. The label at the old center could change if the new OH group changes the priorities there, but the arrangement doesn't. A racemic mixture would need equal amounts of two mirror images, which are opposite at every center.",
+      "sources": [
+        "os_org_5_6"
+      ]
+    },
+    {
+      "id": "5b.q.reading_plus_eighty",
+      "topic": "stereochemistry",
+      "subtopic": "Optical rotation",
+      "prompt": "A polarimeter can't tell an angle from one that differs by 180°, so a reading of +80° could also be −100°. A solution of a pure compound reads +80°, and its true rotation is known to lie between −180° and +180°. Diluted to one quarter of its concentration, in the same tube, it reads −25°. What rotation did the first solution really have?",
+      "options": {
+        "a": "−100°, because a quarter of it is −25°",
+        "b": "−25°, because dilution doesn't change the rotation",
+        "c": "+80°, because the instrument showed it directly",
+        "d": "+20°, because a quarter of +80° is +20°"
+      },
+      "key": "a",
+      "hint": "How does the rotation depend on concentration? Test each possible first angle against the second reading.",
+      "explanation": "Between −180° and +180°, only +80° and −100° fit the first reading. The rotation is proportional to the concentration, because light meets fewer molecules in a dilute solution. If the true value were +80°, the diluted solution would read +20°. A true value of −100° gives −25°, which is what was seen. So the compound rotates light to the left. The first reading leaves two candidates, and the second one decides between them.",
+      "sources": [
+        "os_org_5_3"
+      ]
+    },
+    {
+      "id": "5b.q.straight_and_bent",
+      "topic": "intermolecular_forces",
+      "subtopic": "Dipole-dipole forces",
+      "prompt": "Molecules XY₂ and ZY₂ have about the same size, mass and number of electrons, and all of their bonds are equally polar. XY₂ is straight, and ZY₂ is bent. Which one has the higher boiling point, and why?",
+      "options": {
+        "a": "XY₂, because its two bond dipoles add up along the line",
+        "b": "Neither, because their bonds are equally polar",
+        "c": "XY₂, because straight molecules have stronger covalent bonds",
+        "d": "ZY₂, because its bond dipoles don't cancel"
+      },
+      "key": "d",
+      "hint": "Add the two bond dipoles as arrows in each shape. What is left over?",
+      "explanation": "In a straight molecule the two bond dipoles point in opposite directions and cancel, so XY₂ has no net dipole. In a bent one they add up to a net dipole. ZY₂ molecules therefore attract one another by dipole-dipole forces on top of dispersion forces, which are similar in both. Equally polar bonds don't make equally polar molecules. The strength of the covalent bonds doesn't matter, because boiling doesn't break them.",
+      "sources": [
+        "os_chem_10_1"
+      ]
+    },
+    {
+      "id": "5b.q.stronger_bond_lower_boiling",
+      "topic": "intermolecular_forces",
+      "subtopic": "Hydrogen bonding",
+      "prompt": "HF forms strong hydrogen bonds, and so does water. Yet at 1 atm HF boils at about 20 °C and water at 100 °C. What best explains the difference?",
+      "options": {
+        "a": "HF has no lone pairs, so it can't accept a hydrogen bond from a neighbor",
+        "b": "The covalent bonds in HF are weaker, so they break at a lower temperature",
+        "c": "Each water molecule can take part in more hydrogen bonds than an HF molecule",
+        "d": "Water molecules are larger, so their dispersion forces are much stronger"
+      },
+      "key": "c",
+      "hint": "Boiling has to overcome all the attractions of a molecule, not just one. How many hydrogens can each molecule offer?",
+      "explanation": "A water molecule has two hydrogens to offer and two lone pairs to accept with, so it can take part in up to four hydrogen bonds. An HF molecule has only one hydrogen to offer. In a chain of HF molecules, each one typically gives one hydrogen bond and accepts one, so it takes part in about two. HF has three lone pairs, but there aren't enough hydrogens to use them all. Water and HF have the same number of electrons, so their dispersion forces are similar.",
+      "sources": [
+        "os_chem_10_1"
+      ]
+    },
+    {
+      "id": "5b.q.violet_vapor",
+      "topic": "intermolecular_forces",
+      "subtopic": "Dispersion forces and shape",
+      "prompt": "Solid iodine gives off a violet vapor of I₂ molecules when it is warmed gently. Only at a far higher temperature does the vapor turn into separate iodine atoms. Which attractions are overcome in each step?",
+      "options": {
+        "a": "Covalent bonds in the first, dispersion forces in the second",
+        "b": "Hydrogen bonds in the first, dispersion forces in the second",
+        "c": "Covalent bonds in both, but fewer of them in the first",
+        "d": "Dispersion forces in the first, covalent bonds in the second"
+      },
+      "key": "d",
+      "hint": "What particles are there before and after each step? What was holding them together?",
+      "explanation": "The vapor still consists of I₂ molecules, so the first step only separates molecules from one another. I₂ is nonpolar, so dispersion forces hold its molecules together. In the second step, each molecule splits into two atoms, which breaks the covalent bond and takes much more energy. Iodine has no hydrogen, so hydrogen bonds play no part.",
+      "sources": [
+        "os_chem_10_1"
+      ]
+    },
+    {
+      "id": "5b.q.longer_alcohols_in_water",
+      "topic": "intermolecular_forces",
+      "subtopic": "Mixing liquids",
+      "prompt": "At 20 °C, 1-propanol mixes with water in any proportion, 8 g of 1-butanol dissolves in 100 g of water, and only 0.6 g of 1-hexanol does. Each molecule has one OH group. What best explains the trend?",
+      "options": {
+        "a": "Longer alcohols are denser, so they sink to the bottom before they dissolve",
+        "b": "Longer chains attract one another less, so the molecules separate",
+        "c": "A longer chain pushes water apart and gives little in return",
+        "d": "The OH group forms weaker hydrogen bonds as the chain gets longer"
+      },
+      "key": "c",
+      "hint": "What does water gain from the OH group? What does it lose by making room for the rest of the molecule?",
+      "explanation": "The OH group can hydrogen-bond to water in all three, so that part doesn't change. The carbon chain is nonpolar. To make room for it, water molecules must give up some of their hydrogen bonds to one another, and the chain's weak attraction doesn't make up for them. The longer the chain, the larger this cost. Longer chains attract one another more, not less, which also works against dissolving.",
+      "sources": [
+        "os_chem_11_3"
+      ]
+    },
+    {
+      "id": "5b.q.spray_that_will_not_stick",
+      "topic": "intermolecular_forces",
+      "subtopic": "Properties of liquids",
+      "prompt": "A plant spray dissolved in water stands on waxy leaves as round beads, and most of it rolls off. With a little detergent added, the same spray spreads out into a thin film. What does the detergent most likely do?",
+      "options": {
+        "a": "It strengthens the pull of water on itself at the surface",
+        "b": "It weakens the pull of water on itself at the surface",
+        "c": "It makes the water more viscous, so the drops can't roll",
+        "d": "It makes the water less dense, so the drops weigh less"
+      },
+      "key": "b",
+      "hint": "A bead has less surface than a film of the same volume. What makes water keep its surface small?",
+      "explanation": "Water molecules at a surface are pulled toward those around and below them, so water keeps its surface as small as it can. On wax, which attracts water only weakly, it pulls itself into a bead. Detergent molecules gather at the surface and come between the water molecules. That lowers the surface tension, so less energy is needed to spread the water out. A stronger pull among the water molecules would make the beads rounder.",
+      "sources": [
+        "os_chem_10_2"
       ]
     }
   ]

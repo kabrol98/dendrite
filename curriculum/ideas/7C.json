@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "category": "7C",
+  "topics": {
+    "habituation": [
+      {
+        "id": "what_it_is",
+        "name": "What counts as habituation",
+        "mix_up": "Thinks any fading response is habituation, even one caused by a drug or tiredness"
+      },
+      {
+        "id": "tied_to_one_stimulus",
+        "name": "It belongs to one stimulus",
+        "mix_up": "Thinks the animal has stopped reacting to everything"
+      },
+      {
+        "id": "nothing_follows",
+        "name": "It needs repeats with no consequence",
+        "mix_up": "Thinks that repeating a stimulus is enough, whatever follows it"
+      },
+      {
+        "id": "similar_processes",
+        "name": "Habituation, extinction and adaptation",
+        "mix_up": "Mixes up ignoring a harmless sight with losing a conditioned response"
+      },
+      {
+        "id": "innate_and_adaptive",
+        "name": "Innate responses, benefits and costs",
+        "mix_up": "Thinks an innate response can't be changed by experience"
+      }
+    ],
+    "associative_learning": [
+      {
+        "id": "stimulus_and_response",
+        "name": "Parts of classical conditioning",
+        "mix_up": "Mixes up the signal with the thing that causes the response by itself"
+      },
+      {
+        "id": "extinction",
+        "name": "Extinction and recovery",
+        "mix_up": "Thinks a conditioned response is forgotten with time, or erased by extinction"
+      },
+      {
+        "id": "similar_stimuli",
+        "name": "Generalization and discrimination",
+        "mix_up": "Mixes up responding to similar signals with telling them apart"
+      },
+      {
+        "id": "built_in_limits",
+        "name": "Inborn limits on learning",
+        "mix_up": "Thinks any signal can be linked with any result equally easily"
+      },
+      {
+        "id": "reinforce_or_punish",
+        "name": "Reinforcement and punishment",
+        "mix_up": "Thinks “negative” means bad, so calls negative reinforcement punishment"
+      },
+      {
+        "id": "schedules",
+        "name": "Schedules of reinforcement",
+        "mix_up": "Thinks rewarding every response makes a behavior last longest"
+      },
+      {
+        "id": "building_behavior",
+        "name": "Shaping and learned rewards",
+        "mix_up": "Waits for the whole behavior to appear before rewarding anything"
+      },
+      {
+        "id": "hidden_learning",
+        "name": "Learning without reward",
+        "mix_up": "Thinks nothing is learned until it has been rewarded"
+      }
+    ],
+    "observational_learning": [
+      {
+        "id": "modeling_steps",
+        "name": "The four steps of modeling",
+        "mix_up": "Thinks that remembering an action means being able to do it"
+      },
+      {
+        "id": "learned_but_not_shown",
+        "name": "Learning compared with showing it",
+        "mix_up": "Thinks that someone who doesn't copy a model has learned nothing"
+      },
+      {
+        "id": "consequences_for_others",
+        "name": "Seeing what happens to others",
+        "mix_up": "Mixes up a reward for the model with a reward for the learner"
+      },
+      {
+        "id": "proof_of_watching",
+        "name": "Proving that watching did it",
+        "mix_up": "Takes any improvement near a model as proof of learning by watching"
+      },
+      {
+        "id": "models_and_rules",
+        "name": "What models teach",
+        "mix_up": "Thinks a model must be live and must be copied exactly"
+      },
+      {
+        "id": "media_and_cause",
+        "name": "Media violence and cause",
+        "mix_up": "Takes a link between viewing and fighting as proof of cause"
+      }
+    ],
+    "persuasion": [
+      {
+        "id": "two_routes",
+        "name": "Central and peripheral routes",
+        "mix_up": "Thinks an equal change of mind lasts equally long, whatever caused it"
+      },
+      {
+        "id": "source_message_audience",
+        "name": "Source, message and audience",
+        "mix_up": "Credits one feature when two changed together"
+      },
+      {
+        "id": "small_then_large",
+        "name": "Foot-in-the-door requests",
+        "mix_up": "Mixes it up with starting from a huge request"
+      }
+    ]
+  },
+  "questions": {
+    "7c.q.still_jumps_at_a_bark": "habituation.tied_to_one_stimulus",
+    "7c.q.which_animal_habituated": "habituation.what_it_is",
+    "7c.q.watching_wild_monkeys": "habituation.nothing_follows",
+    "7c.q.shadows_overhead": "habituation.innate_and_adaptive",
+    "7c.q.two_fading_responses": "habituation.similar_processes",
+    "7c.q.perfume_and_needles": "associative_learning.extinction",
+    "7c.q.headphones_and_drill": "associative_learning.reinforce_or_punish",
+    "7c.q.four_trained_dogs": "associative_learning.schedules",
+    "7c.q.shrimp_at_the_concert": "associative_learning.built_in_limits",
+    "7c.q.finding_the_supply_room": "associative_learning.hidden_learning",
+    "7c.q.watching_the_juggler": "observational_learning.modeling_steps",
+    "7c.q.praised_for_helping": "observational_learning.consequences_for_others",
+    "7c.q.whistled_tune": "observational_learning.learned_but_not_shown",
+    "7c.q.first_time_with_the_latch": "observational_learning.proof_of_watching",
+    "7c.q.violent_shows_survey": "observational_learning.media_and_cause",
+    "7c.q.facts_or_a_singer": "persuasion.two_routes",
+    "7c.q.one_hour_then_every_week": "persuasion.small_then_large",
+    "7c.q.tired_commuters": "persuasion.two_routes",
+    "7c.q.a_week_between_speeches": "persuasion.source_message_audience",
+    "7c.q.same_script_new_speaker": "persuasion.source_message_audience",
+    "7c.q.sedated_puppy": "habituation.what_it_is",
+    "7c.q.rustle_forty_one": "habituation.nothing_follows",
+    "7c.q.deer_by_the_trail": "habituation.innate_and_adaptive",
+    "7c.q.clicking_locker": "associative_learning.stimulus_and_response",
+    "7c.q.two_whistles": "associative_learning.similar_stimuli",
+    "7c.q.sent_out_of_class": "associative_learning.reinforce_or_punish",
+    "7c.q.presses_each_ten_seconds": "associative_learning.schedules",
+    "7c.q.chips_for_raisins": "associative_learning.building_behavior",
+    "7c.q.learning_to_grip_an_oar": "observational_learning.models_and_rules",
+    "7c.q.afraid_of_balloons": "observational_learning.consequences_for_others",
+    "7c.q.sink_by_the_cafeteria_door": "observational_learning.models_and_rules",
+    "7c.q.fined_for_an_email": "observational_learning.models_and_rules",
+    "7c.q.counting_during_the_video": "observational_learning.modeling_steps",
+    "7c.q.weak_case_famous_voice": "persuasion.two_routes",
+    "7c.q.surgeon_on_the_poster": "persuasion.source_message_audience",
+    "7c.q.choosing_a_test_audience": "persuasion.source_message_audience",
+    "7c.q.looking_times": "habituation.tied_to_one_stimulus",
+    "7c.q.owl_call_in_the_orchard": "habituation.nothing_follows",
+    "7c.q.was_it_just_time": "habituation.what_it_is",
+    "7c.q.fish_that_never_settles": "habituation.innate_and_adaptive",
+    "7c.q.chime_at_the_door": "habituation.similar_processes",
+    "7c.q.month_without_the_tone": "associative_learning.extinction",
+    "7c.q.light_that_never_met_food": "associative_learning.stimulus_and_response",
+    "7c.q.cord_and_then_no_treats": "associative_learning.building_behavior",
+    "7c.q.praised_into_silence": "associative_learning.reinforce_or_punish",
+    "7c.q.road_closed_at_the_bridge": "associative_learning.hidden_learning",
+    "7c.q.two_ways_to_fail": "observational_learning.learned_but_not_shown",
+    "7c.q.lid_pulled_by_a_thread": "observational_learning.proof_of_watching",
+    "7c.q.fights_came_first": "observational_learning.media_and_cause",
+    "7c.q.shouting_about_shouting": "observational_learning.models_and_rules",
+    "7c.q.two_cyclists_in_the_rain": "observational_learning.consequences_for_others",
+    "7c.q.friendly_visit_first": "persuasion.small_then_large",
+    "7c.q.change_the_speaker_or_the_case": "persuasion.two_routes",
+    "7c.q.cup_on_the_judges_table": "persuasion.two_routes",
+    "7c.q.bend_in_the_middle": "persuasion.source_message_audience",
+    "7c.q.badge_by_choice": "persuasion.small_then_large"
+  },
+  "cards": {
+    "7c.habituation": "habituation.what_it_is",
+    "7c.dishabituation": "habituation.tied_to_one_stimulus",
+    "7c.habituation_vs_adaptation": "habituation.similar_processes",
+    "7c.conditioned_stimulus": "associative_learning.stimulus_and_response",
+    "7c.identify_classical_parts": "associative_learning.stimulus_and_response",
+    "7c.classical_extinction": "associative_learning.extinction",
+    "7c.spontaneous_recovery": "associative_learning.extinction",
+    "7c.generalization": "associative_learning.similar_stimuli",
+    "7c.taste_aversion": "associative_learning.built_in_limits",
+    "7c.negative_reinforcement": "associative_learning.reinforce_or_punish",
+    "7c.negative_punishment": "associative_learning.reinforce_or_punish",
+    "7c.reinforcement_vs_punishment": "associative_learning.reinforce_or_punish",
+    "7c.secondary_reinforcer": "associative_learning.building_behavior",
+    "7c.shaping": "associative_learning.building_behavior",
+    "7c.variable_ratio": "associative_learning.schedules",
+    "7c.fixed_interval": "associative_learning.schedules",
+    "7c.ratio_vs_interval": "associative_learning.schedules",
+    "7c.escape_vs_avoidance": "associative_learning.reinforce_or_punish",
+    "7c.latent_learning": "associative_learning.hidden_learning",
+    "7c.instinctive_drift": "associative_learning.built_in_limits",
+    "7c.classical_vs_operant": "associative_learning.stimulus_and_response",
+    "7c.modeling_steps": "observational_learning.modeling_steps",
+    "7c.bobo_doll": "observational_learning.models_and_rules",
+    "7c.vicarious_reinforcement": "observational_learning.consequences_for_others",
+    "7c.mirror_neurons": "observational_learning.proof_of_watching",
+    "7c.central_vs_peripheral": "persuasion.two_routes",
+    "7c.foot_in_the_door": "persuasion.small_then_large",
+    "7c.discrimination": "associative_learning.similar_stimuli"
+  }
+}

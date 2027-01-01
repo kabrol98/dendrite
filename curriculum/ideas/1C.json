@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "category": "1C",
+  "topics": {
+    "dna_as_genetic_material": [
+      {
+        "id": "transformation",
+        "name": "Cells that take up DNA",
+        "mix_up": "Thinks cells change because they absorb a finished trait"
+      },
+      {
+        "id": "which_molecule",
+        "name": "Finding the molecule that matters",
+        "mix_up": "Thinks one destroyed molecule settles the question without checking the others"
+      },
+      {
+        "id": "labeling",
+        "name": "Labels on DNA and protein",
+        "mix_up": "Thinks a label inside the cell proves which molecule holds the instructions"
+      },
+      {
+        "id": "base_proportions",
+        "name": "Base proportions in different species",
+        "mix_up": "Thinks matching base percentages mean matching DNA"
+      },
+      {
+        "id": "storing_and_copying",
+        "name": "Storing and copying a message",
+        "mix_up": "Thinks four bases are too few to hold much information"
+      }
+    ],
+    "mendelian_genetics": [
+      {
+        "id": "genotype_from_offspring",
+        "name": "Working out a genotype",
+        "mix_up": "Thinks looks alone reveal which alleles an individual has"
+      },
+      {
+        "id": "kinds_of_dominance",
+        "name": "Complete, incomplete and codominance",
+        "mix_up": "Thinks alleles blend for good when the offspring look in between"
+      },
+      {
+        "id": "combining_chances",
+        "name": "Combining probabilities",
+        "mix_up": "Adds chances that should be multiplied"
+      },
+      {
+        "id": "reading_families",
+        "name": "Reading family histories",
+        "mix_up": "Thinks 1/4 applies to every family with a recessive disorder"
+      },
+      {
+        "id": "gene_interaction",
+        "name": "When two genes affect one trait",
+        "mix_up": "Thinks one trait always comes from one gene"
+      },
+      {
+        "id": "missing_offspring",
+        "name": "Offspring that don’t survive or breed",
+        "mix_up": "Forgets that offspring who died are missing from the ratio"
+      },
+      {
+        "id": "penetrance",
+        "name": "Penetrance and expressivity",
+        "mix_up": "Thinks everyone with a dominant allele must show its trait"
+      }
+    ],
+    "genetic_analysis": [
+      {
+        "id": "from_trait_to_allele",
+        "name": "From trait to allele frequency",
+        "mix_up": "Treats the share of people with a trait as the allele frequency"
+      },
+      {
+        "id": "equilibrium",
+        "name": "Hardy-Weinberg equilibrium",
+        "mix_up": "Thinks equilibrium means the two alleles are equally common"
+      },
+      {
+        "id": "map_distance",
+        "name": "Recombination and map distance",
+        "mix_up": "Counts only one of the two recombinant types"
+      },
+      {
+        "id": "gene_order",
+        "name": "Linked genes and their order",
+        "mix_up": "Thinks genes on one chromosome are always inherited together"
+      },
+      {
+        "id": "crosses_and_ratios",
+        "name": "Crosses and expected ratios",
+        "mix_up": "Expects the same ratio from every cross"
+      }
+    ],
+    "evolution": [
+      {
+        "id": "heritable_variation",
+        "name": "Inherited differences",
+        "mix_up": "Thinks individuals change because they need to"
+      },
+      {
+        "id": "kinds_of_selection",
+        "name": "Kinds of selection",
+        "mix_up": "Thinks selection always pushes a trait in one direction"
+      },
+      {
+        "id": "fitness",
+        "name": "What fitness means",
+        "mix_up": "Thinks the fittest individual is the strongest or longest-lived"
+      },
+      {
+        "id": "drift_and_gene_flow",
+        "name": "Drift and gene flow",
+        "mix_up": "Thinks every change in a population is due to selection"
+      },
+      {
+        "id": "shared_or_separate",
+        "name": "Shared ancestry or separate origins",
+        "mix_up": "Thinks species that look alike must be closely related"
+      },
+      {
+        "id": "new_species",
+        "name": "How new species form",
+        "mix_up": "Thinks any two groups that look different are separate species"
+      },
+      {
+        "id": "molecular_clock",
+        "name": "Molecular clocks",
+        "mix_up": "Forgets that both lineages change after a split"
+      }
+    ],
+    "meiosis_and_variation": [
+      {
+        "id": "two_divisions",
+        "name": "The two divisions of meiosis",
+        "mix_up": "Mixes up homologous chromosomes with sister chromatids"
+      },
+      {
+        "id": "separation_errors",
+        "name": "When chromosomes fail to separate",
+        "mix_up": "Thinks an extra chromosome always comes from meiosis I"
+      },
+      {
+        "id": "new_combinations",
+        "name": "New combinations of alleles",
+        "mix_up": "Thinks any swap between chromatids makes new combinations"
+      },
+      {
+        "id": "sex_linked_and_mitochondrial",
+        "name": "Sex-linked and mitochondrial inheritance",
+        "mix_up": "Thinks fathers pass X-linked alleles to their sons"
+      },
+      {
+        "id": "mutations",
+        "name": "Mutations and who inherits them",
+        "mix_up": "Thinks a mutation in any body cell can reach the children"
+      },
+      {
+        "id": "blocked_steps",
+        "name": "Inborn errors of metabolism",
+        "mix_up": "Thinks the harm always comes from the missing product"
+      },
+      {
+        "id": "chance_changes",
+        "name": "Founders, bottlenecks and chance",
+        "mix_up": "Thinks variety returns as soon as a population grows again"
+      }
+    ]
+  },
+  "questions": {
+    "1c.q.two_altered_coats": "dna_as_genetic_material.storing_and_copying",
+    "1c.q.carbon_label": "dna_as_genetic_material.labeling",
+    "1c.q.enzyme_added_late": "dna_as_genetic_material.transformation",
+    "1c.q.which_tube_is_mushroom": "dna_as_genetic_material.base_proportions",
+    "1c.q.descendants_keep_trait": "dna_as_genetic_material.transformation",
+    "1c.q.medium_by_long": "mendelian_genetics.kinds_of_dominance",
+    "1c.q.healthy_sibling_carrier": "mendelian_genetics.combining_chances",
+    "1c.q.two_to_one_litters": "mendelian_genetics.missing_offspring",
+    "1c.q.three_gene_cross": "mendelian_genetics.combining_chances",
+    "1c.q.type_o_child": "mendelian_genetics.kinds_of_dominance",
+    "1c.q.nine_percent_recessive": "genetic_analysis.from_trait_to_allele",
+    "1c.q.order_three_genes": "genetic_analysis.gene_order",
+    "1c.q.test_cross_counts": "genetic_analysis.map_distance",
+    "1c.q.too_few_heterozygotes": "genetic_analysis.equilibrium",
+    "1c.q.fifty_percent_recombinants": "genetic_analysis.gene_order",
+    "1c.q.fertilized_tall_plants": "evolution.heritable_variation",
+    "1c.q.storm_on_the_island": "evolution.drift_and_gene_flow",
+    "1c.q.hybrid_that_cannot_breed": "evolution.new_species",
+    "1c.q.big_and_small_seeds": "evolution.kinds_of_selection",
+    "1c.q.fins_and_flippers": "evolution.shared_or_separate",
+    "1c.q.sperm_with_x_and_y": "meiosis_and_variation.separation_errors",
+    "1c.q.count_gamete_types": "meiosis_and_variation.new_combinations",
+    "1c.q.dna_after_meiosis_one": "meiosis_and_variation.two_divisions",
+    "1c.q.grandfather_with_hemophilia": "meiosis_and_variation.sex_linked_and_mitochondrial",
+    "1c.q.mutation_in_skin": "meiosis_and_variation.mutations",
+    "1c.q.units_that_do_not_pair": "dna_as_genetic_material.storing_and_copying",
+    "1c.q.boiled_extract": "dna_as_genetic_material.which_molecule",
+    "1c.q.two_traits_travel_together": "dna_as_genetic_material.transformation",
+    "1c.q.same_look_different_seed": "mendelian_genetics.genotype_from_offspring",
+    "1c.q.healthy_child_of_two": "mendelian_genetics.reading_families",
+    "1c.q.enough_black_young": "mendelian_genetics.genotype_from_offspring",
+    "1c.q.two_step_pigment": "mendelian_genetics.gene_interaction",
+    "1c.q.at_least_one_of_three": "mendelian_genetics.combining_chances",
+    "1c.q.no_test_cross_needed": "genetic_analysis.crosses_and_ratios",
+    "1c.q.one_round_of_mixing": "genetic_analysis.equilibrium",
+    "1c.q.x_linked_frequencies": "genetic_analysis.from_trait_to_allele",
+    "1c.q.alleles_on_opposite_partners": "genetic_analysis.map_distance",
+    "1c.q.where_the_copies_hide": "genetic_analysis.from_trait_to_allele",
+    "1c.q.who_is_fittest": "evolution.fitness",
+    "1c.q.ticking_differences": "evolution.molecular_clock",
+    "1c.q.rare_pattern_wins": "evolution.kinds_of_selection",
+    "1c.q.new_species_in_one_step": "evolution.new_species",
+    "1c.q.newcomers_from_the_mainland": "evolution.drift_and_gene_flow",
+    "1c.q.passed_on_by_mothers": "meiosis_and_variation.sex_linked_and_mitochondrial",
+    "1c.q.swap_between_sisters": "meiosis_and_variation.new_combinations",
+    "1c.q.reciprocal_crosses_differ": "meiosis_and_variation.sex_linked_and_mitochondrial",
+    "1c.q.low_p_diet": "meiosis_and_variation.blocked_steps",
+    "1c.q.healthy_with_a_swap": "meiosis_and_variation.mutations",
+    "1c.q.same_percentages_same_species": "dna_as_genetic_material.base_proportions",
+    "1c.q.both_labels_get_inside": "dna_as_genetic_material.labeling",
+    "1c.q.critic_of_the_enzyme": "dna_as_genetic_material.which_molecule",
+    "1c.q.two_faulty_strains_mix": "dna_as_genetic_material.transformation",
+    "1c.q.short_dna_many_messages": "dna_as_genetic_material.storing_and_copying",
+    "1c.q.dominant_but_often_hidden": "mendelian_genetics.penetrance",
+    "1c.q.healthy_link_in_the_chain": "mendelian_genetics.penetrance",
+    "1c.q.affected_parents_healthy_children": "mendelian_genetics.gene_interaction",
+    "1c.q.second_child_of_affected_parent": "mendelian_genetics.reading_families",
+    "1c.q.seeds_that_never_sprout": "mendelian_genetics.missing_offspring",
+    "1c.q.one_generation_of_selection": "genetic_analysis.equilibrium",
+    "1c.q.carrier_meets_a_stranger": "genetic_analysis.from_trait_to_allele",
+    "1c.q.linked_genes_selfed": "genetic_analysis.map_distance",
+    "1c.q.rarest_class_finds_middle": "genetic_analysis.gene_order",
+    "1c.q.only_two_kinds_of_young": "genetic_analysis.crosses_and_ratios",
+    "1c.q.breeding_stops_working": "evolution.heritable_variation",
+    "1c.q.cost_of_a_warning_call": "evolution.fitness",
+    "1c.q.blind_fish_in_two_caves": "evolution.shared_or_separate",
+    "1c.q.choose_the_right_clock": "evolution.molecular_clock",
+    "1c.q.slightly_harmful_allele_wins": "evolution.drift_and_gene_flow",
+    "1c.q.five_chromosomes_lined_up": "meiosis_and_variation.two_divisions",
+    "1c.q.some_cells_have_an_extra": "meiosis_and_variation.separation_errors",
+    "1c.q.harmed_despite_a_working_gene": "meiosis_and_variation.blocked_steps",
+    "1c.q.one_carrier_among_founders": "meiosis_and_variation.chance_changes",
+    "1c.q.many_animals_little_variety": "meiosis_and_variation.chance_changes"
+  },
+  "cards": {
+    "1c.phage_labeling_experiment": "dna_as_genetic_material.labeling",
+    "1c.transforming_substance": "dna_as_genetic_material.which_molecule",
+    "1c.genotype_vs_phenotype": "mendelian_genetics.genotype_from_offspring",
+    "1c.penetrance_vs_expressivity": "mendelian_genetics.penetrance",
+    "1c.blended_heterozygote": "mendelian_genetics.kinds_of_dominance",
+    "1c.both_alleles_shown": "mendelian_genetics.kinds_of_dominance",
+    "1c.hybrid_barriers": "mendelian_genetics.missing_offspring",
+    "1c.mitosis_vs_meiosis": "meiosis_and_variation.two_divisions",
+    "1c.meiosis_separations": "meiosis_and_variation.two_divisions",
+    "1c.chromosome_separation_failure": "meiosis_and_variation.separation_errors",
+    "1c.variation_from_meiosis": "meiosis_and_variation.new_combinations",
+    "1c.crossing_over_stage": "meiosis_and_variation.new_combinations",
+    "1c.linked_genes": "meiosis_and_variation.new_combinations",
+    "1c.x_linked_in_males": "meiosis_and_variation.sex_linked_and_mitochondrial",
+    "1c.carrier_mother_sons": "meiosis_and_variation.sex_linked_and_mitochondrial",
+    "1c.mitochondrial_inheritance": "meiosis_and_variation.sex_linked_and_mitochondrial",
+    "1c.somatic_vs_germline": "meiosis_and_variation.mutations",
+    "1c.moved_chromosome_segment": "meiosis_and_variation.mutations",
+    "1c.inborn_error_of_metabolism": "meiosis_and_variation.blocked_steps",
+    "1c.mutagen_vs_carcinogen": "meiosis_and_variation.mutations",
+    "1c.chance_allele_change": "meiosis_and_variation.chance_changes",
+    "1c.bottleneck_vs_founder": "meiosis_and_variation.chance_changes",
+    "1c.hardy_weinberg_conditions": "genetic_analysis.equilibrium",
+    "1c.carrier_frequency": "genetic_analysis.from_trait_to_allele",
+    "1c.two_carriers_child": "genetic_analysis.crosses_and_ratios",
+    "1c.two_gene_cross_ratio": "genetic_analysis.crosses_and_ratios",
+    "1c.unknown_genotype_cross": "genetic_analysis.crosses_and_ratios",
+    "1c.map_distance": "genetic_analysis.map_distance",
+    "1c.three_selection_types": "evolution.kinds_of_selection",
+    "1c.fitness_meaning": "evolution.fitness",
+    "1c.allele_movement": "evolution.drift_and_gene_flow",
+    "1c.speciation_by_separation": "evolution.new_species",
+    "1c.molecular_clock_idea": "evolution.molecular_clock",
+    "1c.testis_gene": "meiosis_and_variation.sex_linked_and_mitochondrial"
+  }
+}

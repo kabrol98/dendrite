@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.fat_oxidation",
+  "section": "CP",
+  "title": "Phenols that slow the oxidation of fats",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_org_17_9",
+      "title": "Organic Chemistry: 17.9 Phenols and Their Uses",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-9-phenols-and-their-uses"
+    },
+    {
+      "id": "os_org_10_4",
+      "title": "Organic Chemistry: 10.4 Stability of the Allyl Radical: Resonance Revisited",
+      "url": "https://openstax.org/books/organic-chemistry/pages/10-4-stability-of-the-allyl-radical-resonance-revisited"
+    },
+    {
+      "id": "os_org_27_1",
+      "title": "Organic Chemistry: 27.1 Waxes, Fats, and Oils",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-1-waxes-fats-and-oils"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Unsaturated fats turn rancid as they take up oxygen from the air. The process is a chain reaction. A radical removes a hydrogen atom from a fatty acid chain and leaves a carbon radical, which quickly combines with O₂ to form a peroxyl radical, ROO•. The peroxyl radical then takes a hydrogen atom from another chain, and the cycle repeats."
+    },
+    {
+      "kind": "text",
+      "text": "In a first experiment, chemists compared pure methyl esters of three 18-carbon fatty acids under the same conditions. In those with more than one C=C bond, the double bonds are separated by a single CH₂ group. Table 1 gives the relative rates of oxygen uptake."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Relative rates of oxidation of three fatty acid esters",
+      "columns": [
+        "Number of C=C bonds",
+        "Relative rate"
+      ],
+      "rows": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "40"
+        ],
+        [
+          "3",
+          "80"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a second experiment, the ester with two C=C bonds was dispersed in water at 37 °C and kept saturated with air. A compound that breaks down at a steady rate supplied radicals to start new chains. Oxygen uptake was followed without any additive, and with 0.10 mM of each of two phenols. Phenol X is C₆H₅OH itself. Phenol Y has a bulky tert-butyl group on each side of the OH and a methoxy group opposite it. The results are in Figure 1."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Oxygen uptake by the ester with two C=C bonds",
+      "style": "line",
+      "x": {
+        "label": "Time",
+        "unit": "h",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "O₂ taken up",
+        "unit": "mmol/L",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "No additive",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 8
+            },
+            {
+              "x": 4,
+              "y": 16
+            },
+            {
+              "x": 6,
+              "y": 24
+            },
+            {
+              "x": 8,
+              "y": 32
+            },
+            {
+              "x": 10,
+              "y": 40
+            }
+          ]
+        },
+        {
+          "name": "Phenol X",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 7
+            },
+            {
+              "x": 4,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 21
+            },
+            {
+              "x": 8,
+              "y": 28
+            },
+            {
+              "x": 10,
+              "y": 35
+            }
+          ]
+        },
+        {
+          "name": "Phenol Y",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 0.5
+            },
+            {
+              "x": 4,
+              "y": 1
+            },
+            {
+              "x": 6,
+              "y": 1.5
+            },
+            {
+              "x": 8,
+              "y": 9.5
+            },
+            {
+              "x": 10,
+              "y": 17.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "A phenol can give the hydrogen of its OH group to a peroxyl radical. This produces a hydroperoxide, ROOH, and a phenoxyl radical, in which the oxygen carries the unpaired electron. If the phenoxyl radical takes a hydrogen atom from another fatty acid chain, the chain reaction goes on. To plan further runs, the chemists made two assumptions. First, phenol Y is used up at a constant rate that is set only by the supply of radicals, and rapid uptake starts when it runs out. Second, without additives, the dispersed esters have the same relative rates as the pure ones in Table 1."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.fat_oxidation.q1",
+      "topic": "reaction_kinetics",
+      "subtopic": "Reading rates from a graph",
+      "needs_passage": true,
+      "prompt": "Over the first 6 h, by about what factor did phenol Y lower the average rate of oxygen uptake?",
+      "options": {
+        "a": "3",
+        "b": "4",
+        "c": "16",
+        "d": "24"
+      },
+      "key": "c",
+      "hint": "How much oxygen was taken up by 6 h in each run?",
+      "explanation": "By 6 h, the run without an additive had taken up 24 mmol/L and the run with phenol Y 1.5 mmol/L, so the average rate was 24 ÷ 1.5 = 16 times lower. Comparing the totals at 8 h gives about 3, but by then the protection has ended. The value 24 is the uptake without an additive, and 4 is its rate in mmol/L each hour.",
+      "sources": [
+        "os_org_17_9"
+      ]
+    },
+    {
+      "id": "cp.p.fat_oxidation.q2",
+      "topic": "lipids",
+      "subtopic": "Radicals beside double bonds",
+      "needs_passage": false,
+      "prompt": "Why is a hydrogen atom removed most easily from a CH₂ group that lies between two C=C bonds?",
+      "options": {
+        "a": "The two C=C bonds pull the CH₂ group apart and strain its C–H bonds",
+        "b": "The CH₂ group has the fewest neighbors, so radicals reach it most easily",
+        "c": "The CH₂ hydrogens are acidic and leave as H⁺ when a base is present",
+        "d": "The radical left behind is spread over both double bonds by resonance"
+      },
+      "key": "d",
+      "hint": "Think about the species that remains after the hydrogen atom has gone. What makes one radical more stable than another?",
+      "explanation": "Removing a hydrogen atom leaves an unpaired electron on that carbon. Next to one double bond, the electron is shared by resonance over three carbons. Between two double bonds, it is shared over five, which makes this radical more stable still and its C–H bond weaker. The hydrogen leaves as an atom with one electron, not as H⁺.",
+      "sources": [
+        "os_org_10_4"
+      ]
+    },
+    {
+      "id": "cp.p.fat_oxidation.q3",
+      "topic": "lipids",
+      "subtopic": "Predicting from structure",
+      "needs_passage": true,
+      "prompt": "The methyl ester of arachidonic acid has four C=C bonds, each separated from the next by one CH₂ group. If the pattern in Table 1 continues, what relative rate is expected?",
+      "options": {
+        "a": "100",
+        "b": "120",
+        "c": "160",
+        "d": "200"
+      },
+      "key": "b",
+      "hint": "How many CH₂ groups lie between two double bonds in each ester in the table?",
+      "explanation": "The easily attacked sites are the CH₂ groups that lie between two C=C bonds. The ester with two C=C bonds has one such group and a rate of 40, and the one with three has two and a rate of 80, so each site adds about 40. Four C=C bonds enclose three such groups, for a rate of about 120. The value 160 comes from multiplying 40 by the number of double bonds.",
+      "sources": [
+        "os_org_27_1"
+      ]
+    },
+    {
+      "id": "cp.p.fat_oxidation.q4",
+      "topic": "phenols_and_quinones",
+      "subtopic": "Predicting an induction period",
+      "needs_passage": true,
+      "prompt": "The run with phenol Y is repeated with the same amount of Y, the same supply of radicals, and the ester that has three C=C bonds. What is expected?",
+      "options": {
+        "a": "Slow uptake until about 3 h, then about 8 mmol/L each hour",
+        "b": "Slow uptake until about 6 h, then about 4 mmol/L each hour",
+        "c": "Slow uptake until about 6 h, then about 8 mmol/L each hour",
+        "d": "Slow uptake until about 3 h, then about 4 mmol/L each hour"
+      },
+      "key": "c",
+      "hint": "What uses up Y, and does that depend on the fat? What does Table 1 say about the rate once Y is gone?",
+      "explanation": "Y is assumed to be used up at a rate set only by the supply of radicals, which hasn't changed, so it lasts about 6 h again. After that, oxidation runs at the rate of the unprotected ester. Table 1 shows that the ester with three C=C bonds is oxidized twice as fast as the one with two, and the dispersed esters are assumed to follow the same ratio, so the rate is about 2 × 4 = 8 mmol/L each hour.",
+      "sources": [
+        "os_org_27_1"
+      ]
+    },
+    {
+      "id": "cp.p.fat_oxidation.q5",
+      "topic": "phenols_and_quinones",
+      "subtopic": "Amount of inhibitor and length of protection",
+      "needs_passage": true,
+      "prompt": "The experiment is repeated with 0.15 mM phenol Y. At about what time should rapid oxygen uptake begin?",
+      "options": {
+        "a": "4 h",
+        "b": "6 h",
+        "c": "9 h",
+        "d": "12 h"
+      },
+      "key": "c",
+      "hint": "Radicals are supplied at a steady rate. How long did the original amount of Y last?",
+      "explanation": "Y is assumed to be used up at a constant rate, and rapid uptake starts when it runs out. In Figure 1, 0.10 mM lasts about 6 h, so 0.15 mM should last 1.5 times as long, or 9 h. A start at 6 h would mean that the amount doesn't matter, which doesn't fit a compound that is consumed.",
+      "sources": [
+        "os_org_17_9"
+      ]
+    }
+  ]
+}

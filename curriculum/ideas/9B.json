@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "category": "9B",
+  "topics": {
+    "demographics": [
+      {
+        "id": "age_or_cohort",
+        "name": "Age, cohort and shared events",
+        "mix_up": "Thinks that differences between age groups are always caused by aging"
+      },
+      {
+        "id": "reading_ratios",
+        "name": "Reading population ratios",
+        "mix_up": "Thinks that a ratio changes only when people move in or out"
+      },
+      {
+        "id": "aging_theories",
+        "name": "Theories of aging",
+        "mix_up": "Thinks that every theory of aging says staying busy is best"
+      },
+      {
+        "id": "less_power",
+        "name": "Groups with less power",
+        "mix_up": "Thinks that a minority group is just a group with fewer people"
+      },
+      {
+        "id": "sex_gender_orientation",
+        "name": "Sex, gender and orientation",
+        "mix_up": "Thinks that whatever differs between men and women must be biological"
+      },
+      {
+        "id": "race_is_made",
+        "name": "How race is defined",
+        "mix_up": "Thinks that race is a biological fact that every society would sort the same way"
+      },
+      {
+        "id": "race_and_ethnicity",
+        "name": "Race, ethnicity and national origin",
+        "mix_up": "Thinks that people with the same race or passport share one ethnicity"
+      },
+      {
+        "id": "partly_assimilated",
+        "name": "Measuring assimilation",
+        "mix_up": "Thinks that a group has either assimilated fully or not at all"
+      }
+    ],
+    "demographic_change": [
+      {
+        "id": "transition",
+        "name": "The demographic transition",
+        "mix_up": "Thinks that birth rates and death rates fall at the same time"
+      },
+      {
+        "id": "adding_it_up",
+        "name": "Births, deaths and moves",
+        "mix_up": "Thinks that population growth depends only on births and deaths"
+      },
+      {
+        "id": "age_structure",
+        "name": "Age structure and momentum",
+        "mix_up": "Thinks that a population's ages don't matter to its future growth"
+      },
+      {
+        "id": "limits_to_growth",
+        "name": "Limits to population growth",
+        "mix_up": "Thinks that Malthus's “positive” checks are good for people"
+      },
+      {
+        "id": "city_growth",
+        "name": "Cities and suburbs",
+        "mix_up": "Thinks that a country is urbanizing whenever its cities gain people"
+      },
+      {
+        "id": "movement_success",
+        "name": "Why some movements succeed",
+        "mix_up": "Thinks that a movement succeeds if people are angry enough"
+      },
+      {
+        "id": "movement_types",
+        "name": "Kinds and stages of movements",
+        "mix_up": "Thinks that every social movement wants to change the whole of society"
+      },
+      {
+        "id": "global_links",
+        "name": "Globalization",
+        "mix_up": "Thinks that global trade either helps everyone or harms everyone"
+      }
+    ]
+  },
+  "questions": {
+    "9b.q.same_people_thirty_years_on": "demographics.age_or_cohort",
+    "9b.q.retirements_and_the_ratio": "demographics.reading_ratios",
+    "9b.q.weaving_in_two_societies": "demographics.sex_gender_orientation",
+    "9b.q.happiest_retirees": "demographics.aging_theories",
+    "9b.q.category_changes_at_border": "demographics.race_is_made",
+    "9b.q.births_high_deaths_falling": "demographic_change.transition",
+    "9b.q.yearly_growth_rate": "demographic_change.adding_it_up",
+    "9b.q.from_volunteers_to_staff": "demographic_change.movement_types",
+    "9b.q.equally_angry_towns": "demographic_change.movement_success",
+    "9b.q.two_kinds_of_check": "demographic_change.limits_to_growth",
+    "9b.q.same_box_different_customs": "demographics.race_and_ethnicity",
+    "9b.q.same_club_since_thirty": "demographics.aging_theories",
+    "9b.q.sixty_men_per_hundred": "demographics.reading_ratios",
+    "9b.q.two_boxes_or_a_scale": "demographics.sex_gender_orientation",
+    "9b.q.four_measures_one_group": "demographics.partly_assimilated",
+    "9b.q.the_bulge_moves_up": "demographic_change.age_structure",
+    "9b.q.city_doubles_country_doubles": "demographic_change.city_growth",
+    "9b.q.one_law_about_bottles": "demographic_change.movement_types",
+    "9b.q.leaflet_in_three_parts": "demographic_change.movement_success",
+    "9b.q.shirts_from_another_shore": "demographic_change.global_links",
+    "9b.q.workers_with_children": "demographics.reading_ratios",
+    "9b.q.factory_down_the_valley": "demographics.aging_theories",
+    "9b.q.one_country_twelve_peoples": "demographics.race_and_ethnicity",
+    "9b.q.every_age_at_once": "demographics.age_or_cohort",
+    "9b.q.four_differences": "demographics.sex_gender_orientation",
+    "9b.q.same_growth_two_worlds": "demographic_change.transition",
+    "9b.q.crowd_with_no_plan": "demographic_change.movement_success",
+    "9b.q.who_leaves_and_who_stays": "demographic_change.age_structure",
+    "9b.q.rice_that_doubled": "demographic_change.limits_to_growth",
+    "9b.q.compost_at_home": "demographic_change.movement_types"
+  },
+  "cards": {
+    "9b.age_cohort": "demographics.age_or_cohort",
+    "9b.activity_vs_disengagement": "demographics.aging_theories",
+    "9b.ageism": "demographics.less_power",
+    "9b.sex_vs_gender": "demographics.sex_gender_orientation",
+    "9b.doing_gender": "demographics.sex_gender_orientation",
+    "9b.glass_ceiling": "demographics.less_power",
+    "9b.race_vs_ethnicity": "demographics.race_and_ethnicity",
+    "9b.social_construction_of_race": "demographics.race_is_made",
+    "9b.racialization": "demographics.race_is_made",
+    "9b.minority_group": "demographics.less_power",
+    "9b.demographic_transition": "demographic_change.transition",
+    "9b.malthus": "demographic_change.limits_to_growth",
+    "9b.total_fertility_rate": "demographic_change.age_structure",
+    "9b.population_pyramid_shape": "demographic_change.age_structure",
+    "9b.push_vs_pull": "demographic_change.adding_it_up",
+    "9b.relative_deprivation": "demographic_change.movement_success",
+    "9b.resource_mobilization": "demographic_change.movement_success",
+    "9b.globalization": "demographic_change.global_links",
+    "9b.gentrification": "demographic_change.city_growth",
+    "9b.suburbanization": "demographic_change.city_growth"
+  }
+}

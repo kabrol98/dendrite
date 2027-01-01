@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.burrow_worm_oxygen",
+  "section": "BB",
+  "title": "Oxygen transport in a burrowing worm",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_22_5",
+      "title": "Anatomy and Physiology 2e, 22.5 Transport of Gases",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases"
+    },
+    {
+      "id": "os_bio_39_4",
+      "title": "Biology 2e, 39.4 Transport of Gases in Human Bodily Fluids",
+      "url": "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+    },
+    {
+      "id": "os_org_20_3",
+      "title": "Organic Chemistry, 20.3 Biological Acids and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-3-biological-acids-and-the-henderson-hasselbalch-equation"
+    },
+    {
+      "id": "os_org_24_5",
+      "title": "Organic Chemistry, 24.5 Biological Amines and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-5-biological-amines-and-the-henderson-hasselbalch-equation"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A marine worm lives in a U-shaped burrow in mud. At high tide it pumps oxygen-rich seawater past its gills. At low tide the burrow is cut off, its oxygen is slowly used up, and carbon dioxide from the worm collects in the water and the blood. The worm's blood has no red cells. Oxygen is carried by a very large protein, dissolved in the plasma, that is built from 144 heme-containing chains."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers measured how much oxygen the carrier holds at different partial pressures of oxygen (PO₂). They used pH 7.6, which is typical of blood at the gills at high tide, and pH 7.0. Blood falls to pH 7.0 at the gills late in a low tide, and also in muscle that is working hard. Acid or base was used to set the pH, and no carbon dioxide was present. Figure 1 shows the results."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Oxygen held by the blood carrier at two pH values",
+      "style": "line",
+      "x": {
+        "label": "PO₂",
+        "unit": "mmHg",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Saturation",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "pH 7.6",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 5,
+              "y": 2
+            },
+            {
+              "x": 10,
+              "y": 11
+            },
+            {
+              "x": 15,
+              "y": 30
+            },
+            {
+              "x": 20,
+              "y": 50
+            },
+            {
+              "x": 30,
+              "y": 77
+            },
+            {
+              "x": 40,
+              "y": 89
+            },
+            {
+              "x": 60,
+              "y": 96
+            }
+          ]
+        },
+        {
+          "name": "pH 7.0",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 5,
+              "y": 11
+            },
+            {
+              "x": 10,
+              "y": 50
+            },
+            {
+              "x": 15,
+              "y": 77
+            },
+            {
+              "x": 20,
+              "y": 89
+            },
+            {
+              "x": 30,
+              "y": 96
+            },
+            {
+              "x": 40,
+              "y": 98
+            },
+            {
+              "x": 60,
+              "y": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The 144 chains are arranged in 12 groups of 12, and calcium ions hold the groups to one another. When calcium was removed, the carrier came apart into separate groups of 12. These gave one and the same S-shaped curve at both pH values, with half saturation at 20 mmHg. A stronger treatment split the groups into single chains that each kept their heme. The single chains bound oxygen along a simple curve with no S shape, and pH had no effect on it. Both treatments could be reversed."
+    },
+    {
+      "kind": "text",
+      "text": "In a last experiment, the researchers changed one histidine, which lies where two groups of 12 meet, to glutamine. Its pKa in the original carrier is about 7.3. Whole carriers built from the changed chains gave the curve labeled pH 7.6 in Figure 1, whether the pH was 7.6 or 7.0."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.burrow_worm_oxygen.q1",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Oxygen transport",
+      "needs_passage": true,
+      "prompt": "Late in a low tide, blood at the gills has a PO₂ of 20 mmHg and a pH of 7.0. Based on Figure 1, how does the carrier's saturation there compare with what it would be if the pH had stayed at 7.6?",
+      "options": {
+        "a": "Lower by about 39 percentage points",
+        "b": "Lower by about 11 percentage points",
+        "c": "Higher by about 11 percentage points",
+        "d": "Higher by about 39 percentage points"
+      },
+      "key": "d",
+      "hint": "Read both curves at the same PO₂.",
+      "explanation": "At 20 mmHg, saturation is about 89% at pH 7.0 and 50% at pH 7.6, so the lower pH raises it by about 39 points. In human blood, a lower pH makes hemoglobin hold less oxygen, but this carrier does the reverse. The figure of 11 points is how far the pH 7.0 value lies below full saturation.",
+      "sources": [
+        "os_ap_22_5"
+      ]
+    },
+    {
+      "id": "bb.p.burrow_worm_oxygen.q2",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Oxygen transport",
+      "needs_passage": true,
+      "prompt": "How does the carrier's response to pH affect oxygen transport in this worm?",
+      "options": {
+        "a": "It hinders loading at low tide and helps release in hard-working muscle",
+        "b": "It helps loading at low tide and hinders release in hard-working muscle",
+        "c": "It hinders both loading at low tide and release in hard-working muscle",
+        "d": "It helps both loading at low tide and release in hard-working muscle"
+      },
+      "key": "b",
+      "hint": "Blood is at pH 7.0 in both places. Does the carrier hold oxygen more or less tightly at that pH?",
+      "explanation": "At pH 7.0 the carrier reaches half saturation at 10 mmHg, compared with 20 mmHg at pH 7.6, so it holds oxygen more tightly in acidic blood. That helps it pick up scarce oxygen at the gills when the burrow is cut off. In acidic muscle the same tight hold means that less oxygen is given up. Human hemoglobin makes the opposite trade: acid helps release and hinders loading.",
+      "sources": [
+        "os_ap_22_5"
+      ]
+    },
+    {
+      "id": "bb.p.burrow_worm_oxygen.q3",
+      "topic": "protein_structure",
+      "subtopic": "Quaternary structure",
+      "needs_passage": true,
+      "prompt": "What do the calcium treatment and the stronger treatment together show about the carrier?",
+      "options": {
+        "a": "The pH response needs only a group of 12 chains, but the S shape needs joined groups",
+        "b": "The S shape and the pH response both need the groups of 12 to be joined together",
+        "c": "The S shape needs only a group of 12 chains, but the pH response needs joined groups",
+        "d": "The S shape and the pH response are both complete in a separate group of 12 chains"
+      },
+      "key": "c",
+      "hint": "For each property, find the smallest assembly that still shows it.",
+      "explanation": "Separate groups of 12 kept the S shape, so chains within one group are enough to affect each other's binding. Single chains lost it. The groups of 12 gave the same curve at both pH values, so the response to pH disappears as soon as the groups part. It must depend on contacts between groups.",
+      "sources": [
+        "os_bio_39_4"
+      ]
+    },
+    {
+      "id": "bb.p.burrow_worm_oxygen.q4",
+      "topic": "amino_acids",
+      "subtopic": "Charge and pH",
+      "needs_passage": true,
+      "prompt": "Between pH 7.6 and pH 7.0, how does the fraction of the histidine at the group boundary that carries a proton change? (log 2 ≈ 0.3)",
+      "options": {
+        "a": "From about 1/5 to about 1/2",
+        "b": "From about 1/2 to about 4/5",
+        "c": "From about 2/3 to about 1/3",
+        "d": "From about 1/3 to about 2/3"
+      },
+      "key": "d",
+      "hint": "How far is each pH from the pKa, and what ratio does that distance stand for?",
+      "explanation": "At pH 7.6, the pH is 0.3 above the pKa of 7.3, so there are 2 unprotonated groups for each protonated one: 1/3 carry a proton. At pH 7.0, the pH is 0.3 below the pKa, so the ratio is reversed and 2/3 carry a proton. The change from 1/2 to 4/5 would fit a pKa of 7.6, and 1/5 to 1/2 would fit a pKa of 7.0.",
+      "sources": [
+        "os_org_24_5",
+        "os_org_20_3"
+      ]
+    },
+    {
+      "id": "bb.p.burrow_worm_oxygen.q5",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Protein structure and function",
+      "needs_passage": true,
+      "prompt": "What does the glutamine variant suggest about the histidine in the original carrier?",
+      "options": {
+        "a": "Gaining a proton there makes the carrier hold oxygen more tightly",
+        "b": "Losing a proton there makes the curve lose its S shape",
+        "c": "Gaining a proton there makes the groups of 12 separate",
+        "d": "Gaining a proton there makes the carrier hold oxygen less tightly"
+      },
+      "key": "a",
+      "hint": "Glutamine can't take up a proton in this pH range. Which of the two original curves does the variant always give?",
+      "explanation": "Glutamine stays uncharged at both pH values, as the histidine is when it has no proton. The variant always gives the curve that the original gives at pH 7.6, with half saturation at 20 mmHg. So without a proton there, the carrier stays in its weaker-binding form. In the original, more of the histidines gain a proton at pH 7.0, and the curve shifts toward tighter binding. The variant still forms whole carriers and an S-shaped curve.",
+      "sources": [
+        "os_org_24_5",
+        "os_bio_39_4"
+      ]
+    }
+  ]
+}

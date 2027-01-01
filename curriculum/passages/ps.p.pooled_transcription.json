@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.pooled_transcription",
+  "section": "PS",
+  "title": "Pooled scoring on easy and hard transcription",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_12_4",
+      "title": "Conformity, Compliance, and Obedience, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "An archive holds thousands of scanned weather logs written by hand. Researchers recruited 360 adults to transcribe them and told the adults that they were working in groups of four. Each person sat in a separate cubicle and never saw the other members. All conditions performed alike in a practice session. Each group was then randomly assigned to one of six conditions, with 60 people in each."
+    },
+    {
+      "kind": "text",
+      "text": "Two factors were varied. The logs were either clear, in neat handwriting that volunteers could read at once, or faded, in cramped handwriting with unfamiliar abbreviations. Scoring was described in one of three ways. Under individual scoring, an official would review each person's own total. Under pooled scoring, all lines went into one shared file, and nobody would know who had typed what. Under linked scoring, the file was also shared and nobody would know who had typed what, but each member was given logs from a different month. They were told that the archive could not use the file if any month was incomplete. In fact, the software recorded every person's output in all conditions."
+    },
+    {
+      "kind": "text",
+      "text": "Table 1 shows the mean number of correct lines in 20 minutes. It also shows the mean rise in skin conductance over a resting baseline. Skin conductance increases when the sympathetic nervous system activates sweat glands, so the researchers used it as a measure of arousal."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Output and arousal by type of log and type of scoring (means)",
+      "columns": [
+        "Logs",
+        "Scoring",
+        "Correct lines",
+        "Conductance rise (µS)"
+      ],
+      "rows": [
+        [
+          "Clear",
+          "Individual",
+          "80",
+          "2.4"
+        ],
+        [
+          "Clear",
+          "Pooled",
+          "60",
+          "1.2"
+        ],
+        [
+          "Clear",
+          "Linked",
+          "78",
+          "1.3"
+        ],
+        [
+          "Faded",
+          "Individual",
+          "24",
+          "2.5"
+        ],
+        [
+          "Faded",
+          "Pooled",
+          "32",
+          "1.3"
+        ],
+        [
+          "Faded",
+          "Linked",
+          "31",
+          "1.2"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "On a questionnaire given at the end, people rated how hard they had tried. The mean rating was the same in all six conditions."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.pooled_transcription.q1",
+      "topic": "social_influence",
+      "subtopic": "Effects of arousal on performance",
+      "needs_passage": true,
+      "prompt": "In which pair of conditions in Table 1 did output differ the most while arousal hardly differed?",
+      "options": {
+        "a": "Clear logs with individual scoring and clear logs with pooled scoring",
+        "b": "Faded logs with pooled scoring and faded logs with linked scoring",
+        "c": "Clear logs with pooled scoring and clear logs with linked scoring",
+        "d": "Faded logs with individual scoring and faded logs with linked scoring"
+      },
+      "key": "c",
+      "hint": "For each pair, work out two differences: one in lines and one in conductance.",
+      "explanation": "On clear logs, pooled and linked scoring differed by 18 lines (60 and 78) but by only 0.1 µS. Individual and pooled scoring on clear logs differed by 20 lines, but arousal differed too, by 1.2 µS. On faded logs, pooled and linked scoring were nearly equal on both measures. Individual and linked scoring there differed by 7 lines and by 1.3 µS.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.pooled_transcription.q2",
+      "topic": "social_influence",
+      "subtopic": "Social loafing",
+      "needs_passage": true,
+      "prompt": "Which factor best accounts for output on clear logs across all three kinds of scoring?",
+      "options": {
+        "a": "How far members' arousal rose above its resting level",
+        "b": "How hard members said on the questionnaire that they had tried",
+        "c": "Whether members thought that an official would see their own total",
+        "d": "Whether members had reason to think that their own output mattered"
+      },
+      "key": "d",
+      "hint": "Output was high in two of the three conditions. What did those two share?",
+      "explanation": "Output was high with individual scoring (80) and linked scoring (78), and low with pooled scoring (60). In the first two, a person's own lines made a difference, either to their review or to whether the file could be used. An official saw individual totals only with individual scoring, so that can't explain 78 lines. Arousal was low with linked scoring, and reported effort was the same everywhere.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.pooled_transcription.q3",
+      "topic": "social_influence",
+      "subtopic": "Effects of arousal on performance",
+      "needs_passage": true,
+      "prompt": "On faded logs, how did output and arousal under both pooled and linked scoring compare with individual scoring?",
+      "options": {
+        "a": "Output was lower, and arousal was lower",
+        "b": "Output was higher, and arousal was lower",
+        "c": "Output was lower, and arousal was higher",
+        "d": "Output was higher, and arousal was higher"
+      },
+      "key": "b",
+      "hint": "Compare each kind of shared scoring separately with individual scoring.",
+      "explanation": "On difficult logs, individual scoring gave 24 lines at 2.5 µS above baseline. Pooled and linked scoring gave 32 and 31 at 1.3 and 1.2 µS. Both shared formats had lower arousal and higher output than individual scoring, despite differing in whether each share was needed. Reported effort was constant.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.pooled_transcription.q4",
+      "topic": "social_influence",
+      "subtopic": "Ruling out other explanations",
+      "needs_passage": false,
+      "prompt": "In a study of shared work, people produce less when their output is pooled. They all work in separate rooms and never interact. Which explanation does this arrangement rule out?",
+      "options": {
+        "a": "Members cared less because nobody could judge them",
+        "b": "Members were calmer, and so they worked more slowly",
+        "c": "Members expected that the others would do the work",
+        "d": "Members got in one another's way while they worked"
+      },
+      "key": "d",
+      "hint": "Which explanation needs the members to affect one another directly?",
+      "explanation": "Groups can lose output because members interfere with one another, even if everyone tries hard. People who never interact can't do that. They can still feel less accountable, count on the others or feel calmer, so those explanations remain open.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.pooled_transcription.q5",
+      "topic": "social_influence",
+      "subtopic": "Effects of arousal on performance",
+      "needs_passage": true,
+      "prompt": "New volunteers practice on faded logs until they read them as easily as clear ones. They are then tested on faded logs under all three kinds of scoring. Based on Table 1, which pattern of output is most likely?",
+      "options": {
+        "a": "Individual and linked scoring about equal, and pooled scoring lower",
+        "b": "Individual scoring highest, and pooled and linked scoring about equal",
+        "c": "Pooled and linked scoring about equal, and individual scoring lower",
+        "d": "Pooled scoring highest, and individual and linked scoring about equal"
+      },
+      "key": "a",
+      "hint": "After the practice, which rows of the table should these volunteers resemble?",
+      "explanation": "The two kinds of log differed in how easy they were to read. Once faded logs are easy, the pattern for clear logs should apply: 80 with individual, 78 with linked and 60 with pooled scoring. The pattern in which pooled and linked scoring match and individual scoring is lower belongs to logs that are still hard.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    }
+  ]
+}

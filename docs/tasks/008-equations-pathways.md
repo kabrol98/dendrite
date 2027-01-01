@@ -32,7 +32,7 @@ These cards are not core. They join the [daily review](../learning.md#one-daily-
 
 ## Storage
 
-Nothing new. An answer is a `FactReview` under the card's ID, as for a fact: `.typed` for the graded drills, `.shown` and `.rated`. The same card can be open in a topic session and in the daily review, so an unfinished session saves the count its question was made from (`RecallSession.Round.number`). Sessions saved earlier open without it.
+Nothing new. An answer is a `FactReview` under the card's ID, as for a fact: `.typed` for the graded drills, `.shown` and `.rated`. The same card can be open in a topic session and in the daily review, so an unfinished session saves the count its question was made from (`RecallSession.Round.number`). Sessions saved earlier open without it. If an update changes what an open card shows, its text and verdict go, as for a fact (`Round.wording`), and the answers already saved stay.
 
 ## Screens
 

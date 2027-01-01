@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.binding_heat",
+  "section": "CP",
+  "title": "Heat released when two ligands bind",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_5_2",
+      "title": "Chemistry 2e: 5.2 Calorimetry",
+      "url": "https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry"
+    },
+    {
+      "id": "os_org_6_7",
+      "title": "Organic Chemistry: 6.7 Describing a Reaction: Equilibria, Rates, and Energy Changes",
+      "url": "https://openstax.org/books/organic-chemistry/pages/6-7-describing-a-reaction-equilibria-rates-and-energy-changes"
+    },
+    {
+      "id": "os_chem_16_4",
+      "title": "Chemistry 2e: 16.4 Free Energy",
+      "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Two small molecules, called ligand 1 and ligand 2, bind to the same pocket in a protein. They are alike except at one position, where ligand 1 has an OH group and ligand 2 has a CH₃ group. A group used a calorimeter to find out how this one change affects the energy of binding."
+    },
+    {
+      "kind": "text",
+      "text": "The calorimeter holds a solution of the protein at a constant 300 K. Small volumes of a ligand solution are injected, and the instrument measures the heat released or absorbed after each injection. At first nearly all of the ligand binds, because the protein is in large excess. Later injections give less heat as the pockets fill. The heat for each mole bound gives ΔH°, and the shape of the whole curve gives the binding constant, from which ΔG° is calculated. The remaining term, −TΔS°, is found by subtraction. Table 1 gives the results for both ligands, each of which binds at one site per protein molecule."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Energy of binding at 300 K (kJ/mol)",
+      "columns": [
+        "Ligand",
+        "ΔH°",
+        "−TΔS°",
+        "ΔG°"
+      ],
+      "rows": [
+        [
+          "Ligand 1 (OH)",
+          "−60",
+          "+20",
+          "−40"
+        ],
+        [
+          "Ligand 2 (CH₃)",
+          "−10",
+          "−30",
+          "−40"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Crystal structures of the two complexes were nearly the same. In the first, the OH group of ligand 1 makes two hydrogen bonds with side chains in the pocket. In the second, the CH₃ group of ligand 2 lies against a nonpolar patch of the pocket. In the protein without a ligand, this patch is covered by several ordered water molecules, which are absent from the complex with ligand 2."
+    },
+    {
+      "kind": "text",
+      "text": "The ligands were dissolved in exactly the same buffer as the protein. Even so, injecting a ligand solution into the cell produces a little heat from dilution alone. The group measured this separately and corrected for it. They also repeated the measurements in a second buffer, whose own ionization absorbs a different amount of heat, and obtained the same ΔH° values. This suggested that no protons are taken up or released when either ligand binds."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.binding_heat.q1",
+      "topic": "thermodynamics",
+      "subtopic": "Heat and moles of reaction",
+      "needs_passage": true,
+      "prompt": "In the first injection, 0.20 µmol of ligand 1 is added and essentially all of it binds. After correction for dilution, how much heat is released?",
+      "options": {
+        "a": "4.0 mJ",
+        "b": "8.0 mJ",
+        "c": "12 mJ",
+        "d": "300 mJ"
+      },
+      "key": "c",
+      "hint": "Which column of Table 1 is the heat for each mole that binds?",
+      "explanation": "At constant pressure the heat is set by ΔH°. Binding 0.20 × 10⁻⁶ mol releases 0.20 × 10⁻⁶ × 60,000 J/mol = 0.012 J, or 12 mJ. Using ΔG° from Table 1 gives 8.0 mJ, but free energy isn't the heat that a calorimeter measures.",
+      "sources": [
+        "os_chem_5_2"
+      ]
+    },
+    {
+      "id": "cp.p.binding_heat.q2",
+      "topic": "thermodynamics",
+      "subtopic": "Sources of entropy in binding",
+      "needs_passage": false,
+      "prompt": "A ligand binds with a nonpolar group against a nonpolar patch of a protein, and the entropy change of binding is favorable. What best accounts for this?",
+      "options": {
+        "a": "Ordered water molecules leave the patch and become free to move in the solution",
+        "b": "The nonpolar group forms hydrogen bonds with the patch as water is pushed out",
+        "c": "The heat released on binding warms the protein and lets its side chains move more",
+        "d": "The ligand becomes free to tumble and rotate in the pocket once it has bound"
+      },
+      "key": "a",
+      "hint": "Which particles gain freedom when the ligand covers the patch?",
+      "explanation": "Binding takes freedom away from the ligand, so the gain has to come from something else. Water next to a nonpolar surface is more ordered than water in the bulk liquid. When the ligand covers the patch, this water is released and can move in many more ways. Nonpolar groups don't form hydrogen bonds of any strength, and bonds would affect the enthalpy. The crystal structures with ligand 2 fit this picture.",
+      "sources": [
+        "os_org_6_7"
+      ]
+    },
+    {
+      "id": "cp.p.binding_heat.q3",
+      "topic": "thermodynamics",
+      "subtopic": "Temperature and free energy",
+      "needs_passage": true,
+      "prompt": "Assume that ΔH° and ΔS° don't change with temperature. How do the two ligands compare at 330 K, where the protein is still folded?",
+      "options": {
+        "a": "Ligand 1 binds more tightly than ligand 2",
+        "b": "Neither binds, because both ΔG° values are positive",
+        "c": "Both bind equally tightly",
+        "d": "Ligand 2 binds more tightly than ligand 1"
+      },
+      "key": "d",
+      "hint": "Which term in ΔG° = ΔH° − TΔS° grows as T rises? What sign does it have for each ligand?",
+      "explanation": "The −TΔS° term is proportional to T, so at 330 K it is 1.1 times as large. For ligand 1 it becomes +22, and ΔG° is −60 + 22 = −38 kJ/mol. For ligand 2 it becomes −33, and ΔG° is −10 − 33 = −43 kJ/mol. The ligands are equal only at 300 K. Ligand 2, with the favorable entropy term, gains from the warming.",
+      "sources": [
+        "os_chem_16_4"
+      ]
+    },
+    {
+      "id": "cp.p.binding_heat.q4",
+      "topic": "thermodynamics",
+      "subtopic": "Free energy and binding strength",
+      "needs_passage": true,
+      "prompt": "A trace of the protein is added at 300 K to a solution that contains 1 mM of each ligand, enough to fill nearly every pocket. About what share of the pockets holds ligand 1?",
+      "options": {
+        "a": "One-half",
+        "b": "Six-sevenths",
+        "c": "One-sixth",
+        "d": "Nearly all"
+      },
+      "key": "a",
+      "hint": "Which column of Table 1 decides how tightly a ligand is held?",
+      "explanation": "The binding constant depends on ΔG°, and Table 1 gives −40 kJ/mol for both ligands at 300 K. They bind equally tightly, so at equal concentrations each fills half of the pockets. Ligand 1 releases six times as much heat, which might suggest a share of six-sevenths, but its unfavorable entropy term cancels that advantage.",
+      "sources": [
+        "os_chem_16_4"
+      ]
+    }
+  ]
+}

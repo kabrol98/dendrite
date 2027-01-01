@@ -318,7 +318,7 @@ import Testing
             let model = BackupModel(study: target, folder: folder.appending(path: "work"))
             await model.open(.success(file))
             model.restore()
-            #expect(target.wasRestored && model.notice == nil)
+            #expect(target.generation > 0 && model.notice == nil)
         }
         let (source, target, older) = (try open("source"), try open("target"), try open("older"))
         let saved = ExamPlanModel(study: source)
