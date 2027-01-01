@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.glucose_pathways",
+  "category": "1D",
+  "topic": "glucose_pathways",
+  "title": "What is fermentation for?",
+  "minutes": 9,
+  "goal": "Keep separate accounts for ATP and for NADH, and use them to say what a cell without oxygen can and can’t do.",
+  "mix_up": "Thinking that fermentation is the step that makes ATP without oxygen. Glycolysis makes it. Fermentation only gives back the NAD⁺ that glycolysis needs.",
+  "conventions": [
+    "“Fermentation” here means only the steps after pyruvate. Many books use the word for glycolysis and these steps together."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_7_2",
+      "title": "Biology 2e, 7.2 Glycolysis",
+      "url": "https://openstax.org/books/biology-2e/pages/7-2-glycolysis"
+    },
+    {
+      "id": "os_bio_7_5",
+      "title": "Biology 2e, 7.5 Metabolism without Oxygen",
+      "url": "https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen"
+    },
+    {
+      "id": "os_bio_7_1",
+      "title": "Biology 2e, 7.1 Energy in Living Systems",
+      "url": "https://openstax.org/books/biology-2e/pages/7-1-energy-in-living-systems"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.glucose_pathways.claim.invest",
+      "text": "The first half of glycolysis spends two ATP on each glucose and then splits it into two three-carbon pieces.",
+      "sources": [
+        "os_bio_7_2"
+      ]
+    },
+    {
+      "id": "lesson.glucose_pathways.claim.payoff",
+      "text": "The second half makes four ATP and two NADH for each glucose, so the net gain is two ATP.",
+      "sources": [
+        "os_bio_7_2"
+      ]
+    },
+    {
+      "id": "lesson.glucose_pathways.claim.needs_nad",
+      "text": "The second half needs NAD⁺ to take electrons from the sugar. Without NAD⁺ it slows or stops.",
+      "sources": [
+        "os_bio_7_2"
+      ]
+    },
+    {
+      "id": "lesson.glucose_pathways.claim.give_back",
+      "text": "In fermentation, NADH passes its electrons to an organic molecule and becomes NAD⁺ again.",
+      "sources": [
+        "os_bio_7_5"
+      ]
+    },
+    {
+      "id": "lesson.glucose_pathways.claim.lactate",
+      "text": "In some animal cells and bacteria, pyruvate takes the electrons and becomes lactate. One pyruvate uses one NADH.",
+      "sources": [
+        "os_bio_7_5"
+      ]
+    },
+    {
+      "id": "lesson.glucose_pathways.claim.reverse",
+      "text": "The same enzyme can turn lactate back into pyruvate, which can be broken down for energy.",
+      "sources": [
+        "os_bio_7_5"
+      ]
+    },
+    {
+      "id": "lesson.glucose_pathways.claim.oxygen",
+      "text": "With oxygen, the electrons of NADH go to oxygen in the end, and more ATP is made.",
+      "sources": [
+        "os_bio_7_5"
+      ]
+    },
+    {
+      "id": "lesson.glucose_pathways.claim.carriers",
+      "text": "NAD⁺ and NADH are two forms of one carrier. It picks up electrons and hands them on.",
+      "sources": [
+        "os_bio_7_1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Spend two, earn four",
+      "teach": [
+        "Glycolysis splits one glucose into two pyruvate. In the first half, the cell spends two ATP to put phosphates on the sugar, which then breaks into two three-carbon pieces.",
+        "In the second half, each piece gives two ATP, so four in all. That makes a net gain of two. Each piece also hands a pair of electrons to a carrier, NAD⁺, which becomes NADH."
+      ],
+      "claims": [
+        "lesson.glucose_pathways.claim.invest",
+        "lesson.glucose_pathways.claim.payoff"
+      ],
+      "question": {
+        "id": "lesson.glucose_pathways.stopped_halfway",
+        "scenario": "A poison stops glycolysis right after glucose has been split into two three-carbon pieces. Before it is stopped, 10 glucose molecules reach that point.",
+        "prompt": "How has the cell’s ATP changed because of those 10 glucose molecules?",
+        "options": {
+          "a": "It is up by 20",
+          "b": "It is down by 20",
+          "c": "It is down by 10",
+          "d": "It hasn’t changed"
+        },
+        "key": "b",
+        "hint": "Which half of the pathway has run? Does that half spend ATP or make it?",
+        "replies": {
+          "a": "Not quite. That is the net gain once the whole pathway has finished. Which half has run here?",
+          "b": "Yes. Each glucose cost two ATP, and the payback comes only in the second half. So a cell blocked at this point is worse off than if it had left the glucose alone.",
+          "c": "Not quite. The direction is right. How many phosphates does the cell add to each glucose before it splits?",
+          "d": "Not quite. Glycolysis does end with a gain, but the cell pays first. What has it paid by this point?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "The carriers run out",
+      "teach": [
+        "A cell has only a small stock of NAD⁺. It isn’t used up like fuel. It is a carrier that goes out empty and comes back loaded, as NADH. To be used again, it must be unloaded.",
+        "If nothing unloads NADH, all of the stock ends up as NADH. Then the second half of glycolysis can’t take electrons from the sugar, and it stops, however much glucose is left."
+      ],
+      "worked_example": [
+        "A cell has 600 NAD⁺, plenty of glucose, and no way to unload NADH. How far does it get?",
+        "Each glucose loads 2 NAD⁺.",
+        "So 600 ÷ 2 = 300 glucose can go all the way through.",
+        "That gives a net 300 × 2 = 600 ATP.",
+        "Then no NAD⁺ is left, and ATP production stops."
+      ],
+      "claims": [
+        "lesson.glucose_pathways.claim.needs_nad",
+        "lesson.glucose_pathways.claim.carriers",
+        "lesson.glucose_pathways.claim.payoff"
+      ],
+      "question": {
+        "id": "lesson.glucose_pathways.small_stock",
+        "scenario": "Another cell has 800 NAD⁺ and 5,000 glucose. It has no oxygen and can’t unload NADH.",
+        "prompt": "About how much net ATP does it get from glycolysis before it stops?",
+        "options": {
+          "a": "400",
+          "b": "10,000",
+          "c": "1,600",
+          "d": "800"
+        },
+        "key": "d",
+        "hint": "Two things could run out. Which one does, and after how many glucose?",
+        "replies": {
+          "a": "Not quite. This is how many glucose molecules get all the way through. How much net ATP does each one give?",
+          "b": "Not quite. This assumes that all 5,000 glucose can be used. What runs out long before the glucose does?",
+          "c": "Not quite. This lets every NAD⁺ carry a whole glucose through. How many NAD⁺ does one glucose load?",
+          "d": "Yes. Each glucose loads 2 NAD⁺, so 800 ÷ 2 = 400 glucose get through, and 400 × 2 = 800 ATP. More than nine tenths of the glucose is left, but there is nothing to take its electrons."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Fermentation unloads the carriers",
+      "teach": [
+        "Without oxygen, the electrons on NADH need somewhere else to go. In your muscle cells they go to pyruvate, which becomes lactate. NADH becomes NAD⁺ again and can go back to work.",
+        "Look at the ATP account for this step: nothing spent, nothing made. All of the ATP came from glycolysis. Fermentation matters because it lets glycolysis go on."
+      ],
+      "claims": [
+        "lesson.glucose_pathways.claim.give_back",
+        "lesson.glucose_pathways.claim.lactate",
+        "lesson.glucose_pathways.claim.needs_nad"
+      ],
+      "question": {
+        "id": "lesson.glucose_pathways.only_the_last_step",
+        "scenario": "A test tube holds the enzyme that turns pyruvate into lactate. It also holds pyruvate, NADH, ADP and phosphate, but no glucose and no other enzymes.",
+        "prompt": "What is made in the tube?",
+        "options": {
+          "a": "Lactate and NAD⁺, but no ATP",
+          "b": "Lactate and ATP, but no NAD⁺",
+          "c": "Lactate, NAD⁺ and ATP",
+          "d": "Nothing, as there is no glucose"
+        },
+        "key": "a",
+        "hint": "Write down what the one enzyme does. Does ADP take part in it?",
+        "replies": {
+          "a": "Yes. NADH gives its electrons to pyruvate, and that is the whole reaction. ADP and phosphate stay as they are. ATP is made only when glycolysis runs, and it can’t run here.",
+          "b": "Not quite. Something has to give pyruvate its electrons. What happens to NADH when it does? And does this step ever join phosphate to ADP?",
+          "c": "Not quite. Two of these are right. Which of the three needs steps that aren’t in this tube?",
+          "d": "Not quite. Glucose is where pyruvate usually comes from. But here the pyruvate is already in the tube. What can it react with?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Any landing place will do",
+      "teach": [
+        "The cell doesn’t need lactate. It needs a molecule that will take the electrons from NADH. In yeast, pyruvate first loses CO₂, and what is left takes the electrons and becomes ethanol.",
+        "So the amounts must match. Every NADH made in glycolysis has to hand its electrons to something, or the stock of NAD⁺ shrinks."
+      ],
+      "claims": [
+        "lesson.glucose_pathways.claim.give_back",
+        "lesson.glucose_pathways.claim.lactate",
+        "lesson.glucose_pathways.claim.payoff"
+      ],
+      "question": {
+        "id": "lesson.glucose_pathways.new_acceptor",
+        "scenario": "Bacteria without oxygen turn all of their pyruvate into lactate. Then a compound, X, is added. One X can take the electrons of one NADH. Glucose use stays the same.",
+        "table": {
+          "columns": [
+            "For every 100 glucose",
+            "Before X",
+            "After X"
+          ],
+          "rows": [
+            [
+              "Lactate made",
+              "200",
+              "80"
+            ],
+            [
+              "X used",
+              "0",
+              "120"
+            ],
+            [
+              "Net ATP",
+              "200",
+              "200"
+            ]
+          ]
+        },
+        "prompt": "Why does less lactate form after X is added?",
+        "options": {
+          "a": "X supplies ATP, so less fermentation is needed",
+          "b": "X stops glycolysis, so less pyruvate is made",
+          "c": "X takes electrons that pyruvate would have taken",
+          "d": "X turns into pyruvate, so lactate isn’t needed"
+        },
+        "key": "c",
+        "hint": "How many NADH do 100 glucose make? See where they are unloaded in each column.",
+        "replies": {
+          "a": "Not quite. The ATP row doesn’t change. What does X take, according to the scenario?",
+          "b": "Not quite. If glycolysis slowed down, which other rows of the table would change?",
+          "c": "Yes. Each 100 glucose give 200 NADH. Before, pyruvate unloaded all 200. Now X unloads 120 and pyruvate the other 80. Glycolysis, and its ATP, go on as before.",
+          "d": "Not quite. More pyruvate would mean more lactate, if anything. Add up the first two rows in each column. What stays the same?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Lactate isn’t a dead end",
+      "teach": [
+        "With oxygen, NADH unloads in the mitochondria, and the electrons end up on oxygen. Pyruvate doesn’t have to take them, so it can be broken down further, and the cell gets far more ATP.",
+        "The lactate step can also run backward. Lactate gives its electrons back to NAD⁺ and becomes pyruvate. So lactate still holds energy that a cell with oxygen can use."
+      ],
+      "claims": [
+        "lesson.glucose_pathways.claim.reverse",
+        "lesson.glucose_pathways.claim.oxygen",
+        "lesson.glucose_pathways.claim.lactate"
+      ],
+      "question": {
+        "id": "lesson.glucose_pathways.heart_takes_lactate",
+        "prompt": "During a run, leg muscles release lactate. The heart, which has plenty of oxygen, takes some of it up. What can the heart do with it?",
+        "options": {
+          "a": "Nothing useful, because lactate is a waste product",
+          "b": "Ferment it once more, which gives a little more ATP",
+          "c": "Turn it into pyruvate and NADH, and get ATP from both",
+          "d": "Turn it into pyruvate, which uses up NADH in the heart"
+        },
+        "key": "c",
+        "hint": "Run the lactate step backward. What takes the electrons this time?",
+        "replies": {
+          "a": "Not quite. It was a way to get rid of electrons in the leg. But the heart has somewhere else to put them. Can the lactate step run the other way?",
+          "b": "Not quite. Lactate is where fermentation ends, and that step makes no ATP. What does the heart have that the hard-working leg was short of?",
+          "c": "Yes. The reaction runs in reverse, and NAD⁺ takes the electrons back. Pyruvate is broken down in the mitochondria, and NADH unloads there. Both lead to ATP.",
+          "d": "Not quite. Pyruvate is right. But follow the electrons. Lactate is pyruvate with two extra electrons, so which form of the carrier is needed to take them?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Glycolysis spends two ATP and makes four for each glucose. Without oxygen, your cells get no more than that from it.",
+    "It also loads two NAD⁺. If nothing unloads them, glycolysis stops.",
+    "Fermentation passes those electrons to pyruvate or something made from it. It makes no ATP.",
+    "With oxygen, lactate can turn back into pyruvate and be used as fuel."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.glucose_pathways.claim.payoff",
+        "lesson.glucose_pathways.claim.lactate",
+        "lesson.glucose_pathways.claim.give_back"
+      ],
+      "question": {
+        "id": "lesson.glucose_pathways.ten_glucose_later",
+        "scenario": "A cell without oxygen turns 10 glucose completely into lactate.",
+        "prompt": "How do its net ATP and its amount of NADH change?",
+        "options": {
+          "a": "ATP is up by 20, and NADH is unchanged",
+          "b": "ATP is up by 20, and NADH is up by 20",
+          "c": "ATP is up by 40, and NADH is unchanged",
+          "d": "ATP is up by 40, and NADH is down by 20"
+        },
+        "key": "a",
+        "hint": "Keep two lists, one for ATP and one for NADH. Go through the whole path.",
+        "replies": {
+          "a": "Yes. Ten glucose give a net 20 ATP. They also load 20 NADH, and making 20 lactate unloads all 20. That is why this can go on for a long time.",
+          "b": "Not quite. The ATP is right. 20 NADH are made in glycolysis. What happens to them when pyruvate becomes lactate?",
+          "c": "Not quite. The NADH is right. But 40 is all the ATP that is made. What did the cell spend at the start?",
+          "d": "Not quite. 40 leaves out what the cell spent first. And for NADH, count both steps: the one that loads it and the one that unloads it."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.glucose_pathways.claim.give_back",
+        "lesson.glucose_pathways.claim.payoff",
+        "lesson.glucose_pathways.claim.needs_nad"
+      ],
+      "question": {
+        "id": "lesson.glucose_pathways.half_the_pyruvate",
+        "scenario": "A made-up bacterium has no oxygen. It can turn pyruvate into product P, and each P takes up the electrons of two NADH. The rest of its pyruvate goes into building new cell parts, in steps that neither make nor use NADH.",
+        "prompt": "What share of its pyruvate must it turn into P to keep its NAD⁺ steady?",
+        "options": {
+          "a": "None of it",
+          "b": "A quarter",
+          "c": "All of it",
+          "d": "Half of it"
+        },
+        "key": "d",
+        "hint": "Start with one glucose. How many NADH must be unloaded, and how many P does that take?",
+        "replies": {
+          "a": "Not quite. Then nothing unloads the NADH. What happens to glycolysis after a short while?",
+          "b": "Not quite. Try it with 2 glucose: 4 pyruvate and 4 NADH. A quarter is one P. How many NADH does one P unload?",
+          "c": "Not quite. That works for lactate, where each pyruvate unloads one NADH. Here each P unloads two. Would all that be needed?",
+          "d": "Yes. One glucose gives 2 pyruvate and 2 NADH. One P unloads both NADH, so the other pyruvate is free for other uses. Only the electron account has to balance."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1d.glycolysis_net_reaction",
+    "1d.fermentation_purpose",
+    "1d.glycolysis_nadh_enzyme",
+    "1d.pyruvate_lactate_enzyme",
+    "1d.ethanol_fermentation",
+    "1d.glycolysis_atp_steps",
+    "1d.muscle_liver_lactate_loop"
+  ]
+}
