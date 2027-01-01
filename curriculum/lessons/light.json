@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.light",
+  "category": "4D",
+  "topic": "light",
+  "title": "How can light plus light make dark?",
+  "minutes": 10,
+  "goal": "Work out whether two beams brighten or darken a spot, and find a wavelength from where the bright lines fall.",
+  "mix_up": "Thinking that the distance light travels decides how bright a spot is. What counts is the difference between two paths, measured in wavelengths.",
+  "conventions": [
+    "Light meets both slits head-on, so the two waves start in step: a crest leaves each slit at the same moment.",
+    "The waves from the two slits are equally strong, unless a question says otherwise.",
+    "Of the colors we can see, violet has the shortest wavelength and red has the longest."
+  ],
+  "sources": [
+    {
+      "id": "os_phys_27_3",
+      "title": "College Physics 2e, 27.3 Young’s Double Slit Experiment",
+      "url": "https://openstax.org/books/college-physics-2e/pages/27-3-youngs-double-slit-experiment"
+    },
+    {
+      "id": "os_phys_27_1",
+      "title": "College Physics 2e, 27.1 The Wave Aspect of Light: Interference",
+      "url": "https://openstax.org/books/college-physics-2e/pages/27-1-the-wave-aspect-of-light-interference"
+    },
+    {
+      "id": "os_phys_24_3",
+      "title": "College Physics 2e, 24.3 The Electromagnetic Spectrum",
+      "url": "https://openstax.org/books/college-physics-2e/pages/24-3-the-electromagnetic-spectrum"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.light.claim.add",
+      "text": "When waves overlap, their heights at each moment add. Waves that arrive in step make a bigger wave, and identical waves half a wavelength out of step cancel.",
+      "sources": [
+        "os_phys_27_3"
+      ]
+    },
+    {
+      "id": "lesson.light.claim.any_wave",
+      "text": "Interference happens with water waves and sound as well as light.",
+      "sources": [
+        "os_phys_27_1"
+      ]
+    },
+    {
+      "id": "lesson.light.claim.spread",
+      "text": "A narrow slit spreads light out, so the light from two slits overlaps on a screen.",
+      "sources": [
+        "os_phys_27_3"
+      ]
+    },
+    {
+      "id": "lesson.light.claim.difference",
+      "text": "Two waves that start in step arrive in step if their paths differ by a whole number of wavelengths, and cancel if they differ by a whole number plus one half.",
+      "sources": [
+        "os_phys_27_3"
+      ]
+    },
+    {
+      "id": "lesson.light.claim.farther_out",
+      "text": "Farther from the center of the screen, the path difference is larger. So each bright line other than the center one lies farther out for a longer wavelength.",
+      "sources": [
+        "os_phys_27_3"
+      ]
+    },
+    {
+      "id": "lesson.light.claim.colors",
+      "text": "Red light has a longer wavelength than violet light.",
+      "sources": [
+        "os_phys_24_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Waves add, up and down",
+      "teach": [
+        "When two waves cross, each keeps going, but at the spot where they overlap their heights add. Crest on crest makes a higher crest. Crest on trough works the other way, because a trough counts as a negative height.",
+        "Light is a wave too. Its “height” is the strength of an electric field that points one way, then the other. A tall light wave is bright. No wave at all is dark."
+      ],
+      "claims": [
+        "lesson.light.claim.add",
+        "lesson.light.claim.any_wave"
+      ],
+      "question": {
+        "id": "lesson.light.half_a_cycle_later",
+        "scenario": "Two ripples on a pond each rise and dip 2 cm. At one spot, their crests always arrive together. Right now both crests are there, and the water is 4 cm above the flat level.",
+        "prompt": "Where is the water at that spot half a cycle later?",
+        "options": {
+          "a": "4 cm above the flat level",
+          "b": "2 cm below the flat level",
+          "c": "4 cm below the flat level",
+          "d": "Exactly at the flat level"
+        },
+        "key": "c",
+        "hint": "Follow each wave on its own for half a cycle. Then add the two heights.",
+        "replies": {
+          "a": "Not quite. In step doesn't mean frozen. Both waves keep moving, so what has each crest turned into half a cycle later?",
+          "b": "Not quite. Follow each wave by itself. Where is the first one half a cycle later, and where is the second?",
+          "c": "Yes. Half a cycle after a crest comes a trough, for both waves. −2 and −2 make −4 cm. So waves that arrive in step give a big swing in both directions, and that swing is what a bright spot is.",
+          "d": "Not quite. The water passes the flat level a quarter of a cycle after a crest. Go on for another quarter. Where is each wave then?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Only the difference matters",
+      "teach": [
+        "Send one beam of light through two narrow slits. Each slit spreads its light out, so both reach every spot on a screen. But one slit is usually a little farther away than the other.",
+        "The waves leave in step. If one path is longer by exactly one wavelength, that wave arrives one full cycle late. A crest still lands on a crest. If it is longer by half a wavelength, a crest lands on a trough. The part of the trip that both share changes nothing."
+      ],
+      "diagram_wanted": "Two slits and a screen. One line runs from each slit to the same spot, which is off center. The extra length of the longer line is marked “path difference”. No spot is marked bright or dark.",
+      "claims": [
+        "lesson.light.claim.spread",
+        "lesson.light.claim.difference"
+      ],
+      "question": {
+        "id": "lesson.light.three_spots",
+        "scenario": "Three screens stand at different distances from the slits. The table gives the distance from each slit to one spot on each screen, in wavelengths.",
+        "table": {
+          "columns": [
+            "Spot",
+            "From slit 1",
+            "From slit 2"
+          ],
+          "rows": [
+            [
+              "1",
+              "500",
+              "503"
+            ],
+            [
+              "2",
+              "400",
+              "400.5"
+            ],
+            [
+              "3",
+              "600",
+              "602.5"
+            ]
+          ]
+        },
+        "prompt": "Which of these spots are bright?",
+        "options": {
+          "a": "Spot 1 only",
+          "b": "Spot 2 only",
+          "c": "Spots 1 and 3",
+          "d": "Spots 2 and 3"
+        },
+        "key": "a",
+        "hint": "Subtract first. Then ask whether what is left is a whole number of wavelengths.",
+        "replies": {
+          "a": "Yes. The paths to spot 1 differ by 3 whole wavelengths, so crests land on crests. The others differ by 0.5 and 2.5, so crests land on troughs. Spot 2 is nearest to the slits, and it is dark anyway.",
+          "b": "Not quite. Spot 2 has the shortest paths, but short isn't the same as in step. How late does the second wave arrive there?",
+          "c": "Not quite. Take spot 3 by itself. When a crest arrives there from slit 1, what arrives from slit 2, which is 2.5 cycles late?",
+          "d": "Not quite. Take spot 2 by itself. One wave arrives half a cycle late. What does each crest meet?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "The same spot, in two colors",
+      "teach": [
+        "Each color has its own wavelength. So one path difference can be a whole number of wavelengths for one color and not for another.",
+        "To check a spot, divide: path difference ÷ wavelength. A whole number means bright. A whole number plus one half means dark. Anything else is in between."
+      ],
+      "worked_example": [
+        "At one spot, the two paths differ by 1,200 nm. Is the spot bright in 400 nm light? In 480 nm light?",
+        "400 nm: 1,200 ÷ 400 = 3, a whole number. The waves arrive in step, so the spot is bright.",
+        "480 nm: 1,200 ÷ 480 = 2.5, a whole number plus one half. Crest meets trough, so the spot is dark.",
+        "The light traveled the same distance both times. Only the size of a wavelength changed."
+      ],
+      "claims": [
+        "lesson.light.claim.difference"
+      ],
+      "question": {
+        "id": "lesson.light.color_that_vanishes",
+        "scenario": "A mixture of four pure colors passes through two slits. At one spot on the screen, the path difference is 2,100 nm.",
+        "prompt": "Which wavelength is missing at that spot?",
+        "options": {
+          "a": "420 nm",
+          "b": "525 nm",
+          "c": "600 nm",
+          "d": "700 nm"
+        },
+        "key": "c",
+        "hint": "Divide the path difference by each wavelength. What kind of result means that the waves cancel?",
+        "replies": {
+          "a": "Not quite. 2,100 ÷ 420 = 5, a whole number. What does that say about how the crests meet?",
+          "b": "Not quite. 2,100 ÷ 525 = 4. Is that the kind of number that brings crest and trough together?",
+          "c": "Yes. 2,100 ÷ 600 = 3.5. One wave arrives three and a half cycles late, so its crests land on troughs. The other three wavelengths fit 5, 4 and 3 times, so they are all bright there.",
+          "d": "Not quite. The longest wavelength isn't special. 2,100 ÷ 700 = 3. What happens when one wave is exactly 3 cycles late?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Counting lines out from the center",
+      "teach": [
+        "The center of the screen is equally far from both slits, so the path difference there is zero, and every color is bright. As you move sideways, you get closer to one slit than to the other, and the difference between the paths grows steadily.",
+        "So you can count as you go. The first bright line beside the center is where the difference reaches one wavelength, and the second is where it reaches two. Dark lines lie between them."
+      ],
+      "claims": [
+        "lesson.light.claim.farther_out",
+        "lesson.light.claim.difference"
+      ],
+      "question": {
+        "id": "lesson.light.second_line_at_fifteen",
+        "scenario": "Light of one color makes a bright line at the center of a screen. The second bright line to the right of the center is 15 mm away from it.",
+        "table": {
+          "columns": [
+            "Distance from center",
+            "Path difference"
+          ],
+          "rows": [
+            [
+              "0 mm",
+              "0 nm"
+            ],
+            [
+              "5 mm",
+              "350 nm"
+            ],
+            [
+              "10 mm",
+              "700 nm"
+            ],
+            [
+              "15 mm",
+              "1,050 nm"
+            ]
+          ]
+        },
+        "prompt": "What is the wavelength of the light?",
+        "options": {
+          "a": "350 nm",
+          "b": "525 nm",
+          "c": "700 nm",
+          "d": "1,050 nm"
+        },
+        "key": "b",
+        "hint": "Find the path difference at the line. Then ask how many wavelengths it must hold for the second bright line.",
+        "replies": {
+          "a": "Not quite. This is 1,050 ÷ 3. Count again from the center, and don't count the center line itself. Which number is this line?",
+          "b": "Yes. At 15 mm the paths differ by 1,050 nm. That is two wavelengths, so one is 525 nm. In the same way, the first bright line is at 7.5 mm, where the difference is 525 nm.",
+          "c": "Not quite. This is 1,050 ÷ 1.5. One and a half wavelengths would make the spot dark. What must the number be for the second bright line?",
+          "d": "Not quite. This would be the first bright line beside the center. Which one is described?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Dark doesn't mean that no light was sent",
+      "teach": [
+        "It is tempting to think of a dark line as a shadow, a place that light can't reach. But each slit alone sends light there. At that spot, the field from one slit points up whenever the field from the other points down, and the two add to nothing.",
+        "At a bright line they point the same way every time. With both slits open, the wave there is twice as tall as the wave from one slit."
+      ],
+      "claims": [
+        "lesson.light.claim.add",
+        "lesson.light.claim.spread"
+      ],
+      "question": {
+        "id": "lesson.light.cover_one_slit",
+        "scenario": "Light from two slits makes a dark line on a screen. You look at a spot on that dark line while someone covers one of the slits.",
+        "prompt": "What happens at that spot?",
+        "options": {
+          "a": "It stays dark, because light from the slits can't reach it",
+          "b": "It stays dark, because there is now less light than before",
+          "c": "It gets brighter, because nothing is left to cancel the open slit",
+          "d": "It gets as bright as the center line was with both slits open"
+        },
+        "key": "c",
+        "hint": "List the waves that reach the spot before and after. Then add them.",
+        "replies": {
+          "a": "Not quite. Two waves did reach it. Why did they leave it dark? What is left of that reason once one slit is covered?",
+          "b": "Not quite. There is less light on the screen as a whole. But at this spot, what was the second wave doing to the first?",
+          "c": "Yes. One wave is left, with no partner to cancel it. So less light on the whole screen means more light at this spot. That makes sense only if light is a wave that can add to zero.",
+          "d": "Not quite. How many waves reach this spot now, and how many made the center line?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Where waves overlap, their heights add. A trough counts as negative.",
+    "Two waves that start in step: a whole number of wavelengths apart is bright, and a half left over is dark.",
+    "Total distance doesn't matter. Divide the path difference by the wavelength.",
+    "Count bright lines out from the center: the first has a difference of one wavelength, the second has two.",
+    "A dark line gets light from both slits. The two waves cancel."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.light.claim.any_wave",
+        "lesson.light.claim.difference",
+        "lesson.light.claim.add"
+      ],
+      "question": {
+        "id": "lesson.light.opposite_loudspeakers",
+        "scenario": "Two loudspeakers play the same steady note, but one is wired backward. Whenever one pushes the air out, the other pulls it in.",
+        "prompt": "At which spot do the two sounds arrive in step?",
+        "options": {
+          "a": "One that is equally far from both loudspeakers",
+          "b": "One that is half a wavelength farther from one of them",
+          "c": "One that is a whole wavelength farther from one of them",
+          "d": "One that is two wavelengths farther from one of them"
+        },
+        "key": "b",
+        "hint": "The rule about whole wavelengths assumes something about how the waves start. Is it true here?",
+        "replies": {
+          "a": "Not quite. Equal paths keep the two waves just as they were when they left. How did they leave?",
+          "b": "Yes. They leave half a cycle out of step. The extra half wavelength makes one wave half a cycle later still, and a crest meets a crest again. The usual rule is for waves that start in step, so check the start as well as the path.",
+          "c": "Not quite. This would be right for waves that leave in step. What does a delay of one full cycle do to two waves that leave as opposites?",
+          "d": "Not quite. Two full cycles bring a wave back to where it was. Were the two waves matched to begin with?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.light.claim.farther_out",
+        "lesson.light.claim.colors"
+      ],
+      "question": {
+        "id": "lesson.light.edge_of_the_rainbow",
+        "scenario": "White light passes through two narrow slits. The center of the screen is white. The first bright band beside it is spread into colors.",
+        "prompt": "Which color is at the edge of the band nearest the center, and why?",
+        "options": {
+          "a": "Violet, because it needs the smallest path difference",
+          "b": "Red, because it needs the smallest path difference",
+          "c": "Violet, because it travels the shortest total distance",
+          "d": "Red, because it travels the shortest total distance"
+        },
+        "key": "a",
+        "hint": "What must the path difference be at the first bright line? Where on the screen is it small?",
+        "replies": {
+          "a": "Yes. The first bright line comes where the difference equals one wavelength. Violet has the shortest wavelength, so you reach that point first as you move out. Red's line comes last. At the center, the difference is zero for every color, so it stays white.",
+          "b": "Not quite. What must the path difference be at a first bright line? Compare it for red and for violet.",
+          "c": "Not quite. Two colors that land on the same spot travel the same distance. So can total distance tell them apart?",
+          "d": "Not quite. What sets the place of a bright line: the whole trip, or the difference between two trips?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4d.diffraction_name",
+    "4d.spectrum_order",
+    "4d.photon_energy_scaling"
+  ]
+}

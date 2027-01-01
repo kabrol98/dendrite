@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.solubility",
+  "category": "5A",
+  "topic": "solubility",
+  "title": "What does Ksp keep constant?",
+  "minutes": 9,
+  "goal": "Use Ksp to work out how much of one ion can stay dissolved beside another, and predict whether a solid will form, shrink or grow.",
+  "mix_up": "Reading Ksp as the amount that dissolves, or as a limit for each ion. At a given temperature, it fixes only the product of the concentrations in a saturated solution.",
+  "conventions": [
+    "M⁺, X⁻ and the other ions here are made up. They form no other compounds, don't react with water, and the temperature stays constant.",
+    "Concentrations are in mol/L (M), and Ksp is written without units, as most books do."
+  ],
+  "sources": [
+    {
+      "id": "os_chem_15_1",
+      "title": "Chemistry 2e, 15.1 Precipitation and Dissolution",
+      "url": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution"
+    },
+    {
+      "id": "os_chem_13_3",
+      "title": "Chemistry 2e, 13.3 Shifting Equilibria: Le Châtelier’s Principle",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.solubility.claim.two_way",
+      "text": "In a saturated solution with solid present, the solid dissolves and re-forms at equal rates, so the concentrations of the ions stay constant.",
+      "sources": [
+        "os_chem_15_1"
+      ]
+    },
+    {
+      "id": "lesson.solubility.claim.product",
+      "text": "For a salt MX, Ksp = [M⁺][X⁻] at equilibrium. The solid isn't part of the expression. For MX₂, the concentration of X⁻ is squared.",
+      "sources": [
+        "os_chem_15_1"
+      ]
+    },
+    {
+      "id": "lesson.solubility.claim.compare",
+      "text": "If the product of the ion concentrations is above Ksp, solid forms until the product has come down to Ksp. If it is below Ksp, no solid forms.",
+      "sources": [
+        "os_chem_15_1"
+      ]
+    },
+    {
+      "id": "lesson.solubility.claim.one_by_one",
+      "text": "When an ion is added slowly to a mixture, each possible solid starts to form when its own product reaches its Ksp, so ions can be removed one at a time.",
+      "sources": [
+        "os_chem_15_1"
+      ]
+    },
+    {
+      "id": "lesson.solubility.claim.removal",
+      "text": "Removing a dissolved product from an equilibrium makes the forward change win, so taking ions away lets more solid dissolve.",
+      "sources": [
+        "os_chem_13_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Full doesn't mean still",
+      "teach": [
+        "Drop plenty of a slightly soluble salt, MX, into water. Ions leave the crystals and drift away. As they pile up in the water, more of them bump into a crystal and stick again. Soon ions stick as fast as they leave, with solid still there. The solution is saturated.",
+        "From then on, the concentrations don't change, although ions are still coming and going. They depend on that balance, and not on how much solid is lying at the bottom."
+      ],
+      "claims": [
+        "lesson.solubility.claim.two_way"
+      ],
+      "question": {
+        "id": "lesson.solubility.half_the_water_gone",
+        "scenario": "A dish holds a saturated solution of MX with some solid MX on the bottom. Half of the water evaporates, and the dish is brought back to its first temperature.",
+        "prompt": "What has changed once the solution has settled again?",
+        "options": {
+          "a": "The concentration of ions has doubled, and the solid is the same",
+          "b": "The concentration of ions is the same, and there is more solid",
+          "c": "The concentration of ions is the same, and the solid is the same",
+          "d": "The concentration of ions has halved, and there is more solid"
+        },
+        "key": "b",
+        "hint": "As water leaves, the ions are crowded together. What does that do to the number that stick to the crystals each second?",
+        "replies": {
+          "a": "Not quite. They would double if every ion stayed in the water. But crowded ions hit the crystals more often. Where do the extra ones go?",
+          "b": "Yes. Crowding makes ions stick faster than they leave, until the old concentration is back. Half the water can hold only half the ions, and the rest have joined the solid.",
+          "c": "Not quite. How many ions can half the water hold at balance, compared with all of it?",
+          "d": "Not quite. At the original temperature, what sets the concentration at saturation?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "One goes up, the other goes down",
+      "teach": [
+        "The sticking rate depends on how often M⁺ and X⁻ meet, and so on both concentrations multiplied together. At balance, that product has a fixed value called Ksp: [M⁺][X⁻] = Ksp.",
+        "So neither ion has a limit of its own. If there is plenty of X⁻ from another source, little M⁺ can stay dissolved. When a salt has two X⁻ for each M²⁺, as in MX₂, [X⁻] is multiplied in twice: Ksp = [M²⁺][X⁻]²."
+      ],
+      "worked_example": [
+        "MX has Ksp = 2.0 × 10⁻⁹. A solution already has 0.010 M of X⁻. How much M⁺ can stay dissolved?",
+        "[M⁺] × 0.010 = 2.0 × 10⁻⁹.",
+        "[M⁺] = 2.0 × 10⁻⁹ ÷ 0.010 = 2.0 × 10⁻⁷ M.",
+        "With only 0.0010 M of X⁻, ten times as much M⁺ could stay: 2.0 × 10⁻⁶ M."
+      ],
+      "claims": [
+        "lesson.solubility.claim.product"
+      ],
+      "question": {
+        "id": "lesson.solubility.limit_beside_x",
+        "scenario": "A solution has an X⁻ concentration of 0.020 M. The salt MX₂ has a Ksp of 4.0 × 10⁻¹⁰.",
+        "prompt": "What is the highest concentration of M²⁺ that can stay dissolved?",
+        "options": {
+          "a": "2.0 × 10⁻⁸ M",
+          "b": "2.5 × 10⁻⁷ M",
+          "c": "1.0 × 10⁻⁶ M",
+          "d": "2.0 × 10⁻⁵ M"
+        },
+        "key": "c",
+        "hint": "Write the Ksp expression for this salt before you put any numbers in. How often does X⁻ appear in it?",
+        "replies": {
+          "a": "Not quite. This divides Ksp by 0.020 once. How many X⁻ go with each M²⁺?",
+          "b": "Not quite. This doubles 0.020 before squaring it. But 0.020 M is already the full concentration of X⁻. Does it need the 2 again?",
+          "c": "Yes. (0.020)² = 4.0 × 10⁻⁴, and 4.0 × 10⁻¹⁰ ÷ 4.0 × 10⁻⁴ = 1.0 × 10⁻⁶ M. With more X⁻, even less M²⁺ could stay.",
+          "d": "Not quite. This is the square root of Ksp, which would fit equal amounts of two ions in a one-to-one salt. What is [X⁻] here?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Testing a clear solution",
+      "teach": [
+        "For any solution, multiply the concentrations that are really there, and compare the product with Ksp. If it is lower, there is room, and no solid forms. If it is higher, ions stick faster than they leave, and solid builds up until the product has fallen to Ksp.",
+        "With several kinds of positive ion in the water, do this for each possible solid. Each has its own Ksp."
+      ],
+      "claims": [
+        "lesson.solubility.claim.compare",
+        "lesson.solubility.claim.one_by_one",
+        "lesson.solubility.claim.product"
+      ],
+      "question": {
+        "id": "lesson.solubility.two_metals_one_partner",
+        "scenario": "A solution has 0.010 M of M⁺ and 0.010 M of N⁺. A salt that supplies A⁻ is added slowly, without changing the volume, until the dissolved A⁻ reaches 1.0 × 10⁻⁵ M.",
+        "table": {
+          "columns": [
+            "Possible solid",
+            "Ksp"
+          ],
+          "rows": [
+            [
+              "MA",
+              "1.0 × 10⁻¹⁰"
+            ],
+            [
+              "NA",
+              "1.0 × 10⁻⁶"
+            ]
+          ]
+        },
+        "prompt": "What has happened to the two positive ions by then?",
+        "options": {
+          "a": "Both are still fully dissolved",
+          "b": "Both have mostly become solid",
+          "c": "Most of N⁺ is solid, and all of M⁺ is dissolved",
+          "d": "Most of M⁺ is solid, and all of N⁺ is dissolved"
+        },
+        "key": "d",
+        "hint": "For each salt, find the concentration of its positive ion that would fit with this much A⁻. Compare that with 0.010 M.",
+        "replies": {
+          "a": "Not quite. Multiply 0.010 by the concentration of A⁻. Is the result below both values in the table?",
+          "b": "Not quite. One of the two products is above its Ksp. Is the other?",
+          "c": "Not quite. Work out how much of each positive ion fits with this much A⁻. Which salt allows less to stay in the water?",
+          "d": "Yes. For MA, 1.0 × 10⁻¹⁰ ÷ 1.0 × 10⁻⁵ = 1.0 × 10⁻⁵ M, so 99.9% of M⁺ has gone into the solid. For NA, the product is 0.010 × 10⁻⁵ = 1.0 × 10⁻⁷, still below its Ksp. This is how one metal can be separated from another."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Slightly soluble isn't safe forever",
+      "teach": [
+        "A low Ksp means that the product fills up after very little has dissolved. Then the loss stops, but only if the ions stay around to stick again.",
+        "If something carries the ions off, the product keeps falling below Ksp. Leaving wins over sticking, and the solid goes on dissolving. Nothing about Ksp has changed."
+      ],
+      "claims": [
+        "lesson.solubility.claim.removal",
+        "lesson.solubility.claim.compare",
+        "lesson.solubility.claim.two_way"
+      ],
+      "question": {
+        "id": "lesson.solubility.crystal_in_a_stream",
+        "scenario": "Two equal crystals of MX, a slightly soluble salt, are placed in pure water at the same temperature. One lies in a small closed jar, where the water is saturated within a day and most of the crystal is left. The other lies in a stream that always brings fresh water.",
+        "prompt": "After a month, which crystal has lost more, and why?",
+        "options": {
+          "a": "The one in the jar, because still water has more time to dissolve it",
+          "b": "The one in the stream, because moving water raises the Ksp of MX",
+          "c": "The one in the stream, because its ions never build up around it",
+          "d": "Neither, because both are made of the same slightly soluble salt"
+        },
+        "key": "c",
+        "hint": "Picture the water right next to each crystal after the first hour. How many ions does it hold?",
+        "replies": {
+          "a": "Not quite. It does have time. But what happens to the dissolving once ions have collected in a small volume of water?",
+          "b": "Not quite. Ksp depends only on the salt and the temperature. What else does moving water change?",
+          "c": "Yes. In the jar, the product soon reaches Ksp, and the loss stops. In the stream, fresh water replaces the old, so the product next to the crystal stays below Ksp. A tiny solubility, repeated all month, adds up.",
+          "d": "Not quite. The Ksp values match. But is the product of the ion concentrations the same around both crystals?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A saturated solution is a balance: ions leave the solid as fast as they return.",
+    "Ksp is the product of the ion concentrations at that balance. It isn't an amount.",
+    "More of one ion means that less of the other can stay. Powers in the formula count.",
+    "Product below Ksp: there is room for more. Product above Ksp: solid forms until the two are equal.",
+    "More solid on the bottom doesn't raise the concentrations, and carrying ions off keeps it dissolving."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.solubility.claim.compare",
+        "lesson.solubility.claim.product"
+      ],
+      "question": {
+        "id": "lesson.solubility.room_for_more",
+        "scenario": "MX has a Ksp of 6.0 × 10⁻⁹. A little solid MX is added to each of four clear solutions.",
+        "table": {
+          "columns": [
+            "Solution",
+            "[M⁺]",
+            "[X⁻]"
+          ],
+          "rows": [
+            [
+              "1",
+              "6.0 × 10⁻³ M",
+              "1.0 × 10⁻⁶ M"
+            ],
+            [
+              "2",
+              "3.0 × 10⁻⁵ M",
+              "2.0 × 10⁻⁴ M"
+            ],
+            [
+              "3",
+              "4.0 × 10⁻⁵ M",
+              "1.0 × 10⁻⁴ M"
+            ],
+            [
+              "4",
+              "1.0 × 10⁻⁴ M",
+              "6.0 × 10⁻⁵ M"
+            ]
+          ]
+        },
+        "prompt": "In which of these will the mass of solid MX go down?",
+        "options": {
+          "a": "Solution 1",
+          "b": "Solution 2",
+          "c": "Solution 3",
+          "d": "Solution 4"
+        },
+        "key": "c",
+        "hint": "Don't look at either column alone. What single number tells you whether there is room?",
+        "replies": {
+          "a": "Not quite. It has the least X⁻, but a lot of M⁺. Multiply the two and compare with Ksp.",
+          "b": "Not quite. This one has more X⁻ than M⁺. What is their product?",
+          "c": "Yes. 4.0 × 10⁻⁵ × 1.0 × 10⁻⁴ = 4.0 × 10⁻⁹, which is below 6.0 × 10⁻⁹. The products in the other three are exactly 6.0 × 10⁻⁹, so they are already saturated, although their concentrations look very different.",
+          "d": "Not quite. Neither concentration is large. But large or small isn't the test. What is the product?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.solubility.claim.two_way",
+        "lesson.solubility.claim.removal"
+      ],
+      "question": {
+        "id": "lesson.solubility.pour_off_half",
+        "scenario": "A closed bottle holds a saturated solution of MX over plenty of solid MX. You pour off half of the clear solution, put in the same volume of pure water, and wait. Some solid is still there at the end.",
+        "prompt": "What will the bottle be like a few days later?",
+        "options": {
+          "a": "The ions are at their first concentration, and there is less solid",
+          "b": "The ions are at half their first concentration, and the solid is the same",
+          "c": "The ions are at their first concentration, and the solid is the same",
+          "d": "The ions are at half their first concentration, and there is less solid"
+        },
+        "key": "a",
+        "hint": "Just after the water goes in, is the product above or below Ksp? What happens next, and where does it stop?",
+        "replies": {
+          "a": "Yes. Halving both concentrations puts the product below Ksp, so solid dissolves until it is back. The ions that were poured away have been replaced from the crystals. Do this often enough, and no solid would be left.",
+          "b": "Not quite. That is the bottle right after the water goes in. Is it at balance then, with solid still there?",
+          "c": "Not quite. Right after the water goes in, is the product above or below Ksp? What does the solid do then?",
+          "d": "Not quite. Solid is still there at the end. What must the product equal once the bottle has settled?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5a.always_soluble_cations",
+    "5a.complex_ion_solubility",
+    "5a.dilution_calc"
+  ]
+}

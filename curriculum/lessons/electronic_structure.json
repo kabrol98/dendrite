@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.electronic_structure",
+  "category": "4E",
+  "topic": "electronic_structure",
+  "title": "One photon, one jump",
+  "minutes": 8,
+  "goal": "Work out which photons an atom can take in or give out, and when light can knock an electron loose.",
+  "mix_up": "Mixing up an electron's energy with the energy of a photon. A photon matches the gap between two levels, and weak photons can't add up to make a jump.",
+  "conventions": [
+    "The atoms here are made up, so that the numbers are easy. In them, an electron can jump between any two of the levels.",
+    "Energies are in electron volts (eV), a very small unit. An electron that has just been freed and isn't moving has zero energy, so electrons held in an atom have negative energy.",
+    "Of the light we can see, violet has the most energetic photons and red the least. Green is between them."
+  ],
+  "sources": [
+    {
+      "id": "os_chem_6_2",
+      "title": "Chemistry 2e, 6.2 The Bohr Model",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model"
+    },
+    {
+      "id": "os_phys_29_2",
+      "title": "College Physics 2e, 29.2 The Photoelectric Effect",
+      "url": "https://openstax.org/books/college-physics-2e/pages/29-2-the-photoelectric-effect"
+    },
+    {
+      "id": "os_phys_24_3",
+      "title": "College Physics 2e, 24.3 The Electromagnetic Spectrum",
+      "url": "https://openstax.org/books/college-physics-2e/pages/24-3-the-electromagnetic-spectrum"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.electronic_structure.claim.levels",
+      "text": "An electron in an atom can have only certain energies. A more negative value is a lower level, and zero means that the electron has just been removed.",
+      "sources": [
+        "os_chem_6_2"
+      ]
+    },
+    {
+      "id": "lesson.electronic_structure.claim.gap",
+      "text": "When an electron moves between levels, the photon that is taken in or given out has an energy equal to the difference between them.",
+      "sources": [
+        "os_chem_6_2"
+      ]
+    },
+    {
+      "id": "lesson.electronic_structure.claim.ground",
+      "text": "Electrons are normally in the lowest level, and it takes outside energy to raise them.",
+      "sources": [
+        "os_chem_6_2"
+      ]
+    },
+    {
+      "id": "lesson.electronic_structure.claim.one_to_one",
+      "text": "One photon gives its energy to one electron. Brighter light of the same color has more photons, not stronger ones.",
+      "sources": [
+        "os_phys_29_2"
+      ]
+    },
+    {
+      "id": "lesson.electronic_structure.claim.escape",
+      "text": "An electron knocked out of a metal leaves with at most the photon's energy minus the energy needed to free it. Photons below that energy free none.",
+      "sources": [
+        "os_phys_29_2"
+      ]
+    },
+    {
+      "id": "lesson.electronic_structure.claim.color",
+      "text": "Photon energy rises with frequency, so violet photons carry more energy than green ones, and green ones more than red ones.",
+      "sources": [
+        "os_phys_29_2",
+        "os_phys_24_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Count down from zero",
+      "teach": [
+        "An electron in an atom can have only certain energies, called levels. Think of a well with a few ledges. The rim of the well is zero: an electron there has just escaped. Every ledge below it has a negative energy, and the deepest is the most negative.",
+        "To lift an electron from one ledge to another, you supply the distance between them, and not the depth of either one."
+      ],
+      "claims": [
+        "lesson.electronic_structure.claim.levels",
+        "lesson.electronic_structure.claim.gap"
+      ],
+      "question": {
+        "id": "lesson.electronic_structure.between_two_ledges",
+        "scenario": "A made-up atom has levels at −9 eV, −5 eV and −2 eV.",
+        "prompt": "How long is the jump from the lowest ledge to the highest of these three, in eV?",
+        "options": {
+          "a": "2",
+          "b": "7",
+          "c": "9",
+          "d": "11"
+        },
+        "key": "b",
+        "hint": "Mark zero and the three levels on a vertical line. Measure the length of the jump.",
+        "replies": {
+          "a": "Not quite. This is what an electron at −2 eV still needs to escape. Where does this jump start, and where does it end?",
+          "b": "Yes. From −9 up to −2 is 7 eV. At −2 the electron is still held. It would need 2 eV more to get free, 9 eV in all.",
+          "c": "Not quite. This would lift it all the way to zero, out of the atom. Does this jump go that far?",
+          "d": "Not quite. This adds the two depths. Both levels are on the same side of zero, so how far apart are they?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "A photon is spent whole",
+      "teach": [
+        "Light delivers its energy in packets called photons. An electron that moves from one level to another takes in a single photon and uses all of it. It can't take a part and leave the rest. And for ordinary light, photons are too spread out for two to reach one electron together.",
+        "So a photon can lift an electron to another level only if its energy equals one of the gaps."
+      ],
+      "claims": [
+        "lesson.electronic_structure.claim.one_to_one",
+        "lesson.electronic_structure.claim.gap",
+        "lesson.electronic_structure.claim.ground"
+      ],
+      "question": {
+        "id": "lesson.electronic_structure.five_ev_photon",
+        "scenario": "The same atoms, with levels at −9, −5 and −2 eV, form a cool gas. Every electron is at −9 eV. Light with photons of 5 eV shines through.",
+        "prompt": "What happens to most of these photons?",
+        "options": {
+          "a": "They lift electrons to −5 eV, and each electron keeps the extra 1 eV",
+          "b": "They lift electrons to −5 eV, and the extra 1 eV leaves as a weaker photon",
+          "c": "They wait in the atoms until a second photon completes a jump to −2 eV",
+          "d": "They pass through the gas, because no jump from −9 eV takes 5 eV"
+        },
+        "key": "d",
+        "hint": "List the jumps that start at −9 eV. Is there a place for an electron that gains 5 eV?",
+        "replies": {
+          "a": "Not quite. An electron at −5 eV has exactly −5 eV. Where could the extra 1 eV be kept?",
+          "b": "Not quite. The jump itself would take 4 eV. Can an electron take in only a part of a photon?",
+          "c": "Not quite. There is no level at −4 eV, where the electron would have to wait. What does that mean for the first photon?",
+          "d": "Yes. From −9 eV, the jumps are 4 and 7 eV, and escape takes 9. A 5 eV photon fits none of them. Having more energy than a jump needs isn't good enough. It must match."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Coming down in one step or several",
+      "teach": [
+        "An electron that has been lifted soon drops again. Each drop gives out one photon, with the energy of that gap. It may fall all the way at once or stop on the ledges between.",
+        "A glowing gas holds a huge number of atoms, and different atoms take different routes. So if every level is in use, every possible gap shows up at once. Each different photon energy makes its own line, though some lie outside the light we can see."
+      ],
+      "worked_example": [
+        "Atoms with levels at −9, −5 and −2 eV are heated until some electrons reach −2 eV. Which photons can come out?",
+        "From −2 to −9: 7 eV. From −2 to −5: 3 eV. From −5 to −9: 4 eV.",
+        "So the gas shines with three photon energies: 3, 4 and 7 eV.",
+        "Check: the two-step route gives 3 + 4 = 7 eV, the same total as the single drop."
+      ],
+      "claims": [
+        "lesson.electronic_structure.claim.gap",
+        "lesson.electronic_structure.claim.levels"
+      ],
+      "question": {
+        "id": "lesson.electronic_structure.four_level_gas",
+        "scenario": "A hot gas has atoms with levels at −12, −7, −4 and −3 eV. All four levels are in use.",
+        "prompt": "How many different photon energies can this gas give out?",
+        "options": {
+          "a": "3",
+          "b": "4",
+          "c": "6",
+          "d": "12"
+        },
+        "key": "c",
+        "hint": "Take each level as a starting point and list the lower levels that it can drop to.",
+        "replies": {
+          "a": "Not quite. These are the drops to the lowest level, or the small steps one at a time. Can an electron also fall from the highest level to a middle one?",
+          "b": "Not quite. This counts the levels. A photon comes from a pair of levels. How many pairs are there?",
+          "c": "Yes. From −3 there are three drops (1, 4 and 9 eV), from −4 two (3 and 8), and from −7 one (5). That makes six, and no two are equal. Two equal gaps would have shared a line.",
+          "d": "Not quite. This counts each pair twice, once in each direction. Which direction gives out light?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "When the electron leaves for good",
+      "teach": [
+        "Once an electron is free, it can move at any speed, so it has no more levels to match. A photon with more than enough energy will do, and what is left over becomes the electron's energy of motion.",
+        "Metals work like this. Freeing an electron from a given metal takes at least a certain energy, and photons with less free none. The fastest electrons come out with the photon's energy minus that amount. If a color can free electrons, more light of that color frees more, but each one still takes one photon."
+      ],
+      "claims": [
+        "lesson.electronic_structure.claim.escape",
+        "lesson.electronic_structure.claim.one_to_one"
+      ],
+      "question": {
+        "id": "lesson.electronic_structure.third_lamp",
+        "scenario": "Three lamps shine in turn on the same metal plate. The last column shows how much energy of motion the fastest freed electrons have.",
+        "table": {
+          "columns": [
+            "Lamp",
+            "Photon energy",
+            "Brightness",
+            "Electron energy"
+          ],
+          "rows": [
+            [
+              "1",
+              "5.0 eV",
+              "Dim",
+              "1.2 eV"
+            ],
+            [
+              "2",
+              "5.0 eV",
+              "Bright",
+              "1.2 eV"
+            ],
+            [
+              "3",
+              "7.0 eV",
+              "Dim",
+              "?"
+            ]
+          ]
+        },
+        "prompt": "Which value belongs in the empty place in the table?",
+        "options": {
+          "a": "1.2 eV",
+          "b": "1.7 eV",
+          "c": "3.2 eV",
+          "d": "5.8 eV"
+        },
+        "key": "c",
+        "hint": "Use the first row to find what it costs to free an electron from this metal.",
+        "replies": {
+          "a": "Not quite. Lamps 1 and 2 give the same value because their photons match. What has changed for lamp 3?",
+          "b": "Not quite. This scales 1.2 up by 7 ÷ 5. But the price of getting out doesn't grow with the photon. What is that price?",
+          "c": "Yes. Lamp 1 shows that getting out costs 5.0 − 1.2 = 3.8 eV. So lamp 3 leaves 7.0 − 3.8 = 3.2 eV. The 2.0 eV extra in each photon all goes to the electron. The number of photons has no effect on it.",
+          "d": "Not quite. This takes 1.2 away from 7.0. But 1.2 is what the electron had left in the first test. What did it have to pay?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Levels are measured down from zero, where the electron is free.",
+    "A photon taken in or given out matches the gap between two levels, not a level itself.",
+    "One electron takes one photon, whole. Brighter light means more photons, not stronger ones.",
+    "Between levels, the match must be exact. To free an electron, more than enough will do.",
+    "What is left after freeing the electron becomes its energy of motion."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.electronic_structure.claim.ground",
+        "lesson.electronic_structure.claim.gap"
+      ],
+      "question": {
+        "id": "lesson.electronic_structure.missing_from_the_light",
+        "scenario": "A cool gas has atoms with levels at −11, −6 and −2 eV. All of the electrons are at −11 eV. Light with photons of every energy from 1 to 10 eV shines through it.",
+        "prompt": "At which photon energies is light missing after it passes through the gas?",
+        "options": {
+          "a": "5 and 9 eV",
+          "b": "4 and 5 eV",
+          "c": "4, 5 and 9 eV",
+          "d": "2, 6 and 11 eV"
+        },
+        "key": "a",
+        "hint": "Which level does every jump have to start from in this gas?",
+        "replies": {
+          "a": "Yes. Every electron starts at −11 eV, so the only jumps are to −6 (5 eV) and to −2 (9 eV). The 4 eV jump starts at −6, and nobody is there.",
+          "b": "Not quite. One of these is a gap between the two upper levels. Is there an electron in a place to make that jump?",
+          "c": "Not quite. You have found all the gaps. Now ask which of them an electron at −11 eV can use.",
+          "d": "Not quite. These are the depths of the levels. What does a photon have to match?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.electronic_structure.claim.one_to_one",
+        "lesson.electronic_structure.claim.color"
+      ],
+      "question": {
+        "id": "lesson.electronic_structure.glowing_ruler",
+        "scenario": "A plastic ruler contains a dye. Under a weak violet lamp it glows green. Under a strong red lamp it doesn't glow at all.",
+        "prompt": "What is the best explanation?",
+        "options": {
+          "a": "Red light has no photons, because it is a wave with a long wavelength",
+          "b": "The red lamp gives too few photons, so a much brighter one would work",
+          "c": "Red photons come too slowly, so the ruler would need a longer exposure",
+          "d": "Each red photon has too little energy, and the electrons can't save them up"
+        },
+        "key": "d",
+        "hint": "Compare one violet photon with one red photon. Then ask what a stronger lamp would change.",
+        "replies": {
+          "a": "Not quite. All light comes in photons, whatever its color. How does a red one compare with a violet one?",
+          "b": "Not quite. The red lamp is already the brighter one. What does brightness change: the number of photons or the energy of each?",
+          "c": "Not quite. All light travels at the same speed in air, near enough. And what would an electron do with one weak photon while it waits for the next?",
+          "d": "Yes. The dye's electrons need a certain jump before they can drop and glow green. One violet photon covers it. One red photon doesn't, and a thousand of them don't help, because each acts alone."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4e.hydrogen_level_energy",
+    "4e.threshold_frequency",
+    "4e.photoelectron_energy",
+    "4e.quantum_number_meanings",
+    "4e.pauli_exclusion"
+  ]
+}
