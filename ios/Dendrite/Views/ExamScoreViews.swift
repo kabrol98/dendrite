@@ -58,8 +58,7 @@ struct PracticeExamsCard: View {
     /// A section without enough unused questions gets no button, since its page could only say so.
     private func countTimed() {
         guard scores.lowestText != nil, timed.isOffered, !isBusy else { return }
-        timed.appeared()
-        timeable = Set(ExamSection.allCases.filter { timed.left($0, .full) + timed.left($0, .half) > 0 })
+        timeable = timed.sectionsLeft()
     }
 
     @ViewBuilder private var unreadable: some View {
@@ -305,18 +304,20 @@ struct ScoreSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel", action: leave)
                         .confirmationDialog("Leave without saving?", isPresented: $confirmsDiscard, titleVisibility: .visible) {
-                            Button("Leave without saving", role: .destructive) { editor?.discard(); dismiss() }
+                            Button("Leave without saving", role: .destructive) { discard() }
                         }
                 }
                 ToolbarItem(placement: .confirmationAction) { Button("Save", action: save).disabled(editor?.canSave != true) }
             }
         }
-        .interactiveDismissDisabled(editor?.hasUnsaved == true)
+        .interactiveDismissDisabled(editor.map { $0.hasUnsaved || !$0.isKept } ?? false)
         .keys([.escape("Cancel", leave)] + (editor?.canSave == true ? [KeyAction(title: "Save", key: .return, modifiers: .command, run: save)] : []))
     }
 
     private func save() { if editor?.save() == true { dismiss() } }
-    private func leave() { if editor?.hasUnsaved == true { confirmsDiscard = true } else { dismiss() } }
+    /// An entry emptied by hand is discarded too, in case that could not be saved as she typed.
+    private func leave() { if editor?.hasUnsaved == true { confirmsDiscard = true } else { discard() } }
+    private func discard() { if editor?.discard() ?? true { dismiss() } }
 
     private func form(_ editor: ScoreEditor) -> some View {
         @Bindable var editor = editor
@@ -363,7 +364,7 @@ struct ScoreSheet: View {
                 }
             }
         }
-        .alert(editor.problem == .delete ? "That could not be deleted" : "That could not be saved", isPresented: Binding(get: { editor.problem != nil }, set: { if !$0 { editor.problem = nil } })) {} message: {
+        .alert((editor.problem ?? .save).title, isPresented: Binding(get: { editor.problem != nil }, set: { if !$0 { editor.problem = nil } })) {} message: {
             Text("\(editor.problem == .delete ? "Nothing changed." : "What you entered is still here.") Check that the iPad has free storage, then try again.")
         }
         // Ready to type. VoiceOver reads the page from the top instead.

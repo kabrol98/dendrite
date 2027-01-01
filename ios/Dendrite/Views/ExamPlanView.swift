@@ -51,7 +51,7 @@ struct ExamPlanSheet: View {
             Button("Start a new plan", role: .destructive) { confirmsNewPlan = true }
                 .confirmationDialog("Replace the plan that can’t be read?", isPresented: $confirmsNewPlan, titleVisibility: .visible) {
                     Button("Start a new plan", role: .destructive) { plan.startNewPlan() }
-                } message: { Text("This deletes the saved exams and goals\(plan.mistakes.hasNewDraft ? ", and any missed question you started" : ""). Your study history, logged mistakes and scores stay.") }
+                } message: { Text(plan.newPlanWarning) }
         }
     }
 
@@ -191,10 +191,7 @@ private struct ExamDetail: View {
                     Button("Delete exam", role: .destructive) { confirmsDelete = true }
                         .confirmationDialog("Delete \(exam.name)?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                             Button("Delete exam", role: .destructive) { if plan.delete(id) { dismiss() } }
-                        } message: { Text((plan.scores.result(id) == nil ? "Its goals are deleted too." : "The scores you entered for it are deleted too, and so are its goals. This can’t be undone.") + " Your answers stay in your history."
-                            + (plan.scores.isUnreadable ? " Your saved scores can’t be read, so they are left as they are." : "")
-                            + (plan.mistakes.draft(for: id) == nil ? "" : " The missed question you started is deleted.")
-                            + (plan.mistakes.count(id) > 0 || plan.mistakes.isUnreadable ? " The mistakes you logged are kept, and stay listed under Practice exams." : "")) }
+                        } message: { Text(plan.deleteWarning(id)) }
                 }
             }
         }

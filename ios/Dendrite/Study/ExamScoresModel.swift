@@ -90,21 +90,32 @@ final class ExamScoresModel {
     /// Erasing or restoring all data ends this model.
     @ObservationIgnored private let generation: Int
     private(set) var scores = ExamScores()
-    /// Damaged or from a newer version. They are left alone until she starts over.
+    /// The scores are damaged or from a newer version, or nothing could be read just now. They are left alone until she starts over,
+    /// and nothing is saved until then.
     private(set) var isUnreadable = false
     /// Unfinished entries by exam.
     private var drafts: [String: ScoreDraft] = [:]
+    /// The drafts as saved, or `nil` until they could be read. Only the ones that change are written over, so what this version can't
+    /// read stays.
+    @ObservationIgnored private var savedDrafts: [String: Any]?
 
     init(study: StudyModel) {
         self.study = study
         generation = study.generation
         read()
-        drafts = study.load(Self.draftsKey) ?? [:]
     }
 
     private func read() {
         do {
-            scores = try study.store.setting(ExamScores.key).map { try ExamScores($0) } ?? ExamScores()
+            let (setting, unfinished) = (try study.store.setting(ExamScores.key), try study.store.setting(Self.draftsKey))
+            // Every version writes an object here. Anything else is damage with nothing to recover.
+            let saved = unfinished.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] } ?? [:]
+            savedDrafts = saved
+            drafts = saved.compactMapValues { value in
+                guard let value = value as? [String: Any], let data = try? JSONSerialization.data(withJSONObject: value) else { return nil }
+                return try? JSONDecoder().decode(ScoreDraft.self, from: data)
+            }
+            scores = try setting.map { try ExamScores($0) } ?? ExamScores()
             isUnreadable = false
         } catch { isUnreadable = true }
     }
@@ -128,37 +139,47 @@ final class ExamScoresModel {
         return write(updated, clearing: examID)
     }
 
-    /// Replaces scores that can't be read. She has confirmed it.
+    /// Replaces scores that can't be read. She has confirmed it. If they can be read after all, they stay.
     func startOver() -> Bool {
-        guard isUnreadable, study.generation == generation, (try? study.store.saveSetting(ExamScores.key, nil)) != nil else { return false }
+        guard isUnreadable, study.generation == generation else { return false }
+        savedDrafts = nil
+        read()
+        guard isUnreadable else { return true }
+        // Without the drafts nothing at all could be read, so nobody can tell if the scores are damaged.
+        guard savedDrafts != nil, (try? study.store.saveSetting(ExamScores.key, nil)) != nil else { return false }
         (scores, isUnreadable) = (ExamScores(), false)
         return true
     }
 
     /// Her entry and the draft it came from are saved together.
     private func write(_ updated: ExamScores, clearing examID: String) -> Bool {
-        guard study.generation == generation, !isUnreadable else { return false }
-        let left = drafts.filter { $0.key != examID }
+        guard study.generation == generation, !isUnreadable, var left = savedDrafts else { return false }
+        left[examID] = nil
         do { try study.store.saveSettings([Self.change(updated), Self.change(left)]) } catch { return false }
-        (scores, drafts) = (updated, left)
+        (scores, savedDrafts, drafts[examID]) = (updated, left, nil)
         return true
     }
 
     private static func change(_ scores: ExamScores) throws -> SettingChange { (ExamScores.key, scores.results.isEmpty ? nil : try scores.data()) }
-    private static func change(_ drafts: [String: ScoreDraft]) throws -> SettingChange { (draftsKey, drafts.isEmpty ? nil : try JSONEncoder().encode(drafts)) }
+    private static func change(_ drafts: [String: Any]) throws -> SettingChange { (draftsKey, drafts.isEmpty ? nil : try JSONSerialization.data(withJSONObject: drafts)) }
 
     // MARK: Drafts
 
     func draft(_ examID: String) -> ScoreDraft? { drafts[examID] }
+    /// Also one that this version can't read, since deleting the exam takes it along.
+    func hasDraft(_ examID: String) -> Bool { drafts[examID] != nil || savedDrafts?[examID] != nil }
+    /// An entry for an exam without scores. It goes with the plan, while a change to saved scores stays with them.
+    var hasNewDraft: Bool { savedDrafts?.keys.contains { result($0) == nil } ?? false }
 
     /// Keeps an unfinished entry through a closed app. `nil` clears it.
     func keep(_ draft: ScoreDraft?, for examID: String) -> Bool {
-        guard study.generation == generation else { return false }
+        guard study.generation == generation, !isUnreadable, var updated = savedDrafts else { return false }
         guard draft != drafts[examID] else { return true }
-        var updated = drafts
-        updated[examID] = draft
-        guard let change = try? Self.change(updated), (try? study.store.saveSettings([change])) != nil else { return false }
-        drafts = updated
+        do {
+            updated[examID] = try draft.map { try JSONSerialization.jsonObject(with: JSONEncoder().encode($0)) }
+            try study.store.saveSettings([Self.change(updated)])
+        } catch { return false }
+        (savedDrafts, drafts[examID]) = (updated, draft)
         return true
     }
 
@@ -166,22 +187,24 @@ final class ExamScoresModel {
 
     /// What to save together with deleting an exam, so that both go or neither does.
     func changes(removing examID: String) throws -> [SettingChange] {
-        var (updated, left) = (scores, drafts)
+        var (updated, left) = (scores, savedDrafts ?? [:])
         updated.delete(examID)
-        left[examID] = nil
-        return (isUnreadable || updated == scores ? [] : [try Self.change(updated)]) + (left == drafts ? [] : [try Self.change(left)])
+        let hadDraft = left.removeValue(forKey: examID) != nil
+        return (isUnreadable || updated == scores ? [] : [try Self.change(updated)]) + (hadDraft ? [try Self.change(left)] : [])
     }
     func removed(_ examID: String) {
         scores.delete(examID)
         drafts[examID] = nil
+        savedDrafts?[examID] = nil
     }
 
     /// Copies an exam's new name or day, and clears entries started for exams that are gone. Tried again each time the plan is refreshed.
     func keepUp(with exams: [PracticeExam]) {
-        guard study.generation == generation else { return }
-        let known = Set(exams.map(\.id)), left = drafts.filter { known.contains($0.key) || result($0.key) != nil }
-        if left != drafts, !isUnreadable, let change = try? Self.change(left), (try? study.store.saveSettings([change])) != nil { drafts = left }
-        guard !isUnreadable else { return }
+        guard study.generation == generation, !isUnreadable, let saved = savedDrafts else { return }
+        let known = Set(exams.map(\.id)), left = saved.filter { known.contains($0.key) || result($0.key) != nil }
+        if left.count != saved.count, let change = try? Self.change(left), (try? study.store.saveSettings([change])) != nil {
+            (savedDrafts, drafts) = (left, drafts.filter { left[$0.key] != nil })
+        }
         var updated = scores
         for exam in exams { updated.update(LoggedExam(id: exam.id, name: exam.name, day: exam.day)) }
         if updated != scores, let change = try? Self.change(updated), (try? study.store.saveSettings([change])) != nil { scores = updated }
@@ -195,6 +218,21 @@ extension ExamPlanModel {
     /// The exam as it is now, or as it was when its scores were entered.
     func scoredExam(_ id: String) -> LoggedExam? { exam(id).map { LoggedExam(id: $0.id, name: $0.name, day: $0.day) } ?? scores.result(id)?.exam }
 
+    /// What deleting an exam takes along.
+    func deleteWarning(_ id: String) -> String {
+        (scores.result(id) == nil ? "Its goals are deleted too." : "The scores you entered for it are deleted too, and so are its goals. This can’t be undone.")
+            + " Your answers stay in your history."
+            + (scores.isUnreadable ? " Your saved scores can’t be read, so they are left as they are." : "")
+            + (scores.hasDraft(id) ? " The scores you started entering are deleted." : "")
+            + (mistakes.draft(for: id) == nil ? "" : " The missed question you started is deleted.")
+            + (mistakes.count(id) > 0 || mistakes.isUnreadable ? " The mistakes you logged are kept, and stay listed under Practice exams." : "")
+    }
+
+    /// What replacing a plan that can't be read takes along.
+    var newPlanWarning: String {
+        "This deletes the saved exams and goals\(mistakes.hasNewDraft ? ", and any missed question you started" : "")\(scores.hasNewDraft ? ", and any scores you started entering" : ""). Your study history, logged mistakes and scores stay."
+    }
+
     /// The latest exam taken, if it has no scores yet.
     var examToScore: PracticeExam? { exams.last { $0.day <= today }.flatMap { canEnterScores($0) && scores.result($0.id) == nil ? $0 : nil } }
 }
@@ -202,7 +240,16 @@ extension ExamPlanModel {
 /// One exam's open entry. What is typed is kept until it is saved or discarded.
 @MainActor @Observable
 final class ScoreEditor: Identifiable {
-    enum Problem { case save, delete }
+    enum Problem {
+        case save, delete, discard
+        var title: String {
+            switch self {
+            case .save: "That could not be saved"
+            case .delete: "That could not be deleted"
+            case .discard: "That could not be discarded"
+            }
+        }
+    }
     let scores: ExamScoresModel
     let exam: LoggedExam
     let original: ExamResult?
@@ -239,9 +286,12 @@ final class ScoreEditor: Identifiable {
         isFinished = true
         return true
     }
-    func discard() {
+    /// Also true if there was nothing to discard.
+    func discard() -> Bool {
+        // Otherwise what was kept would come back the next time.
+        guard scores.keep(nil, for: exam.id) else { problem = .discard; return false }
         isFinished = true
-        _ = scores.keep(nil, for: exam.id)
+        return true
     }
 }
 
@@ -305,7 +355,16 @@ final class ExamScorePrompt {
         let now = study.now()
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: now.timeZoneID) ?? .current
-        isEvening = calendar.component(.hour, from: now.instant) >= Self.evening
+        let isLate = calendar.component(.hour, from: now.instant) >= Self.evening
+        if isEvening != isLate { isEvening = isLate }
+    }
+
+    /// While Today is open, so the offer comes at 5 PM without anything being tapped.
+    func watch(every interval: Duration = .seconds(60)) async {
+        while !Task.isCancelled {
+            refresh()
+            try? await Task.sleep(for: interval)
+        }
     }
 
     var exam: PracticeExam? {

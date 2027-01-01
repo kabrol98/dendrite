@@ -89,7 +89,7 @@ import UIKit
         try #require(ScoreEditor(plan, examID: id)).draft[.chemPhys] = "12"
         let editor = try #require(ScoreEditor(self.plan(), examID: id))
         #expect(editor.draft[.chemPhys] == "12" && editor.hasUnsaved && !editor.canSave)
-        editor.discard()
+        #expect(editor.discard())
         #expect(try self.plan().scores.draft(id) == nil)
     }
 
@@ -105,7 +105,95 @@ import UIKit
         #expect(editor.save() && numbers(plan, id)[1] == 130)
     }
 
+    // MARK: Drafts that can't be read or cleared
+
+    private func failing() throws -> (FailingStore, StudyModel) {
+        let store = FailingStore()
+        return (store, try StudyModel(store: store, deck: StudyModel.bundledDeck(), starter: .demo(), now: { [clock] in clock.now }))
+    }
+    private func draft(_ cars: String) -> ScoreDraft { var draft = ScoreDraft(); draft[.cars] = cars; return draft }
+
+    @Test func draftsSurviveAReadThatFailsOnce() throws {
+        let (store, study) = try failing(), first = ExamPlanModel(study: study)
+        let id = try add(first, "Trial", "2026-12-30"), other = try add(first, "Other", "2026-12-20", [120])
+        #expect(first.scores.keep(draft("12"), for: id))
+        store.failsToReadSettings = true
+        let plan = ExamPlanModel(study: study)
+        #expect(!plan.scores.keep(draft("13"), for: other), "nothing is written over what wasn't read")
+        store.failsToReadSettings = false
+        #expect(!plan.scores.keep(draft("13"), for: other))
+        plan.refresh()
+        #expect(plan.scores.draft(id) == draft("12") && plan.scores.keep(draft("13"), for: other))
+        #expect(ExamPlanModel(study: study).scores.draft(id) == draft("12"))
+    }
+
+    @Test func aDraftThatCannotBeReadStaysBesideTheOthers() throws {
+        let (store, study) = try failing(), first = ExamPlanModel(study: study)
+        let id = try add(first, "Trial", "2026-12-30"), odd = try add(first, "Odd", "2026-12-20"), key = ExamScoresModel.draftsKey
+        #expect(first.scores.keep(draft("12"), for: id))
+        let data = try #require(try store.setting(key))
+        var saved = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        saved[odd] = ["sections": "from a newer version"]
+        try store.saveSetting(key, JSONSerialization.data(withJSONObject: saved))
+        let plan = ExamPlanModel(study: study)
+        #expect(plan.scores.draft(id) == draft("12") && plan.scores.draft(odd) == nil)
+        #expect(plan.scores.keep(draft("125"), for: id))
+        func kept() throws -> [String] { try (JSONSerialization.jsonObject(with: store.setting(key) ?? Data("{}".utf8)) as? [String: Any] ?? [:]).keys.sorted() }
+        #expect(try kept() == [id, odd].sorted())
+        #expect(try #require(ScoreEditor(plan, examID: id)).save())
+        #expect(try kept() == [odd])
+        #expect(plan.deleteWarning(odd).contains("started") && plan.delete(odd))
+        #expect(try kept().isEmpty)
+    }
+
+    /// A read that failed once must not cost her good scores.
+    @Test func startingOverKeepsScoresThatCanBeReadAfterAll() throws {
+        let (store, study) = try failing(), id = try add(ExamPlanModel(study: study), "Trial", "2026-12-30", [124])
+        store.failsToReadSettings = true
+        let scores = ExamScoresModel(study: study)
+        #expect(scores.isUnreadable && !scores.startOver())
+        store.failsToReadSettings = false
+        #expect(scores.startOver() && scores.result(id)?.sections[.chemPhys] == 124)
+    }
+
+    @Test func aFailedDiscardKeepsTheEntryOpen() throws {
+        let (store, study) = try failing(), plan = ExamPlanModel(study: study), id = try add(plan, "Trial", "2026-12-30")
+        let editor = try #require(ScoreEditor(plan, examID: id))
+        editor.draft[.cars] = "12"
+        store.failsToSaveSettings = true
+        #expect(!editor.discard() && editor.problem == .discard && editor.draft[.cars] == "12")
+        // Emptying the field by hand fails the same way, and what was kept would come back.
+        editor.draft[.cars] = ""
+        #expect(!editor.hasUnsaved && !editor.isKept && !editor.discard())
+        store.failsToSaveSettings = false
+        #expect(editor.discard() && ExamPlanModel(study: study).scores.draft(id) == nil)
+    }
+
+    @Test func bothWarningsNameAnEntryThatWasStarted() throws {
+        let plan = try plan(), id = try add(plan, "Trial", "2026-12-30"), scored = try add(plan, "Scored", "2026-12-20", [120])
+        #expect(!plan.deleteWarning(id).contains("started") && !plan.newPlanWarning.contains("started"))
+        #expect(plan.scores.keep(draft("12"), for: scored))
+        // Scores outlast a new plan, and so does a change started on them.
+        #expect(plan.deleteWarning(scored).contains("scores you started entering") && !plan.newPlanWarning.contains("started"))
+        #expect(plan.scores.keep(draft("12"), for: id))
+        #expect(plan.deleteWarning(id).contains("scores you started") && plan.newPlanWarning.contains("scores you started"))
+    }
+
     // MARK: The exam
+
+    /// The new name could not be copied to the scores. Trying again must not bring back what was deleted since.
+    @Test func deletedScoresStayDeletedAfterARenameThatFailed() throws {
+        let (store, study) = try failing(), plan = ExamPlanModel(study: study)
+        let kept = try add(plan, "Kept", "2026-12-30", [124]), gone = try add(plan, "Gone", "2026-12-20", [120])
+        store.settingsToFail = [ExamScores.key]
+        plan.rename(kept, "Renamed")
+        #expect(plan.exam(kept)?.name == "Renamed" && plan.scores.result(kept)?.exam.name == "Kept")
+        store.settingsToFail = []
+        #expect(plan.delete(gone))
+        for scores in [plan.scores, ExamPlanModel(study: study).scores] {
+            #expect(scores.scores.results.map(\.id) == [kept] && scores.result(kept)?.exam.name == "Renamed")
+        }
+    }
 
     @Test func movingAndRenamingKeepThemAndDeletingTakesThemAlong() throws {
         let plan = try plan(), id = try add(plan, "Trial", "2026-12-30", [124, 125, 126, 127]), other = try add(plan, "Other", "2026-12-20", [120])
@@ -188,7 +276,7 @@ import UIKit
     }
 
     @Test func nothingElseChangesWithThem() async throws {
-        func look(_ name: String, _ scores: [Int]) async throws -> [String] {
+        func look(_ name: String, _ scores: [Int]) async throws -> ([String], [TodayStep]) {
             let models = ScreenModels(study: try study(name), account: Harness().app())
             try practice(models, [true, false, false, false, false])
             try add(models.exams, "Trial", "2026-12-28", scores)
@@ -199,10 +287,21 @@ import UIKit
             let week = (models.week.plan?.days ?? []).flatMap(\.items).map { "\($0.activity)" }
             let goals = models.exams.exams.flatMap(\.goals).map(\.title)
             #expect(!labels.isEmpty && !week.isEmpty && !goals.isEmpty)
-            return labels + week + goals + ["\(models.plan.offer?.count ?? -1)", "\(TodayStep.next(lessons: models.lessons, sessions: models.practice, plan: models.plan, examLog: models.examLog) == .reviewDue(0))"]
+            func step() -> TodayStep { TodayStep.next(lessons: models.lessons, sessions: models.practice, plan: models.plan, examLog: models.examLog) }
+            // The exam to log comes first, and hides what is suggested after it. Its ID differs each time.
+            guard case .logExam(let exam) = step() else { Issue.record("\(step())"); return ([], []) }
+            models.examLog.dismiss(exam)
+            var steps = [step()]
+            clock.advance(days: 1)
+            models.practice.refresh()
+            models.exams.refresh()
+            steps.append(step())
+            clock.advance(days: -1)
+            return (labels + week + goals + [exam.name, "\(models.plan.offer?.count ?? -1)"], steps)
         }
         let (without, with) = (try await look("without", []), try await look("with", [118, 132, 118, 118]))
-        #expect(without == with)
+        #expect(without.0 == with.0)
+        #expect(without.1 == with.1 && Set(with.1.map { "\($0)" }).count == 2, "\(with.1)")
     }
 
     @Test func noFileAndNoRequestHoldsThem() async throws {
@@ -265,6 +364,34 @@ import UIKit
         #expect(prompt.exam == nil && plan.scores.result(first) == nil)
     }
 
+    /// Today can stay open all day, and past midnight.
+    @Test func anOpenTodayKeepsTheOfferUpToDate() async throws {
+        let study = try study(), account = Harness().app(), models = ScreenModels(study: study, account: account)
+        models.tour.finish()
+        let id = try add(models.exams, "Trial", "2026-12-30")
+        try add(models.exams, "Next", "2026-12-31")
+        let window = try window(CGSize(width: 820, height: 1180), RootView(study: study, account: account, navigation: Navigation(), models: models))
+        defer { window.isHidden = true }
+        #expect(models.scorePrompt.exam == nil)
+        clock.advance(minutes: 120)
+        NotificationCenter.default.post(name: UIApplication.significantTimeChangeNotification, object: nil)
+        #expect(models.scorePrompt.exam?.id == id)
+        clock.advance(minutes: 7 * 60)
+        NotificationCenter.default.post(name: UIApplication.significantTimeChangeNotification, object: nil)
+        #expect(models.exams.today == day("2026-12-31") && models.scorePrompt.exam == nil, "midnight isn't the evening of the next exam")
+    }
+
+    @Test func theOfferComesAtFiveWithoutAnythingElseHappening() async throws {
+        let study = try study(), plan = ExamPlanModel(study: study), id = try add(plan, "Trial", "2026-12-30"), prompt = ExamScorePrompt(study: study, exams: plan)
+        let watching = Task { await prompt.watch(every: .milliseconds(20)) }
+        defer { watching.cancel() }
+        try await Task.sleep(for: .milliseconds(100))
+        #expect(prompt.exam == nil)
+        clock.advance(minutes: 120)
+        for _ in 0..<500 where prompt.exam == nil { try await Task.sleep(for: .milliseconds(20)) }
+        #expect(prompt.exam?.id == id)
+    }
+
     @Test func theOfferIsThereTheNextMorningAndEndsAfterTwoWeeks() throws {
         let study = try study(), plan = ExamPlanModel(study: study)
         try add(plan, "Trial", "2026-12-29")
@@ -311,6 +438,65 @@ import UIKit
         return window
     }
     private func views<View: UIView>(_ type: View.Type, in view: UIView) -> [View] { ((view as? View).map { [$0] } ?? []) + view.subviews.flatMap { views(type, in: $0) } }
+
+    private struct Control { let (label, frame, isButton): (String, CGRect, Bool) }
+    /// Everything VoiceOver can reach, with its frame in the window. SwiftUI only builds this tree while something asks for it.
+    private func controls(in window: UIWindow) -> [Control] {
+        typealias Switch = @convention(c) (Bool) -> Void
+        if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
+        update(window)
+        var (found, seen): ([Control], Set<ObjectIdentifier>) = ([], [])
+        func visit(_ object: NSObject, _ depth: Int) {
+            guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return }
+            if object.isAccessibilityElement || object is UITextField {
+                found.append(Control(label: object.accessibilityLabel ?? "", frame: window.convert(object.accessibilityFrame, from: nil), isButton: object.accessibilityTraits.contains(.button)))
+            }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 { for index in 0..<count { (object.accessibilityElement(at: index) as? NSObject).map { visit($0, depth + 1) } } }
+            for child in object.accessibilityElements ?? [] { (child as? NSObject).map { visit($0, depth + 1) } }
+            if let view = object as? UIView { view.subviews.forEach { visit($0, depth + 1) } }
+        }
+        visit(window, 0)
+        return found
+    }
+    private func expectInside(_ controls: [Control], _ width: CGFloat) {
+        for control in controls {
+            #expect(control.frame.minX >= -0.5 && control.frame.maxX <= width + 0.5 && control.frame.width > 20 && control.frame.height > 10, "\(control.label) \(control.frame)")
+        }
+    }
+
+    /// Each control by itself, since what is cut off doesn't make the page wider.
+    @Test(arguments: [CGFloat(375), 820, 1180], [DynamicTypeSize.large, .accessibility5]) func everyControlOnTheCardIsInside(_ width: CGFloat, _ type: DynamicTypeSize) throws {
+        let models = ScreenModels(study: try study(), account: Harness().app()), plan = models.exams
+        try practice(models, [true, false, false, false, false])
+        try add(plan, "A practice exam with quite a long name", "2026-12-10", [124, 126, 120, 128])
+        try add(plan, "Second exam", "2026-12-15", [125, 126, 121, 128])
+        try add(plan, "Without scores", "2026-12-20")
+        let card = PracticeExamsCard(plan: plan, strengths: models.strengths, sessions: models.practice, timed: models.timed).environment(Navigation())
+        let window = try window(CGSize(width: width, height: 6000), card.frame(maxHeight: .infinity, alignment: .top).dynamicTypeSize(type))
+        defer { window.isHidden = true }
+        let shown = controls(in: window), buttons = shown.filter(\.isButton)
+        for label in ["Bio/Biochem topic", "Change scores for A practice exam", "Change scores for Second exam", "Add scores from Without scores", "All practice exams"] {
+            #expect(buttons.contains { $0.label.contains(label) && $0.frame.height >= 44 }, "\(label) in \(buttons.map(\.label))")
+        }
+        for section in ExamSection.allCases { #expect(shown.contains { $0.label.hasPrefix(section.title + ".") }) }
+        expectInside(shown, width)
+    }
+
+    @Test(arguments: [CGFloat(375), 700], [DynamicTypeSize.large, .accessibility5]) func everyFieldOfTheSheetIsInside(_ width: CGFloat, _ type: DynamicTypeSize) throws {
+        let plan = try plan(), id = try add(plan, "Trial", "2026-12-30", [124])
+        var draft = try #require(plan.scores.result(id).map(ScoreDraft.init))
+        (draft[.cars], draft[right: .organicChemistry], draft[total: .organicChemistry]) = ("999", "100", "100")
+        #expect(plan.scores.keep(draft, for: id))
+        let window = try window(CGSize(width: width, height: 6000), ScoreSheet(plan: plan, examID: id).environment(Navigation()).dynamicTypeSize(type))
+        defer { window.isHidden = true }
+        let shown = controls(in: window)
+        for label in ExamSection.allCases.map({ "\($0.title) score" }) + ReportSubject.allCases.flatMap({ ["\($0.title), number right", "\($0.title), number of questions"] }) {
+            #expect(shown.contains { $0.label == label && $0.frame.width >= 60 && $0.frame.height >= 20 }, "\(label)")
+        }
+        for label in ["Cancel", "Save", "Delete these scores", "A section score is from 118 to 132."] { #expect(shown.contains { $0.label == label }, "\(label)") }
+        expectInside(shown.filter { !$0.label.contains("scroll bar") }, width)
+    }
 
     /// None, one and several exams, at every width.
     @Test(arguments: [CGSize(width: 820, height: 1180), CGSize(width: 1180, height: 820), CGSize(width: 375, height: 800)], [DynamicTypeSize.large, .accessibility5])

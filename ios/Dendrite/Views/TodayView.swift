@@ -43,6 +43,7 @@ struct TodayView: View {
             }
         }
         .onAppear { review.refresh(); session.refresh(); scorePrompt?.refresh() }
+        .task { await scorePrompt?.watch() }
         // Nothing starts by key while the date waits for an answer, since Return there would seem to confirm it.
         .keys(study.asksForExamDay ? [] : KeyAction.go(words(for: step).button, space: false) { follow(step) }, shown: words(for: step).title)
         // Confirming the MCAT date moves the suggestion's button under the finger.

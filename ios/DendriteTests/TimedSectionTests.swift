@@ -111,6 +111,22 @@ import UIKit
         #expect(model.practice.bank.record.uses.count { $0.questionID == item.id } == 1 && model.practice.bank.reviews(at: clock.now).map(\.question.id) == [item.id])
     }
 
+    /// Progress asks which sections are left while results, and an answer in them, are still open out of sight.
+    @Test func askingWhatIsLeftShowsNothingAndChangesNothing() throws {
+        let model = try launch()
+        begin(model)
+        try answer(model, right: false)
+        let item = try #require(model.item)
+        model.end()
+        model.review(item)
+        clock.advance(days: 2)
+        model.practice.refresh()
+        try #require(model.practice.dueCount == 1)
+        #expect(model.sectionsLeft() == [.bioBiochem, .chemPhys, .psychSoc])
+        model.practice.refresh()
+        #expect(model.practice.dueCount == 1 && model.reviewed?.id == item.id)
+    }
+
     @Test func movingFlaggingAndChangingAnswers() throws {
         let model = try launch()
         begin(model)
