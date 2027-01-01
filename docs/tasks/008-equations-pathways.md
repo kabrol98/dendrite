@@ -4,7 +4,7 @@ Two more kinds of recall. The content and the logic are done, and the screens ar
 
 | File | Code | Cards |
 |---|---|---|
-| [equations.json](../../curriculum/equations.json): 69 equations, 199 unknowns | `EquationDeck`, `NumberAnswer`, `Formula` | `eq.ohm.solve`, `eq.ohm.recall` |
+| [equations.json](../../curriculum/equations.json): 79 equations, 224 unknowns | `EquationDeck`, `NumberAnswer`, `Formula` | `eq.ohm.solve`, `eq.ohm.recall` |
 | [pathways.json](../../curriculum/pathways.json): 15 pathways, 89 steps | `PathwayDeck` | `path.glycolysis.order`, `path.glycolysis.hexokinase.enzyme`, `path.glycolysis.hexokinase.control` |
 
 Both files are marked as pending human review.
@@ -13,14 +13,15 @@ Both files are marked as pending human review.
 
 | Exercise | Cards | The student | Graded |
 |---|---|---|---|
-| `solve` | 69 | Works out one unknown and types a number. The unknowns take turns. | By the app, usually within 5% |
-| `equation` | 69 | Recalls the equation from its name and use | By the student |
+| `solve` | 79 | Works out one unknown and types a number. The unknowns take turns. | By the app, usually within 5% |
+| `equation` | 79 | Recalls the equation from its name and use | By the student |
 | `order` | 15 | Puts up to 6 steps in order | By the app |
 | `enzyme` | 55 | Types the enzyme of a reaction | By the app, with small spelling mistakes allowed |
-| `control` | 20 | Recalls what speeds a step up or slows it down | By the student |
+| `control` | 21 | Recalls what speeds a step up or slows it down | By the student |
 
 - The numbers and the steps come from the card's ID and how many answers it has (`CardSchedule.timesAnswered`). So a relaunch shows the same question and an answer brings another. Two tests pin the first question: changing the generator or a list of values changes what a student has open.
 - Steps with the same `place` can come in either order.
+- "Transketolase" alone, where the answer is two enzymes, or "carbamoyl phosphate synthetase" without its number is true but not the whole answer. It reads as `.incomplete`: ask for the rest and record nothing, as for a functional group. Two enzymes count in either order.
 - "Dehydrogenase" alone, or a number in another unit, asks again and records nothing.
 
 ## Scheduling

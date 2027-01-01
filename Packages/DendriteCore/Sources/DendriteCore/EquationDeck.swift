@@ -280,7 +280,7 @@ private struct DeckFile: Decodable {
             let sources = self.sources.compactMap { cited[$0] }
             guard variables.count == self.variables.count, constants.count == self.constants.count, !sources.isEmpty, sources.count == self.sources.count else { throw error }
             let ids = Set(variables.map(\.id)), names = ids.union(constants.map(\.id))
-            guard names.count == variables.count + constants.count, ids.contains(subject), variables.filter(\.values.isEmpty).map(\.id) == [derived], (1...3).contains(digits) else {
+            guard names.count == variables.count + constants.count, names.contains(subject), variables.filter(\.values.isEmpty).map(\.id) == [derived], (1...3).contains(digits) else {
                 throw error
             }
             let conditions = (self.where ?? []).compactMap(Formula.init)

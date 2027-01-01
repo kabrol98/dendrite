@@ -22,7 +22,7 @@ import Testing
 
     @Test func everyDrillHasACard() {
         let drills = cards.all.filter(\.isDrill), counts = Dictionary(grouping: drills, by: \.exercise).mapValues(\.count)
-        #expect(counts == [.solve: 69, .equation: 69, .order: 15, .enzyme: 55, .control: 20])
+        #expect(counts == [.solve: 79, .equation: 79, .order: 15, .enzyme: 55, .control: 21])
         #expect(Set(cards.all.map(\.id)).count == cards.all.count && drills.allSatisfy { !$0.isCore && !$0.isStructure && $0.fact == nil })
         #expect(cards.cards(topicID: "citric_acid_cycle").contains { $0.id == "path.citric_acid_cycle.fumarase.enzyme" })
         #expect(schedule.exercises(topicID: "citric_acid_cycle") == [.facts, .order, .enzyme, .control])
@@ -52,7 +52,7 @@ import Testing
     @Test mutating func theDayKeepsItsLimit() {
         for equation in equations.equations { answer(equation.cardID(.solve), true, noon(1)) }
         let offer = offer(noon(2))
-        #expect(offer.due.count == 20 && offer.waiting.count == 49 && offer.seconds == 1_800 && offer.new.isEmpty)
+        #expect(offer.due.count == 20 && offer.waiting.count == 59 && offer.seconds == 1_800 && offer.new.isEmpty)
     }
 
     @Test mutating func oneCanBeSkippedOrHidden() {

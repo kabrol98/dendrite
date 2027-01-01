@@ -196,8 +196,11 @@ def check(file, topics):
             enzyme = step["enzyme"]
             if enzyme:
                 accepted = enzyme["accepted"]
-                if set(enzyme) != {"name", "accepted", "asked"} or accepted[:1] != [enzyme["name"]] or len({a.lower() for a in accepted}) != len(accepted):
+                incomplete = enzyme.get("incomplete", [])
+                if set(enzyme) - {"incomplete"} != {"name", "accepted", "asked"} or accepted[:1] != [enzyme["name"]] or len({a.lower() for a in accepted}) != len(accepted):
                     bad(at, "accepted names are repeated, or the first is not the shown one")
+                if {a.lower() for a in accepted} & {i.lower() for i in incomplete} or any(not i.strip() for i in incomplete):
+                    bad(at, "a name is both enough and not enough")
                 if says(step["event"], enzyme["name"]):
                     bad(at, "the event names the enzyme")
                 if enzyme["asked"] and not step["substrates"]:
@@ -270,6 +273,7 @@ def self_test(file, topics):
         ("one enzyme for another", lambda d: step(d, "glycolysis.aldolase")["enzyme"].update(name="hexose kinase", accepted=["hexose kinase"]), "what “kinase” says"),
         ("a dehydrogenase without electrons", lambda d: step(d, "glycolysis.enolase")["enzyme"].update(name="x dehydrogenase", accepted=["x dehydrogenase"]), "“dehydrogenase”"),
         ("a repeated name", lambda d: step(d, "glycolysis.aldolase")["enzyme"]["accepted"].append("Aldolase"), "accepted names"),
+        ("a name that is and isn't enough", lambda d: step(d, "urea_cycle.cps1")["enzyme"]["incomplete"].append("CPS I"), "both enough"),
         ("a control both ways", edit("glycolysis.phosphofructokinase", "activators", ["ATP"]), "both ways"),
         ("one web page", edit("urea_cycle.asl", "sources", ["wiki_urea"]), "two public sources"),
         ("an unknown source", edit("urea_cycle.asl", "sources", ["nowhere"]), "unknown one"),

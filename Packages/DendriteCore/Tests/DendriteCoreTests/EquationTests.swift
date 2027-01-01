@@ -23,7 +23,7 @@ func loadEquations() throws -> EquationDeck { try EquationDeck(curriculumFile("e
     // MARK: Problems
 
     @Test func everyUnknownOfEveryEquationMakesProblems() throws {
-        #expect(deck.equations.count == 69)
+        #expect(deck.equations.count == 79)
         for equation in deck.equations {
             for unknown in equation.unknowns {
                 var random = SeededRandom(seed: 1)
@@ -63,7 +63,7 @@ func loadEquations() throws -> EquationDeck { try EquationDeck(curriculumFile("e
 
     @Test func cardIDsAreClearAndUnique() {
         let ids = deck.equations.flatMap { equation in EquationDeck.Form.allCases.map(equation.cardID) }
-        #expect(Set(ids).count == 138 && ids.contains("eq.ohm.recall") && ids.contains("eq.ohm.solve") && deck.equation("eq.ohm")?.card.id == "eq.ohm.solve")
+        #expect(Set(ids).count == 158 && ids.contains("eq.ohm.recall") && ids.contains("eq.ohm.solve") && deck.equation("eq.ohm")?.card.id == "eq.ohm.solve")
     }
 
     /// The file for fixtures/check_equations.py, which works out every answer again in another way.

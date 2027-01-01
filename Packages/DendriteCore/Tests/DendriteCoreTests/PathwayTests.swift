@@ -13,10 +13,10 @@ func loadPathways() throws -> PathwayDeck { try PathwayDeck(curriculumFile("path
 
     @Test func everyPathwayLoads() {
         #expect(deck.pathways.count == 15 && deck.pathways.flatMap(\.steps).count == 89)
-        #expect(deck.questions.count { $0.form == .enzyme } == 55 && deck.questions.count { $0.form == .control } == 20)
+        #expect(deck.questions.count { $0.form == .enzyme } == 55 && deck.questions.count { $0.form == .control } == 21)
         #expect(deck.pathway("path.glycolysis")?.steps.first?.reaction == "glucose → glucose 6-phosphate")
         #expect(deck.pathway("path.glycolysis")?.steps[1].reaction == "glucose 6-phosphate ⇌ fructose 6-phosphate")
-        #expect(Set(deck.questions.map(\.id) + deck.pathways.map(\.orderCardID)).count == 90)
+        #expect(Set(deck.questions.map(\.id) + deck.pathways.map(\.orderCardID)).count == 91)
     }
 
     // MARK: Order
@@ -90,6 +90,31 @@ func loadPathways() throws -> PathwayDeck { try PathwayDeck(curriculumFile("path
         for text in ["", "  ", "dehydrogenase", "a dehydrogenase", "the kinase"] { #expect(try read(text, "citric_acid_cycle.malate_dehydrogenase") == .unclear, "\(text)") }
         #expect(try read("phosphorylase", "glycogen_breakdown.phosphorylase") == .right(spelling: nil), "a whole name here")
         #expect(try deck.read("hexokinase", for: question("glycolysis.hexokinase.control")) == nil)
+    }
+
+    @Test func twoEnzymesCountInEitherOrderAndOneAsksForTheOther() throws {
+        let step = "pentose_phosphate.rearrangement"
+        for text in [
+            "transketolase and transaldolase", "Transaldolase and transketolase", "transaldolase, transketolase", "transketolase/transaldolase", "transketolase + transaldolase",
+            "transketolase transaldolase", "transketolase, transaldolase, transketolase", "the transketolase & transaldolase", "both transaldolase and transketolase",
+        ] { #expect(try read(text, step) == .right(spelling: nil), "\(text)") }
+        #expect(try read("transketolse and transaldolase", step) == .right(spelling: "transketolase and transaldolase"))
+        for text in ["transketolase", "a transaldolase", "transketolse"] { #expect(try read(text, step) == .incomplete, "\(text)") }
+        #expect(try read("transketolase and aldolase", step) == .wrong(named: nil))
+        #expect(try read("aldolase", step) == .wrong(named: "aldolase"))
+    }
+
+    /// Without its number, the name also fits another enzyme. It isn't wrong, so it isn't a miss.
+    @Test func aNameWithoutItsNumberAsksForIt() throws {
+        for (step, names) in [
+            ("beta_oxidation.cpt1", ["carnitine palmitoyltransferase", "carnitine palmitoyl transferase", "carnitine acyltransferase", "CPT", "the CPT"]),
+            ("urea_cycle.cps1", ["carbamoyl phosphate synthetase", "carbamoyl phosphate synthase", "CPS"]), ("ketone_use.coa_transferase", ["CoA transferase", "coenzyme A transferase"]),
+        ] { for name in names { #expect(try read(name, step) == .incomplete, "\(name)") } }
+        #expect(try read("carnitine palmitoyltransferase II", "beta_oxidation.cpt1") == .wrong(named: "carnitine palmitoyltransferase II"))
+        for name in ["carbamoyl phosphate synthetase II", "CPS II"] { #expect(try read(name, "urea_cycle.cps1") == .wrong(named: nil), "\(name)") }
+        for name in ["CPT-1", "CPT 1"] { #expect(try read(name, "beta_oxidation.cpt1") == .right(spelling: nil), "\(name)") }
+        #expect(try read("CPS 1", "urea_cycle.cps1") == .right(spelling: nil))
+        for name in ["succinyl-CoA:3-ketoacid coenzyme A transferase", "3-oxoacid CoA transferase"] { #expect(try read(name, "ketone_use.coa_transferase") == .right(spelling: nil), "\(name)") }
     }
 
     // MARK: Loading

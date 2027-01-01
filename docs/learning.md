@@ -54,7 +54,7 @@ Fact cards, amino acids and functional groups share one queue, `CardSchedule`. T
 | Facts | 786 | Browsed, and added one by one |
 | Amino acids | All 80: 20 structures, 40 codes, 20 drawings | None |
 | Functional groups | 27 groups to name and to draw, and the 14 molecules made only of those | 8 groups and 1 molecule, in topic sessions |
-| [Equations and pathways](tasks/008-equations-pathways.md), not in the app yet | None | 228 cards. Each joins the reviews once she has answered it. |
+| [Equations and pathways](tasks/008-equations-pathways.md), not in the app yet | None | 249 cards. Each joins the reviews once she has answered it. |
 
 - A drawing waits until its name was typed right once, and a molecule until all its groups were.
 - Once she answers a card for one of the 8 other groups, that group's cards join her reviews. The other molecule joins once all its groups were named right.

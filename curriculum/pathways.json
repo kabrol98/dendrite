@@ -3,7 +3,7 @@
   "content_status": "pending human review",
   "schema_notes": {
     "steps": "`place` gives the order. Steps with the same place can come in either order. `event` is what the ordering drill shows, so it does not name the step’s product. Empty `substrates` and `products` mean that the step is not a reaction to learn.",
-    "enzyme": "`accepted` are the names that count as right, `name` first. With `asked` false, no drill asks for it: it is asked in another pathway or is not worth typing.",
+    "enzyme": "`accepted` are the names that count as right, `name` first. With `asked` false, no drill asks for it: it is asked in another pathway or is not worth typing. `incomplete` are names that are true but not the whole answer, so the app asks for the rest.",
     "reversible": "False for a one-way step. Null when it is not a reaction, or when the sources do not settle it.",
     "controls": "`activators` and `inhibitors` speed the step up or slow it down. A step without any has no drill on controls."
   },
@@ -89,6 +89,11 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
     },
     {
+      "id": "os_12_5_a",
+      "title": "Anatomy and Physiology 2e, 12.5 Communication Between Neurons (OpenStax)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+    },
+    {
       "id": "os_24_3_a",
       "title": "Anatomy and Physiology 2e, 24.3 Lipid Metabolism (OpenStax)",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-3-lipid-metabolism"
@@ -123,6 +128,7 @@
       "title": "Organic Chemistry, 29.8 Carbohydrate Biosynthesis: Gluconeogenesis (OpenStax)",
       "url": "https://openstax.org/books/organic-chemistry/pages/29-8-carbohydrate-biosynthesis-gluconeogenesis"
     },
+    {"id": "os_7_2_b", "title": "Biology 2e, 7.2 Glycolysis (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/7-2-glycolysis"},
     {
       "id": "os_7_3_b",
       "title": "Biology 2e, 7.3 Oxidation of Pyruvate and the Citric Acid Cycle (OpenStax)",
@@ -139,12 +145,25 @@
       "url": "https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration"
     },
     {
+      "id": "wiki_acsl",
+      "title": "Long-chain-fatty-acid—CoA ligase (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Long-chain-fatty-acid%E2%80%94CoA_ligase"
+    },
+    {"id": "wiki_betaox", "title": "Beta oxidation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Beta_oxidation"},
+    {
       "id": "wiki_cpt1",
       "title": "Carnitine palmitoyltransferase I (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Carnitine_palmitoyltransferase_I"
     },
+    {"id": "wiki_cs", "title": "Citrate synthase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Citrate_synthase"},
     {"id": "wiki_etc", "title": "Electron transport chain (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Electron_transport_chain"},
+    {
+      "id": "wiki_etfd",
+      "title": "Electron-transferring-flavoprotein dehydrogenase (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Electron-transferring-flavoprotein_dehydrogenase"
+    },
     {"id": "wiki_fas", "title": "Fatty acid synthesis (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Fatty_acid_synthesis"},
+    {"id": "wiki_gde", "title": "Glycogen debranching enzyme (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycogen_debranching_enzyme"},
     {"id": "wiki_glycogenesis", "title": "Glycogenesis (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycogenesis"},
     {"id": "wiki_glycogenolysis", "title": "Glycogenolysis (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycogenolysis"},
     {"id": "wiki_glycolysis", "title": "Glycolysis (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycolysis"},
@@ -152,6 +171,7 @@
     {"id": "wiki_gp", "title": "Glycogen phosphorylase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycogen_phosphorylase"},
     {"id": "wiki_gs", "title": "Glycogen synthase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Glycogen_synthase"},
     {"id": "wiki_hk", "title": "Hexokinase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hexokinase"},
+    {"id": "wiki_hmgcs2", "title": "HMGCS2 (Wikipedia)", "url": "https://en.wikipedia.org/wiki/HMGCS2"},
     {
       "id": "wiki_hmgs",
       "title": "Hydroxymethylglutaryl-CoA synthase (Wikipedia)",
@@ -162,8 +182,12 @@
     {"id": "wiki_oxphos", "title": "Oxidative phosphorylation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Oxidative_phosphorylation"},
     {"id": "wiki_pc", "title": "Pyruvate carboxylase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Pyruvate_carboxylase"},
     {"id": "wiki_pfk", "title": "Phosphofructokinase 1 (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Phosphofructokinase_1"},
+    {"id": "wiki_pgk", "title": "Phosphorylase kinase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Phosphorylase_kinase"},
     {"id": "wiki_ppp", "title": "Pentose phosphate pathway (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Pentose_phosphate_pathway"},
+    {"id": "wiki_prometa", "title": "Prometaphase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Prometaphase"},
+    {"id": "wiki_scot", "title": "3-oxoacid CoA-transferase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/3-oxoacid_CoA-transferase"},
     {"id": "wiki_tca", "title": "Citric acid cycle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Citric_acid_cycle"},
+    {"id": "wiki_transk", "title": "Transketolase (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Transketolase"},
     {"id": "wiki_urea", "title": "Urea cycle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Urea_cycle"}
   ],
   "pathways": [
@@ -230,10 +254,10 @@
           "uses": ["ATP"],
           "makes": [],
           "location": "cytosol",
-          "activators": ["AMP", "fructose 2,6-bisphosphate"],
+          "activators": ["AMP", "ADP", "fructose 2,6-bisphosphate"],
           "inhibitors": ["ATP", "citrate", "low pH"],
           "note": "This is the main control point of glycolysis.",
-          "sources": ["os_29_5_o", "os_7_7_b", "lt_gly", "wiki_pfk"]
+          "sources": ["os_29_5_o", "os_7_7_b", "lt_gly", "wiki_pfk", "os_7_2_b"]
         },
         {
           "id": "path.glycolysis.aldolase",
@@ -424,6 +448,7 @@
           "location": "mitochondrial matrix",
           "activators": [],
           "inhibitors": [],
+          "note": "This is the same NADH as in the overall reaction, so count it once.",
           "sources": ["os_29_6_o"]
         }
       ]
@@ -446,8 +471,8 @@
           "makes": ["coenzyme A"],
           "location": "mitochondrial matrix",
           "activators": [],
-          "inhibitors": [],
-          "sources": ["os_29_7_o", "wiki_tca"]
+          "inhibitors": ["citrate", "succinyl-CoA", "NADH", "ATP"],
+          "sources": ["os_29_7_o", "wiki_tca", "wiki_cs"]
         },
         {
           "id": "path.citric_acid_cycle.aconitase",
@@ -635,7 +660,8 @@
           "location": "inner mitochondrial membrane",
           "activators": [],
           "inhibitors": [],
-          "sources": ["os_7_4_b"]
+          "note": "This FADH₂ stays bound to complex II and gets its electrons from succinate. Electrons from beta-oxidation reach coenzyme Q through other proteins.",
+          "sources": ["os_7_4_b", "wiki_etfd"]
         },
         {
           "id": "path.electron_transport.coenzyme_q",
@@ -773,7 +799,7 @@
           "location": "cytosol (partly in the mitochondrion)",
           "activators": ["cortisol", "glucagon"],
           "inhibitors": ["insulin"],
-          "note": "These hormones change how much of the enzyme is made.",
+          "note": "Oxaloacetate can’t cross the inner mitochondrial membrane. It leaves as malate and is turned back in the cytosol, unless PEPCK in the mitochondrion uses it first. These hormones change how much of the enzyme is made.",
           "sources": ["os_29_8_o", "lt_gng", "wiki_gng", "lt_gngreg"]
         },
         {
@@ -789,6 +815,7 @@
           "location": "cytosol",
           "activators": [],
           "inhibitors": [],
+          "note": "Each glucose needs two phosphoenolpyruvate here, with 2 ATP and 2 NADH.",
           "sources": ["os_29_8_o", "lt_gng"]
         },
         {
@@ -806,10 +833,10 @@
           "uses": ["water"],
           "makes": ["inorganic phosphate"],
           "location": "cytosol",
-          "activators": [],
+          "activators": ["citrate"],
           "inhibitors": ["fructose 2,6-bisphosphate", "AMP"],
-          "note": "The same two signals switch phosphofructokinase-1 on, so both enzymes don’t run at once.",
-          "sources": ["os_29_8_o", "lt_gng"]
+          "note": "The same two inhibitors switch phosphofructokinase-1 on, so less ATP is wasted on running both ways at once.",
+          "sources": ["os_29_8_o", "lt_gng", "wiki_gng"]
         },
         {
           "id": "path.gluconeogenesis.isomerase",
@@ -848,7 +875,7 @@
       "id": "path.glycogen_synthesis",
       "topic": "metabolic_regulation",
       "name": "Glycogen synthesis",
-      "summary": "Liver and muscle store glucose when there is plenty. Each glucose added costs one UTP.",
+      "summary": "Liver and muscle store glucose when there is plenty. Each glucose 6-phosphate added costs one UTP. Starting from free glucose costs one ATP more.",
       "steps": [
         {
           "id": "path.glycogen_synthesis.phosphoglucomutase",
@@ -901,9 +928,9 @@
           "makes": ["UDP"],
           "location": "cytosol",
           "activators": ["insulin", "glucose 6-phosphate"],
-          "inhibitors": ["glucagon", "epinephrine"],
-          "note": "It is on without a phosphate and off with one.",
-          "sources": ["lt_glycogen", "wiki_glycogenesis", "wiki_gs", "lt_gng"]
+          "inhibitors": ["glucagon (liver)", "epinephrine"],
+          "note": "Losing its phosphate makes it more active. Glucose 6-phosphate can activate it even with the phosphate on. A new chain needs a short primer, which glycogenin makes.",
+          "sources": ["lt_glycogen", "wiki_glycogenesis", "wiki_gs", "lt_gng", "lt_glygen"]
         },
         {
           "id": "path.glycogen_synthesis.branching",
@@ -913,7 +940,14 @@
           "products": ["branched glycogen"],
           "enzyme": {
             "name": "glycogen branching enzyme",
-            "accepted": ["glycogen branching enzyme", "branching enzyme", "amylo-1,4-1,6-transglycosylase"],
+            "accepted": [
+              "glycogen branching enzyme",
+              "branching enzyme",
+              "amylo-1,4-1,6-transglycosylase",
+              "1,4-α-glucan branching enzyme",
+              "amylo-α(1,4) to α(1,6) transglycosylase",
+              "GBE1"
+            ],
             "asked": true
           },
           "reversible": null,
@@ -944,14 +978,14 @@
           "makes": [],
           "location": "cytosol",
           "activators": ["glucagon (liver)", "epinephrine", "AMP (muscle)", "Ca²⁺ (muscle)"],
-          "inhibitors": ["insulin", "ATP"],
-          "note": "It is on with a phosphate and off without one, the opposite of glycogen synthase.",
-          "sources": ["wiki_gp", "lt_gng", "wiki_glycogenolysis", "wiki_glycogenesis", "lt_glylys"]
+          "inhibitors": ["insulin", "ATP (muscle)", "glucose 6-phosphate (muscle)", "glucose (liver)"],
+          "note": "Phosphorylase kinase switches it on by adding a phosphate. In muscle, Ca²⁺ works through that kinase, and AMP can activate the enzyme without the phosphate.",
+          "sources": ["wiki_gp", "lt_gng", "wiki_glycogenolysis", "wiki_glycogenesis", "wiki_pgk", "lt_glylys"]
         },
         {
           "id": "path.glycogen_breakdown.debranching",
           "place": 2,
-          "event": "The branch point is moved and cut.",
+          "event": "Three sugars move to another chain end. Water then cuts off the last one at the branch.",
           "substrates": ["branch of glycogen"],
           "products": ["free glucose", "unbranched chain"],
           "enzyme": {
@@ -960,12 +994,13 @@
             "asked": true
           },
           "reversible": null,
-          "uses": [],
+          "uses": ["water"],
           "makes": [],
           "location": "cytosol",
           "activators": [],
           "inhibitors": [],
-          "sources": ["wiki_glycogenolysis", "lt_glylys"]
+          "note": "One enzyme does both jobs.",
+          "sources": ["wiki_glycogenolysis", "lt_glylys", "wiki_gde"]
         },
         {
           "id": "path.glycogen_breakdown.phosphoglucomutase",
@@ -985,14 +1020,14 @@
         {
           "id": "path.glycogen_breakdown.glucose_6_phosphatase",
           "place": 3,
-          "event": "In the liver only, the phosphate comes off so the sugar can enter the blood.",
+          "event": "The phosphate comes off, so the sugar can enter the blood. Liver can do this, and muscle can’t.",
           "substrates": ["glucose 6-phosphate"],
           "products": ["glucose"],
           "enzyme": {"name": "glucose-6-phosphatase", "accepted": ["glucose-6-phosphatase"], "asked": false},
           "reversible": false,
           "uses": ["water"],
           "makes": ["inorganic phosphate"],
-          "location": "endoplasmic reticulum (liver)",
+          "location": "endoplasmic reticulum",
           "activators": [],
           "inhibitors": [],
           "sources": ["wiki_glycogenolysis", "lt_gng"]
@@ -1003,7 +1038,7 @@
       "id": "path.pentose_phosphate",
       "topic": "glucose_pathways",
       "name": "Pentose phosphate pathway",
-      "summary": "It makes NADPH for building and for protection against oxidation, and ribose 5-phosphate for nucleotides. It makes no ATP.",
+      "summary": "It makes NADPH for building and for protection against oxidation, and ribose 5-phosphate for nucleotides. The first part is one-way and gives 2 NADPH for each glucose 6-phosphate. The rest can run backward and make ribose 5-phosphate without NADPH. It makes no ATP.",
       "steps": [
         {
           "id": "path.pentose_phosphate.g6pd",
@@ -1078,8 +1113,9 @@
           "products": ["fructose 6-phosphate", "glyceraldehyde 3-phosphate"],
           "enzyme": {
             "name": "transketolase and transaldolase",
-            "accepted": ["transketolase and transaldolase", "transketolase", "transaldolase"],
-            "asked": true
+            "accepted": ["transketolase and transaldolase", "transaldolase and transketolase", "transketolase and transaldolase and transketolase"],
+            "asked": true,
+            "incomplete": ["transketolase", "transaldolase"]
           },
           "reversible": true,
           "uses": [],
@@ -1087,8 +1123,8 @@
           "location": "cytosol",
           "activators": [],
           "inhibitors": [],
-          "note": "Transketolase needs thiamine.",
-          "sources": ["lt_ppp", "wiki_ppp"]
+          "note": "Ribulose 5-phosphate also turns into xylulose 5-phosphate. Two of those and one ribose 5-phosphate give the products here: two fructose 6-phosphate and one glyceraldehyde 3-phosphate. Transketolase moves two carbons and needs thiamine. Transaldolase moves three.",
+          "sources": ["lt_ppp", "wiki_ppp", "wiki_transk"]
         }
       ]
     },
@@ -1096,7 +1132,7 @@
       "id": "path.beta_oxidation",
       "topic": "fat_and_protein_metabolism",
       "name": "Beta-oxidation",
-      "summary": "Each round shortens the chain by two carbons and gives one acetyl-CoA, one FADH₂ and one NADH.",
+      "summary": "For a saturated chain with an even number of carbons, each round gives one FADH₂ and one NADH. It also gives one acetyl-CoA, and the last round gives two. Palmitate, with 16 carbons, takes 7 rounds and gives 8 acetyl-CoA.",
       "steps": [
         {
           "id": "path.beta_oxidation.activation",
@@ -1120,10 +1156,11 @@
           "reversible": null,
           "uses": ["ATP"],
           "makes": ["AMP", "pyrophosphate"],
-          "location": "cytosol",
+          "location": "cytosol, on the outer mitochondrial membrane",
           "activators": [],
           "inhibitors": [],
-          "sources": ["os_24_3_a", "lt_lipo"]
+          "note": "This costs as much as two ATP, because ATP becomes AMP and the pyrophosphate is split too.",
+          "sources": ["os_24_3_a", "lt_lipo", "wiki_acsl"]
         },
         {
           "id": "path.beta_oxidation.cpt1",
@@ -1138,14 +1175,13 @@
               "carnitine palmitoyltransferase 1",
               "carnitine palmitoyl transferase I",
               "carnitine palmitoyl transferase 1",
-              "carnitine palmitoyltransferase",
               "CPT I",
               "CPT1",
               "carnitine acyltransferase I",
-              "carnitine acyltransferase 1",
-              "carnitine acyltransferase"
+              "carnitine acyltransferase 1"
             ],
-            "asked": true
+            "asked": true,
+            "incomplete": ["carnitine palmitoyltransferase", "carnitine palmitoyl transferase", "carnitine acyltransferase", "CPT"]
           },
           "reversible": null,
           "uses": [],
@@ -1153,8 +1189,8 @@
           "location": "outer mitochondrial membrane",
           "activators": [],
           "inhibitors": ["malonyl-CoA"],
-          "note": "Malonyl-CoA is the first product of fat synthesis, so new fat isn’t burned at once.",
-          "sources": ["os_24_3_a", "lt_lipo", "wiki_cpt1"]
+          "note": "Malonyl-CoA is the first product of fat synthesis, so new fat isn’t burned at once. Next, a translocase swaps acylcarnitine for free carnitine across the inner membrane.",
+          "sources": ["os_24_3_a", "lt_lipo", "wiki_cpt1", "wiki_betaox"]
         },
         {
           "id": "path.beta_oxidation.cpt2",
@@ -1254,7 +1290,7 @@
       "id": "path.fatty_acid_synthesis",
       "topic": "fat_and_protein_metabolism",
       "name": "Fatty acid synthesis",
-      "summary": "Each round adds two carbons and uses 2 NADPH, until the chain has 16 carbons (palmitate).",
+      "summary": "Each round adds two carbons and uses 2 NADPH, until the chain has 16 carbons (palmitate). That takes 7 rounds, with 7 ATP and 14 NADPH. Acyl carrier protein holds the chain while it grows.",
       "steps": [
         {
           "id": "path.fatty_acid_synthesis.citrate_export",
@@ -1303,7 +1339,7 @@
           "location": "cytosol",
           "activators": ["citrate", "insulin"],
           "inhibitors": ["fatty acyl-CoA", "glucagon", "epinephrine", "AMP (through AMP-activated kinase)"],
-          "note": "Its product also blocks carnitine palmitoyltransferase I, which stops fat burning.",
+          "note": "Its product also blocks carnitine palmitoyltransferase I, which slows the burning of long-chain fatty acids.",
           "sources": ["os_29_4_o", "lt_fas", "wiki_fas"]
         },
         {
@@ -1324,7 +1360,7 @@
           "activators": [],
           "inhibitors": [],
           "note": "One large enzyme does this step and the next three.",
-          "sources": ["os_29_4_o"]
+          "sources": ["os_29_4_o", "wiki_fas"]
         },
         {
           "id": "path.fatty_acid_synthesis.first_reduction",
@@ -1402,17 +1438,25 @@
           "products": ["HMG-CoA"],
           "enzyme": {
             "name": "HMG-CoA synthase",
-            "accepted": ["HMG-CoA synthase", "3-hydroxy-3-methylglutaryl-CoA synthase", "hydroxymethylglutaryl-CoA synthase", "HMG-CoA synthetase"],
+            "accepted": [
+              "HMG-CoA synthase",
+              "3-hydroxy-3-methylglutaryl-CoA synthase",
+              "hydroxymethylglutaryl-CoA synthase",
+              "HMG-CoA synthetase",
+              "mitochondrial HMG-CoA synthase",
+              "HMG-CoA synthase 2",
+              "HMGCS2"
+            ],
             "asked": true
           },
           "reversible": null,
-          "uses": [],
+          "uses": ["water"],
           "makes": ["coenzyme A"],
           "location": "mitochondrial matrix of the liver",
           "activators": [],
           "inhibitors": [],
           "note": "Cholesterol synthesis makes the same product in the cytosol, where HMG-CoA reductase acts next.",
-          "sources": ["lt_lipo", "wiki_hmgs", "os_24_3_a"]
+          "sources": ["lt_lipo", "wiki_hmgs", "os_24_3_a", "wiki_hmgcs2"]
         },
         {
           "id": "path.ketone_synthesis.hmg_coa_lyase",
@@ -1478,7 +1522,7 @@
       "id": "path.ketone_use",
       "topic": "fat_and_protein_metabolism",
       "name": "Using ketone bodies",
-      "summary": "Brain, heart and muscle get two acetyl-CoA from each one. The liver makes ketone bodies but can’t use them.",
+      "summary": "Heart, muscle and, in a long fast, the brain get two acetyl-CoA from each acetoacetate or β-hydroxybutyrate. Acetoacetate starts at step 2. Acetone is mostly breathed out. The liver can’t use ketone bodies.",
       "steps": [
         {
           "id": "path.ketone_use.hydroxybutyrate",
@@ -1510,9 +1554,13 @@
               "succinyl-CoA-acetoacetate CoA transferase",
               "β-ketoacyl-CoA transferase",
               "3-ketoacyl-CoA transferase",
-              "CoA transferase"
+              "succinyl-CoA:3-oxoacid CoA-transferase",
+              "succinyl-CoA:acetoacetate CoA-transferase",
+              "3-oxoacid CoA-transferase",
+              "OXCT1"
             ],
-            "asked": true
+            "asked": true,
+            "incomplete": ["CoA transferase"]
           },
           "reversible": null,
           "uses": [],
@@ -1521,7 +1569,7 @@
           "activators": [],
           "inhibitors": [],
           "note": "The liver has no thiophorase, so it can’t burn what it makes.",
-          "sources": ["wiki_ketolysis", "lt_lipo", "os_24_3_a", "lt_ketone"]
+          "sources": ["wiki_ketolysis", "lt_lipo", "os_24_3_a", "lt_ketone", "wiki_scot"]
         },
         {
           "id": "path.ketone_use.thiolase",
@@ -1544,7 +1592,7 @@
       "id": "path.urea_cycle",
       "topic": "fat_and_protein_metabolism",
       "name": "Urea cycle",
-      "summary": "Ammonia and the nitrogen of aspartate become urea in the liver. It costs four high-energy phosphate bonds.",
+      "summary": "Ammonia and the nitrogen of aspartate become urea in the liver. It takes 3 ATP but costs four high-energy phosphate bonds, because one ATP becomes AMP. Citrulline leaves the mitochondrion, and ornithine goes back in.",
       "steps": [
         {
           "id": "path.urea_cycle.cps1",
@@ -1557,16 +1605,15 @@
             "accepted": [
               "carbamoyl phosphate synthetase I",
               "carbamoyl phosphate synthetase 1",
-              "carbamoyl phosphate synthetase",
               "carbamoyl phosphate synthase I",
               "carbamoyl phosphate synthase 1",
-              "carbamoyl phosphate synthase",
               "carbamoylphosphate synthetase I",
               "CPS I",
               "CPS1",
               "CPS-1"
             ],
-            "asked": true
+            "asked": true,
+            "incomplete": ["carbamoyl phosphate synthetase", "carbamoyl phosphate synthase", "CPS"]
           },
           "reversible": null,
           "uses": ["ATP (2)"],
@@ -1725,18 +1772,18 @@
         {
           "id": "path.cell_cycle.prometaphase",
           "place": 5,
-          "event": "Spindle fibers attach to the kinetochores.",
+          "event": "The nuclear envelope breaks down, and spindle fibers attach to the kinetochores.",
           "substrates": [],
           "products": [],
           "enzyme": null,
           "reversible": null,
           "uses": [],
           "makes": [],
-          "location": "nucleus and cytoplasm",
+          "location": "cytoplasm",
           "activators": [],
           "inhibitors": [],
           "note": "This is prometaphase.",
-          "sources": ["os_10_2_b"]
+          "sources": ["os_10_2_b", "wiki_prometa"]
         },
         {
           "id": "path.cell_cycle.metaphase",
@@ -1748,7 +1795,7 @@
           "reversible": null,
           "uses": [],
           "makes": [],
-          "location": "nucleus and cytoplasm",
+          "location": "cytoplasm",
           "activators": [],
           "inhibitors": ["kinetochores not yet attached to the spindle"],
           "note": "This is metaphase. The spindle checkpoint holds the cell here until every chromosome is attached.",
@@ -1764,7 +1811,7 @@
           "reversible": null,
           "uses": [],
           "makes": [],
-          "location": "nucleus and cytoplasm",
+          "location": "cytoplasm",
           "activators": [],
           "inhibitors": [],
           "note": "This is anaphase.",
@@ -1823,8 +1870,8 @@
           "location": "axon membrane",
           "activators": [],
           "inhibitors": [],
-          "note": "This is threshold. Below it, nothing more happens.",
-          "sources": ["os_12_4_a"]
+          "note": "This is threshold. Smaller signals can add up, and a spike starts only if together they reach it.",
+          "sources": ["os_12_4_a", "os_12_5_a"]
         },
         {
           "id": "path.action_potential.depolarization",
@@ -1855,7 +1902,7 @@
           "location": "axon membrane",
           "activators": [],
           "inhibitors": [],
-          "note": "This is repolarization.",
+          "note": "This is repolarization. No new spike can start yet, however strong the stimulus. That is the absolute refractory period.",
           "sources": ["os_12_4_a"]
         },
         {
@@ -1887,7 +1934,7 @@
           "location": "axon membrane",
           "activators": [],
           "inhibitors": [],
-          "note": "Leak channels and the Na⁺/K⁺ pump keep the ion differences in place.",
+          "note": "The Na⁺/K⁺ pump keeps the ion differences in place. K⁺ leak channels set most of the resting voltage.",
           "sources": ["os_12_4_a"]
         }
       ]

@@ -39,7 +39,7 @@ BASE = {
     # Only ever a difference here, so it is the same size as a kelvin.
     "°C": (1, (0, 0, 0, 0, 1, 0)), "dB": (1, (0,) * 6),
 }
-PREFIX = {"k": 1e3, "c": 1e-2, "m": 1e-3, "μ": 1e-6}
+PREFIX = {"k": 1e3, "c": 1e-2, "m": 1e-3, "μ": 1e-6, "n": 1e-9, "p": 1e-12}
 RAISED = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
 
 
@@ -123,6 +123,7 @@ TRUE = {  # CODATA, or worked out from it.
     "g": 9.80665, "k": 8.9875518e9, "c0": 2.99792458e8, "R_atm": 8.314462618, "F_c": 96485.332, "I0": 1e-12, "h_p": 6.62607015e-34,
     "v_air": 343.0, "S25": 8.314462618 * 298.15 * math.log(10) / 96485.332, "S37": 8.314462618 * 310.15 * math.log(10) / 96485.332,
     "RT25": 8.314462618 * 298.15 * math.log(10), "ln2": math.log(2),
+    "pi8": math.pi / 8, "eps0": 8.8541878e-12, "Kw": 1.008e-14,
 }
 # Each gives the two sides that have to be equal. `v` has the variables and constants by ID, in SI.
 M = lambda v, name: v[name] / v["_M"]  # a concentration over 1 mol/L
@@ -153,6 +154,10 @@ LAWS = {
     "continuity": lambda v: (v["A1"] * v["v1"] - v["A2"] * v["v2"], 0 * v["A1"] * v["v1"]),
     # Energy of each cubic meter is the same before and after.
     "bernoulli_level": lambda v: (v["dP"] + v["rho"] * v["v1"] * v["v1"] / 2, v["rho"] * v["v2"] * v["v2"] / 2),
+    # The pressure lost is what the speed and the height gained.
+    "bernoulli": lambda v: (v["P1"] - v["P2"], v["rho"] * ((v["v2"] - v["v1"]) * (v["v2"] + v["v1"]) / 2 + v["g"] * (v["h2"] - v["h1"]))),
+    # Like Ohm's law, with the tube's resistance to flow.
+    "poiseuille": lambda v: (v["dP"] / v["Q"], v["L"] * v["eta"] / (v["pi8"] * (v["r"] * v["r"]) * (v["r"] * v["r"]))),
     "pascal": lambda v: (v["F1"] * v["A2"], v["F2"] * v["A1"]),
     "poiseuille_radius": lambda v: (v["Q2"] / v["Q1"], v["x"] * v["x"] * v["x"] * v["x"]),
     "ideal_gas": lambda v: (v["P"] * v["Vg"] / v["T"], v["n"] * v["R_atm"]),
@@ -160,6 +165,8 @@ LAWS = {
     "dalton": lambda v: (v["Pa"] / v["P"], v["X"]),
     "coulomb": lambda v: (v["F"] * v["r"] * v["r"], v["k"] * v["q1"] * v["q2"]),
     "field_force": lambda v: (v["F"] / v["q"], v["E"]),
+    "point_charge_field": lambda v: (v["E"] * v["r"] * v["r"], v["k"] * v["q"]),
+    "point_charge_potential": lambda v: (v["V"] * v["r"], v["k"] * v["q"]),
     "voltage_work": lambda v: (v["U"] / v["q"], v["dV"]),
     "ohm": lambda v: (v["V"] / v["I"], v["R"]),
     "electric_power": lambda v: (v["P"] / v["V"], v["I"]),
@@ -169,6 +176,11 @@ LAWS = {
     # The same voltage across both, so the products match.
     "resistors_parallel": lambda v: (v["Rp"] * (v["R1"] + v["R2"]), v["R1"] * v["R2"]),
     "capacitance": lambda v: (v["Q"] / v["Cap"], v["V"]),
+    "parallel_plates": lambda v: (v["Cap"] * v["d"], v["eps0"] * v["A"]),
+    # The same voltage: the charges for one volt add up.
+    "capacitors_parallel": lambda v: (v["Cp"] - v["C2"], v["C1"]),
+    # The same charge: for one unit of it, the voltages add up.
+    "capacitors_series": lambda v: (v["Cs"] * (v["C1"] + v["C2"]), v["C1"] * v["C2"]),
     # The charge moved through the average voltage.
     "capacitor_energy": lambda v: (v["U"], (v["Cap"] * v["V"]) * (v["V"] / 2)),
     "magnetic_force": lambda v: (v["F"] / (v["q"] * v["v"]), v["B"] * v["s"]),
@@ -193,14 +205,17 @@ LAWS = {
     "solubility_product": lambda v: (v["Ksp"], M(v, "s") * M(v, "s")),
     "osmotic_pressure": lambda v: (v["Pi"] / v["T"], v["i"] * v["M"] * v["R_atm"]),
     "ph": lambda v: (M(v, "H"), 10 ** (-v["pH"])),
+    "water_ions": lambda v: (M(v, "H") * M(v, "OH"), v["Kw"]),
     "weak_acid": lambda v: (M(v, "H") * M(v, "H"), v["Ka"] * M(v, "C")),
     "henderson_hasselbalch": lambda v: (v["A"] / v["HA"], 10 ** (v["pH"] - v["pKa"])),
     "titration": lambda v: (v["Ma"] * v["Va"], v["Mb"] * v["Vb"]),
     "heat_capacity": lambda v: (v["Q"] / v["dT"], v["m"] * v["c"]),
+    "latent_heat": lambda v: (v["Q"] / v["m"], v["L"]),
     "first_law": lambda v: (v["U"] + v["W"], v["Q"]),
     "pv_work": lambda v: (v["W"] / v["dV"], v["P"]),
     "gibbs": lambda v: (v["H"] - v["G"], v["T"] * v["S"]),
     "free_energy_k": lambda v: (-v["G"] / v["RT25"], lg(v["K"])),
+    "free_energy_q": lambda v: ((v["G"] - v["G0"]) / v["RT25"], lg(v["Q"])),
     "rate_law": lambda v: (v["r"] / (v["B"] * v["B"]), v["k"] * v["A"]),
     "first_order_half_life": lambda v: (v["th"] * v["k"], v["ln2"]),
     # The share of enzyme that holds substrate.
@@ -218,6 +233,7 @@ BOUNDS = {
     "mV": (-150, 150), "W/m²": (1e-12, 10), "dB": (0, 140), "M⁻¹·cm⁻¹": (100, 1e5), "μM": (1, 1000), "D": (-25, 25), "mg": (0.1, 1000), "days": (1, 100),
     "M": (1e-13, 20), "mL": (1, 1000), "g": (1, 2000), "J/(g·°C)": (0.1, 4.2), "°C": (1, 100), "kPa": (10, 1000), "J/(mol·K)": (-400, 400), "M/s": (1e-7, 100),
     "M⁻²·s⁻¹": (0.01, 100), "s⁻¹": (1e-4, 10), "μM/s": (0.5, 1000),
+    "mL/s": (1e-3, 10), "mm": (0.05, 10), "Pa·s": (5e-4, 0.01), "pF": (1, 1e5), "nC": (0.1, 100), "kJ": (0.1, 5000), "J/g": (100, 3000),
 }
 PLAIN = {
     "s": (0.05, 1), "c": (0.05, 1), "s1": (0.05, 0.99), "s2": (0.05, 0.99), "mu": (0.01, 1), "X": (0.01, 0.99), "x": (0.25, 4), "n": (1, 4), "n1": (1, 2.5), "n2": (1, 2.5),

@@ -17,6 +17,10 @@ public struct PathwayDeck: Sendable {
         public let name: String
         /// Every name that counts as right, `name` first.
         public let accepted: [String]
+        /// True, but not the whole answer: one of two enzymes, or a name without the number that sets it apart.
+        public let incomplete: [String]
+        /// Two enzymes that work together, in either order.
+        var isPair: Bool { name.contains(" and ") }
     }
 
     public struct Step: Identifiable, Hashable, Sendable {
@@ -96,6 +100,8 @@ public struct PathwayDeck: Sendable {
         case right(spelling: String?)
         /// `named` is the other enzyme the text stands for, if the deck has it.
         case wrong(named: String?)
+        /// True, but not the whole answer, as for a functional group. Ask for the rest and record nothing.
+        case incomplete
         /// Too vague or too close to another term, such as "dehydrogenase" alone. Ask again and record nothing.
         case unclear
     }
@@ -108,6 +114,8 @@ public struct PathwayDeck: Sendable {
     public let questions: [Question]
     private let pathwaysByID: [String: Pathway]
     private let items: [String: TypedItem]
+    /// Names that are true but not enough, by question.
+    private let incomplete: [String: TypedItem]
     /// Every enzyme, by its shown name.
     private let enzymes: [TypedItem]
     /// The shown name for each accepted one, to find an exact name without reading every enzyme.
@@ -135,12 +143,14 @@ public struct PathwayDeck: Sendable {
         }
         (self.pathways, self.questions) = (pathways, questions)
         pathwaysByID = Dictionary(uniqueKeysWithValues: pathways.map { ($0.id, $0) })
-        func item(_ id: String, _ enzyme: Enzyme) throws -> TypedItem {
-            try TypedItem(id: id, cardID: id, skill: "enzyme", format: "typed", acceptedAnswers: enzyme.accepted.map(Self.plain))
+        func item(_ id: String, _ names: [String]) throws -> TypedItem {
+            try TypedItem(id: id, cardID: id, skill: "enzyme", format: "typed", acceptedAnswers: names.map(Self.plain))
         }
-        items = try Dictionary(uniqueKeysWithValues: questions.filter { $0.form == .enzyme }.map { ($0.id, try item($0.id, $0.step.enzyme!)) })
+        let asked = questions.filter { $0.form == .enzyme }
+        items = try Dictionary(uniqueKeysWithValues: asked.map { ($0.id, try item($0.id, $0.step.enzyme!.accepted)) })
+        incomplete = try Dictionary(uniqueKeysWithValues: asked.filter { !$0.step.enzyme!.incomplete.isEmpty }.map { ($0.id, try item($0.id, $0.step.enzyme!.incomplete)) })
         let named = Dictionary(steps.compactMap(\.enzyme).map { ($0.name, $0) }) { $0.accepted.count >= $1.accepted.count ? $0 : $1 }
-        enzymes = try named.sorted { $0.key < $1.key }.map { try item($0.key, $0.value) }
+        enzymes = try named.sorted { $0.key < $1.key }.map { try item($0.key, $0.value.accepted) }
         shownNames = Dictionary(enzymes.map { ($0.acceptedAnswers[0], $0.id) } + enzymes.flatMap { enzyme in enzyme.acceptedAnswers.map { ($0, enzyme.id) } }) { first, _ in first }
         let names = enzymes.flatMap(\.acceptedAnswers)
         answers = TypedAnswers(terms: names + steps.flatMap { $0.substrates + $0.products }.map(Self.plain) + Self.classes)
@@ -179,14 +189,15 @@ public struct PathwayDeck: Sendable {
     /// Small spelling mistakes are fine, but never another enzyme. `nil` if the question does not ask for one.
     public func read(_ text: String, for question: Question) -> EnzymeReading? {
         guard let item = items[question.id], let enzyme = question.step.enzyme else { return nil }
-        let text = Self.plain(Self.withoutArticle(text))
+        let text = Self.plain(Self.withoutArticle(text)), own = enzyme.isPair ? Self.pair(text) : text
         guard !text.isEmpty, !vague.contains(text) else { return .unclear }
-        switch answers.read(text, for: item) {
+        switch answers.read(own, for: item) {
         case .right(let spelling):
             // The name as the deck writes it, with its Greek letters.
             return .right(spelling: spelling.flatMap { spelling in enzyme.accepted.first { Self.plain($0) == spelling } })
         case .unclear: return .unclear
         case .wrong:
+            if let part = incomplete[question.id], case .right = answers.read(own, for: part) { return .incomplete }
             if let name = shownNames[text] { return .wrong(named: name) }
             let typed = TypedAnswers.Typed(text)
             return .wrong(named: enzymes.first { if case .right = answers.reader(for: $0)(typed) { $0.id != enzyme.name } else { false } }?.id)
@@ -202,6 +213,11 @@ public struct PathwayDeck: Sendable {
     private static func withoutArticle(_ text: String) -> String {
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         return ["the ", "a ", "an "].first(where: text.hasPrefix).map { String(text.dropFirst($0.count)) } ?? text
+    }
+
+    /// "Transaldolase, transketolase" and "transaldolase/transketolase" as "transaldolase and transketolase".
+    private static func pair(_ text: String) -> String {
+        text.split { !$0.isLetter }.filter { !["and", "then", "plus", "both", "with"].contains($0) }.joined(separator: " and ")
     }
 
     /// One way to write what a keyboard makes hard: "α" is "alpha", "coenzyme A" is "CoA" and "acetyl CoA" is "acetyl-CoA".
@@ -225,6 +241,7 @@ private struct PathwayFile: Decodable {
     struct Enzyme: Decodable {
         let name: String
         let accepted: [String]
+        let incomplete: [String]?
         let asked: Bool
     }
     struct Step: Decodable {
@@ -254,11 +271,12 @@ private struct PathwayFile: Decodable {
                 guard !sources.isEmpty, sources.count == step.sources.count else { throw error }
                 if let enzyme = step.enzyme {
                     // The reaction is the question.
-                    guard enzyme.accepted.first == enzyme.name, !enzyme.accepted.contains(where: isBlank), !enzyme.asked || !step.substrates.isEmpty else { throw error }
+                    guard enzyme.accepted.first == enzyme.name, !(enzyme.accepted + (enzyme.incomplete ?? [])).contains(where: isBlank),
+                          Set(enzyme.accepted).isDisjoint(with: enzyme.incomplete ?? []), !enzyme.asked || !step.substrates.isEmpty else { throw error }
                 }
                 return PathwayDeck.Step(
                     id: step.id, place: step.place, event: step.event, substrates: step.substrates, products: step.products,
-                    enzyme: step.enzyme.map { .init(name: $0.name, accepted: $0.accepted) }, isReversible: step.reversible, uses: step.uses, makes: step.makes,
+                    enzyme: step.enzyme.map { .init(name: $0.name, accepted: $0.accepted, incomplete: $0.incomplete ?? []) }, isReversible: step.reversible, uses: step.uses, makes: step.makes,
                     location: step.location, activators: step.activators, inhibitors: step.inhibitors, note: step.note, sources: sources, asksForEnzyme: step.enzyme?.asked ?? false)
             }
             return PathwayDeck.Pathway(id: id, topicID: topic, name: name, summary: summary, steps: steps)
