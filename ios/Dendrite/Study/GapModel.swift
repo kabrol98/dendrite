@@ -74,7 +74,9 @@ final class GapModel {
 
     private func resume(_ place: GapSession.Place?) {
         // One without anything to go over can only come from an edited backup, unless it is past that.
-        if let place, !place.material.missed.isEmpty || place.step == .questions || place.step == .lesson, place.work.count == place.ideas.count, place.step != .end {
+        if var place, !place.material.missed.isEmpty || place.step == .questions || place.step == .lesson, place.work.count == place.ideas.count, place.step != .end {
+            // With the tutor it waits: the conversation was about the old words, and `maySend` starts over before anything more is sent.
+            if place.step == .review { place.material = updatingDrills(place.material) }
             open = GapSession(place, study: study, practice: practice, service: service, gaps: self)
             session = open
         }
@@ -170,6 +172,10 @@ final class GapModel {
         guard let standing = standing(topicID) else { return nil }
         let items = MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas), missed = items.inOrder(items.missed(standing))
         return missed.isEmpty ? nil : GapMaterial(topicID: topicID, topic: standing.topic.name, missed: missed, examReasons: standing.examReasons.map(\.title), lesson: guided.lesson(on: topicID).map(GapMaterial.Lesson.init))
+    }
+
+    func updatingDrills(_ material: GapMaterial) -> GapMaterial {
+        MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas).updatingDrills(material)
     }
 
     /// What is left of something she agreed to share. `nil` if her record can't be read, and then nothing may be sent.

@@ -235,6 +235,9 @@ extension ExamPlanModel {
         "This deletes the saved exams and goals\(mistakes.hasNewDraft ? ", and any missed question you started" : "")\(scores.hasNewDraft ? ", and any scores you started entering" : ""). Your study history, logged mistakes and scores stay."
     }
 
+    /// What to call entering scores that she has started and not saved.
+    func unfinishedScores(_ exam: PracticeExam) -> String? { scores.draft(exam.id) == nil ? nil : "Finish your scores from \(exam.name)" }
+
     /// The latest exam taken, if it has no scores yet.
     var examToScore: PracticeExam? { exams.last { $0.day <= today }.flatMap { canEnterScores($0) && scores.result($0.id) == nil ? $0 : nil } }
 }

@@ -18,7 +18,7 @@ enum Destination: String, CaseIterable, Identifiable {
 /// Which screen and sheet are showing. Opening a screen remembers the one before it, so Back always returns there.
 @MainActor @Observable
 final class Navigation {
-    enum Sheet: Hashable, Identifiable { case log, profile, exams, addExams, share, whatsNew, shortcuts, examLog(String), examScores(String), question(AnsweredQuestion); var id: Self { self } }
+    enum Sheet: Hashable, Identifiable { case log, profile, exams, addExams, share, whatsNew, shortcuts, examLog(String), logMistake(String), examScores(String), question(AnsweredQuestion); var id: Self { self } }
 
     /// A screen opened from a tab's first page.
     enum Screen: Hashable {
@@ -105,6 +105,10 @@ final class Navigation {
     func openTopic(_ id: String, _ exercise: RecallExercise? = nil) { open(.topic(id, exercise), in: .recall) }
     func open(_ lesson: Lesson) { open(.lesson(lesson), in: .tutor) }
     func open(_ lesson: GuidedLesson) { open(.guidedLesson(lesson.id), in: .tutor) }
+    /// From Today: the list, or the form when there is nothing to list yet.
+    func openLog(_ exam: PracticeExam, in mistakes: MistakeLogModel) {
+        sheet = mistakes.isUnreadable || mistakes.count(exam.id) > 0 ? .examLog(exam.id) : .logMistake(exam.id)
+    }
     func openReview() { open(.review, in: .recall) }
 
     /// The topic's session, over its page so that ending it leads there.

@@ -76,7 +76,8 @@ public struct WeekDay: Codable, Hashable, Identifiable, Sendable {
     /// The practice exam behind `rest`.
     public let exam: String?
     /// What the daily review and the questions that are due again are expected to take.
-    public let reviewSeconds, questions: Int
+    public let reviewSeconds: Int
+    public internal(set) var questions: Int
     /// How many passages have to be read again for those questions. `nil` in a plan from before there were any.
     public var passages: Int?
     /// Otherwise they are there only if she has time. Nothing that takes time is planned beside them then.

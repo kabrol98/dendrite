@@ -149,6 +149,19 @@ private struct MistakeRow: View {
     }
 }
 
+/// The form by itself, for an exam with nothing logged yet. Done leads back to where it was opened.
+struct LogMistakeSheet: View {
+    let plan: ExamPlanModel
+    @State private var editor: MistakeEditor
+
+    init(plan: ExamPlanModel, examID: String) {
+        self.plan = plan
+        _editor = State(initialValue: MistakeEditor(plan.mistakes, examID: examID, exam: plan.exam(examID)))
+    }
+
+    var body: some View { MistakeSheet(editor: editor, canDelete: plan.canDeleteMistakes) }
+}
+
 /// Logs one question after another, or changes one.
 private struct MistakeSheet: View {
     @Bindable var editor: MistakeEditor

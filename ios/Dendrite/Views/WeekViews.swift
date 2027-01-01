@@ -180,7 +180,7 @@ struct WeekPage: View {
             } else if let days = week.plan?.days, let today = days.first {
                 Columns(ratio: 1.1) {
                     VStack(spacing: 22) { card(today); CheckUpCard(week: week) }
-                } trailing: { later(days.dropFirst()) }
+                } trailing: { later(week.laterDays) }
             } else {
                 Text("Working out your week…").foregroundStyle(Color.quiet).card()
             }
@@ -252,20 +252,20 @@ struct WeekPage: View {
         }
     }
 
-    private func later(_ days: ArraySlice<WeekDay>) -> some View {
+    private func later(_ days: [WeekDay]) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Next days").font(.display(25)).accessibilityAddTraits(.isHeader)
                 Text("This can change each morning with what you practice.").font(.subheadline).foregroundStyle(Color.quiet)
             }
-            ForEach(Array(days)) { day in
+            ForEach(days) { day in
                 let name = Text(day.day?.withWeekday ?? day.id).font(.body.weight(.semibold))
                 if day.items.isEmpty, day.rest == nil {
                     Text("\(name)  \(Text(WeekModel.summary(day)).font(.subheadline).foregroundStyle(Color.quiet))")
                 } else {
                     VStack(alignment: .leading, spacing: 2) {
                         name.accessibilityAddTraits(.isHeader)
-                        if let text = load(day) { Text(text).font(.subheadline).foregroundStyle(Color.quiet) }
+                        if let text = WeekModel.load(day) { Text(text).font(.subheadline).foregroundStyle(Color.quiet) }
                         if day.items.isEmpty { Text(week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 6) }
                         RowStack(items: week.rows(day.items, isToday: false, on: day.day)) { row in WeekItemRow(week: week, row: row) }
                     }
@@ -279,11 +279,6 @@ struct WeekPage: View {
         .accessibilityElement(children: .contain)
     }
 
-    private func load(_ day: WeekDay) -> String? {
-        let parts = [day.reviewSeconds > 0 ? "Daily review, \(WeekModel.minutes(day.reviewSeconds).lowercasedFirst)" : nil,
-                     day.questions > 0 ? "\(day.questions) \(day.questions == 1 ? "question" : "questions") due again" : nil].compactMap { $0 }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
-    }
 }
 
 /// Optional, and there whether or not the week suggests one.

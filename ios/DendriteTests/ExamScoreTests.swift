@@ -84,6 +84,19 @@ import UIKit
         #expect(plan.canEnterScores(plan.exams[0]) && plan.examToScore?.name == "Ahead")
     }
 
+    @Test func scoresSheStartedAreNamedUntilTheyAreSavedOrDiscarded() throws {
+        let plan = try plan(), id = try add(plan, "Trial", "2026-12-30"), exam = try #require(plan.exam(id))
+        #expect(plan.unfinishedScores(exam) == nil)
+        try #require(ScoreEditor(plan, examID: id)).draft[.chemPhys] = "12"
+        let reopened = try self.plan()
+        #expect(reopened.examToScore == exam && reopened.unfinishedScores(exam) == "Finish your scores from Trial")
+        #expect(try #require(ScoreEditor(reopened, examID: id)).discard())
+        #expect(reopened.unfinishedScores(exam) == nil)
+        let editor = try #require(ScoreEditor(reopened, examID: id))
+        editor.draft[.chemPhys] = "124"
+        #expect(reopened.unfinishedScores(exam) != nil && editor.save() && reopened.unfinishedScores(exam) == nil)
+    }
+
     @Test func anUnfinishedEntryOutlastsTheAppAndGoesWhenDiscarded() throws {
         let plan = try plan(), id = try add(plan, "Trial", "2026-12-30")
         try #require(ScoreEditor(plan, examID: id)).draft[.chemPhys] = "12"

@@ -116,7 +116,7 @@ final class GapSession {
     struct Place: Codable, Equatable {
         /// Her new answers are stored under this ID.
         let id: String
-        let material: GapMaterial
+        var material: GapMaterial
         /// Questions right and answered when it started.
         let rightBefore, answeredBefore: Int
         let started: String
@@ -567,7 +567,8 @@ final class GapSession {
         guard place.step == .mixUp || place.step == .fix, markSeen(in: .review, item: 0) else { return }
         stop()
         (trouble, draft, sideDraft) = (nil, "", "")
-        change { ($0.way, $0.step, $0.item, $0.pending, $0.sharing) = (.alone, .review, 0, nil, nil) }
+        let material = gaps?.updatingDrills(material) ?? material
+        change { ($0.material, $0.way, $0.step, $0.item, $0.pending, $0.sharing) = (material, .alone, .review, 0, nil, nil) }
     }
 
     func nextItem() {

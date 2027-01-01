@@ -131,7 +131,7 @@ public struct WeekSource: Sendable {
         (planner.topics, planner.skipped) = (topics, skipped)
         planner.open = open
         planner.reviewSeconds = schedule.expectedSeconds(offer, reviewDays, at: now, mcat: mcat, practiceExams: exams.map(\.day), days: WeekPlanner.length, resting: resting)
-        let asked = Dictionary(grouping: reviews) { review in (review.daysAway...).first { !resting.contains($0) }! }, due = (0..<WeekPlanner.length).map { asked[$0] ?? [] }
+        let due = reviews.byDay(WeekPlanner.length, resting: resting)
         (planner.questions, planner.passages) = (due.map(\.count), due.map(\.passages))
         // One taken today stays in today's plan, as done.
         let isRecent = bank.record.sessions.contains { $0.isCheckUp && ($0.ended == nil || !bank.report(on: $0).items.isEmpty) && (1..<WeekPlanner.daysBetweenCheckUps).contains(now.days(since: $0.started)) }
@@ -270,7 +270,24 @@ extension CardSchedule {
     }
 }
 
+extension WeekPlan {
+    /// The days after today as they look now. What is planned stays, but the questions due again count today's answers.
+    public func laterDays(asking reviews: [QuestionBank.Review]) -> [WeekDay] {
+        let due = reviews.byDay(days.count, resting: Set(days.indices.filter { days[$0].rest != nil }))
+        return zip(days, due).dropFirst().map { day, due in
+            var day = day
+            (day.questions, day.passages) = (due.count, due.passages)
+            return day
+        }
+    }
+}
+
 extension [QuestionBank.Review] {
+    /// On the day each comes back, or the first one after it that isn't kept free.
+    func byDay(_ length: Int, resting: Set<Int>) -> [[QuestionBank.Review]] {
+        let days = Dictionary(grouping: self) { review in (review.daysAway...).first { !resting.contains($0) }! }
+        return (0..<length).map { days[$0] ?? [] }
+    }
     /// How many passages these need, each read once.
     public var passages: Int { Set(compactMap(\.question.passageID)).count }
 }

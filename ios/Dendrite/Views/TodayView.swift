@@ -31,7 +31,7 @@ struct TodayView: View {
             WhatsNewCard()
             if study.asksForExamDay { ExamDayPrompt(study: study) }
             hero(step)
-            if let scorePrompt, let exam = scorePrompt.exam { ScoreOffer(prompt: scorePrompt, exam: exam) }
+            if let scorePrompt, let exam = scorePrompt.exam { ScoreOffer(prompt: scorePrompt, plan: exams, exam: exam) }
             // One tap away whatever is suggested above it.
             if step != .review { DailyReviewCard(plan: plan, review: review) }
             WeekCard(week: week, gaps: gaps)
@@ -172,7 +172,7 @@ struct TodayView: View {
         case .open(let work): follow(work)
         case .timedSection: navigation.openTimed()
         case .resumeSession: navigation.openPractice()
-        case .logExam(let exam): navigation.sheet = .examLog(exam.id)
+        case .logExam(let exam): navigation.openLog(exam, in: exams.mistakes)
         case .reviewDue:
             sessions.startReview()
             navigation.openPractice()
@@ -225,7 +225,7 @@ struct TodayView: View {
         // No other session can start until the open one is finished.
         let isOpen = step == .timedSection || sessions.session.map { $0.ended == nil } == true
         // Unfinished work goes ahead of it.
-        if let exam = examLog.exam, step != .logExam(exam) { rows.append(Row(title: "Log what you missed", detail: exam.name, icon: "square.and.pencil", color: .apricot) { navigation.sheet = .examLog(exam.id) }) }
+        if let exam = examLog.exam, step != .logExam(exam) { rows.append(Row(title: "Log what you missed", detail: exam.name, icon: "square.and.pencil", color: .apricot) { navigation.openLog(exam, in: exams.mistakes) }) }
         if !isOpen, due > 0, step != .reviewDue(due) {
             rows.append(Row(title: "Review questions", detail: "\(due) due · Works offline", icon: "arrow.counterclockwise", color: .apricot) { follow(.reviewDue(due)) })
         }

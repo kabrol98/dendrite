@@ -162,6 +162,7 @@ struct RootView: View {
                 case .share: ShareProgressSheet(model: models.share())
                 case .addExams: ExamPlanSheet(plan: exams, navigation: navigation, path: [.add])
                 case .examLog(let id): ExamPlanSheet(plan: exams, navigation: navigation, path: [.mistakes(id)])
+                case .logMistake(let id): LogMistakeSheet(plan: exams, examID: id)
                 case .examScores(let id): ScoreSheet(plan: exams, examID: id)
                 case .question(let answered): QuestionTutorSheet(study: study, account: account, topUps: topUps, chat: models.chat(about: answered)).environment(navigation).environment(models.network)
                 }

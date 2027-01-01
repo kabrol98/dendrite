@@ -259,7 +259,81 @@ import UIKit
         #expect(days()[0].reasons.contains("The iPad’s date has moved back since you answered 3 questions, so they’re ready now."))
     }
 
+    /// A flight right after a late session isn't a new day.
+    @Test func aTopicPracticedJustBeforeTravelIsNotSuggestedAgain() throws {
+        let models = try launch("full", .fullDemo()), practice = models.practice
+        finish(models.tutor)
+        clock.date = try Date("2026-12-31T04:40:00Z", strategy: .iso8601)
+        practice.start("gene_regulation", .five)
+        try answer(practice)
+        practice.finish()
+        practice.closeReport()
+        clock.zone = try #require(TimeZone(identifier: "Europe/London"))
+        practice.refresh()
+        #expect(step(models) == .practice(topicID: "translation"))
+        clock.advance(days: 1)
+        practice.refresh()
+        #expect(step(models) == .practice(topicID: "gene_regulation"))
+    }
+
+    @Test func aHiddenQuestionStillCountsAsPractice() throws {
+        let models = try launch("full", .fullDemo()), practice = models.practice
+        finish(models.tutor)
+        practice.start("gene_regulation", .five)
+        try answer(practice)
+        practice.hide(try #require(practice.current?.questionID))
+        practice.finish()
+        practice.closeReport()
+        #expect(practice.session == nil && practice.bank.hidden.count == 1)
+        #expect(step(models) == .practice(topicID: "translation"))
+    }
+
+    /// Your week names the questions, so Progress keeps them apart from the cards.
+    @Test func comingUpAndYourWeekSayTheSameAboutTomorrow() async throws {
+        let models = try launch(), study = models.practice.study
+        try miss(models.practice, "enzymes", 3)
+        try miss(models.practice, "transcription")
+        models.session.start(topicID: AminoAcidDeck.topicID, .name, length: 2)
+        while !models.session.isOver { models.session.answerAndMoveOn(true) }
+        await models.week.update()
+        func comingUp() throws -> ReviewDay { try #require(study.upcomingReviews(expected: models.plan.reviewDays, questions: models.practice.bank.reviews(at: clock.now)).first { $0.daysAway == 1 }) }
+        let tomorrow = try comingUp(), items = models.week.laterDays.map(\.items)
+        let planned = try #require(models.week.laterDays.first)
+        #expect(tomorrow.questions == 4 && WeekModel.summary(planned) == "Daily review · 4 questions due again")
+        #expect(tomorrow.text == "\(TopicCatalog.items(tomorrow.count - 4, "card")) · 4 questions")
+        #expect([ReviewDay.text(1, questions: 0), ReviewDay.text(1, questions: 1), ReviewDay.text(10, questions: 4)] == ["1 card", "1 question", "6 cards · 4 questions"])
+        // The plan is from before this one.
+        try miss(models.practice, "enzymes")
+        await models.week.update()
+        let more = try comingUp()
+        #expect(more.questions == 5 && models.week.laterDays.first?.questions == 5 && models.week.plan?.days[1].questions == 4)
+        #expect(models.week.laterDays.map(\.items) == items)
+    }
+
     // MARK: Today's order
+
+    @Test func aTopicPracticedTodayIsNotSuggestedAgain() throws {
+        let models = try launch("full", .fullDemo()), practice = models.practice
+        finish(models.tutor)
+        #expect(step(models) == .practice(topicID: "gene_regulation"))
+        practice.start("gene_regulation", .five)
+        practice.finish()
+        practice.closeReport()
+        #expect(step(models) == .practice(topicID: "gene_regulation"), "nothing was answered")
+        for next in [TodayStep.practice(topicID: "translation"), .practice(topicID: "transcription"), .lesson(.operons, hasStarted: false)] {
+            guard case .practice(let topicID) = step(models) else { Issue.record("no topic"); return }
+            practice.start(topicID, .five)
+            try answer(practice)
+            practice.finish()
+            practice.closeReport()
+            #expect(practice.bank.standing(topicID, at: clock.now).unused > 0 && step(models) == next)
+        }
+        finish(models.operons)
+        #expect(step(models) == .chooseTopic)
+        clock.advance(days: 1)
+        practice.refresh()
+        #expect(step(models) == .practice(topicID: "gene_regulation"))
+    }
 
     @Test func todaySuggestsOneThingInOrder() throws {
         let models = try launch()
@@ -427,6 +501,24 @@ import UIKit
         }
     }
 
+    /// Presses a button as VoiceOver does. SwiftUI only builds that tree while something asks for it.
+    private func tap(_ label: String, in window: UIWindow) throws {
+        typealias Switch = @convention(c) (Bool) -> Void
+        if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
+        update(window)
+        var seen: Set<ObjectIdentifier> = []
+        func find(_ object: NSObject, _ depth: Int) -> NSObject? {
+            guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return nil }
+            if object.isAccessibilityElement, object.accessibilityLabel == label, object.accessibilityTraits.contains(.button) { return object }
+            let count = object.accessibilityElementCount(), indexed = count == NSNotFound ? [] : (0..<max(0, count)).compactMap { object.accessibilityElement(at: $0) as? NSObject }
+            let children = indexed + (object.accessibilityElements ?? []).compactMap { $0 as? NSObject } + ((object as? UIView)?.subviews ?? [])
+            for child in children { if let found = find(child, depth + 1) { return found } }
+            return nil
+        }
+        let button = try #require(find(window, 0), "\(label)")
+        #expect(button.accessibilityActivate())
+    }
+
     private func scrollView(_ window: UIWindow) throws -> UIScrollView {
         func find(_ view: UIView) -> [UIScrollView] { ((view as? UIScrollView).map { [$0] } ?? []) + view.subviews.flatMap(find) }
         return try #require(find(window).max { $0.contentSize.height < $1.contentSize.height })
@@ -456,6 +548,31 @@ import UIKit
         update(window)
         // The feedback starts near where the page ended before, so that is what the top of the screen shows.
         #expect(scroll.contentSize.height > before + 680 && scroll.contentOffset.y > 0 && scroll.contentOffset.y < before, "\(scroll.contentOffset.y) of \(before)")
+    }
+
+    /// With nothing logged there is no list to see first.
+    @Test func theFirstMissedQuestionOpensTheFormDirectly() async throws {
+        let models = try launch(), navigation = Navigation(), study = models.practice.study
+        models.tour.finish()
+        models.exams.add("Trial", on: clock.now.localDay)
+        let exam = try #require(models.examLog.exam), mistakes = models.exams.mistakes
+        navigation.openLog(exam, in: mistakes)
+        #expect(navigation.sheet == .logMistake(exam.id))
+        let window = try show(RootView(study: study, account: Harness().app(), navigation: navigation, models: models), size: CGSize(width: 820, height: 1180))
+        defer { window.isHidden = true }
+        update(window)
+        func bars(_ view: UIView) -> [UINavigationBar] { ((view as? UINavigationBar).map { [$0] } ?? []) + view.subviews.flatMap(bars) }
+        #expect(window.rootViewController?.presentedViewController.flatMap { bars($0.view).first?.topItem?.title } == "Missed question")
+        try tap("Done", in: window)
+        try await wait(for: "the form to close") { navigation.sheet == nil && window.rootViewController?.presentedViewController == nil }
+        #expect(navigation.destination == .today && mistakes.count(exam.id) == 0)
+
+        let editor = MistakeEditor(mistakes, examID: exam.id, exam: exam)
+        editor.draft.section = .cars
+        editor.draft.reason = MistakeReason.allCases.first
+        #expect(!editor.save() && mistakes.count(exam.id) == 1)
+        navigation.openLog(exam, in: mistakes)
+        #expect(navigation.sheet == .examLog(exam.id))
     }
 
     @Test func theExamPromptOpensThatExamsLog() throws {

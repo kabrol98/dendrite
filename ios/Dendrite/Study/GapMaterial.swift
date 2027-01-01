@@ -117,16 +117,18 @@ extension GapMaterial.Lesson {
         }
     }
 
-    /// An equation or pathway card, only if it can be shown exactly as she saw it: the same numbers or steps, with no word changed by an
-    /// update, and an answer that is wrong for it. Answers from before `MissedDrill` don't say which numbers or steps they were for.
+    /// An equation or pathway card, with the same numbers or steps as she had. It has the words of now, and
+    /// her answer only if it was for exactly those and is wrong for them. Answers from before `MissedDrill` don't say what they were for.
     private func drill(_ card: RecallCard, _ schedule: CardSchedule) -> MissedItem? {
         let miss = card.isTyped ? miss(card.id, schedule) : schedule.record.reviews.last { $0.cardID == card.id && $0.response == .rated(.missed) }
         guard let miss else { return nil }
         // A damaged backup can hold any number, and the card had no more answers than these.
         let noted = study.missedDrills[card.id].flatMap { $0.reviewID == miss.id && (0..<schedule.timesAnswered(card.id)).contains($0.number) ? $0 : nil }
-        guard let text = DrillText(card, number: noted?.number, in: study.cards), noted == nil || noted?.fingerprint == text.fingerprint else { return nil }
+        guard let text = DrillText(card, number: noted?.number, in: study.cards) else { return nil }
+        let isSameText = noted?.fingerprint == text.fingerprint
         var found = MissedItem(id: card.id, isCard: true, prompt: text.prompt, answer: text.answer, explanation: text.explanation)
         switch miss.response {
+        case .typed where !isSameText: break
         case .typed(let typed, _):
             guard let chosen = text.chosen(typed) else { return nil }
             found.chosen = chosen
@@ -134,6 +136,16 @@ extension GapMaterial.Lesson {
         case .rated, .claimed: break
         }
         return found
+    }
+
+    /// Open work with the words of now for its equations and pathway cards. Nothing is added, removed or moved, so her place holds.
+    func updatingDrills(_ material: GapMaterial) -> GapMaterial {
+        let missed = material.missed.map { old in
+            guard old.isCard, study.cards.card(old.id)?.isDrill == true, var new = item(.factCard(old.id)) else { return old }
+            (new.ideaID, new.idea, new.mixUp) = (old.ideaID, old.idea, old.mixUp)
+            return new
+        }
+        return GapMaterial(topicID: material.topicID, topic: material.topic, missed: missed, examReasons: material.examReasons, lesson: material.lesson)
     }
 
     /// What she missed on a topic: the questions and cards behind its label, and the equations and controls she rated "Missed it".

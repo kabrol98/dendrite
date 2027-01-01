@@ -12,7 +12,13 @@ enum LessonNextStep: Equatable {
         if sessions.hasQuestions {
             if let open = sessions.session, open.ended == nil { return .resumeSession(topicID: open.topicID) }
             let standings = sessions.bank.standings(at: sessions.now)
-            if let topicID = lesson.practiceTopicIDs.first(where: { standings[$0].map { $0.unused + $0.due > 0 } == true }) {
+            // One she practiced today makes room for the next, also when it has more questions.
+            // An answer to a question she hid since still counts.
+            let record = sessions.bank.record, answered = Set(record.uses.filter { $0.optionID != nil }.map(\.sessionID))
+            let practiced = Set(record.sessions.filter { session in
+                answered.contains(session.id) && session.ended.map { sessions.now.days(since: $0) == 0 } == true
+            }.map(\.topicID))
+            if let topicID = lesson.practiceTopicIDs.first(where: { !practiced.contains($0) && standings[$0].map { $0.unused + $0.due > 0 } == true }) {
                 return .practice(topicID: topicID)
             }
         }
