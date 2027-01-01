@@ -3,7 +3,7 @@
   "content_status": "source-checked",
   "id": "bb.p.two_cell_cycle_blocks",
   "section": "BB",
-  "title": "Two compounds that stop dividing cells",
+  "title": "Three compounds that stop dividing cells",
   "data": "invented",
   "sources": [
     {
@@ -20,21 +20,16 @@
       "id": "os_bio_10_3",
       "title": "Biology 2e, 10.3 Control of the Cell Cycle",
       "url": "https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle"
-    },
-    {
-      "id": "os_bio_10_4",
-      "title": "Biology 2e, 10.4 Cancer and the Cell Cycle",
-      "url": "https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle"
     }
   ],
   "blocks": [
     {
       "kind": "text",
-      "text": "Compounds J and K both stop human cells from multiplying. To find out where in the cell cycle each one acts, researchers treated cultured cells for 16 hours. They then measured the DNA in each cell with a fluorescent dye. A cell that has not begun to copy its DNA has an amount called 2n, and a cell that has finished copying has 4n. Cells that are part of the way through have amounts in between. The share of cells in mitosis was counted separately under a microscope."
+      "text": "Compounds J, K and L all stop human cells from multiplying. To find out where in the cell cycle each one acts, researchers treated cultured cells for 16 hours. They then measured the DNA in each cell with a fluorescent dye. A cell that has not begun to copy its DNA has an amount called 2n, and a cell that has finished copying has 4n. Cells that are part of the way through have amounts in between. The share of cells in mitosis was counted separately under a microscope."
     },
     {
       "kind": "text",
-      "text": "Two cell lines were compared. One was normal and the other was identical except that it lacked protein T, a transcription factor that becomes active when DNA is damaged (Table 1)."
+      "text": "Two cell lines were compared. One was normal. The other was identical except that it lacked protein T, whose role was unknown. Without treatment, the two lines grew at the same rate (Table 1)."
     },
     {
       "kind": "table",
@@ -57,108 +52,113 @@
         ],
         [
           "Normal, J",
-          "12",
-          "8",
-          "80",
-          "65"
+          "14",
+          "76",
+          "10",
+          "0"
         ],
         [
           "Normal, K",
-          "70",
-          "5",
-          "25",
+          "12",
+          "8",
+          "80",
           "1"
         ],
         [
-          "No T, none",
-          "55",
-          "29",
-          "16",
-          "5"
-        ],
-        [
-          "No T, J",
-          "10",
-          "10",
+          "Normal, L",
+          "11",
+          "9",
           "80",
           "64"
         ],
         [
+          "No T, none",
+          "58",
+          "26",
+          "16",
+          "5"
+        ],
+        [
           "No T, K",
+          "55",
+          "23",
+          "22",
+          "6"
+        ],
+        [
+          "No T, L",
           "10",
-          "12",
-          "78",
-          "1"
+          "10",
+          "80",
+          "62"
         ]
       ]
     },
     {
       "kind": "text",
-      "text": "In cells treated with J, the chromosomes were condensed and the sister chromatids were still joined. Many kinetochores had no spindle fibers attached. When J was washed away, most of these cells divided within 90 minutes. In cells treated with K, the DNA had many double-strand breaks, and the spindle proteins were unharmed."
+      "text": "K caused many double-strand breaks in the DNA of both cell lines. J and L caused no breaks. In cells treated with L, the chromosomes were condensed and the sister chromatids were still joined. When L was washed away, most of these cells divided within 90 minutes. Cells treated with J also began to multiply again once it was removed, but only after several hours."
     },
     {
       "kind": "text",
-      "text": "In a further experiment, cells were given K together with an inhibitor of protein W, a kinase that keeps cells with damaged DNA from entering mitosis. The cells were followed for 3 days. Most cells that lacked T entered mitosis with broken chromosomes, and 80% died. Only 15% of the normal cells died. The inhibitor of W alone killed few cells of either line. The researchers suggested that this pair of treatments might kill tumor cells that have lost T while sparing healthy tissue."
+      "text": "The cells were also followed by time-lapse video for 3 days in the continued presence of K, with fresh medium added once every day. Few normal cells divided, and 10% of them died. Cells without T kept dividing. Many of them had broken chromosomes in mitosis, and 75% of them died. No cells of either line died during the first 16 hours."
     }
   ],
   "questions": [
     {
       "id": "bb.p.two_cell_cycle_blocks.q1",
       "topic": "cell_division",
-      "subtopic": "Stages of mitosis",
+      "subtopic": "Cell cycle phases",
       "needs_passage": true,
-      "prompt": "At which point in the cell cycle does J most likely stop normal cells?",
+      "prompt": "In which phase do most normal cells stop when they are given J?",
       "options": {
-        "a": "Before anaphase, with the spindle still attaching",
-        "b": "In late G₂, before the chromosomes have condensed",
-        "c": "In telophase, before the cytoplasm has divided",
-        "d": "In S phase, before all of the DNA has been copied"
+        "a": "S phase",
+        "b": "G₁",
+        "c": "Mitosis",
+        "d": "G₂"
       },
       "key": "a",
-      "hint": "What had happened to the chromosomes in these cells, and what had not?",
-      "explanation": "In Table 1, 80% of J-treated cells have 4n DNA and 65% are in mitosis. Their chromosomes are condensed but the sister chromatids are still joined, so anaphase has not begun. Loose kinetochores explain the stop, because the chromatids normally stay together until every one is attached. Cells in G₂ would not be in mitosis, and by telophase the chromatids have parted.",
+      "hint": "In which column of Table 1 do these cells collect?",
+      "explanation": "After J, 76% of cells hold between 2n and 4n DNA, so they have begun to copy it but have not finished. That is S phase. Cells stopped in G₁ would hold 2n, and cells stopped in G₂ or in mitosis would hold 4n.",
       "sources": [
-        "os_bio_10_3"
+        "os_bio_10_2"
       ]
     },
     {
       "id": "bb.p.two_cell_cycle_blocks.q2",
       "topic": "cell_division",
-      "subtopic": "Measuring the cell cycle",
+      "subtopic": "Checkpoints",
       "needs_passage": true,
-      "prompt": "Why did the researchers need the count of cells in mitosis as well as the DNA measurements?",
+      "prompt": "At which point does protein T stop cells that have damaged DNA?",
       "options": {
-        "a": "Cells that lack T have a different DNA content in G₁",
-        "b": "Cells in G₂ and cells in early mitosis both contain 4n DNA",
-        "c": "Cells lose half of their DNA when the chromosomes condense",
-        "d": "Cells in G₁ and cells in early mitosis both contain 2n DNA"
+        "a": "In mitosis, before the chromatids part",
+        "b": "After DNA is copied, before mitosis begins",
+        "c": "While DNA is being copied",
+        "d": "Before DNA copying begins"
       },
       "key": "b",
-      "hint": "Compare the two rows for cells without T that were given J or K. What would you conclude from DNA content alone?",
-      "explanation": "DNA is copied once, in S phase, and is not shared out until the cell divides. From G₂ until then, a cell holds 4n. In cells without T, J and K give almost the same 4n share (80% and 78%), but 64% of one group and 1% of the other are in mitosis. Only the second count shows that J stops cells in mitosis and K stops them in G₂.",
+      "hint": "Compare the two rows for K. Where do normal cells collect, and do cells without T collect there?",
+      "explanation": "With K, 80% of normal cells hold 4n DNA but only 1% are in mitosis, so they stop in G₂. Cells without T look almost untreated, so that stop depends on T. Few normal cells stayed at 2n, which rules out a stop before copying. Many proteins that respond to DNA damage act in G₁, but these data do not place T there.",
       "sources": [
-        "os_bio_10_2",
-        "os_ap_3_5"
+        "os_bio_10_3"
       ]
     },
     {
       "id": "bb.p.two_cell_cycle_blocks.q3",
       "topic": "cell_division",
-      "subtopic": "Checkpoints",
+      "subtopic": "Measuring the cell cycle",
       "needs_passage": true,
-      "prompt": "What does the comparison of the two cell lines show about protein T?",
+      "prompt": "If only the DNA content of normal cells had been measured, which treatments could not have been told apart?",
       "options": {
-        "a": "T speeds entry into S phase in cells without damage",
-        "b": "T holds cells in mitosis until the spindle is attached",
-        "c": "T holds cells with damaged DNA in G₂, before they divide",
-        "d": "T holds cells with damaged DNA in G₁, before they copy it"
+        "a": "J and no treatment",
+        "b": "J and L",
+        "c": "J and K",
+        "d": "K and L"
       },
       "key": "d",
-      "hint": "In which column does losing T make the largest difference after treatment with K?",
-      "explanation": "After K, 70% of normal cells stay at 2n, but only 10% of cells without T do. Those cells went on through S phase with broken DNA and stopped at 4n. So T is needed for the stop in G₁. The stop in G₂ still works without T, and J has the same effect in both lines, so T is not needed for the stop in mitosis. Untreated cells of the two lines look alike.",
+      "hint": "Cover the last column of Table 1. Which rows now look the same?",
+      "explanation": "K and L both leave 80% of normal cells with 4n DNA. Only the count of cells in mitosis (1% and 64%) shows that K stops cells in G₂ and L stops them in mitosis. Cells keep 4n DNA from the end of S phase until they divide. J stands out from both, because most of its cells lie between 2n and 4n.",
       "sources": [
-        "os_bio_10_3",
-        "os_bio_10_4"
+        "os_ap_3_5"
       ]
     },
     {
@@ -166,35 +166,16 @@
       "topic": "cell_division",
       "subtopic": "Checkpoints",
       "needs_passage": true,
-      "prompt": "Why did K and the inhibitor of W together kill far more cells that lacked T than normal cells?",
+      "prompt": "Both cell lines are given K and L together for 16 hours. What share of each line should be in mitosis at the end?",
       "options": {
-        "a": "Normal cells were not damaged by K, while the others were damaged",
-        "b": "Normal cells repaired their DNA using W, while the others had no W",
-        "c": "Normal cells could still stop in G₁, but the others could not",
-        "d": "Normal cells used T to enter mitosis sooner, while the others could not"
+        "a": "Low in both cell lines",
+        "b": "High in normal cells and low in cells without T",
+        "c": "Low in normal cells and high in cells without T",
+        "d": "High in both cell lines"
       },
       "key": "c",
-      "hint": "How many places can each kind of cell pause when its DNA is broken, once W is blocked?",
-      "explanation": "Cells without T can’t stop in G₁, so they rely on the stop before mitosis, which needs W. With W blocked, they entered mitosis with broken chromosomes and most died. Most normal cells still stopped in G₁, where T acts, and had time for repair. K damaged DNA in both lines, and both lines had W until it was blocked.",
-      "sources": [
-        "os_bio_10_3"
-      ]
-    },
-    {
-      "id": "bb.p.two_cell_cycle_blocks.q5",
-      "topic": "cell_division",
-      "subtopic": "Spindle checkpoint",
-      "needs_passage": true,
-      "prompt": "A third cell line lacks the protein that detects kinetochores without spindle fibers. Compared with normal cells, what should J do to this line?",
-      "options": {
-        "a": "Leave more cells in mitosis and fewer with abnormal chromosome numbers",
-        "b": "Leave fewer cells in mitosis, with more abnormal chromosome numbers",
-        "c": "Have no effect, because J would have nothing to bind in these cells",
-        "d": "Hold more of the cells at 2n, because they can’t begin to copy their DNA"
-      },
-      "key": "b",
-      "hint": "What would these cells do at the point where normal cells wait?",
-      "explanation": "Normal cells wait in mitosis because unattached kinetochores send a stop signal. Without the detector, the cells carry on although many chromosomes are not attached. They leave mitosis sooner, and the chromosomes are shared out unevenly. J still disturbs the spindle in these cells. What is missing is the response to it. Nothing here blocks the start of DNA copying.",
+      "hint": "Cells must get past the point where K stops them before L can catch them. Which line can do that?",
+      "explanation": "Normal cells given K stop in G₂, so few would reach mitosis, where L acts. Cells without T go past that point despite the damage and enter mitosis. There L would hold them, as it does when given alone (62%). The effect of two blocks depends on which one a cell meets first.",
       "sources": [
         "os_bio_10_3"
       ]

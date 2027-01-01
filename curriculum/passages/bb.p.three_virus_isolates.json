@@ -20,7 +20,7 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Three viruses, called P, Q and R, were isolated from animals with fever. All three have single-stranded RNA genomes and grow in the same line of cultured cells. To learn how each one enters cells and copies itself, researchers treated the virus particles or the cells and measured the infectious virus released after one day (Table 1)."
+      "text": "Three viruses, called P, Q and R, were isolated from farm animals. All three grow in the same line of cultured cells. To learn how each one enters cells and copies itself, researchers treated the virus particles or the cells and measured the infectious virus released after one day (Table 1)."
     },
     {
       "kind": "table",
@@ -35,45 +35,41 @@
       "rows": [
         [
           "Detergent on particles",
-          "0.1",
-          "96",
-          "0.2"
+          "97",
+          "0.2",
+          "0.1"
         ],
         [
           "Weak base on cells",
           "2",
-          "97",
-          "95"
+          "96",
+          "3"
         ],
         [
           "Reverse transcriptase inhibitor",
-          "98",
           "99",
-          "1"
+          "98",
+          "97"
         ],
         [
           "RNA polymerase II inhibitor",
-          "94",
-          "92",
-          "3"
+          "95",
+          "3",
+          "94"
         ]
       ]
     },
     {
       "kind": "text",
-      "text": "In the first treatment, particles were mixed with mild detergent, which was then diluted before the cells were added. Mild detergent dissolves lipid membranes but leaves most protein shells intact. At the concentration used, the weak base raises the pH inside endosomes, which are normally acidic. RNA polymerase II is the host enzyme that makes messenger RNA (mRNA) in the nucleus. None of the treatments killed the cells during the experiment."
+      "text": "In the first treatment, particles were mixed with mild detergent, which was then diluted before the cells were added. Mild detergent dissolves lipid membranes but leaves most protein shells intact. The weak base raises the pH inside endosomes, which are normally acidic. RNA polymerase II is a host enzyme that works in the nucleus. None of the treatments killed the cells during the experiment."
     },
     {
       "kind": "text",
-      "text": "The timing of the weak base was then varied for virus P, while all other conditions were kept the same. Added up to 15 minutes after infection, it cut the yield to less than 5%. Added 60 minutes after infection, it had no effect."
+      "text": "The timing of the weak base was then varied for virus R, while all other conditions were kept the same. Added up to 15 minutes after infection, it cut the yield to less than 5%. Added 60 minutes after infection, it had no effect. New particles of R first appeared after 5 hours."
     },
     {
       "kind": "text",
-      "text": "In another test, RNA was purified from particles of each virus, with all protein removed, and placed directly into the cytoplasm of cells. RNA from P and from Q led to the release of new infectious virus. RNA from R did not. Electron microscopy had earlier shown that particles of R fuse with the plasma membrane, while particles of P and Q are taken up in vesicles."
-    },
-    {
-      "kind": "text",
-      "text": "The researchers concluded that P escapes from endosomes only when they become acidic, and that R uses a different route to copy its genome than P and Q do."
+      "text": "Chemical analysis found uracil in the genomes of P and R and thymine in the genome of Q. All of the genomes were then purified, with every trace of protein removed, and injected into cells. The genome of P led to the release of new infectious virus when placed in the cytoplasm. The genome of R did not, unless proteins from inside the R particle were injected with it. The genome of Q worked only when it was placed in the nucleus."
     }
   ],
   "questions": [
@@ -82,16 +78,16 @@
       "topic": "viruses",
       "subtopic": "Viral envelopes",
       "needs_passage": true,
-      "prompt": "Why did mild detergent destroy the infectivity of P and R but not of Q?",
+      "prompt": "Which of the viruses have an envelope?",
       "options": {
-        "a": "P and R have envelopes that hold their entry proteins",
-        "b": "P and R have polymerases that detergent washes out of the cell",
-        "c": "P and R have protein shells that the detergent breaks into pieces",
-        "d": "P and R have RNA genomes, and detergent breaks down RNA"
+        "a": "Q and R only",
+        "b": "P only",
+        "c": "P and Q only",
+        "d": "P and R only"
       },
       "key": "a",
-      "hint": "Which part of a virus particle would a detergent that dissolves membranes remove?",
-      "explanation": "Detergent dissolves lipid, and an envelope is a lipid membrane studded with the viral proteins that attach to cells and fuse with them. Without it, P and R can’t get in. Q was unharmed, so it has no envelope. Protein shells mostly survive this detergent, and Q also has an RNA genome, so neither shells nor RNA can explain the difference.",
+      "hint": "Which treatment in Table 1 attacks an envelope directly?",
+      "explanation": "An envelope is a lipid membrane that carries proteins needed to enter cells, so detergent destroys the infectivity of an enveloped virus. That happened to Q and R but not to P. The weak base affected P and R, but it acts on endosomes and says how a virus enters, not whether it has an envelope. P shows that a virus without an envelope can use endosomes too.",
       "sources": [
         "os_bio_21_1",
         "os_bio_21_2"
@@ -100,58 +96,58 @@
     {
       "id": "bb.p.three_virus_isolates.q2",
       "topic": "viruses",
-      "subtopic": "Viral entry",
+      "subtopic": "Genomes and mRNA",
       "needs_passage": true,
-      "prompt": "What does the timing of the weak base show about virus P?",
+      "prompt": "Which description best fits the genome of R?",
       "options": {
-        "a": "By 15 minutes, most P has already left the endosomes",
-        "b": "By 60 minutes, most P is past the step that needs acid",
-        "c": "New P particles must pass through endosomes to leave the cell",
-        "d": "The base stops working after it has been in cells for an hour"
+        "a": "Single-stranded RNA that ribosomes can read directly",
+        "b": "Single-stranded RNA that is complementary to its mRNA",
+        "c": "RNA that is copied into DNA before mRNA is made",
+        "d": "DNA that a host enzyme transcribes in the nucleus"
       },
       "key": "b",
-      "hint": "If a step is already complete, what does blocking it do?",
-      "explanation": "A treatment can only block a step that has not happened yet. At 15 minutes the base still stopped infection, so most particles were still waiting for acid. At 60 minutes it did nothing, so they had moved on. If leaving the cell also needed acidic endosomes, base added at 60 minutes would still have cut the yield, because release comes later.",
+      "hint": "The bare genome failed, and adding proteins from the particle rescued it. What could those proteins be doing?",
+      "explanation": "Uracil means that the genome is RNA. If ribosomes could read it, the bare genome would have been enough, as it was for P. It needed proteins from the particle, which fits a virus that must bring its own polymerase to make mRNA from a complementary strand. The reverse transcriptase inhibitor had no effect on R, so it is not copied into DNA.",
       "sources": [
-        "os_bio_21_2"
+        "os_bio_21_1"
       ]
     },
     {
       "id": "bb.p.three_virus_isolates.q3",
       "topic": "viruses",
-      "subtopic": "Genomes that act as mRNA",
+      "subtopic": "Host enzymes",
       "needs_passage": true,
-      "prompt": "Purified RNA from P was enough to start an infection. What does this suggest about the genome of P?",
+      "prompt": "Which of the viruses rely on a host enzyme to make their mRNA?",
       "options": {
-        "a": "It must be copied into DNA and placed in a host chromosome",
-        "b": "It is complementary to the mRNA that encodes viral proteins",
-        "c": "Host RNA polymerase II has to copy it before it can be translated",
-        "d": "Host ribosomes can translate it directly into viral proteins"
+        "a": "R only",
+        "b": "P and R only",
+        "c": "P only",
+        "d": "Q only"
       },
       "key": "d",
-      "hint": "With all viral protein removed, which machinery is available to the RNA in the cytoplasm?",
-      "explanation": "The RNA arrived without viral enzymes, and cells don’t normally copy RNA into RNA. New virus could form only if ribosomes read the genome as it was, making viral proteins that then copied it. A genome complementary to mRNA would have needed a viral polymerase brought in with it. Yields of P hardly changed when RNA polymerase II or reverse transcriptase was blocked.",
+      "hint": "Which enzyme makes mRNA in a host cell, and whose yield fell when it was blocked?",
+      "explanation": "Blocking RNA polymerase II cut the yield of Q to 3% and left P and R near 95%. Q also has a DNA genome that works only in the nucleus, where this enzyme is found. P and R multiplied with the enzyme blocked, so their mRNA does not come from it.",
       "sources": [
-        "os_bio_21_1"
+        "os_bio_21_2"
       ]
     },
     {
       "id": "bb.p.three_virus_isolates.q4",
       "topic": "viruses",
-      "subtopic": "Retroviruses",
+      "subtopic": "Viral entry",
       "needs_passage": true,
-      "prompt": "Blocking host RNA polymerase II cut the yield of R to 3%. Which explanation best fits all of the data on R?",
+      "prompt": "Which step in the life of R is the weak base most likely to block?",
       "options": {
-        "a": "R needs this enzyme to copy its RNA genome into double-stranded DNA",
-        "b": "R needs this enzyme to read its genome directly in the cytoplasm",
-        "c": "R needs this enzyme to transcribe viral DNA inserted in host chromosomes",
-        "d": "R needs this enzyme to fuse its envelope with the plasma membrane of the cell"
+        "a": "Attachment of particles to the cell surface",
+        "b": "Release of new particles from the cell",
+        "c": "Release of the genome from endosomes",
+        "d": "Copying of the genome in the cytoplasm"
       },
       "key": "c",
-      "hint": "What does the effect of the reverse transcriptase inhibitor tell you about the form the genome takes in the cell?",
-      "explanation": "R depends on reverse transcriptase, so its RNA is first copied into DNA. That DNA joins a host chromosome, and the cell’s RNA polymerase II then transcribes it into viral mRNA and new genomes. The copying of RNA into DNA is done by reverse transcriptase, not by RNA polymerase II. Fusion is done by proteins that are already on the particle when it arrives.",
+      "hint": "When did the base stop working, and what had R not yet done by then?",
+      "explanation": "The base works on endosomes, and it stopped mattering by 60 minutes, so the step it blocks is over by then. New particles appeared only after 5 hours, and genomes are copied in between, so base added at 60 minutes would have blocked those later steps if they were its target. Added 15 minutes after infection, when many particles would already be attached, the base still worked.",
       "sources": [
-        "os_bio_21_1"
+        "os_bio_21_2"
       ]
     },
     {
@@ -159,16 +155,16 @@
       "topic": "viruses",
       "subtopic": "Testing an explanation",
       "needs_passage": true,
-      "prompt": "A brief acid rinse can make P fuse directly with the plasma membrane, so that it bypasses endosomes. Which result of adding the weak base to cells infected in this way would most weaken the researchers’ conclusion about P?",
+      "prompt": "A brief acid rinse makes R fuse with the plasma membrane, so that it bypasses endosomes. Which yields after this rinse would count most against the idea that the weak base harms R only through endosomes?",
       "options": {
-        "a": "The base no longer has any effect on the yield of P",
-        "b": "Without the base, the rinse makes the yield of P a little lower than usual",
-        "c": "The base still has no effect on the yield of Q, with or without the rinse",
-        "d": "The base lowers the yield of P as much as it did in Table 1"
+        "a": "90% without the base and 88% with it",
+        "b": "5% without the base and 88% with it",
+        "c": "5% without the base and 4% with it",
+        "d": "90% without the base and 4% with it"
       },
       "key": "d",
-      "hint": "If the base acts only by changing endosomes, what should it do to a virus that never enters one?",
-      "explanation": "The conclusion says that the base works by stopping P from leaving endosomes. A virus that skips endosomes should then be unaffected, and that result would support the conclusion. If the base still cut the yield to about 2%, it would have to be blocking something else in the cell. A small drop caused by the rinse itself says nothing about how the base works.",
+      "hint": "If the idea is right, what should the base do to a virus that never enters an endosome?",
+      "explanation": "If the base acts only through endosomes, it should do nothing to a virus that skips them, so 90% and 88% would support the idea. A fall from 90% to 4% would mean that the base also blocks something else. When the yield is only 5% without the base, the rinse itself has ruined the infection, and the test can’t show much either way.",
       "sources": [
         "os_bio_21_2"
       ]

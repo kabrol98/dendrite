@@ -25,11 +25,11 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Antibiotic Z kills bacteria by blocking the enzymes that cross-link new peptidoglycan. Researchers studied its effect on two strains of one species. Strain S has no known resistance gene. Strain R carries a plasmid with a gene for an enzyme that cuts Z apart. Strain R releases this enzyme into the medium. The strains also differ at a chromosomal marker that has no effect on growth, so they can be counted separately when mixed. Alone and without Z, both strains grow at the same rate."
+      "text": "Researchers studied a new antibiotic, Z, whose target was unknown. They used two strains of one species. Strain S has no known resistance gene. Strain R carries a plasmid with a gene for an enzyme that cuts Z apart. The strains also differ at a chromosomal marker that has no effect on growth, so they can be counted separately when mixed. Without Z, both strains grow at the same rate."
     },
     {
       "kind": "text",
-      "text": "Each culture received the same dose of Z at time zero, and living cells were counted over 6 hours (Figure 1). One culture of S was growing in rich medium. Another had stopped growing because its nutrients had run out, and it was kept without new nutrients."
+      "text": "Each culture received the same dose of Z at time zero, and living cells were counted over 5 hours (Figure 1). Two cultures of S were compared. One was growing in rich medium. The other had stopped growing because its nutrients had run out."
     },
     {
       "kind": "chart",
@@ -56,23 +56,23 @@
             },
             {
               "x": 1,
-              "y": 1000000.0
+              "y": 10000000.0
             },
             {
               "x": 2,
-              "y": 10000.0
+              "y": 1000000.0
             },
             {
               "x": 3,
-              "y": 2000.0
+              "y": 100000.0
             },
             {
               "x": 4,
-              "y": 1000.0
+              "y": 20000.0
             },
             {
-              "x": 6,
-              "y": 800.0
+              "x": 5,
+              "y": 10000.0
             }
           ]
         },
@@ -85,23 +85,23 @@
             },
             {
               "x": 1,
-              "y": 80000000.0
+              "y": 9000000.0
             },
             {
               "x": 2,
-              "y": 70000000.0
+              "y": 800000.0
             },
             {
               "x": 3,
-              "y": 60000000.0
+              "y": 90000.0
             },
             {
               "x": 4,
-              "y": 50000000.0
+              "y": 20000.0
             },
             {
-              "x": 6,
-              "y": 40000000.0
+              "x": 5,
+              "y": 10000.0
             }
           ]
         },
@@ -129,7 +129,7 @@
               "y": 1000000000.0
             },
             {
-              "x": 6,
+              "x": 5,
               "y": 1000000000.0
             }
           ]
@@ -138,91 +138,95 @@
     },
     {
       "kind": "text",
-      "text": "The few S cells alive after 6 hours in rich medium were washed, grown overnight without Z, and treated again. The second killing curve could not be told apart from the first."
+      "text": "Within 5 minutes of adding Z to S cells, K⁺ leaked out of them and ATP fell. Protein synthesis slowed only after the K⁺ had been lost."
     },
     {
       "kind": "text",
-      "text": "Next, equal numbers of growing S and R cells were mixed in one flask and treated with Z. After 6 hours, 10⁶ S cells per mL were still alive. Almost all of them were killed when they were later treated with Z on their own."
+      "text": "S cells that were alive after 5 hours in rich medium were washed and grown without Z for 50 generations. When this culture was treated with Z again, it lost only about 20% of its cells in 5 hours. Medium taken from it did not weaken Z."
     },
     {
       "kind": "text",
-      "text": "Finally, S and R were mixed for 2 hours without Z. About 1 in 1,000 S cells gained the plasmid. Adding an enzyme that digests free DNA did not change this number. Violent shaking, which keeps cells from staying in contact, lowered it fiftyfold."
+      "text": "Next, equal numbers of growing S and R cells were mixed in one flask and treated with Z. After 5 hours, there were 10⁴ living S cells and 10⁹ living R cells per mL."
+    },
+    {
+      "kind": "text",
+      "text": "Finally, S and R were mixed for 2 hours without Z, and some S cells gained the plasmid. Violent shaking, which keeps cells from staying in contact, did not change their number. Adding an enzyme that digests DNA in the medium cut it to zero."
     }
   ],
   "questions": [
     {
       "id": "bb.p.antibiotic_survivors.q1",
       "topic": "bacterial_growth",
-      "subtopic": "Survival without resistance genes",
+      "subtopic": "Survival and resistance",
       "needs_passage": true,
-      "prompt": "What does the second treatment of the surviving S cells suggest about why they survived the first?",
+      "prompt": "Which explanation best fits the S cells that survived the first treatment?",
       "options": {
-        "a": "They had used up all of the Z that was present in the medium",
-        "b": "They had mutations that made their enzymes unable to bind Z",
-        "c": "They had gained a plasmid from strain R and passed it on to their descendants",
-        "d": "They were in a temporary state that their descendants did not inherit"
+        "a": "They had taken up the plasmid from R cells",
+        "b": "They had an inherited change that destroys Z",
+        "c": "They were in a temporary state that protects from Z",
+        "d": "They had an inherited change that does not destroy Z"
       },
       "key": "d",
-      "hint": "If the survivors had carried a resistance gene, what would their descendants have done?",
-      "explanation": "A mutation or a plasmid would have been copied into the descendants, so the regrown culture would have resisted Z. Instead it died just as the first culture did. The survivors were genetically the same as the rest and were in a state, such as very slow growth, that protected them for a time. Using up Z would not explain why only a few cells lived.",
+      "hint": "What happened when their descendants met Z, and what did the medium test add?",
+      "explanation": "After 50 generations without Z, the descendants still resisted it, so the protection was inherited. A temporary state, such as slow growth, would have been lost and the second killing would have looked like the first. Medium from the culture left Z active, so these cells don’t destroy it. No R cells were present in the first treatment, so the plasmid could not have come from them.",
       "sources": [
         "os_bio_22_4"
       ]
     },
     {
       "id": "bb.p.antibiotic_survivors.q2",
-      "topic": "bacterial_growth",
-      "subtopic": "Reading a log scale",
-      "needs_passage": true,
-      "prompt": "For growing S cells during the first 2 hours in Figure 1, about what share of the cells alive at the start of each hour died within that hour?",
-      "options": {
-        "a": "50%",
-        "b": "90%",
-        "c": "99%",
-        "d": "99.99%"
-      },
-      "key": "c",
-      "hint": "How many times smaller does the count become in one hour?",
-      "explanation": "The count falls from 10⁸ to 10⁶ in the first hour and from 10⁶ to 10⁴ in the second. Each hour leaves 1 cell in 100, so 99% die. The figure of 99.99% is the loss over both hours together. On a log scale, a straight line means that the same fraction is lost in each interval.",
-      "sources": [
-        "os_bio_22_4"
-      ]
-    },
-    {
-      "id": "bb.p.antibiotic_survivors.q3",
       "topic": "prokaryotic_cells",
-      "subtopic": "Cell walls",
+      "subtopic": "Targets of antibiotics",
       "needs_passage": true,
-      "prompt": "Why did Z kill the starved S cells much more slowly than the growing ones?",
+      "prompt": "Which action of Z best fits the data on S cells?",
       "options": {
-        "a": "Starved cells build little new wall, so there is little for Z to disrupt",
-        "b": "Starved cells have no peptidoglycan in their walls, so there is nothing for Z to attack",
-        "c": "Starved cells replicate the plasmid faster and so make more enzyme",
-        "d": "Starved cells pump Z out using the ATP that growth would have used"
+        "a": "It makes the plasma membrane leaky",
+        "b": "It blocks the cross-linking of new cell wall",
+        "c": "It stops ribosomes from making protein",
+        "d": "It stops DNA from being copied"
       },
       "key": "a",
-      "hint": "What process does Z block, and how active is it in cells that are not dividing?",
-      "explanation": "Z stops new peptidoglycan from being cross-linked. Growing cells keep extending their walls, so faulty new wall soon makes them burst. Cells that have stopped growing add little wall and are harmed far less. They still have the peptidoglycan they made earlier. Strain S has no plasmid, and starved cells have less energy to spare, not more.",
+      "hint": "Compare growing and starved cells in Figure 1. Then look at what changes first after Z is added.",
+      "explanation": "Z killed starved cells as fast as growing ones. Drugs that block the building of wall, protein or DNA do most harm to cells that are busy making them, so they should have killed starved cells more slowly. The first sign of damage was a loss of K⁺ within minutes, which points to the membrane. Protein synthesis did slow, but only afterward, so that was a result and not the cause.",
       "sources": [
         "os_bio_22_2",
         "os_bio_10_5"
       ]
     },
     {
-      "id": "bb.p.antibiotic_survivors.q4",
+      "id": "bb.p.antibiotic_survivors.q3",
       "topic": "bacterial_growth",
-      "subtopic": "Shared resistance",
+      "subtopic": "Reading a log scale",
       "needs_passage": true,
-      "prompt": "The mixed-flask experiment is repeated with a different antibiotic, which also kills S but which the enzyme from R cannot cut. What is the most likely result for S after 6 hours?",
+      "prompt": "For growing S cells during the first 3 hours in Figure 1, about what share of the cells alive at the start of each hour died within that hour?",
       "options": {
-        "a": "About 10⁶ S cells per mL survive, as they did with Z",
-        "b": "About as few S cells survive as when S is treated alone",
-        "c": "Nearly all S cells survive, because R passes them the plasmid",
-        "d": "S cells outnumber R cells, because S grows without a plasmid"
+        "a": "50%",
+        "b": "90%",
+        "c": "99%",
+        "d": "99.9%"
       },
       "key": "b",
-      "hint": "What did R do in the first flask that helped S cells that were still sensitive?",
-      "explanation": "In the first flask, S had about a thousand times more survivors than alone, yet they were still sensitive to Z. They were protected because R’s enzyme removed Z from the shared medium. An antibiotic that the enzyme can’t cut stays in the medium, so that protection is lost. The plasmid reached only about 1 in 1,000 cells, and its gene would not help against this drug anyway.",
+      "hint": "How many times smaller does the count become in one hour?",
+      "explanation": "The count falls from 10⁸ to 10⁷, then to 10⁶, then to 10⁵. Each hour leaves 1 cell in 10, so 90% die. The figure of 99.9% is the loss over all three hours together. On a log scale, a straight line means that the same fraction is lost in each interval.",
+      "sources": [
+        "os_bio_22_4"
+      ]
+    },
+    {
+      "id": "bb.p.antibiotic_survivors.q4",
+      "topic": "bacterial_growth",
+      "subtopic": "Resistance in mixed cultures",
+      "needs_passage": true,
+      "prompt": "What does the mixed flask suggest about where the enzyme made by R cuts Z?",
+      "options": {
+        "a": "In the medium around both strains",
+        "b": "On the outer surface of the S cells",
+        "c": "Within R cells or at their surface",
+        "d": "Within S cells that gained the plasmid"
+      },
+      "key": "c",
+      "hint": "How did the number of living S cells compare with the number when S was alone?",
+      "explanation": "With R present, 10⁴ S cells per mL were left after 5 hours, the same as for S alone in Figure 1. If the enzyme had cleared Z from the shared medium, or acted on the surface of S cells, S should have done better in company. So the enzyme protects only the cells that make it. If many S cells had gained the plasmid, more of them would have survived as well.",
       "sources": [
         "os_bio_22_4"
       ]
@@ -230,18 +234,18 @@
     {
       "id": "bb.p.antibiotic_survivors.q5",
       "topic": "bacterial_genetics",
-      "subtopic": "Conjugation",
+      "subtopic": "Gene transfer",
       "needs_passage": true,
-      "prompt": "How did the plasmid most likely move from R cells to S cells?",
+      "prompt": "How did the plasmid most likely move from R cells to S cells in the last experiment?",
       "options": {
-        "a": "By binary fission, as the two strains share one flask",
-        "b": "By transduction, as viruses carry the DNA between cells",
-        "c": "By transformation, as the DNA passes through the medium",
-        "d": "By conjugation, as it needs contact between living cells"
+        "a": "Binary fission",
+        "b": "Transduction",
+        "c": "Conjugation",
+        "d": "Transformation"
       },
       "key": "d",
-      "hint": "What did each of the two treatments in the last experiment remove, and which one mattered?",
-      "explanation": "Digesting free DNA had no effect, so the plasmid was not taken up from the medium, which rules out transformation. Keeping cells from staying in contact cut the transfer fiftyfold, which points to conjugation through a bridge between cells. Viruses diffuse from cell to cell and would not need lasting contact. Fission passes DNA to daughter cells, not to another strain.",
+      "hint": "What did each of the two treatments remove, and which one mattered?",
+      "explanation": "Digesting DNA in the medium stopped the transfer, so the plasmid must have been free in the medium on its way, which is transformation. Conjugation is the usual route for plasmids, but it needs cells to stay in contact, and preventing contact made no difference. In transduction, the DNA travels inside a virus particle, where the enzyme could not reach it.",
       "sources": [
         "os_bio_22_2"
       ]

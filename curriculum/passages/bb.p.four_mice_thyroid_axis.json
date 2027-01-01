@@ -24,7 +24,7 @@
     },
     {
       "kind": "text",
-      "text": "To locate the defects, researchers measured T₄ and TSH in resting mice. They measured TSH again 30 minutes after an injection of TRH. In separate mice, they measured T₄ after daily injections of TSH for three days (Table 1). The injected TSH was purified from normal mice."
+      "text": "To locate the defects, researchers measured T₄ and TSH in resting mice. They measured TSH again 30 minutes after an injection of TRH. In separate mice, they measured T₄ after daily injections of TSH for three days (Table 1). The injected TSH was purified from normal mice. All samples were taken at the same time of day, because the levels of these hormones vary over 24 hours."
     },
     {
       "kind": "table",
@@ -81,7 +81,7 @@
     },
     {
       "kind": "text",
-      "text": "Line 3 mice also had a faster resting heart rate than normal mice, used more oxygen at rest and lost weight on the same diet. The sequence of their TSH was normal. T₄ and the more active hormone made from it act through two forms of receptor, which are encoded by different genes. Form α is the main one in the heart. Form β is the main one in the pituitary and the hypothalamus. Lines 1, 2 and 4 had slower heart rates than normal mice."
+      "text": "Line 3 mice also had a faster resting heart rate than normal mice and used more oxygen at rest. T₄ and the more active hormone made from it act through two forms of receptor, which are encoded by different genes. Form α is the main one in the heart. Form β is the main one in the pituitary and the hypothalamus. Lines 1, 2 and 4 had slower heart rates than normal mice. All of the mice were the same age and ate the same diet, which held enough iodine."
     }
   ],
   "questions": [
@@ -90,16 +90,16 @@
       "topic": "endocrine_system",
       "subtopic": "Finding a defect in an axis",
       "needs_passage": true,
-      "prompt": "Lines 1 and 4 both have low T₄ and low TSH. Where do the results in Table 1 place the two defects?",
+      "prompt": "Where do the results in Table 1 place the defects in Lines 1 and 4?",
       "options": {
-        "a": "In the pituitary in both lines, but more severe in Line 1",
-        "b": "In the thyroid gland in Line 1 and in the pituitary in Line 4",
-        "c": "In the pituitary in Line 1 and in the hypothalamus in Line 4",
-        "d": "In the hypothalamus in Line 1 and in the pituitary in Line 4"
+        "a": "Line 1 in the pituitary, Line 4 in the thyroid gland",
+        "b": "Line 1 in the hypothalamus, Line 4 in the pituitary",
+        "c": "Line 1 in the thyroid gland, Line 4 in the pituitary",
+        "d": "Line 1 in the pituitary, Line 4 in the hypothalamus"
       },
-      "key": "c",
+      "key": "d",
       "hint": "What does an injection of TRH replace? Which of the two lines could respond to it?",
-      "explanation": "Injected TRH takes the place of the hypothalamus. In Line 4, TSH then rose from 0.3 to 4.0, so the pituitary works and was only short of TRH. In Line 1, TSH stayed at 0.1, so the pituitary itself can’t respond. The thyroid is sound in both, because injected TSH raised T₄. A mild pituitary defect in Line 4 would not explain a rise of more than tenfold.",
+      "explanation": "Injected TRH takes the place of the hypothalamus. In Line 4, TSH then rose from 0.3 to 4.0, so the pituitary works and was only short of TRH. In Line 1, TSH stayed at 0.1, so the pituitary itself can’t respond. The thyroid is sound in both, because injected TSH raised T₄.",
       "sources": [
         "os_ap_17_3"
       ]
@@ -109,16 +109,16 @@
       "topic": "endocrine_system",
       "subtopic": "Negative feedback",
       "needs_passage": true,
-      "prompt": "Which defect best explains the hormone levels in Line 3?",
+      "prompt": "Which signal is poorly sensed in Line 3?",
       "options": {
-        "a": "The pituitary and hypothalamus respond poorly to T₄",
-        "b": "The pituitary responds poorly to TRH",
-        "c": "The thyroid gland releases T₄ without needing TSH",
-        "d": "The thyroid gland responds poorly to TSH"
+        "a": "T₄ by the heart",
+        "b": "TRH by the pituitary",
+        "c": "T₄ by the pituitary and hypothalamus",
+        "d": "TSH by the thyroid gland"
       },
-      "key": "a",
-      "hint": "What should a high level of T₄ do to TSH, and did it happen here?",
-      "explanation": "High T₄ normally shuts down TSH. In Line 3, TSH is above normal although T₄ is more than twice normal, and a large extra dose of T₄ hardly lowered it. The feedback signal is present but is not being sensed. The thyroid and the pituitary both respond well to TSH and TRH. A thyroid that worked without TSH would have driven TSH down, not up.",
+      "key": "c",
+      "hint": "Which hormone failed to produce its usual response in this line?",
+      "explanation": "High T₄ normally shuts down TSH. In Line 3, TSH is above normal although T₄ is more than twice normal, and a large extra dose of T₄ hardly lowered it. The other signals get through: TSH raised T₄ from 120 to 190, and TRH raised TSH from 4 to 25. The fast heart rate shows that the heart does respond to T₄.",
       "sources": [
         "os_ap_17_4"
       ]
@@ -128,16 +128,16 @@
       "topic": "hormone_action",
       "subtopic": "Hormone receptors",
       "needs_passage": true,
-      "prompt": "What best explains the fast heart rate and high oxygen use of Line 3 mice?",
+      "prompt": "What state of the two receptor forms best explains both the hormone levels and the heart rate in Line 3?",
       "options": {
-        "a": "Both forms are faulty, so the heart responds directly to the high TSH",
-        "b": "Form β of the receptor works, so the heart responds to the high T₄",
-        "c": "Both forms are faulty, so the heart loses its normal limit on its rate",
-        "d": "Form α of the receptor works, so the heart responds to the high T₄"
+        "a": "Both forms are faulty",
+        "b": "Form α works and form β is faulty",
+        "c": "Both forms work normally",
+        "d": "Form α is faulty and form β works"
       },
-      "key": "d",
-      "hint": "Which form of the receptor must be faulty to give these hormone levels, and where is the other form found?",
-      "explanation": "Failed feedback in the pituitary and hypothalamus points to form β, the main one there. Form α, the main one in the heart, comes from a different gene and still works. The heart therefore feels the full effect of T₄ at more than twice the normal level. If both forms were faulty, the heart should be slow despite high T₄, as it is in the lines that lack the hormone.",
+      "key": "b",
+      "hint": "Where is each form the main one, and is that organ responding to T₄?",
+      "explanation": "The pituitary and hypothalamus, where β is the main form, fail to respond to T₄, so β is faulty. The heart, where α is the main form, beats fast, so it is responding to the high T₄. If α were faulty too, the heart should be slow despite the high T₄, as it is in the lines that lack the hormone.",
       "sources": [
         "os_ap_17_4"
       ]
@@ -147,16 +147,16 @@
       "topic": "endocrine_system",
       "subtopic": "Negative feedback",
       "needs_passage": true,
-      "prompt": "Line 2 mice are given daily T₄ that keeps their blood level at 50 nmol/L. What should happen to their TSH over the next weeks?",
+      "prompt": "Line 2 mice are given daily T₄ that keeps their blood level at 50 nmol/L. After several weeks, what should their TSH be, in units/L?",
       "options": {
-        "a": "It should stay near 30 units/L, because the thyroid still can’t respond",
-        "b": "It should fall toward normal, because feedback on the pituitary works",
-        "c": "It should fall to zero, because the thyroid no longer needs any TSH",
-        "d": "It should rise above 30 units/L, because T₄ stimulates the pituitary"
+        "a": "About 1",
+        "b": "About 10",
+        "c": "About 30",
+        "d": "About 120"
       },
-      "key": "b",
-      "hint": "Why is TSH so high in Line 2 in the first place?",
-      "explanation": "In Line 2, injected TSH did not raise T₄, so the thyroid is the faulty organ. TSH is high because the pituitary senses too little T₄. Once T₄ is back to normal, the pituitary and hypothalamus should cut TSH to about its normal level. The thyroid is still faulty, but the pituitary responds to T₄ in the blood, not to the state of the thyroid. Normal T₄ goes with TSH near 1.0, not zero.",
+      "key": "a",
+      "hint": "Is the fault in Line 2 in the organ that senses T₄ or in the one that makes it?",
+      "explanation": "In Line 2, injected TSH did not raise T₄, so the thyroid is the faulty organ. TSH is high because the pituitary senses too little T₄. Normal mice with T₄ at 50 have TSH near 1, and the pituitary of Line 2 is normal, so TSH should settle there. It would stay at 30 only if TSH depended on the thyroid itself and not on T₄ in the blood.",
       "sources": [
         "os_ap_17_3"
       ]

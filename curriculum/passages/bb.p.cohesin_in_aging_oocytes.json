@@ -3,14 +3,9 @@
   "content_status": "source-checked",
   "id": "bb.p.cohesin_in_aging_oocytes",
   "section": "BB",
-  "title": "Chromosome errors in the eggs of older mice",
+  "title": "A chromosome protein in aging mouse oocytes",
   "data": "invented",
   "sources": [
-    {
-      "id": "os_ap_27_1",
-      "title": "Anatomy and Physiology 2e, 27.1 Anatomy and Physiology of the Testicular Reproductive System",
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system"
-    },
     {
       "id": "os_ap_27_2",
       "title": "Anatomy and Physiology 2e, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
@@ -30,16 +25,16 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Eggs from older females more often have the wrong number of chromosomes. One possible cause is the loss of cohesin, a ring of proteins that holds sister chromatids together. Cohesin is loaded onto chromosomes when DNA is copied. In female mammals this happens before birth, and the oocytes then pause in meiosis I until shortly before ovulation. Cohesin along the chromosome arms also keeps homologous chromosomes linked wherever they have crossed over. Cohesin at the centromeres keeps sister chromatids together until meiosis II."
+      "text": "Eggs from older female mammals more often have the wrong number of chromosomes. Researchers asked whether a newly found protein, C, is involved. Protein C sits along the chromosomes of mouse oocytes. These cells copy their DNA before birth and then pause in meiosis I until shortly before ovulation. In mice this pause can last for more than a year, and it is unclear how the chromosomes are kept in good order during that time."
     },
     {
       "kind": "text",
-      "text": "Researchers collected oocytes from mice of five ages. They measured the cohesin left on the chromosomes, and they counted the eggs that had an abnormal number of chromosomes after meiosis I (Figure 1)."
+      "text": "Oocytes were collected from mice of five ages. The researchers measured the protein C left on the chromosomes, and they counted the eggs that had an abnormal number of chromosomes after meiosis I (Figure 1)."
     },
     {
       "kind": "chart",
       "label": "Figure 1",
-      "caption": "Cohesin left on oocyte chromosomes, as a percentage of its level at 3 months, and abnormal eggs",
+      "caption": "Protein C on oocyte chromosomes, as a percentage of its level at 3 months, and abnormal eggs",
       "style": "line",
       "x": {
         "label": "Age",
@@ -53,7 +48,7 @@
       },
       "series": [
         {
-          "name": "Cohesin left",
+          "name": "Protein C left",
           "points": [
             {
               "x": 3,
@@ -82,7 +77,7 @@
           "points": [
             {
               "x": 3,
-              "y": 4
+              "y": 5
             },
             {
               "x": 6,
@@ -106,33 +101,33 @@
     },
     {
       "kind": "text",
-      "text": "In a second experiment, oocytes from 3-month-old mice were injected with an enzyme that cuts cohesin. The dose was chosen to leave 30% of it on the chromosomes. After meiosis I, 22% of these eggs were abnormal. Among oocytes of the same age injected with an inactive form of the enzyme, 5% were."
+      "text": "In a second experiment, oocytes from 3-month-old mice were injected with an enzyme that cuts protein C. Microscopy confirmed that 30% of it was left on the chromosomes. After meiosis I, 12 of 200 of these eggs were abnormal. Among oocytes of the same age injected with an inactive form of the enzyme, 10 of 200 were."
     },
     {
       "kind": "text",
-      "text": "In a third experiment, the gene for one cohesin protein was switched off in oocytes soon after birth. At 6 and 12 months, the cohesin on their chromosomes was the same as in mice with a working gene."
+      "text": "In a third experiment, the gene for protein C was switched off in oocytes soon after birth. At 3 months, the amount on their chromosomes was 60% of that in mice with a working gene. At 6 months, it was 30% of it."
     },
     {
       "kind": "text",
-      "text": "In oocytes from 15-month-old mice, many pairs of homologs had already come apart into two separate chromosomes before the first division. The sister chromatids in each were still joined at the centromere. In males of the same age, only 3% of cells had an abnormal number of chromosomes after meiosis I."
+      "text": "The abnormal eggs from 15-month-old mice were examined more closely. In most of them, the egg had one chromatid too many or too few. In only a few had it gained or lost a whole chromosome with both of its chromatids. The same pattern had been seen in a smaller sample from 12-month-old mice."
     }
   ],
   "questions": [
     {
       "id": "bb.p.cohesin_in_aging_oocytes.q1",
       "topic": "gametes_and_reproduction",
-      "subtopic": "Meiosis in older eggs",
+      "subtopic": "Testing a cause",
       "needs_passage": true,
-      "prompt": "What does the experiment with the cohesin-cutting enzyme add to the evidence in Figure 1?",
+      "prompt": "What does the second experiment suggest about the trends in Figure 1?",
       "options": {
-        "a": "It shows that losing cohesin causes errors even in young oocytes",
-        "b": "It shows that young oocytes put back any cohesin that has been cut",
-        "c": "It shows that loss of cohesin is the only cause of errors in old eggs",
-        "d": "It shows that older oocytes make an enzyme that cuts cohesin"
+        "a": "The errors seen at 12 months cause the loss of protein C seen at that age",
+        "b": "Oocytes at 12 months have an enzyme that cuts protein C from chromosomes",
+        "c": "Losing protein C to the 12-month level is not enough to cause the 12-month error rate",
+        "d": "Losing protein C to the 12-month level is enough to cause the 12-month error rate"
       },
-      "key": "a",
-      "hint": "In Figure 1, what else changes along with cohesin as the mice get older?",
-      "explanation": "Figure 1 shows two things changing together with age, but many other things change with age too. Cutting cohesin in young oocytes changes one thing only, and abnormal eggs rose from 5% to 22%, close to the 25% seen at 12 months with the same amount left. That supports a causal role. It does not prove that nothing else contributes, or show how cohesin is lost in old mice.",
+      "key": "c",
+      "hint": "Compare the error rate in the injected eggs with the rate in Figure 1 at the same level of protein C.",
+      "explanation": "With 30% of protein C left, young oocytes gave 12 abnormal eggs in 200, or 6%, close to the 5% in the control. At 12 months, the same level goes with 25%. So the loss alone does not produce the errors, even though the two change together with age. Something else about old oocytes must matter, by itself or along with the loss.",
       "sources": [
         "os_bio_13_2"
       ]
@@ -140,59 +135,57 @@
     {
       "id": "bb.p.cohesin_in_aging_oocytes.q2",
       "topic": "gametes_and_reproduction",
-      "subtopic": "Making eggs and sperm",
+      "subtopic": "Protein turnover",
       "needs_passage": true,
-      "prompt": "What does the third experiment suggest about cohesin in oocytes?",
+      "prompt": "Considering Figure 1 and the third experiment together, what do normal oocytes do with protein C between 3 and 6 months of age?",
       "options": {
-        "a": "Cohesin is made after birth and is then slowly added to chromosomes",
-        "b": "Cohesin made after birth is needed for oocytes to stay paused",
-        "c": "Cohesin lost after birth is not replaced with newly made cohesin",
-        "d": "Cohesin is broken down faster when its gene is switched off"
+        "a": "They add new protein C, but less than they lose",
+        "b": "They add no new protein C while they are paused",
+        "c": "They add new protein C, and more than they lose",
+        "d": "They add new protein C, exactly as much as they lose"
       },
-      "key": "c",
-      "hint": "If oocytes normally topped up their cohesin, what would switching off the gene have done?",
-      "explanation": "If new cohesin were being added after birth, oocytes that couldn’t make it would have lost cohesin faster than normal ones. The levels matched at both ages, so normal oocytes add little or none. The cohesin on an old oocyte’s chromosomes is what was loaded before birth. This fits the steady fall in Figure 1, because what is lost is not made good.",
+      "key": "a",
+      "hint": "What happens to the level when the gene works, and how does it differ when the gene is off?",
+      "explanation": "In normal oocytes the level falls from 100 to 80, so they lose more than they add. But they do add some. With the gene off, the level at 6 months was only 30% of normal, and it had dropped from 60 to 24 on the scale of Figure 1. If normal oocytes added nothing after birth, switching off the gene would have made no difference.",
       "sources": [
         "os_ap_27_2"
       ]
     },
     {
       "id": "bb.p.cohesin_in_aging_oocytes.q3",
-      "topic": "reproductive_system",
-      "subtopic": "Making eggs and sperm",
+      "topic": "cell_division",
+      "subtopic": "Chromosome separation",
       "needs_passage": true,
-      "prompt": "Which difference between the sexes best explains the low error rate in the older males?",
+      "prompt": "Which event in meiosis I would best explain most of the abnormal eggs from 15-month-old mice?",
       "options": {
-        "a": "Cells in males complete meiosis without any crossing over",
-        "b": "Cells in males do not need cohesin to hold chromatids together",
-        "c": "Cells in males copy their DNA again between the two divisions",
-        "d": "Cells in males enter meiosis soon after their DNA is copied"
+        "a": "Both homologs of a pair moved to the same side",
+        "b": "A pair of homologs crossed over more than once",
+        "c": "The cell failed to divide after the chromosomes had moved",
+        "d": "The sister chromatids of a chromosome separated too early"
       },
       "key": "d",
-      "hint": "How old is the cohesin in a cell that is starting its first meiotic division in an adult male?",
-      "explanation": "Males make sperm throughout adult life from stem cells that keep dividing. Each cell copies its DNA, loads fresh cohesin and goes through meiosis within weeks, so its cohesin is never old. Oocytes wait for months with the cohesin they had before birth. Male cells do cross over and do use cohesin, and no cell copies its DNA between the two divisions.",
+      "hint": "In a normal first division, do sister chromatids travel together or apart?",
+      "explanation": "Sister chromatids should stay joined through meiosis I and part only in meiosis II. An egg with one chromatid too many or too few must have had a pair of sisters come apart early. If both homologs had gone to one side, the egg would have gained or lost a whole chromosome with two chromatids, which was seen in only a few eggs. A failed division would have doubled the whole set.",
       "sources": [
-        "os_ap_27_1",
-        "os_ap_27_2"
+        "os_bio_11_1"
       ]
     },
     {
       "id": "bb.p.cohesin_in_aging_oocytes.q4",
-      "topic": "cell_division",
-      "subtopic": "Chromosome separation",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Errors with age",
       "needs_passage": true,
-      "prompt": "In the 15-month-old oocytes described in the last paragraph, what is the most direct risk during the first division?",
+      "prompt": "If 80 eggs were collected from 12-month-old mice and 80 from 6-month-old mice, about how many more abnormal eggs should be found in the older group?",
       "options": {
-        "a": "Both homologs of a pair may fail to attach to any spindle fibers",
-        "b": "Both homologs of a pair may move to the same side of the cell",
-        "c": "Homologs may cross over again and exchange the wrong genes",
-        "d": "Sister chromatids may separate and move to opposite sides"
+        "a": "4",
+        "b": "16",
+        "c": "20",
+        "d": "24"
       },
       "key": "b",
-      "hint": "How does a link between two homologs normally help them go to opposite sides?",
-      "explanation": "The link at each crossover lets the two homologs of a pair pull against each other, so that they face opposite poles. Once they have come apart, each can attach to the spindle on its own. Chance then decides where each goes, and both may end up on one side. The sister chromatids are still joined at the centromere here, so their early separation is not the first problem.",
+      "hint": "Find the rate for each age in Figure 1. Be sure to use the right line.",
+      "explanation": "The rate is 25% at 12 months, or 20 of 80 eggs, and 5% at 6 months, or 4 of 80. The difference is 16. The value 20 is the total for the older group, and 4 is the total for the younger one.",
       "sources": [
-        "os_bio_11_1",
         "os_bio_13_2"
       ]
     },
@@ -203,12 +196,12 @@
       "needs_passage": false,
       "prompt": "Which event most directly causes a paused primary oocyte to resume meiosis I in an adult female?",
       "options": {
-        "a": "The entry of a sperm into the oocyte in the uterine tube",
-        "b": "A surge of luteinizing hormone from the anterior pituitary",
+        "a": "A surge of luteinizing hormone from the anterior pituitary",
+        "b": "A surge of progesterone from the corpus luteum",
         "c": "A fall in follicle-stimulating hormone at the start of menstruation",
-        "d": "A surge of progesterone from the corpus luteum"
+        "d": "The entry of a sperm into the oocyte in the uterine tube"
       },
-      "key": "b",
+      "key": "a",
       "hint": "Which hormone peaks just before ovulation?",
       "explanation": "Just before ovulation, a surge of luteinizing hormone (LH) makes the oocyte in the mature follicle take up meiosis I again. The corpus luteum forms only after ovulation, so its progesterone comes too late. Entry of a sperm triggers the end of meiosis II, which is a later pause.",
       "sources": [

@@ -22,24 +22,19 @@
       "url": "https://openstax.org/books/biology-2e/pages/37-2-how-hormones-work"
     },
     {
-      "id": "os_bio_4_4",
-      "title": "Biology 2e, 4.4 The Endomembrane System and Proteins",
-      "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
-    },
-    {
-      "id": "os_bio_9_1",
-      "title": "Biology 2e, 9.1 Signaling Molecules and Cellular Receptors",
-      "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors"
+      "id": "os_bio_5_2",
+      "title": "Biology 2e, 5.2 Passive Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
     }
   ],
   "blocks": [
     {
       "kind": "text",
-      "text": "Cells from the collecting duct of the kidney can be grown as a sheet on a porous filter. Na⁺ enters through channels in the apical membrane, which faces the urine, and the Na⁺/K⁺ ATPase moves it out through the opposite membrane. The flow of Na⁺ across the sheet can be measured as an electric current."
+      "text": "Cells from the collecting duct of the kidney can be grown as a sheet on a porous filter. Na⁺ enters through channels in the apical membrane, which faces the urine, and the Na⁺/K⁺ ATPase moves it out through the opposite membrane. The flow of Na⁺ across the sheet can be measured as an electric current. The sheets were kept in the same salt solution on both sides, and the voltage across them was held at zero, so that only changes in the cells could alter the current."
     },
     {
       "kind": "text",
-      "text": "Researchers added one of two hormones at time zero and left it in place (Figure 1). Hormone V is a short peptide. Hormone S is a steroid. Both were given at a dose that has the largest possible effect."
+      "text": "Researchers added one of two hormones at time zero and left it in place (Figure 1). Hormones V and S had been isolated from an amphibian, and their chemical classes were not yet known. Each was given at a dose that has the largest possible effect."
     },
     {
       "kind": "chart",
@@ -160,51 +155,72 @@
     },
     {
       "kind": "text",
-      "text": "In other sheets, an inhibitor of RNA synthesis was added 30 minutes before the hormone. Hormone V still raised the current to 30 µA/cm², but hormone S had no effect. A form of cyclic AMP (cAMP) that can cross membranes raised the current to 29 µA/cm² within 30 minutes, without any hormone."
+      "text": "In other sheets, an inhibitor of RNA synthesis was added 30 minutes before the hormone. Hormone V still raised the current to 30 µA/cm², but hormone S had no effect. Without any hormone, a form of cyclic AMP (cAMP) that can cross membranes left the current at 11 µA/cm². A drug that releases Ca²⁺ from the ER raised it to 29 µA/cm². Both of these treatments were measured after 30 minutes."
     },
     {
       "kind": "text",
-      "text": "The researchers also counted the Na⁺ channels. Thirty minutes after hormone V was added, there were three times as many channels in the apical membrane as before, but the total number in the cells was the same. Four hours after hormone S was added, both numbers had more than tripled. A drug that plugs the channels from the apical side brought the current close to zero in every sheet."
+      "text": "The researchers also counted the Na⁺ channels (Table 1). In separate sheets, they had confirmed that all of the current passes through these channels, because a drug that plugs them brought it close to zero in every sheet. The activity of the Na⁺/K⁺ ATPase was not measured."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Na⁺ channels, as a percentage of the number without hormone",
+      "columns": [
+        "Sheet",
+        "In the apical membrane",
+        "In the whole cell"
+      ],
+      "rows": [
+        [
+          "Hormone V, 30 minutes",
+          "101",
+          "100"
+        ],
+        [
+          "Hormone S, 4 hours",
+          "350",
+          "102"
+        ]
+      ]
     }
   ],
   "questions": [
     {
       "id": "bb.p.two_hormones_sodium_transport.q1",
-      "topic": "hormone_action",
-      "subtopic": "Steroid hormones",
+      "topic": "receptor_signaling",
+      "subtopic": "Regulation of channels",
       "needs_passage": true,
-      "prompt": "Why does hormone S take longer than hormone V to raise the current?",
+      "prompt": "What is the most likely way in which hormone V raises the current?",
       "options": {
-        "a": "It binds receptors on the cell surface more weakly than hormone V does",
-        "b": "It acts by changing transcription, and new proteins take time to build up",
-        "c": "It must be turned into cAMP by enzymes in the cell before it can act",
-        "d": "It is too large to cross the membrane quickly, so it enters by endocytosis"
+        "a": "Channels are removed from the membrane more slowly",
+        "b": "Each channel is open for more of the time",
+        "c": "New channels are made and then inserted",
+        "d": "Stored channels move to the apical membrane"
       },
       "key": "b",
-      "hint": "Which step did the inhibitor remove, and which hormone needed that step?",
-      "explanation": "Steroids cross the membrane, bind receptors inside the cell and change which genes are transcribed. The mRNA must then be made and translated before there are more channels, which takes hours. Blocking RNA synthesis removed the effect of S and not that of V. Steroids are small and soluble in lipid, so entry is not what slows them, and S was given at a dose with the largest possible effect.",
+      "hint": "How much did the number of channels in the apical membrane change with hormone V?",
+      "explanation": "In Figure 1, the current tripled within 30 minutes, while the number of channels in the apical membrane stayed the same. The channels already there must be passing more Na⁺, for example by staying open longer. Moving stored channels, making new ones or removing them more slowly would each have raised the apical count. That did happen with hormone S, but not with V.",
       "sources": [
-        "os_bio_37_2"
+        "os_bio_5_2"
       ]
     },
     {
       "id": "bb.p.two_hormones_sodium_transport.q2",
-      "topic": "receptor_signaling",
-      "subtopic": "Second messengers",
+      "topic": "hormone_action",
+      "subtopic": "Gene expression and hormones",
       "needs_passage": true,
-      "prompt": "Which action of hormone V best fits all of the results in the first 30 minutes?",
+      "prompt": "Which account of hormone S fits all of the data?",
       "options": {
-        "a": "It causes new channels to be made and then added to the apical membrane",
-        "b": "It causes channels to be moved from the opposite membrane into the urine",
-        "c": "It causes channels already in the apical membrane to be broken down more slowly",
-        "d": "It causes channels stored inside the cell to be moved to the apical membrane"
+        "a": "It leads to new channel proteins that are inserted into the apical membrane",
+        "b": "It shifts existing channels to the apical membrane without any new protein",
+        "c": "It opens channels that are already present in the apical membrane",
+        "d": "It leads to a new protein that shifts existing channels to the apical membrane"
       },
       "key": "d",
-      "hint": "Compare the number of channels in the apical membrane with the total number in the cell.",
-      "explanation": "The number in the apical membrane tripled while the total stayed the same, so existing channels must have been moved there from elsewhere in the cell. New synthesis would have raised the total, and V worked even when no RNA could be made. Slower breakdown would also have raised the total. The cAMP result suggests the signal that starts the move.",
+      "hint": "S needs RNA synthesis. Does Table 1 show that the RNA is for the channel itself?",
+      "explanation": "S had no effect when RNA synthesis was blocked, so it depends on newly made RNA, most likely to make a protein. That protein is not the channel, because the total number of channels did not rise (102%). The number in the apical membrane rose to 350%, so existing channels were moved there or kept there. Opening channels already present would not change the apical count.",
       "sources": [
-        "os_ap_17_2",
-        "os_bio_4_4"
+        "os_bio_37_2"
       ]
     },
     {
@@ -212,38 +228,38 @@
       "topic": "hormone_action",
       "subtopic": "Hormone receptors",
       "needs_passage": true,
-      "prompt": "Each hormone is firmly attached to beads that are too large to enter cells but leave the hormone free to bind its receptor. What should happen to the current when the beads are added?",
+      "prompt": "Each hormone is attached to beads that are too large to enter cells but leave the hormone free to bind its receptor. Which beads would most likely still raise the current?",
       "options": {
-        "a": "Both hormones should still raise it, with no change in timing",
-        "b": "Hormone S should still raise it, but hormone V should not",
-        "c": "Hormone V should still raise it, but hormone S should not",
-        "d": "Neither hormone should raise it, because neither can enter"
+        "a": "Those with either hormone",
+        "b": "Those with hormone S only",
+        "c": "Those with hormone V only",
+        "d": "Those with neither hormone"
       },
       "key": "c",
-      "hint": "Where in or on the cell is the receptor for each type of hormone?",
-      "explanation": "A peptide such as V can’t cross the lipid bilayer. It acts on a receptor at the cell surface, which it can still reach from a bead, and cAMP carries the signal inward. A steroid such as S acts on receptors inside the cell, so holding it outside should stop its effect. V does not need to enter the cell to work.",
+      "hint": "Which results hint at a receptor on the cell surface, and which at one inside the cell?",
+      "explanation": "V acts within minutes, needs no new RNA and is matched by a release of Ca²⁺. That is how hormones that bind surface receptors tend to act, and such a receptor can be reached from a bead. S is slow and needs new RNA, which fits a hormone that enters the cell and acts on genes through a receptor inside. On a bead, it could not get there.",
       "sources": [
-        "os_ap_17_2"
+        "os_ap_17_2",
+        "os_bio_37_2"
       ]
     },
     {
       "id": "bb.p.two_hormones_sodium_transport.q4",
       "topic": "receptor_signaling",
-      "subtopic": "G proteins",
+      "subtopic": "Second messengers",
       "needs_passage": true,
-      "prompt": "Mutant cells have a G protein that is turned on by the receptor for V as usual but can’t break down GTP. Hormone V is added for 30 minutes and then washed away. Compared with normal cells, what should the mutant cells do?",
+      "prompt": "Which protein does the receptor for hormone V most likely switch on, by way of a G protein?",
       "options": {
-        "a": "Keep the current high for longer after the wash",
-        "b": "Return to the starting current sooner after the wash",
-        "c": "Show no rise in current while the hormone is present",
-        "d": "Show a rise only after several hours, as with hormone S"
+        "a": "Phospholipase C",
+        "b": "RNA polymerase II",
+        "c": "Adenylyl cyclase",
+        "d": "Phosphodiesterase"
       },
       "key": "a",
-      "hint": "What does a G protein have to do to switch itself off?",
-      "explanation": "A G protein is active while it holds GTP and shuts off when it splits the GTP to GDP. If it can’t, it keeps the enzyme that makes cAMP working even after the hormone has gone, so the current stays high. The first rise is normal, because the receptor still switches the protein on. Nothing about this change makes the response depend on new RNA.",
+      "hint": "Which second messenger copied the effect of V, and which did not?",
+      "explanation": "Releasing Ca²⁺ from the ER copied the effect of V, and cAMP did not. Phospholipase C makes IP₃, which releases Ca²⁺ from the ER. Adenylyl cyclase makes cAMP, and phosphodiesterase breaks it down, so neither fits. V works when RNA synthesis is blocked, which rules out a need for RNA polymerase II.",
       "sources": [
-        "os_bio_9_1",
-        "os_bio_37_2"
+        "os_ap_17_2"
       ]
     },
     {

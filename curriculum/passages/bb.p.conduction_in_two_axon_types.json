@@ -102,11 +102,11 @@
     },
     {
       "kind": "text",
-      "text": "The next tests used a toxin that blocks voltage-gated Na⁺ channels from outside the cell. It does not cross membranes or myelin. It was applied to short stretches of axon while the rest was kept in normal solution. In an axon without myelin, toxin on a 1 mm stretch stopped the action potential there. The axons with myelin had nodes of Ranvier 1 mm apart. Toxin on a single node did not stop the action potential, which appeared at the next node after a slight delay. Toxin on three nodes in a row did stop it. Toxin on the myelin between two nodes had no effect."
+      "text": "The next tests used a toxin that blocks voltage-gated Na⁺ channels. It does not cross membranes or myelin. It was applied to short stretches of axon while the rest was kept in normal solution. The axons with myelin had nodes of Ranvier 1 mm apart. When the toxin was placed on one node, or on two nodes in a row, the action potential appeared at the next untreated node after a slight delay. When it was placed on three nodes in a row, no action potential appeared beyond them."
     },
     {
       "kind": "text",
-      "text": "In the last test, the myelin was removed from a stretch that spanned three nodes, without cutting the axon or changing its diameter. Most of these axons no longer carried action potentials past the bare stretch. When a drug that blocks voltage-gated K⁺ channels was added to the bare stretch, about a third of them conducted again. In the same axons, the drug made each action potential last longer."
+      "text": "In the last test, the myelin was removed from a stretch that spanned three nodes, without cutting the axon. Most of these axons no longer carried action potentials past the bare stretch at 37 °C. Warming the stretch to 40 °C did not help any of them. Cooling it to 30 °C let about a third of them conduct again. Recordings showed that each action potential lasted longer at 30 °C than at 37 °C, because Na⁺ channels were slower to inactivate and K⁺ channels were slower to open."
     }
   ],
   "questions": [
@@ -143,7 +143,7 @@
       },
       "key": "c",
       "hint": "What speed does it have to reach? Then use the rule that links speed and diameter in these axons.",
-      "explanation": "The 2 µm axon with myelin conducts at 12 m/s. Without myelin, the speed in m/s equals the square root of the diameter in µm (1, 2, 3 and 4 m/s at 1, 4, 9 and 16 µm). Reaching 12 m/s would take 12² = 144 µm. Scaling up from 4 m/s at 16 µm in direct proportion gives 48 µm, but speed rises more slowly than that.",
+      "explanation": "In Figure 1, the 2 µm axon with myelin conducts at 12 m/s. Without myelin, the speed in m/s equals the square root of the diameter in µm (1, 2, 3 and 4 m/s at 1, 4, 9 and 16 µm). Reaching 12 m/s would take 12² = 144 µm. Scaling up from 4 m/s at 16 µm in direct proportion gives 48 µm, but speed rises more slowly than that.",
       "sources": [
         "os_bio_35_2"
       ]
@@ -153,16 +153,16 @@
       "topic": "neurons",
       "subtopic": "Saltatory conduction",
       "needs_passage": true,
-      "prompt": "Why could an action potential pass one node treated with toxin but not three in a row?",
+      "prompt": "According to the toxin tests, how far along the axon can current from an active node still bring another node to threshold?",
       "options": {
-        "a": "Current from an active node can bring a node 2 mm away to threshold, but not one 4 mm away",
-        "b": "One blocked node still opens its K⁺ channels, which carry the signal to the next node",
-        "c": "The toxin spreads along the axon only when it is applied to several nodes at once",
-        "d": "Na⁺ channels under the myelin can take the place of those at one node, but not those at three nodes"
+        "a": "At least 3 mm but less than 4 mm",
+        "b": "At least 4 mm",
+        "c": "At least 2 mm but less than 3 mm",
+        "d": "At least 1 mm but less than 2 mm"
       },
       "key": "a",
-      "hint": "How does one node normally bring the next one to threshold?",
-      "explanation": "An active node sends current along the inside of the axon. It weakens with distance but is still strong enough to bring a node 2 mm away to threshold, so one dead node can be skipped. With three dead nodes in a row, the next working one is 4 mm away, and too little current is left. Toxin on the myelin between nodes did nothing, so Na⁺ channels there are not what carries the signal.",
+      "hint": "With two nodes blocked, how far apart are the working nodes on either side of them?",
+      "explanation": "With two nodes blocked, the working nodes on either side are 3 mm apart, and the action potential still crossed. With three blocked they are 4 mm apart, and it did not. So the current is strong enough at 3 mm but not at 4 mm. Counting only the blocked nodes gives 2 mm, but the gap between working nodes is always one space longer than that.",
       "sources": [
         "os_bio_35_2"
       ]
@@ -172,16 +172,16 @@
       "topic": "neurons",
       "subtopic": "Loss of myelin",
       "needs_passage": true,
-      "prompt": "What best explains how the K⁺ channel blocker helped some of the bare axons to conduct?",
+      "prompt": "At 37 °C, which drug applied to the bare stretch is most likely to let some of the axons conduct again?",
       "options": {
-        "a": "More Na⁺ channels open, because the drug takes the place of the missing myelin",
-        "b": "Less K⁺ leaves, so the resting potential of the bare stretch becomes more negative",
-        "c": "More K⁺ enters, so the bare stretch starts closer to its threshold for firing",
-        "d": "Less K⁺ leaves, so each depolarization lasts longer and drives more current ahead"
+        "a": "One that makes Na⁺ channels inactivate sooner",
+        "b": "One that makes K⁺ channels open sooner",
+        "c": "One that partly blocks voltage-gated Na⁺ channels",
+        "d": "One that partly blocks voltage-gated K⁺ channels"
       },
       "key": "d",
-      "hint": "What does the flow of K⁺ normally do to an action potential, and what did the drug change about its shape?",
-      "explanation": "K⁺ flowing out through these channels ends the action potential. With them blocked, the membrane stays depolarized for longer, as the researchers saw. More current then flows along the axon, which can make up for some of what leaks out through the bare membrane. K⁺ would not flow in at these voltages, and less outflow would make the inside less negative, not more.",
+      "hint": "What did cooling do to the action potential? Which drug would do the same?",
+      "explanation": "Cooling helped while making each action potential last longer. A longer one drives current along the axon for more time, which can make up for some of the loss through the bare membrane. K⁺ leaving the cell ends the action potential, so a drug that blocks K⁺ channels would also prolong it. The other three would weaken or shorten it, as warming does.",
       "sources": [
         "os_bio_35_2",
         "os_ap_12_4"

@@ -7,16 +7,6 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_ap_23_7",
-      "title": "Anatomy and Physiology 2e, 23.7 Chemical Digestion and Absorption: A Closer Look",
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look"
-    },
-    {
-      "id": "os_ap_3_1",
-      "title": "Anatomy and Physiology 2e, 3.1 The Cell Membrane",
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-1-the-cell-membrane"
-    },
-    {
       "id": "os_bio_5_2",
       "title": "Biology 2e, 5.2 Passive Transport",
       "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
@@ -30,11 +20,11 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "The membrane that faces the gut lumen can be peeled away from intestinal epithelial cells. Its fragments reseal into small vesicles with the original outer face still outward. The vesicles contain no cytoplasm, organelles or ATP. In one study, vesicles from rat intestine were used to examine how a neutral amino acid, X, crosses this membrane. Because the outside and inside solutions are set by the experimenter, the forces that act on X can be changed one at a time, which is hard to do in a living cell."
+      "text": "The membrane that faces the gut lumen can be peeled away from intestinal epithelial cells. Its fragments reseal into small vesicles with the original outer face still outward. The vesicles contain no cytoplasm, organelles or ATP. In one study, vesicles from fish intestine were used to examine how a neutral amino acid, X, crosses this membrane. The makeup of the solution on each side can be set by the experimenter, which is hard to do in a living cell."
     },
     {
       "kind": "text",
-      "text": "Vesicles were filled with a buffer free of Na⁺. At time zero they were mixed with a large volume of solution that held 0.10 mM radioactive X and either 100 mM NaCl or 100 mM KCl. Samples were filtered and rinsed at set times, and the X kept by the vesicles was measured (Figure 1). Vesicle volume did not change, X was not broken down, and the concentration of X outside stayed at 0.10 mM. By 60 minutes, X was at equal concentrations inside and outside in both solutions."
+      "text": "Vesicles were filled with a buffer free of Na⁺. At time zero they were mixed with a large volume of solution that held 0.10 mM radioactive X and 100 mM of a salt. Samples were filtered and rinsed at set times, and the X kept by the vesicles was measured (Figure 1). Vesicle volume did not change, X was not broken down, and the concentration of X outside stayed at 0.10 mM. By 60 minutes, X was equally concentrated inside and outside in both solutions."
     },
     {
       "kind": "chart",
@@ -130,7 +120,7 @@
     },
     {
       "kind": "text",
-      "text": "The uptake in the first 30 seconds was then compared under further conditions (Table 1). Some vesicles were loaded with 100 mM KCl before mixing. Valinomycin, when present, inserts into membranes and lets K⁺, but not Na⁺, cross freely. It does not bind X. Amino acid Y is a second neutral amino acid and was not radioactive. All of the solutions were matched in osmolarity, so that water would not flow into or out of the vesicles."
+      "text": "Uptake in the first 30 seconds was then compared under further conditions (Table 1). Gluconate is a negative ion that does not cross the membrane. Valinomycin lets K⁺, but no other ion, cross membranes freely. Y is a second neutral amino acid and was not radioactive. All of the solutions were matched in osmolarity."
     },
     {
       "kind": "table",
@@ -143,14 +133,14 @@
       ],
       "rows": [
         [
-          "No Na⁺ or K⁺",
+          "Na⁺-free buffer",
           "NaCl",
           "120"
         ],
         [
-          "NaCl",
-          "NaCl",
-          "30"
+          "Na⁺-free buffer",
+          "Na⁺ gluconate",
+          "12"
         ],
         [
           "KCl",
@@ -160,14 +150,18 @@
         [
           "KCl + valinomycin",
           "NaCl + valinomycin",
-          "210"
+          "121"
         ],
         [
-          "No Na⁺ or K⁺",
+          "Na⁺-free buffer",
           "NaCl + 5 mM Y",
           "24"
         ]
       ]
+    },
+    {
+      "kind": "text",
+      "text": "In a last test, Y was made radioactive and X was left out. Uptake of Y was slow, and it followed the same course in NaCl as in KCl, without ever rising above its 60-minute level."
     }
   ],
   "questions": [
@@ -195,19 +189,18 @@
       "topic": "plasma_membrane",
       "subtopic": "Cotransport",
       "needs_passage": true,
-      "prompt": "Why did the amount of X in the NaCl experiment fall after 2 minutes?",
+      "prompt": "Which ions most likely move through the carrier along with each X?",
       "options": {
-        "a": "The vesicles used up their remaining ATP and could no longer pump X inward",
-        "b": "X filled every carrier, so no more X could enter the vesicles",
-        "c": "The vesicles broke X down once its concentration inside was high",
-        "d": "The Na⁺ gradient ran down, so X could leave down its own gradient"
+        "a": "One Na⁺ into the vesicle, and no other ion",
+        "b": "One Na⁺ into the vesicle and one K⁺ out of it",
+        "c": "One K⁺ and one Cl⁻, both into the vesicle",
+        "d": "One Na⁺ and one Cl⁻, both into the vesicle"
       },
       "key": "d",
-      "hint": "What was supplying the energy to hold X at a higher concentration inside, and could it last?",
-      "explanation": "X built up inside only while Na⁺ was more concentrated outside. Na⁺ entered too, and nothing in the vesicles could pump it back out. As the Na⁺ gradient faded, X flowed out until the two sides were equal. The vesicles never held ATP, and X was not broken down. Full carriers would limit how fast X enters but would not make the amount fall.",
+      "hint": "Use Table 1 to see which ions matter, and then whether the voltage across the membrane matters.",
+      "explanation": "Uptake fell from 120 to 12 when Cl⁻ was replaced, and it was also low in KCl, so both Na⁺ and Cl⁻ are needed. Loading vesicles with K⁺ changed nothing, so K⁺ is not traded for X. Valinomycin lets K⁺ out and makes the inside negative, yet uptake stayed near 120. A carrier moving Na⁺ alone would have sped up. One Na⁺ with one Cl⁻ carries no net charge.",
       "sources": [
-        "os_bio_5_3",
-        "os_ap_3_1"
+        "os_bio_5_3"
       ]
     },
     {
@@ -215,16 +208,16 @@
       "topic": "plasma_membrane",
       "subtopic": "Membrane voltage",
       "needs_passage": true,
-      "prompt": "Which conclusion about the carrier is best supported by the effect of valinomycin in Table 1?",
+      "prompt": "Suppose the carrier instead moved two Na⁺ and one Cl⁻ inward with each X. How would the valinomycin row of Table 1 most likely read?",
       "options": {
-        "a": "The carrier must bind K⁺ on its inner side before it can release X",
-        "b": "Each transport cycle moves net positive charge into the vesicle",
-        "c": "Each transport cycle trades one K⁺ inside for one X outside",
-        "d": "The carrier works faster when the vesicle interior is positive"
+        "a": "Close to 118, because X itself has no net charge",
+        "b": "Well above 118, because the inside becomes negative",
+        "c": "Well below 118, because the inside becomes positive",
+        "d": "Close to 118, because valinomycin does not carry Na⁺"
       },
       "key": "b",
-      "hint": "Which way does K⁺ move when valinomycin is added, and what does that do to the voltage?",
-      "explanation": "Valinomycin lets K⁺ flow out, which leaves the inside of the vesicle negative. Uptake of X then rose from 118 to 210, so a negative interior helps the carrier. That fits a carrier that brings in Na⁺ with neutral X, a net positive charge. K⁺ loaded without valinomycin had no effect (118 against 120), so the carrier does not need K⁺ inside or trade it for X.",
+      "hint": "Which way does K⁺ move through valinomycin here, and what net charge would this other carrier move?",
+      "explanation": "The vesicles hold KCl and the outside has little K⁺, so K⁺ leaves and the inside becomes negative. Two Na⁺ with one Cl⁻ is a net charge of +1 per cycle, which a negative interior attracts, so uptake would speed up. X is neutral, but what counts is the charge on everything that crosses together. In the real data uptake did not change, which is why this version can be ruled out.",
       "sources": [
         "os_bio_5_3"
       ]
@@ -234,37 +227,37 @@
       "topic": "digestive_system",
       "subtopic": "Absorption in the intestine",
       "needs_passage": true,
-      "prompt": "A toxin that blocks only the Na⁺/K⁺ ATPase is tested on isolated vesicles and on whole intestinal cells. How should it affect uptake of X from a NaCl solution over the next hour?",
+      "prompt": "Which description of Y fits both the last row of Table 1 and the last test?",
       "options": {
-        "a": "It should have no effect on the vesicles but reduce uptake by the cells",
-        "b": "It should reduce uptake by the vesicles but have no effect on the cells",
-        "c": "It should reduce uptake by both, because X moves against its gradient",
-        "d": "It should have no effect on either, because the carrier does not use ATP"
+        "a": "It binds the carrier for X but is not moved by it",
+        "b": "It is moved by the carrier for X in place of X",
+        "c": "It is moved by a second carrier that also needs Na⁺",
+        "d": "It crosses the membrane without affecting the carrier"
       },
       "key": "a",
-      "hint": "Where does the Na⁺ gradient come from in each of the two systems?",
-      "explanation": "In the vesicle experiments, the Na⁺ gradient was set up by mixing, and there was no ATP for the pump to use, so the toxin has nothing to stop. Whole cells keep their Na⁺ gradient by pumping Na⁺ out. With the pump blocked, Na⁺ builds up inside and uptake of X falls. The carrier itself does not use ATP, but in cells it depends on a gradient that does.",
+      "hint": "If a Na⁺ gradient were driving Y inward, what shape would its uptake curve have?",
+      "explanation": "Y cut the uptake of X from 120 to 24, so it does interfere with the carrier. If the carrier also moved Y, or if another Na⁺ carrier did, Y would have risen above its 60-minute level in NaCl, as X does in Figure 1. It followed the same slow course in NaCl and KCl. So Y occupies the carrier without riding on it, and it enters slowly by another route.",
       "sources": [
-        "os_ap_23_7"
+        "os_bio_5_2"
       ]
     },
     {
       "id": "bb.p.intestinal_vesicle_uptake.q5",
       "topic": "plasma_membrane",
-      "subtopic": "Cotransport",
+      "subtopic": "Active transport",
       "needs_passage": true,
-      "prompt": "The researchers propose that Y is carried into the vesicles by the same carrier as X, rather than only blocking it. Which result would best support this?",
+      "prompt": "If the vesicles in the last row of Table 1 were left for several hours, about how much X would they hold?",
       "options": {
-        "a": "Raising Y from 5 mM to 20 mM reduces the first 30 seconds of X uptake further",
-        "b": "Y has no effect on the amount of X held by the vesicles at 60 minutes",
-        "c": "Removing Y from the outside solution returns X uptake to 120 pmol/mg",
-        "d": "With NaCl outside, radioactive Y rises above its 60-minute level and then falls"
+        "a": "12 pmol/mg",
+        "b": "24 pmol/mg",
+        "c": "60 pmol/mg",
+        "d": "240 pmol/mg"
       },
-      "key": "d",
-      "hint": "Which result would be seen only if Y itself got into the vesicles?",
-      "explanation": "A compound that only blocks the carrier would also lower X uptake more at a higher dose, would leave the final equal concentrations of X unchanged, and could be washed away. None of those results shows Y entering. If labeled Y builds up for a while when Na⁺ is higher outside, as X did, then Y must be moving in with the help of the Na⁺ gradient.",
+      "key": "c",
+      "hint": "Does Y change where X ends up, or only how fast it gets there?",
+      "explanation": "Once the ion gradients have run down, X settles at equal concentrations on the two sides. Figure 1 shows that this is 60 pmol/mg, whether X entered fast or slowly. Y slows the carrier, but it doesn’t change the outside concentration of X or the vesicle volume, so the final amount is the same. The 24 pmol/mg is only what had entered in 30 seconds.",
       "sources": [
-        "os_bio_5_3"
+        "os_bio_5_2"
       ]
     }
   ]

@@ -25,19 +25,61 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Some fish change shade within minutes. Dark pigment granules in their skin cells either spread through the cytoplasm, which darkens the skin, or gather around the nucleus, which pales it. In these flat, round cells, microtubules run like spokes from the center to the edge. Their minus ends lie at the center and their plus ends at the edge. Two motor proteins sit on the granules: motor K walks toward plus ends and motor D toward minus ends."
+      "text": "Some fish change shade within minutes. Dark pigment granules in their skin cells either spread through the cytoplasm, which darkens the skin, or gather around the nucleus, which pales it. In these flat, round cells, microtubules run like spokes between the center and the edge. A protein that binds only to the plus ends of microtubules was found at the edge of the cell. Two motor proteins, 1 and 2, sit on the granules. Each walks along microtubules in one direction only. The cells also contain a dense mesh of actin filaments, and the granules carry a myosin that can bind to it."
     },
     {
       "kind": "text",
-      "text": "Researchers kept single cells in a flow chamber. Hormone M, which raises cyclic AMP (cAMP) in these cells, made gathered granules spread. Norepinephrine, which lowers cAMP, made spread granules gather within a minute. Tracking of single granules showed that spreading was not smooth. In hormone M, a typical granule moved outward for 2 s at 0.6 µm/s, reversed for 1 s at 0.6 µm/s, and then repeated this pattern."
+      "text": "Single cells were kept in a flow chamber. Hormone M raises cyclic AMP (cAMP) in these cells, and norepinephrine lowers it. Researchers recorded how long the granules took to spread fully in hormone M and, in other cells, how long spread granules took to gather in norepinephrine (Table 1). Motors were blocked by injecting antibody fragments that bind one of them. Filaments were dissolved with drugs."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Time for granules to spread or gather, in minutes",
+      "columns": [
+        "Treatment of cells",
+        "Spread in hormone M",
+        "Gather in norepinephrine"
+      ],
+      "rows": [
+        [
+          "None",
+          "4",
+          "1"
+        ],
+        [
+          "Motor 1 blocked",
+          "4",
+          "Never"
+        ],
+        [
+          "Motor 2 blocked",
+          "20",
+          "1"
+        ],
+        [
+          "Microtubules dissolved",
+          "20",
+          "Never"
+        ],
+        [
+          "Actin filaments dissolved",
+          "2",
+          "1"
+        ],
+        [
+          "Both filaments dissolved",
+          "Never",
+          "Never"
+        ]
+      ]
     },
     {
       "kind": "text",
-      "text": "The cells were then treated in three ways. First, they were injected with antibody fragments that stick to motor K and stop it from working. Granules in these cells no longer spread in hormone M. Those that were already spread still gathered normally in norepinephrine. Second, a drug was used to dissolve the microtubules. Granules then jittered in place and neither spread nor gathered over long distances."
+      "text": "Tracking of single granules in untreated cells showed that spreading was not smooth. In hormone M, a typical granule moved outward for 3 s at 0.6 µm/s, reversed for 1 s at 0.6 µm/s, and then repeated this pattern. In norepinephrine, granules moved inward with few reversals."
     },
     {
       "kind": "text",
-      "text": "Third, a drug was used to dissolve the actin filaments, which form a dense mesh throughout the cell, while the microtubules were left intact. In hormone M, granules ran to the edge and piled up there, leaving the middle of the cell nearly clear. In norepinephrine, they gathered in about half the usual time. The researchers suggested that the granules also bind to actin through a third motor, a myosin."
+      "text": "In the cells with dissolved actin, hormone M drove the granules all the way to the edge, where they piled up and left the middle nearly clear. In untreated cells and in cells with dissolved microtubules, spread granules were evenly placed."
     }
   ],
   "questions": [
@@ -46,16 +88,16 @@
       "topic": "cytoskeleton",
       "subtopic": "Motor proteins on microtubules",
       "needs_passage": true,
-      "prompt": "In the cells injected with the antibody fragments, norepinephrine still made the granules gather. What does this result show that the lack of spreading alone does not?",
+      "prompt": "Toward which end of the microtubules does each motor walk?",
       "options": {
-        "a": "The injection left the tracks and the energy supply for transport working",
-        "b": "Norepinephrine acts on the granules without changing cAMP in the cell",
-        "c": "Motor D becomes able to walk toward plus ends once motor K is blocked",
-        "d": "Motor K drives movement in both directions, but at different speeds"
+        "a": "Motor 1 toward the minus end, motor 2 toward the plus end",
+        "b": "Both toward the minus end, but motor 1 is the faster",
+        "c": "Both toward the plus end, but motor 2 is the faster",
+        "d": "Motor 1 toward the plus end, motor 2 toward the minus end"
       },
       "key": "a",
-      "hint": "A cell that fails to move granules might simply be damaged. How would you rule that out?",
-      "explanation": "If injection had harmed the cell, for example by breaking microtubules or draining ATP, movement should have failed in both directions. Normal gathering shows that the tracks, the energy supply and motor D still worked, so the loss of spreading points to motor K itself. Gathering goes toward the minus ends, which is motor D’s usual direction.",
+      "hint": "Find where the plus ends lie. Then see which movement is lost or slowed when each motor is blocked.",
+      "explanation": "The plus ends lie at the edge, so the minus ends are at the center. Blocking motor 1 abolished gathering, which is movement toward the center, so it walks toward minus ends. Blocking motor 2 slowed spreading as much as removing microtubules did, so it carries granules outward, toward plus ends. Two motors that walked the same way could not be needed for opposite movements.",
       "sources": [
         "os_ap_3_2"
       ]
@@ -63,18 +105,18 @@
     {
       "id": "bb.p.pigment_granule_motion.q2",
       "topic": "cytoskeleton",
-      "subtopic": "Motor proteins on microtubules",
+      "subtopic": "Roles of actin filaments",
       "needs_passage": true,
-      "prompt": "In hormone M, about how long would a typical granule take to travel 24 µm outward from its starting point?",
+      "prompt": "Which filaments are enough, on their own, for each movement?",
       "options": {
-        "a": "40 s",
-        "b": "60 s",
-        "c": "120 s",
-        "d": "240 s"
+        "a": "Only microtubules are enough for spreading, but either type for gathering",
+        "b": "Either type is enough for spreading, but only microtubules for gathering",
+        "c": "Only microtubules are enough for spreading, and the same is true of gathering",
+        "d": "Either type is enough for spreading, and the same is true of gathering"
       },
-      "key": "c",
-      "hint": "How far outward has the granule gone after one full cycle of moving out and back?",
-      "explanation": "In each 3 s cycle, the granule moves out 1.2 µm and back 0.6 µm, a net gain of 0.6 µm. That is 0.2 µm/s on average, so 24 µm takes 120 s. Dividing 24 µm by 0.6 µm/s gives 40 s, but that ignores the time spent moving backward.",
+      "key": "b",
+      "hint": "In Table 1, compare the cells that had lost one type of filament with those that had lost both.",
+      "explanation": "Spreading still took place with microtubules alone (2 minutes) and with actin alone (20 minutes), and it failed only when both were gone. Gathering took a normal 1 minute without actin but never happened without microtubules. A slow spread in cells without microtubules is still a spread, so microtubules are not essential for it.",
       "sources": [
         "os_bio_4_5"
       ]
@@ -82,18 +124,18 @@
     {
       "id": "bb.p.pigment_granule_motion.q3",
       "topic": "cytoskeleton",
-      "subtopic": "Roles of actin filaments",
+      "subtopic": "Motor proteins on microtubules",
       "needs_passage": true,
-      "prompt": "Which role for actin filaments in normal cells best fits the results of the third treatment?",
+      "prompt": "In hormone M, about how long would a typical granule in an untreated cell take to travel 24 µm outward from its starting point?",
       "options": {
-        "a": "They serve as the main long-distance tracks for granules heading to the edge",
-        "b": "They hold granules back from long runs, so spread granules stay dispersed",
-        "c": "They anchor the microtubules, which fall apart when actin is dissolved",
-        "d": "They supply the force that pulls granules toward the center of the cell"
+        "a": "40 s",
+        "b": "60 s",
+        "c": "80 s",
+        "d": "160 s"
       },
-      "key": "b",
-      "hint": "Without actin, did the granules move less far and more slowly, or the reverse?",
-      "explanation": "Without actin, granules ran all the way to the edge and also gathered faster, so actin normally slows long trips along microtubules. That hold is what leaves spread granules scattered through the cell instead of piled at its edge. If actin were the main track or the source of inward force, dissolving it would have stopped or slowed movement. The microtubules stayed intact.",
+      "key": "c",
+      "hint": "How far outward has the granule gone after one full cycle of moving out and back?",
+      "explanation": "In each 4 s cycle, the granule moves out 1.8 µm and back 0.6 µm, a net gain of 1.2 µm. That is 0.3 µm/s on average, so 24 µm takes 80 s. Dividing 24 µm by 0.6 µm/s gives 40 s, but that ignores the time spent moving backward.",
       "sources": [
         "os_bio_4_5"
       ]
@@ -103,16 +145,16 @@
       "topic": "hormone_action",
       "subtopic": "Second messengers",
       "needs_passage": true,
-      "prompt": "A cell with spread granules is given a drug that blocks phosphodiesterase, followed by norepinephrine. Which result is most likely?",
+      "prompt": "Cells with gathered granules are given a drug that blocks phosphodiesterase, without any hormone. Which result is most likely if the cells make some cAMP all the time?",
       "options": {
-        "a": "The granules stop moving, because the cell runs out of ATP",
-        "b": "The granules gather faster than usual and stay gathered",
-        "c": "The granules gather as usual, because motor D is not blocked",
-        "d": "The granules gather more slowly than usual or stay spread"
+        "a": "The granules gather more tightly, without reversals",
+        "b": "The granules stay gathered, as in norepinephrine",
+        "c": "The granules spread only if actin is dissolved as well",
+        "d": "The granules spread, as they do in hormone M"
       },
       "key": "d",
-      "hint": "What does phosphodiesterase do to the messenger that norepinephrine has to lower?",
-      "explanation": "Phosphodiesterase breaks down cAMP. With it blocked, the cAMP already in the cell lasts longer, even if norepinephrine cuts the making of more. High cAMP goes with spread granules, so gathering should be delayed or prevented. Motor D can still work, but the signal that lets it win, a fall in cAMP, is weak or missing.",
+      "hint": "What does phosphodiesterase do to cAMP, and which state of the granules goes with that change?",
+      "explanation": "Phosphodiesterase breaks down cAMP. If cells keep making it and can’t break it down, its level rises, which is what hormone M brings about. The granules should then spread. Norepinephrine has the opposite effect on cAMP. Actin need not be dissolved, because granules spread fully in untreated cells.",
       "sources": [
         "os_ap_17_2"
       ]

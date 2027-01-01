@@ -25,7 +25,7 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Liver cells in culture secrete proteins A and B, which are both made on the rough endoplasmic reticulum (ER). Each receives identical sugar chains as it enters the ER. Enzymes in the Golgi apparatus later alter these chains. A laboratory enzyme, H, cuts off the original chains but cannot cut the altered ones. Resistance to H therefore shows that a protein has reached the altering enzymes of the Golgi."
+      "text": "Gland cells in culture secrete proteins A and B, which are both made on the rough endoplasmic reticulum (ER). Each receives identical sugar chains as it enters the ER. Enzymes in the Golgi apparatus later alter these chains. A laboratory enzyme, H, cuts off the original chains but cannot cut the altered ones. Resistance to H therefore shows that a protein has reached the altering enzymes of the Golgi."
     },
     {
       "kind": "text",
@@ -54,39 +54,43 @@
           "20",
           "50",
           "10",
-          "5",
+          "47",
           "0"
         ],
         [
           "40",
           "85",
           "50",
-          "12",
-          "4"
+          "84",
+          "3"
         ],
         [
           "60",
           "95",
           "80",
-          "25",
-          "12"
+          "93",
+          "7"
         ],
         [
           "120",
           "98",
           "95",
-          "60",
-          "48"
+          "97",
+          "15"
         ]
       ]
     },
     {
       "kind": "text",
-      "text": "In a second experiment, the chase was carried out at 20 °C. After 2 hours, 94% of labeled A was resistant to H, but less than 3% was in the medium. When the cells were returned to 37 °C, most of the labeled A appeared in the medium within 30 minutes."
+      "text": "The second experiment began in the same way, but a compound called G was added at 120 minutes of chase. Ten minutes later, 85% of labeled B was in the medium. The values for A did not change, and the cells remained intact."
     },
     {
       "kind": "text",
-      "text": "B is held together by two disulfide bonds that form in the ER. The researchers noted that B completes its second disulfide bond slowly and suggested that this delays its export. A mutant B that lacks one of the cysteines never became resistant to H. Labeled mutant B disappeared from the cells over several hours without entering the medium. When a proteasome inhibitor was added, it remained in the cells."
+      "text": "In a third experiment, the cells were kept at 15 °C during the chase. After 2 hours, only 4% of labeled A was resistant to H, and none was in the medium. When the cells were returned to 37 °C, most of the labeled A became resistant within 40 minutes."
+    },
+    {
+      "kind": "text",
+      "text": "A mutant form of B that cannot form one of its disulfide bonds was also followed. After 2 hours at 37 °C, 2% of it was resistant to H."
     }
   ],
   "questions": [
@@ -95,57 +99,56 @@
       "topic": "organelles",
       "subtopic": "Secretory pathway",
       "needs_passage": true,
-      "prompt": "Which part of its route accounts for most of the extra time that B takes to reach the medium?",
+      "prompt": "In the first experiment, where was most of the labeled B at 120 minutes?",
       "options": {
-        "a": "The steps between the Golgi and the plasma membrane",
-        "b": "The fusion of its secretory vesicles with the plasma membrane",
-        "c": "The steps before its sugar chains are altered in the Golgi",
-        "d": "The attachment of its first sugar chains in the ER"
+        "a": "Inside the cells, short of the altering enzymes",
+        "b": "Outside the cells, with altered sugar chains",
+        "c": "Inside the cells, beyond the altering enzymes",
+        "d": "Outside the cells, with its original chains"
       },
       "key": "c",
-      "hint": "Compare how long each protein takes to become resistant, and then how long it takes to go from resistant to secreted.",
-      "explanation": "In Table 1, half of A was resistant by 20 minutes, but only 5% of B was. Once resistant, B was not slow: the 48% found outside at 120 minutes is most of the 60% that was resistant. The delay therefore comes before the Golgi alters the chains. Slow fusion at the plasma membrane would have let resistant B pile up inside the cells. Both proteins get their first chains as they enter the ER.",
+      "hint": "Table 1 gives two facts about B at this time. Put them together.",
+      "explanation": "At 120 minutes, 97% of B was resistant, so nearly all of it had passed the altering enzymes of the Golgi. Only 15% was in the medium. The other 82% had been altered but was still in the cells. B is slower than A to appear outside, but the delay is not in the ER: the two proteins became resistant at the same rate.",
       "sources": [
-        "os_bio_4_4",
-        "os_ap_3_2"
+        "os_bio_4_4"
       ]
     },
     {
       "id": "bb.p.two_export_rates.q2",
       "topic": "organelles",
-      "subtopic": "Tracking proteins over time",
+      "subtopic": "Secretory pathway",
       "needs_passage": true,
-      "prompt": "Why were the radioactive amino acids replaced with an excess of unlabeled ones after 5 minutes?",
+      "prompt": "Which step in the life of B does compound G most likely speed up?",
       "options": {
-        "a": "So that the label moves from protein A to the slower protein B",
-        "b": "So that the label marks only proteins made in the first few minutes",
-        "c": "So that the cells stop making new copies of both proteins",
-        "d": "So that labeled proteins are secreted faster than unlabeled ones"
+        "a": "Synthesis of protein by bound ribosomes",
+        "b": "Fusion of vesicles with the plasma membrane",
+        "c": "Movement of vesicles from the ER to the Golgi",
+        "d": "Alteration of sugar chains in the Golgi"
       },
       "key": "b",
-      "hint": "If the label had stayed in the medium, what would be true of protein made an hour later?",
-      "explanation": "With excess unlabeled amino acids, proteins made during the chase carry almost no label. The labeled molecules are then a single group of about the same age, and their progress can be timed. The cells keep making A and B, but those copies go unseen. Had the label stayed, newly made protein sensitive to H would have kept appearing and hidden the movement of the first group.",
+      "hint": "How far along its route was most of B when G was added?",
+      "explanation": "Most of B was past the Golgi enzymes but still inside when G was added, and within 10 minutes it was outside. G must act on the last step, the release of stored vesicles. Faster synthesis could not matter for labeled B, which was all made before the chase. Nearly all of B had already left the ER and been altered, so speeding up those steps would have changed little.",
       "sources": [
-        "os_ap_3_2"
+        "os_bio_4_4"
       ]
     },
     {
       "id": "bb.p.two_export_rates.q3",
       "topic": "organelles",
-      "subtopic": "Secretory pathway",
+      "subtopic": "Tracking proteins over time",
       "needs_passage": true,
-      "prompt": "At 20 °C, where did labeled A most likely collect?",
+      "prompt": "Suppose the label had been left in place for the whole 120 minutes. How would the figure for “A resistant to H” at 120 minutes compare with the one in Table 1?",
       "options": {
-        "a": "In or just beyond the Golgi, after its sugar chains were altered",
-        "b": "In the cytosol, because it could not enter the ER",
-        "c": "In the rough ER, before its sugar chains were altered",
-        "d": "At the cell surface, still attached to the outside of the membrane"
+        "a": "It would be lower, because recently made A would be counted",
+        "b": "It would be the same, because A moves at the same speed",
+        "c": "It would be higher, because more A would carry the label",
+        "d": "It would be the same, because H does not act on the label"
       },
       "key": "a",
-      "hint": "What does resistance to H tell you about how far the protein had gone?",
-      "explanation": "At 20 °C, 94% of A had become resistant to H, so it had passed the Golgi enzymes that alter the chains. Yet almost none reached the medium, so a later step was blocked. Protein stuck in the ER would still have been cut by H. Nothing suggests that A clings to the cell surface, since most of it reached the medium soon after becoming resistant at 37 °C.",
+      "hint": "How old is the youngest labeled molecule in each version of the experiment?",
+      "explanation": "With the chase, every labeled molecule at 120 minutes is about 2 hours old, and 98% have reached the Golgi enzymes. Without it, label would keep entering new copies of A, including some made minutes earlier that are still in the ER. They would count as sensitive and lower the percentage. Each molecule still moves at the same speed, but the group being measured is different.",
       "sources": [
-        "os_bio_4_4"
+        "os_ap_3_2"
       ]
     },
     {
@@ -153,16 +156,16 @@
       "topic": "organelles",
       "subtopic": "Protein quality control",
       "needs_passage": true,
-      "prompt": "Which finding would most weaken the suggestion that slow formation of its second disulfide bond delays the export of B?",
+      "prompt": "Which labeled protein was held at a stage most like that of A after 2 hours at 15 °C?",
       "options": {
-        "a": "Protein A is exported quickly and has no disulfide bonds at all",
-        "b": "Speeding up bond formation makes B become resistant to H sooner",
-        "c": "Mutant B is broken down faster when more proteasomes are present",
-        "d": "B with both bonds complete stays sensitive to H as long as B with one"
+        "a": "A after 1 hour at 37 °C",
+        "b": "Normal B ten minutes after G was added",
+        "c": "Normal B after 2 hours at 37 °C",
+        "d": "Mutant B after 2 hours at 37 °C"
       },
       "key": "d",
-      "hint": "If the missing bond were what held B back, what should happen as soon as the bond forms?",
-      "explanation": "If B waits only for its second bond, then molecules that have both should move on and become resistant soon after. If they wait just as long as unfinished molecules, something else is holding B in the ER. Faster export after faster bonding would support the suggestion. The fate of mutant B and the speed of A don’t test whether the bond sets the timing of normal B.",
+      "hint": "What did H show about the sugar chains of A in the cold?",
+      "explanation": "After 2 hours at 15 °C, 4% of A was resistant, so it had not reached the altering enzymes. Mutant B, at 2%, was held short of them too, probably in the ER because it can’t fold properly. Normal B was also held inside the cells, but at a later stage: 97% of it was resistant. A at 1 hour was mostly resistant and secreted.",
       "sources": [
         "os_bio_3_4"
       ]
