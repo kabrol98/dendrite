@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.social_behavior",
+  "category": "8C",
+  "topic": "social_behavior",
+  "title": "Why would an animal pay to help?",
+  "minutes": 9,
+  "goal": "Predict when natural selection favors helping, by counting copies of the helper’s genes instead of what the group gains.",
+  "mix_up": "Thinking that animals help for the good of the species. Selection favors helping when the genes behind it come out ahead.",
+  "conventions": [
+    "The shares used here, such as ½ and ¼, are for animals with two parents who aren’t related. Ants, bees and wasps inherit differently, so theirs differ.",
+    "Some biologists describe the same cases as selection between groups. Either way, the genes behind the helping have to gain on balance."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_45_7",
+      "title": "Biology 2e, 45.7 Behavioral Biology: Proximate and Ultimate Causes of Behavior",
+      "url": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+    },
+    {
+      "id": "wp_kin",
+      "title": "Kin selection (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Kin_selection"
+    },
+    {
+      "id": "wp_reciprocal",
+      "title": "Reciprocal altruism (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Reciprocal_altruism"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.social_behavior.claim.puzzle",
+      "text": "Altruistic behavior lowers the helper’s own fitness and raises another’s. Behavior that is inherited spreads if it improves the chances of passing on the genes behind it.",
+      "sources": [
+        "os_bio_45_7"
+      ]
+    },
+    {
+      "id": "lesson.social_behavior.claim.group",
+      "text": "Helping can spread only if the genes responsible for it gain on balance. A benefit to the whole group isn’t enough by itself.",
+      "sources": [
+        "os_bio_45_7",
+        "wp_kin"
+      ]
+    },
+    {
+      "id": "lesson.social_behavior.claim.kin",
+      "text": "Helping relatives can spread the helper’s genes, because relatives carry copies inherited from shared ancestors. The gain depends on how closely they are related, how much they benefit and what the help costs.",
+      "sources": [
+        "os_bio_45_7",
+        "wp_kin"
+      ]
+    },
+    {
+      "id": "lesson.social_behavior.claim.reciprocal",
+      "text": "Unrelated animals can gain by helping each other if they meet repeatedly and those that never give back are refused or punished.",
+      "sources": [
+        "os_bio_45_7",
+        "wp_reciprocal"
+      ]
+    },
+    {
+      "id": "lesson.social_behavior.claim.cues",
+      "text": "Kin selection doesn’t need animals to recognize genes. Simple cues, such as being raised in the same place, can steer help toward relatives.",
+      "sources": [
+        "os_bio_45_7",
+        "wp_kin"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "A benefit to everyone isn’t enough",
+      "teach": [
+        "Helping can cost an animal time, food or even its life. In biology, a behavior that lowers the helper’s own success at leaving offspring and raises another animal’s is called altruistic. That makes it a puzzle. Why isn’t it bred out?",
+        "“It is good for the species” sounds like an answer. But an inherited behavior becomes common only if animals with the genes for it leave more copies of those genes than animals without them. What matters is how carriers do compared with everyone else, not how the group does."
+      ],
+      "claims": [
+        "lesson.social_behavior.claim.puzzle",
+        "lesson.social_behavior.claim.group"
+      ],
+      "question": {
+        "id": "lesson.social_behavior.guards_and_freeloaders",
+        "scenario": "In a large flock of unrelated birds, some inherit a habit of standing guard. Guards eat less and raise fewer chicks. Every bird in the flock is equally safer, and nobody repays the guards.",
+        "prompt": "What should happen to the guarding habit over many generations?",
+        "options": {
+          "a": "It spreads, because the whole flock survives better",
+          "b": "It becomes rarer, because birds that never guard do better",
+          "c": "It spreads, because guards are more useful than the others",
+          "d": "It stays at the same level, because safety is equal for all"
+        },
+        "key": "b",
+        "hint": "Compare a guard with a bird beside it that never guards. What does each one gain, and what does each one pay?",
+        "replies": {
+          "a": "Not quite. The flock does gain. But the birds without the habit gain just as much. Who pays for it?",
+          "b": "Yes. Both kinds of bird get the same safety, but only guards raise fewer chicks. So each generation holds a smaller share of guards, even though the flock as a whole was better off with them.",
+          "c": "Not quite. They are useful to the flock. But does being useful put more of their chicks into the next generation?",
+          "d": "Not quite. Safety is equal, so it can’t separate the two kinds of bird. Is anything else unequal?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Count copies, not animals",
+      "teach": [
+        "The puzzle changes when the one being helped is family. Relatives inherit some of the same genes from shared ancestors. So a gene can spread through a relative’s young as well as through the helper’s own.",
+        "How much that is worth depends on how close the relative is. For any one gene in the helper, the chance that a youngster has inherited the same copy is ½ for its own offspring or a full sibling, and ¼ for a half sibling or a full sister’s offspring. Multiply by the number of extra young."
+      ],
+      "worked_example": [
+        "A bird could raise 1 chick of its own. Instead it helps its full sister, who then raises 3 more chicks than she would have alone.",
+        "Given up: 1 own chick × ½ = ½ of a copy.",
+        "Gained: 3 extra nieces and nephews × ¼ = ¾ of a copy.",
+        "¾ is more than ½, so selection favors helping.",
+        "If the help added only 1 chick, the gain would be ¼, and it wouldn’t."
+      ],
+      "claims": [
+        "lesson.social_behavior.claim.kin"
+      ],
+      "question": {
+        "id": "lesson.social_behavior.what_is_worth_it",
+        "prompt": "Helping costs an animal 2 offspring of its own. Which result would make helping worthwhile for its genes, if nothing is ever returned?",
+        "options": {
+          "a": "9 more offspring for an unrelated neighbor",
+          "b": "3 more offspring for a full sister",
+          "c": "3 more full siblings raised by its parents",
+          "d": "3 more half siblings raised by its mother"
+        },
+        "key": "c",
+        "hint": "Work out what is given up first. Then multiply each number of extra young by the right share.",
+        "replies": {
+          "a": "Not quite. This adds the most animals. But what chance does each one have of carrying a copy that came from the helper’s own family?",
+          "b": "Not quite. The sister is close kin. But these are her young, not the helper’s siblings. Which share goes with a sister’s offspring? Compare the total with 2 × ½.",
+          "c": "Yes. The cost is 2 × ½ = 1. The gain is 3 × ½ = 1½, which is more. A sister’s 3 young or 3 half siblings would give 3 × ¼ = ¾, and unrelated young would give nothing.",
+          "d": "Not quite. They share a mother, but not a father. Does that make the share the same as for a full sibling? Then compare the total with the cost."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "When the two aren’t related",
+      "teach": [
+        "Kinship can’t explain help between strangers. Here the gain has to come back to the helper itself. That can work if the cost today is small, the same two animals keep meeting, and help is later returned. This is called reciprocal altruism.",
+        "It has a weak point: an animal that takes and never gives would do best of all. So the habit lasts only where help is held back from cheaters."
+      ],
+      "claims": [
+        "lesson.social_behavior.claim.reciprocal",
+        "lesson.social_behavior.claim.puzzle"
+      ],
+      "question": {
+        "id": "lesson.social_behavior.pulling_for_a_partner",
+        "scenario": "Unrelated rats can pull a stick that gives food only to the rat next door. Every partner is equally hungry.",
+        "table": {
+          "columns": [
+            "Partner",
+            "Trials with a pull"
+          ],
+          "rows": [
+            [
+              "Same one daily, and has pulled before",
+              "72%"
+            ],
+            [
+              "Same one daily, and has never pulled",
+              "20%"
+            ],
+            [
+              "A new one each day",
+              "23%"
+            ]
+          ]
+        },
+        "prompt": "Which explanation fits all three rows?",
+        "options": {
+          "a": "The rats pull whenever a partner needs food",
+          "b": "The rats pull for partners that they know well",
+          "c": "The rats pull for partners that share their genes",
+          "d": "The rats pull for partners that have helped them"
+        },
+        "key": "d",
+        "hint": "Compare the first two rows. What do they have in common, and what is the one difference?",
+        "replies": {
+          "a": "Not quite. Need would be a good reason to pull. But every partner is equally hungry. Would need alone give three different numbers?",
+          "b": "Not quite. That fits the first and last rows. But look at the middle one. How well do those two know each other?",
+          "c": "Not quite. Kinship is a good thing to check for. What does the first sentence say about these animals?",
+          "d": "Yes. Knowing the partner isn’t enough: a familiar rat that never pulled gets no more than a stranger. Help goes mostly to those who give it, and that keeps cheaters from winning."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "No planning needed",
+      "teach": [
+        "“Counting copies” is our way of working out what will spread. The animals don’t count anything. Selection works on what they do, whatever they know.",
+        "Often a simple habit is enough. Suppose young animals grow up beside their brothers and sisters. A habit such as “feed whoever grew up in this burrow” will then mostly help kin. Genes for that habit spread, though no animal knows what a gene is."
+      ],
+      "claims": [
+        "lesson.social_behavior.claim.cues",
+        "lesson.social_behavior.claim.kin",
+        "lesson.social_behavior.claim.puzzle"
+      ],
+      "question": {
+        "id": "lesson.social_behavior.the_critics_objection",
+        "prompt": "A critic says: “Kin selection can’t explain how ground-nesting birds treat their sisters. Birds know nothing about genetics.” What is the best reply?",
+        "options": {
+          "a": "A habit that tends to aid relatives can spread without being understood",
+          "b": "Birds must be able to sense which animals carry the same genes as they do",
+          "c": "Birds help their sisters because it keeps the whole species going",
+          "d": "Birds learn from experience that their sisters will help them later on"
+        },
+        "key": "a",
+        "hint": "Does a behavior have to be understood by the animal in order to be passed on?",
+        "replies": {
+          "a": "Yes. Birds with such a habit left more copies of the genes behind it. That is all selection needs. Knowledge, intention and kindness are separate questions, and this explanation doesn’t depend on any of them.",
+          "b": "Not quite. Some animals may have ways to tell kin apart. But is that needed? Think of the burrow, where growing up together was enough.",
+          "c": "Not quite. This goes back to the idea from the first step. What happened there to a habit that helped everyone equally?",
+          "d": "Not quite. That could happen, but it is a different explanation, based on favors returned. Would it rescue the idea that the critic is attacking?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "“Good for the species” doesn’t explain helping. Animals that take the benefit without paying would do better.",
+    "Helping can spread through relatives, because they carry copies of the helper’s genes.",
+    "To compare, multiply each number of young by its share: ½ for offspring and full siblings, ¼ for half siblings and a full sister’s young.",
+    "Between unrelated animals, help can pay if they keep meeting, help is returned and cheaters get less.",
+    "The animal needs no plan. A simple habit that usually helps kin is enough."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.social_behavior.claim.kin"
+      ],
+      "question": {
+        "id": "lesson.social_behavior.the_new_father",
+        "scenario": "A young jackal gives up raising 1 pup of its own. It stays and helps its parents raise 3 more pups than they could alone. Then its father dies, and its mother pairs with an unrelated male. The cost and the 3 extra pups stay the same.",
+        "prompt": "Does kin selection still favor staying to help?",
+        "options": {
+          "a": "No, because half siblings are too distant to count",
+          "b": "No, because the new male hasn’t helped the young jackal",
+          "c": "Yes, but the gain over the cost is smaller than it was",
+          "d": "Yes, and by as much as before, since 3 more pups survive"
+        },
+        "key": "c",
+        "hint": "What are the new pups to the helper now? Redo both sides of the comparison.",
+        "replies": {
+          "a": "Not quite. They do count for less than before. But is it nothing? Multiply by three and compare it with the cost.",
+          "b": "Not quite. Returned favors matter between animals that aren’t kin. Here, who is being helped, and how is that animal related to the helper?",
+          "c": "Yes. The cost is 1 × ½ = ½. Before, the gain was 3 × ½ = 1½. Now the pups are half siblings, so it is 3 × ¼ = ¾. That still beats ½, but by much less.",
+          "d": "Not quite. The number of pups hasn’t changed. Has the chance that each one carries the helper’s genes changed?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.social_behavior.claim.cues",
+        "lesson.social_behavior.claim.kin"
+      ],
+      "question": {
+        "id": "lesson.social_behavior.the_wrong_chick",
+        "scenario": "In one kind of bird, older young feed any chick that is in the nest they came from. Some other bird lays its egg there. The older young feed the stranger’s chick as well as their own siblings.",
+        "prompt": "How can kin selection explain a habit that feeds a stranger?",
+        "options": {
+          "a": "It can’t, because the helpers gain nothing from this chick",
+          "b": "The stranger’s chick will return the favor when it is grown",
+          "c": "The helpers gain because feeding any chick helps the species",
+          "d": "Chicks in that nest are usually kin, so the habit pays overall"
+        },
+        "key": "d",
+        "hint": "The habit isn’t about this one chick. What is usually found in that nest?",
+        "replies": {
+          "a": "Not quite. They do gain nothing from this chick. But selection acts on how a habit turns out over many nests. What does it lead to in most of them?",
+          "b": "Not quite. Nothing here says that the two will meet again. Look for a reason that doesn’t depend on the stranger at all.",
+          "c": "Not quite. Help that goes to anyone at all doesn’t favor the helpers’ genes. Why might a nest be a better guide than that?",
+          "d": "Yes. The nest is a cue that is right most of the time. Feeding siblings outweighs the occasional mistake, so the habit can last. It works without anyone recognizing genes, and that is also why it can be fooled."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "8c.kin_selection",
+    "8c.reciprocal_altruism",
+    "8c.game_theory"
+  ]
+}

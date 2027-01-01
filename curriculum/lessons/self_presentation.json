@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.self_presentation",
+  "category": "8C",
+  "topic": "self_presentation",
+  "title": "Who is watching?",
+  "minutes": 8,
+  "goal": "Use the audience to work out whether someone is front stage or back stage, and which rule their face is following.",
+  "mix_up": "Thinking that the front stage is a place, and that a performance is a lie. What matters is who is watching, and honest people perform too.",
+  "conventions": [
+    "“Performance” here is Erving Goffman’s word for what people do in front of others. It doesn’t mean pretending.",
+    "Front stage and back stage are always relative to a particular audience."
+  ],
+  "sources": [
+    {
+      "id": "os_soc_4_3",
+      "title": "Introduction to Sociology 3e, 4.3 Social Constructions of Reality",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/4-3-social-constructions-of-reality"
+    },
+    {
+      "id": "wp_impression",
+      "title": "Impression management (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Impression_management"
+    },
+    {
+      "id": "wp_dramaturgy",
+      "title": "Dramaturgy (sociology) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Dramaturgy_(sociology)"
+    },
+    {
+      "id": "os_psy_10_4",
+      "title": "Psychology 2e, 10.4 Emotion",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-4-emotion"
+    },
+    {
+      "id": "wp_display",
+      "title": "Display rules (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Display_rules"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.self_presentation.claim.performance",
+      "text": "Goffman compared social life to theater: people present themselves so that others see them as they hope to be seen. They may not be aware of doing it, and it can be sincere.",
+      "sources": [
+        "os_soc_4_3",
+        "wp_impression",
+        "wp_dramaturgy"
+      ]
+    },
+    {
+      "id": "lesson.self_presentation.claim.stages",
+      "text": "Front stage behavior is what an audience can see. Back stage behavior happens when that audience is absent, so a back region exists only for a particular audience.",
+      "sources": [
+        "os_soc_4_3",
+        "wp_dramaturgy"
+      ]
+    },
+    {
+      "id": "lesson.self_presentation.claim.display_rules",
+      "text": "Display rules are standards, learned in a culture or group, for which emotions may be shown and when. They govern what is shown, which can differ from what is felt.",
+      "sources": [
+        "os_psy_10_4",
+        "wp_display"
+      ]
+    },
+    {
+      "id": "lesson.self_presentation.claim.collapse",
+      "text": "Social media can bring audiences together that a person would otherwise meet separately, so it is harder to suit the performance to each one.",
+      "sources": [
+        "os_soc_4_3",
+        "wp_impression"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "A performance can be true",
+      "teach": [
+        "Erving Goffman described everyday life as if it were theater. In front of others, we choose clothes, words and manners that help them see us the way we hope to be seen. He called this impression management.",
+        "The word “performance” makes it sound fake. It needn’t be. A true impression still has to be put across, because other people can’t look inside your head. And much of it is habit, so you may not notice that you are doing it."
+      ],
+      "claims": [
+        "lesson.self_presentation.claim.performance"
+      ],
+      "question": {
+        "id": "lesson.self_presentation.first_swimming_lesson",
+        "scenario": "Tamsin has taught swimming for 20 years and is very careful. Before a first lesson she speaks slowly, and she makes sure that the parents can see her checking the depth of the water.",
+        "prompt": "Is this impression management?",
+        "options": {
+          "a": "No, because she really is as careful as she looks",
+          "b": "No, because checking the depth is part of her job",
+          "c": "Yes, because she must be hiding some doubt about her skill",
+          "d": "Yes, because she is shaping how the parents see her"
+        },
+        "key": "d",
+        "hint": "Decide what impression management is meant to affect. Is it Tamsin’s skill, or something in the parents?",
+        "replies": {
+          "a": "Not quite. It is true that she isn’t pretending. But does the idea only cover false impressions? Think about why she lets the parents see the check.",
+          "b": "Not quite. The check is part of the job. But she could do it where nobody sees. What does she gain by doing it in view?",
+          "c": "Not quite. It does fit the idea, but nothing here suggests doubt. Can someone with nothing to hide still care about how they come across?",
+          "d": "Yes. She arranges what the parents see so that they will trust her. The impression happens to be accurate. Goffman’s idea covers honest and dishonest performances alike."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "The stage is set by the audience",
+      "teach": [
+        "When an audience can see or hear us, we are front stage and keep to the part. When that audience is gone, we are back stage and can let the part drop.",
+        "It is tempting to treat these as rooms. But the same room can be either one. To decide, name the audience first. Then ask whether anything the person does can reach it."
+      ],
+      "worked_example": [
+        "A hotel kitchen in the afternoon. The audience is the guests.",
+        "3:00. Cooks sing badly and taste from the pan. No guest can see or hear them: back stage.",
+        "4:00. A film crew goes live to the hotel’s guests. The cooks straighten up and stop singing: front stage.",
+        "5:00. The crew has packed up and gone. The singing starts again: back stage.",
+        "The room never changed. The audience did."
+      ],
+      "claims": [
+        "lesson.self_presentation.claim.stages",
+        "lesson.self_presentation.claim.performance"
+      ],
+      "question": {
+        "id": "lesson.self_presentation.muted_or_not",
+        "prompt": "Omar is alone at home, in an online class of 30 people. At which moment is he back stage, as far as the class is concerned?",
+        "options": {
+          "a": "Camera off, microphone on, grumbling about the homework",
+          "b": "Camera on, microphone off, rolling his eyes at a question",
+          "c": "Camera and microphone off, still in his smart shirt",
+          "d": "Camera and microphone on, sitting on his own bed"
+        },
+        "key": "c",
+        "hint": "For each moment, ask what the other 29 people could see or hear.",
+        "replies": {
+          "a": "Not quite. He may feel hidden, because nobody can see him. Is there another way for the class to notice what he does?",
+          "b": "Not quite. Nobody hears him. But does what he is doing make a sound in the first place? Ask what the class can still take in.",
+          "c": "Yes. Nothing he does now can reach the class, so he can drop the part. The shirt is left over from the performance. It doesn’t bring the audience back.",
+          "d": "Not quite. A bedroom is usually private, which makes this tempting. But it is the audience that counts, not the room. Who can see into it right now?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Rules for showing feelings",
+      "teach": [
+        "Part of playing to an audience is knowing which feelings to let out. Every group has display rules: shared standards, mostly learned in childhood, for which emotions may be shown, to whom and when.",
+        "A display rule is about showing. It doesn’t tell you how much anyone feels. Someone who stays polite may be furious."
+      ],
+      "claims": [
+        "lesson.self_presentation.claim.display_rules"
+      ],
+      "question": {
+        "id": "lesson.self_presentation.anger_in_two_regions",
+        "scenario": "Researchers ask adults in two regions how acceptable it is to show anger openly to different people. 0 means never, and 10 means always.",
+        "table": {
+          "columns": [
+            "Shown to",
+            "Region A",
+            "Region B"
+          ],
+          "rows": [
+            [
+              "A close friend",
+              "8",
+              "8"
+            ],
+            [
+              "An older relative",
+              "7",
+              "2"
+            ],
+            [
+              "A customer",
+              "3",
+              "3"
+            ]
+          ]
+        },
+        "prompt": "What do these ratings show?",
+        "options": {
+          "a": "People in Region B feel less anger toward older relatives",
+          "b": "The regions’ rules differ for one audience, older relatives",
+          "c": "People in Region B hide anger more, whoever they are with",
+          "d": "Region A has no display rules, because anger is allowed there"
+        },
+        "key": "b",
+        "hint": "Compare the two regions one row at a time. Then reread what the adults were asked.",
+        "replies": {
+          "a": "Not quite. That row does differ. But were people asked what they feel, or something else?",
+          "b": "Yes. Friends and customers get the same ratings in both regions. Only the rule about older relatives differs. The ratings are about what may be shown, so they can’t say who feels more anger.",
+          "c": "Not quite. Region B is lower in one row. Is it lower in the other two?",
+          "d": "Not quite. Anger is rated high for two audiences in Region A. Look at the third. Would people with no rules give that number?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "When two audiences meet",
+      "teach": [
+        "You probably show different sides of yourself to a grandparent, a boss and a close friend. None of them has to be false. It works smoothly because those people are usually in different places, so you meet one audience at a time.",
+        "Social media takes that away. One post can reach everyone together, and a performance that suits one audience may puzzle another."
+      ],
+      "claims": [
+        "lesson.self_presentation.claim.collapse",
+        "lesson.self_presentation.claim.stages",
+        "lesson.self_presentation.claim.performance"
+      ],
+      "question": {
+        "id": "lesson.self_presentation.drummer_and_teacher",
+        "prompt": "Priya drums in a loud band and teaches very young children. She posts a video of a show. Some of the children’s parents, who follow her, are startled by it. In Goffman’s terms, what happened?",
+        "options": {
+          "a": "A performance for one audience was seen by another one",
+          "b": "Her back stage behavior was seen by an audience",
+          "c": "One of her two performances was shown to be a lie",
+          "d": "The parents joined her back stage by following her"
+        },
+        "key": "a",
+        "hint": "Was Priya on show when the video was made? If so, to whom?",
+        "replies": {
+          "a": "Yes. Playing for the band’s fans was already front stage. The video carried that performance to people who know her in a different part. Nothing was false, and nothing private leaked out. Two audiences overlapped.",
+          "b": "Not quite. The parents did see a side of her that was new to them. But was Priya relaxing out of sight when she played the show? Ask who that show was for.",
+          "c": "Not quite. Being gentle at school and wild on a stage may feel like a contradiction. Must one of them be false? Think back to what “performance” means here.",
+          "d": "Not quite. Following someone gives you a view of what they post. Is a post made for no audience, or for one?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "People manage the impression that others get of them. That impression can be perfectly true.",
+    "Front stage and back stage aren’t rooms. Name the audience, then ask what can reach it.",
+    "The same place can change from one to the other when an audience arrives or leaves.",
+    "Display rules say which feelings may be shown, to whom and when. They don’t say what anyone feels.",
+    "When separate audiences watch at once, one performance has to serve them all."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.self_presentation.claim.stages"
+      ],
+      "question": {
+        "id": "lesson.self_presentation.the_new_trainee",
+        "scenario": "At a garden center, staff joke about customers in the potting shed, where customers can’t go. When a new trainee starts, the staff want to make a good impression. In the shed, they now talk politely about plants.",
+        "prompt": "What best explains the change?",
+        "options": {
+          "a": "The shed is back stage, so the polite talk must be their real manner",
+          "b": "The shed became front stage because customers could now hear them",
+          "c": "The trainee is a new audience, so for them the shed is front stage",
+          "d": "The trainee brought new display rules from a different culture"
+        },
+        "key": "c",
+        "hint": "Customers still can’t get in. So who is the polite talk for?",
+        "replies": {
+          "a": "Not quite. Calling the shed back stage is right as far as customers go. But the jokes came first, and they stopped when one person arrived. What does that tell you about the politeness?",
+          "b": "Not quite. Front stage is a good thought, but nothing has changed for customers. Who else can now see and hear the staff?",
+          "c": "Yes. Back stage for customers isn’t back stage for everybody. With someone present whom they want to impress, the staff perform again. Once the trainee is one of the team, the jokes may come back.",
+          "d": "Not quite. A new rule would need time to be learned and shared, and we know nothing about the trainee’s culture. Look at what the staff want from this person."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.self_presentation.claim.display_rules",
+        "lesson.self_presentation.claim.stages",
+        "lesson.self_presentation.claim.performance"
+      ],
+      "question": {
+        "id": "lesson.self_presentation.smiling_then_tearful",
+        "scenario": "Ken learns that he is losing his job. That evening he beams through his cousin’s wedding. Two weeks later, at his own farewell party, he lets his coworkers see him cry. Both times, he told his brother in private that he felt awful.",
+        "prompt": "Which explanation fits best?",
+        "options": {
+          "a": "Each event has its own rule about which feelings to show",
+          "b": "He was sad at the party but not yet sad at the wedding",
+          "c": "He was performing at the wedding but not at the party",
+          "d": "The party was back stage, because he knew everybody there"
+        },
+        "key": "a",
+        "hint": "What was the same on both days, according to his brother? Then look at what changed.",
+        "replies": {
+          "a": "Yes. He felt awful on both days, so feeling can’t explain the difference. A wedding calls for joy, while a farewell leaves room for tears. He had an audience both times and played the part that each event expects.",
+          "b": "Not quite. His face would suggest that. But check what he told his brother after each event.",
+          "c": "Not quite. Crying may seem too real to be called a performance. But was anyone watching at the party? And does performing mean faking?",
+          "d": "Not quite. Knowing people well can make it easier to relax. But they were there, and they saw him. What makes a setting back stage?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "8c.impression_management",
+    "8c.front_stage",
+    "8c.display_rules",
+    "8c.gender_and_emotion"
+  ]
+}
