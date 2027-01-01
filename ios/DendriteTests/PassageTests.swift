@@ -97,6 +97,37 @@ import UIKit
         #expect(model.screen == .choosing && model.session == nil)
     }
 
+    /// The passage's own results, Share and the study session agree: the miss stays.
+    @Test func aRepeatOnTheSameDayDoesNotMakeUpForAMiss() throws {
+        let practice = PracticeModel(study: try study()), passage = try #require(practice.study.starter?.passages.first { $0.questions.count > 1 })
+        let first = PassageSession(id: "first", kind: .practice, section: passage.section, started: clock.now), missed = passage.questions[0]
+        // Every other passage is used up too.
+        for (index, other) in (practice.study.starter?.passages ?? []).filter({ $0.id != passage.id }).enumerated() {
+            var session = PassageSession(id: "\(index)", kind: .practice, section: other.section, started: clock.now)
+            session.ended = clock.now
+            try practice.study.store.startPassages(session, reserving: session.reserve([other]))
+        }
+        var ended = first
+        ended.ended = clock.now
+        try practice.study.store.startPassages(ended, reserving: first.reserve([passage]))
+        let wrong = try #require(missed.content.options.first { $0.id != missed.content.keyID }).id
+        try practice.study.store.savePassages(ended, use: QuestionUse(sessionID: "first", questionID: missed.id, optionID: wrong, used: clock.now), hiding: nil)
+        practice.reload()
+        clock.advance(minutes: 10)
+        let model = PassageModel(practice: practice), topic = missed.topicID
+        model.filter = .init(section: passage.section, topicID: topic)
+        while model.passage?.id != passage.id { model.finish(); model.closeResults(); model.start() }
+        try answer(model)
+        model.next()
+        try answer(model)
+        model.finish()
+        let leavesOutTheMiss = model.score == Tally(correct: 1, total: 2)
+        #expect(leavesOutTheMiss, "the one missed earlier today doesn't count")
+        let use = try #require(model.use(missed.id))
+        let staysDue = model.comingBack?.count == 1 && practice.bank.result(of: use) == .seen
+        #expect(staysDue)
+    }
+
     @Test func finishingWithNothingAnsweredStillUsesThePassage() throws {
         let model = try launch()
         model.start()

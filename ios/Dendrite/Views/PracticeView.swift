@@ -485,9 +485,11 @@ struct ReportPage: View {
     }
 
     /// Labels, because an option can be a whole sentence with its own capital and full stop.
-    static func answer(_ item: SessionReport.Item) -> String {
-        item.result == .seen ? "Your answer, after seeing it that day: \(item.question.content.options.first { $0.id == item.optionID }?.text ?? "")"
-            : answer(to: item.question.content, item.optionID, wasHinted: item.result == .helped)
+    static func answer(_ item: SessionReport.Item) -> String { answer(to: item.question.content, item.optionID, item.result) }
+
+    static func answer(to content: SessionQuestion, _ optionID: String, _ result: SessionReport.Result?) -> String {
+        result == .seen ? "Your answer, after seeing it that day: \(content.options.first { $0.id == optionID }?.text ?? "")"
+            : answer(to: content, optionID, wasHinted: result == .helped)
     }
 
     static func answer(to content: SessionQuestion, _ optionID: String, wasHinted: Bool) -> String {

@@ -38,9 +38,9 @@ final class PassageModel: QuestionAnswering {
     let practice: PracticeModel
     let passages: [Passage]
     private let generation: Int
-    /// The saved answers could not be read, so nothing is offered.
-    private let isUnreadable: Bool
-    private(set) var record: PassageRecord
+    /// The saved answers could not be read, so nothing is offered until they can.
+    private var isUnreadable = true
+    private(set) var record = PassageRecord()
     private(set) var screen = Screen.choosing
     var filter = Filter()
     /// The one in progress, or the one whose results are showing.
@@ -58,10 +58,11 @@ final class PassageModel: QuestionAnswering {
     init(practice: PracticeModel) {
         let study = practice.study
         (self.practice, passages, generation) = (practice, study.starter?.passages ?? [], study.generation)
-        do { (record, isUnreadable) = (try study.store.passages(), false) } catch {
-            (record, isUnreadable) = (PassageRecord(), true)
-            study.saveFailed = true
-        }
+        reload()
+    }
+
+    /// Returns to the saved passage.
+    private func resume() {
         saved = study.load(Self.placeKey)
         // One whose passage was withdrawn cannot go on.
         guard let open = record.sessions.last(where: { $0.kind == .practice && $0.ended == nil }),
@@ -109,8 +110,10 @@ final class PassageModel: QuestionAnswering {
     var answered: [(question: Passage.Question, use: QuestionUse)] {
         questions.compactMap { question in use(question.id).flatMap { $0.optionID == nil ? nil : (question, $0) } }
     }
-    func isRight(_ question: Passage.Question, _ use: QuestionUse) -> Bool { use.optionID == question.content.keyID && !use.wasHinted }
-    var score: Tally { Tally(correct: answered.count { isRight($0.question, $0.use) }, total: answered.count) }
+    /// As everywhere else. A right answer to one she had seen that day doesn't count. `nil` only while the answers can't be read.
+    func result(_ use: QuestionUse) -> SessionReport.Result? { practice.bank.result(of: use) }
+    var score: Tally { Tally(correct: answered.count { result($0.use) == .right }, total: answered.count) }
+    var seenCount: Int { answered.count { result($0.use) == .seen } }
     /// How many come back in study sessions, and the day all of them can. One left after opening its hint does too.
     var comingBack: (count: Int, from: LocalDay)? {
         let now = study.now(), here = Set(questions.map(\.id)), days = practice.bank.reviews(at: now).filter { here.contains($0.question.id) }.map(\.daysAway)
@@ -267,8 +270,12 @@ final class PassageModel: QuestionAnswering {
 
     /// Takes in what a timed section used. Not on screen, so nothing was seen.
     func reload() {
-        guard study.generation == generation, !isUnreadable, let saved = try? study.store.passages() else { return }
+        guard study.generation == generation, let saved = try? study.store.passages() else { return }
         record = saved
+        if isUnreadable {
+            isUnreadable = false
+            resume()
+        }
     }
 
     /// Takes in what study sessions changed meanwhile, such as a hidden question brought back.

@@ -169,6 +169,8 @@ final class GapSession {
     private func say(_ text: String) { spoken = Spoken(number: (spoken?.number ?? 0) + 1, text: text) }
     /// What is on the page has been recorded as seen.
     private var isRecorded = false
+    /// Her questions would look as if they were gone, so it waits.
+    var isUnreadable: Bool { practice.isUnreadable }
     /// The page would show right answers that could not be recorded as seen, so it waits. `opened` tries again.
     var isHeldBack: Bool { !isRecorded && [.mixUp, .fix, .review].contains(place.step) }
     /// Changes when a reply is no longer wanted.
@@ -481,7 +483,7 @@ final class GapSession {
 
     /// Her screen opened. What is on it shows right answers, so those wait another day. If that can't be saved, nothing is shown or sent.
     func opened() {
-        guard isCurrent, !isGivingAway, markSeen() else { return }
+        guard isCurrent, !isUnreadable, !isGivingAway, markSeen() else { return }
         if place.step == .mixUp, place.sharing == nil, place.opening == nil, place.pending == nil { ask(.opening) }
         if place.step == .questions { settleQuestions() }
         if isPaused, !practice.isInTimedSection, let pending = place.pending { isPaused = false; ask(pending) }
@@ -565,7 +567,7 @@ final class GapSession {
     // MARK: New questions
 
     func startQuestions() {
-        guard place.step != .questions, place.step != .end else { return }
+        guard !isUnreadable, place.step != .questions, place.step != .end else { return }
         let ids = newQuestions(Self.newQuestions)
         change { ($0.step, $0.questions, $0.question, $0.pending, $0.sharing) = (.questions, ids, 0, nil, nil) }
         openQuestions()

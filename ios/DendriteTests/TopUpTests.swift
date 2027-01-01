@@ -154,6 +154,28 @@ import UIKit
         #expect(harness.provider.requests.count > before && s.added > 0)
     }
 
+    /// Renewing the sign-in comes before the list of models, and a section can open meanwhile.
+    @Test func theModelsAreNotLookedUpWhenASectionOpensDuringTheRenewal() async throws {
+        // Signs in with access that has to be renewed at once.
+        harness.provider.scenario = .expiredToken
+        let s = try await launch(), held = try #require(s.transcription.last), gate = Gate()
+        harness.provider.scenario = .success
+        harness.provider.respond = { request in
+            if request.url!.path().hasSuffix("/oauth/token") { await gate.pass() }
+            return nil
+        }
+        let before = harness.grants("refresh_token").count
+        let reply = Task { try await s.account.reply(to: ChatPrompt(instructions: "", turns: [.init(isStudent: true, text: "Why?")], jpeg: nil)) { _ in } }
+        try await wait(for: "the renewal") { harness.grants("refresh_token").count > before }
+        let timed = PassageSession(id: "t", kind: .timed, section: "BB", limitMilliseconds: 60_000, started: clock.now)
+        try s.study.store.startPassages(timed, reserving: timed.reserve([], questionIDs: [held.id]))
+        s.practice.reload()
+        gate.open()
+        await #expect(throws: Failure(.app, .busy)) { try await reply.value }
+        let isQuiet = harness.requests("/models").isEmpty && sent == 0
+        #expect(isQuiet)
+    }
+
     /// One that is under way when a section opens stops before its next request.
     @Test func aBatchStopsWhenATimedSectionOpens() async throws {
         let s = try await launch(), held = try #require(s.transcription.last)
