@@ -24,7 +24,7 @@
     },
     {
       "kind": "text",
-      "text": "Every participant completed four blocks, in an order set by chance. In the neutral block, answers had no consequences. In the paid block, every correct answer earned money, whether it was “yes” or “no.” In the penalty block, each false alarm cost money and nothing else counted. In the padded block, answers had no consequences, but a thin foam pad lay between the fingertip and the plate. Before that block, participants were told that the pad might dull the vibration. Table 1 gives the average results."
+      "text": "Every participant completed four blocks, in an order set by chance. In block 1, each vibration lasted half a second, and answers had no consequences. Each of the other blocks changed one thing and kept the rest the same. In block 2, each false alarm cost money. In block 3, a foam pad lay between the fingertip and the plate. In block 4, each vibration lasted two seconds. Table 1 gives the average results."
     },
     {
       "kind": "table",
@@ -37,24 +37,24 @@
       ],
       "rows": [
         [
-          "Neutral",
+          "Block 1",
           "70",
           "20"
         ],
         [
-          "Paid",
-          "84",
-          "13"
-        ],
-        [
-          "Penalty",
+          "Block 2",
           "58",
-          "10"
+          "11"
         ],
         [
-          "Padded",
+          "Block 3",
           "60",
-          "11"
+          "29"
+        ],
+        [
+          "Block 4",
+          "84",
+          "12"
         ]
       ]
     },
@@ -69,16 +69,16 @@
       "topic": "sensation",
       "subtopic": "Signal detection",
       "needs_passage": true,
-      "prompt": "Compared with the neutral block, what did the padded block mainly change?",
+      "prompt": "Compared with block 1, what does the pattern of hits and false alarms in block 3 suggest?",
       "options": {
-        "a": "Willingness to say “yes” fell, while the ability to tell the trials apart stayed about the same",
-        "b": "The ability to tell the trials apart fell, while willingness to say “yes” rose to make up for it",
-        "c": "Willingness to say “yes” and the ability to tell the trials apart both fell by a large amount",
-        "d": "The ability to tell the trials apart fell, while willingness to say “yes” stayed about the same"
+        "a": "Participants told the two kinds of trial apart less well",
+        "b": "Participants became more cautious about saying “yes”",
+        "c": "Participants became more willing to say “yes” in general",
+        "d": "Participants told the two kinds of trial apart better"
       },
       "key": "a",
-      "hint": "Work out the number of correct answers out of 200 in each block, counting a “no” on a still trial as correct.",
-      "explanation": "With the pad, hits fell from 70 to 60, but false alarms fell too, from 20 to 11. Correct answers barely changed: 70 + 80 = 150 in the neutral block and 60 + 89 = 149 with the pad. Participants had become more cautious, perhaps because they had been warned. Looking at hits alone suggests that the pad dulled the vibration, but poorer detection would not also make false alarms rarer.",
+      "hint": "Did hits and false alarms move in the same direction or in opposite directions?",
+      "explanation": "Hits fell from 70 to 60 while false alarms rose from 20 to 29. Doing worse on both kinds of trial points to poorer detection. A more cautious person says “yes” less often on every trial, so both numbers would have fallen, as they did in block 2. A more willing person would have raised both. Looking at hits alone can't separate caution from poorer detection.",
       "sources": [
         "os_psy_5_1"
       ]
@@ -88,16 +88,16 @@
       "topic": "sensation",
       "subtopic": "Signal detection",
       "needs_passage": true,
-      "prompt": "Which two blocks differ mainly in how well participants told vibration from stillness?",
+      "prompt": "Which two blocks seem to differ mainly in how willing participants were to say “yes”?",
       "options": {
-        "a": "Penalty and padded",
-        "b": "Neutral and paid",
-        "c": "Neutral and padded",
-        "d": "Neutral and penalty"
+        "a": "Blocks 3 and 4",
+        "b": "Blocks 1 and 2",
+        "c": "Blocks 1 and 4",
+        "d": "Blocks 1 and 3"
       },
       "key": "b",
-      "hint": "For each pair, ask whether hits and false alarms moved in the same direction or in opposite directions.",
-      "explanation": "From the neutral to the paid block, hits rose while false alarms fell, and correct answers went from 150 to 171. That is better detection. From the neutral to the penalty or padded block, both kinds of “yes” became rarer together, and correct answers stayed near 150, so the change was in caution. The penalty and padded blocks are almost the same.",
+      "hint": "A change in willingness affects both kinds of trial. In which pair do both columns move the same way?",
+      "explanation": "From block 1 to block 2, hits and false alarms fell together, by 12 and 9, which fits a stricter rule for saying “yes.” Blocks 1 and 3, 1 and 4, and 3 and 4 each differ in opposite directions: one block has more hits and also fewer false alarms, which fits a difference in detection. Costs and rewards usually change caution more than they change detection.",
       "sources": [
         "os_psy_5_1"
       ]

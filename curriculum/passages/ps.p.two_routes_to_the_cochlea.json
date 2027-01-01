@@ -159,16 +159,16 @@
       "topic": "hearing",
       "subtopic": "Types of hearing loss",
       "needs_passage": true,
-      "prompt": "Which step in hearing is most likely impaired in Person 2?",
+      "prompt": "Whose threshold at 500 Hz is clearly lower by bone conduction than by air conduction, and by how much?",
       "options": {
-        "a": "Passing vibrations from the eardrum to the cochlea",
-        "b": "Carrying signals from the cochlea to the brainstem",
-        "c": "Interpreting signals that reach the auditory cortex",
-        "d": "Turning vibrations of the cochlea into nerve signals"
+        "a": "Person 2, by about 35 dB",
+        "b": "Person 2, by about 5 dB",
+        "c": "Both people, by about 40 dB",
+        "d": "Person 1, by about 45 dB"
       },
       "key": "a",
-      "hint": "Compare this person's two curves. Which parts of the ear does only one route use?",
-      "explanation": "Person 2 needs tones 35 to 40 dB louder than typical by air, but hears almost normally by bone. Both routes use the cochlea, the nerve and the brain, so those must be working. The fault lies in the part that only air conduction uses. Years of noise make hair-cell damage a natural first guess, but that would have raised the bone thresholds as well.",
+      "hint": "Read two values for each person at 500 Hz, and subtract.",
+      "explanation": "Person 2's threshold falls from 40 dB by air to 5 dB by bone, a difference of 35 dB. Bone conduction largely bypasses the outer and middle ear, so the fault probably lies there, in spite of the years of noise. Person 1's threshold is 45 dB by either route, which points to the cochlea or the nerve. The 5 dB is Person 2's bone threshold itself, not the difference.",
       "sources": [
         "os_psy_5_4",
         "os_phys_17_6"
