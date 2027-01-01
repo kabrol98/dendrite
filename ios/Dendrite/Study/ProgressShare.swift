@@ -18,7 +18,7 @@ struct SharedProgress: Encodable, Equatable {
     }
     struct Answer: Encodable, Equatable {
         enum Kind: String, Encodable { case question, passageQuestion, factCard, structureCard, drawing, lessonQuestion }
-        enum Result: String, Encodable { case right, rightWithHelp, wrong, answerShown, hintOnly, skipped, ratedGotIt, ratedPartly, ratedMissedIt, saidItWasRight }
+        enum Result: String, Encodable { case right, rightWithHelp, rightAfterSeeingIt, wrong, answerShown, hintOnly, skipped, ratedGotIt, ratedPartly, ratedMissedIt, saidItWasRight }
         let day: String
         let kind: Kind
         /// A syllabus ID. Missing for a topic the student made up.
@@ -173,7 +173,13 @@ extension SharedProgress {
         for use in bank.record.uses {
             days.insert(use.used.localDay)
             guard let question = bank.question(use.questionID), use.wasHinted || use.optionID != nil else { continue }
-            let result: Answer.Result = use.optionID == nil ? .hintOnly : use.optionID != question.content.keyID ? .wrong : use.wasHinted ? .rightWithHelp : .right
+            let result: Answer.Result = switch bank.result(of: use) {
+            case .right: .right
+            case .helped: .rightWithHelp
+            case .seen: .rightAfterSeeingIt
+            case .wrong: .wrong
+            case nil: .hintOnly
+            }
             add(use.used, question.passageID == nil ? .question : .passageQuestion, topic(question.topicID), item(question), result)
         }
         let marked = Array(bank.record.flags.values) + facts.marks.values.flatMap(\.values)

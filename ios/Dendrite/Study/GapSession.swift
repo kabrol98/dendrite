@@ -479,13 +479,16 @@ final class GapSession {
         if isPaused, !practice.isInTimedSection, let pending = place.pending { isPaused = false; ask(pending) }
     }
 
+    /// Her screen is still open on another day.
+    func showedAnswers() { if isCurrent, !isGivingAway { markSeen() } }
+
     private func markSeen() {
         let seen: [String] = switch place.step {
         case .mixUp, .fix: material.missed.map(\.id)
         case .review: place.way == .alone ? material.missed.prefix(place.item + 1).map(\.id) : []
         case .lesson, .questions, .end: []
         }
-        let today = study.now(), new = seen.filter { id in study.discussed.last(id).map { $0.localDay != today.localDay } ?? true }
+        let now = study.now(), new = seen.filter { id in study.discussed.last(id).map { now.days(since: $0) != 0 } ?? true }
         if !new.isEmpty { _ = practice.goOver(new) }
     }
 

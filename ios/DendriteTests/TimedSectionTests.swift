@@ -339,6 +339,50 @@ import UIKit
         #expect(model.screen == .results && model.ranOutOfTime, "it ends once there is room to save that")
     }
 
+    /// Nothing may go out while it isn't known whether a section is open, and the lock goes once it is.
+    @Test func theLockFollowsTheSavedSectionWhenReadingFails() async throws {
+        let store = FailingStore(), model = model(try study(store: store)), practice = model.practice
+        model.appeared()
+        store.failsToReadPassages = true
+        model.start()
+        #expect(model.screen == .running && practice.isInTimedSection)
+        store.failsToReadPassages = false
+        #expect(practice.isInTimedSection)
+        try await wait(for: "its questions to be held") { !practice.bank.record.heldQuestionIDs.isEmpty }
+        try answer(model, right: false)
+        store.failsToReadPassages = true
+        model.end()
+        #expect(model.screen == .results && practice.isInTimedSection, "not known")
+        store.failsToReadPassages = false
+        #expect(!practice.isInTimedSection)
+        try await wait(for: "the miss to count") { practice.bank.reviews(at: clock.now).count == 1 && practice.bank.record.heldQuestionIDs.isEmpty }
+    }
+
+    @Test func aSectionThatCouldNotBeReadAtLaunchOpensLater() async throws {
+        let store = FailingStore()
+        begin(model(try study(store: store)))
+        store.failsToReadPassages = true
+        let model = model(try study(store: store))
+        #expect(model.screen == .choosing && !model.isOffered && model.practice.isInTimedSection)
+        store.failsToReadPassages = false
+        try await wait(for: "the section to open") { model.screen == .running }
+        #expect(model.items.count == 59 && model.isOffered)
+        model.end()
+        #expect(model.screen == .results && !model.practice.isInTimedSection)
+    }
+
+    @Test func aDamagedSectionHoldsItsQuestionsButLocksNothing() throws {
+        let first = try launch()
+        begin(first)
+        let ids = Set(first.items.map(\.id))
+        try answer(first, right: false)
+        try edit("live", "UPDATE passage_sessions SET active_ms = -1")
+        let model = try launch(), bank = model.practice.bank
+        model.appeared()
+        #expect(model.screen == .choosing && !model.practice.isInTimedSection && model.left(.bioBiochem, .full) == 2)
+        #expect(bank.record.heldQuestionIDs == ids && bank.reviews(at: clock.now).isEmpty && ids.isDisjoint(with: bank.unused.map(\.id)))
+    }
+
     @Test func aSectionWhoseQuestionsCannotBeReadCanStillEnd() throws {
         begin(try launch())
         try edit("live", "UPDATE passage_uses SET option_id = 'e'")

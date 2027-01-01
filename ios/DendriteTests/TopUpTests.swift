@@ -145,6 +145,8 @@ import UIKit
         await s.topUps.task?.value
         await run(s)
         #expect(harness.provider.requests.count == before && s.batches == 0)
+        await #expect(throws: Failure(.app, .busy)) { try await s.account.reply(to: ChatPrompt(instructions: "", turns: [.init(isStudent: true, text: "Why?")], jpeg: nil)) { _ in } }
+        #expect(harness.provider.requests.count == before, "not even the list of models, which it doesn't know yet")
         timed.ended = clock.now
         try s.study.store.savePassages(timed, use: nil, hiding: nil)
         s.practice.reload()

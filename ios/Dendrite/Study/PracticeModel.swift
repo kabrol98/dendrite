@@ -56,6 +56,7 @@ final class PracticeModel: QuestionAnswering {
     @ObservationIgnored private var place: Place?
     /// A sheet hides the session, such as Profile.
     @ObservationIgnored var isCovered = false { didSet { if isCovered { pause() } else { refresh() } } }
+    @ObservationIgnored private var reloading: Task<Void, Never>?
     /// Measures session time, which a change to the iPad's date or time must not affect.
     @ObservationIgnored private let uptime: () -> ContinuousClock.Instant
 
@@ -79,9 +80,24 @@ final class PracticeModel: QuestionAnswering {
         }
     }
 
-    /// Takes in what was answered or hidden in a passage.
+    /// Takes in one hint or answer in a passage. Reading everything again for it would take longer with every answer.
+    func add(_ use: QuestionUse, to question: Passage.Question, in session: PassageSession) {
+        guard study.generation == generation, !isUnreadable else { return }
+        var record = bank.record
+        if record.add(use, to: question, in: session) { bank = QuestionBank(record, discussed: study.discussed) } else { reload() }
+    }
+
+    /// Takes in what was answered or hidden in a passage. If it can't be read now, it tries again until it can.
     func reload() {
-        guard study.generation == generation, !isUnreadable, let saved = try? study.bankSnapshot() else { return }
+        reloading?.cancel()
+        guard study.generation == generation, !isUnreadable else { return }
+        guard let saved = try? study.bankSnapshot() else {
+            reloading = Task { [weak self] in
+                do { try await Task.sleep(for: .seconds(1)) } catch { return }
+                self?.reload()
+            }
+            return
+        }
         bank = QuestionBank(saved, discussed: study.discussed)
         // The question on screen was hidden there.
         if screen == .question, question == nil { advance() }
@@ -160,6 +176,7 @@ final class PracticeModel: QuestionAnswering {
     /// The app came to the front, or the day changed.
     func refresh() {
         now = study.now()
+        if isOnScreen, !isCovered { showedOvernight() }
         finishIfUsedUp()
         if isOnScreen, !isCovered, session?.ended == nil, runningSince == nil { runningSince = uptime() }
     }
@@ -310,6 +327,12 @@ final class PracticeModel: QuestionAnswering {
     /// left overnight ends so that what it missed can be asked again.
     private func showedReport() { if screen == .report, let report { showedAnswers(report.items.map(\.id)) } }
 
+    /// What has been on screen since an earlier day gives its answers away today too. A report that only just ended does not, as above.
+    private func showedOvernight() {
+        if screen == .question, let current, current.optionID != nil { showedAnswers([current.questionID]) }
+        if let ended = session?.ended, now.days(since: ended) != 0 { showedReport() }
+    }
+
     func closeReport() {
         guard screen == .report else { return }
         (session, screen, notice, now) = (nil, .choosing, nil, study.now())
@@ -362,13 +385,19 @@ final class PracticeModel: QuestionAnswering {
 
     /// The answers to these are on screen again. One given today needs nothing, since a second answer that day never counts.
     func showedAnswers(_ questionIDs: [String]) {
-        let today = study.now().localDay, given = Set(bank.record.uses.filter { $0.optionID != nil && $0.used.localDay == today }.map(\.questionID))
-        let new = questionIDs.filter { !given.contains($0) && study.discussed.last($0)?.localDay != today }
+        let now = study.now(), shown = Set(questionIDs)
+        let given = Set(bank.record.uses.filter { shown.contains($0.questionID) && $0.optionID != nil && now.days(since: $0.used) == 0 }.map(\.questionID))
+        let new = questionIDs.filter { !given.contains($0) && study.discussed.last($0).map { now.days(since: $0) != 0 } ?? true }
         if !new.isEmpty { _ = goOver(new) }
     }
 
-    /// Its questions wait, and nothing is sent to ChatGPT meanwhile.
-    var isInTimedSection: Bool { !bank.record.heldQuestionIDs.isEmpty }
+    /// Its questions wait, and nothing about her studies is sent to ChatGPT meanwhile. Asks the saved section itself each time, and while that
+    /// can't be read the answer is yes.
+    var isInTimedSection: Bool {
+        // So that the screens ask again.
+        _ = changes
+        return (try? study.store.isInTimedSection()) ?? true
+    }
 
     /// Saves an answer given outside the session page. Its session is never open, so it can't get in the way of one that is.
     func save(_ optionID: String, to question: BankQuestion, in sessionID: String) -> Bool {

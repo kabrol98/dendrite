@@ -51,6 +51,19 @@ import Testing
         #expect(app.activity == nil && !app.isMakingSession)
     }
 
+    /// As when a timed section opens during the first request. By the second, the sign-in has run out.
+    @Test func aBatchThatHasToStopDoesNotRenewTheSignInFirst() async throws {
+        let h = Harness()
+        _ = try await h.flow.signIn(askForConsent: false)
+        h.provider.respond = { [clock = h.clock] request in
+            if request.url!.path().hasSuffix("/responses") { clock.advance(30 * 86_400) }
+            return nil
+        }
+        let generator = SessionGenerator(inference: h.inference, willSend: { if !h.requests("/responses").isEmpty { throw Failure(.app, .busy) } })
+        await #expect(throws: SessionFailure(Failure(.app, .busy))) { _ = try await generator.make(request, model: "demo") { _ in } }
+        #expect(h.requests("/responses").count == 1 && h.grants("refresh_token").isEmpty)
+    }
+
     @Test func requestsSearchAllowedSitesAndSendOnlyTheTopic() async throws {
         let (h, app) = await signedIn()
         _ = try await app.makeSession(request) { _ in }

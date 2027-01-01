@@ -92,7 +92,8 @@ final class PassageModel: QuestionAnswering {
     var current: QuestionUse? { questionID.flatMap(use) }
     var isLast: Bool { nextQuestion == nil }
 
-    func use(_ questionID: String) -> QuestionUse? { session.flatMap { session in record.uses.first { $0.sessionID == session.id && $0.questionID == questionID } } }
+    /// The latest sitting's are at the end, and this runs many times for each screen.
+    func use(_ questionID: String) -> QuestionUse? { session.flatMap { session in record.uses.last { $0.sessionID == session.id && $0.questionID == questionID } } }
 
     private func visible(_ passage: Passage) -> [Passage.Question] { passage.questions.filter { record.flags[$0.id] == nil } }
 
@@ -204,6 +205,7 @@ final class PassageModel: QuestionAnswering {
         let moment = study.now(), flag = id.map { (questionID: $0, at: moment) }
         ended.ended = moment
         guard write({ try study.store.savePassages(ended, use: nil, hiding: flag) }, then: { $0.save(ended, uses: [], hiding: flag) }) else { return false }
+        if id != nil { hidden() }
         (session, questionID, picked, screen) = (ended, nil, nil, .results)
         savePlace()
         showedAnswers()
@@ -229,9 +231,16 @@ final class PassageModel: QuestionAnswering {
         } else {
             let flag = (questionID: questionID, at: study.now()), isOnScreen = questionID == self.questionID
             guard write({ try study.store.savePassages(session, use: nil, hiding: flag) }, then: { $0.save(session, uses: [], hiding: flag) }) else { return }
+            hidden()
             if isOnScreen { advance() }
         }
         notice = .init(text: "Hidden, and left out of your results. You can bring it back from Hidden questions in Study session.", hidden: questionID)
+    }
+
+    /// Every result leaves it out, or counts it again.
+    private func hidden() {
+        practice.reload()
+        study.onAnswer()
     }
 
     /// Brings back the question just hidden, and returns to it unless it or the one on screen was answered.
@@ -240,6 +249,7 @@ final class PassageModel: QuestionAnswering {
         // Hiding the last one ended the passage, so it opens again.
         let reopens = screen == .results && use(id)?.optionID == nil && !questions.contains { use($0.id)?.optionID == nil }
         guard write({ try study.store.setFlag(id, nil) }, then: { $0.flags[id] = nil }) else { return }
+        hidden()
         notice = nil
         if reopens {
             session.ended = nil
@@ -255,16 +265,22 @@ final class PassageModel: QuestionAnswering {
 
     private static let placeKey = "passage.place"
 
-    /// Takes in what study sessions changed meanwhile, such as a hidden question brought back.
-    func appeared() {
+    /// Takes in what a timed section used. Not on screen, so nothing was seen.
+    func reload() {
         guard study.generation == generation, !isUnreadable, let saved = try? study.store.passages() else { return }
         record = saved
+    }
+
+    /// Takes in what study sessions changed meanwhile, such as a hidden question brought back.
+    func appeared() {
+        guard study.generation == generation, !isUnreadable else { return }
+        reload()
         if screen == .question, question == nil { advance() }
         showedAnswers()
     }
 
     /// What is on screen gives answers away, perhaps from an earlier day.
-    private func showedAnswers() {
+    func showedAnswers() {
         practice.showedAnswers(screen == .results ? answered.map(\.question.id) : [current].compactMap { $0?.optionID == nil ? nil : $0?.questionID })
     }
 
@@ -290,8 +306,11 @@ final class PassageModel: QuestionAnswering {
 
     @discardableResult
     private func save(_ use: QuestionUse) -> Bool {
-        guard let session else { return false }
-        return write({ try study.store.savePassages(session, use: use, hiding: nil) }, then: { $0.save(session, uses: [use]) })
+        guard let session, let question else { return false }
+        guard write({ try study.store.savePassages(session, use: use, hiding: nil) }, then: { $0.save(session, uses: [use]) }) else { return false }
+        practice.add(use, to: question, in: session)
+        study.onAnswer()
+        return true
     }
 
     /// Changes what is shown only after the store has it. Data that was erased or replaced is never written to.
@@ -302,8 +321,6 @@ final class PassageModel: QuestionAnswering {
             return false
         }
         update(&record)
-        practice.reload()
-        study.onAnswer()
         return true
     }
 }

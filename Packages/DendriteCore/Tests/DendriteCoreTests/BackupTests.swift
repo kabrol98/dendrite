@@ -101,11 +101,12 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
 
     @Test func conversationsCanBeLeftOut() throws {
         try fill(live)
+        for key in ["gaps.open", "gaps.draft", "gaps.sideDraft"] { try live.saveSetting(key, Data("PRIVATE-TEXT".utf8)) }
         try live.writeBackup(to: file, includingConversations: false)
         let backup = try read()
         #expect(try backup.summary.messages == 0 && live.messages(in: "c").count == 2)
         #expect(try Data(contentsOf: file).range(of: Data("PRIVATE-TEXT".utf8)) == nil)
-        #expect(try backup.store.setting("draft") != nil)
+        #expect(try backup.store.setting("draft") != nil && backup.store.setting("gaps.open") == nil && live.setting("gaps.open") != nil)
     }
 
     @Test(arguments: [Schema.v1, Schema.v2, Schema.v3, Schema.v4, Schema.v5, Schema.v6, Schema.v9, Schema.v10]) func anOlderBackupIsMigrated(_ version: String) throws {
