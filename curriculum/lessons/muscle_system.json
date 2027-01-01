@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.muscle_system",
+  "category": "3B",
+  "topic": "muscle_system",
+  "title": "Calcium opens the sites. ATP frees the heads.",
+  "minutes": 8,
+  "goal": "Predict whether a muscle fiber will pull, relax or lock when calcium or ATP is missing.",
+  "mix_up": "Thinking that ATP is needed only to pull, so a muscle without it goes limp. A myosin head also needs ATP to let go.",
+  "conventions": [
+    "This lesson is about skeletal muscle. Smooth muscle uses calcium in a different way.",
+    "“The sites” are the places on actin where myosin can attach."
+  ],
+  "sources": [
+    {
+      "id": "os_ap_10_3",
+      "title": "Anatomy and Physiology 2e, 10.3 Muscle Fiber Contraction and Relaxation",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation"
+    },
+    {
+      "id": "os_bio_38_4",
+      "title": "Biology 2e, 38.4 Muscle Contraction and Locomotion",
+      "url": "https://openstax.org/books/biology-2e/pages/38-4-muscle-contraction-and-locomotion"
+    },
+    {
+      "id": "os_ap_10_4",
+      "title": "Anatomy and Physiology 2e, 10.4 Nervous System Control of Muscle Tension",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.muscle_system.claim.slide",
+      "text": "In a contraction, thin filaments of actin slide past thick filaments of myosin. Myosin heads attach to actin and pull it a very short way at a time.",
+      "sources": [
+        "os_ap_10_3"
+      ]
+    },
+    {
+      "id": "lesson.muscle_system.claim.cover",
+      "text": "At rest, tropomyosin covers the sites on actin where myosin would bind.",
+      "sources": [
+        "os_ap_10_3"
+      ]
+    },
+    {
+      "id": "lesson.muscle_system.claim.uncover",
+      "text": "Calcium binds to troponin, and tropomyosin then moves off the sites.",
+      "sources": [
+        "os_ap_10_3"
+      ]
+    },
+    {
+      "id": "lesson.muscle_system.claim.release",
+      "text": "When ATP binds to a myosin head, the head lets go of actin. Without ATP it stays attached.",
+      "sources": [
+        "os_ap_10_3"
+      ]
+    },
+    {
+      "id": "lesson.muscle_system.claim.cock",
+      "text": "Splitting the ATP then puts the head back into its cocked position, ready to pull again.",
+      "sources": [
+        "os_ap_10_3"
+      ]
+    },
+    {
+      "id": "lesson.muscle_system.claim.waiting",
+      "text": "While the sites are covered, myosin heads stay cocked, with their ATP already split.",
+      "sources": [
+        "os_bio_38_4"
+      ]
+    },
+    {
+      "id": "lesson.muscle_system.claim.relax",
+      "text": "When nerve signals stop, ATP-driven pumps return calcium to its store, the sites are covered again, and the fiber relaxes.",
+      "sources": [
+        "os_ap_10_3"
+      ]
+    },
+    {
+      "id": "lesson.muscle_system.claim.still",
+      "text": "A muscle can produce tension without moving its load.",
+      "sources": [
+        "os_ap_10_4"
+      ]
+    },
+    {
+      "id": "lesson.muscle_system.claim.cycling",
+      "text": "Many heads attach and let go over and over during a contraction, and this takes a lot of ATP.",
+      "sources": [
+        "os_ap_10_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Calcium removes a cover",
+      "teach": [
+        "A muscle shortens because myosin heads grab the thin actin filaments and pull them along. At rest they can’t grab, because a long protein called tropomyosin lies over the sites on actin.",
+        "A nerve signal makes the fiber release calcium from a store. Calcium binds to troponin, a small protein attached to tropomyosin, and the cover shifts aside. Calcium doesn’t pull anything, and it isn’t the fuel. It uncovers the sites."
+      ],
+      "diagram_wanted": "A short piece of thin filament drawn twice. First, tropomyosin lies over the binding sites. Then calcium is bound to troponin, and tropomyosin has shifted so that the sites show. Leave myosin out.",
+      "claims": [
+        "lesson.muscle_system.claim.slide",
+        "lesson.muscle_system.claim.cover",
+        "lesson.muscle_system.claim.uncover"
+      ],
+      "question": {
+        "id": "lesson.muscle_system.cover_washed_off",
+        "prompt": "In a lab, troponin and tropomyosin are washed out of muscle filaments. The actin and myosin are unharmed. The filaments are then given ATP but no calcium. What happens?",
+        "options": {
+          "a": "They don’t slide, because calcium is always needed to start myosin",
+          "b": "They don’t slide, because tropomyosin is what pulls on the actin",
+          "c": "They slide, because nothing covers the sites on actin",
+          "d": "They slide, because ATP can bind to troponin in place of calcium"
+        },
+        "key": "c",
+        "hint": "What does calcium change in a normal fiber? Does that still need to be changed here?",
+        "replies": {
+          "a": "Not quite. In a normal fiber calcium is needed. But think about what it does there. Is that job still waiting to be done here?",
+          "b": "Not quite. Tropomyosin lies along the actin. Which protein has the heads that grab and pull?",
+          "c": "Yes. Calcium’s job is to get the cover out of the way. With no cover, myosin can grab actin whether calcium is there or not.",
+          "d": "Not quite. There is no troponin left to bind to. What did troponin and tropomyosin do to the sites on actin?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "One head, one round",
+      "teach": [
+        "Once the sites are open, each head works in rounds. It is easy to think that ATP is spent at the moment of the pull. But the head is loaded beforehand, like a mousetrap that has already been set.",
+        "ATP does two things after the pull. Binding ATP makes the head let go. Splitting that ATP sets the head again."
+      ],
+      "worked_example": [
+        "Follow one head, starting just after a pull. It is still attached to actin.",
+        "ATP binds to the head. The head lets go.",
+        "The head splits the ATP. This cocks it again, ready to pull.",
+        "It grabs a new site farther along the actin and pulls.",
+        "It is attached and waiting for the next ATP. Without one, this is where it stops."
+      ],
+      "claims": [
+        "lesson.muscle_system.claim.release",
+        "lesson.muscle_system.claim.cock",
+        "lesson.muscle_system.claim.waiting",
+        "lesson.muscle_system.claim.uncover"
+      ],
+      "question": {
+        "id": "lesson.muscle_system.one_last_pull",
+        "scenario": "In a resting fiber without its outer membrane, the sites are covered, and the myosin heads have already split their ATP and are cocked. A chemist washes away all the spare ATP. Then calcium is added.",
+        "prompt": "What does each cocked head do?",
+        "options": {
+          "a": "Nothing, because a head can’t pull when there is no ATP around it",
+          "b": "It pulls once and stays attached to actin",
+          "c": "It pulls once and then lets go of actin",
+          "d": "It pulls again and again for as long as calcium is there"
+        },
+        "key": "b",
+        "hint": "Start from a head that is already cocked, and go through the round one line at a time.",
+        "replies": {
+          "a": "Not quite. Spare ATP is gone. But this head split its ATP earlier. Is the trap already set?",
+          "b": "Yes. Calcium opens the sites, and the head uses the energy it stored when it was cocked. Then it would need a new ATP to let go, and there is none. So the energy of ATP goes in before the pull, not during it.",
+          "c": "Not quite. What does a head need before it can let go of actin? Check whether any of it is left around here.",
+          "d": "Not quite. Calcium keeps the sites open. But what does a head need between one pull and the next?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Three baths",
+      "teach": [
+        "Now combine the two. Calcium decides whether heads can attach. ATP decides whether attached heads can let go and be set again. A fiber can stop pulling for either reason, but the two kinds of stopping don’t feel the same when you tug on it."
+      ],
+      "claims": [
+        "lesson.muscle_system.claim.cover",
+        "lesson.muscle_system.claim.uncover",
+        "lesson.muscle_system.claim.release",
+        "lesson.muscle_system.claim.cock"
+      ],
+      "question": {
+        "id": "lesson.muscle_system.three_baths",
+        "scenario": "The outer membrane of three muscle fibers is removed, so each takes up whatever is in its bath. All three were shortening. Then each was moved to a new bath: one with both calcium and ATP, one with ATP but no calcium, and one with calcium but no ATP.",
+        "table": {
+          "columns": [
+            "Fiber",
+            "Still shortens?",
+            "When a researcher tugs on it"
+          ],
+          "rows": [
+            [
+              "1",
+              "No",
+              "Stretches easily"
+            ],
+            [
+              "2",
+              "Yes",
+              "Pulls back"
+            ],
+            [
+              "3",
+              "No",
+              "Stiff, hardly stretches"
+            ]
+          ]
+        },
+        "prompt": "Which bath held which fiber?",
+        "options": {
+          "a": "Fiber 1 had no ATP, and fiber 3 had no calcium",
+          "b": "Fiber 1 had no ATP, and fiber 2 had no calcium",
+          "c": "Fiber 2 had no ATP, and fiber 3 had no calcium",
+          "d": "Fiber 1 had no calcium, and fiber 3 had no ATP"
+        },
+        "key": "d",
+        "hint": "Ask of fibers 1 and 3: are the heads holding on to actin or not?",
+        "replies": {
+          "a": "Not quite. A fiber without ATP may sound limp. But if the last thing each head did was pull, can it let go without ATP?",
+          "b": "Not quite. Fiber 2 is still shortening. Can heads go on grabbing actin once the sites are covered?",
+          "c": "Not quite. Fiber 2 is still shortening, so its heads are being set again and again. What does that need?",
+          "d": "Yes. Without calcium, ATP frees the heads and the sites are covered, so the filaments slip past each other. Without ATP, the heads stay attached after their last pull, and the fiber locks."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Letting go costs energy too",
+      "teach": [
+        "In a living muscle, relaxing also takes ATP. When the nerve signal stops, pumps push calcium back into its store, and they run on ATP. The sites are covered again. Heads that are still attached need ATP to let go, and then they have nowhere to grab.",
+        "While a fiber pulls, its heads don’t move in step. At any moment, some are pulling while others are being set again."
+      ],
+      "claims": [
+        "lesson.muscle_system.claim.relax",
+        "lesson.muscle_system.claim.cycling",
+        "lesson.muscle_system.claim.still",
+        "lesson.muscle_system.claim.release"
+      ],
+      "question": {
+        "id": "lesson.muscle_system.fixed_posts",
+        "scenario": "A muscle fiber without its outer membrane is tied between two posts that can’t move. Its bath has calcium and plenty of ATP. The fiber pulls on the posts with a steady force for a minute, but it can’t get shorter.",
+        "prompt": "What happens to the ATP in the bath during that minute?",
+        "options": {
+          "a": "It stays the same, because the fiber isn’t getting any shorter",
+          "b": "It stays the same, because the heads lock on and hold the force",
+          "c": "It falls only after the minute is over, when the fiber relaxes",
+          "d": "It falls all the time, because heads keep letting go and grabbing"
+        },
+        "key": "d",
+        "hint": "Think of a single head in this bath, just after it has pulled. What happens to it next?",
+        "replies": {
+          "a": "Not quite. The fiber’s length is fixed. Does that mean that every head stays in one place?",
+          "b": "Not quite. Locked heads would hold a force for free. But what has to be missing for heads to stay locked?",
+          "c": "Not quite. Relaxing does need ATP. But what do the heads do while the force lasts?",
+          "d": "Yes. Heads take turns holding the force, and each round costs an ATP. So holding still burns fuel."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Calcium uncovers the sites on actin. It isn’t the fuel.",
+    "Binding ATP makes a head let go. Splitting ATP sets it for the next pull.",
+    "With ATP but no calcium, the heads let go and can’t grab again, so the fiber is loose.",
+    "Without ATP, attached heads can’t let go, so the fiber is stiff.",
+    "Relaxing needs ATP as well, to free the heads and to pump calcium away."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.muscle_system.claim.release",
+        "lesson.muscle_system.claim.cover",
+        "lesson.muscle_system.claim.uncover"
+      ],
+      "question": {
+        "id": "lesson.muscle_system.unlocking_a_fiber",
+        "scenario": "A muscle fiber without its outer membrane has locked. Its bath has calcium but no ATP. First, a researcher washes all the calcium away. Ten minutes later, the researcher adds ATP, still without calcium. The fiber is tugged gently the whole time.",
+        "prompt": "When does the fiber become easy to stretch?",
+        "options": {
+          "a": "When the ATP is added, because the heads can then let go",
+          "b": "When the calcium is washed away, because the sites are then covered",
+          "c": "At neither step, because a fiber that has locked stays locked",
+          "d": "At neither step, because adding ATP makes the fiber pull again"
+        },
+        "key": "a",
+        "hint": "Start with a head that is attached. Follow it through each step in turn.",
+        "replies": {
+          "a": "Yes. Taking calcium away covers the sites, but it doesn’t free heads that are already attached. ATP does. Once they let go, the covered sites keep them from grabbing again.",
+          "b": "Not quite. Calcium decides whether a free head can grab. But what about heads that are already attached?",
+          "c": "Not quite. It stays locked for as long as the heads stay attached. What would free them?",
+          "d": "Not quite. A head that has been set again is ready to pull. But what must it find on actin first?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.muscle_system.claim.uncover",
+        "lesson.muscle_system.claim.cycling",
+        "lesson.muscle_system.claim.relax"
+      ],
+      "question": {
+        "id": "lesson.muscle_system.leaky_store",
+        "scenario": "A chemical makes the calcium store of a resting muscle fiber leak. Calcium pours out faster than the pumps can return it. No nerve signal arrives. The fiber has normal ATP at the start.",
+        "prompt": "What happens to the fiber at first, and to its use of ATP?",
+        "options": {
+          "a": "It stays relaxed, and its ATP use stays the same",
+          "b": "It stays relaxed, and its ATP use rises",
+          "c": "It contracts, and its ATP use falls",
+          "d": "It contracts, and its ATP use rises"
+        },
+        "key": "d",
+        "hint": "Follow the calcium out of the store. Which proteins does it meet, and what has to run to bring it back?",
+        "replies": {
+          "a": "Not quite. No nerve signal arrives. But what does a nerve signal do to the calcium, and has that already happened in another way?",
+          "b": "Not quite. This looks at the pumps alone. What else in the fiber does loose calcium act on?",
+          "c": "Not quite. List everything in the fiber that uses ATP. Is each one busier or less busy once calcium pours out?",
+          "d": "Yes. Calcium uncovers the sites whatever caused its release. The heads start their rounds, and the pumps run as well, so ATP is used faster."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "3b.calcium_binding_thin_filament",
+    "3b.site_covering_protein",
+    "3b.muscle_calcium_store",
+    "3b.sarcomere_bands",
+    "3b.motor_unit_name"
+  ]
+}
