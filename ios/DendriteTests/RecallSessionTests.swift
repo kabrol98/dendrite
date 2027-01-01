@@ -29,6 +29,84 @@ import Testing
         return session
     }
 
+    // MARK: Cards she has just gone over
+
+    /// By topic recall, a retry, a lesson's list and a half-typed card of the daily review.
+    @Test func aCardJustGoneOverNeverRaisesTheScore() throws {
+        let study = try study(), models = models(study), session = models.session
+        session.start(topicID: groupsTopic, .name, length: 5)
+        for index in 0..<5 { session.answerAndMoveOn(index > 1) }
+        let missed = session.missed
+        #expect(session.right == 3 && models.practice.goOver(missed.map(\.id)))
+        session.retryMissed()
+        #expect(session.reason?.contains("doesn’t count") == true)
+        while !session.isOver { session.answerAndMoveOn() }
+        #expect(session.right == 3)
+        session.close()
+
+        session.start(topicID: groupsTopic, cards: missed)
+        session.answerAndMoveOn()
+        session.answerAndMoveOn(false)
+        // A right answer is extra practice. A wrong one counts.
+        #expect(session.isOver && session.done == 2 && session.right == 0 && session.extra == 1 && session.scored == 1 && session.firstMisses == [missed[1]])
+        // And it stays that way after a relaunch.
+        let again = ScreenModels(study: try self.study(), account: Harness().app()).session
+        #expect(again.extra == 1 && again.scored == 1)
+    }
+
+    @Test func aHalfTypedCardGoneOverElsewhereDoesNotCount() throws {
+        let study = try study(), models = models(study), review = models.review
+        review.startReview()
+        for _ in 0..<40 where review.card?.fact?.typedItem == nil { review.answerAnything() }
+        let card = try #require(review.card), answer = try #require(card.fact?.typedItem?.acceptedAnswers.first), (right, scored) = (review.right, review.scored)
+        review.text = "half"
+        #expect(models.practice.goOver([card.id]))
+        review.refresh()
+        #expect(review.card == card && review.text == "half")
+        review.text = answer
+        review.check()
+        #expect(review.result?.isRight == true && review.right == right && review.scored == scored && review.extra == 1)
+        // "I was right" can't make up for it either.
+        review.next()
+    }
+
+    @Test func aMissClaimedAfterGoingOverItDoesNotCount() throws {
+        let study = try study(), models = models(study), session = models.session
+        let card = try #require(study.cards.all.first { $0.fact?.typedItem != nil && $0.isCore })
+        #expect(models.practice.goOver([card.id]))
+        session.start(topicID: card.topicID, cards: [card])
+        session.text = "surely not this"
+        session.check()
+        #expect(session.scored == 1)
+        session.claim()
+        #expect(session.result == .claimed && session.right == 0 && session.scored == 0 && session.extra == 1)
+    }
+
+    /// The milestone, the goal and the cards a goal is made from.
+    @Test func aCardJustGoneOverEarnsNothingElsewhere() throws {
+        let study = try study(), models = models(study), since = clock.now.millisecondsSince1970
+        models.session.start(topicID: AminoAcidDeck.topicID, .code, length: 2)
+        let ids = models.session.round.cards
+        models.session.answerAndMoveOn(false)
+        models.session.answerAndMoveOn()
+        #expect(study.milestone(.code).known == 1)
+        func right() -> Set<String> {
+            study.goalState(.init(since: since, items: ids, needed: 2, place: GoalPlace.aminoAcids(.code).rawValue), before: clock.now.localDay.adding(days: 30))?.right ?? []
+        }
+        #expect(right() == [ids[1]])
+        clock.advance(days: 1)
+        #expect(models.practice.goOver(ids))
+        models.session.start(topicID: AminoAcidDeck.topicID, cards: ids.compactMap(study.cards.card))
+        models.session.answerAndMoveOn()
+        models.session.answerAndMoveOn()
+        #expect(study.milestone(.code) == .init(known: 1, total: study.milestone(.code).total, retained: 0) && right() == [ids[1]])
+        // The day after, it counts.
+        clock.advance(days: 1)
+        models.session.start(topicID: AminoAcidDeck.topicID, cards: ids.compactMap(study.cards.card))
+        models.session.answerAndMoveOn()
+        #expect(study.milestone(.code).known == 2 && right() == Set(ids))
+    }
+
     // MARK: A session on one topic
 
     @Test func aSessionEndsWithItsScoreAndItsMisses() throws {
@@ -189,7 +267,7 @@ import Testing
         #expect(study.schedule?.isScheduled(card) == false)
         let fact = try #require(card.fact)
         try #require(models.plan.listActions(fact).first { $0.title == "Undo “I was right”" }).run()
-        #expect(study.schedule?.isScheduled(card) == true && study.schedule?.waitingForRetry == [card])
+        #expect(study.schedule?.isScheduled(card) == true && study.schedule?.waitingForRetry(at: study.now()) == [card])
         #expect(try study.store.facts() == study.schedule?.record)
     }
 
@@ -259,7 +337,7 @@ import Testing
     @Test func aShownMoleculeCountsAsAMiss() throws {
         let study = try study(), session = topicSession(study, .find, topicID: groupsTopic)
         session.reveal()
-        #expect(session.result?.isRight == false && session.firstMisses.count == 1 && study.schedule?.waitingForRetry.count == 1)
+        #expect(session.result?.isRight == false && session.firstMisses.count == 1 && study.schedule?.waitingForRetry(at: study.now()).count == 1)
     }
 
     @Test func stoppingTheReviewOffersOnlyItsOwnMisses() throws {
@@ -549,5 +627,13 @@ import Testing
             let xs = molecule.structure.atoms.map(\.x), width = xs.max()! - xs.min()! + 1.9
             #expect(MoleculeCanvas.textSize(bond: min(46, 620 / width)) >= 12, "\(molecule.name)")
         }
+    }
+}
+
+@MainActor private extension RecallSession {
+    /// Gets past any card.
+    func answerAnything() {
+        reveal()
+        if isRevealed { rate(.matched) } else { next() }
     }
 }

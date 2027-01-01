@@ -36,6 +36,26 @@ final class MockProvider: Transport {
     var editCheck: (inout [String: Any]) -> Void = { _ in }
     var editReview: (inout [String: Any]) -> Void = { _ in }
     var editPages: (inout [String]) -> Void = { _ in }
+    /// How the tutor replies in a session on gaps: `-demo -gap-replies twice`, for example.
+    var gapReplies = GapReplies.good
+    enum GapReplies: String {
+        case good
+        /// Every first reply is broken, and the second one is fine.
+        case once
+        /// Nothing usable ever comes. The rest are ways to be unusable.
+        case twice, long, claim, question
+        /// The plan's limit is reached, or nothing comes until she cancels.
+        case limit, slow
+    }
+    private var gapRequests = 0
+    /// What checks of a drawing get, in turn. `nil` never arrives. Made up, whatever was drawn.
+    var drawingReplies: [String?] = DrawingChecker.Limits.isSlow ? [nil] : [
+        #"{"counted":"","drawn":"CC","verdict":"right","why":[]}"#,
+        #"{"counted":"","drawn":"CC","verdict":"wrong","why":["Demo difference: an OH is missing on the second carbon."]}"#,
+        #"{"counted":"","drawn":"CC","verdict":"unclear","why":[]}"#,
+        nil,
+    ]
+    private(set) var drawingChecks = 0
     var respond: (URLRequest) async throws -> (Int, Data)? = { _ in nil }
     private(set) var requests: [URLRequest] = []
     private(set) var registered = 0
@@ -121,12 +141,23 @@ final class MockProvider: Transport {
         if scenario == .offline { throw URLError(.notConnectedToInternet) }
         var status = 200
         var chunks: [Data]
+        var delay = streamDelay
         if let (code, body) = try await respond(request) {
             (status, chunks) = (code, [body])
         } else if scenario == .revoked {
             (status, chunks) = (401, [Self.json(["error": ["code": "subscription_sharing_invalid_user"]])])
-        } else if scenario == .rateLimit {
+        } else if scenario == .rateLimit || gapReplies == .limit && Self.schemaName(request)?.hasPrefix("gap_") == true {
             (status, chunks) = (429, [Self.json(["error": ["code": "subscription_sharing_usage_limit_exceeded"]])])
+        } else if let text = gapReply(to: request) {
+            if gapReplies == .slow { try await Task.sleep(for: .seconds(60)) }
+            chunks = [Self.event(["type": "response.output_text.delta", "delta": text])]
+            if scenario != .interruptedStream { chunks.append(Self.event(["type": "response.completed", "response": ["status": "completed"]])) }
+        } else if Self.schemaName(request) == DrawingCheck.schemaName {
+            let reply = drawingReplies[drawingChecks % drawingReplies.count]
+            drawingChecks += 1
+            if reply == nil { delay = .seconds(600) }
+            chunks = Self.finished(reply ?? "")
+            if scenario == .interruptedStream { chunks.removeLast() }
         } else if let events = sessionEvents(for: request) {
             chunks = scenario == .interruptedStream ? Array(events.prefix(events.count / 2)) : events
         } else {
@@ -135,8 +166,7 @@ final class MockProvider: Transport {
                 chunks.append(Self.event(["type": "response.completed", "response": ["status": "completed"]]))
             }
         }
-        let delay = streamDelay
-        let stream = AsyncThrowingStream<Data, any Error> { [chunks] continuation in
+        let stream = AsyncThrowingStream<Data, any Error> { [chunks, delay] continuation in
             let task = Task {
                 for chunk in chunks {
                     try? await Task.sleep(for: delay)
@@ -150,6 +180,50 @@ final class MockProvider: Transport {
         return (Self.response(request, status), stream)
     }
 
+    private static func schemaName(_ request: URLRequest) -> String? {
+        let body = (try? JSONSerialization.jsonObject(with: request.httpBody ?? Data())) as? [String: Any]
+        return ((body?["text"] as? [String: Any])?["format"] as? [String: Any])?["name"] as? String
+    }
+
+    // MARK: Sessions on gaps
+
+    /// A usable reply to each step. Its words say that it is a demo.
+    static func goodGapReply(_ name: String) -> [String: Any]? {
+        func idea(_ title: String, _ question: String) -> [String: Any] {
+            ["about": "missed_1", "title": title, "paragraphs": ["Demo idea. Start at the ten and count up by the other number, one step at a time.", "Each step adds exactly one. The last number you say is the sum."],
+             "another_way": "Demo idea, another way. Picture ten coins in a row. Put the other coins after them and count the whole row.", "question": question]
+        }
+        return switch name {
+        case "gap_opening": ["question": "Demo question from your tutor: what led you to that answer?", "quick_replies": ["I counted the ten twice", "I stopped counting too early", "I guessed"]]
+        case "gap_guess": ["guess": "It sounds like you counted the ten as the first step, so your sum came out one off."]
+        case "gap_ideas": ["ideas": [idea("Counting starts after the ten", "How would you add 3 to a row of 20 coins?"), idea("Each step adds one", "Why does counting a coin twice change the sum?")]]
+        case "gap_reply": ["reply": "Right: you start after the coins you already have. One thing is missing: each new coin counts once."]
+        case "gap_answer": ["reply": "Demo answer. Yes, the same works for any row: the coins you have stay as they are, and only the new ones are counted."]
+        default: nil
+        }
+    }
+
+    private func gapReply(to request: URLRequest) -> String? {
+        guard let name = Self.schemaName(request), var reply = Self.goodGapReply(name) else { return nil }
+        gapRequests += 1
+        switch gapReplies {
+        case .once where !gapRequests.isMultiple(of: 2), .twice: return "Sure! Here is the next step."
+        case .long: for key in reply.keys where reply[key] is String { reply[key] = String(repeating: "word ", count: 90) + "?" }
+        case .claim: for key in reply.keys where reply[key] is String { reply[key] = "You’ve mastered this topic. Ready?" }
+        case .question: for key in reply.keys where reply[key] is String { reply[key] = (reply[key] as! String) + " Does that help?" }
+        case .good, .once, .limit, .slow: break
+        }
+        return String(decoding: Self.json(reply), as: UTF8.self)
+    }
+
+    /// The events of a finished answer, with its message item.
+    private static func finished(_ text: String, after items: [[String: Any]] = []) -> [Data] {
+        let message: [String: Any] = ["type": "message", "role": "assistant", "status": "completed",
+                                      "content": [["type": "output_text", "text": text, "annotations": [Any]()] as [String: Any]]]
+        return (items + [["type": "response.output_text.delta", "delta": text], ["type": "response.output_item.done", "item": message],
+                         ["type": "response.completed", "response": ["status": "completed"]]]).map(event)
+    }
+
     // MARK: Study sessions. Arithmetic, so nobody mistakes it for study material.
 
     static let sessionPage = "https://openstax.org/books/demo/pages/1-introduction"
@@ -161,7 +235,7 @@ final class MockProvider: Transport {
     /// The events of a finished session response, or nil for any other request.
     private func sessionEvents(for request: URLRequest) -> [Data]? {
         guard let body = (try? JSONSerialization.jsonObject(with: request.httpBody ?? Data())) as? [String: Any],
-              let name = ((body["text"] as? [String: Any])?["format"] as? [String: Any])?["name"] as? String,
+              let name = Self.schemaName(request),
               let content = (body["input"] as? [[String: Any]])?.first?["content"] as? String,
               let input = (try? JSONSerialization.jsonObject(with: Data(content.utf8))) as? [String: Any] else { return nil }
         let sources = [["url": Self.sessionPage]]
@@ -196,11 +270,7 @@ final class MockProvider: Transport {
         let text = String(decoding: Self.json(answer), as: UTF8.self)
         let search: [String: Any] = ["type": "web_search_call", "id": "ws_demo", "status": "completed",
                                      "action": ["type": "search", "queries": ["demo"], "sources": pages.map { ["type": "url", "url": $0] }] as [String: Any]]
-        let message: [String: Any] = ["type": "message", "role": "assistant", "status": "completed",
-                                      "content": [["type": "output_text", "text": text, "annotations": [Any]()] as [String: Any]]]
-        return [["type": "response.output_item.done", "item": search], ["type": "response.output_text.delta", "delta": text],
-                ["type": "response.output_item.done", "item": message],
-                ["type": "response.completed", "response": ["status": "completed"]]].map(Self.event)
+        return Self.finished(text, after: [["type": "response.output_item.done", "item": search]])
     }
 
     private func answer(_ request: URLRequest) -> (Int, Any) {

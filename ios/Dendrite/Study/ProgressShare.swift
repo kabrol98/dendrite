@@ -84,6 +84,8 @@ struct ShareRecords: Sendable {
     var bank = QuestionBank(BankSnapshot())
     var schedule: CardSchedule?
     var mistakes = MistakeLog()
+    /// What she went over with the answers in view, which the labels leave out.
+    var discussed = Discussions()
     /// The whole calendar, by the exams' IDs.
     var examDays: [String: LocalDay] = [:]
     var cardsDue = 0
@@ -93,7 +95,7 @@ extension ShareRecords {
     @MainActor init(study: StudyModel, sessions: PracticeModel, plan: RecallPlan, exams: ExamPlanModel) {
         (now, syllabus, shipped) = (study.now(), study.starter?.syllabus ?? study.factCards?.syllabus, study.starter?.questions ?? [])
         (cards, curriculum, history, schedule) = (study.cards, study.curriculum, study.history, study.schedule)
-        (bank, mistakes) = (sessions.bank, exams.mistakes.log)
+        (bank, mistakes, discussed) = (sessions.bank, exams.mistakes.log, study.discussed)
         examDays = Dictionary(exams.exams.map { ($0.id, $0.day) }) { first, _ in first }
         cardsDue = plan.offer.map { $0.due.count + $0.waiting.count(where: study.schedule?.isSeen ?? { _ in false }) } ?? 0
     }
@@ -186,7 +188,7 @@ extension SharedProgress {
         }
         let history = records.history.entries.contains(where: isWithdrawn) ? StudyHistory(records.history.entries.filter { !isWithdrawn($0) }.map(\.observation)) : records.history
         let standings = syllabus.map {
-            TopicStrengths(syllabus: $0, curriculum: records.curriculum, history: history, bank: bank, cards: schedule, mistakes: log).standings
+            TopicStrengths(syllabus: $0, curriculum: records.curriculum, history: history, bank: bank, cards: schedule, mistakes: log, discussed: records.discussed).standings
         } ?? []
         (appVersion, madeOn) = (AppInfo.version, records.now.localDay.description)
         (daysUsed, firstDay, lastDay) = (days.count, days.min()?.description, days.max()?.description)

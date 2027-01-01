@@ -1,7 +1,8 @@
+import DendriteCore
 import Foundation
 import Observation
 
-/// A few steps shown one after another. A later list of what is new can be another `Tour`, with its own steps and key.
+/// A few steps shown one after another. `WhatsNew` lists what later updates added.
 struct Tour {
     let steps: [TourStep]
 }
@@ -24,7 +25,11 @@ struct TourStep: Identifiable, Equatable {
 /// One thing the app can do, in one or two plain sentences.
 struct TourFeature: Identifiable, Equatable {
     /// A screen the student can open from here.
-    enum Place: Equatable { case tab(Destination), practice, exams, share }
+    enum Place: Hashable {
+        case tab(Destination), practice, exams, share
+        /// A topic in Recall, with the exercise to pick.
+        case topic(String, RecallExercise)
+    }
     let id: String
     let title: String
     let text: String

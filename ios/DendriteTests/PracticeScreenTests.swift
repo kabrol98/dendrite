@@ -55,7 +55,7 @@ import UIKit
         let models = ScreenModels(study: study, account: Harness().app())
         return size(TodayView(
             study: study, guided: models.guided, lessons: models.lessons, exams: models.exams, sessions: models.practice, plan: models.plan, review: models.review,
-            session: models.session, catalog: models.catalog, examLog: models.examLog).oneTopic)
+            session: models.session, catalog: models.catalog, examLog: models.examLog, gaps: models.gaps).oneTopic)
     }
 
     @Test func todayOffersSessionsOnlyWhenThereAreQuestions() throws {
@@ -128,7 +128,7 @@ import UIKit
             let models = ScreenModels(study: study, account: Harness().app())
             for _ in 0..<answered { passCard(models.daily.session) }
             #expect(study.schedule?.pending.count == answered)
-            return size(ProgressScreen(study: study, plan: models.plan, sessions: models.practice, strengths: models.strengths).upcoming)
+            return size(ProgressScreen(study: study, plan: models.plan, sessions: models.practice, strengths: models.strengths, gaps: models.gaps, guided: models.guided).upcoming)
         }
         #expect(try height(1) >= height(0) + 40)
     }

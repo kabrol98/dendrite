@@ -19,19 +19,25 @@ import SwiftUI
     var exams: ExamPlanModel { plans.exams }
     lazy var practice = PracticeModel(study: study)
     var plan: RecallPlan { plans.recall }
-    lazy var review = RecallSession(.review, study: study, plan: plan)
-    lazy var session = RecallSession(.topic, study: study, plan: plan)
+    lazy var drawings = DrawingChecker(study: study, service: account, network: network)
+    lazy var review = RecallSession(.review, study: study, plan: plan, checker: drawings)
+    lazy var session = RecallSession(.topic, study: study, plan: plan, checker: drawings)
     lazy var topUps = TopUpModel(study: study, practice: practice, account: account)
     lazy var examLog = ExamLogPrompt(study: study, exams: exams)
     lazy var strengths = TopicStrengthModel(study: study, sessions: practice, exams: exams)
-    lazy var tour = TourModel(study: study) { [unowned self] in
-        // Answers that can't be read are still answers.
-        !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty
-    }
+    lazy var tour = TourModel(study: study) { [unowned self] in hasStudied }
+    lazy var whatsNew = WhatsNewModel(study: study, tour: tour) { hasStudied }
+    /// Answers that can't be read are still answers.
+    private var hasStudied: Bool { !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty }
     /// Restoring from the tour's first step.
     lazy var backup = BackupModel(study: study)
     /// Made again each time, since it holds a copy of the records.
     func share() -> ProgressShare { ProgressShare(study: study, sessions: practice, plan: plan, exams: exams) }
+    lazy var gaps: GapModel = {
+        let gaps = GapModel(study: study, practice: practice, strengths: strengths, guided: guided, service: account)
+        account.onAccessGone = { [weak gaps] in gaps?.endSharing() }
+        return gaps
+    }()
     let network: Connectivity
 
     private var chats: [String: TutorChat] = [:]
@@ -59,6 +65,7 @@ import SwiftUI
     func cancelReplies() {
         tutor.cancel()
         operons.cancel()
+        gaps.cancelReplies()
         chats.values.forEach { $0.cancel() }
     }
 }
@@ -108,12 +115,14 @@ struct RootView: View {
         .preferredColorScheme(.light)
         .environment(navigation)
         .environment(models.network)
+        .environment(models.whatsNew)
         .sheet(item: $navigation.sheet) { sheet in
             Group {
                 switch sheet {
                 case .log: LogLessonSheet(study: study)
-                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, share: models.share)
+                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, news: WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: practice, navigation: navigation), share: models.share)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
+                case .whatsNew: WhatsNewSheet(list: WhatsNewList(items: models.whatsNew.unseen, model: models.whatsNew, sessions: practice, navigation: navigation))
                 case .share: ShareProgressSheet(model: models.share())
                 case .addExams: ExamPlanSheet(plan: exams, navigation: navigation, path: [.add])
                 case .examLog(let id): ExamPlanSheet(plan: exams, navigation: navigation, path: [.mistakes(id)])
@@ -127,12 +136,13 @@ struct RootView: View {
             Text("Nothing changed. Check that the iPad has free storage, then try again.")
         }
         .task {
-            // Made before anything is sent, so a limit the tutor meets is noted.
-            _ = topUps
+            // Made before anything is sent, so a limit the tutor meets is noted, and before the account is read, so that what she agreed
+            // to share ends if it is gone.
+            _ = (topUps, models.gaps)
             models.network.start()
-            async let lessons: Void = models.guided.load()
+            async let content: Void = models.gaps.load()
             await account.load()
-            await lessons
+            await content
         }
         // Erasing or restoring all data replaces this view, so stop any answer still arriving.
         .onDisappear { models.cancelReplies(); topUps.cancel() }
@@ -157,6 +167,8 @@ struct RootView: View {
             refreshCards()
             topUps.run()
             Task { await account.returnedToForeground() }
+            // A restore that could not read everything yet.
+            Task { await models.gaps.load() }
         }
     }
 
@@ -166,6 +178,8 @@ struct RootView: View {
             screen.frame(maxWidth: .infinity, maxHeight: .infinity)
                 // The button that led here is gone, and something else is in its place.
                 .ignoresTapsAtFirst(navigation.destination).ignoresTapsAtFirst(navigation.screen)
+                // Closing the card on what is new moves the page up.
+                .ignoresTapsAtFirst(models.whatsNew.isOffered)
             // Above the keyboard it would cover what is being typed.
             if isCompact, !isKeyboardUp { tabs.padding(.vertical, 6).frame(maxWidth: .infinity).background(Color.paper).overlay(alignment: .top) { Color.line.frame(height: 1) } }
         }
@@ -244,22 +258,25 @@ struct RootView: View {
         case .review: SessionView(study: study, model: models.review).id(RecallSession.Scope.review)
         case .session: SessionView(study: study, model: models.session).id(RecallSession.Scope.topic)
         case .tutorTopic(let id):
-            TutorTopicPage(study: study, account: account, chat: models.chat(on: id), catalog: models.catalog, practice: practice, guided: models.guided, lessons: models.lessons).id(id)
+            TutorTopicPage(study: study, gaps: models.gaps, account: account, chat: models.chat(on: id), catalog: models.catalog, practice: practice, guided: models.guided, lessons: models.lessons).id(id)
         case .lesson(let lesson):
             // Each lesson has its own conversation and ink, so nothing on the page carries over.
             LessonPage(study: study, account: account, tutor: lesson == .operons ? models.operons : models.tutor, lessons: models.lessons, sessions: practice).id(lesson)
         case .guidedLesson(let id):
-            if let lesson = models.guided.model(id) { GuidedLessonPage(model: lesson, topic: models.plan.name(of: lesson.lesson.topicID), session: models.session).id(id) }
+            if let lesson = models.guided.model(id) { GuidedLessonPage(model: lesson, topic: models.plan.name(of: lesson.lesson.topicID), session: models.session, gaps: models.gaps).id(id) }
+        case .gapStart(let id): GapStartPage(gaps: models.gaps, guided: models.guided, account: account, topicID: id).id(id)
+        case .gap: if let session = models.gaps.session { GapSessionPage(study: study, gaps: models.gaps, guided: models.guided, account: account, session: session).id(session.place.id) }
+        case .gapCheck(let id): GapCheckPage(gaps: models.gaps, topicID: id).id(id)
         }
     }
 
     @ViewBuilder private var firstPage: some View {
         switch navigation.destination {
         case .today:
-            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog)
+            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog, gaps: models.gaps)
         case .tutor: TutorHome(catalog: models.catalog, guided: models.guided, lessons: models.lessons)
         case .recall: RecallHome(study: study, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog)
-        case .progress: ProgressScreen(study: study, plan: models.plan, sessions: practice, strengths: models.strengths)
+        case .progress: ProgressScreen(study: study, plan: models.plan, sessions: practice, strengths: models.strengths, gaps: models.gaps, guided: models.guided)
         }
     }
 }

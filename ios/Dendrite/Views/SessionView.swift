@@ -30,7 +30,7 @@ struct SessionView: View {
                 .onChange(of: model.attempt) { scroll.scrollTo("card", anchor: .top) }
             }
             // Next, ratings and the next card's buttons take the place of what was tapped.
-            .ignoresTapsAtFirst(model.attempt).ignoresTapsAtFirst(model.result).ignoresTapsAtFirst(model.isRevealed).ignoresTapsAtFirst(model.notice)
+            .ignoresTapsAtFirst(model.attempt).ignoresTapsAtFirst(model.result).ignoresTapsAtFirst(model.isRevealed).ignoresTapsAtFirst(model.drawingCheck).ignoresTapsAtFirst(model.notice)
         }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { room = $0 }
         .onAppear {
@@ -99,10 +99,13 @@ private struct SessionEnd: View {
     private static let shown = 6
 
     var body: some View {
-        let (right, count, missed) = (model.right, model.done, model.firstMisses)
+        let (right, count, missed, extra) = (model.right, model.scored, model.firstMisses, model.extra)
         VStack(alignment: .leading, spacing: 18) {
             Text(model.title).eyebrow()
-            Text(title(right, count)).font(.display(38, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
+            Text(title(right, count, extra)).font(.display(38, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
+            if extra > 0 {
+                Text("\(extra) right \(extra == 1 ? "answer isn’t" : "answers aren’t") in the score, because you had gone over \(extra == 1 ? "that card" : "those cards") today.").foregroundStyle(Color.quiet)
+            }
             if !missed.isEmpty {
                 Text("The \(missed.count == 1 ? "one" : "\(missed.count)") you missed will come back in your daily review.")
                 VStack(alignment: .leading, spacing: 0) {
@@ -128,7 +131,8 @@ private struct SessionEnd: View {
 
     private var done: some View { Button("Done") { model.close(); navigation.back() } }
 
-    private func title(_ right: Int, _ count: Int) -> String {
+    private func title(_ right: Int, _ count: Int, _ extra: Int) -> String {
+        if count == 0, extra > 0 { return "Extra practice done" }
         if count == 0 { return "You’re done for today" }
         if right < count { return "\(right) of \(count) right" }
         return count == 1 ? "1 of 1 right. Nice work!" : "All \(count) right. Nice work!"

@@ -29,6 +29,11 @@ public struct TopicStrengths: Sendable {
             case .factCard, .structureCard: true
             }
         }
+
+        /// As its answers are stored.
+        public var id: String {
+            switch self { case .question(let id), .lessonStep(let id), .factCard(let id), .structureCard(let id): id }
+        }
     }
 
     /// A reason to go back to the topic's video.
@@ -57,6 +62,8 @@ public struct TopicStrengths: Sendable {
         /// Questions missed on practice exams and not made up for since, and how many exams they were on.
         public internal(set) var examMistakes = 0
         public internal(set) var exams = 0
+        /// Why, without repeats, in the order of `MistakeReason`.
+        public internal(set) var examReasons: [MistakeReason] = []
         /// The latest exam with one. Only a lesson after its day makes up for it.
         public internal(set) var lastExam: LocalDay?
         public internal(set) var rewatch: Rewatch?
@@ -68,7 +75,7 @@ public struct TopicStrengths: Sendable {
         /// Questions and cards together.
         public var answers: Tally { Tally(correct: questions.correct + cards.correct, total: questions.total + cards.total) }
         /// The share right that decides the label. Cards cannot raise it above that of enough questions, or of three all missed.
-        var share: Double? {
+        public var share: Double? {
             let isCapped = questions.total >= TopicStrengths.minimumAnswers || questions.total >= 3 && questions.correct == 0
             return answers.accuracy.map { isCapped ? min($0, questions.accuracy ?? $0) : $0 }
         }
@@ -104,11 +111,12 @@ public struct TopicStrengths: Sendable {
     public var needingCards: [String] { toWorkOn.filter { $0.strength == .needsWork || $0.examMistakes > 0 }.map(\.id) }
 
     /// `curriculum` names the topics lessons were logged under. `cards` is `nil` when their answers cannot be read.
-    /// `dismissed` is the day the student last dismissed a broad topic's rewatch suggestion. With `today`, only what was
-    /// recorded on earlier days counts, so the result stays the same all day.
+    /// `dismissed` is the day the student last dismissed a broad topic's rewatch suggestion. An answer on the day its item was
+    /// `discussed` doesn't count, because she had just seen it. With `today`, only what was recorded on earlier days counts, so
+    /// the result stays the same all day.
     public init(
         syllabus: Syllabus, curriculum: Curriculum, history: StudyHistory, bank: QuestionBank, cards: CardSchedule?, mistakes: MistakeLog,
-        dismissed: [String: LocalDay] = [:], before today: StudyMoment? = nil
+        dismissed: [String: LocalDay] = [:], discussed: Discussions = Discussions(), before today: StudyMoment? = nil
     ) {
         func isIncluded(_ moment: StudyMoment) -> Bool { today.map { $0.days(since: moment) >= 1 } ?? true }
         let lessonTopics = LessonTopics(syllabus), broad = lessonTopics.broad
@@ -126,6 +134,7 @@ public struct TopicStrengths: Sendable {
         func isFresh(_ item: Item, _ moment: StudyMoment) -> Bool {
             defer { last[item] = moment }
             return last[item].map { item.isCard ? Self.isLaterDay(moment, than: $0) : moment.days(since: $0) >= 1 } ?? true
+                && !discussed.holds(item.id, isCard: item.isCard, at: moment)
         }
 
         for entry in history.entries where isIncluded(entry.observation.occurred) {
@@ -142,6 +151,8 @@ public struct TopicStrengths: Sendable {
                 if item.isCard, attempt.response != .skipped {
                     // Showing the answer is not recalling it.
                     counts = isFresh(item, observation.occurred) && entry.evidence != .assistedPractice
+                } else if counts {
+                    counts = !discussed.holds(item.id, isCard: false, at: observation.occurred)
                 }
                 note(observation.topicID) {
                     $0.isPracticed = true
@@ -246,6 +257,7 @@ public struct TopicStrengths: Sendable {
             standing.rated = Tally(correct: rated.values.count { $0 }, total: rated.count)
             let open = examMistakes.filter { !isMadeUp($0.examDay) }
             (standing.examMistakes, standing.exams) = (open.count, Set(open.map(\.examID)).count)
+            standing.examReasons = MistakeReason.allCases.filter { reason in open.contains { $0.reason == reason } }
             standing.lastExam = open.map(\.examDay).max()
             if standing.answers.total == 0 || standing.isWeak { (standing.rewatch, standing.isRewatchDismissed) = rewatch(latest, open, dismissed) }
         }

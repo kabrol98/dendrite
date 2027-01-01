@@ -18,7 +18,7 @@ enum Destination: String, CaseIterable, Identifiable {
 /// Which screen and sheet are showing. Opening a screen remembers the one before it, so Back always returns there.
 @MainActor @Observable
 final class Navigation {
-    enum Sheet: Hashable, Identifiable { case log, profile, exams, addExams, share, examLog(String), question(AnsweredQuestion); var id: Self { self } }
+    enum Sheet: Hashable, Identifiable { case log, profile, exams, addExams, share, whatsNew, examLog(String), question(AnsweredQuestion); var id: Self { self } }
 
     /// A screen opened from a tab's first page.
     enum Screen: Hashable {
@@ -35,6 +35,8 @@ final class Navigation {
         case lesson(Lesson)
         /// By its ID.
         case guidedLesson(String)
+        /// Work on her gaps in one topic: before it starts, the open session, and a few questions to see whether there is a gap.
+        case gapStart(String), gap, gapCheck(String)
     }
 
     private struct Place { let tab: Destination; var screen: Screen? }
@@ -73,7 +75,7 @@ final class Navigation {
         case .practice: "Study session"
         case .connections: "Topic connections"
         case .lesson(let lesson): lesson.title
-        case .topic, .tutorTopic, .review, .session, .guidedLesson: "Back"
+        case .topic, .tutorTopic, .review, .session, .guidedLesson, .gapStart, .gap, .gapCheck: "Back"
         }
     }
 
@@ -95,6 +97,42 @@ final class Navigation {
     func askTutor(about topicID: String) {
         destination = .tutor
         open(.tutorTopic(topicID), in: .tutor)
+    }
+
+    func open(_ offer: GapModel.Offer) { open(offer.kind == .work ? .gapStart(offer.id) : .gapCheck(offer.id), in: .tutor) }
+    func openGapStart(_ topicID: String) { replace(with: .gapStart(topicID)) }
+    /// Back from the session leads to where the work was offered, so it takes the place of the pages before it.
+    func startGap(lesson: GuidedLesson? = nil) { replace(with: lesson.map { .guidedLesson($0.id) } ?? .gap) }
+
+    /// From where it is offered. A session that is at its lesson opens that.
+    func continueGap(_ session: GapSession, lesson: GuidedLesson?) {
+        open(session.place.step == .lesson ? lesson.map { .guidedLesson($0.id) } ?? .gap : .gap, in: .tutor)
+    }
+
+    private func replace(with new: Screen) {
+        switch screen {
+        case .gapStart, .gapCheck, .guidedLesson, .gap: places.removeLast()
+        default: break
+        }
+        open(new, in: .tutor)
+    }
+
+    /// From the tour or the notes on an update. A sheet makes way for the screen.
+    func open(_ place: TourFeature.Place, _ sessions: PracticeModel) {
+        sheet = nil
+        switch place {
+        case .tab(let tab): destination = tab
+        case .practice:
+            sessions.closeReport()
+            // From the first page each time, so that Back never leads to a second copy.
+            destination = .today
+            openPractice()
+        case .topic(let id, let exercise):
+            destination = .recall
+            openTopic(id, exercise)
+        case .exams: sheet = .exams
+        case .share: sheet = .share
+        }
     }
 
     /// From the tutor's own pages.
