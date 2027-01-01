@@ -15,11 +15,6 @@
       "id": "os_bio_12_3",
       "title": "Biology 2e, 12.3 Laws of Inheritance",
       "url": "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance"
-    },
-    {
-      "id": "os_bio_6_5",
-      "title": "Biology 2e, 6.5 Enzymes",
-      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
     }
   ],
   "blocks": [
@@ -90,12 +85,12 @@
       "needs_passage": true,
       "prompt": "What is the genotype of the white 2 strain?",
       "options": {
-        "a": "AAbb",
-        "b": "aaBB",
-        "c": "AaBb",
-        "d": "aabb"
+        "a": "AaBb",
+        "b": "aabb",
+        "c": "aaBB",
+        "d": "AAbb"
       },
-      "key": "d",
+      "key": "b",
       "hint": "Which steps of the pathway still work after white 2 is given the yellow compound?",
       "explanation": "White 2 turned yellow, not brown, when given the yellow compound, so it has no working enzyme B. It is white to begin with, so it also fails to make the yellow compound and has no working enzyme A. It must be aabb. White 1 turned brown after injection, so white 1 is aaBB. A strain that is AAbb would be yellow without any injection.",
       "sources": [
@@ -128,12 +123,12 @@
       "needs_passage": true,
       "prompt": "The F₁ insects from cross 1 are crossed with white 2. What ratio of offspring is expected?",
       "options": {
-        "a": "1 brown : 2 yellow : 1 white",
-        "b": "1 brown : 1 yellow : 1 white",
-        "c": "1 brown : 1 yellow : 2 white",
+        "a": "1 brown : 1 yellow : 2 white",
+        "b": "1 brown : 2 yellow : 1 white",
+        "c": "1 brown : 1 yellow : 1 white",
         "d": "9 brown : 3 yellow : 4 white"
       },
-      "key": "c",
+      "key": "a",
       "hint": "Which alleles can each parent pass on?",
       "explanation": "The F₁ insects are AaBb and make four kinds of gametes equally often. White 2 is aabb and passes on only a and b. The offspring are AaBb (brown), Aabb (yellow), aaBb (white) and aabb (white), one part each, which gives 1 : 1 : 2. The ratio 9 : 3 : 4 appears when both parents are AaBb.",
       "sources": [
@@ -144,20 +139,20 @@
     {
       "id": "bb.p.planthopper_pigment.q4",
       "topic": "mendelian_genetics",
-      "subtopic": "Dominant alleles and enzymes",
+      "subtopic": "Gene interaction",
       "needs_passage": true,
-      "prompt": "Enzyme A is half as active in the F₁ insects of cross 1 as in the brown strain. What best explains why their final color is the same?",
+      "prompt": "Among the brown F₂ insects from cross 1, what fraction should have about half as much enzyme A activity as the brown strain?",
       "options": {
-        "a": "Enzyme B turns the colorless compound to yellow when enzyme A runs short",
-        "b": "Each enzyme molecule is used again and again, so half as many can still do the job",
-        "c": "Each enzyme molecule works twice as fast, so the total rate matches the brown strain",
-        "d": "The A allele turns off the a allele, so all of the enzyme is made from A"
+        "a": "1/4",
+        "b": "1/2",
+        "c": "2/3",
+        "d": "3/4"
       },
-      "key": "b",
-      "hint": "What happens to an enzyme once it has changed one molecule of its substrate?",
-      "explanation": "Enzymes aren't used up, so a smaller number of them can process the same amount of compound if they have enough time. By the time the insects are fully grown, half the normal enzyme A has made enough yellow compound for full color. This is why A is dominant. The measured activity was half of normal, so neither faster enzymes nor extra enzyme from A can be the answer. If enzyme B could replace enzyme A, aaBB insects would not be white.",
+      "key": "c",
+      "hint": "Which genotypes for gene A are possible in a brown insect, and which of them has one working copy?",
+      "explanation": "In the F₁ insects, one working copy of gene A gave about half the activity. So the question is how many brown F₂ insects are Aa. Each F₁ insect is Aa, so the F₂ are AA, Aa and aa in a 1:2:1 ratio. The aa insects are white, which leaves 1 AA for every 2 Aa among those that are brown, or 2/3. The answer 1/2 is the share of Aa among all F₂ insects, including white ones.",
       "sources": [
-        "os_bio_6_5"
+        "os_bio_12_3"
       ]
     },
     {
@@ -167,12 +162,12 @@
       "needs_passage": true,
       "prompt": "What does the cross between white 3 and white 1 suggest about white 3?",
       "options": {
-        "a": "It has working copies of gene A and is white because of a change in another gene",
+        "a": "It has working copies of gene A and is white because it lacks only enzyme B",
         "b": "It has the same genotype as white 2 and is white because it lacks both enzymes",
         "c": "It has the same genotype as white 1 and is white because it lacks enzyme A",
-        "d": "It has working copies of gene A and is white because it lacks only enzyme B"
+        "d": "It has working copies of gene A and is white because of a change in another gene"
       },
-      "key": "a",
+      "key": "d",
       "hint": "The F₁ insects must have gotten a working A allele from one parent. Which one?",
       "explanation": "White 1 is aaBB, so it can't supply a working A. The brown F₁ insects must have gotten one from white 3. White 3 must then be white for some other reason, such as a fault in a third gene needed to make the colorless compound, and white 1 supplies the working allele of that gene. A strain lacking only enzyme B would be yellow. If white 3 had no working A, the F₁ insects would be white, as in cross 2.",
       "sources": [

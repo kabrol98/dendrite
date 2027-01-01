@@ -7,11 +7,6 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_bio_6_5",
-      "title": "Biology 2e, 6.5 Enzymes",
-      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
-    },
-    {
       "id": "os_bio_7_3",
       "title": "Biology 2e, 7.3 Oxidation of Pyruvate and the Citric Acid Cycle",
       "url": "https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle"
@@ -25,6 +20,11 @@
       "id": "os_chem_16_4",
       "title": "Chemistry 2e, 16.4 Free Energy",
       "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
+    },
+    {
+      "id": "os_org_29_1",
+      "title": "Organic Chemistry, 29.1 An Overview of Metabolism and Biochemical Energy",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-1-an-overview-of-metabolism-and-biochemical-energy"
     },
     {
       "id": "os_org_29_7",
@@ -165,39 +165,38 @@
     },
     {
       "id": "bb.p.malate_coupled_reaction.q2",
-      "topic": "citric_acid_cycle",
-      "subtopic": "Coupled steps",
+      "topic": "bioenergetics",
+      "subtopic": "Equilibrium and free energy",
       "needs_passage": true,
-      "prompt": "Why does tube 2 make about ten times as much NADH as tube 1?",
+      "prompt": "Using the measurements made at the end of the run, which statement best describes the MDH reaction in tube 2 at 10 minutes?",
       "options": {
-        "a": "CS keeps removing oxaloacetate, so the MDH reaction keeps moving forward",
-        "b": "CS makes the standard free energy change of the MDH reaction more negative",
-        "c": "CS joins acetyl groups to oxaloacetate in a step that also releases NADH",
-        "d": "CS speeds up the MDH reaction, so it gets closer to the same end point"
+        "a": "It is near equilibrium, with less oxaloacetate than in tube 1",
+        "b": "It is running backward, since NADH is higher than in tube 1",
+        "c": "It is far from equilibrium because MDH has lost its activity",
+        "d": "It is far from equilibrium and still moving forward quickly"
       },
       "key": "a",
-      "hint": "Which compound do the two reactions share?",
-      "explanation": "Tube 1 stops when its products are high enough for the forward and reverse reactions to balance. In tube 2, CS turns oxaloacetate into citrate, so its level stays low, the balance isn't reached, and malate keeps being oxidized. CS can't change the standard free energy of another reaction. Extra speed isn't the reason either, since doubling MDH left the final level of NADH the same. Making citrate releases CoA, not NADH.",
+      "hint": "Multiply the NADH and oxaloacetate levels in each tube and compare.",
+      "explanation": "In tube 1 at equilibrium, NADH and oxaloacetate are both 10 µM, and their product is 100 µM². In tube 2, NADH is about 101 µM and oxaloacetate about 1 µM, so the product is again about 100 µM². Malate and NAD⁺ have hardly changed. So the reaction is balanced in both tubes, with more of one product and less of the other. High NADH alone doesn't push it backward when oxaloacetate is so low. MDH was still active at 10 minutes.",
       "sources": [
-        "os_chem_13_3",
-        "os_bio_7_3"
+        "os_chem_16_4"
       ]
     },
     {
       "id": "bb.p.malate_coupled_reaction.q3",
       "topic": "citric_acid_cycle",
-      "subtopic": "Limiting reactants",
+      "subtopic": "Linked reactions",
       "needs_passage": true,
-      "prompt": "If tube 2 had started with 200 µM acetyl CoA instead of 100 µM, about how much NADH should it contain when the reaction stops?",
+      "prompt": "Suppose tube 2 had also held 20 µM oxaloacetate at the start. About how much NADH should it contain when the acetyl CoA runs out?",
       "options": {
-        "a": "50 µM",
-        "b": "100 µM",
-        "c": "200 µM",
-        "d": "1,000 µM"
+        "a": "20 µM",
+        "b": "80 µM",
+        "c": "100 µM",
+        "d": "120 µM"
       },
-      "key": "c",
-      "hint": "What had nearly run out at the end of the run with tube 2?",
-      "explanation": "In tube 2, NADH stopped rising when the acetyl CoA was used up. Each acetyl group removes one oxaloacetate, and one NADH forms with each oxaloacetate. So 100 µM acetyl CoA gave about 100 µM NADH, and 200 µM should give about 200 µM. An answer of 1,000 µM would mean using all the NAD⁺, but most of the NAD⁺ would still be there when the acetyl CoA ran out.",
+      "key": "b",
+      "hint": "How many oxaloacetate molecules does the acetyl CoA use in all, and how many of them must MDH supply?",
+      "explanation": "Each acetyl CoA uses one oxaloacetate, so 100 µM acetyl CoA uses 100 µM oxaloacetate. With 20 µM there from the start, MDH has to make only about 80 µM, and one NADH forms with each. An answer of 120 µM adds the extra oxaloacetate, as if it were a source of NADH. In fact it takes the place of some that malate would have supplied.",
       "sources": [
         "os_bio_7_3"
       ]
@@ -223,21 +222,21 @@
     },
     {
       "id": "bb.p.malate_coupled_reaction.q5",
-      "topic": "enzymes",
-      "subtopic": "Experimental controls",
-      "needs_passage": true,
-      "prompt": "Which extra tube would best test whether the added NADH in tube 2 was made by MDH and not by something in the CS sample?",
+      "topic": "bioenergetics",
+      "subtopic": "Coupled reactions",
+      "needs_passage": false,
+      "prompt": "One step of a pathway in a cell has a large, positive ΔG°′, yet it runs forward steadily. Nothing else is joined to this step by the enzyme. What must be true?",
       "options": {
-        "a": "Malate, NAD⁺, MDH and CS, with no acetyl CoA",
-        "b": "Malate, NAD⁺, CS and acetyl CoA, with no MDH",
-        "c": "Malate, MDH, CS and acetyl CoA, with no NAD⁺",
-        "d": "Malate, NAD⁺ and MDH, with extra oxaloacetate"
+        "a": "Its ΔG°′ is negative, because the enzyme has lowered it",
+        "b": "Its ΔG is zero, because its reactants are replaced quickly",
+        "c": "Its ΔG is positive, but the enzyme supplies the energy",
+        "d": "Its ΔG is negative, because its products are kept scarce"
       },
-      "key": "b",
-      "hint": "To test whether something is needed, what should be left out?",
-      "explanation": "If MDH makes all the NADH, a tube with everything except MDH should show none. If the CS sample held another enzyme that makes NADH, NADH would still appear. Without NAD⁺, no NADH could form from any source, so that tube can't tell the two apart. Leaving out acetyl CoA stops CS from removing oxaloacetate but keeps MDH in the tube.",
+      "key": "d",
+      "hint": "Which quantity decides direction under the conditions in the cell?",
+      "explanation": "A reaction runs forward only if its ΔG is negative. ΔG depends on ΔG°′ and on the actual levels of reactants and products. If later steps remove the products quickly, the ratio of products to reactants can be low enough to make ΔG negative even though ΔG°′ is positive. An enzyme speeds up a reaction but changes neither value and supplies no energy. At a ΔG of zero there would be no net change.",
       "sources": [
-        "os_bio_6_5"
+        "os_org_29_1"
       ]
     }
   ]
