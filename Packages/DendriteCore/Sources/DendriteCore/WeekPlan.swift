@@ -71,7 +71,9 @@ public struct WeekDay: Codable, Hashable, Identifiable, Sendable {
     /// What the daily review and the questions that are due again are expected to take.
     public let reviewSeconds, questions: Int
     /// Otherwise they are there only if she has time. Nothing that takes time is planned beside them then.
-    public var questionsFit: Bool { reviewSeconds + questions * WeekPlanner.questionSeconds <= CardSchedule.dailySeconds }
+    public var questionsFit: Bool { fits(questions) }
+    /// For a number of due questions that changed since the plan was made.
+    public func fits(_ questions: Int) -> Bool { reviewSeconds + questions * WeekPlanner.questionSeconds <= CardSchedule.dailySeconds }
     public internal(set) var items: [WeekItem]
     public var day: LocalDay? { LocalDay(id) }
     public var seconds: Int { reviewSeconds + questions * WeekPlanner.questionSeconds + items.reduce(0) { $0 + $1.seconds } }

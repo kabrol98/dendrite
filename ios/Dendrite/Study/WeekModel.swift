@@ -217,7 +217,12 @@ final class WeekModel {
 
     private var openSession: PracticeSession? { sessions.session.flatMap { $0.ended == nil ? $0 : nil } }
 
-    /// Why a day has nothing but the review.
+    /// Questions that can be asked again now. None while a session is open, since only one can be.
+    var dueQuestions: Int { checkUpState == .ready ? sessions.dueCount : 0 }
+    /// Otherwise they are there only if she has time. An update of the app can bring back more than the plan counted, and answering some doesn't move the rest.
+    func questionsFit(_ today: WeekDay) -> Bool { today.fits(max(today.questions, dueQuestions)) }
+
+    /// Why a day has nothing but the review and the questions due again.
     func emptyText(_ day: WeekDay) -> String {
         switch day.rest {
         case .exam: return "\(day.exam ?? "Practice exam"). Nothing is planned, so you can focus on it."
@@ -226,7 +231,8 @@ final class WeekModel {
         case .afterMCAT: return "After your MCAT. Nothing is planned."
         case nil: break
         }
-        return "Just your daily review."
+        guard dueQuestions > 0 else { return "Just your daily review." }
+        return questionsFit(day) ? "Just your daily review and the questions due again." : "Just your daily review. If you have time, some questions are due again."
     }
 
     /// A later day with nothing to open, in a few words.

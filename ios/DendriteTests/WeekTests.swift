@@ -88,6 +88,23 @@ import Testing
         #expect(try launch().week.rows([item])[0].isDone, "the same after a relaunch")
     }
 
+    @Test func dueQuestionsAreCountedAsTheyAreNow() async throws {
+        let models = try await weak(), week = models.week
+        #expect(week.dueQuestions == 5)
+        // A plan made before an update of the app brought them back.
+        func day(_ review: Int, _ questions: Int) throws -> WeekDay {
+            try JSONDecoder().decode(WeekDay.self, from: Data(#"{"id":"2027-01-01","items":[],"reviewSeconds":\#(review),"questions":\#(questions)}"#.utf8))
+        }
+        let full = try day(1_780, 0), free = try day(600, 0)
+        #expect(full.questionsFit && !week.questionsFit(full) && week.questionsFit(free))
+        #expect(week.emptyText(full) == "Just your daily review. If you have time, some questions are due again.")
+        #expect(week.emptyText(free) == "Just your daily review and the questions due again.")
+        // Answering most of them doesn't move the rest.
+        #expect(try !week.questionsFit(day(1_200, 11)))
+        models.practice.start("transcription", .freestyle)
+        #expect(week.dueQuestions == 0 && week.emptyText(full) == "Just your daily review.")
+    }
+
     @Test func anotherOpenSessionIsNeverReplaced() async throws {
         let models = try await weak()
         models.practice.start("transcription", .freestyle)

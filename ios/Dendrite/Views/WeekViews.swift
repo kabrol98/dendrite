@@ -110,21 +110,23 @@ struct WeekPage: View {
     }
 
     private func card(_ day: WeekDay) -> some View {
-        // Only one session can be open.
-        let due = week.checkUpState == .ready ? sessions.dueCount : 0
+        let due = week.dueQuestions, fits = week.questionsFit(day)
         return VStack(alignment: .leading, spacing: 6) {
             Text("Today").font(.display(25)).accessibilityAddTraits(.isHeader)
             if day.rest == nil {
                 let today = plan.today(isStarted: review.hasAnswers), hasCards = (plan.offer?.count ?? 0) > 0
                 fixed("Daily review", hasCards ? today.line : review.hasAnswers ? "Done" : "Nothing due today", hasCards ? week.goalNote(.dueCards) : nil, "rectangle.stack", isDone: !hasCards && review.hasAnswers) { navigation.openReview() }
-                if due > 0, day.questionsFit {
+                if due > 0, fits {
                     Color.line.frame(height: 1)
                     dueQuestions(due)
                 }
-                Color.line.frame(height: 1)
             }
-            items(day, isToday: true)
-            if day.rest == nil, due > 0, !day.questionsFit {
+            // The rows say it all when there is nothing else.
+            if day.rest != nil || due == 0 || !day.items.isEmpty {
+                if day.rest == nil { Color.line.frame(height: 1) }
+                items(day, isToday: true)
+            }
+            if day.rest == nil, due > 0, !fits {
                 Text("If you have time").font(.body.weight(.semibold)).accessibilityAddTraits(.isHeader).padding(.top, 8)
                 dueQuestions(due)
             }
