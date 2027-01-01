@@ -21,6 +21,7 @@ struct TodayView: View {
                 HStack { title; Spacer(minLength: 16); logButton }
                 VStack(alignment: .leading, spacing: 14) { title; logButton }
             }
+            if study.asksForExamDay { ExamDayPrompt(study: study) }
             hero(step)
             Columns { practice } trailing: { milestone }
             NextExamCard(plan: exams)
@@ -29,6 +30,8 @@ struct TodayView: View {
                 VStack(alignment: .leading) { countdown; customize }
             }
         }
+        // Confirming the MCAT date moves the suggestion's button under the finger.
+        .ignoresTapsAtFirst(study.asksForExamDay)
     }
 
     private var title: some View {
@@ -99,12 +102,12 @@ struct TodayView: View {
             let isReview = topicID == PracticeSession.allTopics
             let due = isReview ? 0 : sessions.dueCount
             return ("Study session", isReview ? "Finish your review" : "Finish your session", "You have a session open on \(sessions.name(of: topicID))."
-                    + (due == 0 ? "" : " You also have \(due) missed \(due == 1 ? "question" : "questions") due."), "Resume session")
+                    + (due == 0 ? "" : " You also have \(due) \(due == 1 ? "question" : "questions") due for review."), "Resume session")
         case .logExam(let exam):
             let when = exam.day == exams.today ? "When you’re done, it" : "It"
             return ("Practice exam", "Log what you missed on \(exam.name)?", "\(when) takes a few taps for each question: the topic, and why you missed it.", "Log missed questions")
-        case .reviewMissed(let count):
-            return ("Due today", "\(count) missed \(count == 1 ? "question is" : "questions are") back", "Try \(count == 1 ? "it" : "them") again. A right answer without a hint settles a question.",
+        case .reviewDue(let count):
+            return ("Due today", "\(count) \(count == 1 ? "question is" : "questions are") back", "Try \(count == 1 ? "it" : "them") again. A right answer without a hint settles a question.",
                     count == 1 ? "Review 1 question" : "Review all \(count) questions")
         case .lesson(.geneExpression, let hasStarted):
             return ("Bio / Biochem  ·  5 min", "What controls gene expression?", introduction, "\(hasStarted ? "Resume" : "Start") lesson with \(study.preferences.tutorName)")
@@ -123,7 +126,7 @@ struct TodayView: View {
         switch step {
         case .resumeSession: navigation.openPractice()
         case .logExam(let exam): navigation.sheet = .examLog(exam.id)
-        case .reviewMissed:
+        case .reviewDue:
             sessions.startReview()
             navigation.openPractice()
         case .lesson(let lesson, _): navigation.open(lesson)
@@ -152,7 +155,7 @@ struct TodayView: View {
 
     /// Everything the suggestion above leaves out. Not private, so a test can measure it.
     var practice: some View {
-        let step = step, missed = sessions.dueCount
+        let step = step, due = sessions.dueCount
         return VStack(alignment: .leading, spacing: 6) {
             Text("Quick practice").font(.display(25)).accessibilityAddTraits(.isHeader)
             if case .resumeSession = step {
@@ -162,8 +165,8 @@ struct TodayView: View {
                     line
                 }
             } else {
-                if missed > 0, step != .reviewMissed(missed) {
-                    row("Review missed questions", "\(missed) due · Works offline", "arrow.counterclockwise", .apricot) { follow(.reviewMissed(missed)) }
+                if due > 0, step != .reviewDue(due) {
+                    row("Review questions", "\(due) due · Works offline", "arrow.counterclockwise", .apricot) { follow(.reviewDue(due)) }
                     line
                 }
                 if sessions.hasQuestions, step != .chooseTopic {
@@ -242,6 +245,33 @@ struct TodayView: View {
     }
     private var customize: some View {
         Button("Customize tutor") { navigation.sheet = .profile }.buttonStyle(.plain).font(.callout.weight(.medium)).frame(minHeight: 44)
+    }
+}
+
+/// Asks once whether the preset MCAT date is right. Card reviews and practice exams are planned around it.
+private struct ExamDayPrompt: View {
+    let study: StudyModel
+    @State private var date: Date
+
+    init(study: StudyModel) {
+        self.study = study
+        _date = State(initialValue: study.preferences.examDate)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("When is your MCAT?").font(.display(25)).accessibilityAddTraits(.isHeader)
+            Text("Your reviews and practice exams are planned around this day. You can change it later in Profile.").foregroundStyle(Color.quiet)
+            Flow {
+                DatePicker("MCAT date", selection: $date, displayedComponents: .date).labelsHidden()
+                Button("Confirm date") { study.setExamDay(LocalDay(containing: date, in: .current)) }.buttonStyle(.primary)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .card()
+        // Changed in Profile while this shows.
+        .onChange(of: study.preferences.examDay) { date = study.preferences.examDate }
+        .accessibilityElement(children: .contain).accessibilityIdentifier("exam-day-prompt")
     }
 }
 

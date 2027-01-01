@@ -7,7 +7,7 @@ enum TodayStep: Equatable {
     /// A session is open, and only one can be.
     case resumeSession(topicID: String)
     case logExam(PracticeExam)
-    case reviewMissed(Int)
+    case reviewDue(Int)
     case lesson(Lesson, hasStarted: Bool)
     case factCards(due: Int)
     case practice(topicID: String)
@@ -19,7 +19,7 @@ enum TodayStep: Equatable {
         if let open = sessions.session, open.ended == nil { return .resumeSession(topicID: open.topicID) }
         if let exam = examLog.exam { return .logExam(exam) }
         let missed = sessions.dueCount
-        if missed > 0 { return .reviewMissed(missed) }
+        if missed > 0 { return .reviewDue(missed) }
         if let begun = lessons.first(where: { $0.progress.hasStarted && !$0.isAtEnd }) { return .lesson(begun.lesson, hasStarted: true) }
         if let due = facts.offer?.due.count, due > 0 { return .factCards(due: due) }
         guard let first = lessons.first else { return .recall }

@@ -12,8 +12,8 @@ func sum(_ id: String, topic: String = "t", subtopic: String = "Adding", prompt:
         hint: "Count.", explanation: "Because.", sources: [SessionSource(title: "T", url: URL(string: "https://example.org/a")!)]))!
 }
 
-func session(_ id: String = "s", _ length: PracticeLength = .freestyle, at: StudyMoment = noon(1)) -> PracticeSession {
-    PracticeSession(id: id, topicID: "t", length: length, started: at)
+func session(_ id: String = "s", topic: String = "t", _ length: PracticeLength = .freestyle, at: StudyMoment = noon(1)) -> PracticeSession {
+    PracticeSession(id: id, topicID: topic, length: length, started: at)
 }
 
 /// Two sessions, one still open: a right answer, a hinted one that is hidden, and one waiting for an answer.
@@ -201,6 +201,37 @@ func fillBank(_ store: some StudyStore) throws {
         use("q1", "b", noon(2))
         #expect(bank.next(in: open, at: noon(3)) == .nothingLeft, "not twice in one session, even past midnight")
         #expect(bank.next(in: session("s", .five), at: noon(2)) == .nothingLeft)
+    }
+
+    @Test mutating func twoRightAnswersPerTopicComeBackOnceAfterAWeek() {
+        record.questions = ["q1", "q2", "q3"].map { sum($0) } + [sum("missed"), sum("u1", topic: "u")]
+        use("q2", "a", noon(1))
+        use("missed", "b", noon(1, 1))
+        use("q3", "a", noon(1, 2))
+        use("q1", "a", noon(2))
+        use("u1", "a", hinted: true, noon(2))
+        use("missed", "a", in: "s2", noon(3))
+        use("u1", "a", in: "s2", noon(3))
+        #expect(bank.unsettled.isEmpty && bank.standings(at: noon(7)) == ["t": .init(), "u": .init()], "six days is too soon")
+        #expect(bank.reviews(at: noon(7)).map(\.daysAway) == [1, 1] && bank.reviews(at: noon(7)).allSatisfy { $0.isCheck && !$0.isDue })
+        #expect(bank.standing("t", at: noon(8)) == .init(due: 2) && bank.next(in: session("s3"), at: noon(8)) == .offerReview(2))
+        #expect(nextID(session("s3", topic: PracticeSession.allTopics), noon(8)) == "q2", "the oldest first")
+        use("q2", "a", in: "s3", noon(8))
+        #expect(bank.standing("t", at: noon(30)) == .init(due: 1), "right again settles it, and q1 does not take its place")
+        use("q3", "b", in: "s3", noon(8))
+        #expect(bank.standing("t", at: noon(8, 5)) == .init(waiting: 1) && bank.standing("t", at: noon(9)) == .init(due: 1), "a wrong check is a miss")
+        use("q3", "a", in: "s4", noon(9))
+        #expect(bank.reviews(at: noon(30)).isEmpty)
+    }
+
+    @Test mutating func missesComeBeforeChecks() {
+        record.questions = [sum("right"), sum("wrong")]
+        use("right", "a", noon(1))
+        use("wrong", "b", noon(7))
+        #expect(nextID(session("s2", topic: PracticeSession.allTopics), noon(8)) == "wrong")
+        #expect(bank.standing("t", at: moment("2026-11-20T17:00:00Z")) == .init(due: 2), "a clock moved back does not hold either")
+        record.flags = ["wrong": noon(8)]
+        #expect(nextID(session("s2", topic: PracticeSession.allTopics), noon(8)) == "right")
     }
 
     @Test mutating func aQuestionPassedOverComesFirst() {

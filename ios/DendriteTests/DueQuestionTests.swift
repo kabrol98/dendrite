@@ -54,6 +54,68 @@ import UIKit
 
     private func finish(_ tutor: TutorModel) { for step in tutor.lesson.steps { tutor.answer(step, step.item.keyID) } }
 
+    // MARK: Checking an answer
+
+    @Test func anAnswerCanChangeUntilItIsChecked() throws {
+        let model = try launch().practice
+        model.start("enzymes", .freestyle)
+        let content = try #require(model.question).content, wrong = content.options.first { $0.id != content.keyID }!.id
+        model.check()
+        #expect(model.current?.optionID == nil && model.picked == nil, "nothing is selected yet")
+        model.pick("z")
+        #expect(model.picked == nil)
+        model.pick(wrong)
+        model.pick(content.keyID)
+        #expect(model.picked == content.keyID && model.current?.optionID == nil && model.bank.used { _ in true }.isEmpty, "nothing is saved")
+        model.check()
+        #expect(model.current?.optionID == content.keyID && model.picked == nil)
+        model.pick(wrong)
+        model.check()
+        #expect(model.current?.optionID == content.keyID && model.picked == nil, "the checked answer stays")
+        model.next()
+        model.pick("a")
+        model.hide(try #require(model.current?.questionID))
+        #expect(model.picked == nil, "a selection never carries over to the next question")
+    }
+
+    // MARK: The MCAT date
+
+    @Test func theMCATDateIsAskedForOnceAndOldSettingsStillLoad() throws {
+        let study = try launch().practice.study
+        #expect(study.asksForExamDay)
+        study.update { $0.rename("Fern") }
+        #expect(study.asksForExamDay, "another setting is not an answer")
+        try study.store.saveSetting("preferences", Data(#"{"tutorName":"Fern","style":"coach","examDay":"2027-04-02"}"#.utf8))
+        let old = try launch().practice.study
+        #expect(old.preferences.examDay == "2027-04-02" && old.preferences.tutorName == "Fern" && old.asksForExamDay)
+        old.setExamDay(LocalDay("2027-04-03")!)
+        let reopened = try launch().practice.study
+        #expect(!reopened.asksForExamDay && reopened.preferences.examDay == "2027-04-03" && reopened.preferences.tutorName == "Fern")
+    }
+
+    // MARK: Right answers that come back
+
+    @Test func aRightAnswerComesBackAfterAWeekAndIsNotCalledAMiss() throws {
+        var models = try launch()
+        models.practice.start("enzymes", .freestyle)
+        try answer(models.practice)
+        models.practice.finish()
+        models.practice.closeReport()
+        let days = { models.practice.study.upcomingReviews(with: nil, questions: models.practice.bank.reviews(at: self.clock.now)) }
+        #expect(days().map(\.daysAway) == [7] && days()[0].reasons == ["You got 1 question right earlier today without help. The next check is 7 days later."])
+        clock.advance(days: 7)
+        models = try launch()
+        #expect(models.practice.dueCount == 1 && step(models) == .reviewDue(1))
+        #expect(!models.practice.study.suggestedGoals().contains { $0.check?.place == GoalPlace.missedQuestions.rawValue }, "it was not missed")
+        models.practice.startReview()
+        try answer(models.practice)
+        models.practice.next()
+        models.practice.finish()
+        models.practice.closeReport()
+        clock.advance(days: 30)
+        #expect(try launch().practice.dueCount == 0)
+    }
+
     // MARK: The review
 
     @Test func aReviewLeftOvernightEndsWhenWhatItMissedIsDueAgain() throws {
@@ -70,7 +132,7 @@ import UIKit
         try answer(models.practice)
         models.practice.next()
         #expect(models.practice.screen == .report && models.practice.report?.items.count == 2)
-        #expect(models.practice.dueCount == 1 && step(models) == .reviewMissed(1))
+        #expect(models.practice.dueCount == 1 && step(models) == .reviewDue(1))
     }
 
     @Test func oneReviewAsksEveryDueQuestionAcrossTopicsAndResumes() throws {
@@ -82,7 +144,7 @@ import UIKit
 
         clock.advance(days: 1)
         models.practice.refresh()
-        #expect(models.practice.dueCount == 3 && step(models) == .reviewMissed(3))
+        #expect(models.practice.dueCount == 3 && step(models) == .reviewDue(3))
         models.practice.startReview()
         #expect(models.practice.current?.questionID == missed[0] && !models.practice.isNew && models.practice.millisecondsLeft == nil)
         try answer(models.practice)
@@ -90,8 +152,8 @@ import UIKit
 
         models = try launch()
         #expect(models.practice.screen == .question && models.practice.current?.questionID == missed[1] && models.practice.number == 2)
-        #expect(step(models) == .resumeSession(topicID: PracticeSession.allTopics) && models.practice.summary == "Resume missed questions")
-        #expect(models.strengths.overview?.openSession == "missed questions")
+        #expect(step(models) == .resumeSession(topicID: PracticeSession.allTopics) && models.practice.summary == "Resume your review")
+        #expect(models.strengths.overview?.openSession == "your review")
         try answer(models.practice, right: false)
         models.practice.next()
         #expect(models.practice.current?.questionID == missed[2])
@@ -209,7 +271,7 @@ import UIKit
         clock.advance(days: 1)
         models.practice.refresh()
         models.exams.refresh()
-        #expect(step(models) == .reviewMissed(1))
+        #expect(step(models) == .reviewDue(1))
         models.exams.add("Trial", on: clock.now.localDay)
         let exam = try #require(models.exams.exams.first)
         #expect(step(models) == .logExam(exam))
@@ -218,7 +280,7 @@ import UIKit
         models.practice.finish()
         models.practice.closeReport()
         models.examLog.dismiss(exam)
-        #expect(step(models) == .reviewMissed(1))
+        #expect(step(models) == .reviewDue(1))
     }
 
     @Test func aFinishedLessonLeadsOnInsteadOfResuming() throws {

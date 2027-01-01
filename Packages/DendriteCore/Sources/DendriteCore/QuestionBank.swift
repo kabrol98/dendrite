@@ -125,7 +125,7 @@ public struct QuestionBank: Sendable {
     /// What is left to practice in one topic.
     public struct Standing: Hashable, Sendable {
         public var unused = 0
-        /// Missed questions that can come back now.
+        /// Questions that can come back now: missed ones, and right ones due for their check.
         public var due = 0
         /// Missed today, so they come back on a later day.
         public var waiting = 0
@@ -134,24 +134,31 @@ public struct QuestionBank: Sendable {
         }
     }
 
-    /// A missed question that comes back, now or on a later day.
+    /// A question that comes back, now or on a later day.
     public struct Review: Hashable, Sendable {
         public let question: BankQuestion
         /// The answer or opened hint it comes back for.
-        public let missed: QuestionUse
-        public let isDue: Bool
+        public let last: QuestionUse
+        /// Answered right the first time, and asked once more to see that it stuck.
+        public let isCheck: Bool
+        /// 0 when it can be asked now.
+        public let daysAway: Int
+        public var isDue: Bool { daysAway == 0 }
     }
 
     public enum Next: Hashable, Sendable {
         case question(BankQuestion)
-        /// No unused question is left, but this many missed ones can come back.
+        /// No unused question is left, but this many others can come back.
         case offerReview(Int)
         case nothingLeft
     }
 
-    private enum Status { case unused, missed(QuestionUse), done }
+    private enum Status { case unused, missed(QuestionUse), check(QuestionUse), done }
 
-    /// Missed questions come first in each batch of this size, up to `reviewsPerBatch`.
+    /// In each topic, this many of the questions first answered right come back once, this many days later.
+    static let checksPerTopic = 2, daysToCheck = 7
+
+    /// Reviews come first in each batch of this size, up to `reviewsPerBatch`.
     static let batch = 5, reviewsPerBatch = 2
 
     public let record: BankSnapshot
@@ -159,12 +166,19 @@ public struct QuestionBank: Sendable {
     public let questions: [BankQuestion]
     private let byID: [String: BankQuestion]
     private let spent: [String: [QuestionUse]]
+    /// Questions that come back after a right answer. One that has come back keeps its place, so no other takes it.
+    private let checked: Set<String>
 
     public init(_ record: BankSnapshot) {
         self.record = record
         questions = record.questions.filter { !$0.isRetired && record.flags[$0.id] == nil }
         byID = Dictionary(questions.map { ($0.id, $0) }) { first, _ in first }
-        spent = Dictionary(grouping: record.uses.filter(\.isSpent), by: \.questionID)
+        let spent = Dictionary(grouping: record.uses.filter(\.isSpent), by: \.questionID)
+        self.spent = spent
+        let right = questions.compactMap { question in spent[question.id]?.first.flatMap { Self.isRight($0, question) ? (question: question, at: $0.used.millisecondsSince1970) : nil } }
+        checked = Set(Dictionary(grouping: right, by: \.question.topicID).values.flatMap { right in
+            right.sorted { ($0.at, $0.question.id) < ($1.at, $1.question.id) }.prefix(Self.checksPerTopic).map(\.question.id)
+        })
     }
 
     /// `nil` when it is hidden or withdrawn.
@@ -194,8 +208,9 @@ public struct QuestionBank: Sendable {
             var standing = standings[question.topicID] ?? Standing()
             switch status(question) {
             case .unused: standing.unused += 1
-            case .missed(let use) where Self.isDue(use.used, at: now): standing.due += 1
-            case .missed: standing.waiting += 1
+            case .missed(let use): if Self.daysAway(use, isCheck: false, at: now) == 0 { standing.due += 1 } else { standing.waiting += 1 }
+            // One still to come is not work left over from a miss.
+            case .check(let use): if Self.daysAway(use, isCheck: true, at: now) == 0 { standing.due += 1 }
             case .done: break
             }
             standings[question.topicID] = standing
@@ -203,23 +218,26 @@ public struct QuestionBank: Sendable {
         return standings
     }
 
-    /// Every missed question that is not settled yet, whatever its topic.
+    /// Every question that comes back, now or later, whatever its topic.
     public func reviews(at now: StudyMoment) -> [Review] {
         questions.compactMap { question in
-            guard case .missed(let use) = status(question) else { return nil }
-            return Review(question: question, missed: use, isDue: Self.isDue(use.used, at: now))
+            switch status(question) {
+            case .missed(let use): Review(question: question, last: use, isCheck: false, daysAway: Self.daysAway(use, isCheck: false, at: now))
+            case .check(let use): Review(question: question, last: use, isCheck: true, daysAway: Self.daysAway(use, isCheck: true, at: now))
+            case .unused, .done: nil
+            }
         }
     }
 
-    /// What is left for a session. A review across topics never asks anything new, so it counts only misses.
+    /// What is left for a session. A review across topics never asks anything new, so it counts only reviews.
     private func left(for session: PracticeSession, at now: StudyMoment) -> Standing {
         guard session.coversAllTopics else { return standing(session.topicID, at: now) }
-        let reviews = reviews(at: now), due = reviews.count(where: \.isDue)
-        return Standing(due: due, waiting: reviews.count - due)
+        let reviews = reviews(at: now)
+        return Standing(due: reviews.count(where: \.isDue), waiting: reviews.count { !$0.isDue && !$0.isCheck })
     }
 
     /// Questions not yet answered right without help, whether they can be asked now or later.
-    public var unsettled: [BankQuestion] { questions.filter { if case .done = status($0) { false } else { true } } }
+    public var unsettled: [BankQuestion] { questions.filter { switch status($0) { case .unused, .missed: true; case .check, .done: false } } }
     var unsettledTopics: Set<String> { Set(unsettled.map(\.topicID)) }
 
     /// Questions used up at such a moment, by an answer or an opened hint.
@@ -235,28 +253,36 @@ public struct QuestionBank: Sendable {
         // Hiding a question and then undoing it can leave one that was shown and passed over.
         if let passed = uses(in: session.id).first(where: { $0.optionID == nil }) { return .question(byID[passed.questionID]!) }
         let shown = Set(record.uses.filter { $0.sessionID == session.id }.map(\.questionID)).union(record.unreadableUses[session.id] ?? [])
-        var unused: [BankQuestion] = [], due: [(question: BankQuestion, missed: Int64)] = []
+        var unused: [BankQuestion] = [], due: [(question: BankQuestion, isCheck: Bool, used: Int64)] = []
         for question in questions where (session.coversAllTopics || question.topicID == session.topicID) && !shown.contains(question.id) {
             switch status(question) {
             case .unused: unused.append(question)
-            case .missed(let use) where Self.isDue(use.used, at: now): due.append((question, use.used.millisecondsSince1970))
-            case .missed, .done: break
+            case .missed(let use): if Self.daysAway(use, isCheck: false, at: now) == 0 { due.append((question, false, use.used.millisecondsSince1970)) }
+            case .check(let use): if Self.daysAway(use, isCheck: true, at: now) == 0 { due.append((question, true, use.used.millisecondsSince1970)) }
+            case .done: break
             }
         }
-        let oldestMiss = due.min { $0.missed < $1.missed }?.question
-        if session.isReviewOnly || session.coversAllTopics { return oldestMiss.map(Next.question) ?? .nothingLeft }
+        // Misses before checks, and the oldest first.
+        let review = due.min { ($0.isCheck ? 1 : 0, $0.used) < ($1.isCheck ? 1 : 0, $1.used) }?.question
+        if session.isReviewOnly || session.coversAllTopics { return review.map(Next.question) ?? .nothingLeft }
         guard let first = unused.first else { return due.isEmpty ? .nothingLeft : .offerReview(due.count) }
-        return .question(shown.count % Self.batch < Self.reviewsPerBatch ? oldestMiss ?? first : first)
+        return .question(shown.count % Self.batch < Self.reviewsPerBatch ? review ?? first : first)
     }
 
-    /// An answer that was right without help settles a question. Anything else brings it back.
+    /// An answer that was right without help settles a question, except for the one check of some. Anything else brings it back.
     private func status(_ question: BankQuestion) -> Status {
-        guard let last = spent[question.id]?.last else { return .unused }
-        return last.optionID == question.content.keyID && !last.wasHinted ? .done : .missed(last)
+        guard let uses = spent[question.id], let last = uses.last else { return .unused }
+        guard Self.isRight(last, question) else { return .missed(last) }
+        return uses.count == 1 && checked.contains(question.id) ? .check(last) : .done
     }
 
-    /// A negative count means the clock was ahead at the time. Waiting could take months.
-    private static func isDue(_ missed: StudyMoment, at now: StudyMoment) -> Bool { now.days(since: missed) != 0 }
+    private static func isRight(_ use: QuestionUse, _ question: BankQuestion) -> Bool { use.optionID == question.content.keyID && !use.wasHinted }
+
+    /// A negative count means the clock was ahead at the time. Waiting could take months, so it can come back now.
+    private static func daysAway(_ use: QuestionUse, isCheck: Bool, at now: StudyMoment) -> Int {
+        let days = now.days(since: use.used)
+        return days < 0 ? 0 : max(0, (isCheck ? daysToCheck : 1) - days)
+    }
 
     /// Whether this use is the first time the question was answered or its hint opened.
     /// Only then does the answer say something new about the topic.
@@ -287,7 +313,7 @@ public struct SessionReport: Hashable, Sendable {
         public let question: BankQuestion
         public let optionID: String
         public let result: Result
-        /// `false` for a question that came back after a miss.
+        /// `false` for a question that came back.
         public let isNew: Bool
         public let answered: StudyMoment
         public var id: String { question.id }
@@ -299,7 +325,7 @@ public struct SessionReport: Hashable, Sendable {
         /// Everything was right, but some only with a hint.
         case tryWithoutHints(Int, from: LocalDay)
         case moreNewQuestions(Int)
-        /// Nothing new is left, but earlier misses are not settled.
+        /// Nothing new is left, but others come back.
         case review(Int)
         case anotherTopic
     }

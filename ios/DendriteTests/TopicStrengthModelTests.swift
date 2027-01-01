@@ -315,7 +315,8 @@ import UIKit
         #expect(try row(models).clearing == nil, "it has questions to practice")
         var row = try row(models, "transcription")
         #expect(row.clearing == "To clear the exam mistake, rewatch your course’s video that covers “Transcription” tomorrow or later." && !row.canLogRewatch)
-        clock.advance(days: 30)
+        // Before its right answers come back for their check.
+        clock.advance(days: 5)
         models.strengths.appeared()
         row = try self.row(models, "transcription")
         #expect(row.clearing == "To clear the exam mistake, rewatch your course’s video that covers “Transcription”, or log a lesson on it." && row.canLogRewatch)

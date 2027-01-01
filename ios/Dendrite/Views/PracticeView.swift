@@ -48,7 +48,7 @@ private struct Title: View {
 
 extension PracticeModel {
     /// A session's name as a heading.
-    fileprivate func title(of session: PracticeSession) -> String { session.coversAllTopics ? "Missed questions" : name(of: session.topicID) }
+    fileprivate func title(of session: PracticeSession) -> String { session.coversAllTopics ? "Your review" : name(of: session.topicID) }
 }
 
 private func questions(_ count: Int) -> String { "\(count) \(count == 1 ? "question" : "questions")" }
@@ -300,14 +300,16 @@ private struct QuestionPage: View {
             Text("Question \(model.number) · \(model.isNew ? "New" : "Review")" + (model.session?.coversAllTopics == true ? " · \(model.name(of: question.topicID))" : "") + question.origin.label).eyebrow()
             StudyText(content.prompt).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
             ForEach(content.options) { option in
-                Button { model.answer(option.id); readsFeedback = true } label: {
+                let isPicked = (use.optionID ?? model.picked) == option.id
+                Button { model.pick(option.id) } label: {
                     Label { StudyText(option.text) } icon: { Image(systemName: icon(option, content, use)) }
                         .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .buttonStyle(.quiet(selected: use.optionID == option.id))
+                .buttonStyle(.quiet(selected: isPicked))
                 // Not disabled once answered, because that would fade the text being read.
                 .allowsHitTesting(use.optionID == nil)
                 .accessibilityLabel(label(option, content, use))
+                .accessibilityAddTraits(isPicked ? .isSelected : [])
             }
             VStack(alignment: .leading, spacing: 14) {
                 if use.optionID != nil {
@@ -319,8 +321,10 @@ private struct QuestionPage: View {
                 Flow {
                     if use.optionID != nil {
                         Button(model.millisecondsLeft == 0 ? "See your report" : "Next") { model.next() }.buttonStyle(.primary).keyboardShortcut(.return, modifiers: [])
-                    } else if !use.wasHinted {
-                        Button("Hint", systemImage: "lightbulb") { model.showHint() }.buttonStyle(.quiet)
+                    } else {
+                        Button("Check") { model.check(); readsFeedback = true }.buttonStyle(.primary).keyboardShortcut(.return, modifiers: [])
+                            .disabled(model.picked == nil).accessibilityHint(model.picked == nil ? "Choose an answer first." : "Your first checked answer counts.")
+                        if !use.wasHinted { Button("Hint", systemImage: "lightbulb") { model.showHint() }.buttonStyle(.quiet) }
                     }
                     AskButton(model: model, questionID: content.id)
                     Button("Looks wrong", systemImage: "flag") { model.hide(content.id) }.buttonStyle(.quiet)
@@ -335,7 +339,7 @@ private struct QuestionPage: View {
     }
 
     private func icon(_ option: SessionOption, _ content: SessionQuestion, _ use: QuestionUse) -> String {
-        guard let chosen = use.optionID else { return "circle" }
+        guard let chosen = use.optionID else { return option.id == model.picked ? "largecircle.fill.circle" : "circle" }
         if option.id == content.keyID { return "checkmark.circle.fill" }
         return option.id == chosen ? "xmark.circle.fill" : "circle"
     }
@@ -362,7 +366,7 @@ private struct OutOfQuestions: View {
             Notice(model: model)
             VStack(alignment: .leading, spacing: 16) {
                 Text(isReview ? "That’s every question you can review\(topic) for now." : "You’ve used every new question\(topic).")
-                if reviews > 0 { Text("You can still review \(questions(reviews)) you missed before. Reviews are counted separately from new questions.") }
+                if reviews > 0 { Text("You can still review \(questions(reviews)) from before. Reviews are counted separately from new questions.") }
                 Flow {
                     if reviews > 0 { Button("Review \(questions(reviews))") { model.acceptReview() }.buttonStyle(.primary) }
                     if reviews > 0 { finish.buttonStyle(.quiet) } else { finish.buttonStyle(.primary) }
@@ -438,10 +442,10 @@ struct ReportPage: View {
         case .revisit(let subtopic, let count, let day): "Go over “\(subtopic)” in your course notes. \(back(count, day))"
         case .tryWithoutHints(let count, let day): "Try again without the hint. \(back(count, day))"
         case .moreNewQuestions(let count): "Do another session on this topic. It has \(questions(count)) you haven’t used."
-        case .review(let count) where coversAllTopics: "Come back to review \(questions(count)) you missed before."
-        case .anotherTopic where coversAllTopics: "Start a session on any topic. You’ve settled every question you missed."
-        case .review(let count): "Come back to review \(questions(count)) you missed before in this topic."
-        case .anotherTopic: "Pick another topic. You’ve used every question here and nothing needs review."
+        case .review(let count) where coversAllTopics: "Come back to review \(questions(count)) from before."
+        case .anotherTopic where coversAllTopics: "Start a session on any topic. Nothing needs review for now."
+        case .review(let count): "Come back to review \(questions(count)) from before in this topic."
+        case .anotherTopic: "Pick another topic. You’ve used every question here and nothing needs review for now."
         }
     }
 

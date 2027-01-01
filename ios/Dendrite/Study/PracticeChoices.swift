@@ -17,7 +17,7 @@ struct PracticeChoices {
 
     static let maximumSuggestions = 2
 
-    /// Topics with missed questions that can come back now, the most first.
+    /// Topics with questions that can come back now, the most first.
     let due: [Row]
     let suggested: [Suggestion]
     /// Everything else, by exam section and then category.

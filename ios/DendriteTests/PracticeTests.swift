@@ -201,7 +201,7 @@ import Testing
         #expect(model.report?.new.total == 0 && model.report?.review == Tally(correct: 1, total: 1))
         clock.advance(days: 40)
         model.closeReport()
-        #expect(standing(model, "transcription") == .init())
+        #expect(standing(model, "transcription") == .init(due: 1), "the miss is settled, and the one right the first time is due for its check")
     }
 
     @Test func reviewIsOfferedWhenNewQuestionsRunOutMidSession() throws {

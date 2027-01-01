@@ -514,8 +514,8 @@ import Testing
         clock.advance(days: 1)
         models.practice.refresh()
         #expect(models.practice.screen == .report && models.practice.report?.items.count == 2)
-        #expect(TodayStep.next(lessons: [], sessions: models.practice, facts: models.facts, examLog: models.examLog) == .reviewMissed(2))
-        #expect(try step(models, .missedQuestions).title == "Review missed questions")
+        #expect(TodayStep.next(lessons: [], sessions: models.practice, facts: models.facts, examLog: models.examLog) == .reviewDue(2))
+        #expect(try step(models, .missedQuestions).title == "Review questions")
         models.practice.startReview()
         #expect(models.practice.question != nil)
     }
@@ -678,7 +678,7 @@ import Testing
         for place in [GoalPlace.topic("enzymes"), .aminoAcids(.structure)] {
             #expect(try step(models, place).title == nil && step(models, place).note == "Nothing new today, because you have a practice exam.")
         }
-        #expect(try step(models, .missedQuestions).title == "Review missed questions", "a review is not new work")
+        #expect(try step(models, .missedQuestions).title == "Review questions", "a review is not new work")
     }
 
     // MARK: Buttons

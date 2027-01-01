@@ -1,18 +1,19 @@
 # 003: Question bank and study sessions
 
-Multiple-choice questions stored on the iPad and practiced in sessions on one topic, or in one review of every missed question that is due. Everything is local and offline. If the shipped bank is empty, the app shows no way in. The file format is in [curriculum/questions.md](../../curriculum/questions.md).
+Multiple-choice questions stored on the iPad and practiced in sessions on one topic, or in one review of every question that is due again. Everything is local and offline. If the shipped bank is empty, the app shows no way in. The file format is in [curriculum/questions.md](../../curriculum/questions.md).
 
 ## Rules
 
 | Subject | Rule |
 |---|---|
 | Used | A question is used once it is answered or its hint is opened. Only seeing it leaves it unused. |
-| Answers | The first one counts and cannot be changed. |
+| Answers | Selecting an option does nothing until Check. The first checked answer counts and cannot be changed. |
 | Missed | A wrong answer, or a hint. It comes back on a later calendar day, not after a number of hours. |
-| Settled | Right without a hint. It does not come back. |
+| Settled | Right without a hint. It does not come back, except for the checks below. |
+| Checks | In each topic, the first 2 questions answered right the first time come back once, after 7 days. Right again settles them; anything else is a miss. This shows whether a topic holds up on a second day. |
 | New or review | An answer is new only if the question was never used before. The report counts the two separately. |
-| Order | Up to 2 of every 5 questions are reviews, the oldest miss first. The rest are new. A question appears once per session. |
-| Review all | Asks every due question, whatever its topic, the oldest miss first. It has no time limit and nothing new. Each answer counts for its question's own topic. |
+| Order | Up to 2 of every 5 questions are reviews: misses first, then checks, the oldest of each first. The rest are new. A question appears once per session. |
+| Review all | Asks every due question, whatever its topic, in the same order. It has no time limit and nothing new. Each answer counts for its question's own topic. |
 | No new questions left | The session says so, and offers review if any is due. |
 | Left open overnight | A session never repeats a question. If nothing is left but one it asked on an earlier day is due again, it ends with its report, so a new review can ask it. |
 | Time | Counts only while the session is on screen with no sheet over it, by a clock that changes to the iPad's date do not affect. After it runs out, the question on screen can still be finished. |

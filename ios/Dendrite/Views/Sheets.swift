@@ -83,13 +83,7 @@ struct ProfileSheet: View {
         self.account = account
         self.topUps = topUps
         _name = State(initialValue: study.preferences.tutorName)
-        _examDate = State(initialValue: Self.calendarDate(study.preferences.examDay))
-    }
-
-    private static func calendarDate(_ day: String) -> Date {
-        guard LocalDay(day) != nil else { return .now }
-        let parts = day.split(separator: "-").compactMap { Int($0) }
-        return Calendar.current.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12)) ?? .now
+        _examDate = State(initialValue: study.preferences.examDate)
     }
 
     var body: some View {
@@ -106,7 +100,7 @@ struct ProfileSheet: View {
                     }
                     DatePicker("MCAT date", selection: $examDate, displayedComponents: .date)
                         .onChange(of: examDate) { _, date in
-                            study.update { $0.examDay = LocalDay(containing: date, in: .current).description }
+                            study.setExamDay(LocalDay(containing: date, in: .current))
                         }
                 } header: { Text("Your tutor") } footer: { Text("Style changes tone only. Scoring and history stay the same.") }
                 connection

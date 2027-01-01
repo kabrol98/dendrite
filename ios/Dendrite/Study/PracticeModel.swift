@@ -2,13 +2,13 @@ import DendriteCore
 import Foundation
 import Observation
 
-/// Study sessions on one topic, or on every missed question: choosing, answering and the report. Every step is saved as it happens, so a relaunch
+/// Study sessions on one topic, or on every question that is due again: choosing, answering and the report. Every step is saved as it happens, so a relaunch
 /// continues where the student was.
 @MainActor @Observable
 final class PracticeModel {
     enum Screen: Equatable {
         case choosing, question, report
-        /// No new question is left. The count is how many missed ones could be reviewed now.
+        /// No new question is left. The count is how many could be reviewed now.
         case outOfQuestions(reviews: Int)
     }
 
@@ -41,6 +41,8 @@ final class PracticeModel {
     /// The one in progress, or the one being reported.
     private(set) var session: PracticeSession?
     private(set) var current: QuestionUse? { didSet { rememberPlace() } }
+    /// The option selected but not checked yet, which can still change. Not saved: a relaunch asks again.
+    private(set) var picked: String?
     private(set) var notice: Notice?
     /// The topic a finished lesson or Progress led here for, selected until the student picks another or leaves.
     private(set) var suggestedTopicID: String?
@@ -87,11 +89,11 @@ final class PracticeModel {
 
     var tutorName: String { study.preferences.tutorName }
 
-    /// How many missed questions can come back now, in every topic.
+    /// How many questions can come back now, in every topic.
     var dueCount: Int { bank.reviews(at: now).count(where: \.isDue) }
 
     /// Reads well inside a sentence. A review across topics has no topic name.
-    func name(of topicID: String) -> String { topicID == PracticeSession.allTopics ? "missed questions" : study.starter?.syllabus.topics.first { $0.id == topicID }?.name ?? "This topic" }
+    func name(of topicID: String) -> String { topicID == PracticeSession.allTopics ? "your review" : study.starter?.syllabus.topics.first { $0.id == topicID }?.name ?? "This topic" }
 
     /// Topics with questions, by exam category. Goes through the whole bank, so read it once per screen update.
     var groups: [TopicGroup] {
@@ -176,7 +178,7 @@ final class PracticeModel {
         begin(PracticeSession(id: UUID().uuidString, topicID: topicID, length: length, isReviewOnly: standing.unused == 0, started: now))
     }
 
-    /// Reviews every missed question that is due, whatever its topic, the oldest miss first.
+    /// Reviews every question that is due, whatever its topic: misses first, and the oldest first.
     func startReview() {
         now = study.now()
         guard dueCount > 0 else { return }
@@ -197,11 +199,19 @@ final class PracticeModel {
         if save(use: use) { current = use }
     }
 
+    func pick(_ optionID: String) {
+        guard current?.optionID == nil, question?.content.options.contains(where: { $0.id == optionID }) == true else { return }
+        picked = optionID
+    }
+
+    /// Makes the selected option the answer.
+    func check() { if let picked { answer(picked) } }
+
     /// Only the first answer counts.
     func answer(_ optionID: String) {
         guard var use = current, use.optionID == nil, question?.content.options.contains(where: { $0.id == optionID }) == true else { return }
         (use.optionID, use.used) = (optionID, study.now())
-        if save(use: use) { (current, notice) = (use, nil) }
+        if save(use: use) { (current, notice, picked) = (use, nil, nil) }
     }
 
     func next() {
@@ -210,7 +220,7 @@ final class PracticeModel {
         advance()
     }
 
-    /// Goes on with missed questions once the new ones run out.
+    /// Goes on with reviews once the new ones run out.
     func acceptReview() {
         guard case .outOfQuestions(let reviews) = screen, reviews > 0, save({ $0.isReviewOnly = true }) else { return }
         advance()
@@ -222,6 +232,7 @@ final class PracticeModel {
         let moment = study.now()
         guard let session = timed(at: uptime()) else { return false }
         if session.millisecondsLeft == 0 { return finish(hiding: id) }
+        defer { picked = nil }
         var record = bank.record
         if let id { record.flags[id] = moment }
         switch (id == nil ? bank : QuestionBank(record)).next(in: session, at: moment) {
@@ -249,7 +260,7 @@ final class PracticeModel {
     private func finish(hiding id: String?) -> Bool {
         let moment = study.now()
         guard let sessionID = session?.id, session?.ended == nil, save({ $0.ended = moment }, hiding: id) else { return false }
-        (current, runningSince, now) = (nil, nil, moment)
+        (current, picked, runningSince, now) = (nil, nil, nil, moment)
         guard let report, report.items.isEmpty else { screen = .report; return true }
         let answered = bank.record.uses.contains { $0.sessionID == sessionID && $0.optionID != nil }
         let text = (answered ? "Every question you answered is hidden, so there’s no report." : "You didn’t answer any questions, so there’s no report.")
@@ -290,7 +301,7 @@ final class PracticeModel {
         guard let session, session.ended == nil, current?.optionID == nil, current?.wasHinted != true,
             let use = bank.uses(in: session.id).first(where: { $0.questionID == id })
         else { return }
-        (current, screen) = (use, .question)
+        (current, picked, screen) = (use, nil, .question)
     }
 
     /// Adds questions written with ChatGPT. Returns how many, or throws and changes nothing. The caller reports a failure,

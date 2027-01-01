@@ -161,7 +161,7 @@ An answer is marked by the question's current key. A question with corrected wor
 
 For Strong, count the days of only the questions and cards kept in step 2 that are right now. All the days each one was right count.
 
-**Nothing left** means every question in the topic is settled or hidden, and no typed card on it is in the reviews. A question answered right without help is settled and doesn't come back. A topic ships with 5 questions, so 5 right on one day is Right so far until there are new ones.
+**Nothing left** means every question in the topic is settled or hidden, and no typed card on it is in the reviews. A question answered right without help is settled. Right answers all on one day stay Right so far until new questions come, or until one of the topic's [two checks](tasks/003-question-bank.md#rules), a week later, is right too.
 
 **Different days** means different calendar days, at least 6 hours apart, so studying past midnight is one day. Both days are read in the time zone of the later answer, so travel alone doesn't add one. An answer in a study session belongs to the day the session started, until it is on a later calendar day and at least 6 hours after the start. Then it has its own day.
 
