@@ -121,7 +121,6 @@ private struct NoticeRow: View {
 private struct SessionEnd: View {
     let model: RecallSession
     @Environment(Navigation.self) private var navigation
-    private static let shown = 6
 
     var body: some View {
         let (right, count, missed, extra) = (model.right, model.scored, model.firstMisses, model.extra)
@@ -134,11 +133,11 @@ private struct SessionEnd: View {
             if !missed.isEmpty {
                 Text("The \(missed.count == 1 ? "one" : "\(missed.count)") you missed will come back in your daily review.")
                 VStack(alignment: .leading, spacing: 0) {
-                    ForEach(missed.prefix(Self.shown)) { card in
+                    ForEach(missed.prefix(RecallSession.listed)) { card in
                         Label { StudyText(card.summary) } icon: { Image(systemName: "arrow.counterclockwise").foregroundStyle(Color.sideChain) }.padding(.vertical, 10)
                         Color.line.frame(height: 1)
                     }
-                    if missed.count > Self.shown { Text("And \(missed.count - Self.shown) more.").foregroundStyle(Color.quiet).padding(.top, 10) }
+                    if missed.count > RecallSession.listed { Text("And \(missed.count - RecallSession.listed) more.").foregroundStyle(Color.quiet).padding(.top, 10) }
                 }
             }
             Flow {

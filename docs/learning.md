@@ -259,7 +259,7 @@ These don't count:
 - an answer after a hint, or after the answer was shown
 - a skip, or a rating the student gave, including "I was right"
 - fact cards that aren't in the reviews: skipped with "I know this already", or removed
-- an answer on the day she [went over that question or card](#working-on-a-gap) with the right answer in view, if it came after. Opening a question in a timed section's review, a passage's explanations or results on a later day, or the report of a study session or check-up again on a later day, is going over it too
+- an answer on the day she [went over that question or card](#working-on-a-gap) with the right answer in view, if it came after. A card's answer still on screen after midnight was seen on the new day too, so that card waits until the day after. Opening a question in a timed section's review, a passage's explanations or results on a later day, or the report of a study session or check-up again on a later day, is going over it too
 - anything hidden with "Looks wrong", and questions or cards that no longer ship
 
 An answer is marked by the question's current key. A question with corrected wording keeps its answers; one that asks something else has a new ID and starts empty.
