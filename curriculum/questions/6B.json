@@ -87,6 +87,21 @@
       "id": "os_psy_8_4",
       "title": "Psychology 2e, 8.4 Ways to Enhance Memory",
       "url": "https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory"
+    },
+    {
+      "id": "os_psy_4_2",
+      "title": "Psychology 2e, 4.2 Sleep and Why We Sleep",
+      "url": "https://openstax.org/books/psychology-2e/pages/4-2-sleep-and-why-we-sleep"
+    },
+    {
+      "id": "os_ap_14_2",
+      "title": "Anatomy and Physiology 2e, 14.2 Central Processing",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+    },
+    {
+      "id": "os_psy_8_2",
+      "title": "Psychology 2e, 8.2 Parts of the Brain Involved with Memory",
+      "url": "https://openstax.org/books/psychology-2e/pages/8-2-parts-of-the-brain-involved-with-memory"
     }
   ],
   "questions": [
@@ -272,6 +287,96 @@
       ]
     },
     {
+      "id": "6b.q.end_of_the_list_lost",
+      "topic": "memory",
+      "subtopic": "Short-term memory",
+      "prompt": "People hear a list of 20 words. Group 1 writes down what it remembers at once. Group 2 first counts backward aloud by threes for 45 seconds. Both groups remember the first few words equally well. Where will Group 2 do worse, and why?",
+      "options": {
+        "a": "On the last words, because they were still only in short-term memory",
+        "b": "On no words, because all 20 had been stored once they were heard",
+        "c": "On the middle words, because counting uses up their memory for meaning",
+        "d": "On all the words equally, because counting replaces the whole list"
+      },
+      "key": "a",
+      "hint": "Just after the list ends, which words are being held only for the moment? What does counting aloud prevent?",
+      "explanation": "The first words were repeated the most, and some had reached long-term memory. The last words were still in short-term memory, which lasts about 15 to 30 seconds without rehearsal. Counting aloud fills that time and stops people from repeating the words, so they are lost. Hearing a word isn't enough to store it for good.",
+      "sources": [
+        "os_psy_8_1"
+      ]
+    },
+    {
+      "id": "6b.q.which_task_gets_in_the_way",
+      "topic": "memory",
+      "subtopic": "Working memory",
+      "prompt": "A person keeps a phone number in mind by silently repeating it. At the same time they do a second task. By Baddeley's model of working memory, which second task should disturb the number most?",
+      "options": {
+        "a": "Turning a shape around in their mind",
+        "b": "Picturing the route to their home",
+        "c": "Following a moving dot with their eyes",
+        "d": "Saying the word \"table\" over and over"
+      },
+      "key": "d",
+      "hint": "Which part of working memory is holding the number? Look for a task that needs the same part.",
+      "explanation": "A number repeated in the mind is held by the phonological loop, which deals with words and sounds. Saying a word aloud needs the same loop, so the two compete. The other tasks use images and positions, which belong to the visuospatial sketchpad. They disturb the number less, because working memory isn't one single store.",
+      "sources": [
+        "os_psy_8_1"
+      ]
+    },
+    {
+      "id": "6b.q.facts_without_moments",
+      "topic": "memory",
+      "subtopic": "Types of long-term memory",
+      "prompt": "After a head injury, a man can explain what a wedding is and name the capital of Peru. He knows from his papers that he married in June. But he can't bring back a single moment of that day, or of any other day in his life. Which kind of memory has he lost?",
+      "options": {
+        "a": "Episodic memory",
+        "b": "Semantic memory",
+        "c": "Procedural memory",
+        "d": "Short-term memory"
+      },
+      "key": "a",
+      "hint": "Sort what he can still tell you from what he can't. What do the lost memories have in common?",
+      "explanation": "Episodic memory holds events that a person has lived through, and every such event is gone. His general knowledge is semantic memory, and it still works. Knowing the month of his wedding is also just a fact that he read. The injury took one kind of long-term memory and spared another, which suggests that they are partly separate.",
+      "sources": [
+        "os_psy_8_1"
+      ]
+    },
+    {
+      "id": "6b.q.sure_of_the_storm",
+      "topic": "memory",
+      "subtopic": "Memory errors",
+      "prompt": "A week after a frightening storm, people write down where they were and what they did. Three years later they write it again. They rate their confidence at 9 out of 10 both times, but only 55% of the details now match the first report. What does this show?",
+      "options": {
+        "a": "The people no longer have any real memory of the storm",
+        "b": "Confidence can stay high while the details of a memory change",
+        "c": "Strong emotion at the time keeps a memory from changing",
+        "d": "The first reports were wrong, because fear prevents storage"
+      },
+      "key": "b",
+      "hint": "Two things were measured at both times. Which one changed, and which one didn't?",
+      "explanation": "Confidence stayed at 9, but almost half of the details changed. So feeling sure of a vivid memory doesn't prove that it is accurate. Strong emotion often does make an event better remembered than an ordinary one, and these people still have over half of the details. But such memories can change with time, like any others.",
+      "sources": [
+        "os_psy_8_2"
+      ]
+    },
+    {
+      "id": "6b.q.blocked_before_or_after",
+      "topic": "memory",
+      "subtopic": "Synaptic plasticity",
+      "prompt": "A drug blocks NMDA receptors in the hippocampus and leaves AMPA receptors alone. Rats in Group 1 get it while they learn a maze. Rats in Group 2 learn the maze without it and get it only during a test the next day. What is most likely in the next-day test?",
+      "options": {
+        "a": "Both groups do poorly",
+        "b": "Group 1 does well, and Group 2 does poorly",
+        "c": "Group 1 does poorly, and Group 2 does well",
+        "d": "Both groups do well"
+      },
+      "key": "c",
+      "hint": "Are NMDA receptors needed to strengthen a synapse, to use one that is already strong, or both?",
+      "explanation": "NMDA receptors let in the calcium that leads to more AMPA receptors, and this strengthens the synapse. Group 1 missed that step while learning. Group 2's synapses were already stronger when the drug came, and ordinary signals pass mainly through AMPA receptors, which still work. Blocking both groups equally would make sense only if recalling the maze needed NMDA receptors as much as learning it.",
+      "sources": [
+        "os_bio_35_2"
+      ]
+    },
+    {
       "id": "6b.q.tower_to_line",
       "topic": "cognition",
       "subtopic": "Cognitive development",
@@ -447,6 +552,96 @@
       "key": "b",
       "hint": "How many standard deviations above the mean is 115? What share of people lie within that distance on both sides?",
       "explanation": "A score of 115 is one standard deviation above the mean. About 68% of people score between 85 and 115, which leaves 32% outside. The curve is symmetrical, so half of those, 16%, are above 115. The answer 32% counts both ends, and 34% is the share between 100 and 115.",
+      "sources": [
+        "os_psy_7_5"
+      ]
+    },
+    {
+      "id": "6b.q.if_cats_could_bark",
+      "topic": "cognition",
+      "subtopic": "Cognitive development",
+      "prompt": "A 9-year-old knows that pouring water into a taller glass doesn't change the amount. He is told, \"Suppose all cats bark. Milo is a cat. What does Milo do?\" He answers, \"That's silly. Cats don't bark!\" In Piaget's theory, what is he not yet able to do?",
+      "options": {
+        "a": "See that an amount stays the same when its shape changes",
+        "b": "Reason from an idea that isn't true in the real world",
+        "c": "Use a word to stand for a thing that isn't present",
+        "d": "Understand that other people see things differently"
+      },
+      "key": "b",
+      "hint": "His answer about the water shows one stage he has reached. What does the question about Milo ask for that the water didn't?",
+      "explanation": "The boy reasons well about real things, such as water he can see. That fits the concrete operational stage. To answer \"Milo barks,\" he would have to accept a made-up rule and follow it. Reasoning about \"what if\" belongs to the formal operational stage, which begins at about age 11. He clearly has conservation, because he passed the water test.",
+      "sources": [
+        "os_psy_9_2"
+      ]
+    },
+    {
+      "id": "6b.q.seats_in_the_theater",
+      "topic": "cognition",
+      "subtopic": "Shortcuts and biases",
+      "prompt": "Visitors guess how many seats a theater has. First, half are asked, \"Is it more or less than 200?\" The rest are asked, \"Is it more or less than 5,000?\" The first half guesses 450 on average, and the other half guesses 2,600. What best explains the gap?",
+      "options": {
+        "a": "Confirmation bias, because each group looked for proof of its guess",
+        "b": "Availability, because each group had seen theaters of a different size",
+        "c": "Anchoring, because each group's guess stayed near the first number it heard",
+        "d": "Hindsight bias, because each group felt it had known the answer"
+      },
+      "key": "c",
+      "hint": "The theater was the same for everyone. What did each group receive just before guessing?",
+      "explanation": "The only difference between the groups was the number in the first question. Each group started from that number and didn't move far enough away from it. This is anchoring. Availability would mean judging by examples that come to mind, and the groups had no reason to differ in those. Nobody had learned the answer, so hindsight plays no part.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "6b.q.dictionary_in_the_window",
+      "topic": "cognition",
+      "subtopic": "Obstacles to problem solving",
+      "prompt": "Two groups must find a way to prop a heavy window open. The only useful thing in the room is a thick dictionary. Just before this, Group 1 used the dictionary to look up ten words, and Group 2 solved ten sums. What is most likely?",
+      "options": {
+        "a": "Group 1 finds the answer later, because it sees the book as something to read",
+        "b": "Group 1 finds the answer sooner, because it has just handled the book",
+        "c": "Both groups find it equally soon, because both can see the book",
+        "d": "Group 2 finds the answer later, because the sums put it in a mental set for numbers"
+      },
+      "key": "a",
+      "hint": "To solve the problem, people have to see the dictionary as something else. What did Group 1's first task tell them it is?",
+      "explanation": "Functional fixedness means seeing an object only as what it was made for. Looking up words has just reminded Group 1 what a dictionary is for, and that makes it harder to see a heavy block. Handling the book made it familiar, but only in its usual role. The sums have nothing to do with the book, so they don't hide its other use.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "6b.q.two_children_two_homes",
+      "topic": "cognition",
+      "subtopic": "Heredity and environment",
+      "prompt": "By the range of reaction idea, genes set the limits of a person's ability, and the environment decides where within those limits they end up. Nia grew up with few books and little schooling and scores 102. Omar grew up with every support and scores 106. What can be concluded about their genetic potential?",
+      "options": {
+        "a": "They are equal, because the scores are close together",
+        "b": "Nothing certain, because their environments were so different",
+        "c": "Nia's is higher, because she reached 102 without support",
+        "d": "Omar's is higher, because his score is higher"
+      },
+      "key": "b",
+      "hint": "Each score is the result of two things. How many of them do you know for each child?",
+      "explanation": "A score shows where a person ended up, not the limits they started with. Omar may be near the top of his range, and Nia may be well below the top of hers, but we can't tell how far. Giving Nia the higher potential is tempting, and it may be true. But nothing here tells us how much her environment held her back.",
+      "sources": [
+        "os_psy_7_6"
+      ]
+    },
+    {
+      "id": "6b.q.same_answers_old_norms",
+      "topic": "cognition",
+      "subtopic": "Measuring intelligence",
+      "prompt": "An intelligence test has 60 questions. In 1970 the average person got 30 right, and today the average person gets 36 right. The average score is always set at 100. A person today gets 36 right. What score would they get by the 1970 norms and by today's norms?",
+      "options": {
+        "a": "100 by the 1970 norms, and above 100 by today's",
+        "b": "Below 100 by the 1970 norms, and 100 by today's",
+        "c": "The same score by both, because they got 36 right each time",
+        "d": "Above 100 by the 1970 norms, and 100 by today's"
+      },
+      "key": "d",
+      "hint": "A score compares a person with a group. Which group is each set of norms based on?",
+      "explanation": "The score depends on how a person compares with the group used to set the norms. People in 1970 averaged 30, so 36 is better than average and scores above 100. People today average 36, so the same performance scores exactly 100. The number of right answers is the same, but the comparison isn't. This is why such tests are updated from time to time.",
       "sources": [
         "os_psy_7_5"
       ]
@@ -633,6 +828,96 @@
       ]
     },
     {
+      "id": "6b.q.laughing_and_falling",
+      "topic": "consciousness",
+      "subtopic": "Sleep disorders",
+      "prompt": "A student who often falls asleep without warning in class hears a good joke and laughs. Her knees buckle and she slides to the floor. She is awake the whole time and hears everyone, but can't move for a minute. What best explains this?",
+      "options": {
+        "a": "The muscle paralysis of REM sleep has come on while she is awake",
+        "b": "Deep sleep has begun while her eyes are open",
+        "c": "The muscle paralysis of REM sleep has failed to come on",
+        "d": "Her brain has stopped sending breathing signals"
+      },
+      "key": "a",
+      "hint": "In which stage of sleep do healthy people become unable to move? Which part of that stage is she having?",
+      "explanation": "Sudden sleep attacks suggest narcolepsy. In this disorder, a strong emotion can bring on a loss of muscle tone, called cataplexy, which is like the paralysis of normal REM sleep. Here it arrives without the sleep. The opposite fault, paralysis that fails to come on during REM sleep, lets people act out their dreams. In deep sleep she wouldn't be hearing and remembering the scene.",
+      "sources": [
+        "os_psy_4_4"
+      ]
+    },
+    {
+      "id": "6b.q.first_night_in_paris",
+      "topic": "consciousness",
+      "subtopic": "Circadian rhythms",
+      "prompt": "A woman in New York always sleeps from 11 p.m. to 7 a.m. She flies to Paris, where clocks are 6 hours ahead. On her first full day there, at what Paris time will her body clock push hardest for sleep?",
+      "options": {
+        "a": "From 11 p.m. to 7 a.m.",
+        "b": "From 5 a.m. to 1 p.m.",
+        "c": "From 11 a.m. to 7 p.m.",
+        "d": "From 5 p.m. to 1 a.m."
+      },
+      "key": "b",
+      "hint": "Her body clock hasn't moved yet. What time is it in Paris when her clock says 11 p.m.?",
+      "explanation": "At first her clock still runs on New York time. When it says 11 p.m., Paris clocks read 6 hours later, which is 5 a.m. Her usual sleep would then run until 1 p.m. in Paris. This is jet lag: the inner clock and the outside world don't match. Light in the new place resets the clock over several days, not at once. Counting 6 hours the wrong way gives 5 p.m.",
+      "sources": [
+        "os_psy_4_1"
+      ]
+    },
+    {
+      "id": "6b.q.quieter_deep_sleep",
+      "topic": "consciousness",
+      "subtopic": "Why we sleep",
+      "prompt": "Two groups practice a new finger-tapping pattern in the evening. All night, soft sounds make Group 1's deep sleep shallower without waking anyone. Group 2 hears the same sounds only in other stages. Both groups sleep 8 hours. In the morning, only Group 2 taps better than the night before. What does this support best?",
+      "options": {
+        "a": "Deep sleep helps to strengthen a new skill",
+        "b": "Dreaming about a skill is what improves it",
+        "c": "Sleeping longer improves a new skill",
+        "d": "Sounds heard at night harm a new skill"
+      },
+      "key": "a",
+      "hint": "The groups had the same sleeping time and the same sounds. What was left to differ?",
+      "explanation": "Both groups slept equally long and heard the same sounds, so neither of those explains the result. The difference is how much deep, slow-wave sleep they got, and the group that kept it improved. This fits evidence that slow-wave sleep after learning helps performance. Vivid dreams come mostly in REM sleep, which wasn't the stage that was disturbed.",
+      "sources": [
+        "os_psy_4_2"
+      ]
+    },
+    {
+      "id": "6b.q.dream_that_makes_no_sense",
+      "topic": "consciousness",
+      "subtopic": "Theories of dreaming",
+      "prompt": "A man dreams that his kitchen turns into a train, which then sinks into a lake. Which explanation fits the activation-synthesis theory of dreaming?",
+      "options": {
+        "a": "His senses were picking up sounds from the street outside",
+        "b": "His brain was rehearsing how to escape from real dangers",
+        "c": "His brain was building a story out of signals that arise in REM sleep",
+        "d": "The train is a symbol of a wish that he hides from himself"
+      },
+      "key": "c",
+      "hint": "The two words in the theory's name describe two steps. What is activated, and what does the brain then do with it?",
+      "explanation": "In this theory, the brain is highly active during REM sleep, and it tries to make sense of that activity by weaving it into a story. That would explain why scenes change so oddly. Reading the train as a symbol of a hidden wish is closer to Freud, who looked for a hidden meaning behind the story of a dream.",
+      "sources": [
+        "os_psy_4_3"
+      ]
+    },
+    {
+      "id": "6b.q.usual_dose_hardly_works",
+      "topic": "consciousness",
+      "subtopic": "Tolerance and withdrawal",
+      "prompt": "A man has drunk heavily every day for years but has never taken a benzodiazepine. He is sober before surgery when he gets a usual dose of one, and it hardly calms him. Alcohol and benzodiazepines both strengthen GABA's effect. What best explains this?",
+      "options": {
+        "a": "Alcohol still in his blood is blocking the drug from its receptors",
+        "b": "His brain makes more GABA than usual, so the drug isn't needed",
+        "c": "He can't be tolerant to a drug he has never taken, so the dose was wrong",
+        "d": "His brain has adapted to extra GABA activity, so this drug also does less"
+      },
+      "key": "d",
+      "hint": "What has his nervous system been adjusting to for years? Would it matter which drug caused it?",
+      "explanation": "The brain adapts to an effect that is repeated day after day. Years of alcohol have made it respond less to extra GABA activity, and the benzodiazepine works through the same system. So tolerance to one drug can carry over to a related one. It is natural to think that tolerance needs experience with that very drug, but what adapts is the shared system.",
+      "sources": [
+        "os_psy_4_5"
+      ]
+    },
+    {
       "id": "6b.q.cannot_repeat",
       "topic": "language",
       "subtopic": "Language areas of the brain",
@@ -809,6 +1094,97 @@
       "key": "a",
       "hint": "What differed between the communities, and what didn't? What would each view have predicted?",
       "explanation": "If praise and correction drove language learning, children who got little of either should fall behind or follow a different path. They didn't, which fits the view that people are born prepared to acquire language. Children still need a language around them, spoken or signed. The finding is about how much reward and teaching matter.",
+      "sources": [
+        "os_psy_7_2"
+      ]
+    },
+    {
+      "id": "6b.q.one_half_asleep",
+      "topic": "language",
+      "subtopic": "Language areas of the brain",
+      "prompt": "Before surgery, doctors put one half of a patient's brain to sleep for a few minutes. Her left arm goes limp, but she keeps talking and naming pictures normally. What does this show about her brain?",
+      "options": {
+        "a": "Her left half is asleep, and language depends on her right half",
+        "b": "Her right half is asleep, and language depends on her right half",
+        "c": "Her left half is asleep, and language depends on her left half",
+        "d": "Her right half is asleep, and language depends on her left half"
+      },
+      "key": "d",
+      "hint": "Use the limp arm to work out which half is asleep. Then ask which half must be doing the talking.",
+      "explanation": "Each half of the brain controls the opposite side of the body, so a limp left arm means that the right half is asleep. She is still speaking, so the half that is awake, the left, must be handling language. That is the usual arrangement. If her language had depended on the sleeping half, her speech would have stopped along with the arm.",
+      "sources": [
+        "os_psy_3_4"
+      ]
+    },
+    {
+      "id": "6b.q.key_in_which_hand",
+      "topic": "language",
+      "subtopic": "Split brain",
+      "prompt": "A patient's corpus callosum has been cut, and only the left half of the brain can speak. With their eyes closed, they are handed a key and asked to say what it is. In which hand must they hold it to answer, and why?",
+      "options": {
+        "a": "The left, because the left half of the brain feels the left hand",
+        "b": "The right, because the left half of the brain feels the right hand",
+        "c": "Neither one, because each half needs the other to recognize a key",
+        "d": "Either one, because the eyes aren't needed to feel a key"
+      },
+      "key": "b",
+      "hint": "Start from the half that can speak. Which hand sends its touch signals there?",
+      "explanation": "Touch from each hand goes to the opposite half of the brain. A key in the right hand is felt by the left half, which can also say its name. A key in the left hand is felt by the right half. That half may well recognize the key, but it can't speak, and with the connection cut it can't tell the half that can.",
+      "sources": [
+        "os_psy_3_4",
+        "os_ap_14_2"
+      ]
+    },
+    {
+      "id": "6b.q.cats_and_dogs_endings",
+      "topic": "language",
+      "subtopic": "Parts of language",
+      "prompt": "Say \"cats\" and \"dogs\" aloud. The ending of \"cats\" sounds like s, and the ending of \"dogs\" sounds like z. Both endings mean \"more than one.\" How should the two endings be described?",
+      "options": {
+        "a": "Two different morphemes, because they are spelled the same",
+        "b": "Two different morphemes that share one phoneme",
+        "c": "The same morpheme, spoken with two different phonemes",
+        "d": "The same phoneme, because both endings have the same meaning"
+      },
+      "key": "c",
+      "hint": "One of these terms is about meaning, and the other is about sound. Which of the two is shared here?",
+      "explanation": "A morpheme is a unit of meaning, and both endings carry the same one: \"more than one.\" A phoneme is a unit of sound, and s and z are different sounds. In English they can change a word, as in \"sip\" and \"zip.\" So one unit of meaning can take two forms in sound. Spelling doesn't decide either question.",
+      "sources": [
+        "os_psy_7_2"
+      ]
+    },
+    {
+      "id": "6b.q.signing_from_thirteen",
+      "topic": "language",
+      "subtopic": "Critical period",
+      "prompt": "Two deaf adults began to learn sign language at 13 and have both used it for 20 years. Ana was born deaf and had no language before that. Ben heard and spoke English until he lost his hearing at 10. Ben's signing is far more grammatical than Ana's. What does this suggest?",
+      "options": {
+        "a": "Having a language early in life helps a person learn others later",
+        "b": "Twenty years of practice makes up for a late start with any language",
+        "c": "Learning a second language is easy at any age, and a first one is not",
+        "d": "Sign language has no grammar that must be learned early in life"
+      },
+      "key": "a",
+      "hint": "The two are equal in starting age for signing and in years of practice. What did Ben have as a small child that Ana didn't?",
+      "explanation": "Ana and Ben match in when they began to sign and how long they have signed, so neither explains the gap. Ben had a full language in early childhood, and Ana had none. This fits the idea of a critical period for acquiring a first language, whether it is spoken or signed. It doesn't show that a second language is easy at any age, because nobody here is compared with a person who signed from early childhood.",
+      "sources": [
+        "os_psy_7_2"
+      ]
+    },
+    {
+      "id": "6b.q.sorting_knots_while_reciting",
+      "topic": "language",
+      "subtopic": "Language and thought",
+      "prompt": "Sailors who have names for two similar knots sort pictures of them faster than people who have no names for them. When both groups must recite a rhyme aloud while sorting, the sailors are no faster. Everyone sorts correctly each time. What do the results suggest?",
+      "options": {
+        "a": "Language has no effect on how people do a task like this",
+        "b": "People who have no names for the knots can't tell them apart",
+        "c": "The names had changed how well the sailors' eyes work",
+        "d": "The sailors were using the names in their heads to sort faster"
+      },
+      "key": "d",
+      "hint": "What does reciting a rhyme keep the mind from doing? What does it leave alone?",
+      "explanation": "Reciting a rhyme keeps the language system busy, so the sailors couldn't silently name the knots. Their advantage vanished with it, which suggests that the names were doing the work. Everyone sorted correctly, so people without names could see the difference. Language helped here without deciding what people could perceive. That is a weaker claim than saying language determines thought.",
       "sources": [
         "os_psy_7_2"
       ]
