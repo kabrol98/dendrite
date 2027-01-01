@@ -373,6 +373,36 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
     }
     private func ids(_ range: ClosedRange<Int>) -> [String] { range.map { "q\($0)" } }
 
+    /// She rests on the exam day and the day after, as the page says. What waited since then fills the next morning, so nothing else is promised for it.
+    @Test func whatIsLeftOnRestDaysCountsOnTheNextDay() throws {
+        var evidence = Evidence()
+        evidence.session(noon(1), wrong: ids(1...20))
+        for card in 1...30 { evidence.card("t\(card)", .typed("yes", isRight: true), noon(1, card)) }
+        let exam = WeekSource.Exam(name: "Trial", day: noon(3).localDay)
+        let actual = try source(evidence, at: noon(5), exams: [exam]).planner().plan().days[0]
+        #expect(actual.reviewSeconds == 600 && actual.questions == 20 && actual.items.allSatisfy(\.isInReview))
+        for today in 3...4 {
+            let plan = try source(evidence, at: noon(today), exams: [exam]).planner().plan(), index = 5 - today
+            #expect(plan.days[..<index].allSatisfy { $0.rest != nil && $0.seconds == 0 })
+            #expect(plan.days[index] == actual, "as seen \(index) days before")
+            #expect(plan.days[(index + 1)...].allSatisfy { $0.questions == 0 }, "each counts once")
+        }
+        // Due on a day she rests, seen from before the exam.
+        evidence.session(noon(2), wrong: ids(21...23))
+        let before = try source(evidence, at: noon(2), exams: [exam]).planner()
+        #expect(before.questions == [20, 0, 0, 3, 0, 0, 0])
+    }
+
+    /// More than a day's worth waits for the days after, and no card is counted twice.
+    @Test func cardsLeftOnRestDaysKeepTheDailyLimit() throws {
+        var evidence = Evidence()
+        for card in 1...30 { evidence.card("t\(card)", .typed("yes", isRight: true), noon(1, card)) }
+        let source = try source(evidence, at: noon(3)), all = source.schedule.reviewDays(source.offer, at: noon(3))
+        #expect(all.count == 30 && all.values.allSatisfy { $0 == 0 })
+        let rested = source.schedule.reviewDays(source.offer, at: noon(3), resting: [0, 1])
+        #expect(rested.count == 30 && rested.values.allSatisfy { $0 == 2 })
+    }
+
     @Test func aWeakTopicSaysWhatWasMissed() throws {
         var evidence = Evidence()
         evidence.session(noon(1), right: ids(1...2), wrong: ids(3...5))

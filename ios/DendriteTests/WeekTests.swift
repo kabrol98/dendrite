@@ -189,6 +189,50 @@ import Testing
         #expect(week.emptyText(day) == "Just your daily review and the questions due again.")
     }
 
+    /// The report of a review and the week agree on what comes next.
+    @Test func aFinishedReviewLeadsToTheWeeksNextItem() async throws {
+        let models = try await weak(), week = models.week
+        models.week.startReview(navigation)
+        for _ in 0..<2 {
+            try answer(models, right: true)
+            models.practice.next()
+        }
+        #expect(models.practice.finish() && models.practice.screen == .report)
+        let day = try #require(week.plan?.days.first), first = try #require(week.today(day).rows.first { !$0.isDone }), next = try #require(week.next)
+        #expect(next.id == first.id && next.title == first.title)
+        week.open(next.item, navigation)
+        navigation.back()
+        if navigation.screen != nil { #expect(navigation.screen == .practice); navigation.back() }
+        #expect(navigation.screen == nil, "no second copy of the report")
+        // Nothing left today.
+        for item in day.items { week.skip(item) }
+        #expect(week.next == nil)
+    }
+
+    @Test func aPlannedSessionTakesThePlaceOfTheReport() async throws {
+        let models = try await weak()
+        models.week.startReview(navigation)
+        try answer(models, right: true)
+        #expect(models.practice.finish() && navigation.screen == .practice)
+        models.week.open(try item("practice:enzymes"), navigation)
+        #expect(navigation.screen == .practice && models.practice.screen == .question && models.practice.session?.topicID == "enzymes")
+        navigation.back()
+        #expect(navigation.screen == nil)
+    }
+
+    /// Left half done overnight.
+    @Test func aCheckUpIsDatedOnTheDayItWasFinished() async throws {
+        var models = try launch(full: true)
+        await models.week.startCheckUp(navigation)
+        try answer(models, right: true)
+        let started = clock.now.localDay
+        clock.advance(days: 1)
+        models = try launch(full: true)
+        try finishCheckUp(models)
+        #expect(models.week.lastCheckUp == started.adding(days: 1) && models.practice.session.map(ReportPage.day(of:)) == started.adding(days: 1))
+        #expect(models.practice.session?.started.localDay == started, "still stored")
+    }
+
     /// Five planned minutes have no time to read a passage.
     @Test func aPlannedSessionNeverOpensAPassage() async throws {
         let first = try launch(full: true, passages: true)

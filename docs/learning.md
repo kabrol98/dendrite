@@ -336,7 +336,7 @@ A plan for the next 7 days, with today's part on Today and the rest on its own p
 
 Topics she worked on in the last 7 days wait behind the others. Each topic starts with its guided lesson if she hasn't finished it, then work on its gap, then a study session, then recall. The first that fits is taken. A "Reasoning slip" on an exam, or a lesson just logged, skips the guided lesson. The same topic comes up again after two days at the earliest, or one if the activity counts toward a goal. Swaps keep that distance too.
 
-**Exams.** Nothing is planned on a practice exam day, the day after, on MCAT day or later. In the 14 days before the MCAT there are no lessons she hasn't started, no cards she hasn't met and no suggested check-up. An MCAT date that is unset or has passed is ignored.
+**Exams.** Nothing is planned on a practice exam day, the day after, on MCAT day or later. Cards and questions due on those days are expected on the next day that isn't one of them, and take up its time. In the 14 days before the MCAT there are no lessons she hasn't started, no cards she hasn't met and no suggested check-up. An MCAT date that is unset or has passed is ignored.
 
 **Work in progress.** An open session on a gap comes first today, with the time it still needs, and no other is planned beside it that day. If today's plan didn't give it time, it takes 15 minutes from the rest: questions due again and items that no longer fit beside it move to "If you have time", and there are still at most two items. On a day with no plan it is under "If you have time" itself. While a study session is open, the questions due again can't be started, so the week says that it is open and doesn't call the daily review enough.
 
@@ -349,6 +349,8 @@ Topics she worked on in the last 7 days wait behind the others. Each topic start
 **Skip and swap.** What she skips or swaps stays away for 14 days, 7 for a check-up, or until tomorrow for work on a gap. Either can be undone until the page is opened again. A swap takes something that isn't planned, or else something from a later day, and prefers another topic.
 
 **Passages.** A study session opened from the week asks nothing about a passage, because its 5 minutes have no time to read one. That lasts until the session ends, also after a relaunch. Missed passage questions come back with the questions due again, which count the reading time.
+
+**After a review.** The report of a review across topics offers the first thing in today's plan that isn't done, if there is one. What is under "If you have time" isn't offered there.
 
 **Done.** There is no tick. Only answers from that day count, and a later day never shows as done. Answers to hidden questions and cards don't count. An item whose lesson, questions or cards are gone is left out.
 
@@ -364,7 +366,7 @@ Topics she worked on in the last 7 days wait behind the others. Each topic start
 
 ### Short check-up
 
-One question on each of up to 10 topics that are "Not enough yet", to find weak spots without covering everything. The exam sections take turns, and so do the categories in each. Topics closest to a label go first. A question she has never used goes before one that is due again. Questions of passages and of timed sections, open or ended, are left out. A section takes none of the check-up's questions either, because they are saved as shown when it starts. Your week suggests one only when at least 5 topics qualify and none was taken in the last 7 days. She can start one from the page at any time, and stop and come back.
+One question on each of up to 10 topics that are "Not enough yet", to find weak spots without covering everything. The exam sections take turns, and so do the categories in each. Topics closest to a label go first. A question she has never used goes before one that is due again. Questions of passages and of timed sections, open or ended, are left out. A section takes none of the check-up's questions either, because they are saved as shown when it starts. Your week suggests one only when at least 5 topics qualify and none was taken in the last 7 days. She can start one from the page at any time, and stop and come back. Its report and the week's page show the day it was finished.
 
 Its answers count like any others, so one answer never labels a topic. The results use the label each topic has afterwards:
 

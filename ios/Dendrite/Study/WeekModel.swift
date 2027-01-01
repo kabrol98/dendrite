@@ -242,6 +242,12 @@ final class WeekModel {
         return Today(rows: [row] + shown, extra: moved, due: fits ? due : 0, dueIfTime: fits ? 0 : due, passages: passages)
     }
 
+    /// The first thing that is planned for today and not done. Not what is there only if she has time.
+    var next: Row? {
+        guard !isUnreadable, !isInTimedSection, let day = plan?.days.first else { return nil }
+        return today(day).rows.first { !$0.isDone }
+    }
+
     struct Row: Identifiable {
         let item: WeekItem
         let title: String
@@ -465,7 +471,7 @@ final class WeekModel {
     }
 
     /// The day of the last one that was finished with answers.
-    var lastCheckUp: LocalDay? { sessions.bank.record.sessions.last { $0.isCheckUp && $0.ended != nil && !sessions.bank.report(on: $0).items.isEmpty }?.started.localDay }
+    var lastCheckUp: LocalDay? { sessions.bank.record.sessions.last { $0.isCheckUp && $0.ended != nil && !sessions.bank.report(on: $0).items.isEmpty }.map(ReportPage.day(of:)) }
     /// "Last report" shows only the latest session.
     var canShowResults: Bool { sessions.lastReported?.isCheckUp == true && openSession == nil }
 

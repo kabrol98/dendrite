@@ -367,14 +367,17 @@ public struct CardSchedule: Sendable {
 
     /// In how many days each review is expected: 0 if it is offered today, otherwise when it is due, or the first day after
     /// that with time for it.
-    public func reviewDays(_ offer: Offer, at now: StudyMoment, order: CardOrder? = nil) -> [String: Int] {
+    /// - Parameter resting: days from today on which she is expected to do none. What is due then waits for the next other day.
+    public func reviewDays(_ offer: Offer, at now: StudyMoment, order: CardOrder? = nil, resting: Set<Int> = []) -> [String: Int] {
         let order = order ?? cards.order, waiting = Set(offer.waiting)
-        var days = Dictionary(uniqueKeysWithValues: offer.due.map { ($0, 0) })
-        var carried = pending.filter { waiting.contains($0.cardID) }
-        var coming = Dictionary(grouping: pending.filter { days[$0.cardID] == nil && !waiting.contains($0.cardID) }) { max(1, $0.daysUntilDue(at: now)) }
+        let offered = Set(offer.due), rests = resting.contains(0)
+        var days = rests ? [:] : Dictionary(uniqueKeysWithValues: offer.due.map { ($0, 0) })
+        var carried = pending.filter { waiting.contains($0.cardID) || rests && offered.contains($0.cardID) }
+        var coming = Dictionary(grouping: pending.filter { !offered.contains($0.cardID) && !waiting.contains($0.cardID) }) { max(1, $0.daysUntilDue(at: now)) }
         var day = 1
         while !carried.isEmpty || !coming.isEmpty {
             let reviews = carried + (coming.removeValue(forKey: day) ?? [])
+            if resting.contains(day) { carried = reviews; day += 1; continue }
             var left = Self.dailySeconds
             let today = inOrder(reviews, at: now, after: day, order).prefix { left -= Self.seconds(card($0), isNew: false); return left >= 0 }
             for id in today { days[id] = day }

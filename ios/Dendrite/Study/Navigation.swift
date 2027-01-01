@@ -87,7 +87,8 @@ final class Navigation {
         }
     }
 
-    func openPractice() { open(.practice, in: .today) }
+    /// A report can lead to the next session, which takes its place.
+    func openPractice() { if screen != .practice { open(.practice, in: .today) } }
     func openPassages() { open(.passage, in: .today) }
     func openTimed() { open(.timed, in: .today) }
     func openWeek() { open(.week, in: .today) }

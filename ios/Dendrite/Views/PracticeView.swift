@@ -7,6 +7,7 @@ struct PracticeView: View {
     let topUps: TopUpModel
     var passages: PassageModel?
     var timed: TimedSectionModel?
+    var week: WeekModel?
     @Environment(Navigation.self) private var navigation
 
     var body: some View {
@@ -16,7 +17,7 @@ struct PracticeView: View {
             case .choosing: PracticeChooser(model: model, topUps: topUps, passages: passages, timed: timed)
             case .question: QuestionPage(model: model).id(model.current?.questionID)
             case .outOfQuestions(let reviews): OutOfQuestions(model: model, reviews: reviews)
-            case .report: ReportPage(model: model)
+            case .report: ReportPage(model: model, week: week)
             }
         }
         // "Looks wrong" in the report moves the next question's button under the finger, and shows a new notice.
@@ -335,33 +336,55 @@ private struct OutOfQuestions: View {
 
 struct ReportPage: View {
     let model: PracticeModel
+    var week: WeekModel?
     @Environment(\.dynamicTypeSize) private var type
+    @Environment(Navigation.self) private var navigation
 
     var body: some View {
         Page {
             if let session = model.session, let report = model.report {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(session.started.localDay.friendly).eyebrow()
+                    Text(Self.day(of: session).friendly).eyebrow()
                     Title("Your report")
                     Text(model.title(of: session)).font(.title3)
                 }
                 QuestionNotice(model: model)
+                // After a review, what the week has next comes first.
+                let next = session.topicID == PracticeSession.allTopics ? week?.next : nil
                 if report.items.isEmpty {
                     Text("Every question from this session is hidden, so there are no results.").card()
                 } else {
-                    if session.isCheckUp { CheckUpSummary(model: model, report: report) } else { summary(report) }
+                    if session.isCheckUp { CheckUpSummary(model: model, report: report) } else { summary(report, next) }
                     list("What went well", report.wentWell, empty: "Nothing was right without help this time.")
                     list("What didn’t", report.didNot, empty: "Nothing. Every answer was right without help.")
                 }
-                Button("Done") { model.closeReport() }.buttonStyle(.primary)
+                // Only one main button.
+                if next != nil, !report.items.isEmpty { done.buttonStyle(.quiet) } else { done.buttonStyle(.primary) }
             }
         }
     }
 
-    private func summary(_ report: SessionReport) -> some View {
+    private var done: some View { Button("Done") { model.closeReport() } }
+
+    /// A check-up can be finished on a later day than it was started, and then counts as taken on that one.
+    static func day(of session: PracticeSession) -> LocalDay { ((session.isCheckUp ? session.ended : nil) ?? session.started).localDay }
+
+    private func summary(_ report: SessionReport, _ next: WeekModel.Row?) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("One next step").font(.display(25)).accessibilityAddTraits(.isHeader)
-            Text(nextStep(report, coversAllTopics: model.session?.coversAllTopics == true)).accessibilityIdentifier("next-step")
+            if let week, let next {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("From your week").font(.subheadline).foregroundStyle(Color.quiet)
+                    Text(verbatim: next.title).font(.body.weight(.semibold))
+                    Text(verbatim: next.item.why).font(.subheadline)
+                    Text(next.detail).font(.subheadline).foregroundStyle(Color.quiet)
+                }
+                .accessibilityElement(children: .combine).accessibilityIdentifier("next-step")
+                Button(next.isOpen ? "Continue" : "Start") { week.open(next.item, navigation) }.buttonStyle(.primary).accessibilityLabel(next.isOpen ? next.title : "Start \(next.title)")
+                if let text = Self.comingBack(report) { Text(text) }
+            } else {
+                Text(nextStep(report, coversAllTopics: model.session?.coversAllTopics == true)).accessibilityIdentifier("next-step")
+            }
             Divider().padding(.vertical, 2)
             if report.new.total > 0 { fact("New questions right without help", report.new) }
             if report.review.total > 0 { fact("Review questions right without help", report.review) }
@@ -385,13 +408,21 @@ struct ReportPage: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func nextStep(_ report: SessionReport, coversAllTopics: Bool) -> String {
-        func back(_ count: Int, _ day: LocalDay) -> String {
-            "\(questions(count)) \(count == 1 ? "comes" : "come") back as review from \(day.friendly)."
+    private static func back(_ count: Int, _ day: LocalDay) -> String { "\(questions(count)) \(count == 1 ? "comes" : "come") back as review from \(day.friendly)." }
+
+    /// Beside something else to do next: only what this review leaves for later.
+    static func comingBack(_ report: SessionReport) -> String? {
+        switch report.nextStep {
+        case .revisit(_, let count, let day), .tryWithoutHints(let count, let day): back(count, day)
+        case .review(let count): "You can still review \(questions(count)) from before."
+        case .moreNewQuestions, .anotherTopic: nil
         }
-        return switch report.nextStep {
-        case .revisit(let subtopic, let count, let day): "Go over “\(subtopic)” in your course notes. \(back(count, day))"
-        case .tryWithoutHints(let count, let day): "Try again without help. \(back(count, day))"
+    }
+
+    private func nextStep(_ report: SessionReport, coversAllTopics: Bool) -> String {
+        switch report.nextStep {
+        case .revisit(let subtopic, let count, let day): "Go over “\(subtopic)” in your course notes. \(Self.back(count, day))"
+        case .tryWithoutHints(let count, let day): "Try again without help. \(Self.back(count, day))"
         case .moreNewQuestions(let count): "Do another session on this topic. It has \(questions(count)) you haven’t used."
         case .review(let count) where coversAllTopics: "Come back to review \(questions(count)) from before."
         case .anotherTopic where coversAllTopics: "Start a session on any topic. Nothing needs review for now."

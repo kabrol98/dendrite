@@ -265,7 +265,7 @@ struct RootView: View {
     @ViewBuilder private var screen: some View {
         switch navigation.screen {
         case nil: firstPage
-        case .practice: PracticeView(model: practice, topUps: topUps, passages: models.passages, timed: timed)
+        case .practice: PracticeView(model: practice, topUps: topUps, passages: models.passages, timed: timed, week: models.week)
         case .passage: PassageView(model: models.passages)
         case .timed: TimedSectionView(model: timed)
         case .connections: TopicsScreen(study: study)
