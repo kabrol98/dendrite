@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.stoichiometry",
+  "category": "4E",
+  "topic": "stoichiometry",
+  "title": "Which reactant runs out first?",
+  "minutes": 8,
+  "goal": "Find which reactant runs out, how much product it allows, and how much of the other reactant is left.",
+  "mix_up": "Picking the reactant with the smaller mass, or the smaller number of moles, as the one that runs out. What matters is the amount compared with what the equation needs.",
+  "conventions": [
+    "Every reaction here goes as far as it can, until one reactant is used up. Molar masses are rounded."
+  ],
+  "sources": [
+    {
+      "id": "os_chem_4_1",
+      "title": "Chemistry 2e, 4.1 Writing and Balancing Chemical Equations",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations"
+    },
+    {
+      "id": "os_chem_4_3",
+      "title": "Chemistry 2e, 4.3 Reaction Stoichiometry",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry"
+    },
+    {
+      "id": "os_chem_3_1",
+      "title": "Chemistry 2e, 3.1 Formula Mass and the Mole Concept",
+      "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"
+    },
+    {
+      "id": "os_chem_4_4",
+      "title": "Chemistry 2e, 4.4 Reaction Yields",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.stoichiometry.claim.coefficients",
+      "text": "The coefficients in a balanced equation give the relative numbers of particles, so they also give the relative numbers of moles.",
+      "sources": [
+        "os_chem_4_1",
+        "os_chem_4_3"
+      ]
+    },
+    {
+      "id": "lesson.stoichiometry.claim.atoms",
+      "text": "A balanced equation has the same number of atoms of each element on both sides.",
+      "sources": [
+        "os_chem_4_1"
+      ]
+    },
+    {
+      "id": "lesson.stoichiometry.claim.moles",
+      "text": "A mole is a fixed number of particles. Moles = mass ÷ molar mass, so equal masses of different substances usually hold different numbers of particles.",
+      "sources": [
+        "os_chem_3_1"
+      ]
+    },
+    {
+      "id": "lesson.stoichiometry.claim.limiting",
+      "text": "If reactants aren't supplied in the ratio of the equation, one is used up completely and limits the product. Some of the other is left.",
+      "sources": [
+        "os_chem_4_4"
+      ]
+    },
+    {
+      "id": "lesson.stoichiometry.claim.compare",
+      "text": "To find the limiting reactant, work out how much product each reactant could give. The one that gives less is limiting.",
+      "sources": [
+        "os_chem_4_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "An equation counts particles",
+      "teach": [
+        "Read 2CO + O₂ → 2CO₂ as an instruction about molecules. Each O₂ that reacts takes two CO with it, and two CO₂ come out.",
+        "The reaction stops when one of the two kinds can't be found any more. Whatever is left of the other kind stays as it was, mixed with the product."
+      ],
+      "claims": [
+        "lesson.stoichiometry.claim.coefficients",
+        "lesson.stoichiometry.claim.atoms"
+      ],
+      "question": {
+        "id": "lesson.stoichiometry.three_into_two",
+        "scenario": "A student looks at 2CO + O₂ → 2CO₂ and says, “Three molecules go in and only two come out, so some matter is lost.”",
+        "prompt": "Is the student right?",
+        "options": {
+          "a": "Yes, because some of the matter leaves as heat and light",
+          "b": "Yes, because a balanced equation needs equal numbers of molecules",
+          "c": "No, because the same atoms are there, in fewer but larger molecules",
+          "d": "No, because one O₂ is left over each time and isn't shown"
+        },
+        "key": "c",
+        "hint": "Count atoms, not molecules, on each side of the arrow.",
+        "replies": {
+          "a": "Not quite. Burning does give out heat and light. But count the carbon and oxygen atoms on both sides. Are any missing?",
+          "b": "Not quite. What does a chemical reaction keep the same: the number of molecules, or the number of atoms of each element?",
+          "c": "Yes. Each side has 2 carbon atoms and 4 oxygen atoms. They are only joined differently, so the mass stays the same. That is why the coefficients can't be read as “three makes two” of anything but molecules.",
+          "d": "Not quite. Follow both atoms of the O₂. Where does each one end up?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "A scale doesn't count",
+      "teach": [
+        "In the lab you weigh things, but the equation counts them. Atoms of different elements have different masses, so equal weights hold different numbers of atoms. It's like a kilogram of grapes and a kilogram of melons.",
+        "The mole fixes this. One mole is always the same number of particles, and the molar mass says what that many weigh. So moles = mass ÷ molar mass turns a weight into a count."
+      ],
+      "claims": [
+        "lesson.stoichiometry.claim.moles",
+        "lesson.stoichiometry.claim.coefficients",
+        "lesson.stoichiometry.claim.limiting"
+      ],
+      "question": {
+        "id": "lesson.stoichiometry.equal_masses",
+        "scenario": "30 g of magnesium (24 g/mol) is heated with 30 g of sulfur (32 g/mol). They react by Mg + S → MgS.",
+        "prompt": "What is left over when the reaction stops?",
+        "options": {
+          "a": "Some magnesium, because 30 g of it holds more atoms",
+          "b": "Some sulfur, because its atoms are heavier",
+          "c": "Some sulfur, because 30 g of it holds more atoms",
+          "d": "Nothing, because the two masses were equal"
+        },
+        "key": "a",
+        "hint": "Which pile has more atoms in it? One atom of each is used at a time.",
+        "replies": {
+          "a": "Yes. 30 ÷ 24 = 1.25 mol of Mg, and 30 ÷ 32 is about 0.94 mol of S. They react one to one, so sulfur runs out and about 0.31 mol of Mg is left.",
+          "b": "Not quite. Its atoms are heavier. Does that put more atoms or fewer in a 30 g pile?",
+          "c": "Not quite. The idea is right: what is left is whatever had more atoms. But divide each mass by its molar mass and look again.",
+          "d": "Not quite. The equation matches atoms, not grams. Are there equally many atoms in both piles?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Divide by the coefficient",
+      "teach": [
+        "Even moles can mislead when the equation doesn't use the reactants one to one. Having more moles is no help if the equation uses them up faster.",
+        "So ask how many times the reaction, as written, could run on each reactant: moles ÷ coefficient. The smaller result is the real number of runs. Multiply it by the other coefficients to get what forms and what is used."
+      ],
+      "worked_example": [
+        "6 mol of Fe and 5 mol of O₂ react by 4Fe + 3O₂ → 2Fe₂O₃. What forms, and what is left?",
+        "Runs on Fe: 6 ÷ 4 = 1.5. Runs on O₂: 5 ÷ 3 = 1.67.",
+        "Iron allows fewer, so it runs out: 1.5 runs.",
+        "Fe₂O₃ formed: 1.5 × 2 = 3 mol.",
+        "O₂ used: 1.5 × 3 = 4.5 mol, so 0.5 mol is left."
+      ],
+      "claims": [
+        "lesson.stoichiometry.claim.compare",
+        "lesson.stoichiometry.claim.limiting",
+        "lesson.stoichiometry.claim.coefficients"
+      ],
+      "question": {
+        "id": "lesson.stoichiometry.nitrogen_left",
+        "scenario": "4.5 mol of Mg and 2 mol of N₂ react by 3Mg + N₂ → Mg₃N₂.",
+        "prompt": "How much N₂ is left when the reaction stops?",
+        "options": {
+          "a": "None",
+          "b": "0.5 mol",
+          "c": "1.5 mol",
+          "d": "2.5 mol"
+        },
+        "key": "b",
+        "hint": "Find the number of runs for each reactant. The smaller one tells you how much N₂ is used.",
+        "replies": {
+          "a": "Not quite. There are fewer moles of N₂, but that isn't the test. How many runs does each reactant allow?",
+          "b": "Yes. Mg allows 4.5 ÷ 3 = 1.5 runs, and N₂ allows 2 ÷ 1 = 2. So Mg runs out, although there was more of it. The 1.5 runs use 1.5 mol of N₂, and 2 − 1.5 = 0.5 mol stays.",
+          "c": "Not quite. This is the amount of N₂ that is used. What does that leave of the 2 mol?",
+          "d": "Not quite. This is the difference between the starting amounts, 4.5 − 2. Does one N₂ react with one Mg?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Seeing the limit in an experiment",
+      "teach": [
+        "Keep one reactant fixed and add more and more of the other. At first, what you add is used up completely, so the product grows in step with it. Then the fixed reactant runs out, and the product stops growing, however much you add.",
+        "The turning point is where the two amounts match the equation exactly, with nothing left of either."
+      ],
+      "claims": [
+        "lesson.stoichiometry.claim.limiting"
+      ],
+      "question": {
+        "id": "lesson.stoichiometry.baking_soda",
+        "scenario": "The same volume of vinegar goes into every flask. Each flask gets a different mass of baking soda, and the gas is collected.",
+        "table": {
+          "columns": [
+            "Baking soda",
+            "Gas collected"
+          ],
+          "rows": [
+            [
+              "1.0 g",
+              "280 mL"
+            ],
+            [
+              "2.0 g",
+              "560 mL"
+            ],
+            [
+              "3.0 g",
+              "700 mL"
+            ],
+            [
+              "4.0 g",
+              "700 mL"
+            ],
+            [
+              "5.0 g",
+              "700 mL"
+            ]
+          ]
+        },
+        "prompt": "How much baking soda uses up the acid exactly, with none left over?",
+        "options": {
+          "a": "1.0 g",
+          "b": "2.0 g",
+          "c": "2.5 g",
+          "d": "3.0 g"
+        },
+        "key": "c",
+        "hint": "How much gas does each gram give while there is still plenty of acid? How much gas can the acid allow?",
+        "replies": {
+          "a": "Not quite. The next gram gives just as much gas again. So how close is the acid to its limit here?",
+          "b": "Not quite. At this point the gas is still growing in step with the baking soda. Has the acid reached its limit yet?",
+          "c": "Yes. Each gram gives 280 mL while acid is plentiful. The acid allows 700 mL at most, and 700 ÷ 280 = 2.5 g. That lies between two rows of the table.",
+          "d": "Not quite. The gas has reached its limit by this row. But would this much baking soda give more than 700 mL if there were enough acid?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Equations count particles. Turn grams into moles before you compare anything.",
+    "Moles ÷ coefficient gives the number of runs that each reactant allows.",
+    "The smaller number of runs wins. It sets the product and the amount used of everything else.",
+    "Left over = what you started with − what was used.",
+    "Adding more of the reactant that is already left over makes no more product."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.stoichiometry.claim.moles",
+        "lesson.stoichiometry.claim.compare",
+        "lesson.stoichiometry.claim.coefficients"
+      ],
+      "question": {
+        "id": "lesson.stoichiometry.equal_gas_masses",
+        "scenario": "A strong tank holds 8 g of H₂ (2 g/mol) and 8 g of O₂ (32 g/mol). A spark sets off 2H₂ + O₂ → 2H₂O. Water is 18 g/mol.",
+        "prompt": "What mass of water forms?",
+        "options": {
+          "a": "4.5 g",
+          "b": "9 g",
+          "c": "16 g",
+          "d": "72 g"
+        },
+        "key": "b",
+        "hint": "Turn both masses into moles first. Then find which one allows fewer runs.",
+        "replies": {
+          "a": "Not quite. You found that oxygen runs out. But how many H₂O come from each O₂?",
+          "b": "Yes. There are 4 mol of H₂ and 0.25 mol of O₂, which allow 2 runs and 0.25 runs. So 0.25 × 2 = 0.5 mol of water forms, which is 9 g. The other 7 g in the tank is hydrogen that had nothing to react with.",
+          "c": "Not quite. This adds up everything in the tank. Is all of it used in the reaction?",
+          "d": "Not quite. This is the water that 4 mol of H₂ could give. Is there enough oxygen for that?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.stoichiometry.claim.limiting",
+        "lesson.stoichiometry.claim.coefficients"
+      ],
+      "question": {
+        "id": "lesson.stoichiometry.use_up_both",
+        "scenario": "X and Y react by 2X + Y → Z. A flask holds 5 mol of X and 3 mol of Y, and nothing has reacted yet.",
+        "prompt": "What should you add so that both X and Y are used up completely?",
+        "options": {
+          "a": "1 mol of X",
+          "b": "2 mol of Y",
+          "c": "0.5 mol of Y",
+          "d": "7 mol of Y"
+        },
+        "key": "a",
+        "hint": "How much X do 3 mol of Y need?",
+        "replies": {
+          "a": "Yes. 3 mol of Y need 6 mol of X, and there are 5. So X is the one in short supply, even though there is more of it. One more mole makes the amounts match the equation.",
+          "b": "Not quite. This makes the two amounts equal. But does the equation use X and Y equally fast?",
+          "c": "Not quite. Half a mole is the right size of something: it is how much Y would be left over as things are. So which reactant is missing?",
+          "d": "Not quite. This would fit an equation that uses two Y for each X. Which one has the 2 in front of it here?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4e.limiting_reactant_name",
+    "4e.theoretical_yield_calc",
+    "4e.particles_per_mole",
+    "4e.empirical_formula",
+    "4e.reducing_agent_fate",
+    "4e.permanganate_oxidation_state"
+  ]
+}
