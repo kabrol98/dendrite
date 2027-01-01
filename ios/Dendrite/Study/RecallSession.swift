@@ -10,7 +10,12 @@ final class RecallSession {
 
     /// What is saved of an unfinished session.
     struct Round: Codable, Equatable {
-        struct Answered: Codable, Equatable { let id: String; var isRight: Bool }
+        struct Answered: Codable, Equatable {
+            let id: String
+            var isRight: Bool
+            /// The saved answer, for a fact.
+            var reviewID: String?
+        }
         /// `yyyy-MM-dd`
         var day: String
         var topicID: String?
@@ -457,7 +462,7 @@ final class RecallSession {
         guard let id = round.current else { return }
         (notice, hint) = (nil, nil)
         round.day = study.now().localDay.description
-        if !round.answered.contains(where: { $0.id == id }) { round.answered.append(.init(id: id, isRight: isRight)) }
+        if !round.answered.contains(where: { $0.id == id }) { round.answered.append(.init(id: id, isRight: isRight, reviewID: round.reviewID)) }
         round.missed.removeAll { $0 == id }
         if !isRight { round.missed.append(id) }
     }
@@ -467,21 +472,21 @@ final class RecallSession {
     /// "I was right", after a typed miss. The answer stays as it was typed, and counts as the student's own rating.
     func claim() {
         guard let card, let reviewID = round.reviewID, case .wrong = result, canWrite, plan.claim(reviewID, wasAdded: round.wasAdded == true) else { return }
-        rescore(card.id, true)
+        rescore(card.id, reviewID, true)
         result = .claimed
     }
 
     /// The answer counts as a miss again.
     private func takeBackClaim(_ reviewID: String?, on cardID: String) {
         guard canWrite, let reviewID, plan.takeBackClaim(reviewID) else { return }
-        rescore(cardID, false)
+        rescore(cardID, reviewID, false)
         if notice?.reviewID == reviewID { notice = nil }
         if result == .claimed, round.reviewID == reviewID { result = .wrong(typed: text.trimmingCharacters(in: .whitespacesAndNewlines), named: nil) } else { refresh() }
     }
 
-    private func rescore(_ id: String, _ isRight: Bool) {
-        // Only a first answer is in the score.
-        if !round.isRetrying, let index = round.answered.firstIndex(where: { $0.id == id }) { round.answered[index].isRight = isRight }
+    private func rescore(_ id: String, _ reviewID: String, _ isRight: Bool) {
+        // Only a first answer is in the score. In the review, a later one can come without choosing to retry.
+        if let index = round.answered.firstIndex(where: { $0.reviewID == reviewID }) { round.answered[index].isRight = isRight }
         round.missed.removeAll { $0 == id }
         if !isRight { round.missed.append(id) }
     }
