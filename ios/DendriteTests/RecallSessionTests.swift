@@ -352,6 +352,7 @@ import Testing
             var database: OpaquePointer?
             let sql = """
             DROP TABLE fact_reviews; DROP TABLE fact_marks; DROP TABLE mistake_entries; DROP TABLE mistake_exams;
+            DROP TABLE passage_sessions; DROP TABLE passage_uses; DROP TABLE passage_flags;
             DELETE FROM grdb_migrations WHERE identifier NOT IN (SELECT identifier FROM grdb_migrations ORDER BY identifier LIMIT 4);
             """
             #expect(sqlite3_open(path.path(percentEncoded: false), &database) == SQLITE_OK && sqlite3_exec(database, sql, nil, nil, nil) == SQLITE_OK)
