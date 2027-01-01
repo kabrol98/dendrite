@@ -27,11 +27,6 @@
       "url": "https://openstax.org/books/college-physics-2e/pages/19-7-energy-stored-in-capacitors"
     },
     {
-      "id": "os_phys_20_4",
-      "title": "College Physics 2e, 20.4 Electric Power and Energy",
-      "url": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy"
-    },
-    {
       "id": "os_phys_21_1",
       "title": "College Physics 2e, 21.1 Resistors in Series and Parallel",
       "url": "https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel"
@@ -136,7 +131,7 @@
     },
     {
       "kind": "text",
-      "text": "In both lines, more than 90% of the cells that took up dye at the middle of the range were still dividing a day later. At the highest fields, many were not. Because current flows through the solution during a pulse, the sample also warms slightly, by an amount that grows with the energy released. A reviewer therefore asked whether heat, and not the field, had opened the membranes."
+      "text": "In both lines, more than 90% of the cells that took up dye at the middle of the range were still dividing a day later. At the highest fields, many were not. Because current flows through the solution during a pulse, the sample also warms slightly, by an amount that grows with the energy released. A reviewer therefore asked whether heat, and not the field, had opened the membranes. The researchers repeated the 0.6 kV/cm pulse on large cells while cooling the plates, so that the sample didn't warm, and 45% of the cells took up dye. When large cells were warmed by the usual amount without a pulse, 2% did."
     }
   ],
   "questions": [
@@ -202,18 +197,19 @@
       "topic": "circuits",
       "subtopic": "Energy stored in a capacitor",
       "needs_passage": true,
-      "prompt": "With the same cuvette and capacitor, the applied field is raised from 0.4 to 1.2 kV/cm. By what factor does the energy released in the solution change?",
+      "prompt": "A capacitor is charged so that 86% of the large cells take up dye. By what factor must its stored energy change, in the same cuvette, for 86% of the small cells to do so?",
       "options": {
-        "a": "It stays the same",
-        "b": "It rises 6 times",
-        "c": "It rises 3 times",
-        "d": "It rises 9 times"
+        "a": "0.25 times",
+        "b": "2 times",
+        "c": "4 times",
+        "d": "16 times"
       },
-      "key": "d",
-      "hint": "How must the capacitor's voltage change to give the new field? Then ask how its stored energy depends on that voltage.",
-      "explanation": "The plates stay 0.20 cm apart, so tripling the field takes three times the voltage. The capacitor discharges completely, so the energy released is all that it stored, ½CV², which rises 3² = 9 times. The charge rises 3 times, and each unit of charge also carries 3 times the energy, so counting only one of these gives too small an answer.",
+      "key": "c",
+      "hint": "Find the two fields from the figure. How does the capacitor's voltage follow them, and how does its energy follow the voltage?",
+      "explanation": "Large cells reach 86% at 0.8 kV/cm and small cells at 1.6 kV/cm. In the same cuvette, twice the field needs twice the voltage. The stored energy is ½CV², so it must be 2² = 4 times as large. A factor of 2 is the change in voltage, and 0.25 would be right if small cells needed the weaker field.",
       "sources": [
-        "os_phys_19_7"
+        "os_phys_19_7",
+        "os_phys_19_2"
       ]
     },
     {
@@ -221,19 +217,18 @@
       "topic": "circuits",
       "subtopic": "Testing field against heat",
       "needs_passage": true,
-      "prompt": "Which result would argue most strongly against the reviewer's suggestion?",
+      "prompt": "What do the cooled pulses and the warmed samples together suggest about dye uptake at 0.6 kV/cm?",
       "options": {
-        "a": "With the same fields, a solution that warmed half as much gave the same dye uptake",
-        "b": "With the same fields, cells counted after twenty minutes still contained the dye",
-        "c": "With stronger fields, the solution warmed more and the dye uptake was greater",
-        "d": "With no pulse at all, cells kept at room temperature took up almost no dye"
+        "a": "The field and the warming each open many cells, even when the other is absent",
+        "b": "The field opens cells only by warming them, and cooling takes its effect away",
+        "c": "The field opens the cells by itself, and warming during the pulse makes no difference",
+        "d": "The field opens many cells by itself, and warming during the pulse adds to its effect"
       },
-      "key": "a",
-      "hint": "The field and the heat normally rise together. Which result pulls them apart?",
-      "explanation": "If heat opened the membranes, less warming should mean less dye uptake. Keeping the field the same while halving the warming, with no change in uptake, points to the field as the cause. A result in which field and heat rise together fits both ideas. The other two results are about cells without a pulse, or about the dye staying inside, and say nothing about what opened the membrane.",
+      "key": "d",
+      "hint": "Compare the cooled pulse with the normal pulse, and then the warmed sample with no treatment at all.",
+      "explanation": "Without warming, the same field still opened 45% of the cells, far above the 2% seen with no pulse, so the field doesn't work only through heat. Yet 45% is clearly less than 62%, so warming adds to the effect. Warming without a pulse gave 2%, the same as no treatment, so it doesn't open cells by itself.",
       "sources": [
-        "os_bio_1_1",
-        "os_phys_20_4"
+        "os_bio_1_1"
       ]
     }
   ]

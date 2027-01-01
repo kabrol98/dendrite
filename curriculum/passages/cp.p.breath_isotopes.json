@@ -104,11 +104,11 @@
             },
             {
               "x": 60,
-              "y": 1.36
+              "y": 1.32
             },
             {
               "x": 90,
-              "y": 1.46
+              "y": 1.43
             },
             {
               "x": 120,
@@ -120,7 +120,7 @@
     },
     {
       "kind": "text",
-      "text": "The researchers concluded that the cycling group had oxidized more of the glucose in the drink. They noted one complication. During exercise, the body burns more of its own stored glycogen and fat as well, and these stores don't have exactly the same proportion of carbon-13 as each other. A change in the mixture of fuels could therefore shift the ratio a little, even in someone who had drunk no label at all."
+      "text": "The researchers concluded that the cycling group had oxidized more of the glucose in the drink. They noted one complication. During exercise, the body burns more of its own stored glycogen and fat as well, and these stores don't have exactly the same proportion of carbon-13 as each other. A change in the mixture of fuels could therefore shift the ratio a little, even in someone who had drunk no label at all. To check this, both groups returned a week later and repeated the session with ordinary glucose. At 120 min, the ratio had risen by 0.10 percentage points in the cycling group and hadn't changed in the resting group."
     }
   ],
   "questions": [
@@ -149,16 +149,16 @@
       "topic": "electrostatics",
       "subtopic": "Kinetic energy from a voltage",
       "needs_passage": true,
-      "prompt": "Compare an ion of mass 44 u with an ion of mass 45 u, each at the voltage that brings it to the slit. Which has more kinetic energy when it arrives, and why?",
+      "prompt": "How much more kinetic energy does an ion of mass 44 u have on reaching the slit than an ion of mass 45 u, each at its own voltage?",
       "options": {
-        "a": "The ion of mass 44, because the magnetic field does more work on a faster ion",
-        "b": "The ion of mass 44, because it was accelerated through a larger voltage",
-        "c": "Neither, because they have the same charge and follow paths of the same radius",
-        "d": "The ion of mass 45, because it is heavier and follows a path of the same radius"
+        "a": "0 eV",
+        "b": "1 eV",
+        "c": "50 eV",
+        "d": "100 eV"
       },
-      "key": "b",
+      "key": "d",
       "hint": "Where does an ion gain its energy? Then ask whether the magnetic field can add to it or take any away.",
-      "explanation": "An ion that starts almost at rest gains kinetic energy equal to its charge times the voltage. Both have the same charge, so the ion sent through 4,500 V has more than the one sent through 4,400 V. The magnetic force is always at a right angle to the velocity, so it bends the path and does no work on either ion. An equal radius means equal momentum here, not equal energy.",
+      "explanation": "An ion that starts almost at rest gains kinetic energy equal to its charge times the voltage. With one unit of charge, that is 4,500 eV for mass 44 and 4,400 eV for mass 45, a difference of 100 eV. The magnetic force is always at a right angle to the velocity, so it does no work. An equal radius here means equal momentum, not equal energy.",
       "sources": [
         "os_phys_22_5",
         "os_phys_19_1"
@@ -171,12 +171,12 @@
       "needs_passage": false,
       "prompt": "Why can glucose made with carbon-13 stand in for ordinary glucose in a study of metabolism?",
       "options": {
-        "a": "Its carbon atoms have the same mass, so they move through cells at the same rate",
-        "b": "Its carbon atoms have the same number of neutrons, so they bond in the same way",
-        "c": "Its carbon atoms have one more proton, so they can be told apart after reacting",
-        "d": "Its carbon atoms have the same number of electrons, so they bond in the same way"
+        "a": "Its carbon atoms have one more proton, so they can be told apart after reacting",
+        "b": "Its carbon atoms have the same number of electrons, so they bond in the same way",
+        "c": "Its carbon atoms have the same mass, so they move through cells at the same rate",
+        "d": "Its carbon atoms have the same number of neutrons, so they bond in the same way"
       },
-      "key": "d",
+      "key": "b",
       "hint": "Which part of an atom decides how it bonds, and is that part changed in an isotope?",
       "explanation": "Isotopes of an element have the same number of protons, and so the same number of electrons, which is what sets their chemistry. Carbon-13 has one more neutron than carbon-12. That makes it slightly heavier, so the instrument can tell it apart. An extra proton would make it nitrogen.",
       "sources": [
@@ -189,16 +189,16 @@
       "topic": "nucleus_of_the_atom",
       "subtopic": "Overlap in a mass spectrum",
       "needs_passage": true,
-      "prompt": "Some samples contained traces of nitrous oxide, N₂O, which also forms ions of charge +1. What would this do to the measured ratio? (Most common isotopes: N is 14 u, O is 16 u.)",
+      "prompt": "One cycling sample had the group's mean ratio at 60 min but also contained N₂O. The N₂O⁺ ions gave a current one tenth as large as that of CO₂⁺ at mass 44. What ratio did the instrument report? (Most common isotopes: N is 14 u, O is 16 u.)",
       "options": {
-        "a": "Lower it, because N₂O⁺ adds mainly to the current at mass 44",
-        "b": "Raise it, because N₂O⁺ adds mainly to the current at mass 45",
-        "c": "Lower it, because N₂O⁺ takes charge away from the ions at mass 45",
-        "d": "Leave it the same, because N₂O contains no carbon to be counted"
+        "a": "1.20%",
+        "b": "1.32%",
+        "c": "1.42%",
+        "d": "1.45%"
       },
       "key": "a",
-      "hint": "Add up the mass of the contaminant. Which part of the fraction does it join?",
-      "explanation": "N₂O has a mass of 14 + 14 + 16 = 44 u, the same as ordinary CO₂, so its ions pass the slit at the same voltage. They add to the current at mass 44, which is the bottom of the fraction, so the ratio falls. The instrument sorts ions by mass and charge and can't tell whether they contain carbon.",
+      "hint": "Add up the mass of N₂O. Which current does it join, and is that the top or the bottom of the fraction?",
+      "explanation": "N₂O has a mass of 14 + 14 + 16 = 44 u, so its ions reach the slit with ordinary CO₂ and raise the current at mass 44 by a factor of 1.1. That current is the bottom of the fraction, so the ratio falls from 1.32% to 1.32 ÷ 1.1 = 1.20%. Multiplying by 1.1 gives 1.45%, which would be right if the contaminant had a mass of 45 u and the same proportion.",
       "sources": [
         "os_phys_22_11"
       ]
@@ -206,18 +206,18 @@
     {
       "id": "cp.p.breath_isotopes.q5",
       "topic": "nucleus_of_the_atom",
-      "subtopic": "Judging evidence from a tracer",
+      "subtopic": "Correcting a tracer result",
       "needs_passage": true,
-      "prompt": "Which finding would most weaken the conclusion about the cycling group?",
+      "prompt": "At 120 min, how much of the difference between the two groups' ratios remains once the change seen with ordinary glucose is subtracted from each group?",
       "options": {
-        "a": "Cyclists given twice as much enriched glucose showed a larger rise in the ratio",
-        "b": "Resting volunteers breathed out less CO₂ per minute than the cyclists did",
-        "c": "Cyclists given the same amount of ordinary glucose showed a similar rise in the ratio",
-        "d": "Resting volunteers given ordinary glucose showed no change in the ratio"
+        "a": "0.10 percentage points",
+        "b": "0.12 percentage points",
+        "c": "0.22 percentage points",
+        "d": "0.30 percentage points"
       },
-      "key": "c",
-      "hint": "The passage names one other thing that could shift the ratio. Which group would reveal it?",
-      "explanation": "The conclusion depends on the extra carbon-13 coming from the drink. If cyclists with no added label showed a similar rise, exercise itself, perhaps by changing the mixture of stored fuels, would explain the difference. A larger rise with more label supports the tracer. A flat ratio in resting people with no label says nothing about exercise. Total CO₂ doesn't matter directly, because the measure is a ratio.",
+      "key": "b",
+      "hint": "Correct each group with its own trial of ordinary glucose before comparing them.",
+      "explanation": "The uncorrected difference is 1.50 − 1.28 = 0.22 points. With ordinary glucose, cycling alone raised the ratio by 0.10 and rest left it unchanged. Correcting the cycling group gives 1.40, and 1.40 − 1.28 = 0.12 points. So nearly half of the apparent effect came from exercise itself and not from the labeled drink.",
       "sources": [
         "os_bio_1_1"
       ]

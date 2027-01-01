@@ -61,7 +61,7 @@
     },
     {
       "kind": "text",
-      "text": "The workshop also recorded the oil pressure in the cylinder while a test load moved at a slow, steady speed. They compared it with the pressure calculated for the same load from the torques on a boom with no friction. While the load was going up, the measured pressure was about 8% higher than the calculated value. While the load was coming down, it was about 8% lower. The boom was close to level in both measurements, and the same gauge was used throughout."
+      "text": "The workshop also recorded the oil pressure in the cylinder while a test load moved at a slow, steady speed. They compared it with the pressure calculated for the same load from the torques on a boom with no friction. While the load was going up, the measured pressure was about 14% higher than the calculated value. While the load was coming down, it was about 2% lower. The boom was close to level in both measurements, and the same gauge was used throughout."
     }
   ],
   "questions": [
@@ -92,12 +92,12 @@
       "needs_passage": true,
       "prompt": "With the legs pulled back, what is the heaviest load that could hang at rest from the sling without tipping the hoist?",
       "options": {
-        "a": "250 N",
-        "b": "400 N",
-        "c": "640 N",
-        "d": "1,000 N"
+        "a": "160 N",
+        "b": "250 N",
+        "c": "400 N",
+        "d": "640 N"
       },
-      "key": "c",
+      "key": "d",
       "hint": "If the hoist is about to tip forward, which point does it turn about?",
       "explanation": "The hoist would tip about the front wheels. Its own weight gives a torque of 400 × 0.40 = 160 N·m that holds it down, and a load at 0.25 m balances this when it weighs 160 ÷ 0.25 = 640 N. The value 250 N comes from swapping the two distances. Many adults weigh more than 640 N, which fits the maker's ban.",
       "sources": [
@@ -110,16 +110,16 @@
       "topic": "fluids",
       "subtopic": "Pressure in a hydraulic lift",
       "needs_passage": true,
-      "prompt": "Ignoring friction, how do the force on the pump piston and the total distance it must be pushed compare with those of the ram piston during a lift?",
+      "prompt": "During a lift, the ram pushes up with 3,000 N and rises 2.0 cm. Ignoring friction, what force must be applied to the pump piston, and over what total distance?",
       "options": {
-        "a": "The same force, over 20 times the distance",
-        "b": "1/20 of the force, over 20 times the distance",
-        "c": "20 times the force, over 1/20 of the distance",
-        "d": "1/20 of the force, over the same distance"
+        "a": "600 N, over 10 cm",
+        "b": "150 N, over 40 cm",
+        "c": "150 N, over 2.0 cm",
+        "d": "60 N, over 100 cm"
       },
       "key": "b",
       "hint": "The pressure is the same in both places. Then think about the volume of oil that moves.",
-      "explanation": "Both pistons feel the same oil pressure, and force is pressure times area. The pump piston has 0.50 ÷ 10 = 1/20 of the area, so it needs 1/20 of the force. The volume of oil that leaves the pump must enter the cylinder, so the small piston has to sweep 20 times the distance, over many strokes. The work is the same on both sides.",
+      "explanation": "Both pistons feel the same oil pressure. The pump piston has 0.50 ÷ 10 = 1/20 of the ram's area, so it needs 3,000 ÷ 20 = 150 N. The oil that enters the cylinder must come from the pump, so the smaller piston has to sweep 20 × 2.0 = 40 cm, over several strokes. Moving only 2.0 cm with 150 N would supply far less work than the ram does.",
       "sources": [
         "os_phys_11_5",
         "os_phys_9_5"
@@ -130,16 +130,16 @@
       "topic": "forces",
       "subtopic": "Direction of friction",
       "needs_passage": true,
-      "prompt": "Which explanation best fits the difference between the measured and calculated pressures in both directions?",
+      "prompt": "Assume that friction has the same size in both directions. Which account fits both pressure measurements?",
       "options": {
-        "a": "The boom's weight was left out of the calculation, so the ram holds more than expected on the way up",
-        "b": "The load speeds up as it rises and slows as it descends, so the ram has to push harder on the way up",
-        "c": "Friction in the moving parts opposes the motion, so it adds to the load going up and helps to hold it coming down",
-        "d": "The gauge has a constant error, so its readings are shifted by the same amount whichever way the load moves"
+        "a": "Friction of about 8%, with a load about 6% lighter than the calculation assumed",
+        "b": "Friction of about 6%, plus extra weight of about 8% that was left out of the calculation",
+        "c": "Friction of about 8%, plus extra weight of about 6% that was left out of the calculation",
+        "d": "Friction of about 14%, with a load about 2% lighter than the calculation assumed"
       },
       "key": "c",
-      "hint": "The error changes sign when the direction of motion changes. Which force behaves like that?",
-      "explanation": "Friction always acts against the motion. Going up, it points the same way as the load's pull, so the ram must push harder; coming down, it points up and carries part of the load. A forgotten weight or a faulty gauge would push both readings the same way. The speed was steady, so acceleration plays no part.",
+      "hint": "Friction changes direction with the motion, and a weight doesn't. Which part of the two readings is shared, and which part switches sign?",
+      "explanation": "Friction adds to the pressure going up and lowers it coming down, while a missing weight raises both readings. The midpoint of +14% and −2% is +6%, which is the shared part. Each reading lies 8% from it, which is the friction: 6 + 8 = 14 and 6 − 8 = −2. Swapping the two gives +14% going up but +2% coming down. A lighter load would put the midpoint below zero.",
       "sources": [
         "os_phys_5_1"
       ]

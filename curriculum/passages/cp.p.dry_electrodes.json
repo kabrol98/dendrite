@@ -7,11 +7,6 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_bio_1_1",
-      "title": "Biology 2e, 1.1 The Science of Biology",
-      "url": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology"
-    },
-    {
       "id": "os_phys_21_1",
       "title": "College Physics 2e, 21.1 Resistors in Series and Parallel",
       "url": "https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel"
@@ -68,7 +63,7 @@
     },
     {
       "kind": "text",
-      "text": "The engineers then recorded a volunteer running on a treadmill for 20 minutes, using bare steel electrodes and amplifier 1. The height of the main peak in each heartbeat rose steadily, from 0.6 mV at the start to 0.9 mV at the end. One member of the team suggested that the heart's own signal had become stronger with exercise. Another pointed out that the volunteer had begun to sweat after a few minutes, and that sweat contains salt. The electrodes had not been moved, and the same amplifier settings had been used throughout the run."
+      "text": "The engineers then recorded a volunteer running on a treadmill for 20 minutes, using bare steel electrodes and amplifier 1. The height of the main peak in each heartbeat rose steadily, from 0.60 mV at the start to 0.88 mV at the end. A second pair of electrodes, with gel, was worn beside the first and connected to amplifier 2. Its peak went from 1.20 mV to 1.10 mV. One member of the team suggested that the heart's own signal had become stronger with exercise. Another pointed out that the volunteer had begun to sweat after a few minutes, and that sweat contains salt. The electrodes had not been moved, and the same amplifier settings had been used throughout the run."
     }
   ],
   "questions": [
@@ -95,7 +90,7 @@
       "id": "cp.p.dry_electrodes.q2",
       "topic": "circuits",
       "subtopic": "Input resistance of a meter",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Why does amplifier 2 report nearly the full signal even with bare steel electrodes?",
       "options": {
         "a": "It adds energy to the signal to replace what the contacts removed",
@@ -135,19 +130,19 @@
       "topic": "circuits",
       "subtopic": "Separating signal from contact",
       "needs_passage": true,
-      "prompt": "Which addition to the treadmill test would best show whether the heart's own signal had grown?",
+      "prompt": "Which description fits both recordings made during the run?",
       "options": {
-        "a": "Recording the same runner with amplifier 1 set to magnify its output twice as much",
-        "b": "Recording the same heartbeats with gel electrodes and amplifier 2 at the same time",
-        "c": "Recording the same runner again with steel electrodes and amplifier 1 on another day",
-        "d": "Recording a second runner with steel electrodes and amplifier 1 for the same time"
+        "a": "The heart's signal fell slightly, and the resistance of the steel contacts rose",
+        "b": "The heart's signal fell slightly, and the resistance of the steel contacts fell",
+        "c": "The heart's signal rose, and the resistance of the steel contacts fell",
+        "d": "The heart's signal rose, and the resistance of the steel contacts was unchanged"
       },
       "key": "b",
-      "hint": "The reading depends on the heart and on the contacts. Which setup makes the contacts stop mattering?",
-      "explanation": "With gel electrodes and amplifier 2, the contacts take almost none of the signal, so sweat can't change the reading much. If that recording stays flat while the steel one rises, the change came from the contacts; if both rise, the heart's signal grew. Running again with steel, or with another runner, would bring back the same mixture of sweat and heart. More magnification enlarges both parts alike.",
+      "hint": "Which of the two recordings is hardly affected by the contacts? Use it to see what the heart did.",
+      "explanation": "With gel and amplifier 2, the contacts take almost none of the signal, so that recording follows the heart: it fell from 1.20 to 1.10 mV. The steel recording rose from 0.60 to 0.88 mV, so the amplifier's share of the signal went from one half to 0.8. A larger share means that the contacts' resistance dropped, as it could when salty sweat wets the skin. The steel recording alone would wrongly suggest a stronger heart signal.",
       "sources": [
         "os_phys_21_4",
-        "os_bio_1_1"
+        "os_phys_21_1"
       ]
     }
   ]

@@ -169,38 +169,37 @@
       "topic": "electronic_structure",
       "subtopic": "Testing explanations against data",
       "needs_passage": true,
-      "prompt": "Which feature of Figure 1 shows that light from sodium leaking through the filter can't be the only effect of sodium?",
+      "prompt": "If light from sodium leaking through the filter were the only effect of sodium, what signal would the 2.0 mmol/L standard with sodium have given?",
       "options": {
-        "a": "The line in water is straight over the whole range of concentrations",
-        "b": "The line in water has a signal above zero when there is no lithium",
-        "c": "The line with sodium starts above the line in water at zero lithium",
-        "d": "The line with sodium rises more steeply than the line in water"
+        "a": "42 units",
+        "b": "46 units",
+        "c": "54 units",
+        "d": "58 units"
       },
-      "key": "d",
-      "hint": "Every standard in the second set holds the same amount of sodium. What would leaked light alone do to the line?",
-      "explanation": "The sodium is the same in every standard, so leaked light would add the same amount to each signal and shift the line up without changing its slope. The slope rises from 20 to 24 units per mmol/L, so each lithium atom added gives more light. That fits the second explanation. The gap of 4 units at zero lithium is just what leaked light would produce, so it can't rule that out.",
+      "key": "b",
+      "hint": "Where in the figure can you see the leaked light with no lithium present? Would it depend on how much lithium there is?",
+      "explanation": "With no lithium, sodium raises the signal from 2 to 6 units, so the leak could add at most 4 units. Every standard in the second set has the same sodium, so the leak would add the same 4 units at 2.0 mmol/L: 42 + 4 = 46. The measured value was 54 units, so sodium must do something else as well.",
       "sources": [
-        "os_chem_6_2"
+        "os_chem_6_1"
       ]
     },
     {
       "id": "cp.p.flame_lithium.q3",
       "topic": "electronic_structure",
-      "subtopic": "Electron structure and emission",
+      "subtopic": "Ionized and neutral atoms",
       "needs_passage": true,
-      "prompt": "In the second explanation, lithium present as Li⁺ adds nothing to the signal. Why does an atom that has become Li⁺ stop giving off light at 671 nm?",
+      "prompt": "Assume that each line's slope is proportional to the fraction of lithium that stays neutral. About what percentage of the lithium was ionized when sodium was present?",
       "options": {
-        "a": "It has lost one of its inner electrons, and the outer one can no longer change its level",
-        "b": "It has lost its only outer electron, and the inner ones need far more energy to be excited",
-        "c": "It has gained an electron, and its full outer shell can no longer take in any energy",
-        "d": "It has lost a proton, and its energy levels now match those of a different element"
+        "a": "4%",
+        "b": "16%",
+        "c": "20%",
+        "d": "24%"
       },
-      "key": "b",
-      "hint": "Write the electron configuration of Li and of Li⁺. Which electron makes the jump that gives this light?",
-      "explanation": "Lithium is 1s² 2s¹. The 671 nm light is given off when the outer electron, lifted by the heat, drops back to 2s. Li⁺ is 1s², with a filled shell held tightly by the nucleus, so its jumps involve much larger energies. Ionization removes the outermost electron, not an inner one, and it leaves the nucleus unchanged.",
+      "key": "a",
+      "hint": "Find the neutral fraction for lithium sprayed alone. Then scale it by the ratio of the two slopes.",
+      "explanation": "Sprayed alone, 20% of the lithium was ionized, so 80% was neutral. The slope is 20 units per mmol/L in water and 24 with sodium, 1.2 times as steep, so the neutral fraction was 0.80 × 1.2 = 0.96. That leaves 4% ionized. Only neutral atoms count because the 671 nm light comes from lithium's single outer electron, which Li⁺ has lost.",
       "sources": [
-        "os_chem_6_2",
-        "os_chem_6_5"
+        "os_chem_6_2"
       ]
     },
     {
@@ -210,12 +209,12 @@
       "needs_passage": false,
       "prompt": "What best explains why a larger fraction of potassium than of lithium is ionized in the flame?",
       "options": {
-        "a": "Potassium's outer electron is farther from the nucleus and better shielded, so it is easier to remove",
+        "a": "Potassium has more protons than lithium, so its outer electron is pushed away more strongly",
         "b": "Potassium has more outer electrons than lithium, so losing one of them takes less energy",
-        "c": "Potassium has more protons than lithium, so its outer electron is pushed away more strongly",
-        "d": "Potassium's outer electron is closer to the nucleus and less shielded, so it is easier to remove"
+        "c": "Potassium's outer electron is closer to the nucleus and less shielded, so it is easier to remove",
+        "d": "Potassium's outer electron is farther from the nucleus and better shielded, so it is easier to remove"
       },
-      "key": "a",
+      "key": "d",
       "hint": "Both metals are in the same group. What changes about the outer electron from the top of the group to the bottom?",
       "explanation": "Lithium and potassium each have one outer electron. Potassium's is in the fourth shell, farther out and behind more inner electrons, so the nucleus holds it less tightly. That matches its lower ionization energy, 4.3 eV against 5.4 eV, and the flame's heat can remove it more often. Protons attract electrons, and potassium's extra protons are largely offset by the shielding.",
       "sources": [
@@ -229,12 +228,12 @@
       "needs_passage": true,
       "prompt": "Which metal's measured light comes from the largest drop in energy by an electron?",
       "options": {
-        "a": "Lithium, because its first ionization energy is the highest",
-        "b": "Potassium, because its light has the longest wavelength",
-        "c": "Sodium, because its light has the shortest wavelength",
+        "a": "Potassium, because its light has the longest wavelength",
+        "b": "Sodium, because its light has the shortest wavelength",
+        "c": "Lithium, because its first ionization energy is the highest",
         "d": "Potassium, because the largest share of its atoms is ionized"
       },
-      "key": "c",
+      "key": "b",
       "hint": "How is the energy of a photon related to its wavelength? Then find the right column of the table.",
       "explanation": "The energy of the photon equals the drop in energy of the electron, and it is inversely proportional to the wavelength. Sodium's 589 nm is the shortest of the three, so its electron makes the largest drop. Ionization energy is the energy needed to remove the electron completely, which is a different gap from the one that produces this light.",
       "sources": [

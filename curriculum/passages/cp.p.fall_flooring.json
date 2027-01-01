@@ -54,13 +54,13 @@
           "9.0"
         ],
         [
-          "Firm foam under vinyl",
+          "Foam B under vinyl",
           "4.5",
           "4.4",
           "6.0"
         ],
         [
-          "Soft foam under vinyl",
+          "Foam A under vinyl",
           "6.0",
           "3.4",
           "4.5"
@@ -69,7 +69,7 @@
     },
     {
       "kind": "text",
-      "text": "The drops were then repeated from 20 cm and 80 cm. Peak forces for all three heights appear in Figure 1. Both foams were 3.5 cm thick before loading. Each point is the mean of ten drops, each onto a fresh sample, and the values within a set differed by less than 5%."
+      "text": "The drops were then repeated from 20 cm and 80 cm. Peak forces for all three heights appear in Figure 1. Foams A and B were different materials, and both were 3.5 cm thick before loading. Each point is the mean of ten drops, each onto a fresh sample, and the values within a set differed by less than 5%."
     },
     {
       "kind": "chart",
@@ -105,7 +105,7 @@
           ]
         },
         {
-          "name": "Firm foam",
+          "name": "Foam B",
           "points": [
             {
               "x": 20,
@@ -122,7 +122,7 @@
           ]
         },
         {
-          "name": "Soft foam",
+          "name": "Foam A",
           "points": [
             {
               "x": 20,
@@ -142,7 +142,7 @@
     },
     {
       "kind": "text",
-      "text": "An early report, written before the 80 cm drops were complete, ranked the soft foam as the most protective of the three floorings. The authors noted that the hip of a tall person may start a fall from about 80 cm, and that a fall can also begin from a bed or a chair. They had not tested how steadily people could walk on any of the samples."
+      "text": "An early report, written before the 80 cm drops were complete, ranked foam A as the most protective of the three floorings. The authors noted that the hip of a tall person may start a fall from about 80 cm, and that a fall can also begin from a bed or a chair. They had not tested how steadily people could walk on any of the samples."
     }
   ],
   "questions": [
@@ -187,21 +187,20 @@
     {
       "id": "cp.p.fall_flooring.q3",
       "topic": "work",
-      "subtopic": "Stopping force and distance",
+      "subtopic": "Work done while stopping",
       "needs_passage": true,
-      "prompt": "In the 45 cm drops, the average force that stopped the form was lower on soft foam than on vinyl. What best explains this?",
+      "prompt": "In the 45 cm drop onto foam A, what average upward force acted on the form between first contact and its lowest point?",
       "options": {
-        "a": "Nearly the same energy was removed over a longer stopping distance",
-        "b": "The form was moving more slowly when it first touched the soft foam",
-        "c": "Less work was needed because the soft foam gave back less energy",
-        "d": "The form had less momentum to lose because the soft foam moved with it"
+        "a": "200 N",
+        "b": "1,500 N",
+        "c": "1,700 N",
+        "d": "3,400 N"
       },
-      "key": "a",
-      "hint": "Compare the form's state at first contact on the two floorings. Then compare what happened between contact and the lowest point.",
-      "explanation": "The form fell the same 45 cm each time, so it arrived with the same speed, kinetic energy and momentum. Work equals force times distance, and the form traveled 6.0 cm while stopping on soft foam but only 3.0 cm on vinyl, so a smaller force did the job. The rebound comes after the form has stopped, so the energy given back doesn't set the stopping work.",
+      "key": "c",
+      "hint": "Gravity keeps doing work on the form while the foam is being squeezed. Over what total distance does it act?",
+      "explanation": "The form is at rest at the release point and at its lowest point, so the upward force must take out all the energy that gravity put in. Gravity acts over 45 + 6.0 = 51 cm, and 200 N × 0.51 m = 102 J. Removing this over 0.060 m takes 1,700 N. Using only the 45 cm above the floor gives 1,500 N. The 3,400 N in the table is the peak force, not the average.",
       "sources": [
-        "os_phys_7_2",
-        "os_phys_7_3"
+        "os_phys_7_2"
       ]
     },
     {
@@ -209,18 +208,17 @@
       "topic": "forces",
       "subtopic": "Impact force and stopping distance",
       "needs_passage": true,
-      "prompt": "Which event during the 80 cm drops best accounts for the peak force measured on soft foam?",
+      "prompt": "One of the foams could be made twice as thick, from the same material. Which choice should lower the peak force from 80 cm the most, and why?",
       "options": {
-        "a": "The form reached a greater speed above the soft foam than above the other two floorings",
-        "b": "The foam pushed back with a steady force, so the form took longer to come to rest than on vinyl",
-        "c": "The foam sprang back before the form arrived at its lowest point, so the form fell a second time",
-        "d": "The foam was fully flattened while the form was still moving, leaving little distance to stop in"
+        "a": "Foam A, because it was fully flattened before the form had stopped",
+        "b": "Foam B, because it was fully flattened before the form had stopped",
+        "c": "Foam A, because it was still far from flat when the form had stopped",
+        "d": "Foam B, because it sent the form back to a greater height"
       },
-      "key": "d",
-      "hint": "The foam is only 3.5 cm thick. What happens to the remaining motion once it can't be squeezed any more?",
-      "explanation": "From 45 to 80 cm the force on soft foam almost tripled, while on the other floorings it rose by about a third. A 3.5 cm layer that is fully squashed can't compress further, so the speed that is left must be lost over a very short distance, which takes a large force. Impact speed depends on height alone, so it was the same on all three, and a longer stop would lower the force.",
+      "key": "a",
+      "hint": "For each foam, look at how the peak force changes from 45 to 80 cm. Which one stops following the earlier trend?",
+      "explanation": "From 45 to 80 cm the peak force rose by about a third on vinyl and foam B but almost tripled on foam A, from 3.4 to 9.8 kN. That jump is what you would see if foam A had no thickness left and the form had to stop over very little further distance. Extra thickness would give it that distance. Foam B was still following its trend, so it had thickness to spare.",
       "sources": [
-        "os_phys_7_2",
         "os_phys_7_3"
       ]
     },
@@ -229,16 +227,16 @@
       "topic": "forces",
       "subtopic": "Judging evidence from tests",
       "needs_passage": true,
-      "prompt": "Which result most directly weakens the early report's ranking?",
+      "prompt": "Which statement about the ranking in the early report do the full results support?",
       "options": {
-        "a": "Rebound from 45 cm was lower on soft foam than on vinyl",
-        "b": "Peak force from 80 cm was greater on soft foam than on vinyl",
-        "c": "Peak force from 20 cm was smaller on soft foam than on firm foam",
-        "d": "Compression at 45 cm was greater on soft foam than on firm foam"
+        "a": "It holds at 45 and 80 cm, but foam A is the worst of the three at 20 cm",
+        "b": "It holds at all three heights, but foam A's lead is smallest at 80 cm",
+        "c": "It fails at all three heights, because foam B always gives a lower force",
+        "d": "It holds at 20 and 45 cm, but foam A is the worst of the three at 80 cm"
       },
-      "key": "b",
-      "hint": "Which finding shows the order of the three floorings changing?",
-      "explanation": "The report called soft foam the most protective. From 80 cm it gave 9.8 kN against 8.5 kN on bare vinyl, so at a height the authors consider realistic it was the worst of the three. The results from 20 and 45 cm all agree with the ranking: lower force, more compression and less rebound.",
+      "key": "d",
+      "hint": "Rank the three floorings at each release height in turn.",
+      "explanation": "The early report put foam A first. It gives the lowest force at 20 cm (2.3 kN) and at 45 cm (3.4 kN). At 80 cm it gives 9.8 kN, more than vinyl (8.5 kN) and foam B (5.8 kN). A ranking from lower drops couldn't be carried over to higher ones.",
       "sources": [
         "os_phys_4_3"
       ]

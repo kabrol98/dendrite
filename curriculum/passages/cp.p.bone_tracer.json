@@ -7,16 +7,6 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_bio_1_1",
-      "title": "Biology 2e, 1.1 The Science of Biology",
-      "url": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology"
-    },
-    {
-      "id": "os_chem_21_1",
-      "title": "Chemistry 2e, 21.1 Nuclear Structure and Stability",
-      "url": "https://openstax.org/books/chemistry-2e/pages/21-1-nuclear-structure-and-stability"
-    },
-    {
       "id": "os_chem_21_3",
       "title": "Chemistry 2e, 21.3 Radioactive Decay",
       "url": "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
@@ -30,7 +20,7 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Some radioactive tracers collect in bone, especially where new mineral is being laid down. The radiation from the bone then falls with time for two reasons. The nuclei decay, and the body slowly removes the tracer from the mineral and excretes it. Researchers wanted to know how much each process contributes, and whether a compound that slows the breakdown of bone would change the balance."
+      "text": "Some radioactive tracers collect in bone, especially where new mineral is being laid down. The radiation from the bone then falls with time for two reasons. The nuclei decay, and the body slowly removes the tracer from the mineral and excretes it. Researchers wanted to know how much each process contributes, and whether a compound given to slow the breakdown of bone would change the balance. They expected it to keep the tracer in the bone for longer."
     },
     {
       "kind": "text",
@@ -38,7 +28,7 @@
     },
     {
       "kind": "text",
-      "text": "The activity in bone was measured every four days by a detector outside the body. A sealed vial of the same tracer was kept beside the cages and measured at the same times. Figure 1 shows the results, with no correction for decay. The vial's activity is given as a percentage of its value on day 0."
+      "text": "The activity in bone was measured every four days by a detector outside the body. A sealed vial of the same tracer was kept beside the cages and measured at the same times. A second vial, in which the tracer was mixed with the compound, gave the same readings as the first. Figure 1 shows the results, with no correction for decay. The vial's activity is given as a percentage of its value on day 0."
     },
     {
       "kind": "chart",
@@ -86,15 +76,15 @@
             },
             {
               "x": 4,
-              "y": 25
-            },
-            {
-              "x": 8,
               "y": 16
             },
             {
+              "x": 8,
+              "y": 6.3
+            },
+            {
               "x": 12,
-              "y": 10
+              "y": 2.5
             }
           ]
         },
@@ -151,18 +141,19 @@
       "topic": "nucleus_of_the_atom",
       "subtopic": "Comparing with a decay standard",
       "needs_passage": true,
-      "prompt": "What do the results for the rats given the compound show about the tracer in their bones?",
+      "prompt": "What do the results show about the tracer in the bones of rats given the compound?",
       "options": {
-        "a": "Almost none of it decayed during the 12 days",
-        "b": "Almost none of it was removed by the body during the 12 days",
-        "c": "About half of it was removed by the body during the 12 days",
-        "d": "More of it entered the bone during the 12 days than in the other group"
+        "a": "The body removed it more slowly than in the rats given salt water",
+        "b": "The body removed it faster than in the rats given salt water",
+        "c": "The body removed almost none of it, and its loss matched the vial",
+        "d": "The body removed it at the same rate, but its nuclei decayed faster"
       },
       "key": "b",
-      "hint": "Compare the fraction left on day 12 in these rats with the fraction left in the vial.",
-      "explanation": "Their bone activity fell from 40% to 10%, a quarter of the starting value, and the vial also fell to a quarter. Decay alone explains the whole drop, so almost no tracer left the bone. It was decaying all along, as the vial was. Removal of half describes the other group. The values for day 0 were the same, and uptake had already stopped.",
+      "hint": "Compare what was left on day 12 in each group of rats, and then compare both with the vial.",
+      "explanation": "From 40%, the activity fell to 2.5% in rats given the compound and to 5% in rats given salt water. Decay is the same for both, so the larger drop means that the body removed more. This is the opposite of what the researchers had expected. Loss that matched the vial would have left 10%. The vial that held the compound decayed like the plain one, so the compound didn't speed up decay.",
       "sources": [
-        "os_phys_31_5"
+        "os_phys_31_5",
+        "os_chem_21_3"
       ]
     },
     {
@@ -187,21 +178,20 @@
     {
       "id": "cp.p.bone_tracer.q4",
       "topic": "nucleus_of_the_atom",
-      "subtopic": "Testing another explanation",
+      "subtopic": "Decay and removal together",
       "needs_passage": true,
-      "prompt": "A colleague suggests that the compound changes the results by altering how the tracer's nuclei decay. Which test would check this most directly?",
+      "prompt": "Suppose the same study used a tracer that the body handles in the same way but that has a physical half-life of 12 days. What activity would be left in the bones of the salt-water rats on day 12, as a percentage of the injected activity?",
       "options": {
-        "a": "Measure the tracer in the urine of both groups, and compare the totals at the end of the study",
-        "b": "Give the compound at twice the dose, and compare the activity in bone over time with the lower dose",
-        "c": "Mix the compound with the tracer in a vial, and compare its activity over time with a vial of tracer alone",
-        "d": "Give both groups twice the dose of tracer, and compare the activity in bone over time between them"
+        "a": "5%",
+        "b": "10%",
+        "c": "15%",
+        "d": "20%"
       },
-      "key": "c",
-      "hint": "Which setup contains the compound and the tracer, but no body that could remove anything?",
-      "explanation": "In a sealed vial nothing is excreted, so any difference between the two vials could come only from a change in decay. None is expected, because chemical surroundings leave the nucleus unchanged. In live rats, removal and decay act together, so changing either dose can't separate them. Urine measures removal, which tests the other explanation and not this one.",
+      "key": "b",
+      "hint": "Separate the fraction lost by decay from the fraction lost by removal. Only one of them changes.",
+      "explanation": "With the original tracer, the vial shows that decay leaves a quarter after 12 days, which would be 10%. The rats had 5%, so removal by the body leaves one half over the same time. With a 12-day half-life, decay also leaves one half. Together they leave a quarter of 40%, or 10%. Counting decay alone gives 20%.",
       "sources": [
-        "os_chem_21_1",
-        "os_bio_1_1"
+        "os_phys_31_5"
       ]
     }
   ]

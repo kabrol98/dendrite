@@ -118,23 +118,23 @@
             },
             {
               "x": 4,
-              "y": 3.0
+              "y": 4.0
             },
             {
               "x": 5,
-              "y": 2.6
+              "y": 5.2
             },
             {
               "x": 6,
-              "y": 3.1
+              "y": 3.0
             },
             {
               "x": 7,
-              "y": 2.0
+              "y": 1.7
             },
             {
               "x": 8,
-              "y": 1.2
+              "y": 1.1
             }
           ]
         }
@@ -142,7 +142,7 @@
     },
     {
       "kind": "text",
-      "text": "The team then recorded tremor in volunteers. In some, the frequency stayed within 0.2 Hz of 5 Hz throughout the day. In others, it wandered between 4 and 6 Hz as they became tired or changed posture. The engineers also pointed out that any band adds mass to the wrist, and that added mass alone might change how a forearm responds to a given force. They had not yet measured the size of this effect. Nor had they asked the volunteers to wear the band, so its comfort and its effect on real tasks such as writing were unknown."
+      "text": "The team then recorded tremor in volunteers. In some, the frequency stayed within 0.2 Hz of 5 Hz throughout the day. In others, it wandered between 4 and 6 Hz as they became tired or changed posture. The engineers also pointed out that any band adds mass to the wrist, and that added mass alone might change how a forearm responds to a given force. They therefore clamped the 50 g mass to the band without gel, so that it couldn't swing, and repeated the test at 5 Hz. The amplitude was 6.0 mm. They had not yet asked the volunteers to wear the band, so its comfort and its effect on real tasks such as writing were unknown."
     }
   ],
   "questions": [
@@ -191,14 +191,14 @@
       "needs_passage": true,
       "prompt": "For volunteers whose tremor wanders between 4 and 6 Hz, which choice keeps the largest amplitude in that range as small as possible, and why?",
       "options": {
-        "a": "The band with gel, because its highest value there is about 3 mm",
-        "b": "Either band, because both have their highest value at the same frequency",
-        "c": "No band, because its values at 4 and 6 Hz are below those of both bands",
-        "d": "The band without gel, because its value at 5 Hz is the lowest of all"
+        "a": "The band without gel, because its highest value there is 4.6 mm",
+        "b": "The band with gel, because its value at 6 Hz is the lowest of the three",
+        "c": "No band, because its values at 4 and 6 Hz are below those of the plain band",
+        "d": "The band with gel, because its values change least as the frequency changes"
       },
       "key": "a",
       "hint": "For each condition, find the worst value between 4 and 6 Hz.",
-      "explanation": "Between 4 and 6 Hz the worst values are 8.0 mm with no band, 4.6 mm with the plain band and 3.1 mm with the gel. The plain band wins at exactly 5 Hz, but this person won't stay there. With no band, the values at 4 and 6 Hz are lower than with the plain band, yet higher than with the gel.",
+      "explanation": "Between 4 and 6 Hz the worst values are 8.0 mm with no band, 4.6 mm with the plain band and 5.2 mm with the gel, so the plain band is the best choice by this measure. The gel does give the lowest value at 6 Hz, 3.0 mm, but these volunteers also pass through 5 Hz. With no band, the values at 4 and 6 Hz are low, but the one at 5 Hz is the highest of all.",
       "sources": [
         "os_phys_16_8"
       ]
@@ -206,18 +206,18 @@
     {
       "id": "cp.p.tremor_absorber.q4",
       "topic": "waves_basics",
-      "subtopic": "Choosing a control",
+      "subtopic": "Separating two effects",
       "needs_passage": true,
-      "prompt": "Which extra condition would best show that the benefit at 5 Hz comes from the swinging of the mass, and not from the weight added to the wrist?",
+      "prompt": "Of the drop in hand amplitude that the band without gel gives at 5 Hz, how much depends on the mass being free to swing?",
       "options": {
-        "a": "The same band with a mass of 100 g that is free to swing",
-        "b": "The same band tested with a motor force twice as large",
-        "c": "The same band with its mass clamped so that it can't swing",
-        "d": "The same band with its 50 g mass taken out completely"
+        "a": "1.0 mm",
+        "b": "2.0 mm",
+        "c": "5.0 mm",
+        "d": "7.0 mm"
       },
       "key": "c",
-      "hint": "A good control changes only the thing being tested. What has to stay the same here?",
-      "explanation": "Clamping the mass keeps the weight on the wrist unchanged and removes only the swinging, so any remaining difference between clamped and free must come from the swinging. Taking the mass out changes both the weight and the swinging at once. A heavier free mass changes the weight and the natural frequency.",
+      "hint": "The clamped band has the same weight as the free one. Which two measurements differ only in the swinging?",
+      "explanation": "The clamped and free bands add the same weight to the wrist, so the difference between them comes from the swinging: 6.0 − 1.0 = 5.0 mm. The full drop, from 8.0 to 1.0 mm, is 7.0 mm. The other 2.0 mm, from 8.0 to 6.0 mm, appears even when the mass can't swing.",
       "sources": [
         "os_bio_1_1"
       ]

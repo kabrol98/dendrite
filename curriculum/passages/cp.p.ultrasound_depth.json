@@ -34,7 +34,7 @@
     },
     {
       "kind": "text",
-      "text": "To measure the loss, technicians built a phantom, which is a block of gel with fine powder mixed in to imitate liver. Sound travels through it at 1,500 m/s at every frequency used. A probe on one face sent pulses into the block, and a small receiver inside the block was moved to different depths. A layer of watery gel filled any gap between the probe and the block. The sound level just inside the surface was called 0 dB, and deeper levels were compared with it. Figure 1 shows the results."
+      "text": "To measure the loss, technicians built a phantom, which is a block of silicone rubber with fine powder mixed in to imitate the loss in liver. Sound travels through it at 1,000 m/s at every frequency used. A probe on one face sent pulses into the block, and a small receiver inside the block was moved to different depths. A layer of watery gel filled any gap between the probe and the block. The sound level just inside the surface was called 0 dB, and deeper levels were compared with it. Figure 1 shows the results."
     },
     {
       "kind": "chart",
@@ -131,11 +131,11 @@
     },
     {
       "kind": "text",
-      "text": "The technicians repeated the measurement in a tank of pure water. There, the level changed by less than 0.3 dB over 8 cm at all three frequencies."
+      "text": "The technicians repeated the measurement in a tank of pure water. There, the level fell by 2 dB over 8 cm at all three frequencies, because the beam spread out slightly in the same way as in the block. Water itself takes up almost no energy over this distance."
     },
     {
       "kind": "text",
-      "text": "Fine nylon threads were then placed in a second block at known depths to test the images. Two threads could be told apart along the direction of the beam only if their separation was at least about one wavelength. In addition, the scanner could form a usable image of a thread only if the pulse had lost no more than 25 dB on its way from the surface to the thread. The loss on the return journey was already allowed for in this limit. The technicians used the two rules together to recommend a setting for each depth. They cautioned that real liver varies from person to person, and that fat or scar tissue may take up more energy than their gel did."
+      "text": "Fine nylon threads were then placed in a second block of the same rubber at known depths to test the images. Two threads could be told apart along the direction of the beam only if their separation was at least about one wavelength. In addition, the scanner could form a usable image of a thread only if the pulse had lost no more than 25 dB on its way from the surface to the thread. The loss on the return journey was already allowed for in this limit. The technicians used the two rules together to recommend a setting for each depth. They cautioned that real liver varies from person to person, and that fat or scar tissue may take up more energy than their phantom did."
     }
   ],
   "questions": [
@@ -163,16 +163,16 @@
       "topic": "sound",
       "subtopic": "Echo time and depth",
       "needs_passage": true,
-      "prompt": "The echo from a thread returns to the probe 80 µs after the pulse leaves it. How deep is the thread?",
+      "prompt": "The echo from a thread in the second block returns to the probe 80 µs after the pulse leaves it. How deep is the thread?",
       "options": {
-        "a": "3 cm",
+        "a": "4 cm",
         "b": "6 cm",
-        "c": "12 cm",
-        "d": "24 cm"
+        "c": "8 cm",
+        "d": "12 cm"
       },
-      "key": "b",
-      "hint": "What path has the sound covered by the time the echo arrives?",
-      "explanation": "In 80 µs, sound at 1,500 m/s covers 0.12 m, or 12 cm. That is the distance down and back, so the thread is 6 cm deep. The answer 12 cm forgets that the sound makes the trip twice.",
+      "key": "a",
+      "hint": "What path has the sound covered by the time the echo arrives? Check the speed for this material.",
+      "explanation": "In 80 µs, sound at 1,000 m/s covers 0.080 m, or 8 cm. That is the distance down and back, so the thread is 4 cm deep. The answer 6 cm uses about 1,500 m/s, the usual speed in soft tissue, which doesn't apply to this rubber.",
       "sources": [
         "os_phys_17_7"
       ]
@@ -184,14 +184,14 @@
       "needs_passage": true,
       "prompt": "For a target 6 cm deep, which tested frequency gives the finest detail in a usable image, and about how far apart must two threads be along the beam?",
       "options": {
-        "a": "5 MHz, 0.60 mm",
-        "b": "5 MHz, 0.30 mm",
-        "c": "2 MHz, 0.75 mm",
-        "d": "10 MHz, 0.15 mm"
+        "a": "5 MHz, 0.30 mm",
+        "b": "5 MHz, 0.20 mm",
+        "c": "2 MHz, 0.50 mm",
+        "d": "10 MHz, 0.10 mm"
       },
       "key": "b",
       "hint": "First rule out any frequency that loses too much by that depth. Then find the wavelength for the best one that is left.",
-      "explanation": "At 6 cm the losses are 6, 15 and 30 dB. The 10 MHz pulse exceeds the 25 dB limit, so 5 MHz is the highest usable frequency. Its wavelength is 1,500 m/s ÷ 5,000,000 Hz = 0.0003 m, or 0.30 mm. The 2 MHz pulse also gets there, but its wavelength of 0.75 mm shows less detail.",
+      "explanation": "At 6 cm the losses are 6, 15 and 30 dB. The 10 MHz pulse exceeds the 25 dB limit, so 5 MHz is the highest usable frequency. Its wavelength is 1,000 m/s ÷ 5,000,000 Hz = 0.0002 m, or 0.20 mm. The value 0.30 mm uses the speed of sound in soft tissue. The 2 MHz pulse also gets there, but its wavelength of 0.50 mm shows less detail.",
       "sources": [
         "os_phys_17_2",
         "os_phys_17_7"
@@ -200,21 +200,21 @@
     {
       "id": "cp.p.ultrasound_depth.q4",
       "topic": "sound",
-      "subtopic": "Purpose of a control measurement",
+      "subtopic": "Correcting for beam spreading",
       "needs_passage": true,
-      "prompt": "What does the measurement in pure water show about the results in Figure 1?",
+      "prompt": "Over 8 cm, the loss in decibels caused by the rubber and powder alone at 5 MHz is how many times that at 2 MHz?",
       "options": {
-        "a": "The loss is the same in any liquid, so the phantom behaves in the same way as water",
-        "b": "The loss comes mostly from reflection at the surface, not from the phantom's material",
-        "c": "The loss comes mostly from the phantom's material, not from the beam spreading out",
-        "d": "The loss is too small to measure, so the differences between frequencies are due to chance"
+        "a": "2.3 times",
+        "b": "2.5 times",
+        "c": "3.0 times",
+        "d": "3.3 times"
       },
       "key": "c",
-      "hint": "What stayed the same between the two measurements, and what was changed?",
-      "explanation": "The probe, receiver, distances and frequencies were the same, so any weakening caused by the beam spreading or by the equipment would appear in water too. It was under 0.3 dB, against as much as 40 dB in the phantom. The difference must come from the gel and powder. Reflection at the surface can't explain it, because the levels were compared with the level just inside the surface.",
+      "hint": "What does the water measurement tell you about losses that have nothing to do with the phantom's material?",
+      "explanation": "The level in water fell 2 dB over 8 cm at each frequency, which shows the part due to the spreading of the beam. Removing it leaves 20 − 2 = 18 dB at 5 MHz and 8 − 2 = 6 dB at 2 MHz, a ratio of 3.0. Without the correction, 20 ÷ 8 gives 2.5. Correcting only one of the two gives 2.3 or 3.3.",
       "sources": [
-        "os_bio_1_1",
-        "os_phys_17_7"
+        "os_phys_17_3",
+        "os_bio_1_1"
       ]
     },
     {
@@ -224,12 +224,12 @@
       "needs_passage": false,
       "prompt": "Why is a watery gel spread between an ultrasound probe and the skin?",
       "options": {
-        "a": "Air would reflect most of the sound, because its acoustic impedance is so different from that of skin",
-        "b": "The gel focuses the sound, so that it spreads out less once it is inside the skin",
-        "c": "Air would absorb most of the sound, because its molecules move more freely than those of skin",
-        "d": "The gel raises the frequency of the sound, so that it passes more easily into the skin"
+        "a": "The gel raises the frequency of the sound, so that it passes more easily into the skin",
+        "b": "Air would absorb most of the sound, because its molecules move more freely than those of skin",
+        "c": "Air would reflect most of the sound, because its acoustic impedance is so different from that of skin",
+        "d": "The gel focuses the sound, so that it spreads out less once it is inside the skin"
       },
-      "key": "a",
+      "key": "c",
       "hint": "What happens to a wave when it meets a boundary between two very different materials?",
       "explanation": "Sound is strongly reflected where the acoustic impedance changes sharply, and air and soft tissue differ enormously. A thin layer of air would send nearly all the sound back. The gel replaces the air with something close to tissue, so most of the sound crosses. The frequency is set by the probe and doesn't change at a boundary.",
       "sources": [

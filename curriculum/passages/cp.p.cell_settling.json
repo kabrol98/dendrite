@@ -145,16 +145,16 @@
       "topic": "fluids",
       "subtopic": "Buoyancy and settling speed",
       "needs_passage": true,
-      "prompt": "The measurements are repeated in a centrifuge that gives 200 times the pull of gravity. How would the lines in Figure 1 change?",
+      "prompt": "A centrifuge acts like 200 times normal gravity. What would be the steady velocity of Q cells in the 1.06 g/mL liquid?",
       "options": {
-        "a": "They would stay the same, because the viscosity is unchanged",
-        "b": "They would be steeper and cross zero at lower densities",
-        "c": "They would be steeper but cross zero at the same densities",
-        "d": "They would keep their slopes but cross zero at higher densities"
+        "a": "Zero, because the densities match",
+        "b": "280 µm/s toward the bottom",
+        "c": "160 µm/s toward the bottom",
+        "d": "160 µm/s toward the top"
       },
       "key": "c",
-      "hint": "Spinning increases the effective weight of the cell. What does it do to the effective weight of the liquid the cell pushes aside?",
-      "explanation": "Stronger effective gravity multiplies both the cell's weight and the buoyant force, so the net force and the steady velocity grow 200 times wherever the densities differ. Where the densities match, the two forces still cancel, so the velocity is zero at the same density as before. The viscosity limits the speed but doesn't stop it from rising with the force.",
+      "hint": "Read the velocity at normal gravity first, with its sign. How does the net force on the cell scale with gravity?",
+      "explanation": "At 1.06 g/mL, Q moves down at 0.8 µm/s under normal gravity. Stronger effective gravity raises the cell's weight and the buoyant force by the same factor, so the net force and the steady velocity grow 200 times, to 160 µm/s, in the same direction. It is P, not Q, that matches this liquid's density and stays still.",
       "sources": [
         "os_phys_11_7",
         "os_phys_12_6"
@@ -205,18 +205,18 @@
       "topic": "fluids",
       "subtopic": "What sets settling speed",
       "needs_passage": true,
-      "prompt": "In the 1.00 g/mL liquid, P and Q sink at almost the same speed even though Q is denser. What best explains this?",
+      "prompt": "Using Figure 1 and the relation for a small sphere, the square of a P cell's radius is about how many times that of a Q cell?",
       "options": {
-        "a": "P cells feel a smaller buoyant force per unit volume than Q cells",
-        "b": "P cells have a larger density difference from the liquid than Q cells",
-        "c": "P cells meet a less viscous liquid than Q cells",
-        "d": "P cells have a larger radius than Q cells"
+        "a": "0.60 times",
+        "b": "1.05 times",
+        "c": "1.75 times",
+        "d": "3.0 times"
       },
-      "key": "d",
-      "hint": "Use the relation in the passage. Q has the advantage in one factor, so which other factor must favor P?",
-      "explanation": "The densities are 1.06 for P and 1.10 for Q, so in this liquid the differences are 0.06 and 0.10 g/mL. That alone would make Q sink faster. The viscosity is the same for both, which leaves the square of the radius to make up for it: P must be larger. The buoyant force per unit volume depends only on the liquid, so it is the same for both.",
+      "key": "c",
+      "hint": "Divide each cell's velocity in one liquid by its density difference from that liquid.",
+      "explanation": "In the 1.00 g/mL liquid, the density differences are 0.06 for P and 0.10 for Q, read from where each line crosses zero. With equal viscosity, radius squared is proportional to velocity divided by density difference: 2.1 ÷ 0.06 = 35 for P and 2.0 ÷ 0.10 = 20 for Q. The ratio is 1.75. Comparing only the velocities gives 1.05, and comparing only the density differences gives 0.60.",
       "sources": [
-        "os_phys_11_7"
+        "os_phys_12_6"
       ]
     }
   ]
