@@ -151,7 +151,7 @@
       "topic": "psychological_disorders",
       "subtopic": "Dopamine in Parkinson's disease and schizophrenia",
       "needs_passage": true,
-      "prompt": "What is the lowest occupancy shown at which compound R clearly did better than the placebo at easing symptoms?",
+      "prompt": "What is the lowest occupancy shown at which the share with symptom relief was at least twice the placebo rate?",
       "options": {
         "a": "40%",
         "b": "50%",
@@ -179,7 +179,7 @@
       },
       "key": "d",
       "hint": "Turn the counts for compound S into percentages. Which two points on the figure lie on either side of its occupancy?",
-      "explanation": "With compound S, symptoms eased in 33 of 50 people, or 66%, and 19 of 50, or 38%, had movement effects. Compound R gave 65% to 66% and 31% to 45% between 80% and 90% occupancy, so the two are alike. A compound that partly activates a receptor can leave more signaling in place than a pure blocker does, but this one activates so weakly that no advantage showed.",
+      "explanation": "With compound S, symptoms eased in 33 of 50 people, or 66%, and 19 of 50, or 38%, had movement effects. Compound R gave 65% to 66% and 31% to 45% at 80% and 90% occupancy. S falls within those ranges, but separate groups cannot isolate the effect of partial activation.",
       "sources": [
         "os_psy_3_2"
       ]

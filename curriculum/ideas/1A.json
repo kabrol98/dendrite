@@ -31,7 +31,7 @@
       {
         "id": "peptide_bonds",
         "name": "Peptide bonds and water",
-        "mix_up": "Counts one peptide bond, and one water, for every amino acid"
+        "mix_up": "Counts one peptide bond per residue in a linear peptide"
       },
       {
         "id": "disulfide_bonds",
@@ -63,7 +63,7 @@
       {
         "id": "charge_on_gels",
         "name": "Charge and gel movement",
-        "mix_up": "Forgets to compare the buffer’s pH with the isoelectric point"
+        "mix_up": "Forgets to compare buffer pH with pI when predicting migration in a native gel"
       },
       {
         "id": "sds_gels",
@@ -80,7 +80,7 @@
       {
         "id": "equilibrium",
         "name": "Enzymes and equilibrium",
-        "mix_up": "Thinks an enzyme pushes a reaction toward its products"
+        "mix_up": "Thinks an enzyme shifts the equilibrium toward products"
       },
       {
         "id": "transition_state",

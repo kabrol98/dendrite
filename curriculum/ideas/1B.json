@@ -11,7 +11,7 @@
       {
         "id": "mismatch_repair",
         "name": "Mismatch repair",
-        "mix_up": "Thinks repair proteins can tell which base was the original one"
+        "mix_up": "Thinks a mismatch alone identifies the wrong base without any strand cues"
       },
       {
         "id": "excision_repair",
@@ -213,7 +213,7 @@
       {
         "id": "pcr",
         "name": "PCR and RT-PCR",
-        "mix_up": "Thinks PCR can work without cooling or with one primer"
+        "mix_up": "Thinks PCR still copies DNA exponentially without cooling or with one primer"
       },
       {
         "id": "fragment_sizes",
