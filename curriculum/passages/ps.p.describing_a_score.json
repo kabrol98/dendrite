@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.describing_a_score",
+  "section": "PS",
+  "title": "Describing a Score to Different Listeners",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_soc_4_3",
+      "title": "Introduction to Sociology 3e, 4.3 Social Constructions of Reality",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/4-3-social-constructions-of-reality"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Two hundred adults took a geography quiz of 20 questions, each alone in a room. Everyone was then told privately that they had answered 12 correctly, whatever their real result. This was explained to them at the end of the study. Next, each person spent five minutes talking about the quiz with a listener. Chance decided whether the listener was a stranger or a close friend who had come along. Chance also decided whether the participant was told that the listener would later see the score, or that nobody else would ever see it. There were 50 people in each of the four groups."
+    },
+    {
+      "kind": "text",
+      "text": "Recordings showed what score each person claimed and whether the person offered an excuse, such as a bad night’s sleep or unfair questions. Table 1 shows the results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "What participants told the listener after the quiz",
+      "columns": [
+        "Listener",
+        "Will see score?",
+        "Mean score claimed",
+        "Gave an excuse"
+      ],
+      "rows": [
+        [
+          "Stranger",
+          "No",
+          "14.6",
+          "18%"
+        ],
+        [
+          "Stranger",
+          "Yes",
+          "12.0",
+          "66%"
+        ],
+        [
+          "Friend",
+          "No",
+          "11.2",
+          "20%"
+        ],
+        [
+          "Friend",
+          "Yes",
+          "12.0",
+          "22%"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "After the conversation, participants wrote on an unsigned slip how many questions they thought they could answer correctly on a similar quiz. They dropped the slip into a closed box that stood in each group’s room. The mean was between 12.0 and 12.2 in every group."
+    },
+    {
+      "kind": "text",
+      "text": "In a second study, 120 other adults were about to take the same quiz, described as a good measure of general knowledge. All of them knew that they would talk to a stranger afterward. Half, chosen at random, were told that the stranger would see their score, and half that nobody would. Each person could first study a book of maps for up to 10 minutes. Those whose score would be seen studied for 3 minutes on average, and the others for 8 minutes. In the conversation, 70% of the first group, but only 15% of the second, mentioned how little they had prepared."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.describing_a_score.q1",
+      "topic": "self_presentation",
+      "subtopic": "Impression management",
+      "needs_passage": true,
+      "prompt": "According to Table 1, when was the mean score that participants claimed higher than the score they had been told?",
+      "options": {
+        "a": "With any stranger, whether or not it would be seen",
+        "b": "With any listener who would not see it",
+        "c": "Only with a stranger who would not see it",
+        "d": "Only with a friend who would not see it"
+      },
+      "key": "c",
+      "hint": "Everyone had been told 12. Compare each row with that number.",
+      "explanation": "Everyone had been told 12. Only the group with a stranger who wouldn’t see the score claimed more on average, at 14.6. When the listener would see it, the mean claim was 12.0 with strangers and with friends. Lack of checking wasn’t enough by itself: friends who wouldn’t see the score heard a lower figure, 11.2. So impression management here went with both the audience and the chance of being caught.",
+      "sources": [
+        "os_soc_4_3"
+      ]
+    },
+    {
+      "id": "ps.p.describing_a_score.q2",
+      "topic": "self_presentation",
+      "subtopic": "Changing tactics for an audience",
+      "needs_passage": true,
+      "prompt": "Taken together, what do the claimed scores and the excuses of people who spoke with strangers suggest?",
+      "options": {
+        "a": "When the score could not be checked, they relied on excuses more than on claims",
+        "b": "When the score could be checked, they explained it away instead of inflating it",
+        "c": "When the score could be checked, they inflated it and also explained it away",
+        "d": "When the score could be checked, they stopped trying to influence the stranger"
+      },
+      "key": "b",
+      "hint": "Compare both columns for the two rows with strangers.",
+      "explanation": "With no check, strangers heard an inflated score on average (14.6) and few excuses (18%). With a check, the mean claim matched the assigned score (12.0), but 66% gave an excuse. This suggests a shift in tactics. A listener who will see the score could catch an exaggeration, so offering a reason for the score may be safer. The means alone cannot tell us whether every person reported 12.",
+      "sources": [
+        "os_soc_4_3"
+      ]
+    },
+    {
+      "id": "ps.p.describing_a_score.q3",
+      "topic": "self_presentation",
+      "subtopic": "Self-presentation and self-belief",
+      "needs_passage": true,
+      "prompt": "What do the unsigned slips add to the interpretation of the first study?",
+      "options": {
+        "a": "They suggest that people gave honest answers whenever a stranger was listening",
+        "b": "They suggest that people became more confident after they had talked to a friend",
+        "c": "They suggest that people who inflated their scores had come to believe the claims",
+        "d": "They suggest that what people claimed was not what they believed about themselves"
+      },
+      "key": "d",
+      "hint": "Claims differed across the groups. Did the slips?",
+      "explanation": "The groups claimed from 11.2 to 14.6, but on the unsigned slips every group expected about 12. So the differences appeared only in front of a listener, which fits a performance for an audience better than a change in belief. If people had talked themselves into a higher score, the group that claimed 14.6 would probably have expected more on a similar quiz. The slips ask about another quiz, so they are an indirect sign of what people believed.",
+      "sources": [
+        "os_soc_4_3"
+      ]
+    },
+    {
+      "id": "ps.p.describing_a_score.q4",
+      "topic": "self_presentation",
+      "subtopic": "Self-handicapping",
+      "needs_passage": true,
+      "prompt": "Which explanation fits best with how long people studied and what they said in the second study?",
+      "options": {
+        "a": "A poor score that will be seen is less damaging if there is another reason for it",
+        "b": "A score that will be seen makes people work less, since others will share the blame",
+        "c": "A score that will be seen makes people so sure of success that they need less study",
+        "d": "A score that will be seen takes away the enjoyment of study, so people lose interest"
+      },
+      "key": "a",
+      "hint": "What did the people who studied less go on to tell the stranger?",
+      "explanation": "Those whose score would be seen studied for 3 minutes, not 8, and 70% then pointed out how little they had prepared. Creating an obstacle in advance, so that failure needn’t reflect on ability, is called self-handicapping. Confidence might also shorten study, but it gives less reason to offer an explanation for a score. Nobody shared responsibility for the score, so this isn’t social loafing, and losing interest wouldn’t explain why so many announced their lack of study.",
+      "sources": [
+        "os_soc_4_3"
+      ]
+    }
+  ]
+}
