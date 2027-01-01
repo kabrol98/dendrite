@@ -416,6 +416,100 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         for days in [16, 14, -1, nil] as [Int?] { plan(days); #expect(!model.moreNote.contains("every core card")) }
     }
 
+    /// Misses on one topic bring its new cards forward from the next day, and the note says so.
+    @Test func aTopicThatNeedsWorkComesFirstFromTheNextDay() throws {
+        let files = try [Self.file(typed: 200), Self.file("1D", typed: 200)]
+        let study = try study(CardLibrary(syllabus: #require(CardLibrary.bundledSyllabus()), cardFiles: files)), model = facts(study)
+        study.update { $0.examDay = clock.now.localDay.adding(days: 30).description }
+        func isEnzyme(_ id: String) -> Bool { id.hasPrefix("1A") }
+        var missed: Set<String> = []
+        let planned = try #require(model.plan.offer?.new)
+        while missed.count < 5 {
+            let card = try #require(model.card)
+            if isEnzyme(card.id) { missed.insert(card.id) }
+            try pass(model, right: !isEnzyme(card.id))
+        }
+        let left = try #require(model.plan.offer?.new)
+        #expect(left == Array(planned.filter { study.schedule?.isSeen($0) == false }.prefix(left.count)), "answers never change today's order")
+        #expect(!model.planNote.contains("need work"))
+        clock.advance(days: 1)
+        model.refresh()
+        #expect(model.planNote.hasSuffix("The most useful come first: topics that need work, mixed with some from every exam section. This number may rise as those topics improve."))
+        let new = try #require(model.plan.offer?.new)
+        #expect(new.count > 3 && new.enumerated().allSatisfy { ($0 % 2 == 0) == isEnzyme($1) })
+        #expect(facts(study).plan.offer?.new == new, "a relaunch gives the same order")
+    }
+
+    private func twoCategories(at name: String = "study") throws -> StudyModel {
+        let files = try [Self.file(typed: 200), Self.file("1D", typed: 200)]
+        return try study(CardLibrary(syllabus: #require(CardLibrary.bundledSyllabus()), cardFiles: files), at: name)
+    }
+    /// An exam mistake on one topic, as its editor saves it.
+    private func logMistake(_ study: StudyModel, _ topic: String, changing old: ExamMistake? = nil) throws {
+        let plan = ExamPlanModel(study: study)
+        if plan.exams.isEmpty { plan.add("Trial", on: clock.now.localDay) }
+        let exam = try #require(plan.exams.first)
+        var draft = MistakeDraft()
+        (draft.section, draft.topicID, draft.reason) = (.bioBiochem, topic, .didNotKnow)
+        #expect(plan.mistakes.save(draft, to: exam.id, on: exam, changing: old))
+    }
+    /// Which category the first new cards are from. Topics that need work come first and every other time.
+    private func firstNew(_ study: StudyModel) throws -> [String] { try #require(facts(study).plan.offer?.new).prefix(6).map { String($0.prefix(2)) } }
+
+    /// The list for the day is kept, so an older record that changes counts from the next day, also after a relaunch.
+    @Test func changingAnOlderRecordNeverMovesTodaysCards() throws {
+        let first = try twoCategories()
+        try logMistake(first, "glycolysis")
+        clock.advance(days: 2)
+        let study = try twoCategories(), exams = ExamPlanModel(study: study), model = Review(study, exams), planned = try #require(model.plan.offer?.new)
+        #expect(planned.prefix(6).map { String($0.prefix(2)) } == ["1D", "1A", "1D", "1A", "1D", "1A"])
+
+        let old = try #require(exams.mistakes.log.mistakes.first), exam = try #require(exams.exams.first)
+        var draft = MistakeDraft()
+        (draft.section, draft.topicID, draft.reason) = (.bioBiochem, "enzymes", .didNotKnow)
+        #expect(exams.mistakes.save(draft, to: exam.id, on: exam, changing: old))
+        model.refresh()
+        #expect(model.plan.offer?.new == planned)
+        // A lesson works the order out again, but not the list.
+        study.logLesson("Basket weaving")
+        model.refresh()
+        #expect(model.plan.offer?.new == planned)
+        #expect(try facts(twoCategories()).plan.offer?.new == planned, "after a relaunch")
+
+        clock.advance(days: 1)
+        #expect(try firstNew(twoCategories()) == ["1A", "1D", "1A", "1D", "1A", "1D"])
+    }
+
+    /// The list belongs to the data it was worked out from.
+    @Test func aBackupBringsItsOwnTopicsThatNeedWork() async throws {
+        let source = try twoCategories(at: "source"), targets = try ["one", "two"].map(twoCategories)
+        try logMistake(source, "glycolysis")
+        for target in targets { try logMistake(target, "enzymes") }
+        clock.advance(days: 2)
+        let work = folder.appending(path: "work")
+        func copy(_ study: StudyModel, _ name: String) async throws -> URL {
+            let backup = BackupModel(study: study, folder: work), saved = folder.appending(path: name)
+            await backup.prepare()
+            try FileManager.default.copyItem(at: try #require(backup.document).url, to: saved)
+            return saved
+        }
+        // One made before its review was opened today, so without a list for today, and one made after.
+        let before = try await copy(source, "before")
+        #expect(try firstNew(source).first == "1D")
+        let after = try await copy(source, "after")
+        for (saved, target) in zip([before, after], targets) {
+            let stale = facts(target)
+            #expect(stale.plan.offer?.new.first?.hasPrefix("1A") == true)
+            let restore = BackupModel(study: target, folder: work)
+            await restore.open(.success(saved))
+            restore.restore()
+            #expect(restore.notice == nil)
+            stale.refresh()
+            _ = stale.plan.offer
+            #expect(try firstNew(target) == ["1D", "1A", "1D", "1A", "1D", "1A"], "a screen from before the restore leaves nothing behind")
+        }
+    }
+
     /// Four days of about five minutes, not the 30 that the app starts out assuming.
     @Test func thePromiseFollowsWhatSheHasBeenDoing() throws {
         let study = try study(Self.library(typed: 400, rated: 400)), model = facts(study)
