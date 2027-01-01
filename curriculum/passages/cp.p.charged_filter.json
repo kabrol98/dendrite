@@ -171,7 +171,7 @@
       },
       "key": "c",
       "hint": "What fraction gets through one treated disk? What happens to that fraction at the next disk?",
-      "explanation": "One treated disk lets 32% through. Two let through about 10%, three about 3.3% and four about 1%. An untreated disk lets through 2%, so four are needed. The same air passes through each disk in turn, so the pressure drops add: 4 × 80 = 320 Pa. Dividing 32 by 2 gives 16, but each disk removes a share of what is left, not a fixed amount. Charge gives the same protection without making it harder to breathe.",
+      "explanation": "Each treated disk passes 32% of what reaches it. Two pass 0.32² ≈ 10%, three pass 0.32³ ≈ 3.3% and four pass 0.32⁴ ≈ 1.05%. Four is the first stack to pass at most 2%, the result for one untreated disk. At the same airflow the pressure drops add to 4 × 80 = 320 Pa, compared with 80 Pa for the untreated disk.",
       "sources": [
         "os_phys_12_4"
       ]
