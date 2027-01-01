@@ -1,6 +1,6 @@
 # 007: Question top-ups
 
-Adds questions to the [bank](003-question-bank.md) with the student's own ChatGPT plan, using the [generator](002-study-sessions.md). Tested only against the fake provider. No live request has been made.
+Adds questions to the [bank](003-question-bank.md) with the student's own ChatGPT plan, using the [generator](002-study-sessions.md). Besides the fake provider, one live run made 50 questions on 10 topics: every key was right, but 18 needed edits. A person should review new questions before a student relies on them.
 
 ## When it runs
 
