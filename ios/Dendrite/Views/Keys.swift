@@ -38,13 +38,20 @@ struct KeyGate {
     /// The same as for taps: what has only just appeared has not been read.
     static let settling = 0.6
     private var last: [String: Double] = [:]
+    /// When each was pressed, rather than repeated.
+    private var began: [String: Double] = [:]
 
     /// Notes every arrival, also those that don't count, so that a key held down never counts twice.
     /// `shown` is when what the key acts on appeared, or `nil` where that doesn't matter.
     mutating func accepts(_ key: String, at now: Double, shown: Double?, canRepeat: Bool = false) -> Bool {
         let before = last[key]
         last[key] = now
-        if !canRepeat, let before, now - before < Self.pause { return false }
+        if let before, now - before < Self.pause {
+            // Held since before this was shown, it would act on the next question too.
+            guard canRepeat, shown.map({ $0 < began[key] ?? now }) != false else { return false }
+        } else {
+            began[key] = now
+        }
         return shown.map { now - $0 >= Self.settling } ?? true
     }
 }
@@ -144,6 +151,7 @@ final class Keys {
             }
             isRefreshing = false
             guard !inFront.isEmpty else { return }
+            inFront.forEach { $0.takeArrows() }
             var seen = Set<String>()
             let new = (inFront.filter { !$0.isGeneral } + inFront.filter(\.isGeneral)).flatMap(\.actions).filter { seen.insert($0.id).inserted }
                 .map(Item.init)
@@ -306,6 +314,22 @@ final class KeyProbe: UIView {
         if window == nil { keys.left(self) } else { keys.appeared(self) }
     }
 
+    // iPadOS keeps the arrow keys from the menu, to move its focus. They come here when nothing else has the cursor.
+    private static let arrows = [KeyEquivalent.upArrow: UIKeyCommand.inputUpArrow, .downArrow: UIKeyCommand.inputDownArrow]
+    override var canBecomeFirstResponder: Bool { actions.contains { Self.arrows[$0.key] != nil } }
+    override var keyCommands: [UIKeyCommand]? {
+        actions.compactMap { action in
+            guard let input = Self.arrows[action.key] else { return nil }
+            let command = UIKeyCommand(title: action.title, action: #selector(pressed), input: input, propertyList: action.id)
+            command.wantsPriorityOverSystemBehavior = true
+            return command
+        }
+    }
+    @objc private func pressed(_ command: UIKeyCommand) { if let id = command.propertyList as? String { keys.press(id) } }
+    fileprivate func takeArrows() {
+        if canBecomeFirstResponder, !isFirstResponder, let window, !window.hasFirstResponder { becomeFirstResponder() }
+    }
+
     /// What is on top in the window, if this is part of it.
     fileprivate var front: UIViewController? {
         guard var top = window?.rootViewController else { return nil }
@@ -321,6 +345,7 @@ final class KeyProbe: UIView {
 }
 
 private extension UIView {
+    var hasFirstResponder: Bool { isFirstResponder || subviews.contains(where: \.hasFirstResponder) }
     /// The field or text that has the cursor.
     var typing: UIView? {
         if isFirstResponder { return self is any UITextInput ? self : nil }

@@ -18,6 +18,8 @@ import SwiftUI
     }()
     var exams: ExamPlanModel { plans.exams }
     lazy var practice = PracticeModel(study: study)
+    lazy var passages = PassageModel(practice: practice)
+    lazy var timed = TimedSectionModel(practice: practice)
     var plan: RecallPlan { plans.recall }
     lazy var drawings = DrawingChecker(study: study, service: account, network: network)
     lazy var review = RecallSession(.review, study: study, plan: plan, checker: drawings)
@@ -25,15 +27,20 @@ import SwiftUI
     lazy var topUps = TopUpModel(study: study, practice: practice, account: account)
     lazy var examLog = ExamLogPrompt(study: study, exams: exams)
     lazy var strengths = TopicStrengthModel(study: study, sessions: practice, exams: exams)
-    lazy var tour = TourModel(study: study) { [unowned self] in
-        // Answers that can't be read are still answers.
-        !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty
-    }
+    lazy var week = WeekModel(study: study, exams: exams, sessions: practice, recall: plan, guided: guided, session: session, gaps: gaps)
+    lazy var tour = TourModel(study: study) { [unowned self] in hasStudied }
+    lazy var whatsNew = WhatsNewModel(study: study, tour: tour) { hasStudied }
+    /// Answers that can't be read are still answers.
+    private var hasStudied: Bool { !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty }
     /// Restoring from the tour's first step.
     lazy var backup = BackupModel(study: study)
     /// Made again each time, since it holds a copy of the records.
     func share() -> ProgressShare { ProgressShare(study: study, sessions: practice, plan: plan, exams: exams) }
-    lazy var gaps = GapModel(study: study, practice: practice, strengths: strengths, guided: guided, service: account)
+    lazy var gaps: GapModel = {
+        let gaps = GapModel(study: study, practice: practice, strengths: strengths, guided: guided, service: account)
+        account.onAccessGone = { [weak gaps] in gaps?.endSharing() }
+        return gaps
+    }()
     let network: Connectivity
 
     private var chats: [String: TutorChat] = [:]
@@ -88,12 +95,15 @@ struct RootView: View {
     private var practice: PracticeModel { models.practice }
     private var topUps: TopUpModel { models.topUps }
     private var tour: TourModel { models.tour }
+    private var timed: TimedSectionModel { models.timed }
 
     private var isCompact: Bool { width == .compact || type.isAccessibilitySize }
 
     var body: some View {
         VStack(spacing: 0) {
-            if tour.isShowing {
+            if timed.screen == .running {
+                TimedSectionPage(model: timed).ignoresTapsAtFirst(timed.screen)
+            } else if tour.isShowing {
                 TourView(tour: tour, study: study, account: account, exams: exams, sessions: practice, backup: models.backup)
             } else {
                 if tour.isAside { TourBar(tour: tour) }
@@ -102,6 +112,13 @@ struct RootView: View {
         }
         // Opening a screen from the tour, or from a sheet over it, makes way for that screen.
         .onChange(of: navigation.moves) { tour.stepAside() }
+        // A section that ran out while the app was closed shows its results right away.
+        .onChange(of: timed.screen) { _, screen in
+            models.passages.appeared()
+            if screen == .results, navigation.screen != .timed { navigation.openTimed() }
+            // None started while it was open.
+            if screen == .results { topUps.run() }
+        }
         // When only a bar is left of the keyboard, its frame changes but it never hides.
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { isKeyboardUp = Self.isOnScreenKeyboard($0) }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in isKeyboardUp = false }
@@ -111,12 +128,15 @@ struct RootView: View {
         .preferredColorScheme(.light)
         .environment(navigation)
         .environment(models.network)
+        .environment(models.whatsNew)
         .sheet(item: $navigation.sheet) { sheet in
             Group {
                 switch sheet {
                 case .log: LogLessonSheet(study: study)
-                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, share: models.share)
+                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, news: WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: practice, navigation: navigation), share: models.share)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
+                case .whatsNew: WhatsNewSheet(list: WhatsNewList(items: models.whatsNew.unseen, model: models.whatsNew, sessions: practice, navigation: navigation))
+                case .shortcuts: ShortcutList()
                 case .share: ShareProgressSheet(model: models.share())
                 case .addExams: ExamPlanSheet(plan: exams, navigation: navigation, path: [.add])
                 case .examLog(let id): ExamPlanSheet(plan: exams, navigation: navigation, path: [.mistakes(id)])
@@ -131,8 +151,9 @@ struct RootView: View {
             Text("Nothing changed. Check that the iPad has free storage, then try again.")
         }
         .task {
-            // Made before anything is sent, so a limit the tutor meets is noted.
-            _ = topUps
+            // Made before anything is sent, so a limit the tutor meets is noted, and before the account is read, so that what she agreed
+            // to share ends if it is gone.
+            _ = (topUps, models.gaps)
             models.catalog.prepareSearch()
             models.network.start()
             async let content: Void = models.gaps.load()
@@ -156,12 +177,15 @@ struct RootView: View {
         // Session time stops under Profile and the other sheets.
         .onChange(of: navigation.sheet != nil) { _, isCovered in practice.isCovered = isCovered }
         .onChange(of: scenePhase) { _, phase in
-            guard phase == .active else { practice.pause(); return }
+            guard phase == .active else { practice.pause(); timed.pause(); return }
+            timed.tick()
             practice.refresh()
             exams.refresh()
             refreshCards()
             topUps.run()
             Task { await account.returnedToForeground() }
+            // A restore that could not read everything yet.
+            Task { await models.gaps.load() }
         }
     }
 
@@ -171,6 +195,8 @@ struct RootView: View {
             screen.frame(maxWidth: .infinity, maxHeight: .infinity)
                 // The button that led here is gone, and something else is in its place.
                 .ignoresTapsAtFirst(navigation.destination).ignoresTapsAtFirst(navigation.screen)
+                // Closing the card on what is new moves the page up.
+                .ignoresTapsAtFirst(models.whatsNew.isOffered)
             // Above the keyboard it would cover what is being typed.
             if isCompact, !isKeyboardUp { tabs.padding(.vertical, 6).frame(maxWidth: .infinity).background(Color.paper).overlay(alignment: .top) { Color.line.frame(height: 1) } }
         }
@@ -185,14 +211,16 @@ struct RootView: View {
         let isBusy = switch navigation.screen {
         case .review, .session, .guidedLesson, .gap, .gapCheck: true
         case .practice: practice.screen == .question
+        case .passage: models.passages.screen == .question
         default: false
         }
-        return tabs + (isBusy ? [] : [KeyAction(title: "Search topics", key: "f", modifiers: .command) { navigation.openSearch() }])
+        return tabs + [KeyAction(title: "All shortcuts", key: "/", modifiers: .command) { navigation.sheet = .shortcuts }] + (isBusy ? [] : [KeyAction(title: "Search topics", key: "f", modifiers: .command) { navigation.openSearch() }])
     }
 
     private func refreshCards() {
         models.review.refresh()
         models.session.refresh()
+        Task { await models.week.update() }
     }
 
     /// Not the shortcut bar of a hardware keyboard, nor another app's keyboard. One that is leaving keeps its height, but below the screen.
@@ -254,8 +282,11 @@ struct RootView: View {
     @ViewBuilder private var screen: some View {
         switch navigation.screen {
         case nil: firstPage
-        case .practice: PracticeView(model: practice, topUps: topUps)
+        case .practice: PracticeView(model: practice, topUps: topUps, passages: models.passages, timed: timed)
+        case .passage: PassageView(model: models.passages)
+        case .timed: TimedSectionView(model: timed)
         case .connections: TopicsScreen(study: study)
+        case .week: WeekPage(week: models.week, plan: models.plan, review: models.review)
         case .subject(let subject): SubjectPage(catalog: models.catalog, subject: subject)
         case .topic(let id, let exercise):
             TopicPage(study: study, plan: models.plan, session: models.session, practice: practice, catalog: models.catalog, guided: models.guided, topicID: id, exercise: exercise).id(navigation.screen)
@@ -277,7 +308,7 @@ struct RootView: View {
     @ViewBuilder private var firstPage: some View {
         switch navigation.destination {
         case .today:
-            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog, gaps: models.gaps)
+            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog, week: models.week, gaps: models.gaps, passages: models.passages)
         case .tutor: TutorHome(catalog: models.catalog, guided: models.guided, lessons: models.lessons)
         case .recall: RecallHome(study: study, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog)
         case .progress: ProgressScreen(study: study, plan: models.plan, sessions: practice, strengths: models.strengths, gaps: models.gaps, guided: models.guided)

@@ -133,6 +133,44 @@ import UIKit
         #expect(s.generated.count == 5 && s.generated.allSatisfy { $0.topicID == "citric_acid_cycle" })
     }
 
+    /// Its questions must not leave the iPad before she has answered them.
+    @Test func nothingIsSentWhileATimedSectionIsOpen() async throws {
+        let s = try await launch(), held = try #require(s.transcription.last)
+        try use(s)
+        var timed = PassageSession(id: "t", kind: .timed, section: "BB", limitMilliseconds: 60_000, started: clock.now)
+        try s.study.store.startPassages(timed, reserving: timed.reserve([], questionIDs: [held.id]))
+        s.practice.reload()
+        let before = harness.provider.requests.count
+        s.topUps.setOn(true)
+        await s.topUps.task?.value
+        await run(s)
+        #expect(harness.provider.requests.count == before && s.batches == 0)
+        timed.ended = clock.now
+        try s.study.store.savePassages(timed, use: nil, hiding: nil)
+        s.practice.reload()
+        await run(s)
+        #expect(harness.provider.requests.count > before && s.added > 0)
+    }
+
+    /// One that is under way when a section opens stops before its next request.
+    @Test func aBatchStopsWhenATimedSectionOpens() async throws {
+        let s = try await launch(), held = try #require(s.transcription.last)
+        try use(s)
+        let timed = PassageSession(id: "t", kind: .timed, section: "BB", limitMilliseconds: 60_000, started: clock.now)
+        harness.provider.respond = { request in
+            if request.url!.path().hasSuffix("/responses") {
+                try? s.study.store.startPassages(timed, reserving: timed.reserve([], questionIDs: [held.id]))
+                s.practice.reload()
+            }
+            return nil
+        }
+        s.topUps.setOn(true)
+        await s.topUps.task?.value
+        #expect(s.practice.isInTimedSection && sent == 1 && s.added == 0)
+        await #expect(throws: Failure(.app, .busy)) { try await s.account.reply(to: ChatPrompt(instructions: "", turns: [.init(isStudent: true, text: "Why?")], jpeg: nil)) { _ in } }
+        #expect(sent == 1)
+    }
+
     @Test func signingInWithoutPlanUseSendsNothing() async throws {
         harness.browser.action = .decide(.withoutPlan)
         let s = try await launch()

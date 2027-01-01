@@ -146,9 +146,10 @@ public struct CardSchedule: Sendable {
             firstAnswers.insert(answers.count)
             if let card = cards.card(answer.cardID), card.isCore { introductions.append((card.id, card.isStructure, answer.moment)) }
         }
-        if !isNew && isAfterSeeing(answer) || tracker.take(answer.review) { extraPractice.insert(answers.count) }
+        let isAfterSeeing = isAfterSeeing(answer)
+        if !isNew && isAfterSeeing || tracker.take(answer.review) { extraPractice.insert(answers.count) }
         answers.append(answer)
-        guard case .typed(_, isRight: true) = answer.response else { return isNew }
+        guard !isAfterSeeing, case .typed(_, isRight: true) = answer.response else { return isNew }
         return namedRight.insert(answer.cardID).inserted || isNew
     }
 
@@ -176,8 +177,8 @@ public struct CardSchedule: Sendable {
         return joined + a + b
     }
 
-    /// A right answer to a card she had just gone over. It proves nothing, so the card's review stays as it was. The first answer
-    /// always counts, or the card would never come back.
+    /// A right answer to a card she had just gone over. It proves nothing, so it earns nothing here and the card's review stays as it
+    /// was. Only a first answer starts the reviews all the same, or the card would never come back.
     private func isAfterSeeing(_ answer: FactReview) -> Bool {
         answer.review.outcome == .success && isHeld(answer.cardID, at: answer.moment)
     }
@@ -205,7 +206,7 @@ public struct CardSchedule: Sendable {
     public func isScheduled(_ card: RecallCard) -> Bool { scheduledIDs.contains(card.id) }
     /// She went over it today with its answer in view, so it waits until tomorrow. Its due date stays.
     public func isHeld(_ cardID: String, at now: StudyMoment) -> Bool {
-        discussed.last(cardID, upTo: now).map { !TopicStrengths.isLaterDay(now, than: $0) } ?? false
+        discussed.holds(cardID, at: now)
     }
     /// Started, and no longer core. It keeps coming up, but doesn't count as a core card.
     public func isKept(_ card: FactCard) -> Bool { card.wasCore && !card.isCore && seen.contains(card.id) }
@@ -292,7 +293,7 @@ public struct CardSchedule: Sendable {
 
     /// Whether the last answers were right, without extra practice, which says little about the reviews.
     func recentOutcomes(_ count: Int) -> [Bool] {
-        answers.indices.reversed().lazy.filter { !extraPractice.contains($0) }.prefix(count).map { answers[$0].response.outcome == .success }
+        answers.indices.reversed().lazy.filter { !extraPractice.contains($0) && !isAfterSeeing(answers[$0]) }.prefix(count).map { answers[$0].response.outcome == .success }
     }
 
     /// Cards still to come from the plan, in order, whether or not their names are known yet.
@@ -395,9 +396,7 @@ public struct CardSchedule: Sendable {
     public func answeredRight(where counts: (StudyMoment) -> Bool) -> Set<String> {
         var (last, right) = ([String: StudyMoment](), Set<String>())
         for answer in answers {
-            let isFresh = [last[answer.cardID], discussed.last(answer.cardID, upTo: answer.moment)].allSatisfy { seen in
-                seen.map { TopicStrengths.isLaterDay(answer.moment, than: $0) } ?? true
-            }
+            let isFresh = last[answer.cardID].map { TopicStrengths.isLaterDay(answer.moment, than: $0) } ?? true && !isAfterSeeing(answer)
             last[answer.cardID] = answer.moment
             if isFresh, case .typed(_, isRight: true) = answer.response, counts(answer.moment) { right.insert(answer.cardID) }
         }
@@ -413,10 +412,11 @@ public struct CardSchedule: Sendable {
     /// Whether an answer now would be the first of its day, as `answeredRight` needs.
     public func isFresh(_ cardID: String, at now: StudyMoment) -> Bool { lastReviewed(cardID).map { TopicStrengths.isLaterDay(now, than: $0) } ?? true }
 
-    /// Hidden cards are left out. Ratings are never mixed into the typed answers.
+    /// Hidden cards are left out. Ratings are never mixed into the typed answers. A right answer just after she went over a card leaves
+    /// what she did before in place.
     public var results: Results {
         var latest: [String: FactReview.Response] = [:]
-        for answer in answers where !has(.flagged, answer.cardID) && card(answer.cardID) != nil { latest[answer.cardID] = answer.response }
+        for answer in answers where !has(.flagged, answer.cardID) && card(answer.cardID) != nil && !isAfterSeeing(answer) { latest[answer.cardID] = answer.response }
         var results = Results()
         for response in latest.values {
             switch response {

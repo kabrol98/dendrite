@@ -52,9 +52,9 @@ enum EraseWarning {
     static let contents: [(name: String, tables: Set<String>)] = [
         ("lessons and topics", ["topics", "edges"]),
         ("answers and drawings", ["study_events", "attempts", "review_cards"]),
-        ("study sessions and added questions", ["bank_sessions", "bank_uses", "bank_questions"]),
+        ("study sessions, passages, timed sections and added questions", ["bank_sessions", "bank_uses", "bank_questions", "passage_sessions", "passage_uses", "passage_marks"]),
         ("fact card reviews", ["fact_reviews"]),
-        ("anything you hid or skipped", ["bank_flags", "fact_marks"]),
+        ("anything you hid or skipped", ["bank_flags", "passage_flags", "fact_marks"]),
         ("logged exam mistakes", ["mistake_exams", "mistake_entries"]),
         ("conversations", ["messages"]),
         // The exam plan and its goals are a setting too.
@@ -72,6 +72,8 @@ struct ProfileSheet: View {
     /// Missing where Profile opens over a question, so the tour can't interrupt it.
     let tour: TourModel?
     /// Missing there too.
+    let news: WhatsNewList?
+    /// Missing there too.
     let share: (() -> ProgressShare)?
     @Environment(\.dismiss) private var dismiss
     @State private var examDate: Date
@@ -81,11 +83,12 @@ struct ProfileSheet: View {
     @State private var logCopies = 0
     @State private var showsCopied = false
 
-    init(study: StudyModel, account: AppModel, topUps: TopUpModel, tour: TourModel? = nil, share: (() -> ProgressShare)? = nil) {
+    init(study: StudyModel, account: AppModel, topUps: TopUpModel, tour: TourModel? = nil, news: WhatsNewList? = nil, share: (() -> ProgressShare)? = nil) {
         self.study = study
         self.account = account
         self.topUps = topUps
         self.tour = tour
+        self.news = news
         self.share = share
         _examDate = State(initialValue: study.preferences.examDate)
     }
@@ -110,6 +113,7 @@ struct ProfileSheet: View {
                             dismiss()
                         }
                     }
+                    if let news { NavigationLink("What’s new") { news } }
                     if let share { NavigationLink("Share your progress") { ShareProgressView(model: share()) } }
                     NavigationLink("Back up and restore") { BackupView(study: study) }
                     copyLog

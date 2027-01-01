@@ -16,6 +16,9 @@ struct Credentials: Codable, Equatable, Sendable {
     var scopes: Set<String>
     var expiresAt: Date
     var savedAt: Date
+    /// Made at each sign-in and kept when access is renewed, so that what she agreed to share can be tied to it. Never sent, shown or
+    /// logged. `nil` for a sign-in from before there was one.
+    var signInID: String?
     var hasPlan: Bool { scopes.contains(ProviderConfig.planScope) }
 }
 
@@ -31,6 +34,8 @@ actor TokenVault {
     /// The replacement refresh token could not be saved. Holding it here matters: the old one no longer works.
     private var needsSave = false
     private var refreshing: Task<Credentials, any Error>?
+    /// From the start of `disconnect` to its end. Nothing may get or renew a token meanwhile, or access could come back.
+    private var isDisconnecting = false
 
     init(store: any SecretStore, oauth: OAuthClient, revokeRetryDelay: Duration = .seconds(1), now: @escaping @Sendable () -> Date = { .now }) {
         self.store = store
@@ -96,6 +101,7 @@ actor TokenVault {
 
     /// Returns a usable access token, refreshing near expiry or when `rejected` is still the current token.
     func accessToken(rejected: String? = nil) async throws -> String {
+        guard !isDisconnecting else { throw Failure(.refresh, .notSignedIn) }
         if let refreshing { return try await usable(Self.result(of: refreshing)) }
         if needsSave, let cached {
             try save(cached, as: .credentials)
@@ -133,6 +139,8 @@ actor TokenVault {
     }
 
     private func usable(_ credentials: Credentials) throws -> String {
+        // Disconnecting may have begun, or ended, during the wait.
+        guard !isDisconnecting, cached != nil else { throw Failure(.refresh, .notSignedIn) }
         guard credentials.hasPlan else { throw Failure(.scopes, .noPlanAccess) }
         return credentials.accessToken
     }
@@ -167,6 +175,9 @@ actor TokenVault {
 
     /// Ends the renewable session if possible, then always clears local tokens.
     func disconnect() async throws -> Revocation {
+        isDisconnecting = true
+        defer { isDisconnecting = false }
+        // One that had already started may have replaced the token to revoke.
         _ = try? await refreshing?.value
         var result = Revocation.nothingToRevoke
         // An unreadable item is still deleted below.

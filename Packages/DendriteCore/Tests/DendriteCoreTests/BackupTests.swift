@@ -32,6 +32,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         try fillBank(store)
         try fillFacts(store)
         try fillMistakes(store)
+        try fillPassages(store)
     }
 
     /// Everything a student could notice changing.
@@ -62,7 +63,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         do {
             let backup = try read()
             #expect(backup.summary == StudySummary(
-                lessons: 0, answers: 5, drawings: 1, ratings: 1, messages: 3, mistakes: 2, latestActivity: noon(7, 5)))
+                lessons: 0, answers: 7, drawings: 1, ratings: 1, messages: 3, mistakes: 2, latestActivity: noon(7, 5)))
             try clean.replaceEverything(with: backup)
         }
         #expect(try clean.snapshot() == live.snapshot() && clean.setting("ink.draw") == ink)
@@ -70,6 +71,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         #expect(try clean.bank() == live.bank() && clean.bank().flags.count == 1 && clean.bank().uses.count == 3)
         #expect(try clean.facts() == live.facts() && clean.facts().reviews.count == 3)
         #expect(try clean.mistakeLog() == live.mistakeLog() && clean.mistakeLog().mistakes.count == 2)
+        #expect(try clean.passages() == live.passages() && clean.passages().uses.count == 5)
         try clean.append([exposure("next", "translation", noon(6))])
         #expect(try clean.snapshot().observations.last?.id == "next")
         try expectNothingLeftBehind()
@@ -80,7 +82,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         try fill(live)
         try live.replaceEverything(with: read())
         #expect(try live.snapshot() == StudySnapshot() && live.setting("draft") == nil && live.messages(in: "c").isEmpty)
-        #expect(try live.bank() == BankSnapshot() && live.mistakeLog() == MistakeLog())
+        #expect(try live.bank() == BankSnapshot() && live.mistakeLog() == MistakeLog() && live.passages() == PassageRecord())
         #expect(try Data(contentsOf: URL(filePath: folder.path)).range(of: Data("PRIVATE-TEXT".utf8)) == nil)
     }
 
@@ -106,7 +108,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         #expect(try backup.store.setting("draft") != nil)
     }
 
-    @Test(arguments: [Schema.v1, Schema.v2, Schema.v3, Schema.v4]) func anOlderBackupIsMigrated(_ version: String) throws {
+    @Test(arguments: [Schema.v1, Schema.v2, Schema.v3, Schema.v4, Schema.v5, Schema.v6, Schema.v9, Schema.v10]) func anOlderBackupIsMigrated(_ version: String) throws {
         let old = try DatabaseQueue(path: file.path(percentEncoded: false))
         try Schema.migrator.migrate(old, upTo: version)
         try old.close()
@@ -121,14 +123,31 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
             """)
         let bytes = try Data(contentsOf: file)
         try fill(live)
+        try live.saveSetting("week.plan", Data("this iPad's".utf8))
         try live.replaceEverything(with: read())
+        #expect(try live.setting("week.plan") == nil, "it had no week either")
         #expect(try live.snapshot().observations == [attempt("old", wrong, noon(1))] && live.messages(in: "c").isEmpty)
         #expect(try live.bank() == BankSnapshot(), "it had no bank, so the restored iPad starts one afresh")
         #expect(try live.facts() == FactRecord())
         #expect(try live.mistakeLog() == MistakeLog())
+        #expect(try live.passages() == PassageRecord())
+        try fillPassages(live)
         try fillBank(live)
         try fillFacts(live)
         #expect(try Data(contentsOf: file) == bytes, "the chosen file is not migrated in place")
+    }
+
+    /// From the version with passages and timed sections, which Your week joined without a migration.
+    @Test func aBackupWithPassagesBringsItsOwnWeek() throws {
+        let old = try SQLiteStudyStore(path: folder.directory.appending(path: "old.sqlite").path(percentEncoded: false))
+        try fill(old)
+        try old.saveSetting("week.plan", Data("the backup's".utf8))
+        try old.writeBackup(to: file)
+        let backup = try read(), versions = try backup.store.database.read { try Schema.migrator.appliedIdentifiers($0) }
+        #expect(versions.isSuperset(of: [Schema.v9, Schema.v10]))
+        try live.saveSetting("week.plan", Data("this iPad's".utf8))
+        try live.replaceEverything(with: backup)
+        #expect(try live.setting("week.plan") == Data("the backup's".utf8) && live.passages() == old.passages() && live.bank() == old.bank())
     }
 
     @Test func aNewerBackupIsRefused() throws {
@@ -250,6 +269,45 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         #expect(try read().summary.unreadable == count)
         try live.replaceEverything(with: read())
         #expect(try contents(live) == damaged && live.mistakeLog() == log, "nothing is dropped")
+    }
+
+    @Test(arguments: [
+        ("UPDATE passage_sessions SET kind = 'invented' WHERE id = 'p1'", 1),
+        ("UPDATE passage_sessions SET limit_ms = 'long' WHERE id = 'p1'", 1),
+        ("UPDATE passage_sessions SET ended_day = NULL WHERE id = 'p1'", 1),
+        ("UPDATE passage_uses SET option_id = 'e' WHERE question_id = 'bb.p.sums.q1' AND session_id = 'p1'", 1),
+        ("UPDATE passage_uses SET used_ms = 'soon'", 5),
+        ("UPDATE passage_flags SET flagged_day = 'today'", 0),
+    ]) func anUnreadablePassageRowIsKeptCountedAndStaysUsed(_ sql: String, _ count: Int) throws {
+        try fill(live)
+        try live.database.write { try $0.execute(sql: sql) }
+        let (damaged, record) = (try contents(live), try live.passages())
+        #expect(record.unreadable == count && record.usedPassageIDs == ["bb.p.sums"] && record.flags.keys.sorted() == ["bb.p.sums.q3"])
+        try live.writeBackup(to: file)
+        #expect(try read().summary.unreadable == count)
+        try live.replaceEverything(with: read())
+        #expect(try contents(live) == damaged && live.passages() == record, "nothing is dropped")
+    }
+
+    /// Whichever migrations other work has already applied, the passage tables are added and nothing is lost.
+    @Test(arguments: [["v7-a"], ["v10-b"], ["v7-a", "v10-b"], []]) func passagesCanBeAddedBeforeOrAfterOtherWork(_ others: [String]) throws {
+        func migrator(_ includesPassages: Bool) -> DatabaseMigrator {
+            var migrator = DatabaseMigrator()
+            migrator.registerMigration(Schema.v6, migrate: Schema.createMistakes)
+            if others.contains("v7-a") { migrator.registerMigration("v7-a") { try $0.execute(sql: "CREATE TABLE a (id TEXT); INSERT INTO a VALUES ('kept')") } }
+            if includesPassages { migrator.registerMigration(Schema.v9, migrate: Schema.createPassages) }
+            if others.contains("v10-b") { migrator.registerMigration("v10-b") { try $0.execute(sql: "CREATE TABLE b (id TEXT); INSERT INTO b VALUES ('kept')") } }
+            return migrator
+        }
+        let queue = try DatabaseQueue()
+        try migrator(false).migrate(queue)
+        try migrator(true).migrate(queue)
+        let (hasTable, isTooNew) = try queue.read { db in (try db.tableExists("passage_uses"), try migrator(true).hasBeenSuperseded(db)) }
+        #expect(hasTable && !isTooNew)
+        for table in others.map({ String($0.suffix(1)) }) {
+            let kept = try queue.read { try String.fetchAll($0, sql: "SELECT id FROM \(table)") }
+            #expect(kept == ["kept"])
+        }
     }
 
     /// The last message fails after every other row was replaced.

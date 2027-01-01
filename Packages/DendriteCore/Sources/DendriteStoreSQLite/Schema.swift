@@ -8,6 +8,9 @@ enum Schema {
     static let v4 = "v4-question-bank"
     static let v5 = "v5-fact-cards"
     static let v6 = "v6-exam-mistakes"
+    /// 7, 8 and 10 belong to other work. Each of these only adds its own tables, so they can be applied in any order.
+    static let v9 = "v9-passages"
+    static let v10 = "v10-timed-sections"
 
     /// Every table a restore copies, parents first, with the order its rows must keep.
     /// `sequence` is left out: the live file numbers the rows again.
@@ -47,6 +50,15 @@ enum Schema {
         ("mistake_entries", [
             "id", "exam_id", "section", "topic_id", "reason", "note", "logged_ms", "logged_zone", "logged_day",
         ], "sequence"),
+        ("passage_sessions", [
+            "id", "kind", "section", "limit_ms", "active_ms", "started_ms", "started_zone", "started_day", "ended_ms",
+            "ended_zone", "ended_day",
+        ], "rowid"),
+        ("passage_marks", ["session_id", "question_id", "active_ms", "is_flagged", "reason"], "rowid"),
+        ("passage_uses", [
+            "session_id", "passage_id", "question_id", "was_hinted", "option_id", "used_ms", "used_zone", "used_day",
+        ], "sequence"),
+        ("passage_flags", ["question_id", "flagged_ms", "flagged_zone", "flagged_day"], "rowid"),
     ]
 
     static let migrator: DatabaseMigrator = {
@@ -204,6 +216,8 @@ enum Schema {
         }
         // Uses nothing from v5, and either can be applied first.
         migrator.registerMigration(v6, migrate: createMistakes)
+        migrator.registerMigration(v9, migrate: createPassages)
+        migrator.registerMigration(v10, migrate: createPassageMarks)
         return migrator
     }()
 }

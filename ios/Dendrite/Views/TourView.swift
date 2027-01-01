@@ -151,16 +151,7 @@ struct TourView: View {
                 if let place = feature.place {
                     LinkRow(title: feature.title, detail: feature.text, icon: feature.icon, color: .sage) { open(place, navigation) }
                 } else {
-                    HStack(spacing: 15) {
-                        IconTile(icon: feature.icon, color: .apricot)
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(feature.title).font(.body.weight(.semibold))
-                            Text(feature.text).font(.subheadline).foregroundStyle(Color.quiet)
-                        }
-                        .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 0)
-                    }
-                    .padding(.vertical, 10).accessibilityElement(children: .combine)
+                    FeatureNote(feature: feature)
                 }
             }
             .card()
@@ -229,24 +220,9 @@ struct TourView: View {
     }
 
     func open(_ place: TourFeature.Place, _ navigation: Navigation) {
-        switch place {
-        case .tab(let tab): navigation.destination = tab
-        case .practice:
-            sessions.closeReport()
-            // From the first page each time, so that Back never leads to a second copy.
-            navigation.destination = .today
-            navigation.openPractice()
-        case .exams:
-            tour.noteOpened()
-            navigation.sheet = .exams
-            return
-        case .share:
-            tour.noteOpened()
-            navigation.sheet = .share
-            return
-        }
-        // Also when that tab was open already.
-        tour.stepAside()
+        navigation.open(place, sessions)
+        // A sheet opens over the tour. A screen needs its place, also when that tab was open already.
+        if navigation.sheet != nil { tour.noteOpened() } else { tour.stepAside() }
     }
 }
 

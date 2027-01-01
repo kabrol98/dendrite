@@ -105,7 +105,7 @@ extension StudyModel {
     }
 
     func goalRecord() -> GoalRecord {
-        GoalRecord(bank: (try? store.bank()).map { QuestionBank($0, discussed: discussed) }, schedule: (try? store.facts()).map { CardSchedule(cards: cards, record: $0, history: history, discussed: discussed) })
+        GoalRecord(bank: (try? bankSnapshot()).map { QuestionBank($0, discussed: discussed) }, schedule: (try? store.facts()).map { CardSchedule(cards: cards, record: $0, history: history, discussed: discussed) })
     }
 
     /// Different items answered correctly since the goal was set, up to and including the exam day.
@@ -147,7 +147,7 @@ extension StudyModel {
         case .lesson, .aminoAcids, nil:
             let right = Set(history.entries.compactMap { entry -> String? in
                 guard counts(entry.observation.occurred), case .attempt(let attempt) = entry.observation.body, items.contains(attempt.cardID ?? attempt.itemID),
-                      check.allowsHelp ? attempt.response.isCorrect : attempt.response.isIndependentSuccess else { return nil }
+                      check.allowsHelp ? attempt.response.isCorrect : attempt.response.isIndependentSuccess && !isAfterSeeing(attempt, at: entry.observation.occurred) else { return nil }
                 return attempt.cardID ?? attempt.itemID
             })
             return GoalState(right: right, open: items.subtracting(right))
@@ -261,7 +261,8 @@ extension StudyModel {
     /// Questions in a finished lesson with a wrong answer and no unassisted right answer since. Uses the lesson with the most.
     private func mistakesGoal() -> PrepGoal? {
         var missed: Set<String> = []
-        for case .attempt(let attempt) in history.entries.map(\.observation.body) {
+        for observation in history.entries.map(\.observation) {
+            guard case .attempt(let attempt) = observation.body, !isAfterSeeing(attempt, at: observation.occurred) else { continue }
             if attempt.response.isError { missed.insert(attempt.itemID) } else if attempt.response.isIndependentSuccess { missed.remove(attempt.itemID) }
         }
         let solved = solvedItems
@@ -312,8 +313,8 @@ extension StudyModel {
     private func knownCards(_ exercise: AminoAcidDeck.Exercise) -> Set<String> {
         let ids = Set((deck.questions[exercise] ?? []).map(\.id))
         var known: Set<String> = []
-        for case .attempt(let attempt) in history.entries.map(\.observation.body) {
-            guard let card = attempt.cardID, ids.contains(card) else { continue }
+        for observation in history.entries.map(\.observation) {
+            guard case .attempt(let attempt) = observation.body, let card = attempt.cardID, ids.contains(card), !isAfterSeeing(attempt, at: observation.occurred) else { continue }
             if attempt.response.isIndependentSuccess { known.insert(card) } else { known.remove(card) }
         }
         return known

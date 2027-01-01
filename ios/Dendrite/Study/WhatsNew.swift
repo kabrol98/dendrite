@@ -1,0 +1,86 @@
+import Foundation
+import Observation
+
+/// What one update added, in the tour's rows.
+struct WhatsNew: Identifiable, Equatable {
+    /// Saved once the student has seen it, so never change or reuse one.
+    let id: String
+    let items: [TourFeature]
+}
+
+extension WhatsNew {
+    /// The sets that are shown, oldest first. To show the next one, add it at the end.
+    static let released = [drillsAndChecks, weekAndPassages]
+
+    static let drillsAndChecks = WhatsNew(id: "drills-and-checks", items: [
+        TourFeature(id: "gaps", title: "Work on one weak topic", text: "Your tutor goes over what you missed with you, then gives you new questions. ChatGPT gets what you missed only after you tap Share and start.", icon: "leaf", place: .tab(.progress)),
+        TourFeature(id: "drawings", title: "Check my drawing", text: "With ChatGPT connected, you can get a suggested rating for a structure you drew. The first time it asks you, and each check sends only that drawing and its card.", icon: "pencil.and.outline", place: .topic("functional_groups", .draw)),
+        TourFeature(id: "equations", title: "Equations", text: "Recall an equation, or work out a problem that gets new numbers each time. This opens Circuits, one of the topics that has them.", icon: "function", place: .topic("circuits", .solve)),
+        TourFeature(id: "pathways", title: "Pathways", text: "Put the steps in order, name the enzymes and recall what controls them. This opens Glucose pathways, one of the topics that has them.", icon: "arrow.triangle.branch", place: .topic("glucose_pathways", .order)),
+        TourFeature(id: "questions", title: "More practice questions", text: "Almost every topic now has about 15, up from about 10.", icon: "checklist", place: .practice),
+        TourFeature(id: "weak-first", title: "Weak topics sooner", text: "New cards in your daily review come sooner from topics that need work, mixed with cards from your other topics.", icon: "rectangle.on.rectangle", place: .tab(.recall)),
+    ])
+
+    static let weekAndPassages = WhatsNew(id: "week-and-passages", items: [
+        TourFeature(id: "week", title: "Your week", text: "See what to work on each day, chosen from your answers, exam mistakes and exam dates. You can skip or swap what it suggests.", icon: "calendar", place: .week),
+        TourFeature(id: "check-up", title: "Short check-up", text: "Answer one question on each of up to 10 topics to find weak spots. Start it from Your week.", icon: "checkmark.circle", place: .week),
+        TourFeature(id: "passages", title: "Science passages", text: "Read a short study, often with charts or tables, and answer questions on it. Each study is invented for practice.", icon: "doc.text", place: .practice),
+        TourFeature(id: "timed", title: "Timed science sections", text: "Do a full or half-length section against the clock, then see your results by passage and topic.", icon: "timer", place: .practice),
+        TourFeature(id: "search", title: "Topic search", text: "Find a topic by an everyday word, such as “blood sugar”, or with a small typing mistake.", icon: "magnifyingglass", place: .tab(.recall)),
+        TourFeature(id: "keyboard", title: "Keyboard shortcuts", text: "Answer, check and move on with a keyboard. The Study menu lists every shortcut.", icon: "keyboard"),
+    ])
+}
+
+/// What is saved about the sets, by their IDs.
+struct WhatsNewRecord: Codable, Equatable {
+    /// Opened or closed by her.
+    var seen: Set<String> = []
+    /// Already in the app when it was installed, so the tour covered them.
+    var installed: Set<String> = []
+}
+
+/// Which sets Today still offers: those an update added that she hasn't opened or closed, once the tour is out of the way.
+@MainActor @Observable
+final class WhatsNewModel {
+    nonisolated static let key = "whats-new"
+    private let sets: [WhatsNew]
+    private let study: StudyModel
+    private let tour: TourModel
+    @ObservationIgnored private let generation: Int
+    /// `nil` while it can't be read. Then nothing is offered, and nothing is overwritten.
+    private var record: WhatsNewRecord?
+
+    /// Make it before she can do anything, since a first launch is told from an update by what is saved.
+    init(study: StudyModel, tour: TourModel, sets: [WhatsNew] = WhatsNew.released, hasStudied: () -> Bool) {
+        (self.study, self.tour, self.sets, generation) = (study, tour, sets, study.generation)
+        let saved, place: Data?
+        do { (saved, place) = (try study.store.setting(Self.key), try study.store.setting(TourModel.key)) } catch { return }
+        // A damaged one counts as empty, so at worst she sees a set again.
+        record = saved.flatMap { try? JSONDecoder().decode(WhatsNewRecord.self, from: $0) } ?? WhatsNewRecord()
+        if saved == nil, place == nil, !hasStudied() { save { $0.installed = Set(sets.map(\.id)) } }
+    }
+
+    /// Everything, for Profile. The newest comes first.
+    var all: [TourFeature] { sets.reversed().flatMap(\.items) }
+    /// What Today's card opens, all on one page.
+    var unseen: [TourFeature] {
+        guard let record else { return [] }
+        return sets.reversed().filter { !record.seen.contains($0.id) && !record.installed.contains($0.id) }.flatMap(\.items)
+    }
+    /// Never beside the tour, nor while she is looking around from it.
+    var isOffered: Bool { tour.stage == .closed && !unseen.isEmpty }
+
+    /// Opening the notes or closing the card. Also for what the app came with, or an older backup would offer it after a restore.
+    func markSeen() {
+        let ids = sets.map(\.id)
+        if let record, !record.seen.isSuperset(of: ids) { save { $0.seen.formUnion(ids) } }
+    }
+
+    /// If it can't be saved, she only sees the card again next time, so nothing is reported.
+    private func save(_ change: (inout WhatsNewRecord) -> Void) {
+        guard study.generation == generation, var new = record else { return }
+        change(&new)
+        record = new
+        try? study.store.saveSetting(Self.key, JSONEncoder().encode(new))
+    }
+}

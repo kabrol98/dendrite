@@ -73,12 +73,12 @@ extension GapMaterial.Lesson {
     let lessons: [GuidedLesson]
     let ideas: [StudyIdeas]
 
-    /// Nothing for an item whose text is gone or hidden.
+    /// Nothing for an item whose text is gone or hidden, nor for a passage question, which makes no sense without its passage.
     func item(_ item: TopicStrengths.Item) -> MissedItem? {
         var found: MissedItem?
         switch item {
         case .question(let id):
-            guard let question = bank.question(id), question.origin == .starter else { return nil }
+            guard let question = bank.question(id), question.origin == .starter, question.passageID == nil else { return nil }
             let content = question.content
             let wrong = bank.record.uses.last { $0.questionID == id && $0.optionID != nil && $0.optionID != content.keyID }?.optionID
             let text = { (option: String?) in content.options.first { $0.id == option }?.text }
@@ -147,17 +147,16 @@ extension GapMaterial.Lesson {
         return [start].compactMap { $0 } + questions.filter { $0.id != start?.id } + cards
     }
 
-    /// Questions on the topic that were never answered: first on the idea she starts with, then on the others she missed, then any.
+    /// Questions on the topic that were never used, in a timed section either: first on the idea she starts with, then on the others she missed, then any.
     /// Ones that ship with the app come before ones made with ChatGPT.
     func newQuestions(on topicID: String, after missed: [MissedItem], count: Int) -> [String] {
-        let used = bank.used { _ in true }
         let wanted = missed.compactMap(\.ideaID)
         func rank(_ question: BankQuestion) -> (Int, Int) {
             let idea = ideas.lazy.compactMap { $0.idea(for: question.id) }.first?.id
             let place = idea.flatMap { wanted.firstIndex(of: $0) }
             return (place == nil ? 2 : idea == wanted.first ? 0 : 1, question.origin == .starter ? 0 : 1)
         }
-        return bank.questions.filter { $0.topicID == topicID && !used.contains($0.id) }.enumerated()
+        return bank.unused.filter { $0.topicID == topicID }.enumerated()
             .sorted { a, b in (rank(a.element).0, rank(a.element).1, a.offset) < (rank(b.element).0, rank(b.element).1, b.offset) }
             .prefix(count).map(\.element.id)
     }

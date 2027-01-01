@@ -179,6 +179,11 @@ struct GapSessionPage: View {
     @ViewBuilder private var content: some View {
         switch session.place.step {
         case _ where session.isGivingAway: narrow { GapBlocked(name: gaps.blocking ?? "this topic", isSameQuestion: true) }
+        case _ where session.isHeldBack:
+            narrow {
+                Text("This page shows right answers, so Dendrite first has to save that you’ve seen them. Check that the iPad has free storage, then try again.").fixedSize(horizontal: false, vertical: true)
+                Button("Try again") { session.opened() }.buttonStyle(.quiet)
+            }
         case .mixUp where session.place.sharing != nil: columns { ShareAgain(gaps: gaps, session: session, help: help, isDemo: account.mode == .mock) } trailing: { missed }
         case .mixUp: columns { missed } trailing: { MixUpCard(session: session, canReach: canReach, help: help) }
         case .fix: columns { IdeaCard(session: session, canReach: canReach, isStacked: !isWide, help: help) } trailing: { OwnWordsCard(session: session, canReach: canReach, help: help) }
@@ -392,7 +397,7 @@ private struct ShareAgain: View {
     let session: GapSession
     let help: GapHelp
     let isDemo: Bool
-    @State private var showsShared = false
+    @State private var shown: GapShown?
     @State private var isReady = false
 
     var body: some View {
@@ -411,13 +416,11 @@ private struct ShareAgain: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             .card()
-            if help.canReach, isReady { GapShared(material: session.material, isDemo: isDemo) { showsShared = true } }
+            if help.canReach, isReady { GapShared(material: session.material, isDemo: isDemo, isBlocked: gaps.blocking != nil) { shown = gaps.shown(session.material) } }
         }
         // What is listed has to be complete before she can agree to it.
         .task { await session.prepareToShare(); isReady = true }
-        .sheet(isPresented: $showsShared) {
-            GapSharedSheet(material: session.material, request: gaps.firstRequest(session.material)).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst()
-        }
+        .sheet(item: $shown) { GapSharedSheet(material: $0.material, request: $0.request).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
     }
 }
 
@@ -696,6 +699,7 @@ enum GapWording {
         switch reason {
         case .removed: "Something you missed here was hidden, withdrawn or settled, so it’s left out now. Your tutor starts over with what’s left."
         case .changed: "Dendrite’s notes on what you missed have changed since you shared them. Your tutor starts over with the new ones."
+        case .signedOut: "ChatGPT was disconnected after you agreed to share this, so nothing more is sent until you agree again. Your tutor starts over."
         case .restored: "This came from a backup, so nothing is shared until you agree to it here. Your tutor starts over."
         }
     }

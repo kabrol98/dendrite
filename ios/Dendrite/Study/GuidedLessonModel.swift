@@ -24,6 +24,7 @@ final class GuidedLessonShelf {
     private let study: StudyModel
     private let generation: Int
     @ObservationIgnored private var models: [String: GuidedLessonModel] = [:]
+    @ObservationIgnored private var loading: Task<[GuidedLesson], Never>?
     private static let key = "lessons.open"
 
     init(study: StudyModel) {
@@ -35,7 +36,11 @@ final class GuidedLessonShelf {
     /// Reads 139 files, so it stays off the main thread. Nothing needs a lesson while the app opens.
     func load() async {
         guard lessons.isEmpty, let library = study.factCards else { return }
-        lessons = await Task.detached(priority: .userInitiated) { Self.bundled(library) }.value
+        // Your week asks for them too, while the app opens.
+        let work = loading ?? Task.detached(priority: .userInitiated) { Self.bundled(library) }
+        loading = work
+        let loaded = await work.value
+        if lessons.isEmpty { lessons = loaded }
     }
 
     nonisolated static func bundled(_ library: CardLibrary) -> [GuidedLesson] {
@@ -231,7 +236,8 @@ final class GuidedLessonModel {
     /// Questions at the end that she got right the first time.
     var right: Int { lesson.transfer.count { tries($0).first == $0.item.keyID } }
 
-    /// How many of this time's first answers count. One given again on the same day doesn't, even if the lesson ends after midnight.
+    /// How many of this time's first answers count, as `TopicStrengths` does it. One given again on the same day doesn't, even if the
+    /// lesson ends after midnight, and neither does one to a question she had gone over that day.
     var counted: Int {
         lesson.transfer.count { question in
             // The first answer is the only one without help, so the latest of those is from this time.
@@ -239,7 +245,7 @@ final class GuidedLessonModel {
                 guard case .attempt(let attempt) = entry.observation.body, case .answered(_, _, .none) = attempt.response else { return false }
                 return attempt.itemID == question.id
             }
-            return first.map { $0.evidence == .independentAnswer || $0.evidence == .delayedIndependentAnswer } ?? false
+            return first.map { ($0.evidence == .independentAnswer || $0.evidence == .delayedIndependentAnswer) && !study.discussed.holds(question.id, isCard: false, at: $0.observation.occurred) } ?? false
         }
     }
 

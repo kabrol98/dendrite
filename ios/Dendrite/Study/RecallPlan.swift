@@ -168,7 +168,7 @@ final class RecallPlan {
         guard study.generation == generation else { return [] }
         if let kept: WeakTopics = study.load(Self.weakKey), kept.day == today { weak = kept; return kept.topics }
         // The question bank is large, so the loaded one is used wherever there is one.
-        let bank = exams.sessions.map { $0.isUnreadable ? nil : $0.bank } ?? (try? study.store.bank()).map { QuestionBank($0, discussed: study.discussed) }
+        let bank = exams.sessions.map { $0.isUnreadable ? nil : $0.bank } ?? (try? study.bankSnapshot()).map { QuestionBank($0, discussed: study.discussed) }
         guard let syllabus = schedule.cards.library?.syllabus, let bank, !exams.mistakes.isUnreadable else { return [] }
         let found = WeakTopics(day: today, topics: TopicStrengths(
             syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: bank, cards: schedule, mistakes: exams.mistakes.log, discussed: study.discussed, before: moment

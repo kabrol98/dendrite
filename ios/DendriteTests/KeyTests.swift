@@ -6,7 +6,8 @@ import UIKit
 @testable import Dendrite
 
 @MainActor private final class HangingTutor: TutorService {
-    func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws { try await Task.sleep(for: .seconds(20)) }
+    var signInID: String?
+    func reply(to chat: ChatPrompt, willSend: @escaping @MainActor () throws -> Void, onText: @escaping @MainActor (String) -> Void) async throws { try await Task.sleep(for: .seconds(20)) }
 }
 
 /// What keys on a hardware keyboard do, and what they must never do.
@@ -88,6 +89,14 @@ import UIKit
         #expect(!gate("a", at: 10.9, shown: 10), "held since then")
         #expect(gate("b", at: 10.7, shown: 10) && gate("c", at: 10, shown: nil))
         #expect(gate("d", at: 20, shown: 0, canRepeat: true) && gate("d", at: 20.1, shown: 0, canRepeat: true))
+    }
+
+    /// Keeping an answer's key down may repeat on its question, where the answer can change, but never on the next one.
+    @Test func aKeyHeldSinceBeforeAQuestionNeverCountsOnIt() {
+        let gate = Gate()
+        for step in 0..<10 { #expect(gate("1", at: 10 + Double(step) / 10, shown: 0, canRepeat: true)) }
+        for step in 10..<60 { #expect(!gate("1", at: 10 + Double(step) / 10, shown: 10.95, canRepeat: true), "still held") }
+        #expect(gate("1", at: 17, shown: 10.95, canRepeat: true), "pressed again")
     }
 
     // MARK: On the real screens
@@ -199,6 +208,193 @@ import UIKit
         #expect(navigation.destination == .tutor && navigation.screen == nil)
     }
 
+    // MARK: Passages, timed sections and the week
+
+    private func command(_ key: String) -> String { "\(EventModifiers.command.rawValue) \(key)" }
+    private let (up, down) = ("0 \(KeyEquivalent.upArrow.character)", "0 \(KeyEquivalent.downArrow.character)")
+
+    private func bank(full: Bool = false) throws -> StarterBank {
+        var bank = try full ? StarterBank.fullDemo() : .demo()
+        bank.addShippedPassages()
+        return bank
+    }
+
+    @Test func aPassageWorksByKeys() async throws {
+        let models = try await show(study(bank())), passages = models.passages
+        navigation.openPassages()
+        try await wait { self.keys.items.contains { $0.title == "Start passage" } }
+        try await settle()
+        keys.press(enter)
+        try await wait { self.lists("0 1") && self.lists(self.down) }
+        try await settle()
+        let first = try #require(passages.question)
+        #expect(!lists(escape) && !lists(command("f")) && lists(command("[")), "ending it would use up its other questions")
+        // iPadOS keeps the arrows from the menu, so the page takes them itself.
+        func taker(_ view: UIView) -> UIView? { view.isFirstResponder ? view : view.subviews.lazy.compactMap(taker).first }
+        #expect(taker(window)?.keyCommands?.map(\.input) == [UIKeyCommand.inputDownArrow, UIKeyCommand.inputUpArrow])
+        keys.press(down)
+        let once = passages.scroll
+        #expect(once > 0)
+        try await hold(down)
+        #expect(passages.scroll > once)
+        time.now += 1
+        let place = passages.scroll
+        keys.press(up)
+        #expect(passages.scroll < place && passages.question == first && passages.picked == nil)
+        keys.press("0 b")
+        #expect(passages.picked == first.content.options[1].id)
+        try await wait { self.lists(self.enter) }
+        keys.press(enter)
+        #expect(passages.current?.optionID == first.content.options[1].id)
+        try await hold(enter)
+        #expect(passages.question == first, "the explanation stays in view")
+        try await settle()
+        keys.press(enter)
+        #expect(passages.question != first)
+        try await hold(enter)
+        #expect(passages.number == 2 && passages.current?.optionID == nil)
+        keys.press(escape)
+        #expect(passages.screen == .question && navigation.screen == .passage)
+    }
+
+    @Test func aTimedSectionWorksByKeys() async throws {
+        let models = try await show(study(bank(full: true))), timed = models.timed
+        navigation.openTimed()
+        timed.appeared()
+        timed.length = .half
+        try await settle()
+        #expect(!lists(enter), "the clock can't be paused, so starting it is a tap")
+        timed.start()
+        try await wait { self.lists("0 1") }
+        try await settle()
+        #expect(keys.items.allSatisfy { $0.key != .escape && $0.modifiers.isEmpty }, "nothing leaves it")
+        #expect(keys.items.allSatisfy { !$0.title.localizedCaseInsensitiveContains("end") && !$0.title.localizedCaseInsensitiveContains("clock") })
+        #expect(!lists("0 p") && lists("0 n") && lists("0 f") && lists("0 l"))
+
+        let first = try #require(timed.item)
+        keys.press("0 2")
+        keys.press("0 1")
+        #expect(timed.use(first)?.optionID == first.content.options[0].id, "it can be changed")
+        keys.press("0 f")
+        #expect(timed.isFlagged(first))
+        try await hold("0 f")
+        #expect(timed.isFlagged(first))
+        keys.press(enter)
+        #expect(timed.item?.number == 2)
+        // Both are still down.
+        for _ in 0..<26 {
+            keys.press(enter)
+            keys.press("0 f")
+            try await Task.sleep(for: .milliseconds(5))
+            time.now += 0.1
+        }
+        let second = try #require(timed.item)
+        #expect(second.number == 2 && !timed.isAnswered(second) && !timed.isFlagged(second))
+
+        // An answer's key that stays down when the next question comes.
+        try await settle()
+        keys.press("0 3")
+        #expect(timed.use(second)?.optionID == second.content.options[2].id)
+        keys.press("0 n")
+        #expect(timed.item?.number == 3)
+        for _ in 0..<5 { window.layoutIfNeeded(); keys.press("0 3"); try await Task.sleep(for: .milliseconds(20)); time.now += 0.1 }
+        try await hold("0 3")
+        #expect(timed.item.map(timed.isAnswered) == false)
+        try await wait { self.lists("0 p") }
+        try await settle()
+        keys.press("0 p")
+        #expect(timed.item?.number == 2)
+
+        keys.press(escape)
+        for key in ["1", "[", "f", "/"] { keys.press(command(key)) }
+        #expect(timed.screen == .running && timed.item?.number == 2 && navigation.sheet == nil && !timed.hidesClock)
+
+        // The list opens by its key, and by Return on the last question. Escape closes only the list.
+        try await settle()
+        keys.press("0 l")
+        try await wait { self.window.rootViewController?.presentedViewController != nil && self.lists(self.escape) }
+        try await settle()
+        keys.press("0 1")
+        keys.press(escape)
+        try await wait { self.window.rootViewController?.presentedViewController == nil && self.lists("0 1") }
+        #expect(timed.screen == .running && timed.item?.number == 2)
+        timed.go(to: try #require(timed.items.last))
+        try await wait { self.keys.items.contains { $0.title == "Check the list" } }
+        try await settle()
+        #expect(!lists("0 n"))
+        keys.press(enter)
+        try await wait { self.window.rootViewController?.presentedViewController != nil }
+        #expect(timed.screen == .running)
+        try await wait { self.lists(self.escape) }
+        try await settle()
+        keys.press(escape)
+        try await wait { self.window.rootViewController?.presentedViewController == nil }
+
+        // Going over it.
+        timed.end()
+        try await wait { self.keys.items.contains { $0.title == "Pick another section" } }
+        timed.review(timed.items.first { !timed.isRight($0) })
+        try await wait { self.lists("0 n") }
+        try await settle()
+        let reviewed = timed.reviewed?.id
+        keys.press("0 n")
+        #expect(timed.reviewed != nil && timed.reviewed?.id != reviewed)
+        try await wait { self.lists("0 p") }
+        try await settle()
+        keys.press("0 p")
+        #expect(timed.reviewed?.id == reviewed)
+        try await settle()
+        keys.press(escape)
+        #expect(timed.reviewed == nil && timed.screen == .results)
+    }
+
+    /// Return opens the first thing that isn't done.
+    @Test func theWeekAndItsCheckUpWorkByKeys() async throws {
+        let models = try await show(study(facts: true)), week = models.week
+        navigation.openWeek()
+        try await wait { week.plan != nil && self.keys.items.contains { $0.title == "Daily review" } }
+        #expect(keys.items.allSatisfy { !$0.title.contains("Skip") && !$0.title.contains("Swap") })
+        let plan = week.plan
+        try await settle()
+        keys.press(enter)
+        #expect(navigation.screen == .review && week.plan == plan)
+
+        navigation.openWeek()
+        await week.startCheckUp(navigation)
+        #expect(navigation.screen == .practice && models.practice.session?.isCheckUp == true)
+        try await wait { self.lists("0 1") }
+        try await settle()
+        let first = try #require(models.practice.question)
+        keys.press("0 1")
+        try await wait { self.lists(self.enter) }
+        keys.press(enter)
+        #expect(models.practice.current?.optionID == first.content.options[0].id)
+        try await hold(enter)
+        #expect(models.practice.question == first)
+        try await settle()
+        keys.press(enter)
+        #expect(models.practice.question != first)
+    }
+
+    // MARK: The menu
+
+    @Test func theMenuLeadsToEveryShortcutAndEscapeClosesTheSheets() async throws {
+        _ = try await show(study())
+        try await wait { self.lists(self.command("/")) }
+        keys.press(command("/"))
+        for sheet in [Navigation.Sheet.shortcuts, .whatsNew] {
+            if navigation.sheet == nil { navigation.sheet = sheet }
+            #expect(navigation.sheet == sheet)
+            try await wait { self.lists(self.escape) }
+            try await settle()
+            keys.press(escape)
+            #expect(navigation.sheet == nil)
+            try await wait { self.window.rootViewController?.presentedViewController == nil && !self.lists(self.escape) }
+        }
+        let groups = ShortcutList.groups
+        #expect(Set(groups.map(\.id)).count == groups.count && groups.allSatisfy { Set($0.rows.map(\.id)).count == $0.rows.count })
+    }
+
     /// The menu is where iPadOS looks for a key, so each may be there once.
     @Test func everyKeyIsListedOnceWithAName() async throws {
         let models = try await show(study())
@@ -207,7 +403,7 @@ import UIKit
         models.practice.start("enzymes", .freestyle)
         try await wait { self.lists("0 1") }
         #expect(Set(keys.items.map(\.id)).count == keys.items.count && keys.items.allSatisfy { !$0.title.isEmpty })
-        #expect(keys.items.filter { !$0.isExtra }.map(\.title) == (1...models.practice.question!.content.options.count).map { "Answer \($0)" } + ["Finish now", "Today", "Tutor", "Recall", "Progress"])
+        #expect(keys.items.filter { !$0.isExtra }.map(\.title) == (1...models.practice.question!.content.options.count).map { "Answer \($0)" } + ["Finish now", "Today", "Tutor", "Recall", "Progress", "All shortcuts"])
     }
 
     @Test func todayStartsNothingWhileItAsksForTheDate() async throws {

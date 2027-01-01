@@ -20,11 +20,13 @@ import Testing
 
 @MainActor final class FakeTutor: TutorService {
     var chunks = ["Ribosomes ", "read mRNA."]
+    var signInID: String?
     var failure: (any Error)?
     /// Runs before the answer ends.
     var whileReplying: (() -> Void)?
     private(set) var prompts: [ChatPrompt] = []
-    func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws {
+    func reply(to chat: ChatPrompt, willSend: @escaping @MainActor () throws -> Void, onText: @escaping @MainActor (String) -> Void) async throws {
+        try willSend()
         prompts.append(chat)
         chunks.forEach(onText)
         whileReplying?()

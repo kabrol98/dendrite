@@ -27,15 +27,25 @@ public struct SessionRequest: Hashable, Sendable {
     public let facts: [Fact]
     /// Prompts already in the bank, whether or not the student has seen them. Newest last.
     public let existing: [String]
+    /// Also in the bank, but waiting in a timed section. Never sent, and only compared with the drafts here.
+    public let held: [String]
     public let length: SessionLength
 
     /// `nil` unless `topicID` is a broad topic. Cards without a page on an allowed site are left out.
-    public init?(topicID: String, syllabus: Syllabus, cards: [FactCard] = [], existing: [String] = [], length: SessionLength) {
+    public init?(topicID: String, syllabus: Syllabus, cards: [FactCard] = [], existing: [String] = [], held: [String] = [], length: SessionLength) {
         guard let entry = syllabus.topics.first(where: { $0.id == topicID && $0.parentID == nil }) else { return nil }
-        (self.topicID, topic, self.existing, self.length) = (topicID, entry.name, existing, length)
+        (self.topicID, topic, self.existing, self.held, self.length) = (topicID, entry.name, existing, held, length)
         subtopics = syllabus.topics.filter { $0.id != topicID && syllabus.broadTopic(of: $0.id)?.id == topicID }.map(\.name)
         facts = cards.filter { $0.sources.contains { SourcePolicy.canonical($0.url.absoluteString) != nil } }
             .prefix(Self.maximumFacts).map { Fact(question: $0.prompt, answer: $0.answer, explanation: $0.explanation) }
+    }
+
+    /// Takes the topic's prompts from the bank, and keeps those of an open timed section apart.
+    public init?(topicID: String, syllabus: Syllabus, cards: [FactCard] = [], bank: BankSnapshot, length: SessionLength) {
+        let all = bank.questions.filter { $0.topicID == topicID && $0.passageID == nil }
+        self.init(
+            topicID: topicID, syllabus: syllabus, cards: cards, existing: all.filter { !bank.heldQuestionIDs.contains($0.id) }.map(\.content.prompt),
+            held: all.filter { bank.heldQuestionIDs.contains($0.id) }.map(\.content.prompt), length: length)
     }
 }
 

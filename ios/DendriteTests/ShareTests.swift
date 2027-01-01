@@ -19,8 +19,10 @@ import Testing
     private func path(_ name: String) -> String { folder.appending(path: name).path(percentEncoded: false) }
 
     private func launch(_ name: String = "study") throws -> ScreenModels {
-        ScreenModels(study: try StudyModel(
-            store: SQLiteStudyStore(path: path(name)), deck: StudyModel.bundledDeck(), groups: StudyModel.bundledGroups(), starter: .demo(),
+        var starter = try StarterBank.demo()
+        starter.addShippedPassages()
+        return ScreenModels(study: try StudyModel(
+            store: SQLiteStudyStore(path: path(name)), deck: StudyModel.bundledDeck(), groups: StudyModel.bundledGroups(), starter: starter,
             factCards: CardLibrary.bundled(nil), now: { [clock] in clock.now }), account: Harness().app())
     }
     private func share(_ models: ScreenModels) -> ProgressShare {
@@ -76,6 +78,32 @@ import Testing
         }
     }
 
+    /// The label in the file is the one Progress shows, also after she went over what she missed.
+    @Test func itsLabelsAreThoseOfProgress() async throws {
+        let models = try launch()
+        func answer(_ right: [Bool]) throws {
+            for isRight in right {
+                let question = try #require(models.practice.question)
+                models.practice.answer(isRight ? question.content.keyID : question.content.options.first { $0.id != question.content.keyID }!.id)
+                models.practice.next()
+            }
+            models.practice.finish()
+            models.practice.closeReport()
+        }
+        models.practice.start("enzymes", .freestyle)
+        try answer([true, true, false, false, false])
+        let study = models.practice.study, library = try #require(study.factCards), under = library.syllabus.topics.filter { $0.parentID == "enzymes" }.map(\.id) + ["enzymes"]
+        let card = try #require(study.cards.all.first { $0.fact?.typedItem != nil && $0.isCore && under.contains($0.topicID) })
+        clock.advance(days: 1)
+        #expect(models.practice.goOver([card.id]))
+        models.session.start(topicID: card.topicID, cards: [card])
+        models.session.text = try #require(card.fact?.typedItem?.acceptedAnswers.first)
+        models.session.check()
+        let standing = try #require(models.strengths.strengths?.standings.first { $0.id == "enzymes" })
+        let topic = try #require(try await loaded(models).progress.topics.first { $0.id == "enzymes" })
+        #expect(topic.label == standing.strength.title && topic.cardsAnswered == standing.cards.total && topic.cardsRight == standing.cards.correct && standing.cards.total == 0)
+    }
+
     @Test func noneOfTheExcludedTextGetsIntoEitherFile() async throws {
         let m = Self.marker
         try study(launch())
@@ -108,6 +136,12 @@ import Testing
             INSERT INTO bank_sessions VALUES ('\(m)', '\(m)', 5, 0, 60000, \(time), \(time));
             INSERT INTO bank_uses (session_id, question_id, was_hinted, option_id, used_ms, used_zone, used_day) SELECT '\(m)', id, 0, 'a', \(time) FROM bank_questions WHERE origin = 'starter' AND is_retired = 0 LIMIT 1;
             INSERT INTO bank_uses (session_id, question_id, was_hinted, option_id, used_ms, used_zone, used_day) VALUES ('\(m)', '\(m).q', 0, 'a', \(time)), ('\(m)', '\(m).r', 0, 'a', \(time));
+            INSERT INTO passage_sessions VALUES ('\(m)', 'practice', '\(m)', NULL, 0, \(time), \(time));
+            INSERT INTO passage_uses (session_id, passage_id, question_id, was_hinted, option_id, used_ms, used_zone, used_day) VALUES
+                ('\(m)', '\(m)', 'bb.p.salt_response_gene.q1', 0, 'a', \(time)), ('\(m)', '\(m)', 'bb.p.\(m).q1', 0, 'a', \(time));
+            INSERT INTO passage_flags VALUES ('bb.p.\(m).q1', \(time));
+            INSERT INTO passage_sessions VALUES ('\(m).t', 'timed', '\(m)', 5700000, 0, \(time), \(time)), ('\(m).u', 'timed', 'BB', 5700000, 60000, \(time), \(time));
+            INSERT INTO passage_marks VALUES ('\(m).t', '\(m)', 1000, 1, 'misread');
             INSERT INTO fact_reviews (id, card_id, kind, answer, is_correct, is_claimed, grade, reviewed_ms, reviewed_zone, reviewed_day) VALUES
                 ('\(m).1', '\(fact.id)', 'typed', '\(m) typed', 0, 1, NULL, \(time)), ('\(m).2', '\(m)', 'typed', '\(m) typed', 0, 0, NULL, \(time));
             INSERT INTO fact_marks VALUES ('\(m)', 'flagged', \(time)), ('\(m)', 'known', \(time));
@@ -136,6 +170,40 @@ import Testing
         #expect(progress.flagged.contains { $0.kind == .questionByChatGPT && $0.id == nil } && text.contains("- written by ChatGPT: A question ChatGPT wrote"))
     }
 
+    @Test func aTimedSectionIsSharedOnceItHasEnded() async throws {
+        let models = try launch(), study = models.practice.study, passage = try #require(study.starter?.passages.first)
+        var session = PassageSession(id: "t", kind: .timed, section: passage.section, limitMilliseconds: 5_700_000, started: study.now())
+        var uses = session.reserve([passage])
+        uses[0].optionID = passage.questions[0].content.keyID
+        try study.store.startPassages(session, reserving: uses)
+        #expect(try await loaded(models).progress.timedSections.isEmpty)
+        (session.activeMilliseconds, session.ended) = (600_000, study.now())
+        try study.store.savePassages(session, use: nil, hiding: (passage.questions[1].id, study.now()))
+        models.practice.reload()
+        let progress = try await loaded(models).progress
+        #expect(progress.timedSections == [.init(day: study.now().localDay.description, section: passage.section, minutesAllowed: 95, secondsSpent: 600, questionsRight: 1, questions: uses.count - 1)])
+        #expect(progress.features.timedSections == 1 && progress.text.contains("1 of \(uses.count - 1) right in 10 of 95 min"))
+    }
+
+    @Test func passageAnswersAreSharedAndHiddenOnesAreNot() async throws {
+        let models = try launch(), passages = models.passages
+        passages.start()
+        let first = try #require(passages.question)
+        for isRight in [true, false] {
+            let content = try #require(passages.question).content
+            passages.pick(isRight ? content.keyID : try #require(content.options.first { $0.id != content.keyID }).id)
+            passages.check()
+            passages.next()
+        }
+        let progress = try await loaded(models).progress, answers = progress.answers.filter { $0.kind == .passageQuestion }
+        #expect(answers.map(\.result) == [.right, .wrong] && answers[0].item == first.id && answers[0].topic == first.topicID)
+        #expect(progress.features.passagesOpened == 1 && progress.features.studySessions == 0 && progress.daysUsed == 1)
+        #expect(progress.text.contains("Science passages: 1") && progress.topics.reduce(0) { $0 + $1.questionsAnswered } == 2)
+        passages.hide(first.id)
+        let later = try await loaded(launch()).progress
+        #expect(later.answers.filter { $0.kind == .passageQuestion }.count == 1 && later.flagged.map(\.id) == [first.id] && later.flagged.first?.question == first.content.prompt)
+    }
+
     /// Every field's name, even of one that is empty here.
     private func fields(_ value: Any, _ place: String = "") -> Set<String> {
         let mirror = Mirror(reflecting: value)
@@ -153,6 +221,7 @@ import Testing
     @Test func theDataFileHasOnlyWhatTheScreenSays() async throws {
         let models = try launch()
         try study(models)
+        try models.practice.study.store.saveTimed(PassageSession(id: "t", kind: .timed, section: "BB", limitMilliseconds: 60_000, started: clock.now, ended: clock.now), use: nil, mark: nil, with: nil)
         let (share, progress) = try await loaded(launch())
         share.setNote("The key looks off", on: try #require(progress.flagged.first).key)
         await share.prepare()
@@ -169,6 +238,7 @@ import Testing
         }
         walk(object, "")
         let listed = ProgressShare.included.flatMap(\.fields)
+        #expect(ProgressShare.included.first { $0.fields.contains("timedSections.questions") }?.text.contains("how many questions counted") == true)
         #expect(Set(listed).count == listed.count && found == Set(listed))
         // The key is the one thing kept out of the file.
         #expect(fields(try #require(share.progress)) == Set(listed + ["flagged.key"]))

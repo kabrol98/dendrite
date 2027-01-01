@@ -91,6 +91,8 @@ final class StudyModel {
     /// must compare it before saving.
     private(set) var generation = 0
     @ObservationIgnored let now: () -> StudyMoment
+    /// What is on each open pad right now, by its key. Saved ink can be older if saving failed.
+    @ObservationIgnored var openInk: [String: @MainActor () -> Data?] = [:]
     /// Runs after an answer or a mark is saved, so a goal it finishes is saved as finished.
     @ObservationIgnored var onAnswer: () -> Void = {}
 
@@ -202,8 +204,11 @@ final class StudyModel {
         (try? store.setting(key)).flatMap { $0 }.flatMap { try? JSONDecoder().decode(T.self, from: $0) }
     }
 
-    func save(_ key: String, _ value: (some Encodable)?) {
-        do { try store.saveSetting(key, value.map { try JSONEncoder().encode($0) }) } catch { saveFailed = true }
+    /// False if it could not be saved. The student is told.
+    @discardableResult
+    func save(_ key: String, _ value: (some Encodable)?) -> Bool {
+        do { try store.saveSetting(key, value.map { try JSONEncoder().encode($0) }) } catch { saveFailed = true; return false }
+        return true
     }
 
     func update(_ change: (inout Preferences) -> Void) {
@@ -219,7 +224,7 @@ final class StudyModel {
         updated.add(itemIDs, at: now())
         do { try store.saveSetting(Self.discussedKey, JSONEncoder().encode(updated)) } catch { saveFailed = true; return false }
         discussed = updated
-        if let record = schedule?.record { reschedule(record) }
+        if let record = schedule?.record, itemIDs.contains(where: { cards.card($0) != nil }) { reschedule(record) }
         return true
     }
 
@@ -345,8 +350,13 @@ final class StudyModel {
         return writeFacts({ try store.setMark(mark, cardID, moment) }, then: { $0.set(mark, cardID, moment) })
     }
 
+    /// Right without help, but just after she went over it with the answer in view, so it earns nothing.
+    func isAfterSeeing(_ attempt: DendriteCore.Attempt, at moment: StudyMoment) -> Bool {
+        attempt.response.isIndependentSuccess && discussed.holds(attempt.cardID ?? attempt.itemID, isCard: attempt.cardID != nil, at: moment)
+    }
+
     struct Milestone: Equatable {
-        /// Cards whose latest answer was right, without help.
+        /// Cards whose latest answer was right, without help. One given just after she went over the card is passed over.
         var known = 0
         var total = 0
         /// Known cards last answered on a later day than the time before.
@@ -358,7 +368,7 @@ final class StudyModel {
         let ids = Set((deck.questions[exercise] ?? []).map(\.id))
         var latest: [String: (known: Bool, retained: Bool)] = [:]
         for entry in history.entries {
-            guard case .attempt(let attempt) = entry.observation.body, let card = attempt.cardID, ids.contains(card) else { continue }
+            guard case .attempt(let attempt) = entry.observation.body, let card = attempt.cardID, ids.contains(card), !isAfterSeeing(attempt, at: entry.observation.occurred) else { continue }
             let known = attempt.response.isIndependentSuccess
             // An early repeat on the same day does not undo a delayed success.
             let retained = known && (entry.evidence == .delayedIndependentAnswer || (entry.evidence == .sameDayRepeat && latest[card]?.retained == true))
@@ -392,7 +402,7 @@ final class StudyModel {
         // Off first, so new questions never start arriving again after an erase.
         let before = topUps.record
         guard topUps.save({ $0.turnOff() }) else { saveFailed = true; return }
-        let tour: TourProgress? = load(TourModel.key)
+        let tour: TourProgress? = load(TourModel.key), news: WhatsNewRecord? = load(WhatsNewModel.key)
         do { try store.deleteAll() } catch {
             topUps.save { $0 = before }
             saveFailed = true
@@ -405,6 +415,7 @@ final class StudyModel {
         try? prepare()
         // She has seen the tour, and can open it from Profile.
         if tour?.isFinished == true { save(TourModel.key, tour) }
+        if let news { save(WhatsNewModel.key, news) }
         generation += 1
     }
 
@@ -416,6 +427,12 @@ final class StudyModel {
         try Self.addMissing(to: backup.store, cards, starter)
         // Shows the tour again, whatever the backup or this iPad says about it. It also tells the student that the restore worked.
         try backup.store.saveSetting(TourModel.key, JSONEncoder().encode(TourProgress(followsRestore: true)))
+        // What she has seen on this iPad stays seen. What it was installed with may still be new to her.
+        if let here: WhatsNewRecord = load(WhatsNewModel.key), !here.seen.isEmpty {
+            var news = Self.load(WhatsNewModel.key, from: backup.store) ?? WhatsNewRecord()
+            news.seen.formUnion(here.seen)
+            try backup.store.saveSetting(WhatsNewModel.key, JSONEncoder().encode(news))
+        }
         // Before the swap, so an open session on her gaps can't come back as if she had agreed to share it on this iPad.
         if try backup.store.setting(GapSession.key) != nil { try backup.store.saveSetting(GapModel.restoredKey, JSONEncoder().encode(true)) }
         let snapshot = try backup.store.snapshot()

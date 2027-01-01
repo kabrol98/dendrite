@@ -28,14 +28,16 @@ Available actions include Hint, Explain differently, Show answer, How does this 
 
 - **Questions belong to the app.** Her open question stays on screen until she answers or skips it, whatever she asks in between. A reply never asks one: a question at its end is left out, and one inside it is refused. Only the guess may be worded as a question.
 - **Refused:** a reply in another form, over a limit by more than a quarter, with markup or a link, that repeats a question, or that gives a score ("8 out of 10") or claims mastery ("You fully understand this"). The app asks once more, then says that the tutor didn't answer. **Try again** is always offered, also after a usage limit, and never happens by itself.
-- **Facts** come from the checked notes. Questions written by ChatGPT are never among them. Each idea names the note it rests on, and the app shows that text beside it, word for word.
+- **Facts** come from the checked notes. If they don't settle a claim, also one of hers, the tutor says so. Questions written by ChatGPT are never among them. Each idea names the note it rests on, and the app shows that text beside it, word for word.
 - **No tutor** during the new questions.
 
 **Sent, only after Share and start:** the topic, the questions and cards she missed on it with her answers, why she missed it on practice exams, Dendrite's own notes on them, the tutor's style, and this conversation. **Never sent:** scores, dates, other topics, exam names and notes, drawings, the tutor's name. What she missed is fixed when she starts, so nothing is added later.
 
-**Checked again before every request**, the silent second try included. If something she missed was hidden, withdrawn or settled since, or Dendrite's text about it changed, nothing goes out. The page says why, lists what would be sent now and waits for Share and start. The tutor's part starts over, because the conversation was about the old text. A session from a backup waits the same way, and its material is looked up again by ID instead of read from the backup.
+**Checked again right before every request leaves**, the silent second try included. Renewing access or finding the model can take a while, so the check comes after them. If something she missed was hidden, withdrawn or settled since, or Dendrite's text about it changed, nothing goes out. The page says why, lists what would be sent now and waits for Share and start. The tutor's part starts over, because the conversation was about the old text. A session from a backup waits the same way, and its material is looked up again by ID instead of read from the backup, once the lessons have loaded and her answers can be read.
 
- "See exactly what's sent" shows the first request itself. `GapSessionTests` reads the requests of a whole session.
+**Agreeing ends with the account.** Disconnecting, any new sign-in, and access that turns out to be withdrawn end it, and that is saved. Nothing goes out until she taps Share and start again. The agreement also holds an identifier of its sign-in, made on the iPad and kept in the Keychain with the access tokens. It is never sent or shown, and renewing access keeps it. So an agreement from another sign-in never counts, even if its end could not be saved.
+
+"See exactly what's sent" shows the first request itself. It holds the right answers, so those questions and cards are first recorded as gone over and wait until the next day, and it can't be opened while a study session is open. `GapSessionTests` reads the requests of a whole session, and `GapConsentTests` what ends the agreement.
 
 ## Pilot A • before and after a video
 
