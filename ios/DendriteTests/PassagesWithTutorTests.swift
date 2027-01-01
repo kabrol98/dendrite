@@ -8,7 +8,8 @@ import Testing
 @MainActor private final class Listener: TutorService {
     private(set) var prompts: [ChatPrompt] = []
     var during: () throws -> Void = {}
-    func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws {
+    func reply(to chat: ChatPrompt, willSend: @escaping @MainActor () throws -> Void, onText: @escaping @MainActor (String) -> Void) async throws {
+        try willSend()
         prompts.append(chat)
         try during()
         onText(String(decoding: MockProvider.json(MockProvider.goodGapReply(try #require(chat.format?.name))!), as: UTF8.self))
