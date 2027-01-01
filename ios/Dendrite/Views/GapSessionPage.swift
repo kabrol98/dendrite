@@ -67,8 +67,9 @@ extension GapSession {
     /// The quick replies and the main button. Sharing has no key: what is sent to ChatGPT first is always a tap.
     /// Nor does trying again, or anything in place of a reply that didn't come.
     func stepKeys(canReach: Bool) -> [KeyAction] {
+        if isCovered { return [] }
         if isWaiting { return [.escape("Cancel") { self.cancel() }] }
-        guard !isGivingAway, place.sharing == nil else { return [] }
+        guard place.sharing == nil else { return [] }
         switch place.step {
         case .mixUp:
             guard canReach, !isStuck, !place.isGuessWrong else { return [] }
@@ -163,6 +164,7 @@ struct GapSessionPage: View {
         let step = session.stepKeys(canReach: canReach)
         switch session.place.step {
         case .end: return KeyAction.go("Done") { navigation.back() } + [.escape("Done") { navigation.back() }]
+        case _ where session.isCovered: return [.escape("Close", close)]
         case _ where session.isWaiting: return step
         case .lesson:
             let open = guided.lesson(on: session.topicID).map { lesson in KeyAction.go("Open the lesson") { navigation.startGap(lesson: lesson) } } ?? []
@@ -175,7 +177,7 @@ struct GapSessionPage: View {
     /// Also changes with each reply, which has to be read before a key goes on from it.
     private var shown: [String] {
         let place = session.place
-        return moment + [place.opening?.question ?? "", place.guess ?? "", session.work.reply ?? "", "\(place.isGuessWrong) \(session.isWaiting)"]
+        return moment + [place.opening?.question ?? "", place.guess ?? "", session.work.reply ?? "", "\(place.isGuessWrong) \(session.isWaiting) \(session.isCovered)"]
     }
 
     @ViewBuilder private var content: some View {
@@ -422,7 +424,7 @@ private struct ShareAgain: View {
         }
         // What is listed has to be complete before she can agree to it.
         .task { await session.prepareToShare(); isReady = true }
-        .sheet(item: $shown) { GapSharedSheet(material: $0.material, request: $0.request).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
+        .sheet(item: $shown, onDismiss: gaps.closedShown) { GapSharedSheet(material: $0.material, request: $0.request).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
     }
 }
 
@@ -766,7 +768,7 @@ struct GapCheckPage: View {
             .onChange(of: moment) { scroll.scrollTo("top", anchor: .top); isAtTop = true } }
         }
         .ignoresTapsAtFirst(moment)
-        .onAppear { if run == nil, gaps.blocking == nil { run = gaps.check(topicID) } }
+        .onAppear { if let run { run.showedAnswers() } else if gaps.blocking == nil { run = gaps.check(topicID) } }
         .keys((isOver ? KeyAction.go(isWeak ? "Work on it" : "Done", goOn) : []) + [.escape("Close") { navigation.back() }], shown: moment)
     }
 

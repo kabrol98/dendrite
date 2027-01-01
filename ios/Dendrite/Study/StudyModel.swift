@@ -362,7 +362,7 @@ final class StudyModel {
 
     /// Right without help, but just after she went over it with the answer in view, so it earns nothing.
     func isAfterSeeing(_ attempt: DendriteCore.Attempt, at moment: StudyMoment) -> Bool {
-        attempt.response.isIndependentSuccess && discussed.holds(attempt.cardID ?? attempt.itemID, isCard: attempt.cardID != nil, at: moment)
+        attempt.isAfterSeeing(discussed, at: moment)
     }
 
     struct Milestone: Equatable {
@@ -458,5 +458,12 @@ final class StudyModel {
         missedDrills = load(MissedDrill.key) ?? [:]
         show(snapshot)
         saveFailed = false
+    }
+}
+
+extension DendriteCore.Attempt {
+    /// As `CardSchedule.isAfterSeeing`, for a structure card or a lesson's question.
+    func isAfterSeeing(_ discussed: Discussions, at moment: StudyMoment) -> Bool {
+        response.isIndependentSuccess && discussed.holds(cardID ?? itemID, isCard: cardID != nil, at: moment)
     }
 }

@@ -136,6 +136,7 @@ import Testing
         }
         let relaunched = harness.app(), again = try launch(relaunched).gaps, open = try #require(again.open), count = sent.count
         await relaunched.load()
+        open.opened()
         open.answer("I guessed")
         await open.task?.value
         #expect(sent.count == count && open.place.sharing == .signedOut && !open.isWaiting)
@@ -163,6 +164,7 @@ import Testing
         try miss(models)
         _ = try await start(gaps)
         let again = try launch(harness.app()).gaps, open = try #require(again.open), count = sent.count, renewals = harness.grants("refresh_token").count
+        open.opened()
         open.answer("I guessed")
         await open.task?.value
         #expect(sent.count == count + 1 && open.place.guess != nil && open.place.sharing == nil)
@@ -330,6 +332,7 @@ import Testing
         let (_, _, again) = try launch(account, cards: true)
         await again.load()
         let open = try #require(again.open)
+        open.opened()
         open.answer("I guessed")
         await open.task?.value
         #expect(sent.count == count && open.material == place.material && open.place.sharing == nil)
@@ -340,6 +343,59 @@ import Testing
     }
 
     // MARK: Seen first, then shown
+
+    /// The page shows only "Try again", so no key may act on the guess, the replies or the next item behind it.
+    @Test func noKeyActsOnWhatIsHeldBack() async throws {
+        let account = await signedIn(), (_, models, gaps) = try launch(account)
+        try miss(models)
+        let first = try await start(gaps)
+        func heldBack(_ check: (GapSession) async -> Void) async throws {
+            clock.advance(days: 1)
+            let again = try launch(account), session = try #require(again.gaps.open), count = sent.count
+            try await whileFull {
+                session.opened()
+                let isHeldBack = session.isHeldBack, keys = session.stepKeys(canReach: true).map(\.title)
+                #expect(isHeldBack && keys.isEmpty)
+                await check(session)
+                await session.task?.value
+                let isAsking = session.place.pending != nil, now = sent.count
+                #expect(now == count && !isAsking)
+            }
+            session.opened()
+            await session.task?.value
+            let isCovered = session.isCovered, keys = session.stepKeys(canReach: true).map(\.title), now = sent.count
+            #expect(!isCovered && !keys.isEmpty && now == count)
+        }
+        try await heldBack { $0.answer("I guessed") }
+        first.answer("I guessed")
+        await first.task?.value
+        let guess = first.place.guess
+        #expect(guess != nil)
+        try await heldBack { $0.confirmGuess() }
+        first.goOverAlone()
+        try await heldBack { _ in }
+    }
+
+    /// Left open overnight with no storage, it can't stay on screen either.
+    @Test func whatCouldNotBeRecordedOvernightIsTakenOffTheScreen() async throws {
+        let account = await signedIn(), (study, models, gaps) = try launch(account)
+        try miss(models)
+        let session = try await start(gaps), ids = session.material.missed.map(\.id)
+        func state() -> (isHeldBack: Bool, seen: [String]) { (session.isHeldBack, ids.filter { study.discussed.last($0)?.localDay == clock.now.localDay }) }
+        clock.advance(days: 1)
+        try await whileFull {
+            session.showedAnswers()
+            let full = state()
+            #expect(full.isHeldBack && full.seen.isEmpty)
+        }
+        // Nothing is on screen until she tries again.
+        session.showedAnswers()
+        let later = state()
+        #expect(later.isHeldBack && later.seen.isEmpty)
+        session.opened()
+        let tried = state()
+        #expect(!tried.isHeldBack && tried.seen == ids)
+    }
 
     @Test func nothingIsShownThatCouldNotBeRecorded() async throws {
         let account = await signedIn(), (_, models, gaps) = try launch(account)

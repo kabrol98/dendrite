@@ -46,7 +46,7 @@ struct GapStartPage: View {
         .onAppear { if material == nil { material = gaps.material(topicID) } }
         // The lessons can still be loading right after the app opens.
         .onChange(of: guided.lessons.count) { material = gaps.material(topicID) }
-        .sheet(item: $shown) { GapSharedSheet(material: $0.material, request: $0.request).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
+        .sheet(item: $shown, onDismiss: gaps.closedShown) { GapSharedSheet(material: $0.material, request: $0.request).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
     }
 
     private func plan(_ material: GapMaterial) -> some View {

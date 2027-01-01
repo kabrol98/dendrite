@@ -163,7 +163,7 @@ public struct EquationDeck: Sendable {
         var random = SeededRandom(cardID: equation.cardID(.solve), number: number)
         var start = SeededRandom(cardID: equation.id, number: 0)
         let unknowns = equation.unknowns, first = start.index(below: unknowns.count)
-        return problem(for: equation, unknown: unknowns[(first + max(0, number)) % unknowns.count], using: &random)!
+        return problem(for: equation, unknown: unknowns[(first + max(0, number) % unknowns.count) % unknowns.count], using: &random)!
     }
 
     /// `nil` if the equation can't ask for this variable.

@@ -59,6 +59,8 @@ final class GapModel {
     private var hasRebuilt = false
     @ObservationIgnored private var restoredDraftsGone = false
     private static let doneKey = "gaps.finished"
+    /// What "See exactly what's sent" shows while it is open.
+    @ObservationIgnored private var onSheet: GapMaterial?
 
     init(study: StudyModel, practice: PracticeModel, strengths: TopicStrengthModel, guided: GuidedLessonShelf, service: any TutorService) {
         (self.study, self.practice, self.strengths, self.guided, self.service) = (study, practice, strengths, guided, service)
@@ -182,8 +184,13 @@ final class GapModel {
     /// be saved, or while a study session is open that can ask one of them.
     func shown(_ material: GapMaterial) -> GapShown? {
         guard study.generation == generation, blocking == nil, practice.goOver(material.missed.shownIDs(study)) else { return nil }
+        onSheet = material
         return GapShown(material: material, request: firstRequest(material))
     }
+
+    func closedShown() { onSheet = nil }
+    /// It is still open on another day.
+    func showedAnswers() { if study.generation == generation, let onSheet { practice.showedAnswers(onSheet.missed.shownIDs(study)) } }
 
     /// Another study session has to be finished first, since both could ask the same question.
     var blocking: String? { practice.openName }
@@ -238,6 +245,10 @@ final class GapModel {
 
     /// A few new questions, to see whether there is a gap. They are ordinary answers, so there is no place to save.
     func check(_ topicID: String, count: Int = GapSession.newQuestions) -> QuestionRun {
-        QuestionRun("check.\(UUID().uuidString)", newQuestions(on: topicID, after: [], count: min(count, GapSession.newQuestions)), practice: practice)
+        let run = QuestionRun("check.\(UUID().uuidString)", newQuestions(on: topicID, after: [], count: min(count, GapSession.newQuestions)), practice: practice)
+        checking = run
+        return run
     }
+    /// The one on screen, which its page holds.
+    @ObservationIgnored private(set) weak var checking: QuestionRun?
 }

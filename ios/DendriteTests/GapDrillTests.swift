@@ -202,6 +202,64 @@ import Testing
         #expect(ids.allSatisfy { all.study.schedule?.isHeld($0, at: clock.now) == false })
     }
 
+    @Test func sharedProgressSaysThatSheHadJustSeenIt() async throws {
+        let all = try weak("circuits"), session = try open(all, "eq.ohm.solve")
+        type("123456", session)
+        clock.advance(minutes: 5)
+        let material = try #require(all.gaps.material("circuits")), isShown = all.gaps.shown(material) != nil
+        let again = try open(all, "eq.ohm.solve")
+        type(String(try #require(again.problem).answer.value), again)
+        let isRight = again.result?.isRight, extra = again.extra
+        #expect(isShown && isRight == true && extra == 1)
+        clock.advance(days: 1)
+        let later = try open(all, "eq.ohm.solve")
+        type(String(try #require(later.problem).answer.value), later)
+        let share = all.models.share()
+        await share.load()
+        let results = (share.progress?.answers ?? []).filter { $0.item == "eq.ohm.solve" }.map(\.result.rawValue)
+        #expect(results == ["wrong", "rightAfterSeeingIt", "right"])
+    }
+
+    /// What a backup holds can be damaged. Without a number that the card can have had, the drill is left out, and nothing crashes.
+    @Test(arguments: [Int.max, .min, -1, 1, 1_000_000]) func aDamagedNumberLeavesTheDrillOut(_ number: Int) throws {
+        let all = try weak("circuits"), ids = ["eq.ohm.solve", "path.glycolysis.order"], topics = ["circuits", "glucose_pathways"]
+        for id in ids {
+            let session = try open(all, id)
+            if id.hasPrefix("eq") { type("123456", session) } else { session.moveStep(session.steps[0].id, to: 2); session.check() }
+        }
+        func shown(_ all: All) -> [String] {
+            let items = MissedItems(study: all.study, bank: all.models.practice.bank, lessons: [], ideas: [])
+            return ids.filter { items.item(.factCard($0)) != nil }
+        }
+        let before = shown(all)
+        #expect(before == ids)
+        // With a fingerprint that fits, as far as there is a text at all.
+        var damaged = all.study.missedDrills
+        for id in ids {
+            let noted = try #require(damaged[id]), text = number == .max ? nil : all.study.cards.card(id).flatMap { DrillText($0, number: number, in: all.study.cards) }
+            damaged[id] = MissedDrill(reviewID: noted.reviewID, number: number, fingerprint: text?.fingerprint ?? noted.fingerprint)
+        }
+        let isSaved = all.study.save(MissedDrill.key, damaged), again = try launch(), isLoaded = again.study.missedDrills == damaged, after = shown(again)
+        #expect(isSaved && isLoaded && after.isEmpty)
+        for topic in topics { _ = again.gaps.material(topic) }
+    }
+
+    /// A saved order has each step once, and anything else is not one she gave.
+    @Test func aDamagedOrderLeavesTheDrillOut() throws {
+        let all = try weak("glucose_pathways"), id = "path.glycolysis.order", session = try open(all, id), card = try #require(all.study.cards.card(id))
+        session.moveStep(session.steps[0].id, to: 2)
+        session.check()
+        let typed = try #require(all.study.schedule?.record.reviews.last).response, text = try #require(DrillText(card, number: 0, in: all.study.cards))
+        guard case .typed(let order, isRight: false) = typed else { Issue.record("no order"); return }
+        let names = order.components(separatedBy: ", ")
+        let hers = text.chosen(order)
+        #expect(hers != nil)
+        for damaged in [Array(names.dropLast()), names + [names[0]], names.dropLast() + [names[0]], []] {
+            let read = text.chosen(damaged.joined(separator: ", "))
+            #expect(read == nil)
+        }
+    }
+
     @Test func aBackupCarriesWhichProblemItWasAndErasingForgetsIt() throws {
         let all = try weak("circuits"), session = try open(all, "eq.ohm.solve")
         type("123456", session)

@@ -37,7 +37,7 @@ Available actions include Hint, Explain differently, Show answer, How does this 
 
 **Agreeing ends with the account.** Disconnecting, any new sign-in, and access that turns out to be withdrawn end it, and that is saved. Nothing goes out until she taps Share and start again. The agreement also holds an identifier of its sign-in, made on the iPad and kept in the Keychain with the access tokens. It is never sent or shown, and renewing access keeps it. So an agreement from another sign-in never counts, even if its end could not be saved.
 
-"See exactly what's sent" shows the first request itself. It holds the right answers, so those questions and cards are first recorded as gone over and wait until the next day, and it can't be opened while a study session is open. `GapSessionTests` reads the requests of a whole session, and `GapConsentTests` what ends the agreement.
+"See exactly what's sent" shows the first request itself. It holds the right answers, so those questions and cards are first recorded as gone over and wait until the next day, and it can't be opened while a study session is open. Left open overnight, it was seen on the new day too. `GapSessionTests` reads the requests of a whole session, and `GapConsentTests` what ends the agreement.
 
 ## Pilot A • before and after a video
 
