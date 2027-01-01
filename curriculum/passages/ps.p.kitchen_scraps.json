@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.kitchen_scraps",
+  "section": "PS",
+  "title": "Kitchen Scraps in Apartment Buildings",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_12_3",
+      "title": "Attitudes and Persuasion, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-3-attitudes-and-persuasion"
+    },
+    {
+      "id": "wiki_theory_of_planned_behavior",
+      "title": "Theory of planned behavior, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Theory_of_planned_behavior"
+    },
+    {
+      "id": "wiki_forced_compliance_theory",
+      "title": "Forced compliance theory, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Forced_compliance_theory"
+    },
+    {
+      "id": "wiki_cognitive_dissonance",
+      "title": "Cognitive dissonance, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cognitive_dissonance"
+    },
+    {
+      "id": "wiki_misattribution_of_arousal",
+      "title": "Misattribution of arousal, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Misattribution_of_arousal"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A city collects kitchen scraps from apartment buildings and turns them into compost. Surveys show that most tenants support the plan, but many collect few scraps. Researchers carried out two studies to find out why."
+    },
+    {
+      "kind": "text",
+      "text": "In the first, 300 tenants answered two sets of questions. One measured their general concern for the environment. The other measured their attitude to collecting scraps in their own kitchen. By chance, half of the tenants were in buildings that then received a collection bin on every floor, and half were in buildings with a single bin in the yard. For two months, the researchers weighed the scraps from each household. Table 1 shows how closely the earlier answers matched the weights."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Correlation between each attitude and the weight of scraps collected",
+      "columns": [
+        "Attitude measured",
+        "Bin on every floor",
+        "Bin in the yard"
+      ],
+      "rows": [
+        [
+          "Concern for the environment",
+          "0.15",
+          "0.05"
+        ],
+        [
+          "Collecting scraps at home",
+          "0.60",
+          "0.25"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In the second study, 160 other tenants kept an open tub of scraps in the kitchen for a month. The tubs often smelled. Half of the tenants were told that they were free to say no, and all of them agreed. The other half were told that their building required it. Within each half, chance decided whether a person would receive a small payment, worth one bus ticket, or a large one, worth a bus pass for two months. All of them were told about the payment before they began. At the end of the month, they rated how pleasant it had been to keep the tub, from 0 (very unpleasant) to 10 (very pleasant). Figure 1 shows the results."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Average rating of how pleasant it was to keep the tub",
+      "style": "bar",
+      "x": {
+        "label": "How the tenants were asked"
+      },
+      "y": {
+        "label": "Rating",
+        "unit": "points",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Small payment",
+          "points": [
+            {
+              "category": "Free to refuse",
+              "y": 6.1
+            },
+            {
+              "category": "Required",
+              "y": 3.2
+            }
+          ]
+        },
+        {
+          "name": "Large payment",
+          "points": [
+            {
+              "category": "Free to refuse",
+              "y": 4.0
+            },
+            {
+              "category": "Required",
+              "y": 4.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Before the month began, the four groups had given similar ratings of how pleasant they expected it to be, about 4 on average. Inspectors found that the tubs in all four groups contained similar amounts of scraps and smelled equally strong."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.kitchen_scraps.q1",
+      "topic": "attitudes",
+      "subtopic": "When attitudes predict behavior",
+      "needs_passage": true,
+      "prompt": "According to the first study, in which case would knowing a new tenant's attitude help the most in predicting how much they collect?",
+      "options": {
+        "a": "The attitude is to the environment, and the bin is on their floor",
+        "b": "The attitude is to collecting scraps, and the bin is on their floor",
+        "c": "The attitude is to collecting scraps, and the bin is in the yard",
+        "d": "The attitude is to the environment, and the bin is in the yard"
+      },
+      "key": "b",
+      "hint": "Look for the strongest correlation. What do its row and column have in common?",
+      "explanation": "The closest match, 0.60, was for the specific attitude when a bin was on every floor. An attitude predicts an act better when it is about that very act and when little else stands in the way. A bin in the yard takes more effort, so even people in favor may not use it, and the correlation fell to 0.25. General concern for the environment predicted little in either case.",
+      "sources": [
+        "os_psy_12_3",
+        "wiki_theory_of_planned_behavior"
+      ]
+    },
+    {
+      "id": "ps.p.kitchen_scraps.q2",
+      "topic": "attitudes",
+      "subtopic": "Dissonance and small rewards",
+      "needs_passage": true,
+      "prompt": "What best explains the ratings of the group that was free to refuse and received the small payment?",
+      "options": {
+        "a": "They felt well paid for the trouble, so their good mood carried over to the tub",
+        "b": "They had looked forward to the tub more than others, so they enjoyed it more",
+        "c": "They had collected less than the other groups, so the tub bothered them less",
+        "d": "They lacked a strong outside reason for agreeing, so they came to see the tub more kindly"
+      },
+      "key": "d",
+      "hint": "This group gave the highest rating. What could these people tell themselves about why they had kept a smelly tub?",
+      "explanation": "These people had chosen to do something unpleasant for almost nothing. “I agreed to this” and “it was unpleasant for no good reason” clash, which causes discomfort. Seeing the tub more kindly reduces the clash. People with a large payment had a ready reason, so they felt less pressure to change their view. The groups had expected the same and had equally full tubs, so neither of those can be the reason.",
+      "sources": [
+        "os_psy_12_3",
+        "wiki_forced_compliance_theory"
+      ]
+    },
+    {
+      "id": "ps.p.kitchen_scraps.q3",
+      "topic": "attitudes",
+      "subtopic": "Choice and dissonance",
+      "needs_passage": true,
+      "prompt": "What do the groups that were required to keep a tub add to the second study?",
+      "options": {
+        "a": "They show that a small payment raises ratings only if people could refuse",
+        "b": "They show that the size of the payment makes no difference to ratings at all",
+        "c": "They show that a large payment raises ratings only if people could refuse",
+        "d": "They show that a small payment raises ratings whether or not people could refuse"
+      },
+      "key": "a",
+      "hint": "For each way of asking, compare the small payment with the large one.",
+      "explanation": "With a free choice, the small payment went with higher ratings than the large one (6.1 and 4.0). When the tub was required, the order was reversed (3.2 and 4.1). So a small payment doesn't make a smelly tub seem pleasant in itself. Someone who was required to keep a tub already has an explanation for doing so, and has little dissonance to reduce.",
+      "sources": [
+        "os_psy_12_3",
+        "wiki_cognitive_dissonance"
+      ]
+    },
+    {
+      "id": "ps.p.kitchen_scraps.q4",
+      "topic": "attitudes",
+      "subtopic": "Dissonance as discomfort",
+      "needs_passage": true,
+      "prompt": "Suppose that people in the group with a free choice and a small payment had been told that a new lamp in the kitchen makes most people feel tense. If dissonance explains the results, how would their rating of the tub most likely differ from 6.1?",
+      "options": {
+        "a": "It would be lower, because they would lose their freedom to refuse",
+        "b": "It would be the same, because the lamp has nothing to do with the tub",
+        "c": "It would be lower, because they could blame their discomfort on the lamp",
+        "d": "It would be higher, because the lamp would add to their discomfort"
+      },
+      "key": "c",
+      "hint": "In dissonance theory, what pushes a person to change an attitude?",
+      "explanation": "Dissonance is felt as discomfort, and that feeling drives the change in attitude. If people think that the discomfort comes from the lamp, they have less reason to remove it by seeing the tub more kindly, so the rating should stay nearer to the 4 that they first expected. It seems natural that an unrelated lamp would make no difference, but it matters because it changes how people explain the feeling.",
+      "sources": [
+        "os_psy_12_3",
+        "wiki_misattribution_of_arousal"
+      ]
+    },
+    {
+      "id": "ps.p.kitchen_scraps.q5",
+      "topic": "attitudes",
+      "subtopic": "Components of an attitude",
+      "needs_passage": false,
+      "prompt": "Which statement expresses the affective component of a person's attitude to composting?",
+      "options": {
+        "a": "“I carry my scraps down to the bin every night.”",
+        "b": "“Compost bins cost the city a lot of money.”",
+        "c": "“Compost improves the soil in city gardens.”",
+        "d": "“Seeing a compost bin makes me feel hopeful.”"
+      },
+      "key": "d",
+      "hint": "Sort the statements into feelings, beliefs and actions.",
+      "explanation": "The affective component is made up of feelings, such as hope. Statements about soil and cost are beliefs, and belong to the cognitive component, whether they are favorable or not. Carrying scraps to the bin is an action, which belongs to the behavioral component.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    }
+  ]
+}
