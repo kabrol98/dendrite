@@ -115,8 +115,8 @@
         "hint": "Two questions. Does any charge go missing on the way? Does the trade change the total resistance?",
         "replies": {
           "a": "Not quite. This would mean that the first resistor keeps some charge. Where would that charge go, second after second?",
-          "b": "Not quite. You are right that the order doesn't matter. But think about the first reading. Can less charge leave a resistor each second than enters it?",
-          "c": "Not quite. You are right about the meter. For the trade, think about what sets the size of the current. Has that changed?",
+          "b": "Not quite. This has the first resistor use up some of the current. Can less charge leave a resistor each second than enters it?",
+          "c": "Not quite. This has the order of the resistors matter. What sets the size of the current in a loop? Does trading places change it?",
           "d": "Yes. All the charge that enters a resistor leaves it again, so the reading is the same everywhere in the loop. The trade doesn't change the total of 15 Ω, and it is the total that sets the current. No part comes “first.”"
         }
       }
@@ -218,7 +218,7 @@
           "a": "Not quite. This sends the same current out of the battery and gives C's part to B. But does the battery still see the same total resistance?",
           "b": "Not quite. The battery doesn't have a fixed amount to hand out. With one path gone, is its current larger or smaller than before?",
           "c": "Yes. The total goes from 6 + 3 = 9 Ω to 6 + 6 = 12 Ω, so A's current falls from 2.0 to 1.5 A. B had half of 2.0 A, and now it has all of the 1.5 A. A's share of the voltage falls, and B's rises.",
-          "d": "Not quite. The total does rise, and the battery's current falls. That settles A. But how much of that current does B get now, compared with before?"
+          "d": "Not quite. The total does rise. But a lamp goes by its own current, not by the battery's. Work out the current through each lamp, before and after."
         }
       }
     }
@@ -276,7 +276,7 @@
         "hint": "The wire gives the current a choice at the middle lamp. Then ask what the whole loop's resistance is now.",
         "replies": {
           "a": "Yes. Nearly all the current takes the wire, so the middle lamp gets almost none. The loop now has two lamps' worth of resistance instead of three. The current rises, and each of the two gets half of the voltage instead of a third.",
-          "b": "Not quite. The middle lamp does go dark. But with the wire there, what is the total resistance of the loop?",
+          "b": "Not quite. This leaves the current in the loop as it was. What is the total resistance of the loop with the wire there?",
           "c": "Not quite. A broken loop has a gap that charge can't cross. Is there still a way around here?",
           "d": "Not quite. The wire and the lamp are two paths between the same two points. Which one would most of the current take?"
         }
