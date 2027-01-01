@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.bacterial_genetics",
+  "category": "2B",
+  "topic": "bacterial_genetics",
+  "title": "Is it reproduction, or a delivery?",
+  "minutes": 9,
+  "goal": "Follow cells and genes separately when bacteria pass DNA by contact, and predict who ends up with which genes.",
+  "mix_up": "Thinking that conjugation makes new bacteria, or that the donor gives its plasmid away.",
+  "conventions": [
+    "This lesson follows the F plasmid of E. coli. Other plasmids can behave differently.",
+    "Plasmids are also copied before a cell divides. The questions here switch division off, so that the two ways of spreading a gene don't mix."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_22_2",
+      "title": "Biology 2e, 22.2 Structure of Prokaryotes: Bacteria and Archaea",
+      "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+    },
+    {
+      "id": "lt_diversity",
+      "title": "Microbiology, 11.6: How Asexual Prokaryotes Achieve Genetic Diversity (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(OpenStax)/11%3A_Mechanisms_of_Microbial_Genetics/11.06%3A_How_Asexual_Prokaryotes_Achieve_Genetic_Diversity"
+    },
+    {
+      "id": "wp_conjugation",
+      "title": "Bacterial conjugation (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Bacterial_conjugation"
+    },
+    {
+      "id": "wp_hfr",
+      "title": "Hfr cell (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Hfr_cell"
+    },
+    {
+      "id": "wp_transposable",
+      "title": "Transposable element (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Transposable_element"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.bacterial_genetics.claim.fission",
+      "text": "Binary fission makes two cells that are clones. It doesn't bring in new genes, but bacteria can also share genes with one another.",
+      "sources": [
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "lesson.bacterial_genetics.claim.conjugation",
+      "text": "In conjugation, a pilus brings two cells together and DNA passes from one to the other.",
+      "sources": [
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "lesson.bacterial_genetics.claim.no_new_cell",
+      "text": "Conjugation changes an existing cell and doesn't make a new one.",
+      "sources": [
+        "wp_conjugation",
+        "lt_diversity"
+      ]
+    },
+    {
+      "id": "lesson.bacterial_genetics.claim.copied",
+      "text": "One strand of the plasmid is transferred and both cells rebuild the missing strand. Afterward both have the plasmid, and both can be donors.",
+      "sources": [
+        "wp_conjugation",
+        "lt_diversity"
+      ]
+    },
+    {
+      "id": "lesson.bacterial_genetics.claim.hfr",
+      "text": "If the F plasmid joins the chromosome, conjugation drags chromosome genes along with it. The cells usually part before all of it has crossed, so genes near the starting point cross most often.",
+      "sources": [
+        "lt_diversity",
+        "wp_hfr"
+      ]
+    },
+    {
+      "id": "lesson.bacterial_genetics.claim.hfr_recipient",
+      "text": "A cell that receives DNA this way usually stays F⁻, because it doesn't get the whole F plasmid. It keeps the genes that recombine into its own chromosome.",
+      "sources": [
+        "wp_hfr",
+        "lt_diversity"
+      ]
+    },
+    {
+      "id": "lesson.bacterial_genetics.claim.transposon",
+      "text": "A transposon can move from one place in the DNA to another and take genes with it, such as a resistance gene from a chromosome to a plasmid.",
+      "sources": [
+        "lt_diversity",
+        "wp_transposable"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two things that look alike",
+      "teach": [
+        "When a bacterium divides, it copies its DNA and splits. One cell becomes two, and both carry the same genes, apart from rare copying errors.",
+        "In conjugation, two cells that already exist are drawn together by a pilus, and DNA passes from one into the other. Two cells go in and two come out. What changes is which genes one of them has. So always follow two things: how many cells there are, and which genes they hold."
+      ],
+      "claims": [
+        "lesson.bacterial_genetics.claim.fission",
+        "lesson.bacterial_genetics.claim.conjugation",
+        "lesson.bacterial_genetics.claim.no_new_cell"
+      ],
+      "question": {
+        "id": "lesson.bacterial_genetics.only_by_contact",
+        "prompt": "Which of these can happen to a bacterium in conjugation but doesn't happen in an ordinary division?",
+        "options": {
+          "a": "DNA is copied, and one copy ends up in another cell",
+          "b": "The number of bacteria in the culture goes up by one",
+          "c": "A cell gains working genes that its parent never had",
+          "d": "A cell passes on its genes to the cells it splits into"
+        },
+        "key": "c",
+        "hint": "For each one, ask whether division does it too.",
+        "replies": {
+          "a": "Not quite. Both halves of this happen in conjugation. But what does a cell do with its DNA before it splits?",
+          "b": "Not quite. That is the mark of one of the two processes. Count the cells before and after conjugation.",
+          "c": "Yes. Division only hands on what the parent had, apart from rare mutations. Conjugation brings in genes from a neighbor, and the cell that receives them can use them during its own life.",
+          "d": "Not quite. This describes one generation leading to the next. Does either cell split during conjugation?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "The donor keeps a copy",
+      "teach": [
+        "The word “transfer” sounds as if the plasmid leaves. It doesn't. One of its two DNA strands passes into the other cell, and one stays behind. Each cell then builds the strand that is missing.",
+        "So both cells end up with the whole plasmid. The cell that received it can now make a pilus and become a donor itself. A cell that has the F plasmid is called F⁺, and one without it is F⁻."
+      ],
+      "worked_example": [
+        "One F⁺ cell meets one F⁻ cell. They conjugate once, and neither divides.",
+        "Cells before: 2. Cells after: 2. No new cell was made.",
+        "Cells with the plasmid before: 1. The donor sends one strand and keeps the other, and both strands are completed.",
+        "Cells with the plasmid after: 2.",
+        "So each conjugation adds one F⁺ cell and takes away one F⁻ cell. The total stays the same."
+      ],
+      "claims": [
+        "lesson.bacterial_genetics.claim.copied",
+        "lesson.bacterial_genetics.claim.no_new_cell"
+      ],
+      "question": {
+        "id": "lesson.bacterial_genetics.sixty_pairs",
+        "prompt": "A dish holds 100 F⁺ cells and 100 F⁻ cells. None of them divide or die. In one hour, 60 pairs complete conjugation, each with a different F⁺ cell and a different F⁻ cell. What is in the dish now?",
+        "options": {
+          "a": "200 cells, and 100 of them are F⁺",
+          "b": "260 cells, and 160 of them are F⁺",
+          "c": "260 cells, and 100 of them are F⁺",
+          "d": "200 cells, and 160 of them are F⁺"
+        },
+        "key": "d",
+        "hint": "Do the cells first: does conjugation add any? Then do the plasmids: does a donor lose its own?",
+        "replies": {
+          "a": "Not quite. The cell count is right. This number of F⁺ cells would fit if each donor gave its plasmid away. What stays behind in the donor?",
+          "b": "Not quite. The number of F⁺ cells is right. But where would 60 extra cells come from? Two cells go in, and how many come out?",
+          "c": "Not quite. Check both numbers. Does a pair make a third cell? And does the donor still have its plasmid afterward?",
+          "d": "Yes. No cell was added, so there are still 200. The 100 donors keep their plasmids, and 60 more cells gain one. Genes can spread through a culture that isn't growing at all."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "When the plasmid tows the chromosome",
+      "teach": [
+        "Sometimes the F plasmid joins the cell's own chromosome. Such a cell is called Hfr. It still starts conjugation, but now the plasmid is part of a much longer piece of DNA, so chromosome genes are dragged across behind the starting point, one after another.",
+        "The whole chromosome takes a long time to cross, and the cells usually drift apart first. So the other cell gets the genes near the starting point, and seldom the rest. It usually misses part of the plasmid too, so it stays F⁻."
+      ],
+      "claims": [
+        "lesson.bacterial_genetics.claim.hfr",
+        "lesson.bacterial_genetics.claim.hfr_recipient"
+      ],
+      "question": {
+        "id": "lesson.bacterial_genetics.rarest_gene",
+        "scenario": "Hfr cells carry genes R, P and S on their chromosome. They are mixed with F⁻ cells that lack all three. Pairs drift apart at random times. None of the genes affects survival, and each recombines equally well once it is inside.",
+        "table": {
+          "columns": [
+            "Gene",
+            "F⁻ cells that gained it"
+          ],
+          "rows": [
+            [
+              "R",
+              "62%"
+            ],
+            [
+              "P",
+              "28%"
+            ],
+            [
+              "S",
+              "4%"
+            ]
+          ]
+        },
+        "prompt": "What best explains why so few cells gained gene S?",
+        "options": {
+          "a": "S is on the plasmid, and only R and P are on the chromosome",
+          "b": "S is farthest from the starting point, so most pairs part first",
+          "c": "S harms the cells that receive it, so most of them have died",
+          "d": "S can cross only after the cell that receives it has divided"
+        },
+        "key": "b",
+        "hint": "All three genes travel in one line from the starting point. What stops the line from crossing completely?",
+        "replies": {
+          "a": "Not quite. In an Hfr cell the plasmid is part of the chromosome, and the scenario puts all three genes there. Think about the order in which genes cross.",
+          "b": "Yes. The DNA crosses in order, and pairs drift apart at any time. R crosses early and reaches most cells. S comes last, so few pairs stay together long enough. Researchers used this to map the order of genes.",
+          "c": "Not quite. That could lower the number, but the scenario rules it out. What differs between the genes that has to do with time?",
+          "d": "Not quite. Conjugation doesn't wait for division. What decides whether a gene has time to cross?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "A gene can change its ride",
+      "teach": [
+        "A gene on an ordinary chromosome seldom leaves its cell by conjugation. A gene on a plasmid like F can spread to one cell after another. So where a gene sits matters as much as what it does.",
+        "And genes can move. A transposon is a stretch of DNA that can leave one place in the DNA and settle in another. It can carry other genes with it. If one lands in a plasmid, its genes go wherever the plasmid goes."
+      ],
+      "claims": [
+        "lesson.bacterial_genetics.claim.transposon",
+        "lesson.bacterial_genetics.claim.conjugation",
+        "lesson.bacterial_genetics.claim.copied"
+      ],
+      "question": {
+        "id": "lesson.bacterial_genetics.sudden_spread",
+        "scenario": "A strain has a resistance gene on its chromosome, and a plasmid that often passes to other cells by conjugation. For weeks, mixed cultures show no spread of resistance. Then, within a few hours and with no cells dividing, thousands of other cells gain the gene.",
+        "prompt": "Which event best explains the sudden spread?",
+        "options": {
+          "a": "The gene moved from the chromosome into the plasmid",
+          "b": "The plasmid moved into the chromosome and stopped moving",
+          "c": "Cells with the gene began to divide faster than the others",
+          "d": "The other cells mutated until they had the same gene"
+        },
+        "key": "a",
+        "hint": "Before the change, which DNA was moving between cells, and was the gene on it?",
+        "replies": {
+          "a": "Yes. The plasmid was passing between cells all along, but the gene wasn't on it. Once a transposon carried the gene into the plasmid, every transfer took the gene too. It is the same gene in a new place.",
+          "b": "Not quite. A plasmid can join the chromosome. But would a plasmid that stopped passing between cells on its own spread a gene faster?",
+          "c": "Not quite. The scenario says that no cells are dividing in those hours. How else can the number of cells with a gene go up?",
+          "d": "Not quite. A mutation changes DNA that a cell already has. How likely is it that thousands of cells would build one whole gene in a few hours?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Division makes more cells with the same genes. Conjugation gives an existing cell new genes, and adds no cells.",
+    "The donor keeps its plasmid, so one transfer leaves two cells that can donate.",
+    "An Hfr cell sends chromosome genes in order. Those near the starting point cross most often, and the other cell usually stays F⁻.",
+    "A transposon can carry a gene from the chromosome into a plasmid, and then the gene can spread."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.bacterial_genetics.claim.copied",
+        "lesson.bacterial_genetics.claim.no_new_cell"
+      ],
+      "question": {
+        "id": "lesson.bacterial_genetics.one_donor_four_rounds",
+        "scenario": "A dish holds 1 F⁺ cell and 999 F⁻ cells. None divide or die. Conjugation takes 10 minutes, and each F⁺ cell can pair with one F⁻ cell at a time. A cell that receives the plasmid can donate in the next round.",
+        "prompt": "How many cells can be F⁺ after 40 minutes, at most, and how many cells are there in all?",
+        "options": {
+          "a": "5 F⁺ cells, and 1,000 cells in all",
+          "b": "16 F⁺ cells, and 1,015 cells in all",
+          "c": "16 F⁺ cells, and 1,000 cells in all",
+          "d": "1 F⁺ cell, and 1,000 cells in all"
+        },
+        "key": "c",
+        "hint": "After the first round, how many donors are there? What can each of them do in the next round?",
+        "replies": {
+          "a": "Not quite. This lets the first donor work alone, giving one plasmid each round. What can a cell do once it has received the plasmid?",
+          "b": "Not quite. The number of F⁺ cells is right. But were the 15 new ones added to the dish, or were they there from the start?",
+          "c": "Yes. Every F⁺ cell can donate, and each keeps its own copy, so the number doubles each round: 1, 2, 4, 8, 16. It grows like a dividing culture, yet no cell was added.",
+          "d": "Not quite. This would be right if the plasmid were handed on and lost each time. What does the donor still have after a transfer?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.bacterial_genetics.claim.hfr_recipient",
+        "lesson.bacterial_genetics.claim.copied"
+      ],
+      "question": {
+        "id": "lesson.bacterial_genetics.who_can_pass_it_on",
+        "scenario": "Cell 1 and cell 2 both started as F⁻. Cell 1 received a whole F plasmid that includes a gene for breaking down lactose. Cell 2 met an Hfr cell, and a short piece of chromosome with the same gene joined its own chromosome.",
+        "prompt": "Each cell is then placed with fresh F⁻ cells that lack the gene. Which one is likely to pass the gene on by conjugation?",
+        "options": {
+          "a": "Cell 1 only, because it received a whole F plasmid",
+          "b": "Cell 2 only, because its gene is on the chromosome",
+          "c": "Both, because each of them now has the gene",
+          "d": "Neither, because only the first donor can start it"
+        },
+        "key": "a",
+        "hint": "What does a cell need in order to start conjugation? Which of the two received that?",
+        "replies": {
+          "a": "Yes. The plasmid carries the genes for making a pilus and starting transfer, so cell 1 is now a donor. Cell 2 has the gene for good in its chromosome, but it can pass it on only to the cells it divides into.",
+          "b": "Not quite. Being in the chromosome does keep the gene safe. But does a chromosome gene, by itself, let a cell make a pilus?",
+          "c": "Not quite. Both have it. But having a gene and being able to send it are different. What does sending it take?",
+          "d": "Not quite. Look at what one of these cells received along with the gene. Could it now do what the first donor did?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "2b.contact_dna_transfer",
+    "2b.small_dna_ring",
+    "2b.jumping_genes",
+    "2b.uptake_of_loose_dna",
+    "2b.phage_carried_dna"
+  ]
+}
