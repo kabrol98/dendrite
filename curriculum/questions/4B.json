@@ -72,6 +72,11 @@
       "id": "os_phys_12_3",
       "title": "College Physics 2e, 12.3 The Most General Applications of Bernoulli’s Equation",
       "url": "https://openstax.org/books/college-physics-2e/pages/12-3-the-most-general-applications-of-bernoullis-equation"
+    },
+    {
+      "id": "os_chem_9_4",
+      "title": "Chemistry 2e, 9.4 Effusion and Diffusion of Gases",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-4-effusion-and-diffusion-of-gases"
     }
   ],
   "questions": [
@@ -435,6 +440,188 @@
       "explanation": "At the same temperature and pressure, volumes are in the same ratio as moles. The 40 mL of CO uses 20 mL of O₂ and makes 40 mL of CO₂. That leaves 20 mL of O₂, so the final volume is 40 + 20 = 60 mL. The value 40 mL forgets the unused oxygen. Atoms are conserved in a reaction, but the number of gas molecules isn't, so the volume can shrink.",
       "sources": [
         "os_chem_9_3"
+      ]
+    },
+    {
+      "id": "4b.q.weighed_in_two_liquids",
+      "topic": "fluids",
+      "subtopic": "Buoyancy",
+      "prompt": "A stone hangs from a spring scale. The scale reads 6.0 N in air, 4.0 N with the stone fully under water (1,000 kg/m³), and 4.4 N with it fully under another liquid. What is the density of the other liquid?",
+      "options": {
+        "a": "800 kg/m³",
+        "b": "910 kg/m³",
+        "c": "1,100 kg/m³",
+        "d": "1,250 kg/m³"
+      },
+      "key": "a",
+      "hint": "The readings aren’t the buoyant forces. How can you get a buoyant force from two readings?",
+      "explanation": "The buoyant force is the drop in the reading: 6.0 − 4.0 = 2.0 N in water and 6.0 − 4.4 = 1.6 N in the other liquid. The stone displaces the same volume each time, so the densities are in the same ratio as these forces: 1,000 × 1.6 ÷ 2.0 = 800 kg/m³. Comparing the readings themselves, 4.4 and 4.0, gives 1,100, but a higher reading means less buoyancy.",
+      "sources": [
+        "os_phys_11_7"
+      ]
+    },
+    {
+      "id": "4b.q.oil_on_water",
+      "topic": "fluids",
+      "subtopic": "Pressure and depth",
+      "prompt": "An open tank holds 1.0 m of water (1,000 kg/m³) with 0.50 m of oil (800 kg/m³) floating on it. What is the gauge pressure at the bottom of the tank? (g = 10 m/s²)",
+      "options": {
+        "a": "10 kPa",
+        "b": "12 kPa",
+        "c": "14 kPa",
+        "d": "15 kPa"
+      },
+      "key": "c",
+      "hint": "Everything above the bottom presses on it. How much does each layer add?",
+      "explanation": "Each layer adds its own ρgh. The oil adds 800 × 10 × 0.50 = 4,000 Pa and the water adds 1,000 × 10 × 1.0 = 10,000 Pa, for 14 kPa in all. The value 10 kPa leaves the oil out, but its weight also rests on the bottom. Using one density for the whole 1.5 m gives 12 or 15 kPa. Gauge pressure doesn’t count the atmosphere.",
+      "sources": [
+        "os_phys_11_4"
+      ]
+    },
+    {
+      "id": "4b.q.sixteen_thin_tubes",
+      "topic": "fluids",
+      "subtopic": "Flow through a tube",
+      "prompt": "Liquid flows smoothly through one tube. It is replaced by 16 tubes side by side, each with the same length as the first but half its radius. The pressure difference and the liquid are unchanged. How does the total flow compare with the flow through the single tube?",
+      "options": {
+        "a": "It is 4 times as large",
+        "b": "It is 16 times as large",
+        "c": "It is one fourth as large",
+        "d": "It is the same"
+      },
+      "key": "d",
+      "hint": "First find the flow through one thin tube. How strongly does flow depend on radius?",
+      "explanation": "In smooth flow, flow rate depends on the fourth power of the radius. Half the radius gives 1/16 of the flow in each tube, and 16 tubes together bring it back to the original. Their total area is 16 × ¼ = 4 times as large, which makes 4 times the flow tempting. But more of the liquid is now close to a wall, where friction slows it.",
+      "sources": [
+        "os_phys_12_4"
+      ]
+    },
+    {
+      "id": "4b.q.pipe_that_widens",
+      "topic": "fluids",
+      "subtopic": "Bernoulli’s principle",
+      "prompt": "Water (1,000 kg/m³) flows through a level pipe with negligible friction. It moves at 4.0 m/s where the cross-section is 1.0 cm², and then enters a part with a cross-section of 2.0 cm². How does the pressure in the wide part compare with the pressure in the narrow part?",
+      "options": {
+        "a": "It is 6 kPa higher",
+        "b": "It is 2 kPa higher",
+        "c": "It is 2 kPa lower",
+        "d": "It is 6 kPa lower"
+      },
+      "key": "a",
+      "hint": "Find the speed in the wide part first. Then ask what happens to the kinetic energy the water gives up.",
+      "explanation": "Twice the area means half the speed, 2.0 m/s. At constant height, P + ½ρv² stays the same, so the pressure changes by ½ × 1,000 × (4.0² − 2.0²) = 6,000 Pa. It goes up, because the water slows down. Squaring the change in speed instead of each speed gives 2 kPa. It seems natural for pressure to drop when water has more room, but slowing the water takes a higher pressure ahead of it.",
+      "sources": [
+        "os_phys_12_2",
+        "os_phys_12_1"
+      ]
+    },
+    {
+      "id": "4b.q.same_flow_thinner_tube",
+      "topic": "fluids",
+      "subtopic": "Laminar and turbulent flow",
+      "prompt": "The same volume of liquid flows each second through tube A and then through tube B, which has half the radius. The Reynolds number is 2ρvr/η, where r is the radius. How does its value in B compare with its value in A?",
+      "options": {
+        "a": "It is 4 times as large",
+        "b": "It is the same",
+        "c": "It is half as large",
+        "d": "It is twice as large"
+      },
+      "key": "d",
+      "hint": "The radius isn’t the only thing that changes. What happens to the speed when the same flow goes through a smaller area?",
+      "explanation": "Half the radius gives one fourth of the area, so the liquid must move 4 times as fast. The product vr changes by 4 × ½ = 2, and the density and viscosity stay the same. So the Reynolds number doubles, and the flow in B is closer to turning turbulent. Halving the radius alone would halve the number, but only if the speed stayed the same.",
+      "sources": [
+        "os_phys_12_5",
+        "os_phys_12_1"
+      ]
+    },
+    {
+      "id": "4b.q.less_squeeze_more_heat",
+      "topic": "gases",
+      "subtopic": "Combined gas law",
+      "prompt": "A 0.50 L sample of gas is at 4.0 atm and 27 °C. It is allowed to expand until its pressure is 1.0 atm, and is then heated to 177 °C at that pressure. What is its final volume?",
+      "options": {
+        "a": "1.3 L",
+        "b": "2.0 L",
+        "c": "3.0 L",
+        "d": "13 L"
+      },
+      "key": "c",
+      "hint": "Take the two changes one at a time. Which temperature scale makes ratios meaningful?",
+      "explanation": "One fourth of the pressure gives 4 times the volume. The temperature goes from 300 K to 450 K, which gives another factor of 1.5. So the volume is 0.50 × 4 × 1.5 = 3.0 L. Stopping after the pressure change gives 2.0 L. Using 177 ÷ 27 for the temperature gives about 13 L, but zero on the Celsius scale isn’t zero thermal energy.",
+      "sources": [
+        "os_chem_9_2"
+      ]
+    },
+    {
+      "id": "4b.q.oxygen_dried_out",
+      "topic": "gases",
+      "subtopic": "Partial pressures",
+      "prompt": "Oxygen is collected over water. The moist gas fills 500 mL at a total pressure of 750 torr, and 30 torr of that comes from water vapor. The water vapor is then removed, and the oxygen is kept at 750 torr and the same temperature. What volume does it fill?",
+      "options": {
+        "a": "20 mL",
+        "b": "480 mL",
+        "c": "500 mL",
+        "d": "520 mL"
+      },
+      "key": "b",
+      "hint": "What pressure did the oxygen have by itself in the 500 mL? What is its pressure at the end?",
+      "explanation": "In the moist gas, the oxygen’s own pressure is 750 − 30 = 720 torr. Dry, it has to make up the whole 750 torr, so it is squeezed a little: V = 500 × 720 ÷ 750 = 480 mL. The volume would stay at 500 mL only if the pressure were allowed to drop to 720 torr. Turning the ratio around gives 520 mL, but removing molecules can’t make the gas larger here.",
+      "sources": [
+        "os_chem_9_3"
+      ]
+    },
+    {
+      "id": "4b.q.twice_the_speed",
+      "topic": "gases",
+      "subtopic": "Kinetic theory",
+      "prompt": "A sealed flask of neon is at 27 °C. To what temperature must it be heated to double the root-mean-square speed of its atoms?",
+      "options": {
+        "a": "54 °C",
+        "b": "327 °C",
+        "c": "927 °C",
+        "d": "1,200 °C"
+      },
+      "key": "c",
+      "hint": "How does average kinetic energy depend on speed, and how does it depend on temperature?",
+      "explanation": "Kinetic energy is ½mv², so twice the speed means 4 times the kinetic energy. Average kinetic energy is proportional to kelvin temperature, so the temperature must go from 300 K to 1,200 K, which is 927 °C. Doubling the kelvin temperature gives 600 K, or 327 °C, but that raises the speed only by √2. The value 1,200 is right in kelvins, not in °C.",
+      "sources": [
+        "os_chem_9_5"
+      ]
+    },
+    {
+      "id": "4b.q.ratio_falls_then_rises",
+      "topic": "gases",
+      "subtopic": "Real gases",
+      "prompt": "For an ideal gas, PV/nRT is always 1. At one temperature, a real gas gives 1.00 at 1 atm, 0.80 at 100 atm and 1.50 at 700 atm. Which explanation fits best?",
+      "options": {
+        "a": "Attractions matter most at both, but they turn into repulsions at 1 atm",
+        "b": "Attractions matter most at 100 atm, and molecular volume at 700 atm",
+        "c": "Molecular volume matters most at both, but the molecules shrink at 100 atm",
+        "d": "Molecular volume matters most at 100 atm, and attractions at 700 atm"
+      },
+      "key": "b",
+      "hint": "Does pulling between molecules make a gas take up less room or more? What about the space the molecules fill?",
+      "explanation": "Attractions draw molecules together, so the gas takes up less room than an ideal gas would and the ratio falls below 1. At very high pressure the molecules are packed closely, and their own volume, which can’t be squeezed away, makes the gas larger than predicted. The ratio then rises above 1. At 1 atm the molecules are so far apart that neither effect shows.",
+      "sources": [
+        "os_chem_9_6"
+      ]
+    },
+    {
+      "id": "4b.q.slow_leaking_gas",
+      "topic": "gases",
+      "subtopic": "Effusion",
+      "prompt": "At the same temperature and pressure, gas Z leaks through a pinhole one fourth as fast as helium (4.0 g/mol). What is the molar mass of gas Z?",
+      "options": {
+        "a": "1.0 g/mol",
+        "b": "8.0 g/mol",
+        "c": "16 g/mol",
+        "d": "64 g/mol"
+      },
+      "key": "d",
+      "hint": "Is gas Z lighter or heavier than helium? Then ask how the leak rate depends on molar mass.",
+      "explanation": "The rate goes as 1/√M, where M is the molar mass. For the rate to be 4 times lower, the molar mass must be 4² = 16 times larger: 16 × 4.0 = 64 g/mol. The value 16 g/mol assumes that a gas 4 times heavier leaks 4 times slower, but it would leak only 2 times slower.",
+      "sources": [
+        "os_chem_9_4"
       ]
     }
   ]
