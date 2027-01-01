@@ -89,6 +89,8 @@ struct GapSessionPage: View {
     }
 
     var body: some View {
+        // Read on every pass. While the page is held back nothing else does, and then the measured width would be missed.
+        let _ = isWide
         VStack(spacing: 0) {
             if !isCramped { header }
             ScrollViewReader { scroll in

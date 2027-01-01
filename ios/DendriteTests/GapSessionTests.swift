@@ -982,4 +982,29 @@ import UIKit
         try answer(session, [true, false, true])
         #expect(height(page) > 300)
     }
+
+    /// After a relaunch the page first records what it shows as seen, and the width measured meanwhile still counts.
+    @Test func aReopenedPageFitsTheWidth() async throws {
+        let (_, _, gaps) = try await weak()
+        _ = try await start(gaps)
+        let (study, models, reopened) = try await launch()
+        await reopened.load()
+        let session = try #require(reopened.open), scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        func height() throws -> CGFloat {
+            let window = UIWindow(windowScene: scene)
+            defer { window.isHidden = true }
+            window.frame = CGRect(x: 0, y: 0, width: 744, height: 1133)
+            let page = GapSessionPage(study: study, gaps: reopened, guided: models.guided, account: Harness().app(), session: session)
+            window.rootViewController = UIHostingController(rootView: page.environment(Navigation()).environment(Connectivity()))
+            window.makeKeyAndVisible()
+            for _ in 0..<5 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
+            func scrolls(_ view: UIView) -> [UIScrollView] { ((view as? UIScrollView).map { [$0] } ?? []) + view.subviews.flatMap(scrolls) }
+            return try #require(scrolls(window).first { $0.bounds.width > 700 }).contentSize.height
+        }
+        #expect(session.isHeldBack)
+        let first = try height()
+        #expect(!session.isHeldBack)
+        // Now it is measured before anything is shown side by side.
+        #expect(try abs(first - height()) < 1)
+    }
 }
