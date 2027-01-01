@@ -1,13 +1,16 @@
 {
   "schema_version": 1,
-  "content_status": "awaiting-blind-check",
+  "content_status": "source-checked",
   "id": "lesson.fluids",
   "category": "4B",
   "topic": "fluids",
   "title": "What happens when a pipe narrows?",
-  "minutes": 9,
+  "minutes": 10,
   "goal": "Predict the flow rate, speed and pressure when a pipe or blood vessel changes width, and calculate them in simple cases.",
   "mix_up": "Thinking that a narrow section squeezes the fluid and raises its pressure, and mixing up the rule for speed with the rule for friction.",
+  "conventions": [
+    "Unless a question says otherwise, pipes here are full and level and don't leak. The flow is steady, and there is no pump between the places compared."
+  ],
   "sources": [
     {
       "id": "os_phys_12_1",
@@ -35,7 +38,7 @@
     },
     {
       "id": "lesson.fluids.claim.continuity",
-      "text": "For a fluid that can't be compressed, the flow rate is the same at every point along a pipe, so speed rises where area falls.",
+      "text": "For a fluid that can't be compressed, the flow rate is the same at every point along a pipe without branches or leaks, so speed rises where area falls.",
       "sources": [
         "os_phys_12_1"
       ]
@@ -70,14 +73,14 @@
     },
     {
       "id": "lesson.fluids.claim.resistance",
-      "text": "In a real fluid, flow rate equals the pressure difference divided by the resistance, and a wider tube has less resistance.",
+      "text": "In smooth flow with friction, flow rate equals the pressure difference divided by the resistance, and a wider tube has less resistance.",
       "sources": [
         "os_phys_12_4"
       ]
     },
     {
       "id": "lesson.fluids.claim.fourth_power",
-      "text": "In smooth flow, resistance depends on the fourth power of the radius, so small changes in width matter a lot.",
+      "text": "In smooth flow through a round tube, resistance falls as the fourth power of the radius. Twice the radius gives one sixteenth of the resistance.",
       "sources": [
         "os_phys_12_4"
       ]
@@ -109,8 +112,8 @@
       "kind": "concept",
       "title": "Flow rate isn't speed",
       "teach": [
-        "Flow rate is how much fluid passes each second, such as 2 liters. Speed is how fast any bit of it moves. They are linked: flow rate = area × speed.",
-        "A liquid can't be squashed into less space, and it can't vanish. In a full pipe, whatever goes in each second must come out each second. So the flow rate is the same all along the pipe, and the speed has to adjust."
+        "Flow rate is how much fluid passes each second, such as 2 liters per second. Speed is how fast the fluid moves, on average, across the pipe. They are linked: flow rate = area × speed.",
+        "A liquid can't be squashed into less space, and it can't vanish. In a full pipe, whatever goes in each second must come out each second. So the flow rate is the same all along the pipe, and the speed has to adjust. If the pipe splits, the branches share the flow."
       ],
       "claims": [
         "lesson.fluids.claim.flow_rate",
@@ -129,7 +132,7 @@
         "key": "c",
         "hint": "What goes in must come out. Work out the flow in the part where you know both the area and the speed.",
         "replies": {
-          "a": "Not quite. 6.0 is the speed in the gorge, in m/s: 30 ÷ 5.0. The question asks for a volume each second. Has any water been lost on the way in?",
+          "a": "Not quite. That is the speed in the gorge, in m/s. The question asks for a volume each second. Has any water been lost on the way in?",
           "b": "Not quite. This multiplies the gorge's area by the speed in the wide part, 5.0 × 1.5. But the water doesn't keep that speed. What does stay the same?",
           "c": "Yes. The wide part carries 20 × 1.5 = 30 m³ each second, and all of it has to get through the gorge. To do that, the water speeds up to 30 ÷ 5.0 = 6.0 m/s.",
           "d": "Not quite. This pairs the wide area with the fast speed, 20 × 6.0. Use an area and a speed from the same place."
@@ -178,9 +181,9 @@
       "title": "Why the narrow part has less pressure",
       "teach": [
         "It feels as if a narrow part should squeeze the water and raise its pressure. Think about forces instead. The water speeds up as it enters the narrow part, so something must push it forward. That push comes from higher pressure behind it, in the wide part, and lower pressure ahead.",
-        "So in a level pipe without friction, faster fluid has lower pressure. The sum P + ½ρv² stays the same all along: some pressure is traded for motion."
+        "So in a level pipe without friction, faster fluid has lower pressure. The sum P + ½ρv² stays the same all along. P is the pressure, ρ is the density, and ½ρv² is the energy of motion in each cubic meter. Some pressure is traded for motion."
       ],
-      "diagram_wanted": "A level pipe that goes wide, narrow, wide. Longer speed arrows in the narrow part. Three open vertical tubes on top show the liquid standing high, low and high again.",
+      "diagram_wanted": "A level pipe that goes from wide to narrow. Longer speed arrows in the narrow part. Two open vertical tubes on top show the liquid standing high over the wide part and low over the narrow part.",
       "claims": [
         "lesson.fluids.claim.push",
         "lesson.fluids.claim.bernoulli"
@@ -209,7 +212,7 @@
       "title": "Finding a speed from two pressures",
       "teach": [
         "Because P + ½ρv² stays the same, a drop in pressure tells you how much the speed rose. Write it for both places: P₁ + ½ρv₁² = P₂ + ½ρv₂².",
-        "The speed is squared, so you can't just add speeds. Work with the ½ρv² terms, and take the square root last."
+        "The speed is squared, so you can't just add speeds. Work with the ½ρv² terms. For example, water at 30,000 Pa speeds up from 1.0 m/s to 3.0 m/s. Its ½ρv² rises from 500 Pa to 4,500 Pa, so its pressure falls by 4,000 Pa, to 26,000 Pa."
       ],
       "claims": [
         "lesson.fluids.claim.bernoulli"
@@ -254,8 +257,8 @@
       "kind": "concept",
       "title": "When friction takes over",
       "teach": [
-        "So far there was no friction. In a long, thin tube, or with a thick liquid, friction matters, and it takes pressure just to keep the fluid moving. Then flow rate = pressure difference ÷ resistance. Resistance drops steeply as a tube gets wider, by the fourth power of the radius.",
-        "So there are two rules for two different questions. “Same flow, so narrow means fast” compares two places along one pipe. “Wider means less resistance, so more flow” compares a whole tube before and after it changes."
+        "So far there was no friction. In a long, thin tube, or with a thick liquid, it takes pressure just to keep the fluid moving. Then flow rate = pressure difference ÷ resistance. In smooth flow, resistance falls as the fourth power of the radius: twice the radius, one sixteenth of the resistance.",
+        "Now there are two rules about width. Flow rate = area × speed links width to speed. Flow rate = pressure difference ÷ resistance links width to flow. Before you use either one, ask what is being held fixed."
       ],
       "claims": [
         "lesson.fluids.claim.ideal_only",
@@ -264,20 +267,20 @@
         "lesson.fluids.claim.pressure_lost"
       ],
       "question": {
-        "id": "lesson.fluids.wider_arteriole",
+        "id": "lesson.fluids.relaxed_artery",
         "prompt": "A small artery relaxes and becomes wider along its whole length. The pressure difference across it stays the same. A classmate says, “Wider means slower, so less blood gets through.” What is wrong with this?",
         "options": {
-          "a": "Blood has friction, so a wider vessel doesn't affect it",
-          "b": "The rule compares two places, not one vessel before and after",
-          "c": "The rule is backward, because fluid is faster where a pipe is wide",
-          "d": "The pressure must have fallen too, which is why less gets through"
+          "a": "It forgets friction, which keeps the flow the same at any width",
+          "b": "It assumes that the flow is fixed, but here the flow can change",
+          "c": "It has the rule backward, because fluid is faster where a pipe is wide",
+          "d": "It leaves out that the pressure difference falls when a vessel widens"
         },
         "key": "b",
-        "hint": "What did the rule keep fixed? Is that fixed when a whole vessel changes its width?",
+        "hint": "What does the classmate's rule hold fixed? What does this question hold fixed?",
         "replies": {
           "a": "Not quite. Friction is the right thing to think about. But a wider tube changes it a lot. Does a wider tube have more resistance or less?",
-          "b": "Yes. “Wider means slower” holds along one vessel, where the flow rate is fixed. Here the vessel itself changed. It has less resistance, so the same pressure difference drives more blood through.",
-          "c": "Not quite. Along one pipe, fluid really is slower in the wider part. The rule is fine. Ask whether it fits this question: is the flow rate fixed here?",
+          "b": "Yes. “Wider means slower” holds when the flow is fixed, as along one pipe. Here the pressure difference is fixed. The wider artery has less resistance, so more blood gets through. In smooth flow, it even moves faster.",
+          "c": "Not quite. Along one pipe, fluid really is slower in the wider part. The rule is fine. Ask whether it fits this question: what is fixed here?",
           "d": "Not quite. The question says that the pressure difference stays the same. With the same push and a wider tube, would more blood get through or less?"
         }
       }
@@ -287,8 +290,8 @@
     "Flow rate = area × speed. Along one full pipe the flow rate is the same everywhere, so narrow parts are fast.",
     "Area depends on the radius squared. Half the radius means four times the speed.",
     "Without friction, faster means lower pressure, because pressure pushed the fluid up to speed.",
-    "With friction, pressure is lost along the way, and a wider tube lets far more through.",
-    "First ask what you are comparing: two places along one pipe, or one tube before and after a change."
+    "With friction, pressure is also lost along the way, and a wider tube lets far more through. In a real artery, both effects happen at once.",
+    "First ask what is held fixed: the flow, or the pressure difference."
   ],
   "transfer": [
     {
@@ -298,7 +301,7 @@
       ],
       "question": {
         "id": "lesson.fluids.branching_duct",
-        "scenario": "Air moves at 5.0 m/s through the main duct of a building. The duct splits into 10 equal branches. Each branch has one quarter of the main duct's cross-sectional area. Treat the air as if it can't be compressed.",
+        "scenario": "Air moves at 5.0 m/s through the main duct of a building. The flow divides equally among 10 branches. Each branch has one quarter of the main duct's cross-sectional area. Treat the air as if it can't be compressed.",
         "prompt": "How fast does the air move in each branch?",
         "options": {
           "a": "0.50 m/s",
@@ -345,7 +348,6 @@
     }
   ],
   "next_cards": [
-    "4b.continuity_scaling",
     "4b.bernoulli_narrowing",
     "4b.poiseuille_radius",
     "4b.viscosity_name",

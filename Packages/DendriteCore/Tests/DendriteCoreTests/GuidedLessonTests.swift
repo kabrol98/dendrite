@@ -68,7 +68,8 @@ private let folder = URL(filePath: #filePath).deletingLastPathComponent().append
         #expect(lesson.steps.map(\.kind) == [.concept, .data, .concept, .workedExample, .concept])
         #expect(lesson.steps.map(\.workedExample.isEmpty) == [true, true, true, false, true])
         #expect(lesson.steps[1].question.table?.rows.count == 4 && lesson.transfer[1].scenario != nil)
-        #expect(lesson.questions.map(\.item.skill) == Array(repeating: "mechanism", count: 5) + ["transfer", "transfer"])
+        #expect(lesson.questions.map(\.item.skill) == Array(repeating: "guided_step", count: 5) + ["transfer", "transfer"])
+        #expect(lesson.questions.map(\.countsTowardStrength) == Array(repeating: false, count: 5) + [true, true])
         #expect(lesson.steps[0].question.replies["c"]?.hasPrefix("Yes.") == true)
     }
 
@@ -96,6 +97,7 @@ private let folder = URL(filePath: #filePath).deletingLastPathComponent().append
             (.badShape(id), step { $0["kind"] = "data" }),
             (.badShape(id), step { $0["worked_example"] = ["A line."] }),
             (.badCard(id), { $0["next_cards"] = ["3b.none"] }),
+            (.badCard(id), { $0["next_cards"] = ["3b.glomerulus_filter", "3b.nephron_order"] }),
             (.badCard(id), { $0["next_cards"] = ["1a.km_name"] }),
             (.badCard(id), { $0["next_cards"] = ["3b.glomerulus_filter", "3b.glomerulus_filter"] }),
             (.badID("lesson.fluids.one_percent"), question { $0["id"] = "lesson.fluids.one_percent" }),
@@ -136,6 +138,20 @@ private let folder = URL(filePath: #filePath).deletingLastPathComponent().append
         #expect(throws: GuidedLessonError.badCard(id)) { try GuidedLessons(library: library, files: [waiting]) }
     }
 
+    /// "ions_in_water" has two cards.
+    @Test func aTopicWithFewCardsHasToOfferThemAll() throws {
+        let own = library.cards.filter { $0.topicID == "ions_in_water" }.map(\.id)
+        try #require(own.count == 2 && !library.syllabus.topics.contains { $0.parentID == "ions_in_water" })
+        func load(_ cards: [String]) throws -> [GuidedLesson] {
+            let text = String(decoding: try edited { $0["category"] = "5A"; $0["next_cards"] = cards }, as: UTF8.self)
+            return try GuidedLessons(library: library, files: [Data(text.replacingOccurrences(of: "excretory_system", with: "ions_in_water").utf8)]).lessons
+        }
+        #expect(try load(own).first?.nextCardIDs == own)
+        for cards in [[], [own[0]], [own[0], own[0]], own + ["3b.nephron_order"]] {
+            #expect(throws: GuidedLessonError.badCard("lesson.ions_in_water"), "\(cards)") { try load(cards) }
+        }
+    }
+
     @Test func supportingSitesCountOnlyTogether() throws {
         let wikipedia = ["id": "w", "title": "W", "url": "https://en.wikipedia.org/wiki/Kidney"], libre = ["id": "l", "title": "L", "url": "https://bio.libretexts.org/Kidney"]
         func file(_ cited: [String]) throws -> Data {
@@ -153,27 +169,50 @@ private let folder = URL(filePath: #filePath).deletingLastPathComponent().append
 
     // MARK: Answers
 
-    /// A lesson's answers have to count toward its topic under the rules that are already there.
-    @Test func answersCountTowardTheTopic() throws {
+    /// Every answer is stored, but only those after the steps say how well the topic is known.
+    @Test func onlyTransferAnswersCountTowardTheTopic() throws {
         let lesson = try #require(GuidedLessons(library: library, files: [edited()]).lessons.first)
-        func strength(_ answer: (Int, GuidedLesson.Question) -> Submission) throws -> TopicStrengths.Standing {
-            let answers = try lesson.questions.enumerated().map { number, question in
+        func record(_ questions: [GuidedLesson.Question], _ answer: (GuidedLesson.Question) -> Submission) throws -> StudyHistory {
+            StudyHistory(try questions.enumerated().map { number, question in
                 StudyObservation(
                     id: "o\(number)", topicID: lesson.topicID, source: .practice, occurred: noon(1, number),
-                    body: .attempt(try question.item.grade(answer(number, question))))
-            }
+                    body: .attempt(try question.item.grade(answer(question))))
+            })
+        }
+        func standing(_ history: StudyHistory, _ mistakes: MistakeLog = MistakeLog()) throws -> TopicStrengths.Standing {
             let strengths = TopicStrengths(
-                syllabus: library.syllabus, curriculum: Curriculum(), history: StudyHistory(answers), bank: QuestionBank(BankSnapshot()),
-                facts: FactSchedule(library: library, record: FactRecord()), mistakes: MistakeLog())
+                syllabus: library.syllabus, curriculum: Curriculum(), history: history, bank: QuestionBank(BankSnapshot()),
+                facts: FactSchedule(library: library, record: FactRecord()), mistakes: mistakes)
             #expect(strengths.standings.filter(\.isCovered).map(\.id) == [lesson.topicID])
             return try #require(strengths.standings.first { $0.id == lesson.topicID })
         }
-        #expect(try strength { .answer($1.item.keyID) }.questions == Tally(correct: 7, total: 7))
+        let right = { (question: GuidedLesson.Question) in Submission.answer(question.item.keyID) }
+        let wrong = { (question: GuidedLesson.Question) in Submission.answer(question.item.keyID == "a" ? "b" : "a") }
+        let steps = lesson.steps.map(\.question)
 
-        let mixed = try strength { $0 == 0 ? .answer($1.item.keyID == "a" ? "b" : "a") : .answer($1.item.keyID) }
-        #expect(mixed.questions == Tally(correct: 6, total: 7) && mixed.missed == [.lessonStep(lesson.questions[0].id)])
+        let all = try record(lesson.questions, right)
+        #expect(all.entries.count == 7)
+        #expect(try standing(all).questions == Tally(correct: 2, total: 2))
 
-        // With a hint, or after the answer was shown, the topic is covered but nothing counts.
-        #expect(try strength { .answer($1.item.keyID, assistance: .hint) }.questions == Tally())
+        // Steps alone cover the topic. Right or wrong, they leave no other mark.
+        for answer in [right, wrong] {
+            let only = try standing(record(steps, answer))
+            #expect(only.questions == Tally() && only.missed.isEmpty && only.rightDays == 0 && only.strength == .notEnough && only.lastAnswered == nil)
+        }
+        #expect(try standing(record(lesson.transfer, wrong)).missed == lesson.transfer.map { .lessonStep($0.id) })
+        #expect(try standing(record(lesson.questions) { .answer($0.item.keyID, assistance: .hint) }).questions == Tally())
+
+        // Five right step answers don't make up for a mistake on an exam the day before.
+        var mistakes = MistakeLog()
+        let exam = LoggedExam(id: "e", name: "E", day: moment("2026-11-30T17:00:00Z").localDay)
+        mistakes.save(ExamMistake(id: "m", examID: "e", section: .bioBiochem, topicID: lesson.topicID, reason: .didNotKnow, logged: noon(1)), on: exam)
+        #expect(try standing(record(steps, right), mistakes).examMistakes == 1)
+    }
+
+    /// The built-in lessons keep counting as they did.
+    @Test func otherLessonAnswersStillCount() {
+        for (skill, counts) in [("mechanism", true), ("transfer", true), ("recall", true), ("guided_step", false)] {
+            #expect(Attempt(itemID: "i", skill: skill, format: "choice", response: .skipped).countsTowardStrength == counts)
+        }
     }
 }
