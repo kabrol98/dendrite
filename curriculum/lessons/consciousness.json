@@ -154,7 +154,7 @@
           "a": "Not quite. It looks like a dream being acted out. But what normally happens to the leg muscles during REM sleep?",
           "b": "Not quite. The brain is indeed very active in REM sleep. But walking needs more than an active brain. What else does it need?",
           "c": "Yes. Walking needs working leg muscles, and in REM sleep those are normally blocked. Most sleepwalking comes from deep sleep. Being hard to reach and remembering nothing fit that too.",
-          "d": "Not quite. You have the right stage, but check the reason. Could someone walk if their muscles were blocked?"
+          "d": "Not quite. Could someone walk to the kitchen if their leg muscles were blocked? Check both parts of your choice."
         }
       }
     },
@@ -162,7 +162,7 @@
       "kind": "data",
       "title": "The night isn’t the same all the way through",
       "teach": [
-        "Sleep runs in cycles of very roughly 90 minutes. Each cycle usually passes through lighter sleep and deep sleep and ends in REM. But the mix changes. Early cycles hold most of the deep sleep. In later cycles, deep sleep shrinks and REM periods grow longer.",
+        "Sleep runs in cycles of very roughly 90 minutes. Each cycle usually passes through lighter sleep and deep sleep and ends in REM. But the mix changes. Early cycles hold most of the deep sleep. Later ones may have little or none, and their REM periods grow longer.",
         "So how long you sleep isn't the only thing that matters. Which part of the night you sleep through matters too."
       ],
       "claims": [
@@ -214,9 +214,9 @@
         "key": "a",
         "hint": "Add up each column twice: once for the first three cycles, and once for all five.",
         "replies": {
-          "a": "Yes. Deep sleep: 95 of 100 minutes. REM: 45 of 120 minutes, or about 38%. The sleeper is more than halfway through the night, but most of the REM sleep was still to come.",
+          "a": "Yes. Deep sleep: 95 of 100 minutes. REM: 45 of 120 minutes, or about 38%. Three of the five cycles are over, but most of the REM sleep was still to come.",
           "b": "Not quite. Look at how each column changes from the first cycle to the last. Which kind of sleep is nearly used up by cycle 3?",
-          "c": "Not quite. That would be true if every cycle had the same mix. Compare the first row with the last. Do they match?",
+          "c": "Not quite. That assumes the same minutes of each stage in every cycle. Compare the first row with the last. Do they match?",
           "d": "Not quite. The later cycles still hold plenty of sleep, of one kind. Add up each column for cycles 4 and 5. How much of each was still to come?"
         }
       }
@@ -241,21 +241,21 @@
         "lesson.consciousness.claim.rem_brain"
       ],
       "question": {
-        "id": "lesson.consciousness.early_alarm",
-        "prompt": "Kai usually sleeps for eight hours. This week he falls asleep at his usual time, but his alarm rings two hours early. Which kind of sleep does he lose the most of?",
+        "id": "lesson.consciousness.quarter_of_the_night",
+        "prompt": "Kai usually sleeps for eight hours. This week he falls asleep at his usual time, but his alarm rings two hours early. He loses a quarter of his night. Which kind of sleep usually loses more than a quarter of its time?",
         "options": {
           "a": "Deep sleep, because it is always the first to be cut",
-          "b": "Each kind equally, because every cycle has the same mix",
+          "b": "None of them, because every cycle has the same mix",
           "c": "Stage 1, because it comes at the start of the night",
-          "d": "REM sleep, because most of it comes near morning"
+          "d": "REM sleep, because its periods lengthen toward morning"
         },
         "key": "d",
         "hint": "Which end of the night has been cut off? What usually fills that part?",
         "replies": {
           "a": "Not quite. Deep sleep may sound like the one most at risk. But by the time of his alarm, Kai has slept for six hours. When did most of his deep sleep happen?",
-          "b": "Not quite. He does lose whole cycles. But early and late cycles aren't alike. What is a late one mostly made of?",
+          "b": "Not quite. That would follow if the night were the same all the way through. How does a late cycle compare with an early one?",
           "c": "Not quite. Stage 1 does come first. But he still has the start of his night. Which part is missing?",
-          "d": "Yes. The last two hours usually hold long REM periods and little deep sleep. So two hours is a quarter of his night, but usually more than a quarter of his REM sleep."
+          "d": "Yes. The last two hours usually hold long REM periods and little deep sleep. So he loses a quarter of his night, but usually more than a quarter of his REM sleep."
         }
       }
     }
@@ -275,7 +275,7 @@
       ],
       "question": {
         "id": "lesson.consciousness.two_frights",
-        "scenario": "A child falls asleep at 8:00. At 9:00 they sit up screaming, can’t be comforted, and settle without fully waking. They remember nothing of it. Another night, at 5:30, the same child wakes up fully and tells a long story about being chased.",
+        "scenario": "A child falls asleep at 8:00 every night. One night at 9:00 they sit up screaming, can’t be comforted, and settle without fully waking. They remember nothing of it. Another night, at 5:30 in the morning, the same child wakes up fully and tells a long story about being chased.",
         "prompt": "Which stage did each event most likely come from?",
         "options": {
           "a": "Both from REM sleep, because both were frightening",
@@ -288,7 +288,7 @@
         "replies": {
           "a": "Not quite. Fear can come from either stage, so it can't tell them apart. What about the time, and what the child could tell afterward?",
           "b": "Not quite. Who else woke up says nothing about the child's own sleep. Compare the two times and the two reports.",
-          "c": "Not quite. You have seen that they differ. Now match them up. Which event came with a detailed story, and at what time of night?",
+          "c": "Not quite. Take the second event. How fully did the child wake, and what could they tell? Which stage fits that?",
           "d": "Yes. The first came early, the child was hard to reach, and nothing was remembered. That fits a night terror, from deep sleep. The second came near morning with a full story, which fits a nightmare, from REM sleep."
         }
       }
@@ -312,9 +312,9 @@
         "hint": "Which stage does this behavior usually come from? When is there most of that stage?",
         "replies": {
           "a": "Yes. Sleepwalking usually comes from deep sleep, and deep sleep is concentrated early in the night. Any one night may still show nothing.",
-          "b": "Not quite. You have the right hours. But are REM periods long at the start of the night? And is REM the stage in which people usually walk?",
+          "b": "Not quite. Are REM periods long at the start of the night? And is REM the stage in which people usually walk?",
           "c": "Not quite. REM periods are longest then. But would a healthy sleeper's legs work during REM sleep?",
-          "d": "Not quite. You have the right stage. Look back at the table, though. Does deep sleep grow or shrink as the night goes on?"
+          "d": "Not quite. Look back at the table of cycles. Does deep sleep grow or shrink as the night goes on?"
         }
       }
     }

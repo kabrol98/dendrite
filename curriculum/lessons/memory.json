@@ -66,7 +66,7 @@
     },
     {
       "id": "lesson.memory.claim.amnesias",
-      "text": "In anterograde amnesia, a person can’t form new long-term memories after the injury. In retrograde amnesia, memories from before it are lost.",
+      "text": "In anterograde amnesia, new facts and events from after the injury are hard to retain. In retrograde amnesia, events from before it are hard to recall.",
       "sources": [
         "os_psy_8_3"
       ]
@@ -113,7 +113,7 @@
         "hint": "Which routine is the dancer trying to do? Was it learned first or second?",
         "replies": {
           "a": "Yes. The dancer wants the newer routine, and the older one gets in its way. The trouble travels forward in time, from old to new.",
-          "b": "Not quite. You have found the routine that is hard to reach. Now find the one that gets in the way. Is it older or newer, and so which way does the trouble travel?",
+          "b": "Not quite. “Retro” means that newer learning gets in the way of something older. Which steps keep coming out: the newer routine's or the older one's?",
           "c": "Not quite. Last year's steps come out easily, so that memory isn't the one in trouble. Which routine is the dancer trying to do?",
           "d": "Not quite. Last year's steps are the ones that keep appearing. Which routine can't the dancer bring out?"
         }
@@ -158,18 +158,18 @@
       "kind": "data",
       "title": "What kind of learning gets in the way?",
       "teach": [
-        "If forgetting were only a matter of time passing, it wouldn't matter what you did in between. But memories are found with cues, such as “the word for bread.” When two memories share the same cues, the cue can bring up the wrong one. So what you do in between may matter."
+        "If forgetting were only a matter of time passing, it wouldn't matter what you did in between. But memories are found with cues, such as the sound of a bird's song. When two memories have similar cues, a cue can bring up the wrong one. So what you do in between may matter."
       ],
       "claims": [
         "lesson.memory.claim.similar",
         "lesson.memory.claim.interference"
       ],
       "question": {
-        "id": "lesson.memory.after_spanish",
+        "id": "lesson.memory.bird_songs",
         "table": {
           "columns": [
             "During the hour",
-            "Spanish words recalled"
+            "Bird names recalled"
           ],
           "rows": [
             [
@@ -181,25 +181,25 @@
               "78%"
             ],
             [
-              "Learning Portuguese words",
+              "Learning to name frogs from their calls",
               "55%"
             ]
           ]
         },
-        "prompt": "All three groups learn the same Spanish words and are tested on them one hour later. Which explanation fits the results best?",
+        "prompt": "All three groups learn to name the same 20 birds from their songs and are tested on them one hour later. Which explanation fits the results best?",
         "options": {
-          "a": "The Spanish words fade with time, whatever people do in that hour",
-          "b": "The Spanish words are harder to reach after learning similar words",
-          "c": "Any mental work in that hour does the same harm to the Spanish words",
-          "d": "The Spanish words get in the way of learning the Portuguese words"
+          "a": "The bird names fade with time, whatever people do in that hour",
+          "b": "The bird names are harder to reach after learning something similar",
+          "c": "Any mental work in that hour does the same harm to the bird names",
+          "d": "The bird names get in the way of learning the frog names"
         },
         "key": "b",
         "hint": "The time is the same for everyone. What changes down the table, and how large is each change?",
         "replies": {
           "a": "Not quite. Time alone would affect all three groups equally, since each waited one hour. Do they score the same?",
-          "b": "Yes. Math hardly lowers the score, but Portuguese words lowers it a lot. The two sets share cues, so one can come up in place of the other. Newer learning hinders older here, so this is retroactive.",
+          "b": "Yes. Math hardly lowers the score, but learning frog calls lowers it a lot. The cues are alike, so one name can come up in place of another. Newer learning hinders older here, so this is retroactive.",
           "c": "Not quite. Compare the second row with the third. Both groups worked for the hour. Did it cost them the same?",
-          "d": "Not quite. That may also happen. But everyone here was tested on the Spanish words. What does the table show about those?"
+          "d": "Not quite. That may also happen. But everyone here was tested on the birds. What does the table show about those?"
         }
       }
     },
@@ -207,8 +207,8 @@
       "kind": "concept",
       "title": "An injury draws a line in time",
       "teach": [
-        "Amnesia is different. Nothing is competing. The memories were lost or never stored, usually because of an injury or illness. Here the names say on which side of the injury the missing memories lie.",
-        "In anterograde amnesia, the problem runs forward from the injury: new long-term memories don't form. In retrograde amnesia, it runs back: memories from before the injury are gone. Many people have some of both."
+        "Amnesia is different. The cause isn't another memory but an injury or illness that affects memory itself. Here the names say on which side of the injury the missing memories lie.",
+        "In anterograde amnesia, the problem runs forward from the injury: new facts and events don't last in memory. In retrograde amnesia, it runs back: events from before the injury can't be recalled. Many people have some of both."
       ],
       "claims": [
         "lesson.memory.claim.amnesias",
@@ -229,7 +229,7 @@
           "a": "Not quite. The injury did cause the loss. But the name depends on when the missing events happened. Were they before or after June 10?",
           "b": "Not quite. Nothing suggests that older memories are coming up in its place. What happened on June 10, and which side of it is the gap on?",
           "c": "Yes. The gap lies before the injury. July is remembered well, so new memories are forming again, and this isn't anterograde.",
-          "d": "Not quite. You have the direction right: the loss is of something earlier. But did newer learning cause it, or a blow to the head?"
+          "d": "Not quite. Interference means that one memory gets in the way of another. Does July come up when the cyclist tries to recall that week?"
         }
       }
     },
@@ -237,8 +237,8 @@
       "kind": "concept",
       "title": "Why the newest memories are fragile",
       "teach": [
-        "A new memory isn't finished when the event ends. It takes time to become stable, a process called consolidation. Parts of it take hours, and parts take weeks or longer. The hippocampus is needed while it goes on. Later, many memories depend on it less.",
-        "An injury to the hippocampus can therefore do two things. It can interrupt memories that are still being made stable, and it can stop new ones from forming."
+        "A new memory of a fact or an event isn't finished at once. It takes time to become stable, a process called consolidation. Parts of it take hours, and parts take weeks or longer. The hippocampus is needed while it goes on. Later, many memories depend on it less.",
+        "An injury to the hippocampus can therefore do two things. It can interrupt memories that are still being made stable, and it can make it hard to keep new facts and events."
       ],
       "claims": [
         "lesson.memory.claim.consolidation",
@@ -247,7 +247,7 @@
       ],
       "question": {
         "id": "lesson.memory.safest_memory",
-        "prompt": "A person’s hippocampus is badly damaged today. Which memory is most likely to survive?",
+        "prompt": "At noon today, a 50-year-old’s hippocampus is badly damaged. Which memory is most likely to survive?",
         "options": {
           "a": "The name of a doctor they will meet tomorrow",
           "b": "What they talked about over breakfast today",
@@ -292,7 +292,7 @@
         "hint": "Take one time at a time. What is the player trying to remember, and was it learned first or second?",
         "replies": {
           "a": "Yes. In the first month, old trumpet fingerings hindered the new horn ones. Today the newer horn fingerings hinder the older trumpet ones. The same two skills can interfere in both directions.",
-          "b": "Not quite. You have seen that the direction changes. In the first month, which instrument was being learned, and which one got in the way?",
+          "b": "Not quite. Take the first month. Which fingerings did the player want, and which ones got in the way? Which of the two were learned first?",
           "c": "Not quite. The order of learning hasn't changed. But the memory that is hard to reach has. Which instrument does the player want to play today?",
           "d": "Not quite. The order of learning is right. But look at which fingerings the player wanted in the first month. Were those the older or the newer ones?"
         }
@@ -318,8 +318,8 @@
         "replies": {
           "a": "Not quite. That shows that old memories are still there. The brother would agree, and he thinks that they are the cause. What would he have trouble explaining?",
           "b": "Not quite. Most people have met many others, and they can still learn new names. Does this fact count against his idea, or fit with it?",
-          "c": "Yes. Interference depends on something similar getting in the way. It wouldn't wipe out everything new. Losing all kinds of new events points to anterograde amnesia: lasting memories aren't being formed.",
-          "d": "Not quite. Mixing up names is what you might expect if similar memories compete. That helps the brother's case. Look for something that competition can't explain."
+          "c": "Yes. Old names getting in the way wouldn't explain forgetting new events that have nothing to do with names. Trouble keeping new facts and events of every kind points to anterograde amnesia.",
+          "d": "Not quite. Two new names might compete with each other. Would that rule out his idea about the old names?"
         }
       }
     }
@@ -328,7 +328,6 @@
     "6b.proactive_interference",
     "6b.new_memory_amnesia",
     "6b.semantic_vs_episodic",
-    "6b.recall_vs_recognition",
     "6b.skill_memory"
   ]
 }

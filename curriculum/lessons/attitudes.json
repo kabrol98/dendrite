@@ -93,7 +93,7 @@
       "kind": "worked_example",
       "title": "Why less can do more",
       "teach": [
-        "Now suppose that two people do the same thing against their attitude. One has a large outside reason, and the other has a small one. The large reason explains the act, so the attitude can stay as it was.",
+        "Now suppose that two people freely do the same thing against their attitude. One has a large outside reason, and the other has a small one. The large reason explains the act, so the attitude can stay as it was.",
         "The small reason was enough to get the person to act, but it seems too small to explain why they did. Something still has to give. The act is done, so the easiest thing to change may be the attitude: “Perhaps I don't mind it that much.”"
       ],
       "worked_example": [
@@ -120,7 +120,7 @@
         "hint": "Imagine that someone asks each group, “Why did you do it?” Who has an easy answer?",
         "replies": {
           "a": "Yes. “Someone asked me” is a thin reason for 14 cold showers, so their view of cold showers tends to soften. Group 2 can say, “For $400,” and leave it at that.",
-          "b": "Not quite. You have the right group. But the reason has to be about explaining the act. What can group 2 say that group 1 can't?",
+          "b": "Not quite. Nothing says that paid people feel the cold less. Dissonance is about explaining the act. What could each group say if asked why they did it?",
           "c": "Not quite. Money is pleasant, and you might expect that to rub off. But in dissonance theory, what does a large payment do to the need to explain yourself?",
           "d": "Not quite. The showers were the same, but the reasons for taking them weren't. What does each group have to explain?"
         }
@@ -139,12 +139,12 @@
       ],
       "question": {
         "id": "lesson.attitudes.plastic_cups",
-        "prompt": "A manager wants staff to stop using plastic cups, and also to come to care about it. In a trial, each plan is tested on a different team. Which plan looks best for both aims?",
+        "prompt": "Staff like using plastic cups. Their manager wants them to stop, and also to come to care about it. Each plan is tried on a similar team. According to dissonance theory, which plan looks best for both aims?",
         "options": {
           "a": "A $100 fine for each cup: every person stops",
           "b": "A note on the wall: nobody changes anything",
           "c": "A $50 prize each week for not using them: every person stops",
-          "d": "A short, friendly request: nearly every person stops"
+          "d": "A friendly request that they can refuse: nearly every person stops"
         },
         "key": "d",
         "hint": "Rule out any plan that doesn’t change the behavior. Of the others, which gives the weakest outside reason?",
@@ -167,28 +167,28 @@
         "lesson.attitudes.claim.large"
       ],
       "question": {
-        "id": "lesson.attitudes.uniform_essay",
-        "scenario": "Support for uniforms is rated from 0 (fully against) to 10 (fully in favor). Each school used one reward, and every student who was asked wrote an essay.",
+        "id": "lesson.attitudes.opera_flyers",
+        "scenario": "Two gyms plan to play only opera. Each asks members to hand out flyers for the plan and offers one reward, and everyone who is asked agrees. Support is rated from 0 (fully against) to 10 (fully in favor).",
         "table": {
           "columns": [
-            "Reward for writing",
+            "Reward for helping",
             "Average before",
             "Average after"
           ],
           "rows": [
             [
-              "A $2 book token",
+              "A free coffee",
               "2.0",
               "4.5"
             ],
             [
-              "A $200 prize",
+              "A year of free membership",
               "4.5",
               "5.0"
             ]
           ]
         },
-        "prompt": "Students at two schools write essays in favor of uniforms. Which reading of the results is best?",
+        "prompt": "Which reading of the results is best?",
         "options": {
           "a": "Attitudes moved more in the large-reward group, because its final score is higher",
           "b": "Attitudes moved more in the small-reward group, because its score rose further",
@@ -199,7 +199,7 @@
         "hint": "Work out the change for each group before you compare them.",
         "replies": {
           "a": "Not quite. 5.0 is a little higher than 4.5. But where did that group start?",
-          "b": "Yes. The small-reward group moved by 2.5 points, and the large-reward group by 0.5. That fits the theory, but it isn't proof: these are two different schools, so something else could differ between them.",
+          "b": "Yes. The small-reward group moved by 2.5 points, and the large-reward group by 0.5. That fits the theory, but it isn't proof: these are two different gyms, so something else could differ between them.",
           "c": "Not quite. The final scores are close. Were the starting scores?",
           "d": "Not quite. Neither group ends up fully in favor. But the question is whether they moved. Did they?"
         }
@@ -207,8 +207,8 @@
     }
   ],
   "summary": [
-    "Acting against an attitude is uncomfortable. That discomfort is cognitive dissonance.",
-    "A good outside reason takes the discomfort away, so the attitude can stay as it is.",
+    "Freely acting against an attitude can be uncomfortable. That discomfort is cognitive dissonance.",
+    "A good outside reason eases the discomfort, so the attitude can stay as it is.",
     "If a small reason was enough to get the act, the attitude is more likely to shift.",
     "The same goes for threats: a mild warning that works can change minds more than a severe one.",
     "Compare the change, not just the final score."
@@ -245,7 +245,7 @@
       ],
       "question": {
         "id": "lesson.attitudes.compost_volunteers",
-        "scenario": "A council offers half the homes in a town $1 to try composting, and the other half $100. Few accept the $1, and most accept the $100. A month later, those who joined for $1 like composting more. The council concludes, “The small reward changed their minds.”",
+        "scenario": "A council offers half the homes in a town $1 to try composting, and the other half $100. Few accept $1, and most accept $100. A month later, the council asks for ratings for the first time. Those who joined for $1 rate composting higher than those who joined for $100. It concludes, “The small reward changed their minds.”",
         "prompt": "What is the best reason to doubt the council’s conclusion?",
         "options": {
           "a": "People who already liked composting may be the ones who accepted $1",
@@ -259,7 +259,7 @@
           "a": "Yes. For $1, only the keen may have joined, and for $100, nearly anyone would. So the difference could have been there from the start. Measuring attitudes before, as well as after, would help.",
           "b": "Not quite. Nothing in the story shows that. What do you know about who was willing to join for each amount?",
           "c": "Not quite. One dollar is a small reason by most standards, so the theory could apply. Look instead at how the two groups were formed.",
-          "d": "Not quite. It can be, and the council did so. But when did it measure, and whom?"
+          "d": "Not quite. It can be, and the council did ask for ratings. But when did it ask, and whom?"
         }
       }
     }

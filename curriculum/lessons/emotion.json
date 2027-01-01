@@ -68,7 +68,7 @@
       "title": "Two theories without a thought",
       "teach": [
         "An emotion has several parts. The body is aroused: the heart speeds up and the palms sweat. There is a feeling, such as fear. And there is often a thought about what is going on. The theories disagree about how these fit together.",
-        "James-Lange says that the body reacts first, and the feeling comes from sensing that reaction. Cannon-Bard says that arousal and feeling happen at the same time, and neither one causes the other."
+        "James-Lange says that the body reacts first, in a different pattern for each emotion, and the feeling comes from sensing that pattern. Cannon-Bard says that arousal and feeling happen at the same time, and neither one causes the other."
       ],
       "claims": [
         "lesson.emotion.claim.parts",
@@ -88,7 +88,7 @@
         "hint": "In which theory does the feeling depend on sensing the body?",
         "replies": {
           "a": "Yes. In James-Lange, the feeling comes from sensing the body, so blocking that should weaken it. In Cannon-Bard, the feeling doesn't depend on the body's reaction, so it should be unchanged.",
-          "b": "Not quite. You have seen that they differ. Now check which is which. Which theory says that neither part causes the other?",
+          "b": "Not quite. Take James-Lange first. If the feeling comes from sensing the body, what happens when nothing can be sensed?",
           "c": "Not quite. That fits one of them. But one theory says that feeling and arousal run side by side. Would blocking one change the other?",
           "d": "Not quite. The body does react. But in one theory, is a reaction enough if the person can't sense it?"
         }
@@ -105,8 +105,8 @@
         "lesson.emotion.claim.schachter"
       ],
       "question": {
-        "id": "lesson.emotion.two_riders",
-        "prompt": "Two friends step off a fast ride. Their hearts are beating equally fast. One is thrilled, and the other is frightened. How would Schachter and Singer explain this?",
+        "id": "lesson.emotion.behind_the_curtain",
+        "prompt": "Two friends wait behind a curtain to sing on stage. Their bodies are equally aroused. One is thrilled, and the other is frightened. How would Schachter and Singer explain this?",
         "options": {
           "a": "Each friend’s body showed a different pattern of arousal",
           "b": "Each friend gave the same arousal a different label",
@@ -134,7 +134,7 @@
         "A letter arrives from a court. Follow it through each theory.",
         "James-Lange: the stomach tightens. Sensing that is the fear.",
         "Cannon-Bard: the stomach tightens and fear appears, both at once.",
-        "Schachter-Singer: the stomach tightens. “Why? It's this letter.” That label gives fear.",
+        "Schachter-Singer: the stomach tightens. “Why? That letter scares me.” The label, fear, makes the feeling.",
         "Lazarus: “This could be bad for me.” Then the fear and the tight stomach follow."
       ],
       "claims": [
@@ -177,7 +177,7 @@
         "table": {
           "columns": [
             "What people were told first",
-            "Average rise in heart rate",
+            "Average rise in heart rate, first seconds",
             "Average fear (0 to 10)"
           ],
           "rows": [
@@ -187,18 +187,18 @@
               "2"
             ],
             [
-              "“If a siren sounds, leave the building at once.”",
+              "“If a siren sounds, the danger is real.”",
               "24 beats per minute",
               "7"
             ]
           ]
         },
-        "prompt": "Everyone hears the same siren at the same volume. Which conclusion fits the results best?",
+        "prompt": "People are put in one of two groups at random. They sit still and hear the same siren at the same volume. Which conclusion fits the results best?",
         "options": {
           "a": "The siren’s loudness set how strongly people’s bodies reacted",
-          "b": "People’s beliefs changed how they felt but not their arousal",
+          "b": "What people were told changed how they felt but not their arousal",
           "c": "People’s arousal was alike, and only their labels were different",
-          "d": "What people believed beforehand shaped both arousal and fear"
+          "d": "What people were told shaped both their arousal and their fear"
         },
         "key": "d",
         "hint": "What did the two groups share, and what set them apart? Then compare them in each column.",
@@ -206,7 +206,7 @@
           "a": "Not quite. The loudness was the same for everyone. Could it explain a difference between the groups?",
           "b": "Not quite. The fear ratings do differ. Now compare the heart rates. Are they alike?",
           "c": "Not quite. That is what you would expect if labeling came after equal arousal. Is the arousal equal in this table?",
-          "d": "Yes. The groups differed only in what they had been told, and both columns changed. That fits a judgment made before the reaction, as Lazarus proposed."
+          "d": "Yes. The groups differed only in what they had been told, and both columns changed. That fits a judgment made before the reaction, as Lazarus proposed. One study can't prove the order, though."
         }
       }
     }
@@ -263,7 +263,7 @@
         "key": "b",
         "hint": "For each coach, ask whether the advice works before the body reacts or after it.",
         "replies": {
-          "a": "Not quite. Both theories fit, but check the match. Which coach wants to change the judgment about the event itself?",
+          "a": "Not quite. Take coach 1. The advice is for the night before, when no heart is racing yet. Is that a label for arousal, or a judgment about the event?",
           "b": "Yes. Coach 1 works on what the interview means, before any arousal. Coach 2 accepts the arousal and changes the label for it.",
           "c": "Not quite. James-Lange does start from the body. But it has no step where a person names the arousal. What does coach 2 tell people to do once the heart is racing?",
           "d": "Not quite. Coach 1 is trying to change a thought the night before. Does Cannon-Bard give a thought a role in causing the emotion?"
@@ -275,7 +275,6 @@
     "6c.james_lange_order",
     "6c.cannon_bard_claim",
     "6c.two_factor_theory",
-    "6c.appraisal_theory_emotion",
-    "6c.fear_structure"
+    "6c.appraisal_theory_emotion"
   ]
 }

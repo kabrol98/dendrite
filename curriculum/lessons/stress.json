@@ -131,8 +131,8 @@
         "key": "d",
         "hint": "Which one is released on a nerve signal? Of the other two, which one triggers the other?",
         "replies": {
-          "a": "Not quite. You have the relay in the right order. But where does a hormone released on a nerve signal fit?",
-          "b": "Not quite. Adrenaline is in the right place. Now, which of the other two is the signal, and which is the response to it?",
+          "a": "Not quite. Which of the three is released on a nerve signal? How does that compare in speed with a relay of hormones?",
+          "b": "Not quite. What makes the adrenal cortex release cortisol? Could cortisol rise before that signal arrives?",
           "c": "Not quite. Cortisol is the end of the relay. What has to reach the adrenal cortex before it releases any?",
           "d": "Yes. A nerve signal releases adrenaline within seconds. ACTH has to come before cortisol, because ACTH is what triggers it."
         }
@@ -142,7 +142,7 @@
       "kind": "data",
       "title": "What you find depends on when you look",
       "teach": [
-        "The two hormones also differ in how fast they leave. Most of the adrenaline is cleared from the blood within a few minutes. Cortisol lasts far longer: about half of it is still there after an hour or more. So a single blood sample is a snapshot. To read it, you need to know how long after the event it was taken."
+        "The two hormones also differ in how fast they leave. Once its release stops, most of the adrenaline is cleared from the blood within a few minutes. Cortisol lasts far longer: about half of it is still there after an hour or more. So a single blood sample is a snapshot. To read it, you need to know when it was taken."
       ],
       "claims": [
         "lesson.stress.claim.clearing",
@@ -185,9 +185,9 @@
             ]
           ]
         },
-        "prompt": "A second volunteer does the same test, but only one sample is taken, at 30 minutes. Their adrenaline is at its usual level. An assistant says, “This person wasn’t stressed.” What is the best answer?",
+        "prompt": "A second volunteer does the same test, but after the start only one sample is taken, at 30 minutes. In it, adrenaline is at this person’s own resting level. An assistant says, “This person wasn’t stressed.” What is the best answer?",
         "options": {
-          "a": "Adrenaline would be back to normal by then, so test cortisol",
+          "a": "An early rise in adrenaline could be over by then, so test cortisol",
           "b": "Adrenaline hasn’t had time to rise by then, so wait longer",
           "c": "The assistant is right, because adrenaline lasts for hours",
           "d": "The assistant is right, because cortisol would be normal too"
@@ -195,7 +195,7 @@
         "key": "a",
         "hint": "Look at the row for 30 minutes. What would you expect even in someone who did react?",
         "replies": {
-          "a": "Yes. The first volunteer did react, and their adrenaline was also normal at 30 minutes. Cortisol was near its peak then, so it is the better clue at that time.",
+          "a": "Yes. The first volunteer did react, and their adrenaline was also back at its starting level at 30 minutes. Cortisol was still high then, so it is the better clue at that time.",
           "b": "Not quite. Look at the 1-minute row. Is adrenaline the one that rises late?",
           "c": "Not quite. Compare the adrenaline at 1 minute and at 10 minutes. Does it last for hours?",
           "d": "Not quite. Check the cortisol column at 30 minutes. Is it at the starting level?"
@@ -244,7 +244,7 @@
   "summary": [
     "Fast route: a nerve signal to the adrenal medulla, which releases adrenaline within seconds.",
     "Slow route: CRH, then ACTH, then cortisol from the adrenal cortex.",
-    "Adrenaline is gone within minutes. Cortisol rises later and lasts longer.",
+    "Adrenaline clears within minutes once its release stops. Cortisol rises later and lasts longer.",
     "Cortisol lowers CRH and ACTH. So less cortisol means more of both.",
     "Before you read a blood test, ask how long ago the event was."
   ],
@@ -281,7 +281,7 @@
       ],
       "question": {
         "id": "lesson.stress.catching_goats",
-        "scenario": "Researchers want to know the resting hormone levels of goats in a field. Being caught frightens a goat. The team can take blood one minute after catching one.",
+        "scenario": "Researchers want to know the resting hormone levels of goats in a field. The goats are calm until one is caught without warning, which frightens it. The team can take blood one minute after the fright begins.",
         "prompt": "Which resting levels can they measure this way?",
         "options": {
           "a": "Both, because one minute is too short for any stress response",
@@ -301,7 +301,6 @@
     }
   ],
   "next_cards": [
-    "6c.fast_and_slow_stress",
     "6c.gas_stages",
     "6c.primary_vs_secondary_appraisal",
     "6c.coping_types"
