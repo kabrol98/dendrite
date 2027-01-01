@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.sprint_recovery",
+  "section": "BB",
+  "title": "Clearing lactate after a cycling sprint",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "ncbi_gng",
+      "title": "Biochemistry, Gluconeogenesis (StatPearls)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK544346/"
+    },
+    {
+      "id": "os_ap_10_3",
+      "title": "Anatomy and Physiology 2e, 10.3 Muscle Fiber Contraction and Relaxation",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation"
+    },
+    {
+      "id": "os_ap_10_6",
+      "title": "Anatomy and Physiology 2e, 10.6 Exercise and Muscle Performance",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-6-exercise-and-muscle-performance"
+    },
+    {
+      "id": "os_ap_24_2",
+      "title": "Anatomy and Physiology 2e, 24.2 Carbohydrate Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-2-carbohydrate-metabolism"
+    },
+    {
+      "id": "os_bio_7_5",
+      "title": "Biology 2e, 7.5 Metabolism without Oxygen",
+      "url": "https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen"
+    },
+    {
+      "id": "os_orgo_29_8",
+      "title": "Organic Chemistry, 29.8 Carbohydrate Biosynthesis: Gluconeogenesis",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-8-carbohydrate-biosynthesis-gluconeogenesis"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Eight trained cyclists sprinted as hard as they could for 30 seconds. Small samples of thigh muscle were taken before, during and right after the sprint. Phosphocreatine can hand its phosphate to ADP in one step, so each molecule used restores one ATP. Each lactate made from muscle glycogen goes with 1.5 ATP. Over such a short time, very little lactate leaves the muscle, and oxygen supplies only a small part of the ATP."
+    },
+    {
+      "kind": "text",
+      "text": "At the start, each kilogram of muscle held 6 mmol of ATP, 20 mmol of phosphocreatine and 2 mmol of lactate. After 10 seconds the values were 5, 10 and 12 mmol. At the end of the sprint they were 4, 4 and 30 mmol. The cyclists' power was highest in the first few seconds and had fallen by about a third at the end."
+    },
+    {
+      "kind": "text",
+      "text": "After the sprint, the cyclists either sat still or pedaled lightly. Each did both, on different days. Figure 1 shows lactate in the blood from five minutes after the sprint."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Mean blood lactate after a 30-second sprint",
+      "style": "line",
+      "x": {
+        "label": "Time after sprint",
+        "unit": "min",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Blood lactate",
+        "unit": "mM",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Sitting",
+          "points": [
+            {
+              "x": 5,
+              "y": 14
+            },
+            {
+              "x": 10,
+              "y": 12.5
+            },
+            {
+              "x": 20,
+              "y": 9.5
+            },
+            {
+              "x": 30,
+              "y": 7
+            },
+            {
+              "x": 40,
+              "y": 5
+            }
+          ]
+        },
+        {
+          "name": "Light pedaling",
+          "points": [
+            {
+              "x": 5,
+              "y": 14
+            },
+            {
+              "x": 10,
+              "y": 10.5
+            },
+            {
+              "x": 20,
+              "y": 6
+            },
+            {
+              "x": 30,
+              "y": 3.5
+            },
+            {
+              "x": 40,
+              "y": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "During recovery, the researchers infused a trace of lactate labeled with heavy carbon and followed where the label went. On two further days, the cyclists did a second sprint ten minutes after the first. Muscle phosphocreatine was measured just before it. Table 1 gives both sets of results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Fate of labeled lactate, and the second sprint",
+      "columns": [
+        "Recovery",
+        "Label in CO₂ (%)",
+        "Label in glucose (%)",
+        "Phosphocreatine (mmol/kg)",
+        "Second sprint power (% of first)"
+      ],
+      "rows": [
+        [
+          "Sitting",
+          "45",
+          "30",
+          "19",
+          "95"
+        ],
+        [
+          "Light pedaling",
+          "75",
+          "14",
+          "15",
+          "89"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Losses of lactate in sweat and urine were below 2% in both conditions. The rest of the label was found in lactate that had not yet reacted and in amino acids. Almost none was found in glycogen."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.sprint_recovery.q1",
+      "topic": "glucose_pathways",
+      "subtopic": "Sources of ATP in a sprint",
+      "needs_passage": true,
+      "prompt": "Of the ATP restored by phosphocreatine and glycolysis during the first 10 seconds, about what share came from phosphocreatine?",
+      "options": {
+        "a": "40%",
+        "b": "50%",
+        "c": "60%",
+        "d": "67%"
+      },
+      "key": "a",
+      "hint": "Find the change in each compound, and then how much ATP goes with it.",
+      "explanation": "Phosphocreatine falls from 20 to 10, which restores 10 mmol of ATP per kg. Lactate rises from 2 to 12, and 10 × 1.5 = 15 mmol of ATP goes with it. Phosphocreatine's share is 10 ÷ 25 = 40%. Counting one ATP for each lactate gives 50%, and 60% is the share from glycolysis.",
+      "sources": [
+        "os_ap_10_3"
+      ]
+    },
+    {
+      "id": "bb.p.sprint_recovery.q2",
+      "topic": "fuel_integration",
+      "subtopic": "Fates of lactate",
+      "needs_passage": true,
+      "prompt": "Which explanation best accounts for the difference between the two lines in Figure 1?",
+      "options": {
+        "a": "Working muscle turns more lactate into glycogen",
+        "b": "The liver turns more lactate into glucose",
+        "c": "The skin and kidneys remove more lactate",
+        "d": "Working muscle burns more lactate as fuel"
+      },
+      "key": "d",
+      "hint": "Compare where the label went in the two kinds of recovery.",
+      "explanation": "Lactate fell faster with light pedaling, and more of the label came out as CO₂, 75% against 45%. So more lactate was being oxidized, which fits muscle that is working with a good supply of oxygen. The liver's route to glucose took a smaller share, 14% against 30%. Almost no label reached glycogen, and sweat and urine carried away less than 2%.",
+      "sources": [
+        "os_bio_7_5",
+        "os_ap_24_2"
+      ]
+    },
+    {
+      "id": "bb.p.sprint_recovery.q3",
+      "topic": "glucose_pathways",
+      "subtopic": "Energy cost of gluconeogenesis",
+      "needs_passage": true,
+      "prompt": "Suppose a cyclist who sits still clears 100 mmol of lactate, and the label shows its fate. About how much ATP (counting GTP as ATP) is used to make glucose from it?",
+      "options": {
+        "a": "30 mmol",
+        "b": "60 mmol",
+        "c": "90 mmol",
+        "d": "180 mmol"
+      },
+      "key": "c",
+      "hint": "How many lactate molecules make one glucose, and how many ATP does that take?",
+      "explanation": "While sitting, 30% of the lactate becomes glucose, or 30 mmol. Two lactate make one glucose, so 15 mmol of glucose forms. Making one glucose from two pyruvate takes six ATP or GTP, and 15 × 6 = 90 mmol. An answer of 180 forgets that two lactate are needed for each glucose. Using the two ATP that glycolysis yields, rather than the six that the reverse route costs, gives 30.",
+      "sources": [
+        "ncbi_gng",
+        "os_orgo_29_8"
+      ]
+    },
+    {
+      "id": "bb.p.sprint_recovery.q4",
+      "topic": "fuel_integration",
+      "subtopic": "Recovery between sprints",
+      "needs_passage": true,
+      "prompt": "What do the results suggest about the power of the second sprint?",
+      "options": {
+        "a": "It is higher when both blood lactate and phosphocreatine have fallen further",
+        "b": "It is higher when more lactate is burned, whatever the level of phosphocreatine",
+        "c": "It is higher when blood lactate is lower, even if phosphocreatine is lower too",
+        "d": "It is higher when phosphocreatine is higher, even if blood lactate is higher too"
+      },
+      "key": "d",
+      "hint": "Read both blood lactate at ten minutes and the last two columns of Table 1.",
+      "explanation": "Ten minutes after the first sprint, blood lactate was 12.5 mM after sitting and 10.5 mM after light pedaling. Yet power was better after sitting, 95% against 89%. Phosphocreatine was also higher after sitting, 19 against 15. So faster clearing of lactate did not go with a better sprint here, and a fuller store of phosphocreatine did. With only two conditions, this shows that they go together, not that one causes the other.",
+      "sources": [
+        "os_ap_10_6"
+      ]
+    },
+    {
+      "id": "bb.p.sprint_recovery.q5",
+      "topic": "glucose_pathways",
+      "subtopic": "Purpose of making lactate",
+      "needs_passage": false,
+      "prompt": "What would happen first in a fast-working muscle cell, short of oxygen, if it could no longer turn pyruvate into lactate?",
+      "options": {
+        "a": "The citric acid cycle would speed up to use pyruvate",
+        "b": "Glycolysis would slow for lack of NAD⁺",
+        "c": "Glycolysis would slow for lack of NADH",
+        "d": "Glycolysis would speed up as pyruvate collected"
+      },
+      "key": "b",
+      "hint": "Which carrier does glycolysis reduce, and how is it restored when oxygen is short?",
+      "explanation": "One step of glycolysis passes electrons to NAD⁺ and makes NADH. The cell holds only a little NAD⁺, so it must be restored all the time. When oxygen is short, turning pyruvate into lactate does this. Without that reaction NAD⁺ runs out and glycolysis slows. The citric acid cycle can't take over, because it too needs NAD⁺, which oxygen restores through the electron transport chain.",
+      "sources": [
+        "os_bio_7_5"
+      ]
+    }
+  ]
+}

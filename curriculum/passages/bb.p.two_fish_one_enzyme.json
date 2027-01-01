@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.two_fish_one_enzyme",
+  "section": "BB",
+  "title": "One enzyme from polar and reef fish",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "ncbi_kinetics",
+      "title": "The Structure and Function of Living Organisms (Systems Biology)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK599595/"
+    },
+    {
+      "id": "ncbi_km",
+      "title": "Physiology, Noncompetitive Inhibitor (StatPearls)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545242/"
+    },
+    {
+      "id": "os_bio_6_5",
+      "title": "Biology 2e, 6.5 Enzymes",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Lactate dehydrogenase (LDH) in muscle turns pyruvate into lactate. Researchers purified this enzyme from the swimming muscle of two fish. One lives in polar water close to 0 °C. The other lives on a tropical reef at about 30 °C. Fish of both kinds are always close to the temperature of the water around them. The resting level of pyruvate in muscle is close to 0.20 mM in both."
+    },
+    {
+      "kind": "text",
+      "text": "For each enzyme, the researchers measured the rate at many concentrations of pyruvate, with plenty of NADH. They report two values (Table 1). The first is Kₘ for pyruvate. The second is kcat, the number of pyruvate molecules that one active site converts per second when pyruvate is saturating. Both enzymes followed simple Michaelis–Menten kinetics at every temperature tested."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Kinetic values of LDH from two fish",
+      "columns": [
+        "Temperature (°C)",
+        "Polar Kₘ (mM)",
+        "Polar kcat (per s)",
+        "Reef Kₘ (mM)",
+        "Reef kcat (per s)"
+      ],
+      "rows": [
+        [
+          "0",
+          "0.20",
+          "200",
+          "0.05",
+          "50"
+        ],
+        [
+          "10",
+          "0.30",
+          "360",
+          "0.10",
+          "120"
+        ],
+        [
+          "20",
+          "0.60",
+          "580",
+          "0.20",
+          "300"
+        ],
+        [
+          "30",
+          "1.20",
+          "840",
+          "0.30",
+          "600"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a separate test of stability, samples of each enzyme were warmed for 30 minutes without pyruvate, cooled, and then assayed at 0 °C. After 30 minutes at 30 °C, both enzymes had all of their starting activity. After 30 minutes at 50 °C, the polar enzyme had 5% of it and the reef enzyme 90%."
+    },
+    {
+      "kind": "text",
+      "text": "The two enzymes differ at only 6 of about 330 amino acids. None of the six touches pyruvate or NADH. Three lie near a loop that closes over the active site each time pyruvate binds and opens again to let lactate go. Opening and closing this loop is the slowest step of the reaction in both enzymes. Measurements of motion showed that the loop of the polar enzyme moves more at any given temperature."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.two_fish_one_enzyme.q1",
+      "topic": "enzyme_control",
+      "subtopic": "Rate below saturation",
+      "needs_passage": true,
+      "prompt": "At 10 °C and the pyruvate level found in resting muscle, how many pyruvate molecules does one active site of the polar enzyme convert per second?",
+      "options": {
+        "a": "144",
+        "b": "180",
+        "c": "216",
+        "d": "360"
+      },
+      "key": "a",
+      "hint": "Compare the pyruvate level with Kₘ. What share of the sites is filled?",
+      "explanation": "At 10 °C the polar enzyme has a Kₘ of 0.30 mM and a kcat of 360 per second. With 0.20 mM pyruvate, the share of sites filled is 0.20 ÷ (0.30 + 0.20) = 0.40, and 0.40 × 360 = 144 per second. The value of 360 applies only when pyruvate is saturating, and 180 only when pyruvate equals Kₘ. Using 0.60, the share of empty sites, gives 216.",
+      "sources": [
+        "ncbi_kinetics",
+        "ncbi_km",
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "bb.p.two_fish_one_enzyme.q2",
+      "topic": "enzymes",
+      "subtopic": "Temperature and binding",
+      "needs_passage": true,
+      "prompt": "With 0.20 mM pyruvate, the polar enzyme works more slowly at 30 °C than at 10 °C. Which change is responsible?",
+      "options": {
+        "a": "Pyruvate binds less well, which outweighs a faster kcat",
+        "b": "Pyruvate binds so tightly that lactate is slow to leave",
+        "c": "Much of the enzyme has unfolded and can't recover",
+        "d": "Each filled active site converts pyruvate more slowly"
+      },
+      "key": "a",
+      "hint": "Look at how both values in Table 1 change between these temperatures, then at the test of stability.",
+      "explanation": "At 30 °C the share of sites filled is 0.20 ÷ (1.20 + 0.20) = 1/7, so the rate is 840 ÷ 7 = 120 per second. At 10 °C it is 0.40 × 360 = 144. Each filled site works faster when warm, since kcat rises from 360 to 840. But Kₘ rises fourfold, so far fewer sites are filled. The enzyme was not ruined, because it kept all its activity after 30 minutes at 30 °C. Falling rates at high temperature often do come from unfolding, but these data rule that out here.",
+      "sources": [
+        "os_bio_6_5",
+        "ncbi_km"
+      ]
+    },
+    {
+      "id": "bb.p.two_fish_one_enzyme.q3",
+      "topic": "enzyme_control",
+      "subtopic": "Saturating substrate",
+      "needs_passage": true,
+      "prompt": "The comparison of the polar enzyme at 10 °C and 30 °C is repeated with 60 mM pyruvate. How should the rate at 30 °C compare with that at 10 °C?",
+      "options": {
+        "a": "About four times as high",
+        "b": "A little more than twice as high",
+        "c": "About the same",
+        "d": "About a fifth lower"
+      },
+      "key": "b",
+      "hint": "How does 60 mM compare with the two Kₘ values?",
+      "explanation": "At 60 mM, pyruvate is at least 50 times the Kₘ at both temperatures, so nearly every site is filled and the rate is close to kcat. That is 840 per second against 360, or about 2.3 times as high. The weaker binding at 30 °C matters only when pyruvate is scarce. Kₘ rises fourfold, but at saturation it has almost no effect on the rate.",
+      "sources": [
+        "ncbi_km",
+        "ncbi_kinetics",
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "bb.p.two_fish_one_enzyme.q4",
+      "topic": "enzymes",
+      "subtopic": "Matching an enzyme to its habitat",
+      "needs_passage": true,
+      "prompt": "Each enzyme is tested at its own fish's usual temperature with 0.20 mM pyruvate. Which feature is most similar in the two?",
+      "options": {
+        "a": "The rate of one active site when it is saturated",
+        "b": "The rate of one active site at 0.20 mM pyruvate",
+        "c": "The share of active sites that hold pyruvate",
+        "d": "The value of kcat divided by the value of Kₘ"
+      },
+      "key": "c",
+      "hint": "Work out each feature from the 0 °C row for one fish and the 30 °C row for the other.",
+      "explanation": "The polar enzyme at 0 °C has 0.20 ÷ 0.40 = 50% of its sites filled, and the reef enzyme at 30 °C has 0.20 ÷ 0.50 = 40%. These are close. The saturated rates, 200 and 600, differ threefold. The rates at 0.20 mM, 100 and 240, differ 2.4-fold. The ratios kcat/Kₘ, 1,000 and 2,000, differ twofold. Sites that are about half filled let each enzyme speed up or slow down as pyruvate changes.",
+      "sources": [
+        "ncbi_km",
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "bb.p.two_fish_one_enzyme.q5",
+      "topic": "enzymes",
+      "subtopic": "Protein flexibility",
+      "needs_passage": true,
+      "prompt": "Which single idea about the polar enzyme best ties together its kcat, its Kₘ and its stability?",
+      "options": {
+        "a": "A looser structure makes the reaction more favorable, so more pyruvate becomes lactate",
+        "b": "A tighter structure closes faster, holds pyruvate better and survives higher temperatures",
+        "c": "A changed active site makes different contacts with pyruvate and so speeds up each step",
+        "d": "A looser structure closes faster, binds pyruvate less well and unfolds at lower temperatures"
+      },
+      "key": "d",
+      "hint": "Compare the two enzymes within one row of Table 1, not each at its own temperature.",
+      "explanation": "At any one temperature, the polar enzyme has a higher kcat, a higher Kₘ and less resistance to heat. A looser loop can open and close faster, which speeds up the slowest step. It also spends more time in shapes that don't hold pyruvate, which raises Kₘ. The same looseness lets the protein unfold more easily. None of the six changes touches pyruvate, so the contacts are the same, and no enzyme changes how favorable a reaction is.",
+      "sources": [
+        "os_bio_6_5"
+      ]
+    }
+  ]
+}

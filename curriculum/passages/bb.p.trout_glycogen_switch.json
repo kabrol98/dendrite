@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.trout_glycogen_switch",
+  "section": "BB",
+  "title": "Two controls on a glycogen enzyme in trout",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "ncbi_glycogen",
+      "title": "Biochemistry, Glycogenolysis (StatPearls)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK549820/"
+    },
+    {
+      "id": "ncbi_phos",
+      "title": "Molecular Biology and Nutrition Research",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK235285/"
+    },
+    {
+      "id": "os_bio_6_5",
+      "title": "Biology 2e, 6.5 Enzymes",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    },
+    {
+      "id": "os_bio_7_6",
+      "title": "Biology 2e, 7.6 Connections of Carbohydrate, Protein, and Lipid Metabolic Pathways",
+      "url": "https://openstax.org/books/biology-2e/pages/7-6-connections-of-carbohydrate-protein-and-lipid-metabolic-pathways"
+    },
+    {
+      "id": "os_bio_7_7",
+      "title": "Biology 2e, 7.7 Regulation of Cellular Respiration",
+      "url": "https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration"
+    },
+    {
+      "id": "os_bio_9_3",
+      "title": "Biology 2e, 9.3 Response to the Signal",
+      "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Glycogen phosphorylase cuts glucose units from glycogen in muscle. It comes in two forms. Form b becomes form a when phosphorylase kinase adds a phosphate to one of its serines. Another enzyme removes the phosphate. Epinephrine, which reaches muscle through the blood, turns the kinase on. The fish uses this muscle for short, fast bursts, when its blood can't bring in fuel and oxygen quickly enough. Glycogen stored inside the fibers then supplies most of the ATP."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers purified both forms from the white swimming muscle of trout. They measured the activity of each with plenty of glycogen and phosphate, alone or with compounds found in muscle at the concentrations reached in hard swimming (Table 1)."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Activity of purified phosphorylase (% of the highest possible rate)",
+      "columns": [
+        "Added",
+        "Form b",
+        "Form a"
+      ],
+      "rows": [
+        [
+          "Nothing",
+          "2",
+          "80"
+        ],
+        [
+          "AMP",
+          "70",
+          "94"
+        ],
+        [
+          "AMP + ATP",
+          "20",
+          "90"
+        ],
+        [
+          "AMP + glucose 6-phosphate",
+          "15",
+          "88"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "They then froze the muscle of living trout within a fraction of a second, in four conditions: at rest, at rest 2 minutes after an injection of epinephrine, and after bursts of hard swimming that lasted 5 or 60 seconds. Table 2 shows the share of phosphorylase in form a, two nucleotides, and how fast glycogen was being used at that moment. The AMP values include all the AMP in the tissue. Total phosphorylase was the same in every sample."
+    },
+    {
+      "kind": "table",
+      "label": "Table 2",
+      "caption": "State of white muscle in living trout",
+      "columns": [
+        "Condition",
+        "Form a (%)",
+        "AMP (µM)",
+        "ATP (mM)",
+        "Glycogen used (mmol/kg/min)"
+      ],
+      "rows": [
+        [
+          "Rest",
+          "5",
+          "10",
+          "7",
+          "2"
+        ],
+        [
+          "Rest + epinephrine",
+          "55",
+          "10",
+          "7",
+          "24"
+        ],
+        [
+          "5 s burst",
+          "6",
+          "120",
+          "6",
+          "14"
+        ],
+        [
+          "60 s burst",
+          "50",
+          "200",
+          "5",
+          "30"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "When muscle contracts, its ATP is turned into ADP, and two ADP can react to give one ATP and one AMP. AMP is normally scarce, so its level rises by a large factor even when ATP has fallen only a little. Glucose 6-phosphate, an early product of glycogen breakdown, collects when glycolysis can't keep up."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.trout_glycogen_switch.q1",
+      "topic": "enzyme_control",
+      "subtopic": "Allosteric and covalent control",
+      "needs_passage": true,
+      "prompt": "What best explains the rise in the use of glycogen during the first 5 seconds of a burst?",
+      "options": {
+        "a": "Epinephrine reaches the muscle and turns the kinase on",
+        "b": "The fall in ATP removes a compound that form a needs",
+        "c": "Phosphorylase kinase turns much of form b into form a",
+        "d": "AMP turns on form b without adding phosphate to it"
+      },
+      "key": "d",
+      "hint": "Which columns of Table 2 change a lot between rest and 5 seconds, and which hardly change?",
+      "explanation": "After 5 seconds only 6% of the enzyme was in form a, almost the same as the 5% at rest. So the kinase had done very little yet, and neither had epinephrine, which works through it. AMP had risen from 10 to 120 µM, and Table 1 shows that AMP raises the activity of form b from 2% to 70%. ATP fell only slightly, and form a needs no ATP to work.",
+      "sources": [
+        "ncbi_phos",
+        "os_bio_7_7"
+      ]
+    },
+    {
+      "id": "bb.p.trout_glycogen_switch.q2",
+      "topic": "enzyme_control",
+      "subtopic": "Predicting the loss of a kinase",
+      "needs_passage": true,
+      "prompt": "A natural strain of trout has no phosphorylase kinase in its muscle. How should its use of glycogen compare with that of ordinary trout?",
+      "options": {
+        "a": "Normal after 5 s of swimming, but hardly raised by epinephrine",
+        "b": "Normal after either epinephrine or 5 s of swimming",
+        "c": "Hardly raised by either epinephrine or 5 s of swimming",
+        "d": "Normal after epinephrine, but hardly raised by 5 s of swimming"
+      },
+      "key": "a",
+      "hint": "Which condition raised the use of glycogen by changing the share of form a, and which did it another way?",
+      "explanation": "At rest, epinephrine raised form a from 5% to 55% while AMP stayed at 10 µM. That route needs the kinase, so it is lost in this strain. During the first 5 seconds of swimming, form a hardly changed and AMP rose twelvefold. AMP acts directly on form b, which the strain still has. In a 60-second burst, where form a reaches 50% in ordinary trout, this strain would fall behind.",
+      "sources": [
+        "ncbi_phos",
+        "os_bio_9_3"
+      ]
+    },
+    {
+      "id": "bb.p.trout_glycogen_switch.q3",
+      "topic": "enzyme_control",
+      "subtopic": "Activity of a mixture",
+      "needs_passage": true,
+      "prompt": "A test tube holds equal amounts of the two forms, with AMP and ATP as in Table 1. What is the activity of the mixture, compared with the highest possible rate?",
+      "options": {
+        "a": "41%",
+        "b": "45%",
+        "c": "55%",
+        "d": "82%"
+      },
+      "key": "c",
+      "hint": "Each form supplies half of the enzyme. Which row applies?",
+      "explanation": "With AMP and ATP, form b works at 20% and form a at 90%. Half of the enzyme is in each form, so the total is 0.5 × 20 + 0.5 × 90 = 55%. Counting only form a gives 45%. Using the row with nothing added gives 41%, and the row with AMP alone gives 82%. ATP matters much more for form b than for form a.",
+      "sources": [
+        "ncbi_phos",
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "bb.p.trout_glycogen_switch.q4",
+      "topic": "enzyme_control",
+      "subtopic": "Evidence for an allosteric signal",
+      "needs_passage": true,
+      "prompt": "Which new finding would most weaken the claim that AMP speeds up the use of glycogen in the first 5 seconds?",
+      "options": {
+        "a": "Form a in living muscle responds to AMP much less than form b does",
+        "b": "Trout that can't release epinephrine use glycogen normally in the first 5 s",
+        "c": "Form b bound to glycogen responds to AMP as strongly as free form b does",
+        "d": "Nearly all the AMP is stuck to other proteins, and free AMP stays constant"
+      },
+      "key": "d",
+      "hint": "What exactly was measured in the tissue, and what does the enzyme respond to?",
+      "explanation": "The table gives all the AMP in the tissue, but only free AMP can bind to phosphorylase. If free AMP did not change, it could not be the signal. A strong response of form b on glycogen would support the claim. Normal use without epinephrine would also fit it, since AMP acts inside the muscle. Form a was scarce at 5 seconds, so a weak response of that form is no problem.",
+      "sources": [
+        "ncbi_phos",
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "bb.p.trout_glycogen_switch.q5",
+      "topic": "glucose_pathways",
+      "subtopic": "Muscle and liver glycogen",
+      "needs_passage": false,
+      "prompt": "Epinephrine speeds up glycogen breakdown in both liver and muscle, but only the liver adds much glucose to the blood. Why?",
+      "options": {
+        "a": "Muscle can't turn glucose 1-phosphate into glucose 6-phosphate",
+        "b": "Muscle can't remove the phosphate from glucose 6-phosphate",
+        "c": "Muscle glycogen is cut into pyruvate rather than sugar units",
+        "d": "Muscle membranes have no carrier that lets glucose cross"
+      },
+      "key": "b",
+      "hint": "Which form of glucose can cross the membrane, and how would it be made?",
+      "explanation": "In both tissues, glycogen gives glucose 1-phosphate, which becomes glucose 6-phosphate. The liver has glucose 6-phosphatase, which takes off the phosphate so that free glucose can leave. Muscle lacks it, and a sugar with a charged phosphate can't leave the cell, so muscle uses it in glycolysis. Muscle does have glucose carriers, which bring glucose in from the blood.",
+      "sources": [
+        "ncbi_glycogen",
+        "os_bio_7_6"
+      ]
+    }
+  ]
+}
