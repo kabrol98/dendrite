@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.self_concept",
+  "category": "8A",
+  "topic": "self_concept",
+  "title": "“I can do it” and “it will make a difference”",
+  "minutes": 8,
+  "goal": "Tell apart four things people believe about themselves: who they are, what they are worth, what they can do and what decides their results.",
+  "mix_up": "Treating self-efficacy and locus of control as one kind of confidence. One is about being able to act. The other is about whether acting decides the result.",
+  "conventions": [
+    "Some books count feelings about yourself as part of self-concept. Here self-concept is the description, and self-esteem is the verdict.",
+    "Locus of control is a general outlook and a matter of degree. One remark is only a hint of it.",
+    "An external view isn't always a mistake. Some results really do depend on luck, or on other people."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_11_5",
+      "title": "Psychology 2e, 11.5 Humanistic Approaches",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-5-humanistic-approaches"
+    },
+    {
+      "id": "os_psy_11_4",
+      "title": "Psychology 2e, 11.4 Learning Approaches",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-4-learning-approaches"
+    },
+    {
+      "id": "wp_esteem",
+      "title": "Self-esteem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Self-esteem"
+    },
+    {
+      "id": "wp_concept",
+      "title": "Self-concept (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Self-concept"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.self_concept.claim.concept",
+      "text": "Self-concept is how people see themselves. Self-esteem is how they value what they see.",
+      "sources": [
+        "os_psy_11_5",
+        "wp_concept",
+        "wp_esteem"
+      ]
+    },
+    {
+      "id": "lesson.self_concept.claim.efficacy",
+      "text": "Self-efficacy is confidence in one's own ability to do something. People who have little of it tend to avoid challenges.",
+      "sources": [
+        "os_psy_11_4"
+      ]
+    },
+    {
+      "id": "lesson.self_concept.claim.locus",
+      "text": "Locus of control is what people believe decides their outcomes: their own efforts (internal), or luck, chance and other people (external).",
+      "sources": [
+        "os_psy_11_4"
+      ]
+    },
+    {
+      "id": "lesson.self_concept.claim.distinct",
+      "text": "Self-efficacy and locus of control are different. One is about ability, and the other is about the power to affect what happens.",
+      "sources": [
+        "os_psy_11_4"
+      ]
+    },
+    {
+      "id": "lesson.self_concept.claim.scale",
+      "text": "Locus of control is a matter of degree.",
+      "sources": [
+        "os_psy_11_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "What you see, and how you value it",
+      "teach": [
+        "Ask someone who they are and you might hear “quiet,” “a cook” or “good with animals.” Those are parts of their self-concept: how they see themselves. Self-esteem is a separate question: how much they value the person they see.",
+        "The two are linked, but one doesn't settle the other. The same description can please one person and shame another."
+      ],
+      "claims": [
+        "lesson.self_concept.claim.concept"
+      ],
+      "question": {
+        "id": "lesson.self_concept.two_quiet_people",
+        "prompt": "Ann says, “I'm the quiet one at work, and I like that about me.” Raj says, “I'm the quiet one at work, and it's my worst fault.” Where do these two remarks differ?",
+        "options": {
+          "a": "In how they see themselves at work",
+          "b": "In how they value what they see",
+          "c": "In how sure they are of their skill",
+          "d": "In how much of their life they control"
+        },
+        "key": "b",
+        "hint": "Cross out the words that the two remarks share. What is left?",
+        "replies": {
+          "a": "Not quite. Read how each one describes themselves. Is there any difference in that part?",
+          "b": "Yes. Both see a quiet person, so that piece of self-concept is the same. Ann values it and Raj doesn't, which is a matter of self-esteem. Knowing how someone describes themselves doesn't tell you how they feel about it.",
+          "c": "Not quite. Neither of them mentions being able or unable to do something. What is each one's verdict on being quiet?",
+          "d": "Not quite. Neither says what causes things to happen to them. Look at the second half of each remark."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Two links between you and a result",
+      "teach": [
+        "Two more beliefs are often confused, because both sound like confidence. Picture a chain: you, then your action, then the result.",
+        "Self-efficacy is about the first link: can I do this? Locus of control is about the second: does what I do decide how things turn out? With an internal locus, you think that it mostly does. With an external locus, you think that luck, chance or other people decide. Most people are somewhere between."
+      ],
+      "claims": [
+        "lesson.self_concept.claim.efficacy",
+        "lesson.self_concept.claim.locus",
+        "lesson.self_concept.claim.distinct",
+        "lesson.self_concept.claim.scale"
+      ],
+      "question": {
+        "id": "lesson.self_concept.two_potters",
+        "prompt": "Uma and Vic are both sure that they can dry a clay pot slowly and evenly. Uma thinks that careful drying decides whether a pot cracks. Vic thinks that cracks are bad luck. They are offered a free class on drying pots. What would you expect?",
+        "options": {
+          "a": "Vic is more likely to go, because his bad luck worries him more",
+          "b": "Both are equally likely to go, because both trust their own skill",
+          "c": "Uma is more likely to go, because she thinks that drying matters",
+          "d": "Uma is more likely to go, because she trusts her skill less"
+        },
+        "key": "c",
+        "hint": "On which link do the two of them agree? On which one do they differ?",
+        "replies": {
+          "a": "Not quite. Cracks may well bother him. But he puts them down to luck. Would he expect a class to change that?",
+          "b": "Not quite. They do match on the first link. Now look at the second. Does each of them think that better drying gives better pots?",
+          "c": "Yes. Their self-efficacy is alike, so that can't separate them. Their locus of control differs. Uma expects better drying to give better pots, so the class seems worth her time. Vic sees little that a class could change.",
+          "d": "Not quite. You have the right person. But read the first sentence again. Does she trust her skill any less than Vic does?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "The same two links, the other way around",
+      "teach": [
+        "The second link can hold while the first one is broken. Then a person believes that effort pays off, but doubts that they can make the effort.",
+        "From outside, both people may look alike: neither one tries. To tell them apart, listen for which link they doubt."
+      ],
+      "worked_example": [
+        "Kim says, “People who practice the driving test route pass. I just don't think I'm able to learn it.”",
+        "First link, from Kim to the action: “I don't think I'm able to.” That is low self-efficacy for learning the route.",
+        "Second link, from the action to the result: “People who practice pass.” That points to an internal locus of control.",
+        "So telling Kim that practice works won't help. Kim believes it already. The doubt is about being able to do it."
+      ],
+      "claims": [
+        "lesson.self_concept.claim.efficacy",
+        "lesson.self_concept.claim.locus",
+        "lesson.self_concept.claim.distinct"
+      ],
+      "question": {
+        "id": "lesson.self_concept.balcony_tomatoes",
+        "prompt": "Four neighbors have given up on growing tomatoes. Which one shows an internal locus of control but low self-efficacy?",
+        "options": {
+          "a": "“Tomatoes do well if you water them daily. I could never keep that up.”",
+          "b": "“I water them perfectly. Around here, the weather decides everything.”",
+          "c": "“I can't keep up with watering. It hardly matters, since it's all luck.”",
+          "d": "“I water them perfectly, and I get good crops. I'm just tired of them.”"
+        },
+        "key": "a",
+        "hint": "You need someone who thinks that care decides the crop, but who doubts that they can give that care.",
+        "replies": {
+          "a": "Yes. This neighbor thinks that daily care decides the crop, so the second link holds. What they doubt is their own ability to do it. Believing that effort works isn't the same as believing in yourself.",
+          "b": "Not quite. This neighbor doubts one of the links. Is it whether they can do the work, or whether the work matters?",
+          "c": "Not quite. The doubt about keeping it up fits. But what does this neighbor think decides the crop?",
+          "d": "Not quite. This neighbor trusts both links and has simply had enough. Look for someone who doubts one of them."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Find the weak link",
+      "teach": [
+        "When someone has stopped trying, first find out which belief is in the way. Good news about one link does nothing for a person who doubts the other.",
+        "Keep worth separate as well. Someone can doubt either link and still like who they are, and someone can trust both links and not."
+      ],
+      "claims": [
+        "lesson.self_concept.claim.distinct",
+        "lesson.self_concept.claim.locus",
+        "lesson.self_concept.claim.efficacy",
+        "lesson.self_concept.claim.concept"
+      ],
+      "question": {
+        "id": "lesson.self_concept.four_apprentices",
+        "scenario": "Four apprentices rate how far they agree with three statements, from 0 to 10.",
+        "table": {
+          "columns": [
+            "Apprentice",
+            "I am able to practice this well",
+            "Practice decides who passes",
+            "I like who I am"
+          ],
+          "rows": [
+            [
+              "Ivo",
+              "2",
+              "9",
+              "8"
+            ],
+            [
+              "Noor",
+              "8",
+              "8",
+              "3"
+            ],
+            [
+              "Pia",
+              "9",
+              "9",
+              "9"
+            ],
+            [
+              "Sam",
+              "9",
+              "2",
+              "8"
+            ]
+          ]
+        },
+        "prompt": "The school shows all four apprentices its records: those who practice more are far more likely to pass. Whose lowest belief is this evidence aimed at?",
+        "options": {
+          "a": "Ivo",
+          "b": "Noor",
+          "c": "Pia",
+          "d": "Sam"
+        },
+        "key": "d",
+        "hint": "Which column does the evidence speak to? Then find who is low in that column.",
+        "replies": {
+          "a": "Not quite. Ivo is low on being able to practice well. Do the records say anything about that?",
+          "b": "Not quite. Noor is low on liking themselves. Would records about practice and passing change that?",
+          "c": "Not quite. Pia already believes that practice decides the result. So what would these records add?",
+          "d": "Yes. Sam is sure of being able to practice but doubts that it changes anything. The records speak to that doubt. Ivo's doubt is about being able to do the practice at all, so the records would miss it."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Self-concept is how you see yourself. Self-esteem is how you value what you see.",
+    "Self-efficacy is the link from you to the action: can I do it?",
+    "Locus of control is the link from the action to the result: does what I do decide it?",
+    "The two can differ. To help someone who has stopped trying, first find the link that they doubt."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.self_concept.claim.efficacy",
+        "lesson.self_concept.claim.distinct"
+      ],
+      "question": {
+        "id": "lesson.self_concept.mislabeled_survey",
+        "prompt": "A team writes a survey to measure locus of control. People rate how far they agree with items such as “I can fix most things that break” and “I can learn a new skill when I need one.” What is the main problem?",
+        "options": {
+          "a": "The items ask what people can do, not what decides their results",
+          "b": "The items ask how people value themselves, not what they can do",
+          "c": "The items ask what people think of others, not of themselves",
+          "d": "There is none, because confidence is what locus of control means"
+        },
+        "key": "a",
+        "hint": "Put the items into the chain of you, your action and the result. Which part do they ask about?",
+        "replies": {
+          "a": "Yes. Each item begins with “I can,” so the survey picks up self-efficacy. Someone could agree with every item and still think that luck runs their life. An item on locus would ask what makes things turn out well or badly.",
+          "b": "Not quite. These items don't ask whether people like themselves. Read them again. What does each one claim?",
+          "c": "Not quite. Every item is about the person who answers. So what about that person does it ask?",
+          "d": "Not quite. Both can sound like confidence. But could someone agree with all the items and still put their results down to luck?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.self_concept.claim.locus",
+        "lesson.self_concept.claim.distinct",
+        "lesson.self_concept.claim.concept"
+      ],
+      "question": {
+        "id": "lesson.self_concept.remarks_about_friends",
+        "prompt": "Four people talk about making friends. Whose remark is about locus of control?",
+        "options": {
+          "a": "“I find it easy to start a chat with a stranger.”",
+          "b": "“People warm to you or they don't. It's pure chance.”",
+          "c": "“I'm a loyal friend, and I'm proud of that.”",
+          "d": "“I'm more of a listener than a talker.”"
+        },
+        "key": "b",
+        "hint": "Which remark says what decides how things turn out?",
+        "replies": {
+          "a": "Not quite. This is about being able to do something. Look for a remark about what makes it work out or not.",
+          "b": "Yes. This person says that chance decides the result, and not anything that they do. That is an external locus of control. It isn't about their skill or about whether they like themselves.",
+          "c": "Not quite. This is how the person sees and values themselves. Which remark names a cause for how things turn out?",
+          "d": "Not quite. This describes what the person is like. Does it say what decides whether they make friends?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "8a.self_concept_definition",
+    "8a.self_efficacy",
+    "8a.external_locus"
+  ]
+}

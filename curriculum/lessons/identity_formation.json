@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.identity_formation",
+  "category": "8A",
+  "topic": "identity_formation",
+  "title": "Three people watch the same child",
+  "minutes": 8,
+  "goal": "Tell Erikson, Kohlberg and Vygotsky apart by what each one was looking for, at any age.",
+  "mix_up": "Choosing the theorist by the child's age or by the topic. Each one records something different: a sense of self, a reason, or what help makes possible.",
+  "conventions": [
+    "Kohlberg's levels are one account. Critics say that they rest on a narrow group of people and on one idea of what morality is."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_9_2",
+      "title": "Psychology 2e, 9.2 Lifespan Theories",
+      "url": "https://openstax.org/books/psychology-2e/pages/9-2-lifespan-theories"
+    },
+    {
+      "id": "lt_moral",
+      "title": "Lifespan Development, 6.11 Moral Development (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Human_Development/Lifespan_Development_(Lumen)/06:_Middle_Childhood/6.11:_Moral_Development"
+    },
+    {
+      "id": "wp_kohlberg",
+      "title": "Lawrence Kohlberg's stages of moral development (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Lawrence_Kohlberg%27s_stages_of_moral_development"
+    },
+    {
+      "id": "lt_zpd",
+      "title": "Child Developmental Psychology, 10.6 Vygotsky (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Courses/Pasadena_City_College/Child_Developmental_Psychology_-_Topical_Approach/10%3A_Cognitive_theory/10.06%3A_Vygotsky"
+    },
+    {
+      "id": "wp_zpd",
+      "title": "Zone of proximal development (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Zone_of_proximal_development"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.identity_formation.claim.erikson",
+      "text": "Erikson's stages are about a person's dealings with others and how these shape their sense of self. Each stage has a conflict to resolve.",
+      "sources": [
+        "os_psy_9_2"
+      ]
+    },
+    {
+      "id": "lesson.identity_formation.claim.initiative",
+      "text": "In the preschool years, children who plan and do things with others gain confidence. If that is stifled, they may feel guilt.",
+      "sources": [
+        "os_psy_9_2"
+      ]
+    },
+    {
+      "id": "lesson.identity_formation.claim.kohlberg",
+      "text": "Kohlberg looked at the reasons that people gave for a moral choice, not at the choice.",
+      "sources": [
+        "os_psy_9_2"
+      ]
+    },
+    {
+      "id": "lesson.identity_formation.claim.levels",
+      "text": "Preconventional reasons look at what will happen to the person who acts. Conventional reasons look at others' approval or at rules and laws.",
+      "sources": [
+        "lt_moral",
+        "wp_kohlberg"
+      ]
+    },
+    {
+      "id": "lesson.identity_formation.claim.zpd",
+      "text": "Vygotsky's zone of proximal development holds what a learner can do with help but not yet alone.",
+      "sources": [
+        "lt_zpd",
+        "wp_zpd"
+      ]
+    },
+    {
+      "id": "lesson.identity_formation.claim.fading",
+      "text": "Help is withdrawn as the learner becomes able to do the task alone, and the zone moves on.",
+      "sources": [
+        "lt_zpd",
+        "wp_zpd"
+      ]
+    },
+    {
+      "id": "lesson.identity_formation.claim.culture",
+      "text": "Vygotsky thought that development grows out of culture and interaction with others.",
+      "sources": [
+        "os_psy_9_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Erikson: what is at stake with other people?",
+      "teach": [
+        "Nia is nine and helps in her uncle's bike shop. Three theorists could watch her for a day, and each would write down something different. Most mix-ups come from forgetting what each one was looking for.",
+        "Erik Erikson would watch how people treat her and what it does to her sense of herself. He thought that each part of life brings a conflict that is worked out with others, such as feeling capable or feeling inferior."
+      ],
+      "claims": [
+        "lesson.identity_formation.claim.erikson",
+        "lesson.identity_formation.claim.initiative"
+      ],
+      "question": {
+        "id": "lesson.identity_formation.jo_plans_games",
+        "prompt": "Four notes are made about Jo, who is four. Which one is closest to what Erikson looked for?",
+        "options": {
+          "a": "Jo can button a coat only while someone talks him through it",
+          "b": "Jo says that hitting is bad because you get sent to your room",
+          "c": "Jo uses longer sentences than most children of his age do",
+          "d": "Jo has stopped planning games, because adults laugh at his ideas"
+        },
+        "key": "d",
+        "hint": "Look for a note about how others treat Jo, and what that does to how he sees himself.",
+        "replies": {
+          "a": "Not quite. Someone else is involved here. But is the note about Jo's sense of himself, or about what he can do with help?",
+          "b": "Not quite. This note gives Jo's reason for calling something bad. Is that the same as how he feels about himself?",
+          "c": "Not quite. This compares Jo's speech with that of other children. Who is treating Jo in some way, and how does he take it?",
+          "d": "Yes. Adults' reactions are teaching Jo that his plans aren't welcome. Erikson thought that children of this age need to start things with others, and may feel guilty if that is stifled."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Kohlberg: what reason do they give?",
+      "teach": [
+        "A customer leaves money on the counter, and Nia has to decide what to do. Lawrence Kohlberg would ask her why. He sorted people by their reasons, not by what they chose.",
+        "At the preconventional level, the reason is what will happen to me: a punishment, a reward, a favor. At the conventional level, it is what others will approve of, or what the rules say. Beyond that, at the postconventional level, people reason from broader principles."
+      ],
+      "claims": [
+        "lesson.identity_formation.claim.kohlberg",
+        "lesson.identity_formation.claim.levels"
+      ],
+      "question": {
+        "id": "lesson.identity_formation.broken_display",
+        "prompt": "Tia and Uli see a friend break a museum display. Tia says, “I'll tell, or I'll get into trouble too.” Uli says, “I won't tell, or he'll stop sharing his snacks with me.” How do their levels of reasoning compare?",
+        "options": {
+          "a": "Tia's is higher, because telling is the right thing to do",
+          "b": "Uli's is higher, because he is thinking about a friendship",
+          "c": "They are the same, because each looks at what they would get",
+          "d": "They are the same, because each wants the approval of others"
+        },
+        "key": "c",
+        "hint": "Cover up what each one decided. What is left is the reason.",
+        "replies": {
+          "a": "Not quite. You may well agree with Tia's choice. But Kohlberg set the choice aside. What is Tia worried about?",
+          "b": "Not quite. A friend does come into it. But read what Uli is afraid of losing. Is it the friendship, or something that he gets?",
+          "c": "Yes. Tia wants to avoid trouble, and Uli wants to keep his snacks. Both reasons are preconventional, though the choices are opposite. So you can't read the level from the choice.",
+          "d": "Not quite. They are at the same level. But does either one mention what other people would think of them?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Vygotsky: what can they do with help?",
+      "teach": [
+        "Nia can't true a bent wheel alone. With her uncle beside her, saying “a bit tighter there,” she can. Lev Vygotsky would note the difference. He thought that children develop by doing things with more skilled people around them.",
+        "The tasks that someone can do with help, but not yet alone, make up the zone of proximal development."
+      ],
+      "claims": [
+        "lesson.identity_formation.claim.zpd",
+        "lesson.identity_formation.claim.culture"
+      ],
+      "question": {
+        "id": "lesson.identity_formation.ria_and_sol",
+        "scenario": "Two children try the same 12 puzzles, first alone and then with hints from an adult.",
+        "table": {
+          "columns": [
+            "Child",
+            "Solved alone",
+            "Solved with hints"
+          ],
+          "rows": [
+            [
+              "Ria",
+              "5",
+              "10"
+            ],
+            [
+              "Sol",
+              "5",
+              "6"
+            ]
+          ]
+        },
+        "prompt": "Going by Vygotsky's idea, what do the numbers add to what you would learn from the first column alone?",
+        "options": {
+          "a": "Ria and Sol are at the same point, so the same next lesson suits both",
+          "b": "Ria has a wider range of puzzles that she is ready to learn with help",
+          "c": "Ria can solve ten of these puzzles without help, and Sol can solve six",
+          "d": "Sol has the wider range, because he needed fewer hints than Ria did"
+        },
+        "key": "b",
+        "hint": "For each child, which puzzles fall between “alone” and “with hints”?",
+        "replies": {
+          "a": "Not quite. That is what the first column says. Now look at the second. Do hints do as much for Sol as for Ria?",
+          "b": "Yes. Ria's zone holds 10 − 5 = 5 puzzles, and Sol's holds 6 − 5 = 1. They look equal when tested alone, but teaching with help is likely to take Ria further on these puzzles now.",
+          "c": "Not quite. Read the headings again. In which column did they have no help?",
+          "d": "Not quite. The table doesn't count hints. It counts puzzles solved. How many more does each child solve when hints are given?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Same child, three questions",
+      "teach": [
+        "So the three theorists can describe the same child without disagreeing. To tell whose idea you are looking at, don't go by the child's age or by the topic. Ask what is being recorded: a sense of self among others, a reason, or what help makes possible."
+      ],
+      "worked_example": [
+        "Here are three notes about Nia in the bike shop.",
+        "“Her uncle praises her work, and she has begun to think of herself as handy.” It records a sense of self, shaped by someone else: Erikson.",
+        "“She returned the money because the shop has a rule about it.” It records a reason: Kohlberg, at the conventional level.",
+        "“She can fix a chain if someone points to the next link.” It records what help makes possible: Vygotsky."
+      ],
+      "claims": [
+        "lesson.identity_formation.claim.erikson",
+        "lesson.identity_formation.claim.kohlberg",
+        "lesson.identity_formation.claim.zpd"
+      ],
+      "question": {
+        "id": "lesson.identity_formation.three_notes",
+        "scenario": "Note 1: Ben can dive if the coach holds his ankles, but not by himself. Note 2: Ben is the slowest in his group, and has begun to call himself useless. Note 3: Ben says that you shouldn't push in line, because people will think you're rude.",
+        "prompt": "Three people watch Ben, who is ten, at a swimming club. Who wrote each note, in order?",
+        "options": {
+          "a": "Vygotsky, Erikson, Kohlberg",
+          "b": "Vygotsky, Kohlberg, Erikson",
+          "c": "Erikson, Vygotsky, Kohlberg",
+          "d": "Kohlberg, Erikson, Vygotsky"
+        },
+        "key": "a",
+        "hint": "For each note, say what was recorded: a sense of self, a reason, or what help makes possible.",
+        "replies": {
+          "a": "Yes. Help makes the dive possible. Being the slowest is shaping how Ben sees himself. And the third note records his reason for a moral rule. All three can be true of Ben on the same day.",
+          "b": "Not quite. The first is right. Now read the second note. Does it give Ben's reason for a rule, or how he sees himself?",
+          "c": "Not quite. Look at the first note again. Is it about how Ben feels about himself, or about what he can do when someone is there?",
+          "d": "Not quite. The first note says nothing about right and wrong. What does it record?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Erikson: how are dealings with other people shaping this person's sense of self?",
+    "Kohlberg: what reason do they give? The same choice can come from different levels, and opposite choices from the same one.",
+    "Vygotsky: what can they do with help that they can't yet do alone? That zone moves as they learn.",
+    "The three can all be right about one person, because they answer different questions."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.identity_formation.claim.zpd",
+        "lesson.identity_formation.claim.fading"
+      ],
+      "question": {
+        "id": "lesson.identity_formation.learning_to_weld",
+        "prompt": "In March, Ada could weld a flat seam only with an instructor guiding her, and couldn't weld a pipe at all. By June she welds flat seams alone, and can weld a pipe with guidance. Following Vygotsky's idea, what should the instructor do now?",
+        "options": {
+          "a": "Keep guiding her on flat seams, because that is where help worked",
+          "b": "Stop guiding her, because she has shown that she can work alone",
+          "c": "Guide her on pipes, and leave her to do the flat seams by herself",
+          "d": "Guide her on both, because more help always leads to more learning"
+        },
+        "key": "c",
+        "hint": "Sort the two tasks as they are in June, not as they were in March.",
+        "replies": {
+          "a": "Not quite. It did work, and that is why things have changed. What can Ada do with flat seams now?",
+          "b": "Not quite. She can work alone on one of the two tasks. What about the other one?",
+          "c": "Yes. The zone has moved. Flat seams were in it in March and are now something she does alone, so help there can go. Pipes have moved into the zone. The idea works for adults as well as children.",
+          "d": "Not quite. Help is useful for tasks that she can't yet do alone. Is that true of both?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.identity_formation.claim.levels",
+        "lesson.identity_formation.claim.kohlberg"
+      ],
+      "question": {
+        "id": "lesson.identity_formation.wet_paint",
+        "prompt": "At seven, Leo doesn't touch the wet paint on a neighbor's fence, “because I'd be grounded.” At thirteen he still doesn't, “because people would think I had no manners.” In Kohlberg's terms, what has changed?",
+        "options": {
+          "a": "Nothing, because he makes the same choice at both ages",
+          "b": "His reasoning, from preconventional to conventional",
+          "c": "His reasoning, from conventional to postconventional",
+          "d": "His behavior, which now follows a higher principle"
+        },
+        "key": "b",
+        "hint": "Put each reason at a level first. What is he looking at when he is seven, and when he is thirteen?",
+        "replies": {
+          "a": "Not quite. His choice is the same. But is the choice what Kohlberg was sorting?",
+          "b": "Yes. At seven he looks at what would happen to him, and at thirteen at what others would think. The choice never changed, but the reason did. With Tia and Uli it was the other way around: different choices, same level.",
+          "c": "Not quite. You are right that his reasoning moved up. Check the starting point. Is being grounded about rules and approval, or about what happens to him?",
+          "d": "Not quite. His behavior is the same at both ages. And is caring about what people think a broad principle?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "8a.erikson_vs_freud",
+    "8a.erikson_adolescence",
+    "8a.erikson_first",
+    "8a.kohlberg_levels",
+    "8a.zpd",
+    "8a.looking_glass_self"
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.prejudice",
+  "category": "8B",
+  "topic": "prejudice",
+  "title": "When a belief makes its own evidence",
+  "minutes": 9,
+  "goal": "Tell a self-fulfilling prophecy from stereotype threat, and find where a stereotype may have produced a gap.",
+  "mix_up": "Taking a gap between groups as proof that a stereotype is true, or using “self-fulfilling prophecy” and “stereotype threat” as if they were the same.",
+  "conventions": [
+    "Evidence for stereotype threat is mixed: some large studies found no effect. The groups and numbers in this lesson are made up.",
+    "Some writers count stereotype threat as one kind of self-fulfilling prophecy. This lesson uses the name only for the route through other people's treatment."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_12_5",
+      "title": "Psychology 2e, 12.5 Prejudice and Discrimination",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-5-prejudice-and-discrimination"
+    },
+    {
+      "id": "lt_stereotyping",
+      "title": "Principles of Social Psychology, 12.2 Social Categorization and Stereotyping (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Psychology/Social_Psychology_and_Personality/Principles_of_Social_Psychology_(LibreTexts)/12:_Stereotypes_Prejudice_and_Discrimination/12.02:_Social_Categorization_and_Stereotyping"
+    },
+    {
+      "id": "wp_threat",
+      "title": "Stereotype threat (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Stereotype_threat"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.prejudice.claim.stereotype",
+      "text": "A stereotype is a belief about people based only on the group they belong to. It ignores how they differ.",
+      "sources": [
+        "os_psy_12_5"
+      ]
+    },
+    {
+      "id": "lesson.prejudice.claim.prophecy",
+      "text": "In a self-fulfilling prophecy, a belief changes how someone treats others, and the treatment moves them toward what was expected.",
+      "sources": [
+        "os_psy_12_5"
+      ]
+    },
+    {
+      "id": "lesson.prejudice.claim.threat",
+      "text": "In stereotype threat, people do worse because they know of a negative stereotype about their group and the situation brings it to bear.",
+      "sources": [
+        "lt_stereotyping",
+        "wp_threat"
+      ]
+    },
+    {
+      "id": "lesson.prejudice.claim.no_belief",
+      "text": "A person doesn't have to believe the stereotype to be affected by it.",
+      "sources": [
+        "wp_threat",
+        "lt_stereotyping"
+      ]
+    },
+    {
+      "id": "lesson.prejudice.claim.setting",
+      "text": "It is likelier when a task seems to measure the ability that the stereotype is about, and the person wants to do well.",
+      "sources": [
+        "wp_threat",
+        "lt_stereotyping"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Route one: through how people are treated",
+      "teach": [
+        "A stereotype is a belief about people based only on their group. Sometimes it seems to be confirmed: the group really does score lower. Before you accept that, ask what the belief itself may have done.",
+        "A tutor believes that people from the valley can't draw. He teaches them only to copy simple shapes, and teaches everyone else shading. By spring there is a gap. His belief changed his teaching, and his teaching changed the result. That is a self-fulfilling prophecy."
+      ],
+      "claims": [
+        "lesson.prejudice.claim.stereotype",
+        "lesson.prejudice.claim.prophecy"
+      ],
+      "question": {
+        "id": "lesson.prejudice.drawing_class",
+        "prompt": "Suppose valley students had been placed by chance either with this tutor or in a class that teaches everyone the same things. Which result would best show that his teaching made the gap?",
+        "options": {
+          "a": "Valley students do badly in both of the classes",
+          "b": "Valley students enjoy his class more than the other one",
+          "c": "Valley students match everyone else in the other class",
+          "d": "Valley students are fewer in his class than in the other"
+        },
+        "key": "c",
+        "hint": "If the teaching is the cause, what should happen when only the teaching changes?",
+        "replies": {
+          "a": "Not quite. If they did badly even when taught like everyone else, would that point to his teaching?",
+          "b": "Not quite. Enjoying a class is one thing and drawing well is another. Which result is about drawing?",
+          "c": "Yes. The same kind of students, taught the same things as everyone else, show no gap. So the gap came with the tutor's teaching, not with the valley.",
+          "d": "Not quite. The size of a class doesn't tell you how well its students draw. What would you need to compare?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Route two: through the person’s own worry",
+      "teach": [
+        "A stereotype can also act when everyone is treated the same. Suppose people know that their group is said to be bad at something, and a test seems to measure just that. The worry about proving it true can take up attention, and they do worse than they could.",
+        "This is stereotype threat. It depends on the situation. A person can feel it without believing the stereotype at all."
+      ],
+      "claims": [
+        "lesson.prejudice.claim.threat",
+        "lesson.prejudice.claim.no_belief",
+        "lesson.prejudice.claim.setting"
+      ],
+      "question": {
+        "id": "lesson.prejudice.listening_test",
+        "prompt": "Four men who want to do well take a listening test. Which situation is most likely to set up stereotype threat?",
+        "options": {
+          "a": "Al knows the saying that men don't listen, and reads that the test will check it",
+          "b": "Bo gets less time than women do, because the examiner thinks men listen badly",
+          "c": "Cy has never heard anyone say that men and women differ as listeners",
+          "d": "Di's examiner thinks men listen badly, but a computer runs and marks the test"
+        },
+        "key": "a",
+        "hint": "Look for a man who knows what is said about his group, and sees that this test bears on it.",
+        "replies": {
+          "a": "Yes. Al knows the stereotype, and has been told that his score will count as evidence for it. He may worry about that even if he thinks the saying is nonsense.",
+          "b": "Not quite. Bo may well score lower. But is that because of his own worry, or because of how he was treated?",
+          "c": "Not quite. Can someone worry about confirming an idea that they have never come across?",
+          "d": "Not quite. The examiner has the belief. Does anything here suggest that Di knows about it?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Same task, different label",
+      "teach": [
+        "How could you catch the second route at work? Keep the task and the treatment the same, and change only what people are told that it measures. If the label matters for one group and not for the other, the group's ability can't be the whole story."
+      ],
+      "claims": [
+        "lesson.prejudice.claim.threat",
+        "lesson.prejudice.claim.setting"
+      ],
+      "question": {
+        "id": "lesson.prejudice.map_task",
+        "scenario": "In one country, northerners are often teased for getting lost. Northerners and southerners did the same map task on a computer, with no staff present. Which label each person saw was decided by chance. The table shows average scores out of 30.",
+        "table": {
+          "columns": [
+            "Group",
+            "Label: “test of sense of direction”",
+            "Label: “puzzle”"
+          ],
+          "rows": [
+            [
+              "Northerners",
+              "14",
+              "19"
+            ],
+            [
+              "Southerners",
+              "20",
+              "20"
+            ]
+          ]
+        },
+        "prompt": "What do these results support?",
+        "options": {
+          "a": "Northerners are worse with maps, whatever the task is called",
+          "b": "Unequal help from the staff lowered the northerners' scores",
+          "c": "The label accounts for the whole gap between the two groups",
+          "d": "Calling it a test of direction lowered the northerners' scores"
+        },
+        "key": "d",
+        "hint": "First compare the two labels within each group. Then see what gap is left under the puzzle label.",
+        "replies": {
+          "a": "Not quite. Look along the northerners' row. Did the label make no difference to them?",
+          "b": "Not quite. Read how the task was given. Was there anyone who could have helped one group more?",
+          "c": "Not quite. Under the puzzle label the scores are 19 and 20. Has the gap gone completely?",
+          "d": "Yes. Northerners scored 14 under one label and 19 under the other, a drop of 5. Southerners scored 20 under both. That is what you'd expect from stereotype threat. A gap of 1 is left, and this study can't say why."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Which route, and what would change it?",
+      "teach": [
+        "To tell the routes apart, ask what the belief changed. Did it change how others treated the group? Or did it change what was on people's minds as they did the task? The answer tells you where to step in."
+      ],
+      "worked_example": [
+        "At a cooking school, students from the coast do worst in the baking exam.",
+        "Story one: teachers think that coast people can't bake, so they give them less time at the ovens. The belief changed the treatment. Equal oven time is the place to start.",
+        "Story two: oven time is equal, but a poster by the exam door jokes about coast people's bread. Nothing about the teaching differs. What may differ is the worry. Take down the poster."
+      ],
+      "claims": [
+        "lesson.prejudice.claim.prophecy",
+        "lesson.prejudice.claim.threat"
+      ],
+      "question": {
+        "id": "lesson.prejudice.two_choirs",
+        "scenario": "Choir 1: the leader thinks that village singers are weak, and gives solo practice only to city singers. Choir 2: everyone gets the same practice. But the audition sheet says, “This will show whether village singers are weaker,” and village singers then sing below their usual level.",
+        "prompt": "Which pair of changes fits what went wrong in each choir?",
+        "options": {
+          "a": "Choir 1: reword the sheet. Choir 2: share solo practice equally",
+          "b": "Choir 1: share solo practice equally. Choir 2: reword the sheet",
+          "c": "Both choirs: share solo practice equally among all the singers",
+          "d": "Both choirs: reword the sheet that singers read before they start"
+        },
+        "key": "b",
+        "hint": "For each choir, find the one thing that was different for the village singers.",
+        "replies": {
+          "a": "Not quite. These are the right two changes. Now check which choir had a sheet.",
+          "b": "Yes. In choir 1, the leader's belief changed who got practice. In choir 2, practice was equal and the sheet put the stereotype on the singers' minds. Each change goes to the point where the belief was acting.",
+          "c": "Not quite. That would help in one of them. In which choir was practice equal already?",
+          "d": "Not quite. Did the village singers in choir 1 read anything about villages?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A gap between groups doesn't show by itself that a stereotype is true. Ask what the belief may have changed.",
+    "Self-fulfilling prophecy: someone's belief changes how they treat people, and the treatment changes the result.",
+    "Stereotype threat: people know what is said about their group, and worry about confirming it gets in their way.",
+    "To tell them apart, check whether the treatment was equal and whether the people knew of the stereotype."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.prejudice.claim.prophecy",
+        "lesson.prejudice.claim.threat"
+      ],
+      "question": {
+        "id": "lesson.prejudice.slow_agency",
+        "scenario": "A call center manager is told that staff from one agency are slow. In fact, the agency's staff are as quick as others. None of the staff hear about the remark. The manager gives them only easy calls. After six weeks they handle hard calls worse than other new staff do.",
+        "prompt": "Why can't stereotype threat explain the gap in this case?",
+        "options": {
+          "a": "The new staff didn't know what was being said about them",
+          "b": "The label was false, so it couldn't have had any effect",
+          "c": "The manager didn't mean to hold anybody back at work",
+          "d": "The gap appeared after weeks and not on the first day"
+        },
+        "key": "a",
+        "hint": "Whose mind does the stereotype have to be on, for stereotype threat?",
+        "replies": {
+          "a": "Yes. Stereotype threat needs people to know what is said about their group. Here only the manager had heard it, and it worked through the calls that the manager gave out. That is the other route, a self-fulfilling prophecy.",
+          "b": "Not quite. The label was false. Did that stop the manager from acting on it?",
+          "c": "Not quite. Perhaps the manager meant well. But does either route depend on what someone intends?",
+          "d": "Not quite. It did take time. But what would the staff have needed to know in order to feel that kind of worry?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.prejudice.claim.prophecy",
+        "lesson.prejudice.claim.stereotype"
+      ],
+      "question": {
+        "id": "lesson.prejudice.flying_school",
+        "scenario": "At a flying school, women pass the exam less often than men. The exam booklet said that it compares women with men, so the school removed that line. The gap stayed the same. Observers then found that instructors give women 5 hours in the air before the exam, and men 8.",
+        "prompt": "What should the school try next?",
+        "options": {
+          "a": "Word the exam in yet another way, since wording is usually the cause",
+          "b": "Accept the gap, since rewording the exam made no difference to it",
+          "c": "Ask the women to worry less, since the new wording didn't calm them",
+          "d": "Give women the same flying time as men, and see if the gap shrinks"
+        },
+        "key": "d",
+        "hint": "The first change tested one route. What did the observers find out about the other?",
+        "replies": {
+          "a": "Not quite. The school has tried this. Did anything else differ between women and men?",
+          "b": "Not quite. One explanation has lost support. Does that leave only ability?",
+          "c": "Not quite. We aren't told how the women felt. What were the observers able to count?",
+          "d": "Yes. Rewording didn't help, so the worry set off by that wording probably wasn't the main cause. But women were given 5 hours to the men's 8. Until the hours are equal, the gap can't tell you about ability."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "8b.stereotype_prejudice_discrimination",
+    "8b.self_fulfilling_prophecy",
+    "8b.stereotype_threat",
+    "8b.stigma",
+    "8b.scapegoating"
+  ]
+}
