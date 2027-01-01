@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "category": "2B",
+  "topics": {
+    "cell_theory": [
+      {
+        "id": "three_claims",
+        "name": "What the cell theory says",
+        "mix_up": "Thinks the cell theory says every cell forms by division"
+      },
+      {
+        "id": "living_unit",
+        "name": "The smallest living unit",
+        "mix_up": "Thinks a part that does one job is alive by itself"
+      },
+      {
+        "id": "resolving_detail",
+        "name": "Resolution and magnification",
+        "mix_up": "Thinks more magnification always shows more detail"
+      },
+      {
+        "id": "kinds_of_microscope",
+        "name": "Choosing a microscope",
+        "mix_up": "Thinks the most powerful microscope is best for every job"
+      },
+      {
+        "id": "contrast",
+        "name": "Stains and contrast",
+        "mix_up": "Thinks a stain makes the microscope’s image sharper"
+      },
+      {
+        "id": "sizes_in_images",
+        "name": "Sizes and positions in an image",
+        "mix_up": "Trusts the printed magnification after the picture is resized"
+      }
+    ],
+    "prokaryotic_cells": [
+      {
+        "id": "walls_and_water",
+        "name": "Cell walls and water",
+        "mix_up": "Thinks the wall keeps water out of the cell"
+      },
+      {
+        "id": "gram_types",
+        "name": "Gram-positive and Gram-negative walls",
+        "mix_up": "Thinks the thick wall belongs to Gram-negative bacteria"
+      },
+      {
+        "id": "archaea",
+        "name": "Bacteria and archaea",
+        "mix_up": "Thinks archaea are just unusual bacteria"
+      },
+      {
+        "id": "surface_parts",
+        "name": "Capsules, pili and flagella",
+        "mix_up": "Mixes up fimbriae, sex pili and flagella"
+      },
+      {
+        "id": "work_without_organelles",
+        "name": "Working without organelles",
+        "mix_up": "Thinks a cell without an organelle can’t do that organelle’s job"
+      },
+      {
+        "id": "size_and_surface",
+        "name": "Surface area and volume",
+        "mix_up": "Thinks surface and volume grow at the same rate"
+      }
+    ],
+    "bacterial_growth": [
+      {
+        "id": "dividing_and_doubling",
+        "name": "Dividing and doubling",
+        "mix_up": "Adds the same number each round instead of doubling"
+      },
+      {
+        "id": "growth_phases",
+        "name": "Phases of growth",
+        "mix_up": "Thinks a flat count means that nothing is happening"
+      },
+      {
+        "id": "energy_and_oxygen",
+        "name": "Energy, carbon and oxygen",
+        "mix_up": "Thinks living without oxygen always means fermentation"
+      },
+      {
+        "id": "surviving_hard_times",
+        "name": "Surviving heat, drought and drugs",
+        "mix_up": "Thinks a drug makes bacteria become resistant"
+      },
+      {
+        "id": "living_in_groups",
+        "name": "Signals and biofilms",
+        "mix_up": "Thinks each bacterium acts without regard to its neighbors"
+      },
+      {
+        "id": "bacteria_and_surroundings",
+        "name": "Food, hosts and other microbes",
+        "mix_up": "Thinks all the bacteria in the body are harmful"
+      }
+    ],
+    "bacterial_genetics": [
+      {
+        "id": "plasmids",
+        "name": "Plasmids",
+        "mix_up": "Thinks a resistance gene is always on the chromosome"
+      },
+      {
+        "id": "conjugation",
+        "name": "Passing DNA by contact",
+        "mix_up": "Thinks conjugation makes new cells"
+      },
+      {
+        "id": "taking_up_dna",
+        "name": "Taking up loose DNA",
+        "mix_up": "Thinks any DNA that enters a cell is kept"
+      },
+      {
+        "id": "phages_moving_genes",
+        "name": "Phages that carry genes",
+        "mix_up": "Thinks every phage infection kills the cell"
+      },
+      {
+        "id": "mutation_and_selection",
+        "name": "Mutation and selection",
+        "mix_up": "Thinks a drug causes the mutations that resist it"
+      },
+      {
+        "id": "jumping_genes",
+        "name": "Transposons",
+        "mix_up": "Thinks genes always stay in one place"
+      }
+    ],
+    "viruses": [
+      {
+        "id": "parts_of_a_virus",
+        "name": "What a virus is made of",
+        "mix_up": "Thinks an envelope makes a virus tougher"
+      },
+      {
+        "id": "steps_of_infection",
+        "name": "Getting in and getting out",
+        "mix_up": "Thinks a virus can infect any cell that it touches"
+      },
+      {
+        "id": "phage_cycles",
+        "name": "Lytic and lysogenic cycles",
+        "mix_up": "Thinks a phage always bursts its host"
+      },
+      {
+        "id": "rna_genomes",
+        "name": "Viruses with RNA genomes",
+        "mix_up": "Thinks any RNA genome can be translated right away"
+      },
+      {
+        "id": "retroviruses",
+        "name": "Retroviruses",
+        "mix_up": "Thinks blocking reverse transcriptase clears cells already infected"
+      },
+      {
+        "id": "how_viruses_change",
+        "name": "How viruses change",
+        "mix_up": "Mixes up small mutations with swapped genome segments"
+      },
+      {
+        "id": "prions_and_viroids",
+        "name": "Prions and viroids",
+        "mix_up": "Mixes up prions, which are protein, with viroids, which are RNA"
+      }
+    ]
+  },
+  "questions": {
+    "2b.q.cells_from_a_mixture": "cell_theory.three_claims",
+    "2b.q.evidence_against_theory": "cell_theory.three_claims",
+    "2b.q.watch_it_swim": "cell_theory.kinds_of_microscope",
+    "2b.q.bigger_blur": "cell_theory.resolving_detail",
+    "2b.q.folds_inside_mitochondria": "cell_theory.kinds_of_microscope",
+    "2b.q.three_hours_later": "bacterial_growth.dividing_and_doubling",
+    "2b.q.toxin_when_crowded": "bacterial_growth.living_in_groups",
+    "2b.q.grows_in_the_dark": "bacterial_growth.energy_and_oxygen",
+    "2b.q.strain_without_slime": "bacterial_growth.living_in_groups",
+    "2b.q.nitrate_instead": "bacterial_growth.energy_and_oxygen",
+    "2b.q.passes_a_fine_filter": "bacterial_genetics.phages_moving_genes",
+    "2b.q.donor_without_pili": "bacterial_genetics.conjugation",
+    "2b.q.survivors_from_one_cell": "bacterial_genetics.mutation_and_selection",
+    "2b.q.resistance_fades": "bacterial_genetics.plasmids",
+    "2b.q.toxin_after_infection": "bacterial_genetics.phages_moving_genes",
+    "2b.q.rna_alone": "viruses.rna_genomes",
+    "2b.q.drug_after_integration": "viruses.retroviruses",
+    "2b.q.soap_and_viruses": "viruses.parts_of_a_virus",
+    "2b.q.quiet_culture_bursts": "viruses.phage_cycles",
+    "2b.q.enzyme_test_on_agent": "viruses.prions_and_viroids",
+    "2b.q.drug_spares_archaea": "prokaryotic_cells.archaea",
+    "2b.q.outer_membrane_barrier": "prokaryotic_cells.gram_types",
+    "2b.q.wider_sphere": "prokaryotic_cells.size_and_surface",
+    "2b.q.name_the_domain": "prokaryotic_cells.archaea",
+    "2b.q.wall_removed": "prokaryotic_cells.walls_and_water",
+    "2b.q.drifting_cell": "cell_theory.sizes_in_images",
+    "2b.q.measure_the_photo": "cell_theory.sizes_in_images",
+    "2b.q.clear_but_still": "cell_theory.contrast",
+    "2b.q.cells_or_viruses": "cell_theory.living_unit",
+    "2b.q.parts_in_a_tube": "cell_theory.living_unit",
+    "2b.q.round_and_thick": "prokaryotic_cells.gram_types",
+    "2b.q.no_longer_slippery": "prokaryotic_cells.surface_parts",
+    "2b.q.swims_but_wont_stick": "prokaryotic_cells.surface_parts",
+    "2b.q.protein_within_seconds": "prokaryotic_cells.work_without_organelles",
+    "2b.q.membrane_wont_split": "prokaryotic_cells.archaea",
+    "2b.q.long_threads": "bacterial_growth.dividing_and_doubling",
+    "2b.q.boiled_soil": "bacterial_growth.surviving_hard_times",
+    "2b.q.where_in_the_tube": "bacterial_growth.energy_and_oxygen",
+    "2b.q.rush_to_the_tube": "bacterial_growth.bacteria_and_surroundings",
+    "2b.q.piglets_after_a_drug": "bacterial_growth.bacteria_and_surroundings",
+    "2b.q.linear_piece": "bacterial_genetics.taking_up_dna",
+    "2b.q.wrong_cargo": "bacterial_genetics.phages_moving_genes",
+    "2b.q.faster_than_growth": "bacterial_genetics.conjugation",
+    "2b.q.never_met_drug_b": "bacterial_genetics.plasmids",
+    "2b.q.mouse_cells_resist": "viruses.steps_of_infection",
+    "2b.q.two_drugs_at_once": "viruses.how_viruses_change",
+    "2b.q.scarred_apples": "viruses.prions_and_viroids",
+    "2b.q.shuffled_segments": "viruses.how_viruses_change",
+    "2b.q.stuck_on_the_surface": "viruses.steps_of_infection",
+    "2b.q.three_hundred_nuclei": "cell_theory.three_claims",
+    "2b.q.thinner_than_the_limit": "cell_theory.resolving_detail",
+    "2b.q.pale_after_an_enzyme": "cell_theory.contrast",
+    "2b.q.enlarged_on_a_screen": "cell_theory.sizes_in_images",
+    "2b.q.circles_and_rods": "cell_theory.kinds_of_microscope",
+    "2b.q.born_without_a_wall": "prokaryotic_cells.walls_and_water",
+    "2b.q.brick_or_cube": "prokaryotic_cells.size_and_surface",
+    "2b.q.folds_in_dim_light": "prokaryotic_cells.work_without_organelles",
+    "2b.q.old_cells_stain_pink": "prokaryotic_cells.gram_types",
+    "2b.q.right_antibody_wrong_coat": "prokaryotic_cells.surface_parts",
+    "2b.q.same_broth_different_start": "bacterial_growth.growth_phases",
+    "2b.q.two_ways_to_count": "bacterial_growth.growth_phases",
+    "2b.q.survivors_still_sensitive": "bacterial_growth.surviving_hard_times",
+    "2b.q.left_out_then_chilled": "bacterial_growth.dividing_and_doubling",
+    "2b.q.shaken_and_sealed": "bacterial_growth.energy_and_oxygen",
+    "2b.q.dna_that_finds_no_match": "bacterial_genetics.taking_up_dna",
+    "2b.q.treated_early_or_late": "bacterial_genetics.mutation_and_selection",
+    "2b.q.price_of_resistance": "bacterial_genetics.mutation_and_selection",
+    "2b.q.gene_that_grew_longer": "bacterial_genetics.jumping_genes",
+    "2b.q.same_ends_everywhere": "bacterial_genetics.jumping_genes",
+    "2b.q.borrowed_coat": "viruses.parts_of_a_virus",
+    "2b.q.guarded_by_a_guest": "viruses.phage_cycles",
+    "2b.q.drug_on_the_rna_copier": "viruses.rna_genomes",
+    "2b.q.viral_dna_left_loose": "viruses.retroviruses",
+    "2b.q.small_steps_or_a_swap": "viruses.how_viruses_change"
+  },
+  "cards": {
+    "2b.cell_theory_points": "cell_theory.three_claims",
+    "2b.prokaryotic_domains": "prokaryotic_cells.archaea",
+    "2b.rod_shape_name": "prokaryotic_cells.gram_types",
+    "2b.prokaryote_vs_eukaryote": "prokaryotic_cells.work_without_organelles",
+    "2b.bacterial_wall_material": "prokaryotic_cells.walls_and_water",
+    "2b.gram_positive_vs_negative": "prokaryotic_cells.gram_types",
+    "2b.bacterial_division": "bacterial_growth.dividing_and_doubling",
+    "2b.doubling_time_count": "bacterial_growth.dividing_and_doubling",
+    "2b.growth_curve_phases": "bacterial_growth.growth_phases",
+    "2b.resistance_by_selection": "bacterial_growth.surviving_hard_times",
+    "2b.oxygen_needs": "bacterial_growth.energy_and_oxygen",
+    "2b.survival_structure": "bacterial_growth.surviving_hard_times",
+    "2b.small_dna_ring": "bacterial_genetics.plasmids",
+    "2b.uptake_of_loose_dna": "bacterial_genetics.taking_up_dna",
+    "2b.phage_carried_dna": "bacterial_genetics.phages_moving_genes",
+    "2b.contact_dna_transfer": "bacterial_genetics.conjugation",
+    "2b.jumping_genes": "bacterial_genetics.jumping_genes",
+    "2b.virus_protein_shell": "viruses.parts_of_a_virus",
+    "2b.envelope_origin": "viruses.parts_of_a_virus",
+    "2b.why_viruses_need_hosts": "viruses.steps_of_infection",
+    "2b.host_specificity": "viruses.steps_of_infection",
+    "2b.lytic_vs_lysogenic": "viruses.phage_cycles",
+    "2b.plus_vs_minus_rna": "viruses.rna_genomes",
+    "2b.rna_to_dna_enzyme": "viruses.retroviruses",
+    "2b.retrovirus_integration": "viruses.retroviruses",
+    "2b.infectious_protein": "viruses.prions_and_viroids",
+    "2b.infectious_rna": "viruses.prions_and_viroids"
+  }
+}

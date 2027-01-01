@@ -1,0 +1,501 @@
+{
+  "schema_version": 1,
+  "category": "1B",
+  "topics": {
+    "dna_repair": [
+      {
+        "id": "proofreading",
+        "name": "Proofreading while copying",
+        "mix_up": "Thinks proofreading also fixes damage that happens after copying"
+      },
+      {
+        "id": "mismatch_repair",
+        "name": "Mismatch repair",
+        "mix_up": "Thinks repair proteins can tell which base was the original one"
+      },
+      {
+        "id": "excision_repair",
+        "name": "Cutting out damage",
+        "mix_up": "Treats damaged bases and wrongly paired bases as the same problem"
+      },
+      {
+        "id": "damage_or_mutation",
+        "name": "When damage becomes a mutation",
+        "mix_up": "Thinks DNA damage is already a mutation"
+      },
+      {
+        "id": "mutation_types",
+        "name": "Transitions and transversions",
+        "mix_up": "Thinks swapping one purine for another is a transversion"
+      },
+      {
+        "id": "repair_and_cancer",
+        "name": "Faulty repair and cancer",
+        "mix_up": "Thinks a faulty repair gene directly makes cells divide"
+      }
+    ],
+    "nucleic_acids": [
+      {
+        "id": "nucleotide_parts",
+        "name": "Parts of a nucleotide",
+        "mix_up": "Mixes up what the 2' and 3' –OH groups of the sugar do"
+      },
+      {
+        "id": "base_pairing",
+        "name": "Base pairing and percentages",
+        "mix_up": "Thinks A equals T within a single strand"
+      },
+      {
+        "id": "strand_direction",
+        "name": "Strands in opposite directions",
+        "mix_up": "Writes the partner strand without turning it around"
+      },
+      {
+        "id": "bonds_within_and_between",
+        "name": "Bonds within and between strands",
+        "mix_up": "Thinks gentle heat breaks the links along a strand"
+      },
+      {
+        "id": "melting",
+        "name": "What makes DNA melt",
+        "mix_up": "Looks only at overall G–C content, not at mismatches or weak stretches"
+      },
+      {
+        "id": "helix_shape",
+        "name": "Shape of the double helix",
+        "mix_up": "Thinks proteins must separate the strands to read the bases"
+      }
+    ],
+    "transcription": [
+      {
+        "id": "template_and_rna",
+        "name": "From template strand to RNA",
+        "mix_up": "Copies the template strand instead of pairing with it"
+      },
+      {
+        "id": "polymerases_and_promoters",
+        "name": "RNA polymerases and promoters",
+        "mix_up": "Thinks one RNA polymerase makes every RNA in a human cell"
+      },
+      {
+        "id": "splicing",
+        "name": "Introns and splicing",
+        "mix_up": "Thinks a mutation in an intron can never matter"
+      },
+      {
+        "id": "alternative_splicing",
+        "name": "One gene, several mRNAs",
+        "mix_up": "Thinks each gene gives only one mRNA"
+      },
+      {
+        "id": "cap_and_tail",
+        "name": "Cap and poly-A tail",
+        "mix_up": "Thinks the cap and tail are copied from the gene"
+      },
+      {
+        "id": "bacteria_and_humans",
+        "name": "Bacterial and human transcription",
+        "mix_up": "Thinks bacteria process their mRNA the way human cells do"
+      }
+    ],
+    "translation": [
+      {
+        "id": "trna_loading",
+        "name": "Loading tRNAs",
+        "mix_up": "Thinks the ribosome checks the amino acid a tRNA carries"
+      },
+      {
+        "id": "ribosome_sites",
+        "name": "A, P and E sites",
+        "mix_up": "Thinks the growing chain stays on one tRNA"
+      },
+      {
+        "id": "starting_and_stopping",
+        "name": "Starting and stopping",
+        "mix_up": "Thinks translation runs from one end of the mRNA to the other"
+      },
+      {
+        "id": "ribosomes_on_mrna",
+        "name": "Many ribosomes, one mRNA",
+        "mix_up": "Thinks only one ribosome reads an mRNA at a time"
+      },
+      {
+        "id": "kinds_of_ribosome",
+        "name": "Different kinds of ribosome",
+        "mix_up": "Thinks all the ribosomes in a human cell are alike"
+      },
+      {
+        "id": "where_proteins_go",
+        "name": "Signal sequences and destinations",
+        "mix_up": "Thinks a protein is sent to the ER only after it is finished"
+      },
+      {
+        "id": "changes_after",
+        "name": "Changes after translation",
+        "mix_up": "Thinks a protein is final once the ribosome lets go"
+      }
+    ],
+    "chromosome_organization": [
+      {
+        "id": "histones_and_charge",
+        "name": "Histones, DNA and charge",
+        "mix_up": "Thinks adding groups to histones changes the DNA itself"
+      },
+      {
+        "id": "nucleosomes",
+        "name": "Nucleosomes",
+        "mix_up": "Mixes up the DNA on a histone core with the DNA between cores"
+      },
+      {
+        "id": "open_and_closed",
+        "name": "Open and closed chromatin",
+        "mix_up": "Thinks a silent gene is missing or mutated"
+      },
+      {
+        "id": "levels_of_packing",
+        "name": "Levels of DNA packing",
+        "mix_up": "Thinks DNA is packed only when a cell divides"
+      },
+      {
+        "id": "repeated_dna",
+        "name": "Repeated DNA",
+        "mix_up": "Thinks both chromosomes of a pair have the same number of repeats"
+      }
+    ],
+    "gene_regulation": [
+      {
+        "id": "bacterial_repressors",
+        "name": "Repressors and operators",
+        "mix_up": "Thinks a bound small molecule always takes a repressor off the DNA"
+      },
+      {
+        "id": "glucose_and_cap",
+        "name": "Glucose, cAMP and CAP",
+        "mix_up": "Thinks lactose alone turns the lac operon fully on"
+      },
+      {
+        "id": "enhancers_and_factors",
+        "name": "Enhancers and transcription factors",
+        "mix_up": "Thinks cell types differ because they have different genes"
+      },
+      {
+        "id": "after_transcription",
+        "name": "Control after transcription",
+        "mix_up": "Thinks protein levels are set only by the rate of transcription"
+      },
+      {
+        "id": "epigenetic_marks",
+        "name": "Epigenetic marks",
+        "mix_up": "Thinks silencing a gene changes its base sequence"
+      },
+      {
+        "id": "cancer_genes",
+        "name": "Oncogenes and tumor suppressors",
+        "mix_up": "Mixes up a lost brake with a stuck accelerator"
+      }
+    ],
+    "biotechnology": [
+      {
+        "id": "cutting_and_joining",
+        "name": "Cutting and joining DNA",
+        "mix_up": "Thinks any two sticky ends can be joined"
+      },
+      {
+        "id": "finding_the_clones",
+        "name": "Finding cells with the insert",
+        "mix_up": "Thinks every drug-resistant colony carries the inserted gene"
+      },
+      {
+        "id": "blots",
+        "name": "Southern, Northern and Western blots",
+        "mix_up": "Thinks a band for the gene shows that the gene is in use"
+      },
+      {
+        "id": "pcr",
+        "name": "PCR and RT-PCR",
+        "mix_up": "Thinks PCR can work without cooling or with one primer"
+      },
+      {
+        "id": "fragment_sizes",
+        "name": "Cut sites and fragment sizes",
+        "mix_up": "Counts the pieces of a circle as if it were linear"
+      },
+      {
+        "id": "chain_ending_sequencing",
+        "name": "Chain-ending sequencing",
+        "mix_up": "Reads the new strand as if it were the template"
+      },
+      {
+        "id": "testing_and_adding_genes",
+        "name": "Testing and adding genes",
+        "mix_up": "Thinks an added gene replaces the faulty one"
+      }
+    ],
+    "dna_replication": [
+      {
+        "id": "semiconservative",
+        "name": "One old strand, one new",
+        "mix_up": "Thinks the old double helix stays together"
+      },
+      {
+        "id": "leading_and_lagging",
+        "name": "Leading and lagging strands",
+        "mix_up": "Thinks the lagging strand grows from 3' to 5'"
+      },
+      {
+        "id": "replication_enzymes",
+        "name": "Jobs of the replication enzymes",
+        "mix_up": "Thinks ligase can fill a gap, not just seal a break"
+      },
+      {
+        "id": "adding_nucleotides",
+        "name": "Adding the next nucleotide",
+        "mix_up": "Thinks DNA polymerase can add to either end"
+      },
+      {
+        "id": "origins_and_forks",
+        "name": "Origins and forks",
+        "mix_up": "Forgets that two forks leave each origin"
+      },
+      {
+        "id": "telomeres",
+        "name": "Telomeres and telomerase",
+        "mix_up": "Thinks telomerase copies the whole chromosome"
+      }
+    ],
+    "genetic_code": [
+      {
+        "id": "codon_and_anticodon",
+        "name": "Codons and anticodons",
+        "mix_up": "Looks up the anticodon in the codon table"
+      },
+      {
+        "id": "reading_frame",
+        "name": "Reading frame",
+        "mix_up": "Thinks every insertion or deletion shifts the frame"
+      },
+      {
+        "id": "degeneracy",
+        "name": "Several codons, one amino acid",
+        "mix_up": "Thinks a changed codon always means a changed amino acid"
+      },
+      {
+        "id": "counting_codons",
+        "name": "Counting possible codons",
+        "mix_up": "Adds the choices at each position instead of multiplying them"
+      },
+      {
+        "id": "point_mutations",
+        "name": "Silent, missense and nonsense changes",
+        "mix_up": "Thinks every base change alters the protein"
+      },
+      {
+        "id": "start_and_stop_codons",
+        "name": "Start and stop codons",
+        "mix_up": "Counts the stop codon as an amino acid"
+      }
+    ]
+  },
+  "questions": {
+    "1b.q.uv_lesions_persist": "dna_repair.excision_repair",
+    "1b.q.no_methyl_marks": "dna_repair.mismatch_repair",
+    "1b.q.repair_without_ligase": "dna_repair.excision_repair",
+    "1b.q.two_copying_enzymes": "dna_repair.proofreading",
+    "1b.q.mismatch_copied_again": "dna_repair.damage_or_mutation",
+    "1b.q.highest_melting_piece": "nucleic_acids.melting",
+    "1b.q.mystery_sample_bases": "nucleic_acids.base_pairing",
+    "1b.q.one_strand_to_duplex": "nucleic_acids.base_pairing",
+    "1b.q.artificial_base_partner": "nucleic_acids.helix_shape",
+    "1b.q.matching_probe": "nucleic_acids.strand_direction",
+    "1b.q.label_after_three_rounds": "dna_replication.semiconservative",
+    "1b.q.primase_stopped_midway": "dna_replication.leading_and_lagging",
+    "1b.q.nick_frees_helicase": "dna_replication.replication_enzymes",
+    "1b.q.linear_and_circular": "dna_replication.telomeres",
+    "1b.q.origins_needed": "dna_replication.origins_and_forks",
+    "1b.q.insertion_then_deletion": "genetic_code.reading_frame",
+    "1b.q.worst_change_to_tyrosine": "genetic_code.point_mutations",
+    "1b.q.five_letter_code": "genetic_code.counting_codons",
+    "1b.q.trna_reads_stop": "genetic_code.start_and_stop_codons",
+    "1b.q.count_the_amino_acids": "genetic_code.start_and_stop_codons",
+    "1b.q.unlabeled_small_rnas": "transcription.polymerases_and_promoters",
+    "1b.q.sigma_left_out": "transcription.polymerases_and_promoters",
+    "1b.q.longer_mrna_shorter_protein": "transcription.splicing",
+    "1b.q.human_gene_in_bacteria": "transcription.bacteria_and_humans",
+    "1b.q.lost_cleavage_signal": "transcription.cap_and_tail",
+    "1b.q.wrongly_loaded_trna": "translation.trna_loading",
+    "1b.q.translocation_blocked": "translation.ribosome_sites",
+    "1b.q.signal_sequence_deleted": "translation.where_proteins_go",
+    "1b.q.antibiotic_side_effect": "translation.kinds_of_ribosome",
+    "1b.q.no_release_factor": "translation.starting_and_stopping",
+    "1b.q.uncharged_histone_tails": "chromosome_organization.histones_and_charge",
+    "1b.q.protected_dna_pieces": "chromosome_organization.nucleosomes",
+    "1b.q.gene_moved_near_centromere": "chromosome_organization.open_and_closed",
+    "1b.q.repeat_number_pieces": "chromosome_organization.repeated_dna",
+    "1b.q.length_as_fiber": "chromosome_organization.levels_of_packing",
+    "1b.q.repressor_ignores_tryptophan": "gene_regulation.bacterial_repressors",
+    "1b.q.cap_without_camp": "gene_regulation.glucose_and_cap",
+    "1b.q.enhancer_moved_downstream": "gene_regulation.enhancers_and_factors",
+    "1b.q.dicer_blocked": "gene_regulation.after_transcription",
+    "1b.q.silent_tumor_suppressor": "gene_regulation.epigenetic_marks",
+    "1b.q.one_primer_missing": "biotechnology.pcr",
+    "1b.q.all_dideoxy_g": "biotechnology.chain_ending_sequencing",
+    "1b.q.mismatched_sticky_ends": "biotechnology.cutting_and_joining",
+    "1b.q.two_blots_disagree": "biotechnology.blots",
+    "1b.q.circular_plasmid_cut": "biotechnology.fragment_sizes",
+    "1b.q.g_to_t_change": "dna_repair.mutation_types",
+    "1b.q.three_layers_of_accuracy": "dna_repair.proofreading",
+    "1b.q.damage_on_both_strands": "dna_repair.excision_repair",
+    "1b.q.fewest_thymine_dimers": "dna_repair.excision_repair",
+    "1b.q.one_gene_many_mutations": "dna_repair.repair_and_cancer",
+    "1b.q.reagent_for_the_end": "nucleic_acids.nucleotide_parts",
+    "1b.q.bonds_in_a_short_duplex": "nucleic_acids.bonds_within_and_between",
+    "1b.q.mixed_species_duplex": "nucleic_acids.melting",
+    "1b.q.reading_without_opening": "nucleic_acids.helix_shape",
+    "1b.q.labels_on_both_ends": "nucleic_acids.strand_direction",
+    "1b.q.only_one_phosphate": "dna_replication.adding_nucleotides",
+    "1b.q.next_base_on_the_primer": "dna_replication.adding_nucleotides",
+    "1b.q.fungus_telomere_repeat": "dna_replication.telomeres",
+    "1b.q.primers_around_the_circle": "dna_replication.leading_and_lagging",
+    "1b.q.code_with_an_exception": "genetic_code.start_and_stop_codons",
+    "1b.q.fewer_trnas_than_codons": "genetic_code.degeneracy",
+    "1b.q.many_messages_one_peptide": "genetic_code.counting_codons",
+    "1b.q.three_bases_across_two_codons": "genetic_code.reading_frame",
+    "1b.q.read_the_template": "transcription.template_and_rna",
+    "1b.q.skipped_exon": "transcription.alternative_splicing",
+    "1b.q.small_nuclear_rna_lost": "transcription.splicing",
+    "1b.q.ribosomes_on_unfinished_rna": "transcription.bacteria_and_humans",
+    "1b.q.cap_or_no_cap": "transcription.cap_and_tail",
+    "1b.q.beads_on_a_message": "translation.ribosomes_on_mrna",
+    "1b.q.shorter_outside_the_cell": "translation.where_proteins_go",
+    "1b.q.no_sugars_added": "translation.changes_after",
+    "1b.q.middle_protein_missing": "translation.starting_and_stopping",
+    "1b.q.no_ubiquitin_site": "translation.changes_after",
+    "1b.q.who_is_the_father": "chromosome_organization.repeated_dna",
+    "1b.q.count_the_histones": "chromosome_organization.nucleosomes",
+    "1b.q.quiet_metaphase": "chromosome_organization.levels_of_packing",
+    "1b.q.without_linker_histone": "chromosome_organization.levels_of_packing",
+    "1b.q.same_gene_two_tissues": "chromosome_organization.open_and_closed",
+    "1b.q.message_that_lingers": "gene_regulation.after_transcription",
+    "1b.q.add_a_repressor_gene": "gene_regulation.bacterial_repressors",
+    "1b.q.glowing_in_liver_only": "gene_regulation.enhancers_and_factors",
+    "1b.q.twenty_copies": "gene_regulation.cancer_genes",
+    "1b.q.silenced_in_every_egg": "gene_regulation.epigenetic_marks",
+    "1b.q.stays_too_hot": "biotechnology.pcr",
+    "1b.q.band_without_the_enzyme": "biotechnology.pcr",
+    "1b.q.colonies_on_the_plate": "biotechnology.finding_the_clones",
+    "1b.q.good_copy_not_enough": "biotechnology.testing_and_adding_genes",
+    "1b.q.put_the_gene_back": "biotechnology.testing_and_adding_genes",
+    "1b.q.marked_strand_wins": "dna_repair.mismatch_repair",
+    "1b.q.rounds_until_it_looks_normal": "dna_repair.damage_or_mutation",
+    "1b.q.one_chemical_two_changes": "dna_repair.mutation_types",
+    "1b.q.normal_cells_repair_fine": "dna_repair.repair_and_cancer",
+    "1b.q.virus_shrugs_off_chain_ender": "dna_repair.proofreading",
+    "1b.q.one_ribose_in_dna": "nucleic_acids.nucleotide_parts",
+    "1b.q.two_nicks_close_together": "nucleic_acids.bonds_within_and_between",
+    "1b.q.purines_on_the_other_side": "nucleic_acids.base_pairing",
+    "1b.q.strand_that_folds_back": "nucleic_acids.strand_direction",
+    "1b.q.where_it_opens_first": "nucleic_acids.melting",
+    "1b.q.genes_facing_opposite_ways": "transcription.template_and_rna",
+    "1b.q.count_the_spliced_forms": "transcription.alternative_splicing",
+    "1b.q.intron_ends_too_soon": "transcription.splicing",
+    "1b.q.toxin_and_two_messages": "transcription.polymerases_and_promoters",
+    "1b.q.caught_by_short_t_strands": "transcription.cap_and_tail",
+    "1b.q.adding_an_artificial_amino_acid": "translation.trna_loading",
+    "1b.q.drug_that_poses_as_trna": "translation.ribosome_sites",
+    "1b.q.ribosomes_at_once": "translation.ribosomes_on_mrna",
+    "1b.q.choose_the_antibiotic": "translation.kinds_of_ribosome",
+    "1b.q.extra_start_upstream": "translation.starting_and_stopping",
+    "1b.q.fake_acetyl_lysine": "chromosome_organization.histones_and_charge",
+    "1b.q.ladder_of_lengths": "chromosome_organization.nucleosomes",
+    "1b.q.patchy_eye_color": "chromosome_organization.open_and_closed",
+    "1b.q.no_tight_packing_in_mitosis": "chromosome_organization.levels_of_packing",
+    "1b.q.chance_of_a_false_match": "chromosome_organization.repeated_dna",
+    "1b.q.pause_between_sugars": "gene_regulation.glucose_and_cap",
+    "1b.q.fused_tumor_cells": "gene_regulation.cancer_genes",
+    "1b.q.operator_on_its_own_dna": "gene_regulation.bacterial_repressors",
+    "1b.q.skin_nucleus_in_an_egg": "gene_regulation.epigenetic_marks",
+    "1b.q.stress_triples_a_protein": "gene_regulation.after_transcription",
+    "1b.q.joint_neither_can_cut": "biotechnology.cutting_and_joining",
+    "1b.q.two_resistance_genes": "biotechnology.finding_the_clones",
+    "1b.q.three_blots_one_clue": "biotechnology.blots",
+    "1b.q.map_the_second_cut": "biotechnology.fragment_sizes",
+    "1b.q.read_the_terminators": "biotechnology.chain_ending_sequencing",
+    "1b.q.heavy_light_then_heavy": "dna_replication.semiconservative",
+    "1b.q.finishes_but_cannot_start": "dna_replication.origins_and_forks",
+    "1b.q.label_in_the_bubble": "dna_replication.origins_and_forks",
+    "1b.q.tumor_slows_later": "dna_replication.telomeres",
+    "1b.q.primers_never_replaced": "dna_replication.replication_enzymes",
+    "1b.q.tyrosine_trna_changes_codon": "genetic_code.codon_and_anticodon",
+    "1b.q.price_of_a_rescue": "genetic_code.codon_and_anticodon",
+    "1b.q.gene_that_escapes_silencing": "genetic_code.degeneracy",
+    "1b.q.nine_ways_to_change_uca": "genetic_code.point_mutations",
+    "1b.q.repeating_auc_message": "genetic_code.reading_frame"
+  },
+  "cards": {
+    "1b.two_ring_bases": "nucleic_acids.helix_shape",
+    "1b.nucleoside_vs_nucleotide": "nucleic_acids.nucleotide_parts",
+    "1b.ribose_extra_hydroxyl": "nucleic_acids.nucleotide_parts",
+    "1b.nucleotide_link": "nucleic_acids.bonds_within_and_between",
+    "1b.opposite_strand_directions": "nucleic_acids.strand_direction",
+    "1b.base_percentages": "nucleic_acids.base_pairing",
+    "1b.gc_content_and_melting": "nucleic_acids.melting",
+    "1b.strand_repairing": "nucleic_acids.melting",
+    "1b.old_and_new_strand": "dna_replication.semiconservative",
+    "1b.meselson_stahl": "dna_replication.semiconservative",
+    "1b.synthesis_direction": "dna_replication.adding_nucleotides",
+    "1b.why_a_primer": "dna_replication.adding_nucleotides",
+    "1b.strand_separating_enzyme": "dna_replication.replication_enzymes",
+    "1b.overwinding_relief": "dna_replication.replication_enzymes",
+    "1b.leading_vs_lagging": "dna_replication.leading_and_lagging",
+    "1b.fragment_joining_enzyme": "dna_replication.replication_enzymes",
+    "1b.end_replication_problem": "dna_replication.telomeres",
+    "1b.chromosome_end_enzyme": "dna_replication.telomeres",
+    "1b.instant_error_correction": "dna_repair.proofreading",
+    "1b.mismatch_vs_excision": "dna_repair.mismatch_repair",
+    "1b.thymine_dimer_cause": "dna_repair.excision_repair",
+    "1b.start_codon": "genetic_code.start_and_stop_codons",
+    "1b.stop_codons": "genetic_code.start_and_stop_codons",
+    "1b.several_codons_per_amino_acid": "genetic_code.degeneracy",
+    "1b.wobble_position": "genetic_code.degeneracy",
+    "1b.amino_acid_swap_mutation": "genetic_code.point_mutations",
+    "1b.early_stop_mutation": "genetic_code.point_mutations",
+    "1b.unchanged_protein_mutation": "genetic_code.point_mutations",
+    "1b.frameshift_vs_three_bases": "genetic_code.reading_frame",
+    "1b.transcribe_a_template": "transcription.template_and_rna",
+    "1b.transcription_start_site_binding": "transcription.polymerases_and_promoters",
+    "1b.mrna_polymerase": "transcription.polymerases_and_promoters",
+    "1b.three_rna_jobs": "transcription.polymerases_and_promoters",
+    "1b.mrna_processing_steps": "transcription.cap_and_tail",
+    "1b.intron_removal_machine": "transcription.splicing",
+    "1b.many_proteins_one_gene": "transcription.alternative_splicing",
+    "1b.trna_charging_enzyme": "translation.trna_loading",
+    "1b.ribosome_sites": "translation.ribosome_sites",
+    "1b.bacterial_ribosome_size": "translation.kinds_of_ribosome",
+    "1b.peptide_bond_catalyst": "translation.ribosome_sites",
+    "1b.finding_the_start": "translation.starting_and_stopping",
+    "1b.signal_sequence_job": "translation.where_proteins_go",
+    "1b.dna_histone_unit": "chromosome_organization.nucleosomes",
+    "1b.loose_vs_dense_chromatin": "chromosome_organization.open_and_closed",
+    "1b.chromosome_end_repeats": "chromosome_organization.repeated_dna",
+    "1b.lac_operon_conditions": "gene_regulation.glucose_and_cap",
+    "1b.trp_operon_control": "gene_regulation.bacterial_repressors",
+    "1b.distant_control_sequence": "gene_regulation.enhancers_and_factors",
+    "1b.inactive_x": "gene_regulation.epigenetic_marks",
+    "1b.microrna_action": "gene_regulation.after_transcription",
+    "1b.histone_acetylation": "gene_regulation.epigenetic_marks",
+    "1b.methylated_base": "gene_regulation.epigenetic_marks",
+    "1b.oncogene_vs_tumor_suppressor": "gene_regulation.cancer_genes",
+    "1b.damage_sensing_suppressor": "gene_regulation.cancer_genes",
+    "1b.sequence_cutting_enzymes": "biotechnology.cutting_and_joining",
+    "1b.gene_into_plasmid": "biotechnology.cutting_and_joining",
+    "1b.three_blots": "biotechnology.blots",
+    "1b.pcr_steps": "biotechnology.pcr",
+    "1b.pcr_copy_number": "biotechnology.pcr",
+    "1b.chain_terminating_nucleotides": "biotechnology.chain_ending_sequencing",
+    "1b.dna_from_mrna": "biotechnology.pcr",
+    "1b.reverse_genetics": "biotechnology.testing_and_adding_genes",
+    "1b.gene_therapy": "biotechnology.testing_and_adding_genes",
+    "1b.rna_only_base": "nucleic_acids.base_pairing",
+    "1b.gel_fragment_speed": "biotechnology.fragment_sizes"
+  }
+}
