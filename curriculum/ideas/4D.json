@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "category": "4D",
+  "topics": {
+    "sound": [
+      {
+        "id": "medium",
+        "name": "How sound travels through a material",
+        "mix_up": "Thinks the pitch changes when sound enters a new material"
+      },
+      {
+        "id": "decibels",
+        "name": "Decibels and intensity",
+        "mix_up": "Thinks 80 dB means twice the intensity of 40 dB"
+      },
+      {
+        "id": "doppler",
+        "name": "Doppler effect and shock waves",
+        "mix_up": "Thinks the pitch rises because the source is near, not because it approaches"
+      },
+      {
+        "id": "standing_waves",
+        "name": "Standing waves in tubes and strings",
+        "mix_up": "Fits half a wavelength into every tube, even one with a closed end"
+      },
+      {
+        "id": "beats",
+        "name": "Beats",
+        "mix_up": "Takes the beat rate as the sum or average of the two frequencies"
+      },
+      {
+        "id": "resonance",
+        "name": "Resonance and damping",
+        "mix_up": "Thinks damping mainly moves the resonant frequency, not the size of the swing"
+      },
+      {
+        "id": "echoes",
+        "name": "Ultrasound echoes",
+        "mix_up": "Forgets that an echo covers the distance twice"
+      }
+    ],
+    "light": [
+      {
+        "id": "photon_energy",
+        "name": "Photon energy and the spectrum",
+        "mix_up": "Thinks brighter light has photons with more energy"
+      },
+      {
+        "id": "light_in_medium",
+        "name": "Light inside a material",
+        "mix_up": "Thinks the frequency changes when light enters glass"
+      },
+      {
+        "id": "two_slits",
+        "name": "Two slits and gratings",
+        "mix_up": "Uses the distance traveled, not the difference between the two paths"
+      },
+      {
+        "id": "diffraction",
+        "name": "Spreading through one opening",
+        "mix_up": "Thinks a narrower opening gives a narrower beam"
+      },
+      {
+        "id": "thin_films",
+        "name": "Thin films",
+        "mix_up": "Forgets that one reflection can invert the wave"
+      },
+      {
+        "id": "polarization",
+        "name": "Polarized light",
+        "mix_up": "Thinks a polarizer dims light without changing its polarization"
+      },
+      {
+        "id": "object_color",
+        "name": "Color of objects",
+        "mix_up": "Thinks an object keeps its color whatever light shines on it"
+      }
+    ],
+    "spectroscopy": [
+      {
+        "id": "infrared",
+        "name": "Reading infrared bands",
+        "mix_up": "Matches one band to a group and ignores a band that is missing"
+      },
+      {
+        "id": "color_seen",
+        "name": "Conjugation, absorption and color",
+        "mix_up": "Thinks a solution has the color of the light it absorbs"
+      },
+      {
+        "id": "absorbance",
+        "name": "Absorbance and concentration",
+        "mix_up": "Forgets a dilution or the absorbance that was there at the start"
+      },
+      {
+        "id": "splitting",
+        "name": "Splitting in proton NMR",
+        "mix_up": "Thinks the peaks in a signal count its own protons"
+      },
+      {
+        "id": "shift",
+        "name": "Chemical shift",
+        "mix_up": "Thinks an electronegative neighbor shields a proton"
+      },
+      {
+        "id": "area",
+        "name": "Area under an NMR signal",
+        "mix_up": "Takes the ratio of areas as actual counts of protons or molecules"
+      }
+    ],
+    "optics": [
+      {
+        "id": "refraction",
+        "name": "Refraction and Snell's law",
+        "mix_up": "Thinks light bends toward the perpendicular whenever it changes material"
+      },
+      {
+        "id": "internal_reflection",
+        "name": "Total internal reflection",
+        "mix_up": "Thinks it can happen when light enters a material of higher index"
+      },
+      {
+        "id": "reflection",
+        "name": "Law of reflection",
+        "mix_up": "Measures the angle from the surface instead of the perpendicular"
+      },
+      {
+        "id": "images",
+        "name": "Images from lenses and mirrors",
+        "mix_up": "Thinks a converging lens or concave mirror always makes a real image"
+      },
+      {
+        "id": "two_lenses",
+        "name": "Two lenses in a row",
+        "mix_up": "Uses the original object, not the first image, for the second lens"
+      },
+      {
+        "id": "dispersion",
+        "name": "Dispersion of colors",
+        "mix_up": "Thinks all colors travel at the same speed in glass"
+      },
+      {
+        "id": "eye",
+        "name": "The eye and glasses",
+        "mix_up": "Thinks nearsighted eyes need a converging lens"
+      }
+    ]
+  },
+  "questions": {
+    "4d.q.click_enters_the_water": "sound.medium",
+    "4d.q.workshop_noise": "sound.decibels",
+    "4d.q.echo_from_blood": "sound.doppler",
+    "4d.q.covering_one_end": "sound.standing_waves",
+    "4d.q.tightening_a_string": "sound.beats",
+    "4d.q.infrared_and_ultraviolet": "light.photon_energy",
+    "4d.q.laser_into_glass": "light.light_in_medium",
+    "4d.q.slits_moved_closer": "light.two_slits",
+    "4d.q.same_band_new_color": "light.diffraction",
+    "4d.q.turned_and_turned_back": "light.polarization",
+    "4d.q.band_that_should_be_gone": "spectroscopy.infrared",
+    "4d.q.longest_uv_wavelength": "spectroscopy.color_seen",
+    "4d.q.doublet_becomes_singlet": "spectroscopy.splitting",
+    "4d.q.protons_beside_chlorine": "spectroscopy.shift",
+    "4d.q.splitting_in_dibromochloroethane": "spectroscopy.splitting",
+    "4d.q.glass_to_water": "optics.refraction",
+    "4d.q.fiber_dipped_in_water": "optics.internal_reflection",
+    "4d.q.lens_image_of_a_bead": "optics.images",
+    "4d.q.close_to_a_concave_mirror": "optics.images",
+    "4d.q.far_point_of_fifty": "optics.eye",
+    "4d.q.echo_time_to_depth": "sound.echoes",
+    "4d.q.jet_over_two_hikers": "sound.doppler",
+    "4d.q.next_note_from_a_bottle": "sound.standing_waves",
+    "4d.q.two_resonance_curves": "sound.resonance",
+    "4d.q.ten_times_farther_from_a_horn": "sound.decibels",
+    "4d.q.red_letters_in_red_light": "light.object_color",
+    "4d.q.counting_laser_photons": "light.photon_energy",
+    "4d.q.many_slits_for_two": "light.two_slits",
+    "4d.q.head_tilted_at_the_lake": "light.polarization",
+    "4d.q.film_moved_onto_glass": "light.thin_films",
+    "4d.q.two_alcohol_samples": "spectroscopy.infrared",
+    "4d.q.diluted_before_measuring": "spectroscopy.absorbance",
+    "4d.q.absorbs_but_colorless": "spectroscopy.color_seen",
+    "4d.q.two_singlets_three_to_two": "spectroscopy.area",
+    "4d.q.infrared_and_nmr_together": "spectroscopy.infrared",
+    "4d.q.ray_close_to_the_mirror": "optics.reflection",
+    "4d.q.mirror_at_a_blind_corner": "optics.images",
+    "4d.q.colored_edges_through_a_lens": "optics.dispersion",
+    "4d.q.from_hilltop_to_book": "optics.eye",
+    "4d.q.image_becomes_an_object": "optics.two_lenses",
+    "4d.q.buzzer_rolls_to_a_wall": "sound.beats",
+    "4d.q.two_echoes_from_one_layer": "sound.echoes",
+    "4d.q.warm_pipe_falls_silent": "sound.medium",
+    "4d.q.swaying_sign": "sound.resonance",
+    "4d.q.new_probe_slower_blood": "sound.doppler",
+    "4d.q.one_beam_through_a_film": "light.light_in_medium",
+    "4d.q.film_twice_as_thick": "light.thin_films",
+    "4d.q.lemon_behind_two_filters": "light.object_color",
+    "4d.q.which_wave_spreads_most": "light.diffraction",
+    "4d.q.violet_and_orange_lines": "light.two_slits",
+    "4d.q.enzyme_makes_a_yellow_product": "spectroscopy.absorbance",
+    "4d.q.new_signal_near_ten": "spectroscopy.shift",
+    "4d.q.solvent_left_in_the_sample": "spectroscopy.area",
+    "4d.q.pigment_cut_in_the_middle": "spectroscopy.color_seen",
+    "4d.q.three_isomers_three_labels": "spectroscopy.infrared",
+    "4d.q.bent_beam_behind_the_glass": "optics.refraction",
+    "4d.q.forty_degrees_from_each_side": "optics.internal_reflection",
+    "4d.q.wet_road_at_night": "optics.reflection",
+    "4d.q.red_and_blue_pulse_race": "optics.dispersion",
+    "4d.q.beam_through_two_lenses": "optics.two_lenses"
+  },
+  "cards": {
+    "4d.sound_wave_type": "sound.medium",
+    "4d.sound_speed_by_medium": "sound.medium",
+    "4d.decibel_ratio": "sound.decibels",
+    "4d.doppler_direction": "sound.doppler",
+    "4d.resonance_name": "sound.resonance",
+    "4d.string_fundamental": "sound.standing_waves",
+    "4d.closed_pipe_fundamental": "sound.standing_waves",
+    "4d.ultrasound_echoes": "sound.echoes",
+    "4d.spectrum_order": "light.photon_energy",
+    "4d.photon_energy_scaling": "light.photon_energy",
+    "4d.light_entering_medium": "optics.refraction",
+    "4d.diffraction_name": "light.diffraction",
+    "4d.double_slit_condition": "light.two_slits",
+    "4d.polarizer_half_intensity": "light.polarization",
+    "4d.circular_polarization": "light.polarization",
+    "4d.ir_active_vibration": "spectroscopy.infrared",
+    "4d.carbonyl_ir_band": "spectroscopy.infrared",
+    "4d.alcohol_ir_band": "spectroscopy.infrared",
+    "4d.conjugation_uv": "spectroscopy.color_seen",
+    "4d.absorbed_vs_seen_color": "spectroscopy.color_seen",
+    "4d.nmr_splitting": "spectroscopy.splitting",
+    "4d.nmr_integration": "spectroscopy.area",
+    "4d.nmr_deshielding": "spectroscopy.shift",
+    "4d.refraction_direction": "optics.refraction",
+    "4d.index_speed_calc": "optics.refraction",
+    "4d.total_internal_reflection": "optics.internal_reflection",
+    "4d.mirror_focal_length": "optics.images",
+    "4d.convex_mirror_image": "optics.images",
+    "4d.object_inside_focal_length": "optics.images",
+    "4d.thin_lens_calc": "optics.images",
+    "4d.image_distance_sign": "optics.images",
+    "4d.lens_power_calc": "optics.eye",
+    "4d.nearsightedness_lens": "optics.eye",
+    "4d.snells_law": "optics.refraction",
+    "4d.farsightedness_lens": "optics.eye"
+  }
+}

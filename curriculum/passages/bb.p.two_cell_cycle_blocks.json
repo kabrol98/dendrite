@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.two_cell_cycle_blocks",
+  "section": "BB",
+  "title": "Three compounds that stop dividing cells",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_3_5",
+      "title": "Anatomy and Physiology 2e, 3.5 Cell Growth and Division",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-5-cell-growth-and-division"
+    },
+    {
+      "id": "os_bio_10_2",
+      "title": "Biology 2e, 10.2 The Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+    },
+    {
+      "id": "os_bio_10_3",
+      "title": "Biology 2e, 10.3 Control of the Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Compounds J, K and L all stop human cells from multiplying. To find out where in the cell cycle each one acts, researchers treated cultured cells for 16 hours. They then measured the DNA in each cell with a fluorescent dye. A cell that has not begun to copy its DNA has an amount called 2C, and a cell that has finished copying has 4C. Cells that are part of the way through have amounts in between. The number of chromosome sets does not change during copying. The share of cells in mitosis was counted separately under a microscope."
+    },
+    {
+      "kind": "text",
+      "text": "Two cell lines were compared. One was normal. The other was identical except that it lacked protein T, whose role was unknown. Without treatment, the two lines grew at the same rate (Table 1)."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "DNA content and mitosis after 16 hours, as a percentage of all cells",
+      "columns": [
+        "Cells and treatment",
+        "2C",
+        "Between 2C and 4C",
+        "4C",
+        "In mitosis"
+      ],
+      "rows": [
+        [
+          "Normal, none",
+          "60",
+          "25",
+          "15",
+          "4"
+        ],
+        [
+          "Normal, J",
+          "14",
+          "76",
+          "10",
+          "0"
+        ],
+        [
+          "Normal, K",
+          "12",
+          "8",
+          "80",
+          "1"
+        ],
+        [
+          "Normal, L",
+          "12",
+          "8",
+          "80",
+          "64"
+        ],
+        [
+          "No T, none",
+          "58",
+          "26",
+          "16",
+          "5"
+        ],
+        [
+          "No T, K",
+          "55",
+          "23",
+          "22",
+          "6"
+        ],
+        [
+          "No T, L",
+          "10",
+          "10",
+          "80",
+          "62"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "K caused many double-strand breaks in the DNA of both cell lines. J and L caused no breaks. In cells treated with L, the chromosomes were condensed and the sister chromatids were still joined. When L was washed away, most of these cells divided within 90 minutes. Cells treated with J also began to multiply again once it was removed, but only after several hours."
+    },
+    {
+      "kind": "text",
+      "text": "The cells were also followed by time-lapse video for 3 days in the continued presence of K, with fresh medium added once every day. Few normal cells divided, and 10% of them died. Cells without T kept dividing. Many of them had broken chromosomes in mitosis, and 75% of them died. No cells of either line died during the first 16 hours."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.two_cell_cycle_blocks.q1",
+      "topic": "cell_division",
+      "subtopic": "Cell cycle phases",
+      "needs_passage": true,
+      "prompt": "In which phase do most normal cells stop when they are given J?",
+      "options": {
+        "a": "S phase",
+        "b": "G₁",
+        "c": "Mitosis",
+        "d": "G₂"
+      },
+      "key": "a",
+      "hint": "In which column of Table 1 do these cells collect?",
+      "explanation": "After J, 76% of cells hold between 2C and 4C DNA, so they have begun to copy it but have not finished. That is S phase. Cells stopped in G₁ would hold 2C, and cells stopped in G₂ or in mitosis would hold 4C.",
+      "sources": [
+        "os_bio_10_2"
+      ]
+    },
+    {
+      "id": "bb.p.two_cell_cycle_blocks.q2",
+      "topic": "cell_division",
+      "subtopic": "Checkpoints",
+      "needs_passage": true,
+      "prompt": "At which point does protein T stop cells that have damaged DNA?",
+      "options": {
+        "a": "In mitosis, before the chromatids part",
+        "b": "After DNA is copied, before mitosis begins",
+        "c": "While DNA is being copied",
+        "d": "Before DNA copying begins"
+      },
+      "key": "b",
+      "hint": "Compare the two rows for K. Where do normal cells collect, and do cells without T collect there?",
+      "explanation": "With K, 80% of normal cells hold 4C DNA but only 1% are in mitosis, so they stop in G₂. Cells without T look almost untreated, so that stop depends on T. Few normal cells stayed at 2C, which rules out a stop before copying. Many proteins that respond to DNA damage act in G₁, but these data do not place T there.",
+      "sources": [
+        "os_bio_10_3"
+      ]
+    },
+    {
+      "id": "bb.p.two_cell_cycle_blocks.q3",
+      "topic": "cell_division",
+      "subtopic": "Measuring the cell cycle",
+      "needs_passage": true,
+      "prompt": "If only the DNA content of normal cells had been measured, which treatments could not have been told apart?",
+      "options": {
+        "a": "J and no treatment",
+        "b": "J and L",
+        "c": "J and K",
+        "d": "K and L"
+      },
+      "key": "d",
+      "hint": "Cover the last column of Table 1. Which rows now look the same?",
+      "explanation": "The DNA values for K and L are the same: 12%, 8% and 80%. Only the count of cells in mitosis (1% and 64%) shows that K stops cells in G₂ and L stops them in mitosis. Cells keep 4C DNA from the end of S phase until they divide. J stands out from both, because most of its cells lie between 2C and 4C.",
+      "sources": [
+        "os_ap_3_5"
+      ]
+    },
+    {
+      "id": "bb.p.two_cell_cycle_blocks.q4",
+      "topic": "cell_division",
+      "subtopic": "Checkpoints",
+      "needs_passage": true,
+      "prompt": "Both cell lines are given K and L together for 16 hours. What share of each line should be in mitosis at the end?",
+      "options": {
+        "a": "Low in both cell lines",
+        "b": "High in normal cells and low in cells without T",
+        "c": "Low in normal cells and high in cells without T",
+        "d": "High in both cell lines"
+      },
+      "key": "c",
+      "hint": "Where does each compound act, and does that differ between the lines?",
+      "explanation": "Normal cells given K stop in G₂, so few would reach mitosis, where L acts. Cells without T go past that point despite the damage and enter mitosis. There L would hold them, as it does when given alone (62%). The effect of two blocks depends on which one a cell meets first.",
+      "sources": [
+        "os_bio_10_3"
+      ]
+    }
+  ]
+}

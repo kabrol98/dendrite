@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "category": "5A",
+  "topics": {
+    "acids_and_bases": [
+      {
+        "id": "ph_scale",
+        "name": "pH, pOH and dilution",
+        "mix_up": "Forgets that one pH unit is a factor of ten"
+      },
+      {
+        "id": "neutral_water",
+        "name": "Neutral water and temperature",
+        "mix_up": "Thinks neutral always means pH 7"
+      },
+      {
+        "id": "strength",
+        "name": "Strong and weak acids",
+        "mix_up": "Takes a low pH or a high concentration as proof of a strong acid"
+      },
+      {
+        "id": "conjugates",
+        "name": "Conjugate pairs and salts",
+        "mix_up": "Thinks weak acids have strong conjugate bases, or that every salt is neutral"
+      },
+      {
+        "id": "ionization_at_ph",
+        "name": "Charged or uncharged at a pH",
+        "mix_up": "Thinks a weak acid stays mostly uncharged at any pH"
+      },
+      {
+        "id": "buffers",
+        "name": "How buffers work",
+        "mix_up": "Thinks any acid with any base makes a buffer, or that its pH never changes"
+      }
+    ],
+    "ions_in_water": [
+      {
+        "id": "electrolytes",
+        "name": "Strong and weak electrolytes",
+        "mix_up": "Thinks anything that dissolves well conducts well"
+      },
+      {
+        "id": "hydration",
+        "name": "Water around ions",
+        "mix_up": "Points the wrong end of water at an ion"
+      },
+      {
+        "id": "free_ions",
+        "name": "Counting dissolved ions",
+        "mix_up": "Counts one ion of each kind, or splits polyatomic ions into atoms"
+      },
+      {
+        "id": "net_ionic",
+        "name": "Net ionic equations",
+        "mix_up": "Thinks mixing two salts always makes two new compounds"
+      },
+      {
+        "id": "charge_balance",
+        "name": "Balancing ion charges",
+        "mix_up": "Balances the numbers of ions instead of their charges"
+      }
+    ],
+    "solubility": [
+      {
+        "id": "ksp",
+        "name": "Ksp and molar solubility",
+        "mix_up": "Thinks the salt with the larger Ksp always dissolves more"
+      },
+      {
+        "id": "precipitation",
+        "name": "Will a solid form?",
+        "mix_up": "Compares Q with Ksp the wrong way, or forgets dilution and powers"
+      },
+      {
+        "id": "common_ion",
+        "name": "Common ion effect",
+        "mix_up": "Thinks a shared ion changes Ksp"
+      },
+      {
+        "id": "removing_ions",
+        "name": "Acids and ligands dissolving salts",
+        "mix_up": "Thinks acid helps every salt dissolve"
+      },
+      {
+        "id": "gases_and_heat",
+        "name": "Temperature, pressure and solubility",
+        "mix_up": "Thinks gases dissolve better in warm water, as many solids do"
+      },
+      {
+        "id": "units",
+        "name": "Concentration units and dilution",
+        "mix_up": "Mixes up liters of solution with kilograms of solvent"
+      }
+    ],
+    "titration": [
+      {
+        "id": "equal_moles",
+        "name": "Moles decide the endpoint",
+        "mix_up": "Thinks a strong acid needs more base than an equal amount of weak acid"
+      },
+      {
+        "id": "mole_ratios",
+        "name": "Mole ratios in titrations",
+        "mix_up": "Assumes one mole of titrant always matches one mole of sample"
+      },
+      {
+        "id": "half_equivalence",
+        "name": "Half-equivalence and pKa",
+        "mix_up": "Reads the pKa at the equivalence point instead of halfway"
+      },
+      {
+        "id": "equivalence_ph",
+        "name": "pH at the equivalence point",
+        "mix_up": "Thinks the pH is always 7 at the equivalence point"
+      },
+      {
+        "id": "indicators",
+        "name": "Choosing an indicator",
+        "mix_up": "Thinks an indicator must change at pH 7"
+      },
+      {
+        "id": "excess_titrant",
+        "name": "Past the equivalence point",
+        "mix_up": "Uses the titrant's own pH and ignores dilution and reaction"
+      }
+    ]
+  },
+  "questions": {
+    "5a.q.hundredfold_dilution": "acids_and_bases.ph_scale",
+    "5a.q.most_basic_salt": "acids_and_bases.conjugates",
+    "5a.q.stronger_conjugate_base": "acids_and_bases.conjugates",
+    "5a.q.drug_in_the_intestine": "acids_and_bases.ionization_at_ph",
+    "5a.q.watered_down_buffer": "acids_and_bases.buffers",
+    "5a.q.best_conducting_solution": "ions_in_water.electrolytes",
+    "5a.q.water_around_bromide": "ions_in_water.hydration",
+    "5a.q.ions_from_a_fertilizer": "ions_in_water.free_ions",
+    "5a.q.mixing_two_clear_solutions": "ions_in_water.net_ionic",
+    "5a.q.soluble_but_poor_conductor": "ions_in_water.electrolytes",
+    "5a.q.ksp_from_solubility": "solubility.ksp",
+    "5a.q.sulfate_already_present": "solubility.common_ion",
+    "5a.q.two_salts_in_acid": "solubility.removing_ions",
+    "5a.q.most_dissolved_oxygen": "solubility.gases_and_heat",
+    "5a.q.equal_volumes_mixed": "solubility.precipitation",
+    "5a.q.reading_pka_off_a_curve": "titration.half_equivalence",
+    "5a.q.above_seven_at_equivalence": "titration.equivalence_ph",
+    "5a.q.two_protons_to_neutralize": "titration.mole_ratios",
+    "5a.q.indicator_for_ammonia": "titration.indicators",
+    "5a.q.iron_and_permanganate": "titration.mole_ratios",
+    "5a.q.two_hydroxides_per_unit": "acids_and_bases.ph_scale",
+    "5a.q.warm_pure_water": "acids_and_bases.neutral_water",
+    "5a.q.ph_of_a_weak_acid": "acids_and_bases.strength",
+    "5a.q.which_mixture_buffers": "acids_and_bases.buffers",
+    "5a.q.acid_into_a_buffer": "acids_and_bases.buffers",
+    "5a.q.formula_from_charges": "ions_in_water.charge_balance",
+    "5a.q.solid_salt_and_melt": "ions_in_water.electrolytes",
+    "5a.q.same_heat_two_acids": "ions_in_water.net_ionic",
+    "5a.q.missing_sulfate": "ions_in_water.charge_balance",
+    "5a.q.conductivity_dips": "ions_in_water.electrolytes",
+    "5a.q.nitrate_in_ppm": "solubility.units",
+    "5a.q.warming_a_sugar_solution": "solubility.units",
+    "5a.q.ligand_dissolves_a_salt": "solubility.removing_ions",
+    "5a.q.crystals_on_cooling": "solubility.gases_and_heat",
+    "5a.q.comparing_two_ksp_values": "solubility.ksp",
+    "5a.q.strong_and_weak_same_base": "titration.equal_moles",
+    "5a.q.wet_burette": "titration.equal_moles",
+    "5a.q.past_the_equivalence_point": "titration.excess_titrant",
+    "5a.q.two_jumps_on_a_curve": "titration.half_equivalence",
+    "5a.q.back_titration_of_a_tablet": "titration.mole_ratios",
+    "5a.q.same_base_hotter_water": "acids_and_bases.neutral_water",
+    "5a.q.thinner_but_more_ionized": "acids_and_bases.strength",
+    "5a.q.two_drugs_at_ph_seven": "acids_and_bases.ionization_at_ph",
+    "5a.q.which_acid_wins": "acids_and_bases.conjugates",
+    "5a.q.blood_left_uncovered": "acids_and_bases.buffers",
+    "5a.q.ions_in_a_simulation": "ions_in_water.hydration",
+    "5a.q.two_dim_bulbs": "ions_in_water.electrolytes",
+    "5a.q.sodium_from_two_salts": "ions_in_water.free_ions",
+    "5a.q.vinegar_and_lye": "ions_in_water.net_ionic",
+    "5a.q.from_sulfate_to_phosphate": "ions_in_water.charge_balance",
+    "5a.q.which_beaker_turns_cloudy": "solubility.precipitation",
+    "5a.q.which_shared_ion_matters_more": "solubility.common_ion",
+    "5a.q.breathing_under_pressure": "solubility.gases_and_heat",
+    "5a.q.two_glucose_solutions": "solubility.units",
+    "5a.q.hydroxide_in_two_buffers": "solubility.removing_ions",
+    "5a.q.ph_of_what_is_left": "titration.equivalence_ph",
+    "5a.q.either_indicator_works": "titration.indicators",
+    "5a.q.two_curves_that_merge": "titration.excess_titrant",
+    "5a.q.naming_a_solid_acid": "titration.half_equivalence",
+    "5a.q.uneven_jumps": "titration.mole_ratios"
+  },
+  "cards": {
+    "5a.conjugate_base_formula": "acids_and_bases.conjugates",
+    "5a.lewis_acid": "acids_and_bases.conjugates",
+    "5a.ph_from_hydroxide": "acids_and_bases.ph_scale",
+    "5a.neutral_ph_temperature": "acids_and_bases.neutral_water",
+    "5a.pka_ka_ratio": "acids_and_bases.strength",
+    "5a.conjugate_pkb": "acids_and_bases.conjugates",
+    "5a.strong_acids_list": "acids_and_bases.strength",
+    "5a.ammonium_chloride_solution": "acids_and_bases.conjugates",
+    "5a.buffer_makeup": "acids_and_bases.buffers",
+    "5a.henderson_hasselbalch_calc": "acids_and_bases.ionization_at_ph",
+    "5a.blood_buffer": "acids_and_bases.buffers",
+    "5a.hydration_shell": "ions_in_water.hydration",
+    "5a.phosphate_formula": "ions_in_water.charge_balance",
+    "5a.always_soluble_cations": "solubility.precipitation",
+    "5a.ksp_from_solubility": "solubility.ksp",
+    "5a.common_ion_effect": "solubility.common_ion",
+    "5a.complex_ion_solubility": "solubility.removing_ions",
+    "5a.acid_and_solubility": "solubility.removing_ions",
+    "5a.molarity_vs_molality": "solubility.units",
+    "5a.dilution_calc": "solubility.units",
+    "5a.normality_calc": "solubility.units",
+    "5a.half_equivalence": "titration.half_equivalence",
+    "5a.weak_acid_equivalence": "titration.equivalence_ph",
+    "5a.indicator_choice": "titration.indicators",
+    "5a.water_ion_product": "acids_and_bases.neutral_water",
+    "5a.bronsted_acid_and_base": "acids_and_bases.conjugates"
+  }
+}

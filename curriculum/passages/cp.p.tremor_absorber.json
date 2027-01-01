@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.tremor_absorber",
+  "section": "CP",
+  "title": "A tuned absorber for hand tremor",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_1_1",
+      "title": "Biology 2e, 1.1 The Science of Biology",
+      "url": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology"
+    },
+    {
+      "id": "os_phys_16_3",
+      "title": "College Physics 2e, 16.3 Simple Harmonic Motion: A Special Periodic Motion",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-3-simple-harmonic-motion-a-special-periodic-motion"
+    },
+    {
+      "id": "os_phys_16_8",
+      "title": "College Physics 2e, 16.8 Forced Oscillations and Resonance",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-8-forced-oscillations-and-resonance"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A tremor moves the hand back and forth at a nearly regular rate. One proposed aid is a wristband that holds a small mass on a flexible metal strip. The strip acts as a spring, so the mass can swing from side to side relative to the band. When the swinging mass pulls on the band in the direction opposite to the motion of the hand, the hand moves less. The aid contains no motor or battery."
+    },
+    {
+      "kind": "text",
+      "text": "To test the idea, engineers built a jointed artificial forearm with the stiffness and mass of a typical adult arm. A motor pushed the forearm with a force that varied as a sine wave. The size of the force was the same at every driving frequency. A sensor recorded the amplitude of the hand, which is its greatest distance from the center position once the motion had become steady."
+    },
+    {
+      "kind": "text",
+      "text": "Three conditions were compared. In the first, the forearm wore nothing. In the second, it wore a wristband with a 50 g mass whose own natural frequency had been set to 5 Hz. In the third, the same wristband and mass were used, but a soft gel between the mass and the band turned some of the swinging motion into heat. Figure 1 shows the results."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Steady hand amplitude at each driving frequency",
+      "style": "line",
+      "x": {
+        "label": "Driving frequency",
+        "unit": "Hz",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Hand amplitude",
+        "unit": "mm",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "No band",
+          "points": [
+            {
+              "x": 3,
+              "y": 1.2
+            },
+            {
+              "x": 4,
+              "y": 2.2
+            },
+            {
+              "x": 4.3,
+              "y": 2.9
+            },
+            {
+              "x": 4.6,
+              "y": 4.5
+            },
+            {
+              "x": 5,
+              "y": 8.0
+            },
+            {
+              "x": 5.4,
+              "y": 4.0
+            },
+            {
+              "x": 5.7,
+              "y": 2.5
+            },
+            {
+              "x": 6,
+              "y": 1.8
+            },
+            {
+              "x": 7,
+              "y": 0.8
+            },
+            {
+              "x": 8,
+              "y": 0.5
+            }
+          ]
+        },
+        {
+          "name": "Band",
+          "points": [
+            {
+              "x": 3,
+              "y": 1.3
+            },
+            {
+              "x": 4,
+              "y": 3.4
+            },
+            {
+              "x": 4.3,
+              "y": 7.8
+            },
+            {
+              "x": 4.6,
+              "y": 2.6
+            },
+            {
+              "x": 5,
+              "y": 0.2
+            },
+            {
+              "x": 5.4,
+              "y": 1.9
+            },
+            {
+              "x": 5.7,
+              "y": 5.2
+            },
+            {
+              "x": 6,
+              "y": 3.5
+            },
+            {
+              "x": 7,
+              "y": 1.0
+            },
+            {
+              "x": 8,
+              "y": 0.6
+            }
+          ]
+        },
+        {
+          "name": "Band with gel",
+          "points": [
+            {
+              "x": 3,
+              "y": 1.3
+            },
+            {
+              "x": 4,
+              "y": 2.9
+            },
+            {
+              "x": 4.3,
+              "y": 3.9
+            },
+            {
+              "x": 4.6,
+              "y": 3.2
+            },
+            {
+              "x": 5,
+              "y": 2.1
+            },
+            {
+              "x": 5.4,
+              "y": 2.0
+            },
+            {
+              "x": 5.7,
+              "y": 2.0
+            },
+            {
+              "x": 6,
+              "y": 1.8
+            },
+            {
+              "x": 7,
+              "y": 0.9
+            },
+            {
+              "x": 8,
+              "y": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The team then recorded tremor in volunteers. In some, the frequency stayed within 0.2 Hz of 5 Hz throughout the day. In others, it wandered between 4 and 6 Hz as they became tired or changed posture. The engineers also pointed out that any band adds mass to the wrist, and that added mass alone might change how a forearm responds to a given force. They therefore clamped the 50 g mass to the band without gel, so that it couldn't swing, and repeated the test at 5 Hz. The amplitude was 6.2 mm. They had not yet asked the volunteers to wear the band, so its comfort and its effect on real tasks such as writing were unknown."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.tremor_absorber.q1",
+      "topic": "waves_basics",
+      "subtopic": "Resonance and tuning",
+      "needs_passage": true,
+      "prompt": "At 6 Hz, how does the amplitude of the artificial hand with the band without gel compare with its amplitude with no band?",
+      "options": {
+        "a": "It is smaller, by 1.7 mm",
+        "b": "It is smaller, by 7.8 mm",
+        "c": "It is the same, within 0.1 mm",
+        "d": "It is larger, by 1.7 mm"
+      },
+      "key": "d",
+      "hint": "Read both conditions at this frequency, not at the one the band was set for.",
+      "explanation": "At 6 Hz the amplitude is 3.5 mm with the band and 1.8 mm without it, so the band makes the motion larger by 1.7 mm. The 7.8 mm reduction, from 8.0 to 0.2 mm, applies only at 5 Hz, the frequency the band was set to.",
+      "sources": [
+        "os_phys_16_8"
+      ]
+    },
+    {
+      "id": "cp.p.tremor_absorber.q2",
+      "topic": "waves_basics",
+      "subtopic": "Frequency of a mass on a spring",
+      "needs_passage": false,
+      "prompt": "A mass on a flexible strip has a natural frequency of 6 Hz. The strip is kept, and the mass is changed to bring the frequency to 3 Hz. The new mass must be how many times the old one?",
+      "options": {
+        "a": "0.25 times",
+        "b": "0.5 times",
+        "c": "2 times",
+        "d": "4 times"
+      },
+      "key": "d",
+      "hint": "How does the frequency of a mass on a spring depend on the mass: directly, or through a root?",
+      "explanation": "The natural frequency is proportional to the square root of stiffness divided by mass. Halving the frequency with the same stiffness takes 4 times the mass. Doubling the mass would lower the frequency only to about 4.2 Hz.",
+      "sources": [
+        "os_phys_16_3"
+      ]
+    },
+    {
+      "id": "cp.p.tremor_absorber.q3",
+      "topic": "waves_basics",
+      "subtopic": "Damping and resonance",
+      "needs_passage": true,
+      "prompt": "Among the frequencies tested from 4 to 6 Hz, which condition has the smallest worst value, and what is that value?",
+      "options": {
+        "a": "The band with gel, 3.9 mm",
+        "b": "No band, 2.2 mm",
+        "c": "The band without gel, 3.5 mm",
+        "d": "The band with gel, 2.1 mm"
+      },
+      "key": "a",
+      "hint": "For each condition, find the largest amplitude between 4 and 6 Hz, not the one at a favorite frequency.",
+      "explanation": "Between 4 and 6 Hz, the largest recorded values are 8.0 mm with no band, 7.8 mm with the plain band and 3.9 mm with the gel. The plain band nearly stops the motion at 5 Hz but lets it grow on either side. The gel gives up some of the benefit at 5 Hz, where the value is 2.1 mm, and keeps both side peaks low. The values of 3.5 and 2.2 mm are for the plain band at 6 Hz and no band at 4 Hz, not the worst in the range.",
+      "sources": [
+        "os_phys_16_8"
+      ]
+    },
+    {
+      "id": "cp.p.tremor_absorber.q4",
+      "topic": "waves_basics",
+      "subtopic": "Separating two effects",
+      "needs_passage": true,
+      "prompt": "Of the drop in hand amplitude that the band without gel gives at 5 Hz, how much depends on the mass being free to swing?",
+      "options": {
+        "a": "1.8 mm",
+        "b": "6.0 mm",
+        "c": "6.2 mm",
+        "d": "7.8 mm"
+      },
+      "key": "b",
+      "hint": "The clamped band has the same weight as the free one. Which two measurements differ only in the swinging?",
+      "explanation": "The clamped and free bands add the same weight to the wrist, so the difference between them comes from the swinging: 6.2 − 0.2 = 6.0 mm. The full drop, from 8.0 to 0.2 mm, is 7.8 mm. The other 1.8 mm, from 8.0 to 6.2 mm, appears even when the mass can't swing.",
+      "sources": [
+        "os_bio_1_1"
+      ]
+    }
+  ]
+}

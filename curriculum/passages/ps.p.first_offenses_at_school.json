@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.first_offenses_at_school",
+  "section": "PS",
+  "title": "Two Responses to Rule Breaking at School",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_soc_5_3",
+      "title": "Introduction to Sociology 3e, 5.3 Agents of Socialization",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/5-3-agents-of-socialization"
+    },
+    {
+      "id": "os_soc_7_1",
+      "title": "Introduction to Sociology 3e, 7.1 Deviance and Control",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/7-1-deviance-and-control"
+    },
+    {
+      "id": "os_soc_7_2",
+      "title": "Introduction to Sociology 3e, 7.2 Theoretical Perspectives on Deviance and Crime",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/7-2-theoretical-perspectives-on-deviance-and-crime"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Sociologists studied two secondary schools in the same city that respond differently when a student first breaks a rule, for example by skipping class or writing on a wall. At school A, a teacher speaks with the student in private, and no list is kept. At school B, the student attends a formal hearing, and their name goes on a list that all staff receive. The sociologists followed 300 students at each school for two years after a first recorded offense. Before the study, the two schools had had similar numbers of offenses."
+    },
+    {
+      "kind": "text",
+      "text": "Shortly before and shortly after the school's response, students described themselves in private interviews. At school A, 9% newly called themselves “a troublemaker” or used a similar phrase. At school B, 35% did. Over the next two years, 26% of the students at school A and 38% of the students at school B were recorded breaking a rule again."
+    },
+    {
+      "kind": "text",
+      "text": "The sociologists also asked about friends and plans. Students whose closest friends often broke rules were recorded breaking a rule again at a rate of 36%. Among students whose friends rarely did, the rate was 28%. Students who wanted a good job but saw no way to get the training for it repeated at a rate of 46%. Among students who saw a way, the rate was 21%. One said, “They tell you to aim high, but nobody here can pay for the course.”"
+    },
+    {
+      "kind": "text",
+      "text": "Finally, the sociologists noted an unwritten rule at both schools: students should not ask why they were given a particular mark. Teachers let newcomers know this, usually with a sigh, a cool tone or a quick change of subject. Classmates hardly ever mentioned it. Most newcomers had stopped asking by the end of their first month. No handbook contained the rule, and no one was ever formally punished for breaking it."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.first_offenses_at_school.q1",
+      "topic": "norms_and_deviance",
+      "subtopic": "Labeling theory",
+      "needs_passage": true,
+      "prompt": "Compared with school A, what did school B have, and does this fit labeling theory?",
+      "options": {
+        "a": "More students with a new deviant self-image and more repeat offenses, which fits",
+        "b": "Fewer students with a new deviant self-image but more repeat offenses, which does not fit",
+        "c": "More students with a new deviant self-image but fewer repeat offenses, which does not fit",
+        "d": "Fewer students with a new deviant self-image and fewer repeat offenses, which fits"
+      },
+      "key": "a",
+      "hint": "Find out which school labels students publicly. Then compare the two schools on each result.",
+      "explanation": "School B names students publicly. There, 35% newly called themselves troublemakers, against 9% at school A, and 38% were recorded breaking a rule again, against 26%. Labeling theory predicts both: a public label can change how people see themselves and then how they act. This doesn't prove the theory. Students weren't assigned to the schools by chance, and the schools may differ in which offenses get recorded.",
+      "sources": [
+        "os_soc_7_2"
+      ]
+    },
+    {
+      "id": "ps.p.first_offenses_at_school.q2",
+      "topic": "norms_and_deviance",
+      "subtopic": "Comparing theories of deviance",
+      "needs_passage": true,
+      "prompt": "The rate of repeat offenses differed by friends and by plans. Which account of deviance fits best with the larger of the two differences?",
+      "options": {
+        "a": "Deviance follows when ties to family and school have grown weak",
+        "b": "Deviance follows when accepted goals are blocked by a lack of means",
+        "c": "Deviance is learned through close contact with people who model it",
+        "d": "Deviance is defined by powerful groups to protect their interests"
+      },
+      "key": "b",
+      "hint": "Work out the size of each difference first. Then match the larger one with a theory.",
+      "explanation": "Students who wanted a good job but saw no way to get the training repeated offenses at a rate of 46%, against 21% for those who saw a way, a difference of 25 points. That fits strain theory. The difference by friends was 8 points, 36% against 28%. It is in the usual direction, because rule breaking tends to be more common among people whose friends break rules, and differential association explains this as learning from close contacts. But it is the smaller of the two.",
+      "sources": [
+        "os_soc_7_2"
+      ]
+    },
+    {
+      "id": "ps.p.first_offenses_at_school.q3",
+      "topic": "socialization",
+      "subtopic": "The hidden curriculum",
+      "needs_passage": true,
+      "prompt": "How is the unwritten rule at these schools best described?",
+      "options": {
+        "a": "An informal norm, taught by peers and backed by informal sanctions",
+        "b": "An informal norm, taught by the school and backed by formal sanctions",
+        "c": "An informal norm, taught by the school and backed by informal sanctions",
+        "d": "A formal norm, taught by the school and backed by formal sanctions"
+      },
+      "key": "c",
+      "hint": "Settle three things in turn: whether the rule is written down, who teaches it, and what happens to those who break it.",
+      "explanation": "No handbook contains the rule, so it is informal. Teachers pass it on, and classmates hardly mention it, so the agent of socialization is the school and not the peer group. Breaking it brings a sigh or a cool tone, which are informal sanctions. Lessons of this kind, taught without being stated, are called the hidden curriculum.",
+      "sources": [
+        "os_soc_5_3",
+        "os_soc_7_1"
+      ]
+    },
+    {
+      "id": "ps.p.first_offenses_at_school.q4",
+      "topic": "norms_and_deviance",
+      "subtopic": "Labeling theory",
+      "needs_passage": false,
+      "prompt": "Teenagers skateboard on the library steps in two towns. People in one town call it sport, and people in the other call it delinquency. What would labeling theory say about the act?",
+      "options": {
+        "a": "It is deviant only if the teenagers lack legal ways to succeed",
+        "b": "It is deviant in neither town, because it harms no one",
+        "c": "It is deviant in both towns, because the act is the same",
+        "d": "It is deviant only where other people define it as deviant"
+      },
+      "key": "d",
+      "hint": "In this theory, does deviance lie in the act or in the response to it?",
+      "explanation": "Labeling theory holds that an act becomes deviant when others define it that way, so the same act can be deviant in one town and not in the other. Explaining deviance by a lack of legal ways to succeed is strain theory.",
+      "sources": [
+        "os_soc_7_1"
+      ]
+    }
+  ]
+}

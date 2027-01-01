@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.two_export_rates",
+  "section": "BB",
+  "title": "Two secreted proteins leave cells at different rates",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_3_2",
+      "title": "Anatomy and Physiology 2e, 3.2 The Cytoplasm and Cellular Organelles",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-2-the-cytoplasm-and-cellular-organelles"
+    },
+    {
+      "id": "os_bio_3_4",
+      "title": "Biology 2e, 3.4 Proteins",
+      "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+    },
+    {
+      "id": "os_bio_4_4",
+      "title": "Biology 2e, 4.4 The Endomembrane System and Proteins",
+      "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Gland cells in culture secrete proteins A and B, which are both made on the rough endoplasmic reticulum (ER). Each receives identical sugar chains as it enters the ER. Enzymes in the Golgi apparatus later alter these chains. A laboratory enzyme, H, cuts off the original chains but cannot cut the altered ones. Resistance to H therefore shows that a protein has reached the altering enzymes of the Golgi."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers gave the cells radioactive amino acids for 5 minutes, then replaced them with a large excess of the same amino acids without the label. At set times during this second period, called the chase, labeled A and B were collected from the cells and from the medium (Table 1). The resistant share was calculated from cells and medium together."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Labeled protein during the chase, as a percentage of the total for that protein",
+      "columns": [
+        "Chase (min)",
+        "A resistant to H",
+        "A in medium",
+        "B resistant to H",
+        "B in medium"
+      ],
+      "rows": [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "20",
+          "50",
+          "10",
+          "47",
+          "0"
+        ],
+        [
+          "40",
+          "85",
+          "50",
+          "84",
+          "3"
+        ],
+        [
+          "60",
+          "95",
+          "80",
+          "93",
+          "7"
+        ],
+        [
+          "120",
+          "98",
+          "95",
+          "97",
+          "15"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The second experiment began in the same way, but a compound called G was added at 120 minutes of chase. Ten minutes later, 85% of labeled B was in the medium. The values for A did not change, and the cells remained intact."
+    },
+    {
+      "kind": "text",
+      "text": "In a third experiment, the cells were kept at 15 °C during the chase. After 2 hours, only 4% of labeled A was resistant to H, and none was in the medium. When the cells were returned to 37 °C, most of the labeled A became resistant within 40 minutes."
+    },
+    {
+      "kind": "text",
+      "text": "A mutant form of B that cannot form one of its disulfide bonds was also followed. After 2 hours at 37 °C, 2% of it was resistant to H."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.two_export_rates.q1",
+      "topic": "organelles",
+      "subtopic": "Secretory pathway",
+      "needs_passage": true,
+      "prompt": "In the first experiment, where was most of the labeled B at 120 minutes?",
+      "options": {
+        "a": "Inside the cells, short of the altering enzymes",
+        "b": "Outside the cells, with altered sugar chains",
+        "c": "Inside the cells, beyond the altering enzymes",
+        "d": "Outside the cells, with its original chains"
+      },
+      "key": "c",
+      "hint": "Table 1 gives two facts about B at this time. Put them together.",
+      "explanation": "At 120 minutes, 97% of B was resistant, so nearly all of it had passed the altering enzymes of the Golgi. Only 15% was in the medium. The other 82% had been altered but was still in the cells. B is slower than A to appear outside, but the delay is not in the ER: the two proteins became resistant at the same rate.",
+      "sources": [
+        "os_bio_4_4"
+      ]
+    },
+    {
+      "id": "bb.p.two_export_rates.q2",
+      "topic": "organelles",
+      "subtopic": "Secretory pathway",
+      "needs_passage": true,
+      "prompt": "Which step in the life of B does compound G most likely speed up?",
+      "options": {
+        "a": "Synthesis of protein by bound ribosomes",
+        "b": "Fusion of vesicles with the plasma membrane",
+        "c": "Movement of vesicles from the ER to the Golgi",
+        "d": "Alteration of sugar chains in the Golgi"
+      },
+      "key": "b",
+      "hint": "How far along its route was most of B when G was added?",
+      "explanation": "Most of B was past the Golgi enzymes but still inside when G was added, and within 10 minutes it was outside. G must act on the last step, the release of stored vesicles. Faster synthesis could not matter for labeled B, which was all made before the chase. Nearly all of B had already left the ER and been altered, so speeding up those steps would have changed little.",
+      "sources": [
+        "os_bio_4_4"
+      ]
+    },
+    {
+      "id": "bb.p.two_export_rates.q3",
+      "topic": "organelles",
+      "subtopic": "Tracking proteins over time",
+      "needs_passage": true,
+      "prompt": "Suppose the label had been left in place for the whole 120 minutes. How would the figure for “A resistant to H” at 120 minutes compare with the one in Table 1?",
+      "options": {
+        "a": "It would be lower, because recently made A would be counted",
+        "b": "It would be the same, because A moves at the same speed",
+        "c": "It would be higher, because more A would carry the label",
+        "d": "It would be the same, because H does not act on the label"
+      },
+      "key": "a",
+      "hint": "How old is the youngest labeled molecule in each version of the experiment?",
+      "explanation": "With the chase, every labeled molecule at 120 minutes is about 2 hours old, and 98% have reached the Golgi enzymes. Without it, label would keep entering new copies of A, including some made minutes earlier that are still in the ER. They would count as sensitive and lower the percentage. Each molecule still moves at the same speed, but the group being measured is different.",
+      "sources": [
+        "os_ap_3_2"
+      ]
+    },
+    {
+      "id": "bb.p.two_export_rates.q4",
+      "topic": "organelles",
+      "subtopic": "Protein quality control",
+      "needs_passage": true,
+      "prompt": "Which labeled protein was held at a stage most like that of A after 2 hours at 15 °C?",
+      "options": {
+        "a": "A after 1 hour at 37 °C",
+        "b": "Normal B ten minutes after G was added",
+        "c": "Normal B after 2 hours at 37 °C",
+        "d": "Mutant B after 2 hours at 37 °C"
+      },
+      "key": "d",
+      "hint": "What did H show about the sugar chains of A in the cold?",
+      "explanation": "After 2 hours at 15 °C, 4% of A was resistant, so it had not reached the altering enzymes. Mutant B, at 2%, was held short of them too, probably in the ER because it can’t fold properly. Normal B was also held inside the cells, but at a later stage: 97% of it was resistant. A at 1 hour was mostly resistant and secreted.",
+      "sources": [
+        "os_bio_3_4"
+      ]
+    }
+  ]
+}

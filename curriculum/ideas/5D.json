@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "category": "5D",
+  "topics": {
+    "alcohols": [
+      {
+        "id": "acidity",
+        "name": "Acidity of the OH group",
+        "mix_up": "Thinks every OH group gives up its proton equally easily"
+      },
+      {
+        "id": "leaving_group",
+        "name": "Making OH leave",
+        "mix_up": "Thinks OH can leave by itself, without acid or a tosylate"
+      },
+      {
+        "id": "configuration",
+        "name": "SN1, SN2 and configuration",
+        "mix_up": "Thinks every route from an alcohol flips its carbon once"
+      },
+      {
+        "id": "crowding",
+        "name": "Crowding in SN2",
+        "mix_up": "Thinks any primary carbon is easy to attack, whatever is beside it"
+      },
+      {
+        "id": "oxidation",
+        "name": "How far oxidation goes",
+        "mix_up": "Thinks any alcohol can be oxidized, and always to an acid"
+      },
+      {
+        "id": "making_alcohols",
+        "name": "Making alcohols from C=O groups",
+        "mix_up": "Thinks any hydride reagent reduces every kind of C=O group"
+      },
+      {
+        "id": "hydrogen_bonding",
+        "name": "Hydrogen bonding and boiling",
+        "mix_up": "Thinks the heavier molecule always boils higher"
+      }
+    ],
+    "aldehydes_and_ketones": [
+      {
+        "id": "carbonyl_reactivity",
+        "name": "What makes C=O reactive",
+        "mix_up": "Thinks more carbon groups on a C=O make it react faster"
+      },
+      {
+        "id": "acetals",
+        "name": "Acetals as protection",
+        "mix_up": "Thinks base can take an acetal off"
+      },
+      {
+        "id": "amines",
+        "name": "Imines and enamines",
+        "mix_up": "Thinks more acid always makes an imine form faster"
+      },
+      {
+        "id": "oxidation_and_reduction",
+        "name": "Oxidizing and reducing C=O",
+        "mix_up": "Thinks ketones are oxidized as easily as aldehydes"
+      },
+      {
+        "id": "alpha_hydrogens",
+        "name": "Acidic hydrogens and enolates",
+        "mix_up": "Thinks the hydrogen on the C=O carbon is the acidic one"
+      },
+      {
+        "id": "aldol",
+        "name": "Aldol: which carbons join",
+        "mix_up": "Thinks the two C=O carbons bond to each other"
+      }
+    ],
+    "carboxylic_acids": [
+      {
+        "id": "substituents",
+        "name": "What makes an acid stronger",
+        "mix_up": "Thinks an electronegative atom helps equally at any distance"
+      },
+      {
+        "id": "ionization",
+        "name": "Charge at a given pH",
+        "mix_up": "Thinks an acid is mostly uncharged when the pH is above its pKa"
+      },
+      {
+        "id": "hydrogen_bonded_pairs",
+        "name": "Hydrogen-bonded pairs",
+        "mix_up": "Thinks acids boil high because their molecules are ionized"
+      },
+      {
+        "id": "replacing_oh",
+        "name": "Turning acids into esters and amides",
+        "mix_up": "Thinks an acid and an amine give an amide when simply mixed"
+      },
+      {
+        "id": "losing_co2",
+        "name": "Losing CO₂ on heating",
+        "mix_up": "Thinks any carboxylic acid loses CO₂ when heated"
+      },
+      {
+        "id": "making_acids",
+        "name": "Making acids and counting carbons",
+        "mix_up": "Forgets the carbon that cyanide or CO₂ adds"
+      }
+    ],
+    "amino_acid_synthesis": [
+      {
+        "id": "alpha_bromination",
+        "name": "Where the bromine goes",
+        "mix_up": "Thinks bromine ends up on the acid's own carbon"
+      },
+      {
+        "id": "one_nitrogen",
+        "name": "Adding nitrogen only once",
+        "mix_up": "Thinks ammonia can react only once with a bromide"
+      },
+      {
+        "id": "strecker",
+        "name": "Strecker: where each carbon comes from",
+        "mix_up": "Thinks the aldehyde's carbon becomes the acid carbon"
+      },
+      {
+        "id": "amidomalonate",
+        "name": "Amidomalonate: adding the side chain",
+        "mix_up": "Thinks any halide can supply the side chain"
+      },
+      {
+        "id": "keto_acids",
+        "name": "Starting from a keto acid",
+        "mix_up": "Thinks the C=O oxygen stays in the amino acid"
+      },
+      {
+        "id": "mirror_images",
+        "name": "Mirror-image products",
+        "mix_up": "Thinks a lab synthesis gives only the natural form"
+      }
+    ],
+    "nucleotide_roles": [
+      {
+        "id": "parts",
+        "name": "Nucleotides and their parts",
+        "mix_up": "Mixes up base, nucleoside and nucleotide"
+      },
+      {
+        "id": "phosphate_transfer",
+        "name": "Driving reactions with ATP",
+        "mix_up": "Thinks ATP helps just by being split nearby"
+      },
+      {
+        "id": "cell_free_energy",
+        "name": "ATP's free energy in cells",
+        "mix_up": "Thinks splitting ATP always releases the standard amount of energy"
+      },
+      {
+        "id": "electron_carriers",
+        "name": "NAD⁺, FAD and electrons",
+        "mix_up": "Thinks NAD⁺ loses electrons when it oxidizes something"
+      },
+      {
+        "id": "cyclic_amp",
+        "name": "Cyclic AMP as a signal",
+        "mix_up": "Thinks cyclic AMP supplies energy the way ATP does"
+      }
+    ],
+    "lipids": [
+      {
+        "id": "packing",
+        "name": "Fatty acid tails and packing",
+        "mix_up": "Thinks cis double bonds help tails pack more tightly"
+      },
+      {
+        "id": "bilayers",
+        "name": "Why some lipids form bilayers",
+        "mix_up": "Thinks fats form bilayers as phospholipids do"
+      },
+      {
+        "id": "soap",
+        "name": "Soap and breaking fats",
+        "mix_up": "Thinks one NaOH breaks all three esters of a fat"
+      },
+      {
+        "id": "building_blocks",
+        "name": "What each lipid is made of",
+        "mix_up": "Thinks every lipid is built on glycerol"
+      },
+      {
+        "id": "signals",
+        "name": "Lipid signals and their sources",
+        "mix_up": "Thinks prostaglandins are made from cholesterol, like steroid hormones"
+      },
+      {
+        "id": "vitamins",
+        "name": "Fat-soluble vitamins",
+        "mix_up": "Thinks extra vitamins of every kind leave in the urine"
+      }
+    ],
+    "sugar_tautomerism": [
+      {
+        "id": "ring_and_chain",
+        "name": "Ring and open-chain forms",
+        "mix_up": "Thinks a trace of open chain is too little to matter"
+      },
+      {
+        "id": "mutarotation",
+        "name": "Mutarotation",
+        "mix_up": "Thinks a pure anomer keeps its rotation in water"
+      },
+      {
+        "id": "locked_rings",
+        "name": "Hemiacetal or acetal",
+        "mix_up": "Thinks every sugar ring can open in water"
+      },
+      {
+        "id": "enediols",
+        "name": "Enediols in base",
+        "mix_up": "Thinks base can change only carbon 1 of a sugar"
+      },
+      {
+        "id": "isomers",
+        "name": "Isomers, tautomers and resonance forms",
+        "mix_up": "Thinks tautomers are resonance forms of one molecule"
+      }
+    ],
+    "acid_derivatives": [
+      {
+        "id": "reactivity",
+        "name": "What makes a derivative reactive",
+        "mix_up": "Thinks amides are more reactive than esters"
+      },
+      {
+        "id": "attack_at_carbonyl",
+        "name": "Attack at the C=O carbon",
+        "mix_up": "Thinks hydroxide pushes off the ester's oxygen in one step, as in SN2"
+      },
+      {
+        "id": "amide_nitrogen",
+        "name": "Why amides are different",
+        "mix_up": "Thinks an amide's nitrogen is as basic as an amine's"
+      },
+      {
+        "id": "adding_twice",
+        "name": "Grignard reagents and hydrides add twice",
+        "mix_up": "Thinks the reaction stops at the aldehyde or ketone"
+      },
+      {
+        "id": "acid_and_base",
+        "name": "What added acid or base does",
+        "mix_up": "Forgets that acid and base can tie up a reactant or product"
+      }
+    ],
+    "phenols_and_quinones": [
+      {
+        "id": "phenol_acidity",
+        "name": "Why phenols are acidic",
+        "mix_up": "Thinks an OH anywhere near a benzene ring is as acidic as phenol's"
+      },
+      {
+        "id": "ionized_or_not",
+        "name": "Which phenols are ionized",
+        "mix_up": "Thinks any base turns any phenol into its ion"
+      },
+      {
+        "id": "ring_reactions",
+        "name": "How the OH affects the ring",
+        "mix_up": "Thinks oxygen makes the ring react more slowly"
+      },
+      {
+        "id": "quinone_redox",
+        "name": "Quinone and hydroquinone",
+        "mix_up": "Thinks the quinone is the reduced form"
+      },
+      {
+        "id": "ubiquinone_shuttle",
+        "name": "Ubiquinone as a shuttle",
+        "mix_up": "Thinks ubiquinone stays fixed inside one protein complex"
+      }
+    ],
+    "aromatic_heterocycles": [
+      {
+        "id": "basic_nitrogen",
+        "name": "Which nitrogen is basic",
+        "mix_up": "Thinks a nitrogen that holds a hydrogen is the basic one"
+      },
+      {
+        "id": "counting_electrons",
+        "name": "Counting π electrons",
+        "mix_up": "Counts every lone pair as part of the ring's π system"
+      },
+      {
+        "id": "aromatic_rules",
+        "name": "What makes a ring aromatic",
+        "mix_up": "Thinks any ring with double bonds is aromatic"
+      },
+      {
+        "id": "ring_reactivity",
+        "name": "Electron-rich and electron-poor rings",
+        "mix_up": "Thinks a nitrogen always makes a ring more reactive"
+      }
+    ],
+    "functional_groups": [
+      {
+        "id": "carbonyl_neighbors",
+        "name": "What sits beside the C=O",
+        "mix_up": "Calls any C=O group a ketone"
+      },
+      {
+        "id": "oxygen_links",
+        "name": "Ether, ester, acetal or anhydride",
+        "mix_up": "Calls any oxygen between two carbons an ether"
+      },
+      {
+        "id": "nitrogen_groups",
+        "name": "Amine, amide or imine",
+        "mix_up": "Calls any group with nitrogen an amine"
+      },
+      {
+        "id": "hydrogen_bonds",
+        "name": "Giving and accepting hydrogen bonds",
+        "mix_up": "Thinks any group with oxygen or nitrogen can give a hydrogen bond"
+      },
+      {
+        "id": "charge",
+        "name": "Acidic and basic groups",
+        "mix_up": "Thinks every N is basic and every OH is equally acidic"
+      }
+    ]
+  },
+  "questions": {
+    "5d.q.diol_oxidation": "alcohols.oxidation",
+    "5d.q.tosylate_or_bromide": "alcohols.configuration",
+    "5d.q.phenol_extraction": "alcohols.acidity",
+    "5d.q.fastest_dehydration": "alcohols.leaving_group",
+    "5d.q.selective_borohydride": "alcohols.making_alcohols",
+    "5d.q.carbonyl_for_a_primary_alcohol": "alcohols.making_alcohols",
+    "5d.q.recovered_unchanged": "alcohols.acidity",
+    "5d.q.one_alcohol_two_bromides": "alcohols.configuration",
+    "5d.q.alkene_in_place_of_ether": "alcohols.crowding",
+    "5d.q.deuterium_goes_where": "alcohols.oxidation",
+    "5d.q.glycol_loses_its_oh": "alcohols.hydrogen_bonding",
+    "5d.q.cyanide_mixed_with_acid": "alcohols.leaving_group",
+    "5d.q.three_unlabeled_alcohols": "alcohols.oxidation",
+    "5d.q.there_and_back_again": "alcohols.making_alcohols",
+    "5d.q.primary_but_slow": "alcohols.crowding",
+    "5d.q.most_reactive_carbonyl": "aldehydes_and_ketones.carbonyl_reactivity",
+    "5d.q.imine_at_low_ph": "aldehydes_and_ketones.amines",
+    "5d.q.removing_an_acetal": "aldehydes_and_ketones.acetals",
+    "5d.q.diketone_acidity": "aldehydes_and_ketones.alpha_hydrogens",
+    "5d.q.methyl_in_the_wrong_place": "aldehydes_and_ketones.alpha_hydrogens",
+    "5d.q.unknown_c4h8o": "aldehydes_and_ketones.oxidation_and_reduction",
+    "5d.q.amine_for_an_enamine": "aldehydes_and_ketones.amines",
+    "5d.q.rotation_fades_in_base": "aldehydes_and_ketones.alpha_hydrogens",
+    "5d.q.which_hydroxy_ketone_splits": "aldehydes_and_ketones.aldol",
+    "5d.q.aldehyde_behind_an_enal": "aldehydes_and_ketones.aldol",
+    "5d.q.ketone_that_keeps_its_water": "aldehydes_and_ketones.carbonyl_reactivity",
+    "5d.q.grignard_with_an_aldehyde_on_board": "aldehydes_and_ketones.acetals",
+    "5d.q.oxidize_then_reduce": "aldehydes_and_ketones.oxidation_and_reduction",
+    "5d.q.dripping_in_the_acetaldehyde": "aldehydes_and_ketones.aldol",
+    "5d.q.how_much_enolate": "aldehydes_and_ketones.alpha_hydrogens",
+    "5d.q.strongest_acid": "carboxylic_acids.substituents",
+    "5d.q.drug_at_blood_ph": "carboxylic_acids.ionization",
+    "5d.q.excess_ethanol": "carboxylic_acids.replacing_oh",
+    "5d.q.why_use_dcc": "carboxylic_acids.replacing_oh",
+    "5d.q.loses_co2_on_heating": "carboxylic_acids.losing_co2",
+    "5d.q.acid_boils_above_alcohol": "carboxylic_acids.hydrogen_bonded_pairs",
+    "5d.q.acid_from_a_tertiary_bromide": "carboxylic_acids.making_acids",
+    "5d.q.ring_from_a_hydroxy_acid": "carboxylic_acids.replacing_oh",
+    "5d.q.bromide_for_malonic_ester": "carboxylic_acids.losing_co2",
+    "5d.q.three_benzoic_acids": "carboxylic_acids.substituents",
+    "5d.q.trapped_on_one_side": "carboxylic_acids.ionization",
+    "5d.q.vapor_that_is_too_heavy": "carboxylic_acids.hydrogen_bonded_pairs",
+    "5d.q.ester_that_ends_as_a_ketone": "carboxylic_acids.losing_co2",
+    "5d.q.one_carbon_longer": "carboxylic_acids.making_acids",
+    "5d.q.clue_from_a_slow_ring": "carboxylic_acids.substituents",
+    "5d.q.butanoic_acid_to_amino_acid": "amino_acid_synthesis.alpha_bromination",
+    "5d.q.aldehyde_for_valine": "amino_acid_synthesis.strecker",
+    "5d.q.halide_for_the_side_chain": "amino_acid_synthesis.amidomalonate",
+    "5d.q.missing_acid_group": "amino_acid_synthesis.amidomalonate",
+    "5d.q.synthetic_leucine_no_rotation": "amino_acid_synthesis.mirror_images",
+    "5d.q.nothing_to_resolve": "amino_acid_synthesis.mirror_images",
+    "5d.q.large_excess_of_ammonia": "amino_acid_synthesis.one_nitrogen",
+    "5d.q.keto_acid_for_glutamate": "amino_acid_synthesis.keto_acids",
+    "5d.q.mostly_the_s_form": "amino_acid_synthesis.mirror_images",
+    "5d.q.acetone_in_place_of_aldehyde": "amino_acid_synthesis.strecker",
+    "5d.q.nitrogen_that_stops_at_one": "amino_acid_synthesis.one_nitrogen",
+    "5d.q.strecker_with_one_center_set": "amino_acid_synthesis.mirror_images",
+    "5d.q.acid_that_wont_brominate": "amino_acid_synthesis.alpha_bromination",
+    "5d.q.worst_match_for_amidomalonate": "amino_acid_synthesis.amidomalonate",
+    "5d.q.where_the_ketone_oxygen_goes": "amino_acid_synthesis.keto_acids",
+    "5d.q.paying_for_a_reaction": "nucleotide_roles.phosphate_transfer",
+    "5d.q.signal_that_wont_stop": "nucleotide_roles.cyclic_amp",
+    "5d.q.what_happens_to_nad": "nucleotide_roles.electron_carriers",
+    "5d.q.after_the_phosphate_leaves": "nucleotide_roles.parts",
+    "5d.q.building_block_for_which_chain": "nucleotide_roles.parts",
+    "5d.q.diet_without_niacin": "nucleotide_roles.electron_carriers",
+    "5d.q.labeled_end_phosphate": "nucleotide_roles.phosphate_transfer",
+    "5d.q.adp_piles_up": "nucleotide_roles.cell_free_energy",
+    "5d.q.running_out_of_carrier": "nucleotide_roles.electron_carriers",
+    "5d.q.two_kinds_of_phosphate_bond": "nucleotide_roles.phosphate_transfer",
+    "5d.q.two_lines_that_ignore_a_hormone": "nucleotide_roles.cyclic_amp",
+    "5d.q.atp_prepares_an_acid": "nucleotide_roles.phosphate_transfer",
+    "5d.q.falling_light_absorption": "nucleotide_roles.electron_carriers",
+    "5d.q.atp_in_a_working_cell": "nucleotide_roles.cell_free_energy",
+    "5d.q.parts_list_of_a_coenzyme": "nucleotide_roles.parts",
+    "5d.q.membrane_kept_fluid": "lipids.packing",
+    "5d.q.base_needed_for_soap": "lipids.soap",
+    "5d.q.scum_in_hard_water": "lipids.soap",
+    "5d.q.cholesterol_both_ways": "lipids.packing",
+    "5d.q.blocking_cyclooxygenase": "lipids.signals",
+    "5d.q.fat_makes_no_bilayer": "lipids.bilayers",
+    "5d.q.solid_with_double_bonds": "lipids.packing",
+    "5d.q.cells_without_cholesterol": "lipids.signals",
+    "5d.q.vitamins_lost_with_fat": "lipids.vitamins",
+    "5d.q.no_glycerol_in_the_flask": "lipids.building_blocks",
+    "5d.q.phospholipids_in_oil": "lipids.bilayers",
+    "5d.q.still_high_weeks_later": "lipids.vitamins",
+    "5d.q.hydrogen_used_by_a_fat": "lipids.building_blocks",
+    "5d.q.blocking_earlier_or_later": "lipids.signals",
+    "5d.q.soap_in_acid_water": "lipids.soap",
+    "5d.q.ketose_that_reduces": "sugar_tautomerism.enediols",
+    "5d.q.rotation_of_the_beta_form": "sugar_tautomerism.mutarotation",
+    "5d.q.glycoside_stays_put": "sugar_tautomerism.locked_rings",
+    "5d.q.deuterium_lost_from_carbon_two": "sugar_tautomerism.enediols",
+    "5d.q.trace_of_open_chain": "sugar_tautomerism.ring_and_chain",
+    "5d.q.glucose_and_fructose_relation": "sugar_tautomerism.isomers",
+    "5d.q.four_glucoses_in_a_chain": "sugar_tautomerism.locked_rings",
+    "5d.q.closing_the_fructose_ring": "sugar_tautomerism.ring_and_chain",
+    "5d.q.reducing_a_ketose": "sugar_tautomerism.isomers",
+    "5d.q.glucose_missing_an_oxygen": "sugar_tautomerism.enediols",
+    "5d.q.beta_glucose_in_weak_base": "sugar_tautomerism.mutarotation",
+    "5d.q.two_products_from_one_sugar": "sugar_tautomerism.locked_rings",
+    "5d.q.three_sugars_one_mixture": "sugar_tautomerism.enediols",
+    "5d.q.blocked_fifth_oxygen": "sugar_tautomerism.ring_and_chain",
+    "5d.q.two_forms_in_one_bottle": "sugar_tautomerism.isomers",
+    "5d.q.which_swap_works": "acid_derivatives.reactivity",
+    "5d.q.labeled_hydroxide": "acid_derivatives.attack_at_carbonyl",
+    "5d.q.too_little_grignard": "acid_derivatives.adding_twice",
+    "5d.q.amide_for_an_amine": "acid_derivatives.adding_twice",
+    "5d.q.half_the_amide": "acid_derivatives.acid_and_base",
+    "5d.q.which_nitrogen_is_charged": "acid_derivatives.amide_nitrogen",
+    "5d.q.one_ester_on_a_diol": "acid_derivatives.reactivity",
+    "5d.q.two_alcohols_from_an_ester": "acid_derivatives.adding_twice",
+    "5d.q.thioesters_in_cells": "acid_derivatives.reactivity",
+    "5d.q.acid_or_base_for_the_ester": "acid_derivatives.acid_and_base",
+    "5d.q.easier_group_to_lose": "acid_derivatives.reactivity",
+    "5d.q.amide_bent_out_of_line": "acid_derivatives.amide_nitrogen",
+    "5d.q.alcohol_no_ester_can_give": "acid_derivatives.adding_twice",
+    "5d.q.label_found_in_leftover_ester": "acid_derivatives.attack_at_carbonyl",
+    "5d.q.one_anhydride_two_targets": "acid_derivatives.reactivity",
+    "5d.q.oxidizing_a_phenol": "phenols_and_quinones.quinone_redox",
+    "5d.q.where_the_nitro_group_sits": "phenols_and_quinones.phenol_acidity",
+    "5d.q.mostly_phenoxide": "phenols_and_quinones.ionized_or_not",
+    "5d.q.ubiquinone_gains_electrons": "phenols_and_quinones.quinone_redox",
+    "5d.q.ubiquinone_without_its_tail": "phenols_and_quinones.ubiquinone_shuttle",
+    "5d.q.benzyl_alcohol_isnt_a_phenol": "phenols_and_quinones.phenol_acidity",
+    "5d.q.baking_soda_or_lye": "phenols_and_quinones.ionized_or_not",
+    "5d.q.three_bromines_on_phenol": "phenols_and_quinones.ring_reactions",
+    "5d.q.blocked_after_ubiquinone": "phenols_and_quinones.quinone_redox",
+    "5d.q.which_oxygen_gets_the_methyl": "phenols_and_quinones.ionized_or_not",
+    "5d.q.acid_without_a_carboxyl": "phenols_and_quinones.phenol_acidity",
+    "5d.q.color_of_an_ion": "phenols_and_quinones.ionized_or_not",
+    "5d.q.oxygen_with_a_rival": "phenols_and_quinones.ring_reactions",
+    "5d.q.membranes_washed_with_oil": "phenols_and_quinones.ubiquinone_shuttle",
+    "5d.q.protons_on_the_quinone": "phenols_and_quinones.ubiquinone_shuttle",
+    "5d.q.which_nitrogen_takes_the_proton": "aromatic_heterocycles.basic_nitrogen",
+    "5d.q.pyrrole_and_pyrrolidine": "aromatic_heterocycles.basic_nitrogen",
+    "5d.q.ring_that_isnt_aromatic": "aromatic_heterocycles.aromatic_rules",
+    "5d.q.sulfur_and_two_nitrogens": "aromatic_heterocycles.counting_electrons",
+    "5d.q.fastest_with_bromine": "aromatic_heterocycles.ring_reactivity",
+    "5d.q.equal_bonds_in_pyridine": "aromatic_heterocycles.aromatic_rules",
+    "5d.q.oxygen_in_benzofuran": "aromatic_heterocycles.counting_electrons",
+    "5d.q.pyridine_and_piperidine": "aromatic_heterocycles.basic_nitrogen",
+    "5d.q.quinoline_and_indole": "aromatic_heterocycles.basic_nitrogen",
+    "5d.q.coenzyme_ring_after_hydride": "aromatic_heterocycles.aromatic_rules",
+    "5d.q.pyridine_joined_to_pyrrole": "aromatic_heterocycles.ring_reactivity",
+    "5d.q.ring_nitrogen_or_side_nitrogen": "aromatic_heterocycles.basic_nitrogen",
+    "5d.q.pyrrole_without_its_hydrogen": "aromatic_heterocycles.counting_electrons",
+    "5d.q.ring_eager_to_lose_hydride": "aromatic_heterocycles.aromatic_rules",
+    "5d.q.second_nitrogen_hurts": "aromatic_heterocycles.basic_nitrogen",
+    "5d.q.which_c4h8o2": "functional_groups.carbonyl_neighbors",
+    "5d.q.reading_a_small_peptide": "functional_groups.carbonyl_neighbors",
+    "5d.q.methoxy_beside_the_ring_oxygen": "functional_groups.oxygen_links",
+    "5d.q.three_oxygen_bridges": "functional_groups.oxygen_links",
+    "5d.q.two_isomers_shaken_with_acid": "functional_groups.nitrogen_groups",
+    "5d.q.enzyme_grips_a_sugar": "functional_groups.nitrogen_groups",
+    "5d.q.amides_on_a_protein": "functional_groups.hydrogen_bonds",
+    "5d.q.version_that_crosses_fastest": "functional_groups.hydrogen_bonds",
+    "5d.q.sulfur_or_oxygen_first": "functional_groups.charge",
+    "5d.q.charge_on_a_drug": "functional_groups.charge"
+  },
+  "cards": {
+    "5d.strecker_carbon_source": "amino_acid_synthesis.strecker",
+    "5d.gabriel_nitrogen_source": "amino_acid_synthesis.one_nitrogen",
+    "5d.nucleotide_jobs": "nucleotide_roles.parts",
+    "5d.storage_fat_name": "lipids.building_blocks",
+    "5d.base_ester_hydrolysis_name": "lipids.soap",
+    "5d.sphingolipid_backbone": "lipids.building_blocks",
+    "5d.long_alcohol_ester": "lipids.building_blocks",
+    "5d.prostaglandin_precursor": "lipids.signals",
+    "5d.clotting_vitamin": "lipids.vitamins",
+    "5d.aldose_ketose_intermediate": "sugar_tautomerism.enediols",
+    "5d.carbonyl_attack_site": "aldehydes_and_ketones.carbonyl_reactivity",
+    "5d.aldehyde_vs_ketone_reactivity": "aldehydes_and_ketones.carbonyl_reactivity",
+    "5d.primary_amine_product": "aldehydes_and_ketones.amines",
+    "5d.acetal_as_protection": "aldehydes_and_ketones.acetals",
+    "5d.ketone_reduction_product": "aldehydes_and_ketones.oxidation_and_reduction",
+    "5d.hydride_reagent_choice": "aldehydes_and_ketones.oxidation_and_reduction",
+    "5d.alpha_hydrogen_acidity": "aldehydes_and_ketones.alpha_hydrogens",
+    "5d.favored_tautomer": "aldehydes_and_ketones.alpha_hydrogens",
+    "5d.aldol_new_group": "aldehydes_and_ketones.aldol",
+    "5d.aldol_condensation_product": "aldehydes_and_ketones.aldol",
+    "5d.kinetic_enolate": "aldehydes_and_ketones.alpha_hydrogens",
+    "5d.alcohol_boiling_point": "alcohols.hydrogen_bonding",
+    "5d.mild_oxidation_product": "alcohols.oxidation",
+    "5d.strong_oxidation_product": "alcohols.oxidation",
+    "5d.oxidation_resistant_alcohol": "alcohols.oxidation",
+    "5d.why_tosylate": "alcohols.leaving_group",
+    "5d.sn2_stereochemistry": "alcohols.configuration",
+    "5d.sn1_intermediate": "alcohols.configuration",
+    "5d.acid_vs_alcohol_acidity": "carboxylic_acids.substituents",
+    "5d.withdrawing_group_acidity": "carboxylic_acids.substituents",
+    "5d.acids_that_decarboxylate": "carboxylic_acids.losing_co2",
+    "5d.acid_plus_alcohol_product": "carboxylic_acids.replacing_oh",
+    "5d.derivative_reactivity_order": "acid_derivatives.reactivity",
+    "5d.why_amides_unreactive": "acid_derivatives.amide_nitrogen",
+    "5d.beta_lactam_reactivity": "acid_derivatives.amide_nitrogen",
+    "5d.substitution_intermediate": "acid_derivatives.attack_at_carbonyl",
+    "5d.phenol_vs_alcohol_acidity": "phenols_and_quinones.phenol_acidity",
+    "5d.reduced_quinone": "phenols_and_quinones.quinone_redox",
+    "5d.aromatic_electron_rule": "aromatic_heterocycles.aromatic_rules",
+    "5d.pyridine_vs_pyrrole_basicity": "aromatic_heterocycles.basic_nitrogen",
+    "5d.vision_vitamin": "lipids.vitamins",
+    "5d.calcium_absorption_vitamin": "lipids.vitamins",
+    "5d.membrane_antioxidant_vitamin": "lipids.vitamins",
+    "5d.cyanide_addition_product": "aldehydes_and_ketones.carbonyl_reactivity",
+    "5d.secondary_amine_product": "aldehydes_and_ketones.amines",
+    "5d.sn2_substrate_order": "alcohols.crowding"
+  }
+}

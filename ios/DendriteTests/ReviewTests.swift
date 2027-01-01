@@ -15,15 +15,15 @@ import Testing
     deinit { try? FileManager.default.removeItem(at: folder) }
 
     /// Core typed cards t1..., core rated cards r1..., and typed cards x1... outside the core. Every typed answer is "zymogen".
-    private static func file(_ category: String = "1A", typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Set<String> = []) throws -> Data {
+    private static func file(_ category: String = "1A", typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Set<String> = [], answer: String = "Zymogen") throws -> Data {
         func cards(_ prefix: String, _ count: Int) -> [[String: Any]] {
             (0..<count).map { n in
                 var card: [String: Any] = [
                     "id": "\(category).\(prefix)\(n + 1)", "topic": category == "1A" ? "enzymes" : "glycolysis", "kind": prefix == "r" ? "reveal" : "typed",
-                    "prompt": "Made-up prompt \(category) \(prefix)\(n + 1)?", "answer": "Zymogen", "explanation": "Made up.", "sources": ["s"], "core": prefix != "x",
+                    "prompt": "Made-up prompt \(category) \(prefix)\(n + 1)?", "answer": answer, "explanation": "Made up.", "sources": ["s"], "core": prefix != "x",
                 ]
                 if demoted.contains("\(prefix)\(n + 1)") { (card["core"], card["was_core"]) = (false, true) }
-                if prefix != "r" { card["accepted_answers"] = ["Zymogen"] }
+                if prefix != "r" { card["accepted_answers"] = [answer] }
                 return card
             }
         }
@@ -130,7 +130,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         }
         let reopen = try clock.measure { model = facts(try study(deck)); #expect(model?.line.isEmpty == false) }
         let used = try #require(model)
-        while used.card?.typedItem == nil { used.reveal(); used.rate(.matched) }
+        try repeatWhile({ used.card?.typedItem == nil }) { used.reveal(); used.rate(.matched) }
         used.text = "banana"
         let answer = clock.measure { used.check() }
         #expect(used.result?.isRight == false)
@@ -232,7 +232,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
             #expect((study.upcomingReviews(expected: model.reviewDays).first { $0.daysAway == 0 }?.count ?? 0) == offer.due.count)
             #expect(model.newSummary?.hasPrefix("\(offer.new.count) new") ?? offer.new.isEmpty)
             var shown = 0
-            while model.card != nil { try pass(model); shown += 1 }
+            try repeatWhile({ model.card != nil }) { try pass(model); shown += 1 }
             #expect(shown == offer.count && model.offer?.count == 0 && model.status == "Nothing due", "day \(day)")
         }
     }
@@ -278,7 +278,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         #expect(model.actions.map(\.title) == ["Next", "I was right"])
         press(model, "Next")
         for (title, grade) in [("Got it", SelfGrade.matched), ("Partly", .partial), ("Missed it", .missed)] {
-            while model.card?.typedItem != nil { try pass(model) }
+            try repeatWhile({ model.card?.typedItem != nil }) { try pass(model) }
             let id = try #require(model.card?.id)
             #expect(model.actions.map(\.title) == ["Show answer"])
             press(model, "Show answer")
@@ -286,7 +286,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
             press(model, title)
             #expect(try last()?.cardID == id && last()?.response == .rated(grade), "\(title)")
         }
-        while model.card?.typedItem != nil { try pass(model) }
+        try repeatWhile({ model.card?.typedItem != nil }) { try pass(model) }
         let open = try #require(model.card)
         press(model, "I know this already")
         #expect(try study.store.facts().marks[.known]?.keys.first == open.id && model.undoAction?.label == "Undo skipping the card")
@@ -321,9 +321,9 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         let model = facts(try study(Self.library(typed: 4, rated: 4)))
         typealias Row = RecallPlan.ResultRow
         for right in [true, true, false, true] { try pass(model, right: right) }
-        while let card = model.card, card.typedItem != nil { try pass(model) }
+        try repeatWhile({ model.card?.typedItem != nil }) { try pass(model) }
         for title in ["Got it", "Got it", "Partly", "Missed it"] {
-            while model.card?.typedItem != nil { try pass(model) }
+            try repeatWhile({ model.card?.typedItem != nil }) { try pass(model) }
             press(model, "Show answer")
             press(model, title)
         }
@@ -416,6 +416,170 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         for days in [16, 14, -1, nil] as [Int?] { plan(days); #expect(!model.moreNote.contains("every core card")) }
     }
 
+    /// Misses on one topic bring its new cards forward from the next day, and the note says so.
+    @Test func aTopicThatNeedsWorkComesFirstFromTheNextDay() throws {
+        // One new card in four is on enzymes, unless they need work.
+        let files = try [Self.file(typed: 100), Self.file("1D", typed: 300)]
+        let study = try study(CardLibrary(syllabus: #require(CardLibrary.bundledSyllabus()), cardFiles: files)), model = facts(study)
+        study.update { $0.examDay = clock.now.localDay.adding(days: 30).description }
+        func isEnzyme(_ id: String) -> Bool { id.hasPrefix("1A") }
+        var missed: Set<String> = []
+        let planned = try #require(model.plan.offer?.new)
+        // Each is missed once. Missing every retry too would keep new cards waiting all day.
+        try repeatWhile({ missed.count < 5 }, limit: 50) {
+            let card = try #require(model.card)
+            try pass(model, right: !isEnzyme(card.id) || !missed.insert(card.id).inserted)
+        }
+        let left = try #require(model.plan.offer?.new)
+        #expect(left == Array(planned.filter { study.schedule?.isSeen($0) == false }.prefix(left.count)), "answers never change today's order")
+        #expect(!model.planNote.contains("need work"))
+        clock.advance(days: 1)
+        model.refresh()
+        #expect(model.planNote.hasSuffix("The most useful come first: topics that need work, mixed with some from every exam section. This number may rise as those topics improve."))
+        let new = try #require(model.plan.offer?.new)
+        // Now every second one is. Her last new card was on enzymes, so the other topic goes first.
+        #expect(planned.prefix(12).count(where: isEnzyme) == 3)
+        #expect(new.count > 3 && new.enumerated().allSatisfy { ($0 % 2 == 1) == isEnzyme($1) }, "\(new)")
+        #expect(facts(study).plan.offer?.new == new, "a relaunch gives the same order")
+    }
+
+    private func twoCategories(at name: String = "study") throws -> StudyModel {
+        let files = try [Self.file(typed: 200), Self.file("1D", typed: 200)]
+        return try study(CardLibrary(syllabus: #require(CardLibrary.bundledSyllabus()), cardFiles: files), at: name)
+    }
+    /// An exam mistake on one topic, as its editor saves it.
+    private func logMistake(_ study: StudyModel, _ topic: String, changing old: ExamMistake? = nil) throws {
+        let plan = ExamPlanModel(study: study)
+        if plan.exams.isEmpty { plan.add("Trial", on: clock.now.localDay) }
+        let exam = try #require(plan.exams.first)
+        var draft = MistakeDraft()
+        (draft.section, draft.topicID, draft.reason) = (.bioBiochem, topic, .didNotKnow)
+        #expect(plan.mistakes.save(draft, to: exam.id, on: exam, changing: old))
+    }
+    /// Which category the first new cards are from. Topics that need work come first and every other time.
+    private func firstNew(_ study: StudyModel) throws -> [String] { try #require(facts(study).plan.offer?.new).prefix(6).map { String($0.prefix(2)) } }
+
+    /// The list for the day is kept, so an older record that changes counts from the next day, also after a relaunch.
+    @Test func changingAnOlderRecordNeverMovesTodaysCards() throws {
+        let first = try twoCategories()
+        try logMistake(first, "glycolysis")
+        clock.advance(days: 2)
+        let study = try twoCategories(), exams = ExamPlanModel(study: study), model = Review(study, exams), planned = try #require(model.plan.offer?.new)
+        #expect(planned.prefix(6).map { String($0.prefix(2)) } == ["1D", "1A", "1D", "1A", "1D", "1A"])
+
+        let old = try #require(exams.mistakes.log.mistakes.first), exam = try #require(exams.exams.first)
+        var draft = MistakeDraft()
+        (draft.section, draft.topicID, draft.reason) = (.bioBiochem, "enzymes", .didNotKnow)
+        #expect(exams.mistakes.save(draft, to: exam.id, on: exam, changing: old))
+        model.refresh()
+        #expect(model.plan.offer?.new == planned)
+        // A lesson works the order out again, but not the list.
+        study.logLesson("Basket weaving")
+        model.refresh()
+        #expect(model.plan.offer?.new == planned)
+        #expect(try facts(twoCategories()).plan.offer?.new == planned, "after a relaunch")
+
+        clock.advance(days: 1)
+        #expect(try firstNew(twoCategories()) == ["1A", "1D", "1A", "1D", "1A", "1D"])
+    }
+
+    /// A log that can't be read for a moment must not cost weak topics the whole day.
+    @Test func theDaysListWaitsUntilTheMistakesCanBeRead() throws {
+        try logMistake(twoCategories(), "glycolysis")
+        clock.advance(days: 2)
+        try edit(path, "ALTER TABLE mistake_entries RENAME TO gone")
+        let study = try twoCategories(), exams = ExamPlanModel(study: study), model = Review(study, exams)
+        func first() throws -> [String] { try #require(model.plan.offer?.new).prefix(4).map { String($0.prefix(2)) } }
+        #expect(exams.mistakes.isUnreadable)
+        #expect(try first() == ["1A", "1D", "1A", "1D"] && study.store.setting("recall.weakTopics") == nil)
+        try edit(path, "ALTER TABLE gone RENAME TO mistake_entries")
+        exams.refresh()
+        model.refresh()
+        #expect(!exams.mistakes.isUnreadable)
+        #expect(try first() == ["1D", "1A", "1D", "1A"] && study.store.setting("recall.weakTopics") != nil)
+    }
+
+    // MARK: Cards an update changed
+
+    /// Opens the same data with cards whose answer changed.
+    private func updated(_ answer: String = "Proenzyme") throws -> StudyModel {
+        try study(CardLibrary(syllabus: #require(CardLibrary.bundledSyllabus()), cardFiles: [Self.file(typed: 8, answer: answer)]))
+    }
+
+    @Test(arguments: [false, true]) func aVerdictGoesWhenItsCardChanged(isSavedEarlier: Bool) throws {
+        let model = facts(try updated("Zymogen")), card = try #require(model.card)
+        model.text = "banana"
+        model.check()
+        let same = try updated("Zymogen")
+        #expect(facts(same).result == model.result && facts(same).card == card, "an unchanged card keeps its verdict")
+        if isSavedEarlier { try forgetWording(same) }
+
+        let study = try updated(), before = try same.store.facts(), next = facts(study)
+        #expect(next.result == nil && next.text.isEmpty && next.card != nil && next.card?.id != card.id)
+        #expect(next.session.done == 1 && next.session.right == 0 && next.session.missed.map(\.id) == [card.id])
+        #expect(try study.store.facts() == before && study.schedule?.pending.map(\.cardID) == [card.id], "the answer and its review stay")
+        #expect(facts(try updated()).card == next.card, "it happens once")
+    }
+
+    @Test func aHalfTypedAnswerGoesWhenItsCardChanged() throws {
+        let model = facts(try updated("Zymogen")), card = try #require(model.card)
+        model.text = "zymo"
+        let same = try updated("Zymogen")
+        #expect(facts(same).text == "zymo")
+        let next = facts(try updated())
+        #expect(next.card?.id == card.id && next.text.isEmpty && next.result == nil && next.session.done == 0)
+        next.text = "proenzyme"
+        next.check()
+        #expect(next.result?.isRight == true)
+    }
+
+    /// Nothing says the card changed, so typing from before this was saved is kept.
+    @Test func aHalfTypedAnswerSavedEarlierStays() throws {
+        let model = facts(try updated("Zymogen"))
+        model.text = "zymo"
+        let same = try updated("Zymogen")
+        try forgetWording(same)
+        #expect(facts(try updated()).text == "zymo")
+    }
+
+    /// As sessions were saved before they kept the wording.
+    private func forgetWording(_ study: StudyModel) throws {
+        let data = try #require(try study.store.setting("recall.review"))
+        var saved = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(saved.removeValue(forKey: "wording") != nil)
+        try study.store.saveSetting("recall.review", JSONSerialization.data(withJSONObject: saved))
+    }
+
+    /// The list belongs to the data it was worked out from.
+    @Test func aBackupBringsItsOwnTopicsThatNeedWork() async throws {
+        let source = try twoCategories(at: "source"), targets = try ["one", "two"].map(twoCategories)
+        try logMistake(source, "glycolysis")
+        for target in targets { try logMistake(target, "enzymes") }
+        clock.advance(days: 2)
+        let work = folder.appending(path: "work")
+        func copy(_ study: StudyModel, _ name: String) async throws -> URL {
+            let backup = BackupModel(study: study, folder: work), saved = folder.appending(path: name)
+            await backup.prepare()
+            try FileManager.default.copyItem(at: try #require(backup.document).url, to: saved)
+            return saved
+        }
+        // One made before its review was opened today, so without a list for today, and one made after.
+        let before = try await copy(source, "before")
+        #expect(try firstNew(source).first == "1D")
+        let after = try await copy(source, "after")
+        for (saved, target) in zip([before, after], targets) {
+            let stale = facts(target)
+            #expect(stale.plan.offer?.new.first?.hasPrefix("1A") == true)
+            let restore = BackupModel(study: target, folder: work)
+            await restore.open(.success(saved))
+            restore.restore()
+            #expect(restore.notice == nil)
+            stale.refresh()
+            _ = stale.plan.offer
+            #expect(try firstNew(target) == ["1D", "1A", "1D", "1A", "1D", "1A"], "a screen from before the restore leaves nothing behind")
+        }
+    }
+
     /// Four days of about five minutes, not the 30 that the app starts out assuming.
     @Test func thePromiseFollowsWhatSheHasBeenDoing() throws {
         let study = try study(Self.library(typed: 400, rated: 400)), model = facts(study)
@@ -436,7 +600,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         var pace = try #require(model.forecast?.minutesPerDay)
         // Three full days back. Her pace never falls, and the estimate never drops below what she has met.
         for _ in 0..<3 {
-            while model.card != nil { try pass(model) }
+            try repeatWhile({ model.card != nil }) { try pass(model) }
             clock.advance(days: 1)
             model.refresh()
             let met = try #require(model.schedule?.results.core.correct), text = try #require(model.planNote.firstMatch(of: /about (\d+) of/)?.1)

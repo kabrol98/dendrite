@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "category": "4B",
+  "topics": {
+    "fluids": [
+      {
+        "id": "pressure_and_depth",
+        "name": "Pressure and depth",
+        "mix_up": "Thinks gauge pressure already includes the atmosphere"
+      },
+      {
+        "id": "pistons",
+        "name": "Pressure passed through a fluid",
+        "mix_up": "Thinks a hydraulic lift gives out more work than goes in"
+      },
+      {
+        "id": "buoyancy",
+        "name": "Buoyant force and floating",
+        "mix_up": "Thinks heavier objects get less buoyant force"
+      },
+      {
+        "id": "viscous_flow",
+        "name": "Viscosity, tube size and flow",
+        "mix_up": "Thinks flow depends only on the area of the tube"
+      },
+      {
+        "id": "speed_and_pressure",
+        "name": "Speed and pressure in flow",
+        "mix_up": "Thinks fluid squeezed into a narrow section has higher pressure"
+      },
+      {
+        "id": "turbulence",
+        "name": "Smooth and turbulent flow",
+        "mix_up": "Thinks a more viscous fluid is more likely to turn turbulent"
+      },
+      {
+        "id": "surface_forces",
+        "name": "Cohesion, adhesion and surface tension",
+        "mix_up": "Thinks every liquid climbs a narrow tube"
+      }
+    ],
+    "gases": [
+      {
+        "id": "gas_law_ratios",
+        "name": "Pressure, volume and temperature together",
+        "mix_up": "Thinks Celsius temperatures can be used in gas law ratios"
+      },
+      {
+        "id": "heating_a_gas",
+        "name": "Heating at fixed volume or pressure",
+        "mix_up": "Thinks a gas needs the same heat either way"
+      },
+      {
+        "id": "counting_molecules",
+        "name": "Equal volumes, equal molecules",
+        "mix_up": "Thinks heavier molecules take up more room in a gas"
+      },
+      {
+        "id": "partial_pressure",
+        "name": "Partial pressure",
+        "mix_up": "Thinks each gas’s share depends on its mass"
+      },
+      {
+        "id": "speed_and_temperature",
+        "name": "Molecular speed and temperature",
+        "mix_up": "Thinks doubling the temperature doubles the molecules’ speed"
+      },
+      {
+        "id": "effusion",
+        "name": "How fast gases leak out",
+        "mix_up": "Thinks a gas 4 times heavier leaks 4 times slower"
+      },
+      {
+        "id": "real_gases",
+        "name": "When gases stop being ideal",
+        "mix_up": "Thinks attractions and molecular volume both lower the pressure"
+      }
+    ]
+  },
+  "questions": {
+    "4b.q.two_blocks_held_under": "fluids.buoyancy",
+    "4b.q.sensor_in_an_oil_tank": "fluids.pressure_and_depth",
+    "4b.q.longer_wider_tube": "fluids.viscous_flow",
+    "4b.q.narrow_section_of_pipe": "fluids.speed_and_pressure",
+    "4b.q.thinner_glass_tube": "fluids.surface_forces",
+    "4b.q.warming_a_sealed_canister": "gases.heating_a_gas",
+    "4b.q.two_balloons_same_size": "gases.counting_molecules",
+    "4b.q.helium_and_xenon_together": "gases.speed_and_temperature",
+    "4b.q.argon_added_to_a_flask": "gases.partial_pressure",
+    "4b.q.gas_near_condensing": "gases.real_gases",
+    "4b.q.small_piston_big_piston": "fluids.pistons",
+    "4b.q.block_moved_to_oil": "fluids.buoyancy",
+    "4b.q.smooth_flow_breaks_up": "fluids.turbulence",
+    "4b.q.drop_on_a_plastic_sheet": "fluids.surface_forces",
+    "4b.q.hole_in_an_oil_tank": "fluids.speed_and_pressure",
+    "4b.q.pressure_volume_table": "gases.gas_law_ratios",
+    "4b.q.helium_and_oxygen_by_mass": "gases.partial_pressure",
+    "4b.q.two_speed_curves": "gases.speed_and_temperature",
+    "4b.q.van_der_waals_constants": "gases.real_gases",
+    "4b.q.gas_left_after_burning": "gases.counting_molecules",
+    "4b.q.weighed_in_two_liquids": "fluids.buoyancy",
+    "4b.q.oil_on_water": "fluids.pressure_and_depth",
+    "4b.q.sixteen_thin_tubes": "fluids.viscous_flow",
+    "4b.q.pipe_that_widens": "fluids.speed_and_pressure",
+    "4b.q.same_flow_thinner_tube": "fluids.turbulence",
+    "4b.q.less_squeeze_more_heat": "gases.gas_law_ratios",
+    "4b.q.oxygen_dried_out": "gases.partial_pressure",
+    "4b.q.twice_the_speed": "gases.speed_and_temperature",
+    "4b.q.ratio_falls_then_rises": "gases.real_gases",
+    "4b.q.slow_leaking_gas": "gases.effusion"
+  },
+  "cards": {
+    "4b.floating_fraction": "fluids.buoyancy",
+    "4b.pressure_at_depth": "fluids.pressure_and_depth",
+    "4b.hydraulic_lift": "fluids.pistons",
+    "4b.gauge_to_absolute": "fluids.pressure_and_depth",
+    "4b.archimedes_principle": "fluids.buoyancy",
+    "4b.cohesion_name": "fluids.surface_forces",
+    "4b.continuity_scaling": "fluids.speed_and_pressure",
+    "4b.poiseuille_radius": "fluids.viscous_flow",
+    "4b.viscosity_name": "fluids.viscous_flow",
+    "4b.turbulence_causes": "fluids.turbulence",
+    "4b.bernoulli_narrowing": "fluids.speed_and_pressure",
+    "4b.stp_molar_volume": "gases.counting_molecules",
+    "4b.atm_in_torr": "gases.gas_law_ratios",
+    "4b.boyle_scaling": "gases.gas_law_ratios",
+    "4b.charles_celsius_trap": "gases.gas_law_ratios",
+    "4b.ideal_gas_law": "gases.gas_law_ratios",
+    "4b.average_kinetic_energy": "gases.speed_and_temperature",
+    "4b.same_temperature_speeds": "gases.speed_and_temperature",
+    "4b.graham_ratio": "gases.effusion",
+    "4b.cp_greater_than_cv": "gases.heating_a_gas",
+    "4b.ideal_behavior_conditions": "gases.real_gases",
+    "4b.van_der_waals_constants": "gases.real_gases",
+    "4b.partial_pressure_calc": "gases.partial_pressure"
+  }
+}

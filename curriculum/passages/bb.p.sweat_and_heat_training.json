@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.sweat_and_heat_training",
+  "section": "BB",
+  "title": "Sweating before and after training in heat",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_17_6",
+      "title": "The Adrenal Glands",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands"
+    },
+    {
+      "id": "os_ap_19_4",
+      "title": "Anatomy and Physiology 2e, 19.4 Cardiac Physiology",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology"
+    },
+    {
+      "id": "os_ap_5_3",
+      "title": "Anatomy and Physiology 2e, 5.3 Functions of the Integumentary System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-3-functions-of-the-integumentary-system"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Twelve healthy adults pedaled for 60 minutes a day in a room at 40 °C and 20% relative humidity. The work rate was the same each day for 10 days. Before the first day, none of them had spent time in hot places for at least two months. Researchers recorded several values near the end of the sessions on days 1, 5 and 10 (Table 1). Sweat was collected from the forearm, and its Na⁺ concentration was taken to stand for that of the whole body."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Average values near the end of each session",
+      "columns": [
+        "Measure",
+        "Day 1",
+        "Day 5",
+        "Day 10"
+      ],
+      "rows": [
+        [
+          "Core temperature (°C)",
+          "39.0",
+          "38.6",
+          "38.3"
+        ],
+        [
+          "Sweat rate (L/h)",
+          "0.9",
+          "1.2",
+          "1.4"
+        ],
+        [
+          "Na⁺ in sweat (mM)",
+          "60",
+          "40",
+          "30"
+        ],
+        [
+          "Heart rate (beats/min)",
+          "160",
+          "140",
+          "125"
+        ],
+        [
+          "Cardiac output (L/min)",
+          "20",
+          "20",
+          "20"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "As sweat moves from the base of a sweat gland to the skin surface, cells that line the duct take back part of its Na⁺. Little water follows."
+    },
+    {
+      "kind": "text",
+      "text": "Another twelve adults went through the same training while taking a drug that blocks the aldosterone receptor. On day 1, their values matched those of the first group. On day 10, they again sweated at 1.4 L/h and had a core temperature of 38.3 °C, but the Na⁺ concentration of their sweat was 58 mM."
+    },
+    {
+      "kind": "text",
+      "text": "On day 11, the first group repeated the session in a room at 40 °C and 90% relative humidity. They sweated at 1.5 L/h. Much of the sweat dripped to the floor, and their core temperature reached 39.2 °C before the hour was over. The second group did not take part in this session. Everyone drank enough water to replace what they lost, and nobody left the study. The researchers noted that the two groups had been trained at different times of the year."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.sweat_and_heat_training.q1",
+      "topic": "skin",
+      "subtopic": "Salt loss in sweat",
+      "needs_passage": true,
+      "prompt": "In the first group, how did the amount of Na⁺ lost in sweat per hour change from day 1 to day 10?",
+      "options": {
+        "a": "It fell by 12 mmol",
+        "b": "It rose by 30 mmol",
+        "c": "It rose by 12 mmol",
+        "d": "It fell by 30 mmol"
+      },
+      "key": "a",
+      "hint": "The amount lost depends on two rows of Table 1, not on one.",
+      "explanation": "The loss per hour is the sweat rate times the concentration. On day 1 it was 0.9 × 60 = 54 mmol, and on day 10 it was 1.4 × 30 = 42 mmol, so it fell by 12. The concentration fell by 30 mM, but that is not an amount, because the volume of sweat rose at the same time. The rise in volume was not enough to outweigh the fall in concentration.",
+      "sources": [
+        "os_ap_5_3"
+      ]
+    },
+    {
+      "id": "bb.p.sweat_and_heat_training.q2",
+      "topic": "skin",
+      "subtopic": "Hormones and sweat",
+      "needs_passage": true,
+      "prompt": "According to the second group, which changes during training appear to depend on aldosterone?",
+      "options": {
+        "a": "Both the fall in sweat Na⁺ and the rise in sweat rate",
+        "b": "The fall in sweat Na⁺, but not the rise in sweat rate",
+        "c": "The rise in sweat rate, but not the fall in sweat Na⁺",
+        "d": "Neither the fall in sweat Na⁺ nor the rise in sweat rate"
+      },
+      "key": "b",
+      "hint": "Which day 10 values differ between the two groups, and which are the same?",
+      "explanation": "With aldosterone receptors blocked, sweat Na⁺ stayed near its starting value (58 mM against 30 mM in the first group). The sweat rate reached 1.4 L/h and core temperature 38.3 °C in both groups, so those changes don’t seem to need aldosterone. The hormone makes the duct cells take back more Na⁺, much as it does in the collecting duct of the kidney. The groups trained at different times of the year, so the comparison is not perfect.",
+      "sources": [
+        "os_ap_17_6"
+      ]
+    },
+    {
+      "id": "bb.p.sweat_and_heat_training.q3",
+      "topic": "circulatory_system",
+      "subtopic": "Cardiac output",
+      "needs_passage": true,
+      "prompt": "How did the volume of blood pumped per heartbeat in the first group change from day 1 to day 10?",
+      "options": {
+        "a": "It fell by 35 mL",
+        "b": "It rose by 15 mL",
+        "c": "It rose by 35 mL",
+        "d": "It did not change"
+      },
+      "key": "c",
+      "hint": "Cardiac output is heart rate times stroke volume. Use both rows for each day.",
+      "explanation": "Stroke volume is cardiac output divided by heart rate. On day 1 it was 20,000/160 = 125 mL, and on day 10 it was 20,000/125 = 160 mL, a rise of 35 mL. Cardiac output stayed the same, so a slower heart must have pumped more with each beat.",
+      "sources": [
+        "os_ap_19_4"
+      ]
+    },
+    {
+      "id": "bb.p.sweat_and_heat_training.q4",
+      "topic": "skin",
+      "subtopic": "Study design",
+      "needs_passage": true,
+      "prompt": "Which feature of the study most limits the claim that the drug alone explains the difference in sweat Na⁺ on day 10?",
+      "options": {
+        "a": "The two groups went through different training",
+        "b": "Only one group replaced the water that it lost",
+        "c": "The two groups had different sweat Na⁺ on day 1",
+        "d": "The two groups trained at different times of the year"
+      },
+      "key": "d",
+      "hint": "Each choice names a difference between the groups. Which one did the study report?",
+      "explanation": "The season differed along with the drug. A group that trained in warmer months may already have met more heat outside the study, which could change its sweat. The other differences would also have been problems, but the passage rules them out. The groups matched on day 1, they went through the same training, and everyone replaced the water that they lost.",
+      "sources": [
+        "os_ap_5_3"
+      ]
+    }
+  ]
+}

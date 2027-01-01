@@ -317,6 +317,76 @@
       "id": "os_org_25_9",
       "title": "Organic Chemistry, 25.9 Polysaccharides and Their Synthesis",
       "url": "https://openstax.org/books/organic-chemistry/pages/25-9-polysaccharides-and-their-synthesis"
+    },
+    {
+      "id": "os_org_11_3",
+      "title": "Organic Chemistry, 11.3 Characteristics of the SN2 Reaction",
+      "url": "https://openstax.org/books/organic-chemistry/pages/11-3-characteristics-of-the-sn2-reaction"
+    },
+    {
+      "id": "os_org_5_11",
+      "title": "Organic Chemistry, 5.11 Prochirality",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-11-prochirality"
+    },
+    {
+      "id": "os_org_19_5",
+      "title": "Organic Chemistry, 19.5 Nucleophilic Addition of H2O: Hydration",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-5-nucleophilic-addition-of-h2o-hydration"
+    },
+    {
+      "id": "os_org_23_5",
+      "title": "Organic Chemistry, 23.5 Mixed Aldol Reactions",
+      "url": "https://openstax.org/books/organic-chemistry/pages/23-5-mixed-aldol-reactions"
+    },
+    {
+      "id": "os_chem_10_1",
+      "title": "Chemistry 2e, 10.1 Intermolecular Forces",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+    },
+    {
+      "id": "os_org_19_12",
+      "title": "Organic Chemistry, 19.12 Biological Reductions",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-12-biological-reductions"
+    },
+    {
+      "id": "os_org_24_8",
+      "title": "Organic Chemistry, 24.8 Reactions of Arylamines",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-8-reactions-of-arylamines"
+    },
+    {
+      "id": "os_org_24_4",
+      "title": "Organic Chemistry, 24.4 Basicity of Arylamines",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-4-basicity-of-arylamines"
+    },
+    {
+      "id": "os_org_3_1",
+      "title": "Organic Chemistry, 3.1 Functional Groups",
+      "url": "https://openstax.org/books/organic-chemistry/pages/3-1-functional-groups"
+    },
+    {
+      "id": "os_org_18_1",
+      "title": "Organic Chemistry, 18.1 Names and Properties of Ethers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/18-1-names-and-properties-of-ethers"
+    },
+    {
+      "id": "os_org_2_12",
+      "title": "Organic Chemistry, 2.12 Noncovalent Interactions between Molecules",
+      "url": "https://openstax.org/books/organic-chemistry/pages/2-12-noncovalent-interactions-between-molecules"
+    },
+    {
+      "id": "os_bio_5_2",
+      "title": "Biology 2e, 5.2 Passive Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+    },
+    {
+      "id": "os_org_24_5",
+      "title": "Organic Chemistry, 24.5 Biological Amines and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-5-biological-amines-and-the-henderson-hasselbalch-equation"
+    },
+    {
+      "id": "os_org_18_7",
+      "title": "Organic Chemistry, 18.7 Thiols and Sulfides",
+      "url": "https://openstax.org/books/organic-chemistry/pages/18-7-thiols-and-sulfides"
     }
   ],
   "questions": [
@@ -505,6 +575,99 @@
       ]
     },
     {
+      "id": "5d.q.glycol_loses_its_oh",
+      "topic": "alcohols",
+      "subtopic": "Hydrogen bonding and boiling points",
+      "prompt": "In HOCH₂CH₂OH, the two OH groups are changed to OCH₃ one at a time. Each change makes the molecule heavier, yet the boiling point falls from 197 °C to 125 °C and then to 85 °C. What best explains the fall?",
+      "options": {
+        "a": "Each change weakens the C–O bonds that must break during boiling",
+        "b": "Each change removes a hydrogen that could be given to a hydrogen bond",
+        "c": "Each change weakens the dispersion forces between the molecules",
+        "d": "Each change removes an oxygen that could accept a hydrogen bond"
+      },
+      "key": "b",
+      "hint": "List what is lost and what is kept when OH becomes OCH₃. Which of these matters between one molecule and the next?",
+      "explanation": "A hydrogen on oxygen is attracted to an oxygen of a neighboring molecule. Changing OH to OCH₃ keeps the oxygen but replaces that hydrogen with a carbon group, so the molecules hold each other less tightly. Dispersion forces get somewhat stronger as a molecule gets heavier, so they would raise the boiling point. Boiling separates molecules. It doesn't break C–O bonds.",
+      "sources": [
+        "os_org_17_2"
+      ]
+    },
+    {
+      "id": "5d.q.cyanide_mixed_with_acid",
+      "topic": "alcohols",
+      "subtopic": "Turning OH into a leaving group",
+      "prompt": "Strong acid helps bromide replace the OH group of an alcohol. A student plans to make a nitrile the same way, by mixing 1-butanol with NaCN and plenty of strong acid. HCN has a pKa of 9.3. Why will the plan fail?",
+      "options": {
+        "a": "Cyanide takes the proton from the OH group, so it can't leave",
+        "b": "Cyanide ion is too weak a nucleophile to attack any carbon",
+        "c": "The acid can protonate cyanide but not the OH group",
+        "d": "The acid turns cyanide into HCN, a much poorer nucleophile"
+      },
+      "key": "d",
+      "hint": "The acid has two places to put a proton. What does that do to each partner in the reaction?",
+      "explanation": "Acid does make the OH easier to lose, by turning it into water. But cyanide is also a base, and in strong acid nearly all of it becomes HCN, which has no negative charge and attacks poorly. Bromide works because it is a very weak base and stays as Br⁻ in acid. Making the tosylate first gives a good leaving group without acid, and cyanide can then attack.",
+      "sources": [
+        "os_org_11_3"
+      ]
+    },
+    {
+      "id": "5d.q.three_unlabeled_alcohols",
+      "topic": "alcohols",
+      "subtopic": "Oxidizing alcohols",
+      "prompt": "Three alcohols, X, Y and Z, are each warmed with excess CrO₃ in aqueous acid. X doesn't react. Y gives a product that isn't acidic. Z gives a product that bubbles when NaHCO₃ is added. What kinds of alcohol are they?",
+      "options": {
+        "a": "X is tertiary, Y is primary and Z is secondary",
+        "b": "X is primary, Y is secondary and Z is tertiary",
+        "c": "X is tertiary, Y is secondary and Z is primary",
+        "d": "X is secondary, Y is tertiary and Z is primary"
+      },
+      "key": "c",
+      "hint": "Which kind of product would fizz with bicarbonate? Ask how many hydrogens its alcohol must have had on the carbon with the OH.",
+      "explanation": "Bubbles with NaHCO₃ show a carboxylic acid, and a primary alcohol can be oxidized that far. A secondary alcohol stops at a ketone, which isn't acidic. A tertiary alcohol has no hydrogen on the carbon that holds the OH, so it doesn't react. An aldehyde wouldn't be found here, because excess oxidant in water takes it on to the acid.",
+      "sources": [
+        "os_org_17_7",
+        "os_org_20_2"
+      ]
+    },
+    {
+      "id": "5d.q.there_and_back_again",
+      "topic": "alcohols",
+      "subtopic": "Making alcohols by reduction",
+      "prompt": "Pure (R)-2-butanol is oxidized with Dess–Martin periodinane. The product is purified and treated with NaBH₄, and then acid is added. Which alcohol or ketone does this give?",
+      "options": {
+        "a": "(S)-2-Butanol, its mirror image",
+        "b": "Equal amounts of (R)- and (S)-2-butanol",
+        "c": "2-Butanone, which NaBH₄ doesn't reduce",
+        "d": "(R)-2-Butanol, as at the start"
+      },
+      "key": "b",
+      "hint": "Look at the compound in the middle. What shape is the key carbon, and does the molecule still know which form it came from?",
+      "explanation": "Oxidation gives 2-butanone, whose C=O carbon is flat and has no configuration, so the R arrangement is lost. Nothing else in the flask favors one side, so hydride adds to either face equally well and gives R and S in equal amounts. Getting only one of them would need something that remembers or selects a side. NaBH₄ does reduce ketones.",
+      "sources": [
+        "os_org_5_11",
+        "os_org_17_7",
+        "os_org_19_7"
+      ]
+    },
+    {
+      "id": "5d.q.primary_but_slow",
+      "topic": "alcohols",
+      "subtopic": "Crowding in SN2 reactions",
+      "prompt": "Two primary alcohols are turned into tosylates. Azide ion (N₃⁻) replaces the OTs group of CH₃CH₂CH₂–OTs quickly, but it replaces that of (CH₃)₃CCH₂–OTs thousands of times more slowly. What best explains the difference?",
+      "options": {
+        "a": "Methyl groups on the next carbon block the way in",
+        "b": "Its larger carbon group makes OTs a poorer leaving group",
+        "c": "The slow tosylate has its OTs group on a tertiary carbon",
+        "d": "The slow tosylate must form a carbocation first"
+      },
+      "key": "a",
+      "hint": "Both carbons that hold OTs have two hydrogens. So what else would azide meet on its way in?",
+      "explanation": "The reaction is SN2, so azide must reach the back of the carbon that holds OTs. In (CH₃)₃CCH₂–OTs that carbon is primary, but the carbon beside it carries three methyl groups that get in the way. Calling a carbon primary isn't enough to predict a fast SN2 reaction. The leaving group is the same in both. A primary carbocation is too unstable to form easily.",
+      "sources": [
+        "os_org_11_3"
+      ]
+    },
+    {
       "id": "5d.q.most_reactive_carbonyl",
       "topic": "aldehydes_and_ketones",
       "subtopic": "Nucleophilic addition",
@@ -686,6 +849,99 @@
       "sources": [
         "os_org_23_1",
         "os_org_23_3"
+      ]
+    },
+    {
+      "id": "5d.q.ketone_that_keeps_its_water",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Nucleophilic addition",
+      "prompt": "In water, only about 0.1% of acetone, CH₃COCH₃, is present as the addition product with two OH groups on one carbon. Almost all of hexafluoroacetone, CF₃COCF₃, is present in that form. What best explains this?",
+      "options": {
+        "a": "CF₃ groups are smaller than CH₃ groups, so water fits more easily",
+        "b": "CF₃ groups pull electrons from the C=O carbon, which makes C=O less stable",
+        "c": "CF₃ groups push electrons toward the C=O carbon, so it attracts water",
+        "d": "CF₃ groups give up fluoride, which leaves space for two OH groups"
+      },
+      "key": "b",
+      "hint": "The C=O carbon is already partly positive. What would each kind of group do to that charge?",
+      "explanation": "The carbon of a C=O group is partly positive. Methyl groups give it some electron density and steady it. Fluorine is very electronegative, so CF₃ groups draw electrons away, which makes the carbon more positive and the C=O form less stable. Adding water relieves this. CF₃ is larger than CH₃, so size would work the other way.",
+      "sources": [
+        "os_org_19_5"
+      ]
+    },
+    {
+      "id": "5d.q.grignard_with_an_aldehyde_on_board",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Acetals as protecting groups",
+      "prompt": "A chemist wants to turn BrC₆H₄CHO into HOC(CH₃)₂–C₆H₄CHO by making a Grignard reagent from the bromide and adding it to acetone. Which order of steps should work?",
+      "options": {
+        "a": "Sodium borohydride, magnesium, acetone, then aqueous acid",
+        "b": "Ethylene glycol with acid, magnesium, acetone, then aqueous base",
+        "c": "Ethylene glycol with acid, magnesium, acetone, then aqueous acid",
+        "d": "Magnesium, acetone, ethylene glycol with acid, then aqueous acid"
+      },
+      "key": "c",
+      "hint": "Which group in the starting material would the Grignard reagent attack? Plan how to hide it, and how to get it back.",
+      "explanation": "The Grignard reagent would attack the CHO group of other molecules, so the aldehyde must be covered before magnesium is added. Ethylene glycol and acid turn it into an acetal, which Grignard reagents leave alone. Aqueous acid at the end brings the aldehyde back. Base wouldn't remove the acetal. Borohydride would turn CHO into CH₂OH for good, and its OH would destroy the Grignard reagent.",
+      "sources": [
+        "os_org_19_10",
+        "os_org_17_8",
+        "os_org_19_7"
+      ]
+    },
+    {
+      "id": "5d.q.oxidize_then_reduce",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Telling aldehydes from ketones",
+      "prompt": "4-Oxopentanal, CH₃COCH₂CH₂CHO, is treated with a mild oxidizing agent that changes one of its groups. The product is then treated with NaBH₄, and a little acid is added. Which open-chain compound forms?",
+      "options": {
+        "a": "4-Hydroxypentanoic acid, CH₃CH(OH)CH₂CH₂CO₂H",
+        "b": "4-Oxopentanoic acid, CH₃COCH₂CH₂CO₂H",
+        "c": "1,4-Pentanediol, CH₃CH(OH)CH₂CH₂CH₂OH",
+        "d": "5-Hydroxy-2-pentanone, CH₃COCH₂CH₂CH₂OH"
+      },
+      "key": "a",
+      "hint": "Take one step at a time. Which end has a hydrogen on its C=O carbon? Then ask what borohydride can still reduce.",
+      "explanation": "The oxidizing agent turns the CHO group into CO₂H, because the aldehyde has a hydrogen on its C=O carbon and the ketone doesn't. NaBH₄ then reduces the ketone to an alcohol but leaves the carboxylic acid alone. The diol would form if NaBH₄ were used first, while the CHO group was still there.",
+      "sources": [
+        "os_org_19_3",
+        "os_org_19_7"
+      ]
+    },
+    {
+      "id": "5d.q.dripping_in_the_acetaldehyde",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Aldol reaction",
+      "prompt": "Benzaldehyde is stirred with dilute NaOH while acetaldehyde is added drop by drop. This gives far more of the product that joins one molecule of each than adding all the acetaldehyde at once. Why does slow addition help?",
+      "options": {
+        "a": "Benzaldehyde is given enough time to form its own enolate",
+        "b": "Each acetaldehyde molecule loses its acidic hydrogens in the air",
+        "c": "Benzaldehyde becomes more reactive than acetaldehyde at low concentration",
+        "d": "Each acetaldehyde enolate is much more likely to meet benzaldehyde"
+      },
+      "key": "d",
+      "hint": "Decide which of the two can become an enolate. Then ask what that enolate is surrounded by in each case.",
+      "explanation": "Only acetaldehyde has α hydrogens, so only it can form an enolate. That enolate can attack either aldehyde. Slow addition keeps acetaldehyde scarce, so the enolate mostly meets benzaldehyde and the mixed product is favored. Adding it all at once gives acetaldehyde more chance to react with itself.",
+      "sources": [
+        "os_org_23_5"
+      ]
+    },
+    {
+      "id": "5d.q.how_much_enolate",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Acidity of α hydrogens",
+      "prompt": "Acetone has a pKa of about 19. In one flask it reacts with an equal number of moles of hydroxide, whose conjugate acid has a pKa of about 16. In another it reacts with an equal number of moles of LDA, whose conjugate acid has a pKa of 36. Ignore the solvent and side reactions. About how much acetone becomes enolate?",
+      "options": {
+        "a": "Less than 5% with hydroxide, and nearly all with LDA",
+        "b": "Less than 5% of it with either base",
+        "c": "Nearly all of it with either base",
+        "d": "Nearly all with hydroxide, and less than 5% with LDA"
+      },
+      "key": "a",
+      "hint": "An acid–base equilibrium favors the side with the weaker acid. Compare acetone with each conjugate acid.",
+      "explanation": "With hydroxide, the equilibrium constant is 10 to the power 16 − 19, or 0.001. Starting from equal amounts, the ratio of enolate to acetone is the square root of this, about 0.03, so only about 3% becomes enolate. With LDA the constant is 10 to the power 36 − 19, or 10¹⁷, so nearly all of it does. Both are strong bases, but what counts is the difference in pKa.",
+      "sources": [
+        "os_org_22_5"
       ]
     },
     {
@@ -871,6 +1127,99 @@
       ]
     },
     {
+      "id": "5d.q.trapped_on_one_side",
+      "topic": "carboxylic_acids",
+      "subtopic": "Ionization and pH",
+      "prompt": "A drug is a carboxylic acid with a pKa of 4.5, and only its uncharged form crosses a membrane. The pH is 4.5 on one side and 6.5 on the other. When the uncharged form has the same concentration on both sides, how does the total drug on the pH 6.5 side compare with the other side?",
+      "options": {
+        "a": "About the same",
+        "b": "About 10 times as high",
+        "c": "About 50 times as high",
+        "d": "About 1,000 times as high"
+      },
+      "key": "c",
+      "hint": "Give the uncharged form a concentration of 1 on both sides. How much charged form goes with it on each side?",
+      "explanation": "Call the uncharged form 1 on each side. At pH 4.5, equal to the pKa, the charged form is also 1, for a total of 2. At pH 6.5, two units above the pKa, the charged form is 100, for a total of 101. The ratio is 101 to 2, or about 50. The charged form can't cross back, so the drug builds up on the less acidic side.",
+      "sources": [
+        "os_org_20_3"
+      ]
+    },
+    {
+      "id": "5d.q.vapor_that_is_too_heavy",
+      "topic": "carboxylic_acids",
+      "subtopic": "Boiling points",
+      "prompt": "One molecule of acetic acid has a mass of 60 amu. Just above its boiling point, the average particle in the vapor has a mass near 100 amu. As the vapor is heated further, the average falls toward 60. What best explains this?",
+      "options": {
+        "a": "Molecules carry water with them, and heat drives it off",
+        "b": "Molecules are paired by hydrogen bonds, and heat separates them",
+        "c": "Molecules join to form an anhydride, and heat splits it",
+        "d": "Molecules lose protons, and the ions that form attract each other"
+      },
+      "key": "b",
+      "hint": "The average lies between 60 and 120. What could hold some molecules together loosely enough for heat alone to undo it?",
+      "explanation": "Two acetic acid molecules can share two hydrogen bonds, which makes a pair with a mass of 120. An average near 100 means that many, but not all, are paired. Hydrogen bonds are weak compared with covalent bonds, so warming separates the pairs. Forming an anhydride would release water, and heat wouldn't turn the anhydride back into the acid.",
+      "sources": [
+        "os_org_20_2",
+        "os_chem_10_1"
+      ]
+    },
+    {
+      "id": "5d.q.ester_that_ends_as_a_ketone",
+      "topic": "carboxylic_acids",
+      "subtopic": "Decarboxylation",
+      "prompt": "Ethyl 2-methyl-3-oxobutanoate, CH₃COCH(CH₃)CO₂CH₂CH₃, is heated in aqueous acid until no more gas comes off. Besides ethanol and the gas, what forms?",
+      "options": {
+        "a": "Propanoic acid, CH₃CH₂CO₂H",
+        "b": "3-Methyl-2-butanone, CH₃COCH(CH₃)₂",
+        "c": "2-Methyl-3-oxobutanoic acid, CH₃COCH(CH₃)CO₂H",
+        "d": "2-Butanone, CH₃COCH₂CH₃"
+      },
+      "key": "d",
+      "hint": "First, what does hot aqueous acid do to an ester? Then look at how far the new group is from the other C=O.",
+      "explanation": "Hot aqueous acid splits the ester to give ethanol and a carboxylic acid with a C=O group two carbons away. Acids like this lose CO₂ when heated, and a hydrogen takes the place of the CO₂H group, which leaves 2-butanone. The keto acid forms along the way, but the gas shows that it goes on to react. 3-Methyl-2-butanone has one carbon too many.",
+      "sources": [
+        "os_org_22_7"
+      ]
+    },
+    {
+      "id": "5d.q.one_carbon_longer",
+      "topic": "carboxylic_acids",
+      "subtopic": "Making carboxylic acids",
+      "prompt": "A chemist wants to turn butanoic acid, CH₃CH₂CH₂CO₂H, into pentanoic acid, which has one more carbon in its chain. Which series of steps should work?",
+      "options": {
+        "a": "SOCl₂, then excess NH₃, then hot aqueous acid",
+        "b": "LiAlH₄, then NaCN, then hot aqueous acid",
+        "c": "LiAlH₄, then PBr₃, then NaCN, then hot aqueous acid",
+        "d": "LiAlH₄, then PBr₃, then NaOH, then hot KMnO₄"
+      },
+      "key": "c",
+      "hint": "Count the carbons after every step. Then check that each step has a group that can leave.",
+      "explanation": "LiAlH₄ makes 1-butanol, and PBr₃ turns its OH into Br, a good leaving group. Cyanide replaces the bromide and brings the extra carbon, which hot aqueous acid turns into CO₂H. Without PBr₃, cyanide can't push off an OH group. The routes with KMnO₄ and with SOCl₂ add no carbon, so they both lead back to butanoic acid.",
+      "sources": [
+        "os_org_20_5",
+        "os_org_17_6"
+      ]
+    },
+    {
+      "id": "5d.q.clue_from_a_slow_ring",
+      "topic": "carboxylic_acids",
+      "subtopic": "Substituent effects on acidity",
+      "prompt": "A group Y makes a benzene ring react with bromine much more slowly than benzene does. Benzoic acid has a pKa of 4.2. In a buffer at pH 4.2, what should be true of benzoic acid with Y on its para carbon?",
+      "options": {
+        "a": "More than half is ionized, because Y pulls electrons from the ring",
+        "b": "Less than half is ionized, because Y pulls electrons from the ring",
+        "c": "Less than half is ionized, because Y gives electrons to the ring",
+        "d": "More than half is ionized, because Y gives electrons to the ring"
+      },
+      "key": "a",
+      "hint": "Bromine seeks electrons. What does the slow reaction say about Y? Then ask what Y does to the negative ion.",
+      "explanation": "Bromine attacks electron-rich rings fastest, so a slow reaction means that Y pulls electrons away. The same pull steadies the negative charge of the carboxylate ion, so this acid is stronger than benzoic acid and its pKa is below 4.2. At pH 4.2, above its pKa, more than half is ionized. Benzoic acid itself would be half ionized.",
+      "sources": [
+        "os_org_20_4",
+        "os_org_20_3"
+      ]
+    },
+    {
       "id": "5d.q.butanoic_acid_to_amino_acid",
       "topic": "amino_acid_synthesis",
       "subtopic": "Bromination, then ammonia",
@@ -1050,6 +1399,101 @@
       "explanation": "The carbonyl carbon keeps the groups it had and gains NH₂ and CN, and hot acid turns the CN into CO₂H. Acetone's carbon starts with two methyl groups, so the α carbon ends up with two methyls and no hydrogen. Two identical groups mean there is no chirality center. Alanine would need acetaldehyde, which brings one methyl and one hydrogen.",
       "sources": [
         "os_org_19_6",
+        "os_org_19_8"
+      ]
+    },
+    {
+      "id": "5d.q.nitrogen_that_stops_at_one",
+      "topic": "amino_acid_synthesis",
+      "subtopic": "Getting one nitrogen on",
+      "prompt": "An α-bromo ester reacts with the anion of phthalimide, whose nitrogen sits between two C=O groups. Unlike ammonia, this nitrogen ends up bonded to only one new carbon group. What best explains why it doesn't react again?",
+      "options": {
+        "a": "The product's nitrogen is positively charged, so it repels the bromo ester",
+        "b": "The product's nitrogen has no lone pair, so it can't act as a nucleophile",
+        "c": "The product's lone pair is shared with two C=O groups, and no N–H is left",
+        "d": "The product's N–H is too acidic, so it protonates more of the bromo ester"
+      },
+      "key": "c",
+      "hint": "Before the reaction, what made this nitrogen a good nucleophile? See what remains of that in the product.",
+      "explanation": "The phthalimide anion attacks because losing its N–H proton gave it a negative charge. After one attack the nitrogen is neutral, has no hydrogen left to lose, and its lone pair is spread over two C=O groups, so it is a very poor nucleophile. With ammonia, the product is an amine that is about as good a nucleophile as ammonia itself. The lone pair is still there, but it is tied up.",
+      "sources": [
+        "os_org_24_6",
+        "os_org_24_3"
+      ]
+    },
+    {
+      "id": "5d.q.strecker_with_one_center_set",
+      "topic": "amino_acid_synthesis",
+      "subtopic": "Racemic products",
+      "prompt": "Pure (S)-2-methylbutanal, CH₃CH₂CH(CH₃)CHO, is treated with ammonia and cyanide, then with hot aqueous acid, to make isoleucine. Suppose the carbon with the CH₃ branch keeps its arrangement throughout. What does the product contain?",
+      "options": {
+        "a": "Two stereoisomers that aren't mirror images of each other",
+        "b": "One stereoisomer, because the aldehyde was a single enantiomer",
+        "c": "Two stereoisomers that are mirror images of each other",
+        "d": "Four stereoisomers, because there are two chirality centers"
+      },
+      "key": "a",
+      "hint": "Draw the two chirality centers of isoleucine. Which one is new, and which one is the same in every molecule?",
+      "explanation": "Cyanide can add to either face, so the new α carbon forms as both R and S. The other chirality center has the same arrangement in every molecule. Two molecules that match at one center and differ at the other are diastereomers, not mirror images. All four stereoisomers would need a mixture of both forms of the aldehyde.",
+      "sources": [
+        "os_org_5_11",
+        "os_org_26_3"
+      ]
+    },
+    {
+      "id": "5d.q.acid_that_wont_brominate",
+      "topic": "amino_acid_synthesis",
+      "subtopic": "Bromination, then ammonia",
+      "prompt": "Four acids are each treated with Br₂ and PBr₃, and then water. Three of them gain a bromine on the α carbon. Which one comes back without a bromine?",
+      "options": {
+        "a": "2-Methylpropanoic acid, (CH₃)₂CHCO₂H",
+        "b": "Phenylacetic acid, C₆H₅CH₂CO₂H",
+        "c": "2,2-Dimethylpropanoic acid, (CH₃)₃CCO₂H",
+        "d": "3,3-Dimethylbutanoic acid, (CH₃)₃CCH₂CO₂H"
+      },
+      "key": "c",
+      "hint": "Bromine reacts with an enol. What must the carbon beside the acid group have for an enol to form?",
+      "explanation": "The bromine goes on the carbon next to the acid group by way of an enol, which needs a hydrogen on that carbon. In 2,2-dimethylpropanoic acid this carbon holds three methyl groups and no hydrogen. 3,3-Dimethylbutanoic acid also has three methyl groups on one carbon, but that carbon is one step farther away, and the α carbon still has two hydrogens.",
+      "sources": [
+        "os_org_22_4",
+        "os_org_22_1"
+      ]
+    },
+    {
+      "id": "5d.q.worst_match_for_amidomalonate",
+      "topic": "amino_acid_synthesis",
+      "subtopic": "Amidomalonate synthesis",
+      "prompt": "A lab plans to make four amino acids by having the enolate of diethyl acetamidomalonate attack a halide that carries the side chain. The side chains are listed below. Which amino acid is likely to form in the poorest yield?",
+      "options": {
+        "a": "Alanine, with the side chain –CH₃",
+        "b": "Phenylalanine, with the side chain –CH₂C₆H₅",
+        "c": "Leucine, with the side chain –CH₂CH(CH₃)₂",
+        "d": "Valine, with the side chain –CH(CH₃)₂"
+      },
+      "key": "d",
+      "hint": "Write the halide each side chain would need. What kind of carbon does the enolate have to attack?",
+      "explanation": "The side chain arrives as a halide, R–X, and the enolate attacks by SN2. Valine needs 2-bromopropane, a secondary halide, whose two methyl groups crowd the carbon under attack. Alanine needs a methyl halide. Leucine and phenylalanine need primary halides. Leucine's branch is one carbon farther from the attack, so it gets in the way less.",
+      "sources": [
+        "os_org_26_3",
+        "os_org_11_3"
+      ]
+    },
+    {
+      "id": "5d.q.where_the_ketone_oxygen_goes",
+      "topic": "amino_acid_synthesis",
+      "subtopic": "From an α-keto acid",
+      "prompt": "Pyruvic acid, CH₃COCO₂H, is made with heavy oxygen (¹⁸O) only in its ketone group. Treating it with ammonia and NaBH₄ gives alanine. Ignore any exchange of oxygen with water beforehand. Where does the ¹⁸O end up?",
+      "options": {
+        "a": "In a bond to boron",
+        "b": "In a molecule of water",
+        "c": "In alanine's CO₂H group",
+        "d": "In an OH group on alanine"
+      },
+      "key": "b",
+      "hint": "The reaction makes a C=N bond before the hydride acts. What has to leave for that bond to form?",
+      "explanation": "Ammonia adds to the ketone carbon, and the old C=O oxygen then leaves as water when the C=N bond forms. Hydride adds to that C=N bond, not to the C=O, so no oxygen is left on the α carbon. The CO₂H group already had its own two oxygens and takes no part.",
+      "sources": [
+        "os_org_26_3",
         "os_org_19_8"
       ]
     },
@@ -1240,6 +1684,99 @@
       ]
     },
     {
+      "id": "5d.q.two_lines_that_ignore_a_hormone",
+      "topic": "nucleotide_roles",
+      "subtopic": "Cyclic AMP",
+      "prompt": "A hormone normally works by making cells produce cyclic AMP. Two mutant cell lines ignore the hormone. A form of cyclic AMP that can enter cells restores the response in line 1. Line 2 still does nothing. Which faults fit?",
+      "options": {
+        "a": "Line 1 lacks A-kinase, and line 2 lacks adenylyl cyclase",
+        "b": "Line 1 lacks the hormone's receptor, and line 2 lacks adenylyl cyclase",
+        "c": "Line 1 lacks adenylyl cyclase, and line 2 lacks A-kinase",
+        "d": "Line 1 lacks A-kinase, and line 2 lacks the hormone's receptor"
+      },
+      "key": "c",
+      "hint": "Put the steps in order, from the hormone to the response. Where in that order does the added molecule join in?",
+      "explanation": "The hormone's receptor leads to adenylyl cyclase, which makes cyclic AMP from ATP, and cyclic AMP then turns on A-kinase. Added cyclic AMP makes up for any fault before it, so line 1 has lost an early step, such as adenylyl cyclase. It can't make up for a fault after it, so line 2 has lost a later step, such as A-kinase.",
+      "sources": [
+        "os_bio_9_2"
+      ]
+    },
+    {
+      "id": "5d.q.atp_prepares_an_acid",
+      "topic": "nucleotide_roles",
+      "subtopic": "ATP and coupled reactions",
+      "prompt": "At pH 7, a fatty acid's CO₂⁻ group doesn't react with the thiol of coenzyme A. An enzyme first lets the CO₂⁻ attack ATP, and AMP becomes attached to the acid. The thiol then attacks the C=O carbon and a thioester forms. What does the AMP do for the second step?",
+      "options": {
+        "a": "It gives the C=O carbon a group that can leave easily",
+        "b": "It gives the thiol a proton, so it attacks more strongly",
+        "c": "It gives off heat, which pushes the thiol onto the acid",
+        "d": "It gives the C=O carbon a second negative charge"
+      },
+      "key": "a",
+      "hint": "The thiol has to replace something on the C=O carbon. What would it have to push off before ATP reacts, and what after?",
+      "explanation": "Without ATP, the thiol would have to push off an oxygen that carries a full negative charge and leaves very poorly. Once AMP is attached, the whole AMP can leave in one piece, and its phosphate group spreads the negative charge over several oxygens. So ATP helps by reacting with the acid itself. Splitting ATP separately would leave the acid just as unreactive. A proton would make the thiol a weaker attacker, not a stronger one.",
+      "sources": [
+        "os_org_21_3"
+      ]
+    },
+    {
+      "id": "5d.q.falling_light_absorption",
+      "topic": "nucleotide_roles",
+      "subtopic": "Electron carriers",
+      "prompt": "NADH absorbs light at 340 nm, and NAD⁺ doesn't. A tube holds both, along with a ketone and the alcohol it can be turned into. When the right enzyme is added, the absorption at 340 nm falls. What is happening?",
+      "options": {
+        "a": "The alcohol is oxidized, and NAD⁺ gains electrons",
+        "b": "The ketone is reduced, and NADH loses electrons",
+        "c": "The alcohol is oxidized, and NADH loses electrons",
+        "d": "The ketone is reduced, and NADH gains electrons"
+      },
+      "key": "b",
+      "hint": "Which form of the carrier is being used up? Work out whether it gives or takes electrons as it disappears.",
+      "explanation": "Falling absorption means that NADH is being turned into NAD⁺. NADH is the reduced form, so it loses electrons as it changes, and the ketone takes them and becomes the alcohol. If the alcohol were being oxidized, NAD⁺ would become NADH and the absorption would rise.",
+      "sources": [
+        "os_bio_7_1",
+        "os_org_19_12"
+      ]
+    },
+    {
+      "id": "5d.q.atp_in_a_working_cell",
+      "topic": "nucleotide_roles",
+      "subtopic": "Free energy in the cell",
+      "prompt": "Splitting ATP into ADP and phosphate has ΔG°′ of about −30 kJ/mol, with all three at 1 M. At body temperature, each tenfold change in [ADP][phosphate]/[ATP] shifts ΔG by about 6 kJ/mol. In a cell, this ratio is about 0.001 M. What is ΔG there?",
+      "options": {
+        "a": "−48 kJ/mol",
+        "b": "−36 kJ/mol",
+        "c": "−30 kJ/mol",
+        "d": "−12 kJ/mol"
+      },
+      "key": "a",
+      "hint": "How many tenfold steps separate the cell from standard conditions? Then ask whether few products or many would favor the reaction.",
+      "explanation": "A ratio of 0.001 is three tenfold steps below 1, so ΔG shifts by 3 × 6 = 18 kJ/mol. Little product and plenty of ATP favor the reaction, so the shift makes ΔG more negative: −30 − 18 = −48 kJ/mol. Shifting the wrong way gives −12. ΔG would be −30 only if the ratio were 1, as it is when all three are at 1 M.",
+      "sources": [
+        "os_chem_16_4",
+        "os_bio_6_4"
+      ]
+    },
+    {
+      "id": "5d.q.parts_list_of_a_coenzyme",
+      "topic": "nucleotide_roles",
+      "subtopic": "Parts of a nucleotide",
+      "prompt": "A coenzyme is broken down completely. For each adenine there are one nicotinamide, two riboses and three phosphates. Which coenzyme was it?",
+      "options": {
+        "a": "NAD⁺",
+        "b": "FAD",
+        "c": "Coenzyme A",
+        "d": "NADP⁺"
+      },
+      "key": "d",
+      "hint": "Use the unusual base to narrow the list. Then count the phosphates that two joined nucleotides would need.",
+      "explanation": "Nicotinamide is found in NAD⁺ and NADP⁺. NAD⁺ is two nucleotides joined through their phosphates, with two bases, two riboses and two phosphates. A third phosphate makes it NADP⁺. FAD has adenine too, but its other part comes from riboflavin. Coenzyme A does have three phosphates, but it has no nicotinamide.",
+      "sources": [
+        "os_bio_7_1",
+        "os_org_17_4"
+      ]
+    },
+    {
       "id": "5d.q.membrane_kept_fluid",
       "topic": "lipids",
       "subtopic": "Fatty acids and membranes",
@@ -1422,6 +1959,99 @@
       "explanation": "Sphingomyelins are phospholipids built on sphingosine, a long-chain amino alcohol, so breaking them down gives no glycerol. The phosphate and choline rule out a triacylglycerol and a wax. They would also fit a glycerophospholipid, but that has a glycerol backbone, and it would give glycerol.",
       "sources": [
         "os_org_27_3"
+      ]
+    },
+    {
+      "id": "5d.q.phospholipids_in_oil",
+      "topic": "lipids",
+      "subtopic": "Fats and phospholipids",
+      "prompt": "A small amount of phospholipid and a few tiny drops of water are stirred into a large volume of oil. How will the phospholipids most likely arrange themselves around each drop?",
+      "options": {
+        "a": "Tails touching the water, and heads facing out into the oil",
+        "b": "Heads touching the water, and tails facing out into the oil",
+        "c": "Spread evenly through the oil, with none at the water's surface",
+        "d": "In a double layer, with heads facing both the water and the oil"
+      },
+      "key": "b",
+      "hint": "Ask what each end of the molecule is attracted to. The liquid on the outside isn't the usual one.",
+      "explanation": "The charged head is attracted to water, and the nonpolar tails mix with oil. With oil on the outside, one layer is enough: heads line the water drop and tails point out. In a cell there is water on both sides, so two layers are needed to hide the tails. A double layer here would leave one set of heads facing the oil.",
+      "sources": [
+        "os_bio_5_1"
+      ]
+    },
+    {
+      "id": "5d.q.still_high_weeks_later",
+      "topic": "lipids",
+      "subtopic": "Fat-soluble vitamins",
+      "prompt": "Two people each take a large excess of one vitamin for months and then stop. One person's urine carries off most of the extra within days. The other's urine carries off very little, and the level stays high for weeks. Which pair of vitamins fits, in that order?",
+      "options": {
+        "a": "Vitamin D, then vitamin C",
+        "b": "Vitamin C, then vitamin B₆",
+        "c": "Vitamin C, then vitamin D",
+        "d": "Vitamin D, then vitamin A"
+      },
+      "key": "c",
+      "hint": "Which kind of vitamin can leave easily in urine? Where does the other kind go?",
+      "explanation": "Vitamin C dissolves in water, so the extra is soon carried off in the urine. Vitamin D dissolves in fat and builds up in the body's stored lipids, which release it slowly. That is also why too much of a fat-soluble vitamin is more likely to cause harm. Vitamin B₆ dissolves in water. Tissues can hold some of it for weeks, but the extra leaves in the urine, so it doesn't fit the second person.",
+      "sources": [
+        "os_ap_24_7"
+      ]
+    },
+    {
+      "id": "5d.q.hydrogen_used_by_a_fat",
+      "topic": "lipids",
+      "subtopic": "Identifying lipids from their parts",
+      "prompt": "A triacylglycerol contains only oleic acid, with one C=C bond, and linoleic acid, with two. Turning 1 mol of the fat into a fully saturated fat uses 4 mol of H₂. Which fatty acids does each molecule of the fat hold?",
+      "options": {
+        "a": "Two oleic acids and two linoleic acids",
+        "b": "One oleic acid and two linoleic acids",
+        "c": "Three oleic acids",
+        "d": "Two oleic acids and one linoleic acid"
+      },
+      "key": "d",
+      "hint": "Two totals have to come out right at once: the number of fatty acids and the number of C=C bonds.",
+      "explanation": "Each C=C bond takes up one H₂, so the molecule has four C=C bonds. A triacylglycerol has exactly three fatty acids. Two oleic acids and one linoleic acid give 1 + 1 + 2 = 4. Three oleic acids would give 3, and one oleic with two linoleic acids would give 5. The choice with four fatty acids can't fit on the three carbons of glycerol.",
+      "sources": [
+        "os_org_27_1",
+        "os_bio_3_3"
+      ]
+    },
+    {
+      "id": "5d.q.blocking_earlier_or_later",
+      "topic": "lipids",
+      "subtopic": "Prostaglandins",
+      "prompt": "Arachidonic acid is cut from membrane phospholipids. Cyclooxygenase turns it into prostaglandins, and a different enzyme turns it into leukotrienes. Drug X stops the cutting step, and drug Y blocks cyclooxygenase. How should their effects differ?",
+      "options": {
+        "a": "X lowers both kinds of product, and Y lowers only prostaglandins",
+        "b": "X and Y each lower both kinds of product by the same amount",
+        "c": "X lowers only leukotrienes, and Y lowers only prostaglandins",
+        "d": "X lowers only prostaglandins, and Y lowers both kinds of product"
+      },
+      "key": "a",
+      "hint": "Draw the pathway as a branching road. Where does each drug put its roadblock?",
+      "explanation": "Prostaglandins and leukotrienes are both made from arachidonic acid. Drug X acts before the branch point, so less starting material reaches either branch. Drug Y blocks one branch and leaves the other open. Arachidonic acid that can't go down the blocked branch may even go to the other, so leukotrienes wouldn't be expected to fall.",
+      "sources": [
+        "os_org_27_4"
+      ]
+    },
+    {
+      "id": "5d.q.soap_in_acid_water",
+      "topic": "lipids",
+      "subtopic": "Soaps and detergents",
+      "prompt": "Soap is stirred into water at pH 2 that contains no metal ions. It stops cleaning, and an oily solid floats to the top. A detergent with a sulfonate group still works at pH 2. What best explains this?",
+      "options": {
+        "a": "Acid gives the soap's tail a positive charge, so it repels grease",
+        "b": "Acid gives the soap's carboxylate end a proton, so it loses its charge",
+        "c": "Acid breaks the ester bonds that join the soap to glycerol",
+        "d": "Acid breaks the soap's long tail into short, oily pieces"
+      },
+      "key": "b",
+      "hint": "A soap needs both of its ends to work. Which end can react with H⁺?",
+      "explanation": "Soap's carboxylate end is the ion of a weak acid, so at pH 2 it picks up a proton and becomes an uncharged fatty acid. Without a charged end the molecule is mostly nonpolar, and it separates from the water. A sulfonate is the ion of a strong acid and keeps its charge. Soap has no ester bonds, because they were broken when it was made.",
+      "sources": [
+        "os_org_27_2",
+        "os_org_20_3",
+        "os_org_20_2"
       ]
     },
     {
@@ -1610,6 +2240,97 @@
       ]
     },
     {
+      "id": "5d.q.beta_glucose_in_weak_base",
+      "topic": "sugar_tautomerism",
+      "subtopic": "Mutarotation",
+      "prompt": "At pH 7, a fresh solution of pure α-glucose changes its specific rotation from +112° to +53° over some hours. Pure β-glucose starts at +19°. What should happen to the β-glucose solution at pH 9, where the rings open and close faster?",
+      "options": {
+        "a": "It rises to a value above +53°, because base favors the α form",
+        "b": "It stays at +19°, because β-glucose is the more stable form",
+        "c": "It rises to +112°, sooner than it would at pH 7",
+        "d": "It rises to +53°, sooner than it would at pH 7"
+      },
+      "key": "d",
+      "hint": "Two things to settle: where does the mixture end up, and what can a catalyst change?",
+      "explanation": "Both pure forms end as the same mixture of α- and β-glucose, so β-glucose also finishes at +53°. Base is a catalyst here. It makes the rings open and close faster but doesn't change the balance between the two forms. β-Glucose is the more stable form, but at equilibrium some α-glucose is still present.",
+      "sources": [
+        "os_org_25_5"
+      ]
+    },
+    {
+      "id": "5d.q.two_products_from_one_sugar",
+      "topic": "sugar_tautomerism",
+      "subtopic": "Hemiacetals and acetals",
+      "prompt": "Pure α-glucose is warmed in dry methanol with a little HCl. Two main products form. Each has a six-membered ring and one OCH₃ group, and neither reduces a basic solution of Ag⁺. How do the two products differ?",
+      "options": {
+        "a": "In the arrangement at carbon 1",
+        "b": "In the arrangement at carbon 2",
+        "c": "One is a hemiacetal, and the other is an acetal",
+        "d": "In which OH group gained the CH₃"
+      },
+      "key": "a",
+      "hint": "Where must the OCH₃ be if neither product can open to an aldehyde? From which sides could methanol reach that carbon?",
+      "explanation": "Neither product can open to an aldehyde, so carbon 1 no longer has a free OH. In both, the OCH₃ is on carbon 1, which makes it an acetal. Acid first removes the OH there and leaves a flat carbon. Methanol can then attack from either side, which gives an α form and a β form. A hemiacetal could still open and reduce Ag⁺. Nothing happens at carbon 2.",
+      "sources": [
+        "os_org_25_6"
+      ]
+    },
+    {
+      "id": "5d.q.three_sugars_one_mixture",
+      "topic": "sugar_tautomerism",
+      "subtopic": "Enediols",
+      "prompt": "Pure glucose, pure mannose and pure fructose are left in separate flasks of warm, dilute base. In the end, all three flasks hold much the same mixture of the three sugars. What best explains this?",
+      "options": {
+        "a": "The three sugars are resonance forms, and base lets electrons move",
+        "b": "All three form the same enediol, which can go back to any of them",
+        "c": "The three sugars are anomers, and base opens and closes their rings",
+        "d": "Base turns every OH group of the three sugars into the same ion"
+      },
+      "key": "b",
+      "hint": "The three differ only at carbons 1 and 2. What could those two carbons look like when the differences are gone?",
+      "explanation": "Each sugar can lose a hydrogen from the carbon next to its C=O and become an enediol, with a C=C bond between carbons 1 and 2 and an OH on each. In this form the three are identical. When the hydrogen returns, glucose, mannose or fructose can result. They aren't anomers, which differ only at the carbon that closes the ring, or resonance forms, because atoms have moved.",
+      "sources": [
+        "os_org_25_6",
+        "os_org_22_1"
+      ]
+    },
+    {
+      "id": "5d.q.blocked_fifth_oxygen",
+      "topic": "sugar_tautomerism",
+      "subtopic": "Ring size and anomers",
+      "prompt": "In one molecule made from glucose, the OH on carbon 5 has been changed to OCH₃, and every other OH is free. In water it still forms a stable ring by attacking the aldehyde carbon. Which ring is it most likely to form?",
+      "options": {
+        "a": "A seven-membered ring, using the OH on carbon 6",
+        "b": "A four-membered ring, using the OH on carbon 3",
+        "c": "A six-membered ring, using the OCH₃ on carbon 5",
+        "d": "A five-membered ring, using the OH on carbon 4"
+      },
+      "key": "d",
+      "hint": "The usual oxygen is out of action. Count the atoms in the ring that each of the others would make, including the oxygen.",
+      "explanation": "Glucose usually closes with the OH on carbon 5, which gives a six-membered ring. That oxygen now carries a methyl group and has no hydrogen to lose, so it can't form a stable neutral ring. The OH on carbon 4 makes a ring of carbons 1 to 4 and one oxygen. Five-membered rings have little strain. A four-membered ring is badly strained, and a seven-membered ring is less favorable.",
+      "sources": [
+        "os_org_25_5"
+      ]
+    },
+    {
+      "id": "5d.q.two_forms_in_one_bottle",
+      "topic": "sugar_tautomerism",
+      "subtopic": "Kinds of isomers",
+      "prompt": "Sugars change form by moving a hydrogen between carbon and oxygen. A simpler compound does this too: tests on a pure sample find two separate substances. In one, a certain hydrogen is on carbon. In the other, it is on oxygen, and a double bond has moved. How are the two related?",
+      "options": {
+        "a": "Anomers, because the same carbon is arranged in two ways",
+        "b": "Resonance forms, because they turn into each other quickly",
+        "c": "Tautomers, because a hydrogen is bonded to a different atom",
+        "d": "Resonance forms, because a double bond is in a different place"
+      },
+      "key": "c",
+      "hint": "Ask what has moved: only electrons, or an atom as well?",
+      "explanation": "Tautomers are real, separate compounds that differ in where a hydrogen is attached, along with a double bond. Resonance forms are different drawings of one compound, with every atom in the same place, so they could never be found as two substances. Turning into each other quickly doesn't make two compounds resonance forms. Anomers have the same connections.",
+      "sources": [
+        "os_org_22_1"
+      ]
+    },
+    {
       "id": "5d.q.which_swap_works",
       "topic": "acid_derivatives",
       "subtopic": "Order of reactivity",
@@ -1789,6 +2510,98 @@
       "explanation": "With an acid catalyst, every step is reversible, so the carboxylic acid and alcohol re-form some ester and the mixture reaches equilibrium. In base, the carboxylic acid loses its proton as soon as it forms. The carboxylate ion doesn't react with the alcohol, so the reverse reaction is shut off. Acid is only a catalyst here, while NaOH is used up as it reacts.",
       "sources": [
         "os_org_21_6"
+      ]
+    },
+    {
+      "id": "5d.q.easier_group_to_lose",
+      "topic": "acid_derivatives",
+      "subtopic": "Order of reactivity",
+      "prompt": "In mild base, p-nitrophenyl acetate is split far faster than ethyl acetate. p-Nitrophenol has a pKa of 7.2, and ethanol has a pKa of 16. Which explanation fits best?",
+      "options": {
+        "a": "Ethoxide is the weaker base, so it holds on to the C=O carbon more tightly",
+        "b": "p-Nitrophenoxide is the stronger base, so it is the better leaving group",
+        "c": "p-Nitrophenoxide is the weaker base, so it is the better leaving group",
+        "d": "Ethoxide is the larger group, so it keeps hydroxide away from the C=O carbon"
+      },
+      "key": "c",
+      "hint": "Turn each pKa into a statement about the ion that leaves. How well does each ion carry its charge?",
+      "explanation": "The lower the pKa of an acid, the weaker and more stable its conjugate base. p-Nitrophenoxide spreads its charge into the ring and the nitro group, so it is a weak base and leaves easily. Its oxygen also gives less electron density to the C=O carbon, so hydroxide adds faster. Ethoxide is a strong base and a poor leaving group. It is the smaller of the two.",
+      "sources": [
+        "os_org_11_3",
+        "os_org_21_2"
+      ]
+    },
+    {
+      "id": "5d.q.amide_bent_out_of_line",
+      "topic": "acid_derivatives",
+      "subtopic": "Amides as bases",
+      "prompt": "In one unusual amide, a stiff set of rings twists the nitrogen so that its lone pair can't line up with the C=O group. How should this amide compare with an ordinary one?",
+      "options": {
+        "a": "More basic, and split by water less easily",
+        "b": "Less basic, and split by water less easily",
+        "c": "Less basic, and split by water more easily",
+        "d": "More basic, and split by water more easily"
+      },
+      "key": "d",
+      "hint": "What does the lone pair normally do for an amide? Remove that, and look at the nitrogen and the C=O carbon in turn.",
+      "explanation": "In an ordinary amide the lone pair is shared with the C=O group. This ties up the nitrogen's electrons and makes the C=O carbon less positive. Without the sharing, the lone pair is free to take a proton, as in an amine, and the C=O carbon is more open to attack by water. The twist undoes both of the features that make amides unusual.",
+      "sources": [
+        "os_org_24_3"
+      ]
+    },
+    {
+      "id": "5d.q.alcohol_no_ester_can_give",
+      "topic": "acid_derivatives",
+      "subtopic": "Grignard reactions",
+      "prompt": "An ester is treated with an excess of one Grignard reagent, and then acid is added. Which of these tertiary alcohols can't be made in this way, whatever ester and reagent are chosen?",
+      "options": {
+        "a": "3-Methyl-3-hexanol, CH₃CH₂CH₂C(OH)(CH₃)CH₂CH₃",
+        "b": "2-Methyl-2-butanol, CH₃CH₂C(OH)(CH₃)₂",
+        "c": "2-Phenyl-2-propanol, C₆H₅C(OH)(CH₃)₂",
+        "d": "3-Ethyl-3-pentanol, CH₃CH₂C(OH)(CH₂CH₃)₂"
+      },
+      "key": "a",
+      "hint": "How many times does the reagent add, and what does that say about the groups on the carbon with the OH?",
+      "explanation": "The reagent adds once to replace the ester's OR group and again to the ketone that forms. Two of the groups on the new alcohol must therefore be the same. 3-Methyl-3-hexanol has a methyl, an ethyl and a propyl group, all different. It could be made from a ketone instead, where the reagent adds only once. 3-Ethyl-3-pentanol has three identical groups, which is no problem.",
+      "sources": [
+        "os_org_21_6"
+      ]
+    },
+    {
+      "id": "5d.q.label_found_in_leftover_ester",
+      "topic": "acid_derivatives",
+      "subtopic": "Breaking esters with base",
+      "prompt": "An ester has ¹⁸O only in its OR group. It is treated briefly with NaOH in water that contains ¹⁸O, and the ester that hasn't split is collected. Some of it now has ¹⁸O in its C=O group as well. What does this suggest?",
+      "options": {
+        "a": "The OR group leaves first, and hydroxide then joins the cation",
+        "b": "Hydroxide adds to the C=O carbon, and that step can be reversed",
+        "c": "Hydroxide pushes off the OR group in one step, as in SN2",
+        "d": "Hydroxide attacks the alkyl carbon and pushes off the acid part"
+      },
+      "key": "b",
+      "hint": "Follow the two oxygen positions separately. Which one has changed, and where could the new oxygen have come from?",
+      "explanation": "Hydroxide from the labeled water adds to the C=O carbon and gives an intermediate that holds both the old C=O oxygen and a new ¹⁸O. After protons move between them, the old oxygen can leave as hydroxide while the ¹⁸O forms the new C=O. The OR group never left, so its own ¹⁸O is still there. If the OR group were lost first, or in the same step, the attacked ester would have gone on to product.",
+      "sources": [
+        "os_org_21_6",
+        "os_org_21_2"
+      ]
+    },
+    {
+      "id": "5d.q.one_anhydride_two_targets",
+      "topic": "acid_derivatives",
+      "subtopic": "Making amides",
+      "prompt": "6-Amino-1-hexanol, H₂N(CH₂)₆OH, is mixed with one equivalent of acetic anhydride and a mild base that takes up the acid released. What is the main product?",
+      "options": {
+        "a": "CH₃CO₂(CH₂)₆NH₂, because oxygen is more electronegative than nitrogen",
+        "b": "CH₃CONH(CH₂)₆OH, because esters are too unstable to form from anhydrides",
+        "c": "CH₃CO₂(CH₂)₆NH₂, because an OH group is more acidic than an NH₂ group",
+        "d": "CH₃CONH(CH₂)₆OH, because nitrogen gives up its lone pair more readily"
+      },
+      "key": "d",
+      "hint": "Both ends could attack the same C=O carbon. Which end has the more available electrons?",
+      "explanation": "The anhydride is attacked by a lone pair. Nitrogen holds its lone pair less tightly than oxygen does, so the NH₂ group is the better nucleophile and uses up the single equivalent. High electronegativity makes oxygen a worse nucleophile here, not a better one. Anhydrides do react with alcohols to give esters, so more anhydride would go on to the OH group.",
+      "sources": [
+        "os_org_21_5"
       ]
     },
     {
@@ -1977,6 +2790,97 @@
       ]
     },
     {
+      "id": "5d.q.acid_without_a_carboxyl",
+      "topic": "phenols_and_quinones",
+      "subtopic": "Acidity of phenols",
+      "prompt": "2,4-Dinitrophenol contains no CO₂H group, yet it bubbles when it is shaken with aqueous NaHCO₃. Phenol doesn't. What best explains this?",
+      "options": {
+        "a": "The nitro groups react with bicarbonate and release nitrogen gas",
+        "b": "The nitro groups give electrons to the OH, so it leaves more easily",
+        "c": "The nitro groups share the ion's charge, so the OH is acidic enough",
+        "d": "The nitro groups break down the ring to form a carboxylic acid"
+      },
+      "key": "c",
+      "hint": "The gas is CO₂, which forms when bicarbonate takes up H⁺. What could make one phenol a much better source of H⁺ than another?",
+      "explanation": "Bicarbonate gives off CO₂ when it takes a proton from an acid stronger than carbonic acid. The two nitro groups sit ortho and para to the oxygen, where the charge of the phenoxide ion is spread, and they take up part of it. This makes the ion far more stable and the OH about as acidic as a carboxylic acid. Phenol has no such help and is too weak an acid.",
+      "sources": [
+        "os_org_17_2"
+      ]
+    },
+    {
+      "id": "5d.q.color_of_an_ion",
+      "topic": "phenols_and_quinones",
+      "subtopic": "Ionization and pH",
+      "prompt": "p-Nitrophenol has a pKa of 7.2. Its ion is yellow, and the uncharged form has no color. At pH 12 a sample absorbs 1.1 units of blue light. The same amount at pH 6.2 should absorb about how much?",
+      "options": {
+        "a": "0.01 units",
+        "b": "0.10 units",
+        "c": "0.55 units",
+        "d": "1.0 units"
+      },
+      "key": "b",
+      "hint": "First find the ratio of ion to uncharged form at pH 6.2. Then turn it into a share of the total.",
+      "explanation": "At pH 12 nearly all of the phenol is ionized, so 1.1 units is the full amount. At pH 6.2, one unit below the pKa, there is 1 ion for every 10 uncharged molecules, so 1 in 11 is ionized. That gives 1.1 ÷ 11 = 0.10 units. Half the color, 0.55 units, would be seen at pH 7.2.",
+      "sources": [
+        "os_org_20_3"
+      ]
+    },
+    {
+      "id": "5d.q.oxygen_with_a_rival",
+      "topic": "phenols_and_quinones",
+      "subtopic": "Reactions of the phenol ring",
+      "prompt": "Phenol, C₆H₅OH, and phenyl acetate, C₆H₅OCOCH₃, both have an oxygen attached to the ring. Bromine attacks the ring of phenyl acetate much more slowly. What best explains this?",
+      "options": {
+        "a": "The ester's oxygen has no lone pairs to give to the ring",
+        "b": "The ester's oxygen gives more electrons to the ring than phenol's",
+        "c": "The ester's CH₃ group covers all of the ring's open carbons",
+        "d": "The ester's oxygen also shares its lone pair with the C=O group"
+      },
+      "key": "d",
+      "hint": "The ring is made more reactive by electrons from oxygen. What else in phenyl acetate would like those electrons?",
+      "explanation": "Oxygen makes the ring react faster by sharing a lone pair with it. In phenyl acetate the C=O group draws on the same lone pair, so less electron density reaches the ring and bromine attacks it more slowly. The oxygen still has two lone pairs. Giving the ring more electrons would speed the reaction up, not slow it down.",
+      "sources": [
+        "os_org_17_10",
+        "os_org_24_8"
+      ]
+    },
+    {
+      "id": "5d.q.membranes_washed_with_oil",
+      "topic": "phenols_and_quinones",
+      "subtopic": "Quinones as electron carriers",
+      "prompt": "Inner mitochondrial membranes are washed with a nonpolar solvent that removes ubiquinone but leaves every protein working. NADH and oxygen are supplied. Where does the flow of electrons stop?",
+      "options": {
+        "a": "Between complex I and complex III",
+        "b": "Between complex III and cytochrome c",
+        "c": "Between NADH and complex I",
+        "d": "Between complex IV and oxygen"
+      },
+      "key": "a",
+      "hint": "Follow the electrons from NADH to oxygen. Which step is a trip through the membrane's oily middle?",
+      "explanation": "Complex I can still take electrons from NADH, but it passes them on to ubiquinone, which carries them through the nonpolar middle of the membrane to complex III. Without this carrier the electrons have no way across. The later steps are intact but receive nothing. Cytochrome c, which works between complexes III and IV, is a protein and wasn't removed.",
+      "sources": [
+        "os_bio_7_4"
+      ]
+    },
+    {
+      "id": "5d.q.protons_on_the_quinone",
+      "topic": "phenols_and_quinones",
+      "subtopic": "Quinones as electron carriers",
+      "prompt": "To become a hydroquinone, ubiquinone needs two electrons and two H⁺. Suppose that it picks up both on the matrix side of the inner mitochondrial membrane, and turns back into the quinone on the other side. What does each round trip do?",
+      "options": {
+        "a": "It moves electrons but no H⁺, because H⁺ can't enter a membrane",
+        "b": "It moves H⁺ both ways equally, because the ring ends as it began",
+        "c": "It moves H⁺ into the matrix, because H⁺ follows the electrons to oxygen",
+        "d": "It moves H⁺ out of the matrix, because the ring gives it up on the far side"
+      },
+      "key": "d",
+      "hint": "Write down what the ring is carrying on the way across, and what it is carrying on the way back.",
+      "explanation": "On the way across, the ring carries two H⁺ as part of its two OH groups. When it becomes a quinone again, it loses them on the far side and returns without any. So each trip moves two H⁺ out of the matrix and helps to build the H⁺ gradient. The ring does end as it began, but the H⁺ it carried has changed sides. H⁺ can't cross alone, but it can cross as part of an uncharged molecule.",
+      "sources": [
+        "os_bio_7_4"
+      ]
+    },
+    {
       "id": "5d.q.which_nitrogen_takes_the_proton",
       "topic": "aromatic_heterocycles",
       "subtopic": "Basic and nonbasic nitrogens",
@@ -2161,6 +3065,286 @@
       "sources": [
         "os_org_15_4",
         "os_bio_7_1"
+      ]
+    },
+    {
+      "id": "5d.q.pyridine_joined_to_pyrrole",
+      "topic": "aromatic_heterocycles",
+      "subtopic": "Reactions with electrophiles",
+      "prompt": "A molecule has a pyridine ring joined by a single bond to a pyrrole ring. It is treated with one equivalent of bromine, which attacks electron-rich carbons. Where should the bromine go?",
+      "options": {
+        "a": "On the pyridine ring, where nitrogen adds to the π electrons",
+        "b": "On the pyrrole ring, where nitrogen takes away π electrons",
+        "c": "On the pyridine ring, where nitrogen takes away π electrons",
+        "d": "On the pyrrole ring, where nitrogen adds to the π electrons"
+      },
+      "key": "d",
+      "hint": "Count what each nitrogen puts into its own ring. Which ring is left with more electrons than atoms?",
+      "explanation": "Pyrrole's nitrogen puts its lone pair into the π system, so six π electrons are spread over five atoms and the carbons are electron-rich. Pyridine's nitrogen adds only one and pulls electron density toward itself, so its carbons are electron-poor. Bromine seeks electrons, so it attacks the pyrrole ring.",
+      "sources": [
+        "os_org_24_9"
+      ]
+    },
+    {
+      "id": "5d.q.ring_nitrogen_or_side_nitrogen",
+      "topic": "aromatic_heterocycles",
+      "subtopic": "Basic and nonbasic nitrogens",
+      "prompt": "4-Aminopyridine has a nitrogen in its aromatic ring and an NH₂ group on the carbon opposite. In acid, one nitrogen takes up a proton first. Which one, and why?",
+      "options": {
+        "a": "The ring nitrogen, because its lone pair lies in the plane of the ring",
+        "b": "The NH₂ nitrogen, because an amine is always a stronger base than pyridine",
+        "c": "The ring nitrogen, because its lone pair is part of the six π electrons",
+        "d": "The NH₂ nitrogen, because its lone pair is part of the π system"
+      },
+      "key": "a",
+      "hint": "Find where each lone pair points. Which one is being shared with its neighbors?",
+      "explanation": "The lone pair on the ring nitrogen sits in the plane of the ring, outside the π system, so it can take a proton without disturbing anything. The lone pair on the NH₂ nitrogen is spread into the ring, as in aniline, so it is less available. An ordinary alkyl amine is a stronger base than pyridine, but an amine on an aromatic ring isn't an ordinary amine.",
+      "sources": [
+        "os_org_24_4",
+        "os_org_15_5"
+      ]
+    },
+    {
+      "id": "5d.q.pyrrole_without_its_hydrogen",
+      "topic": "aromatic_heterocycles",
+      "subtopic": "Counting π electrons",
+      "prompt": "A very strong base removes the hydrogen from pyrrole's nitrogen, so the nitrogen now has two lone pairs. Is the ring still aromatic?",
+      "options": {
+        "a": "No, because the π system now has eight electrons",
+        "b": "Yes, because both lone pairs join the π system",
+        "c": "No, because nitrogen has lost its p orbital",
+        "d": "Yes, because the new lone pair stays out of the π system"
+      },
+      "key": "d",
+      "hint": "The N–H bond pointed away from the ring. Where are its two electrons once the proton has gone?",
+      "explanation": "The N–H bond lay in the plane of the ring, and its two electrons stay there as a lone pair when the proton leaves. That pair can't overlap with the p orbitals above and below the ring. The π system keeps its six electrons, four from the carbons and two from the original lone pair. Counting both lone pairs would give eight, which breaks the 4n + 2 rule.",
+      "sources": [
+        "os_org_15_5",
+        "os_org_15_4"
+      ]
+    },
+    {
+      "id": "5d.q.ring_eager_to_lose_hydride",
+      "topic": "aromatic_heterocycles",
+      "subtopic": "Rules for aromaticity",
+      "prompt": "4H-Pyran is a six-membered ring with one oxygen, two C=C bonds and one CH₂ group between them. It gives up a hydride ion, H⁻, from the CH₂ group unusually easily. What best explains this?",
+      "options": {
+        "a": "The ion left behind is aromatic, with eight π electrons",
+        "b": "The ion left behind is aromatic, with six π electrons",
+        "c": "Oxygen takes the H⁻ and becomes a negatively charged OH",
+        "d": "Pyran is aromatic, and it stays aromatic when H⁻ leaves"
+      },
+      "key": "b",
+      "hint": "What does the CH₂ carbon have after H⁻ leaves that it didn't have before? Recount the ring.",
+      "explanation": "In 4H-pyran the CH₂ carbon has no p orbital, so the ring isn't aromatic. When H⁻ leaves with both electrons, that carbon becomes flat with an empty p orbital, and the loop is complete. The two C=C bonds supply four π electrons, oxygen supplies two, and the empty orbital supplies none, which makes six. Gaining aromatic stability makes the loss easy.",
+      "sources": [
+        "os_org_15_4"
+      ]
+    },
+    {
+      "id": "5d.q.second_nitrogen_hurts",
+      "topic": "aromatic_heterocycles",
+      "subtopic": "Basic and nonbasic nitrogens",
+      "prompt": "Pyrimidine is pyridine with a second nitrogen in the ring. Both of its nitrogens have a lone pair outside the π system, yet pyrimidine is a far weaker base than pyridine. Why?",
+      "options": {
+        "a": "Each nitrogen pushes extra electrons toward the other",
+        "b": "Its two nitrogens share one lone pair between them",
+        "c": "Each nitrogen pulls electrons away from the other",
+        "d": "Its ring loses its aromaticity when a proton is added"
+      },
+      "key": "c",
+      "hint": "Compare how electronegative nitrogen and carbon are. What does it mean for one nitrogen to have another as a near neighbor?",
+      "explanation": "Nitrogen is more electronegative than carbon. The second nitrogen draws electron density through the ring, so the first one holds its lone pair more tightly and a positive charge on it is less stable. The ring stays aromatic when a proton is added, because the lone pair used isn't part of the six π electrons. Each nitrogen has its own lone pair.",
+      "sources": [
+        "os_org_24_9",
+        "os_org_15_5"
+      ]
+    },
+    {
+      "id": "5d.q.which_c4h8o2",
+      "topic": "functional_groups",
+      "subtopic": "Telling C=O groups apart",
+      "prompt": "A compound with the formula C₄H₈O₂ has no OH group. Boiling it with aqueous NaOH splits it into methanol and the salt of a carboxylic acid. Which compound is it?",
+      "options": {
+        "a": "Ethyl acetate, CH₃CO₂CH₂CH₃",
+        "b": "Methoxyacetone, CH₃OCH₂COCH₃",
+        "c": "Methyl propanoate, CH₃CH₂CO₂CH₃",
+        "d": "Butanoic acid, CH₃CH₂CH₂CO₂H"
+      },
+      "key": "c",
+      "hint": "Which group does hot NaOH split in two? Then decide which side of it becomes the alcohol.",
+      "explanation": "Splitting into an alcohol and a carboxylate salt is how an ester behaves. The alcohol comes from the group on the single-bonded oxygen, so methanol points to a methyl ester. Ethyl acetate would give ethanol. Methoxyacetone also has a C=O and an OCH₃, but they are on different carbons, so it is a ketone and an ether. Butanoic acid has an OH.",
+      "sources": [
+        "os_org_3_1",
+        "os_org_21_6"
+      ]
+    },
+    {
+      "id": "5d.q.reading_a_small_peptide",
+      "topic": "functional_groups",
+      "subtopic": "Telling C=O groups apart",
+      "prompt": "Which list names every functional group in HO₂C–CH₂–CH(NH₂)–CO–NH–CH(CH₃)–CO–OCH₃?",
+      "options": {
+        "a": "One alcohol, two amines, three ketones and one ether",
+        "b": "One carboxylic acid, one amine, one amide and one ester",
+        "c": "One carboxylic acid, two amines, two ketones and one ether",
+        "d": "One carboxylic acid, two amides and one ester"
+      },
+      "key": "b",
+      "hint": "Stop at each C=O carbon and ask what else is bonded to it. Name the whole unit, not its pieces.",
+      "explanation": "There are three C=O carbons. One also holds OH, which makes a carboxylic acid. One holds NH, which makes an amide. One holds OCH₃, which makes an ester. None has carbon on both sides, so none is a ketone. The NH₂ sits on a carbon without a C=O, so it is an amine.",
+      "sources": [
+        "os_org_3_1"
+      ]
+    },
+    {
+      "id": "5d.q.methoxy_beside_the_ring_oxygen",
+      "topic": "functional_groups",
+      "subtopic": "Ethers, esters and acetals",
+      "prompt": "A six-membered ring has five carbons and one oxygen, all joined by single bonds. One carbon next to the ring oxygen also holds an H and an OCH₃ group. What is the group at that carbon, and what does warm aqueous acid do to it?",
+      "options": {
+        "a": "An ester, and acid splits it into an acid and methanol",
+        "b": "A hemiacetal, and acid splits it into a ketone and methanol",
+        "c": "An ether, and acid leaves it unchanged",
+        "d": "An acetal, and acid splits it into an aldehyde and methanol"
+      },
+      "key": "d",
+      "hint": "How many oxygens are on that one carbon, and does either of them carry a hydrogen?",
+      "explanation": "The carbon holds two oxygens, each bonded to another carbon, so it is an acetal. Looking at one oxygen at a time would suggest two ethers, and ethers do resist dilute acid. Acid and water remove methanol and leave a hemiacetal, which opens to an aldehyde, because this carbon has an H. The aldehyde's own OH can close the ring again, so the open and closed forms are in equilibrium.",
+      "sources": [
+        "os_org_19_10"
+      ]
+    },
+    {
+      "id": "5d.q.three_oxygen_bridges",
+      "topic": "functional_groups",
+      "subtopic": "Ethers, esters and acetals",
+      "prompt": "In each of three compounds, one oxygen joins two carbon groups. X reacts with plain water on standing. Y doesn't, but it is split when it is boiled with NaOH. Z isn't changed by either treatment. What are they?",
+      "options": {
+        "a": "X is an anhydride, Y is an ester and Z is an ether",
+        "b": "X is an anhydride, Y is an ether and Z is an ester",
+        "c": "X is an ester, Y is an anhydride and Z is an ether",
+        "d": "X is an ether, Y is an ester and Z is an anhydride"
+      },
+      "key": "a",
+      "hint": "Count how many of the two carbons beside the oxygen are part of a C=O group in each possible answer.",
+      "explanation": "In an anhydride, water can attack either C=O carbon, and a stable carboxylate can leave, so plain water is enough. An ester has one C=O group and reacts much more slowly in plain water, but hot base splits it quickly. An ether has no C=O carbon for hydroxide to attack, so neither treatment changes it.",
+      "sources": [
+        "os_org_21_2",
+        "os_org_18_1",
+        "os_org_3_1"
+      ]
+    },
+    {
+      "id": "5d.q.two_isomers_shaken_with_acid",
+      "topic": "functional_groups",
+      "subtopic": "Amines, amides and imines",
+      "prompt": "Two isomers are dissolved in ether: P is C₈H₁₇COCH₂NHCH₃, and Q is C₈H₁₇CH₂CONHCH₃. The solution is shaken with dilute aqueous HCl. Which moves into the water as an ion?",
+      "options": {
+        "a": "Only Q, because its nitrogen is bonded to the C=O carbon",
+        "b": "Neither, because each has a C=O group in its chain",
+        "c": "Both, because each has a nitrogen with a lone pair",
+        "d": "Only P, because its nitrogen isn't bonded to the C=O carbon"
+      },
+      "key": "d",
+      "hint": "Trace the bonds from each nitrogen. What is it attached to, and is its lone pair free?",
+      "explanation": "In P a CH₂ group separates the nitrogen from the C=O, so P is a ketone and an amine. Its lone pair is free, and HCl turns it into a positive ion that dissolves in water. In Q the nitrogen is bonded straight to the C=O carbon, so Q is an amide. Its lone pair is shared with the C=O group, so it doesn't take a proton from dilute acid.",
+      "sources": [
+        "os_org_24_3",
+        "os_org_3_1"
+      ]
+    },
+    {
+      "id": "5d.q.enzyme_grips_a_sugar",
+      "topic": "functional_groups",
+      "subtopic": "Amines, amides and imines",
+      "prompt": "An enzyme holds a sugar by joining an NH₂ group of its own to the sugar's ketone. One molecule of water is released as they join. What kind of link forms?",
+      "options": {
+        "a": "An imine, with no hydrogen on its nitrogen",
+        "b": "An amide, with one hydrogen on its nitrogen",
+        "c": "An amine, with one hydrogen on its nitrogen",
+        "d": "An enamine, with two hydrogens on its nitrogen"
+      },
+      "key": "a",
+      "hint": "A neutral nitrogen has three bonds. How many of them go to carbon once the link has formed?",
+      "explanation": "A primary amine and a ketone form an imine and water. In the imine, nitrogen has a double bond to the old C=O carbon and a single bond to the group it came with. That uses all three of its bonds, so no hydrogen is left on it. An amide would still have a C=O group. An enamine is the usual product when the amine starts with only one hydrogen.",
+      "sources": [
+        "os_org_19_8"
+      ]
+    },
+    {
+      "id": "5d.q.amides_on_a_protein",
+      "topic": "functional_groups",
+      "subtopic": "Hydrogen bonds between groups",
+      "prompt": "Part of a protein holds CH₃CONH₂ by accepting one hydrogen bond from it. CH₃CONHCH₃ is held the same way. CH₃CON(CH₃)₂ fits into the same space but isn't held. What has the last amide lost?",
+      "options": {
+        "a": "A positive charge on its nitrogen at neutral pH",
+        "b": "An N–H group that can donate a hydrogen bond",
+        "c": "A nitrogen that is bonded to the C=O carbon",
+        "d": "A C=O oxygen that can accept a hydrogen bond"
+      },
+      "key": "b",
+      "hint": "In this pair, the protein accepts. What must the amide bring, and how much of it does each molecule have?",
+      "explanation": "The protein accepts the hydrogen bond, so the amide must donate it, and that takes a hydrogen on its nitrogen. The three amides have two, one and no such hydrogens. One is enough, which is why the second amide still binds. The last one can still accept a hydrogen bond at its C=O oxygen, but that is the wrong role here. All three are uncharged amides.",
+      "sources": [
+        "os_org_2_12"
+      ]
+    },
+    {
+      "id": "5d.q.version_that_crosses_fastest",
+      "topic": "functional_groups",
+      "subtopic": "Hydrogen bonds between groups",
+      "prompt": "Four versions of a drug are the same except for one group: –CO₂H, –CO₂CH₃, –CONH₂ or –CH₂NH₂. At pH 7.4, which version should cross a cell membrane fastest without help?",
+      "options": {
+        "a": "–CH₂NH₂, because it is the smallest of the four groups",
+        "b": "–CONH₂, because it has no charge at this pH",
+        "c": "–CO₂CH₃, because it has no charge and no O–H or N–H",
+        "d": "–CO₂H, because it can give and accept hydrogen bonds"
+      },
+      "key": "c",
+      "hint": "First rule on charge at this pH. Then ask which groups hold on tightly to water.",
+      "explanation": "The middle of a membrane is nonpolar, so charge and strong hydrogen bonding with water both slow a molecule down. At pH 7.4 the carboxylic acid is negative and the amine is positive. The amide is neutral, but its two N–H hydrogens and its oxygen hold water. The ester is neutral and can only accept hydrogen bonds, so it enters the membrane most easily.",
+      "sources": [
+        "os_bio_5_2",
+        "os_org_24_5"
+      ]
+    },
+    {
+      "id": "5d.q.sulfur_or_oxygen_first",
+      "topic": "functional_groups",
+      "subtopic": "Acidic and basic groups",
+      "prompt": "HSCH₂CH₂OH is treated with one equivalent of NaOH and then one equivalent of CH₃I. What is the main product?",
+      "options": {
+        "a": "CH₃SCH₂CH₂OH, because the SH gives up its proton first",
+        "b": "CH₃SCH₂CH₂OCH₃, because both groups give up their protons",
+        "c": "HSCH₂CH₂OCH₃, because oxygen is the more electronegative atom",
+        "d": "HSCH₂CH₂OCH₃, because the OH gives up its proton first"
+      },
+      "key": "a",
+      "hint": "There is enough base for only one proton. Compare the pKa of a thiol with that of an alcohol.",
+      "explanation": "A thiol has a pKa near 10, and an alcohol has one near 16, so the base takes the proton from sulfur. The sulfur ion then attacks CH₃I and replaces iodide, which gives a sulfide and leaves the OH group alone. Oxygen is more electronegative, but sulfur is larger and carries a negative charge more easily. One equivalent of base isn't enough for both groups.",
+      "sources": [
+        "os_org_18_7",
+        "os_org_17_2"
+      ]
+    },
+    {
+      "id": "5d.q.charge_on_a_drug",
+      "topic": "functional_groups",
+      "subtopic": "Acidic and basic groups",
+      "prompt": "A drug contains one carboxylic acid, two amides and two ordinary alkyl amines. What is its net charge at pH 7.4?",
+      "options": {
+        "a": "−1",
+        "b": "0",
+        "c": "+1",
+        "d": "+3"
+      },
+      "key": "c",
+      "hint": "Give each group its own charge at this pH before you add them up. Do all four nitrogens behave alike?",
+      "explanation": "At pH 7.4 the carboxylic acid has lost its proton and counts −1. Each alkyl amine has gained one and counts +1. The amides are neutral, because their lone pairs are shared with C=O groups. The sum is −1 + 2 = +1. Treating the amides as basic would give +3.",
+      "sources": [
+        "os_org_24_3",
+        "os_org_24_5"
       ]
     }
   ]

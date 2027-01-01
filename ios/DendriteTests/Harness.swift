@@ -10,6 +10,17 @@ import Testing
     try #require(isReady(), what)
 }
 
+/// A loop over cards. A mistake can make one endless, so this fails instead of hanging the whole run.
+@MainActor func repeatWhile(
+    _ isGoing: () -> Bool, limit: Int = 500, at place: SourceLocation = #_sourceLocation, _ body: () throws -> Void
+) throws {
+    for _ in 0..<limit {
+        guard isGoing() else { return }
+        try body()
+    }
+    try #require(!isGoing(), "still going after \(limit) rounds", sourceLocation: place)
+}
+
 /// In-memory store that can fail on demand.
 final class MemoryStore: SecretStore, @unchecked Sendable {
     private let lock = NSLock()

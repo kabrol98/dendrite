@@ -117,6 +117,51 @@
       "id": "os_org_26_10",
       "title": "Organic Chemistry, 26.10 Enzymes and Coenzymes",
       "url": "https://openstax.org/books/organic-chemistry/pages/26-10-enzymes-and-coenzymes"
+    },
+    {
+      "id": "wp_sds_page",
+      "title": "SDS-PAGE (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/SDS-PAGE"
+    },
+    {
+      "id": "wp_beta_sheet",
+      "title": "Beta sheet (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Beta_sheet"
+    },
+    {
+      "id": "os_chem_11_3",
+      "title": "Chemistry 2e, 11.3 Solubility",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-3-solubility"
+    },
+    {
+      "id": "os_chem_13_1",
+      "title": "Chemistry 2e, 13.1 Chemical Equilibria",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-1-chemical-equilibria"
+    },
+    {
+      "id": "wp_dissociation_constant",
+      "title": "Dissociation constant (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Dissociation_constant"
+    },
+    {
+      "id": "wp_michaelis_menten",
+      "title": "Michaelis–Menten kinetics (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Michaelis%E2%80%93Menten_kinetics"
+    },
+    {
+      "id": "wp_competitive",
+      "title": "Competitive inhibition (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Competitive_inhibition"
+    },
+    {
+      "id": "wp_enzyme_inhibitor",
+      "title": "Enzyme inhibitor (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Enzyme_inhibitor"
+    },
+    {
+      "id": "wp_noncompetitive",
+      "title": "Non-competitive inhibition (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Non-competitive_inhibition"
     }
   ],
   "questions": [
@@ -1037,6 +1082,481 @@
       "explanation": "The inhibitor changes the shape of the subunit that holds it. The subunits are in contact, so the others shift slightly too, and every active site loses some of its fit. The inhibitor is bound away from the active sites, so it doesn't block them directly, and nothing suggests that it reacts with substrate.",
       "sources": [
         "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "1a.q.base_for_three_protons",
+      "topic": "amino_acids",
+      "subtopic": "Charge and pH",
+      "prompt": "Glutamic acid has pKa values of 2.2, 4.3 and 9.7. A solution is so acidic that all 10 mmol of its glutamic acid hold every proton they can. The excess acid is removed, and 25 mmol of NaOH is then added. What is the approximate pH?",
+      "options": {
+        "a": "3.3",
+        "b": "4.3",
+        "c": "7.0",
+        "d": "9.7"
+      },
+      "key": "d",
+      "hint": "How many millimoles of base are there for each millimole of glutamic acid? Match that number to a stage of the titration.",
+      "explanation": "There are 25 mmol of base for 10 mmol of glutamic acid, or 2.5 for each molecule on average. The first 20 mmol accounts for the protons of the two carboxyl groups. That leaves 5 mmol, which takes the amino proton from half of the molecules. When the two forms are equally common, pH equals the pKa, so the pH is about 9.7. A pH of 4.3 would come after only 15 mmol.",
+      "sources": [
+        "os_org_26_2"
+      ]
+    },
+    {
+      "id": "1a.q.ring_at_two_ph_values",
+      "topic": "amino_acids",
+      "subtopic": "Charge and pH",
+      "prompt": "The two ends of a peptide chain are joined to each other by a new peptide bond, which makes a ring. The side chains don’t change. In the chain, the end groups had pKa values of about 3 and 8. Give each end group the charge of its more common form at each pH. How does the ring’s net charge compare with the chain’s?",
+      "options": {
+        "a": "The same at pH 7, but 1 lower at pH 12",
+        "b": "1 lower at pH 7, but the same at pH 12",
+        "c": "The same at pH 7, but 1 higher at pH 12",
+        "d": "The same at pH 7 and the same at pH 12"
+      },
+      "key": "c",
+      "hint": "Work out what charge each free end carried at each pH. Then take both ends away.",
+      "explanation": "At pH 7 the chain’s amino end is +1 and its carboxyl end is −1. Closing the ring removes both, so the total doesn’t change. At pH 12 the amino end has lost its proton and is neutral, while the carboxyl end is still −1. Removing them takes away only a negative charge, so the net charge is 1 higher. The ends cancel only while both are charged.",
+      "sources": [
+        "os_org_26_4",
+        "os_org_26_2"
+      ]
+    },
+    {
+      "id": "1a.q.pi_of_a_mixed_dipeptide",
+      "topic": "amino_acids",
+      "subtopic": "Isoelectric point",
+      "prompt": "The dipeptide Asp-Lys has four groups that can gain or lose a proton: the carboxyl end (pKa 3.2), the aspartic acid side chain (pKa 4.0), the amino end (pKa 8.0) and the lysine side chain (pKa 10.6). What is its isoelectric point?",
+      "options": {
+        "a": "3.6",
+        "b": "6.0",
+        "c": "6.9",
+        "d": "9.3"
+      },
+      "key": "b",
+      "hint": "Start with every proton in place and find the total charge. How many protons must leave to reach zero?",
+      "explanation": "With every proton on, the amino end and the lysine side chain make the dipeptide +2. The nitrogen in the peptide bond carries no charge. Losing the protons at pKa 3.2 and 4.0 brings the total to 0, and losing the next, at 8.0, takes it to −1. The neutral form lies between 4.0 and 8.0, so the isoelectric point is 6.0. Averaging the two lowest values (3.6) suits an acidic amino acid, and averaging the two highest (9.3) suits a basic one. This dipeptide has one of each.",
+      "sources": [
+        "os_org_26_2"
+      ]
+    },
+    {
+      "id": "1a.q.what_position_50_gives",
+      "topic": "amino_acids",
+      "subtopic": "Side-chain classes",
+      "prompt": "Protein P grips its partner through the glutamic acid at position 50. Binding at pH 7 is measured after that residue is changed. With aspartic acid, which is shorter, binding is 90% of normal. With glutamine, which is the same length and can form hydrogen bonds, it is 4%. With alanine it is 3%. What does position 50 mainly contribute?",
+      "options": {
+        "a": "A negative charge",
+        "b": "A certain length",
+        "c": "A nonpolar surface",
+        "d": "A hydrogen bond"
+      },
+      "key": "a",
+      "hint": "Compare the swap that still works with the one that looks most like the original. What does each keep?",
+      "explanation": "Aspartic acid and glutamic acid both have carboxyl groups, which are negative at pH 7. Glutamine has an amide there instead, which isn’t charged. Glutamine keeps the length and can still form hydrogen bonds, yet binding is almost lost, so neither of those is enough. Aspartic acid changes the length but keeps the charge, and binding survives.",
+      "sources": [
+        "os_org_26_1",
+        "os_bio_3_4"
+      ]
+    },
+    {
+      "id": "1a.q.water_taken_up_by_cutting",
+      "topic": "amino_acids",
+      "subtopic": "Peptide bonds",
+      "prompt": "An enzyme breaks the peptide bond that follows each lysine or arginine. It fully digests the peptide Ala-Lys-Gly-Arg-Ser-Lys. By how much does the total mass of all the pieces exceed the mass of the original peptide? (Water is 18 Da.)",
+      "options": {
+        "a": "18 Da",
+        "b": "36 Da",
+        "c": "54 Da",
+        "d": "108 Da"
+      },
+      "key": "b",
+      "hint": "Which of the three cutting residues actually has a bond after it? What does each cut take in from the solution?",
+      "explanation": "Breaking a peptide bond adds one water molecule across it. Bonds follow the lysine at position 2 and the arginine at position 4. The last lysine is the end of the chain, so there is no bond after it to break. Two cuts add 2 × 18 = 36 Da. Counting all three residues gives 54 Da.",
+      "sources": [
+        "os_bio_3_1",
+        "os_org_26_4"
+      ]
+    },
+    {
+      "id": "1a.q.loop_runs_ahead",
+      "topic": "protein_structure",
+      "subtopic": "SDS gels",
+      "prompt": "SDS is a detergent that unfolds proteins and coats them with negative charge, about in proportion to their mass. A protein made of one chain is run on an SDS gel. Without a reducing agent it travels slightly further than it does with one. Each lane shows one band. What best explains the difference?",
+      "options": {
+        "a": "The reducing agent cuts the chain into two equal pieces",
+        "b": "The reducing agent strips the negative coat from the chain",
+        "c": "A disulfide loop keeps the unreduced chain more compact",
+        "d": "A disulfide bond holds two chains together until it is reduced"
+      },
+      "key": "c",
+      "hint": "The gel holds back bulkier molecules. What could a reducing agent change in a protein that has only one chain?",
+      "explanation": "SDS removes the weak attractions but doesn’t break a disulfide bond. A disulfide within one chain holds part of it in a loop, so the chain can’t stretch out fully and slips through the gel more easily. Reduction opens the loop, and the longer, looser chain is held back more. If the bond had joined two chains, reduction would have given lighter pieces that travel further, not less far.",
+      "sources": [
+        "os_org_26_4",
+        "wp_sds_page"
+      ]
+    },
+    {
+      "id": "1a.q.halved_and_halved_again",
+      "topic": "protein_structure",
+      "subtopic": "SDS gels",
+      "prompt": "A working enzyme has a mass of 120 kDa. Treated with SDS, which unfolds proteins, all of it runs on a gel at about 60 kDa. When a reducing agent is added as well, all of it runs at about 30 kDa. How is the enzyme built?",
+      "options": {
+        "a": "Four chains, with only weak attractions between any of them",
+        "b": "Four chains, with disulfide bonds linking all of them together",
+        "c": "Two weakly held chains, with a disulfide bond inside each chain",
+        "d": "Two weakly held pairs, with a disulfide bond inside each pair"
+      },
+      "key": "d",
+      "hint": "Each treatment breaks one kind of link. What came apart at the first step, and what stayed together until the second?",
+      "explanation": "SDS breaks weak attractions, and it turns 120 kDa into two 60 kDa halves. The reducing agent breaks disulfide bonds, and it splits each half into two 30 kDa chains. So there are four chains, joined in pairs by disulfide bonds, and the pairs hold on to each other weakly. If all four were linked by disulfide bonds, SDS alone would leave 120 kDa. A disulfide bond inside one chain can’t halve its mass when it breaks.",
+      "sources": [
+        "os_bio_3_4",
+        "os_org_26_4",
+        "wp_sds_page"
+      ]
+    },
+    {
+      "id": "1a.q.two_dead_enzymes_revive",
+      "topic": "protein_structure",
+      "subtopic": "Levels of structure",
+      "prompt": "An enzyme works only when two chains pair up, and the two are normally identical. Mutant 1, with one amino acid changed, is inactive. So is mutant 2, which has a different amino acid changed. Both still form pairs. The two are mixed, gently separated into single chains and allowed to pair up again, and some activity appears. What best explains this?",
+      "options": {
+        "a": "Each active site uses parts of both chains, so mixed pairs have one complete site",
+        "b": "Each pair becomes one longer chain, which has two copies of every amino acid",
+        "c": "Each chain has an active site of its own, which folds properly when it is alone",
+        "d": "Each chain corrects the changed amino acid in the other while they are separated"
+      },
+      "key": "a",
+      "hint": "Some of the new pairs have one chain of each kind. What could such a pair have that neither original pair did?",
+      "explanation": "When the chains pair up again, some pairs have one chain from each mutant. Suppose each active site needs amino acid X from one chain and Y from the other. Mutant 1 has lost X, and mutant 2 has lost Y. In a mixed pair, one site can take X from mutant 2 and Y from mutant 1, so it works. The pair’s other site has both faults and stays dead. No sequence had to change, and no chains were joined by peptide bonds.",
+      "sources": [
+        "os_bio_3_4",
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "1a.q.strand_with_two_faces",
+      "topic": "protein_structure",
+      "subtopic": "Secondary structure",
+      "prompt": "A flat β strand lies on the surface of a soluble protein. One face of the strand lies against the protein’s nonpolar core and the other faces water. Which sequence suits this strand best?",
+      "options": {
+        "a": "Val-Lys-Ile-Glu-Leu-Ser",
+        "b": "Lys-Glu-Val-Ile-Ser-Lys",
+        "c": "Val-Ile-Leu-Val-Leu-Ile",
+        "d": "Val-Ile-Leu-Lys-Glu-Ser"
+      },
+      "key": "a",
+      "hint": "Think about where each side chain points as you move along a strand, one residue at a time.",
+      "explanation": "In a β strand, side chains point to alternate faces: one up, the next down. A strand with one face toward the core and one toward water should therefore alternate nonpolar and polar residues, as Val-Lys-Ile-Glu-Leu-Ser does. Three nonpolar residues followed by three polar ones would put both kinds on each face. A strand with only nonpolar residues would put a nonpolar face in the water.",
+      "sources": [
+        "os_bio_3_4",
+        "wp_beta_sheet"
+      ]
+    },
+    {
+      "id": "1a.q.folded_protein_in_oil",
+      "topic": "protein_structure",
+      "subtopic": "Side chains and folding",
+      "prompt": "A globular protein that dissolves well in water is moved into a nonpolar solvent, with no water around. What is most likely to weaken the force that packs its core together?",
+      "options": {
+        "a": "Peptide bonds no longer hold the amino acids in their usual order",
+        "b": "Nonpolar side chains no longer gain by clustering away from the solvent",
+        "c": "Charged side chains are drawn out of the core toward the solvent",
+        "d": "Backbone groups can no longer form hydrogen bonds with each other"
+      },
+      "key": "b",
+      "hint": "Ask why the core forms in water in the first place. Which side chains are there, and what are they avoiding?",
+      "explanation": "In water, nonpolar side chains gather inside the protein, out of contact with the water. In a nonpolar solvent they mix well with what is outside, so that reason for packing into a core is gone. Charged side chains sit mostly on the outside of the protein already, and a nonpolar solvent wouldn’t attract them. Backbone groups can still bond to each other, and the sequence doesn’t change.",
+      "sources": [
+        "os_org_26_9",
+        "os_chem_11_3"
+      ]
+    },
+    {
+      "id": "1a.q.big_drop_slow_start",
+      "topic": "enzymes",
+      "subtopic": "Enzymes and activation energy",
+      "prompt": "Reaction X releases 60 kJ/mol of free energy and has an activation energy of 95 kJ/mol. Reaction Y releases 8 kJ/mol and has an activation energy of 45 kJ/mol. An enzyme lowers the barrier of X by 50 kJ/mol. Assume that speed depends only on the barrier. How does X with its enzyme compare with Y?",
+      "options": {
+        "a": "X is faster than Y and releases 110 kJ/mol",
+        "b": "X is as fast as Y and releases 10 kJ/mol",
+        "c": "X is as fast as Y and releases 60 kJ/mol",
+        "d": "X is faster than Y and releases 60 kJ/mol"
+      },
+      "key": "c",
+      "hint": "Two numbers describe each reaction. Decide which one sets the speed and which one the enzyme can change.",
+      "explanation": "The enzyme brings the barrier for X down to 95 − 50 = 45 kJ/mol, the same as for Y, so the two run at the same speed. It doesn’t change the free energy of the reactants or products, so X still releases 60 kJ/mol. A larger release doesn’t make a reaction faster. Without the enzyme, X was the slower one.",
+      "sources": [
+        "os_bio_6_2",
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "1a.q.speeding_up_the_return",
+      "topic": "enzymes",
+      "subtopic": "Enzymes and equilibrium",
+      "prompt": "For S ⇌ P, each direction’s rate is its rate constant times the amount of its starting molecule. Without an enzyme, the constants are 0.002 per second forward and 0.0005 per second in reverse. An enzyme, with little substrate around, raises the forward constant to 8 per second. What is the reverse constant with the enzyme?",
+      "options": {
+        "a": "0.0005 per second",
+        "b": "2 per second",
+        "c": "8 per second",
+        "d": "32 per second"
+      },
+      "key": "b",
+      "hint": "At equilibrium the two rates are equal. What does that say about the ratio of the two constants?",
+      "explanation": "At equilibrium the forward and reverse rates are equal, so the ratio of P to S equals the forward constant divided by the reverse one: 0.002 ÷ 0.0005 = 4. An enzyme can’t change that ratio. With a forward constant of 8, the reverse one must be 8 ÷ 4 = 2 per second. Both directions are 4,000 times faster. Leaving the reverse constant at 0.0005 would mean that the enzyme had moved the equilibrium.",
+      "sources": [
+        "os_org_26_10",
+        "os_chem_13_1"
+      ]
+    },
+    {
+      "id": "1a.q.tighter_grip_same_speed",
+      "topic": "enzymes",
+      "subtopic": "Transition state binding",
+      "prompt": "A mutation lets an enzyme hold its substrate more tightly, which lowers the energy of the bound substrate by 10 kJ/mol. It lowers the energy of the bound transition state by 10 kJ/mol too. Once the substrate is bound, how does the climb to the transition state compare with that in the normal enzyme?",
+      "options": {
+        "a": "Lower, because the substrate is held in place longer",
+        "b": "Lower, because the transition state has less energy",
+        "c": "Higher, because the substrate has less energy to start with",
+        "d": "The same, because both levels moved down equally"
+      },
+      "key": "d",
+      "hint": "The climb is a difference between two levels. Where is each of them after the mutation?",
+      "explanation": "The activation energy from the bound substrate is the gap between it and the transition state. Both levels dropped by 10 kJ/mol, so the gap is unchanged. To lower the climb, an enzyme has to stabilize the transition state more than it stabilizes the bound substrate. Looking at only one of the two levels gives the wrong answer in either direction.",
+      "sources": [
+        "os_org_26_10"
+      ]
+    },
+    {
+      "id": "1a.q.stiff_enzyme",
+      "topic": "enzymes",
+      "subtopic": "Enzyme specificity",
+      "prompt": "An enzyme normally shifts its shape slightly when its substrate binds. In a mutant, an added crosslink holds the enzyme in the shape it has when empty. The mutant binds substrate as tightly as the normal enzyme but works 1,000 times more slowly. What does this suggest?",
+      "options": {
+        "a": "The shape change is what lets the substrate stay in the active site",
+        "b": "The crosslink gives the substrate less free energy than the product",
+        "c": "The empty active site is already a perfect match for the substrate",
+        "d": "The shape change moves the active site into position for the reaction"
+      },
+      "key": "d",
+      "hint": "Two things were measured. Which one changed, and which one didn’t?",
+      "explanation": "The mutant binds its substrate normally, so holding on to the substrate doesn’t depend on the shape change. The reaction is what suffers, so the shift must help with the step after binding, such as bringing the right groups up to the substrate. This is the idea behind induced fit. An enzyme can bind its substrate tightly and still be slow if those groups aren’t in place.",
+      "sources": [
+        "os_bio_6_5",
+        "os_org_26_10"
+      ]
+    },
+    {
+      "id": "1a.q.runs_out_of_nad",
+      "topic": "enzymes",
+      "subtopic": "Coenzymes",
+      "prompt": "A test tube holds 1 µmol of a dehydrogenase, 300 µmol of its substrate and 20 µmol of the coenzyme NAD⁺. The enzyme passes two electrons and a proton from each substrate molecule to one NAD⁺, and the reaction goes essentially to completion. Nothing else in the tube reacts with NADH. How much substrate is oxidized?",
+      "options": {
+        "a": "1 µmol",
+        "b": "20 µmol",
+        "c": "280 µmol",
+        "d": "300 µmol"
+      },
+      "key": "b",
+      "hint": "After one round, what state is the coenzyme in? Ask whether anything in this tube can turn it back.",
+      "explanation": "The enzyme itself comes out of each round unchanged, so it can be used again and again. NAD⁺ doesn’t: it leaves as NADH. In a cell another reaction turns NADH back into NAD⁺, but nothing here does, so the reaction stops when all 20 µmol of NAD⁺ has been used. Treating the coenzyme as a catalyst that resets itself gives 300 µmol.",
+      "sources": [
+        "os_org_26_10",
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "1a.q.tight_binder_off_target",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Binding affinity",
+      "prompt": "For simple binding at equilibrium, the share of sites filled is L ÷ (L + K), where L is the free ligand and K is the concentration that fills half of the sites. A toxin has a K of 2 nM for its target and 162 nM for a second protein. When the target is 90% filled, about how much of the second protein is filled?",
+      "options": {
+        "a": "1%",
+        "b": "10%",
+        "c": "50%",
+        "d": "90%"
+      },
+      "key": "b",
+      "hint": "Use the target to find how much free toxin there must be. Then use that same amount for the second protein.",
+      "explanation": "For the target, L ÷ (L + 2) = 0.9, so L = 18 nM. The same free toxin surrounds the second protein: 18 ÷ (18 + 162) = 18 ÷ 180 = 10%. K for the second protein is 81 times higher, but that doesn’t make its filling 81 times lower, because the target is already nearly full.",
+      "sources": [
+        "os_bio_42_3",
+        "os_ap_22_5",
+        "wp_dissociation_constant"
+      ]
+    },
+    {
+      "id": "1a.q.hemoglobin_stuck_tight",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Cooperative binding",
+      "prompt": "Binding oxygen normally shifts hemoglobin from a shape that holds it loosely to one that holds it tightly. A mutant hemoglobin is locked in the tight shape, and it still has four working heme groups. Compared with normal hemoglobin, what should it do in the body?",
+      "options": {
+        "a": "Fill in the lungs as usual, but release more oxygen in the tissues",
+        "b": "Fill poorly in the lungs, but release more oxygen in the tissues",
+        "c": "Fill in the lungs as usual, but release less oxygen in the tissues",
+        "d": "Fill and release as usual, because it still has four heme groups"
+      },
+      "key": "c",
+      "hint": "Think through the trip in two parts. What does a tight grip do where oxygen is plentiful, and where it is scarce?",
+      "explanation": "In the lungs there is plenty of oxygen, so the tight form fills easily. In the tissues normal hemoglobin lets go more and more readily as each oxygen leaves, because its shape shifts back. The mutant can’t shift, so it keeps its tight hold and delivers less. The number of heme groups sets how much it can carry, not how much it gives up.",
+      "sources": [
+        "os_ap_22_5",
+        "os_bio_39_4"
+      ]
+    },
+    {
+      "id": "1a.q.block_without_calling",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Antibodies",
+      "prompt": "Doctors want to stop a toxin from docking on cells, but without drawing in white blood cells that recognize the base of an antibody. An antibody that grips the toxin’s docking site is available. Which form of it is the best choice?",
+      "options": {
+        "a": "Its two arms, joined together, with the base removed",
+        "b": "Its base alone, with both of its arms removed",
+        "c": "The whole antibody, with arms that bind more tightly",
+        "d": "The whole antibody, with arms that bind a different target"
+      },
+      "key": "a",
+      "hint": "List the two things an antibody does here. Which part of the molecule is responsible for each?",
+      "explanation": "The binding sites are at the tips of the arms, where the variable domains are, so the arms alone can still cover the docking site. The base is made of constant domains, and white blood cells have receptors for it. Without the base there is nothing for those cells to recognize. A tighter whole antibody would block the toxin well, but it would still attract them.",
+      "sources": [
+        "os_ap_21_4",
+        "os_bio_42_3"
+      ]
+    },
+    {
+      "id": "1a.q.displaced_label",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Competitive binding",
+      "prompt": "A lab mixes a fixed amount of a labeled hormone with a small, fixed amount of antibody to it. Blood samples of equal volume are then added, and any unlabeled hormone in them competes for the same sites. Compared with a control that has no hormone in the blood, the antibody holds 80% as much label with patient 1’s blood and 30% as much with patient 2’s. What do the results show?",
+      "options": {
+        "a": "Patient 1 has more of the hormone than patient 2",
+        "b": "Patient 1 has hormone that binds the antibody more tightly",
+        "c": "Patient 2 has more antibody to the hormone than patient 1",
+        "d": "Patient 2 has more of the hormone than patient 1"
+      },
+      "key": "d",
+      "hint": "There are only so many sites. What must be sitting in the sites that the label has lost?",
+      "explanation": "The antibody has a limited number of sites, and labeled and unlabeled hormone compete for them. The more unlabeled hormone the blood brings, the more label it pushes off. Patient 2’s blood displaced 70% of the label and patient 1’s only 20%, so patient 2 has more hormone. Reading a high signal as a high hormone level gets this test backward.",
+      "sources": [
+        "os_bio_42_3"
+      ]
+    },
+    {
+      "id": "1a.q.atp_but_no_calcium",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Motor proteins",
+      "prompt": "Filaments from a muscle fiber have run out of ATP, and the myosin heads are stuck to actin. All calcium is now washed away and plenty of ATP is added. What state do most of the myosin heads end up in?",
+      "options": {
+        "a": "Still attached, because calcium is needed for release",
+        "b": "Attached and cocked, unable to finish the stroke",
+        "c": "Detached and cocked, unable to bind actin again",
+        "d": "Detached but not cocked, unable to split ATP"
+      },
+      "key": "c",
+      "hint": "Go through the cycle one step at a time. At each step, ask whether it needs ATP, calcium or neither.",
+      "explanation": "ATP binding makes myosin let go of actin, and that step doesn’t need calcium. Myosin then splits the ATP, which cocks the head. To go further, the head must bind actin again. Without calcium, tropomyosin covers the binding sites, so the heads wait in the cocked position. Calcium controls access to actin. It isn’t what makes myosin split ATP.",
+      "sources": [
+        "os_bio_38_4"
+      ]
+    },
+    {
+      "id": "1a.q.where_the_rates_cross",
+      "topic": "enzyme_control",
+      "subtopic": "Km and Vmax",
+      "prompt": "The liver breaks down a drug with enzymes P and Q, and both follow Michaelis–Menten kinetics. P’s top rate is 40 units, and it reaches half of that at a drug level of 2 mM. Q’s top rate is 100 units, and it reaches half of that at 17 mM. At which drug level do P and Q work equally fast?",
+      "options": {
+        "a": "2 mM",
+        "b": "8 mM",
+        "c": "17 mM",
+        "d": "60 mM"
+      },
+      "key": "b",
+      "hint": "P leads when there is little drug, and Q leads when there is a lot. Put each level into the rate equation for both.",
+      "explanation": "The half-rate levels are the Km values, and each rate is Vmax × [S] ÷ (Km + [S]). At 8 mM, P runs at 40 × 8 ÷ 10 = 32 units and Q at 100 × 8 ÷ 25 = 32 units. With very little drug, the rate is about Vmax ÷ Km × [S], and P leads because 40 ÷ 2 is more than 100 ÷ 17. With a lot of drug, Q leads because its top rate is higher. At 2 mM or 17 mM, one of them runs at half of its own Vmax, but that doesn’t make the two rates equal.",
+      "sources": [
+        "os_bio_6_5",
+        "os_org_26_10",
+        "wp_michaelis_menten"
+      ]
+    },
+    {
+      "id": "1a.q.best_test_for_competition",
+      "topic": "enzyme_control",
+      "subtopic": "Enzyme inhibition",
+      "prompt": "A new drug slows an enzyme, and it lets go of the enzyme easily. A researcher suspects that it competes with the substrate for the active site. Which experiment tests this idea best?",
+      "options": {
+        "a": "Measure rates with and without the drug, up to very high substrate levels",
+        "b": "Measure rates with and without the drug, at one low substrate level",
+        "c": "Measure the final amount of product with the drug and without it",
+        "d": "Measure rates with the drug while the amount of enzyme is doubled"
+      },
+      "key": "a",
+      "hint": "Several kinds of inhibitor slow an enzyme. Under what conditions would this kind behave differently from the others?",
+      "explanation": "Compare the top rates of the two curves. If drug and substrate compete, enough substrate crowds the drug out, and the rate climbs to the same top rate as without it. If the top rate with the drug stays lower, simple competition is unlikely. One low substrate level shows slowing for either kind. Doubling the enzyme raises the rate either way, and an inhibitor doesn’t change the final amount of product at equilibrium. Rates alone can’t show where the drug binds.",
+      "sources": [
+        "os_bio_6_5",
+        "wp_competitive"
+      ]
+    },
+    {
+      "id": "1a.q.stuck_in_the_active_site",
+      "topic": "enzyme_control",
+      "subtopic": "Enzyme inhibition",
+      "prompt": "An inhibitor enters an enzyme’s active site, forms a covalent bond there and never lets go. A tube holds 10 nmol of enzyme, with one active site per molecule. After 4 nmol of inhibitor is added, all of it reacts, one molecule per active site. The remaining enzyme is unaffected. How do the kinetics of the whole sample change?",
+      "options": {
+        "a": "Vmax falls to 40% of normal, and Km stays the same",
+        "b": "Vmax falls to 60% of normal, and the apparent Km rises",
+        "c": "Vmax falls to 60% of normal, and Km stays the same",
+        "d": "Vmax stays the same, and the apparent Km rises"
+      },
+      "key": "c",
+      "hint": "Divide the enzyme molecules into two groups. What can each group still do, however much substrate there is?",
+      "explanation": "Four of the 10 nmol are permanently blocked, and no amount of substrate can push the inhibitor out. The other 6 nmol work as before, so Vmax is 60% of normal. Those molecules need the same amount of substrate to reach half speed, so Km doesn’t change. Binding in the active site suggests competitive inhibition, but there extra substrate restores the full rate. Here the blocked sites are lost for good.",
+      "sources": [
+        "os_bio_6_5",
+        "os_org_26_10",
+        "wp_enzyme_inhibitor",
+        "wp_michaelis_menten"
+      ]
+    },
+    {
+      "id": "1a.q.same_curve_another_way",
+      "topic": "enzyme_control",
+      "subtopic": "Enzyme inhibition",
+      "prompt": "An enzyme is tested at 1, 3 and 27 mM substrate. Its rates are 24, 48 and 86 units. With inhibitor X, they are 12, 24 and 43 units. Without X, which change would give the same three lower rates?",
+      "options": {
+        "a": "Using half as much substrate each time",
+        "b": "Using an enzyme with twice the Km",
+        "c": "Adding a molecule that competes for the active site",
+        "d": "Using half as much enzyme"
+      },
+      "key": "d",
+      "hint": "Compare the two sets of rates one substrate level at a time. Does the effect of X depend on the substrate?",
+      "explanation": "X cuts the rate in half at every substrate level, as if half of the enzyme had been removed. A competing molecule would do a lot at 1 mM and much less at 27 mM. A doubled Km would give that same uneven pattern. So would halving the substrate: near the top rate, the enzyme has more than it needs, and losing half makes little difference.",
+      "sources": [
+        "os_bio_6_5",
+        "wp_noncompetitive",
+        "wp_michaelis_menten"
+      ]
+    },
+    {
+      "id": "1a.q.eraser_blocked",
+      "topic": "enzyme_control",
+      "subtopic": "Covalent modification",
+      "prompt": "Enzyme E is active only when it carries no phosphate. In a cell, a kinase keeps adding phosphate to E while a phosphatase keeps removing it, and about half of E is active. A drug blocks the phosphatase but not the kinase. What happens to the activity of E?",
+      "options": {
+        "a": "It falls, because phosphate is added but no longer removed",
+        "b": "It stays the same, because the kinase is not affected",
+        "c": "It rises, because the phosphatase no longer turns E off",
+        "d": "It rises, because the kinase now works without opposition"
+      },
+      "key": "a",
+      "hint": "Work out which form of E builds up. Then check what that form can do.",
+      "explanation": "The kinase goes on adding phosphate, and nothing takes it off, so more and more of E carries it. That is the inactive form of this enzyme, so activity falls. The phosphatase was the one turning E on. Phosphate doesn’t switch on every enzyme. Whether it activates or inactivates depends on the enzyme.",
+      "sources": [
+        "os_bio_7_7"
       ]
     }
   ]

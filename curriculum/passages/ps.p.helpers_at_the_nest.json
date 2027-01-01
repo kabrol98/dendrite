@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.helpers_at_the_nest",
+  "section": "PS",
+  "title": "Adults that guard the eggs of others",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_45_7",
+      "title": "Behavioral Biology: Proximate and Ultimate Causes of Behavior, Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "In one species of desert lizard, females lay eggs in burrows and leave them. Some adults that are not breeding then guard the burrow of a particular female for weeks, and chase off snakes. Guarding takes time and energy. Biologists asked why these adults guard eggs that are not their own."
+    },
+    {
+      "kind": "text",
+      "text": "They began with the idea that helping a relative can spread copies of one's own genes. On this view, guarding is favored when r × B is greater than C. Here r is the relatedness between the guard and the female, B is the number of additional surviving offspring that the female gains, and C is the number of offspring of its own that the guard loses by helping. In ordinary years, B was 2.0 and C was 0.4."
+    },
+    {
+      "kind": "text",
+      "text": "The team used genetic tests to measure relatedness and recorded which adults became guards. They compared ordinary years with years after floods, when most burrows had collapsed and adults without one could rarely breed. Figure 1 shows the results."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Non-breeding adults that guarded a neighbor's eggs",
+      "style": "line",
+      "x": {
+        "label": "Relatedness to the female",
+        "unit": "",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Adults that guarded",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Ordinary years",
+          "points": [
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 0.125,
+              "y": 6
+            },
+            {
+              "x": 0.25,
+              "y": 42
+            },
+            {
+              "x": 0.5,
+              "y": 60
+            }
+          ]
+        },
+        {
+          "name": "Years after floods",
+          "points": [
+            {
+              "x": 0,
+              "y": 50
+            },
+            {
+              "x": 0.125,
+              "y": 48
+            },
+            {
+              "x": 0.25,
+              "y": 54
+            },
+            {
+              "x": 0.5,
+              "y": 62
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "After floods, 20 guards that were unrelated to the female were followed for a year. Fourteen of them took over the burrow that they had guarded once the female moved on, and most of these bred there. Only 3 of 20 unrelated adults that had not guarded obtained a burrow. No female was ever seen guarding for an adult that had once guarded for her."
+    },
+    {
+      "kind": "text",
+      "text": "The biologists also asked how lizards recognize relatives. They moved newly laid eggs to the burrows of unrelated females far away, and later returned the young to the area where their genetic mother lived. As adults in ordinary years, these lizards guarded their genetic mother's burrow about as often as lizards that had never been moved. They were also offered two identical empty burrows. One, chosen at random, was marked with scent from their mother's skin, and the other with scent from an unrelated female. They guarded the burrow with their mother's scent far more often."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.helpers_at_the_nest.q1",
+      "topic": "social_behavior",
+      "subtopic": "Kin selection",
+      "needs_passage": true,
+      "prompt": "For an ordinary year, what is the lowest relatedness shown in Figure 1 at which the rule in the passage predicts that guarding is favored?",
+      "options": {
+        "a": "0",
+        "b": "0.125",
+        "c": "0.25",
+        "d": "0.5"
+      },
+      "key": "c",
+      "hint": "Work out r × B for each value and compare it with the cost.",
+      "explanation": "With B = 2.0, r × B is 0.25 at a relatedness of 0.125, 0.5 at 0.25 and 1.0 at 0.5. The cost is 0.4, so 0.25 is the lowest relatedness at which the product exceeds it. The figure agrees: in ordinary years, guarding jumps from 6% to 42% at that point.",
+      "sources": [
+        "os_bio_45_7"
+      ]
+    },
+    {
+      "id": "ps.p.helpers_at_the_nest.q2",
+      "topic": "social_behavior",
+      "subtopic": "Limits of kin selection",
+      "needs_passage": true,
+      "prompt": "Which result in Figure 1 is hardest to explain by kin selection?",
+      "options": {
+        "a": "How often the closest relatives guarded after floods",
+        "b": "How often the closest relatives guarded in ordinary years",
+        "c": "How often unrelated adults guarded after floods",
+        "d": "How often unrelated adults guarded in ordinary years"
+      },
+      "key": "c",
+      "hint": "What does the rule predict when r is 0, whatever the values of B and C?",
+      "explanation": "At r = 0, kin benefits cannot offset a positive cost. Yet 50% of unrelated adults guarded after floods, versus 4% ordinarily. Close kin can benefit indirectly. The rule does not predict percentages, and the costs and benefits after floods are unknown.",
+      "sources": [
+        "os_bio_45_7"
+      ]
+    },
+    {
+      "id": "ps.p.helpers_at_the_nest.q3",
+      "topic": "social_behavior",
+      "subtopic": "Direct benefits of helping",
+      "needs_passage": true,
+      "prompt": "Which explanation of guarding by unrelated adults after floods is best supported?",
+      "options": {
+        "a": "Guards spread copies of their own genes through the female's offspring",
+        "b": "Guards mistake the female for a relative because her scent is familiar",
+        "c": "Guards are repaid later, when the female that they helped guards for them",
+        "d": "Guards improve their own chance of getting a burrow in which to breed"
+      },
+      "key": "d",
+      "hint": "Look at what happened to the 20 unrelated guards over the following year.",
+      "explanation": "After floods, 14 of 20 unrelated guards took over the guarded burrow and most bred there. Only 3 of 20 nonguards acquired any burrow. That suggests a direct reproductive benefit. The study found no return guarding and gives no evidence of mistaken recognition or a kin benefit through the female.",
+      "sources": [
+        "os_bio_45_7"
+      ]
+    },
+    {
+      "id": "ps.p.helpers_at_the_nest.q4",
+      "topic": "social_behavior",
+      "subtopic": "How animals recognize kin",
+      "needs_passage": true,
+      "prompt": "What do the moved eggs and the scent test suggest about how these lizards recognize their mother?",
+      "options": {
+        "a": "They use her scent, and need not have hatched in her burrow to respond to it",
+        "b": "They use the place where they hatched, and her scent only helps them to find it",
+        "c": "They use the place where they hatched, and her scent has no effect of its own",
+        "d": "They use her scent, and must have hatched in her burrow in order to learn it"
+      },
+      "key": "a",
+      "hint": "Where did the moved lizards hatch, and whose burrow did they later guard?",
+      "explanation": "Lizards hatched elsewhere still guarded their genetic mother's burrow about as often as unmoved lizards. They preferred her scent to an unrelated female's on otherwise identical burrows. This supports recognition by scent without having to hatch in her burrow. Many animals learn to recognize kin by growing up near them. These young returned to her area, so they could have learned her scent there before adulthood.",
+      "sources": [
+        "os_bio_45_7"
+      ]
+    }
+  ]
+}

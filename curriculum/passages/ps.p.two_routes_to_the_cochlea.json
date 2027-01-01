@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.two_routes_to_the_cochlea",
+  "section": "PS",
+  "title": "Two Routes to the Cochlea",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_17_6",
+      "title": "College Physics 2e, 17.6 Hearing",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-6-hearing"
+    },
+    {
+      "id": "os_psy_5_4",
+      "title": "Psychology 2e, 5.4 Hearing",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-4-hearing"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A hearing test can send sound to the inner ear by two routes. In air conduction, tones from an earphone travel down the ear canal and across the middle ear. In bone conduction, a small vibrator held against the skull shakes the fluid of the cochlea directly, so the eardrum and the small bones of the middle ear are largely bypassed."
+    },
+    {
+      "kind": "text",
+      "text": "A clinic tested two adults who had each noticed a change in the right ear. Person 1, a swimmer, had often had water trapped in that ear. Person 2, a machinist, had worked beside loud equipment for 20 years. Both of them said that the left ear seemed the same as ever. For each tone, the clinic recorded the threshold, the lowest level that the person could hear. Levels are given relative to typical hearing, so 0 dB is a typical threshold, and a higher number means that a louder tone was needed. Figure 1 shows the thresholds for the right ear."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Right-ear thresholds by air and bone conduction. Higher values mean poorer hearing.",
+      "style": "line",
+      "x": {
+        "label": "Frequency",
+        "unit": "Hz",
+        "scale": "log"
+      },
+      "y": {
+        "label": "Threshold",
+        "unit": "dB",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Person 1, air",
+          "points": [
+            {
+              "x": 250,
+              "y": 50
+            },
+            {
+              "x": 500,
+              "y": 45
+            },
+            {
+              "x": 1000,
+              "y": 25
+            },
+            {
+              "x": 2000,
+              "y": 10
+            },
+            {
+              "x": 4000,
+              "y": 5
+            }
+          ]
+        },
+        {
+          "name": "Person 1, bone",
+          "points": [
+            {
+              "x": 250,
+              "y": 50
+            },
+            {
+              "x": 500,
+              "y": 45
+            },
+            {
+              "x": 1000,
+              "y": 25
+            },
+            {
+              "x": 2000,
+              "y": 10
+            },
+            {
+              "x": 4000,
+              "y": 5
+            }
+          ]
+        },
+        {
+          "name": "Person 2, air",
+          "points": [
+            {
+              "x": 250,
+              "y": 40
+            },
+            {
+              "x": 500,
+              "y": 40
+            },
+            {
+              "x": 1000,
+              "y": 40
+            },
+            {
+              "x": 2000,
+              "y": 35
+            },
+            {
+              "x": 4000,
+              "y": 40
+            }
+          ]
+        },
+        {
+          "name": "Person 2, bone",
+          "points": [
+            {
+              "x": 250,
+              "y": 5
+            },
+            {
+              "x": 500,
+              "y": 5
+            },
+            {
+              "x": 1000,
+              "y": 0
+            },
+            {
+              "x": 2000,
+              "y": 5
+            },
+            {
+              "x": 4000,
+              "y": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "While the right ear was tested by bone conduction, a steady hiss was played into the left ear through an earphone. The hiss was adjusted until it covered the test tones in that ear."
+    },
+    {
+      "kind": "text",
+      "text": "The clinic also planned a test with recorded words. Most of the energy in vowels lies below 1,000 Hz, while consonants such as “s,” “f” and “t” depend on energy above 2,000 Hz. Finally, each person was to try a hearing device worn behind the ear that turns sound into vibrations of the skull."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.two_routes_to_the_cochlea.q1",
+      "topic": "hearing",
+      "subtopic": "Types of hearing loss",
+      "needs_passage": true,
+      "prompt": "Whose threshold at 500 Hz is clearly lower by bone conduction than by air conduction, and by how much?",
+      "options": {
+        "a": "Person 2, by about 35 dB",
+        "b": "Person 2, by about 5 dB",
+        "c": "Both people, by about 40 dB",
+        "d": "Person 1, by about 45 dB"
+      },
+      "key": "a",
+      "hint": "Read two values for each person at 500 Hz, and subtract.",
+      "explanation": "Person 2's threshold falls from 40 dB by air to 5 dB by bone, a difference of 35 dB. Bone conduction largely bypasses the outer and middle ear, so the fault probably lies there. This is not the usual result of years of loud noise, which tends to damage hair cells and raise both thresholds. Person 1's threshold is 45 dB by either route, which points to the cochlea or the nerve. The 5 dB is Person 2's bone threshold itself, not the difference.",
+      "sources": [
+        "os_psy_5_4",
+        "os_phys_17_6"
+      ]
+    },
+    {
+      "id": "ps.p.two_routes_to_the_cochlea.q2",
+      "topic": "hearing",
+      "subtopic": "Pitch and the cochlea",
+      "needs_passage": true,
+      "prompt": "If Person 1 has lost hair cells, where along the basilar membrane is the loss probably greatest?",
+      "options": {
+        "a": "Near the middle, halfway along its length",
+        "b": "Near the tip, farthest from the oval window",
+        "c": "Spread evenly along its whole length",
+        "d": "Near the base, close to the oval window"
+      },
+      "key": "b",
+      "hint": "First find the frequencies that Person 1 hears worst. Then ask where the membrane responds to them.",
+      "explanation": "Person 1's thresholds are worst at 250 and 500 Hz and nearly typical at 2,000 Hz and above, so the loss is at low frequencies. Low frequencies move the basilar membrane most near its tip. Loss of hair cells more often starts near the base and harms high tones, but this person hears high tones well.",
+      "sources": [
+        "os_psy_5_4"
+      ]
+    },
+    {
+      "id": "ps.p.two_routes_to_the_cochlea.q3",
+      "topic": "hearing",
+      "subtopic": "Loudness and frequency",
+      "needs_passage": true,
+      "prompt": "In the test with recorded words, which sounds would Person 1 be expected to have the most trouble with?",
+      "options": {
+        "a": "Neither, if the words are played by bone conduction",
+        "b": "Vowels and consonants about equally",
+        "c": "Consonants such as “s” and “f”",
+        "d": "Vowels"
+      },
+      "key": "d",
+      "hint": "Match the frequencies in each kind of sound with this person's curve.",
+      "explanation": "Most vowel energy lies below 1,000 Hz, where Person 1's thresholds climb to 50 dB. The consonants named depend on energy above 2,000 Hz, where the thresholds are 10 dB or less. Trouble with consonants is typical of a high-frequency loss, which is the opposite pattern. Bone conduction wouldn't help, because this person's two curves are the same.",
+      "sources": [
+        "os_psy_5_4"
+      ]
+    },
+    {
+      "id": "ps.p.two_routes_to_the_cochlea.q4",
+      "topic": "hearing",
+      "subtopic": "Loudness and frequency",
+      "needs_passage": true,
+      "prompt": "A 1,000 Hz tone is played to the right ear through an earphone at 30 dB on the scale of Figure 1. Who hears it?",
+      "options": {
+        "a": "Person 2 only",
+        "b": "Both people",
+        "c": "Person 1 only",
+        "d": "Neither person"
+      },
+      "key": "c",
+      "hint": "Which two of the four curves apply to an earphone?",
+      "explanation": "An earphone uses air conduction. At 1,000 Hz, Person 1's air threshold is 25 dB, so a 30 dB tone is loud enough. Person 2's air threshold is 40 dB, so it isn't. Reading the bone curve for Person 2, which is at 0 dB, would wrongly suggest that both hear it.",
+      "sources": [
+        "os_phys_17_6"
+      ]
+    },
+    {
+      "id": "ps.p.two_routes_to_the_cochlea.q5",
+      "topic": "hearing",
+      "subtopic": "Hearing tests",
+      "needs_passage": false,
+      "prompt": "When one ear is tested by bone conduction, a masking noise is usually played into the other ear. Why?",
+      "options": {
+        "a": "Skull vibrations reach both cochleas, so the other ear might hear the tones",
+        "b": "Skull vibrations leave through the ear canal, so the other ear might hear them",
+        "c": "The noise keeps both ears equally busy, so that attention favors neither one",
+        "d": "The noise makes the tested ear more sensitive, so weak responses can be found"
+      },
+      "key": "a",
+      "hint": "Where does a vibration go once it is in the bones of the skull?",
+      "explanation": "The skull is one connected structure, so a vibrator held against it shakes both cochleas. Without the noise, a person could report a tone heard by the other ear, and the tested ear would seem better than it is. The noise doesn't improve hearing in the tested ear.",
+      "sources": [
+        "os_phys_17_6"
+      ]
+    }
+  ]
+}

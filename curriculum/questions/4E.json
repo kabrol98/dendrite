@@ -132,6 +132,36 @@
       "id": "os_chem_4_5",
       "title": "Chemistry 2e, 4.5 Quantitative Chemical Analysis",
       "url": "https://openstax.org/books/chemistry-2e/pages/4-5-quantitative-chemical-analysis"
+    },
+    {
+      "id": "os_org_12_3",
+      "title": "Organic Chemistry, 12.3 Mass Spectrometry of Some Common Functional Groups",
+      "url": "https://openstax.org/books/organic-chemistry/pages/12-3-mass-spectrometry-of-some-common-functional-groups"
+    },
+    {
+      "id": "os_chem_21_6",
+      "title": "Chemistry 2e, 21.6 Biological Effects of Radiation",
+      "url": "https://openstax.org/books/chemistry-2e/pages/21-6-biological-effects-of-radiation"
+    },
+    {
+      "id": "os_chem_8_4",
+      "title": "Chemistry 2e, 8.4 Molecular Orbital Theory",
+      "url": "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory"
+    },
+    {
+      "id": "os_chem_6_1",
+      "title": "Chemistry 2e, 6.1 Electromagnetic Energy",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-1-electromagnetic-energy"
+    },
+    {
+      "id": "os_chem_7_2",
+      "title": "Chemistry 2e, 7.2 Covalent Bonding",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding"
+    },
+    {
+      "id": "os_chem_9_2",
+      "title": "Chemistry 2e, 9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
     }
   ],
   "questions": [
@@ -861,6 +891,371 @@
       "explanation": "The CO₂ is 0.20 mol, so there was 0.20 mol of C (2.4 g). The H₂O is 0.30 mol, with 0.60 mol of H (0.60 g). The rest of the sample, 4.6 − 2.4 − 0.60 = 1.6 g, is 0.10 mol of O. The ratio is 2 to 6 to 1. C₂H₃O forgets that each water holds two hydrogen atoms. The oxygen in the products can't be used directly, because much of it came from the air.",
       "sources": [
         "os_chem_4_5",
+        "os_chem_3_2"
+      ]
+    },
+    {
+      "id": "4e.q.three_labeled_particles",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Particles in an atom",
+      "prompt": "Particle R has 26 protons, 30 neutrons and 23 electrons. Particle S has 26 protons, 32 neutrons and 26 electrons. Particle T has 27 protons, 29 neutrons and 27 electrons. Which statement is right?",
+      "options": {
+        "a": "R and S are the same element, and R and T have the same mass number",
+        "b": "S and T are the same element, and R and T have the same mass number",
+        "c": "R and S are the same element, and S and T have the same mass number",
+        "d": "R and T are the same element, and R and S have the same mass number"
+      },
+      "key": "a",
+      "hint": "Which one of the three numbers names the element? Which two add up to the mass number?",
+      "explanation": "The number of protons sets the element, so R and S, with 26 each, are both iron. R has lost three electrons, which makes it an ion but not a different element. Mass number is protons plus neutrons: 56 for R, 58 for S and 56 for T. R and T match in mass number but are different elements. S and T are the two neutral atoms, which doesn't make them the same element.",
+      "sources": [
+        "os_chem_2_3"
+      ]
+    },
+    {
+      "id": "4e.q.mixing_in_pure_boron_ten",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Isotopes and atomic mass",
+      "prompt": "Natural boron contains only boron-10 and boron-11, and its average atomic mass is 10.8 amu. A chemist mixes 1 mol of natural boron with 1 mol of pure boron-10. About what percentage of the atoms in the mixture are boron-11? (Use 10.0 and 11.0 amu for the two masses.)",
+      "options": {
+        "a": "20%",
+        "b": "40%",
+        "c": "60%",
+        "d": "80%"
+      },
+      "key": "b",
+      "hint": "First find how much boron-11 there is in the natural boron. Then ask what mixing does to that share.",
+      "explanation": "An average of 10.8 lies 0.8 of the way from 10 to 11, so 80% of natural boron is boron-11. That is 0.8 mol in the first portion. The second portion adds none, and the mixture holds 2 mol, so the share is 0.8/2 = 40%. The value 80% describes the natural boron before mixing.",
+      "sources": [
+        "os_chem_2_3"
+      ]
+    },
+    {
+      "id": "4e.q.one_chlorine_one_bromine",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Isotope peaks",
+      "prompt": "About three fourths of chlorine atoms are ³⁵Cl and one fourth are ³⁷Cl. Bromine is about half ⁷⁹Br and half ⁸¹Br. In a mass spectrometer, BrCl forms a molecular ion with a single charge. What are the relative heights of its M, M + 2 and M + 4 peaks, in that order?",
+      "options": {
+        "a": "3 to 4 to 1",
+        "b": "1 to 2 to 1",
+        "c": "3 to 1 to 1",
+        "d": "9 to 6 to 1"
+      },
+      "key": "a",
+      "hint": "List the four pairs of isotopes that a molecule can have. Which of the pairs have the same total mass?",
+      "explanation": "M needs ³⁵Cl and ⁷⁹Br: 3/4 × 1/2 = 3/8. M + 4 needs ³⁷Cl and ⁸¹Br: 1/4 × 1/2 = 1/8. Two different pairs give M + 2: ³⁵Cl with ⁸¹Br (3/8) and ³⁷Cl with ⁷⁹Br (1/8), for a total of 4/8. The heights are 3 to 4 to 1. Two bromine atoms would give 1 to 2 to 1, and two chlorine atoms would give 9 to 6 to 1.",
+      "sources": [
+        "os_org_12_3"
+      ]
+    },
+    {
+      "id": "4e.q.how_much_to_draw_up",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Half-life",
+      "prompt": "At 6 a.m., a 10 mL vial of a tracer has an activity of 320 MBq. The tracer has a half-life of 6 hours. At noon, a patient needs a dose of 40 MBq. What volume should be drawn from the vial then?",
+      "options": {
+        "a": "0.63 mL",
+        "b": "1.3 mL",
+        "c": "2.5 mL",
+        "d": "5.0 mL"
+      },
+      "key": "c",
+      "hint": "What is the activity of the whole vial at noon? How much of that is in each milliliter?",
+      "explanation": "Six hours is one half-life, so the vial has 160 MBq at noon, or 16 MBq in each mL. A dose of 40 MBq takes 40 ÷ 16 = 2.5 mL. Using the 6 a.m. activity gives 1.3 mL, which would deliver only half the dose. As the tracer decays, a larger volume is needed for the same activity. The value 5.0 mL allows for two half-lives.",
+      "sources": [
+        "os_chem_21_3"
+      ]
+    },
+    {
+      "id": "4e.q.three_barriers_one_source",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Types of radiation",
+      "prompt": "A detector next to a radioactive source reads 1,000 counts per minute. With a sheet of paper in between, it reads 400. With a thin sheet of aluminum instead of the paper, it still reads 400. With a thick block of lead, it reads 30. Any beta particles from this source would pass through the paper but stop in the aluminum. What does the source give off?",
+      "options": {
+        "a": "Gamma rays only",
+        "b": "Alpha and beta particles",
+        "c": "Beta particles and gamma rays",
+        "d": "Alpha particles and gamma rays"
+      },
+      "key": "d",
+      "hint": "For each barrier, ask what it stops that the one before it didn't.",
+      "explanation": "Paper stops alpha particles, and the count falls by 600, so the source gives off alpha particles. Beta particles of the energy described would get through the paper and stop in the aluminum, but the count with aluminum is no lower than with paper, so there are none. What is left passes through paper and aluminum and is mostly stopped by lead, which fits gamma rays. A source of gamma rays alone would hardly be affected by paper.",
+      "sources": [
+        "os_chem_21_6"
+      ]
+    },
+    {
+      "id": "4e.q.electrons_sharing_two_numbers",
+      "topic": "electronic_structure",
+      "subtopic": "Quantum numbers",
+      "prompt": "What is the largest number of electrons in one atom that can have both n = 4 and mₗ = −2?",
+      "options": {
+        "a": "2",
+        "b": "4",
+        "c": "10",
+        "d": "32"
+      },
+      "key": "b",
+      "hint": "Which subshells does the fourth shell have? In which of them can mₗ be −2?",
+      "explanation": "In the fourth shell, l runs from 0 to 3. An mₗ of −2 needs l to be at least 2, so it occurs once among the 4d orbitals and once among the 4f orbitals. Each of these two orbitals holds two electrons, for a total of 4. The value 10 counts the whole 4d subshell, and 32 counts the whole fourth shell.",
+      "sources": [
+        "os_chem_6_3"
+      ]
+    },
+    {
+      "id": "4e.q.strongest_pull_to_a_magnet",
+      "topic": "electronic_structure",
+      "subtopic": "Electron configurations of ions",
+      "prompt": "The more unpaired electrons an ion has, the more strongly it is drawn to a magnet. Which of these ions is drawn most strongly? (Atomic numbers: Fe = 26, Ni = 28, Cu = 29, Zn = 30)",
+      "options": {
+        "a": "Cu²⁺",
+        "b": "Zn²⁺",
+        "c": "Ni²⁺",
+        "d": "Fe³⁺"
+      },
+      "key": "d",
+      "hint": "Write the 3d electrons of each ion, remembering which electrons leave first. Then spread them over five orbitals.",
+      "explanation": "The 4s electrons are lost first. Fe³⁺ has five 3d electrons, one in each orbital, so all five are unpaired. Ni²⁺ has eight, with two unpaired, and Cu²⁺ has nine, with one unpaired. Zn²⁺ has ten, and all of them are paired. Zinc has the most 3d electrons but isn't drawn to the magnet, because paired electrons don't add to the attraction.",
+      "sources": [
+        "os_chem_6_4",
+        "os_chem_8_4",
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "4e.q.two_steps_or_one",
+      "topic": "electronic_structure",
+      "subtopic": "Energy levels and spectra",
+      "prompt": "An excited atom can drop to its lowest level in two steps, giving off a 600 nm photon and then a 120 nm photon. It can also drop from the same excited level to the lowest level in a single step. What is the wavelength of the photon it gives off then?",
+      "options": {
+        "a": "100 nm",
+        "b": "360 nm",
+        "c": "480 nm",
+        "d": "720 nm"
+      },
+      "key": "a",
+      "hint": "Which quantity adds up over the two steps: wavelength or energy? How are the two related?",
+      "explanation": "The single step covers the whole gap, so its photon has the energies of the other two added together. Energy is proportional to 1/λ, so 1/λ = 1/600 + 1/120 = 1/600 + 5/600 = 6/600, and λ = 100 nm. The photon with the most energy must have the shortest wavelength, so 100 nm makes sense. Adding the wavelengths gives 720 nm, which would be the weakest photon of the three.",
+      "sources": [
+        "os_chem_6_2",
+        "os_chem_6_1"
+      ]
+    },
+    {
+      "id": "4e.q.twice_the_wavelength",
+      "topic": "electronic_structure",
+      "subtopic": "Photoelectric effect",
+      "prompt": "Light of 310 nm, with photons of 4.0 eV, frees electrons from a metal with up to 1.5 eV of kinetic energy. The lamp is replaced by one that gives 620 nm light and is ten times as bright. What is the most kinetic energy that the electrons can have now?",
+      "options": {
+        "a": "15 eV, because ten photons can act together",
+        "b": "None, because no electrons are freed from the metal",
+        "c": "0.75 eV, because the wavelength is twice as long",
+        "d": "7.5 eV, because the light is ten times as bright"
+      },
+      "key": "b",
+      "hint": "How much energy does it take to free an electron from this metal? How much does one 620 nm photon bring?",
+      "explanation": "Of the 4.0 eV, at most 1.5 eV was left over, so freeing an electron takes at least 2.5 eV. Doubling the wavelength halves the photon energy to 2.0 eV, which is too little. Brighter light brings more photons, but each electron is freed by a single photon, so none leave. Halving the kinetic energy to 0.75 eV forgets that the 2.5 eV has to be paid first.",
+      "sources": [
+        "os_chem_6_1"
+      ]
+    },
+    {
+      "id": "4e.q.heliums_two_electrons",
+      "topic": "electronic_structure",
+      "subtopic": "Shielding",
+      "prompt": "When an atom or ion has only one electron, it takes 13.6 eV × Z² to remove it from the lowest level, where Z is the number of protons. For helium (Z = 2), removing the first electron takes 24.6 eV, and removing the second takes 54.4 eV. What do these values show about the charge that the first electron felt?",
+      "options": {
+        "a": "It was exactly 2, because electrons in the same shell don't shield each other",
+        "b": "It was more than 2, because the other electron pushes it toward the nucleus",
+        "c": "It was between 1 and 2, because the other electron shields it in part",
+        "d": "It was exactly 1, because the other electron fully cancels one proton"
+      },
+      "key": "c",
+      "hint": "How much energy would it take if the electron felt a charge of 1? Of 2?",
+      "explanation": "A charge of 1 would give 13.6 eV, and a full charge of 2 would give 54.4 eV, as for the second electron. The first electron needs 24.6 eV, which lies in between. So the other electron cancels some of the pull of the nucleus, but not a whole proton's worth. Electrons in the same shell shield each other poorly, but the effect isn't zero.",
+      "sources": [
+        "os_chem_6_2",
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "4e.q.five_d_electrons_left",
+      "topic": "periodic_table",
+      "subtopic": "Transition metals",
+      "prompt": "The 2+ ion of a fourth-period transition metal has five 3d electrons and no 4s electrons. The neutral atom has two 4s electrons. Which metal is it?",
+      "options": {
+        "a": "Chromium, atomic number 24",
+        "b": "Manganese, atomic number 25",
+        "c": "Iron, atomic number 26",
+        "d": "Vanadium, atomic number 23"
+      },
+      "key": "b",
+      "hint": "Which two electrons did the atom lose? How many electrons did it have outside its argon core (18 electrons)?",
+      "explanation": "The ion has 18 + 5 = 23 electrons, so the neutral atom has 23 + 2 = 25. That is manganese, which loses its two 4s electrons and keeps all five 3d electrons. Iron also loses its 4s electrons first, so its 2+ ion still has six 3d electrons. Vanadium has five electrons outside the argon core in the neutral atom, but its 2+ ion has only three.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "4e.q.most_uneven_sharing",
+      "topic": "periodic_table",
+      "subtopic": "Electronegativity",
+      "prompt": "In which of these bonds are the shared electrons pulled most strongly toward the chlorine atom?",
+      "options": {
+        "a": "Cl–Cl",
+        "b": "P–Cl",
+        "c": "S–Cl",
+        "d": "Si–Cl"
+      },
+      "key": "d",
+      "hint": "Chlorine is the same in all four. How strongly does its partner hold on to the electrons, and how does that change along a row?",
+      "explanation": "Silicon, phosphorus, sulfur and chlorine are in the same row, and electronegativity rises from left to right. Silicon is farthest left, so it holds the shared electrons most weakly, and the difference from chlorine is greatest. Sulfur is the neighbor of chlorine and pulls almost as hard. In Cl–Cl the two atoms are the same, so the sharing is even.",
+      "sources": [
+        "os_chem_7_2"
+      ]
+    },
+    {
+      "id": "4e.q.an_electron_magnesium_rejects",
+      "topic": "periodic_table",
+      "subtopic": "Electron affinity",
+      "prompt": "A chlorine atom releases energy when it gains an electron. Forcing an extra electron onto a magnesium atom takes energy instead. What best explains magnesium's behavior?",
+      "options": {
+        "a": "Its 3s subshell is full, so the electron must go into 3p",
+        "b": "Its nucleus has too few protons to attract any electrons",
+        "c": "Its atoms are smaller than chlorine atoms, so there is less room",
+        "d": "It is already a 2+ ion, so its shells are full"
+      },
+      "key": "a",
+      "hint": "Write the outer electrons of magnesium. Where would one more have to go?",
+      "explanation": "Magnesium is [Ne]3s², so the 3s subshell has no room. A new electron has to enter the 3p subshell, which is higher in energy. Chlorine has one space left in 3p, where the added electron feels a strong pull from 17 protons. Magnesium's 12 protons do attract electrons, and a neutral magnesium atom is larger than a chlorine atom, not smaller.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "4e.q.length_of_a_mixed_bond",
+      "topic": "periodic_table",
+      "subtopic": "Atomic size",
+      "prompt": "X and Y are both halogens. The distance between the two nuclei is 200 pm in X₂ and 260 pm in Y₂. About how far apart are the nuclei in the molecule XY, and which element is lower in the periodic table?",
+      "options": {
+        "a": "460 pm, and Y is lower",
+        "b": "230 pm, and X is lower",
+        "c": "230 pm, and Y is lower",
+        "d": "460 pm, and X is lower"
+      },
+      "key": "c",
+      "hint": "What part of the distance in X₂ belongs to one X atom? How does size change going down a group?",
+      "explanation": "Each atom's covalent radius is half the distance between two identical bonded atoms: 100 pm for X and 130 pm for Y. In XY the two radii add up to about 230 pm. Atoms get larger going down a group because their outer electrons are in a higher shell, so Y is the lower one. The value 460 pm adds the two whole distances.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "4e.q.the_third_electron",
+      "topic": "periodic_table",
+      "subtopic": "Successive ionization energies",
+      "prompt": "Two electrons have already been removed from each of these atoms. Which one needs the most energy to lose a third?",
+      "options": {
+        "a": "Sodium, Na",
+        "b": "Aluminum, Al",
+        "c": "Silicon, Si",
+        "d": "Magnesium, Mg"
+      },
+      "key": "d",
+      "hint": "For each atom, which shell does the third electron come from? If two come from the same shell, which nucleus pulls harder?",
+      "explanation": "Aluminum and silicon still have a third-shell electron to lose, which is fairly easy. Magnesium and sodium have no electrons left there, so their third electron must come from the second shell, closer to the nucleus and less shielded. Between these two, magnesium has one more proton pulling on that shell, so it needs the most energy. Silicon has the most protons of the four, but its electron comes from farther out.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "4e.q.tin_and_permanganate",
+      "topic": "stoichiometry",
+      "subtopic": "Balancing equations",
+      "prompt": "This equation is balanced except for the coefficient x, which is the same on both sides: xSn²⁺ + 2MnO₄⁻ + 16H⁺ → xSn⁴⁺ + 2Mn²⁺ + 8H₂O. What is x?",
+      "options": {
+        "a": "2",
+        "b": "5",
+        "c": "7",
+        "d": "10"
+      },
+      "key": "b",
+      "hint": "The tin atoms balance for any x. What else has to be equal on the two sides?",
+      "explanation": "The total charge must match. On the left it is 2x − 2 + 16 = 2x + 14. On the right it is 4x + 4. They are equal when x = 5. Counting electrons gives the same answer: the two manganese atoms each go from +7 to +2 and take 10 electrons in all, and each Sn²⁺ gives two. The value 10 would fit if each Sn²⁺ gave only one.",
+      "sources": [
+        "os_chem_4_2"
+      ]
+    },
+    {
+      "id": "4e.q.oxygen_before_the_spark",
+      "topic": "stoichiometry",
+      "subtopic": "Limiting reactant",
+      "prompt": "A strong container holds 75 mL of H₂ and O₂ combined. A spark makes them react as far as they can by 2H₂ + O₂ → 2H₂O. The gas is dried and brought back to its first temperature and pressure, and 15 mL of H₂ is all that remains. What volume of O₂ was there at the start?",
+      "options": {
+        "a": "20 mL",
+        "b": "25 mL",
+        "c": "30 mL",
+        "d": "40 mL"
+      },
+      "key": "a",
+      "hint": "How much of the gas was used up? How do the coefficients divide that volume between the two gases?",
+      "explanation": "Only H₂ is left, so all the O₂ reacted. The gas used up is 75 − 15 = 60 mL. At the same temperature and pressure, volumes of gas count molecules, so two volumes of H₂ react with one of O₂. One third of 60 mL is 20 mL of O₂, and the other 40 mL was H₂. The value 25 mL takes a third of all 75 mL and forgets the H₂ that never reacted. The value 30 mL splits the 60 mL evenly, as if the two gases reacted 1 to 1.",
+      "sources": [
+        "os_chem_9_2",
+        "os_chem_4_4"
+      ]
+    },
+    {
+      "id": "4e.q.two_steps_to_a_drug",
+      "topic": "stoichiometry",
+      "subtopic": "Percent yield",
+      "prompt": "A drug is made in two steps, A → B → C. One mole of A can give at most one mole of B, and one mole of B at most one mole of C. The first step has an 80% yield and the second a 50% yield. How much A is needed to end up with 0.20 mol of C?",
+      "options": {
+        "a": "0.080 mol",
+        "b": "0.31 mol",
+        "c": "0.40 mol",
+        "d": "0.50 mol"
+      },
+      "key": "d",
+      "hint": "Work backward from the product. How much B must go into the second step?",
+      "explanation": "The second step gives half of what is possible, so 0.20 mol of C needs 0.40 mol of B. The first step gives 80%, so 0.40 mol of B needs 0.40 ÷ 0.80 = 0.50 mol of A. Overall, 0.80 × 0.50 = 0.40 of A ends up as C. Multiplying 0.20 by 0.40 gives 0.080 mol, which is less A than the C it should make. Stopping after one step back gives 0.40 mol.",
+      "sources": [
+        "os_chem_4_4"
+      ]
+    },
+    {
+      "id": "4e.q.which_one_is_oxidized",
+      "topic": "stoichiometry",
+      "subtopic": "Oxidation states",
+      "prompt": "In which of these changes is the first element in the formula oxidized?",
+      "options": {
+        "a": "ClO⁻ changes to ClO₃⁻",
+        "b": "CO₂ changes to HCO₃⁻",
+        "c": "MnO₄⁻ changes to MnO₂",
+        "d": "CrO₄²⁻ changes to Cr₂O₇²⁻"
+      },
+      "key": "a",
+      "hint": "Gaining oxygen atoms in the formula isn't enough to decide. What is the element's oxidation state before and after?",
+      "explanation": "Chlorine goes from +1 in ClO⁻ to +5 in ClO₃⁻, so it is oxidized. Chromium is +6 in both of its ions, and in the change from CO₂ to HCO₃⁻, carbon stays at +4, although the formula gains an oxygen. Manganese goes down from +7 to +4, so it is reduced.",
+      "sources": [
+        "os_chem_4_2"
+      ]
+    },
+    {
+      "id": "4e.q.equal_masses_of_four_fuels",
+      "topic": "stoichiometry",
+      "subtopic": "Mass relationships",
+      "prompt": "Equal masses of four substances burn completely. Which one gives the most CO₂? (C = 12, H = 1.0, O = 16)",
+      "options": {
+        "a": "Methane, CH₄",
+        "b": "Ethanol, C₂H₆O",
+        "c": "Ethene, C₂H₄",
+        "d": "Glucose, C₆H₁₂O₆"
+      },
+      "key": "c",
+      "hint": "All the carbon ends up in CO₂. What share of each substance's mass is carbon?",
+      "explanation": "The mass of CO₂ depends on how much carbon the sample holds. Carbon makes up 24/28, or 86%, of ethene, 12/16, or 75%, of methane, 24/46, or 52%, of ethanol, and 72/180, or 40%, of glucose. A glucose molecule has the most carbon atoms, but it is so heavy that a given mass holds few molecules, and more than half of it is oxygen.",
+      "sources": [
         "os_chem_3_2"
       ]
     }

@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.three_generations",
+  "section": "PS",
+  "title": "Three generations after a migration",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_12_5",
+      "title": "Prejudice and Discrimination, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-5-prejudice-and-discrimination"
+    },
+    {
+      "id": "os_soc_11_4",
+      "title": "Intergroup Relationships, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/11-4-intergroup-relationships"
+    },
+    {
+      "id": "os_soc_13_1",
+      "title": "Who Are the Elderly? Aging in Society, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/13-1-who-are-the-elderly-aging-in-society"
+    },
+    {
+      "id": "os_soc_5_1",
+      "title": "Theories of Self-Development, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/5-1-theories-of-self-development"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "About sixty years ago, many families moved from an island to a large city on the mainland, where a different language was spoken. Sociologists recently surveyed 600 of these migrants and their descendants, 200 from each of three generations. The first generation had moved as adults. The second was born in the city to first-generation parents, and the third was born to second-generation parents. Table 1 shows some of the results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Answers from three generations of island families",
+      "columns": [
+        "Measure",
+        "First",
+        "Second",
+        "Third"
+      ],
+      "rows": [
+        [
+          "Speaks island language at home",
+          "92%",
+          "46%",
+          "8%"
+        ],
+        [
+          "Lives in the harbor district",
+          "75%",
+          "52%",
+          "15%"
+        ],
+        [
+          "Has a partner from outside the group",
+          "6%",
+          "31%",
+          "60%"
+        ],
+        [
+          "Says island identity is important",
+          "58%",
+          "80%",
+          "41%"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Interviews helped to explain the pattern. Many people in the first generation said that they had wanted to fit in, and had told their children to speak like everyone else. People in the second generation often remembered being teased at school for their accents and their food. “They had already decided what I was,” one said, “so I decided to be proud of it.” Several had joined an island youth club as teenagers, against their parents' advice."
+    },
+    {
+      "kind": "text",
+      "text": "The third generation grew up in a city whose attitudes had changed. Few of its members remembered being treated differently. Many were fond of their grandparents' stories but described themselves simply as city people."
+    },
+    {
+      "kind": "text",
+      "text": "The interviews also covered housing. Most first-generation families had chosen the harbor district in order to live near relatives. Most second-generation adults who still lived there said that they had tried to rent elsewhere when they were young, and had been turned away once landlords heard their family names. A law against this practice was passed about ten years ago, just before the third generation began to look for homes."
+    },
+    {
+      "kind": "text",
+      "text": "The median ages of the three generations in the survey were 84, 52 and 26. The sociologists also found an older survey, carried out 26 years earlier. In it, 78% of second-generation adults, whose median age was then 26, had said that island identity was important."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.three_generations.q1",
+      "topic": "culture",
+      "subtopic": "Assimilation and lasting identity",
+      "needs_passage": true,
+      "prompt": "Which measure in Table 1 does not fit a picture of steady assimilation from one generation to the next?",
+      "options": {
+        "a": "The importance of island identity",
+        "b": "Having a partner from outside the group",
+        "c": "Living in the harbor district",
+        "d": "The language spoken at home"
+      },
+      "key": "a",
+      "hint": "For each row, check whether the change keeps the same direction across all three generations.",
+      "explanation": "Speaking the island language and living in the harbor district both fall in each generation, and partners from outside the group become more common. Those are the changes that assimilation predicts. The share who say that island identity is important rises from 58% to 80% and then falls to 41%. It is highest among people who were born in the city.",
+      "sources": [
+        "os_soc_11_4"
+      ]
+    },
+    {
+      "id": "ps.p.three_generations.q2",
+      "topic": "identity_formation",
+      "subtopic": "How others shape identity",
+      "needs_passage": true,
+      "prompt": "What best explains the second generation's view of island identity?",
+      "options": {
+        "a": "Being treated as outsiders led them to embrace the identity",
+        "b": "Being accepted by classmates left them free to choose the identity",
+        "c": "Being urged by their parents led them to embrace the identity",
+        "d": "Being far from other island families made them miss the identity"
+      },
+      "key": "a",
+      "hint": "Whose behavior do members of the second generation mention when they talk about their pride?",
+      "explanation": "The speaker links pride to having been labeled by classmates, and several joined an island club as teenagers. Parents had advised the opposite, telling their children to fit in. Classmates teased them, so they weren't simply accepted. About half of this generation still lived in the harbor district, so they weren't cut off from other island families.",
+      "sources": [
+        "os_soc_5_1"
+      ]
+    },
+    {
+      "id": "ps.p.three_generations.q3",
+      "topic": "demographics",
+      "subtopic": "Generation, age and period",
+      "needs_passage": true,
+      "prompt": "The second and third generations differ in age as well as in how important they say island identity is. What does the older survey suggest about this?",
+      "options": {
+        "a": "Age is likely to be the reason, because the second generation felt less strongly at 26",
+        "b": "Age is unlikely to be the reason, because the second generation felt much the same at 26",
+        "c": "Age can't be examined, because the older survey included no one from the third generation",
+        "d": "Age is likely to be the reason, because the second generation felt more strongly at 26"
+      },
+      "key": "b",
+      "hint": "Compare the two generations at the same age.",
+      "explanation": "At a median age of 26, 78% of the second generation valued island identity, close to the 80% at a median age of 52. In the third generation, only 41% did at a median age of 26. The older survey makes age alone an unlikely explanation, though groups with the same median can differ in their spread of ages.",
+      "sources": [
+        "os_soc_13_1"
+      ]
+    },
+    {
+      "id": "ps.p.three_generations.q4",
+      "topic": "discrimination",
+      "subtopic": "Reading residential patterns",
+      "needs_passage": true,
+      "prompt": "Many second-generation adults lived in the harbor district. What do the interviews suggest about this pattern?",
+      "options": {
+        "a": "It partly reflects a law that limited where island families could live",
+        "b": "It mostly reflects lower rents in the harbor district than elsewhere",
+        "c": "It partly reflects unequal treatment when they looked for homes",
+        "d": "It mostly reflects a wish to live close to members of their family"
+      },
+      "key": "c",
+      "hint": "The same pattern can have different causes in different generations. What did this generation say?",
+      "explanation": "Most second-generation adults in the district said that landlords elsewhere had turned them away because of their family names. That is discrimination, so living there wasn't simply a preference. Living near relatives was the reason given by the first generation. The law in the passage forbade the practice and didn't limit where families could live. Rents in the district are never mentioned.",
+      "sources": [
+        "os_psy_12_5"
+      ]
+    }
+  ]
+}

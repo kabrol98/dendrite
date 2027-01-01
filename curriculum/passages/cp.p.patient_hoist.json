@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.patient_hoist",
+  "section": "CP",
+  "title": "Forces in a mobile patient hoist",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_11_5",
+      "title": "College Physics 2e, 11.5 Pascal’s Principle",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-5-pascals-principle"
+    },
+    {
+      "id": "os_phys_5_1",
+      "title": "College Physics 2e, 5.1 Friction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction"
+    },
+    {
+      "id": "os_phys_7_2",
+      "title": "College Physics 2e, 7.2 Kinetic Energy and the Work-Energy Theorem",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem"
+    },
+    {
+      "id": "os_phys_9_2",
+      "title": "College Physics 2e, 9.2 The Second Condition for Equilibrium",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium"
+    },
+    {
+      "id": "os_phys_9_3",
+      "title": "College Physics 2e, 9.3 Stability",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-3-stability"
+    },
+    {
+      "id": "os_phys_9_5",
+      "title": "College Physics 2e, 9.5 Simple Machines",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A mobile hoist lets one caregiver lift a person who can't stand. An upright mast is fixed to a wheeled base. A straight boom is hinged to the top of the mast and reaches forward over the bed, and a fabric sling hangs from its far end. A hydraulic ram, which is a piston in a cylinder of oil, stands beside the mast and pushes upward on the boom close to the hinge."
+    },
+    {
+      "kind": "text",
+      "text": "A hospital workshop measured one model with the boom held level. The sling hung 1.20 m from the hinge. The ram pushed vertically at a point 0.30 m from the hinge. The boom itself weighed 100 N, and its center of gravity was 0.60 m from the hinge. The weight of the sling was negligible."
+    },
+    {
+      "kind": "text",
+      "text": "The caregiver raises the ram with a hand pump. The pump has a small piston that pushes oil through a valve into the cylinder. The area of the pump piston is 0.50 cm², and that of the ram piston is 10 cm². The oil doesn't compress noticeably, and the two pistons are at about the same height."
+    },
+    {
+      "kind": "text",
+      "text": "The base has two long legs that roll under the bed, with the front wheels at their tips. In the normal position, the sling hangs behind the front wheels. For narrow doorways the legs can be pulled back. The sling then hangs 0.25 m in front of the front wheels. The whole empty hoist, including the boom, weighs 400 N, and in this position its center of gravity is 0.40 m behind the front wheels. The maker forbids lifting with the legs pulled back."
+    },
+    {
+      "kind": "text",
+      "text": "The workshop also recorded the oil pressure in the cylinder while a test load moved at a slow, steady speed. They compared it with the pressure calculated for the same load from the torques on a boom with no friction. While the load was going up, the measured pressure was about 14% higher than the calculated value. While the load was coming down, it was about 2% lower. The boom was close to level in both measurements, and the same gauge was used throughout."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.patient_hoist.q1",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Balancing torques",
+      "needs_passage": true,
+      "prompt": "A person who weighs 800 N hangs at rest from the level boom. Ignoring friction, what upward force does the ram exert?",
+      "options": {
+        "a": "900 N",
+        "b": "3,200 N",
+        "c": "3,400 N",
+        "d": "3,600 N"
+      },
+      "key": "c",
+      "hint": "Take torques about the hinge. Which two weights act on the boom, and how far from the hinge is each?",
+      "explanation": "About the hinge, the person gives 800 × 1.20 = 960 N·m and the boom gives 100 × 0.60 = 60 N·m. The ram must supply 1,020 N·m at 0.30 m, so its force is 3,400 N. Leaving out the boom gives 3,200 N, and placing the boom's weight at its far end gives 3,600 N. Adding the two weights, 900 N, ignores the lever arms.",
+      "sources": [
+        "os_phys_9_2",
+        "os_phys_9_3"
+      ]
+    },
+    {
+      "id": "cp.p.patient_hoist.q2",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Tipping about a support",
+      "needs_passage": true,
+      "prompt": "With the legs pulled back, what is the heaviest load that could hang at rest from the sling without tipping the hoist?",
+      "options": {
+        "a": "160 N",
+        "b": "250 N",
+        "c": "400 N",
+        "d": "640 N"
+      },
+      "key": "d",
+      "hint": "If the hoist is about to tip forward, which point does it turn about?",
+      "explanation": "The hoist would tip about the front wheels. Its own weight gives a torque of 400 × 0.40 = 160 N·m that holds it down, and a load at 0.25 m balances this when it weighs 160 ÷ 0.25 = 640 N. The value 250 N comes from swapping the two distances. Many adults weigh more than 640 N, which fits the maker's ban.",
+      "sources": [
+        "os_phys_9_2",
+        "os_phys_9_3"
+      ]
+    },
+    {
+      "id": "cp.p.patient_hoist.q3",
+      "topic": "fluids",
+      "subtopic": "Volume moved by a pump",
+      "needs_passage": true,
+      "prompt": "Each stroke moves the pump piston 4.0 cm. About how many strokes raise the sling by 40 cm, if the boom stays close to level?",
+      "options": {
+        "a": "10 strokes",
+        "b": "50 strokes",
+        "c": "200 strokes",
+        "d": "800 strokes"
+      },
+      "key": "b",
+      "hint": "How far does the boom rise at the point where the ram pushes? Then find the volume of oil that this takes.",
+      "explanation": "The ram pushes at 0.30 m from the hinge and the sling hangs at 1.20 m, so the ram rises only a quarter as far as the sling, about 10 cm. That takes 10 cm² × 10 cm = 100 cm³ of oil. Each stroke supplies 0.50 cm² × 4.0 cm = 2.0 cm³, so about 50 strokes are needed. Letting the ram rise the full 40 cm gives 200, and ignoring both the lever and the areas gives 10.",
+      "sources": [
+        "os_phys_11_5",
+        "os_phys_9_5"
+      ]
+    },
+    {
+      "id": "cp.p.patient_hoist.q4",
+      "topic": "forces",
+      "subtopic": "Direction of friction",
+      "needs_passage": true,
+      "prompt": "Assume that friction has the same size in both directions. Which account fits both pressure measurements?",
+      "options": {
+        "a": "Friction of about 8%, with a load about 6% lighter than the calculation assumed",
+        "b": "Friction of about 6%, plus extra weight of about 8% that was left out of the calculation",
+        "c": "Friction of about 8%, plus extra weight of about 6% that was left out of the calculation",
+        "d": "Friction of about 14%, with a load about 2% lighter than the calculation assumed"
+      },
+      "key": "c",
+      "hint": "Friction changes direction with the motion, and a weight doesn't. Which part of the two readings is shared, and which part switches sign?",
+      "explanation": "Friction adds to the pressure going up and lowers it coming down, while a missing weight raises both readings. The midpoint of +14% and −2% is +6%, which is the shared part. Each reading lies 8% from it, which is the friction: 6 + 8 = 14 and 6 − 8 = −2. Swapping the two gives +14% going up but +2% coming down. A lighter load would put the midpoint below zero.",
+      "sources": [
+        "os_phys_5_1"
+      ]
+    },
+    {
+      "id": "cp.p.patient_hoist.q5",
+      "topic": "work",
+      "subtopic": "Work while slowing down",
+      "needs_passage": false,
+      "prompt": "A sling lowers a person who weighs 600 N by 0.50 m, and they slow down on the way. Ignoring air resistance, how much work does the sling do on them?",
+      "options": {
+        "a": "Between −300 J and zero",
+        "b": "Exactly −300 J",
+        "c": "More negative than −300 J",
+        "d": "Exactly +300 J"
+      },
+      "key": "c",
+      "hint": "What sign must the net work have if the person loses speed? Gravity's share is easy to find.",
+      "explanation": "Gravity does 600 N × 0.50 m = +300 J of work on the person. Their kinetic energy falls, so the net work is negative, and the sling must do more than 300 J of negative work to outweigh gravity. Exactly −300 J would leave the speed unchanged. The sling pulls up while the person moves down, so its work can't be positive.",
+      "sources": [
+        "os_phys_7_2"
+      ]
+    }
+  ]
+}

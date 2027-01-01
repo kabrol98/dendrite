@@ -206,6 +206,26 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Se
         #expect(Set(offer(schedule(library), noon(2)).due) == ["r1", "t1", "r2", "t2"])
     }
 
+    /// Four cards missed every time keep each other waiting for three others, so no new one comes until she gets one of them.
+    @Test mutating func cardsMissedEveryTimeHoldUpNewOnesOnlyUntilSheGetsOne() throws {
+        let library = try library(typed: 40)
+        var (shown, minute): ([String], Int) = ([], 0)
+        func next(_ self: Self) -> String? { self.schedule(library).next(in: self.offer(self.schedule(library), noon(1, minute)), at: noon(1, minute))?.id }
+        for _ in 0..<20 {
+            let id = try #require(next(self))
+            shown.append(id)
+            answer(id, missed, noon(1, minute))
+            minute += 1
+        }
+        #expect(shown == (0..<20).map { "t\($0 % 4 + 1)" })
+        #expect(offer(schedule(library), noon(1, minute)).new.count == 6, "the day still has new cards")
+        for id in ["t1", "t2", "t3", "t4", "t5"] {
+            #expect(next(self) == id)
+            answer(id, known, noon(1, minute))
+            minute += 1
+        }
+    }
+
     @Test mutating func dueCardsComeFirstAndDoNotUseTheLimit() throws {
         let library = try library(typed: 40)
         for n in 1...12 { answer("t\(n)", known, noon(1, n)) }
@@ -339,7 +359,7 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Se
 
         // Doing the day's cards leaves none, until she asks.
         let first = offer.due
-        while let next = schedule.next(in: offer, at: noon(9)) {
+        while let next = schedule.next(in: offer, at: noon(9)), record.reviews.count < 1_000 {
             answer(next.id, next.isTyped == false ? .rated(.matched) : known, noon(9))
             schedule = self.schedule(library)
             offer = self.offer(schedule, noon(9))
@@ -399,7 +419,7 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Se
         let library = try library(rated: 100)
         for n in 1...100 { answer("r\(n)", .rated(.matched), noon(1)) }
         var offer = offer(schedule(library), noon(9)), minute = 0
-        while let next = schedule(library).next(in: offer, at: noon(9, minute)) {
+        while let next = schedule(library).next(in: offer, at: noon(9, minute)), record.reviews.count < 1_000 {
             answer(next.id, .rated(.matched), noon(9, minute))
             offer = self.offer(schedule(library), noon(9, minute))
         }

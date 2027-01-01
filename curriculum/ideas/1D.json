@@ -1,0 +1,593 @@
+{
+  "schema_version": 1,
+  "category": "1D",
+  "topics": {
+    "bioenergetics": [
+      {
+        "id": "actual_vs_standard",
+        "name": "ΔG, ΔG°′ and equilibrium",
+        "mix_up": "Uses ΔG°′ to pick the direction and ignores the concentrations actually present"
+      },
+      {
+        "id": "heat_and_entropy",
+        "name": "Heat, entropy and temperature",
+        "mix_up": "Thinks a reaction that gives off heat must always be favorable"
+      },
+      {
+        "id": "speed",
+        "name": "Favorable versus fast",
+        "mix_up": "Thinks an enzyme changes where a reaction ends up, not only its speed"
+      },
+      {
+        "id": "coupling",
+        "name": "ATP and coupled reactions",
+        "mix_up": "Thinks breaking a bond in ATP gives off energy by itself"
+      },
+      {
+        "id": "electron_flow",
+        "name": "Electron carriers and reduction potential",
+        "mix_up": "Thinks electrons flow toward the carrier with the lower reduction potential"
+      }
+    ],
+    "carbohydrates": [
+      {
+        "id": "reducing",
+        "name": "Which sugars are reducing",
+        "mix_up": "Thinks any sugar reacts, even when every anomeric carbon is bonded"
+      },
+      {
+        "id": "ring_opening",
+        "name": "Ring closing and mutarotation",
+        "mix_up": "Thinks an α or β ring is fixed and can't change in water"
+      },
+      {
+        "id": "counting_stereoisomers",
+        "name": "D, L and counting stereoisomers",
+        "mix_up": "Thinks D means that the sugar rotates light to the right"
+      },
+      {
+        "id": "epimers",
+        "name": "Epimers, anomers and mirror images",
+        "mix_up": "Thinks changing one chirality center gives the mirror image"
+      },
+      {
+        "id": "glycosidic_bond",
+        "name": "Making and breaking glycosidic bonds",
+        "mix_up": "Forgets that each new bond between sugars releases one water"
+      },
+      {
+        "id": "sugar_names",
+        "name": "What common sugars are made of",
+        "mix_up": "Mixes up which units make maltose, lactose and sucrose"
+      },
+      {
+        "id": "polymer_links",
+        "name": "Links in starch, glycogen and cellulose",
+        "mix_up": "Thinks polymers made only of glucose must all behave alike"
+      }
+    ],
+    "glucose_pathways": [
+      {
+        "id": "fermentation",
+        "name": "What fermentation is for",
+        "mix_up": "Thinks turning pyruvate into lactate makes ATP, when it only gives back NAD⁺"
+      },
+      {
+        "id": "atp_count",
+        "name": "ATP spent and made in glycolysis",
+        "mix_up": "Counts the 4 ATP made and forgets the 2 spent first"
+      },
+      {
+        "id": "steps",
+        "name": "Order of steps in glycolysis",
+        "mix_up": "Thinks every fuel has to enter glycolysis at the first step"
+      },
+      {
+        "id": "control",
+        "name": "Hexokinase and the main control point",
+        "mix_up": "Thinks the first step of glycolysis is its main control point"
+      },
+      {
+        "id": "bypasses",
+        "name": "How gluconeogenesis differs from glycolysis",
+        "mix_up": "Thinks making glucose is glycolysis run backward by the same enzymes"
+      },
+      {
+        "id": "glucose_sources",
+        "name": "What can become new glucose",
+        "mix_up": "Thinks most of the carbon in fat can be turned into glucose"
+      },
+      {
+        "id": "nadph",
+        "name": "What the pentose phosphate pathway supplies",
+        "mix_up": "Thinks this pathway mainly supplies ATP or NADH, not NADPH"
+      },
+      {
+        "id": "yield",
+        "name": "ATP from each stage",
+        "mix_up": "Thinks glycolysis makes most of the ATP from glucose"
+      }
+    ],
+    "citric_acid_cycle": [
+      {
+        "id": "making_acetyl_coa",
+        "name": "From fuels to acetyl CoA",
+        "mix_up": "Thinks acetyl CoA can come only from glucose"
+      },
+      {
+        "id": "pdh_switch",
+        "name": "Switching pyruvate dehydrogenase on and off",
+        "mix_up": "Thinks adding a phosphate turns this enzyme on"
+      },
+      {
+        "id": "products",
+        "name": "What the cycle's steps produce",
+        "mix_up": "Forgets the NADH and CO₂ made before the cycle, from pyruvate"
+      },
+      {
+        "id": "control",
+        "name": "What slows or speeds the cycle",
+        "mix_up": "Thinks plenty of ATP and NADH makes the cycle run faster"
+      },
+      {
+        "id": "oxygen",
+        "name": "Why the cycle needs oxygen",
+        "mix_up": "Thinks one of the cycle's own steps uses O₂"
+      },
+      {
+        "id": "fad_step",
+        "name": "FAD and succinate dehydrogenase",
+        "mix_up": "Thinks every oxidation in the cycle passes its electrons to NAD⁺"
+      },
+      {
+        "id": "carbons",
+        "name": "Following and refilling the cycle's carbons",
+        "mix_up": "Thinks the two carbons that enter are the two that leave"
+      }
+    ],
+    "oxidative_phosphorylation": [
+      {
+        "id": "electron_path",
+        "name": "Order of carriers in the chain",
+        "mix_up": "Thinks electrons from FADH₂ pass through complex I"
+      },
+      {
+        "id": "gradient",
+        "name": "What powers ATP synthase",
+        "mix_up": "Thinks electrons power ATP synthase directly"
+      },
+      {
+        "id": "coupling",
+        "name": "Linking oxygen use to ATP",
+        "mix_up": "Thinks oxygen use and ATP production always rise and fall together"
+      },
+      {
+        "id": "yield",
+        "name": "ATP from NADH and from FADH₂",
+        "mix_up": "Thinks NADH and FADH₂ give the same amount of ATP"
+      },
+      {
+        "id": "oxygen_fate",
+        "name": "Where oxygen ends up",
+        "mix_up": "Thinks the O₂ we breathe in leaves the body as CO₂"
+      }
+    ],
+    "fat_and_protein_metabolism": [
+      {
+        "id": "chain_shape",
+        "name": "Double bonds in fatty acids",
+        "mix_up": "Thinks a trans double bond bends the chain as a cis one does"
+      },
+      {
+        "id": "fat_carriers",
+        "name": "How fat and cholesterol are carried",
+        "mix_up": "Thinks LDL's main job is taking cholesterol back to the liver, as HDL does"
+      },
+      {
+        "id": "beta_oxidation",
+        "name": "Counting rounds of β-oxidation",
+        "mix_up": "Counts one round for each acetyl CoA, though the last round gives two"
+      },
+      {
+        "id": "ketones",
+        "name": "Where ketone bodies come from",
+        "mix_up": "Thinks ketone bodies are made mainly from glucose during a fast"
+      },
+      {
+        "id": "fat_synthesis",
+        "name": "Making fat versus burning it",
+        "mix_up": "Thinks a cell makes fatty acids by running β-oxidation backward"
+      },
+      {
+        "id": "amino_nitrogen",
+        "name": "Where the nitrogen goes",
+        "mix_up": "Thinks an aminotransferase sets ammonia free instead of passing on the amino group"
+      },
+      {
+        "id": "carbon_to_glucose",
+        "name": "Which carbons can become glucose",
+        "mix_up": "Thinks every amino acid and fatty acid can be made into glucose"
+      }
+    ],
+    "fuel_integration": [
+      {
+        "id": "hormones",
+        "name": "Hormones that store or release fuel",
+        "mix_up": "Mixes up insulin, which stores fuel, with glucagon, which releases it"
+      },
+      {
+        "id": "lack_of_insulin",
+        "name": "Ketones and lack of insulin",
+        "mix_up": "Thinks high blood glucose means the cells are well supplied with fuel"
+      },
+      {
+        "id": "fasting",
+        "name": "Fuel use during a fast",
+        "mix_up": "Thinks the body goes on burning mostly glucose through a long fast"
+      },
+      {
+        "id": "tissues",
+        "name": "Which tissue uses which fuel",
+        "mix_up": "Thinks every tissue can burn fat and ketone bodies"
+      },
+      {
+        "id": "appetite",
+        "name": "Leptin, ghrelin and appetite",
+        "mix_up": "Thinks leptin makes people hungry"
+      },
+      {
+        "id": "energy_balance",
+        "name": "Energy in food and body mass",
+        "mix_up": "Thinks a gram of fat and a gram of sugar hold the same energy"
+      }
+    ],
+    "metabolic_regulation": [
+      {
+        "id": "glycogen_switch",
+        "name": "Phosphate switches on glycogen enzymes",
+        "mix_up": "Thinks adding a phosphate always turns an enzyme on"
+      },
+      {
+        "id": "glucose_release",
+        "name": "Liver versus muscle glycogen",
+        "mix_up": "Thinks muscle can release glucose from its glycogen into the blood"
+      },
+      {
+        "id": "glucose_entry",
+        "name": "How glucose gets into cells",
+        "mix_up": "Thinks insulin itself carries glucose through the membrane"
+      },
+      {
+        "id": "limiting_step",
+        "name": "Which step sets the pace",
+        "mix_up": "Thinks adding more of any enzyme speeds up the whole pathway"
+      },
+      {
+        "id": "pfk_signals",
+        "name": "Signals that control phosphofructokinase",
+        "mix_up": "Thinks more ATP speeds this enzyme up, because the enzyme uses ATP"
+      },
+      {
+        "id": "opposing_pathways",
+        "name": "Running opposite pathways",
+        "mix_up": "Thinks a cell runs both directions at full speed at once"
+      }
+    ]
+  },
+  "questions": {
+    "1d.q.silent_disaccharide": "carbohydrates.reducing",
+    "1d.q.drifting_rotation": "carbohydrates.ring_opening",
+    "1d.q.two_glucose_polymers": "carbohydrates.polymer_links",
+    "1d.q.count_deoxy_sugars": "carbohydrates.counting_stereoisomers",
+    "1d.q.d_sugar_rotating_left": "carbohydrates.counting_stereoisomers",
+    "1d.q.blocked_lactate_step": "glucose_pathways.fermentation",
+    "1d.q.start_from_g6p": "glucose_pathways.atp_count",
+    "1d.q.missing_bisphosphatase": "glucose_pathways.bypasses",
+    "1d.q.citrate_backup": "glucose_pathways.control",
+    "1d.q.fat_to_glucose": "glucose_pathways.glucose_sources",
+    "1d.q.kinase_blocker": "citric_acid_cycle.pdh_switch",
+    "1d.q.cycle_needs_oxygen": "citric_acid_cycle.oxygen",
+    "1d.q.one_pyruvate_yield": "citric_acid_cycle.products",
+    "1d.q.washed_membranes": "citric_acid_cycle.fad_step",
+    "1d.q.diverted_ketoglutarate": "citric_acid_cycle.control",
+    "1d.q.leaky_membrane": "oxidative_phosphorylation.coupling",
+    "1d.q.complex_one_blocked": "oxidative_phosphorylation.electron_path",
+    "1d.q.vesicle_without_electrons": "oxidative_phosphorylation.gradient",
+    "1d.q.detour_around_complex_four": "oxidative_phosphorylation.oxygen_fate",
+    "1d.q.adp_starts_oxygen_use": "oxidative_phosphorylation.coupling",
+    "1d.q.five_rounds_done": "fat_and_protein_metabolism.beta_oxidation",
+    "1d.q.low_carnitine": "fat_and_protein_metabolism.ketones",
+    "1d.q.citrate_cannot_leave": "fat_and_protein_metabolism.fat_synthesis",
+    "1d.q.labeled_amino_group": "fat_and_protein_metabolism.amino_nitrogen",
+    "1d.q.blocked_urea_cycle": "fat_and_protein_metabolism.amino_nitrogen",
+    "1d.q.overnight_sample": "fuel_integration.hormones",
+    "1d.q.brain_burns_ketones": "fuel_integration.fasting",
+    "1d.q.high_glucose_high_ketones": "fuel_integration.lack_of_insulin",
+    "1d.q.two_kinds_of_obesity": "fuel_integration.appetite",
+    "1d.q.snack_energy": "fuel_integration.energy_balance",
+    "1d.q.joined_to_atp": "bioenergetics.coupling",
+    "1d.q.unfolding_temperature": "bioenergetics.heat_and_entropy",
+    "1d.q.uphill_step_runs": "bioenergetics.actual_vs_standard",
+    "1d.q.electron_carrier_pair": "bioenergetics.electron_flow",
+    "1d.q.tube_left_for_weeks": "bioenergetics.actual_vs_standard",
+    "1d.q.kinase_stuck_on": "metabolic_regulation.glycogen_switch",
+    "1d.q.transporters_stay_inside": "metabolic_regulation.glucose_entry",
+    "1d.q.both_enzymes_on": "metabolic_regulation.opposing_pathways",
+    "1d.q.glucagon_after_fasting": "metabolic_regulation.glucose_release",
+    "1d.q.receptors_always_on": "metabolic_regulation.glucose_release",
+    "1d.q.label_after_one_turn": "citric_acid_cycle.carbons",
+    "1d.q.missing_thiamine": "citric_acid_cycle.making_acetyl_coa",
+    "1d.q.drained_for_amino_acids": "citric_acid_cycle.carbons",
+    "1d.q.wrong_carrier_for_succinate": "citric_acid_cycle.fad_step",
+    "1d.q.heart_works_harder": "citric_acid_cycle.control",
+    "1d.q.half_the_double_bonds_left": "fat_and_protein_metabolism.chain_shape",
+    "1d.q.milky_blood": "fat_and_protein_metabolism.fat_carriers",
+    "1d.q.odd_chain_makes_glucose": "fat_and_protein_metabolism.carbon_to_glucose",
+    "1d.q.diet_without_vitamin_b6": "fat_and_protein_metabolism.amino_nitrogen",
+    "1d.q.vanishing_label": "fat_and_protein_metabolism.fat_synthesis",
+    "1d.q.three_tissues_in_a_fast": "fuel_integration.tissues",
+    "1d.q.long_course_of_cortisol": "fuel_integration.hormones",
+    "1d.q.first_seconds_of_a_sprint": "fuel_integration.tissues",
+    "1d.q.hungry_after_losing_weight": "fuel_integration.appetite",
+    "1d.q.grams_of_fat_burned": "fuel_integration.energy_balance",
+    "1d.q.glucose_stuck_in_the_liver": "metabolic_regulation.glucose_release",
+    "1d.q.five_times_the_aldolase": "metabolic_regulation.limiting_step",
+    "1d.q.uptake_that_stops": "metabolic_regulation.glucose_entry",
+    "1d.q.signal_lost_on_the_way": "metabolic_regulation.glycogen_switch",
+    "1d.q.two_curves_after_a_drink": "metabolic_regulation.glucose_entry",
+    "1d.q.same_glucose_less_atp": "oxidative_phosphorylation.yield",
+    "1d.q.two_additions": "oxidative_phosphorylation.coupling",
+    "1d.q.reading_the_carriers": "oxidative_phosphorylation.electron_path",
+    "1d.q.one_electron_at_a_time": "oxidative_phosphorylation.electron_path",
+    "1d.q.glycerol_past_the_block": "glucose_pathways.steps",
+    "1d.q.labeled_carboxyl_carbon": "glucose_pathways.fermentation",
+    "1d.q.red_cells_and_the_drug": "glucose_pathways.nadph",
+    "1d.q.cell_loses_its_air": "glucose_pathways.yield",
+    "1d.q.cost_of_the_round_trip": "glucose_pathways.bypasses",
+    "1d.q.tired_muscle": "bioenergetics.actual_vs_standard",
+    "1d.q.hundred_to_one": "bioenergetics.actual_vs_standard",
+    "1d.q.who_can_pay_adp": "bioenergetics.coupling",
+    "1d.q.leaky_cells_same_heat": "bioenergetics.heat_and_entropy",
+    "1d.q.which_needs_nad": "bioenergetics.electron_flow",
+    "1d.q.one_center_redrawn": "carbohydrates.epimers",
+    "1d.q.five_membered_closure": "carbohydrates.ring_opening",
+    "1d.q.ends_of_a_branched_chain": "carbohydrates.reducing",
+    "1d.q.three_test_results": "carbohydrates.sugar_names",
+    "1d.q.ring_of_six_glucoses": "carbohydrates.glycosidic_bond",
+    "1d.q.apart_when_warm": "bioenergetics.heat_and_entropy",
+    "1d.q.coupled_constant": "bioenergetics.coupling",
+    "1d.q.faster_both_ways": "bioenergetics.speed",
+    "1d.q.lactate_in_the_heart": "bioenergetics.actual_vs_standard",
+    "1d.q.four_carriers_mixed": "bioenergetics.electron_flow",
+    "1d.q.galactose_in_ethanol": "carbohydrates.glycosidic_bond",
+    "1d.q.carbonyl_moves_over": "carbohydrates.epimers",
+    "1d.q.order_of_three_sugars": "carbohydrates.sugar_names",
+    "1d.q.plant_without_branches": "carbohydrates.polymer_links",
+    "1d.q.same_solution_next_day": "carbohydrates.ring_opening",
+    "1d.q.phosphate_lost_to_water": "glucose_pathways.atp_count",
+    "1d.q.co2_without_mitochondria": "glucose_pathways.nadph",
+    "1d.q.pyruvate_kept_out": "glucose_pathways.yield",
+    "1d.q.two_trapping_enzymes": "glucose_pathways.control",
+    "1d.q.no_oxaloacetate_from_pyruvate": "glucose_pathways.glucose_sources",
+    "1d.q.meals_for_weak_dehydrogenase": "citric_acid_cycle.making_acetyl_coa",
+    "1d.q.oxygen_for_four_pyruvate": "citric_acid_cycle.products",
+    "1d.q.no_gradient_one_source": "citric_acid_cycle.products",
+    "1d.q.half_a_turn": "citric_acid_cycle.products",
+    "1d.q.muscle_saves_pyruvate": "citric_acid_cycle.pdh_switch",
+    "1d.q.blood_after_cyanide": "oxidative_phosphorylation.oxygen_fate",
+    "1d.q.heavy_oxygen": "oxidative_phosphorylation.oxygen_fate",
+    "1d.q.mixed_fuel_share": "oxidative_phosphorylation.yield",
+    "1d.q.voltage_removed": "oxidative_phosphorylation.gradient",
+    "1d.q.inside_out_sacs": "oxidative_phosphorylation.gradient",
+    "1d.q.eight_carbon_yield": "fat_and_protein_metabolism.beta_oxidation",
+    "1d.q.counting_from_the_other_end": "fat_and_protein_metabolism.chain_shape",
+    "1d.q.oxaloacetate_drawn_off": "fat_and_protein_metabolism.ketones",
+    "1d.q.nitrogen_stuck_on_glutamate": "fat_and_protein_metabolism.amino_nitrogen",
+    "1d.q.two_amino_acids_in_a_fast": "fat_and_protein_metabolism.carbon_to_glucose",
+    "1d.q.breath_shows_the_fuel": "fuel_integration.fasting",
+    "1d.q.two_low_readings": "fuel_integration.lack_of_insulin",
+    "1d.q.meal_of_pure_protein": "fuel_integration.hormones",
+    "1d.q.large_store_not_shared": "fuel_integration.tissues",
+    "1d.q.same_bmi_two_bodies": "fuel_integration.energy_balance",
+    "1d.q.levels_on_each_side": "metabolic_regulation.limiting_step",
+    "1d.q.small_changes_large_effect": "metabolic_regulation.opposing_pathways",
+    "1d.q.cramps_without_lactate": "metabolic_regulation.glucose_release",
+    "1d.q.yeast_given_air": "metabolic_regulation.pfk_signals",
+    "1d.q.phosphates_left_on": "metabolic_regulation.glycogen_switch"
+  },
+  "cards": {
+    "1d.catabolism_vs_anabolism": "bioenergetics.electron_flow",
+    "1d.spontaneous_sign": "bioenergetics.actual_vs_standard",
+    "1d.delta_g_at_equilibrium": "bioenergetics.actual_vs_standard",
+    "1d.gibbs_equation_signs": "bioenergetics.heat_and_entropy",
+    "1d.standard_free_energy_and_k": "bioenergetics.actual_vs_standard",
+    "1d.sign_from_large_k": "bioenergetics.actual_vs_standard",
+    "1d.tenfold_k_energy": "bioenergetics.actual_vs_standard",
+    "1d.actual_vs_standard": "bioenergetics.actual_vs_standard",
+    "1d.delta_g_vs_rate": "bioenergetics.speed",
+    "1d.delta_g_from_q": "bioenergetics.actual_vs_standard",
+    "1d.q_vs_k": "bioenergetics.actual_vs_standard",
+    "1d.positive_standard_forward": "bioenergetics.actual_vs_standard",
+    "1d.product_removal_shift": "bioenergetics.actual_vs_standard",
+    "1d.exergonic_vs_exothermic": "bioenergetics.heat_and_entropy",
+    "1d.enthalpy_sign_heat_release": "bioenergetics.heat_and_entropy",
+    "1d.endothermic_spontaneous": "bioenergetics.heat_and_entropy",
+    "1d.atp_hydrolysis_value": "bioenergetics.coupling",
+    "1d.why_atp_hydrolysis_favorable": "bioenergetics.coupling",
+    "1d.atp_phosphate_linkage": "bioenergetics.coupling",
+    "1d.high_energy_bond_misconception": "bioenergetics.coupling",
+    "1d.atp_in_cells": "bioenergetics.coupling",
+    "1d.atp_coupling_mechanism": "bioenergetics.coupling",
+    "1d.coupled_reaction_sum": "bioenergetics.coupling",
+    "1d.lactate_redox": "bioenergetics.electron_flow",
+    "1d.reduction_potential_flow": "bioenergetics.electron_flow",
+    "1d.free_energy_from_potential": "bioenergetics.electron_flow",
+    "1d.nadh_oxidation_energy": "bioenergetics.electron_flow",
+    "1d.nad_half_reaction": "bioenergetics.electron_flow",
+    "1d.nad_transfer_ion": "bioenergetics.electron_flow",
+    "1d.nadh_vs_nadph": "bioenergetics.electron_flow",
+    "1d.fad_vs_nad": "bioenergetics.electron_flow",
+    "1d.aldose_vs_ketose": "carbohydrates.sugar_names",
+    "1d.hexose_formula": "carbohydrates.sugar_names",
+    "1d.classify_glucose": "carbohydrates.sugar_names",
+    "1d.simplest_aldose": "carbohydrates.sugar_names",
+    "1d.common_ketohexose": "carbohydrates.sugar_names",
+    "1d.d_vs_l_sugars": "carbohydrates.counting_stereoisomers",
+    "1d.d_label_and_rotation": "carbohydrates.counting_stereoisomers",
+    "1d.aldohexose_stereoisomers": "carbohydrates.counting_stereoisomers",
+    "1d.glucose_c4_epimer": "carbohydrates.epimers",
+    "1d.glucose_c2_epimer": "carbohydrates.epimers",
+    "1d.anomer_vs_epimer": "carbohydrates.epimers",
+    "1d.mirror_image_sugars": "carbohydrates.epimers",
+    "1d.aldose_ring_group": "carbohydrates.ring_opening",
+    "1d.pyranose_vs_furanose": "carbohydrates.ring_opening",
+    "1d.glucose_anomeric_carbon": "carbohydrates.ring_opening",
+    "1d.fructose_anomeric_carbon": "carbohydrates.ring_opening",
+    "1d.alpha_vs_beta_glucose": "carbohydrates.ring_opening",
+    "1d.ring_opening_interconversion": "carbohydrates.ring_opening",
+    "1d.beta_glucose_stability": "carbohydrates.ring_opening",
+    "1d.sugar_linkage_name": "carbohydrates.glycosidic_bond",
+    "1d.glycoside_functional_group": "carbohydrates.glycosidic_bond",
+    "1d.linkage_notation": "carbohydrates.polymer_links",
+    "1d.glycosidic_hydrolysis": "carbohydrates.glycosidic_bond",
+    "1d.reducing_sugar_test": "carbohydrates.reducing",
+    "1d.galactose_glucose_dimer": "carbohydrates.sugar_names",
+    "1d.glucose_fructose_dimer": "carbohydrates.sugar_names",
+    "1d.glucose_glucose_dimer": "carbohydrates.sugar_names",
+    "1d.sucrose_nonreducing": "carbohydrates.reducing",
+    "1d.animal_glucose_store": "carbohydrates.polymer_links",
+    "1d.unbranched_starch": "carbohydrates.polymer_links",
+    "1d.starch_glycogen_cellulose": "carbohydrates.polymer_links",
+    "1d.cellulose_indigestible": "carbohydrates.polymer_links",
+    "1d.glucose_6_phosphate_fates": "glucose_pathways.control",
+    "1d.glycolysis_location": "glucose_pathways.steps",
+    "1d.glycolysis_net_reaction": "glucose_pathways.atp_count",
+    "1d.glucose_trapping_enzyme": "glucose_pathways.control",
+    "1d.committed_step_enzyme": "glucose_pathways.control",
+    "1d.pfk1_product": "glucose_pathways.steps",
+    "1d.six_carbon_splitting_enzyme": "glucose_pathways.steps",
+    "1d.payoff_phase_doubling": "glucose_pathways.atp_count",
+    "1d.glycolysis_nadh_enzyme": "glucose_pathways.atp_count",
+    "1d.glycolysis_atp_steps": "glucose_pathways.atp_count",
+    "1d.pep_to_pyruvate_enzyme": "glucose_pathways.atp_count",
+    "1d.irreversible_glycolysis_steps": "glucose_pathways.control",
+    "1d.glucokinase_vs_hexokinase": "glucose_pathways.control",
+    "1d.starch_digesting_enzyme": "glucose_pathways.steps",
+    "1d.fermentation_purpose": "glucose_pathways.fermentation",
+    "1d.anaerobic_muscle_product": "glucose_pathways.fermentation",
+    "1d.pyruvate_lactate_enzyme": "glucose_pathways.fermentation",
+    "1d.ethanol_fermentation": "glucose_pathways.fermentation",
+    "1d.gluconeogenesis_where_when": "glucose_pathways.bypasses",
+    "1d.gluconeogenesis_bypasses": "glucose_pathways.bypasses",
+    "1d.pyruvate_carboxylase_product": "glucose_pathways.bypasses",
+    "1d.gluconeogenesis_precursors": "glucose_pathways.glucose_sources",
+    "1d.fat_cannot_become_glucose": "glucose_pathways.glucose_sources",
+    "1d.muscle_liver_lactate_loop": "glucose_pathways.bypasses",
+    "1d.ppp_products": "glucose_pathways.nadph",
+    "1d.ppp_control_enzyme": "glucose_pathways.nadph",
+    "1d.g6pd_deficiency": "glucose_pathways.nadph",
+    "1d.glucose_total_atp": "glucose_pathways.yield",
+    "1d.why_30_or_32": "glucose_pathways.yield",
+    "1d.co2_from_pdh": "glucose_pathways.yield",
+    "1d.atp_per_nadh": "glucose_pathways.yield",
+    "1d.atp_per_fadh2": "glucose_pathways.yield",
+    "1d.glucose_atp_range": "glucose_pathways.yield",
+    "1d.cycle_location": "citric_acid_cycle.fad_step",
+    "1d.cycle_products": "citric_acid_cycle.products",
+    "1d.cycle_first_product": "citric_acid_cycle.products",
+    "1d.citrate_isomer": "citric_acid_cycle.products",
+    "1d.isocitrate_product": "citric_acid_cycle.products",
+    "1d.ketoglutarate_product": "citric_acid_cycle.products",
+    "1d.succinyl_coa_product": "citric_acid_cycle.products",
+    "1d.succinate_product": "citric_acid_cycle.products",
+    "1d.fumarate_product": "citric_acid_cycle.products",
+    "1d.malate_product": "citric_acid_cycle.products",
+    "1d.membrane_bound_cycle_enzyme": "citric_acid_cycle.fad_step",
+    "1d.cycle_needs_oxygen": "citric_acid_cycle.oxygen",
+    "1d.cycle_amphibolic": "citric_acid_cycle.carbons",
+    "1d.pdh_reaction": "citric_acid_cycle.making_acetyl_coa",
+    "1d.pdh_cofactors": "citric_acid_cycle.making_acetyl_coa",
+    "1d.pdh_control": "citric_acid_cycle.pdh_switch",
+    "1d.acetyl_coa_sources": "citric_acid_cycle.making_acetyl_coa",
+    "1d.cycle_rate_limiting_enzyme": "citric_acid_cycle.control",
+    "1d.cycle_control_signals": "citric_acid_cycle.control",
+    "1d.final_electron_acceptor": "oxidative_phosphorylation.oxygen_fate",
+    "1d.etc_location": "oxidative_phosphorylation.electron_path",
+    "1d.oxidative_vs_substrate_level": "oxidative_phosphorylation.gradient",
+    "1d.nadh_electron_path": "oxidative_phosphorylation.electron_path",
+    "1d.succinate_electron_path": "oxidative_phosphorylation.yield",
+    "1d.nonpumping_complex": "oxidative_phosphorylation.yield",
+    "1d.lipid_electron_carrier": "oxidative_phosphorylation.electron_path",
+    "1d.protein_electron_carrier": "oxidative_phosphorylation.electron_path",
+    "1d.cytochrome_metal": "oxidative_phosphorylation.electron_path",
+    "1d.high_proton_space": "oxidative_phosphorylation.gradient",
+    "1d.proton_motive_force": "oxidative_phosphorylation.gradient",
+    "1d.binding_change_mechanism": "oxidative_phosphorylation.gradient",
+    "1d.respiratory_control": "oxidative_phosphorylation.coupling",
+    "1d.uncoupler_effect": "oxidative_phosphorylation.coupling",
+    "1d.cyanide_target": "oxidative_phosphorylation.oxygen_fate",
+    "1d.one_electron_oxygen": "oxidative_phosphorylation.oxygen_fate",
+    "1d.antioxidant_enzymes": "oxidative_phosphorylation.oxygen_fate",
+    "1d.omega_3_meaning": "fat_and_protein_metabolism.chain_shape",
+    "1d.saturation_and_melting": "fat_and_protein_metabolism.chain_shape",
+    "1d.natural_double_bond_geometry": "fat_and_protein_metabolism.chain_shape",
+    "1d.essential_fatty_acids": "fat_and_protein_metabolism.chain_shape",
+    "1d.polar_and_nonpolar_term": "fat_and_protein_metabolism.chain_shape",
+    "1d.dietary_fat_lipoprotein": "fat_and_protein_metabolism.fat_carriers",
+    "1d.capillary_lipase": "fat_and_protein_metabolism.fat_carriers",
+    "1d.glycerol_fate": "fat_and_protein_metabolism.carbon_to_glucose",
+    "1d.acyl_carrier_into_mitochondria": "fat_and_protein_metabolism.beta_oxidation",
+    "1d.beta_oxidation_steps": "fat_and_protein_metabolism.beta_oxidation",
+    "1d.beta_oxidation_round_products": "fat_and_protein_metabolism.beta_oxidation",
+    "1d.palmitate_rounds": "fat_and_protein_metabolism.beta_oxidation",
+    "1d.odd_chain_product": "fat_and_protein_metabolism.carbon_to_glucose",
+    "1d.fat_energy_density": "fat_and_protein_metabolism.beta_oxidation",
+    "1d.why_ketone_bodies": "fat_and_protein_metabolism.ketones",
+    "1d.ketone_body_names": "fat_and_protein_metabolism.ketones",
+    "1d.ketone_making_organ": "fat_and_protein_metabolism.ketones",
+    "1d.ketoacidosis": "fat_and_protein_metabolism.ketones",
+    "1d.fat_synthesis_control_enzyme": "fat_and_protein_metabolism.fat_synthesis",
+    "1d.citrate_shuttle": "fat_and_protein_metabolism.fat_synthesis",
+    "1d.fat_synthesis_reductant": "fat_and_protein_metabolism.fat_synthesis",
+    "1d.fatty_acid_synthase_product": "fat_and_protein_metabolism.fat_synthesis",
+    "1d.synthesis_vs_oxidation": "fat_and_protein_metabolism.fat_synthesis",
+    "1d.cholesterol_control_enzyme": "fat_and_protein_metabolism.fat_carriers",
+    "1d.cholesterol_carbon_source": "fat_and_protein_metabolism.fat_carriers",
+    "1d.amino_group_transfer": "fat_and_protein_metabolism.amino_nitrogen",
+    "1d.ketoglutarate_amino_product": "fat_and_protein_metabolism.amino_nitrogen",
+    "1d.alanine_carbon_skeleton": "fat_and_protein_metabolism.carbon_to_glucose",
+    "1d.nitrogen_waste_form": "fat_and_protein_metabolism.amino_nitrogen",
+    "1d.urea_nitrogen_sources": "fat_and_protein_metabolism.amino_nitrogen",
+    "1d.ldl_vs_hdl": "fat_and_protein_metabolism.fat_carriers",
+    "1d.ketogenic_only_amino_acids": "fat_and_protein_metabolism.carbon_to_glucose",
+    "1d.fasting_fuel_timeline": "fuel_integration.fasting",
+    "1d.insulin_actions": "fuel_integration.hormones",
+    "1d.glucagon_actions": "fuel_integration.hormones",
+    "1d.islet_cell_types": "fuel_integration.hormones",
+    "1d.insulin_dependent_transporter": "fuel_integration.hormones",
+    "1d.epinephrine_actions": "fuel_integration.hormones",
+    "1d.cortisol_actions": "fuel_integration.hormones",
+    "1d.thyroid_and_metabolic_rate": "fuel_integration.hormones",
+    "1d.insulin_vs_glucagon_receptors": "fuel_integration.hormones",
+    "1d.brain_fuel": "fuel_integration.tissues",
+    "1d.red_cell_fuel": "fuel_integration.tissues",
+    "1d.fast_atp_buffer": "fuel_integration.tissues",
+    "1d.satiety_hormone": "fuel_integration.appetite",
+    "1d.hunger_hormone": "fuel_integration.appetite",
+    "1d.bmi_definition": "fuel_integration.energy_balance",
+    "1d.obesity_bmi_cutoff": "fuel_integration.energy_balance",
+    "1d.insulin_resistance": "fuel_integration.lack_of_insulin",
+    "1d.futile_cycle": "metabolic_regulation.opposing_pathways",
+    "1d.pfk1_effectors": "metabolic_regulation.pfk_signals",
+    "1d.pyruvate_kinase_control": "metabolic_regulation.limiting_step",
+    "1d.hexokinase_product_inhibitor": "metabolic_regulation.glucose_entry",
+    "1d.glycogen_breakdown_enzyme": "metabolic_regulation.glycogen_switch",
+    "1d.glycogen_breakdown_product": "metabolic_regulation.glycogen_switch",
+    "1d.glycogen_building_enzyme": "metabolic_regulation.glycogen_switch",
+    "1d.liver_vs_muscle_glycogen": "metabolic_regulation.glucose_release",
+    "1d.glycogen_breakdown_cascade": "metabolic_regulation.glycogen_switch",
+    "1d.glycogen_phosphorylation_effects": "metabolic_regulation.glycogen_switch",
+    "1d.insulin_and_glycogen": "metabolic_regulation.glycogen_switch",
+    "1d.rate_controlling_features": "metabolic_regulation.opposing_pathways"
+  }
+}

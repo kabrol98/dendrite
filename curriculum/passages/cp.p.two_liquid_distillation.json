@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.two_liquid_distillation",
+  "section": "CP",
+  "title": "Two distillations of the same mixture",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_11_4",
+      "title": "Chemistry 2e: 11.4 Colligative Properties",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+    },
+    {
+      "id": "os_chem_10_3",
+      "title": "Chemistry 2e: 10.3 Phase Transitions",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Two volatile liquids, P and Q, mix in all proportions and form solutions that behave almost ideally. At a pressure of 760 torr, P boils at 77 °C and Q at 111 °C. A chemist divided an equimolar mixture of the two into 60 mL portions and distilled them with two kinds of apparatus, both at 760 torr. In each run a thermometer recorded the temperature of the vapor just before it entered the condenser, and the liquid that came over was collected."
+    },
+    {
+      "kind": "text",
+      "text": "The first apparatus was simple. Vapor rose from the flask through a short, empty tube and went directly to the condenser. In the second, a tall, insulated column packed with glass beads stood between the flask and the condenser. During the second run, liquid could be seen wetting the beads and trickling down against the rising vapor. Figure 1 shows the temperature recorded as liquid was collected."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Vapor temperature during two distillations of P and Q",
+      "style": "line",
+      "x": {
+        "label": "Volume collected",
+        "unit": "mL",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Vapor temperature",
+        "unit": "°C",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Simple",
+          "points": [
+            {
+              "x": 1,
+              "y": 90
+            },
+            {
+              "x": 10,
+              "y": 91
+            },
+            {
+              "x": 20,
+              "y": 93
+            },
+            {
+              "x": 30,
+              "y": 96
+            },
+            {
+              "x": 40,
+              "y": 100
+            },
+            {
+              "x": 50,
+              "y": 105
+            }
+          ]
+        },
+        {
+          "name": "Packed column",
+          "points": [
+            {
+              "x": 1,
+              "y": 77
+            },
+            {
+              "x": 10,
+              "y": 77
+            },
+            {
+              "x": 20,
+              "y": 78
+            },
+            {
+              "x": 26,
+              "y": 82
+            },
+            {
+              "x": 30,
+              "y": 95
+            },
+            {
+              "x": 34,
+              "y": 108
+            },
+            {
+              "x": 40,
+              "y": 111
+            },
+            {
+              "x": 50,
+              "y": 111
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a separate measurement, the liquid mixture was found to start boiling at 90 °C. At that temperature pure P has a vapor pressure of 1,120 torr, and pure Q has a vapor pressure of 400 torr."
+    },
+    {
+      "kind": "text",
+      "text": "The same laboratory needed to purify a third liquid, R, which boils at 215 °C at 760 torr but begins to decompose above 150 °C. The chemist connected the simple apparatus to a vacuum pump that held the pressure at 15 torr. Under these conditions R distilled at 95 °C, and the liquid collected showed no sign of decomposition. A small amount of a dark solid that does not evaporate stayed behind in the flask."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.two_liquid_distillation.q1",
+      "topic": "separations",
+      "subtopic": "Boiling point of an ideal mixture",
+      "needs_passage": true,
+      "prompt": "At 904 torr, another mixture of P and Q starts to boil at 90 °C. What is the mole fraction of P in the liquid?",
+      "options": {
+        "a": "0.30",
+        "b": "0.50",
+        "c": "0.70",
+        "d": "0.87"
+      },
+      "key": "c",
+      "hint": "What must the two partial pressures add up to when boiling starts?",
+      "explanation": "Boiling starts when the partial pressures add up to 904 torr. With x as the mole fraction of P, 1,120x + 400(1 − x) = 904, so 720x = 504 and x = 0.70. The value 0.30 is the share of Q, 0.50 is the mixture in the passage, and 0.87 is the share of P in the vapor, 784 ÷ 904.",
+      "sources": [
+        "os_chem_11_4",
+        "os_chem_10_3"
+      ]
+    },
+    {
+      "id": "cp.p.two_liquid_distillation.q2",
+      "topic": "separations",
+      "subtopic": "Reading a distillation curve",
+      "needs_passage": true,
+      "prompt": "Starting from the first drop, how much liquid can be collected from the packed column while its vapor stays within 1 °C of the boiling point of pure P?",
+      "options": {
+        "a": "10 mL",
+        "b": "20 mL",
+        "c": "30 mL",
+        "d": "40 mL"
+      },
+      "key": "b",
+      "hint": "What temperature should the vapor of pure P have? How far does the packed-column curve stay close to it?",
+      "explanation": "Pure P boils at 77 °C. Figure 1 shows the packed column at 77 to 78 °C up to 20 mL, and at 82 °C by 26 mL, when much more Q is coming over. By 30 mL the vapor is at 95 °C. Stopping at 10 mL would leave behind liquid that still meets the rule.",
+      "sources": [
+        "os_chem_10_3"
+      ]
+    },
+    {
+      "id": "cp.p.two_liquid_distillation.q3",
+      "topic": "separations",
+      "subtopic": "How a fractionating column works",
+      "needs_passage": false,
+      "prompt": "Two volatile liquids separate better when a tall column packed with glass beads stands between the flask and the condenser. Why?",
+      "options": {
+        "a": "Vapor condenses and evaporates again many times on the beads, and grows richer in the more volatile liquid",
+        "b": "The beads adsorb the less volatile liquid and release it only after the other has passed through",
+        "c": "The beads warm the vapor above both boiling points, so both liquids stay as gases until the top",
+        "d": "The column lowers the pressure above the flask, which spreads the two boiling points apart"
+      },
+      "key": "a",
+      "hint": "If vapor turns to liquid partway up, what must happen before it can reach the top?",
+      "explanation": "Each time vapor condenses on the beads and evaporates again, the new vapor has a larger share of the more volatile liquid, and liquid rich in the other runs back down. Many such cycles in one column do the work of many simple distillations. If the beads were hotter than both boiling points, no liquid would form on them and nothing would be gained. Glass beads hardly adsorb either liquid.",
+      "sources": [
+        "os_chem_11_4"
+      ]
+    },
+    {
+      "id": "cp.p.two_liquid_distillation.q4",
+      "topic": "separations",
+      "subtopic": "Boiling under reduced pressure",
+      "needs_passage": true,
+      "prompt": "What is the vapor pressure of R at 95 °C in a flask that is open to air at 760 torr?",
+      "options": {
+        "a": "15 torr",
+        "b": "95 torr",
+        "c": "215 torr",
+        "d": "745 torr"
+      },
+      "key": "a",
+      "hint": "What does it mean for R to boil at 95 °C in the evacuated apparatus? Does a liquid's own vapor pressure depend on the air above it?",
+      "explanation": "A liquid boils when its vapor pressure equals the pressure on it. R boils at 95 °C under 15 torr, so its vapor pressure at 95 °C is 15 torr. That value depends on the liquid and the temperature, and is practically unaffected by the air above it. In open air R doesn't boil at 95 °C, because 15 torr is far below 760 torr. The value 745 torr is the difference between the two pressures, and 95 and 215 are temperatures.",
+      "sources": [
+        "os_chem_10_3"
+      ]
+    }
+  ]
+}

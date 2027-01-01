@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.sugar_peptide",
+  "section": "CP",
+  "title": "Sugars that attach to a peptide",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_37_1",
+      "title": "Biology 2e: 37.1 Types of Hormones",
+      "url": "https://openstax.org/books/biology-2e/pages/37-1-types-of-hormones"
+    },
+    {
+      "id": "os_org_19_8",
+      "title": "Organic Chemistry: 19.8 Nucleophilic Addition of Amines: Imine and Enamine Formation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-8-nucleophilic-addition-of-amines-imine-and-enamine-formation"
+    },
+    {
+      "id": "os_org_22_1",
+      "title": "Organic Chemistry: 22.1 Keto–Enol Tautomerism",
+      "url": "https://openstax.org/books/organic-chemistry/pages/22-1-keto-enol-tautomerism"
+    },
+    {
+      "id": "os_org_24_6",
+      "title": "Organic Chemistry: 24.6 Synthesis of Amines",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-6-synthesis-of-amines"
+    },
+    {
+      "id": "os_org_25_5",
+      "title": "Organic Chemistry: 25.5 Cyclic Structures of Monosaccharides: Anomers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/25-5-cyclic-structures-of-monosaccharides-anomers"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Sugars in the blood slowly become attached to proteins without the help of an enzyme. To study the chemistry in a simple system, researchers made a short peptide with a mass of 1,200 Da. It contains one lysine, and its N-terminus is blocked by an acetyl group, so the lysine side chain is its only amine. They kept the peptide at 37 °C and pH 7.4 with a large excess of one sugar at a time. The rate at which the free amine disappeared was measured and expressed relative to the rate with glucose."
+    },
+    {
+      "kind": "text",
+      "text": "Most of a dissolved sugar is in the form of rings. Only a small share is open-chain at any moment, and the amount differs from sugar to sugar. Table 1 gives this share for three aldoses. Methyl glucoside is a glucose ring whose OH group on carbon 1 has been replaced by OCH₃."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Open-chain share and rate of reaction with the peptide",
+      "columns": [
+        "Sugar",
+        "Open-chain form (%)",
+        "Relative rate"
+      ],
+      "rows": [
+        [
+          "Glucose",
+          "0.002",
+          "1.0"
+        ],
+        [
+          "Galactose",
+          "0.02",
+          "5"
+        ],
+        [
+          "Ribose",
+          "0.05",
+          "14"
+        ],
+        [
+          "Methyl glucoside",
+          "None found",
+          "0"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Mass spectrometry followed the products formed with glucose, which has a mass of 180 Da. In the first hours one product appeared, called product 1. When the free glucose was removed at this stage, product 1 came apart and gave back the peptide and glucose. Over several days product 1 was replaced by product 2, which has exactly the same mass but doesn't come apart when glucose is removed. Spectra showed that product 1 has a C=N bond to carbon 1 of the sugar, drawn in its open-chain form. Product 2 has a C–N single bond there, and a C=O group at carbon 2."
+    },
+    {
+      "kind": "text",
+      "text": "The authors caution that their peptide lacks the folded surface of a protein, where nearby side chains may speed up or slow down either step."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.sugar_peptide.q1",
+      "topic": "sugar_tautomerism",
+      "subtopic": "Sugar attached to proteins over time",
+      "needs_passage": false,
+      "prompt": "A person's blood glucose is normal today, but an unusually large share of their hemoglobin has glucose attached. What best explains this?",
+      "options": {
+        "a": "Their glucose rose a few minutes before the blood was drawn",
+        "b": "Their hemoglobin has been carrying glucose in place of oxygen",
+        "c": "Their red blood cells use glucose more slowly than usual",
+        "d": "Their glucose was often high over the past several weeks"
+      },
+      "key": "d",
+      "hint": "How fast does glucose attach to a protein, and how long does hemoglobin last?",
+      "explanation": "Glucose attaches to proteins slowly and without an enzyme, and the final product doesn't come apart easily. Hemoglobin lasts for weeks in red blood cells, so the share with glucose attached reflects the average glucose over that time. A rise of a few minutes would add very little. Glucose attaches to amine groups, not to the heme that holds oxygen.",
+      "sources": [
+        "os_bio_37_1"
+      ]
+    },
+    {
+      "id": "cp.p.sugar_peptide.q2",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Imines from amines and aldehydes",
+      "needs_passage": true,
+      "prompt": "The peptide is mixed with ribose, which has a mass of 150 Da, in place of glucose. What mass is expected for the product that corresponds to product 2?",
+      "options": {
+        "a": "1,314 Da",
+        "b": "1,332 Da",
+        "c": "1,348 Da",
+        "d": "1,350 Da"
+      },
+      "key": "b",
+      "hint": "What small molecule is lost when the C=N bond forms? Does the change from product 1 to product 2 alter the mass?",
+      "explanation": "Forming the C=N bond joins the peptide and the sugar and releases water: 1,200 + 150 − 18 = 1,332 Da. Product 2 has the same mass as product 1, so this is the answer for both. Losing a second water would give 1,314 Da, and simply adding the masses gives 1,350 Da.",
+      "sources": [
+        "os_org_19_8"
+      ]
+    },
+    {
+      "id": "cp.p.sugar_peptide.q3",
+      "topic": "sugar_tautomerism",
+      "subtopic": "Moving a hydrogen and a double bond",
+      "needs_passage": true,
+      "prompt": "Which change turns product 1 into product 2?",
+      "options": {
+        "a": "Reduction, as when an imine turns into an amine",
+        "b": "Oxidation, as when a secondary alcohol turns into a ketone",
+        "c": "Addition of water, as when an aldehyde turns into a hydrate",
+        "d": "Isomerization, as when an aldose turns into a ketose"
+      },
+      "key": "d",
+      "hint": "Compare the masses of the two products, and then the bonds at carbons 1 and 2.",
+      "explanation": "The masses are identical, so nothing was added or lost overall. The C=N bond at carbon 1 becomes C–N while the C–OH at carbon 2 becomes C=O. Hydrogens have shifted from one place to another through an enol-like intermediate, as they do between an aldose and a ketose. Looking at carbon 2 alone suggests oxidation and looking at carbon 1 alone suggests reduction, but each would change the mass by two hydrogens.",
+      "sources": [
+        "os_org_22_1"
+      ]
+    },
+    {
+      "id": "cp.p.sugar_peptide.q4",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Reducing an imine",
+      "needs_passage": true,
+      "prompt": "Sodium borohydride is added after a few hours, when most of the peptide is product 1, and is given time to react fully. The free sugar is then removed. How does the mass of most of the peptide material compare with that of the original peptide?",
+      "options": {
+        "a": "Higher by 162 Da",
+        "b": "Higher by 180 Da",
+        "c": "Higher by 164 Da",
+        "d": "Higher by 182 Da"
+      },
+      "key": "c",
+      "hint": "What was lost when product 1 formed? What does borohydride add to the bond at carbon 1?",
+      "explanation": "Joining the peptide and glucose with loss of water adds 180 − 18 = 162 Da and gives product 1. Borohydride reduces its –CH=N– to –CH₂–NH–, which adds two hydrogens, for 164 Da in all. This amine linkage survives when the free sugar is removed. Without borohydride, product 1 would react with water and give back the original peptide.",
+      "sources": [
+        "os_org_24_6"
+      ]
+    },
+    {
+      "id": "cp.p.sugar_peptide.q5",
+      "topic": "sugar_tautomerism",
+      "subtopic": "Predicting from a trend",
+      "needs_passage": true,
+      "prompt": "Another aldose has an open-chain share of 0.005%. If it follows the trend in Table 1, which relative rate is most likely?",
+      "options": {
+        "a": "0.3",
+        "b": "2",
+        "c": "10",
+        "d": "20"
+      },
+      "key": "b",
+      "hint": "Between which two sugars in the table does this share fall?",
+      "explanation": "A share of 0.005% lies between glucose (0.002%, rate 1.0) and galactose (0.02%, rate 5). The rate should therefore lie between 1.0 and 5, and only 2 does. A rate of 10 or 20 would need a share closer to that of ribose, and 0.3 would need one below that of glucose.",
+      "sources": [
+        "os_org_25_5"
+      ]
+    }
+  ]
+}

@@ -591,7 +591,7 @@
       "id": "4c.parallel_motion_force",
       "topic": "magnetism",
       "kind": "typed",
-      "prompt": "A proton moves parallel to a magnetic field. What is the size of the magnetic force on it?",
+      "prompt": "How large is the magnetic force on any charge that moves parallel to a magnetic field?",
       "answer": "Zero",
       "accepted_answers": [
         "Zero",
@@ -614,9 +614,9 @@
       "id": "4c.magnetic_force_no_work",
       "topic": "magnetism",
       "kind": "reveal",
-      "prompt": "A charged particle moves at right angles to a magnetic field with no other forces. Why does its direction change but not its speed?",
-      "answer": "The magnetic force is always perpendicular to its velocity, so it does no work.",
-      "explanation": "With no work done, kinetic energy stays constant. In a uniform field it travels in a circle of radius r = mv/(|q|B).",
+      "prompt": "How much work does a magnetic force do on a moving charge, and why?",
+      "answer": "None, because the force is always perpendicular to the charge's velocity.",
+      "explanation": "A charge moving at right angles to a uniform field travels in a circle of radius r = mv/(|q|B).",
       "sources": [
         "os_22-5-force-on-a-moving-charge-in-a-magnetic-field-examples-and-applications"
       ],

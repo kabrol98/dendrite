@@ -167,6 +167,8 @@ public enum DeckError: Error, Equatable {
     case missingStructure(String)
     case unknownAminoAcid(String)
     case unknownFunctionalGroup(String)
+    /// An equation or pathway with this ID is incomplete or contradicts itself.
+    case invalid(String)
 }
 
 /// A drawing at pH 7.4. One unit is one bond length and y points down.
