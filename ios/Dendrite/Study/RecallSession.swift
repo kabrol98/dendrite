@@ -44,6 +44,8 @@ final class RecallSession {
         var reviewID: String?
         /// The card was added to the reviews because of this miss.
         var wasAdded: Bool?
+        /// The question and answer that `current` had when it was shown. An update can change them.
+        var wording: String?
     }
 
     enum Result: Codable, Equatable {
@@ -109,7 +111,28 @@ final class RecallSession {
         let today = study.now().localDay.description
         let saved: Round? = study.load("recall.\(scope.rawValue)")
         round = saved ?? Round(day: today)
-        if round.day != today || (round.current != nil && card == nil) { drop() } else if result == nil { explain() }
+        if round.day != today || (round.current != nil && card == nil) { drop() } else {
+            dropOldWording()
+            if card != nil, result == nil { explain() }
+        }
+    }
+
+    /// An update changed the card on screen, so what she typed and its verdict no longer fit. The saved answer, the score and the
+    /// reviews stay. Sessions saved earlier don't say which wording it was, so there only a verdict goes.
+    private func dropOldWording() {
+        guard let card, round.wording != Self.wording(card), round.wording != nil || result != nil else { return }
+        if result != nil { advance() } else { show(card) }
+    }
+
+    private static func wording(_ card: RecallCard) -> String {
+        let parts: [String] = switch card.kind {
+        case .fact(let fact): [fact.prompt, fact.answer] + (fact.typedItem?.acceptedAnswers ?? [])
+        case .aminoAcid(let question): question.item.acceptedAnswers
+        case .group(let group): group.item.acceptedAnswers
+        case .molecule(let molecule): [molecule.name] + molecule.item.acceptedAnswers
+        case .sideChain, .groupDrawing: []
+        }
+        return parts.joined(separator: "\n")
     }
 
     private func save() {
@@ -249,7 +272,7 @@ final class RecallSession {
             let current = isInProgress ? round.current : nil
             if scope == .review {
                 // An open answer is kept, and the rest is built again from what is due.
-                round = Round(day: today, current: current, text: round.text, entries: round.entries, result: round.result, note: round.note, reviewID: round.reviewID, wasAdded: round.wasAdded)
+                round = Round(day: today, current: current, text: round.text, entries: round.entries, result: round.result, note: round.note, reviewID: round.reviewID, wasAdded: round.wasAdded, wording: current == nil ? nil : round.wording)
                 if current == nil, isOpen { advance() }
             } else {
                 round.day = today
@@ -285,13 +308,13 @@ final class RecallSession {
 
     private func show(_ next: RecallCard) {
         clearCard()
-        (round.current, round.text, round.entries) = (next.id, "", [])
+        (round.current, round.text, round.entries, round.wording) = (next.id, "", [], Self.wording(next))
         explain()
     }
 
     private func clearCard() {
         attempt += 1
-        (round.result, round.note, round.reviewID, round.wasAdded) = (nil, nil, nil, nil)
+        (round.result, round.note, round.reviewID, round.wasAdded, round.wording) = (nil, nil, nil, nil, nil)
         (isRevealed, hint, unclear, padHasInk) = (false, nil, [], false)
     }
 

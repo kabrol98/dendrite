@@ -111,7 +111,7 @@ Groups 2 and 3 are each spread so that every content category, and so every exam
 
 At most one in three new cards is a structure, until the facts run out. If one of the two structure topics needs work, it takes its turns among the structures in the same way. Otherwise amino acids and functional groups alternate, with logged lessons first.
 
-**Nothing moves during the day.** The list of weak topics is worked out once a day, from what was recorded on earlier days, and kept until midnight in the `recall.weakTopics` setting. An answer today, or a change to an older exam mistake, counts from tomorrow, also after a relaunch. A backup brings its own list. Logging a lesson still changes the order at once.
+**Nothing moves during the day.** The list of weak topics is worked out once a day, from what was recorded on earlier days, and kept until midnight in the `recall.weakTopics` setting. An answer today, or a change to an older exam mistake, counts from tomorrow, also after a relaunch. A backup brings its own list. If the mistake log or the question bank can't be read, the list stays empty and isn't kept, so it is worked out as soon as they can. Logging a lesson still changes the order at once.
 
 Weak topics only decide which new cards come. Which reviews come first, and which wait, doesn't depend on them, and due dates and past answers never change.
 
