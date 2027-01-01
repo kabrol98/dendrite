@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.flood_barrier_panels",
+  "section": "PS",
+  "title": "Panels Discussing a Flood Barrier",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_12_4",
+      "title": "Psychology 2e, 12.4 Conformity, Compliance, and Obedience",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Residents of a river town were invited to advise on an expensive flood barrier. Each person first rated the plan in private, from 0 (strongly against) to 100 (strongly in favor). Researchers then formed five-person panels of three kinds. Some contained only people in favor, some contained only people against, and some were mixed. Each panel talked for 40 minutes, and then every member gave a second private rating. Table 1 shows the average rating and the average gap between the highest and lowest rating in a panel."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Private ratings before and after discussion",
+      "columns": [
+        "Panel",
+        "Average before",
+        "Average after",
+        "Gap before",
+        "Gap after"
+      ],
+      "rows": [
+        [
+          "In favor",
+          "68",
+          "81",
+          "18",
+          "11"
+        ],
+        [
+          "Against",
+          "32",
+          "20",
+          "19",
+          "12"
+        ],
+        [
+          "Mixed",
+          "50",
+          "51",
+          "58",
+          "27"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In some of the mixed panels, members also stated a rating aloud, one after another, at the end of the talk. In these panels, the fifth person to speak was compared with their own private rating, written minutes later. When the first four speakers had all given similar ratings, the fifth person's spoken rating differed from the private one by 15 points on average, always in the direction of the group. When one of the four had disagreed with the others, the average difference was 4 points."
+    },
+    {
+      "kind": "text",
+      "text": "The panels in favor were run in one of two ways. In half of them, the chair opened by praising the plan and asked for a quick, united answer. In the other half, the chair gave no opinion and asked for concerns. Before the talk, members in both halves had privately written down about five doubts each. During the talk, members mentioned an average of one doubt each in the first kind of panel and four in the second."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.flood_barrier_panels.q1",
+      "topic": "group_decisions",
+      "subtopic": "Group polarization",
+      "needs_passage": true,
+      "prompt": "A new panel has an average private rating of 40, and all of its members lean against the plan. After a discussion like the others, which average is most likely?",
+      "options": {
+        "a": "About 30",
+        "b": "About 40",
+        "c": "About 50",
+        "d": "About 60"
+      },
+      "key": "a",
+      "hint": "Which way did the averages of the like-minded panels move, compared with the midpoint of 50?",
+      "explanation": "In both kinds of like-minded panel, the average moved 12 or 13 points farther from the middle, from 68 to 81 and from 32 to 20. Talking strengthened the view that the members already held, which is group polarization. A panel that leans against should therefore drop below 40. Movement toward 50 would be a compromise, which these like-minded panels didn't show.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.flood_barrier_panels.q2",
+      "topic": "group_decisions",
+      "subtopic": "Group polarization",
+      "needs_passage": true,
+      "prompt": "A reporter writes that discussion had no effect on the mixed panels. Which result best corrects the reporter?",
+      "options": {
+        "a": "The gap between ratings fell from 58 points to 27",
+        "b": "The average fell between those of the other panels",
+        "c": "The average rating rose from 50 points to 51",
+        "d": "The gap was wider than in the panels in favor"
+      },
+      "key": "a",
+      "hint": "An average can stay still while the numbers behind it move. What else does the table report?",
+      "explanation": "The average hardly moved, which is what misled the reporter. But the gap between the highest and lowest ratings was cut by more than half, so people at both ends had shifted toward each other. The one-point rise in the average is the reporter's own evidence. The comparisons with other kinds of panel don't show any change over time.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.flood_barrier_panels.q3",
+      "topic": "social_influence",
+      "subtopic": "Reasons for conforming",
+      "needs_passage": true,
+      "prompt": "When the first four speakers agreed, what does the 15-point difference for the fifth person suggest?",
+      "options": {
+        "a": "They moved to a more extreme form of the view that they had started with",
+        "b": "They went along in public without being persuaded, to avoid standing apart",
+        "c": "They were persuaded by the others, who seemed to know more about the plan",
+        "d": "They felt less responsible for their rating because others had spoken first"
+      },
+      "key": "b",
+      "hint": "Which of the two ratings shows what the person really thought, and did it move?",
+      "explanation": "The spoken rating leaned toward the group, but the private one, written minutes later, didn't follow. Agreeing in public without agreeing in private is the sign of normative influence, the wish to fit in. If the others had been accepted as a source of good information, the private rating would have moved as well.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.flood_barrier_panels.q4",
+      "topic": "group_decisions",
+      "subtopic": "Recognizing groupthink",
+      "needs_passage": true,
+      "prompt": "Which finding is the clearest sign of groupthink in the panels whose chair praised the plan?",
+      "options": {
+        "a": "Members had all been in favor of the plan before they met",
+        "b": "Members wrote down about as many doubts as in other panels",
+        "c": "Members voiced one doubt each, after writing down about five",
+        "d": "Members moved farther in favor of the plan after the talk"
+      },
+      "key": "c",
+      "hint": "Groupthink is about what happens to disagreement. Where did it go in these panels?",
+      "explanation": "The doubts existed, because members had written down about five each, but only one each was spoken. People held back objections to keep the group united, and this is what makes groupthink risky. Starting out in agreement isn't groupthink in itself, and a shift to a stronger opinion is group polarization, which can happen even when concerns are aired.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    }
+  ]
+}

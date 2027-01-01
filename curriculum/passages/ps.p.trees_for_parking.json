@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.trees_for_parking",
+  "section": "PS",
+  "title": "A Recorded Message About Street Trees",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_12_3",
+      "title": "Psychology 2e, 12.3 Attitudes and Persuasion",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-3-attitudes-and-persuasion"
+    },
+    {
+      "id": "os_psy_12_4",
+      "title": "Psychology 2e, 12.4 Conformity, Compliance, and Obedience",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A town was considering a plan to replace some curbside parking with trees. Researchers asked 240 residents to rate their support on a scale from 0 to 10, and then played them a recorded message in favor of the plan. Four versions of the message were made. The arguments were either strong, with figures on heat and flooding, or weak, with vague claims about charm. The speaker was introduced either as an engineer who had designed many streets or as a student doing a class project. The voice was the same in every version."
+    },
+    {
+      "kind": "text",
+      "text": "Half of the listeners simply listened. The other half also counted soft beeps that were mixed into the recording. Versions and listening conditions were assigned by chance, in equal numbers. Listeners then rated their support again. Table 1 shows the average change, first by the strength of the arguments and then by the speaker."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Average change in support, in points on the 10-point scale",
+      "columns": [
+        "Condition",
+        "Strong arguments",
+        "Weak arguments",
+        "Engineer",
+        "Student"
+      ],
+      "rows": [
+        [
+          "Listening only",
+          "+3.1",
+          "−0.4",
+          "+1.5",
+          "+1.2"
+        ],
+        [
+          "Counting beeps",
+          "+1.6",
+          "+1.4",
+          "+2.4",
+          "+0.6"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Six weeks later, the researchers asked for the ratings once more. Among people who had only listened and had heard strong arguments, the change was still +2.8. Among people who had counted beeps and had heard the engineer, it had shrunk to +0.5."
+    },
+    {
+      "kind": "text",
+      "text": "At that time, the researchers also approached 100 people whose ratings were now clearly in favor of the plan, and asked them to sign a petition for it. Half, chosen by chance, were asked alone at their front door, and 58% signed. The other half were asked aloud at a neighborhood meeting where most of those present opposed the plan, and 24% signed. Ratings given in private later that day were still in favor in both groups."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.trees_for_parking.q1",
+      "topic": "persuasion",
+      "subtopic": "Central and peripheral routes",
+      "needs_passage": true,
+      "prompt": "What had the larger influence on listeners who were counting beeps?",
+      "options": {
+        "a": "Who seemed to be speaking",
+        "b": "How they had felt about trees before",
+        "c": "How many arguments there were",
+        "d": "How good the arguments were"
+      },
+      "key": "a",
+      "hint": "In the second row, compare the gap between the first two numbers with the gap between the last two.",
+      "explanation": "For people counting beeps, strong and weak arguments did about equally well, +1.6 and +1.4. The speaker made a large difference, +2.4 for the engineer and +0.6 for the student. With attention divided, they leaned on a simple cue. This is the peripheral route. The quality of the arguments mattered most to people who only listened. The study didn't vary the number of arguments.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "ps.p.trees_for_parking.q2",
+      "topic": "persuasion",
+      "subtopic": "Central and peripheral routes",
+      "needs_passage": true,
+      "prompt": "What best explains why one of the two changes measured at six weeks had lasted and the other had mostly faded?",
+      "options": {
+        "a": "One came from people who began in favor, and the other from people who did not",
+        "b": "One came from thinking through the arguments, and the other from a surface cue",
+        "c": "One came from a speaker who was trusted, and the other from one who was not",
+        "d": "One came from a pleasant task, and the other from a task that was unpleasant"
+      },
+      "key": "b",
+      "hint": "How had each of these two groups arrived at its new opinion?",
+      "explanation": "People who only listened were moved by strong arguments, so they had worked through the reasons. This is the central route, and change produced this way tends to last. It went from +3.1 to +2.8. People counting beeps were moved mainly by who was speaking, and that change fell from +2.4 to +0.5. The engineer was the trusted speaker, yet it was that change that faded.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "ps.p.trees_for_parking.q3",
+      "topic": "persuasion",
+      "subtopic": "Matching a message to its audience",
+      "needs_passage": true,
+      "prompt": "The town will play the weak version, read by the student, in a noisy train station where people are hurrying. Which single change should raise support the most right away?",
+      "options": {
+        "a": "Leaving out any description of the speaker",
+        "b": "Asking people to consider each claim carefully",
+        "c": "Replacing the weak arguments with strong ones",
+        "d": "Introducing the speaker as the engineer"
+      },
+      "key": "d",
+      "hint": "Which row of the table is most like people hurrying through a noisy station?",
+      "explanation": "Hurrying people resemble those who counted beeps, because their attention is divided. In that condition, changing the speaker was worth 1.8 points, from +0.6 to +2.4, and changing the arguments was worth only 0.2, from +1.4 to +1.6. Careful thought is hard to get in a station, and weak arguments did worst, −0.4, when people gave them full attention.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "ps.p.trees_for_parking.q4",
+      "topic": "persuasion",
+      "subtopic": "Central and peripheral routes",
+      "needs_passage": true,
+      "prompt": "The researchers claim that counting beeps kept people from thinking about the arguments. A critic replies that it only kept them from hearing the words. Which finding would best support the researchers?",
+      "options": {
+        "a": "People counting beeps said that they had found the message too long",
+        "b": "People counting beeps reported the number of beeps very accurately",
+        "c": "Both groups could repeat the arguments equally well right afterward",
+        "d": "Both groups could say equally well how the speaker was introduced"
+      },
+      "key": "c",
+      "hint": "Which finding would show that the words themselves had got through?",
+      "explanation": "If both groups could repeat the arguments, the words had been heard and held in mind, and the difference must lie in what people did with them. Remembering the introduction shows only that the start was heard. An accurate count of the beeps shows that people were doing the second task, which fits the critic's view as well as the researchers'.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    },
+    {
+      "id": "ps.p.trees_for_parking.q5",
+      "topic": "attitudes",
+      "subtopic": "Attitudes and public behavior",
+      "needs_passage": true,
+      "prompt": "What do the results of the petition show best?",
+      "options": {
+        "a": "An attitude guides action only when other people can see the action",
+        "b": "Pressure from a situation quickly changes the attitude that lies beneath",
+        "c": "Pressure from a situation can keep people from acting on an attitude",
+        "d": "An attitude toward a plan has no bearing on whether people will act"
+      },
+      "key": "c",
+      "hint": "What happened to the private ratings of the people who were asked at the meeting?",
+      "explanation": "Everyone asked was in favor, but only 24% signed in front of neighbors who opposed the plan, compared with 58% at their own door. Their private ratings were still in favor that day, so the attitude hadn't changed. The setting had held back the behavior. Attitudes still counted for something, since more than half signed when asked alone.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    }
+  ]
+}

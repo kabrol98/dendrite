@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.weather_diaries",
+  "section": "PS",
+  "title": "Paying People to Copy Old Diaries",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_10_1",
+      "title": "Psychology 2e, 10.1 Motivation",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-1-motivation"
+    },
+    {
+      "id": "os_psy_12_3",
+      "title": "Psychology 2e, 12.3 Attitudes and Persuasion",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-3-attitudes-and-persuasion"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "An online project asks volunteers to copy handwritten weather diaries so that scientists can search them. Its organizers wondered whether paying people would help. They followed 200 regular volunteers, assigned by chance to four groups of 50, for nine weeks. Nothing changed in weeks 1 to 3."
+    },
+    {
+      "kind": "text",
+      "text": "In weeks 4 to 6, the paid group earned a small sum for every page, as they had been told beforehand. The praised group received a short personal note each week about the accuracy of their work. The surprise group was treated like the unpaid group until the end of week 6, when its members received a thank-you payment that no one had mentioned before. It equaled the average total earned by the paid group. In weeks 7 to 9, no one was offered anything, and everyone had been told so. Figure 1 shows the average number of pages copied. All of the groups could work whenever they liked, and a page took about the same time to copy in every week."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Average pages copied per volunteer in each week. Payments and notes were given in weeks 4 to 6.",
+      "style": "line",
+      "x": {
+        "label": "Week",
+        "unit": "",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Pages copied",
+        "unit": "pages",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Unpaid",
+          "points": [
+            {
+              "x": 1,
+              "y": 20
+            },
+            {
+              "x": 2,
+              "y": 21
+            },
+            {
+              "x": 3,
+              "y": 20
+            },
+            {
+              "x": 4,
+              "y": 20
+            },
+            {
+              "x": 5,
+              "y": 21
+            },
+            {
+              "x": 6,
+              "y": 20
+            },
+            {
+              "x": 7,
+              "y": 19
+            },
+            {
+              "x": 8,
+              "y": 20
+            },
+            {
+              "x": 9,
+              "y": 20
+            }
+          ]
+        },
+        {
+          "name": "Paid",
+          "points": [
+            {
+              "x": 1,
+              "y": 20
+            },
+            {
+              "x": 2,
+              "y": 20
+            },
+            {
+              "x": 3,
+              "y": 21
+            },
+            {
+              "x": 4,
+              "y": 30
+            },
+            {
+              "x": 5,
+              "y": 31
+            },
+            {
+              "x": 6,
+              "y": 30
+            },
+            {
+              "x": 7,
+              "y": 13
+            },
+            {
+              "x": 8,
+              "y": 12
+            },
+            {
+              "x": 9,
+              "y": 12
+            }
+          ]
+        },
+        {
+          "name": "Praised",
+          "points": [
+            {
+              "x": 1,
+              "y": 21
+            },
+            {
+              "x": 2,
+              "y": 20
+            },
+            {
+              "x": 3,
+              "y": 20
+            },
+            {
+              "x": 4,
+              "y": 23
+            },
+            {
+              "x": 5,
+              "y": 24
+            },
+            {
+              "x": 6,
+              "y": 24
+            },
+            {
+              "x": 7,
+              "y": 23
+            },
+            {
+              "x": 8,
+              "y": 23
+            },
+            {
+              "x": 9,
+              "y": 22
+            }
+          ]
+        },
+        {
+          "name": "Surprise",
+          "points": [
+            {
+              "x": 1,
+              "y": 20
+            },
+            {
+              "x": 2,
+              "y": 21
+            },
+            {
+              "x": 3,
+              "y": 20
+            },
+            {
+              "x": 4,
+              "y": 21
+            },
+            {
+              "x": 5,
+              "y": 20
+            },
+            {
+              "x": 6,
+              "y": 21
+            },
+            {
+              "x": 7,
+              "y": 20
+            },
+            {
+              "x": 8,
+              "y": 20
+            },
+            {
+              "x": 9,
+              "y": 19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The organizers also studied 60 people who were new to the project. All of them took the same four-hour training, which was repetitive and dull. Half, chosen by chance, were asked to give up a free Saturday for it, were told that they could refuse, and agreed. The others completed it during hours already set aside for the project. A week later, the Saturday group rated the project as more worthwhile than the others did, although the two groups did equally well on a test of copying skill."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.weather_diaries.q1",
+      "topic": "motivation",
+      "subtopic": "Rewards and intrinsic motivation",
+      "needs_passage": true,
+      "prompt": "What best explains the paid group's output in weeks 7 to 9?",
+      "options": {
+        "a": "They had learned that accurate pages earned more than other pages",
+        "b": "They had satisfied the need that made them copy in the first place",
+        "c": "They had reached their best level of arousal while being paid",
+        "d": "They had come to see the payment as their reason for copying"
+      },
+      "key": "d",
+      "hint": "Compare these weeks with weeks 1 to 3, when this group was also unpaid.",
+      "explanation": "Before the payments, the paid group copied about 20 pages a week for nothing. Afterward, again for nothing, they copied about 12. An expected reward can replace enjoyment as the reason for doing something, and when the reward stops, so does much of the effort. This is the overjustification effect. Pay was for every page, so nothing taught them that accuracy earned more.",
+      "sources": [
+        "os_psy_10_1"
+      ]
+    },
+    {
+      "id": "ps.p.weather_diaries.q2",
+      "topic": "motivation",
+      "subtopic": "Rewards and intrinsic motivation",
+      "needs_passage": true,
+      "prompt": "What does the surprise group add to the study?",
+      "options": {
+        "a": "It shows that a payment after the work raises effort in later weeks",
+        "b": "It shows that a payment must be large before it can change later effort",
+        "c": "It suggests that expecting the payment, not just receiving it, led to the drop",
+        "d": "It suggests that receiving money, whether or not expected, led to the drop"
+      },
+      "key": "c",
+      "hint": "The two groups received the same amount. What was different about it?",
+      "explanation": "The surprise group received as much money as the paid group earned on average, but its output stayed near 20 pages afterward. Money alone therefore didn't lower later effort. The paid group knew about the money while they were working, so it could become their reason to work. The amounts were matched, so the study says nothing about how large a payment must be.",
+      "sources": [
+        "os_psy_10_1"
+      ]
+    },
+    {
+      "id": "ps.p.weather_diaries.q3",
+      "topic": "motivation",
+      "subtopic": "Rewards and intrinsic motivation",
+      "needs_passage": true,
+      "prompt": "Over weeks 4 to 9 together, how did the average total copied by a paid volunteer compare with that of an unpaid volunteer?",
+      "options": {
+        "a": "22 pages fewer",
+        "b": "8 pages more",
+        "c": "30 pages more",
+        "d": "38 pages more"
+      },
+      "key": "b",
+      "hint": "Add up all six weeks for each group before you compare them.",
+      "explanation": "The paid group copied 30 + 31 + 30 + 13 + 12 + 12 = 128 pages, and the unpaid group 20 + 21 + 20 + 19 + 20 + 20 = 120. That is a gain of only 8. Counting weeks 4 to 6 alone gives 30 more, and counting weeks 7 to 9 alone gives 22 fewer. The later loss wiped out most of the earlier gain.",
+      "sources": [
+        "os_psy_10_1"
+      ]
+    },
+    {
+      "id": "ps.p.weather_diaries.q4",
+      "topic": "motivation",
+      "subtopic": "Rewards and intrinsic motivation",
+      "needs_passage": true,
+      "prompt": "A critic suggests that the paid group copied less in weeks 7 to 9 because three busy weeks had tired them. Which extra finding would best answer the critic?",
+      "options": {
+        "a": "In weeks 7 to 9, the paid group made more mistakes on each page",
+        "b": "After two months away, the paid group still copied about 12 pages a week",
+        "c": "After week 9, the unpaid group still copied about 20 pages a week",
+        "d": "In weeks 4 to 6, the paid group spent longer on the project each day"
+      },
+      "key": "b",
+      "hint": "If tiredness were the cause, what should make the effect go away?",
+      "explanation": "Tiredness should fade with rest. If output stayed low after two months away, tiredness couldn't explain it, and a lasting loss of interest would fit better. Longer days in weeks 4 to 6, or more mistakes afterward, are just what the critic would expect. The unpaid group never worked harder, so its output says nothing about recovery.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.weather_diaries.q5",
+      "topic": "attitudes",
+      "subtopic": "Justification of effort",
+      "needs_passage": true,
+      "prompt": "Why did the Saturday group most likely rate the project as more worthwhile?",
+      "options": {
+        "a": "They had freely given up something for dull work, and valuing the project justified it",
+        "b": "They had learned the skill better than the others, and being good at it made it pleasant",
+        "c": "They had expected to dislike the training, and it turned out to be more varied than that",
+        "d": "They had been rewarded for attending, and the reward became linked with the project"
+      },
+      "key": "a",
+      "hint": "The training was the same for everyone. Which two thoughts would be hard for the Saturday group to hold together?",
+      "explanation": "“I chose to give up my Saturday” and “it was dull” clash, and the clash is uncomfortable. The day can't be taken back, but the opinion of the project can rise, which makes the cost seem reasonable. This is how cognitive dissonance changes attitudes. Both groups did equally well on the skill test, no one was rewarded, and the same dull training was given to all.",
+      "sources": [
+        "os_psy_12_3"
+      ]
+    }
+  ]
+}
