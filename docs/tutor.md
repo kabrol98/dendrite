@@ -33,9 +33,11 @@ Available actions include Hint, Explain differently, Show answer, How does this 
 
 **Sent, only after Share and start:** the topic, the questions and cards she missed on it with her answers, why she missed it on practice exams, Dendrite's own notes on them, the tutor's style, and this conversation. **Never sent:** scores, dates, other topics, exam names and notes, drawings, the tutor's name. What she missed is fixed when she starts, so nothing is added later.
 
-**Checked again before every request**, the silent second try included. If something she missed was hidden, withdrawn or settled since, or Dendrite's text about it changed, nothing goes out. The page says why, lists what would be sent now and waits for Share and start. The tutor's part starts over, because the conversation was about the old text. A session from a backup waits the same way, and its material is looked up again by ID instead of read from the backup.
+**Checked again right before every request leaves**, the silent second try included. Renewing access or finding the model can take a while, so the check comes after them. If something she missed was hidden, withdrawn or settled since, or Dendrite's text about it changed, nothing goes out. The page says why, lists what would be sent now and waits for Share and start. The tutor's part starts over, because the conversation was about the old text. A session from a backup waits the same way, and its material is looked up again by ID instead of read from the backup, once the lessons have loaded.
 
- "See exactly what's sent" shows the first request itself. `GapSessionTests` reads the requests of a whole session.
+**Agreeing ends with the account.** Disconnecting, any new sign-in, and access that turns out to be withdrawn end it, and that is saved. Nothing goes out until she taps Share and start again.
+
+"See exactly what's sent" shows the first request itself. It holds the right answers, so those questions and cards are first recorded as gone over and wait until the next day, and it can't be opened while a study session is open. `GapSessionTests` reads the requests of a whole session, and `GapConsentTests` what ends the agreement.
 
 ## Pilot A • before and after a video
 

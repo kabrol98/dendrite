@@ -42,7 +42,7 @@ One weak topic at a time: find the mix-up, fix it, then answer new questions wit
 
 **What changes in her record:**
 
-- What she went over is held back until the next day, also in the daily review and its retries. Its due date stays. A right answer to it that day doesn't count, for the label or for the review. A lesson holds nothing back, because it doesn't show what she missed.
+- What she went over is held back until the next day, also in the daily review and its retries. Its due date stays. A right answer to it that day doesn't count: not for the label or the review, and not for a recall session's score, "Typed right, without help", the recall milestone, a goal, or a drawing or molecule that waits for its names. She can still practice it. A wrong answer counts as usual. `Discussions.holds` is the one rule for this. A lesson holds nothing back, because it doesn't show what she missed.
 - A new question she gets right comes back once after a week, to check that it stuck. This is on top of the topic's two checks.
 - The label moves only by [the usual rules](#working-out-a-label-by-hand). Talking with the tutor never changes it.
 
@@ -50,11 +50,11 @@ One weak topic at a time: find the mix-up, fix it, then answer new questions wit
 
 ## Guided lessons
 
-Every topic but Functional groups has one, on its pages in Tutor and Recall. It has a few steps that each teach one idea and ask about it, then two or three questions on her own. Everything in it is on the iPad and works offline and signed out. Nothing is sent, and the notes the tutor gets leave its answers out.
+Every topic but Functional groups has one, on its pages in Tutor and Recall. It has a few steps that each teach one idea and ask about it, then two or three questions on her own. Everything in it is on the iPad and works offline and signed out. Taking one sends nothing, and the notes an ordinary tutor chat gets leave its answers out. If she later works on a gap with the tutor, the last questions she missed are shared like any other missed question, with her answer and the right one, and only after [Share and start](tutor.md#working-on-a-gap).
 
 - **A step** goes on only after a right answer or **Show answer**, which appears after the first wrong one. A wrong choice is crossed out and she can pick again. **Back** shows earlier steps as she left them.
 - **On her own** there is no hint or answer before her first answer, and no way back to the steps. Only that first answer [counts](#which-answers-count).
-- **Saved** as she goes: her place, the choices she tried, and the hints and answers she opened. Several lessons can be open at once. Finishing one clears its place, so it starts fresh the next time. If she repeats it the same day, its last questions don't count again.
+- **Saved** as she goes: her place, the choices she tried, and the hints and answers she opened. Several lessons can be open at once. Finishing one clears its place, so it starts fresh the next time. If she repeats it the same day, its last questions don't count again, and one she has just gone over doesn't count either. The end page says so.
 - **Its cards** join the daily review when she taps **Start cards** at the end. Cards she hid or skipped stay out.
 
 Gene regulation also keeps its two older lessons, with their own chat, ink and saved progress. They aren't in the new format: one has questions with two or three choices, and practice exam goals and Today point to both.
@@ -136,7 +136,7 @@ Each day has about 30 minutes for cards (`CardSchedule.dailySeconds`). Times are
 
 The time is filled in this order:
 
-1. Cards missed today, and facts she added today. These are never held back, so a day can run a few minutes over.
+1. Cards missed today, and facts she added today. The day's limit never holds these back, so a day can run a few minutes over. A card she [went over](#working-on-a-gap) waits until the next day.
 2. Due reviews, the most useful first: days waited divided by the card's interval, highest first. One day late matters more after 1 day than after 30. On a tie, missed cards come first.
 3. Facts she added on an earlier day.
 4. New core cards, only if nothing above is waiting. At most 25 a day, and none on a practice exam day, the day after, or in the 14 days before the MCAT.
