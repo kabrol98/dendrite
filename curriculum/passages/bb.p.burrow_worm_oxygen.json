@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.burrow_worm_oxygen",
+  "section": "BB",
+  "title": "Oxygen transport in a burrowing worm",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_22_5",
+      "title": "Anatomy and Physiology 2e, 22.5 Transport of Gases",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases"
+    },
+    {
+      "id": "os_bio_39_4",
+      "title": "Biology 2e, 39.4 Transport of Gases in Human Bodily Fluids",
+      "url": "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+    },
+    {
+      "id": "os_org_20_3",
+      "title": "Organic Chemistry, 20.3 Biological Acids and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-3-biological-acids-and-the-henderson-hasselbalch-equation"
+    },
+    {
+      "id": "os_org_24_5",
+      "title": "Organic Chemistry, 24.5 Biological Amines and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-5-biological-amines-and-the-henderson-hasselbalch-equation"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A marine worm lives in a U-shaped burrow in mud. At high tide it pumps oxygen-rich seawater past its gills. At low tide the burrow is cut off and its oxygen is slowly used up. The worm's blood has no red cells. Oxygen is carried by a very large protein, dissolved in the plasma, that is built from 144 heme-containing chains. Its body wall muscle holds a second protein, a globin made of one chain with one heme."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers measured how much oxygen each protein holds at different partial pressures of oxygen (PO₂). They tested the blood carrier at pH 7.6, which is typical of blood at the gills, and at pH 7.0, which is typical of blood in working muscle. Acid or base was used to set the pH, and no carbon dioxide was present. The muscle globin gave the same curve at both pH values. Figure 1 shows the results."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Oxygen held by the blood carrier at two pH values and by the muscle globin",
+      "style": "line",
+      "x": {
+        "label": "PO₂",
+        "unit": "mmHg",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Saturation",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Carrier, pH 7.6",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 5,
+              "y": 11
+            },
+            {
+              "x": 10,
+              "y": 50
+            },
+            {
+              "x": 15,
+              "y": 77
+            },
+            {
+              "x": 20,
+              "y": 89
+            },
+            {
+              "x": 30,
+              "y": 96
+            },
+            {
+              "x": 40,
+              "y": 98
+            },
+            {
+              "x": 60,
+              "y": 100
+            }
+          ]
+        },
+        {
+          "name": "Carrier, pH 7.0",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 5,
+              "y": 2
+            },
+            {
+              "x": 10,
+              "y": 11
+            },
+            {
+              "x": 15,
+              "y": 30
+            },
+            {
+              "x": 20,
+              "y": 50
+            },
+            {
+              "x": 30,
+              "y": 77
+            },
+            {
+              "x": 40,
+              "y": 89
+            },
+            {
+              "x": 60,
+              "y": 96
+            }
+          ]
+        },
+        {
+          "name": "Muscle globin",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 50
+            },
+            {
+              "x": 5,
+              "y": 71
+            },
+            {
+              "x": 10,
+              "y": 83
+            },
+            {
+              "x": 15,
+              "y": 88
+            },
+            {
+              "x": 20,
+              "y": 91
+            },
+            {
+              "x": 30,
+              "y": 94
+            },
+            {
+              "x": 40,
+              "y": 95
+            },
+            {
+              "x": 60,
+              "y": 97
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The carrier's chains are held together partly by calcium ions. When calcium was removed, the carrier fell apart into single chains that each kept their heme. The single chains bound oxygen along a simple curve with no S shape, reaching half saturation at 3 mmHg. This curve was the same at pH 7.6 and pH 7.0. When calcium was added back, the chains joined up again, and both the S shape and the effect of pH returned."
+    },
+    {
+      "kind": "text",
+      "text": "In a last experiment, the researchers changed one histidine, which lies where two chains meet, to glutamine. Carriers built from the changed chains still gave an S-shaped curve, but the curve no longer shifted between pH 7.6 and pH 7.0. In the original carrier, this histidine has a pKa of about 7.3."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.burrow_worm_oxygen.q1",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Oxygen transport",
+      "needs_passage": true,
+      "prompt": "Blood leaves the gills at a PO₂ of 30 mmHg and pH 7.6, then passes through muscle at a PO₂ of 10 mmHg and pH 7.0. Based on Figure 1, by about how many percentage points does the carrier's saturation fall?",
+      "options": {
+        "a": "11",
+        "b": "46",
+        "c": "85",
+        "d": "96"
+      },
+      "key": "c",
+      "hint": "Read one point from each of the two carrier curves.",
+      "explanation": "At 30 mmHg and pH 7.6 the carrier is about 96% saturated. At 10 mmHg and pH 7.0 it is about 11% saturated, so it gives up 96 − 11 = 85 points. Staying on the pH 7.6 curve, where saturation at 10 mmHg is 50%, gives only 46 points and misses the effect of the lower pH in muscle.",
+      "sources": [
+        "os_ap_22_5"
+      ]
+    },
+    {
+      "id": "bb.p.burrow_worm_oxygen.q2",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Binding affinity",
+      "needs_passage": true,
+      "prompt": "Why would the muscle globin be a poor replacement for the blood carrier?",
+      "options": {
+        "a": "It would fail to pick up much oxygen at the PO₂ found at the gills",
+        "b": "It would let go of much less oxygen in acidic blood than in basic blood",
+        "c": "It would let go of its oxygen in the blood before reaching muscle",
+        "d": "It would still hold most of its oxygen at the PO₂ found in muscle"
+      },
+      "key": "d",
+      "hint": "Compare the globin's saturation at 30 mmHg with its saturation at 10 mmHg.",
+      "explanation": "The globin is about 94% saturated at 30 mmHg and still about 83% saturated at 10 mmHg. It would load well at the gills but deliver very little. It holds oxygen so tightly that it only lets go at a very low PO₂. This suits it to take oxygen from the blood and store it in muscle. Its curve doesn't change with pH at all.",
+      "sources": [
+        "os_ap_22_5"
+      ]
+    },
+    {
+      "id": "bb.p.burrow_worm_oxygen.q3",
+      "topic": "protein_structure",
+      "subtopic": "Quaternary structure",
+      "needs_passage": true,
+      "prompt": "What does the calcium experiment show about the carrier?",
+      "options": {
+        "a": "Its heme groups can bind oxygen only while the chains are held together",
+        "b": "Its chains bind oxygen more tightly when they are joined than when apart",
+        "c": "Its S-shaped curve and its response to pH both depend on joined chains",
+        "d": "Its S-shaped curve needs joined chains, but its response to pH does not"
+      },
+      "key": "c",
+      "hint": "List what was lost when the chains came apart, and what was kept.",
+      "explanation": "Single chains lost the S shape and also the shift with pH. Both came back when calcium rejoined the chains, so both depend on contacts between chains. The heme groups still bound oxygen in single chains. In fact they bound it more tightly, reaching half saturation at 3 mmHg, compared with 10 or 20 mmHg in the whole carrier.",
+      "sources": [
+        "os_bio_39_4"
+      ]
+    },
+    {
+      "id": "bb.p.burrow_worm_oxygen.q4",
+      "topic": "amino_acids",
+      "subtopic": "Charge and pH",
+      "needs_passage": true,
+      "prompt": "Between pH 7.6 and pH 7.0, how does the fraction of this histidine that carries a proton change? (log 2 ≈ 0.3)",
+      "options": {
+        "a": "From about 1/3 to about 2/3",
+        "b": "From about 9/10 to about 1/2",
+        "c": "From about 2/3 to about 1/3",
+        "d": "From about 1/2 to about 9/10"
+      },
+      "key": "a",
+      "hint": "How far is each pH from the pKa, and what ratio does that distance stand for?",
+      "explanation": "At pH 7.6, the pH is 0.3 above the pKa, so there are 2 unprotonated groups for each protonated one: 1/3 carry a proton. At pH 7.0, the pH is 0.3 below the pKa, so the ratio is reversed and 2/3 carry a proton. Going from 2/3 to 1/3 would mean losing protons as the solution becomes more acidic.",
+      "sources": [
+        "os_org_24_5",
+        "os_org_20_3"
+      ]
+    },
+    {
+      "id": "bb.p.burrow_worm_oxygen.q5",
+      "topic": "nonenzymatic_proteins",
+      "subtopic": "Experimental controls",
+      "needs_passage": true,
+      "prompt": "Carbon dioxide might lower the carrier's oxygen affinity directly, and not just by making blood acidic. Which comparison would test this best?",
+      "options": {
+        "a": "Carrier and single chains, each with carbon dioxide and each at pH 7.0",
+        "b": "Carrier with and without carbon dioxide, with base added to keep pH at 7.6",
+        "c": "Carrier with and without carbon dioxide, with the pH left to change freely",
+        "d": "Carrier at pH 7.6 and at pH 7.0, with the same carbon dioxide in both"
+      },
+      "key": "b",
+      "hint": "What else changes when carbon dioxide dissolves in water?",
+      "explanation": "Carbon dioxide forms acid in water, so adding it alone changes two things at once. Holding the pH at 7.6 with base leaves carbon dioxide as the only difference, and any shift must come from the gas itself. If pH is left to change, a shift could be due to either cause. Comparing two pH values at the same level of carbon dioxide tests pH, which the study has already done.",
+      "sources": [
+        "os_bio_39_4"
+      ]
+    }
+  ]
+}
