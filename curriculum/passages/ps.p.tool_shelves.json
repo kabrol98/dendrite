@@ -20,11 +20,6 @@
       "id": "wiki_interference_theory",
       "title": "Interference theory, Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Interference_theory"
-    },
-    {
-      "id": "wiki_serial_position_effect",
-      "title": "Serial-position effect, Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Serial-position_effect"
     }
   ],
   "blocks": [
@@ -38,7 +33,7 @@
     },
     {
       "kind": "text",
-      "text": "All of the participants came back the next day. First, they were given the name of each tool and had to produce its shelf from memory. Then, for the tools in layout 1, they had to pick the right shelf out of four that were shown. The three wrong shelves had never been used for that tool in either layout. Table 1 shows the average results."
+      "text": "All of the participants came back the next day. For each set that they had learned, they were told which set was being tested and given the name of each tool, and had to produce its shelf from memory. Then those who had learned layout 1 had to pick each tool's shelf in that layout out of four that were shown. The three wrong shelves had never been used for that tool in either layout. Table 1 shows the average results."
     },
     {
       "kind": "table",
@@ -88,16 +83,16 @@
       "topic": "memory",
       "subtopic": "Proactive and retroactive interference",
       "needs_passage": true,
-      "prompt": "Which comparison in Table 1 measures how much older learning got in the way of newer learning?",
+      "prompt": "Which comparison in Table 1 measures how much older learning about a tool got in the way of newer learning about the same tool?",
       "options": {
         "a": "Groups R and T on the first set",
         "b": "Groups R and U on the second set",
-        "c": "Groups R and S on the first set",
+        "c": "Groups S and U on the second set",
         "d": "Groups S and T on the first set"
       },
       "key": "b",
-      "hint": "Both groups must be tested on the newer material, and only one may have older material that conflicts with it.",
-      "explanation": "Older learning that disrupts newer learning is proactive interference. To see it, compare people who learned the same newer set with and without an earlier, conflicting one. Group R recalled 13 shelves from layout 2, and group U, which had learned nothing before it, recalled 18. Comparing groups R and T on the first set (10 and 16) measures the reverse, retroactive interference.",
+      "hint": "Which people learned new shelves for tools that they already knew? Who learned the same shelves without that history?",
+      "explanation": "Older learning that disrupts newer learning is proactive interference. Group R had learned other shelves for the same 24 tools before layout 2, and group U had not. They recalled 13 and 18 shelves from it. Group S had learned an earlier set too, but with different tools, so comparing it with group U does not test conflicting shelves. Comparing groups R and T on the first set (10 and 16) measures the reverse, retroactive interference.",
       "sources": [
         "os_psy_8_3"
       ]
@@ -136,7 +131,7 @@
       },
       "key": "a",
       "hint": "What was the same and what was different about the two second sets?",
-      "explanation": "Both groups learned 24 new shelves in about the same time, so the amount and the effort of later learning were alike. For group R, each tool became a cue for two shelves, and the wrong one often came to mind. For group S, the new tools did not share cues with the old ones, and it recalled as much as the group that solved puzzles (16). Neither group was free to rehearse, and both had learned 20 shelves at first.",
+      "explanation": "Both groups learned 24 new shelves, to the same level and in about the same time. For group R, each tool became a cue for two shelves, and the wrong one often came to mind. For group S, the new tools did not share cues with the old ones, and it recalled as much as the group that solved puzzles (16). Both groups had been able to name 20 shelves of layout 1 on the first day, and neither was given a break in the second hour.",
       "sources": [
         "os_psy_8_3",
         "wiki_interference_theory"
@@ -164,21 +159,20 @@
     {
       "id": "ps.p.tool_shelves.q5",
       "topic": "memory",
-      "subtopic": "Short-term memory and recency",
-      "needs_passage": false,
-      "prompt": "A person hears a list of 15 names and then counts backward aloud for 30 seconds before trying to recall them. Compared with recalling them at once, which names suffer most?",
+      "subtopic": "Comparing two kinds of interference",
+      "needs_passage": true,
+      "prompt": "For group R, about how many shelves did interference cost in each set when recalling from memory?",
       "options": {
-        "a": "The last few, which had already entered long-term memory",
-        "b": "The last few, which were still in short-term memory",
-        "c": "The first few, which were still in short-term memory",
-        "d": "The first few, which had been rehearsed the most often"
+        "a": "6 in the first set and 3 in the second",
+        "b": "6 in the first set and 5 in the second",
+        "c": "5 in the first set and 6 in the second",
+        "d": "9 in the first set and 5 in the second"
       },
       "key": "b",
-      "hint": "Which names would still be held for a few seconds when the list ends?",
-      "explanation": "When recall is immediate, the last names do well because they are still in short-term memory. Counting backward prevents rehearsal, so these names are lost within half a minute. The first names had more time to be rehearsed and to enter long-term memory, so they are affected less.",
+      "hint": "For each set, find a group that learned the same shelves without a conflicting set.",
+      "explanation": "For the first set, the right comparison is group T, which learned only layout 1: 16 − 10 = 6. For the second set, it is group U, which learned only layout 2: 18 − 13 = 5. So newer learning harmed older learning about as much as the reverse. The number 9 compares two kinds of test within group R (19 and 10), and 3 compares different sets (16 and 13).",
       "sources": [
-        "os_psy_8_1",
-        "wiki_serial_position_effect"
+        "os_psy_8_3"
       ]
     }
   ]

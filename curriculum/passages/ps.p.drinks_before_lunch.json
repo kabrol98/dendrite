@@ -35,11 +35,6 @@
       "id": "wiki_motivation",
       "title": "Motivation, Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Motivation"
-    },
-    {
-      "id": "wiki_leptin",
-      "title": "Leptin, Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Leptin"
     }
   ],
   "blocks": [
@@ -122,20 +117,19 @@
       "topic": "motivation",
       "subtopic": "Signals that end a meal",
       "needs_passage": true,
-      "prompt": "Which signal best accounts for the effect of the drink's volume on how much pasta people ate?",
+      "prompt": "People ate less pasta after the larger drinks. Which signal do the results count against as the reason, and why?",
       "options": {
-        "a": "A higher level of glucose in the blood just before lunch",
-        "b": "A lower level of ghrelin in the blood just before lunch",
-        "c": "Release of leptin from fat cells in the hour before lunch",
-        "d": "Activity of stretch receptors in the wall of the stomach"
+        "a": "Ghrelin, because it fell less after the larger of the drinks",
+        "b": "Stretch of the stomach, because both volumes cut pasta equally",
+        "c": "Stretch of the stomach, because the larger drinks held more energy",
+        "d": "Ghrelin, because it fell equally after small and large drinks"
       },
       "key": "d",
-      "hint": "Compare two drinks with the same energy. Which signals could differ between them?",
-      "explanation": "With the energy held constant, 600 mL cut the pasta eaten by 120 kcal. Ghrelin can't explain that, because its fall depended on energy (10% or 30%) and not on volume. Two drinks with the same energy should not differ much in their effect on glucose, and leptin mainly reflects how much fat the body stores. A larger volume does stretch the stomach more, and stretch receptors signal this to the brain.",
+      "hint": "Compare two drinks with the same energy but different volumes.",
+      "explanation": "With the energy held constant, 600 mL cut the pasta eaten by 120 kcal compared with 200 mL. The fall in ghrelin was the same for both volumes (10% or 30%, depending on energy), so ghrelin can't explain that difference. A larger drink does stretch the wall of the stomach more, and stretch receptors signal fullness, so stretch remains a likely reason. Volume and energy were varied separately, so the larger drinks did not hold more energy.",
       "sources": [
         "os_anat_23_4",
-        "os_bio_34_4",
-        "os_psy_10_2"
+        "os_bio_34_4"
       ]
     },
     {
@@ -162,21 +156,20 @@
     {
       "id": "ps.p.drinks_before_lunch.q4",
       "topic": "motivation",
-      "subtopic": "Leptin and body fat",
-      "needs_passage": false,
-      "prompt": "After losing a large amount of body fat, people often feel hungrier for months. Which change in leptin helps to explain this?",
+      "subtopic": "Making up for energy in a drink",
+      "needs_passage": true,
+      "prompt": "Some drinks held 300 kcal more than others of the same volume. How much of that extra energy did people make up for by eating less pasta?",
       "options": {
-        "a": "Leptin falls, so the stomach empties more slowly after meals",
-        "b": "Leptin rises, so the brain receives a stronger hunger signal",
-        "c": "Leptin falls, so the brain receives a weaker satiety signal",
-        "d": "Leptin rises, so the fat cells take up less energy from food"
+        "a": "None of it",
+        "b": "About one third of it",
+        "c": "About two thirds of it",
+        "d": "All of it"
       },
-      "key": "c",
-      "hint": "Which cells release leptin, and what does it tell the brain?",
-      "explanation": "Fat cells release leptin, so a large loss of fat lowers its level. Because leptin signals satiety to the brain, a lower level means less restraint on hunger. Leptin does not promote hunger, as ghrelin does, so a rise would have the opposite effect.",
+      "key": "b",
+      "hint": "Hold the volume fixed and see how much the pasta eaten changed.",
+      "explanation": "At 200 mL, pasta fell from 900 to 800 kcal, and at 600 mL it fell from 780 to 680 kcal. Each time, people ate 100 kcal less after drinking 300 kcal more, so they made up for one third. The other two thirds were added to the total. If hunger tracked energy exactly, people would have made up for all of it.",
       "sources": [
-        "os_psy_10_2",
-        "wiki_leptin"
+        "os_psy_10_2"
       ]
     }
   ]

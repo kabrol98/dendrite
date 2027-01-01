@@ -12,14 +12,9 @@
       "url": "https://openstax.org/books/psychology-2e/pages/10-4-emotion"
     },
     {
-      "id": "os_bio_35_3",
-      "title": "The Central Nervous System, Biology 2e",
-      "url": "https://openstax.org/books/biology-2e/pages/35-3-the-central-nervous-system"
-    },
-    {
-      "id": "os_psy_8_2",
-      "title": "Parts of the Brain Involved with Memory, Psychology 2e",
-      "url": "https://openstax.org/books/psychology-2e/pages/8-2-parts-of-the-brain-involved-with-memory"
+      "id": "os_psy_2_3",
+      "title": "Analyzing Findings, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
     }
   ],
   "blocks": [
@@ -94,7 +89,7 @@
       },
       "key": "b",
       "hint": "Which measures were alike in the two groups, which was not, and what had they been told?",
-      "explanation": "The drop was the same, and both the rise in heart rate (22 and 21) and the movement of the brow were alike. Fear was not: 7.0 and 3.4. What differed was what the event meant to people, because group 3 knew that it was a routine test. That fits the idea that appraisal shapes emotion. If fear came from the heart or the face alone, it should have been similar in both groups. The Cannon-Bard theory is about the timing of arousal and emotion, and doesn't say why the same drop should feel less frightening.",
+      "explanation": "The drop was the same, and both the rise in heart rate (22 and 21) and the timing of the brow were alike. Fear was not: 7.0 and 3.4. What differed was what the event meant to people, because group 3 knew that it was a routine test. That fits the idea that appraisal shapes emotion. If fear came from the heart alone, it should have been similar in both groups. The Cannon-Bard theory is about the timing of arousal and emotion, and doesn't say why the same drop should feel less frightening.",
       "sources": [
         "os_psy_10_4"
       ]
@@ -104,7 +99,7 @@
       "topic": "emotion",
       "subtopic": "Evidence about arousal and emotion",
       "needs_passage": true,
-      "prompt": "The Schachter-Singer theory holds that emotion needs both bodily arousal and a label for it. If heart rate stands for arousal, which result counts against the theory?",
+      "prompt": "One version of two-factor theory predicts that when people label an event in the same way, stronger arousal produces stronger emotion. If heart rate measures arousal, which result counts against this prediction?",
       "options": {
         "a": "Fear was as strong in group 2 as it was in group 1",
         "b": "The brow moved equally early in all three groups",
@@ -112,8 +107,8 @@
         "d": "Heart rate rose as much in group 3 as in group 1"
       },
       "key": "a",
-      "hint": "In which group was arousal, measured in this way, mostly missing?",
-      "explanation": "In group 2, heart rate hardly rose (4 per minute), yet fear was as strong as in group 1 (6.9 and 7.0). If arousal were a necessary part of emotion, group 2 should have felt less. The weaker fear in group 3 fits the theory, because people with similar arousal had a different explanation for it. Heart rate is only one sign of arousal, so this is evidence against the theory, not proof.",
+      "hint": "Find two groups that were told the same thing. Did arousal and fear differ in the same way?",
+      "explanation": "Groups 1 and 2 were told the same thing, so they probably labeled the drop alike. Heart rate rose by 22 in group 1 and only 4 in group 2, yet fear was almost equal (7.0 and 6.9). The weaker fear in group 3 doesn't test the prediction, because that group had a different label. The result can't show that emotion needs no arousal at all: heart rate still rose a little, and other bodily responses were not measured.",
       "sources": [
         "os_psy_10_4"
       ]
@@ -132,7 +127,7 @@
       },
       "key": "d",
       "hint": "Put the brow, the button and the heart in order of time.",
-      "explanation": "The brow moved at 0.4 seconds. The button was pressed at 1.0 seconds in groups 1 and 2, and even after taking off 0.3 seconds for pressing it, fear began at about 0.7 seconds. So a change in the face came first and could have contributed to the feeling. The heart can't have done so, because it began to speed up only at about 2 seconds. Fear was also just as strong in group 2, where the heart rose by less.",
+      "explanation": "The brow moved at 0.4 seconds, before the button was pressed at 1.0 seconds or later. Pressing a button takes time, and if it took 0.3 seconds, as it did after a light, fear began at about 0.7 seconds. That is an estimate, but it leaves room for a change in the face to have come first and contributed to the feeling. Where its timing is known, in groups 1 and 3, the heart sped up only after the button was pressed. Fear was also as strong in group 2, where the heart rose by less.",
       "sources": [
         "os_psy_10_4"
       ]
@@ -140,21 +135,21 @@
     {
       "id": "ps.p.sudden_drop.q4",
       "topic": "emotion",
-      "subtopic": "The amygdala and fear",
-      "needs_passage": false,
-      "prompt": "A person has lost the amygdala on both sides of the brain, and the rest of the brain is intact. Which pattern is most likely when a large truck speeds toward them?",
+      "subtopic": "Separating warning from reassurance",
+      "needs_passage": true,
+      "prompt": "The message to group 3 did two things. It said when the drop would come, and it said that the drop was routine. Which extra group would best show which part lowered fear?",
       "options": {
-        "a": "They show typical fear but can't explain what is dangerous about it",
-        "b": "They show typical fear but can't remember similar events from before",
-        "c": "They can explain that it is dangerous but show unusually little fear",
-        "d": "They can't see the truck but show typical signs of fear of it"
+        "a": "One told nothing before a drop that is twice as large",
+        "b": "One told the full message and given the compound as well",
+        "c": "One told only that the cabin will drop in ten seconds",
+        "d": "One told nothing and given the compound before the flight"
       },
       "key": "c",
-      "hint": "Separate what the amygdala does from what the cortex and hippocampus do.",
-      "explanation": "The amygdala is central to the sensation of fear, so its loss tends to weaken fear responses. Knowing what trucks can do depends mostly on other areas, including the cortex, so the person can still describe the danger. Trouble remembering events suggests damage to the hippocampus, and trouble seeing suggests damage to the visual pathway.",
+      "hint": "Keep one part of the message and leave out the other.",
+      "explanation": "A group that gets the warning without the reassurance separates the two parts. If its fear is as low as in group 3, knowing when the drop will come is enough. If its fear stays near 7, the reassurance matters. Giving the compound tests the role of the heart, and group 2 has already done that without a message. A larger drop changes the event itself.",
       "sources": [
-        "os_bio_35_3",
-        "os_psy_8_2"
+        "os_psy_2_3",
+        "os_psy_10_4"
       ]
     }
   ]

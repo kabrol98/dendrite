@@ -15,11 +15,6 @@
       "id": "os_psy_5_5",
       "title": "The Other Senses, Psychology 2e",
       "url": "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"
-    },
-    {
-      "id": "os_bio_36_3",
-      "title": "Taste and Smell, Biology 2e",
-      "url": "https://openstax.org/books/biology-2e/pages/36-3-taste-and-smell"
     }
   ],
   "blocks": [
@@ -162,20 +157,20 @@
     {
       "id": "ps.p.flavor_compounds.q5",
       "topic": "other_senses",
-      "subtopic": "The pathway for smell",
-      "needs_passage": false,
-      "prompt": "How does the pathway for smell differ from the pathways for vision, hearing and touch?",
+      "subtopic": "Which route carries a flavor",
+      "needs_passage": true,
+      "prompt": "Someone rinses their mouth with the extract and also wears the nose clip. Which mixture would they still tell apart from plain water?",
       "options": {
-        "a": "Its signals can reach the cortex without a relay in the thalamus",
-        "b": "Its signals must cross to the opposite side before the thalamus",
-        "c": "Its receptor cells send signals straight to the frontal cortex",
-        "d": "Its receptor cells respond to chemicals released by other neurons"
+        "a": "J and M",
+        "b": "J and K",
+        "c": "K and L",
+        "d": "K and M"
       },
-      "key": "a",
-      "hint": "Think of the relay station that most senses share.",
-      "explanation": "Vision, hearing and touch are relayed through the thalamus on the way to the cortex. Signals for smell go from the olfactory bulb directly to the olfactory cortex. They don't run straight from the receptors to the frontal cortex, because they pass through the bulb and the olfactory cortex first. Olfactory receptors respond to odor molecules, not to transmitters from other neurons.",
+      "key": "c",
+      "hint": "With both treatments in place, which receptors are still working?",
+      "explanation": "The clip removes smell and the extract removes sweetness, which leaves the endings that respond to heat and irritation. Only L acts on those, so a mixture has to contain L. J depends on smell and K on sweetness. M can be noticed by either route, but not when both are blocked, as the result of 51% shows.",
       "sources": [
-        "os_bio_36_3"
+        "os_anat_14_1"
       ]
     }
   ]

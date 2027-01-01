@@ -99,18 +99,18 @@
     {
       "id": "ps.p.shaping_loaves.q2",
       "topic": "observational_learning",
-      "subtopic": "Steps in modeling",
+      "subtopic": "Judging one's own learning",
       "needs_passage": true,
-      "prompt": "Which step in learning from a model did counting the beeps most likely disrupt?",
+      "prompt": "How well did people who watched one of the two films alone predict their scores a week later?",
       "options": {
-        "a": "Attention, because the loaves were already poor on the first day",
-        "b": "Reproduction, because the beeps went on while people shaped loaves",
-        "c": "Motivation, because people stopped trying to do either task well",
-        "d": "Retention, because the loaves were much worse after a week"
+        "a": "Both groups guessed too high, and the expert group was farther from its score",
+        "b": "Both groups guessed too low, and the beginner group was farther from its score",
+        "c": "The expert group guessed a little too high, and the beginner group far too low",
+        "d": "The expert group guessed far too high, and the beginner group a little too low"
       },
-      "key": "a",
-      "hint": "When were the beeps played, and how large was the gap from the expert film at each test?",
-      "explanation": "The beeps were played during the film, and the loaves were far worse straight afterward (51 and 72). That suggests that little was taken in to begin with. If people had learned well and then forgotten, the first score would have been high, followed by a steep fall. In fact the fall over the week was only 5 points, compared with 12 for the expert film alone. Counting was 90% correct, so people were trying.",
+      "key": "d",
+      "hint": "Set each expected score beside the score a week later, not the score on the same day.",
+      "explanation": "People who had watched the expert expected 78 but scored 60, which is 18 points too high. People who had watched the beginner expected 62 and scored 68, which is 6 points too low. Against the scores on the same day (72 and 64), the first group looks only slightly too hopeful, but the question they answered was about a week later. Watching an easy, flawless performance went with more confidence but less lasting skill.",
       "sources": [
         "os_psy_6_4"
       ]
@@ -124,33 +124,33 @@
       "options": {
         "a": "The people who watched the beginner expected to get lower scores",
         "b": "The people who watched the beginner were better at finding faults",
-        "c": "The beginner worked more slowly, so each step was on screen for longer",
+        "c": "The beginner film spent more time on each loaf, on average",
         "d": "The judges did not know which kind of training anyone had received"
       },
       "key": "c",
       "hint": "Look for a second way in which the two films differed.",
-      "explanation": "The expert shaped nine loaves in 12 minutes and the beginner only five, so the films differed in pace as well as in mistakes. A slower look at each step could have helped people remember, with or without mistakes. A slow film of an expert would test this. Being better at finding faults fits the researchers' idea, and judges who don't know the training make the result more trustworthy.",
+      "explanation": "The expert shaped nine loaves in 12 minutes and the beginner only five, so the films differed in pace as well as in mistakes. More time per loaf could have helped people remember, with or without mistakes, although part of that time may have gone into the corrections. A slow film of an expert would help to test this. Being better at finding faults fits the researchers' idea, and judges who don't know the training make the result more trustworthy.",
       "sources": [
         "os_psy_2_3"
       ]
     },
     {
       "id": "ps.p.shaping_loaves.q4",
-      "topic": "observational_learning",
-      "subtopic": "Vicarious punishment",
+      "topic": "attention",
+      "subtopic": "Choosing a control for a distracting task",
       "needs_passage": false,
-      "prompt": "A new lifeguard sees a colleague lose a weekend shift for using a phone on duty. The new lifeguard, who used to check a phone now and then, stops doing so. Which process does this show?",
+      "prompt": "People who count beeps during a training film learn less from it. A critic says that the beeps may only have covered up sounds in the film. Which extra group would best test this?",
       "options": {
-        "a": "Direct punishment",
-        "b": "Vicarious reinforcement",
-        "c": "Negative reinforcement",
-        "d": "Vicarious punishment"
+        "a": "People who hear the same beeps but are not asked to count them",
+        "b": "People who count louder beeps while they watch the same film",
+        "c": "People who watch without beeps and count them in the test",
+        "d": "People who count the same beeps while they read instructions"
       },
-      "key": "d",
-      "hint": "Who received the consequence, and did the behavior become more or less frequent?",
-      "explanation": "The consequence happened to the colleague, not to the observer, so the learning is vicarious. The observer's behavior became less frequent, which makes it punishment. Vicarious reinforcement would make a behavior more likely after seeing someone rewarded for it. Negative reinforcement also makes a behavior more frequent, by removing something unpleasant.",
+      "key": "a",
+      "hint": "The critic blames the sound of the beeps. How could you keep the sound but remove the task?",
+      "explanation": "This group would get every beep that the counting group gets, but would not have to attend to them. If it learns as well as people who hear no beeps, covering up sound is not the problem, and the cost comes from counting. If it learns as little as the counting group, the critic may be right. Louder beeps would change the sound and the task together, and the other two groups change what people see or when they count.",
       "sources": [
-        "os_psy_6_4"
+        "os_psy_2_3"
       ]
     }
   ]

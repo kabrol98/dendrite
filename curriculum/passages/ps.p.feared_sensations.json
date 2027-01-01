@@ -35,7 +35,7 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "People with panic disorder have repeated panic attacks that seem to come from nowhere, and they worry for weeks about having another. Many become afraid of harmless sensations, such as a pounding heart, that remind them of an attack. Some develop small habits that make them feel safe, such as sitting down at once, holding a water bottle or phoning a friend."
+      "text": "People with panic disorder have repeated panic attacks that seem to come from nowhere. For at least a month afterward, they worry about having more, or change their lives to avoid them. Many become afraid of harmless sensations, such as a pounding heart, that remind them of an attack. Some develop small habits that make them feel safe, such as sitting down at once, holding a water bottle or phoning a friend."
     },
     {
       "kind": "text",
@@ -148,18 +148,18 @@
     {
       "id": "ps.p.feared_sensations.q4",
       "topic": "psychological_disorders",
-      "subtopic": "Limits of a correlation within a group",
+      "subtopic": "Random assignment as evidence",
       "needs_passage": true,
-      "prompt": "Why does the pattern within program 2 not show, by itself, that using safety habits brought the attacks back?",
+      "prompt": "The link within program 2 is weak evidence that safety habits made attacks return, because people chose how often to use them. Which comparison gives the strongest evidence about the habits?",
       "options": {
-        "a": "People in program 1 did different exercises from people in program 2",
-        "b": "People had been assigned by chance to use the habits often or rarely",
-        "c": "People whose fear was returning may have held on to the habits more",
-        "d": "People were interviewed by staff who knew which program they were in"
+        "a": "Program 2 at two times, because the same people are compared",
+        "b": "Programs 1 and 3, because neither of them allowed the habits",
+        "c": "Programs 1 and 2, because only the rule about habits differed",
+        "d": "Programs 2 and 3, because only one of them allowed the habits"
       },
       "key": "c",
-      "hint": "Who decided how often each person in program 2 used the habits?",
-      "explanation": "People in program 2 chose how often to use their habits. Those who were still more afraid at week 8 may have used them more and also been more likely to have attacks later, so fear could lie behind both. If chance had decided how often people used the habits, the pattern would be stronger evidence, not weaker. The comparison of programs 1 and 2 is better evidence, because people were assigned to those by chance.",
+      "hint": "Which two programs were alike in everything else, and how did people get into them?",
+      "explanation": "Programs 1 and 2 had identical exercises and the same number of sessions, and chance decided who was in each. The rule about safety habits was the planned difference, so it is the most likely reason why attacks later fell to 2 in one and rose to 6 in the other. Program 3 had quite different content, and the passage doesn't say that it banned the habits. Following program 2 over time can't show what would have happened without them.",
       "sources": [
         "os_psy_2_3",
         "os_psy_2_2"

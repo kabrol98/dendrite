@@ -30,6 +30,11 @@
       "id": "wiki_misattribution_of_arousal",
       "title": "Misattribution of arousal, Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Misattribution_of_arousal"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Analyzing Findings, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
     }
   ],
   "blocks": [
@@ -140,16 +145,16 @@
       "topic": "attitudes",
       "subtopic": "Dissonance and small rewards",
       "needs_passage": true,
-      "prompt": "What best explains the ratings of the group that was free to refuse and received the small payment?",
+      "prompt": "Which group's rating ended up farthest from what people had expected, and what best explains it?",
       "options": {
-        "a": "They felt well paid for the trouble, so their good mood carried over to the tub",
-        "b": "They had looked forward to the tub more than others, so they enjoyed it more",
-        "c": "They had collected less than the other groups, so the tub bothered them less",
-        "d": "They lacked a strong outside reason for agreeing, so they came to see the tub more kindly"
+        "a": "Required, large payment: they took the large sum as a sign that the task was worthwhile",
+        "b": "Required, small payment: they resented getting so little for something they had to do",
+        "c": "Free to refuse, large payment: they felt well paid for putting up with the smell",
+        "d": "Free to refuse, small payment: they lacked a strong outside reason for agreeing"
       },
       "key": "d",
-      "hint": "This group gave the highest rating. What could these people tell themselves about why they had kept a smelly tub?",
-      "explanation": "These people had chosen to do something unpleasant for almost nothing. “I agreed to this” and “it was unpleasant for no good reason” clash, which causes discomfort. Seeing the tub more kindly reduces the clash. People with a large payment had a ready reason, so they felt less pressure to change their view. The groups had expected the same and had equally full tubs, so neither of those can be the reason.",
+      "hint": "Everyone had expected about 4. Compare each bar with that.",
+      "explanation": "People with a free choice and a small payment gave 6.1, about 2 points above what they had expected. The other groups ended within 1 point of 4. People in this group had chosen to do something unpleasant for almost nothing, and those thoughts clash, which causes discomfort. Seeing the tub more kindly reduces the clash. A large payment or a requirement is a ready reason, so it leaves less to explain. The required group with a small payment did give a lower rating, but by less than 1 point.",
       "sources": [
         "os_psy_12_3",
         "wiki_forced_compliance_theory"
@@ -179,17 +184,17 @@
       "id": "ps.p.kitchen_scraps.q4",
       "topic": "attitudes",
       "subtopic": "Dissonance as discomfort",
-      "needs_passage": true,
-      "prompt": "Suppose that people in the group with a free choice and a small payment had been told that a new lamp in the kitchen makes most people feel tense. If dissonance explains the results, how would their rating of the tub most likely differ from 6.1?",
+      "needs_passage": false,
+      "prompt": "People freely agree, for almost no pay, to keep a smelly tub of scraps in the kitchen for a month. Some of them are told that a new kitchen lamp makes most people feel tense. According to dissonance theory, how would this group rate the tub, compared with the others?",
       "options": {
-        "a": "It would be lower, because they would lose their freedom to refuse",
-        "b": "It would be the same, because the lamp has nothing to do with the tub",
-        "c": "It would be lower, because they could blame their discomfort on the lamp",
-        "d": "It would be higher, because the lamp would add to their discomfort"
+        "a": "More kindly, because the lamp adds to the discomfort they feel",
+        "b": "Less kindly, because they no longer feel free to refuse the tub",
+        "c": "Less kindly, because they can blame their discomfort on the lamp",
+        "d": "The same, because the lamp has nothing to do with keeping the tub"
       },
       "key": "c",
       "hint": "In dissonance theory, what pushes a person to change an attitude?",
-      "explanation": "Dissonance is felt as discomfort, and that feeling drives the change in attitude. If people think that the discomfort comes from the lamp, they have less reason to remove it by seeing the tub more kindly, so the rating should stay nearer to the 4 that they first expected. It seems natural that an unrelated lamp would make no difference, but it matters because it changes how people explain the feeling.",
+      "explanation": "Agreeing to something unpleasant for no good reason causes discomfort, and that feeling drives people to see the tub more kindly. If they think that the discomfort comes from the lamp, they have less reason to remove it by changing their view of the tub. It seems natural that an unrelated lamp would make no difference, but it matters because it changes how people explain the feeling.",
       "sources": [
         "os_psy_12_3",
         "wiki_misattribution_of_arousal"
@@ -198,20 +203,20 @@
     {
       "id": "ps.p.kitchen_scraps.q5",
       "topic": "attitudes",
-      "subtopic": "Components of an attitude",
-      "needs_passage": false,
-      "prompt": "Which statement expresses the affective component of a person's attitude to composting?",
+      "subtopic": "What a correlation does not show",
+      "needs_passage": true,
+      "prompt": "From Table 1 alone, a reader concludes that tenants with a bin on every floor collected more scraps than tenants with a bin in the yard. Why is this conclusion not justified?",
       "options": {
-        "a": "“I carry my scraps down to the bin every night.”",
-        "b": "“Compost bins cost the city a lot of money.”",
-        "c": "“Compost improves the soil in city gardens.”",
-        "d": "“Seeing a compost bin makes me feel hopeful.”"
+        "a": "The tenants had chosen for themselves which of the two kinds of bin to have",
+        "b": "The tenants had answered the questions after the scraps had been weighed",
+        "c": "The table shows that the match was closer for tenants who had a bin in the yard",
+        "d": "The table shows how well attitudes matched weights, not how heavy the scraps were"
       },
       "key": "d",
-      "hint": "Sort the statements into feelings, beliefs and actions.",
-      "explanation": "The affective component is made up of feelings, such as hope. Statements about soil and cost are beliefs, and belong to the cognitive component, whether they are favorable or not. Carrying scraps to the bin is an action, which belongs to the behavioral component.",
+      "hint": "What does a correlation of 0.60 tell you about the average weight?",
+      "explanation": "A correlation describes how closely two measures go together, not how large either one is. With a bin on every floor, people who favored collecting scraps collected more than people who did not, but the average could have been high or low. The larger numbers in that column make the conclusion tempting. The bins were assigned by chance, and the questions came first.",
       "sources": [
-        "os_psy_12_3"
+        "os_psy_2_3"
       ]
     }
   ]

@@ -80,7 +80,7 @@
     },
     {
       "kind": "text",
-      "text": "The researchers then studied 40 nurses who worked at night for several weeks in a row and tried to sleep during the day. Their low point of temperature came at 5 a.m. on average. They left work at 7 a.m. and traveled home in daylight for about an hour. For two weeks, half of them, chosen by chance, wore very dark glasses on the way home, and the others wore clear ones. By the end, those with dark glasses slept for 6.5 hours per day and those with clear glasses for 5.0 hours. Both groups went to bed at the same time of day."
+      "text": "The researchers then studied 40 nurses who were starting several weeks of night work and had to sleep during the day. Their low point of temperature came at 5 a.m. on average. Chance decided which 20 of them worked under a bright lamp in the first half of each shift, and the other 20 worked in ordinary dim light. All of them wore very dark glasses on the way home. After two weeks, the low point came at 11 a.m. in the lamp group and at 6 a.m. in the other group. The lamp group slept for 6.5 hours per day, and the other group slept for 5.0 hours."
     }
   ],
   "questions": [
@@ -89,16 +89,16 @@
       "topic": "consciousness",
       "subtopic": "Timing light to shift the clock",
       "needs_passage": true,
-      "prompt": "A person whose low point of temperature comes at 5 a.m. wants to fall asleep earlier in the evening. At which time would an hour of bright light help most?",
+      "prompt": "A person whose low point of temperature comes at 5 a.m. wants to fall asleep earlier in the evening. At which of these times would an hour of bright light help most?",
       "options": {
         "a": "2 a.m.",
         "b": "8 a.m.",
-        "c": "8 p.m.",
-        "d": "11 p.m."
+        "c": "11 a.m.",
+        "d": "2 p.m."
       },
       "key": "b",
-      "hint": "Which way must the clock move? Turn each time into hours from 5 a.m.",
-      "explanation": "Falling asleep earlier requires the clock to move earlier, which is a positive shift. Light had that effect only after the low point, and most of all 3 hours after it. Three hours after 5 a.m. is 8 a.m. Light at 2 a.m. or 11 p.m., which is 3 or 6 hours before the low point, would move the clock later. Light at 8 p.m. is 9 hours before it and would have almost no effect.",
+      "hint": "Which way must the clock move? Turn each time into hours from the low point.",
+      "explanation": "Falling asleep earlier requires the clock to move earlier, which is a positive shift. In Figure 1, the largest positive shift, 1.6 hours, came from light 3 hours after the low point, which here is 8 a.m. Light at 11 a.m., 6 hours after it, gives only half as much, and light at 2 p.m., 9 hours after it, gives none. Light at 2 a.m., 3 hours before the low point, would move the clock later.",
       "sources": [
         "os_psy_4_1",
         "wiki_phase_response_curve"
@@ -127,18 +127,18 @@
     {
       "id": "ps.p.light_and_body_clock.q3",
       "topic": "consciousness",
-      "subtopic": "Shift work and sleep",
+      "subtopic": "Shift work and light",
       "needs_passage": true,
-      "prompt": "Based on Figure 1, how did the dark glasses most likely help the nurses sleep longer?",
+      "prompt": "Suppose that a nurse in the lamp group had an hour of bright sunlight, without dark glasses, at 8 a.m. What would it do to the body clock at the start of the two weeks, and what would it do at the end?",
       "options": {
-        "a": "They blocked light that would have moved the clock earlier",
-        "b": "They blocked light that would have moved the clock later",
-        "c": "They moved the clock earlier than daylight could have done",
-        "d": "They kept the clock from drifting when there was no light"
+        "a": "Move it earlier at the start, but later at the end",
+        "b": "Move it later both at the start and at the end",
+        "c": "Move it earlier both at the start and at the end",
+        "d": "Move it later at the start, but earlier at the end"
       },
       "key": "a",
-      "hint": "How many hours after the low point did the nurses travel, and which way should their clocks move?",
-      "explanation": "The trip lasted from about 7 to 8 a.m., which is 2 to 3 hours after the low point. Bright light then moves the clock earlier. People who sleep during the day need the opposite: a clock that runs later, so that the body's night falls after work. By blocking this light, the glasses removed something that worked against daytime sleep. They don't themselves push the clock earlier.",
+      "hint": "How many hours is 8 a.m. from the low point, first at the start and then at the end?",
+      "explanation": "At the start, the low point was at 5 a.m., so 8 a.m. was 3 hours after it, and light then moves the clock earlier. By the end, the low point had moved to 11 a.m., so 8 a.m. was 3 hours before it, and light then moves the clock later. The same light at the same hour can have opposite effects, because what counts is the time inside the body.",
       "sources": [
         "os_psy_4_1",
         "wiki_phase_response_curve"
@@ -149,16 +149,16 @@
       "topic": "consciousness",
       "subtopic": "Control groups in sleep research",
       "needs_passage": true,
-      "prompt": "What does the group with the dim lamp allow the researchers to rule out?",
+      "prompt": "Which explanation of the results in Figure 1 does the group with the dim lamp make unlikely?",
       "options": {
         "a": "That the clock responds to light only at certain times of day",
         "b": "That people differ in when their temperature is at its lowest",
-        "c": "That living in the rooms shifted the clock whatever the light",
-        "d": "That melatonin begins to rise later when the light is brighter"
+        "c": "That the stay in the rooms by itself caused the large shifts",
+        "d": "That brighter light makes melatonin begin to rise later"
       },
       "key": "c",
       "hint": "What did this group share with the others, and what was different?",
-      "explanation": "This group lived in the same rooms and sat in front of a lamp too, but got no bright light. Its clock hardly moved (−0.1 hours), so the larger shifts in the other groups can't be put down to the rooms, the routine or the days that passed. Whether the time of light matters is tested by comparing the six bright-light groups with one another.",
+      "explanation": "This group lived in the same rooms and sat in front of a lamp too, but got no bright light. Its clock moved by only −0.1 hours, so the rooms, the routine and the days that passed can't account for shifts of up to 2 hours. They may still have had a very small effect. Whether the time of light matters is tested by comparing the six bright-light groups with one another.",
       "sources": [
         "os_psy_2_3"
       ]

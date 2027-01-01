@@ -20,11 +20,6 @@
       "id": "wiki_sense_of_balance",
       "title": "Sense of balance, Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Sense_of_balance"
-    },
-    {
-      "id": "os_bio_36_4",
-      "title": "Hearing and Vestibular Sensation, Biology 2e",
-      "url": "https://openstax.org/books/biology-2e/pages/36-4-hearing-and-vestibular-sensation"
     }
   ],
   "blocks": [
@@ -134,16 +129,16 @@
       "topic": "other_senses",
       "subtopic": "Sources of balance",
       "needs_passage": true,
-      "prompt": "Which group had lost the function of the balance organs, and which result shows it best?",
+      "prompt": "Which group had lost the function of the balance organs, and which had reduced feeling in the feet and ankles?",
       "options": {
-        "a": "Group Z, because it swayed about equally on the foam and the floor",
-        "b": "Group Z, because it swayed much more when the eyes were closed",
-        "c": "Group Y, because it swayed more than both other groups on every setup",
-        "d": "Group Y, because it swayed far more only with both other sources impaired"
+        "a": "Group Z the balance organs, and group Y the feeling in the feet",
+        "b": "Group X the balance organs, and group Z the feeling in the feet",
+        "c": "Group Y the balance organs, and group X the feeling in the feet",
+        "d": "Group Y the balance organs, and group Z the feeling in the feet"
       },
       "key": "d",
-      "hint": "With closed eyes on foam, which source of information is left?",
-      "explanation": "On foam with the eyes closed, vision is gone and the signals from the feet are poor, so people must rely on the inner ear. Group Y managed the other setups but swayed at 6.0 cm/s there. It did not sway most on every setup: with closed eyes on the firm floor, group Z swayed more (2.7 and 1.5 cm/s). Group Z was steady when it could see and hardly affected by foam, which fits reduced feeling in the feet.",
+      "hint": "For each setup, list the sources of information that are left. Who does worst when only one is left?",
+      "explanation": "On foam with the eyes closed, vision is gone and signals from the feet are poor, so people must rely on the inner ear. Group Y swayed by far the most there (6.0 cm/s). With the eyes closed on the firm floor, the feet become important, and group Z did worst (2.7 cm/s). Foam also made little difference to group Z. Group X was the steadiest in all four setups, which fits people with no difficulty.",
       "sources": [
         "os_anat_14_1",
         "os_anat_16_5"
@@ -154,14 +149,14 @@
       "topic": "other_senses",
       "subtopic": "Position sense",
       "needs_passage": true,
-      "prompt": "What best explains why the foam made so little difference to group Z?",
+      "prompt": "Compared with the firm floor, how did the foam affect group Z, and what best explains it?",
       "options": {
-        "a": "Foam makes the balance organs respond more strongly to leaning",
-        "b": "Foam disturbs signals that group Z could already hardly use",
-        "c": "Vision made up for the foam in group Z in both of the foam setups",
-        "d": "Group Z could feel the foam better than it could feel the firm floor"
+        "a": "It changed little, because it disturbs signals that group Z could hardly use",
+        "b": "It raised sway a lot, because the inner ear of group Z could not make up for it",
+        "c": "It raised sway a lot, because group Z relied on its feet more than others did",
+        "d": "It changed little, because vision made up for it in both of the foam setups"
       },
-      "key": "b",
+      "key": "a",
       "hint": "Compare foam with firm floor for group Z, once with the eyes open and once with them closed.",
       "explanation": "Foam raised sway in group Z by only 0.2 cm/s with the eyes open and 0.1 cm/s with them closed. Foam works by making signals from the feet and ankles unreliable. If those signals are already weak, there is little left to lose. Vision can't be the reason, because the difference was just as small when the eyes were closed.",
       "sources": [
@@ -210,20 +205,19 @@
     {
       "id": "ps.p.standing_still.q5",
       "topic": "other_senses",
-      "subtopic": "Parts of the vestibular system",
-      "needs_passage": false,
-      "prompt": "A passenger sits with closed eyes, facing forward, as a train slows down on a straight track. Hair cells in which structure respond most directly to the change in speed?",
+      "subtopic": "Signals from the feet",
+      "needs_passage": true,
+      "prompt": "Which comparison best shows that group Y could use signals from its feet when it had no vision?",
       "options": {
-        "a": "The cochlea",
-        "b": "The utricle",
-        "c": "The basilar membrane",
-        "d": "The semicircular canals"
+        "a": "Group Y with open and with closed eyes, on firm floor",
+        "b": "Group Y on firm floor and on foam, with closed eyes",
+        "c": "Groups Y and Z on foam, with closed eyes",
+        "d": "Groups X and Y on firm floor, with open eyes"
       },
       "key": "b",
-      "hint": "Is the head turning, or moving in a straight line?",
-      "explanation": "Hair cells in the utricle signal changes of speed along a straight path, including slowing down, and so do those in the saccule. The semicircular canals also belong to the vestibular system, but they respond when the head rotates. The cochlea and the basilar membrane inside it serve hearing.",
+      "hint": "Take vision away in both setups. Then change only how useful the feet are.",
+      "explanation": "With the eyes closed, group Y swayed at 1.5 cm/s on the firm floor and 6.0 cm/s on foam. Vision was missing both times, and the only change was that foam made the signals from the feet unreliable. So those signals had been keeping the group steady. Opening and closing the eyes on one floor tests vision instead. Comparing two groups mixes in other differences between them.",
       "sources": [
-        "os_bio_36_4",
         "os_anat_14_1"
       ]
     }

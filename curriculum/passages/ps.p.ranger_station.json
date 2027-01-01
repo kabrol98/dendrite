@@ -44,7 +44,7 @@
     },
     {
       "kind": "text",
-      "text": "In the first week, the rangers completed a questionnaire with a scale for extroversion. During the season, they wore small recorders that switched on for half an hour at a time and measured only how many minutes each person spent talking. The rangers had agreed to this and could delete any recording. Two kinds of occasion were sampled. Evenings were free, and people could do as they liked. Fire drills followed a script that set out who spoke and when. Each ranger was recorded on 12 evenings and in 12 drills. Table 1 shows how closely the scores for extroversion matched the time spent talking. A correlation of 0 means no relationship, and 1 means a perfect one."
+      "text": "In the first week, the rangers completed a questionnaire with a scale for extroversion. During the season, they wore small recorders that switched on for half an hour at a time and measured only how many minutes each person spent talking. The rangers had agreed to this and could delete any recording. Two kinds of occasion were sampled. Evenings were free, and people could do as they liked. Fire drills followed a script that set out who spoke and when. Each ranger was recorded on 12 evenings and in 12 drills. Table 1 shows how closely the scores for extroversion matched the time spent talking. Here, 0 means no linear relationship, and 1 means a perfect positive one."
     },
     {
       "kind": "table",
@@ -87,16 +87,16 @@
       "topic": "personality",
       "subtopic": "Traits and single actions",
       "needs_passage": true,
-      "prompt": "What best explains why the correlation for free evenings was so much higher for the average of 12 occasions than for one?",
+      "prompt": "How did averaging over 12 free evenings change the match between scores and talking, and what best explains it?",
       "options": {
-        "a": "Rangers became more extroverted as they spent more evenings together",
-        "b": "Passing influences on single evenings tend to cancel out in an average",
-        "c": "Rangers who talked a lot on one evening talked very little on the next",
-        "d": "Strict rules on most evenings made rangers behave more like one another"
+        "a": "It was looser, because rangers behaved differently from one evening to the next",
+        "b": "It was closer, because passing influences on single evenings tend to cancel out",
+        "c": "It was about the same, because a script set out who spoke and when",
+        "d": "It was closer, because rangers grew more extroverted as the season went on"
       },
       "key": "b",
       "hint": "What else, apart from a trait, can affect how much someone talks on one evening?",
-      "explanation": "On any one evening, talking also depends on things such as tiredness, mood and who is around. Over 12 evenings, these ups and downs largely cancel, and a person's typical level shows more clearly. Most rangers' scores did not change during the season, and a general rise would not by itself make scores match behavior better. Evenings had no script: the rules applied to drills.",
+      "explanation": "In Table 1, the correlation rose from 0.25 for one evening to 0.60 for the average of 12. On any one evening, talking also depends on things such as tiredness, mood and who is around. Over many evenings, these ups and downs largely cancel, and a person's typical level shows more clearly. If everyone had grown more extroverted, that would not by itself make scores match behavior better. The script applied to drills, not to evenings.",
       "sources": [
         "os_psy_11_7",
         "wiki_person_e2_80_93situation_debate"
@@ -116,7 +116,7 @@
       },
       "key": "d",
       "hint": "Compare how widely the rangers differed on evenings and in drills.",
-      "explanation": "In drills, all averages fell between 4 and 6 minutes, compared with 2 to 21 minutes on evenings. A script that decides who speaks leaves almost no room for personality to show, so there is little for a score to predict, however many drills are averaged. Twelve occasions were enough on evenings, and the same scores predicted talking well there. A correlation near 0 doesn't mean that the pattern was reversed.",
+      "explanation": "Averages in drills fell between 4 and 6 minutes, compared with 2 to 21 minutes on evenings. The script set out who spoke and when, so the small differences that remained probably reflected assigned roles more than personality. Averaging cancels passing influences, but it can't remove the script. Twelve occasions were enough on evenings, and the same scores predicted talking well there. A correlation near 0 doesn't mean that the pattern was reversed.",
       "sources": [
         "os_psy_11_4",
         "wiki_situational_strength"
@@ -136,7 +136,7 @@
       },
       "key": "a",
       "hint": "In each finding, ask what came first: something about the person, or something about the place.",
-      "explanation": "High scorers chose the lounge three times as often as low scorers (9 and 3 evenings), and so placed themselves where people talk more. The other findings run from surroundings to person: partners were assigned by lot, the lounge increased talking in everyone, and the script set how long people spoke in drills. Reciprocal determinism expects influence in both directions, but the question asks for only one.",
+      "explanation": "High scorers chose the lounge three times as often as low scorers (9 and 3 evenings), which fits people picking surroundings that suit them. The link with cabin partners runs the other way, from surroundings to person, because partners were assigned by lot. The script in drills also limited people from outside. That everyone talked more in the lounge doesn't show, by itself, which way the influence ran, and it held whatever a person's score was.",
       "sources": [
         "os_psy_11_4"
       ]

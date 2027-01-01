@@ -25,11 +25,6 @@
       "id": "wiki_automaticity",
       "title": "Automaticity, Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Automaticity"
-    },
-    {
-      "id": "wiki_attention",
-      "title": "Attention, Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Attention"
     }
   ],
   "blocks": [
@@ -133,7 +128,7 @@
       "topic": "memory",
       "subtopic": "Parts of working memory",
       "needs_passage": true,
-      "prompt": "In the model of working memory with several parts, which part were tracking and the map task most likely competing for?",
+      "prompt": "In the model of working memory with several parts, competition for which part best explains why one of the two second tasks cost tracking more than the other?",
       "options": {
         "a": "The phonological loop",
         "b": "The episodic buffer",
@@ -141,7 +136,7 @@
         "d": "The visuospatial sketchpad"
       },
       "key": "d",
-      "hint": "What must a person hold in mind to compare two places on a chart?",
+      "hint": "What did the costlier task ask people to hold in mind, and how did people receive the words in both tasks?",
       "explanation": "Deciding which place lies farther north means consulting an inner picture of the chart, and tracking means following a position on a screen. Both use visual and spatial information, which the model assigns to the visuospatial sketchpad. The phonological loop is tempting because the place names were heard, but the nouns in the word task were heard too, and that task cost much less.",
       "sources": [
         "os_psy_8_1"
@@ -170,22 +165,20 @@
     {
       "id": "ps.p.harbor_display.q5",
       "topic": "attention",
-      "subtopic": "When a familiar task needs attention",
-      "needs_passage": false,
-      "prompt": "A person chats easily while rowing across a calm lake. In a narrow channel full of rocks, they fall silent in the middle of a sentence. What best explains the change?",
+      "subtopic": "Which task pays the cost",
+      "needs_passage": true,
+      "prompt": "When tracking was combined with a second task, how was the cost of doing both shared between them, compared with doing each alone?",
       "options": {
-        "a": "Rowing had become automatic, so it used up spare attention",
-        "b": "Talking shifted from controlled to automatic processing",
-        "c": "Rowing came to need more attention, leaving less for talking",
-        "d": "Talking no longer stood out, because of sensory adaptation"
+        "a": "It was shared about equally by the two tasks",
+        "b": "Nearly all of it fell on tracking",
+        "c": "Nearly all of it fell on the second task",
+        "d": "It fell on tracking for one second task and on answers for the other"
       },
-      "key": "c",
-      "hint": "What changed about the rowing when the boat entered the channel?",
-      "explanation": "Attention is limited. On a calm lake, practiced rowing needs little of it, so there is enough left for a conversation. Steering between rocks needs constant checking and correction, so less remains for talking. Automatic tasks free attention and don't use it up. Sensory adaptation is a weaker response to a constant stimulus, and it would not stop someone from speaking.",
+      "key": "b",
+      "hint": "Compare each score in Table 1 with the score for the same task done alone.",
+      "explanation": "Alone, people tracked the dot 80% of the time and answered the second tasks correctly 95% of the time. In combination, tracking fell by 3 to 23 points, but answers fell by only 1 to 3. So people seem to have protected the second task at the expense of tracking, with both second tasks. Someone who looked only at the answers would conclude, wrongly, that combining the tasks cost almost nothing.",
       "sources": [
-        "os_psy_13_4",
-        "os_psy_8_1",
-        "wiki_attention"
+        "os_psy_13_4"
       ]
     }
   ]
