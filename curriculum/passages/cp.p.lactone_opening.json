@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.lactone_opening",
+  "section": "CP",
+  "title": "Hydroxide and the opening of a lactone",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_12_3",
+      "title": "Chemistry 2e: 12.3 Rate Laws",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+    },
+    {
+      "id": "os_chem_12_4",
+      "title": "Chemistry 2e: 12.4 Integrated Rate Laws",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A lactone is an ester whose two ends are joined in a ring. A strained lactone was being considered as a dye that fades once it has done its job, since opening its ring destroys its color. In water the ring opens to give a hydroxy acid. Chemists measured how fast this happens, and how the speed depends on hydroxide."
+    },
+    {
+      "kind": "text",
+      "text": "All runs were done at 25 °C. Each began with 0.050 mM lactone in a solution containing between 2 and 10 mM NaOH. Enough NaCl was added to give every solution the same total ion concentration. The absorbance of the lactone was recorded until it no longer changed. In every run the absorbance fell exponentially with time, and the constant that describes this decay, called the observed rate constant, was taken from the fit. Figure 1 shows how it varied with the concentration of hydroxide."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Observed rate constant for loss of the lactone at 25 °C",
+      "style": "scatter",
+      "x": {
+        "label": "Hydroxide",
+        "unit": "mM",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Observed rate constant",
+        "unit": "10⁻³ s⁻¹",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Lactone",
+          "points": [
+            {
+              "x": 2,
+              "y": 2.0
+            },
+            {
+              "x": 4,
+              "y": 3.0
+            },
+            {
+              "x": 6,
+              "y": 4.0
+            },
+            {
+              "x": 8,
+              "y": 5.0
+            },
+            {
+              "x": 10,
+              "y": 6.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The points fall on a straight line. When the line is extended to zero hydroxide, it doesn't pass through the origin. The chemists took this to mean that the lactone is lost by two routes at once, and that only one of them involves hydroxide. Runs at other concentrations of NaCl gave the same values within the error of the measurement."
+    },
+    {
+      "kind": "text",
+      "text": "To look at the products, they let one solution react completely and examined it by mass spectrometry. The only product found had the mass of the lactone plus one molecule of water. Adding acid and removing the water regenerated some of the lactone, as expected for a hydroxy acid that can close its ring again."
+    },
+    {
+      "kind": "text",
+      "text": "The dye will be used in a cleaning liquid at a pH near 11. Before settling on it, the chemists plan to repeat the measurements at 5 °C and 40 °C, since bottles may be stored in cold or hot places."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.lactone_opening.q1",
+      "topic": "reaction_kinetics",
+      "subtopic": "Making a reaction behave as first order",
+      "needs_passage": false,
+      "prompt": "The reaction of a lactone with hydroxide is followed in several runs, each with 0.050 mM lactone and between 2 and 10 mM NaOH. Why is so little lactone used?",
+      "options": {
+        "a": "So that the lactone reacts more slowly and the rate constant for hydroxide is lowered",
+        "b": "So that hydroxide stays almost constant and the decay in each run is first order in lactone",
+        "c": "So that the reaction reaches equilibrium quickly and the lactone is only partly used",
+        "d": "So that hydroxide is used up first and the lactone that remains can be measured"
+      },
+      "key": "b",
+      "hint": "What fraction of the hydroxide could 0.050 mM lactone use up? What does that do to the rate law during one run?",
+      "explanation": "Even in 2 mM NaOH, 0.050 mM lactone can use up only 2.5% of the hydroxide. Its concentration is then nearly constant within a run, and the rate depends on the lactone alone. That gives a simple exponential decay and one observed rate constant for each run. Rate constants don't change with concentration.",
+      "sources": [
+        "os_chem_12_3"
+      ]
+    },
+    {
+      "id": "cp.p.lactone_opening.q2",
+      "topic": "reaction_kinetics",
+      "subtopic": "Rate laws with two routes",
+      "needs_passage": true,
+      "prompt": "Which rate law fits Figure 1, with concentrations in M and time in s?",
+      "options": {
+        "a": "Rate = (1.0 × 10⁻³ + 0.50[OH⁻])[lactone]",
+        "b": "Rate = 0.60[OH⁻][lactone]",
+        "c": "Rate = (2.0 × 10⁻³ + 0.40[OH⁻])[lactone]",
+        "d": "Rate = (2.0 × 10⁻³ + 0.50[OH⁻])[lactone]"
+      },
+      "key": "a",
+      "hint": "What are the slope and intercept of the line? Convert mM to M before finding the slope.",
+      "explanation": "The observed constant rises from 2.0 × 10⁻³ to 6.0 × 10⁻³ s⁻¹ as hydroxide goes from 2 to 10 mM. The slope is 4.0 × 10⁻³ s⁻¹ ÷ 8.0 × 10⁻³ M = 0.50 M⁻¹ s⁻¹. Extending the line back to zero gives 1.0 × 10⁻³ s⁻¹, the part that doesn't need hydroxide. The first point, 2.0 × 10⁻³, was measured at 2 mM and isn't the intercept. A value of 0.60 fits the last point only if the line passes through the origin.",
+      "sources": [
+        "os_chem_12_3"
+      ]
+    },
+    {
+      "id": "cp.p.lactone_opening.q3",
+      "topic": "reaction_kinetics",
+      "subtopic": "Half-life of a first-order reaction",
+      "needs_passage": true,
+      "prompt": "If only the route that doesn't involve hydroxide were operating, what would the half-life of the lactone be? (ln 2 ≈ 0.70)",
+      "options": {
+        "a": "120 s",
+        "b": "350 s",
+        "c": "700 s",
+        "d": "1,400 s"
+      },
+      "key": "c",
+      "hint": "Where on Figure 1 would you find the rate constant for this route alone?",
+      "explanation": "The line extended to zero hydroxide gives 1.0 × 10⁻³ s⁻¹ for this route. The half-life of a first-order process is 0.70 ÷ k, or 0.70 ÷ 0.0010 = 700 s. The value 350 s comes from the point at 2 mM, where the hydroxide route already supplies half of the rate. Taking 0.50 × 10⁻³ s⁻¹ as the intercept gives 1,400 s.",
+      "sources": [
+        "os_chem_12_4"
+      ]
+    },
+    {
+      "id": "cp.p.lactone_opening.q4",
+      "topic": "reaction_kinetics",
+      "subtopic": "Two reactions in competition",
+      "needs_passage": true,
+      "prompt": "At 25 °C and pH 11, where hydroxide is 1.0 mM, about what share of the lactone is opened by hydroxide itself?",
+      "options": {
+        "a": "One-fifth",
+        "b": "Nearly all",
+        "c": "One-half",
+        "d": "One-third"
+      },
+      "key": "d",
+      "hint": "Work out the observed rate constant at 1.0 mM from the line. How much of it is there without any hydroxide?",
+      "explanation": "The slope of Figure 1 is 0.50 × 10⁻³ s⁻¹ for each mM, so at 1.0 mM the hydroxide route adds 0.50 × 10⁻³ s⁻¹. The line extended to zero hydroxide gives 1.0 × 10⁻³ s⁻¹ for the other route. Hydroxide's share is 0.50 ÷ 1.50, or one-third. The two routes are equal only at 2 mM. Even in this basic solution, most of the loss doesn't need hydroxide.",
+      "sources": [
+        "os_chem_12_3"
+      ]
+    }
+  ]
+}

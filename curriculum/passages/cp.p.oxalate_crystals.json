@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.oxalate_crystals",
+  "section": "CP",
+  "title": "What controls how much calcium oxalate dissolves",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_15_1",
+      "title": "Chemistry 2e: 15.1 Precipitation and Dissolution",
+      "url": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution"
+    },
+    {
+      "id": "os_chem_15_3",
+      "title": "Chemistry 2e: 15.3 Coupled Equilibria",
+      "url": "https://openstax.org/books/chemistry-2e/pages/15-3-coupled-equilibria"
+    },
+    {
+      "id": "os_chem_11_3",
+      "title": "Chemistry 2e: 11.3 Solubility",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-3-solubility"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Many kidney stones consist largely of calcium oxalate, CaC₂O₄, a salt that is only slightly soluble in water. To compare conditions that might occur in urine, researchers stirred an excess of ground calcium oxalate crystals in several media at 37 °C. Every medium contained 0.10 M NaCl so that the ionic strength was about the same in all of them. After 24 hours, some solid remained in every flask. The suspensions were filtered, and the total calcium in the clear liquid was measured by a method that detects all dissolved calcium, whatever it is bound to. The results are in Table 1."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Total dissolved calcium after 24 hours with excess calcium oxalate",
+      "columns": [
+        "Medium",
+        "pH",
+        "Dissolved calcium (µM)"
+      ],
+      "rows": [
+        [
+          "NaCl only",
+          "7.0",
+          "100"
+        ],
+        [
+          "NaCl + 1.0 mM sodium oxalate",
+          "7.0",
+          "10"
+        ],
+        [
+          "NaCl + 2.0 mM sodium citrate",
+          "7.0",
+          "200"
+        ],
+        [
+          "NaCl, acidified with HCl",
+          "3.5",
+          "170"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Oxalate is the fully deprotonated form of oxalic acid. Under these conditions the pKa for loss of its second proton is about 3.8. Citrate is a small ion that carries a charge of −3 at pH 7. Chloride and sodium have no measurable effect on the free concentrations of calcium or oxalate."
+    },
+    {
+      "kind": "text",
+      "text": "The filtrate from the citrate medium was examined further with an electrode that responds only to free Ca²⁺, not to calcium held in a complex. It read 50 µM. In the filtrate from the medium with NaCl only, the same electrode read 100 µM."
+    },
+    {
+      "kind": "text",
+      "text": "The authors treated the product of the free ion concentrations, [Ca²⁺][C₂O₄²⁻], as constant in all of the saturated solutions, and called it the apparent solubility product. They noted two limits to the work. The first is that urine contains magnesium, phosphate and proteins that were not included. The second is that the experiment measures how much solid can dissolve, and not how quickly crystals form or grow. A person's urine may hold more calcium oxalate than these values allow without forming a stone during the hours it spends in the bladder."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.oxalate_crystals.q1",
+      "topic": "solubility",
+      "subtopic": "Finding Ksp from solubility",
+      "needs_passage": true,
+      "prompt": "What is the apparent solubility product of calcium oxalate in the medium with NaCl only?",
+      "options": {
+        "a": "1.0 × 10⁻¹⁰",
+        "b": "1.0 × 10⁻⁸",
+        "c": "2.0 × 10⁻⁸",
+        "d": "4.0 × 10⁻⁸"
+      },
+      "key": "b",
+      "hint": "How much oxalate dissolves along with each calcium ion? Convert to moles per liter first.",
+      "explanation": "Table 1 gives 100 µM, or 1.0 × 10⁻⁴ M, dissolved calcium. Each formula unit releases one Ca²⁺ and one C₂O₄²⁻, so both are 1.0 × 10⁻⁴ M. Their product is 1.0 × 10⁻⁸. Squaring the calcium value for the medium with added oxalate gives 1.0 × 10⁻¹⁰, and squaring the value for citrate gives 4.0 × 10⁻⁸. Neither works, because calcium and oxalate aren't both free and equal in those media.",
+      "sources": [
+        "os_chem_15_1"
+      ]
+    },
+    {
+      "id": "cp.p.oxalate_crystals.q2",
+      "topic": "solubility",
+      "subtopic": "Complex ions and solubility",
+      "needs_passage": true,
+      "prompt": "What share of the dissolved calcium in the citrate medium was free Ca²⁺, and how did the product [Ca²⁺][C₂O₄²⁻] compare with that in NaCl only?",
+      "options": {
+        "a": "25% was free, and the product was half as large",
+        "b": "50% was free, and the product was the same",
+        "c": "50% was free, and the product was twice as large",
+        "d": "25% was free, and the product was the same"
+      },
+      "key": "d",
+      "hint": "Compare the electrode reading with Table 1. How much oxalate dissolved along with all that calcium?",
+      "explanation": "Table 1 gives 200 µM dissolved calcium, and the electrode read 50 µM free, or 25%. The 50 µM is half of the 100 µM in NaCl only, not half of the calcium in this medium. Every calcium that dissolved brought one oxalate, so oxalate is 200 µM and the product is (5.0 × 10⁻⁵)(2.0 × 10⁻⁴) = 1.0 × 10⁻⁸, as in NaCl. Citrate lowers free Ca²⁺, which lets more solid dissolve.",
+      "sources": [
+        "os_chem_15_3"
+      ]
+    },
+    {
+      "id": "cp.p.oxalate_crystals.q3",
+      "topic": "solubility",
+      "subtopic": "pH and solubility",
+      "needs_passage": false,
+      "prompt": "Four solutions each hold an excess of a different solid. Nitric acid lowers the pH of each from 7 to 2. The solubility of which salt changes least?",
+      "options": {
+        "a": "AgBr",
+        "b": "CaF₂",
+        "c": "Ca₃(PO₄)₂",
+        "d": "Ag₂CO₃"
+      },
+      "key": "a",
+      "hint": "Added H⁺ matters only if it reacts with an ion of the salt. Which anion holds H⁺ most weakly?",
+      "explanation": "Lowering the pH dissolves more of a salt when H⁺ can take up its anion and pull the dissolving process forward. Fluoride, carbonate and phosphate are conjugate bases of weak acids, so they are protonated at pH 2. Bromide is the conjugate base of HBr, a strong acid, and stays as Br⁻. Silver bromide's solubility therefore barely changes.",
+      "sources": [
+        "os_chem_15_3"
+      ]
+    },
+    {
+      "id": "cp.p.oxalate_crystals.q4",
+      "topic": "solubility",
+      "subtopic": "What sets the concentration of a saturated solution",
+      "needs_passage": true,
+      "prompt": "The run with added sodium oxalate is repeated with twice the volume of the same medium and the same mass of crystals. Some solid again remains. What is the dissolved calcium concentration?",
+      "options": {
+        "a": "5 µM",
+        "b": "10 µM",
+        "c": "20 µM",
+        "d": "100 µM"
+      },
+      "key": "b",
+      "hint": "Is the solution still saturated? Which row of the table applies?",
+      "explanation": "Solid remains, so the solution is saturated and has the same calcium concentration as before, 10 µM in Table 1. More solid has dissolved in all, because there is more liquid. Halving to 5 µM would happen only if no solid were left to dissolve. The value 100 µM belongs to the medium without added oxalate.",
+      "sources": [
+        "os_chem_11_3"
+      ]
+    },
+    {
+      "id": "cp.p.oxalate_crystals.q5",
+      "topic": "solubility",
+      "subtopic": "pH and solubility",
+      "needs_passage": true,
+      "prompt": "What was the approximate concentration of fully deprotonated oxalate, C₂O₄²⁻, in the medium at pH 3.5?",
+      "options": {
+        "a": "60 µM",
+        "b": "100 µM",
+        "c": "110 µM",
+        "d": "170 µM"
+      },
+      "key": "a",
+      "hint": "The product of the free ions is the same in every saturated solution here. What does the calcium value then require?",
+      "explanation": "In this medium all the dissolved calcium, 170 µM, is free. The product in NaCl only is (1.0 × 10⁻⁴)² = 1.0 × 10⁻⁸, so C₂O₄²⁻ is 1.0 × 10⁻⁸ ÷ 1.7 × 10⁻⁴, or about 6 × 10⁻⁵ M. The total oxalate is 170 µM, but the other 110 µM carries a proton. That loss of C₂O₄²⁻ is what lets more solid dissolve.",
+      "sources": [
+        "os_chem_15_3"
+      ]
+    }
+  ]
+}
