@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.fuel_integration",
+  "category": "1D",
+  "topic": "fuel_integration",
+  "title": "What can a steady blood glucose level hide?",
+  "minutes": 8,
+  "goal": "Work out how glucose enters and leaves the blood, and predict how insulin, glucagon and fasting change each flow.",
+  "mix_up": "Thinking that a steady blood glucose level means little is happening. Glucose can pour in and out quickly while the level stays the same.",
+  "conventions": [
+    "Flows in people are in milligrams of glucose per minute (mg/min). The numbers are made up but realistic in size.",
+    "The only tissue counted as adding glucose between meals is the liver. The kidneys add some too, above all in a long fast, and this is left out."
+  ],
+  "sources": [
+    {
+      "id": "ap179",
+      "title": "Anatomy and Physiology 2e, 17.9 The Endocrine Pancreas",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas"
+    },
+    {
+      "id": "ap245",
+      "title": "Anatomy and Physiology 2e, 24.5 Metabolic States of the Body",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-5-metabolic-states-of-the-body"
+    },
+    {
+      "id": "b72",
+      "title": "Biology 2e, 7.2 Glycolysis",
+      "url": "https://openstax.org/books/biology-2e/pages/7-2-glycolysis"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.fuel_integration.claim.liver_supplies",
+      "text": "Between meals, the liver releases glucose, which the brain and other tissues take up.",
+      "sources": [
+        "ap245"
+      ]
+    },
+    {
+      "id": "lesson.fuel_integration.claim.insulin",
+      "text": "Insulin makes muscle and fat cells take up more glucose, and it makes the liver store glucose and make less.",
+      "sources": [
+        "ap179"
+      ]
+    },
+    {
+      "id": "lesson.fuel_integration.claim.glucagon",
+      "text": "Glucagon makes the liver break down glycogen and make new glucose, which raises blood glucose.",
+      "sources": [
+        "ap179"
+      ]
+    },
+    {
+      "id": "lesson.fuel_integration.claim.no_insulin_needed",
+      "text": "Red blood cells and the brain take up glucose without insulin.",
+      "sources": [
+        "ap179"
+      ]
+    },
+    {
+      "id": "lesson.fuel_integration.claim.red_cells",
+      "text": "Mature red blood cells have no mitochondria, so they depend on glycolysis.",
+      "sources": [
+        "b72"
+      ]
+    },
+    {
+      "id": "lesson.fuel_integration.claim.fast_timeline",
+      "text": "In a fast, the liver first uses its glycogen and then depends on making new glucose, and muscle switches to fatty acids.",
+      "sources": [
+        "ap245"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "A level isn’t a flow",
+      "teach": [
+        "Picture a sink with the tap on and the drain open. If water comes in as fast as it leaves, the level stays still, even if a lot of water is moving.",
+        "Blood glucose works in the same way. Between meals, the liver is the tap: it releases glucose. The brain, red blood cells, muscle and other tissues are the drain. The level changes only when the two flows don’t match."
+      ],
+      "claims": [
+        "lesson.fuel_integration.claim.liver_supplies"
+      ],
+      "question": {
+        "id": "lesson.fuel_integration.walk_to_the_shop",
+        "scenario": "Before breakfast, a person’s liver releases 150 mg of glucose a minute, and their tissues take up 150. They go for a walk. Muscle now takes up 80 mg a minute more, and all other uptake stays the same. Their blood glucose stays steady.",
+        "prompt": "What must the liver be doing during the walk?",
+        "options": {
+          "a": "Releasing 80 mg a minute, just enough for the extra need",
+          "b": "Releasing 150 mg a minute, since the level hasn’t changed",
+          "c": "Releasing 230 mg a minute, to match the new total uptake",
+          "d": "Releasing none, since muscle is using its own glycogen"
+        },
+        "key": "c",
+        "hint": "Find the total leaving the blood each minute. What keeps the level steady?",
+        "replies": {
+          "a": "Not quite. That covers only the extra. What about the tissues that were already taking up glucose?",
+          "b": "Not quite. If the tap hadn’t changed while the drain opened wider, what would happen to the level?",
+          "c": "Yes. Uptake is now 150 + 80 = 230. The level can stay the same only if the liver releases just as much.",
+          "d": "Not quite. Muscle does use its own glycogen. But here it also takes glucose from the blood. What replaces that?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Turn flows into a level",
+      "teach": [
+        "When the flows don’t match, the difference shows how fast the amount in the blood changes. Glucose also spreads into the fluid around cells, so count all of it together as one pool.",
+        "Two hormones from the pancreas set the flows. Insulin opens the drain in muscle and fat and turns the liver’s tap down. Glucagon turns the liver’s tap up."
+      ],
+      "worked_example": [
+        "A pool holds 15,000 mg. The liver adds 150 mg/min, and tissues take up 150.",
+        "Extra insulin changes this to 50 in and 250 out.",
+        "Net change: 50 − 250 = −200 mg/min.",
+        "After 15 minutes: 15,000 − 3,000 = 12,000 mg.",
+        "The level has fallen by 20%."
+      ],
+      "claims": [
+        "lesson.fuel_integration.claim.insulin",
+        "lesson.fuel_integration.claim.glucagon"
+      ],
+      "question": {
+        "id": "lesson.fuel_integration.the_tap_alone",
+        "scenario": "A pool holds 15,000 mg of glucose. The liver puts in 150 mg/min, and the tissues take out 150. A drug copies glucagon’s effect on the liver and doubles what it puts in. Uptake by tissues stays at 150 the whole time.",
+        "prompt": "How long does it take for the level to rise by 10%?",
+        "options": {
+          "a": "5 minutes",
+          "b": "10 minutes",
+          "c": "50 minutes",
+          "d": "100 minutes"
+        },
+        "key": "b",
+        "hint": "Work out 10% of the pool. Then find what comes in minus what goes out.",
+        "replies": {
+          "a": "Not quite. That uses 300 mg/min as the net change. But what are the tissues doing at the same time?",
+          "b": "Yes. A 10% rise is 1,500 mg. The net gain is 300 − 150 = 150 mg/min, and 1,500 ÷ 150 = 10 minutes.",
+          "c": "Not quite. That is the time to add 15,000 mg at 300 mg/min. How much glucose is a 10% rise?",
+          "d": "Not quite. The net gain is right. But in this time, the pool would double. How much does it need to gain?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Find which flow changed",
+      "teach": [
+        "If blood glucose falls, the level alone can’t tell you why. The tap may have been turned down, the drain may have opened wider, or both.",
+        "It also matters which tissues respond. Insulin raises uptake mostly in muscle and fat. Red blood cells and the brain take up glucose without needing insulin."
+      ],
+      "claims": [
+        "lesson.fuel_integration.claim.insulin",
+        "lesson.fuel_integration.claim.no_insulin_needed",
+        "lesson.fuel_integration.claim.liver_supplies"
+      ],
+      "question": {
+        "id": "lesson.fuel_integration.where_the_groups_part",
+        "scenario": "Normal mice and mutant mice get the same dose of insulin. The table shows their flows before and after it, in the same units.",
+        "table": {
+          "columns": [
+            "Mice",
+            "Liver release before",
+            "Liver release after",
+            "Total uptake before",
+            "Total uptake after"
+          ],
+          "rows": [
+            [
+              "Normal",
+              "20",
+              "5",
+              "20",
+              "45"
+            ],
+            [
+              "Mutant",
+              "20",
+              "5",
+              "20",
+              "23"
+            ]
+          ]
+        },
+        "prompt": "Which change in the mutant mice fits these data best?",
+        "options": {
+          "a": "Their muscle responds poorly to insulin",
+          "b": "Their liver responds poorly to insulin",
+          "c": "Their red blood cells respond poorly to insulin",
+          "d": "Their pancreas releases too little glucagon"
+        },
+        "key": "a",
+        "hint": "Compare the two groups one column at a time. Where do they part?",
+        "replies": {
+          "a": "Yes. Insulin turned down the liver’s release in both groups, so the liver still responds. What is missing is the big rise in uptake, which mostly happens in muscle.",
+          "b": "Not quite. Compare the liver columns for the two groups. Do they differ?",
+          "c": "Not quite. Red blood cells take up glucose without insulin. Could they cause this difference?",
+          "d": "Not quite. What would glucagon change, the liver’s release or the tissues’ uptake? Which of these differs here?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "A fast changes both flows",
+      "teach": [
+        "After a meal is absorbed, insulin falls and glucagon rises. At first, the liver gets much of the glucose it releases from its stored glycogen. That store runs low as the fast goes on, and the liver then relies on making new glucose.",
+        "The drain narrows too. With little insulin, muscle takes up less glucose and burns fatty acids instead. Red blood cells can’t switch, because burning fat takes mitochondria, and they have none."
+      ],
+      "claims": [
+        "lesson.fuel_integration.claim.fast_timeline",
+        "lesson.fuel_integration.claim.red_cells",
+        "lesson.fuel_integration.claim.insulin",
+        "lesson.fuel_integration.claim.no_insulin_needed"
+      ],
+      "question": {
+        "id": "lesson.fuel_integration.half_the_tap",
+        "scenario": "A healthy volunteer fasts under medical care. From hour 12 to hour 48, the liver’s release of glucose falls by about a third. Yet blood glucose falls only a little and then holds steady.",
+        "prompt": "What best explains the steady level?",
+        "options": {
+          "a": "The liver’s glycogen lasts for the whole 48 hours",
+          "b": "Insulin rises and holds glucose in the blood",
+          "c": "Fatty acids are turned into glucose in the muscle",
+          "d": "Tissues take up less glucose, as muscle burns more fat"
+        },
+        "key": "d",
+        "hint": "The level is steady and one flow is smaller. What must be true of the other flow?",
+        "replies": {
+          "a": "Not quite. Even if it did, the liver is releasing less. What else must change for the level to hold?",
+          "b": "Not quite. What happens to insulin when no food comes in? And would more of it keep glucose in the blood?",
+          "c": "Not quite. Muscle uses fatty acids as a fuel. How does burning them change the amount of glucose it takes up?",
+          "d": "Yes. The tap and the drain have both narrowed. Once uptake is as low as release, the level holds, though less glucose is moving."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A steady level means that glucose enters and leaves the blood at the same rate.",
+    "Insulin raises uptake by muscle and fat and lowers release by the liver. Glucagon raises the liver’s release.",
+    "In a fast, the liver moves from glycogen to new glucose, and muscle moves to fatty acids.",
+    "Red blood cells always need glucose, because they have no mitochondria."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.fuel_integration.claim.fast_timeline",
+        "lesson.fuel_integration.claim.red_cells",
+        "lesson.fuel_integration.claim.no_insulin_needed"
+      ],
+      "question": {
+        "id": "lesson.fuel_integration.share_of_the_red_cells",
+        "scenario": "At hour 12 of a fast, a person’s tissues take up 150 mg of glucose a minute. Red blood cells take 25 of that, or 17%. By hour 48, the total has fallen to 100 mg a minute. The red blood cells need as much ATP as before.",
+        "prompt": "What happens to the red blood cells’ share of the total uptake?",
+        "options": {
+          "a": "It stays at 17%, because all tissues cut back equally",
+          "b": "It falls to 0%, because they burn fatty acids instead",
+          "c": "It falls to 13%, because low insulin halves their uptake",
+          "d": "It rises to 25%, because they still take up just as much"
+        },
+        "key": "d",
+        "hint": "Can red blood cells change fuel? Then compare their uptake with each total.",
+        "replies": {
+          "a": "Not quite. Muscle can cut back because it has another fuel. Is that true of every tissue?",
+          "b": "Not quite. Where in a cell are fatty acids burned? Do red blood cells have that part?",
+          "c": "Not quite. Low insulin does cut uptake in muscle and fat. Do red blood cells need insulin to take up glucose?",
+          "d": "Yes. Red blood cells have no mitochondria, so they still take up 25 mg/min. The total has dropped to 100, and 25 ÷ 100 = 25%."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.fuel_integration.claim.insulin",
+        "lesson.fuel_integration.claim.glucagon",
+        "lesson.fuel_integration.claim.no_insulin_needed"
+      ],
+      "question": {
+        "id": "lesson.fuel_integration.same_level_two_ways",
+        "scenario": "Two mice have the same steady blood glucose. In mouse P, 20 units a minute go in and 20 go out. In mouse Q, 45 go in and 45 go out. All of it comes from the liver or from a sugar drip into a vein.",
+        "prompt": "Which setup fits mouse Q?",
+        "options": {
+          "a": "A high dose of insulin, with no sugar drip",
+          "b": "A high dose of glucagon, with insulin blocked",
+          "c": "A high dose of insulin, with a sugar drip to match",
+          "d": "No added hormones, and a longer time without food"
+        },
+        "key": "c",
+        "hint": "Both flows are large. What opens the drain, and what could keep up with it?",
+        "replies": {
+          "a": "Not quite. Insulin opens the drain. But what does it do to the liver’s release? Then where would 45 units come from?",
+          "b": "Not quite. Glucagon could turn up the tap. But without insulin, would muscle and fat take up so much more at the same glucose level?",
+          "c": "Yes. Insulin raises uptake and turns down the liver. The drip makes up the difference, so the level holds while much more glucose moves through the blood.",
+          "d": "Not quite. As a fast goes on, do the flows get larger or smaller?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1d.insulin_actions",
+    "1d.glucagon_actions",
+    "1d.islet_cell_types",
+    "1d.insulin_dependent_transporter",
+    "1d.red_cell_fuel",
+    "1d.brain_fuel"
+  ]
+}

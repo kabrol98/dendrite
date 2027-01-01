@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.evolution",
+  "category": "1C",
+  "topic": "evolution",
+  "title": "Did they change because they needed to?",
+  "minutes": 10,
+  "goal": "Explain how a population changes over generations, without saying that any individual adapted because it had to.",
+  "mix_up": "Thinking that a hard environment makes individuals develop the trait they need, instead of sorting differences that were already there.",
+  "conventions": [
+    "“Selection” here means natural selection, which works on differences that can be inherited."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_18_1",
+      "title": "Biology 2e, 18.1 Understanding Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/18-1-understanding-evolution"
+    },
+    {
+      "id": "os_bio_19_2",
+      "title": "Biology 2e, 19.2 Population Genetics",
+      "url": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics"
+    },
+    {
+      "id": "os_bio_19_3",
+      "title": "Biology 2e, 19.3 Adaptive Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.evolution.claim.already_there",
+      "text": "Selection works on inherited differences that already exist, including new mutations that happen to help. A difference doesn’t arise because it is needed.",
+      "sources": [
+        "os_bio_18_1"
+      ]
+    },
+    {
+      "id": "lesson.evolution.claim.populations",
+      "text": "Evolution changes a population over generations. Individuals keep the alleles they were born with.",
+      "sources": [
+        "os_bio_18_1"
+      ]
+    },
+    {
+      "id": "lesson.evolution.claim.mutation",
+      "text": "Mutation is the source of new alleles. Its effect can be harmful, helpful or neither.",
+      "sources": [
+        "os_bio_18_1"
+      ]
+    },
+    {
+      "id": "lesson.evolution.claim.selection",
+      "text": "Individuals whose inherited traits help them survive and breed leave more offspring, so those traits become more common.",
+      "sources": [
+        "os_bio_18_1"
+      ]
+    },
+    {
+      "id": "lesson.evolution.claim.needs_variation",
+      "text": "Selection needs inherited differences among individuals. Without them, it can’t change the next generation.",
+      "sources": [
+        "os_bio_18_1"
+      ]
+    },
+    {
+      "id": "lesson.evolution.claim.acquired",
+      "text": "Changes that an individual gains during its life are mostly not inherited.",
+      "sources": [
+        "os_bio_19_2"
+      ]
+    },
+    {
+      "id": "lesson.evolution.claim.depends",
+      "text": "Whether a trait helps depends on the environment at the time.",
+      "sources": [
+        "os_bio_18_1"
+      ]
+    },
+    {
+      "id": "lesson.evolution.claim.no_goal",
+      "text": "Evolution isn’t aimed at a goal, and species don’t become “better” in general.",
+      "sources": [
+        "os_bio_18_1"
+      ]
+    },
+    {
+      "id": "lesson.evolution.claim.drift",
+      "text": "Allele frequencies can also change by chance. This is genetic drift, and small populations feel it most.",
+      "sources": [
+        "os_bio_19_2"
+      ]
+    },
+    {
+      "id": "lesson.evolution.claim.directional",
+      "text": "When the environment changes, selection can favor one end of the range of a trait and shift the population that way.",
+      "sources": [
+        "os_bio_19_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The differences come first",
+      "teach": [
+        "Individuals in a population differ, and some differences are inherited. New ones come from mutations, which are changes in DNA. A mutation happens whether or not it would be useful.",
+        "When the environment changes, some individuals happen to have a trait that helps. They survive and have more young, and the young inherit the trait. So the population changes over generations. No individual got new alleles because it needed them."
+      ],
+      "claims": [
+        "lesson.evolution.claim.already_there",
+        "lesson.evolution.claim.populations",
+        "lesson.evolution.claim.mutation",
+        "lesson.evolution.claim.acquired"
+      ],
+      "question": {
+        "id": "lesson.evolution.share_by_evening",
+        "scenario": "In a freshwater pond, 2% of the water fleas can live in salt, an inherited trait. One morning, a flood of sea water turns the pond salty. By evening, 95% of the living fleas have the trait. No young hatch that day, and no fleas move in or out.",
+        "prompt": "What made the share of tolerant fleas rise so much?",
+        "options": {
+          "a": "Most of the fleas changed during the day so that they could live in salt",
+          "b": "The tolerant fleas passed their alleles on to the other fleas",
+          "c": "The salt killed far more of the other fleas, and no flea had to change",
+          "d": "The tolerant fleas had many young while the water was salty"
+        },
+        "key": "c",
+        "hint": "A group’s share can rise in more than one way. Which ways does the scenario rule out?",
+        "replies": {
+          "a": "Not quite. For that, most of the living fleas would have to be ones that couldn’t live in salt at dawn. What happens to such a flea in salty water?",
+          "b": "Not quite. Parents pass alleles to their young. Can one grown flea give them to another? And what does the scenario say about young?",
+          "c": "Yes. A share can rise because the rest of the group shrinks. Fleas without the trait were 98% of the pond at dawn, but only 5% of the living fleas by evening. The salt didn’t create the trait. It removed most of the fleas without it.",
+          "d": "Not quite. That does matter over a longer time. Check what the scenario says about young on this day."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Testing which came first",
+      "teach": [
+        "“It was already there” is a claim you can test. If salt causes the tolerance, then only animals that have met salt should have it. If the tolerance came first, relatives that have never met salt should have it too."
+      ],
+      "claims": [
+        "lesson.evolution.claim.already_there",
+        "lesson.evolution.claim.needs_variation"
+      ],
+      "question": {
+        "id": "lesson.evolution.split_families",
+        "scenario": "Flea families that have only ever lived in fresh water are each split in two. One half is tested in salt water, too briefly to adjust to it. The other half stays in fresh water, and only its young ever take the same test.",
+        "table": {
+          "columns": [
+            "Family",
+            "First half: survived in salt",
+            "Second half: young that survived in salt"
+          ],
+          "rows": [
+            [
+              "1",
+              "2%",
+              "3%"
+            ],
+            [
+              "2",
+              "64%",
+              "61%"
+            ],
+            [
+              "3",
+              "4%",
+              "2%"
+            ]
+          ]
+        },
+        "prompt": "What do these results show about the salt tolerance?",
+        "options": {
+          "a": "It ran in family 2 before any of them met salt",
+          "b": "It was caused by salt, because the first halves were in it",
+          "c": "It was learned by family 2 and then taught to the young",
+          "d": "It can’t be inherited, because most families don’t have it"
+        },
+        "key": "a",
+        "hint": "Look at the last column. Had the parents of those young ever been in salt?",
+        "replies": {
+          "a": "Yes. The second half of family 2 never touched salt, yet their young do as well as the first half did. So the family already had the trait and passed it on.",
+          "b": "Not quite. All three first halves were put in salt. If salt caused the trait, which families should have it?",
+          "c": "Not quite. The parents in the second half never met salt, so they had nothing to learn from. What else can parents give their young?",
+          "d": "Not quite. A trait can be inherited and still be rare. Compare parents’ relatives and young within one family."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "How fast can a population change?",
+      "teach": [
+        "Selection is a matter of counting. Work out how many of each kind survive, and then the share of each kind among the survivors. The total falls, but the share of the useful trait rises.",
+        "If the trait is inherited and both kinds then breed equally well, the trait should be much more common in the next generation too."
+      ],
+      "worked_example": [
+        "A field has 1,000 beetles. 10% can digest a new crop’s toxin, and 90% can’t.",
+        "Of the 100 that can, 80% survive: 80 beetles.",
+        "Of the 900 that can’t, 10% survive: 90 beetles.",
+        "That leaves 170 beetles, and 80 ÷ 170 = 47% can digest it.",
+        "The share went from 10% to 47%, and no beetle changed."
+      ],
+      "claims": [
+        "lesson.evolution.claim.selection",
+        "lesson.evolution.claim.populations"
+      ],
+      "question": {
+        "id": "lesson.evolution.frost_on_seedlings",
+        "prompt": "A hillside has 500 seedlings. 20% have a waxy leaf, an inherited trait. In a hard frost, 60% of the waxy ones survive, and 15% of the others do. What share of the survivors are waxy?",
+        "options": {
+          "a": "12%",
+          "b": "20%",
+          "c": "50%",
+          "d": "60%"
+        },
+        "key": "c",
+        "hint": "Work out how many of each kind are left alive. Then compare the waxy ones with that total.",
+        "replies": {
+          "a": "Not quite. This is the waxy survivors as a share of all 500 seedlings, 60 ÷ 500. How many seedlings are still alive?",
+          "b": "Not quite. That was the share before the frost. Did the two kinds survive equally well?",
+          "c": "Yes. 100 are waxy and 60 of them survive. Of the other 400, 60 survive too. So 60 of 120 are waxy. One frost took the trait from one in five to one in two.",
+          "d": "Not quite. This is the share of waxy seedlings that lived. The question asks what share of the living seedlings are waxy."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Useful here, costly there",
+      "teach": [
+        "A trait isn’t good or bad in itself. It helps or harms in a particular place and time. If the environment changes back, selection can change direction.",
+        "So evolution has no goal and doesn’t aim at “better” animals. At each step, it is only a matter of who leaves more young under the conditions of the moment."
+      ],
+      "claims": [
+        "lesson.evolution.claim.depends",
+        "lesson.evolution.claim.no_goal",
+        "lesson.evolution.claim.selection"
+      ],
+      "question": {
+        "id": "lesson.evolution.fresh_water_again",
+        "scenario": "Years later, the pond turns fresh again. Nearly all of its water fleas are now salt-tolerant. In fresh water, tolerant fleas grow more slowly and have fewer young than the few that aren’t tolerant.",
+        "prompt": "What should happen to salt tolerance over many generations in fresh water?",
+        "options": {
+          "a": "It stays as common, because a trait that has evolved is kept",
+          "b": "It gets rarer, because fleas without it have more young",
+          "c": "It gets rarer, because the fleas stop using it and lose it",
+          "d": "It gets more common, because evolution adds useful traits"
+        },
+        "key": "b",
+        "hint": "Compare how many young each kind has in fresh water.",
+        "replies": {
+          "a": "Not quite. A trait isn’t locked in. It has to be passed on in every generation. Who has more young now?",
+          "b": "Yes. Tolerance still works, but salt is no longer there, and its cost is. Fleas without it leave more young, so their share grows. The same trait went up in salt and goes down in fresh water.",
+          "c": "Not quite. A flea that doesn’t use a trait still has its alleles and passes them on. Which fleas leave more young now?",
+          "d": "Not quite. Useful depends on where you live. Does tolerance help in fresh water, or does it cost something?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Selection or luck?",
+      "teach": [
+        "Not every change is selection. By luck, some individuals leave more young than others, whatever their traits. This is genetic drift, and it is strongest in small populations.",
+        "One population can’t always tell you which it was. Several give better clues. Luck can push each population either way. Selection in similar places tends to push them the same way."
+      ],
+      "claims": [
+        "lesson.evolution.claim.drift",
+        "lesson.evolution.claim.directional"
+      ],
+      "question": {
+        "id": "lesson.evolution.four_lakes",
+        "scenario": "The same kind of hunting fish gets into four small, separate lakes. Twenty generations later, researchers check two inherited traits of the minnows there.",
+        "table": {
+          "columns": [
+            "Lake",
+            "Minnows with long spines",
+            "Minnows with a red tail"
+          ],
+          "rows": [
+            [
+              "Before, all four",
+              "20%",
+              "50%"
+            ],
+            [
+              "North",
+              "71%",
+              "38%"
+            ],
+            [
+              "South",
+              "66%",
+              "63%"
+            ],
+            [
+              "East",
+              "74%",
+              "55%"
+            ],
+            [
+              "West",
+              "69%",
+              "41%"
+            ]
+          ]
+        },
+        "prompt": "Which trait most likely changed because of the hunting fish?",
+        "options": {
+          "a": "Both, because both are different from what they were before",
+          "b": "Red tails, because the lakes now differ from each other",
+          "c": "Neither, because minnows can’t change once they have hatched",
+          "d": "Long spines, because they rose by a similar amount everywhere"
+        },
+        "key": "d",
+        "hint": "For each trait, did the four lakes move in the same direction?",
+        "replies": {
+          "a": "Not quite. Any small population changes a little by luck. Compare the direction of change from lake to lake.",
+          "b": "Not quite. If the same hunter favored one tail color, what would you expect in all four lakes?",
+          "c": "Not quite. One minnow can’t change the alleles it was born with. But twenty generations have passed. What can change in a population over that time?",
+          "d": "Yes. Four separate lakes moved the same way, which luck alone would rarely do. Red tails went up in two lakes and down in two, as you would expect from drift."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Inherited differences come first, and new mutations add more. Need doesn’t create them. The environment then affects who survives and breeds.",
+    "Individuals don’t evolve. The share of a trait in the population changes over generations.",
+    "A trait that helps in one place can cost something in another, so selection can change direction.",
+    "Chance changes populations as well, especially small ones. If many populations change the same way, suspect selection."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.evolution.claim.needs_variation",
+        "lesson.evolution.claim.already_there",
+        "lesson.evolution.claim.mutation"
+      ],
+      "question": {
+        "id": "lesson.evolution.identical_strawberries",
+        "scenario": "A grower raises 5,000 strawberry plants from the runners of one plant, so they are genetically almost identical. A new fungus arrives. It kills this kind of plant, and none of the 5,000 happens to have a mutation that protects it.",
+        "prompt": "What can natural selection do for these plants in this outbreak?",
+        "options": {
+          "a": "Make some plants resistant before the fungus reaches them",
+          "b": "Nothing, because there are no inherited differences to act on",
+          "c": "Save the largest plants, and pass their size on to the rest",
+          "d": "Spread resistance slowly, since 5,000 plants is a lot"
+        },
+        "key": "b",
+        "hint": "What does selection need in order to work? Check whether these plants have it.",
+        "replies": {
+          "a": "Not quite. Selection doesn’t make anything new. It acts on differences between plants. Are there any that matter here?",
+          "b": "Yes. Selection needs some plants to do better than others for inherited reasons. Here all are equally likely to die. That is why fields of identical plants can be risky.",
+          "c": "Not quite. Size may vary with light and water. But plants can’t pass it to other plants, and the scenario says that none of them is protected.",
+          "d": "Not quite. A large number helps if the plants differ. How different are plants that all came from the same one?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.evolution.claim.selection",
+        "lesson.evolution.claim.directional",
+        "lesson.evolution.claim.populations",
+        "lesson.evolution.claim.needs_variation",
+        "lesson.evolution.claim.acquired"
+      ],
+      "question": {
+        "id": "lesson.evolution.below_the_rail",
+        "scenario": "For 40 years, a nursery cuts off every flower that rises above a low rail, before it can make seed. Each year it sows the seed that is left. Then seed from year 1 and seed from year 40 are grown side by side for two generations, with no cutting. The year-40 plants still have shorter stalks.",
+        "prompt": "What best explains the shorter stalks?",
+        "options": {
+          "a": "Plants with alleles for short stalks kept their flowers and left more seed",
+          "b": "Plants that were cut learned to stay short and taught this to their young",
+          "c": "Plants under the rail got less light, and the shade kept each of them short",
+          "d": "Plants were weakened by the cutting, and the damage was passed on in seed"
+        },
+        "key": "a",
+        "hint": "What does growing both kinds side by side rule out? Then ask which plants could make seed.",
+        "replies": {
+          "a": "Yes. Flowers below the rail weren’t cut, so those plants made most of the seed. The difference lasts without any cutting, which points to inherited alleles.",
+          "b": "Not quite. A plant can’t teach its young. And how would a cut stem change what is in the seed?",
+          "c": "Not quite. Shade can change how a plant grows. But if shade alone did this, why would the difference last when both groups grow side by side?",
+          "d": "Not quite. Injuries like that generally aren’t inherited. Which plants got to make seed, and which didn’t?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1c.fitness_meaning",
+    "1c.three_selection_types",
+    "1c.allele_movement",
+    "1c.speciation_by_separation",
+    "1c.molecular_clock_idea"
+  ]
+}

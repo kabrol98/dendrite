@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.oxidative_phosphorylation",
+  "category": "1D",
+  "topic": "oxidative_phosphorylation",
+  "title": "What links electrons to ATP?",
+  "minutes": 8,
+  "goal": "Keep a count of protons pumped, used and leaked, and use it to explain why oxygen use and ATP don’t always change together.",
+  "mix_up": "Thinking that electrons themselves power ATP synthase. Electrons only run the proton pumps. ATP synthase runs on the protons that flow back.",
+  "conventions": [
+    "This lesson uses 10 protons pumped for each NADH, 6 for each FADH₂, and 4 used for each ATP. These are rounded values, and real ones differ between cells.",
+    "The 4 protons for each ATP include the cost of moving ATP, ADP and phosphate across the membrane."
+  ],
+  "sources": [
+    {
+      "id": "b74",
+      "title": "Biology 2e, 7.4 Oxidative Phosphorylation",
+      "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"
+    },
+    {
+      "id": "b77",
+      "title": "Biology 2e, 7.7 Regulation of Cellular Respiration",
+      "url": "https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration"
+    },
+    {
+      "id": "wp",
+      "title": "Oxidative phosphorylation, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oxidative_phosphorylation"
+    },
+    {
+      "id": "wr",
+      "title": "Cellular respiration, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cellular_respiration"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.oxidative_phosphorylation.claim.chain_pumps",
+      "text": "Electrons pass along the chain to oxygen, and the energy they release pumps protons out of the matrix.",
+      "sources": [
+        "b74"
+      ]
+    },
+    {
+      "id": "lesson.oxidative_phosphorylation.claim.synthase_runs_on_protons",
+      "text": "ATP synthase is turned by protons flowing back into the matrix down their gradient.",
+      "sources": [
+        "b74"
+      ]
+    },
+    {
+      "id": "lesson.oxidative_phosphorylation.claim.complex_one",
+      "text": "Complex I pumps four protons for each NADH. Electrons from FADH₂ skip it.",
+      "sources": [
+        "b74"
+      ]
+    },
+    {
+      "id": "lesson.oxidative_phosphorylation.claim.stall",
+      "text": "If protons can’t flow back by any route, the gradient becomes too strong to pump against, and electron flow stalls.",
+      "sources": [
+        "wp",
+        "b77"
+      ]
+    },
+    {
+      "id": "lesson.oxidative_phosphorylation.claim.leak",
+      "text": "Protons that leak across the inner membrane make no ATP. Even a normal membrane is slightly leaky.",
+      "sources": [
+        "wr",
+        "b74"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two machines and one link",
+      "teach": [
+        "The inner membrane of a mitochondrion holds two machines. The electron transport chain passes electrons to oxygen, which picks up H⁺ and becomes water. The energy pumps protons (H⁺) out of the matrix, the space inside. ATP synthase lets protons back in and uses their flow to make ATP.",
+        "No electrons pass from the chain to ATP synthase. The only link between the two is the proton gradient, like water behind a dam. One machine fills the lake, and the other runs on what flows out."
+      ],
+      "diagram_wanted": "The inner membrane, with the matrix on one side and the intermembrane space on the other. Show the electron transport chain and ATP synthase as two separate shapes with labels. No arrows for electrons or protons.",
+      "claims": [
+        "lesson.oxidative_phosphorylation.claim.chain_pumps",
+        "lesson.oxidative_phosphorylation.claim.synthase_runs_on_protons"
+      ],
+      "question": {
+        "id": "lesson.oxidative_phosphorylation.follow_the_electrons",
+        "prompt": "A mitochondrion passes 1,000 electrons from NADH down its chain and makes ATP. How many of those electrons pass through ATP synthase, and where do they end up?",
+        "options": {
+          "a": "None of them, and they end up in water",
+          "b": "All of them, and they end up in ATP",
+          "c": "All of them, and they end up in water",
+          "d": "None of them, and they end up in ATP"
+        },
+        "key": "a",
+        "hint": "Which machine handles electrons, and which one handles protons?",
+        "replies": {
+          "a": "Yes. The electrons stay in the chain until oxygen takes them. The oxygen then picks up H⁺ and becomes water. Only protons pass through ATP synthase.",
+          "b": "Not quite. ATP synthase adds a phosphate to ADP. Does that step need electrons? What takes them at the end of the chain?",
+          "c": "Not quite. What is it that flows through ATP synthase?",
+          "d": "Not quite. ATP synthase adds a phosphate to ADP. Does that step need electrons? What is waiting at the end of the chain?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Keep a proton budget",
+      "teach": [
+        "In this lesson, each NADH pumps 10 protons and each ATP uses 4. Electrons from FADH₂ enter after the first pump, so they pump only 6.",
+        "Membranes also leak a little. A leaked proton goes back to the matrix without passing through ATP synthase, so it makes no ATP. When the gradient is steady, protons pumped = protons used for ATP + protons leaked."
+      ],
+      "worked_example": [
+        "20 NADH are used, and 40 protons leak back. How many ATP are made?",
+        "Pumped: 20 × 10 = 200.",
+        "Left for ATP synthase: 200 − 40 = 160.",
+        "ATP: 160 ÷ 4 = 40.",
+        "Without the leak, it would be 200 ÷ 4 = 50."
+      ],
+      "claims": [
+        "lesson.oxidative_phosphorylation.claim.complex_one",
+        "lesson.oxidative_phosphorylation.claim.leak",
+        "lesson.oxidative_phosphorylation.claim.synthase_runs_on_protons"
+      ],
+      "question": {
+        "id": "lesson.oxidative_phosphorylation.find_the_leak",
+        "scenario": "A mitochondrion uses electrons from 30 FADH₂ and no NADH. Its gradient stays steady, and it makes 27 ATP.",
+        "prompt": "What share of the pumped protons leaked back?",
+        "options": {
+          "a": "15%",
+          "b": "40%",
+          "c": "60%",
+          "d": "64%"
+        },
+        "key": "b",
+        "hint": "Find the protons pumped first, and then the protons used to make 27 ATP.",
+        "replies": {
+          "a": "Not quite. That divides 27 ATP by 180 protons. How many protons does each ATP use?",
+          "b": "Yes. Pumped: 30 × 6 = 180. Used for ATP: 27 × 4 = 108. So 72 protons leaked, and 72 ÷ 180 = 40%.",
+          "c": "Not quite. You divided one count of protons by the total pumped. Which count was it, and which one does the question ask for?",
+          "d": "Not quite. That is the answer for 30 NADH. Do electrons from FADH₂ pass through every pump?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Read two broken machines",
+      "teach": [
+        "If ATP production stops, either machine could be at fault. Complex IV is the last part of the chain and hands the electrons to oxygen. If it is blocked, pumping stops and the gradient runs down. If ATP synthase is blocked, protons are pumped but can’t come back through it, so the gradient grows.",
+        "It can’t grow forever. The steeper it gets, the harder it is to pump against."
+      ],
+      "claims": [
+        "lesson.oxidative_phosphorylation.claim.chain_pumps",
+        "lesson.oxidative_phosphorylation.claim.synthase_runs_on_protons",
+        "lesson.oxidative_phosphorylation.claim.stall"
+      ],
+      "question": {
+        "id": "lesson.oxidative_phosphorylation.two_poisons",
+        "scenario": "Mitochondria with plenty of fuel, oxygen, ADP and phosphate are treated with poison X or poison Y. Each poison blocks one protein. Values are taken soon afterward, as a percentage of the untreated sample.",
+        "table": {
+          "columns": [
+            "Sample",
+            "Oxygen use",
+            "Gradient",
+            "ATP from ATP synthase"
+          ],
+          "rows": [
+            [
+              "Untreated",
+              "100",
+              "100",
+              "100"
+            ],
+            [
+              "Poison X",
+              "15",
+              "125",
+              "0"
+            ],
+            [
+              "Poison Y",
+              "0",
+              "10",
+              "0"
+            ]
+          ]
+        },
+        "prompt": "Which protein does each poison most likely block?",
+        "options": {
+          "a": "X blocks complex IV, and Y blocks ATP synthase",
+          "b": "Both block ATP synthase, and Y is the stronger one",
+          "c": "X blocks ATP synthase, and Y blocks complex IV",
+          "d": "Both block complex IV, and X is the weaker one"
+        },
+        "key": "c",
+        "hint": "Look at the gradient. Which poison left the pumps working?",
+        "replies": {
+          "a": "Not quite. If complex IV were blocked, could the gradient be larger than normal?",
+          "b": "Not quite. Both stop ATP. But a stronger block of ATP synthase wouldn’t make the gradient fall. What fills it?",
+          "c": "Yes. With X, protons are still pumped but can’t return through ATP synthase, so the gradient is high and pumping slows. With Y, no electrons reach oxygen, so nothing is pumped and the gradient runs down.",
+          "d": "Not quite. A weaker block would leave some oxygen use, as X does. But would it raise the gradient and stop all the ATP?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Each machine can hold the other back",
+      "teach": [
+        "Protons that are pumped out have to come back, or the gradient gets too steep for more pumping. Then electrons stop moving, and oxygen isn’t used. So the speed of the chain depends on how fast protons return.",
+        "They can return in two ways: through ATP synthase, which makes ATP, or through a leak, which doesn’t. While the gradient is steady and the fuel and pumps stay the same, oxygen use shows the total of both. It doesn’t tell you how much ATP was made."
+      ],
+      "claims": [
+        "lesson.oxidative_phosphorylation.claim.stall",
+        "lesson.oxidative_phosphorylation.claim.leak"
+      ],
+      "question": {
+        "id": "lesson.oxidative_phosphorylation.same_oxygen_less_atp",
+        "scenario": "Mitochondria from two animals use only NADH, and they use oxygen at the same speed. Their pumps work equally well, and both gradients are steady. Each minute, sample A makes 250 ATP and sample B makes 150.",
+        "prompt": "How do protons return in B, compared with A?",
+        "options": {
+          "a": "As many return each minute in B, but more of them leak",
+          "b": "Fewer return each minute in B, because it makes less ATP",
+          "c": "As many return each minute in B, and as many of them leak",
+          "d": "More return each minute in B, because a leak adds to the total"
+        },
+        "key": "a",
+        "hint": "Which measurement shows all the protons that return?",
+        "replies": {
+          "a": "Yes. Equal oxygen use means equal pumping, and so equal return. B makes less ATP, so more of its protons must leak back.",
+          "b": "Not quite. ATP shows only one of the two ways back. Which measurement shows the total?",
+          "c": "Not quite. Then as many would be left for ATP synthase. Would the two samples make different amounts of ATP?",
+          "d": "Not quite. Then more would have to be pumped. What would that do to oxygen use?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "The chain uses electrons to pump protons. ATP synthase uses the protons that flow back.",
+    "Protons pumped = protons used for ATP + protons leaked, when the gradient is steady.",
+    "Blocking ATP synthase raises the gradient. Blocking the chain lets it run down.",
+    "With the same fuel and pumps and a steady gradient, oxygen use follows how fast protons return, with or without ATP."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.oxidative_phosphorylation.claim.complex_one",
+        "lesson.oxidative_phosphorylation.claim.chain_pumps",
+        "lesson.oxidative_phosphorylation.claim.synthase_runs_on_protons"
+      ],
+      "question": {
+        "id": "lesson.oxidative_phosphorylation.a_pump_that_only_passes",
+        "scenario": "In a mutant, complex I passes electrons from NADH to the next carrier as usual but pumps no protons. Everything else works normally, and no protons leak. Complex I normally pumps 4 of the 10 protons for each NADH.",
+        "prompt": "What happens for each NADH used?",
+        "options": {
+          "a": "Less oxygen is used, and less ATP is made",
+          "b": "The same oxygen is used, and 1.5 ATP are made",
+          "c": "The same oxygen is used, and 2.5 ATP are made",
+          "d": "No oxygen is used, and no ATP is made"
+        },
+        "key": "b",
+        "hint": "Treat electrons and protons as two separate counts.",
+        "replies": {
+          "a": "Not quite. Count the electrons that reach oxygen. Did any get lost on the way?",
+          "b": "Yes. Each NADH still sends two electrons to oxygen. But only 6 protons are pumped, and 6 ÷ 4 = 1.5, compared with 2.5 normally.",
+          "c": "Not quite. 2.5 ATP takes 10 protons. How many are pumped here?",
+          "d": "Not quite. That would happen if the electrons were stuck. Does this mutant stop them from moving on?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.oxidative_phosphorylation.claim.leak",
+        "lesson.oxidative_phosphorylation.claim.stall",
+        "lesson.oxidative_phosphorylation.claim.synthase_runs_on_protons"
+      ],
+      "question": {
+        "id": "lesson.oxidative_phosphorylation.paying_for_a_leak",
+        "scenario": "A cell uses only NADH and makes 100 ATP each second in its mitochondria, which takes 400 protons. Another 100 protons leak back each second. Then the membrane changes, and 300 leak back. The cell still makes 100 ATP each second. The pumps are unchanged, and the gradient is steady both times.",
+        "prompt": "How does its oxygen use change?",
+        "options": {
+          "a": "It stays the same, because the ATP made is the same",
+          "b": "It falls by 40%, because fewer protons are left for ATP",
+          "c": "It triples, because three times as many protons leak",
+          "d": "It rises by 40%, because 700 protons must be pumped, not 500"
+        },
+        "key": "d",
+        "hint": "Add up both ways back to find the total pumped, before and after.",
+        "replies": {
+          "a": "Not quite. ATP is only one of the two ways protons return. What has to happen to replace the ones that leak?",
+          "b": "Not quite. The cell still makes 100 ATP each second. So how many protons must be pumped in total now?",
+          "c": "Not quite. The leak did triple. But it is only part of the total. What is the total before and after?",
+          "d": "Yes. Before, 400 + 100 = 500. After, 400 + 300 = 700. Each NADH still pumps 10, so the cell needs 40% more NADH and oxygen for the same ATP."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1d.nadh_electron_path",
+    "1d.final_electron_acceptor",
+    "1d.high_proton_space",
+    "1d.proton_motive_force",
+    "1d.binding_change_mechanism"
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.citric_acid_cycle",
+  "category": "1D",
+  "topic": "citric_acid_cycle",
+  "title": "What does the citric acid cycle use up?",
+  "minutes": 8,
+  "goal": "Count what goes into and out of the cycle, and predict what happens when one step is blocked or something is added.",
+  "mix_up": "Thinking that the cycle burns up its own molecules, such as oxaloacetate. It uses up acetyl groups, and it makes its own molecules again on every turn.",
+  "conventions": [
+    "The cycle makes one GTP or one ATP per turn, depending on the cell. This lesson says GTP.",
+    "Unless a question says so, no cycle molecules are added or taken away to build other things."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_7_3",
+      "title": "Biology 2e, 7.3 Oxidation of Pyruvate and the Citric Acid Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle"
+    },
+    {
+      "id": "os_org_29_7",
+      "title": "Organic Chemistry, 29.7 The Citric Acid Cycle",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-7-the-citric-acid-cycle"
+    },
+    {
+      "id": "os_bio_7_7",
+      "title": "Biology 2e, 7.7 Regulation of Cellular Respiration",
+      "url": "https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.citric_acid_cycle.claim.joins",
+      "text": "A two-carbon acetyl group from acetyl CoA joins four-carbon oxaloacetate to make six-carbon citrate.",
+      "sources": [
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "lesson.citric_acid_cycle.claim.loop",
+      "text": "The last step makes oxaloacetate again, so it can take the next acetyl group.",
+      "sources": [
+        "os_org_29_7",
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "lesson.citric_acid_cycle.claim.co2",
+      "text": "Each turn releases two carbons as CO₂: one when isocitrate becomes α-ketoglutarate, and one when α-ketoglutarate becomes succinyl CoA.",
+      "sources": [
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "lesson.citric_acid_cycle.claim.carriers",
+      "text": "Each turn loads three NADH and one FADH₂ and makes one GTP or ATP.",
+      "sources": [
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "lesson.citric_acid_cycle.claim.unload",
+      "text": "The cycle runs only while NAD⁺ and FAD are available. The electron transport chain supplies them by unloading NADH and FADH₂.",
+      "sources": [
+        "os_org_29_7"
+      ]
+    },
+    {
+      "id": "lesson.citric_acid_cycle.claim.pace",
+      "text": "High NADH and ATP slow the cycle’s control enzymes. Rising ADP speeds them up.",
+      "sources": [
+        "os_bio_7_7"
+      ]
+    },
+    {
+      "id": "lesson.citric_acid_cycle.claim.late_steps",
+      "text": "Late in the cycle, succinate becomes fumarate, then malate, then oxaloacetate.",
+      "sources": [
+        "os_bio_7_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Oxaloacetate comes back every turn",
+      "teach": [
+        "Fuel reaches the cycle as acetyl CoA, which carries a two-carbon acetyl group. That group joins oxaloacetate, which has four carbons, and makes citrate, which has six.",
+        "On the way round, two carbons leave as CO₂. The count is back to four, and these end up as oxaloacetate, ready for the next acetyl group. Single atoms get swapped over time, but the number of oxaloacetate stays the same. It works like a reusable tray. The fuel is the acetyl group."
+      ],
+      "diagram_wanted": "A circle with the number of carbons at each stage: 4, then 2 coming in to make 6, then 5, then 4, and back to the start. CO₂ leaves at two places. No counts of NADH.",
+      "claims": [
+        "lesson.citric_acid_cycle.claim.joins",
+        "lesson.citric_acid_cycle.claim.loop",
+        "lesson.citric_acid_cycle.claim.co2"
+      ],
+      "question": {
+        "id": "lesson.citric_acid_cycle.fifty_trays",
+        "scenario": "A mitochondrion has 50 oxaloacetate and 1,000 acetyl CoA. NAD⁺ and FAD are kept supplied. The cycle runs until all of the acetyl CoA is gone and every turn is finished.",
+        "prompt": "About how many oxaloacetate are there at the end?",
+        "options": {
+          "a": "None, because each one was burned with an acetyl group",
+          "b": "1,050, because each acetyl group becomes an oxaloacetate",
+          "c": "950, because 50 acetyl groups were used to start the cycle",
+          "d": "50, because each one is made again at the end of a turn"
+        },
+        "key": "d",
+        "hint": "Count the carbons in one turn: how many come in, and how many leave?",
+        "replies": {
+          "a": "Not quite. Carbons do leave as CO₂, but only two on each turn. How many carbons are left from the six, and what do they become?",
+          "b": "Not quite. An acetyl group brings two carbons. How many carbons leave as CO₂ on each turn? So what is the net gain?",
+          "c": "Not quite. Starting a turn does use one oxaloacetate. Follow one tray through the whole turn. What is there at the end?",
+          "d": "Yes. Each oxaloacetate took up about 20 acetyl groups, one after another. Two carbons came in and two went out on every turn, so the stock of oxaloacetate stayed the same."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "The energy leaves as electrons",
+      "teach": [
+        "The cycle makes only one GTP per turn. Most of the energy leaves in another form. At four steps, a pair of electrons passes to a carrier. Three pairs go to NAD⁺ and one goes to FAD, which become NADH and FADH₂.",
+        "The carriers deliver the electrons to the electron transport chain, and most of the ATP is made there. To keep count, multiply what one turn gives by the number of acetyl groups."
+      ],
+      "worked_example": [
+        "Six acetyl CoA go through the cycle. What comes out?",
+        "One acetyl group means one turn, so there are 6 turns.",
+        "NADH: 6 × 3 = 18. FADH₂: 6 × 1 = 6.",
+        "GTP: 6. CO₂: 6 × 2 = 12.",
+        "Pairs of electrons: 18 + 6 = 24. That is four for every GTP."
+      ],
+      "claims": [
+        "lesson.citric_acid_cycle.claim.carriers",
+        "lesson.citric_acid_cycle.claim.co2"
+      ],
+      "question": {
+        "id": "lesson.citric_acid_cycle.co2_as_a_counter",
+        "prompt": "A lab can measure only the CO₂ that the cycle gives off. It collects 40 CO₂, all from complete turns. How many pairs of electrons were passed to carriers in those turns?",
+        "options": {
+          "a": "20 pairs",
+          "b": "60 pairs",
+          "c": "80 pairs",
+          "d": "160 pairs"
+        },
+        "key": "c",
+        "hint": "First turn the CO₂ into a number of turns.",
+        "replies": {
+          "a": "Not quite. This is the number of turns, since each turn gives 2 CO₂. How many pairs of electrons does one turn pass on?",
+          "b": "Not quite. 20 turns is right. But 3 pairs for each turn counts only NADH. Which other carrier is loaded?",
+          "c": "Yes. 40 ÷ 2 = 20 turns. Each turn loads 3 NADH and 1 FADH₂, which is 4 pairs, so 20 × 4 = 80. Those turns made only 20 GTP.",
+          "d": "Not quite. This multiplies 40 by 4. But each turn gives off more than one CO₂. How many turns were there?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Block one step",
+      "teach": [
+        "The loop works only if it can close. If one step is blocked, the molecule just before the block piles up, and oxaloacetate isn’t made again.",
+        "Here is the later part. One CO₂ has already left when α-ketoglutarate (5 carbons) forms. It loses the second CO₂ and becomes succinyl CoA, which has 4 carbons besides its CoA. Then: succinate → fumarate → malate → oxaloacetate."
+      ],
+      "claims": [
+        "lesson.citric_acid_cycle.claim.late_steps",
+        "lesson.citric_acid_cycle.claim.loop",
+        "lesson.citric_acid_cycle.claim.joins",
+        "lesson.citric_acid_cycle.claim.co2"
+      ],
+      "question": {
+        "id": "lesson.citric_acid_cycle.trays_that_never_return",
+        "scenario": "A poison fully blocks the step from succinate to fumarate. The mitochondrion holds the amounts in the table, plus plenty of NAD⁺.",
+        "table": {
+          "columns": [
+            "Molecule",
+            "At the start"
+          ],
+          "rows": [
+            [
+              "Acetyl CoA",
+              "1,000"
+            ],
+            [
+              "Oxaloacetate",
+              "80"
+            ],
+            [
+              "Other cycle molecules",
+              "Almost none"
+            ]
+          ]
+        },
+        "prompt": "How many acetyl groups can join before the cycle stops, and what piles up?",
+        "options": {
+          "a": "About 80, and succinate piles up",
+          "b": "About 80, and oxaloacetate piles up",
+          "c": "About 1,000, and succinate piles up",
+          "d": "None, because a blocked loop can’t start"
+        },
+        "key": "a",
+        "hint": "Follow a single oxaloacetate. Where does it end up, and can it be used again?",
+        "replies": {
+          "a": "Yes. Each oxaloacetate takes one acetyl group and gets as far as succinate. It can’t come back, so after 80 there is nothing left for acetyl groups to join. The fuel is still there, but the trays are stuck.",
+          "b": "Not quite. Oxaloacetate comes after the block. Which molecule comes just before it?",
+          "c": "Not quite. Each acetyl group needs an oxaloacetate to join. Can one oxaloacetate be used twice here?",
+          "d": "Not quite. The first steps still work. Follow one oxaloacetate from the start and see how far it gets."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "What sets the pace",
+      "teach": [
+        "The cycle can go only as fast as its carriers are unloaded. When NADH piles up, little NAD⁺ is free, and NADH also slows two of the cycle’s control enzymes. ATP slows them too, and ADP speeds them up.",
+        "So the cycle runs fast when a cell is using a lot of ATP. That isn’t because more acetyl CoA pushes it. It is because NAD⁺ and ADP come back faster."
+      ],
+      "claims": [
+        "lesson.citric_acid_cycle.claim.pace",
+        "lesson.citric_acid_cycle.claim.unload",
+        "lesson.citric_acid_cycle.claim.carriers"
+      ],
+      "question": {
+        "id": "lesson.citric_acid_cycle.unloading_without_atp",
+        "scenario": "A drug makes the electron transport chain unload NADH and FADH₂ much faster than usual, but it also stops the chain from making ATP. There is plenty of oxygen and acetyl CoA.",
+        "prompt": "What happens to the amount of CO₂ that the cycle gives off each minute?",
+        "options": {
+          "a": "It falls, because less ATP is made, and the cycle runs on ATP",
+          "b": "It falls, because NADH is low, and the cycle runs on NADH",
+          "c": "It stays the same, because the amount of acetyl CoA is unchanged",
+          "d": "It rises, because more NAD⁺ is free and less ATP and NADH hold it back"
+        },
+        "key": "d",
+        "hint": "List what changes: NADH, NAD⁺ and ATP. What does each do to the cycle?",
+        "replies": {
+          "a": "Not quite. The cycle doesn’t use ATP. What does ATP do to its control enzymes? And what comes back when NADH is unloaded?",
+          "b": "Not quite. NADH is something the cycle makes. Which form of the carrier does it need to keep going?",
+          "c": "Not quite. There was already plenty of acetyl CoA, so it wasn’t what held the cycle back. What did change?",
+          "d": "Yes. Fast unloading gives back NAD⁺ and keeps NADH low. With less ATP as well, both brakes are off. The cycle speeds up, though the cell gains little ATP from it."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Two carbons come in as an acetyl group and two leave as CO₂. Oxaloacetate is made again.",
+    "One turn loads 3 NADH and 1 FADH₂ and makes 1 GTP. Most of the energy leaves with the electrons.",
+    "If a step is blocked, oxaloacetate doesn’t come back, and the cycle stops even with plenty of fuel.",
+    "The pace depends on how fast NADH is unloaded and how much ATP is being used."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.citric_acid_cycle.claim.late_steps",
+        "lesson.citric_acid_cycle.claim.loop",
+        "lesson.citric_acid_cycle.claim.joins"
+      ],
+      "question": {
+        "id": "lesson.citric_acid_cycle.past_the_block",
+        "scenario": "Mitochondria are poisoned so that succinate can’t become fumarate. All of their oxaloacetate has been used, and succinate has piled up. Acetyl CoA is still plentiful.",
+        "prompt": "Which added compound would let more acetyl groups join?",
+        "options": {
+          "a": "α-Ketoglutarate, because it is in the middle of the cycle",
+          "b": "Succinate, because it is four carbons long like oxaloacetate",
+          "c": "Fumarate, because it can still be turned into oxaloacetate",
+          "d": "Acetyl CoA, because it is the fuel that the cycle burns"
+        },
+        "key": "c",
+        "hint": "Find the block. Which of these compounds comes after it?",
+        "replies": {
+          "a": "Not quite. It can go two steps forward. But where does it get stuck?",
+          "b": "Not quite. It does have the right number of carbons. But there is plenty of it already. Why isn’t it turning into oxaloacetate?",
+          "c": "Yes. Fumarate comes after the block, so the last two steps turn it into oxaloacetate. Each fumarate lets one more acetyl group in, before the path stops at succinate again.",
+          "d": "Not quite. Fuel isn’t what is missing here. What does an acetyl group need to join?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.citric_acid_cycle.claim.co2",
+        "lesson.citric_acid_cycle.claim.loop"
+      ],
+      "question": {
+        "id": "lesson.citric_acid_cycle.five_carbon_guest",
+        "scenario": "Cells are fed an amino acid that they turn into α-ketoglutarate, which has five carbons. Twelve of these molecules enter the cycle and go on as far as oxaloacetate. No acetyl groups join during this time.",
+        "prompt": "What is the result?",
+        "options": {
+          "a": "12 more oxaloacetate, and 12 CO₂ given off",
+          "b": "12 more oxaloacetate, and 24 CO₂ given off",
+          "c": "No more oxaloacetate, and 60 CO₂ given off",
+          "d": "No more oxaloacetate, and 24 CO₂ given off"
+        },
+        "key": "a",
+        "hint": "How many carbons go in with each molecule? How many does oxaloacetate have?",
+        "replies": {
+          "a": "Yes. Five carbons become four, so each molecule loses one as CO₂. Unlike an acetyl group, a whole cycle molecule adds to the stock of oxaloacetate.",
+          "b": "Not quite. Two CO₂ is right for a full turn. But these molecules entered after the first CO₂ step. How many steps that release CO₂ are ahead of them?",
+          "c": "Not quite. That would be every carbon burned. Does the part from α-ketoglutarate to oxaloacetate do that?",
+          "d": "Not quite. Acetyl groups give no extra oxaloacetate, because their two carbons are matched by two CO₂. Count the carbons of α-ketoglutarate in the same way."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1d.cycle_products",
+    "1d.cycle_first_product",
+    "1d.malate_product",
+    "1d.succinate_product",
+    "1d.cycle_amphibolic"
+  ]
+}

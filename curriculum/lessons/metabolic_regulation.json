@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.metabolic_regulation",
+  "category": "1D",
+  "topic": "metabolic_regulation",
+  "title": "Why does ATP slow an enzyme that uses it?",
+  "minutes": 9,
+  "goal": "Tell a molecule that an enzyme works on from one that controls it, and predict how fast glycolysis runs when a cell’s energy changes.",
+  "mix_up": "Thinking that more ATP must speed up phosphofructokinase, because ATP is one of the things it uses.",
+  "conventions": [
+    "This lesson is about control inside one cell. Control of the whole body by insulin and glucagon is in the cards and questions.",
+    "In the living cells here, ATP falls and rises, but there is always enough to fill PFK’s active site."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_7_7",
+      "title": "Biology 2e, 7.7 Regulation of Cellular Respiration",
+      "url": "https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration"
+    },
+    {
+      "id": "os_bio_7_2",
+      "title": "Biology 2e, 7.2 Glycolysis",
+      "url": "https://openstax.org/books/biology-2e/pages/7-2-glycolysis"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.metabolic_regulation.claim.pfk_job",
+      "text": "Phosphofructokinase takes a phosphate from ATP and puts it on fructose 6-phosphate. It is the main control point of glycolysis.",
+      "sources": [
+        "os_bio_7_2",
+        "os_bio_7_7"
+      ]
+    },
+    {
+      "id": "lesson.metabolic_regulation.claim.second_place",
+      "text": "Many control enzymes have an allosteric site. A molecule that binds there changes the enzyme’s shape and its activity.",
+      "sources": [
+        "os_bio_7_7"
+      ]
+    },
+    {
+      "id": "lesson.metabolic_regulation.claim.slow",
+      "text": "High ATP, high citrate or acid lowers the activity of phosphofructokinase.",
+      "sources": [
+        "os_bio_7_7"
+      ]
+    },
+    {
+      "id": "lesson.metabolic_regulation.claim.fast",
+      "text": "When ADP and AMP are high and ATP is lower, phosphofructokinase is more active.",
+      "sources": [
+        "os_bio_7_2",
+        "os_bio_7_7"
+      ]
+    },
+    {
+      "id": "lesson.metabolic_regulation.claim.lets_go",
+      "text": "A control molecule binds and leaves again. When its concentration falls, fewer sites are filled and its effect fades.",
+      "sources": [
+        "os_bio_7_7"
+      ]
+    },
+    {
+      "id": "lesson.metabolic_regulation.claim.pull_through",
+      "text": "Fructose 1,6-bisphosphate, made by phosphofructokinase, can speed up pyruvate kinase, the last enzyme of glycolysis.",
+      "sources": [
+        "os_bio_7_7"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "data",
+      "title": "One molecule, two places to bind",
+      "teach": [
+        "Phosphofructokinase, or PFK, is the main control point of glycolysis. It takes a phosphate from ATP and puts it on a sugar. So ATP binds in the active site, where the reaction happens.",
+        "PFK also has a second place for ATP, away from the active site. It is called an allosteric site. ATP that binds there isn’t used. It changes the enzyme’s shape, and the enzyme works more slowly. This second place fills mainly when ATP is plentiful."
+      ],
+      "diagram_wanted": "An enzyme with two pockets. One is labeled “active site” and holds a sugar and an ATP. The other, on the far side, is labeled “allosteric site” and is empty. No arrows for faster or slower.",
+      "claims": [
+        "lesson.metabolic_regulation.claim.pfk_job",
+        "lesson.metabolic_regulation.claim.second_place",
+        "lesson.metabolic_regulation.claim.slow"
+      ],
+      "question": {
+        "id": "lesson.metabolic_regulation.up_then_down",
+        "scenario": "Equal amounts of PFK and sugar are mixed with different amounts of ATP. The rate is measured at the very start, before much sugar is used. No other control molecules are present.",
+        "table": {
+          "columns": [
+            "ATP",
+            "Rate"
+          ],
+          "rows": [
+            [
+              "0.05 mM",
+              "30"
+            ],
+            [
+              "0.5 mM",
+              "90"
+            ],
+            [
+              "2 mM",
+              "60"
+            ],
+            [
+              "5 mM",
+              "15"
+            ]
+          ]
+        },
+        "prompt": "Why does the rate rise and then fall?",
+        "options": {
+          "a": "At low ATP the active site fills, and at high ATP the sugar runs out",
+          "b": "At low ATP the active site fills, and at high ATP the second site fills",
+          "c": "At low ATP the second site fills, and at high ATP the active site fills",
+          "d": "At low ATP the enzyme is being made, and at high ATP it is broken down"
+        },
+        "key": "b",
+        "hint": "Take the rise and the fall one at a time. Which binding place explains each?",
+        "replies": {
+          "a": "Not quite. The rate was measured before much sugar was used. What else can ATP do to this enzyme?",
+          "b": "Yes. A little ATP is needed for the reaction, so at first more ATP means more speed. At higher levels it also settles in the allosteric site and slows the enzyme.",
+          "c": "Not quite. If the second site filled first, would a little ATP speed the enzyme up or slow it down?",
+          "d": "Not quite. The amount of enzyme doesn’t change in a test like this. Use the two places where ATP can bind."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "A brake that lets go",
+      "teach": [
+        "The ATP in the allosteric site isn’t stuck. It comes and goes. When a cell has plenty of ATP, the site is mostly full and glycolysis is slow. When ATP falls, the site is empty more of the time, and PFK speeds up again.",
+        "So nothing has to measure or decide. The same molecule that glycolysis helps to make slows it down by binding. This is called feedback inhibition."
+      ],
+      "claims": [
+        "lesson.metabolic_regulation.claim.lets_go",
+        "lesson.metabolic_regulation.claim.slow",
+        "lesson.metabolic_regulation.claim.second_place"
+      ],
+      "question": {
+        "id": "lesson.metabolic_regulation.glued_brake",
+        "scenario": "A made-up compound fits the allosteric site of PFK and slows the enzyme just as ATP does. But once it is bound, it never comes off.",
+        "prompt": "A resting muscle cell takes up the compound until every allosteric site is full. Then the muscle starts to work hard. What goes wrong?",
+        "options": {
+          "a": "PFK runs too fast, because ATP can’t reach the allosteric site",
+          "b": "PFK stops for good, because its active site is now blocked",
+          "c": "PFK stays slow, even though the cell’s ATP is falling",
+          "d": "PFK works normally, because the cell’s ATP is falling"
+        },
+        "key": "c",
+        "hint": "What normally happens in the allosteric site as ATP falls? Can it happen here?",
+        "replies": {
+          "a": "Not quite. ATP is indeed kept out of that site. But what is sitting there instead, and what does it do to the enzyme?",
+          "b": "Not quite. The compound sits in the other place, so the active site is still open. What does binding in the allosteric site do?",
+          "c": "Yes. With ATP as the brake, falling ATP would empty the site and release the enzyme. This compound stays on, so glycolysis can’t speed up as ATP is used faster.",
+          "d": "Not quite. Falling ATP normally takes the brake off. Is ATP the brake in this cell?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Why AMP is such a clear signal",
+      "teach": [
+        "A working cell rebuilds ATP so well that its ATP falls only a little. AMP, which has one phosphate instead of three, is different. A cell normally has very little of it, and it rises when energy runs low.",
+        "AMP binds to PFK too, and it speeds the enzyme up. To compare two changes, ask how many times larger or smaller each one becomes."
+      ],
+      "worked_example": [
+        "In a muscle cell, ATP falls from 5.0 to 4.5 mM. AMP rises from 0.05 to 0.30 mM.",
+        "ATP: 4.5 ÷ 5.0 = 0.9. It has lost only a tenth.",
+        "AMP: 0.30 ÷ 0.05 = 6. It is six times as high.",
+        "Both changes push PFK the same way. For its size, AMP changes far more."
+      ],
+      "claims": [
+        "lesson.metabolic_regulation.claim.fast",
+        "lesson.metabolic_regulation.claim.slow"
+      ],
+      "question": {
+        "id": "lesson.metabolic_regulation.two_signals",
+        "scenario": "In another cell, ATP falls from 4.0 to 3.2 mM, and AMP rises from 0.10 to 0.80 mM.",
+        "prompt": "How does each one change, and what happens to PFK?",
+        "options": {
+          "a": "ATP falls by a fifth, AMP becomes 8 times as high, and PFK speeds up",
+          "b": "ATP falls by a fifth, AMP becomes 8 times as high, and PFK slows down",
+          "c": "ATP falls by 0.8 mM, AMP rises by 0.7 mM, and the two effects cancel",
+          "d": "ATP falls by a half, AMP becomes 8 times as high, and PFK speeds up"
+        },
+        "key": "a",
+        "hint": "Divide the new value by the old one for each. Then ask whether each change helps or slows PFK.",
+        "replies": {
+          "a": "Yes. 3.2 ÷ 4.0 = 0.8, and 0.80 ÷ 0.10 = 8. Less ATP means less of the brake, and more AMP means more of the accelerator. Both make PFK faster.",
+          "b": "Not quite. Think about what each one does to PFK. Is there now more of the brake, or less?",
+          "c": "Not quite. Those are the differences. Divide the new value by the old one instead. And do the two push PFK in opposite directions?",
+          "d": "Not quite. Check both ratios again. Which value goes on the bottom?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Keeping the last step in step",
+      "teach": [
+        "Control can also run forward. PFK makes fructose 1,6-bisphosphate. In the liver and many other tissues, this molecule speeds up pyruvate kinase, the last enzyme of glycolysis.",
+        "So when PFK speeds up, more fructose 1,6-bisphosphate forms, and the last step speeds up as well. What comes in at the top can leave at the bottom. This is called feed-forward activation."
+      ],
+      "claims": [
+        "lesson.metabolic_regulation.claim.pull_through",
+        "lesson.metabolic_regulation.claim.second_place"
+      ],
+      "question": {
+        "id": "lesson.metabolic_regulation.signal_or_fuel",
+        "scenario": "Two tubes hold the same amounts of pyruvate kinase from liver, its substrate and ADP, and no other enzymes. A little fructose 1,6-bisphosphate is added to tube 2. Tube 2 then makes pyruvate faster.",
+        "prompt": "How does it do this?",
+        "options": {
+          "a": "It is turned into pyruvate, which adds to the total",
+          "b": "It speeds up PFK, which sends more material down",
+          "c": "It gives its phosphates to ADP in place of the substrate",
+          "d": "It binds pyruvate kinase and makes the enzyme faster"
+        },
+        "key": "d",
+        "hint": "Check which enzymes are present. Can any of them use up fructose 1,6-bisphosphate?",
+        "replies": {
+          "a": "Not quite. That takes several enzymes between it and the last step. Which enzymes are in these tubes?",
+          "b": "Not quite. PFK is the enzyme that makes this molecule. Is there any PFK in these tubes?",
+          "c": "Not quite. Pyruvate kinase takes phosphate from its own substrate. What else can a molecule do to an enzyme besides being used by it?",
+          "d": "Yes. Nothing here can use it up, so it acts only as a signal. In a cell, PFK makes this signal, which is how the first part of the pathway sets the pace of the last step."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "ATP binds PFK in two places. In the active site it is used. In the allosteric site it slows the enzyme.",
+    "The brake lets go when ATP falls, so glycolysis speeds up when a cell uses more energy.",
+    "AMP is low at rest and rises many times over when energy runs low. It speeds PFK up.",
+    "In the liver and many other tissues, fructose 1,6-bisphosphate speeds up the last step, so both ends keep pace."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.metabolic_regulation.claim.pfk_job",
+        "lesson.metabolic_regulation.claim.second_place",
+        "lesson.metabolic_regulation.claim.slow"
+      ],
+      "question": {
+        "id": "lesson.metabolic_regulation.yeast_without_a_brake",
+        "scenario": "A yeast mutant has a PFK with a normal active site, but its allosteric site no longer binds ATP. AMP acts as usual. The mutant and normal yeast get plenty of glucose, and both have plenty of ATP.",
+        "prompt": "How does the mutant’s glycolysis compare with that of normal yeast?",
+        "options": {
+          "a": "Slower, because PFK can’t get the ATP that it needs",
+          "b": "Faster, because plentiful ATP no longer slows PFK",
+          "c": "The same, because AMP still controls PFK as usual",
+          "d": "The same, because both have plenty of glucose to use"
+        },
+        "key": "b",
+        "hint": "Two sites, two jobs. Which job is lost in the mutant?",
+        "replies": {
+          "a": "Not quite. PFK gets the ATP it uses in the active site. Is that site changed?",
+          "b": "Yes. Normal yeast slows its glycolysis when ATP is high. In the mutant, ATP still feeds the reaction but can’t act as the brake, so glucose goes on being used quickly.",
+          "c": "Not quite. AMP matters when energy is low. Here ATP is plentiful. What slows normal PFK in that state?",
+          "d": "Not quite. Glucose is equal, but the control point isn’t. What does high ATP do to PFK in the normal yeast?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.metabolic_regulation.claim.slow",
+        "lesson.metabolic_regulation.claim.fast"
+      ],
+      "question": {
+        "id": "lesson.metabolic_regulation.four_muscle_cells",
+        "scenario": "Four muscle cells hold the same amount of PFK and of its sugar. Acid and citrate both slow PFK, as high ATP does.",
+        "table": {
+          "columns": [
+            "Cell",
+            "ATP",
+            "AMP",
+            "Citrate",
+            "pH"
+          ],
+          "rows": [
+            [
+              "J",
+              "High",
+              "Low",
+              "High",
+              "7.1"
+            ],
+            [
+              "K",
+              "Lower",
+              "High",
+              "Low",
+              "6.4"
+            ],
+            [
+              "L",
+              "Lower",
+              "High",
+              "Low",
+              "7.1"
+            ],
+            [
+              "M",
+              "High",
+              "Low",
+              "Low",
+              "7.1"
+            ]
+          ]
+        },
+        "prompt": "In which cell should PFK work fastest?",
+        "options": {
+          "a": "Cell J",
+          "b": "Cell K",
+          "c": "Cell L",
+          "d": "Cell M"
+        },
+        "key": "c",
+        "hint": "Go through the columns one by one and cross out the cells in which something slows PFK.",
+        "replies": {
+          "a": "Not quite. Count the things that slow PFK in this cell. How many can you find?",
+          "b": "Not quite. Go along this cell’s row once more. Does anything in it slow PFK?",
+          "c": "Yes. Less ATP takes off the brake and high AMP speeds the enzyme up. With little citrate and no extra acid, nothing else holds it back. Cell K is the same except for the acid.",
+          "d": "Not quite. Citrate and pH are fine here. But what do high ATP and low AMP do?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1d.pfk1_effectors",
+    "1d.pyruvate_kinase_control",
+    "1d.hexokinase_product_inhibitor",
+    "1d.rate_controlling_features",
+    "1d.futile_cycle",
+    "1d.liver_vs_muscle_glycogen"
+  ]
+}

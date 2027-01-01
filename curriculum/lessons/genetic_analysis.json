@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.genetic_analysis",
+  "category": "1C",
+  "topic": "genetic_analysis",
+  "title": "How common is the allele? How common is the trait?",
+  "minutes": 9,
+  "goal": "Move between how common an allele is and how common each genotype or trait is, in a large population that mates at random.",
+  "mix_up": "Treating the share of individuals who show a trait as if it were the share of alleles behind it.",
+  "conventions": [
+    "This lesson covers allele frequencies. Gene maps and test crosses are in the cards and questions for this topic.",
+    "“Equilibrium” means Hardy-Weinberg equilibrium: allele and genotype frequencies stay the same from one generation to the next.",
+    "Genes here have two alleles and aren’t on a sex chromosome. Allele frequencies are the same in males and females. Genotypes are counted before any selection."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_19_1",
+      "title": "Biology 2e, 19.1 Population Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/19-1-population-evolution"
+    },
+    {
+      "id": "os_bio_12_2",
+      "title": "Biology 2e, 12.2 Characteristics and Traits",
+      "url": "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.genetic_analysis.claim.allele_frequency",
+      "text": "An allele’s frequency is its number of copies divided by all the copies of that gene in the population.",
+      "sources": [
+        "os_bio_19_1"
+      ]
+    },
+    {
+      "id": "lesson.genetic_analysis.claim.two_each",
+      "text": "Each individual carries two alleles of a gene, so N individuals hold 2N copies.",
+      "sources": [
+        "os_bio_19_1"
+      ]
+    },
+    {
+      "id": "lesson.genetic_analysis.claim.genotypes",
+      "text": "At equilibrium the genotypes have the frequencies p², 2pq and q², as if two alleles were drawn at random.",
+      "sources": [
+        "os_bio_19_1"
+      ]
+    },
+    {
+      "id": "lesson.genetic_analysis.claim.recessive_visible",
+      "text": "When one allele is fully dominant, only the homozygous recessive genotype can be told from looks.",
+      "sources": [
+        "os_bio_19_1",
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "lesson.genetic_analysis.claim.stable",
+      "text": "If nothing acts on a large population that mates at random, its allele frequencies stay the same.",
+      "sources": [
+        "os_bio_19_1"
+      ]
+    },
+    {
+      "id": "lesson.genetic_analysis.claim.evolution_is_change",
+      "text": "In population genetics, evolution means a change in allele frequency.",
+      "sources": [
+        "os_bio_19_1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Count copies, not animals",
+      "teach": [
+        "Every animal has two alleles of a gene. So 50 animals hold 100 copies of it. The frequency of an allele is its share of all those copies.",
+        "That isn’t the same as the share of animals that have the allele, because an animal can have one copy or two. To count copies of t, give each tt animal two, each Tt animal one and each TT animal none. We write p for the frequency of T and q for that of t. If there are only two alleles, p + q = 1."
+      ],
+      "claims": [
+        "lesson.genetic_analysis.claim.allele_frequency",
+        "lesson.genetic_analysis.claim.two_each"
+      ],
+      "question": {
+        "id": "lesson.genetic_analysis.fifty_newts",
+        "scenario": "A pond has 50 newts. For one gene, 24 are TT, 12 are Tt and 14 are tt.",
+        "prompt": "What is the frequency of allele t?",
+        "options": {
+          "a": "0.28",
+          "b": "0.40",
+          "c": "0.52",
+          "d": "0.80"
+        },
+        "key": "b",
+        "hint": "Count the copies of t first. Then count all the copies of the gene.",
+        "replies": {
+          "a": "Not quite. This is the share of newts that are tt, 14 ÷ 50. Some copies of t are in other newts too. And how many copies does a tt newt hold?",
+          "b": "Yes. The 14 tt newts hold 28 copies and the 12 Tt newts hold 12, which makes 40. The pond holds 100 copies in all, so q is 0.40, and p is 0.60.",
+          "c": "Not quite. This is the share of newts that have at least one t, 26 ÷ 50. It gives a Tt newt and a tt newt the same weight. How many copies does each hold?",
+          "d": "Not quite. You counted 40 copies of t, which is right. But you divided by the number of newts. How many copies of the gene are there in the pond?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Draw two alleles at random",
+      "teach": [
+        "In a large population that mates at random, making a genotype is like drawing two alleles from a big bag. The chance of two t alleles is q × q, so q² of the animals are tt. In the same way, p² are TT.",
+        "For Tt there are two ways: T from the egg and t from the sperm, or the reverse. So the share is pq twice, 2pq. If T is fully dominant, both TT and Tt show its trait."
+      ],
+      "worked_example": [
+        "Allele t has a frequency of 0.25, so T has 0.75. Which genotypes do you expect?",
+        "tt: 0.25 × 0.25 = 0.0625, about 6%.",
+        "Tt: 2 × 0.75 × 0.25 = 0.375, about 38%.",
+        "TT: 0.75 × 0.75 = 0.5625, about 56%.",
+        "Check: 6 + 38 + 56 = 100%. One copy in four is t, but only about 6 in 100 animals are tt."
+      ],
+      "claims": [
+        "lesson.genetic_analysis.claim.genotypes",
+        "lesson.genetic_analysis.claim.two_each"
+      ],
+      "question": {
+        "id": "lesson.genetic_analysis.dominant_trait_share",
+        "prompt": "In a large population that mates at random, a dominant allele has a frequency of 0.15. About what share of the animals show the dominant trait?",
+        "options": {
+          "a": "2%",
+          "b": "15%",
+          "c": "26%",
+          "d": "28%"
+        },
+        "key": "d",
+        "hint": "Which genotypes show a dominant trait? It may be easier to work out who doesn’t.",
+        "replies": {
+          "a": "Not quite. This is 0.15², the animals with two dominant alleles. Who else shows a dominant trait?",
+          "b": "Not quite. This is the share of copies. Each animal draws twice, so it has two chances to get one. Which genotypes show the trait?",
+          "c": "Not quite. This is 2pq, the heterozygotes. They do show the trait, but they aren’t the only ones.",
+          "d": "Yes. Everyone except the homozygous recessives shows it. They are 0.85² = 0.72, and 1 − 0.72 = 0.28. So a dominant trait is more common than its allele."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Start from the recessives",
+      "teach": [
+        "Often you can’t see genotypes, only traits. If one allele is fully dominant, TT and Tt look the same. But an animal that shows the recessive trait can only be tt.",
+        "So the recessive group is the one you can trust. Its share is q², and its square root gives q. This works only if the population mates at random and nothing else is changing the genotypes."
+      ],
+      "claims": [
+        "lesson.genetic_analysis.claim.recessive_visible",
+        "lesson.genetic_analysis.claim.genotypes"
+      ],
+      "question": {
+        "id": "lesson.genetic_analysis.root_of_the_wrong_group",
+        "scenario": "In a large population of mice that mates at random, 36% have a white belly patch. The patch is a dominant trait. A student says, “√0.36 = 0.6, so the allele for the patch has a frequency of 0.6.”",
+        "prompt": "What is wrong with this?",
+        "options": {
+          "a": "Two kinds of mice have the patch, so 36% isn’t one allele squared",
+          "b": "The 36% must be halved first, because each mouse has two alleles",
+          "c": "The 36% is already the allele’s frequency, so no root is needed",
+          "d": "The square root gives the frequency of the other allele, for no patch"
+        },
+        "key": "a",
+        "hint": "List the genotypes of the mice with a patch. Then list those of the plain mice.",
+        "replies": {
+          "a": "Yes. The 36% is p² + 2pq. The plain mice are the single genotype: 64%, so q = 0.8 and p = 0.2. The allele is much rarer than the student thought.",
+          "b": "Not quite. You are right that each mouse has two alleles. But halving works only if every mouse with a patch has exactly one copy. Do they?",
+          "c": "Not quite. Then share of mice and share of copies would be the same thing. Can a mouse with one copy have the patch?",
+          "d": "Not quite. A square root works only for a group in which every mouse has two copies of the same allele. Are the mice with the patch such a group?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "New pairs, same alleles",
+      "teach": [
+        "Mating shuffles alleles into new pairs. Shuffling a deck of cards doesn’t change how many aces it has, and random mating alone doesn’t change how common an allele is.",
+        "In population genetics, evolution means that allele frequencies change. That takes something more, such as selection, migration, mutation or chance in a small population."
+      ],
+      "claims": [
+        "lesson.genetic_analysis.claim.stable",
+        "lesson.genetic_analysis.claim.evolution_is_change",
+        "lesson.genetic_analysis.claim.allele_frequency"
+      ],
+      "question": {
+        "id": "lesson.genetic_analysis.did_it_evolve",
+        "scenario": "Researchers read one gene in 100 crabs, and again in 100 crabs of the next generation.",
+        "table": {
+          "columns": [
+            "Genotype",
+            "First generation",
+            "Next generation"
+          ],
+          "rows": [
+            [
+              "AA",
+              "65",
+              "56"
+            ],
+            [
+              "Aa",
+              "20",
+              "38"
+            ],
+            [
+              "aa",
+              "15",
+              "6"
+            ]
+          ]
+        },
+        "prompt": "By this measure, did the population evolve at this gene?",
+        "options": {
+          "a": "Yes, because allele a was lost when aa crabs became rarer",
+          "b": "Yes, because allele A spread when Aa crabs became common",
+          "c": "No, because both alleles are as common as they were before",
+          "d": "No, because one generation is never long enough to evolve"
+        },
+        "key": "c",
+        "hint": "Turn each column into copies of A out of 200.",
+        "replies": {
+          "a": "Not quite. Fewer crabs are aa. But copies of a can be inside Aa crabs as well. Count them in both columns.",
+          "b": "Not quite. An Aa crab holds one copy of each allele, and there are fewer AA crabs now. Count all the copies of A in both columns.",
+          "c": "Yes. A has 130 + 20 = 150 copies out of 200 at first, and 112 + 38 = 150 later. So p is 0.75 both times. The alleles were only paired up differently.",
+          "d": "Not quite. Strong selection or a disaster can change allele frequencies in a single generation. So you need to check the numbers."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Dominant alleles don’t take over",
+      "teach": [
+        "It is tempting to think that a dominant allele must spread until the recessive one is gone. But dominance only affects what shows. When an Aa animal has young, it still passes on a as often as A.",
+        "So in a large population where nothing favors one allele, and almost none arrive, leave or mutate, both keep their frequencies, whatever those are. Equilibrium doesn’t mean half and half."
+      ],
+      "claims": [
+        "lesson.genetic_analysis.claim.stable",
+        "lesson.genetic_analysis.claim.genotypes"
+      ],
+      "question": {
+        "id": "lesson.genetic_analysis.striped_shells",
+        "scenario": "In a very large clam population, 4% of the copies of a gene are a dominant allele for striped shells. Stripes neither help nor harm. Clams mate at random, none move in or out, and mutation is too rare to matter.",
+        "prompt": "What should the frequency of the allele be after 50 generations?",
+        "options": {
+          "a": "Close to 100%, because the dominant allele hides the other one",
+          "b": "About 75%, because dominant traits settle at three to one",
+          "c": "About 50%, because the two alleles even out with time",
+          "d": "About 4%, because nothing here favors either allele"
+        },
+        "key": "d",
+        "hint": "Go through the things that could change an allele’s frequency. Is any of them at work here?",
+        "replies": {
+          "a": "Not quite. A hidden allele is still there, and it is still passed on. Does hiding an allele stop it from being copied?",
+          "b": "Not quite. Three to one comes from a cross between two heterozygotes. In this population, are most clams heterozygotes?",
+          "c": "Not quite. Nothing here pushes the alleles toward equal numbers. A striped clam with one of each passes on both equally, which keeps things as they are.",
+          "d": "Yes. Each allele is passed on in proportion to how common it is. With no selection, migration, mutation or chance effects to speak of, there is no reason for the share to change."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Allele frequency counts copies. For allele t, a tt animal has two, a Tt animal one and a TT animal none.",
+    "At equilibrium, genotypes come from two random draws: p², 2pq and q².",
+    "To work backward from a trait, start from the recessive group. Its share is q².",
+    "Random mating changes pairs, not allele frequencies. Dominance doesn’t make an allele spread."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.genetic_analysis.claim.recessive_visible",
+        "lesson.genetic_analysis.claim.genotypes"
+      ],
+      "question": {
+        "id": "lesson.genetic_analysis.white_sheep_carriers",
+        "scenario": "In a large flock that mates at random, 4% of the sheep have black wool, a recessive trait. The rest are white.",
+        "prompt": "You pick one white sheep. What is the chance that it carries the allele for black wool?",
+        "options": {
+          "a": "4%",
+          "b": "20%",
+          "c": "32%",
+          "d": "33%"
+        },
+        "key": "d",
+        "hint": "Find q, then the share of carriers. Then ask what share of the flock is white.",
+        "replies": {
+          "a": "Not quite. That is the share of black sheep. They have two copies of the allele. How many sheep have exactly one?",
+          "b": "Not quite. This is the frequency of the allele, √0.04. It is a share of copies. Use it to find the share of sheep with one copy.",
+          "c": "Not quite. This is the share of carriers in the whole flock. But you know that this sheep isn’t black. Out of which group are you picking?",
+          "d": "Yes. q = 0.2, so carriers are 2 × 0.8 × 0.2 = 32% of the flock. White sheep are 96% of it, and 32 ÷ 96 = one third. So many white sheep hide an allele that only 4% of the flock show."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.genetic_analysis.claim.genotypes",
+        "lesson.genetic_analysis.claim.allele_frequency",
+        "lesson.genetic_analysis.claim.evolution_is_change"
+      ],
+      "question": {
+        "id": "lesson.genetic_analysis.four_times_the_trait",
+        "scenario": "Newly hatched moths are checked before any spraying, in two different years. The moths mate at random in a large population. In the first year, 1% show a recessive trait that lets them survive a spray. Ten years later, 4% do.",
+        "prompt": "How did the frequency of the allele change?",
+        "options": {
+          "a": "It doubled, because the trait’s share is the allele’s share squared",
+          "b": "It became four times as common, just as the trait did",
+          "c": "It became sixteen times as common, because four squared is sixteen",
+          "d": "It stayed the same, because only the moths’ genotypes changed"
+        },
+        "key": "a",
+        "hint": "Work out q in each year before you compare.",
+        "replies": {
+          "a": "Yes. It went from √0.01 = 0.1 to √0.04 = 0.2. A moth needs two copies, so when the allele becomes twice as common, the trait becomes 2 × 2 = 4 times as common.",
+          "b": "Not quite. That compares the shares of moths that show the trait. How do you get from the share of tt moths to the frequency of t?",
+          "c": "Not quite. There is a square here, but which way does it go? Find the allele’s frequency in each year and compare.",
+          "d": "Not quite. Random mating alone would leave it unchanged. But here the recessive share grew even though the moths mated at random in both years. Work out q for each year."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1c.hardy_weinberg_conditions",
+    "1c.two_carriers_child",
+    "1c.unknown_genotype_cross"
+  ]
+}

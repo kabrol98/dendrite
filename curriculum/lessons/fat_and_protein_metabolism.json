@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.fat_and_protein_metabolism",
+  "category": "1D",
+  "topic": "fat_and_protein_metabolism",
+  "title": "Is making fat just burning fat backward?",
+  "minutes": 8,
+  "goal": "Tell the route that builds fatty acids from the one that breaks them down, and count what each uses and makes.",
+  "mix_up": "Thinking that a cell makes a fatty acid by running its breakdown backward. The two routes use different enzymes and carriers, and in our cells they run in different places.",
+  "conventions": [
+    "Chains here are saturated, which means they have no carbon–carbon double bonds, and have an even number of carbons.",
+    "Counts leave out the cost of getting a chain ready or moving molecules between parts of the cell."
+  ],
+  "sources": [
+    {
+      "id": "org3",
+      "title": "Organic Chemistry, 29.3 Catabolism of Triacylglycerols: β-Oxidation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-3-catabolism-of-triacylglycerols-b-oxidation"
+    },
+    {
+      "id": "org4",
+      "title": "Organic Chemistry, 29.4 Biosynthesis of Fatty Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-4-biosynthesis-of-fatty-acids"
+    },
+    {
+      "id": "ap3",
+      "title": "Anatomy and Physiology 2e, 24.3 Lipid Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-3-lipid-metabolism"
+    },
+    {
+      "id": "ap4",
+      "title": "Anatomy and Physiology 2e, 24.4 Protein Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-4-protein-metabolism"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.fat_and_protein_metabolism.claim.not_reverse",
+      "text": "Fatty acid synthesis and β-oxidation are related, but one isn’t the reverse of the other. They use different redox carriers.",
+      "sources": [
+        "org4"
+      ]
+    },
+    {
+      "id": "lesson.fat_and_protein_metabolism.claim.places",
+      "text": "β-Oxidation runs in the mitochondrial matrix. Fatty acid synthesis runs in the cytoplasm.",
+      "sources": [
+        "ap3"
+      ]
+    },
+    {
+      "id": "lesson.fat_and_protein_metabolism.claim.round_down",
+      "text": "Each round of β-oxidation passes electrons to one FAD and one NAD⁺ and cuts off one acetyl CoA. The last round gives two.",
+      "sources": [
+        "org3"
+      ]
+    },
+    {
+      "id": "lesson.fat_and_protein_metabolism.claim.round_up",
+      "text": "Each round of synthesis adds two carbons and uses two NADPH. Making the malonyl CoA for it uses one ATP.",
+      "sources": [
+        "org4"
+      ]
+    },
+    {
+      "id": "lesson.fat_and_protein_metabolism.claim.same_positions",
+      "text": "Synthesis uses NADPH to reduce the β carbon twice in each round. β-Oxidation takes hydrogen from the β carbon at both of its oxidation steps.",
+      "sources": [
+        "org4",
+        "org3"
+      ]
+    },
+    {
+      "id": "lesson.fat_and_protein_metabolism.claim.nitrogen",
+      "text": "Extra amino acids lose their nitrogen, which the liver turns into urea. Their carbon can be made into fat or used as fuel.",
+      "sources": [
+        "ap4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two routes in two places",
+      "teach": [
+        "To burn a fatty acid, a cell moves it into the mitochondria and cuts it into two-carbon acetyl groups. This route is called β-oxidation. Its electrons go to NAD⁺ and FAD.",
+        "To make a fatty acid, a cell joins two-carbon pieces in the cytoplasm. The electrons come from a different carrier, NADPH. Each route has its own enzymes, so a cell can turn one up and the other down."
+      ],
+      "diagram_wanted": "Two boxes. Mitochondrion: a long chain is cut into acetyl groups, and electrons go to NAD⁺ and FAD. Cytoplasm: two-carbon pieces are joined into a long chain, and electrons come from NADPH.",
+      "claims": [
+        "lesson.fat_and_protein_metabolism.claim.not_reverse",
+        "lesson.fat_and_protein_metabolism.claim.places"
+      ],
+      "question": {
+        "id": "lesson.fat_and_protein_metabolism.cytoplasm_in_a_tube",
+        "scenario": "A tube holds cytoplasm from liver cells, with all the mitochondria and other organelles removed. Acetyl CoA, ATP, bicarbonate and NADPH are added, plus a trace of a labeled 16-carbon chain joined to CoA.",
+        "prompt": "What happens in the tube?",
+        "options": {
+          "a": "The labeled chain is cut up, and no new chains are made",
+          "b": "New chains are made, and the labeled chain is cut up",
+          "c": "New chains are made, and the labeled chain isn’t cut up",
+          "d": "No new chains are made, because none are being cut up"
+        },
+        "key": "c",
+        "hint": "Decide which of the two sets of enzymes is still in the tube.",
+        "replies": {
+          "a": "Not quite. Where does a cell keep the enzymes that cut up long chains? Are they in this tube?",
+          "b": "Not quite. Check where each route runs. Then check what was taken out of the tube.",
+          "c": "Yes. The cytoplasm has the enzymes that build chains, and the tube has what they need. The enzymes of β-oxidation left with the organelles, so the labeled chain stays whole.",
+          "d": "Not quite. New chains are built from acetyl CoA. Does it have to come from an old chain?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Count the cuts",
+      "teach": [
+        "In each round of β-oxidation, FAD and then NAD⁺ take a pair of electrons from the chain, along with hydrogen. Then the two carbons at the CoA end are cut off as acetyl CoA.",
+        "The number of cuts is one less than the number of pieces, just as four cuts turn a rope into five pieces. So the last round gives two acetyl CoA."
+      ],
+      "worked_example": [
+        "Break down one 12-carbon chain completely.",
+        "Pieces: 12 ÷ 2 = 6 acetyl CoA.",
+        "Rounds: 6 − 1 = 5.",
+        "Carriers: 5 FADH₂ and 5 NADH."
+      ],
+      "claims": [
+        "lesson.fat_and_protein_metabolism.claim.round_down"
+      ],
+      "question": {
+        "id": "lesson.fat_and_protein_metabolism.work_back_to_chains",
+        "scenario": "Some 18-carbon chains are broken down completely by β-oxidation. This makes 24 NADH. NADH from any other route isn’t counted.",
+        "prompt": "How many acetyl CoA form?",
+        "options": {
+          "a": "24",
+          "b": "27",
+          "c": "48",
+          "d": "216"
+        },
+        "key": "b",
+        "hint": "How many rounds does one 18-carbon chain need? So how many chains were there?",
+        "replies": {
+          "a": "Not quite. That is one acetyl CoA for each round. Does the last round of each chain give only one?",
+          "b": "Yes. An 18-carbon chain gives 9 pieces in 8 rounds. 24 NADH means 24 rounds, which is 3 chains, and 3 × 9 = 27.",
+          "c": "Not quite. That is two for every round. Only one round of each chain gives two. Which one?",
+          "d": "Not quite. This multiplies 24 by 9, as if each NADH came from a whole chain. How many NADH does one chain give?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Read the carriers",
+      "teach": [
+        "Building a chain has its own count. In each round, one ATP is used to prepare a two-carbon piece, and two NADPH give up electrons as the piece is added. A 16-carbon chain starts from one piece and adds seven more.",
+        "Because the two routes use different carriers, the carriers show which route is running."
+      ],
+      "claims": [
+        "lesson.fat_and_protein_metabolism.claim.not_reverse",
+        "lesson.fat_and_protein_metabolism.claim.round_down",
+        "lesson.fat_and_protein_metabolism.claim.round_up"
+      ],
+      "question": {
+        "id": "lesson.fat_and_protein_metabolism.the_quiet_tube",
+        "scenario": "Three tubes hold purified enzymes of both routes but get different supplies. Only whole 16-carbon chains are made or broken down. The table shows the changes over one minute, in µmol.",
+        "table": {
+          "columns": [
+            "Tube",
+            "NADPH used",
+            "NADH made",
+            "FADH₂ made",
+            "Change in acetyl CoA"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "7",
+              "7",
+              "+8"
+            ],
+            [
+              "2",
+              "14",
+              "0",
+              "0",
+              "−8"
+            ],
+            [
+              "3",
+              "14",
+              "7",
+              "7",
+              "0"
+            ]
+          ]
+        },
+        "prompt": "What is going on in tube 3?",
+        "options": {
+          "a": "Neither route is running, since acetyl CoA didn’t change",
+          "b": "Both routes are running, each at the same pace",
+          "c": "Only building is running, since NADPH was used",
+          "d": "Only cutting is running, since NADH and FADH₂ were made"
+        },
+        "key": "b",
+        "hint": "Compare each column of tube 3 with the same column for tubes 1 and 2.",
+        "replies": {
+          "a": "Not quite. An amount can hold steady in two ways: nothing happens, or gains match losses. What do the carriers say?",
+          "b": "Yes. The carriers fit 1 µmol of chains cut and 1 µmol built. Cutting makes 8 µmol of acetyl CoA and building uses 8, so that column hides them both.",
+          "c": "Not quite. Would building alone fill every column of tube 3? Compare it with tube 2.",
+          "d": "Not quite. Would cutting alone fill every column of tube 3? Compare it with tube 1."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Amino acids join the same routes",
+      "teach": [
+        "Amino acids also carry nitrogen, which fatty acids don’t have. The body has no store for extra amino acids. Before their carbon is burned or stored as fuel, the nitrogen is taken off, and the liver puts most of it into urea.",
+        "The carbon that is left becomes molecules you already know, such as pyruvate, acetyl CoA or compounds of the citric acid cycle. From there, it follows the same routes as carbon from sugar or fat."
+      ],
+      "claims": [
+        "lesson.fat_and_protein_metabolism.claim.nitrogen",
+        "lesson.fat_and_protein_metabolism.claim.places"
+      ],
+      "question": {
+        "id": "lesson.fat_and_protein_metabolism.two_labels",
+        "scenario": "Liver cells have plenty of ATP and are building fatty acids. They are given an amino acid that they break down to acetyl CoA. Its carbon carries one label and its nitrogen carries another.",
+        "prompt": "Where could each label turn up?",
+        "options": {
+          "a": "Carbon in new fatty acids, and nitrogen in urea",
+          "b": "Carbon in new fatty acids, and nitrogen in them too",
+          "c": "Carbon in NADPH, and nitrogen in new fatty acids",
+          "d": "Carbon in stored amino acids, and nitrogen in urea"
+        },
+        "key": "a",
+        "hint": "Follow the two labels separately. What does acetyl CoA get used for in these cells?",
+        "replies": {
+          "a": "Yes. The amino acid comes apart. Its carbon can join a growing chain as acetyl groups, and its nitrogen leaves through the urea cycle.",
+          "b": "Not quite. Look at what a fatty acid is made of. Does it have any nitrogen?",
+          "c": "Not quite. NADPH brings electrons to the chain. What supplies the chain’s carbon? And does the chain have any nitrogen?",
+          "d": "Not quite. Does the body keep a store of extra amino acids?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Cells burn fatty acids in the mitochondria and build them in the cytoplasm, with different enzymes.",
+    "Burning loads NAD⁺ and FAD. Building uses NADPH and ATP.",
+    "A chain with n carbons gives n ÷ 2 acetyl CoA in one fewer rounds.",
+    "Amino acids lose their nitrogen, mostly as urea. Their carbon then joins the same routes as other fuels."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.fat_and_protein_metabolism.claim.not_reverse",
+        "lesson.fat_and_protein_metabolism.claim.round_down",
+        "lesson.fat_and_protein_metabolism.claim.round_up"
+      ],
+      "question": {
+        "id": "lesson.fat_and_protein_metabolism.there_and_back",
+        "scenario": "A cell breaks one 16-carbon chain into acetyl CoA. Later it builds one 16-carbon chain from the same number of acetyl CoA.",
+        "prompt": "Compared with the start, what has changed?",
+        "options": {
+          "a": "Nothing, because the second route undoes the first",
+          "b": "The cell has 7 more ATP, because burning fat releases energy",
+          "c": "7 NADH and 7 FADH₂ were made and then used up again",
+          "d": "7 ATP and 14 NADPH were used, and 7 NADH and 7 FADH₂ were made"
+        },
+        "key": "d",
+        "hint": "Write one list for the way down and one for the way up. Do any items cancel?",
+        "replies": {
+          "a": "Not quite. The chain is back. But were the carriers that were loaded the same ones that were used?",
+          "b": "Not quite. The energy of burning went into carriers here. And what does building do with ATP?",
+          "c": "Not quite. They were made. But which carrier does building take its electrons from?",
+          "d": "Yes. Seven rounds down loaded NAD⁺ and FAD. Seven rounds up used one ATP and two NADPH each. The chain is the same, but the trip wasn’t free."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.fat_and_protein_metabolism.claim.same_positions",
+        "lesson.fat_and_protein_metabolism.claim.round_down"
+      ],
+      "question": {
+        "id": "lesson.fat_and_protein_metabolism.heavy_hydrogen",
+        "scenario": "Cells build fatty acids with NADPH that carries heavy hydrogen. In each round, NADPH puts two of them on one carbon of the chain. Later, the cells break these chains down. The two oxidation steps of each round take hydrogen from that same carbon.",
+        "prompt": "Which carriers can pick up heavy hydrogen directly from the chains?",
+        "options": {
+          "a": "NADPH only, because it was the one that brought it",
+          "b": "NADH only, because NAD⁺ is what takes up hydrogen",
+          "c": "NADH and FADH₂, because they take hydrogen from the chain",
+          "d": "None of them, because all of it stays in the acetyl CoA"
+        },
+        "key": "c",
+        "hint": "Forget how the hydrogen got there. What does β-oxidation load in each round?",
+        "replies": {
+          "a": "Not quite. That would be the first route run backward. Which carriers take electrons in β-oxidation?",
+          "b": "Not quite. Each round has two oxidation steps. Which carrier is loaded at each of them?",
+          "c": "Yes. Building and burning work on the same carbons but with different carriers. So hydrogen that came in on NADPH can leave on NADH and FADH₂.",
+          "d": "Not quite. The scenario says that the oxidation steps take hydrogen from that carbon. Where does it go?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1d.synthesis_vs_oxidation",
+    "1d.beta_oxidation_steps",
+    "1d.beta_oxidation_round_products",
+    "1d.fat_synthesis_reductant",
+    "1d.fat_synthesis_control_enzyme",
+    "1d.amino_group_transfer",
+    "1d.nitrogen_waste_form"
+  ]
+}
