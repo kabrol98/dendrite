@@ -87,8 +87,14 @@ public struct GuidedLessons: Sendable {
             let steps = try file.steps.map { step in
                 let question = try question(step.question, skill: Attempt.guidedStep, claims: step.claims)
                 guard step.kind != .data || question.scenario != nil || question.table != nil else { throw GuidedLessonError.badShape(id) }
+                if let picture = step.picture {
+                    guard picture.name.hasPrefix(topic.id + "_"), !picture.alt.isEmpty,
+                        !checkingWording || SessionScreen.clean(picture.alt) == picture.alt
+                    else { throw GuidedLessonError.badPicture(step.question.id) }
+                }
                 return GuidedLesson.Step(
-                    kind: step.kind, title: step.title, teach: step.teach, workedExample: step.workedExample ?? [], question: question)
+                    kind: step.kind, title: step.title, teach: step.teach, workedExample: step.workedExample ?? [], picture: step.picture,
+                    question: question)
             }
             let transfer = try file.transfer.map { try question($0.question, skill: "transfer", claims: $0.claims) }
             if checkingWording {
@@ -126,7 +132,6 @@ public struct GuidedLessons: Sendable {
         return claims
     }
 
-    /// `diagram_wanted` is a note for whoever draws the diagrams, so it is not read here.
     private struct File: Decodable {
         struct Source: Decodable { let id, title, url: String }
         struct Claim: Decodable {
@@ -144,6 +149,7 @@ public struct GuidedLessons: Sendable {
             let title: String
             let teach, claims: [String]
             let workedExample: [String]?
+            let picture: GuidedLesson.Picture?
             let question: Question
         }
         struct Transfer: Decodable {
@@ -175,7 +181,18 @@ public struct GuidedLesson: Identifiable, Hashable, Sendable {
         public let teach: [String]
         /// One line for each step of the example. Empty unless `kind` is `workedExample`.
         public let workedExample: [String]
+        public let picture: Picture?
         public let question: Question
+    }
+
+    /// Drawn by `curriculum/make_pictures.py`.
+    public struct Picture: Hashable, Sendable, Decodable {
+        /// The image in the app's asset catalog. It has a light and a dark version.
+        public let name: String
+        /// What the picture shows, for someone who can't see it.
+        public let alt: String
+        /// Show it only once the step's question has been answered, because it would help with the answer. Otherwise show it above the question.
+        public let afterAnswer: Bool
     }
 
     public struct Table: Hashable, Sendable, Decodable {
@@ -241,6 +258,8 @@ public enum GuidedLessonError: Error, Equatable {
     /// Not one for every option, or one that starts with the wrong verdict.
     case badReplies(String)
     case badTable(String)
+    /// A picture without a description, or with a name that doesn't start with the topic. Names the step's question.
+    case badPicture(String)
     /// Blank, oversized, holding a link, or naming an option by its letter.
     case badText(String)
     /// Undefined, repeated, or without enough sources.

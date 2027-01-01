@@ -22,8 +22,8 @@ Lessons aren't in the app yet. [`GuidedLessons.swift`](../Packages/DendriteCore/
 - A later step should need an earlier one. If two steps could swap places, ask whether both belong.
 - Use our own wording and examples. Never copy or closely follow a book, a course or a test.
 - Where books use a word differently, say which meaning you use, in `conventions`.
-- Ask for a diagram only if it would replace words. Describe it in `diagram_wanted`, and make sure the step works without it.
-- A diagram sits above the question, so it must not show the answer. Use another example, or say that it appears after the answer.
+- Add a picture only if it would replace words, and make sure the step works without it.
+- A picture sits above the question, so it must not show the answer, or a step of the reasoning that the text leaves to the student. Use another example, or set `after_answer`. Check it against the later questions and the bank as well.
 - Explain every term before a reply or the summary uses it. Give the student numbers worked through before the hardest calculation.
 - Teach the facts that decide between the options. If the summary says “ask whether the reagent is a base”, a step has to say which ones are.
 - Describe what usually happens as usual. Watch for “only”, “never”, “always” and “the problem goes away”.
@@ -82,7 +82,7 @@ A step has:
 | `title` | The idea in a few words |
 | `teach` | Short paragraphs, at most 110 words together |
 | `worked_example` | Only in a `worked_example` step. One line of the example in each string. |
-| `diagram_wanted` | Optional. A note for whoever draws it. The app doesn't read it. |
+| `picture` | Optional. `name` starts with the topic and is an image in the app. `alt` says what it shows for someone who can't see it, in at most 65 words, and follows the same rules as the picture. `after_answer` is `true` if it may appear only after the answer. |
 | `claims` | The claims that the text and the question rest on |
 | `question` | As below |
 
@@ -94,6 +94,14 @@ A question has:
 | `scenario`, `table` | Optional, and a `data` step needs one of them. A table has `columns` and `rows`, all text. |
 | `prompt`, `options`, `key`, `hint` | As in the [question bank](questions.md), with options `a` to `d` |
 | `replies` | One for each option |
+
+### Pictures
+
+[`make_pictures.py`](make_pictures.py) draws every picture, in a light and a dark version, into `Lessons` in the app's asset catalog. Each picture is one short function there. Edit it, run the script, then look at both versions at 340 and 500 points wide. Never edit an SVG by hand. The checker refuses a picture that no lesson uses, a name that nobody has drawn, and a file that doesn't match the script.
+
+Text is at least 15 points on the 500-point canvas. Use one accent color and never tell things apart by color alone. The letters are outlines from the Inter font, in `picture_glyphs.json`, so that they look the same everywhere. Its license, the SIL Open Font License, is named in the file.
+
+### Limits
 
 The checker also limits the length of every text, spreads the right answers over the letters, and stops the right answer from usually being the longest.
 
@@ -114,6 +122,7 @@ Record the passage you read for every claim in a private evidence file. Never co
 ## Commands
 
 ```sh
+python3 curriculum/make_pictures.py
 python3 fixtures/check_lessons.py
 python3 fixtures/check_lessons.py --closest
 python3 fixtures/check_lessons.py --self-test
@@ -137,7 +146,7 @@ Copy this for each lesson. The reviewer didn't write it.
 - [ ] The lesson clears up the mix-up it names.
 - [ ] Each step teaches one idea, says why, and needs the steps before it.
 - [ ] Every statement follows from a listed claim, and the cited page says so.
-- [ ] No diagram, hint or wrong reply gives the answer away. Each wrong reply fits the thinking behind that option.
+- [ ] No picture, alt text, hint or wrong reply gives the answer away. Each wrong reply fits the thinking behind that option.
 - [ ] The transfer questions are new situations.
 - [ ] No question asks the same thing as a bank question, whatever the words.
 - [ ] The cards fit the lesson.
