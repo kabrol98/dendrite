@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.fall_flooring",
+  "section": "CP",
+  "title": "Compliant flooring and simulated hip impacts",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_2_7",
+      "title": "College Physics 2e, 2.7 Falling Objects",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects"
+    },
+    {
+      "id": "os_phys_4_3",
+      "title": "College Physics 2e, 4.3 Newton’s Second Law of Motion: Concept of a System",
+      "url": "https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system"
+    },
+    {
+      "id": "os_phys_7_2",
+      "title": "College Physics 2e, 7.2 Kinetic Energy and the Work-Energy Theorem",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem"
+    },
+    {
+      "id": "os_phys_7_3",
+      "title": "College Physics 2e, 7.3 Gravitational Potential Energy",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-3-gravitational-potential-energy"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Hip fractures in care homes often follow a sideways fall from standing. Flooring that compresses on impact might reduce the force on the hip, but it must also stay firm enough to walk on. Engineers compared floorings with a 20 kg steel hip form covered by a pad that imitates soft tissue. The form was released from rest and fell vertically onto each sample. Release height was measured from the lowest point of the pad to the top of the flooring, and air resistance was negligible. Take g as 10 m/s²."
+    },
+    {
+      "kind": "text",
+      "text": "A force sensor beneath the sample recorded the contact force, and a camera tracked the form. Compression is the distance the form traveled downward between first contact and its lowest point, and it includes the squeezing of both pad and flooring. The form then rebounded, and its greatest height was measured from the position of first contact. Table 1 gives the results of drops from 45 cm."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Drops from a height of 45 cm",
+      "columns": [
+        "Flooring",
+        "Compression (cm)",
+        "Peak force (kN)",
+        "Rebound height (cm)"
+      ],
+      "rows": [
+        [
+          "Vinyl on concrete",
+          "3.0",
+          "6.4",
+          "9.0"
+        ],
+        [
+          "Firm foam under vinyl",
+          "4.5",
+          "4.4",
+          "6.0"
+        ],
+        [
+          "Soft foam under vinyl",
+          "6.0",
+          "3.4",
+          "4.5"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The drops were then repeated from 20 cm and 80 cm. Peak forces for all three heights appear in Figure 1. Both foams were 3.5 cm thick before loading. Each point is the mean of ten drops, each onto a fresh sample, and the values within a set differed by less than 5%."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Mean peak force at three release heights",
+      "style": "line",
+      "x": {
+        "label": "Release height",
+        "unit": "cm",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Peak force",
+        "unit": "kN",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Vinyl",
+          "points": [
+            {
+              "x": 20,
+              "y": 4.3
+            },
+            {
+              "x": 45,
+              "y": 6.4
+            },
+            {
+              "x": 80,
+              "y": 8.5
+            }
+          ]
+        },
+        {
+          "name": "Firm foam",
+          "points": [
+            {
+              "x": 20,
+              "y": 3.0
+            },
+            {
+              "x": 45,
+              "y": 4.4
+            },
+            {
+              "x": 80,
+              "y": 5.8
+            }
+          ]
+        },
+        {
+          "name": "Soft foam",
+          "points": [
+            {
+              "x": 20,
+              "y": 2.3
+            },
+            {
+              "x": 45,
+              "y": 3.4
+            },
+            {
+              "x": 80,
+              "y": 9.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "An early report, written before the 80 cm drops were complete, ranked the soft foam as the most protective of the three floorings. The authors noted that the hip of a tall person may start a fall from about 80 cm, and that a fall can also begin from a bed or a chair. They had not tested how steadily people could walk on any of the samples."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.fall_flooring.q1",
+      "topic": "motion",
+      "subtopic": "Falling from rest",
+      "needs_passage": false,
+      "prompt": "A hip form strikes a floor at 5.0 m/s after falling from rest. From what height was it released? (Take g as 10 m/s² and ignore air resistance.)",
+      "options": {
+        "a": "0.25 m",
+        "b": "0.50 m",
+        "c": "1.25 m",
+        "d": "2.50 m"
+      },
+      "key": "c",
+      "hint": "Which equation links speed, distance and acceleration without using time?",
+      "explanation": "For a fall from rest, v² = 2gh, so h = 25 ÷ 20 = 1.25 m. The value 2.50 m comes from leaving out the factor of 2, and 0.50 m is the time of the fall in seconds read as a distance.",
+      "sources": [
+        "os_phys_2_7"
+      ]
+    },
+    {
+      "id": "cp.p.fall_flooring.q2",
+      "topic": "mechanical_energy",
+      "subtopic": "Energy lost in an impact",
+      "needs_passage": true,
+      "prompt": "In the 45 cm drop onto vinyl, how much mechanical energy had the form lost by the time it reached the top of its rebound?",
+      "options": {
+        "a": "18 J",
+        "b": "72 J",
+        "c": "90 J",
+        "d": "108 J"
+      },
+      "key": "b",
+      "hint": "At the release point and at the top of the rebound, what form does all the mechanical energy take?",
+      "explanation": "The form is at rest at both points, so the loss is the drop in gravitational potential energy. It rises to 9.0 cm after starting at 45 cm, a difference of 0.36 m, and 20 kg × 10 m/s² × 0.36 m = 72 J. The 18 J is the energy it kept, and 90 J is all it had at the start.",
+      "sources": [
+        "os_phys_7_3"
+      ]
+    },
+    {
+      "id": "cp.p.fall_flooring.q3",
+      "topic": "work",
+      "subtopic": "Stopping force and distance",
+      "needs_passage": true,
+      "prompt": "In the 45 cm drops, the average force that stopped the form was lower on soft foam than on vinyl. What best explains this?",
+      "options": {
+        "a": "Nearly the same energy was removed over a longer stopping distance",
+        "b": "The form was moving more slowly when it first touched the soft foam",
+        "c": "Less work was needed because the soft foam gave back less energy",
+        "d": "The form had less momentum to lose because the soft foam moved with it"
+      },
+      "key": "a",
+      "hint": "Compare the form's state at first contact on the two floorings. Then compare what happened between contact and the lowest point.",
+      "explanation": "The form fell the same 45 cm each time, so it arrived with the same speed, kinetic energy and momentum. Work equals force times distance, and the form traveled 6.0 cm while stopping on soft foam but only 3.0 cm on vinyl, so a smaller force did the job. The rebound comes after the form has stopped, so the energy given back doesn't set the stopping work.",
+      "sources": [
+        "os_phys_7_2",
+        "os_phys_7_3"
+      ]
+    },
+    {
+      "id": "cp.p.fall_flooring.q4",
+      "topic": "forces",
+      "subtopic": "Impact force and stopping distance",
+      "needs_passage": true,
+      "prompt": "Which event during the 80 cm drops best accounts for the peak force measured on soft foam?",
+      "options": {
+        "a": "The form reached a greater speed above the soft foam than above the other two floorings",
+        "b": "The foam pushed back with a steady force, so the form took longer to come to rest than on vinyl",
+        "c": "The foam sprang back before the form arrived at its lowest point, so the form fell a second time",
+        "d": "The foam was fully flattened while the form was still moving, leaving little distance to stop in"
+      },
+      "key": "d",
+      "hint": "The foam is only 3.5 cm thick. What happens to the remaining motion once it can't be squeezed any more?",
+      "explanation": "From 45 to 80 cm the force on soft foam almost tripled, while on the other floorings it rose by about a third. A 3.5 cm layer that is fully squashed can't compress further, so the speed that is left must be lost over a very short distance, which takes a large force. Impact speed depends on height alone, so it was the same on all three, and a longer stop would lower the force.",
+      "sources": [
+        "os_phys_7_2",
+        "os_phys_7_3"
+      ]
+    },
+    {
+      "id": "cp.p.fall_flooring.q5",
+      "topic": "forces",
+      "subtopic": "Judging evidence from tests",
+      "needs_passage": true,
+      "prompt": "Which result most directly weakens the early report's ranking?",
+      "options": {
+        "a": "Rebound from 45 cm was lower on soft foam than on vinyl",
+        "b": "Peak force from 80 cm was greater on soft foam than on vinyl",
+        "c": "Peak force from 20 cm was smaller on soft foam than on firm foam",
+        "d": "Compression at 45 cm was greater on soft foam than on firm foam"
+      },
+      "key": "b",
+      "hint": "Which finding shows the order of the three floorings changing?",
+      "explanation": "The report called soft foam the most protective. From 80 cm it gave 9.8 kN against 8.5 kN on bare vinyl, so at a height the authors consider realistic it was the worst of the three. The results from 20 and 45 cm all agree with the ranking: lower force, more compression and less rebound.",
+      "sources": [
+        "os_phys_4_3"
+      ]
+    }
+  ]
+}

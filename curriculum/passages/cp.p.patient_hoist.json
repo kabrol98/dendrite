@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.patient_hoist",
+  "section": "CP",
+  "title": "Forces in a mobile patient hoist",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_11_5",
+      "title": "College Physics 2e, 11.5 Pascal’s Principle",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-5-pascals-principle"
+    },
+    {
+      "id": "os_phys_5_1",
+      "title": "College Physics 2e, 5.1 Friction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction"
+    },
+    {
+      "id": "os_phys_7_2",
+      "title": "College Physics 2e, 7.2 Kinetic Energy and the Work-Energy Theorem",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem"
+    },
+    {
+      "id": "os_phys_7_3",
+      "title": "College Physics 2e, 7.3 Gravitational Potential Energy",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-3-gravitational-potential-energy"
+    },
+    {
+      "id": "os_phys_9_2",
+      "title": "College Physics 2e, 9.2 The Second Condition for Equilibrium",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium"
+    },
+    {
+      "id": "os_phys_9_3",
+      "title": "College Physics 2e, 9.3 Stability",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-3-stability"
+    },
+    {
+      "id": "os_phys_9_5",
+      "title": "College Physics 2e, 9.5 Simple Machines",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A mobile hoist lets one caregiver lift a person who can't stand. An upright mast is fixed to a wheeled base. A straight boom is hinged to the top of the mast and reaches forward over the bed, and a fabric sling hangs from its far end. A hydraulic ram, which is a piston in a cylinder of oil, stands beside the mast and pushes upward on the boom close to the hinge."
+    },
+    {
+      "kind": "text",
+      "text": "A hospital workshop measured one model with the boom held level. The sling hung 1.20 m from the hinge. The ram pushed vertically at a point 0.30 m from the hinge. The boom itself weighed 100 N, and its center of gravity was 0.60 m from the hinge. The weight of the sling was negligible."
+    },
+    {
+      "kind": "text",
+      "text": "The caregiver raises the ram with a hand pump. The pump has a small piston that pushes oil through a valve into the cylinder. The area of the pump piston is 0.50 cm², and that of the ram piston is 10 cm². The oil doesn't compress noticeably, and the two pistons are at about the same height."
+    },
+    {
+      "kind": "text",
+      "text": "The base has two long legs that roll under the bed, with the front wheels at their tips. In the normal position, the sling hangs behind the front wheels. For narrow doorways the legs can be pulled back. The sling then hangs 0.25 m in front of the front wheels. The whole empty hoist, including the boom, weighs 400 N, and in this position its center of gravity is 0.40 m behind the front wheels. The maker forbids lifting with the legs pulled back."
+    },
+    {
+      "kind": "text",
+      "text": "The workshop also recorded the oil pressure in the cylinder while a test load moved at a slow, steady speed. They compared it with the pressure calculated for the same load from the torques on a boom with no friction. While the load was going up, the measured pressure was about 8% higher than the calculated value. While the load was coming down, it was about 8% lower. The boom was close to level in both measurements, and the same gauge was used throughout."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.patient_hoist.q1",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Balancing torques",
+      "needs_passage": true,
+      "prompt": "A person who weighs 800 N hangs at rest from the level boom. Ignoring friction, what upward force does the ram exert?",
+      "options": {
+        "a": "900 N",
+        "b": "3,200 N",
+        "c": "3,400 N",
+        "d": "3,600 N"
+      },
+      "key": "c",
+      "hint": "Take torques about the hinge. Which two weights act on the boom, and how far from the hinge is each?",
+      "explanation": "About the hinge, the person gives 800 × 1.20 = 960 N·m and the boom gives 100 × 0.60 = 60 N·m. The ram must supply 1,020 N·m at 0.30 m, so its force is 3,400 N. Leaving out the boom gives 3,200 N, and placing the boom's weight at its far end gives 3,600 N. Adding the two weights, 900 N, ignores the lever arms.",
+      "sources": [
+        "os_phys_9_2",
+        "os_phys_9_3"
+      ]
+    },
+    {
+      "id": "cp.p.patient_hoist.q2",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Tipping about a support",
+      "needs_passage": true,
+      "prompt": "With the legs pulled back, what is the heaviest load that could hang at rest from the sling without tipping the hoist?",
+      "options": {
+        "a": "250 N",
+        "b": "400 N",
+        "c": "640 N",
+        "d": "1,000 N"
+      },
+      "key": "c",
+      "hint": "If the hoist is about to tip forward, which point does it turn about?",
+      "explanation": "The hoist would tip about the front wheels. Its own weight gives a torque of 400 × 0.40 = 160 N·m that holds it down, and a load at 0.25 m balances this when it weighs 160 ÷ 0.25 = 640 N. The value 250 N comes from swapping the two distances. Many adults weigh more than 640 N, which fits the maker's ban.",
+      "sources": [
+        "os_phys_9_2",
+        "os_phys_9_3"
+      ]
+    },
+    {
+      "id": "cp.p.patient_hoist.q3",
+      "topic": "fluids",
+      "subtopic": "Pressure in a hydraulic lift",
+      "needs_passage": true,
+      "prompt": "Ignoring friction, how do the force on the pump piston and the total distance it must be pushed compare with those of the ram piston during a lift?",
+      "options": {
+        "a": "The same force, over 20 times the distance",
+        "b": "1/20 of the force, over 20 times the distance",
+        "c": "20 times the force, over 1/20 of the distance",
+        "d": "1/20 of the force, over the same distance"
+      },
+      "key": "b",
+      "hint": "The pressure is the same in both places. Then think about the volume of oil that moves.",
+      "explanation": "Both pistons feel the same oil pressure, and force is pressure times area. The pump piston has 0.50 ÷ 10 = 1/20 of the area, so it needs 1/20 of the force. The volume of oil that leaves the pump must enter the cylinder, so the small piston has to sweep 20 times the distance, over many strokes. The work is the same on both sides.",
+      "sources": [
+        "os_phys_11_5",
+        "os_phys_9_5"
+      ]
+    },
+    {
+      "id": "cp.p.patient_hoist.q4",
+      "topic": "forces",
+      "subtopic": "Direction of friction",
+      "needs_passage": true,
+      "prompt": "Which explanation best fits the difference between the measured and calculated pressures in both directions?",
+      "options": {
+        "a": "The boom's weight was left out of the calculation, so the ram holds more than expected on the way up",
+        "b": "The load speeds up as it rises and slows as it descends, so the ram has to push harder on the way up",
+        "c": "Friction in the moving parts opposes the motion, so it adds to the load going up and helps to hold it coming down",
+        "d": "The gauge has a constant error, so its readings are shifted by the same amount whichever way the load moves"
+      },
+      "key": "c",
+      "hint": "The error changes sign when the direction of motion changes. Which force behaves like that?",
+      "explanation": "Friction always acts against the motion. Going up, it points the same way as the load's pull, so the ram must push harder; coming down, it points up and carries part of the load. A forgotten weight or a faulty gauge would push both readings the same way. The speed was steady, so acceleration plays no part.",
+      "sources": [
+        "os_phys_5_1"
+      ]
+    },
+    {
+      "id": "cp.p.patient_hoist.q5",
+      "topic": "work",
+      "subtopic": "Net work at constant speed",
+      "needs_passage": false,
+      "prompt": "A hoist raises a person who weighs 600 N by 0.50 m at constant speed. What is the net work done on the person during the rise?",
+      "options": {
+        "a": "300 J, because they gain potential energy",
+        "b": "300 J, because the sling pulls them upward",
+        "c": "600 J, because the sling and gravity both do work",
+        "d": "Zero, because their kinetic energy doesn't change"
+      },
+      "key": "d",
+      "hint": "Net work counts every force on the person. Which quantity does it change?",
+      "explanation": "The sling does +300 J of work and gravity does −300 J, so the net work is zero. This matches the work-energy theorem: at constant speed, kinetic energy stays the same. The 300 J of potential energy gained equals the work done by the sling alone, which isn't the net work.",
+      "sources": [
+        "os_phys_7_2",
+        "os_phys_7_3"
+      ]
+    }
+  ]
+}
