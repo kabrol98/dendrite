@@ -273,6 +273,97 @@
       ]
     },
     {
+      "id": "6a.q.which_change_is_noticed",
+      "topic": "sensation",
+      "subtopic": "Weber's law",
+      "prompt": "A person lifting weights can just notice when 100 g becomes 105 g. Weber's law holds over the whole range tested. Which of these changes will they also notice?",
+      "options": {
+        "a": "From 40 g to 41 g",
+        "b": "From 100 g to 104 g",
+        "c": "From 200 g to 212 g",
+        "d": "From 1,000 g to 1,030 g"
+      },
+      "key": "c",
+      "hint": "Turn each change into a fraction of the weight it starts from. What fraction does this person need?",
+      "explanation": "The person needs a change of 5 in 100, or 5%. Going from 200 g to 212 g is a 6% change, so it is noticed. The 1,000 g weight gains the most grams, but 30 g is only 3% of it. What counts is the change compared with the starting weight.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "6a.q.two_ways_of_saying_yes",
+      "topic": "sensation",
+      "subtopic": "Signal detection",
+      "prompt": "Two listeners each do 100 trials. A faint tone plays on 50 of them, and only static plays on the other 50. Ada says \"I heard it\" on 45 tone trials and on 40 static trials. Ben says it on 35 tone trials and on 5 static trials. What do the results show?",
+      "options": {
+        "a": "Ben tells tone from static better, and Ada says yes more readily",
+        "b": "They hear equally well, because both heard over half the tones",
+        "c": "Ben hears worse, because he missed three times as many tones",
+        "d": "Ada hears better, because she caught more of the tones"
+      },
+      "key": "a",
+      "hint": "What would a person score if they said yes on nearly every trial without listening?",
+      "explanation": "Ada says yes nearly as often when there is no tone, so her answers say little about whether a tone played. Ben misses more tones, but he says yes far more often when there is one than when there isn't. Counting only the tones caught mixes up two things: how well a person separates signal from noise, and how willing they are to say yes.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "6a.q.picture_that_moves_with_the_eye",
+      "topic": "sensation",
+      "subtopic": "Sensory adaptation",
+      "prompt": "Our eyes make tiny movements all the time, even when we stare. In a laboratory, a small projector on a contact lens makes a picture move exactly with the eye. Within seconds the picture fades from view, though it is as bright as before. What does this suggest the tiny movements normally do?",
+      "options": {
+        "a": "They let more light into the eye, so dim things can be seen",
+        "b": "They keep the light on each receptor changing, so it doesn't fade",
+        "c": "They rest the eye muscles, so the lens can stay in focus",
+        "d": "They move the picture into the blind spot, where it is filled in"
+      },
+      "key": "b",
+      "hint": "With the picture fixed to the eye, what does each receptor receive from one second to the next?",
+      "explanation": "When the picture moves with the eye, each receptor gets the same light without a break. We stop perceiving a stimulus that stays constant, and that is sensory adaptation. Small movements normally slide the edges of the picture across the receptors, so their signals keep changing. The amount of light is the same in both cases, so brightness can't be the reason.",
+      "sources": [
+        "os_psy_5_1",
+        "os_bio_36_5"
+      ]
+    },
+    {
+      "id": "6a.q.current_to_the_hand_area",
+      "topic": "sensation",
+      "subtopic": "Sensory pathways",
+      "prompt": "During brain surgery, an awake patient's left hand lies still and nothing touches it. A surgeon passes a weak current through the part of the right somatosensory cortex that receives signals from that hand. What will the patient most likely report?",
+      "options": {
+        "a": "A feeling in the right hand, on the same side as the current",
+        "b": "Nothing, because no receptor in the hand was stimulated",
+        "c": "A tingling on the scalp, where the surgeon is working",
+        "d": "A feeling in the left hand, as if something were happening there"
+      },
+      "key": "d",
+      "hint": "The brain never meets the hand itself. How does it normally work out where a touch came from?",
+      "explanation": "The somatosensory cortex is laid out as a map of the body. Activity in the hand's part of the map is experienced as coming from the hand, whatever started it. Here the current takes the place of the signals that normally arrive from the left hand. Receptors are the usual start of a sensation, but the experience depends on which part of the brain becomes active.",
+      "sources": [
+        "os_ap_14_2"
+      ]
+    },
+    {
+      "id": "6a.q.firing_that_tops_out",
+      "topic": "sensation",
+      "subtopic": "Coding intensity",
+      "prompt": "Two touch neurons are tested with four weights. Neuron A fires 20, 90, 90 and 90 times per second for 5, 20, 40 and 80 g. Neuron B fires 0, 0, 25 and 60 times per second for the same weights. Which neuron can tell the brain whether 40 g or 80 g is on the skin?",
+      "options": {
+        "a": "Neuron B, because its rate still differs between them",
+        "b": "Both neurons, because both are firing at both weights",
+        "c": "Neuron A, because it fires faster at both weights",
+        "d": "Neither neuron, because all action potentials are equal in size"
+      },
+      "key": "a",
+      "hint": "If you could see only one neuron's firing rate, which neuron would let you guess the weight?",
+      "explanation": "The firing rate carries the strength of a stimulus, so a neuron is useful only while its rate changes. Neuron A has reached its top rate by 20 g, and its message for 40 g and 80 g is the same. Neuron B goes from 25 to 60. Firing fast isn't enough: a rate that never changes can't report a difference. Neuron A is the better guide for light weights.",
+      "sources": [
+        "os_bio_36_1"
+      ]
+    },
+    {
       "id": "6a.q.damaged_optic_tract",
       "topic": "vision",
       "subtopic": "Visual pathway",
@@ -455,6 +546,97 @@
       ]
     },
     {
+      "id": "6a.q.star_that_vanishes",
+      "topic": "vision",
+      "subtopic": "Rods and cones",
+      "prompt": "On a dark night, a hiker notices a very faint star near the edge of their view. When they look straight at it, it disappears. When they look slightly to one side, it comes back. What explains this?",
+      "options": {
+        "a": "The center of the retina has mostly cones, which need more light than rods",
+        "b": "The lens can focus faint light only on the edges of the retina",
+        "c": "The star's image falls on the blind spot when they look straight at it",
+        "d": "The center of the retina adapts to the star within a second"
+      },
+      "key": "a",
+      "hint": "Which part of the retina gets the star's image in each case, and what kind of cell is found there?",
+      "explanation": "Looking straight at something puts its image on the fovea, which is packed with cones. Cones give sharp vision but need plenty of light. Looking to one side moves the image onto a region rich in rods, which respond to very dim light. The blind spot is a tempting answer, but it lies off to the side of the fovea, so looking straight at a star doesn't use it.",
+      "sources": [
+        "os_bio_36_5"
+      ]
+    },
+    {
+      "id": "6a.q.silent_rods_in_the_dark",
+      "topic": "vision",
+      "subtopic": "Processing in the retina",
+      "prompt": "In the dark, rods and cones steadily hold back the bipolar cells that report light. An eye is kept in total darkness while a drug stops its rods and cones from releasing their transmitter. What will these bipolar cells do?",
+      "options": {
+        "a": "Become active, but only after a light is switched on",
+        "b": "Stay quiet, because nothing excites them now",
+        "c": "Stay quiet, because there is no light to report",
+        "d": "Become active, as they do when light comes on"
+      },
+      "key": "d",
+      "hint": "What are the photoreceptors doing to these bipolar cells before the drug arrives? Then take that away.",
+      "explanation": "In the dark, the photoreceptors' transmitter keeps these bipolar cells quiet. Light normally stops that release, and the bipolar cells become active because the brake is gone. The drug takes away the same brake without any light, so the retina sends a false report of light. It is tempting to think that silent photoreceptors mean a silent pathway, but here silence is the signal.",
+      "sources": [
+        "os_bio_36_5"
+      ]
+    },
+    {
+      "id": "6a.q.each_eye_tested_alone",
+      "topic": "vision",
+      "subtopic": "Visual pathway",
+      "prompt": "A patient's eyes are tested one at a time. The right eye can't see anything on its right side. The left eye can't see anything on its left side. Everything else is normal. Where is the damage most likely to be?",
+      "options": {
+        "a": "In the middle of the optic chiasm, where fibers cross over",
+        "b": "In both optic nerves, between the eyes and the point where they meet",
+        "c": "In the left optic tract, behind the point where the nerves meet",
+        "d": "In the visual cortex on the right side of the brain"
+      },
+      "key": "a",
+      "hint": "Each eye has lost its outer half. Which half of the retina sees that part, and where do its fibers go?",
+      "explanation": "Light from the outer side of the world lands on the inner half of each retina. Fibers from both inner halves cross at the chiasm, so one injury in the middle of it removes the outer view of both eyes. Damage to one tract, or to the cortex on one side, would take the same side of the view from both eyes. Cutting both optic nerves would blind the eyes completely.",
+      "sources": [
+        "os_ap_14_2"
+      ]
+    },
+    {
+      "id": "6a.q.yellow_after_blue",
+      "topic": "vision",
+      "subtopic": "Color vision theories",
+      "prompt": "A person stares at a bright blue screen for a minute and then looks at a pale yellow wall. Compared with its usual look, how will the wall appear, according to opponent-process theory?",
+      "options": {
+        "a": "The same, because afterimages appear only on white surfaces",
+        "b": "Gray, because the blue and yellow signals cancel out",
+        "c": "A stronger yellow, because the afterimage of blue is yellow",
+        "d": "Greenish, because blue light is still mixing with the yellow"
+      },
+      "key": "c",
+      "hint": "First decide what color the person would see on a plain white wall. Then add it to this one.",
+      "explanation": "In this theory, blue and yellow are opposite ends of one channel. After a minute of blue, the channel swings toward yellow when the blue stops. On a white wall this would give a yellow afterimage. On a yellow wall the two add up, so the yellow looks richer. Blue and yellow would cancel if they were present together, but the blue light is gone.",
+      "sources": [
+        "os_bio_36_5",
+        "os_psy_5_3"
+      ]
+    },
+    {
+      "id": "6a.q.which_task_becomes_hard",
+      "topic": "vision",
+      "subtopic": "Two visual pathways",
+      "prompt": "An injury destroys the visual stream that runs into the temporal lobe on both sides. The stream into the parietal lobe is unharmed, and so is the person's eyesight. Which everyday task becomes the hardest?",
+      "options": {
+        "a": "Stepping over a puddle on the sidewalk",
+        "b": "Telling a coin from a button lying on a table",
+        "c": "Catching a set of keys tossed by a friend",
+        "d": "Reaching around a glass to pick up a plate"
+      },
+      "key": "b",
+      "hint": "Sort the four tasks by what vision has to provide: what something is, or where it is.",
+      "explanation": "The stream into the temporal lobe works out what an object is. The stream into the parietal lobe works out where things are and guides movement. Telling a coin from a button depends on recognizing them by sight. Stepping, catching and reaching mostly need position and distance, so they can go on without the person being able to name what they see.",
+      "sources": [
+        "os_ap_14_2"
+      ]
+    },
+    {
       "id": "6a.q.damaged_base",
       "topic": "hearing",
       "subtopic": "Pitch and the cochlea",
@@ -633,6 +815,96 @@
       "explanation": "The cochlear fluid can hardly be compressed. When the stapes pushes the oval window in, the round window bulges out, and that lets the fluid move. If the round window were rigid, the fluid would have little room to move, and the basilar membrane would vibrate less. The eardrum and the nerve fibers wouldn't be affected directly.",
       "sources": [
         "os_ap_14_1"
+      ]
+    },
+    {
+      "id": "6a.q.wax_in_the_outer_ear",
+      "topic": "hearing",
+      "subtopic": "Locating sounds",
+      "prompt": "Soft wax fills the folds of both outer ears but leaves the ear canals open. Sounds still reach both eardrums at full strength. With their eyes closed and their head still, which question will the listener now get wrong most often?",
+      "options": {
+        "a": "\"Is the second voice louder or softer than the first?\"",
+        "b": "\"Is the voice on your left or on your right?\"",
+        "c": "\"Is the voice in front of you or behind you?\"",
+        "d": "\"Is the second voice higher or lower in pitch?\""
+      },
+      "key": "c",
+      "hint": "Which of these could still be answered by comparing the two ears? Which one gives both ears the same thing?",
+      "explanation": "A sound straight ahead and a sound straight behind reach both ears at the same time and with the same strength, so comparing the ears doesn't help. The folds of the outer ear change a sound slightly depending on its direction, and the wax removes that clue. Left and right still differ between the ears in timing and level, so that judgment survives.",
+      "sources": [
+        "os_psy_5_4"
+      ]
+    },
+    {
+      "id": "6a.q.hairs_bend_both_ways",
+      "topic": "hearing",
+      "subtopic": "Hair cells",
+      "prompt": "A pure 200 Hz tone bends a hair cell's stereocilia toward the tallest one and then toward the shortest one, 200 times per second. What happens to the voltage inside the hair cell while the tone lasts?",
+      "options": {
+        "a": "It rises and falls 200 times per second",
+        "b": "It rises once and stays high until the tone stops",
+        "c": "It rises 400 times per second, once for each bend",
+        "d": "It falls once and stays low until the tone stops"
+      },
+      "key": "a",
+      "hint": "What happens to the channels when the hairs bend each way? Follow one full back-and-forth movement.",
+      "explanation": "Bending toward the tallest hair pulls the channels open, and the cell depolarizes. Bending toward the shortest hair lets them close, and the voltage falls again. So each full cycle of the sound gives one rise and one fall. If bending either way opened the channels, there would be two rises in each cycle, or 400 per second.",
+      "sources": [
+        "os_ap_14_1"
+      ]
+    },
+    {
+      "id": "6a.q.matched_by_ear",
+      "topic": "hearing",
+      "subtopic": "Loudness and frequency",
+      "prompt": "A listener turns a dial until a 60 Hz hum sounds exactly as loud as a 3,000 Hz whistle. A meter then measures the intensity level of each sound in decibels. What will it show?",
+      "options": {
+        "a": "The same level, because they sound equally loud",
+        "b": "A higher level for the hum than for the whistle",
+        "c": "The same level, because decibels measure loudness",
+        "d": "A higher level for the whistle than for the hum"
+      },
+      "key": "b",
+      "hint": "At which of the two frequencies is the ear more sensitive? What must the other sound do to keep up?",
+      "explanation": "The ear is most sensitive between about 2,000 and 5,000 Hz, and much less sensitive to low sounds. To seem as loud as the whistle, the hum must carry more intensity. Decibels measure the physical intensity of a sound. Loudness is what we perceive, and it depends on frequency as well.",
+      "sources": [
+        "os_phys_17_6"
+      ]
+    },
+    {
+      "id": "6a.q.pressure_through_the_bones",
+      "topic": "hearing",
+      "subtopic": "The middle ear",
+      "prompt": "In a simple model of the ear, the eardrum has an area of 60 mm². The bones of the middle ear double the force it receives and press it onto an oval window of 3 mm². How many times greater is the pressure on the oval window than on the eardrum?",
+      "options": {
+        "a": "2 times",
+        "b": "20 times",
+        "c": "22 times",
+        "d": "40 times"
+      },
+      "key": "d",
+      "hint": "Pressure is force divided by area. How does each of the two changes affect it?",
+      "explanation": "The force is 2 times greater, and it is spread over an area 20 times smaller (60 ÷ 3). Pressure is force divided by area, so it rises 2 × 20 = 40 times. The two effects multiply. Adding them, which gives 22, would be a mistake. This extra pressure helps airborne sound move the fluid in the cochlea.",
+      "sources": [
+        "os_phys_17_6"
+      ]
+    },
+    {
+      "id": "6a.q.one_electrode_two_rates",
+      "topic": "hearing",
+      "subtopic": "Pitch and the cochlea",
+      "prompt": "A person with a cochlear implant gets electrical pulses from one electrode, always at the same spot in the cochlea. At 100 pulses per second they hear a low pitch. At 200 pulses per second they hear a higher one. Which idea about pitch does this support, and why?",
+      "options": {
+        "a": "Temporal theory, because the implant reaches every place in the cochlea",
+        "b": "Place theory, because faster pulses travel farther along the cochlea",
+        "c": "Temporal theory, because pitch changed while the place stayed the same",
+        "d": "Place theory, because the electrode stays at one place"
+      },
+      "key": "c",
+      "hint": "In this test, one possible source of pitch is held constant and the other is changed. Which is which?",
+      "explanation": "The same spot is stimulated both times, so the place can't explain the change in pitch. Only the timing of the signals changed, and temporal theory says that timing carries pitch. This fits low frequencies. At very high frequencies neurons can't fire fast enough to follow the sound, and only the place on the basilar membrane can carry the pitch.",
+      "sources": [
+        "os_psy_5_4"
       ]
     },
     {
@@ -819,6 +1091,96 @@
       ]
     },
     {
+      "id": "6a.q.buzzing_the_biceps",
+      "topic": "other_senses",
+      "subtopic": "Muscle sense",
+      "prompt": "A blindfolded person holds one elbow still at a right angle. A small vibrator on the biceps makes its stretch receptors fire as if the muscle were being lengthened. Where will the person feel that the forearm is?",
+      "options": {
+        "a": "Exactly where it is, because the joint hasn't moved",
+        "b": "More bent than it is, because an active biceps bends the elbow",
+        "c": "Straighter than it is, because a longer biceps means an open elbow",
+        "d": "Nowhere, because limb position can't be sensed without sight"
+      },
+      "key": "c",
+      "hint": "The brain believes the message it gets. In what arm position would the biceps really be long?",
+      "explanation": "Muscle spindles report how stretched a muscle is. The biceps is stretched when the elbow is straight, so the false message \"the biceps is long\" is felt as a straighter arm. The biceps does bend the elbow when it contracts, but these receptors report length, not effort. The joint really is still. The error shows that the sense of position is built from such signals.",
+      "sources": [
+        "os_bio_36_2"
+      ]
+    },
+    {
+      "id": "6a.q.pain_after_healing",
+      "topic": "other_senses",
+      "subtopic": "Temperature and pain",
+      "prompt": "A deep cut on the arm also injured a nerve. Six months later the skin and muscle have fully healed, with no swelling. Yet the area burns much of the time, and a light touch there hurts badly. What best explains the pain?",
+      "options": {
+        "a": "The injured nerve itself is producing and exaggerating pain signals",
+        "b": "The touch receptors in the area have died, and pain is what remains",
+        "c": "The tissue must still be damaged, because pain always reports an injury",
+        "d": "The person is remembering the cut, so no pain signals are involved"
+      },
+      "key": "a",
+      "hint": "Pain can start in damaged tissue or in the system that carries the message. Which one is still damaged?",
+      "explanation": "Pain that reports damaged or swollen tissue usually goes away as the tissue heals. Here the tissue is fine, but the nerve was hurt. An injured nerve can send exaggerated pain signals by itself, and this is called neuropathic pain. It is real pain with a physical cause, even though it no longer warns of an injury to the skin.",
+      "sources": [
+        "os_psy_5_5"
+      ]
+    },
+    {
+      "id": "6a.q.four_receptors_many_smells",
+      "topic": "other_senses",
+      "subtopic": "Smell",
+      "prompt": "A simple animal has only 4 types of smell receptor. Each odor switches on one or more of the types, and the brain reads which types are on. At most, how many different odors could the animal tell apart this way?",
+      "options": {
+        "a": "4",
+        "b": "8",
+        "c": "15",
+        "d": "24"
+      },
+      "key": "c",
+      "hint": "Each receptor type is either on or off. Count the possible patterns, and leave out the one in which nothing is on.",
+      "explanation": "Each type has two states, so there are 2 × 2 × 2 × 2 = 16 patterns. One of them has every type off, which means no smell, so 15 are left. If each odor had its own receptor, the animal could detect only 4. Reading combinations is how about 350 types of receptor in people can serve for thousands of smells.",
+      "sources": [
+        "os_bio_36_3"
+      ]
+    },
+    {
+      "id": "6a.q.baking_soda_in_lemon_juice",
+      "topic": "other_senses",
+      "subtopic": "Taste",
+      "prompt": "Baking soda is stirred into unsweetened lemon juice until the pH rises from 2.5 to 6. What happens to the sour taste, and why?",
+      "options": {
+        "a": "It grows stronger, because a higher pH means more hydrogen ions",
+        "b": "It weakens, because sodium ions block the sour receptor proteins",
+        "c": "It stays the same, because the citrate from the lemon is still there",
+        "d": "It weakens, because fewer hydrogen ions enter the taste cells"
+      },
+      "key": "d",
+      "hint": "Which particle do sour taste cells respond to? What does a higher pH say about how much of it there is?",
+      "explanation": "Sour taste cells respond to hydrogen ions, which enter the cell and depolarize it. Raising the pH from 2.5 to 6 removes more than 99.9% of the free hydrogen ions, so the cells respond less. Citrate does stay in the drink, but it isn't what the sour cells detect. The sodium adds some saltiness of its own.",
+      "sources": [
+        "os_ap_14_1"
+      ]
+    },
+    {
+      "id": "6a.q.split_between_the_legs",
+      "topic": "other_senses",
+      "subtopic": "Touch and pain pathways",
+      "prompt": "After an accident, a patient can't feel light touch in the right leg and can't feel pain in the left leg. Pain in the right leg and light touch in the left leg are normal. Where is the injury most likely to be?",
+      "options": {
+        "a": "In the thalamus on the right side of the brain",
+        "b": "In the right half of the spinal cord, above where the leg nerves enter",
+        "c": "In the nerves of both legs, before they reach the spinal cord",
+        "d": "In the left half of the spinal cord, above where the leg nerves enter"
+      },
+      "key": "b",
+      "hint": "For each lost feeling, decide which side of the cord its fibers travel on. Where do the two overlap?",
+      "explanation": "Touch fibers go up the cord on the side they entered and cross only in the brain stem. Pain fibers cross soon after they enter. So the right half of the cord carries touch from the right leg and pain from the left leg, and one injury there removes both. An injury to the thalamus comes after both crossings. It would take touch and pain from the same leg.",
+      "sources": [
+        "os_ap_14_2"
+      ]
+    },
+    {
       "id": "6a.q.garbled_message",
       "topic": "perception",
       "subtopic": "Top-down processing",
@@ -1001,6 +1363,97 @@
       ]
     },
     {
+      "id": "6a.q.dots_pushed_into_rows",
+      "topic": "perception",
+      "subtopic": "Gestalt principles",
+      "prompt": "Dots stand in an evenly spaced grid. Each column is all red or all blue, and people see columns. The dots are then slid sideways until the dots in each row nearly touch, while the rows stay far apart. Now most people see rows of mixed colors. What does this show?",
+      "options": {
+        "a": "People group by color only when there are more than two colors",
+        "b": "Likeness wins whenever the two principles suggest different groups",
+        "c": "People stop seeing the colors when the dots are close together",
+        "d": "Nearness can win when it and likeness suggest different groups"
+      },
+      "key": "d",
+      "hint": "Name the clue that makes columns and the clue that makes rows. Which of the two did the change strengthen?",
+      "explanation": "The shared colors suggest columns, because like things are grouped together. Moving the dots adds a competing clue: things that are close together are also grouped, and now that means rows. People report rows, so nearness won here. The colors are still visible, so they haven't been lost. They simply no longer decide the grouping.",
+      "sources": [
+        "os_psy_5_6"
+      ]
+    },
+    {
+      "id": "6a.q.moth_on_the_bark",
+      "topic": "perception",
+      "subtopic": "Gestalt principles",
+      "prompt": "A speckled moth rests on bark with the same speckles. A person with good eyesight looks right at it and sees only bark. The moth walks onto a smooth white post, and they see it at once. Why was it invisible before?",
+      "options": {
+        "a": "The person's eyes had adapted to the speckled pattern",
+        "b": "Nothing marked its outline, so it wasn't separated from the background",
+        "c": "The person was paying attention to something else nearby",
+        "d": "Too little light from the moth was reaching the person's eyes"
+      },
+      "key": "b",
+      "hint": "Light from the moth reached the eye both times. What else does the brain need in order to treat it as a thing?",
+      "explanation": "To see an object, the brain has to separate a figure from its background. On the bark, the moth's speckles ran into the bark's speckles, so no outline set it apart. On the white post, its edges stand out. The eyes received light from the moth in both places, which shows that receiving light from an object isn't enough to perceive it.",
+      "sources": [
+        "os_psy_5_6"
+      ]
+    },
+    {
+      "id": "6a.q.post_that_jumps",
+      "topic": "perception",
+      "subtopic": "Depth cues",
+      "prompt": "With their head still, a person looks at distant hills, first with only the left eye and then with only the right. A fence post seems to jump a long way against the hills. A tree seems to jump only a little. What can the person conclude?",
+      "options": {
+        "a": "The post and the tree are equally far away",
+        "b": "The jumps say nothing about how far away things are",
+        "c": "The post is closer to them than the tree is",
+        "d": "The tree is closer to them than the post is"
+      },
+      "key": "c",
+      "hint": "Try it with a finger held near your nose, and then at arm's length. When is the jump bigger?",
+      "explanation": "The eyes are a few centimeters apart, so each one sees things from a slightly different place. The closer an object is, the more its position against the distance differs between the two views. The post jumps more, so it is closer. The brain uses this same difference between the two eyes to judge depth when both are open.",
+      "sources": [
+        "os_psy_5_3"
+      ]
+    },
+    {
+      "id": "6a.q.painted_street_one_eye",
+      "topic": "perception",
+      "subtopic": "Depth cues",
+      "prompt": "A flat painting shows a street with its sides drawn closer together in the distance. Viewed from nearby with both eyes, it has some depth. With one eye closed, the depth often looks more convincing. What best explains this?",
+      "options": {
+        "a": "Closing an eye makes the painted lines meet at a sharper angle",
+        "b": "With one eye closed, no comparison of two views reveals the flat surface",
+        "c": "One eye alone sees more depth cues than two eyes together do",
+        "d": "With one eye closed, the brain compares that eye's view with memory of the other"
+      },
+      "key": "b",
+      "hint": "The painting gives one message about depth. What message do two open eyes give about the canvas itself?",
+      "explanation": "Lines that come together are a depth cue that works with one eye, so the painting can suggest distance. But two open eyes also compare their views, and that comparison says every part of the canvas is at nearly the same distance. Closing one eye removes this contrary evidence and leaves the painted cue alone. No new depth cues are gained.",
+      "sources": [
+        "os_psy_5_3"
+      ]
+    },
+    {
+      "id": "6a.q.smudged_five",
+      "topic": "perception",
+      "subtopic": "Top-down processing",
+      "prompt": "A smudged mark could be a 5 or an S. Placed between numbers, it is read as 5. Placed between letters, it is read as S. Which extra result would best support the claim that context, and not the mark itself, decides the reading?",
+      "options": {
+        "a": "With nothing around it, the mark is read as 5 or S equally often",
+        "b": "The mark is read faster when it is printed larger",
+        "c": "People with sharper eyesight read the mark more quickly",
+        "d": "A clearly printed 5 is read correctly among letters"
+      },
+      "key": "a",
+      "hint": "If the mark leaned toward one reading by itself, what would people say when they saw it alone?",
+      "explanation": "If the mark is read both ways equally often when it stands alone, the information reaching the eye doesn't favor either reading. The surrounding characters must then tip the balance, and that is knowledge guiding perception from the top down. A clear 5 read correctly among letters shows the opposite case, where the mark itself is strong enough to decide.",
+      "sources": [
+        "os_psy_5_1",
+        "os_psy_5_6"
+      ]
+    },
+    {
       "id": "6a.q.counting_red_cars",
       "topic": "attention",
       "subtopic": "Inattentional blindness",
@@ -1144,6 +1597,96 @@
       "explanation": "Splitting attention harmed memory for meanings, so that learning needed effort. The sense of how often something happened survived, which fits automatic processing: we encode details such as frequency without trying. If the words hadn't reached the ears, both results would have suffered. The meanings of words you already know come to mind automatically, but linking new words to their meanings takes effort.",
       "sources": [
         "os_psy_8_1"
+      ]
+    },
+    {
+      "id": "6a.q.crows_gulls_and_a_cat",
+      "topic": "attention",
+      "subtopic": "Inattentional blindness",
+      "prompt": "Two groups watch the same film of black crows and white gulls landing on a beach. One group counts the crows, and the other counts the gulls. In the middle, a black cat strolls across. Which result is most likely?",
+      "options": {
+        "a": "Nobody in either group notices it, because counting uses up all of their attention",
+        "b": "Nearly everyone in both groups notices it, because a cat on a beach is unexpected",
+        "c": "More of the gull counters notice the cat, because it differs from what they look for",
+        "d": "More of the crow counters notice the cat, because it shares the color they look for"
+      },
+      "key": "d",
+      "hint": "Attention is set for one kind of thing and against another. On which side of that line does the cat fall?",
+      "explanation": "People who count crows are attending to black shapes and ignoring white ones, so a black cat fits what they let in. People who count gulls are shutting out black shapes, and the cat goes with them. Being unexpected doesn't make something noticed: many people miss a surprising visitor while they count. But some do notice it, so counting doesn't block everything.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "6a.q.blue_tile_cracked_tile",
+      "topic": "attention",
+      "subtopic": "What directs attention",
+      "prompt": "People search a wall of gray tiles. They find the one blue tile in 0.5 s, whether the wall has 5 tiles or 40. They find the one tile with a hairline crack in 0.8 s on a wall of 5 and in 4 s on a wall of 40. What best explains the difference?",
+      "options": {
+        "a": "Both tiles draw attention by themselves, but the crack does it more slowly",
+        "b": "The blue tile draws attention by itself, and the cracked one must be hunted for",
+        "c": "Both tiles must be hunted for, but people are more skilled at finding blue",
+        "d": "The cracked tile draws attention by itself, and the blue one must be hunted for"
+      },
+      "key": "b",
+      "hint": "If you had to check the tiles one after another, how would more tiles affect your time?",
+      "explanation": "Extra tiles cost no time in the search for blue. The blue tile stands out from the gray ones and pulls attention to itself, which is bottom-up. Extra tiles cost a lot of time in the search for the crack. People must steer their attention from tile to tile with the goal in mind, which is top-down. A small gap in skill couldn't make one search ignore the number of tiles.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "6a.q.silent_in_the_fog",
+      "topic": "attention",
+      "subtopic": "Effort and practice",
+      "prompt": "A driver with 20 years of experience chats easily on the way to work each day. One evening they drive an unknown mountain road in thick fog, and they stop talking in the middle of a sentence. What best explains the silence?",
+      "options": {
+        "a": "Practiced skills never use attention, so the cause must be tiredness",
+        "b": "Talking is automatic for everyone, so it stops when a person is afraid",
+        "c": "Driving now needs their attention again, so less is left for talking",
+        "d": "Their driving skill has faded, because it wasn't practiced in fog"
+      },
+      "key": "c",
+      "hint": "What is different about this road that the daily drive doesn't ask of them?",
+      "explanation": "Years of practice make ordinary driving nearly automatic, and that leaves attention free for talk. The practice was on familiar, predictable roads. Fog and unknown bends need effort again, so the two tasks now compete and the talk gives way. A practiced skill needs less attention in the conditions it was practiced in. It doesn't become free of attention everywhere.",
+      "sources": [
+        "os_psy_8_1"
+      ]
+    },
+    {
+      "id": "6a.q.asked_to_sniff",
+      "topic": "attention",
+      "subtopic": "Inattention and adaptation",
+      "prompt": "A kitchen smells faintly of burnt toast, and neither cook has mentioned it. Lena has been there for an hour. Omar came in two minutes ago, staring at his phone. Each is asked to sniff the air. Lena still smells nothing, and Omar smells it at once. What had kept each of them from noticing?",
+      "options": {
+        "a": "Adaptation for Lena, and lack of attention for Omar",
+        "b": "Adaptation in both of them",
+        "c": "Lack of attention for Lena, and adaptation for Omar",
+        "d": "Lack of attention in both of them"
+      },
+      "key": "a",
+      "hint": "Being asked to sniff turns a person's attention to the smell. Whom does that help, and whom doesn't it help?",
+      "explanation": "The request turns both cooks' attention to the air. Omar then smells the toast at once, so his nose was working and only his attention was elsewhere. Lena attends and still smells nothing, because after an hour of the same steady smell she has adapted. Both had failed to notice the smell, but turning attention to it can undo only one of the two causes.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "6a.q.calls_in_the_simulator",
+      "topic": "attention",
+      "subtopic": "Inattentional blindness",
+      "prompt": "In a forklift simulator, drivers pass 20 warning signs in plain view. They miss 2 signs on average while music plays, 8 while talking on a phone held in one hand and 8 while talking through a headset. What do these results suggest is the main cause of the missed signs?",
+      "options": {
+        "a": "Having only one hand free for steering",
+        "b": "Giving attention to the conversation",
+        "c": "Looking away from the road at the phone",
+        "d": "Hearing any sound during the drive"
+      },
+      "key": "b",
+      "hint": "For each possible cause, ask which of the three groups had it. Which cause fits both groups that missed 8?",
+      "explanation": "Both groups that talked missed 8 signs, though one of them had both hands free and no phone to look at. So neither the hand nor the eyes explain it. The music group also heard sound and missed few. What the two talking groups share is a conversation that takes attention, and a sign can be in full view and still go unnoticed when attention is elsewhere.",
+      "sources": [
+        "os_psy_5_1"
       ]
     }
   ]
