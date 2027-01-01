@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.social_class",
+  "category": "10A",
+  "topic": "social_class",
+  "title": "One success story isn’t a pattern",
+  "minutes": 9,
+  "goal": "Judge how much family background matters by comparing chances, and work out which resource is passing an advantage on.",
+  "mix_up": "Taking a few people who rose from poverty as proof that background doesn’t matter. Compare the chances of people who started in different places.",
+  "conventions": [
+    "“Top fifth” means the fifth of people with the highest incomes. It always holds 20 people in every 100, however rich a country becomes.",
+    "The places and figures are made up."
+  ],
+  "sources": [
+    {
+      "id": "os_soc_9_2",
+      "title": "Introduction to Sociology 3e, 9.2 Social Stratification and Mobility in the United States",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/9-2-social-stratification-and-mobility-in-the-united-states"
+    },
+    {
+      "id": "os_soc_16_2",
+      "title": "Introduction to Sociology 3e, 16.2 Theoretical Perspectives on Education",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/16-2-theoretical-perspectives-on-education"
+    },
+    {
+      "id": "os_soc_18_3",
+      "title": "Introduction to Sociology 3e, 18.3 Work in the United States",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/18-3-work-in-the-united-states"
+    },
+    {
+      "id": "wp_reproduction",
+      "title": "Social reproduction (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Social_reproduction"
+    },
+    {
+      "id": "os_soc_9_1",
+      "title": "Introduction to Sociology 3e, 9.1 What Is Social Stratification?",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/9-1-what-is-social-stratification"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.social_class.claim.mobility",
+      "text": "Social mobility is movement between positions in society. Intergenerational mobility compares people with their parents.",
+      "sources": [
+        "os_soc_9_2"
+      ]
+    },
+    {
+      "id": "lesson.social_class.claim.rare_rise",
+      "text": "Some people rise from poverty to great success, but they are a small part of the population, and unequal schooling and opportunity make it harder.",
+      "sources": [
+        "os_soc_9_2"
+      ]
+    },
+    {
+      "id": "lesson.social_class.claim.everyone_up",
+      "text": "A change in the whole economy can raise the standard of living of nearly everyone.",
+      "sources": [
+        "os_soc_9_2"
+      ]
+    },
+    {
+      "id": "lesson.social_class.claim.capitals",
+      "text": "Families can pass on wealth, cultural capital (useful knowledge of how things are done) and social capital (useful contacts).",
+      "sources": [
+        "os_soc_9_2",
+        "os_soc_16_2",
+        "os_soc_18_3"
+      ]
+    },
+    {
+      "id": "lesson.social_class.claim.reproduction",
+      "text": "Social reproduction is the passing of inequality from one generation to the next. Schools can take part in it by rewarding knowledge that some children bring from home.",
+      "sources": [
+        "os_soc_16_2",
+        "wp_reproduction"
+      ]
+    },
+    {
+      "id": "lesson.social_class.claim.merit",
+      "text": "In a meritocracy, position would depend only on effort and merit. In real societies, other factors matter too.",
+      "sources": [
+        "os_soc_9_1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "From one story to a rate",
+      "teach": [
+        "Social mobility means moving up or down in society. When we compare people with their parents, it is called intergenerational mobility.",
+        "Stories of people who rose from nothing are true and impressive. But a story shows only that something can happen. It doesn’t show how often. To find out whether background matters, you need two rates: how often do people from poor homes get there, and how often do people from rich homes? If background made no difference, the two would be about equal."
+      ],
+      "claims": [
+        "lesson.social_class.claim.mobility",
+        "lesson.social_class.claim.rare_rise"
+      ],
+      "question": {
+        "id": "lesson.social_class.thirty_owners",
+        "prompt": "A town is proud that 30 of its business owners grew up poor. Which extra information would best show whether family background matters there?",
+        "options": {
+          "a": "How hard each of the 30 had to work to get started",
+          "b": "How many owners in the next town also grew up poor",
+          "c": "How much money the 30 earn now, compared with their parents",
+          "d": "What share of people from poor and from rich homes became owners"
+        },
+        "key": "d",
+        "hint": "The 30 are a count. What would you need in order to turn it into a fair comparison?",
+        "replies": {
+          "a": "Not quite. This would make the stories richer. But would it say anything about people who aren’t among the 30?",
+          "b": "Not quite. That gives you a second count. Would you know how many people each count was drawn from, or how people from rich homes did?",
+          "c": "Not quite. That shows how far these people have come. Does it show what usually happens to people who start where they did?",
+          "d": "Yes. Two rates can be compared. If 1 in 100 from poor homes and 20 in 100 from rich homes became owners, background matters a lot, and the 30 stories would all still be true."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "What “no difference” would look like",
+      "teach": [
+        "You need something to compare the rates with. The top fifth always holds 20 in every 100 people. So if background made no difference, 20 of every 100 children from any kind of home would end up there.",
+        "Above 20 means a head start. Below 20 means that something is in the way. This doesn’t tell you what it is, only that starting point and result are linked."
+      ],
+      "worked_example": [
+        "In one city, 100 children from the poorest fifth of homes and 100 from the richest fifth are followed for 40 years.",
+        "If background made no difference: 20 and 20 would reach the top fifth.",
+        "What happened: 6 and 42.",
+        "Compare: 42 ÷ 6 = 7. A child from the richest homes was seven times as likely to get there.",
+        "Those 6 are real success stories. The pattern is still far from equal."
+      ],
+      "claims": [
+        "lesson.social_class.claim.mobility",
+        "lesson.social_class.claim.merit"
+      ],
+      "question": {
+        "id": "lesson.social_class.if_it_stopped_mattering",
+        "prompt": "Suppose background stopped making any difference in this city. Of 100 children born into the richest fifth, how many would you expect to end up below the top fifth?",
+        "options": {
+          "a": "About 20",
+          "b": "About 58",
+          "c": "About 80",
+          "d": "None"
+        },
+        "key": "c",
+        "hint": "How many of any 100 children would reach the top fifth? The question asks about the others.",
+        "replies": {
+          "a": "Not quite. This is how many would reach the top fifth. Read the question again: where do the others end up?",
+          "b": "Not quite. That is what the worked example shows, with 42 staying. Would 42 still stay if their background gave them no advantage?",
+          "c": "Yes. With no advantage, only 20 of them would reach the top fifth, like any other 100 children. The other 80 would end up lower. Since places at the top are limited, equal chances mean that more children from rich homes move down as well as more from poor homes moving up.",
+          "d": "Not quite. Equal chances are often pictured as the poor moving up. But the top fifth has room for only 20 in every 100. Who would have to make way?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Two different questions",
+      "teach": [
+        "There is one more trap. When an economy grows, nearly everybody can become better off than their parents were. That is a real gain. But it answers a different question.",
+        "One question is whether people have more than their parents had. The other is whether children from different homes have the same chance of reaching the top. They need different figures."
+      ],
+      "claims": [
+        "lesson.social_class.claim.everyone_up",
+        "lesson.social_class.claim.mobility"
+      ],
+      "question": {
+        "id": "lesson.social_class.two_claims",
+        "scenario": "A minister makes two claims. First: “Most people are better off than their parents.” Second: “Where you start no longer matters.” Researchers followed children from two kinds of homes.",
+        "table": {
+          "columns": [
+            "Out of 100 children from",
+            "Earn more than their parents did",
+            "Reach the top fifth"
+          ],
+          "rows": [
+            [
+              "The poorest fifth",
+              "88",
+              "7"
+            ],
+            [
+              "The richest fifth",
+              "61",
+              "41"
+            ]
+          ]
+        },
+        "prompt": "What do the figures say about the two claims?",
+        "options": {
+          "a": "They support the first and go against the second",
+          "b": "They support the second and go against the first",
+          "c": "They support both, as the poorest gained most often",
+          "d": "They go against both, as few reach the top fifth"
+        },
+        "key": "a",
+        "hint": "Each claim belongs to a different column. Match them up before you judge.",
+        "replies": {
+          "a": "Yes. Most children in both rows out-earned their parents. But 41 against 7 reached the top fifth, when equal chances would give 20 and 20. Nearly everyone has more, and the order has changed little.",
+          "b": "Not quite. Look at the middle column for the first claim. Are 88 and 61 out of 100 more than half, or less?",
+          "c": "Not quite. It is true that 88 is more than 61. Which column does each claim depend on, and what would each claim lead you to expect there?",
+          "d": "Not quite. Few do in the first row. But is that column a test of both claims? Decide which figures each one depends on."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Finding the hidden advantage",
+      "teach": [
+        "How does position pass from parents to children when nobody is cheating? Through resources. Some are money. Some are contacts who can help, called social capital. Some are knowledge of how things are done and what is expected, called cultural capital. When inequality is passed on like this, it is called social reproduction.",
+        "To find out which resource matters in one place, take away its effect and see whether the gap closes."
+      ],
+      "claims": [
+        "lesson.social_class.claim.capitals",
+        "lesson.social_class.claim.reproduction"
+      ],
+      "question": {
+        "id": "lesson.social_class.closing_the_gap",
+        "scenario": "Graduates with equal grades apply to a firm. At first, 32% from rich homes get offers and 12% from poor homes. The firm hides names and contacts from the interviewers: 31% and 13%. Then it also tells every applicant what interviewers expect: 30% and 27%.",
+        "prompt": "What was giving graduates from rich homes most of their advantage?",
+        "options": {
+          "a": "Contacts inside the firm, who put in a good word for them",
+          "b": "Knowing beforehand how such interviews are expected to go",
+          "c": "Greater ability, which the interviewers were able to notice",
+          "d": "More money, which let them wait longer for the right offer"
+        },
+        "key": "b",
+        "hint": "Two things were changed, one after the other. After which one did the gap shrink?",
+        "replies": {
+          "a": "Not quite. That was a good thing to suspect. What happened to the gap when names and contacts were hidden?",
+          "b": "Yes. The gap hardly moved when contacts were hidden. It nearly closed when everyone was told what was expected. That kind of know-how is cultural capital. It can look like talent if nobody notices where it was learned.",
+          "c": "Not quite. If it were ability, would telling applicants what to expect have closed most of the gap? Look at what the graduates had in common, too.",
+          "d": "Not quite. Money can matter in just that way. But did either change have anything to do with money?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A success story shows what can happen. Only rates show how often.",
+    "Compare the chances of people who started in different places. In the top fifth, equal chances mean 20 in every 100.",
+    "Being better off than your parents isn’t the same as having equal chances.",
+    "Position can pass on through money, contacts and know-how, without anyone breaking a rule.",
+    "To find which one matters, remove its effect and see whether the gap closes."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.social_class.claim.merit",
+        "lesson.social_class.claim.rare_rise"
+      ],
+      "question": {
+        "id": "lesson.social_class.hours_and_homes",
+        "scenario": "A successful baker says: “I grew up poor, worked hard and made it. So background doesn’t matter, only work.” A study of bakers gives these figures.",
+        "table": {
+          "columns": [
+            "Share who own a shop by 40",
+            "From poor homes",
+            "From rich homes"
+          ],
+          "rows": [
+            [
+              "Worked long hours",
+              "12%",
+              "39%"
+            ],
+            [
+              "Worked short hours",
+              "3%",
+              "18%"
+            ]
+          ]
+        },
+        "prompt": "What do the figures show?",
+        "options": {
+          "a": "Only work matters, since long hours helped both groups",
+          "b": "Only background matters, since work made no difference",
+          "c": "Neither matters, since most bakers never own a shop",
+          "d": "Both matter, since each makes a difference with the other fixed"
+        },
+        "key": "d",
+        "hint": "Read down a column to see what work does. Then read across a row to see what background does.",
+        "replies": {
+          "a": "Not quite. Long hours did help both. Now compare two people who worked the same hours but came from different homes.",
+          "b": "Not quite. Compare the two rows within one column. Is 12% the same as 3%?",
+          "c": "Not quite. Most don’t. But are the four groups equally likely to?",
+          "d": "Yes. Within each kind of home, long hours raise the chance. Within each level of work, a rich home raises it. In fact, short hours from a rich home beat long hours from a poor one. The baker’s own story is true, but it can’t show this."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.social_class.claim.capitals",
+        "lesson.social_class.claim.reproduction"
+      ],
+      "question": {
+        "id": "lesson.social_class.the_orchestra_places",
+        "scenario": "A free youth orchestra takes mostly children from rich homes. All who apply are heard playing behind a screen. Instruments and lessons are lent free to every child. Staff find that most poorer families had never met anyone who had played in it, and hadn’t known that they could apply.",
+        "prompt": "Which change is most likely to narrow the gap?",
+        "options": {
+          "a": "Lowering the cost of taking part for poorer families",
+          "b": "Hiding the names of children from the people who judge them",
+          "c": "Having players visit every school and explain how to apply",
+          "d": "Asking for a higher standard of playing from every child"
+        },
+        "key": "c",
+        "hint": "Go through the resources one at a time. Which have already been dealt with, and which one is missing?",
+        "replies": {
+          "a": "Not quite. Cost is often the barrier. What does the scenario say about the price, the instruments and the lessons?",
+          "b": "Not quite. That would stop favors. But what can the judges see at the moment, when a child plays?",
+          "c": "Yes. Money and the judging have been dealt with. What the poorer families lack is a connection to someone who could tell them about it, which is social capital. Visits give every child that link.",
+          "d": "Not quite. A higher bar would be the same for all. Would it bring in any child who never heard that they could apply?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "10a.cultural_capital",
+    "10a.social_capital",
+    "10a.social_reproduction",
+    "10a.inter_vs_intra",
+    "10a.meritocracy"
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.health_inequality",
+  "category": "10A",
+  "topic": "health_inequality",
+  "title": "Where does a health gap open?",
+  "minutes": 9,
+  "goal": "Split a gap in deaths into two steps, falling ill and what happens afterward, and say which step needs fixing.",
+  "mix_up": "Assuming that a gap in health must be a gap in medical care. Groups can get equal care and still fall ill at different rates.",
+  "conventions": [
+    "The places and figures are made up. Groups that are compared have equal numbers of people and a similar mix of ages.",
+    "The share of ill people who die can differ for reasons other than care, such as having other illnesses too. Each question says what is known."
+  ],
+  "sources": [
+    {
+      "id": "os_soc_19_3",
+      "title": "Introduction to Sociology 3e, 19.3 Health in the United States",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/19-3-health-in-the-united-states"
+    },
+    {
+      "id": "wp_health_equity",
+      "title": "Health equity (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Health_equity"
+    },
+    {
+      "id": "wp_determinants",
+      "title": "Social determinants of health (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Social_determinants_of_health"
+    },
+    {
+      "id": "wp_case_fatality",
+      "title": "Case fatality rate (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Case_fatality_rate"
+    },
+    {
+      "id": "os_soc_19_2",
+      "title": "Introduction to Sociology 3e, 19.2 Global Health",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/19-2-global-health"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.health_inequality.claim.two_gaps",
+      "text": "Groups can differ in health itself and in the care they receive. Both kinds of gap are found in the United States.",
+      "sources": [
+        "os_soc_19_3",
+        "wp_health_equity"
+      ]
+    },
+    {
+      "id": "lesson.health_inequality.claim.conditions",
+      "text": "Health depends on living and working conditions as well as on medical care, so equal care alone doesn’t guarantee equal health.",
+      "sources": [
+        "os_soc_19_3",
+        "wp_determinants"
+      ]
+    },
+    {
+      "id": "lesson.health_inequality.claim.two_steps",
+      "text": "Deaths from a disease in a group depend on how many people get it and on what share of those people die of it.",
+      "sources": [
+        "os_soc_19_3",
+        "wp_case_fatality"
+      ]
+    },
+    {
+      "id": "lesson.health_inequality.claim.treatable",
+      "text": "Good care can lower the share of ill people who die.",
+      "sources": [
+        "os_soc_19_2",
+        "wp_case_fatality"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two gaps that sound alike",
+      "teach": [
+        "A health disparity is a gap in health itself: one group is ill more often, or dies younger. A health care disparity is a gap in care: one group finds it harder to get, or gets care of lower quality.",
+        "A gap in care can cause a gap in health. But so can many things that happen long before anyone sees a doctor, such as dirty air, dangerous work or a cold, crowded home. So finding one gap doesn’t tell you that the other is there too."
+      ],
+      "claims": [
+        "lesson.health_inequality.claim.two_gaps",
+        "lesson.health_inequality.claim.conditions"
+      ],
+      "question": {
+        "id": "lesson.health_inequality.hip_operation_wait",
+        "prompt": "Which finding is, by itself, a gap in health care?",
+        "options": {
+          "a": "Farm workers injure their backs more often than bank workers",
+          "b": "With equal need, one group waits twice as long for a hip operation",
+          "c": "People in one district die five years younger than in another",
+          "d": "Children in crowded homes catch more chest infections than others"
+        },
+        "key": "b",
+        "hint": "For each finding, ask whether it describes how well people are or how they are looked after.",
+        "replies": {
+          "a": "Not quite. An injury is a change in health, and the work may well be the cause. Does the finding say anything about how the injuries are treated?",
+          "b": "Yes. This describes how people are looked after, and their need is the same. It may go on to cause a gap in health, as months of pain and little movement do harm.",
+          "c": "Not quite. Poor care might be part of the reason. But what is being measured here, the care or the length of life?",
+          "d": "Not quite. Crowding lets infections spread. Does this happen before these children see a doctor, or after?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Break the deaths into two steps",
+      "teach": [
+        "To die of a disease, a person must first get it and then not survive it. So a gap in deaths can open at either step, or at both.",
+        "The first step points to the conditions people live in. The second points to what happens once they are ill. Care is a big part of that, though not the only part."
+      ],
+      "worked_example": [
+        "Two groups of 10,000 people. Lung disease kills 20 a year in group J and 10 in group K.",
+        "Step 1, falling ill: 200 in J and 100 in K. J has twice as many.",
+        "Step 2, dying once ill: 20 of 200 is 10%. 10 of 100 is 10%. No gap.",
+        "So the whole gap opens at step 1. Better hospitals for J might still save lives, but they aren’t where the two groups part."
+      ],
+      "claims": [
+        "lesson.health_inequality.claim.two_steps",
+        "lesson.health_inequality.claim.treatable"
+      ],
+      "question": {
+        "id": "lesson.health_inequality.kidney_infection_steps",
+        "scenario": "A serious kidney infection is studied in two other groups of 10,000.",
+        "table": {
+          "columns": [
+            "In one year",
+            "Group M",
+            "Group N"
+          ],
+          "rows": [
+            [
+              "Fall ill",
+              "80",
+              "80"
+            ],
+            [
+              "Die of it",
+              "16",
+              "8"
+            ]
+          ]
+        },
+        "prompt": "Where does the gap in deaths open?",
+        "options": {
+          "a": "At falling ill, as more people in M get the infection",
+          "b": "At both steps, as M does worse on each of them",
+          "c": "At neither, as both groups have the same number of cases",
+          "d": "After falling ill, as a larger share of M’s patients die"
+        },
+        "key": "d",
+        "hint": "Do step 1 first: compare how many fall ill. Then work out what share of them die in each group.",
+        "replies": {
+          "a": "Not quite. That was so in the worked example. Look at the first row here. Are the two numbers different?",
+          "b": "Not quite. M does worse on one row. Check the other one.",
+          "c": "Not quite. Equal cases tell you about one step. Have you checked the other?",
+          "d": "Yes. The same number fall ill, but 16 of 80 is 20% and 8 of 80 is 10%. So the thing to look into is what happens once people are ill: how soon they are seen, how they are treated, and whether they have other illnesses as well."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "When care is already equal",
+      "teach": [
+        "Suppose a country makes care equal for everyone. That is worth doing, and it can close any gap that opens at step 2. But it comes too late for step 1. By the time people reach the clinic, one group may already have far more illness.",
+        "Closing that part means changing what makes people ill in the first place."
+      ],
+      "claims": [
+        "lesson.health_inequality.claim.conditions",
+        "lesson.health_inequality.claim.two_steps"
+      ],
+      "question": {
+        "id": "lesson.health_inequality.the_damp_flats",
+        "scenario": "In one town, care for chest infections is free and equally good and quick for all. Tenants of old flats are compared with an equal number of tenants of new flats. Inspectors trace most of the extra infections to damp walls.",
+        "table": {
+          "columns": [
+            "In one year",
+            "Old flats",
+            "New flats"
+          ],
+          "rows": [
+            [
+              "Infections",
+              "240",
+              "120"
+            ],
+            [
+              "Deaths",
+              "12",
+              "6"
+            ]
+          ]
+        },
+        "prompt": "Which step would do most to close the gap in deaths?",
+        "options": {
+          "a": "Repairing the damp walls in the old flats",
+          "b": "Making medicines cheaper for tenants of old flats",
+          "c": "Adding doctors to the clinic that treats both groups",
+          "d": "Training staff to treat both groups equally well"
+        },
+        "key": "a",
+        "hint": "Work out the share of infected people who die in each group. At which step do the groups differ?",
+        "replies": {
+          "a": "Yes. In both groups 5% of infected people die, so the gap opens before anyone needs a doctor. With the damp gone, most of the extra infections should go too, and with them most of the extra deaths.",
+          "b": "Not quite. Cost often keeps people from care. But what does the scenario say that care costs in this town?",
+          "c": "Not quite. That might lower deaths in both groups. Would it change how many people in the old flats fall ill?",
+          "d": "Not quite. That would matter if one group were treated worse. Compare 12 of 240 with 6 of 120."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "When the totals are equal",
+      "teach": [
+        "Reports often give only the number of deaths. That one number mixes the two steps together, and it can’t tell you what happened at either of them.",
+        "So take the total apart before you decide that something is wrong, or that nothing is. Work out how many people fell ill, and then what share of them died."
+      ],
+      "claims": [
+        "lesson.health_inequality.claim.two_steps",
+        "lesson.health_inequality.claim.treatable"
+      ],
+      "question": {
+        "id": "lesson.health_inequality.equal_deaths_report",
+        "scenario": "Each of two groups has 10,000 people. In a year, 300 people in group R have a stroke and 30 of them die. In group S, 150 have a stroke and 30 of them die. A report says: “Equal deaths, so nothing to fix.”",
+        "prompt": "What is the best reply to the report?",
+        "options": {
+          "a": "It is right, since each group loses the same number of people",
+          "b": "It misses one gap: R’s strokes are more often fatal than S’s",
+          "c": "It misses two gaps: R has more strokes, and S’s are more often fatal",
+          "d": "It misses one gap: S has more strokes than R does"
+        },
+        "key": "c",
+        "hint": "Compare the number of strokes, and then the share of those people who die.",
+        "replies": {
+          "a": "Not quite. The totals are equal. But did the two groups get to 30 in the same way?",
+          "b": "Not quite. There is a gap in how often strokes are fatal. Work out 30 of 300 and 30 of 150 to see which way it goes.",
+          "c": "Yes. R has twice as many strokes. In S, 20% of them are fatal, against 10% in R. Each group could be losing fewer people: R by preventing strokes, and S by finding out why so many aren’t survived.",
+          "d": "Not quite. There is a gap in the number of strokes. Read the numbers again to see which group has more."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A gap in health and a gap in health care are different things. Either can exist without the other.",
+    "Deaths from a disease depend on how many people fall ill and on what share of them die.",
+    "A gap at the first step points to living and working conditions. A gap at the second points to what happens once people are ill, including their care.",
+    "Equal care can’t close a gap that opens before people need care.",
+    "Equal totals can hide gaps that run in opposite directions."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.health_inequality.claim.two_steps",
+        "lesson.health_inequality.claim.conditions"
+      ],
+      "question": {
+        "id": "lesson.health_inequality.clinic_hours_then_what",
+        "scenario": "Two groups of 10,000 get the same infection. In group T, 300 fall ill and 10% of them die. In group U, 150 fall ill and 4% of them die. Then T’s clinics are improved, and its share falls to 4% as well. The number who fall ill stays the same.",
+        "prompt": "What happens to the gap in deaths between T and U?",
+        "options": {
+          "a": "It closes, as both groups now have the same chance of surviving",
+          "b": "It stays at 24, as the number of people falling ill hasn’t changed",
+          "c": "It shrinks from 24 to 12, as 12 people in T now die",
+          "d": "It shrinks from 24 to 6, as T still has more people falling ill"
+        },
+        "key": "d",
+        "hint": "Work out the deaths in T before and after, and the deaths in U. Then subtract.",
+        "replies": {
+          "a": "Not quite. Once ill, yes. But do the same number of people fall ill in each group?",
+          "b": "Not quite. Step 1 hasn’t changed. But step 2 has. What is 4% of 300?",
+          "c": "Not quite. 12 is the number of deaths in T now. To find the gap, what must you take away?",
+          "d": "Yes. Before: 30 in T and 6 in U, a gap of 24. After: 12 and 6, a gap of 6. Better care closed most of the gap. The rest opens at step 1, where twice as many people in T fall ill."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.health_inequality.claim.two_gaps",
+        "lesson.health_inequality.claim.conditions"
+      ],
+      "question": {
+        "id": "lesson.health_inequality.hotel_kitchen_burns",
+        "scenario": "A hotel’s cooks and office staff use the same doctor, free of charge. Both are seen on the day they ask, and similar injuries heal equally well in both. In a year, 30 of 100 cooks and 2 of 100 office staff are treated for burns.",
+        "prompt": "What do these facts show?",
+        "options": {
+          "a": "A gap in health, with no sign of a gap in care",
+          "b": "A gap in care, with no sign of a gap in health",
+          "c": "A gap in both, as cooks see the doctor far more often",
+          "d": "A gap in neither, as all of them can see the doctor free"
+        },
+        "key": "a",
+        "hint": "Take the two kinds of gap one at a time. Which facts are about injuries, and which are about the doctor?",
+        "replies": {
+          "a": "Yes. Cooks are burned far more often, which is a gap in health. Cost, speed and results are the same for both. So the place to act is the kitchen, not the doctor’s office.",
+          "b": "Not quite. Look at the facts about the doctor: cost, waiting and healing. Does either group come off worse?",
+          "c": "Not quite. Cooks do go more often. Is that because care is easier for them to get, or because they have more injuries?",
+          "d": "Not quite. Free care for all speaks to one kind of gap. What about the number of people who get burned?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "10a.ses_health_gradient",
+    "10a.health_vs_healthcare_disparity"
+  ]
+}
