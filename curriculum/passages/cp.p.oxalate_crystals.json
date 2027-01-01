@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.oxalate_crystals",
+  "section": "CP",
+  "title": "What controls how much calcium oxalate dissolves",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_15_1",
+      "title": "Chemistry 2e: 15.1 Precipitation and Dissolution",
+      "url": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution"
+    },
+    {
+      "id": "os_chem_15_3",
+      "title": "Chemistry 2e: 15.3 Coupled Equilibria",
+      "url": "https://openstax.org/books/chemistry-2e/pages/15-3-coupled-equilibria"
+    },
+    {
+      "id": "os_chem_11_3",
+      "title": "Chemistry 2e: 11.3 Solubility",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-3-solubility"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Many kidney stones consist largely of calcium oxalate, CaC₂O₄, a salt that is only slightly soluble in water. To compare conditions that might occur in urine, researchers stirred an excess of ground calcium oxalate crystals in several media at 37 °C. Every medium contained 0.10 M NaCl so that the ionic strength was about the same in all of them. After 24 hours, some solid remained in every flask. The suspensions were filtered, and the total calcium in the clear liquid was measured by a method that detects all dissolved calcium, whatever it is bound to. The results are in Table 1."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Total dissolved calcium after 24 hours with excess calcium oxalate",
+      "columns": [
+        "Medium",
+        "pH",
+        "Dissolved calcium (µM)"
+      ],
+      "rows": [
+        [
+          "NaCl only",
+          "7.0",
+          "100"
+        ],
+        [
+          "NaCl + 1.0 mM sodium oxalate",
+          "7.0",
+          "10"
+        ],
+        [
+          "NaCl + 2.0 mM sodium citrate",
+          "7.0",
+          "200"
+        ],
+        [
+          "NaCl, acidified with HCl",
+          "3.5",
+          "170"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Oxalate is the fully deprotonated form of oxalic acid. Under these conditions the pKa for loss of its second proton is about 3.8. Citrate is a small ion that carries a charge of −3 at pH 7. Chloride and sodium have no measurable effect on the free concentrations of calcium or oxalate."
+    },
+    {
+      "kind": "text",
+      "text": "The filtrate from the citrate medium was examined further with an electrode that responds only to free Ca²⁺, not to calcium held in a complex. It read 50 µM. In the filtrate from the medium with NaCl only, the same electrode read 100 µM."
+    },
+    {
+      "kind": "text",
+      "text": "The authors treated the product of the free ion concentrations, [Ca²⁺][C₂O₄²⁻], as constant in all of the saturated solutions, and called it the apparent solubility product. They noted two limits to the work. The first is that urine contains magnesium, phosphate and proteins that were not included. The second is that the experiment measures how much solid can dissolve, and not how quickly crystals form or grow. A person's urine may hold more calcium oxalate than these values allow without forming a stone during the hours it spends in the bladder."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.oxalate_crystals.q1",
+      "topic": "solubility",
+      "subtopic": "Finding Ksp from solubility",
+      "needs_passage": true,
+      "prompt": "What is the apparent solubility product of calcium oxalate in the medium with NaCl only?",
+      "options": {
+        "a": "4.0 × 10⁻¹²",
+        "b": "1.0 × 10⁻⁸",
+        "c": "1.0 × 10⁻⁴",
+        "d": "2.0 × 10⁻⁴"
+      },
+      "key": "b",
+      "hint": "How much oxalate dissolves along with each calcium ion? Convert to moles per liter first.",
+      "explanation": "Table 1 gives 100 µM, or 1.0 × 10⁻⁴ M, dissolved calcium. Each formula unit releases one Ca²⁺ and one C₂O₄²⁻, so both are 1.0 × 10⁻⁴ M. Their product is 1.0 × 10⁻⁸. The value 1.0 × 10⁻⁴ is the solubility itself, and 4.0 × 10⁻¹² comes from 4s³, which applies to salts with a 1:2 ratio of ions.",
+      "sources": [
+        "os_chem_15_1"
+      ]
+    },
+    {
+      "id": "cp.p.oxalate_crystals.q2",
+      "topic": "solubility",
+      "subtopic": "Complex ions and solubility",
+      "needs_passage": true,
+      "prompt": "What do Table 1 and the electrode together show about the citrate medium?",
+      "options": {
+        "a": "Citrate bound oxalate instead of calcium, so the free calcium rose above its value in NaCl",
+        "b": "Most of its dissolved calcium was free, and the product of the free ions was four times as large",
+        "c": "Citrate removed calcium from solution as a second solid, so less calcium oxalate dissolved",
+        "d": "Most of its dissolved calcium was bound to citrate, and the product of the free ions was unchanged"
+      },
+      "key": "d",
+      "hint": "Compare total calcium with free calcium. How much oxalate must have dissolved with all that calcium?",
+      "explanation": "Total dissolved calcium was 200 µM but only 50 µM was free, so 150 µM was held by citrate. Every calcium that dissolved brought one oxalate with it, so oxalate was 200 µM. The product is (5.0 × 10⁻⁵)(2.0 × 10⁻⁴) = 1.0 × 10⁻⁸, the same as in NaCl. Citrate raises solubility by keeping free Ca²⁺ low, which lets more solid dissolve. It doesn't change the solubility product.",
+      "sources": [
+        "os_chem_15_3"
+      ]
+    },
+    {
+      "id": "cp.p.oxalate_crystals.q3",
+      "topic": "solubility",
+      "subtopic": "pH and solubility",
+      "needs_passage": false,
+      "prompt": "The pH of pure water above an excess of each solid is lowered from 7 to 2 with nitric acid. The dissolved amount of which salt changes least?",
+      "options": {
+        "a": "Ca₃(PO₄)₂",
+        "b": "Ag₂CO₃",
+        "c": "AgBr",
+        "d": "CaF₂"
+      },
+      "key": "c",
+      "hint": "Added H⁺ matters only if it reacts with an ion of the salt. Which anion holds H⁺ most weakly?",
+      "explanation": "Lowering the pH dissolves more of a salt when H⁺ can take up its anion and pull the dissolving process forward. Fluoride, carbonate and phosphate are conjugate bases of weak acids, so they are protonated at pH 2. Bromide is the conjugate base of HBr, a strong acid, and stays as Br⁻. Silver bromide's solubility therefore barely changes.",
+      "sources": [
+        "os_chem_15_3"
+      ]
+    },
+    {
+      "id": "cp.p.oxalate_crystals.q4",
+      "topic": "solubility",
+      "subtopic": "What sets the concentration of a saturated solution",
+      "needs_passage": true,
+      "prompt": "The experiment with NaCl only is repeated with twice the volume of liquid and the same mass of crystals. Some solid again remains after 24 hours. What is the dissolved calcium concentration?",
+      "options": {
+        "a": "50 µM",
+        "b": "100 µM",
+        "c": "200 µM",
+        "d": "400 µM"
+      },
+      "key": "b",
+      "hint": "Is the solution still saturated? What does the presence of leftover solid tell you?",
+      "explanation": "Solid remains, so the solution is saturated and the product of its ion concentrations must equal the same solubility product. The concentration is again 100 µM. Twice the mass of solid has dissolved, because there is twice the volume. Dilution to 50 µM would happen only if no solid were left to dissolve.",
+      "sources": [
+        "os_chem_11_3"
+      ]
+    },
+    {
+      "id": "cp.p.oxalate_crystals.q5",
+      "topic": "solubility",
+      "subtopic": "Showing that equilibrium was reached",
+      "needs_passage": true,
+      "prompt": "Which additional result would best show that the values in Table 1 are equilibrium values, and not just stages of slow dissolving?",
+      "options": {
+        "a": "Solutions that start with too much dissolved salt deposit solid until they reach the same values",
+        "b": "The same values are found when a second laboratory repeats the 24-hour measurements",
+        "c": "Crystals ground more finely give higher values than coarse ones after the first hour",
+        "d": "The liquid above the crystals contains no solid particles after it has been filtered"
+      },
+      "key": "a",
+      "hint": "An equilibrium can be approached from two sides. Which side did the experiment leave out?",
+      "explanation": "Dissolving approaches equilibrium from below. If solutions that begin above the limit fall to the same concentrations, both directions meet at one point, which is what equilibrium requires. Repeating the 24-hour measurement shows only that it is reproducible, and a process that is still unfinished at 24 hours could be equally reproducible.",
+      "sources": [
+        "os_chem_15_1"
+      ]
+    }
+  ]
+}

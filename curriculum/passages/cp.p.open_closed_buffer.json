@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.open_closed_buffer",
+  "section": "CP",
+  "title": "Adding acid to sealed and open buffers",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_14_6",
+      "title": "Chemistry 2e: 14.6 Buffers",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+    },
+    {
+      "id": "os_chem_11_3",
+      "title": "Chemistry 2e: 11.3 Solubility",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-3-solubility"
+    },
+    {
+      "id": "os_anat_26_4",
+      "title": "Anatomy and Physiology 2e: 26.4 Acid-Base Balance",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-4-acid-base-balance"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Bicarbonate buffers differ from most laboratory buffers because one member of the pair, dissolved carbon dioxide, can leave the solution as a gas. To measure how much this matters, a group prepared a large batch of solution at 37 °C containing 24 mM sodium bicarbonate and 1.2 mM dissolved CO₂. Its pH was 7.40. At this temperature the pair behaves as a weak acid, dissolved CO₂, and its conjugate base, HCO₃⁻, with an effective pKa of 6.1. The very small amounts of carbonic acid and carbonate present were ignored."
+    },
+    {
+      "kind": "text",
+      "text": "Half of the batch filled a sealed vessel completely, so that no gas space remained. The other half went into an open vessel, where a fine stream of gas passed through the liquid throughout the experiment. This gas was a mixture of CO₂ and nitrogen, blended so that solution in contact with it holds 1.2 mM dissolved CO₂. Both vessels were stirred."
+    },
+    {
+      "kind": "text",
+      "text": "Concentrated HCl was then injected into each vessel in four equal portions, each raising the total acid added by 4.0 mM. The volumes injected were too small to change the other concentrations by dilution. After each portion the pH was recorded once it had stopped drifting, which took a few seconds in the sealed vessel and several minutes in the open one. Figure 1 gives the results."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "pH after adding HCl to the sealed and open vessels",
+      "style": "line",
+      "x": {
+        "label": "HCl added",
+        "unit": "mM",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "pH",
+        "unit": "",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Open, gas stream",
+          "points": [
+            {
+              "x": 0,
+              "y": 7.4
+            },
+            {
+              "x": 4,
+              "y": 7.32
+            },
+            {
+              "x": 8,
+              "y": 7.22
+            },
+            {
+              "x": 12,
+              "y": 7.1
+            },
+            {
+              "x": 16,
+              "y": 6.92
+            }
+          ]
+        },
+        {
+          "name": "Sealed",
+          "points": [
+            {
+              "x": 0,
+              "y": 7.4
+            },
+            {
+              "x": 4,
+              "y": 6.69
+            },
+            {
+              "x": 8,
+              "y": 6.34
+            },
+            {
+              "x": 12,
+              "y": 6.06
+            },
+            {
+              "x": 16,
+              "y": 5.77
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Samples were withdrawn at the end of the run and titrated to find the bicarbonate left. Both vessels held 8 mM. The group concluded that the two solutions had used up the added acid by the same reaction, to the same extent, and that the gap between the curves had another origin. They proposed that the open vessel is the better model of blood plasma, which exchanges CO₂ with the air in the lungs, and planned further runs in which the composition of the gas would be altered partway through."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.open_closed_buffer.q1",
+      "topic": "acids_and_bases",
+      "subtopic": "Buffers that exchange a gas",
+      "needs_passage": true,
+      "prompt": "What was the concentration of dissolved CO₂ in the sealed vessel once 12 mM HCl had been added?",
+      "options": {
+        "a": "1.2 mM",
+        "b": "12.0 mM",
+        "c": "13.2 mM",
+        "d": "25.2 mM"
+      },
+      "key": "c",
+      "hint": "What does each added H⁺ turn a bicarbonate ion into, and can that product leave?",
+      "explanation": "Each H⁺ turns one HCO₃⁻ into one dissolved CO₂. In the sealed vessel the CO₂ can't leave, so 12 mM is added to the 1.2 mM already there, giving 13.2 mM. Figure 1 agrees: with 12 mM HCO₃⁻ left, the two forms are nearly equal and the pH, 6.06, is close to the pKa. A value of 1.2 mM fits only the open vessel, and 12.0 mM leaves out the CO₂ present at the start.",
+      "sources": [
+        "os_chem_14_6"
+      ]
+    },
+    {
+      "id": "cp.p.open_closed_buffer.q2",
+      "topic": "acids_and_bases",
+      "subtopic": "Buffers that exchange a gas",
+      "needs_passage": true,
+      "prompt": "Why did the pH fall less in the open vessel than in the sealed one?",
+      "options": {
+        "a": "The gas stream carried away some of the HCl before it could react with HCO₃⁻",
+        "b": "CO₂ made from bicarbonate escaped, so the ratio of HCO₃⁻ to CO₂ fell less",
+        "c": "The gas stream lowered the pKa of the buffer pair, so each H⁺ had less effect",
+        "d": "CO₂ from the gas stream was turned into new HCO₃⁻, which replaced what the acid used up"
+      },
+      "key": "b",
+      "hint": "The bicarbonate left was the same in both vessels. What else sets the pH of a buffer?",
+      "explanation": "The pH depends on the ratio of HCO₃⁻ to dissolved CO₂. Both vessels ended with 8 mM HCO₃⁻, so the difference lies in the CO₂. The gas stream held it at 1.2 mM in the open vessel, while it built up to 17.2 mM in the sealed one. If HCl had been lost or HCO₃⁻ replaced, the open vessel would have ended with more than 8 mM HCO₃⁻.",
+      "sources": [
+        "os_chem_14_6"
+      ]
+    },
+    {
+      "id": "cp.p.open_closed_buffer.q3",
+      "topic": "acids_and_bases",
+      "subtopic": "The Henderson–Hasselbalch equation",
+      "needs_passage": true,
+      "prompt": "A fresh sample of the starting solution is placed in the open vessel, and no HCl is added. The gas is switched to one with twice the partial pressure of CO₂. What is the pH once it is steady? (log 2 = 0.3)",
+      "options": {
+        "a": "6.1",
+        "b": "7.1",
+        "c": "7.7",
+        "d": "8.0"
+      },
+      "key": "b",
+      "hint": "How does the amount of a dissolved gas depend on its pressure above the liquid? Which part of the buffer ratio changes?",
+      "explanation": "Dissolved CO₂ is proportional to its partial pressure, so it doubles to 2.4 mM. Bicarbonate stays at almost exactly 24 mM, because only a tiny amount of CO₂ ionizes. The ratio is halved, which lowers the pH by log 2: 7.4 − 0.3 = 7.1. An answer of 7.7 moves the pH the wrong way, since more of the acid member makes the solution more acidic.",
+      "sources": [
+        "os_chem_11_3",
+        "os_chem_14_6"
+      ]
+    },
+    {
+      "id": "cp.p.open_closed_buffer.q4",
+      "topic": "acids_and_bases",
+      "subtopic": "Testing an explanation with a control",
+      "needs_passage": true,
+      "prompt": "A critic suggests that bubbling simply mixed the acid in better, and that this explains the gap between the curves. Which extra run would test this best?",
+      "options": {
+        "a": "Repeat both runs with twice the bicarbonate and twice the dissolved CO₂",
+        "b": "Repeat the open run with HBr, another strong acid, in place of HCl",
+        "c": "Repeat the open run with half as much HCl in each portion",
+        "d": "Repeat the sealed run with much more vigorous stirring, still with no gas space"
+      },
+      "key": "d",
+      "hint": "Which run changes only the factor the critic has in mind?",
+      "explanation": "The critic's idea is that mixing matters, not the loss of CO₂. Stirring the sealed vessel harder changes the mixing while CO₂ still can't escape. If its curve stays where it was, mixing isn't the cause. Another strong acid, a stronger buffer or smaller portions would change something else and leave mixing and gas loss tied together.",
+      "sources": [
+        "os_chem_14_6"
+      ]
+    },
+    {
+      "id": "cp.p.open_closed_buffer.q5",
+      "topic": "acids_and_bases",
+      "subtopic": "Breathing and blood pH",
+      "needs_passage": true,
+      "prompt": "A patient's blood gains acid from metabolism, and the patient begins to breathe faster and more deeply. Which change to the open vessel after acid has been added best imitates this response?",
+      "options": {
+        "a": "Switching to a gas that contains less CO₂",
+        "b": "Dissolving more sodium bicarbonate in the liquid",
+        "c": "Switching to a gas that contains more CO₂",
+        "d": "Stopping the gas and sealing the vessel"
+      },
+      "key": "a",
+      "hint": "What does deeper, faster breathing do to the CO₂ in the blood?",
+      "explanation": "Faster, deeper breathing removes CO₂ from the blood, which brings the ratio of HCO₃⁻ to CO₂ back toward normal and raises the pH. In the vessel, a gas with less CO₂ lowers dissolved CO₂ in the same way. Adding bicarbonate would also raise the pH, but that resembles the work of the kidneys, not the lungs.",
+      "sources": [
+        "os_anat_26_4"
+      ]
+    }
+  ]
+}
