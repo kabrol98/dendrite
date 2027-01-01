@@ -146,7 +146,7 @@
       },
       "key": "a",
       "hint": "How much shorter is the product? Is that the whole of an exon, and is it a multiple of three?",
-      "explanation": "The product is 370 − 290 = 80 base pairs shorter. The mutation spoils the normal end of intron 1, so the splicing machinery seems to use a similar sequence 80 bases into exon 2 instead. The bases before it are removed along with the intron. Because 80 is not a multiple of three, later codons are misread, and no enzyme is found. Leaving out all of exon 2 would remove 100 bases, and keeping intron 1 would add 200.",
+      "explanation": "The product is 370 − 290 = 80 base pairs shorter. The mutation spoils the normal end of intron 1, so the splicing machinery seems to use a similar sequence 80 bases into exon 2 instead. The bases before it are removed along with the intron. Because 80 is not a multiple of three, later codons are misread. An early stop codon is then likely, and the shortened protein may be broken down quickly, which would explain why none was found. Leaving out all of exon 2 would remove 100 bases, and keeping intron 1 would add 200.",
       "sources": [
         "os_bio_15_4",
         "os_bio_14_6"
@@ -186,7 +186,7 @@
       },
       "key": "c",
       "hint": "How much activity would be left if mutant chains never paired with normal ones?",
-      "explanation": "Fish with one mutant copy make half their chains normally. If mutant chains pair only with each other, activity should be halfway between that of normal fish and that of fish with two mutant copies. For line 1 that is (100 + 4) ÷ 2 = 52%, just as measured. For line 2 it would be 57.5%, but only 36% was found, so its mutant chains must pair with normal ones and spoil them. A line 1 chain that paired but couldn't bind substrate would spoil normal chains in the same way. The 4% left with two mutant copies suggests that a few line 1 chains can still pair.",
+      "explanation": "Suppose each copy of the gene yields the same number of stable chains. If normal and mutant chains pair only with their own kind, activity should be halfway between that of normal fish and that of fish with two mutant copies. For line 1 that is (100 + 4) ÷ 2 = 52%, just as measured. For line 2 it would be 57.5%, but only 36% was found. This suggests that line 2 chains tie up normal chains in pairs that work poorly. A line 1 chain that paired but couldn't bind substrate should do the same. One that rarely pairs with normal chains would leave them free to work.",
       "sources": [
         "os_bio_3_4"
       ]

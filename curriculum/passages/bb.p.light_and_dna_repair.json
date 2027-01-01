@@ -193,7 +193,7 @@
       "topic": "dna_repair",
       "subtopic": "Excision repair",
       "needs_passage": true,
-      "prompt": "Cells that are not copying their chromosomes are given a radioactive building block of DNA for three hours just after 40 J/m² of UV. All the strains take it up and use it equally well. Which sample's DNA should become most radioactive?",
+      "prompt": "Cells that are not copying their chromosomes are given a radioactive building block of DNA for three hours just after 40 J/m² of UV. It enters the cells of all the strains equally well. Which sample's DNA should become most radioactive?",
       "options": {
         "a": "Mutant 2 in the dark",
         "b": "Mutant 2 in the light",
@@ -202,7 +202,7 @@
       },
       "key": "c",
       "hint": "Which kind of repair adds new nucleotides, and which samples can do it? What else competes for the dimers?",
-      "explanation": "Only excision repair builds new DNA, because it replaces the stretch that is cut out. Photolyase splits the dimer where it sits. Mutant 2 has no excision repair, so it should take up almost nothing in the dark or the light. Mutant 1 and normal yeast both have it, but in the light photolyase removes many of the dimers in normal yeast first. Mutant 1 has no photolyase, so excision repair must deal with them all.",
+      "explanation": "The label enters all the cells equally, but it gets into DNA only where new DNA is made. In these cells that means excision repair, which replaces the stretch that is cut out. Photolyase splits a dimer where it sits and adds nothing. Mutant 2 has no excision repair, so its DNA should gain almost no label in the dark or the light. Normal yeast has both systems, and in the light photolyase removes many of the dimers first. Mutant 1 has no photolyase, so more dimers are left for excision repair, and its DNA gains the most label.",
       "sources": [
         "os_bio_14_6"
       ]
