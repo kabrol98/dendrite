@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.nernst_and_concentration_cells",
+  "category": "3A",
+  "topic": "nernst_and_concentration_cells",
+  "title": "What does ten times the concentration do?",
+  "minutes": 9,
+  "goal": "Predict how the voltage of a cell or a membrane changes when a concentration changes, in your head.",
+  "mix_up": "Thinking that voltage is proportional to concentration, so that ten times the ratio gives ten times the voltage.",
+  "conventions": [
+    "Some books say that a concentration cell's voltage depends on the “difference” in concentration. They mean that the two are different. The equation uses the ratio.",
+    "The steps are for 25 °C. At body temperature each one is about 4% larger."
+  ],
+  "sources": [
+    {
+      "id": "os_chem_17_4",
+      "title": "Chemistry 2e, 17.4 Potential, Free Energy, and Equilibrium",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium"
+    },
+    {
+      "id": "wp_nernst",
+      "title": "Nernst equation (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Nernst_equation"
+    },
+    {
+      "id": "lt_mp",
+      "title": "Foundations of Neuroscience (Henley), 1.3 Membrane Potential (LibreTexts)",
+      "url": "https://med.libretexts.org/Bookshelves/Pharmacology_and_Neuroscience/Foundations_of_Neuroscience_(Henley)/01:_Neuron_Structure_and_Function/1.03:_Membrane_Potential"
+    },
+    {
+      "id": "os_chem_14_2",
+      "title": "Chemistry 2e, 14.2 pH and pOH",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.nernst_and_concentration_cells.claim.cell",
+      "text": "A concentration cell has the same electrode and the same ion on both sides. Only the concentrations differ, so E° is 0. Its reaction lowers the higher concentration and raises the lower one.",
+      "sources": [
+        "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "lesson.nernst_and_concentration_cells.claim.nernst",
+      "text": "At 25 °C, E = E° − (0.0592 V/n) log Q, where n is the number of electrons transferred and Q is the reaction quotient.",
+      "sources": [
+        "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "lesson.nernst_and_concentration_cells.claim.energy",
+      "text": "The voltage depends on the logarithm of Q because the free energy change does.",
+      "sources": [
+        "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "lesson.nernst_and_concentration_cells.claim.run_down",
+      "text": "When a concentration cell reaches equilibrium, its voltage is 0 and the two concentrations are equal.",
+      "sources": [
+        "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "lesson.nernst_and_concentration_cells.claim.membrane",
+      "text": "The same equation gives the voltage at which one ion is at equilibrium across a membrane. The charge of the ion takes the place of n, and the inside and outside concentrations give the ratio.",
+      "sources": [
+        "wp_nernst",
+        "lt_mp"
+      ]
+    },
+    {
+      "id": "lesson.nernst_and_concentration_cells.claim.ph",
+      "text": "One pH unit is a tenfold change in the concentration of H₃O⁺.",
+      "sources": [
+        "os_chem_14_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The ratio is what counts",
+      "teach": [
+        "A concentration cell has the same metal and the same ion on both sides. Nothing favors one side except that the ion is more concentrated there. As the cell runs, ions leave the stronger solution and enter the weaker one, until the two are equal.",
+        "Each ion that is moved this way gives up a little free energy, because ions tend to spread out. How much depends on how many times more dilute its new solution is. So the voltage follows the ratio of the two concentrations. It doesn't follow the difference between them."
+      ],
+      "claims": [
+        "lesson.nernst_and_concentration_cells.claim.cell",
+        "lesson.nernst_and_concentration_cells.claim.energy"
+      ],
+      "question": {
+        "id": "lesson.nernst_and_concentration_cells.two_ratios",
+        "scenario": "Two cells use the same metal and its ion, at the same temperature. Cell 1 has 1.0 M on one side and 0.10 M on the other. Cell 2 has 0.010 M and 0.0010 M.",
+        "prompt": "Which cell has the higher voltage at the start?",
+        "options": {
+          "a": "Cell 1, because its solutions hold more ions",
+          "b": "Cell 1, because its concentrations differ by more",
+          "c": "Cell 2, because its solutions are more dilute",
+          "d": "Neither, because both ratios are ten to one"
+        },
+        "key": "d",
+        "hint": "For each cell, divide the stronger concentration by the weaker one.",
+        "replies": {
+          "a": "Not quite. More ions let a cell run for longer. But voltage is about the energy for each electron that moves. How many times do the concentrations differ in each cell?",
+          "b": "Not quite. The difference is larger: 0.90 M against 0.0090 M. But the voltage doesn't depend on a subtraction. Divide instead.",
+          "c": "Not quite. Being dilute doesn't raise the voltage if both sides are. Compare the stronger side with the weaker one in each cell.",
+          "d": "Yes. In both cells an ion moves into a solution that is ten times more dilute. So each electron gives up the same energy and the voltages match. Cell 1 can run for longer, because it holds more ions."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Every factor of ten adds one equal step",
+      "teach": [
+        "Move an ion into a solution ten times more dilute, and it gives up some energy. Move it into one ten times more dilute again, and it gives up the same amount again. So multiplying the ratio by ten adds to the voltage. That is what a logarithm does.",
+        "At 25 °C each step is 0.0592 V ÷ n, where n is the number of electrons for each ion. For a concentration cell: voltage = (0.0592 V ÷ n) × log of the ratio."
+      ],
+      "worked_example": [
+        "A concentration cell uses an ion with a 1+ charge, at 2.0 M and 0.0020 M. What is its voltage at 25 °C?",
+        "The ratio is 2.0 ÷ 0.0020 = 1,000.",
+        "The log of 1,000 is 3, because 1,000 is 10 × 10 × 10.",
+        "One electron for each ion, so n = 1 and each step is 0.0592 V.",
+        "Three steps: 3 × 0.0592 = 0.18 V."
+      ],
+      "claims": [
+        "lesson.nernst_and_concentration_cells.claim.nernst",
+        "lesson.nernst_and_concentration_cells.claim.energy",
+        "lesson.nernst_and_concentration_cells.claim.cell"
+      ],
+      "question": {
+        "id": "lesson.nernst_and_concentration_cells.two_more_factors",
+        "prompt": "An ion with a 3+ charge (n = 3) gives a concentration cell about 0.020 V when the ratio is 10. What is the voltage when the ratio is 1,000?",
+        "options": {
+          "a": "0.020 V",
+          "b": "0.040 V",
+          "c": "0.060 V",
+          "d": "2.0 V"
+        },
+        "key": "c",
+        "hint": "Write 1,000 as tens multiplied together. Each ten is worth one step. How big is a step here?",
+        "replies": {
+          "a": "Not quite. That is for a ratio of 10. The ratio has changed, so the voltage has too. How many factors of ten are in 1,000?",
+          "b": "Not quite. You added a step for a factor of ten, which is the right idea. Count the factors of ten in 1,000 again.",
+          "c": "Yes. 1,000 is 10 × 10 × 10, so there are three steps of 0.020 V. The ratio grew 100 times, and the voltage only tripled.",
+          "d": "Not quite. This multiplies the voltage by 100 because the ratio grew 100 times. But each factor of ten adds a step. It doesn't multiply the voltage by ten."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Reading the steps backward",
+      "teach": [
+        "While a concentration cell runs, its stronger solution gets weaker and its weaker one gets stronger. So the ratio shrinks toward 1. The log of 1 is 0, so the voltage ends at 0.",
+        "You can use the steps the other way around, too. If you know how much the voltage fell, you can work out how much the ratio fell."
+      ],
+      "claims": [
+        "lesson.nernst_and_concentration_cells.claim.run_down",
+        "lesson.nernst_and_concentration_cells.claim.nernst",
+        "lesson.nernst_and_concentration_cells.claim.cell"
+      ],
+      "question": {
+        "id": "lesson.nernst_and_concentration_cells.fading_cell",
+        "scenario": "A concentration cell with n = 2 runs at 25 °C. Its voltage is read three times.",
+        "table": {
+          "columns": [
+            "Reading",
+            "Voltage"
+          ],
+          "rows": [
+            [
+              "First",
+              "0.089 V"
+            ],
+            [
+              "Second",
+              "0.059 V"
+            ],
+            [
+              "Third",
+              "0.030 V"
+            ]
+          ]
+        },
+        "prompt": "From the first reading to the third, the voltage falls to one third. What happens to the ratio of the concentrations?",
+        "options": {
+          "a": "It falls to one thousandth",
+          "b": "It falls to one hundredth",
+          "c": "It falls to one tenth",
+          "d": "It falls to one third"
+        },
+        "key": "b",
+        "hint": "For n = 2, one factor of ten is worth 0.0592 ÷ 2, or about 0.030 V. Count the steps.",
+        "replies": {
+          "a": "Not quite. That would be three steps, which takes the voltage from 0.089 V all the way to 0. Where is the third reading?",
+          "b": "Yes. The voltage drops by about 0.060 V, which is two steps, so the ratio is divided by ten twice: from 1,000 to 10. A modest fall in voltage can hide a very large change in concentration.",
+          "c": "Not quite. One step does mean one factor of ten. How many steps of 0.030 V lie between these two readings?",
+          "d": "Not quite. That would be right if voltage were proportional to the ratio. Use the size of a step: how many steps are there between the first reading and the third?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The same steps in an ordinary cell",
+      "teach": [
+        "Most cells use two different metals, so they have a voltage of their own, E°. That is the voltage when Q is 1. Q is the reaction quotient: products over reactants, leaving out solids.",
+        "The full equation is E = E° − (0.0592 V ÷ n) × log Q. The minus sign makes sense. When products build up, the reaction has less drive to go forward, so the voltage falls. But it still falls by one small step for each factor of ten."
+      ],
+      "claims": [
+        "lesson.nernst_and_concentration_cells.claim.nernst",
+        "lesson.nernst_and_concentration_cells.claim.energy"
+      ],
+      "question": {
+        "id": "lesson.nernst_and_concentration_cells.a_hundred_times_more",
+        "prompt": "A cell has E° = 2.00 V and n = 2. While it runs at 25 °C, Q rises from 1 to 100. What is the voltage then?",
+        "options": {
+          "a": "0.020 V",
+          "b": "1.88 V",
+          "c": "1.94 V",
+          "d": "2.06 V"
+        },
+        "key": "c",
+        "hint": "Find the size of one step for n = 2. Then count the steps from 1 to 100, and decide whether they add or take away.",
+        "replies": {
+          "a": "Not quite. This divides the voltage by 100. But Q is inside a log, so each factor of ten takes away one small step. How large is a step when n is 2?",
+          "b": "Not quite. You took away two steps of 0.059 V. The number of steps and the direction are right. Check the size of a step when n is 2.",
+          "c": "Yes. Log 100 is 2, and each step is about 0.030 V, so the voltage falls by only 0.06 V. So a cell can hold a nearly steady voltage while its concentrations change a lot.",
+          "d": "Not quite. The size of the change is right. Now think about the direction. Q went up, so there are more products. Does that help the reaction go forward?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The same steps across a membrane",
+      "teach": [
+        "Suppose a membrane lets only Na⁺ through, and there is ten times more Na⁺ outside. Na⁺ drifts in and makes the inside positive, until that charge pushes Na⁺ out as fast as it comes in. At 25 °C this happens at +59 mV. It is the same step as before, 0.0592 V, and it needs no metal at all.",
+        "For a membrane, the charge of the ion takes the place of n. The reason is that a voltage pushes harder on an ion with more charge."
+      ],
+      "claims": [
+        "lesson.nernst_and_concentration_cells.claim.membrane",
+        "lesson.nernst_and_concentration_cells.claim.nernst"
+      ],
+      "question": {
+        "id": "lesson.nernst_and_concentration_cells.calcium_only",
+        "prompt": "Another membrane lets only Ca²⁺ through. Ca²⁺ is ten times more concentrated outside. At 25 °C, at what inside voltage does Ca²⁺ stop flowing overall?",
+        "options": {
+          "a": "−30 mV",
+          "b": "+30 mV",
+          "c": "+59 mV",
+          "d": "+118 mV"
+        },
+        "key": "b",
+        "hint": "First decide the sign: which way does Ca²⁺ move at first? Then ask how hard a voltage pushes on an ion with two charges.",
+        "replies": {
+          "a": "Not quite. The size is right. Now the sign: Ca²⁺ comes in at first and carries positive charge. What does that do to the inside?",
+          "b": "Yes. Ca²⁺ has twice the charge of Na⁺, so the same voltage pushes on it twice as hard. Half the voltage is enough to balance the same ratio: 59 ÷ 2. The inside is positive because positive ions came in.",
+          "c": "Not quite. That is the value for an ion with a charge of 1+. The ratio is the same here, but the charge isn't. Does a more highly charged ion need more voltage to hold it back, or less?",
+          "d": "Not quite. Twice the charge does change the answer by a factor of two. But think about which way. If a voltage pushes twice as hard on each ion, do you need more of it or less?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "The voltage depends on the ratio of two concentrations, not on the difference between them.",
+    "Every factor of ten in the ratio adds or takes away one step: 0.0592 V ÷ n at 25 °C.",
+    "So a hundredfold change is only two steps, and the voltage of an ordinary cell hardly moves.",
+    "Across a membrane, the charge of the ion takes the place of n."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.nernst_and_concentration_cells.claim.ph",
+        "lesson.nernst_and_concentration_cells.claim.membrane",
+        "lesson.nernst_and_concentration_cells.claim.nernst"
+      ],
+      "question": {
+        "id": "lesson.nernst_and_concentration_cells.acid_outside",
+        "prompt": "A membrane lets only H⁺ through. The pH is 4 on one side and 7 on the other. At 25 °C, how large is the voltage when H⁺ stops flowing overall?",
+        "options": {
+          "a": "59,000 mV",
+          "b": "177 mV",
+          "c": "103 mV",
+          "d": "59 mV"
+        },
+        "key": "b",
+        "hint": "How many times more concentrated is H⁺ at pH 4 than at pH 5? And at pH 4 than at pH 7?",
+        "replies": {
+          "a": "Not quite. The concentrations do differ 1,000 times. But the voltage isn't multiplied by that. What does each factor of ten do to it?",
+          "b": "Yes. Each pH unit is a factor of ten in H⁺ concentration. So three units are three steps of 59 mV, and n is 1. The pH scale counts factors of ten, just as voltage does.",
+          "c": "Not quite. This multiplies 59 by 7 ÷ 4. But pH is already a logarithm, so you can't divide one by the other. What does a change of one pH unit mean?",
+          "d": "Not quite. That is one step. How many factors of ten in H⁺ concentration are there between pH 4 and pH 7?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.nernst_and_concentration_cells.claim.cell",
+        "lesson.nernst_and_concentration_cells.claim.nernst"
+      ],
+      "question": {
+        "id": "lesson.nernst_and_concentration_cells.double_the_voltage",
+        "prompt": "A concentration cell has 0.50 M and 0.050 M solutions of an ion with a 1+ charge. It gives 0.059 V. Which change would double the voltage?",
+        "options": {
+          "a": "Diluting the 0.050 M solution to 0.0050 M",
+          "b": "Diluting the 0.050 M solution to 0.025 M",
+          "c": "Using twice as much of both solutions",
+          "d": "Diluting both solutions to a tenth"
+        },
+        "key": "a",
+        "hint": "How many steps is 0.059 V when n is 1? How many would double it, and what ratio gives that many?",
+        "replies": {
+          "a": "Yes. The ratio goes from 10 to 100. That is two factors of ten, and so two steps: 0.118 V. To double this voltage you have to square the ratio, not double it.",
+          "b": "Not quite. This doubles the ratio, from 10 to 20. But doubling the ratio is less than one more factor of ten. How many steps do you need in all?",
+          "c": "Not quite. This lets the cell run for longer. But what does it do to the ratio of the concentrations?",
+          "d": "Not quite. Both concentrations change, so look at the ratio. Is it any different from before?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "3a.concentration_cell_e_standard",
+    "3a.nernst_equation",
+    "3a.concentration_cell_calculation"
+  ]
+}
