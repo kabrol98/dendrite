@@ -45,6 +45,8 @@ public final class TemporaryFolder: Sendable {
 public final class StudyBackup: Sendable {
     /// Whether a backup holds tutor conversations. Drafts are always kept.
     public static let includesConversations = true
+    /// An open tutor session on a gap, and what she is typing in it. Without them it is over, and what she missed still comes back.
+    public static let conversationSettings = ["gaps.open", "gaps.draft", "gaps.sideDraft"]
     public static let maximumBytes = 200 << 20
 
     /// Closed when the backup is released.
@@ -99,7 +101,10 @@ extension SQLiteStudyStore {
         try database.vacuum(into: path)
         if !includingConversations {
             let copy = try DatabaseQueue(path: path)
-            try copy.write { try $0.execute(sql: "DELETE FROM messages") }
+            try copy.write { db in
+                try db.execute(sql: "DELETE FROM messages")
+                for key in StudyBackup.conversationSettings { try db.execute(sql: "DELETE FROM settings WHERE key = ?", arguments: [key]) }
+            }
             try copy.vacuum()
             try copy.close()
         }

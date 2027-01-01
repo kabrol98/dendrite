@@ -59,6 +59,9 @@ public struct PassageRecord: Hashable, Sendable {
     public var unreadable = 0
     /// Questions by session where that row cannot be read. They are still used up.
     public var unreadableUses: [String: Set<String>] = [:]
+    /// Sessions whose row cannot be read and may be a timed section's. Whether one has ended isn't known, so it keeps its questions and its answers
+    /// count for nothing.
+    public var unreadableSections: Set<String> = []
 
     public init(sessions: [PassageSession] = [], uses: [QuestionUse] = [], flags: [String: StudyMoment] = [:]) {
         (self.sessions, self.uses, self.flags) = (sessions, uses, flags)
@@ -68,13 +71,12 @@ public struct PassageRecord: Hashable, Sendable {
     public var usedQuestionIDs: Set<String> { unreadableUses.values.reduce(into: Set(uses.map(\.questionID))) { $0.formUnion($1) } }
     /// Waiting in a timed section that has not ended. They must not come up anywhere else meanwhile.
     public var heldQuestionIDs: Set<String> {
-        questionIDs(in: sessions.filter { $0.kind == .timed && $0.ended == nil })
+        questionIDs(in: unreadableSections.union(sessions.filter { $0.kind == .timed && $0.ended == nil }.map(\.id)))
     }
     /// In any timed section, answered or not.
-    public var timedQuestionIDs: Set<String> { questionIDs(in: sessions.filter { $0.kind == .timed }) }
-    private func questionIDs(in sessions: [PassageSession]) -> Set<String> {
-        let ids = Set(sessions.map(\.id))
-        return Set(uses.filter { ids.contains($0.sessionID) }.map(\.questionID)).union(ids.flatMap { unreadableUses[$0] ?? [] })
+    public var timedQuestionIDs: Set<String> { questionIDs(in: unreadableSections.union(sessions.filter { $0.kind == .timed }.map(\.id))) }
+    private func questionIDs(in ids: Set<String>) -> Set<String> {
+        Set(uses.filter { ids.contains($0.sessionID) }.map(\.questionID)).union(ids.flatMap { unreadableUses[$0] ?? [] })
     }
     public var usedPassageIDs: Set<String> { Set(usedQuestionIDs.compactMap(Passage.id(ofQuestion:))) }
 
@@ -104,6 +106,8 @@ public struct PassageRecord: Hashable, Sendable {
 
 public protocol PassageStore: Sendable {
     func passages() throws -> PassageRecord
+    /// Whether a timed section is open now, from its own row. One that cannot be read doesn't count, since nothing could end it.
+    func isInTimedSection() throws -> Bool
     /// Saves a new session with the questions it reserves, all of it or none. Throws if the session exists, or if it is timed and
     /// any of the questions was in an earlier passage session, or answered or hinted in an ordinary one.
     func startPassages(_ session: PassageSession, reserving uses: [QuestionUse]) throws
@@ -120,7 +124,7 @@ extension BankSnapshot {
         var all = self
         let own = Dictionary(record.sessions.map { ($0.id, $0) }) { first, _ in first }
         // In an ordinary session, even a question only shown matters: a relaunch returns to it.
-        let counted = record.uses.filter { use in own[use.sessionID].map { use.isSpent && ($0.kind == .practice || $0.ended != nil) } ?? true }
+        let counted = record.uses.filter { use in !record.unreadableSections.contains(use.sessionID) && own[use.sessionID].map { use.isSpent && ($0.kind == .practice || $0.ended != nil) } ?? true }
         let known = Set(counted.map(\.questionID)).union(record.flags.keys)
         all.questions += passages.flatMap(\.questions).filter { known.contains($0.id) }
             .compactMap { BankQuestion(topicID: $0.topicID, origin: .starter, content: $0.content) }
@@ -135,6 +139,17 @@ extension BankSnapshot {
         let timed = reserved.filter { own[$0.sessionID]?.kind == .timed }
         all.uses = Self.leading(timed, in: Self.merged(Self.merged(uses, counted.filter { own[$0.sessionID] == nil }), reserved))
         return all
+    }
+
+    /// What `including` gives after one more hint or answer in an open passage, without going through the rest. False, and nothing changes, if it isn't
+    /// the latest, as after the iPad's clock was set back.
+    public mutating func add(_ use: QuestionUse, to question: Passage.Question, in session: PassageSession) -> Bool {
+        guard uses.allSatisfy({ $0.used.millisecondsSince1970 <= use.used.millisecondsSince1970 }) else { return false }
+        if !questions.contains(where: { $0.id == question.id }), let new = BankQuestion(topicID: question.topicID, origin: .starter, content: question.content) { questions.append(new) }
+        passageSessions[session.id] = session.started
+        uses.removeAll { ($0.sessionID, $0.questionID) == (use.sessionID, use.questionID) }
+        uses.append(use)
+        return true
     }
 
     /// A timed section takes only new questions and holds them until it ends, so its answer to one came before any other. That is

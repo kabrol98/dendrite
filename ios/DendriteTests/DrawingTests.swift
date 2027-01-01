@@ -235,7 +235,7 @@ import Testing
 /// An in-memory store that can refuse new observations or settings, as when the iPad is full.
 final class FailingStore: StudyStore, @unchecked Sendable {
     private let store = InMemoryStudyStore()
-    var failsToAppend = false, failsToSaveSettings = false, failsToReadSettings = false, failsToStartSessions = false
+    var failsToAppend = false, failsToSaveSettings = false, failsToReadSettings = false, failsToStartSessions = false, failsToReadPassages = false
 
     func append(_ observations: [StudyObservation], with setting: SettingChange?) throws {
         if failsToAppend { throw CocoaError(.fileWriteOutOfSpace) }
@@ -268,7 +268,14 @@ final class FailingStore: StudyStore, @unchecked Sendable {
         try store.startSession(session, uses: uses)
     }
     func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws { try store.setFlag(questionID, flagged) }
-    func passages() throws -> PassageRecord { store.passages() }
+    func passages() throws -> PassageRecord {
+        if failsToReadPassages { throw CocoaError(.fileReadUnknown) }
+        return store.passages()
+    }
+    func isInTimedSection() throws -> Bool {
+        if failsToReadPassages { throw CocoaError(.fileReadUnknown) }
+        return store.isInTimedSection()
+    }
     func startPassages(_ session: PassageSession, reserving uses: [QuestionUse]) throws { try store.startPassages(session, reserving: uses) }
     func savePassages(_ session: PassageSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
         store.savePassages(session, use: use, hiding: flag)

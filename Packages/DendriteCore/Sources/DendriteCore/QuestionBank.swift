@@ -203,16 +203,17 @@ public struct QuestionBank: Sendable {
         counts = questions.reduce(into: [:]) { if $1.passageID == nil { $0[$1.topicID, default: 0] += 1 } }
         byID = Dictionary(questions.map { ($0.id, $0) }) { first, _ in first }
         let given = Dictionary(grouping: record.uses.filter(\.isSpent), by: \.questionID), byID = byID
+        // The first answer of a day is the one that counts, since it is shown with its result. This is the rule of `TopicStrengths`.
+        func isRepeat(_ index: Int, _ uses: [QuestionUse]) -> Bool { index > 0 && uses[index].used.days(since: uses[index - 1].used) == 0 }
         let afterSeeing = Set(given.values.flatMap { uses in
             uses.enumerated().filter { index, use in
-                // The answer to an earlier question is shown with its result. This is the rule of `TopicStrengths`.
-                index > 0 && use.used.days(since: uses[index - 1].used) == 0 || discussed.last(use.questionID, upTo: use.used).map { use.used.days(since: $0) < 1 } ?? false
+                isRepeat(index, uses) || discussed.last(use.questionID, upTo: use.used).map { use.used.days(since: $0) < 1 } ?? false
             }.map(\.element)
         })
         self.afterSeeing = afterSeeing
         // The first answer uses a question up whatever she had seen.
         let spent = given.mapValues { uses in
-            uses.enumerated().filter { index, use in index == 0 || !afterSeeing.contains(use) || byID[use.questionID].map { !Self.isRight(use, $0) } ?? true }.map(\.element)
+            uses.enumerated().filter { index, use in index == 0 || !isRepeat(index, uses) && (!afterSeeing.contains(use) || byID[use.questionID].map { !Self.isRight(use, $0) } ?? true) }.map(\.element)
         }
         self.spent = spent
         // Passage questions come back only when missed.
@@ -350,11 +351,16 @@ public struct QuestionBank: Sendable {
 
     // MARK: Reporting
 
+    /// How one answer went, wherever it is shown or shared. `nil` without an answer, and when the question is hidden or withdrawn.
+    public func result(of use: QuestionUse) -> SessionReport.Result? {
+        guard let optionID = use.optionID, let question = byID[use.questionID] else { return nil }
+        return optionID != question.content.keyID ? .wrong : use.wasHinted ? .helped : afterSeeing.contains(use) ? .seen : .right
+    }
+
     /// Computed from the answers alone. Hidden and withdrawn questions are left out.
     public func report(on session: PracticeSession) -> SessionReport {
         let items = record.uses.compactMap { use -> SessionReport.Item? in
-            guard use.sessionID == session.id, let optionID = use.optionID, let question = byID[use.questionID] else { return nil }
-            let result: SessionReport.Result = optionID != question.content.keyID ? .wrong : use.wasHinted ? .helped : afterSeeing.contains(use) ? .seen : .right
+            guard use.sessionID == session.id, let optionID = use.optionID, let question = byID[use.questionID], let result = result(of: use) else { return nil }
             return SessionReport.Item(question: question, optionID: optionID, result: result, isNew: isNew(use), answered: use.used)
         }
         return SessionReport(

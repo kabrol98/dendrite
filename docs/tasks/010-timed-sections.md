@@ -1,6 +1,6 @@
 # 010: Timed sections
 
-One science section at the exam's pace. Opens from **Timed section** in Study session. Everything is on the iPad and nothing is sent to ChatGPT. It uses the [science passages](009-passages.md) and the questions that ship with the app.
+One science section at the exam's pace. Opens from **Timed section** in Study session. Everything is on the iPad, and a section itself sends nothing to ChatGPT. It uses the [science passages](009-passages.md) and the questions that ship with the app.
 
 | Length | Passages | Single questions | Questions | Time |
 |---|---|---|---|---|
@@ -21,9 +21,11 @@ Passages have 4 to 6 questions, so the number of single questions makes up the e
 | Clock | Can be hidden. One warning when 5 minutes are left, even while hidden and over the list of questions. It shows the time left until she closes it. |
 | Time runs out | The section ends with every answer kept. If the app was closed, it ends at the moment the time ran out, and the results open at the next launch. |
 | What counts | Answers count towards topics once, when the section ends. Wrong ones return in study sessions like any other. A question without an answer counts as not right in the results, but not towards its topic. It doesn't return, and isn't offered as new in practice either, since she may have read it. |
-| ChatGPT | Nothing is sent while a section is open. No top-up, tutor session or check of a drawing starts. One under way stops before its next request: a top-up is tried again later, and a tutor session continues when she returns to it. The section's questions are never sent. |
+| ChatGPT, while it is open | Nothing about her studies is sent, and the section's questions are held, so no request can contain one. No top-up, tutor session or check of a drawing starts, and the list of models isn't looked up. One under way stops before its next request: a top-up is tried again later, and a tutor session continues when she returns to it. The most that can still go out is the end of a step that had already started, such as renewing the sign-in, which holds no study data. |
+| ChatGPT, once it has ended | Its single questions are ordinary questions. Their prompts can be in the list of questions a top-up must not repeat, and she can work on a miss with the tutor, after **Share and start** as always. Passage questions are never sent. |
+| If it can't be read | The app asks the saved section itself whether one is open. While the iPad can't read that, nothing is sent, and it tries again by itself. A section whose own row is damaged, or from a newer version, can't be opened or ended. It keeps its questions: none comes up anywhere, and its answers count for nothing. It blocks nothing else. |
 | Results | Right out of the total, time for each passage, by passage or single question, by topic, then each question with its explanation. Past sections stay open to review. |
-| Reviewing later | Opening a question shows its answer, so it follows the [rule of passages](009-passages.md#rules): it waits until the next day, and a right answer before then counts for nothing. |
+| Reviewing later | Opening a question shows its answer, so it follows the [rule of passages](009-passages.md#rules): it waits until the next day, and a right answer before then counts for nothing. One left open overnight was seen on the new day too. |
 | Why she missed it | The reasons of the exam mistake log. Saved with the section, not in that log, so a miss never counts twice. |
 | No score | The results say that these questions haven't been matched to the exam's scale, so a score would be a guess. |
 

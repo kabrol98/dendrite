@@ -487,6 +487,9 @@ final class GapSession {
         if isPaused, !practice.isInTimedSection, let pending = place.pending { isPaused = false; ask(pending) }
     }
 
+    /// Her screen is still open on another day.
+    func showedAnswers() { if isCurrent, !isGivingAway { _ = markSeen() } }
+
     /// Records what the page shows, or what it is about to show. False if that could not be saved.
     private func markSeen(in step: Step? = nil, item: Int? = nil) -> Bool {
         let seen: [String] = switch step ?? place.step {
@@ -494,7 +497,7 @@ final class GapSession {
         case .review: Array(material.missed.prefix((item ?? place.item) + 1)).shownIDs(study)
         case .lesson, .questions, .end: []
         }
-        let today = study.now(), new = seen.filter { id in study.discussed.last(id).map { $0.localDay != today.localDay } ?? true }
+        let now = study.now(), new = seen.filter { id in study.discussed.last(id).map { now.days(since: $0) != 0 } ?? true }
         guard new.isEmpty || practice.goOver(new) else { return false }
         isRecorded = true
         return true

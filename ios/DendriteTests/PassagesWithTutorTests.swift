@@ -1,7 +1,9 @@
 import DendriteCore
 import DendriteStoreSQLite
 import Foundation
+import SwiftUI
 import Testing
+import UIKit
 @testable import Dendrite
 
 /// Answers like the demo, and keeps what was sent. `during` runs while a request is on its way.
@@ -31,7 +33,11 @@ import Testing
     init() throws { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
     deinit { try? FileManager.default.removeItem(at: folder) }
 
-    private struct Screens { let study: StudyModel, models: ScreenModels, gaps: GapModel; @MainActor var practice: PracticeModel { models.practice } }
+    private struct Screens: CustomTestStringConvertible {
+        /// Otherwise a failure prints everything it holds.
+        nonisolated var testDescription: String { "screens" }
+        let study: StudyModel, models: ScreenModels, gaps: GapModel; @MainActor var practice: PracticeModel { models.practice }
+    }
 
     /// Opening the same name again is a relaunch.
     private func launch(_ name: String = "live") throws -> Screens {
@@ -303,6 +309,124 @@ import Testing
         #expect(s.practice.dueCount == 0)
     }
 
+    /// The whole app on one screen.
+    private func show(_ s: Screens, _ navigation: Navigation) throws -> UIWindow {
+        s.models.tour.finish()
+        let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        window.rootViewController = UIHostingController(rootView: RootView(study: s.study, account: Harness().app(), navigation: navigation, models: s.models))
+        window.makeKeyAndVisible()
+        settle(window)
+        return window
+    }
+    private func settle(_ window: UIWindow) { for _ in 0..<5 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) } }
+    private func passMidnight(_ window: UIWindow) {
+        clock.advance(days: 1)
+        NotificationCenter.default.post(name: UIApplication.significantTimeChangeNotification, object: nil)
+        settle(window)
+    }
+    private func wasSeenToday(_ s: Screens, _ id: String) -> Bool { s.study.discussed.last(id).map { clock.now.days(since: $0) == 0 } ?? false }
+
+    @Test func openingASectionDoesNotCountAPassageThatIsNotOnScreen() throws {
+        let s = try launch(), passages = s.models.passages, navigation = Navigation()
+        passages.start()
+        passages.pick(wrong(try #require(passages.question).content))
+        passages.check()
+        clock.advance(days: 1)
+        let window = try show(s, navigation)
+        defer { window.isHidden = true }
+        s.models.timed.appeared()
+        s.models.timed.start()
+        settle(window)
+        #expect(s.models.timed.screen == .running && passages.record.sessions.count == 2, "the passages know what the section used")
+        s.models.timed.end()
+        settle(window)
+        s.practice.refresh()
+        #expect(s.study.discussed == Discussions() && s.practice.dueCount == 1)
+    }
+
+    /// Each of these gives an answer away again the next morning.
+    @Test func whatStaysOpenOvernightIsSeenTheNextDayToo() throws {
+        let s = try launch(), navigation = Navigation(), window = try show(s, navigation)
+        defer { window.isHidden = true }
+        // A passage's explanation.
+        let passages = s.models.passages
+        navigation.openPassages()
+        passages.start()
+        let first = try #require(passages.question)
+        passages.pick(wrong(first.content))
+        passages.check()
+        settle(window)
+        passMidnight(window)
+        #expect(wasSeenToday(s, first.id) && s.practice.bank.reviews(at: clock.now).map(\.daysAway) == [1])
+        // Left for another screen, it isn't there any more.
+        navigation.destination = .progress
+        settle(window)
+        passMidnight(window)
+        #expect(!wasSeenToday(s, first.id))
+
+        // A study session's.
+        navigation.openPractice()
+        settle(window)
+        s.practice.start("enzymes", .freestyle)
+        let second = try #require(s.practice.question)
+        s.practice.answer(wrong(second.content))
+        settle(window)
+        passMidnight(window)
+        #expect(wasSeenToday(s, second.id))
+        // Its report, a day after it ended.
+        s.practice.finish()
+        settle(window)
+        #expect(s.practice.screen == .report)
+        passMidnight(window)
+        #expect(wasSeenToday(s, second.id))
+        s.practice.closeReport()
+
+        // A question in a section's review.
+        navigation.openTimed()
+        s.models.timed.appeared()
+        s.models.timed.start()
+        let third = try #require(s.models.timed.item)
+        s.models.timed.pick(wrong(third.content))
+        s.models.timed.end()
+        s.models.timed.review(third)
+        settle(window)
+        passMidnight(window)
+        #expect(wasSeenToday(s, third.id) && s.models.timed.comingBack?.now == 0)
+    }
+
+    @Test func whatSheGoesOverOvernightIsSeenTheNextDayToo() throws {
+        let s = try launch(), navigation = Navigation(), window = try show(s, navigation)
+        defer { window.isHidden = true }
+        try answer(s, "enzymes", [false, false, false, false, false])
+        #expect(s.models.gaps.start(try #require(s.gaps.material("enzymes")), .alone))
+        let item = try #require(s.models.gaps.session?.item)
+        navigation.destination = .tutor
+        navigation.openGapStart("enzymes")
+        navigation.startGap()
+        settle(window)
+        #expect(navigation.screen == .gap && wasSeenToday(s, item.id))
+        passMidnight(window)
+        #expect(wasSeenToday(s, item.id))
+    }
+
+    /// Missed after midnight in New York, which is still the day before in Los Angeles. What she reads there the next morning is a new day's.
+    @Test func travelDoesNotHideThatADayPassed() throws {
+        let s = try launch()
+        clock.date = try Date("2026-12-31T05:30:00Z", strategy: .iso8601)
+        try answer(s, "enzymes", [false, false, false, false, false])
+        let missed = try #require(s.practice.bank.reviews(at: clock.now).first).question, session = s.gaps
+        #expect(session.start(try #require(s.gaps.material("enzymes")), .alone))
+        session.session?.opened()
+        let item = try #require(session.session?.item.id)
+        clock.zone = try #require(TimeZone(identifier: "America/Los_Angeles"))
+        #expect(s.practice.bank.reviews(at: clock.now).allSatisfy { !$0.isDue }, "the same evening")
+        clock.date = try Date("2026-12-31T18:00:00Z", strategy: .iso8601)
+        session.session?.opened()
+        s.practice.showedAnswers([missed.id])
+        #expect(wasSeenToday(s, item) && wasSeenToday(s, missed.id))
+        #expect(s.practice.bank.reviews(at: clock.now).first { $0.question.id == missed.id }?.daysAway == 1)
+    }
+
     // MARK: Your week
 
     /// The first unused question of each topic, which a check-up takes.
@@ -436,5 +560,6 @@ import Testing
         await share.load()
         let topic = try #require(share.progress?.topics.first { $0.id == missed.topicID })
         #expect(topic.questionsRight == 0 && topic.questionsAnswered == 1 && share.progress?.questionsDue == 0)
+        #expect(s.practice.report?.items.map(\.result) == [.seen] && share.progress?.answers.map(\.result.rawValue) == ["wrong", "rightAfterSeeingIt"])
     }
 }

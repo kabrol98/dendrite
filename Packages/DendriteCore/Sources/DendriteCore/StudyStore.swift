@@ -318,6 +318,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
     }
 
     public func passages() -> PassageRecord { lock.withLock { passageRecord } }
+    public func isInTimedSection() -> Bool { passages().sessions.contains { $0.kind == .timed && $0.ended == nil } }
 
     public func startPassages(_ session: PassageSession, reserving uses: [QuestionUse]) throws {
         try lock.withLock {

@@ -50,7 +50,8 @@ final class AppModel {
     @ObservationIgnored private var checkingDrawing: Task<String, any Error>?
     /// Called when any request meets the plan's usage limit, from the tutor or from writing questions.
     @ObservationIgnored var onUsageLimit: @MainActor () -> Void = {}
-    /// While a timed section is open, nothing about her studies is sent. Checked right before every request, so one that was on its way is stopped too.
+    /// While a timed section is open, nothing about her studies is sent. Checked before looking up the models, and again right before every request,
+    /// so one that was on its way is stopped too. What had already started can at most still renew the sign-in.
     @ObservationIgnored var isInTimedSection: @MainActor () -> Bool = { false }
     /// Called when the account goes: at the tap on Disconnect, or when access turns out to be gone.
     @ObservationIgnored var onSignOut: @MainActor () -> Void = {}
@@ -115,12 +116,14 @@ final class AppModel {
         guard activity == nil else { throw Failure(.app, .busy) }
         checkingDrawing?.cancel()
         let work = Task {
-            try await asking(pick: Model.forDrawings) {
-                try await backend.inference.generate(.drawing(check, jpeg: jpeg), model: $0, willSend: { [self] in
-                    if isInTimedSection() { throw CancellationError() }
-                    try willSend()
-                }) { _ in }.text
-            }
+            do {
+                return try await asking(pick: Model.forDrawings) {
+                    try await backend.inference.generate(.drawing(check, jpeg: jpeg), model: $0, willSend: { [self] in
+                        try waitForSection()
+                        try willSend()
+                    }) { _ in }.text
+                }
+            } catch where isInTimedSection() { throw CancellationError() }
         }
         checkingDrawing = work
         return try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
@@ -158,6 +161,7 @@ final class AppModel {
         defer { background.end() }
         let result: T
         do {
+            try waitForSection()
             signInID = try await backend.vault.credentials()?.signInID
             if models.isEmpty { models = try await backend.inference.models() }
             guard let model = pick(models) else { throw Failure(.models, models.isEmpty ? .malformed : .noSuitableModel) }

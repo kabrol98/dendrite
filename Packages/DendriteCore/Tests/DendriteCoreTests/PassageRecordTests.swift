@@ -1,4 +1,6 @@
+@testable import DendriteStoreSQLite
 import Foundation
+import GRDB
 import Testing
 @testable import DendriteCore
 
@@ -97,6 +99,30 @@ func fillPassages(_ store: some StudyStore) throws {
         // Once the section has ended, the miss comes back.
         record.sessions[0].ended = noon(4, 2)
         #expect(record.heldQuestionIDs.isEmpty && bank(record, own).reviews(at: noon(5)).map(\.question.id) == ["a"])
+    }
+
+    /// A damaged or newer row can't say whether the section has ended, so its answers count for nothing and its questions stay with it.
+    @Test(arguments: ["active_ms = -1", "kind = 'exam'", "ended_ms = 5", "started_day = ''"]) func aSectionThatCannotBeReadKeepsItsQuestions(_ damage: String) throws {
+        let folder = try TemporaryDatabase(), store = try SQLiteStudyStore(path: folder.path)
+        try store.saveStarterQuestions(["a", "b", "c"].map { sum($0, topic: "enzymes") })
+        let timed = PassageSession(id: "t", kind: .timed, section: "BB", started: noon(4))
+        try store.startPassages(timed, reserving: timed.reserve([passage()], questionIDs: ["a", "b"]))
+        try store.savePassages(timed, use: use("t", "a", "b", noon(4, 1)), hiding: nil)
+        try store.savePassages(timed, use: use("t", q[0], "b", noon(4, 1)), hiding: nil)
+        try store.database.write { try $0.execute(sql: "UPDATE passage_sessions SET \(damage)") }
+        let record = try store.passages(), bank = QuestionBank(try store.bank().including([passage()], record))
+        #expect(record.sessions.isEmpty && record.unreadable == 1 && record.heldQuestionIDs == Set(q + ["a", "b"]) && record.timedQuestionIDs == record.heldQuestionIDs)
+        #expect(bank.record.uses.isEmpty && bank.reviews(at: noon(9)).isEmpty && bank.unused.map(\.id) == ["c"] && bank.used { _ in true }.isEmpty)
+    }
+
+    /// One passage at a time counts as it goes, so its answers do even then.
+    @Test func aPassageThatCannotBeReadStillCounts() throws {
+        let folder = try TemporaryDatabase(), store = try SQLiteStudyStore(path: folder.path), practice = PassageSession(id: "p", kind: .practice, section: "BB", started: noon(4))
+        try store.startPassages(practice, reserving: practice.reserve([passage()]))
+        try store.savePassages(practice, use: use("p", q[0], "b", noon(4, 1)), hiding: nil)
+        try store.database.write { try $0.execute(sql: "UPDATE passage_sessions SET active_ms = -1") }
+        let record = try store.passages()
+        #expect(record.unreadable == 1 && record.heldQuestionIDs.isEmpty && bank(record).reviews(at: noon(5)).map(\.question.id) == [q[0]])
     }
 
     /// She may have seen it, so it isn't new any more, but there is no answer to bring it back for either.
@@ -204,6 +230,35 @@ func fillPassages(_ store: some StudyStore) throws {
         record.sessions.append(PassageSession(id: "p2", kind: .practice, section: "BB", started: noon(4, 10)))
         record.uses.append(use("p2", q[0], "a", noon(4, 11)))
         #expect(self.bank(record).reviews(at: noon(5)).map(\.question.id) == [q[0]])
+    }
+
+    /// The short way must end up where reading everything again does.
+    @Test func addingOneAnswerIsLikeReadingEverythingAgain() throws {
+        let passage = passage(), own = BankSnapshot(questions: [sum("x", topic: "enzymes")], sessions: [session("s1", .five, at: noon(4))], uses: [use("s1", "x", "b", noon(4, 2))])
+        var record = PassageRecord(sessions: [PassageSession(id: "p1", kind: .practice, section: "BB", started: noon(4))], uses: PassageSession(id: "p1", kind: .practice, section: "BB", started: noon(4)).reserve([passage]))
+        var short = own.including([passage], record)
+        let steps = [use("p1", q[0], nil, hinted: true, noon(4, 3)), use("p1", q[0], "a", hinted: true, noon(4, 4)), use("p1", q[1], "a", noon(5)), use("p1", q[2], "c", noon(5))]
+        for step in steps {
+            record.save(step)
+            let isAdded = short.add(step, to: try #require(passage.questions.first { $0.id == step.questionID }), in: record.sessions[0])
+            #expect(isAdded && short == own.including([passage], record))
+        }
+        let before = short, isAdded = short.add(use("p1", q[3], "a", noon(4)), to: passage.questions[3], in: record.sessions[0])
+        #expect(!isAdded && short == before, "the clock was set back")
+    }
+
+    /// A used-up passage can be repeated at once, with its answers fresh in mind. A slip then is no miss.
+    @Test func onlyTheFirstAnswerOfADayCounts() {
+        var record = answered("a")
+        record.sessions.append(PassageSession(id: "p2", kind: .practice, section: "BB", started: noon(4, 10)))
+        record.uses.append(use("p2", q[0], "b", noon(4, 11)))
+        #expect(bank(record).reviews(at: noon(9)).isEmpty && bank(record).unsettled.isEmpty && bank(record).answeredRight { _ in true } == [q[0]])
+        record.uses[2].used = noon(5)
+        #expect(bank(record).reviews(at: noon(6)).map(\.question.id) == [q[0]], "the next day it is one")
+        // Missed first, then wrong again: the first miss is the one it comes back for.
+        record = answered("b")
+        record.uses.append(use("p2", q[0], "c", noon(4, 11)))
+        #expect(bank(record).reviews(at: noon(5)).map(\.last.sessionID) == ["p1"])
     }
 
     @Test func aTimedSectionCountsOnceItHasEnded() {

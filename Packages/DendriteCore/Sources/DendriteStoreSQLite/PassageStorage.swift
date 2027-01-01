@@ -61,6 +61,10 @@ extension Schema {
 extension SQLiteStudyStore {
     public func passages() throws -> PassageRecord { try database.read(Self.passages) }
 
+    public func isInTimedSection() throws -> Bool {
+        try database.read { try Row.fetchAll($0, sql: "SELECT * FROM passage_sessions WHERE kind = 'timed' AND ended_ms IS NULL").contains { Self.passageSession($0) != nil } }
+    }
+
     /// A row that cannot be read is counted and left out, so it never stops the app, a backup or a restore.
     static func passages(_ db: Database) throws -> PassageRecord {
         var record = PassageRecord()
@@ -69,7 +73,11 @@ extension SQLiteStudyStore {
             record.unreadable += rows.count - made.count
             return made
         }
-        record.sessions = try read("passage_sessions", passageSession)
+        record.sessions = try read("passage_sessions") { row in
+            if let session = passageSession(row) { return session }
+            if let id: String = field(row, "id"), field(row, "kind") != PassageSession.Kind.practice.rawValue { record.unreadableSections.insert(id) }
+            return nil
+        }
         for (id, moment) in try read("passage_flags", flag) { record.flags[id] = moment }
         record.marks = try read("passage_marks", passageMark)
         record.uses = try read("passage_uses", by: "sequence") { row in

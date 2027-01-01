@@ -12,7 +12,7 @@ A passage and its questions, side by side. Opens from **Science passage** in Stu
 | Answers | As in a [study session](003-question-bank.md#rules): the first checked answer counts, and **Looks wrong** hides a question, with Undo. |
 | Topic labels | A first answer without help counts towards the question's own topic. |
 | Missed | Follows the rule for missed practice questions. It returns in an ordinary study session or review, with its passage beside it. |
-| Answer seen | Only the first answer of a day counts, since the explanation follows it. Reading the explanations or the results on a later day counts as seeing the answers again: the questions wait until the next day, and a right answer before then settles nothing. |
+| Answer seen | Only the first answer of a day counts, since the explanation follows it. If she repeats a used-up passage that day, a slip is no miss. Reading the explanations or the results on a later day, or still having them on screen then, counts as seeing the answers again: the questions wait until the next day, and a right answer before then settles nothing. |
 | Used | Starting a passage uses up all its questions, answered or not. |
 | Changed by an update | An open passage goes on with the questions it started with. A question the update added is not asked in it. |
 | Tutor | Not offered on passage questions, and top-ups never send their prompts. [Work on a gap](../learning.md#working-on-a-gap) leaves them out. |
@@ -29,7 +29,7 @@ An open passage is saved at every step and shows on Today as **Continue your pas
 
 Migration `v9-passages` adds `passage_sessions`, `passage_uses` and `passage_flags`, and changes no other table. It works whichever of migrations 7, 8 and 10 are present. All three tables are in backups, and an older backup restores with them empty. **Erase all study data** clears them. The place in the open passage is the setting `passage.place`.
 
-`BankSnapshot.including` adds the answered and hidden passage questions to the question bank, so returning questions, topic labels and hidden questions need no rules of their own. It puts them in the order they were answered, since a passage's questions are all saved when it starts.
+`BankSnapshot.including` adds the answered and hidden passage questions to the question bank, so returning questions, topic labels and hidden questions need no rules of their own. It puts them in the order they were answered, since a passage's questions are all saved when it starts. One more hint or answer is added with `BankSnapshot.add`, because reading everything again takes longer with every answer.
 
 ## For [timed sections](010-timed-sections.md)
 

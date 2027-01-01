@@ -114,7 +114,7 @@ struct RootView: View {
         .onChange(of: navigation.moves) { tour.stepAside() }
         // A section that ran out while the app was closed shows its results right away.
         .onChange(of: timed.screen) { _, screen in
-            models.passages.appeared()
+            models.passages.reload()
             if screen == .results, navigation.screen != .timed { navigation.openTimed() }
             // None started while it was open.
             if screen == .results { topUps.run() }
@@ -171,6 +171,7 @@ struct RootView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             exams.refresh()
             practice.refresh()
+            showedOvernight()
             refreshCards()
             topUps.run()
         }
@@ -180,6 +181,7 @@ struct RootView: View {
             guard phase == .active else { practice.pause(); timed.pause(); return }
             timed.tick()
             practice.refresh()
+            showedOvernight()
             exams.refresh()
             refreshCards()
             topUps.run()
@@ -215,6 +217,17 @@ struct RootView: View {
         default: false
         }
         return tabs + [KeyAction(title: "All shortcuts", key: "/", modifiers: .command) { navigation.sheet = .shortcuts }] + (isBusy ? [] : [KeyAction(title: "Search topics", key: "f", modifiers: .command) { navigation.openSearch() }])
+    }
+
+    /// Answers on the page that is open may be from an earlier day, and were seen today too. `practice` sees to its own.
+    private func showedOvernight() {
+        guard timed.screen != .running, !tour.isShowing else { return }
+        switch navigation.screen {
+        case .passage: models.passages.showedAnswers()
+        case .timed: timed.showedAnswers()
+        case .gap: models.gaps.session?.showedAnswers()
+        default: break
+        }
     }
 
     private func refreshCards() {

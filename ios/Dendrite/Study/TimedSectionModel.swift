@@ -46,9 +46,9 @@ final class TimedSectionModel {
 
     let practice: PracticeModel
     private let generation: Int
-    /// The saved answers could not be read, so nothing is offered.
-    private let isUnreadable: Bool
-    private var record: PassageRecord
+    /// The saved answers could not be read, so nothing is offered until they can.
+    private var isUnreadable = true
+    private var record = PassageRecord()
     private(set) var screen = Screen.choosing
     private(set) var notice: PracticeModel.Notice?
     /// The one in progress, or the one whose results are showing.
@@ -83,10 +83,23 @@ final class TimedSectionModel {
         let study = practice.study
         (self.practice, generation) = (practice, study.generation)
         self.read = read ?? { .current(at: study.now()) }
-        do { (record, isUnreadable) = (try study.store.passages(), false) } catch { (record, isUnreadable) = (PassageRecord(), true) }
         var shipped = Dictionary((study.starter?.questions ?? []).map { ($0.id, (content: $0.content, topicID: $0.topicID, passage: Passage?.none)) }) { first, _ in first }
         for passage in study.starter?.passages ?? [] { for question in passage.questions { shipped[question.id] = (question.content, question.topicID, passage) } }
         self.shipped = shipped
+        resume()
+    }
+
+    /// Opens the saved section. If nothing can be read now there may be one, and nothing is sent until that is known, so it tries again until it is.
+    private func resume() {
+        guard study.generation == generation else { return }
+        guard let found = try? study.store.passages() else {
+            timer = Task { [weak self] in
+                do { try await Task.sleep(for: .seconds(1)) } catch { return }
+                self?.resume()
+            }
+            return
+        }
+        (record, isUnreadable) = (found, false)
         guard let open = record.sessions.last(where: { $0.kind == .timed && $0.ended == nil }) else { return }
         show(open)
         let saved: Place? = study.load(Self.placeKey)
@@ -114,6 +127,7 @@ final class TimedSectionModel {
         guard study.generation == generation, !isUnreadable else { return }
         if let saved = try? study.store.passages() { record = saved }
         refresh()
+        showedAnswers()
         recount()
         if left(section, length) == 0 { length = left(section, .full) > 0 ? .full : .half }
     }
@@ -347,8 +361,12 @@ final class TimedSectionModel {
     /// Shows the answer, so a right one later today proves nothing, and the question waits until tomorrow.
     func review(_ item: Item?) {
         (reviewedID, notice) = (item?.id, nil)
-        guard screen == .results, let item else { return }
-        practice.showedAnswers([item.id])
+        showedAnswers()
+    }
+
+    func showedAnswers() {
+        guard screen == .results, let reviewed else { return }
+        practice.showedAnswers([reviewed.id])
         findReturning()
     }
 

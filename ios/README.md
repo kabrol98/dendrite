@@ -19,6 +19,8 @@ xcodebuild build -project Dendrite.xcodeproj -scheme Dendrite -configuration Rel
   -destination 'generic/platform=iOS' -derivedDataPath DerivedData/release CODE_SIGNING_ALLOWED=NO
 ```
 
+`./measure.sh` shows how long the main thread works after one answer, and for opening Today, with 20,000 made-up answers in a release build. An iPad can take longer. Aim for under 50 ms.
+
 Keep simulator signing on for the tests. Without it, the Keychain test fails.
 
 ## Run on an iPad
@@ -145,7 +147,7 @@ Profile → **Share your progress** lists what is included, then opens the iPad'
 | File | Holds |
 |---|---|
 | Text | Days used, time in study sessions, results by topic, reviews due, features used, exam mistakes by section, topic and reason, and items marked as looking wrong, including ones ChatGPT wrote, with their ID, text and her optional note of up to 500 characters |
-| JSON, `version` 1 | The same, with each answer's day (science passages included), kind, topic, item ID and result, each session's day, topic, chosen and spent time, whether it was finished and whether it was a short check-up, each timed section's day, section, time allowed and spent, how many questions counted and how many were right, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order among all her exams |
+| JSON, `version` 1 | The same, with each answer's day (science passages included), kind, topic, item ID and result (as in the session's report, so a right answer after seeing it that day is `rightAfterSeeingIt`), each session's day, topic, chosen and spent time, whether it was finished and whether it was a short check-up, each timed section's day, section, time allowed and spent, how many questions counted and how many were right, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order among all her exams |
 
 Left out: tutor chats, drawings, what she typed as answers, topic titles she made up, exam names, dates and notes, her name, the tutor's name, the MCAT date, the plan in Your week with what she skipped or swapped, and anything from sign-in.
 
@@ -161,7 +163,7 @@ Left out: tutor chats, drawings, what she typed as answers, topic titles she mad
 
 Study history, settings, drafts, ink and conversations are in one SQLite file in the app's Application Support folder. They are included in the iPad's own backups. Deleting the app erases them. **Erase all study data** clears them and keeps the ChatGPT connection.
 
-Profile → **Back up and restore** saves all of it to one unencrypted `.dendritebackup` file, a compact SQLite copy without the Keychain, UserDefaults or the log. To leave conversations out, change `StudyBackup.includesConversations`. That doesn't cover an open session on a gap, which is a setting. Restoring checks and migrates a private copy of the chosen file, asks, then replaces everything in one transaction. It never merges. A file that is damaged, over 200 MB or from a newer app version is refused, and any failure leaves the data unchanged. A migration that adds a table or column must also add it to `Schema.contents`.
+Profile → **Back up and restore** saves all of it to one unencrypted `.dendritebackup` file, a compact SQLite copy without the Keychain, UserDefaults or the log. To leave conversations out, change `StudyBackup.includesConversations`. An open tutor session on a gap is then left out too. Restoring checks and migrates a private copy of the chosen file, asks, then replaces everything in one transaction. It never merges. A file that is damaged, over 200 MB or from a newer app version is refused, and any failure leaves the data unchanged. A migration that adds a table or column must also add it to `Schema.contents`.
 
 Practice exams and their goals are one setting, `exam.plan`, with a version number. What a goal is about is the text in `place` (`GoalPlace`). A version that does not know one keeps the goal but cannot count or open it. For a suggested goal, `isTicked` means it was finished once, so it stays finished, unless `isLowered` says it was finished with fewer than it first asked for. The app ships with none. The MCAT date is separate, in the preferences. A plan that is damaged or from a newer version is left as it is until the student chooses to start a new one. Logged mistakes are in their own tables (`v6-exam-mistakes`), so they outlast the plan. The exams she chose not to log are the setting `today.examLogDismissed`. Unfinished entries are the setting `mistake.drafts`, so backups hold them, like the tutor's drafts.
 
