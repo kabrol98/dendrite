@@ -886,7 +886,7 @@
       "id": "5a.q.two_drugs_at_ph_seven",
       "topic": "acids_and_bases",
       "subtopic": "Ionization at a given pH",
-      "prompt": "Drug P is a weak acid with a pKa of 5.0. Drug Q is a weak base, and its conjugate acid has a pKa of 9.0. Both are dissolved in a solution held at pH 7.0. In what form is most of each drug?",
+      "prompt": "Drug P is a weak acid with a pKa of 5.0. Drug Q is a weak base, and its conjugate acid has a pKa of 9.0. Each drug is uncharged before it gains or loses a proton, and each has only one group that can do so. Both are dissolved in a solution held at pH 7.0. In what form is most of each drug?",
       "options": {
         "a": "P is negative, and Q is positive",
         "b": "P is negative, and Q is uncharged",
@@ -996,7 +996,7 @@
       "id": "5a.q.vinegar_and_lye",
       "topic": "ions_in_water",
       "subtopic": "Net ionic equations",
-      "prompt": "Dilute acetic acid, CH₃COOH, is mixed with NaOH solution. Which net ionic equation best describes the reaction?",
+      "prompt": "Acetic acid, CH₃COOH, at 0.10 M is mixed with NaOH solution. Which net ionic equation best describes the reaction?",
       "options": {
         "a": "CH₃COO⁻ + Na⁺ → CH₃COONa",
         "b": "H₃O⁺ + OH⁻ → 2H₂O",
@@ -1114,7 +1114,7 @@
       },
       "key": "d",
       "hint": "How does [OH⁻] differ between the two buffers? How does it enter the Ksp expression?",
-      "explanation": "At pH 9.0, [OH⁻] is 10⁻⁵ M, one tenth of its value at pH 10.0. Since Ksp = [M²⁺][OH⁻]² doesn't change, a tenth of the OH⁻, squared, leaves room for 100 times as much M²⁺. The value 10 forgets that there are two OH⁻ ions in each unit. More acid removes hydroxide, so a hydroxide always dissolves better as the pH falls.",
+      "explanation": "At pH 9.0, [OH⁻] is 10⁻⁵ M, one tenth of its value at pH 10.0. Since Ksp = [M²⁺][OH⁻]² doesn't change, a tenth of the OH⁻, squared, leaves room for 100 times as much M²⁺. The value 10 forgets that there are two OH⁻ ions in each unit. The value 0.10 has the direction backward: with less OH⁻ in the solution, more of the solid can dissolve.",
       "sources": [
         "os_chem_15_3"
       ]
@@ -1146,11 +1146,11 @@
         "a": "The indicators react with the acid in equal amounts",
         "b": "Both indicators change color at a pH of exactly 7",
         "c": "A strong acid needs less base than a weak one does",
-        "d": "One drop of base carries the pH through both ranges"
+        "d": "Very little base carries the pH through both ranges"
       },
       "key": "d",
       "hint": "Picture the curve near the equivalence point. How much base does it take to go from pH 4 to pH 10?",
-      "explanation": "Near the equivalence point of a strong acid and a strong base, the pH climbs almost straight up, from about 4 to about 10 within a very small volume. Both color changes fall on this steep part, so they come at nearly the same volume, although neither range includes 7. With a weak acid the steep part is shorter and starts higher, and methyl red would change too early.",
+      "explanation": "Near the equivalence point of this strong acid and strong base, the pH climbs almost straight up, from about 4 to about 10 within a very small volume. Both color changes fall on this steep part, so they come at nearly the same volume, although neither range includes 7. With a weak acid such as acetic acid, the steep part is shorter and starts higher, and methyl red would change well before the equivalence point.",
       "sources": [
         "os_chem_14_7"
       ]
