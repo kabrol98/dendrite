@@ -17,14 +17,9 @@
       "url": "https://openstax.org/books/organic-chemistry/pages/12-8-infrared-spectra-of-some-common-functional-groups"
     },
     {
-      "id": "os_phys_29_3",
-      "title": "College Physics 2e, 29.3 Photon Energies and the Electromagnetic Spectrum",
-      "url": "https://openstax.org/books/college-physics-2e/pages/29-3-photon-energies-and-the-electromagnetic-spectrum"
-    },
-    {
-      "id": "os_orgo_14_7",
-      "title": "Organic Chemistry, 14.7 Ultraviolet Spectroscopy",
-      "url": "https://openstax.org/books/organic-chemistry/pages/14-7-ultraviolet-spectroscopy"
+      "id": "os_phys_24_4",
+      "title": "College Physics 2e, 24.4 Energy in Electromagnetic Waves",
+      "url": "https://openstax.org/books/college-physics-2e/pages/24-4-energy-in-electromagnetic-waves"
     }
   ],
   "blocks": [
@@ -139,21 +134,20 @@
     {
       "id": "cp.p.resin_infrared.q4",
       "topic": "light",
-      "subtopic": "Photon energy",
-      "needs_passage": false,
-      "prompt": "Blue light can start a reaction that infrared light of the same intensity can't. What best accounts for this?",
+      "subtopic": "Light lost with depth",
+      "needs_passage": true,
+      "prompt": "Assume that the share of C=C bonds that react depends only on the total light energy a layer receives, and rises with it. How strong was the blue light at a depth of 4 mm, compared with the light at the top of the rod?",
       "options": {
-        "a": "Blue light travels faster, so it meets more molecules",
-        "b": "Blue light delivers more photons per second",
-        "c": "Each blue photon has a longer wavelength",
-        "d": "Each blue photon carries more energy"
+        "a": "Exactly one quarter as strong",
+        "b": "More than one half as strong",
+        "c": "Between one quarter and one half as strong",
+        "d": "Less than one quarter as strong"
       },
       "key": "d",
-      "hint": "At equal intensity, what differs between the two beams: the energy per photon, the number of photons, or both?",
-      "explanation": "Photon energy is hf, and blue light has the higher frequency. One blue photon can excite an electron, while an infrared photon only has enough energy to make bonds vibrate. At the same intensity the blue beam has fewer photons, not more. All light has the same speed in a vacuum, and blue has the shorter wavelength.",
+      "hint": "Compare the top after 20 s with the layer at 4 mm after 80 s. Which one reacted further?",
+      "explanation": "The top reached a ratio of 0.24 ÷ 0.40 = 0.60 in 20 s. The layer at 4 mm reached only 0.75 in 80 s, so fewer of its bonds had reacted (50%, against 60%). It therefore received less light in total, although it was lit for 4 times as long. Its light must have been less than one quarter as strong. If the two ratios had matched, one quarter would be right.",
       "sources": [
-        "os_phys_29_3",
-        "os_orgo_14_7"
+        "os_phys_24_4"
       ]
     }
   ]

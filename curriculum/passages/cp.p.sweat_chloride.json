@@ -25,11 +25,11 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Sweat with an unusually high concentration of chloride is a sign of cystic fibrosis. A laboratory built a small cell to measure it. Each of its two compartments holds a silver wire coated with solid silver chloride. The reaction at each wire is AgCl(s) + e⁻ ⇌ Ag(s) + Cl⁻(aq). One compartment, the reference, always contains 100 mM chloride. The other holds the sample. A salt bridge joins the two, and a meter reads the potential of the sample wire relative to the reference wire."
+      "text": "Sweat with an unusually high concentration of chloride is a sign of cystic fibrosis. A laboratory built a small cell to measure it. Each of its two compartments holds a silver wire coated with solid silver chloride. The reaction at each wire is AgCl(s) + e⁻ ⇌ Ag(s) + Cl⁻(aq). One compartment, the reference, starts with 100 mM chloride. The other holds the sample. A salt bridge joins the two, and a meter reads the potential of the sample wire relative to the reference wire."
     },
     {
       "kind": "text",
-      "text": "The laboratory filled the sample compartment with sodium chloride solutions of known concentration at 25 °C. The meter drew almost no current. Figure 1 shows the readings. A straight line fits them, with a slope of 59 mV for each tenfold change in concentration."
+      "text": "The laboratory filled the sample compartment with sodium chloride solutions of known concentration at 25 °C. The meter drew almost no current. Figure 1 shows the readings. A straight line fits them, and falls by 59 mV for each tenfold rise in concentration."
     },
     {
       "kind": "chart",
@@ -139,8 +139,8 @@
         "d": "Chloride would be reported as higher than it is"
       },
       "key": "d",
-      "hint": "Find the new reading on the line in Figure 1. Which way along the concentration axis did it move?",
-      "explanation": "Bromide moved the reading from 31 to −35 mV. On the line, readings below 0 belong to solutions with more than 100 mM chloride, so a sample with 30 mM would be reported as well over 100 mM. A lower reading is easily mistaken for less chloride, but the line slopes down. Nitrate doesn't form an insoluble silver salt, so it isn't a guide to bromide.",
+      "hint": "Which way does the reading move as chloride rises? Compare that with what bromide did.",
+      "explanation": "Bromide moved the reading from 31 to −35 mV. More chloride also lowers the reading, so bromide looks like extra chloride. The value lies just past the end of the line, where chloride would be above 300 mM, although the solution held only 30 mM. A lower reading is easily mistaken for less chloride, but the line slopes down. Nitrate doesn't form an insoluble silver salt, so it isn't a guide to bromide.",
       "sources": [
         "os_chem_15_1"
       ]

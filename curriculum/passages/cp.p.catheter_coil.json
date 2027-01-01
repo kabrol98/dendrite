@@ -163,16 +163,16 @@
       "topic": "magnetism",
       "subtopic": "Testing a model",
       "needs_passage": true,
-      "prompt": "One engineer predicted that current and field affect the angle only through their product. Which pair of measurements tests this most directly?",
+      "prompt": "One engineer predicted that current and field affect the angle only through their product. Which comparison in Figure 1 tests this most directly, and what does it show?",
       "options": {
-        "a": "0.20 A at 1.5 T and 0.10 A at 3.0 T",
-        "b": "0.10 A at 1.5 T and 0.10 A at 3.0 T",
-        "c": "0.30 A at 1.5 T and 0.30 A at 3.0 T",
-        "d": "0.10 A at 1.5 T and 0.20 A at 3.0 T"
+        "a": "0.20 A at 1.5 T with 0.10 A at 3.0 T; the angles agree, which fits the prediction",
+        "b": "0.20 A at 1.5 T with 0.20 A at 3.0 T; the angles differ, which goes against it",
+        "c": "0.10 A at 1.5 T with 0.20 A at 3.0 T; the angles differ, which confirms it",
+        "d": "0.20 A at 1.5 T with 0.10 A at 3.0 T; the angles differ, which goes against it"
       },
       "key": "a",
-      "hint": "To test the prediction, what should be the same in the two measurements, and what should differ?",
-      "explanation": "The prediction says that equal products give equal angles, whatever the separate values. The product is 0.30 A·T for 0.20 A at 1.5 T and for 0.10 A at 3.0 T, and both gave 28°, as predicted. In the other pairs the products differ, so unequal angles would be expected whether or not the idea is right.",
+      "hint": "What does the prediction say about two settings that have the same product?",
+      "explanation": "The prediction says that equal products give equal angles, whatever the separate values. The product is 0.30 A·T for 0.20 A at 1.5 T and for 0.10 A at 3.0 T, and both gave 28°. In the other comparisons the products differ, so unequal angles are expected, and they neither break the prediction nor test it well.",
       "sources": [
         "os_phys_22_7"
       ]

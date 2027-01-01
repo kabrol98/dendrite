@@ -15,11 +15,6 @@
       "id": "os_phys_12_4",
       "title": "College Physics 2e, 12.4 Viscosity and Laminar Flow; Poiseuille’s Law",
       "url": "https://openstax.org/books/college-physics-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law"
-    },
-    {
-      "id": "os_phys_18_2",
-      "title": "College Physics 2e, 18.2 Conductors and Insulators",
-      "url": "https://openstax.org/books/college-physics-2e/pages/18-2-conductors-and-insulators"
     }
   ],
   "blocks": [
@@ -148,37 +143,37 @@
       "topic": "electrostatics",
       "subtopic": "Ruling out another cause",
       "needs_passage": true,
-      "prompt": "A critic says that alcohol lets more particles through because it opens wider gaps between the fibers. Which result counts most directly against this?",
+      "prompt": "A critic says that alcohol lets more particles through because it opens wider gaps between the fibers. Which result tests this best, and what does it suggest?",
       "options": {
-        "a": "Charged particles got through less often than neutral ones did",
-        "b": "Water-soaked and dried disks performed like untreated ones",
-        "c": "Alcohol changed the results least for the largest particles",
-        "d": "The pressure drop was the same for treated and untreated disks"
+        "a": "The pressure drops of treated and untreated disks, which suggest that the gaps did not widen",
+        "b": "The water-soaked and untreated disks, which suggest that alcohol did not widen the gaps",
+        "c": "The pressure drops of treated and untreated disks, which suggest that the gaps did widen",
+        "d": "The charged and neutral particles, which suggest that alcohol did widen the gaps"
       },
-      "key": "d",
+      "key": "a",
       "hint": "If the gaps were wider, how would that change the flow of air?",
-      "explanation": "Air flows more easily through wider gaps, so treated disks should have shown a smaller pressure drop at the same airflow. Both gave 80 Pa. The water control shows that wetting and drying are harmless, but not what alcohol does to the gaps. Particles larger than a gap would be affected by its width, so the small change for large particles fits less directly.",
+      "explanation": "Air flows more easily through wider gaps, so treated disks should have shown a smaller pressure drop at the same airflow. Both kinds gave 80 Pa. The water control shows that wetting and drying are harmless, but not what alcohol does. The charged particles were tested only on untreated disks.",
       "sources": [
         "os_phys_12_4"
       ]
     },
     {
       "id": "cp.p.charged_filter.q4",
-      "topic": "electrostatics",
-      "subtopic": "Attraction of neutral objects",
-      "needs_passage": false,
-      "prompt": "How can a charged fiber attract an insulating particle that has no net charge?",
+      "topic": "fluids",
+      "subtopic": "Trading pressure for performance",
+      "needs_passage": true,
+      "prompt": "Disks can be stacked. Assume that each alcohol-treated disk in a stack stops the same percentage of the 0.3 µm particles that reach it. What is the smallest stack of treated disks that does at least as well as one untreated disk, and what is its pressure drop?",
       "options": {
-        "a": "It shifts charge within the particle's molecules, so the nearer side is attracted more than the far side is repelled",
-        "b": "It pulls on the particle's protons but not on its electrons, which are free to move away",
-        "c": "It passes some of its own charge to the particle, which is then attracted to the fiber",
-        "d": "It shifts charge within the particle's molecules, so the near and far sides are attracted equally"
+        "a": "2 disks, with a pressure drop of 160 Pa",
+        "b": "3 disks, with a pressure drop of 240 Pa",
+        "c": "4 disks, with a pressure drop of 320 Pa",
+        "d": "16 disks, with a pressure drop of 1,280 Pa"
       },
-      "key": "a",
-      "hint": "Compare the distances from the fiber to the two sides of the particle.",
-      "explanation": "The fiber's charge polarizes the particle: opposite charge lies slightly nearer and like charge slightly farther away. Electric force weakens with distance, so the attraction of the near side wins. Charge passed from the fiber would have the same sign as the fiber and would be repelled.",
+      "key": "c",
+      "hint": "What fraction gets through one treated disk? What happens to that fraction at the next disk?",
+      "explanation": "One treated disk lets 32% through. Two let through about 10%, three about 3.3% and four about 1%. An untreated disk lets through 2%, so four are needed. The same air passes through each disk in turn, so the pressure drops add: 4 × 80 = 320 Pa. Dividing 32 by 2 gives 16, but each disk removes a share of what is left, not a fixed amount. Charge gives the same protection without making it harder to breathe.",
       "sources": [
-        "os_phys_18_2"
+        "os_phys_12_4"
       ]
     }
   ]

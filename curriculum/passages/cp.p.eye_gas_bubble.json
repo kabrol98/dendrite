@@ -20,11 +20,6 @@
       "id": "os_chem_9_2",
       "title": "Chemistry 2e, 9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
       "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
-    },
-    {
-      "id": "os_phys_13_4",
-      "title": "College Physics 2e, 13.4 Kinetic Theory: Atomic and Molecular Explanation of Pressure and Temperature",
-      "url": "https://openstax.org/books/college-physics-2e/pages/13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature"
     }
   ],
   "blocks": [
@@ -34,7 +29,7 @@
     },
     {
       "kind": "text",
-      "text": "The inflowing fluid had been equilibrated so that its dissolved gases had the partial pressures found in venous blood: 570 torr for nitrogen, 45 torr for oxygen and 45 torr for carbon dioxide. Water vapor adds 47 torr inside any bubble at this temperature. Because the wall was soft, the total pressure in the bubble always equaled the pressure of the room, 760 torr."
+      "text": "The inflowing fluid had been equilibrated so that its dissolved gases had the partial pressures found in venous blood: 570 torr for nitrogen, 45 torr for oxygen and 45 torr for carbon dioxide. Because the wall was soft, the total pressure in the bubble always equaled the pressure of the room, which was 760 torr. To keep the model simple, water vapor is ignored throughout, and every gas is treated as dry."
     },
     {
       "kind": "text",
@@ -166,12 +161,12 @@
       "options": {
         "a": "Risen to a higher peak, because gas H would have stayed inside",
         "b": "Fallen slowly from 1.0 mL without first rising",
-        "c": "Fallen from 1.0 mL faster than the air bubble in Figure 1 did",
+        "c": "Stayed at 1.0 mL, because no dissolved gas would have been able to enter",
         "d": "Risen to about the same peak, but taken longer to do so"
       },
       "key": "b",
       "hint": "Which gases made the bubble grow in the real test, and where did they come from?",
-      "explanation": "The bubble grew because nitrogen, oxygen and carbon dioxide diffused in from the fluid, where their partial pressures were higher, faster than gas H left. With none of them in the fluid, nothing can enter, and the bubble can only lose gas. Its loss would be slow: in the real test, 60% of the gas H was still there after 2 days.",
+      "explanation": "The bubble grew because nitrogen, oxygen and carbon dioxide diffused in from the fluid, where their partial pressures were higher, faster than gas H left. With none of them in the fluid, nothing can enter, and the bubble can only lose gas. Gas H dissolves only a little, but it does dissolve, and the flowing fluid carries it away. So the bubble shrinks slowly from the start instead of holding its volume.",
       "sources": [
         "os_chem_9_4"
       ]
@@ -198,18 +193,18 @@
     {
       "id": "cp.p.eye_gas_bubble.q4",
       "topic": "gases",
-      "subtopic": "Why a bubble shrinks",
+      "subtopic": "When a bubble can last",
       "needs_passage": true,
-      "prompt": "Once every trace of gas H has left, the bubble holds only nitrogen, oxygen, carbon dioxide and water vapor. Why must it keep on shrinking?",
+      "prompt": "After all the gas H has left, the bubble holds only nitrogen, oxygen and carbon dioxide. If the fluid stays as described, what is the highest pressure of the room at which such a bubble could last without dissolving away?",
       "options": {
-        "a": "The bubble's total pressure falls as gas leaves, until it drops below that of the fluid",
-        "b": "The pressures of these gases in the fluid, with water vapor, add up to more than 760 torr",
-        "c": "Nitrogen dissolves less readily than gas H does, so it leaves the bubble first",
-        "d": "The pressures of these gases in the fluid, with water vapor, add up to less than 760 torr"
+        "a": "570 torr",
+        "b": "615 torr",
+        "c": "660 torr",
+        "d": "760 torr"
       },
-      "key": "d",
-      "hint": "Add up the partial pressures given for the fluid, and compare the sum with the pressure inside the bubble.",
-      "explanation": "In the fluid the gases add up to 570 + 45 + 45 = 660 torr, and water vapor brings the sum to 707 torr. The bubble is held at 760 torr. The gases inside therefore can't all match the fluid, and at least one has a higher partial pressure in the bubble and diffuses out. The soft wall keeps the total at 760 torr as the bubble shrinks. Nitrogen dissolves more readily than gas H, not less.",
+      "key": "c",
+      "hint": "For a bubble to last, how must the partial pressure of each gas inside compare with that in the fluid?",
+      "explanation": "The bubble can last only if each gas inside matches its partial pressure in the fluid, so that none has a net flow outward. Those pressures add up to 570 + 45 + 45 = 660 torr, and the total in the bubble equals the pressure of the room. At 760 torr the gases inside can't all match the fluid, and the bubble in the test would in the end dissolve. Nitrogen alone gives 570 torr, and leaving out carbon dioxide gives 615 torr.",
       "sources": [
         "os_chem_9_3"
       ]
@@ -217,20 +212,20 @@
     {
       "id": "cp.p.eye_gas_bubble.q5",
       "topic": "gases",
-      "subtopic": "Kinetic theory",
-      "needs_passage": false,
-      "prompt": "A bubble at 37 °C holds nitrogen (28 g/mol) and another gas with a molar mass of 112 g/mol. How do the molecules of the heavier gas compare with those of nitrogen?",
+      "subtopic": "Direction of diffusion",
+      "needs_passage": true,
+      "prompt": "Air is about 79% nitrogen and 21% oxygen, with almost no carbon dioxide. At the start of the air test, which way did each gas have a net flow?",
       "options": {
-        "a": "They have the same average kinetic energy and half the rms speed",
-        "b": "They have four times the average kinetic energy and the same rms speed",
-        "c": "They have twice the average kinetic energy and half the rms speed",
-        "d": "They have the same average kinetic energy and one quarter of the rms speed"
+        "a": "Nitrogen, oxygen and carbon dioxide all out of the bubble",
+        "b": "Oxygen out of the bubble, and nitrogen and carbon dioxide in",
+        "c": "Nitrogen out of the bubble, and oxygen and carbon dioxide in",
+        "d": "Nitrogen and oxygen out of the bubble, and carbon dioxide in"
       },
-      "key": "a",
-      "hint": "What does temperature tell you about molecules, whatever their mass?",
-      "explanation": "Gases at one temperature have the same average kinetic energy per molecule. Since that energy is ½mv², a molecule with four times the mass has one quarter of the mean squared speed, which is half the rms speed. Forgetting to take the square root gives one quarter.",
+      "key": "d",
+      "hint": "Find the partial pressure of each gas in the bubble, and compare it with the value for the fluid.",
+      "explanation": "In the bubble nitrogen starts at 0.79 × 760 = 600 torr and oxygen at 0.21 × 760 = 160 torr. In the fluid they are at 570 and 45 torr, so both flow out. Carbon dioxide starts near 0 in the bubble and is at 45 torr in the fluid, so it flows in. The nitrogen difference is small, but it is still outward. The bubble shrinks overall because more gas leaves than enters.",
       "sources": [
-        "os_phys_13_4"
+        "os_chem_9_3"
       ]
     }
   ]

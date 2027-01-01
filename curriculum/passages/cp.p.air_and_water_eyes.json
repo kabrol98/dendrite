@@ -137,18 +137,18 @@
     {
       "id": "cp.p.air_and_water_eyes.q4",
       "topic": "optics",
-      "subtopic": "Testing a claim about living animals",
+      "subtopic": "Evidence from living animals",
       "needs_passage": true,
-      "prompt": "Which finding would most weaken the claim that diving birds see distant objects sharply under water?",
+      "prompt": "Suppose the power of the lens could be measured in living diving birds while they looked at distant objects. Which results would support the claim that they see such objects sharply both in air and in water?",
       "options": {
-        "a": "In living birds under water, distant objects form images behind the retina",
-        "b": "In the eyes of other birds of the species, hooks again squeeze the lens to 90 D",
-        "c": "In living birds under water, the lens becomes more curved than it is in air",
-        "d": "In living birds in air, distant objects form images exactly on the retina"
+        "a": "40 D in air and 89 D in water",
+        "b": "40 D in air and 40 D in water",
+        "c": "90 D in air and 90 D in water",
+        "d": "89 D in air and 40 D in water"
       },
       "key": "a",
-      "hint": "The lens range was measured with hooks. What did that leave unknown?",
-      "explanation": "The hooks show what shapes the lens can take, not what the bird's own muscles do. An image behind the retina in water means that the living eye has too little power there, so the range isn't fully used. A lens that curves more in water, or a repeat of the 90 D result, would fit the claim. Sharp images in air need only the lowest lens power, 40 D, so they say nothing about water.",
+      "hint": "What must the lens add to the cornea in each medium to reach the total that the bird's eye needs?",
+      "explanation": "The bird needs 90 D for a distant object. In air the cornea gives 50 D, so the lens must supply 40 D. In water the cornea gives only 1 D, so the lens must supply 89 D. A steady 40 D would leave distant objects blurred in water. With 90 D in both, the total in air would be 140 D. The hooks showed that the lens can take such shapes, not that living birds use them.",
       "sources": [
         "os_phys_26_1"
       ]

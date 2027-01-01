@@ -25,6 +25,11 @@
       "id": "os_orgo_18_6",
       "title": "Organic Chemistry, 18.6 Crown Ethers",
       "url": "https://openstax.org/books/organic-chemistry/pages/18-6-crown-ethers"
+    },
+    {
+      "id": "os_chem_13_2",
+      "title": "Chemistry 2e, 13.2 Equilibrium Constants",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants"
     }
   ],
   "blocks": [
@@ -135,7 +140,7 @@
       },
       "key": "c",
       "hint": "Divide one K by the other for each ion, and compare the order with another column.",
-      "explanation": "The factors are 1,000 for Li⁺, 750 for Na⁺, 500 for K⁺, 333 for Rb⁺ and 200 for Cs⁺. They follow the hydration energies. An ion that attracts water strongly pays the most to lose it, so it gains the most when there is no water to lose. Rb⁺ has the largest K in both solvents, and the largest rise in K, but not the largest factor.",
+      "explanation": "The factors are 1,000 for Li⁺, 750 for Na⁺, 500 for K⁺, 333 for Rb⁺ and 200 for Cs⁺. They follow the hydration energies. An ion that attracts water strongly pays the most to lose it, so it gains the most when there is no water to lose. Of these five ions, Rb⁺ has the largest K in both solvents and the largest rise in K, but not the largest factor. Ba²⁺ is held more tightly in water, but wasn't measured in the dry solvent.",
       "sources": [
         "os_chem_11_2"
       ]
@@ -145,16 +150,16 @@
       "topic": "electrostatics",
       "subtopic": "Testing a simple idea",
       "needs_passage": true,
-      "prompt": "Someone proposes that, when a solvent hardly competes, a ring binds an ion more tightly the closer the ion's charge can get to an oxygen atom. Which result argues most directly against this as a full account?",
+      "prompt": "Someone proposes that, when a solvent hardly competes, a ring binds an ion more tightly the closer the ion's charge can get to an oxygen atom. Going from Li⁺ down the group to Cs⁺ in the dry solvent, which steps fit this idea?",
       "options": {
-        "a": "In the dry solvent, Rb⁺ is bound more tightly than Na⁺",
-        "b": "In water, Rb⁺ is bound more tightly than Na⁺",
-        "c": "In the dry solvent, Rb⁺ is bound more tightly than Cs⁺",
-        "d": "In water, Ba²⁺ is bound more tightly than K⁺"
+        "a": "Only the step from Li⁺ to Na⁺",
+        "b": "Every step",
+        "c": "None of the steps",
+        "d": "Only the step from Rb⁺ to Cs⁺"
       },
-      "key": "a",
-      "hint": "Which ions can get closest to an oxygen atom? Which solvent is the idea about?",
-      "explanation": "By Coulomb's law a smaller ion can come closer to an oxygen atom and be attracted more. The idea then predicts that Na⁺ beats Rb⁺ where the solvent hardly competes. It doesn't: K is 3,000 for Na⁺ and 30,000 for Rb⁺. Rb⁺ fills the hole and can touch all six oxygens at once, while Na⁺ can't. Rb⁺ over Cs⁺ is what the idea predicts. In water, competition from the solvent could explain the order.",
+      "key": "d",
+      "hint": "What does the idea predict for K as the ions get larger? Check each step in the last column.",
+      "explanation": "By Coulomb's law a smaller ion can come closer to an oxygen atom and be attracted more. The idea predicts that K falls with each step to a larger ion. In the dry solvent K instead rises from Li⁺ to Na⁺, K⁺ and Rb⁺, and falls only from Rb⁺ (30,000) to Cs⁺ (6,000). Fit explains this better: a small ion can't touch all six oxygen atoms at once, and Rb⁺ fills the hole.",
       "sources": [
         "os_phys_18_3"
       ]
@@ -180,21 +185,21 @@
     },
     {
       "id": "cp.p.ion_rings.q5",
-      "topic": "periodic_table",
-      "subtopic": "Ions with equal numbers of electrons",
-      "needs_passage": false,
-      "prompt": "Rb⁺ and Sr²⁺ have the same number of electrons. Why is Rb⁺ larger?",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Competition for a ring",
+      "needs_passage": true,
+      "prompt": "Ring R is added to water in which, at equilibrium, free Na⁺ is 30 times as concentrated as free Cs⁺. Which of the two ions is held by more of the rings, and by what factor?",
       "options": {
-        "a": "It has more protons to attract them",
-        "b": "It has more filled shells of electrons",
-        "c": "It has fewer protons to attract them",
-        "d": "It has lost fewer shells of electrons"
+        "a": "Na⁺, by a factor of 4",
+        "b": "Cs⁺, by a factor of 4",
+        "c": "Na⁺, by a factor of 30",
+        "d": "Cs⁺, by a factor of 7.5"
       },
-      "key": "c",
-      "hint": "The electrons are the same in both. What else in the atom acts on them?",
-      "explanation": "Both ions have 36 electrons in the same arrangement, so the number of shells is equal. Rb has 37 protons and Sr has 38. The smaller nuclear charge of Rb⁺ pulls the same electrons in less strongly, which leaves the ion larger. More protons would make it smaller.",
+      "key": "a",
+      "hint": "Write K for each ion, then find the ratio of the two kinds of filled ring.",
+      "explanation": "For each ion K = [MR] ÷ [M][R], and the free ring is the same for both. So [NaR] ÷ [CsR] is the ratio of the K values times the ratio of the free ions: (4 ÷ 30) × 30 = 4. Ring R does prefer Cs⁺, by 30 ÷ 4 = 7.5, but this isn't enough to make up for the much larger amount of Na⁺. The factor of 30 ignores the preference.",
       "sources": [
-        "os_chem_6_5"
+        "os_chem_13_2"
       ]
     }
   ]

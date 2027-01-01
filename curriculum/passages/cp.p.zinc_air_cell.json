@@ -145,16 +145,16 @@
       "topic": "electrochemistry",
       "subtopic": "Choosing a comparison",
       "needs_passage": true,
-      "prompt": "The group argued that one hole gives a low voltage at 10 mA because oxygen enters too slowly, and not because of something else about the case. Which pair of rows in Table 1 supports this best?",
+      "prompt": "The group argued that one hole gives a low voltage at 10 mA because oxygen enters too slowly, and not because of something else about the one-hole case. Which comparison in Table 1 tests this best, and what does it show?",
       "options": {
-        "a": "One hole in oxygen and four holes in nitrogen",
-        "b": "Four holes in air and four holes in nitrogen",
-        "c": "One hole in air and one hole in oxygen",
-        "d": "One hole in air and four holes in air"
+        "a": "One hole in air with four holes in air, which goes against the group",
+        "b": "One hole in air with one hole in oxygen, which goes against the group",
+        "c": "One hole in air with one hole in oxygen, which supports the group",
+        "d": "Four holes in air with four holes in nitrogen, which supports the group"
       },
       "key": "c",
-      "hint": "Which pair changes only the supply of oxygen and keeps the one-hole case?",
-      "explanation": "With the same one-hole case, changing air to pure oxygen raised the voltage at 10 mA from 0.85 to 1.26 V, close to the value for four holes in air. Only the gas had changed, so the case itself isn't at fault. Comparing one hole with four changes the case too. The nitrogen row shows that oxygen is needed, but says nothing about one hole.",
+      "hint": "How many things should differ between the two rows you choose?",
+      "explanation": "Only the gas differs between the two rows with one hole. Changing air to pure oxygen raised the voltage at 10 mA from 0.85 to 1.26 V, close to the value for four holes in air, so the case itself isn't at fault. Comparing one hole with four changes the case as well. The nitrogen row shows that the cell needs oxygen, but says nothing about one hole.",
       "sources": [
         "os_chem_12_2"
       ]

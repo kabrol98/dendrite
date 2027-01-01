@@ -10,17 +10,12 @@
       "id": "os_phys_27_8",
       "title": "College Physics 2e, 27.8 Polarization",
       "url": "https://openstax.org/books/college-physics-2e/pages/27-8-polarization"
-    },
-    {
-      "id": "os_phys_25_3",
-      "title": "College Physics 2e, 25.3 The Law of Refraction",
-      "url": "https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction"
     }
   ],
   "blocks": [
     {
       "kind": "text",
-      "text": "Photographs of skin often contain glare, which can hide the pattern of a mole. The light that returns from skin has two parts. Some is reflected at the outer surface, and keeps the polarization of the light from the lamp. The rest enters the skin, is scattered many times and comes back out with no polarization. The second part carries the information about what lies beneath the surface."
+      "text": "Photographs of skin often contain glare, which can hide the pattern of a mole. The light that returns from skin has two parts. Some is reflected at the outer surface. For light that strikes the skin almost head-on, as here, this part can be taken to keep whatever polarization the lamp's light has. The rest enters the skin, is scattered many times and comes back out with no polarization. The second part carries the information about what lies beneath the surface."
     },
     {
       "kind": "text",
@@ -125,7 +120,7 @@
     },
     {
       "kind": "text",
-      "text": "The researchers concluded that one photograph isn't enough to judge how dark a mole is, and proposed taking a pair of photographs at two angles. They noted that real filters are less perfect than the ones assumed here, and that only one person was tested. Any hair on the patches had been removed beforehand, and the volunteer's skin was not pressed or stretched."
+      "text": "To measure both the glare and the light from beneath the surface, the researchers proposed taking a pair of photographs, at 0° and 90°. They noted that real filters are less perfect than the ones assumed here, and that only one person was tested. Any hair on the patches had been removed beforehand, and the volunteer's skin was not pressed or stretched."
     }
   ],
   "questions": [
@@ -200,7 +195,7 @@
       },
       "key": "d",
       "hint": "How would the light reflected at the surface be polarized now?",
-      "explanation": "The passage says that surface reflection keeps the polarization of the lamp. With unpolarized light from the lamp, both returning parts would be unpolarized, and a filter passes half of unpolarized light whatever its angle. Turning the filter would then change nothing, and the two parts couldn't be told apart.",
+      "explanation": "The surface reflection keeps whatever polarization the lamp's light has. With unpolarized light from the lamp, both returning parts would be unpolarized, and a filter passes half of unpolarized light whatever its angle. Turning the filter would then change nothing, and the two parts couldn't be told apart.",
       "sources": [
         "os_phys_27_8"
       ]
@@ -208,20 +203,20 @@
     {
       "id": "cp.p.skin_glare.q5",
       "topic": "light",
-      "subtopic": "Wavelength in a medium",
-      "needs_passage": false,
-      "prompt": "Light with a wavelength of 560 nm in air enters tissue with a refractive index of 1.4. What are its wavelength and frequency there?",
+      "subtopic": "Share of surface reflection",
+      "needs_passage": true,
+      "prompt": "With the camera filter at 60°, what fraction of the light recorded from oiled skin was reflected at the surface?",
       "options": {
-        "a": "400 nm, with the same frequency as in air",
-        "b": "560 nm, with a lower frequency than in air",
-        "c": "400 nm, with a higher frequency than in air",
-        "d": "784 nm, with the same frequency as in air"
+        "a": "Four fifths",
+        "b": "One half",
+        "c": "One quarter",
+        "d": "One third"
       },
-      "key": "a",
-      "hint": "Which property of a wave is fixed by its source? What does the refractive index do to speed?",
-      "explanation": "Light travels 1.4 times more slowly in the tissue. Its frequency is set by the source and doesn't change at the boundary, so its wavelength shrinks in proportion to its speed: 560 ÷ 1.4 = 400 nm. Multiplying by 1.4 gives 784 nm, as if light moved faster in tissue.",
+      "key": "b",
+      "hint": "Which part of the 60° reading is still there at 90°?",
+      "explanation": "The scattered light is unpolarized, so it gives 20 units at every angle, as at 90°. At 60° the reading is 40, and the other 20 units are surface reflection, which is one half. One quarter is cos² 60°, the fraction of the surface reflection that passes the filter (20 of 80 units). Four fifths is the share at 0°, and one third is the share for dry skin at 60°.",
       "sources": [
-        "os_phys_25_3"
+        "os_phys_27_8"
       ]
     }
   ]

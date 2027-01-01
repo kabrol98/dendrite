@@ -121,7 +121,7 @@
     },
     {
       "kind": "text",
-      "text": "Gels 1 and 2 were each uniform. The researchers pressed on samples of them to find the stiffness, which is the shear stress divided by the shear strain. It was 1.0 kPa for gel 1 and 4.0 kPa for gel 2. Gel 3 had been prepared by a colleague, who did not say how it was made. Running the vibrator at 200 Hz gave the same arrival times in every block."
+      "text": "Gels 1 and 2 were each uniform. The researchers sheared samples of them, by sliding the top face sideways, to find the stiffness, which is the shear stress divided by the shear strain. It was 1.0 kPa for gel 1 and 4.0 kPa for gel 2. Gel 3 had been prepared by a colleague, who did not say how it was made. Running the vibrator at 200 Hz gave the same arrival times in every block."
     },
     {
       "kind": "text",
@@ -154,16 +154,16 @@
       "topic": "waves_basics",
       "subtopic": "Speed and stiffness",
       "needs_passage": true,
-      "prompt": "Assume that the trend set by gels 1 and 2 holds in general. If the speed of these waves in a healthy liver is 1.5 m/s and in a badly scarred liver is 4.5 m/s, how many times as stiff is the scarred liver?",
+      "prompt": "Assume that the link between speed and stiffness seen in gels 1 and 2 holds for all such gels. What is the stiffness of the part of gel 3 that lies beyond 20 mm?",
       "options": {
-        "a": "1.7",
-        "b": "3",
-        "c": "9",
-        "d": "27"
+        "a": "4.0 kPa",
+        "b": "8.0 kPa",
+        "c": "16 kPa",
+        "d": "32 kPa"
       },
       "key": "c",
       "hint": "How did the speed change between gels 1 and 2 when the stiffness rose from 1.0 to 4.0 kPa?",
-      "explanation": "Gel 2 is 4 times as stiff as gel 1 but carries waves only twice as fast (2.0 and 1.0 m/s). So stiffness goes as the square of speed at a given density. Three times the speed means 9 times the stiffness. Assuming direct proportion gives 3, and taking a square root instead of a square gives 1.7.",
+      "explanation": "Gel 2 is 4 times as stiff as gel 1 but carries waves only twice as fast (2.0 and 1.0 m/s), so stiffness goes as the square of speed. Beyond 20 mm in gel 3 the wave covers 20 mm in 5 ms, or 4.0 m/s. This is 4 times the speed in gel 1, so the stiffness is 16 times 1.0 kPa. Assuming direct proportion gives 4.0 kPa from gel 1 or 8.0 kPa from gel 2.",
       "sources": [
         "os_phys_17_2"
       ]
