@@ -258,6 +258,11 @@ final class FailingStore: StudyStore, @unchecked Sendable {
         try store.saveSession(session, use: use, hiding: flag)
     }
     func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws { try store.setFlag(questionID, flagged) }
+    func passages() throws -> PassageRecord { store.passages() }
+    func startPassages(_ session: PassageSession, reserving uses: [QuestionUse]) throws { try store.startPassages(session, reserving: uses) }
+    func savePassages(_ session: PassageSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
+        store.savePassages(session, use: use, hiding: flag)
+    }
     func facts() throws -> FactRecord { store.facts() }
     func append(_ review: FactReview, with change: MarkChange?) throws { try store.append(review, with: change) }
     func setClaimed(_ isClaimed: Bool, _ reviewID: String, with change: MarkChange?) throws { try store.setClaimed(isClaimed, reviewID, with: change) }

@@ -5,7 +5,7 @@ import Observation
 /// Study sessions on one topic, or on every question that is due again: choosing, answering and the report. Every step is saved as it happens, so a relaunch
 /// continues where the student was.
 @MainActor @Observable
-final class PracticeModel {
+final class PracticeModel: QuestionAnswering {
     enum Screen: Equatable {
         case choosing, question, report
         /// No new question is left. The count is how many could be reviewed now.
@@ -61,7 +61,7 @@ final class PracticeModel {
         self.study = study
         self.uptime = uptime
         (generation, now) = (study.generation, study.now())
-        do { (bank, isUnreadable) = (QuestionBank(try study.store.bank()), false) } catch {
+        do { (bank, isUnreadable) = (QuestionBank(try study.bankSnapshot()), false) } catch {
             (bank, isUnreadable) = (QuestionBank(BankSnapshot()), true)
             study.saveFailed = true
         }
@@ -75,6 +75,14 @@ final class PracticeModel {
         } else {
             advance()
         }
+    }
+
+    /// Takes in what was answered or hidden in a passage.
+    func reload() {
+        guard study.generation == generation, !isUnreadable, let saved = try? study.bankSnapshot() else { return }
+        bank = QuestionBank(saved)
+        // The question on screen was hidden there.
+        if screen == .question, question == nil { advance() }
     }
 
     // MARK: What the screens show
@@ -108,6 +116,8 @@ final class PracticeModel {
     }
 
     var question: BankQuestion? { current.flatMap { bank.question($0.questionID) } }
+    /// What the question on screen is about, when it came from a passage.
+    var passage: Passage? { question?.passageID.flatMap(study.passage) }
     var isNew: Bool { current.map(bank.isNew) ?? true }
     /// The place of the one on screen, leaving out hidden ones.
     var number: Int { session.flatMap { bank.uses(in: $0.id).firstIndex { $0.questionID == current?.questionID } }.map { $0 + 1 } ?? 0 }

@@ -13,6 +13,7 @@ import SwiftUI
     lazy var catalog = TopicCatalog(study: study, practice: practice)
     lazy var exams = ExamPlanModel(study: study, sessions: practice)
     lazy var practice = PracticeModel(study: study)
+    lazy var passages = PassageModel(practice: practice)
     lazy var plan = RecallPlan(study: study, exams: exams)
     lazy var review = RecallSession(.review, study: study, plan: plan)
     lazy var session = RecallSession(.topic, study: study, plan: plan)
@@ -208,7 +209,8 @@ struct RootView: View {
     @ViewBuilder private var screen: some View {
         switch navigation.screen {
         case nil: firstPage
-        case .practice: PracticeView(model: practice, topUps: topUps)
+        case .practice: PracticeView(model: practice, topUps: topUps, passages: models.passages)
+        case .passage: PassageView(model: models.passages)
         case .connections: TopicsScreen(study: study)
         case .subject(let subject): SubjectPage(catalog: models.catalog, subject: subject)
         case .topic(let id, let exercise):
@@ -228,7 +230,7 @@ struct RootView: View {
     @ViewBuilder private var firstPage: some View {
         switch navigation.destination {
         case .today:
-            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog)
+            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog, passages: models.passages)
         case .tutor: TutorHome(catalog: models.catalog, guided: models.guided, lessons: models.lessons)
         case .recall: RecallHome(study: study, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog)
         case .progress: ProgressScreen(study: study, plan: models.plan, sessions: practice, strengths: models.strengths)

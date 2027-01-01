@@ -95,6 +95,8 @@ public struct BankSnapshot: Hashable, Sendable {
     public var unreadable = 0
     /// Questions by session where that row holds how the question was used. Asking one again there would overwrite the row.
     public var unreadableUses: [String: Set<String>] = [:]
+    /// When each passage session started, once `including` has added its answers. They are not in `sessions`.
+    public var passageSessions: [String: StudyMoment] = [:]
 
     /// Stands in for the time of a flag whose own cannot be read. The question stays hidden.
     public static let unknownTime = StudyMoment(millisecondsSince1970: 0, timeZoneID: "GMT", localDay: LocalDay("1970-01-01")!)
@@ -164,7 +166,7 @@ public struct QuestionBank: Sendable {
     public let record: BankSnapshot
     /// Neither hidden by the student nor withdrawn.
     public let questions: [BankQuestion]
-    /// How many of `questions` each topic has. A topic without any is missing.
+    /// How many of `questions` each topic has, without those of passages. A topic without any is missing.
     public let counts: [String: Int]
     private let byID: [String: BankQuestion]
     private let spent: [String: [QuestionUse]]
@@ -174,11 +176,12 @@ public struct QuestionBank: Sendable {
     public init(_ record: BankSnapshot) {
         self.record = record
         questions = record.questions.filter { !$0.isRetired && record.flags[$0.id] == nil }
-        counts = questions.reduce(into: [:]) { $0[$1.topicID, default: 0] += 1 }
+        counts = questions.reduce(into: [:]) { if $1.passageID == nil { $0[$1.topicID, default: 0] += 1 } }
         byID = Dictionary(questions.map { ($0.id, $0) }) { first, _ in first }
         let spent = Dictionary(grouping: record.uses.filter(\.isSpent), by: \.questionID)
         self.spent = spent
-        let right = questions.compactMap { question in spent[question.id]?.first.flatMap { Self.isRight($0, question) ? (question: question, at: $0.used.millisecondsSince1970) : nil } }
+        // Passage questions come back only when missed.
+        let right = questions.filter { $0.passageID == nil }.compactMap { question in spent[question.id]?.first.flatMap { Self.isRight($0, question) ? (question: question, at: $0.used.millisecondsSince1970) : nil } }
         checked = Set(Dictionary(grouping: right, by: \.question.topicID).values.flatMap { right in
             right.sorted { ($0.at, $0.question.id) < ($1.at, $1.question.id) }.prefix(Self.checksPerTopic).map(\.question.id)
         })
@@ -274,7 +277,8 @@ public struct QuestionBank: Sendable {
 
     /// An answer that was right without help settles a question, except for the one check of some. Anything else brings it back.
     private func status(_ question: BankQuestion) -> Status {
-        guard let uses = spent[question.id], let last = uses.last else { return .unused }
+        // A passage question is new only with the rest of its passage. One can be here unused after it was hidden and brought back.
+        guard let uses = spent[question.id], let last = uses.last else { return question.passageID == nil ? .unused : .done }
         guard Self.isRight(last, question) else { return .missed(last) }
         return uses.count == 1 && checked.contains(question.id) ? .check(last) : .done
     }

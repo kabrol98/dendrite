@@ -1,0 +1,133 @@
+import DendriteCore
+import SwiftUI
+
+/// The strip above a passage and its question. Its text stops growing early, to leave them room.
+struct PassageBar<Content: View>: View {
+    @ViewBuilder var content: Content
+    @Environment(\.horizontalSizeClass) private var width
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) { content }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, width == .compact ? 18 : 40).padding(.vertical, 10)
+            .overlay(alignment: .bottom) { Color.line.frame(height: 1) }
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+    }
+}
+
+/// A passage beside its question in landscape, and otherwise above it. Each scrolls on its own.
+struct PassageSplit<Question: View>: View {
+    enum Pane: String, CaseIterable { case both = "Both", passage = "Passage", question = "Question" }
+
+    let passage: Passage
+    /// Where the passage opens, from 0 at its top to 1 at its end.
+    let scroll: Double
+    let onScroll: (Double) -> Void
+    @ViewBuilder let question: Question
+    @Environment(\.horizontalSizeClass) private var width
+    @Environment(\.dynamicTypeSize) private var type
+    @State private var room = CGSize.zero
+    @State private var pane = Pane.both
+
+    static func isSideBySide(_ room: CGSize, isCompact: Bool, _ type: DynamicTypeSize) -> Bool {
+        !isCompact && !type.isAccessibilitySize && room.width >= 900 && room.width > room.height
+    }
+
+    var body: some View {
+        let isWide = Self.isSideBySide(room, isCompact: width == .compact, type)
+        VStack(spacing: 0) {
+            if !isWide {
+                Picker("Show", selection: $pane) { ForEach(Pane.allCases, id: \.self) { Text($0.rawValue) } }
+                    .pickerStyle(.segmented).padding(.horizontal, width == .compact ? 18 : 40).padding(.vertical, 8)
+            }
+            // The same two panes either way, so turning the iPad keeps what is selected and where each is.
+            let layout = isWide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
+            layout {
+                if isWide || pane != .question {
+                    PassagePane(passage: passage, scroll: scroll, onScroll: onScroll).frame(width: isWide ? room.width * 0.52 : nil)
+                }
+                if isWide || pane == .both { Color.line.frame(width: isWide ? 1 : nil, height: isWide ? nil : 2) }
+                if isWide || pane != .passage { question.frame(maxWidth: .infinity, maxHeight: .infinity) }
+            }
+            .frame(maxHeight: .infinity)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { room = $0 }
+    }
+}
+
+/// The passage's text, tables and charts.
+struct PassagePane: View {
+    let passage: Passage
+    let scroll: Double
+    let onScroll: (Double) -> Void
+    @Environment(\.horizontalSizeClass) private var width
+    @State private var place = Place()
+    private static let contentID = "passage"
+
+    /// Not observed, because every step of a scroll changes it.
+    private final class Place {
+        var fraction: Double?
+        var content = 0.0, viewport = 0.0
+        /// Scrolling back to the saved place is not the student's own scrolling.
+        var settles = ContinuousClock.now
+    }
+
+    var body: some View {
+        ScrollViewReader { reader in
+            ScrollView {
+                PassageContent(passage: passage)
+                    .padding(.horizontal, width == .compact ? 18 : 32).padding(.vertical, 22)
+                    .frame(maxWidth: 820).frame(maxWidth: .infinity)
+                    .id(Self.contentID)
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .scrollView) } action: { moved($0, reader) }
+            }
+            .onGeometryChange(for: Double.self) { $0.size.height } action: { place.viewport = $0; restore(reader) }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.paper)
+        .accessibilityElement(children: .contain).accessibilityLabel("Passage")
+    }
+
+    private func moved(_ frame: CGRect, _ reader: ScrollViewProxy) {
+        // Turning the iPad or another text size changes the height, and then the same part should stay in view.
+        guard frame.height == place.content else { place.content = frame.height; restore(reader); return }
+        let hidden = place.content - place.viewport
+        guard hidden > 1, .now >= place.settles else { return }
+        let fraction = min(max(-frame.minY / hidden, 0), 1)
+        place.fraction = fraction
+        onScroll(fraction)
+    }
+
+    private func restore(_ reader: ScrollViewProxy) {
+        let fraction = place.fraction ?? scroll
+        place.fraction = fraction
+        guard place.content > place.viewport, place.viewport > 0 else { return }
+        place.settles = .now + .milliseconds(250)
+        reader.scrollTo(Self.contentID, anchor: UnitPoint(x: 0, y: fraction))
+    }
+}
+
+struct PassageContent: View {
+    let passage: Passage
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Passage").eyebrow()
+                Text(passage.title).font(.display(28)).accessibilityAddTraits(.isHeader)
+                Label(Self.invented, systemImage: "info.circle").font(.footnote).foregroundStyle(Color.quiet)
+            }
+            ForEach(Array(passage.blocks.enumerated()), id: \.offset) { _, block in
+                switch block {
+                case .text(let text): StudyText(text).lineSpacing(4)
+                case .table(let table): PassageTable(table: table)
+                case .chart(let chart): PassageChart(chart: chart)
+                }
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    static let invented = "This study and its numbers are invented for practice."
+}

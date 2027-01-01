@@ -107,10 +107,10 @@ func fillBank(_ store: some StudyStore) throws {
     @Test func theMigrationOnlyAddsTables() throws {
         let file = try TemporaryDatabase()
         func rows(_ db: Database) throws -> [[Row]] {
-            try Schema.contents.filter { table in !["bank_", "fact_", "mistake_"].contains { table.table.hasPrefix($0) } }.map { try Row.fetchAll(db, sql: "SELECT * FROM \($0.table) ORDER BY \($0.order)") }
+            try Schema.contents.filter { table in !["bank_", "fact_", "mistake_", "passage_"].contains { table.table.hasPrefix($0) } }.map { try Row.fetchAll(db, sql: "SELECT * FROM \($0.table) ORDER BY \($0.order)") }
         }
         func tables(_ db: Database) throws -> Set<Row> {
-            try Row.fetchSet(db, sql: "SELECT name, sql FROM sqlite_master WHERE name NOT LIKE '%bank_%' AND name NOT LIKE '%fact_%' AND name NOT LIKE '%mistake_%'")
+            try Row.fetchSet(db, sql: "SELECT name, sql FROM sqlite_master WHERE name NOT LIKE '%bank_%' AND name NOT LIKE '%fact_%' AND name NOT LIKE '%mistake_%' AND name NOT LIKE '%passage_%'")
         }
         let (before, structure): ([[Row]], Set<Row>) = try {
             // Fill it with the current code, then take version 4 and later away again.
@@ -121,8 +121,8 @@ func fillBank(_ store: some StudyStore) throws {
             try store.saveMessages([ChatMessage(id: "m", conversationID: "c", role: .student, text: "hi", sent: noon(1))])
             let old = try DatabaseQueue(path: file.path)
             try old.write { db in
-                for table in ["bank_uses", "bank_flags", "bank_sessions", "bank_questions", "fact_reviews", "fact_marks", "mistake_entries", "mistake_exams"] { try db.execute(sql: "DROP TABLE \(table)") }
-                try db.execute(sql: "DELETE FROM grdb_migrations WHERE identifier IN (?, ?, ?)", arguments: [Schema.v4, Schema.v5, Schema.v6])
+                for table in ["bank_uses", "bank_flags", "bank_sessions", "bank_questions", "fact_reviews", "fact_marks", "mistake_entries", "mistake_exams", "passage_sessions", "passage_uses", "passage_flags"] { try db.execute(sql: "DROP TABLE \(table)") }
+                try db.execute(sql: "DELETE FROM grdb_migrations WHERE identifier IN (?, ?, ?, ?)", arguments: [Schema.v4, Schema.v5, Schema.v6, Schema.v9])
             }
             #expect(try old.read { try Schema.migrator.appliedMigrations($0) } == [Schema.v1, Schema.v2, Schema.v3])
             return try old.read { (try rows($0), try tables($0)) }

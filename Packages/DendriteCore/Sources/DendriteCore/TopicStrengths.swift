@@ -147,6 +147,7 @@ public struct TopicStrengths: Sendable {
         }
 
         let started = Dictionary(bank.record.sessions.map { ($0.id, $0.started) }) { first, _ in first }
+            .merging(bank.record.passageSessions) { first, _ in first }
         for use in bank.record.uses {
             guard use.isSpent, let question = bank.question(use.questionID) else { continue }
             let item = Item.question(question.id), isFresh = isFresh(item, use.used)

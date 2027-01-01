@@ -12,6 +12,7 @@ struct TodayView: View {
     let session: RecallSession
     let catalog: TopicCatalog
     let examLog: ExamLogPrompt
+    var passages: PassageModel?
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
@@ -190,13 +191,13 @@ struct TodayView: View {
             rows.append(Row(title: "Review questions", detail: "\(due) due · Works offline", icon: "arrow.counterclockwise", color: .apricot) { follow(.reviewDue(due)) })
         }
         rows.append(Row(title: "Recall a topic", detail: "Flashcards, structures and drawing", icon: "rectangle.on.rectangle", color: .apricot) { navigation.destination = .recall })
-        if !isOpen, sessions.hasQuestions { rows.append(Row(title: "Study session", detail: "Practice questions", icon: "checklist", color: .sage, action: chooseTopic)) }
+        if !isOpen, sessions.hasQuestions { rows.append(Row(title: "Study session", detail: passages?.hasPassages == true ? "Practice questions and passages" : "Practice questions", icon: "checklist", color: .sage, action: chooseTopic)) }
         rows.append(Row(title: "Ask your tutor", detail: "About any topic", icon: "text.bubble", color: .lilac) { navigation.destination = .tutor })
         return rows
     }
 
     private var jumpBackIn: some View {
-        let paused = session.isPaused ? session.round.topicID : nil, lesson = guided.open.first
+        let paused = session.isPaused ? session.round.topicID : nil, lesson = guided.open.first, passage = passages?.openPassage
         return VStack(alignment: .leading, spacing: 6) {
             Text("Jump back in").font(.display(25)).accessibilityAddTraits(.isHeader)
             VStack(spacing: 0) {
@@ -204,11 +205,15 @@ struct TodayView: View {
                     LinkRow(title: "Continue \(topic.name)", detail: session.progressText, icon: topic.subject.icon, color: topic.subject.color) { navigation.openSession(paused) }
                     Color.line.frame(height: 1)
                 }
+                if let passage {
+                    LinkRow(title: "Continue your passage", detail: passage.title, icon: "doc.text", color: .sage) { navigation.openPassages() }
+                    Color.line.frame(height: 1)
+                }
                 if let lesson {
                     GuidedLessonRow(shelf: guided, lesson: lesson)
                     Color.line.frame(height: 1)
                 }
-                RowStack(items: catalog.suggested(3 - (paused == nil ? 0 : 1) - (lesson == nil ? 0 : 1), except: paused)) { topic in
+                RowStack(items: catalog.suggested(3 - [paused != nil, lesson != nil, passage != nil].count { $0 }, except: paused)) { topic in
                     LinkRow(title: topic.name, detail: catalog.detail(topic.id), icon: topic.subject.icon, color: topic.subject.color) { navigation.openTopic(topic.id) }
                 }
             }

@@ -46,7 +46,7 @@ final class BackupModel {
         self.folder = folder
     }
 
-    func countUnreadable() { unreadable = (try? study.store.bank().unreadable + study.store.facts().unreadable + study.store.mistakeLog().unreadable) ?? 0 }
+    func countUnreadable() { unreadable = (try? study.store.bank().unreadable + study.store.facts().unreadable + study.store.mistakeLog().unreadable + study.store.passages().unreadable) ?? 0 }
 
     /// `nil` when there is nothing to say.
     static func unreadableNote(_ count: Int, _ place: String) -> String? {

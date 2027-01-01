@@ -109,7 +109,7 @@ final class TopUpModel {
             let syllabus = study.starter?.syllabus, let topicID = plan?.topicIDs.first(where: { !record.hasFailed($0, now) }),
             let request = SessionRequest(
                 topicID: topicID, syllabus: syllabus, cards: study.factCards?.cards(topicID: topicID) ?? [],
-                existing: practice.bank.record.questions.filter { $0.topicID == topicID }.map(\.content.prompt), length: TopUpPlan.batch)
+                existing: practice.bank.record.questions.filter { $0.topicID == topicID && $0.passageID == nil }.map(\.content.prompt), length: TopUpPlan.batch)
         else { return }
         // Counted before anything is sent, so closing the app cannot lead to more than the limit.
         let id = UUID().uuidString

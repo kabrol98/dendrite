@@ -103,7 +103,7 @@ public struct Passages: Sendable {
             else { throw PassageError.badQuestions(id) }
             var prompts: Set<String> = []
             let questions = try file.questions.enumerated().map { index, record in
-                guard record.id == "\(id).q\(index + 1)" else { throw StarterQuestionError.badID(record.id) }
+                guard record.id == "\(id).q\(index + 1)", Passage.id(ofQuestion: record.id) == id else { throw StarterQuestionError.badID(record.id) }
                 guard sections[record.topic]?.contains(file.section) == true else { throw StarterQuestionError.badTopic(record.id) }
                 guard let needsPassage = record.needsPassage else { throw PassageError.badQuestions(id) }
                 let content = try record.content(sources: sources, checkingWording: checkingWording)
