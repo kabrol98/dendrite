@@ -116,6 +116,12 @@ final class BackupModel {
         countUnreadable()
     }
 
+    /// Shown after a restore. Someone moving from another copy of the app has to connect again.
+    static func restoredMessage(isConnected: Bool) -> String {
+        "Everything on this iPad now comes from the backup."
+            + (isConnected ? "" : " Your ChatGPT sign-in isn’t part of a backup. To ask your tutor, connect ChatGPT in Profile.")
+    }
+
     static func message(for error: any Error) -> String {
         let reason = switch error as? BackupError {
         case .newerVersion: "This backup was made by a newer version of Dendrite. Update Dendrite in TestFlight, then try again."

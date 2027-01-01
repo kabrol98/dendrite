@@ -108,13 +108,7 @@ struct TourView: View {
     }
 
     private var text: String {
-        guard tour.step.content == .welcome else { return tour.step.text }
-        let what = "Check a few settings, then see what you can do here. You can skip this, and open it again from Profile."
-        return switch tour.opening {
-        case .new: what
-        case .updated: "Your study history and settings are all here. " + what
-        case .restored: "Everything on this iPad now comes from the backup, with your settings as you left them. " + what
-        }
+        tour.step.content == .welcome ? tour.welcome(isConnected: account.connection == .signedIn(plan: true)) : tour.step.text
     }
 
     @ViewBuilder private var content: some View {
