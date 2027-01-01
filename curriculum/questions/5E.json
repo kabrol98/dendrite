@@ -832,16 +832,16 @@
       "id": "5e.q.hot_then_kept_cold",
       "topic": "reaction_kinetics",
       "subtopic": "Kinetic and thermodynamic control",
-      "prompt": "A starting material can form P, which forms faster, or Q, which is more stable. At 80 °C both reactions reverse easily. At −20 °C neither reverses to any real extent. The mixture is kept at 80 °C for a day, cooled quickly to −20 °C and left there for another day. What is the main product at the end?",
+      "prompt": "A starting material can form P, which forms faster, or Q, which is more stable. At 80 °C both reactions reverse easily. At −20 °C neither reverses to any real extent. The mixture is kept at 80 °C until it reaches equilibrium, with almost no starting material left. It is then cooled quickly to −20 °C and left there for a day. What is the main product at the end?",
       "options": {
-        "a": "An equal mixture, because each had one day to form",
+        "a": "An equal mixture, because both reactions reverse easily at 80 °C",
         "b": "P, because cooling turns Q back into P",
         "c": "P, because the faster product always wins at low temperature",
         "d": "Q, because it formed while hot and can't change back when cold"
       },
       "key": "d",
-      "hint": "What is in the flask at the end of the first day? What can happen to it on the second?",
-      "explanation": "After a day at 80 °C the mixture has reached equilibrium, so it is mostly Q, the more stable product. At −20 °C the barriers are too high for Q or P to go back, so the mixture is locked in as it was. Low temperature favors the faster product only when the starting material is still there to react. Here it has already been used up.",
+      "hint": "What is in the flask when the cooling starts? What can happen to it after that?",
+      "explanation": "At equilibrium at 80 °C the mixture is mostly Q, the more stable product. At −20 °C Q and P can't go back to any real extent, so the mixture is locked in as it was. Low temperature favors the faster product only when there is starting material left to react. Here almost none is left, so very little new P can form. Reactions that reverse easily don't give equal amounts: they favor the more stable product.",
       "sources": [
         "os_org_14_3"
       ]
@@ -859,7 +859,7 @@
       },
       "key": "c",
       "hint": "How does ln k change with temperature, and how does that change depend on Ea?",
-      "explanation": "The change in ln k on warming is proportional to Ea. For reaction 1 it is ln 2. With twice the activation energy it is 2 ln 2 = ln 4, so k becomes 4 times as large. A higher barrier makes a reaction more sensitive to temperature, because only the fastest few molecules can cross it and warming adds many to that group. The value 1.4, the square root of 2, would fit half the activation energy.",
+      "explanation": "The change in ln k on warming is proportional to Ea. For reaction 1 it is ln 2. With twice the activation energy it is 2 ln 2 = ln 4, so k becomes 4 times as large. A higher barrier makes a rate constant more sensitive to temperature, because the share of collisions with enough energy is smaller and warming raises it by a larger factor. The value 1.4, the square root of 2, would fit half the activation energy.",
       "sources": [
         "os_chem_12_5"
       ]
