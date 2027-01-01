@@ -17,6 +17,6 @@ if [ "$2" = app ]; then true & else ../Packages/DendriteCore/test.sh > DerivedDa
 app test-without-building -resultBundlePath "$result" > DerivedData/app.log; appstatus=$?
 wait $core; corestatus=$?
 [ "$2" = app ] || grep -E '✘|error:|Test run with' DerivedData/core.log
-grep -E '✘' DerivedData/app.log
+grep -E '✘|↳|Fields without their names' DerivedData/app.log
 xcrun xcresulttool get test-results summary --path "$result" | grep -E '"(result|passedTests|failedTests|skippedTests)"'
 [ $appstatus = 0 ] && [ $corestatus = 0 ]
