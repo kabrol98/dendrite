@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.circulatory_system",
+  "category": "3B",
+  "topic": "circulatory_system",
+  "title": "A vessel narrows. Where does pressure rise?",
+  "minutes": 10,
+  "goal": "Predict what happens to blood flow, and to the pressure before and after a vessel, when that vessel narrows or widens.",
+  "mix_up": "Thinking that narrowing a small artery raises the pressure in it and everywhere after it. Any rise comes before the narrow part, not after it.",
+  "conventions": [
+    "Pressures here are averages over a heartbeat.",
+    "Only friction is counted. The pressure change from blood speeding up in a narrow place is small in these vessels, so it is left out."
+  ],
+  "sources": [
+    {
+      "id": "os_ap_19_1",
+      "title": "Anatomy and Physiology 2e, 19.1 Heart Anatomy",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy"
+    },
+    {
+      "id": "os_phys_12_4",
+      "title": "College Physics 2e, 12.4 Viscosity and Laminar Flow; Poiseuille’s Law",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law"
+    },
+    {
+      "id": "os_ap_20_2",
+      "title": "Anatomy and Physiology 2e, 20.2 Blood Flow, Blood Pressure, and Resistance",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance"
+    },
+    {
+      "id": "os_ap_20_1",
+      "title": "Anatomy and Physiology 2e, 20.1 Structure and Function of Blood Vessels",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels"
+    },
+    {
+      "id": "os_ap_20_4",
+      "title": "Anatomy and Physiology 2e, 20.4 Homeostatic Regulation of the Vascular System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.circulatory_system.claim.same_flow",
+      "text": "The two ventricles send out equal volumes of blood, but the left one works against a greater resistance and makes a higher pressure.",
+      "sources": [
+        "os_ap_19_1"
+      ]
+    },
+    {
+      "id": "lesson.circulatory_system.claim.flow_law",
+      "text": "Blood flow equals the pressure difference divided by the resistance.",
+      "sources": [
+        "os_phys_12_4"
+      ]
+    },
+    {
+      "id": "lesson.circulatory_system.claim.drop",
+      "text": "As blood flows, resistance uses up pressure. Each section’s pressure drop equals its flow times its resistance.",
+      "sources": [
+        "os_phys_12_4"
+      ]
+    },
+    {
+      "id": "lesson.circulatory_system.claim.narrow",
+      "text": "A narrower vessel has more resistance, and a wider one has less.",
+      "sources": [
+        "os_ap_20_2"
+      ]
+    },
+    {
+      "id": "lesson.circulatory_system.claim.arterioles",
+      "text": "Arterioles are small arteries that lead to capillaries. Muscle in their walls sets their width, and they have the greatest resistance of all the vessels.",
+      "sources": [
+        "os_ap_20_1",
+        "os_ap_20_2"
+      ]
+    },
+    {
+      "id": "lesson.circulatory_system.claim.sharing",
+      "text": "Widening and narrowing arterioles is the main way in which blood is shared out among the tissues.",
+      "sources": [
+        "os_ap_20_1"
+      ]
+    },
+    {
+      "id": "lesson.circulatory_system.claim.meal",
+      "text": "After a meal, more blood goes to the digestive system.",
+      "sources": [
+        "os_ap_20_4"
+      ]
+    },
+    {
+      "id": "lesson.circulatory_system.claim.dilated",
+      "text": "When arterioles all over the body widen a great deal, blood pressure can fall dangerously.",
+      "sources": [
+        "os_ap_20_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Pressure is spent on the way",
+      "teach": [
+        "Blood rubs against vessel walls, and that friction uses up pressure. So pressure is high where blood leaves the heart and falls all the way round to the veins.",
+        "Resistance is how hard it is to push blood through. The link is: flow = pressure difference ÷ resistance. Flow is the volume that passes each minute. What goes round the body each minute comes back and goes through the lungs, so both loops carry the same flow."
+      ],
+      "claims": [
+        "lesson.circulatory_system.claim.same_flow",
+        "lesson.circulatory_system.claim.flow_law",
+        "lesson.circulatory_system.claim.drop"
+      ],
+      "question": {
+        "id": "lesson.circulatory_system.two_loops",
+        "prompt": "The lungs’ loop carries as much blood each minute as the body’s loop. Yet the pressure difference that drives blood through the lungs is much smaller. What does this tell you about the vessels of the lungs?",
+        "options": {
+          "a": "They receive only a small share of the blood pumped by the heart",
+          "b": "They resist the flow more, and this uses the pressure up early",
+          "c": "They resist the flow less, so a small push moves the same blood",
+          "d": "They hold blood that moves slowly, so it needs no push at all"
+        },
+        "key": "c",
+        "hint": "Two of the three quantities are given. Keep the flow the same and make the pressure difference smaller.",
+        "replies": {
+          "a": "Not quite. Low pressure can suggest little blood. But the question says the two flows are equal. What else is in the equation?",
+          "b": "Not quite. More resistance does use up more pressure. But then it would take a larger difference to push the same flow, not a smaller one.",
+          "c": "Yes. Same flow, smaller pressure difference, so the resistance must be lower. That is why the right ventricle can manage with a much thinner wall than the left.",
+          "d": "Not quite. Something must still push it along, because these vessels have friction too. Put the two facts into flow = pressure difference ÷ resistance."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Put numbers on it",
+      "teach": [
+        "For the whole body, flow is what the heart pumps each minute. The pressure difference runs from the big arteries to the veins that empty into the heart.",
+        "Turn the equation round when you need to: pressure difference = flow × resistance. Pressure can rise because the heart pumps more, or because the vessels resist more."
+      ],
+      "worked_example": [
+        "At rest, a heart pumps 5 L/min. Pressure is 95 mm Hg in the big arteries and 5 mm Hg in the last veins. What is the resistance of the whole loop?",
+        "The pressure difference is 95 − 5 = 90 mm Hg.",
+        "Resistance = pressure difference ÷ flow = 90 ÷ 5 = 18.",
+        "Its unit is mm Hg per L/min: it takes 18 mm Hg to push each liter per minute through."
+      ],
+      "claims": [
+        "lesson.circulatory_system.claim.flow_law"
+      ],
+      "question": {
+        "id": "lesson.circulatory_system.busy_heart",
+        "prompt": "The same person now exercises. The heart pumps 10 L/min, and the pressure difference is 120 mm Hg. What is the resistance of the loop now?",
+        "options": {
+          "a": "9",
+          "b": "12",
+          "c": "24",
+          "d": "36"
+        },
+        "key": "b",
+        "hint": "Use only the new numbers. Which one do you divide by?",
+        "replies": {
+          "a": "Not quite. This halves 18 because the flow doubled. That would be right if the pressure difference had stayed at 90. What is it now?",
+          "b": "Yes. 120 ÷ 10 = 12, down from 18. So the vessels as a whole must have opened up. Flow doubled, but pressure rose by only a third, because resistance fell.",
+          "c": "Not quite. This scales 18 up by the rise in pressure, 120 ÷ 90. It leaves out the change in flow. Go back to the equation with the new numbers.",
+          "d": "Not quite. This doubles 18, as if more flow meant more resistance. Resistance depends on the vessels. Work it out from the new pressure difference and the new flow."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Look at the drops, not the pressures",
+      "teach": [
+        "The same rule works for each section of the loop. The pressure lost in a section equals the flow through it times its own resistance.",
+        "So to find out where resistance has changed, don’t look for the place where pressure is high. Subtract: how much pressure is lost between the start and the end of each section?"
+      ],
+      "diagram_wanted": "The body’s loop as four sections in a row: large arteries, arterioles, capillaries, veins. Label each join between sections with a small pressure gauge, without numbers.",
+      "claims": [
+        "lesson.circulatory_system.claim.drop",
+        "lesson.circulatory_system.claim.narrow"
+      ],
+      "question": {
+        "id": "lesson.circulatory_system.find_the_narrowing",
+        "scenario": "A drug narrows one type of vessel. The heart goes on pumping 5 L/min. Pressure is measured at five points round the body, in mm Hg.",
+        "table": {
+          "columns": [
+            "Point",
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "Start of the large arteries",
+              "95",
+              "120"
+            ],
+            [
+              "Start of the arterioles",
+              "90",
+              "115"
+            ],
+            [
+              "Start of the capillaries",
+              "35",
+              "35"
+            ],
+            [
+              "Start of the veins",
+              "15",
+              "15"
+            ],
+            [
+              "End of the veins",
+              "5",
+              "5"
+            ]
+          ]
+        },
+        "prompt": "Which vessels did the drug narrow?",
+        "options": {
+          "a": "The large arteries, where the pressure rose the most",
+          "b": "The capillaries, since blood has to squeeze into them",
+          "c": "The veins, because blood is backing up behind them",
+          "d": "The arterioles, where more pressure is now lost"
+        },
+        "key": "d",
+        "hint": "For each type of vessel, subtract the pressure at its end from the pressure at its start. Do this for both columns.",
+        "replies": {
+          "a": "Not quite. Pressure there did rise by 25. But how much is lost along the large arteries, before and after? If that hasn’t changed, neither has their resistance.",
+          "b": "Not quite. They are the narrowest vessels, but the question is which ones changed. Subtract the start of the veins from the start of the capillaries, before and after.",
+          "c": "Not quite. If the veins had narrowed, pressure just before them would have risen. Did it?",
+          "d": "Yes. Blood loses 90 − 35 = 55 mm Hg in them before the drug, and 115 − 35 = 80 after. The flow is the same, so their resistance went up. Every pressure that rose is at or before the start of the arterioles."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "One organ at a time",
+      "teach": [
+        "In the last step, the heart kept the flow fixed. A single organ is different. It is one branch of many, so it can change its own flow while the pressure in the big arteries barely moves.",
+        "Arterioles are the small arteries just before the capillaries, with muscle in their walls. Suppose an organ’s arterioles narrow while the pressures in its arteries and veins stay put. Less blood gets through. More of the pressure is lost in the arterioles, so less is left for the capillaries after them."
+      ],
+      "claims": [
+        "lesson.circulatory_system.claim.arterioles",
+        "lesson.circulatory_system.claim.narrow",
+        "lesson.circulatory_system.claim.drop",
+        "lesson.circulatory_system.claim.sharing"
+      ],
+      "question": {
+        "id": "lesson.circulatory_system.warm_ear",
+        "prompt": "Warmth makes the arterioles in a person’s ear widen. The pressures in the arteries and veins that serve the ear stay the same. What happens to the blood pressure in the ear’s capillaries?",
+        "options": {
+          "a": "It rises, because less pressure is lost on the way there",
+          "b": "It falls, because a wider vessel has a lower pressure in it",
+          "c": "It stays the same, because the artery’s pressure hasn’t changed",
+          "d": "It falls, because the extra flow uses more of the pressure up"
+        },
+        "key": "a",
+        "hint": "The arterioles come before the capillaries. Do they now take more of the pressure, or less?",
+        "replies": {
+          "a": "Yes. Wider arterioles resist less, so blood reaches the capillaries with more of its pressure left. More blood flows through them too. This is the mirror image of narrowing.",
+          "b": "Not quite. That mixes up the vessel that widened with the ones after it. The capillaries didn’t widen. What reaches them from the arterioles?",
+          "c": "Not quite. The starting pressure hasn’t changed. But some of it is lost before the capillaries. Is that loss still as large?",
+          "d": "Not quite. Extra flow does lose more in the capillaries and veins, and the veins end at the same pressure. So to push more through them, must the capillaries start higher or lower?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Every organ shares one supply",
+      "teach": [
+        "Most organs are side by side, like several open taps on one pipe. When one organ’s arterioles widen, blood has an easier way through, so the resistance of the whole body falls a little.",
+        "If the heart pumps as much as before, a lower total resistance means a lower pressure in the big arteries. This is why arterioles matter twice: each organ’s own arterioles set its flow, and all of them together help set the arterial pressure."
+      ],
+      "claims": [
+        "lesson.circulatory_system.claim.arterioles",
+        "lesson.circulatory_system.claim.sharing",
+        "lesson.circulatory_system.claim.meal",
+        "lesson.circulatory_system.claim.dilated",
+        "lesson.circulatory_system.claim.flow_law"
+      ],
+      "question": {
+        "id": "lesson.circulatory_system.after_a_big_meal",
+        "scenario": "After a big meal, the arterioles of the gut widen, and the gut gets more blood. Suppose the heart’s output hasn’t changed yet, so the pressure in the big arteries has dropped slightly.",
+        "prompt": "Which single change would bring that pressure back up and let the gut keep its extra flow?",
+        "options": {
+          "a": "The arterioles of the gut narrow again",
+          "b": "The arterioles of other organs narrow",
+          "c": "The arterioles of other organs widen too",
+          "d": "The heart pumps less blood each minute"
+        },
+        "key": "b",
+        "hint": "You need more total resistance, or more flow from the heart. Which choice gives that and leaves the gut alone?",
+        "replies": {
+          "a": "Not quite. That would bring the pressure back. But what would it do to the gut’s flow?",
+          "b": "Yes. Total resistance goes back up, so the arterial pressure recovers, and the gut’s own arterioles are still wide. The price is less flow to the organs that narrowed theirs.",
+          "c": "Not quite. More open branches make it even easier for blood to leave the arteries. Which way would the total resistance go?",
+          "d": "Not quite. Use pressure difference = flow × resistance. With less flow, which way does the pressure go?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Flow = pressure difference ÷ resistance. Narrower vessels resist more.",
+    "Pressure is used up along the way. Subtract to see how much each section uses.",
+    "If the heart’s flow is fixed, narrowing the arterioles raises the pressure before them and leaves the pressure after them alone.",
+    "If an organ’s artery and vein pressures are fixed, narrowing its arterioles cuts its flow and lowers its capillary pressure.",
+    "Ask first what is held fixed: the flow, or the pressure?"
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.circulatory_system.claim.drop",
+        "lesson.circulatory_system.claim.narrow",
+        "lesson.circulatory_system.claim.arterioles"
+      ],
+      "question": {
+        "id": "lesson.circulatory_system.between_two_arterioles",
+        "scenario": "In some organs, blood passes through an arteriole, then capillaries, then a second arteriole. The pressures before the first arteriole and after the second one are held steady. Now only the second arteriole narrows.",
+        "prompt": "What happens in the capillaries between the two arterioles?",
+        "options": {
+          "a": "Both the flow and the pressure fall",
+          "b": "Both the flow and the pressure rise",
+          "c": "The flow falls and the pressure rises",
+          "d": "The flow rises and the pressure falls"
+        },
+        "key": "c",
+        "hint": "Find the flow first, from the whole path. Then ask how much pressure the first arteriole takes at that flow.",
+        "replies": {
+          "a": "Not quite. The flow does fall. For the pressure, look at the first arteriole. With less flow through it, does it use up more pressure or less?",
+          "b": "Not quite. The pressure does rise. But there is now more resistance along the path, with the same pressure at each end. What does that do to the flow?",
+          "c": "Yes. The path resists more, so less blood gets through. Less flow means less pressure lost in the first arteriole, so more is left in the capillaries. Here the narrow part comes after them, so they are on the side that rises.",
+          "d": "Not quite. Both need another look. Is the whole path easier or harder to get through now? And are the capillaries before or after the narrow part?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.circulatory_system.claim.flow_law",
+        "lesson.circulatory_system.claim.dilated"
+      ],
+      "question": {
+        "id": "lesson.circulatory_system.partly_made_up",
+        "scenario": "The pressure difference across a person’s whole body is 100 mm Hg. A drug widens arterioles, and the total resistance falls by 20%. The heart responds by pumping 10% more blood each minute.",
+        "prompt": "What is the pressure difference now?",
+        "options": {
+          "a": "88 mm Hg",
+          "b": "90 mm Hg",
+          "c": "80 mm Hg",
+          "d": "110 mm Hg"
+        },
+        "key": "a",
+        "hint": "Pressure difference = flow × resistance. By what factor does each one change?",
+        "replies": {
+          "a": "Yes. Resistance is 0.80 of what it was and flow is 1.10 of what it was. 0.80 × 1.10 = 0.88, so the difference is 88 mm Hg. The heart has made up for part of the fall, but not all of it.",
+          "b": "Not quite. This takes off 20 and adds 10. But the 10% is 10% of the flow, and flow and resistance are multiplied. Write each change as a factor.",
+          "c": "Not quite. That is the effect of the lower resistance alone. What does the extra flow from the heart do?",
+          "d": "Not quite. That is the effect of the extra flow alone. What does the lower resistance do?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "3b.highest_resistance_vessel",
+    "3b.cardiac_output_calculation",
+    "3b.blood_path_through_heart",
+    "3b.capillary_forces",
+    "3b.systole_vs_diastole",
+    "3b.av_node_delay"
+  ]
+}

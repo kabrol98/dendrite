@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.lymphatic_system",
+  "category": "3B",
+  "topic": "lymphatic_system",
+  "title": "Lymph is a one-way drain",
+  "minutes": 9,
+  "goal": "Trace lymph from where it forms to where it ends, and use that path to predict what a change or a blockage would do.",
+  "mix_up": "Picturing lymph as a second loop that the heart pumps out and back, like blood. Lymph starts in the tissues and flows one way, into the veins.",
+  "conventions": [
+    "The lymphatic system also carries absorbed fat and helps immune cells meet germs. This lesson is about where lymph comes from and where it goes."
+  ],
+  "sources": [
+    {
+      "id": "os_ap_20_3",
+      "title": "Anatomy and Physiology 2e, 20.3 Capillary Exchange",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-3-capillary-exchange"
+    },
+    {
+      "id": "os_ap_21_1",
+      "title": "Anatomy and Physiology 2e, 21.1 Anatomy of the Lymphatic and Immune Systems",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems"
+    },
+    {
+      "id": "os_bio_40_4",
+      "title": "Biology 2e, 40.4 Blood Flow and Blood Pressure Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/40-4-blood-flow-and-blood-pressure-regulation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.lymphatic_system.claim.pushed_out",
+      "text": "Blood pressure pushes fluid out of capillaries into the tissue, and the pull of plasma proteins brings much of it back.",
+      "sources": [
+        "os_ap_20_3"
+      ]
+    },
+    {
+      "id": "lesson.lymphatic_system.claim.excess",
+      "text": "More fluid leaves the capillaries than they take back. The lymph vessels pick up the excess and return it to the blood.",
+      "sources": [
+        "os_ap_20_3"
+      ]
+    },
+    {
+      "id": "lesson.lymphatic_system.claim.lymph_is",
+      "text": "Lymph is tissue fluid that has entered a lymph vessel.",
+      "sources": [
+        "os_ap_21_1"
+      ]
+    },
+    {
+      "id": "lesson.lymphatic_system.claim.dead_end",
+      "text": "The smallest lymph vessels are closed at one end. They join into larger and larger vessels.",
+      "sources": [
+        "os_ap_21_1"
+      ]
+    },
+    {
+      "id": "lesson.lymphatic_system.claim.ends_at_veins",
+      "text": "Lymph enters the blood at large veins near the neck.",
+      "sources": [
+        "os_ap_21_1"
+      ]
+    },
+    {
+      "id": "lesson.lymphatic_system.claim.nodes",
+      "text": "On its way, lymph passes through lymph nodes, where white blood cells remove germs and debris.",
+      "sources": [
+        "os_ap_21_1",
+        "os_bio_40_4"
+      ]
+    },
+    {
+      "id": "lesson.lymphatic_system.claim.backs_up",
+      "text": "When lymph drainage is damaged, fluid collects in the tissue and it swells.",
+      "sources": [
+        "os_ap_21_1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Lymph begins as a leak",
+      "teach": [
+        "Capillaries leak. Blood pressure pushes fluid out through their thin walls into the tissue. Proteins that stay in the blood pull most of it back, but not all.",
+        "The rest enters tiny lymph vessels that lie among the capillaries. From then on it is called lymph. So lymph isn’t made by a gland or an organ. It is fluid that left the blood a little earlier."
+      ],
+      "claims": [
+        "lesson.lymphatic_system.claim.pushed_out",
+        "lesson.lymphatic_system.claim.excess",
+        "lesson.lymphatic_system.claim.lymph_is"
+      ],
+      "question": {
+        "id": "lesson.lymphatic_system.tight_bandage",
+        "prompt": "A bandage above the knee squeezes the veins that drain the lower leg, but not its arteries or lymph vessels. Blood backs up, so blood pressure in the lower leg’s capillaries rises. What happens to the amount of lymph that forms there?",
+        "options": {
+          "a": "It falls, because less blood leaves the leg through its veins",
+          "b": "It rises, because more fluid is pushed out into the tissue",
+          "c": "It doesn’t change, because lymph vessels are separate from blood vessels",
+          "d": "It falls, because the veins now take back more of the tissue’s fluid"
+        },
+        "key": "b",
+        "hint": "Lymph is what the capillaries lose and don’t take back. What does the extra pressure do to that?",
+        "replies": {
+          "a": "Not quite. Less blood does leave at first. But lymph forms from what crosses the capillary walls. What does a higher pressure inside them do?",
+          "b": "Yes. Higher pressure in the capillaries pushes out more fluid, and the pull of the proteins hasn’t changed. More excess fluid in the tissue means more lymph.",
+          "c": "Not quite. The two sets of tubes are separate. But think about where the fluid in the lymph vessels was before it got there.",
+          "d": "Not quite. Fluid moves back into the blood when the proteins’ pull beats the blood pressure. That pressure has just gone up. Does this make it easier or harder to take fluid back?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Follow one water molecule",
+      "teach": [
+        "Blood travels in a loop. Lymph doesn’t. Its smallest vessels are closed at one end, like the fingers of a glove, and fluid seeps in from the tissue around them. The vessels join into larger ones, and the largest empty into veins near the neck."
+      ],
+      "worked_example": [
+        "Follow a water molecule that reaches your big toe in the blood.",
+        "In a toe capillary, blood pressure pushes it out into the tissue.",
+        "It seeps into a lymph capillary. Now it is part of lymph.",
+        "Lymph vessels carry it up the leg and trunk, through lymph nodes on the way.",
+        "Near the neck it enters a large vein, and it is part of the blood again."
+      ],
+      "claims": [
+        "lesson.lymphatic_system.claim.lymph_is",
+        "lesson.lymphatic_system.claim.dead_end",
+        "lesson.lymphatic_system.claim.ends_at_veins",
+        "lesson.lymphatic_system.claim.nodes"
+      ],
+      "question": {
+        "id": "lesson.lymphatic_system.wrong_drawing",
+        "prompt": "A student draws one lymph vessel that leads from the heart to the toes and another that leads back. What is wrong with this drawing?",
+        "options": {
+          "a": "It leaves out the lungs, where lymph should go to pick up oxygen",
+          "b": "It should show lymph going only outward, from the heart to the toes",
+          "c": "It needs a second heart, because lymph has to be pumped both ways",
+          "d": "It shouldn’t have the outgoing vessel, because lymph starts in the tissues"
+        },
+        "key": "d",
+        "hint": "Look again at the water molecule. What carried it to the toe?",
+        "replies": {
+          "a": "Not quite. Blood goes to the lungs as part of its loop. But the drawing already has a bigger problem. Where does lymph start?",
+          "b": "Not quite. One way is right. But check the direction: where does fluid get into lymph vessels, and where does it get out?",
+          "c": "Not quite. Lymph has no heart of its own. But the question is whether it travels both ways at all. Go back to where it starts.",
+          "d": "Yes. Blood brings the fluid out to the toes. Lymph vessels only carry the excess back. So there are lymph vessels leaving the toes, but none bringing lymph to them."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Dye that takes the long way round",
+      "teach": [
+        "Because lymph ends near the neck, fluid that leaks out in the leg doesn’t return to the blood in the leg. That has an odd result, which you can see if you mark the lymph."
+      ],
+      "claims": [
+        "lesson.lymphatic_system.claim.ends_at_veins",
+        "lesson.lymphatic_system.claim.dead_end"
+      ],
+      "question": {
+        "id": "lesson.lymphatic_system.dye_in_the_foot",
+        "scenario": "Researchers put a dye into the tissue of a volunteer’s left foot. Lymph vessels take it up, but blood capillaries don’t. They record when it first shows up in four places.",
+        "table": {
+          "columns": [
+            "Place",
+            "Dye first seen"
+          ],
+          "rows": [
+            [
+              "Lymph vessel in the left thigh",
+              "6 min"
+            ],
+            [
+              "Large vein near the neck",
+              "40 min"
+            ],
+            [
+              "Artery in the left leg",
+              "41 min"
+            ],
+            [
+              "Vein in the left leg",
+              "42 min"
+            ]
+          ]
+        },
+        "prompt": "The dye went into the left foot. Why does it take 42 minutes to reach a vein in the same leg?",
+        "options": {
+          "a": "It enters the blood near the neck, then goes through the heart and out to the leg",
+          "b": "It enters the leg’s veins at the thigh, and blood flows slowly through them",
+          "c": "The heart pumps it into the lymph vessels, and it crosses into the veins later",
+          "d": "It is held in the lymph nodes of the leg until they release it into the veins"
+        },
+        "key": "a",
+        "hint": "Put the four places in order of time. What route joins them?",
+        "replies": {
+          "a": "Yes. The leg’s veins drain the same foot, but the dye wasn’t in them. It had to travel up as lymph, join the blood, pass through the heart and lungs, and come back down an artery.",
+          "b": "Not quite. The dye was in a lymph vessel in the thigh at 6 minutes. If it had crossed into a vein there, when would the vein have shown it?",
+          "c": "Not quite. Look at the order. Was the dye in a lymph vessel before it reached the large vein, or after?",
+          "d": "Not quite. Nodes may slow it down. But they pass lymph on to more lymph vessels. What does the order of the last three rows show?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Checkpoints on the way",
+      "teach": [
+        "Lymph can pick up more than water: germs, debris and stray cells can get in from the tissue too. Before lymph reaches the blood, it passes through lymph nodes. Inside one, it trickles through a maze of white blood cells that remove much of what they find.",
+        "Since lymph flows one way, the nodes on a path come in a fixed order. What lies upstream is checked first."
+      ],
+      "claims": [
+        "lesson.lymphatic_system.claim.nodes",
+        "lesson.lymphatic_system.claim.dead_end"
+      ],
+      "question": {
+        "id": "lesson.lymphatic_system.first_node",
+        "scenario": "Lymph from one patch of skin passes through three nodes in a row: first node 1, then node 2, then node 3. The patch holds a small tumor, which can shed cells into the lymph. Nodes trap many such cells, but not every one.",
+        "prompt": "A lab finds no tumor cells in node 1. What does this suggest?",
+        "options": {
+          "a": "Tumor cells have probably passed node 1 and settled in nodes 2 and 3",
+          "b": "Nothing about nodes 2 and 3, because each node cleans its own lymph",
+          "c": "Nodes 2 and 3 are probably clear too, because their lymph came through node 1",
+          "d": "The tumor can’t shed cells at all, because node 1 would have been destroyed"
+        },
+        "key": "c",
+        "hint": "Lymph flows one way. What must a cell go through before it can get to node 2?",
+        "replies": {
+          "a": "Not quite. Cells can slip past a node. But would many get past without leaving any behind? Node 1 is the first to meet them.",
+          "b": "Not quite. Each node filters what reaches it. But where does the lymph that reaches node 2 come from?",
+          "c": "Yes. Any cells from this patch would meet node 1 first, and some would probably be caught there. This isn’t proof, because a few cells can slip through, but it makes spread along this path less likely.",
+          "d": "Not quite. The scenario says that the tumor can shed cells. Finding none in the first node tells you about what has arrived so far. What does it say about the nodes farther on?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Lymph is fluid that leaked out of capillaries and wasn’t taken back.",
+    "It starts in the tissues and flows one way. No lymph vessel carries lymph out to the tissues.",
+    "It joins the blood in large veins near the neck, not in the organ where it formed.",
+    "Lymph nodes sit along the way, so lymph is filtered before it reaches the blood."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.lymphatic_system.claim.excess",
+        "lesson.lymphatic_system.claim.lymph_is",
+        "lesson.lymphatic_system.claim.ends_at_veins"
+      ],
+      "question": {
+        "id": "lesson.lymphatic_system.bottle_of_lymph",
+        "scenario": "For several hours, a tube carries all the lymph from a sleeping sheep’s largest lymph vessel into a bottle, just before it would have joined the blood. The sheep gets no fluids.",
+        "prompt": "What happens to the volume of plasma, the liquid part of the sheep’s blood?",
+        "options": {
+          "a": "It stays the same, because lymph and blood are two separate fluids",
+          "b": "It rises, because less lymph is being added to the blood",
+          "c": "It stays the same, because the capillaries take back all that they lose",
+          "d": "It falls, because capillaries leak but the excess doesn’t come back"
+        },
+        "key": "d",
+        "hint": "Where was the liquid in the bottle before it was lymph?",
+        "replies": {
+          "a": "Not quite. They are in separate vessels, but where did the liquid in the bottle start out? And where would it have gone next?",
+          "b": "Not quite. Less is being added, that’s right. So is the blood gaining more than usual, or less?",
+          "c": "Not quite. If they took back everything, would there be any lymph to collect?",
+          "d": "Yes. The liquid in the bottle was plasma not long ago. Plasma keeps leaking into the tissues, and the part that usually returns as lymph is now lost."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.lymphatic_system.claim.excess",
+        "lesson.lymphatic_system.claim.backs_up"
+      ],
+      "question": {
+        "id": "lesson.lymphatic_system.organ_without_drains",
+        "scenario": "Surgeons move a healthy organ to a new body. They connect its artery and vein, and blood flows through it normally. They don’t reconnect its lymph vessels, which are cut and closed.",
+        "prompt": "What is most likely in the first days, until new lymph vessels grow?",
+        "options": {
+          "a": "The organ swells, because the excess tissue fluid can’t drain away",
+          "b": "The organ shrinks, because no lymph arrives to fill its tissue",
+          "c": "The organ is unchanged, because its vein carries all the fluid away",
+          "d": "The organ lacks oxygen, because lymph brings part of its supply"
+        },
+        "key": "a",
+        "hint": "List what comes into the organ’s tissue and what goes out. Which route has been closed?",
+        "replies": {
+          "a": "Yes. Blood flow is normal, so the capillaries leak as usual and take most of the fluid back. The rest normally leaves as lymph. Now it stays in the tissue.",
+          "b": "Not quite. This would fit if lymph were delivered to organs. Which way does lymph flow: toward the tissues or away from them?",
+          "c": "Not quite. The vein carries off the blood and whatever the capillaries take back. Is that everything that leaked out?",
+          "d": "Not quite. The artery is connected and blood flows normally, so oxygen still arrives. What usually leaves through the lymph vessels?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "3b.lymph_functions",
+    "3b.lymph_flow"
+  ]
+}
