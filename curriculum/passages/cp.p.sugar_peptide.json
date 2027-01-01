@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.sugar_peptide",
+  "section": "CP",
+  "title": "Sugars that attach to a peptide",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_org_25_6",
+      "title": "Organic Chemistry: 25.6 Reactions of Monosaccharides",
+      "url": "https://openstax.org/books/organic-chemistry/pages/25-6-reactions-of-monosaccharides"
+    },
+    {
+      "id": "os_org_19_8",
+      "title": "Organic Chemistry: 19.8 Nucleophilic Addition of Amines: Imine and Enamine Formation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-8-nucleophilic-addition-of-amines-imine-and-enamine-formation"
+    },
+    {
+      "id": "os_org_22_1",
+      "title": "Organic Chemistry: 22.1 Keto–Enol Tautomerism",
+      "url": "https://openstax.org/books/organic-chemistry/pages/22-1-keto-enol-tautomerism"
+    },
+    {
+      "id": "os_org_24_6",
+      "title": "Organic Chemistry: 24.6 Synthesis of Amines",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-6-synthesis-of-amines"
+    },
+    {
+      "id": "os_org_25_5",
+      "title": "Organic Chemistry: 25.5 Cyclic Structures of Monosaccharides: Anomers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/25-5-cyclic-structures-of-monosaccharides-anomers"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Sugars in the blood slowly become attached to proteins without the help of an enzyme. To study the chemistry in a simple system, researchers made a short peptide with a mass of 1,200 Da. It contains one lysine, and its N-terminus is blocked by an acetyl group, so the lysine side chain is its only amine. They kept the peptide at 37 °C and pH 7.4 with a large excess of one sugar at a time. The rate at which the free amine disappeared was measured and expressed relative to the rate with glucose."
+    },
+    {
+      "kind": "text",
+      "text": "Most of a dissolved sugar is in the form of rings. Only a small share is open-chain at any moment, and the amount differs from sugar to sugar. Table 1 gives this share for three aldoses. Methyl glucoside is a glucose ring whose OH group on carbon 1 has been replaced by OCH₃."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Open-chain share and rate of reaction with the peptide",
+      "columns": [
+        "Sugar",
+        "Open-chain form (%)",
+        "Relative rate"
+      ],
+      "rows": [
+        [
+          "Glucose",
+          "0.002",
+          "1.0"
+        ],
+        [
+          "Galactose",
+          "0.02",
+          "5"
+        ],
+        [
+          "Ribose",
+          "0.05",
+          "14"
+        ],
+        [
+          "Methyl glucoside",
+          "None found",
+          "0"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Mass spectrometry followed the products formed with glucose, which has a mass of 180 Da. In the first hours one product appeared, called product 1. When the free glucose was removed at this stage, product 1 came apart and gave back the peptide and glucose. Over several days product 1 was replaced by product 2, which has exactly the same mass but doesn't come apart when glucose is removed. Spectra showed that product 1 has a C=N bond to carbon 1 of the sugar, drawn in its open-chain form. Product 2 has a C–N single bond there, and a C=O group at carbon 2."
+    },
+    {
+      "kind": "text",
+      "text": "In blood, products of the second kind on long-lived proteins build up in proportion to the average glucose concentration over weeks. Measuring them gives a longer view than a single glucose reading. The authors caution that their peptide lacks the folded surface of a protein, where nearby side chains may speed up or slow down either step."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.sugar_peptide.q1",
+      "topic": "sugar_tautomerism",
+      "subtopic": "Ring and open-chain forms of sugars",
+      "needs_passage": true,
+      "prompt": "Why did methyl glucoside fail to react with the peptide?",
+      "options": {
+        "a": "Its ring opens so quickly that the amine has no time to add to carbon 1",
+        "b": "Its carbon 1 is part of a ketone, which amines attack more slowly",
+        "c": "Its OCH₃ group is attacked by the amine first, which uses up the peptide",
+        "d": "Its ring is locked as an acetal, so it can't open to give a free aldehyde"
+      },
+      "key": "d",
+      "hint": "What does an amine need on carbon 1 of a sugar? What has changed at that carbon in methyl glucoside?",
+      "explanation": "The amine adds to the C=O of the open-chain form. Glucose's ring is a hemiacetal, which opens and closes in water. Replacing its OH on carbon 1 by OCH₃ makes an acetal, which is stable in neutral water, so no aldehyde appears. Table 1 agrees: no open-chain form was found, and the rate was zero.",
+      "sources": [
+        "os_org_25_6"
+      ]
+    },
+    {
+      "id": "cp.p.sugar_peptide.q2",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Imines from amines and aldehydes",
+      "needs_passage": true,
+      "prompt": "What is the mass of product 1?",
+      "options": {
+        "a": "1,020 Da",
+        "b": "1,362 Da",
+        "c": "1,380 Da",
+        "d": "1,398 Da"
+      },
+      "key": "b",
+      "hint": "What small molecule leaves when an amine and an aldehyde join to form a C=N bond?",
+      "explanation": "A C=N bond forms when a primary amine adds to an aldehyde and the intermediate loses water. The mass is 1,200 + 180 − 18 = 1,362 Da. Adding the two masses gives 1,380 Da, which is the intermediate before water leaves.",
+      "sources": [
+        "os_org_19_8"
+      ]
+    },
+    {
+      "id": "cp.p.sugar_peptide.q3",
+      "topic": "sugar_tautomerism",
+      "subtopic": "Moving a hydrogen and a double bond",
+      "needs_passage": true,
+      "prompt": "Which kind of change turns product 1 into product 2?",
+      "options": {
+        "a": "Hydrogens change places and a double bond moves, much as an aldose turns into a ketose",
+        "b": "Oxygen from the air oxidizes carbon 2, much as an alcohol turns into a ketone",
+        "c": "A second glucose adds to carbon 2, and the first one then leaves",
+        "d": "Water adds to the C=N bond, which splits the sugar from the peptide"
+      },
+      "key": "a",
+      "hint": "Compare the masses of the two products. Which kinds of change does that rule in?",
+      "explanation": "The masses are identical, so nothing was added or lost overall, and product 2 is an isomer of product 1. The C=N bond at carbon 1 becomes a C–N single bond while the C–OH at carbon 2 becomes C=O. This happens as hydrogens shift through an enol-like intermediate, the way an aldose and a ketose interconvert. Oxidation of the OH group at carbon 2 would lower the mass by two hydrogens.",
+      "sources": [
+        "os_org_22_1"
+      ]
+    },
+    {
+      "id": "cp.p.sugar_peptide.q4",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Reducing an imine",
+      "needs_passage": true,
+      "prompt": "Sodium borohydride is added after a few hours, when product 1 is the main product. The free glucose is then removed. What is most likely seen?",
+      "options": {
+        "a": "The sugar comes off, because borohydride turns the lysine amine into an amide",
+        "b": "Product 2 forms at once, because borohydride makes the C=O group at carbon 2",
+        "c": "The sugar comes off, because the C=N bond has been broken by the added hydride",
+        "d": "The sugar stays attached, because the C=N bond has become a C–N single bond"
+      },
+      "key": "d",
+      "hint": "Product 1 comes apart by the reverse of its formation. Which bond does that need, and what does hydride do to it?",
+      "explanation": "Product 1 falls apart because water can add to its C=N bond and reverse the steps that made it. Borohydride gives hydride to the carbon of that bond and leaves an ordinary amine with a C–N single bond, which water doesn't split. The sugar is therefore fixed to the peptide. Borohydride reduces C=O groups and doesn't make them.",
+      "sources": [
+        "os_org_24_6"
+      ]
+    },
+    {
+      "id": "cp.p.sugar_peptide.q5",
+      "topic": "sugar_tautomerism",
+      "subtopic": "Predicting from a trend",
+      "needs_passage": true,
+      "prompt": "Another aldose has an open-chain share of 0.005%. If it follows the trend in Table 1, which relative rate is most likely?",
+      "options": {
+        "a": "0.3",
+        "b": "2",
+        "c": "10",
+        "d": "20"
+      },
+      "key": "b",
+      "hint": "Between which two sugars in the table does this share fall?",
+      "explanation": "A share of 0.005% lies between glucose (0.002%, rate 1.0) and galactose (0.02%, rate 5). The rate should therefore lie between 1.0 and 5, and only 2 does. A rate of 10 or 20 would need a share closer to that of ribose, and 0.3 would need one below that of glucose.",
+      "sources": [
+        "os_org_25_5"
+      ]
+    }
+  ]
+}

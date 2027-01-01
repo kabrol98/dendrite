@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.ester_thioester",
+  "section": "CP",
+  "title": "Nucleophiles that attack esters and thioesters",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_org_21_2",
+      "title": "Organic Chemistry: 21.2 Nucleophilic Acyl Substitution Reactions",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-2-nucleophilic-acyl-substitution-reactions"
+    },
+    {
+      "id": "os_chem_16_4",
+      "title": "Chemistry 2e: 16.4 Free Energy",
+      "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
+    },
+    {
+      "id": "os_chem_14_6",
+      "title": "Chemistry 2e: 14.6 Buffers",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Cells often carry acyl groups as thioesters, in which a sulfur atom takes the place of the single-bonded oxygen of an ester. To see what this exchange does to reactivity, chemists prepared two compounds that differ in only that atom. The ester is CH₃CO–OR and the thioester is CH₃CO–SR, where R is the same alkyl group in both. Each was mixed with a large excess of one nucleophile in water at 25 °C."
+    },
+    {
+      "kind": "text",
+      "text": "The nucleophiles were hydroxide ion, a primary amine, and a thiolate ion, which is a thiol that has lost its proton. In every case the product showed that the nucleophile had replaced the OR or SR group on the carbonyl carbon. From the rates, the chemists calculated a second-order rate constant for each pair. The values for the amine and the thiolate refer only to the reactive form of the nucleophile, the free amine or the thiolate ion. They are listed in Table 1."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Second-order rate constants at 25 °C (M⁻¹ s⁻¹)",
+      "columns": [
+        "Nucleophile",
+        "Ester",
+        "Thioester"
+      ],
+      "rows": [
+        [
+          "Hydroxide ion",
+          "0.10",
+          "0.20"
+        ],
+        [
+          "Primary amine",
+          "0.0002",
+          "0.020"
+        ],
+        [
+          "Thiolate ion",
+          "0.0010",
+          "0.50"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The thiol used to make the thiolate has a pKa of 9.4. At the pH of a cell, only a small part of it is ionized."
+    },
+    {
+      "kind": "text",
+      "text": "The energy released by hydrolysis was measured in separate experiments. At pH 7 the standard free energy change, ΔG°′, was −20 kJ/mol for the ester and −32 kJ/mol for the thioester. Both reactions give acetate, and either the alcohol ROH or the thiol RSH."
+    },
+    {
+      "kind": "text",
+      "text": "The chemists noted that neither compound is hydrolyzed quickly in plain water at pH 7, where hydroxide is scarce. Solutions of each could be stored for days at 4 °C with little loss. They suggested that this combination, slow reaction with water and quick reaction with some other nucleophiles, is part of what makes thioesters useful to cells. They also pointed out that an enzyme can change the rate of any of these reactions, and that the constants in Table 1 therefore describe the compounds themselves and not their fate in a cell."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.ester_thioester.q1",
+      "topic": "acid_derivatives",
+      "subtopic": "Comparing nucleophiles",
+      "needs_passage": true,
+      "prompt": "Which statement do the data in Table 1 support?",
+      "options": {
+        "a": "The advantage of the thioester is largest for hydroxide, the strongest base of the three",
+        "b": "The thioester reacts faster than the ester by about the same factor with every nucleophile",
+        "c": "The advantage of the thioester over the ester depends on the nucleophile, and is largest for thiolate",
+        "d": "The ester reacts with the amine faster than the thioester reacts with the amine"
+      },
+      "key": "c",
+      "hint": "Divide the thioester value by the ester value in each row. How do the three ratios compare?",
+      "explanation": "The ratios are 2 for hydroxide, 100 for the amine and 500 for thiolate. The thioester is always faster, but by very different factors. Hydroxide reacts fastest with the ester, yet it gains the least from the change to sulfur.",
+      "sources": [
+        "os_org_21_2"
+      ]
+    },
+    {
+      "id": "cp.p.ester_thioester.q2",
+      "topic": "acid_derivatives",
+      "subtopic": "Why thioesters are more reactive than esters",
+      "needs_passage": false,
+      "prompt": "Sulfur and carbon have nearly equal electronegativity. Why is the carbonyl group of a thioester still less stabilized than that of an ester?",
+      "options": {
+        "a": "Sulfur's larger 3p orbital overlaps poorly with carbon's 2p orbital, so it shares its lone pair less",
+        "b": "Sulfur has no lone pairs left after bonding, so it can't donate electrons to the carbonyl group",
+        "c": "Sulfur forms a shorter bond to carbon, which pushes its lone pairs away from the carbonyl group",
+        "d": "Sulfur pulls electrons from the carbonyl carbon through the σ bond more strongly than oxygen does"
+      },
+      "key": "a",
+      "hint": "An ester is stabilized when its single-bonded oxygen shares a lone pair with C=O. What does good sharing require of the two orbitals?",
+      "explanation": "An ester is stabilized by resonance: a lone pair on oxygen spreads onto the carbonyl group. Good overlap needs orbitals of similar size. Sulfur's valence orbitals are in the third shell and are larger than carbon's, so the overlap is weaker and the stabilization smaller. Sulfur does have lone pairs, it's less electronegative than oxygen, and its bond to carbon is longer.",
+      "sources": [
+        "os_org_21_2"
+      ]
+    },
+    {
+      "id": "cp.p.ester_thioester.q3",
+      "topic": "bioenergetics",
+      "subtopic": "Adding free energy changes",
+      "needs_passage": true,
+      "prompt": "What is ΔG°′ for the reaction thioester + ROH → ester + RSH?",
+      "options": {
+        "a": "−52 kJ/mol",
+        "b": "−12 kJ/mol",
+        "c": "+12 kJ/mol",
+        "d": "+52 kJ/mol"
+      },
+      "key": "b",
+      "hint": "Can this reaction be written as one of the hydrolysis reactions followed by the other one in reverse?",
+      "explanation": "Hydrolysis of the thioester releases 32 kJ/mol and gives acetate and RSH. Making the ester from acetate and ROH is the reverse of ester hydrolysis, so it costs 20 kJ/mol. The sum is −32 + 20 = −12 kJ/mol, and the acetate and water cancel. A result of −52 kJ/mol comes from adding both values without reversing one of them.",
+      "sources": [
+        "os_chem_16_4"
+      ]
+    },
+    {
+      "id": "cp.p.ester_thioester.q4",
+      "topic": "acids_and_bases",
+      "subtopic": "Reactive form of a nucleophile",
+      "needs_passage": true,
+      "prompt": "The thiol is mixed with the thioester at pH 7.4. What is the approximate rate constant if it is based on the total thiol, and not on thiolate alone?",
+      "options": {
+        "a": "0.0050 M⁻¹ s⁻¹",
+        "b": "0.050 M⁻¹ s⁻¹",
+        "c": "0.50 M⁻¹ s⁻¹",
+        "d": "50 M⁻¹ s⁻¹"
+      },
+      "key": "a",
+      "hint": "How many units below the pKa is this pH? What fraction of the thiol is then ionized?",
+      "explanation": "The pH is 2.0 units below the pKa of 9.4, so about 1 thiol in 100 is present as thiolate. The uncharged thiol is a much weaker nucleophile, so the constant for the total is about 0.50 ÷ 100 = 0.0050 M⁻¹ s⁻¹. The value 0.50 applies only if all of the thiol is ionized.",
+      "sources": [
+        "os_chem_14_6"
+      ]
+    },
+    {
+      "id": "cp.p.ester_thioester.q5",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Exchange between similar compounds",
+      "needs_passage": true,
+      "prompt": "The thioester, at 10 mM, is mixed with 10 mM of a different thiol whose structure and acidity closely resemble those of RSH. Hydrolysis is negligible. What should be present at equilibrium?",
+      "options": {
+        "a": "About 10 mM of the original thioester, with almost no exchange",
+        "b": "Almost no thioester, with 10 mM free acetate",
+        "c": "About 10 mM of the new thioester, with none of the original",
+        "d": "About 5 mM of each of the two thioesters"
+      },
+      "key": "d",
+      "hint": "How do the bonds broken compare with the bonds formed? What does that suggest about ΔG° and K?",
+      "explanation": "The exchange breaks one thioester bond and forms another that is nearly the same, so ΔG° is close to zero and K is close to 1. With equal starting amounts, the acyl group ends up shared about equally between the two thiols, 5 mM each. Table 1 shows that thiolate attacks thioesters readily, so exchange isn't blocked. Acetate would form only through hydrolysis.",
+      "sources": [
+        "os_chem_16_4"
+      ]
+    }
+  ]
+}
