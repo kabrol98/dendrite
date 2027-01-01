@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "category": "4C",
+  "topics": {
+    "electrostatics": [
+      {
+        "id": "force_and_distance",
+        "name": "Electric force and distance",
+        "mix_up": "Thinks doubling the distance halves the electric force"
+      },
+      {
+        "id": "field_and_force",
+        "name": "Electric field and force",
+        "mix_up": "Thinks a larger test charge changes the field it measures"
+      },
+      {
+        "id": "field_lines",
+        "name": "Reading electric field lines",
+        "mix_up": "Thinks field lines point toward higher potential"
+      },
+      {
+        "id": "field_or_potential",
+        "name": "Field versus potential",
+        "mix_up": "Thinks zero field means zero potential"
+      },
+      {
+        "id": "electric_energy",
+        "name": "Electric potential energy",
+        "mix_up": "Thinks every charge gains energy by moving to higher potential"
+      },
+      {
+        "id": "charge_on_conductors",
+        "name": "Charge moving on conductors",
+        "mix_up": "Thinks a neutral object can’t be pulled by a charged one"
+      }
+    ],
+    "magnetism": [
+      {
+        "id": "force_direction",
+        "name": "Direction of the magnetic force",
+        "mix_up": "Uses the positive-charge direction for negative charges too"
+      },
+      {
+        "id": "motion_and_field_angle",
+        "name": "When a field pushes a charge",
+        "mix_up": "Thinks a magnetic field pushes any charge, moving or still"
+      },
+      {
+        "id": "circular_paths",
+        "name": "Circling in a magnetic field",
+        "mix_up": "Thinks the magnetic force speeds a particle up"
+      },
+      {
+        "id": "wires_in_fields",
+        "name": "Magnetic force on a wire",
+        "mix_up": "Thinks a wire along the field feels the largest force"
+      },
+      {
+        "id": "fields_from_wires",
+        "name": "Magnetic fields made by wires",
+        "mix_up": "Thinks currents in the same direction repel, as like charges do"
+      },
+      {
+        "id": "crossed_fields",
+        "name": "Electric and magnetic forces together",
+        "mix_up": "Thinks the speed that goes straight through depends on charge"
+      }
+    ],
+    "circuits": [
+      {
+        "id": "current_as_moving_charge",
+        "name": "Current as moving charge",
+        "mix_up": "Thinks opposite charges moving opposite ways cancel the current"
+      },
+      {
+        "id": "resistance",
+        "name": "What sets resistance",
+        "mix_up": "Thinks resistance depends on a wire’s diameter, not its area"
+      },
+      {
+        "id": "series_and_parallel",
+        "name": "Series and parallel branches",
+        "mix_up": "Thinks current is used up as it passes through resistors"
+      },
+      {
+        "id": "power",
+        "name": "Power in resistors",
+        "mix_up": "Thinks the larger resistance always gives off less power"
+      },
+      {
+        "id": "internal_resistance",
+        "name": "A battery’s internal resistance",
+        "mix_up": "Thinks a battery’s terminal voltage is the same for any load"
+      },
+      {
+        "id": "capacitors",
+        "name": "Charge and energy in capacitors",
+        "mix_up": "Thinks a capacitor’s charge stays fixed while a battery is connected"
+      },
+      {
+        "id": "meters",
+        "name": "Connecting meters",
+        "mix_up": "Thinks a meter can go anywhere without changing the circuit"
+      }
+    ],
+    "electrochemistry": [
+      {
+        "id": "anode_and_cathode",
+        "name": "Anode and cathode",
+        "mix_up": "Thinks the anode is negative in every kind of cell"
+      },
+      {
+        "id": "cell_potential",
+        "name": "Finding the cell potential",
+        "mix_up": "Thinks potentials must be multiplied when half-reactions are"
+      },
+      {
+        "id": "potential_and_free_energy",
+        "name": "Cell potential and free energy",
+        "mix_up": "Thinks a higher voltage always means more free energy released"
+      },
+      {
+        "id": "concentration_effect",
+        "name": "Concentration and voltage",
+        "mix_up": "Thinks a cell’s voltage doesn’t depend on concentration"
+      },
+      {
+        "id": "salt_bridge",
+        "name": "The salt bridge",
+        "mix_up": "Thinks electrons travel through the salt bridge"
+      },
+      {
+        "id": "charge_and_amount",
+        "name": "Electrons and amount of metal",
+        "mix_up": "Thinks equal charge deposits equal moles of any metal"
+      },
+      {
+        "id": "electrolysis_products",
+        "name": "What electrolysis makes",
+        "mix_up": "Thinks the salt’s metal forms at the cathode even in water"
+      }
+    ]
+  },
+  "questions": {
+    "4c.q.double_charge_triple_distance": "electrostatics.force_and_distance",
+    "4c.q.swap_test_charge": "electrostatics.field_and_force",
+    "4c.q.proton_and_electron": "electrostatics.electric_energy",
+    "4c.q.widening_the_gap": "electrostatics.field_or_potential",
+    "4c.q.midpoint_of_dipole": "electrostatics.field_or_potential",
+    "4c.q.electron_into_field": "magnetism.force_direction",
+    "4c.q.half_a_turn": "magnetism.circular_paths",
+    "4c.q.heavier_ion_radius": "magnetism.circular_paths",
+    "4c.q.along_the_field": "magnetism.motion_and_field_angle",
+    "4c.q.wire_field_ratio": "magnetism.fields_from_wires",
+    "4c.q.second_bulb_in_parallel": "circuits.series_and_parallel",
+    "4c.q.series_power": "circuits.power",
+    "4c.q.longer_thicker_wire": "circuits.resistance",
+    "4c.q.lamp_then_motor": "circuits.internal_resistance",
+    "4c.q.isolated_capacitor": "circuits.capacitors",
+    "4c.q.metals_x_and_y": "electrochemistry.cell_potential",
+    "4c.q.drained_salt_bridge": "electrochemistry.salt_bridge",
+    "4c.q.negative_cell_potential": "electrochemistry.potential_and_free_energy",
+    "4c.q.plating_from_two_salts": "electrochemistry.charge_and_amount",
+    "4c.q.recharging_a_cell": "electrochemistry.anode_and_cathode",
+    "4c.q.spheres_that_touch": "electrostatics.charge_on_conductors",
+    "4c.q.foil_ball_near_a_rod": "electrostatics.charge_on_conductors",
+    "4c.q.counting_field_lines": "electrostatics.field_lines",
+    "4c.q.electron_changes_potential": "electrostatics.electric_energy",
+    "4c.q.where_the_field_is_zero": "electrostatics.force_and_distance",
+    "4c.q.charge_in_two_minutes": "circuits.current_as_moving_charge",
+    "4c.q.lamp_current_table": "circuits.resistance",
+    "4c.q.misplaced_voltmeter": "circuits.meters",
+    "4c.q.two_capacitors_two_ways": "circuits.capacitors",
+    "4c.q.current_in_one_branch": "circuits.series_and_parallel",
+    "4c.q.bead_let_go_between_poles": "magnetism.motion_and_field_angle",
+    "4c.q.wire_at_an_angle": "magnetism.wires_in_fields",
+    "4c.q.between_two_wires": "magnetism.fields_from_wires",
+    "4c.q.tracks_that_part": "magnetism.force_direction",
+    "4c.q.straight_through_crossed_fields": "magnetism.crossed_fields",
+    "4c.q.melted_calcium_bromide": "electrochemistry.electrolysis_products",
+    "4c.q.copper_from_current": "electrochemistry.charge_and_amount",
+    "4c.q.three_metal_strips": "electrochemistry.cell_potential",
+    "4c.q.car_battery_running_down": "electrochemistry.anode_and_cathode",
+    "4c.q.same_metal_both_sides": "electrochemistry.concentration_effect",
+    "4c.q.three_in_a_row": "electrostatics.force_and_distance",
+    "4c.q.two_drops_in_a_field": "electrostatics.field_and_force",
+    "4c.q.carried_to_the_middle": "electrostatics.field_or_potential",
+    "4c.q.bead_pushed_away": "electrostatics.electric_energy",
+    "4c.q.lines_that_spread_out": "electrostatics.field_lines",
+    "4c.q.same_voltage_two_masses": "magnetism.circular_paths",
+    "4c.q.floating_wire": "magnetism.wires_in_fields",
+    "4c.q.too_fast_for_the_selector": "magnetism.crossed_fields",
+    "4c.q.electron_beside_a_wire": "magnetism.fields_from_wires",
+    "4c.q.entering_at_a_slant": "magnetism.motion_and_field_angle",
+    "4c.q.second_bulb_on_a_weak_battery": "circuits.internal_resistance",
+    "4c.q.two_heaters_in_series": "circuits.power",
+    "4c.q.plates_pulled_apart": "circuits.capacitors",
+    "4c.q.ammeter_across_a_bulb": "circuits.meters",
+    "4c.q.ions_both_ways": "circuits.current_as_moving_charge",
+    "4c.q.thinner_zinc_solution": "electrochemistry.concentration_effect",
+    "4c.q.white_solid_at_the_bridge": "electrochemistry.salt_bridge",
+    "4c.q.voltage_or_electrons": "electrochemistry.potential_and_free_energy",
+    "4c.q.potassium_salt_in_water": "electrochemistry.electrolysis_products",
+    "4c.q.aluminum_and_silver": "electrochemistry.charge_and_amount"
+  },
+  "cards": {
+    "4c.coulomb_scaling": "electrostatics.force_and_distance",
+    "4c.field_line_direction": "electrostatics.field_lines",
+    "4c.electron_in_field": "electrostatics.field_and_force",
+    "4c.field_inside_conductor": "electrostatics.charge_on_conductors",
+    "4c.volt_definition": "electrostatics.electric_energy",
+    "4c.field_vs_potential_distance": "electrostatics.field_or_potential",
+    "4c.equipotential_work": "electrostatics.field_or_potential",
+    "4c.conventional_current": "circuits.current_as_moving_charge",
+    "4c.power_current_scaling": "circuits.power",
+    "4c.terminal_voltage": "circuits.internal_resistance",
+    "4c.kirchhoff_conservation": "circuits.series_and_parallel",
+    "4c.wire_radius_resistance": "circuits.resistance",
+    "4c.series_vs_parallel": "circuits.series_and_parallel",
+    "4c.parallel_resistors_calc": "circuits.series_and_parallel",
+    "4c.conductivity_name": "circuits.resistance",
+    "4c.capacitance_changes": "circuits.capacitors",
+    "4c.series_capacitors_calc": "circuits.capacitors",
+    "4c.capacitor_energy_scaling": "circuits.capacitors",
+    "4c.parallel_motion_force": "magnetism.motion_and_field_angle",
+    "4c.magnetic_force_no_work": "magnetism.circular_paths",
+    "4c.right_hand_rule_direction": "magnetism.force_direction",
+    "4c.oxidation_electrode": "electrochemistry.anode_and_cathode",
+    "4c.nonspontaneous_cell": "electrochemistry.anode_and_cathode",
+    "4c.electrode_signs": "electrochemistry.anode_and_cathode",
+    "4c.electroplating_amount": "electrochemistry.charge_and_amount",
+    "4c.electron_flow_direction": "electrochemistry.anode_and_cathode",
+    "4c.salt_bridge_job": "electrochemistry.salt_bridge",
+    "4c.cell_potential_calc": "electrochemistry.cell_potential",
+    "4c.recharging_cell_type": "electrochemistry.anode_and_cathode",
+    "4c.ohms_law_calc": "circuits.resistance"
+  }
+}

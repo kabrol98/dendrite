@@ -147,6 +147,21 @@
       "id": "os_phys_22_11",
       "title": "College Physics 2e, 22.11 More Applications of Magnetism",
       "url": "https://openstax.org/books/college-physics-2e/pages/22-11-more-applications-of-magnetism"
+    },
+    {
+      "id": "os_phys_22_10",
+      "title": "College Physics 2e, 22.10 Magnetic Force between Two Parallel Conductors",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-10-magnetic-force-between-two-parallel-conductors"
+    },
+    {
+      "id": "os_chem_4_2",
+      "title": "Chemistry 2e, 4.2 Classifying Chemical Reactions",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+    },
+    {
+      "id": "os_chem_17_1",
+      "title": "Chemistry 2e, 17.1 Review of Redox Chemistry",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-1-review-of-redox-chemistry"
     }
   ],
   "questions": [
@@ -884,6 +899,376 @@
       "explanation": "The system moves toward equal concentrations. Nickel dissolves on the dilute side, adding Ni²⁺ and releasing electrons. The electrons travel to the concentrated side, where Ni²⁺ gains them and leaves the solution. The standard potential is zero because the electrodes match, but the voltage also depends on concentration. It reaches zero when the concentrations match.",
       "sources": [
         "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "4c.q.three_in_a_row",
+      "topic": "electrostatics",
+      "subtopic": "Coulomb’s law",
+      "prompt": "Three small charged spheres are fixed in a line with equal spacing: +Q, then +Q, then −Q. The force between any two neighboring spheres has size F. What is the size of the total electric force on the −Q sphere?",
+      "options": {
+        "a": "0.75F",
+        "b": "1.0F",
+        "c": "1.25F",
+        "d": "1.5F"
+      },
+      "key": "c",
+      "hint": "Find the force from each of the other spheres. How far away is the one at the end, and which way does it pull?",
+      "explanation": "The middle sphere pulls on −Q with force F. The far +Q is twice as far away, so its pull is F ÷ 2² = 0.25F. Both are attractions toward the same side, so they add to 1.25F. Halving the far force for twice the distance gives 1.5F, but electric force falls with the square of distance. The middle sphere doesn’t block the far one.",
+      "sources": [
+        "os_phys_18_3",
+        "os_phys_18_5"
+      ]
+    },
+    {
+      "id": "4c.q.two_drops_in_a_field",
+      "topic": "electrostatics",
+      "subtopic": "Electric field",
+      "prompt": "An oil drop with mass m and charge q hangs still in a uniform electric field that points straight up. A second drop, with mass 2m and charge 3q, is let go in the same field. Ignoring air resistance, what does the second drop do at first?",
+      "options": {
+        "a": "Accelerates upward at g/2",
+        "b": "Accelerates upward at 2g",
+        "c": "Accelerates upward at g",
+        "d": "Accelerates downward at g/2"
+      },
+      "key": "a",
+      "hint": "What does the first drop tell you about the size of qE? Then find the net force on the second drop.",
+      "explanation": "The first drop is balanced, so qE = mg. On the second drop the field pushes up with 3qE = 3mg, while gravity pulls down with 2mg. The net force is mg upward, and it acts on a mass of 2m, so the acceleration is g/2. An acceleration of g comes from dividing the net force by m in place of 2m.",
+      "sources": [
+        "os_phys_18_4"
+      ]
+    },
+    {
+      "id": "4c.q.carried_to_the_middle",
+      "topic": "electrostatics",
+      "subtopic": "Electric potential",
+      "prompt": "Two equal positive charges are held in place. Halfway between them, each one alone would give a potential of 100 V, taking potential as zero far away. How much work must an outside force do to bring a +2.0 µC charge slowly from far away to that halfway point?",
+      "options": {
+        "a": "0 µJ",
+        "b": "200 µJ",
+        "c": "400 µJ",
+        "d": "800 µJ"
+      },
+      "key": "c",
+      "hint": "The field is zero at the halfway point. Does that settle what the potential is there?",
+      "explanation": "Potentials add as plain numbers, so the halfway point is at 100 + 100 = 200 V. The work is qΔV = 2.0 µC × 200 V = 400 µJ. The answer 0 is tempting because the two fields cancel at that point. But the charge was pushed back all along the way there, and that is where the work was done. Counting only one of the charges gives 200 µJ.",
+      "sources": [
+        "os_phys_19_3",
+        "os_phys_19_1"
+      ]
+    },
+    {
+      "id": "4c.q.bead_pushed_away",
+      "topic": "electrostatics",
+      "subtopic": "Electric potential energy",
+      "prompt": "A small positive bead is held 10 cm from a fixed positive charge. The pair’s electric potential energy is 0.60 J, taken as zero when they are far apart. The bead is released, and only the electric force acts on it. What is its kinetic energy when it is 30 cm from the fixed charge?",
+      "options": {
+        "a": "0.20 J",
+        "b": "0.40 J",
+        "c": "0.53 J",
+        "d": "0.60 J"
+      },
+      "key": "b",
+      "hint": "How does potential energy depend on distance? Is it the same rule as for force?",
+      "explanation": "For two point charges, potential energy falls as 1/r. At three times the distance it is 0.60 ÷ 3 = 0.20 J, so the other 0.40 J has become kinetic energy. The value 0.20 J is the energy still stored. Using 1/r², the rule for force, leaves 0.07 J stored and gives 0.53 J. All 0.60 J becomes kinetic energy only when the bead is very far away.",
+      "sources": [
+        "os_phys_19_3",
+        "os_phys_19_1"
+      ]
+    },
+    {
+      "id": "4c.q.lines_that_spread_out",
+      "topic": "electrostatics",
+      "subtopic": "Field lines",
+      "prompt": "A drawing shows an electric field line with its arrow pointing from point A to point B. The lines around A are close together, and those around B are far apart. Which statement is correct?",
+      "options": {
+        "a": "The field is stronger at B, and the potential is higher at B",
+        "b": "The field is stronger at B, and the potential is higher at A",
+        "c": "The field is stronger at A, and the potential is higher at B",
+        "d": "The field is stronger at A, and the potential is higher at A"
+      },
+      "key": "d",
+      "hint": "The drawing gives two separate clues, the spacing and the arrow. What does each one tell you?",
+      "explanation": "Close spacing means a strong field, so the field is stronger at A. The arrow shows the way a positive charge is pushed, which is from higher to lower potential, so A is also at the higher potential. It is easy to read the arrow as pointing “up” to higher potential, but a positive charge let go at A would move toward B and lose potential energy.",
+      "sources": [
+        "os_phys_18_5",
+        "os_phys_19_2"
+      ]
+    },
+    {
+      "id": "4c.q.same_voltage_two_masses",
+      "topic": "magnetism",
+      "subtopic": "Charges in magnetic fields",
+      "prompt": "Two ions with the same charge start from rest and are accelerated through the same voltage. One has mass m and the other 4m. They then enter the same magnetic field, at right angles to it. How does the radius of the heavier ion’s path compare with that of the lighter one?",
+      "options": {
+        "a": "It is the same size",
+        "b": "It is 4 times as large",
+        "c": "It is 8 times as large",
+        "d": "It is 2 times as large"
+      },
+      "key": "d",
+      "hint": "The ions don’t enter at the same speed. What do they have in common after passing through the same voltage?",
+      "explanation": "The same charge and voltage give both ions the same kinetic energy, ½mv². With 4 times the mass, the heavier ion moves at half the speed. The radius is mv/(qB), so it changes by 4 × ½ = 2. Four times the radius would be right if the speeds were equal, but the heavier ion is slower.",
+      "sources": [
+        "os_phys_22_5",
+        "os_phys_19_1"
+      ]
+    },
+    {
+      "id": "4c.q.floating_wire",
+      "topic": "magnetism",
+      "subtopic": "Force on a current",
+      "prompt": "A straight, level wire 0.50 m long weighs 0.10 N. It lies at right angles to a level magnetic field of 0.40 T. What current makes the magnetic force just large enough to hold the wire up, if the force points upward?",
+      "options": {
+        "a": "0.020 A",
+        "b": "0.13 A",
+        "c": "0.50 A",
+        "d": "2.0 A"
+      },
+      "key": "c",
+      "hint": "What must the magnetic force equal for the wire to float? Which quantities set the size of that force?",
+      "explanation": "The magnetic force must equal the weight, so IlB = 0.10 N. Then I = 0.10 ÷ (0.50 × 0.40) = 0.10 ÷ 0.20 = 0.50 A. The value 2.0 A comes from turning the last division upside down. The value 0.020 A comes from multiplying the three numbers. The weight is already in newtons, so it isn’t multiplied by g.",
+      "sources": [
+        "os_phys_22_7"
+      ]
+    },
+    {
+      "id": "4c.q.too_fast_for_the_selector",
+      "topic": "magnetism",
+      "subtopic": "Crossed fields",
+      "prompt": "A beam moves to the right through crossed fields. A positive ion feels an electric force up and a magnetic force down, and at speed v the two cancel. What happens to a negative ion that enters along the same line at a speed greater than v?",
+      "options": {
+        "a": "It goes straight, because both forces on it are reversed and still cancel",
+        "b": "It bends up, because the magnetic force on it is larger and points up",
+        "c": "It bends down, because the magnetic force on it is larger and points down",
+        "d": "It bends down, because the electric force on it is larger and points down"
+      },
+      "key": "b",
+      "hint": "Settle two things in turn: which way does each force point on a negative charge, and which one grows with speed?",
+      "explanation": "A negative charge reverses both forces, so the electric force is now down and the magnetic force is up. The electric force doesn’t depend on speed, but the magnetic force does, so above speed v the magnetic force is larger and the ion bends up. A negative ion at exactly speed v would go straight, since both reversed forces would be equal. This one is too fast for that.",
+      "sources": [
+        "os_phys_22_11",
+        "os_phys_22_4"
+      ]
+    },
+    {
+      "id": "4c.q.electron_beside_a_wire",
+      "topic": "magnetism",
+      "subtopic": "Fields from currents",
+      "prompt": "A long straight wire carries a conventional current to the right. An electron near the wire is moving to the right, parallel to it. Which way does the magnetic force push the electron?",
+      "options": {
+        "a": "To the right, along the wire",
+        "b": "To the left, along the wire",
+        "c": "Toward the wire",
+        "d": "Away from the wire"
+      },
+      "key": "d",
+      "hint": "Treat the moving electron as a tiny current. Which way does that current point?",
+      "explanation": "An electron moving right is the same as a conventional current pointing left. That is opposite to the current in the wire, and opposite currents repel, so the electron is pushed away. Seeing both arrows point right suggests attraction, which would be correct for a proton. The force can’t be along the wire, because it is at right angles to the electron’s motion.",
+      "sources": [
+        "os_phys_22_10",
+        "os_phys_20_1"
+      ]
+    },
+    {
+      "id": "4c.q.entering_at_a_slant",
+      "topic": "magnetism",
+      "subtopic": "Charges in magnetic fields",
+      "prompt": "A proton enters a uniform magnetic field in a vacuum. Its velocity makes an angle of 30° with the field. No other forces act on it. What path does it follow, and what happens to its speed?",
+      "options": {
+        "a": "A corkscrew along the field, at rising speed",
+        "b": "A corkscrew along the field, at constant speed",
+        "c": "A flat circle across the field, at constant speed",
+        "d": "A straight line at 30° to the field, at constant speed"
+      },
+      "key": "b",
+      "hint": "Split the velocity into a part along the field and a part across it. What does the field do to each part?",
+      "explanation": "The part of the velocity across the field keeps turning, which makes a circle. The part along the field feels no magnetic force, so it carries the proton steadily forward. Together they make a corkscrew. A flat circle needs a velocity with no part along the field. The magnetic force stays at right angles to the motion, so it does no work and the speed stays the same.",
+      "sources": [
+        "os_phys_22_5"
+      ]
+    },
+    {
+      "id": "4c.q.second_bulb_on_a_weak_battery",
+      "topic": "circuits",
+      "subtopic": "Internal resistance",
+      "prompt": "A battery has an emf of 12 V and an internal resistance of 2.0 Ω. It lights one bulb with a resistance of 4.0 Ω. A second 4.0 Ω bulb is then connected in parallel with the first. What is the voltage across the first bulb now?",
+      "options": {
+        "a": "4.0 V",
+        "b": "6.0 V",
+        "c": "8.0 V",
+        "d": "12 V"
+      },
+      "key": "b",
+      "hint": "What is the resistance of the two bulbs together? How is the emf then shared with the inside of the battery?",
+      "explanation": "Two 4.0 Ω bulbs in parallel have a resistance of 2.0 Ω. With the 2.0 Ω inside the battery, the total is 4.0 Ω, and the current is 12 ÷ 4.0 = 3.0 A. The battery loses 3.0 × 2.0 = 6.0 V inside, which leaves 6.0 V for the bulbs. One bulb alone had 8.0 V. Adding a parallel bulb leaves that voltage unchanged only if the internal resistance is negligible.",
+      "sources": [
+        "os_phys_21_2"
+      ]
+    },
+    {
+      "id": "4c.q.two_heaters_in_series",
+      "topic": "circuits",
+      "subtopic": "Electric power",
+      "prompt": "Two heaters are made for the same voltage. At that voltage one gives off 100 W and the other 50 W. They are now connected in series to a supply of that voltage. Assume that their resistances don’t change. Which one gives off more heat each second?",
+      "options": {
+        "a": "The 50 W heater, because it has the larger resistance",
+        "b": "Neither one, because the same current flows through both",
+        "c": "The 100 W heater, because more current flows through it",
+        "d": "The 100 W heater, because it has the larger resistance"
+      },
+      "key": "a",
+      "hint": "Use the ratings to compare the resistances first. Then ask what the two heaters share when they are in series.",
+      "explanation": "At the same voltage, P = V²/R, so the 50 W heater must have twice the resistance of the 100 W heater. In series both carry the same current, and P = I²R makes the one with more resistance give off more heat. The ratings hold only when each heater gets its full voltage, and here they share it. An equal current doesn’t mean equal power.",
+      "sources": [
+        "os_phys_20_4",
+        "os_phys_21_1"
+      ]
+    },
+    {
+      "id": "4c.q.plates_pulled_apart",
+      "topic": "circuits",
+      "subtopic": "Capacitors",
+      "prompt": "A parallel-plate capacitor stays connected to a battery while its plates are pulled to twice their original distance apart. What happens to the charge on the plates and the energy stored?",
+      "options": {
+        "a": "Both stay the same",
+        "b": "The charge is cut in half, and the energy doubles",
+        "c": "The charge stays the same, and the energy doubles",
+        "d": "Both are cut in half"
+      },
+      "key": "d",
+      "hint": "What does the battery hold constant? Then ask what the wider gap does to the capacitance.",
+      "explanation": "Twice the gap gives half the capacitance. The battery keeps the voltage constant, so the charge, Q = CV, is cut in half, and the extra charge flows back through the battery. The energy, ½CV², is also cut in half. If the capacitor had been disconnected first, its charge would have been trapped and its energy would have doubled.",
+      "sources": [
+        "os_phys_19_5",
+        "os_phys_19_7"
+      ]
+    },
+    {
+      "id": "4c.q.ammeter_across_a_bulb",
+      "topic": "circuits",
+      "subtopic": "Meters",
+      "prompt": "A bulb is lit by a battery. A student connects a good ammeter in parallel with the bulb, from one side of it to the other. What is most likely to happen?",
+      "options": {
+        "a": "The bulb stays as bright, and the meter shows the current in the bulb",
+        "b": "The bulb gets brighter, and the current divides evenly between it and the meter",
+        "c": "The bulb goes dim or dark, and a very large current flows through the meter",
+        "d": "The bulb goes dim or dark, and almost no current flows through the meter"
+      },
+      "key": "c",
+      "hint": "What kind of resistance does a good ammeter have? Where will most of the current go?",
+      "explanation": "A good ammeter has a very small resistance, so that it hardly affects a circuit it is in series with. Placed across the bulb, it makes an easy path around it. Most of the current takes that path, the battery is nearly short-circuited, and the bulb loses most of its voltage. The meter may be damaged. An ammeter reads the bulb’s current only when that same current has to pass through it.",
+      "sources": [
+        "os_phys_21_4"
+      ]
+    },
+    {
+      "id": "4c.q.ions_both_ways",
+      "topic": "circuits",
+      "subtopic": "Electric current",
+      "prompt": "A tube of salt water has a voltage across it. Each second, +3.0 µC of sodium ions crosses the middle of the tube to the right, and −3.0 µC of chloride ions crosses it to the left. What is the conventional current in the tube?",
+      "options": {
+        "a": "0 µA",
+        "b": "3.0 µA to the right",
+        "c": "6.0 µA to the left",
+        "d": "6.0 µA to the right"
+      },
+      "key": "d",
+      "hint": "Which way does the conventional current point for negative charges that move to the left?",
+      "explanation": "Conventional current points the way positive charge would flow. Negative ions moving left count as a current to the right, just as the positive ions moving right do. So the two add: 3.0 + 3.0 = 6.0 µC each second, or 6.0 µA to the right. The answer 0 treats the opposite motions as canceling, but the charges are opposite too.",
+      "sources": [
+        "os_phys_20_1"
+      ]
+    },
+    {
+      "id": "4c.q.thinner_zinc_solution",
+      "topic": "electrochemistry",
+      "subtopic": "Concentration and cell potential",
+      "prompt": "A cell runs on the reaction Zn + Cu²⁺ → Zn²⁺ + Cu and gives 1.10 V when both ions are at 1.0 M. The zinc solution is replaced with 0.010 M Zn²⁺, and the copper solution is left at 1.0 M. What happens to the voltage?",
+      "options": {
+        "a": "It stays the same, because the metals are the same",
+        "b": "It rises, because there is less product",
+        "c": "It falls, because there is less reactant",
+        "d": "It falls, because fewer ions carry the current"
+      },
+      "key": "b",
+      "hint": "Is Zn²⁺ a reactant or a product here? How does that change the push toward products?",
+      "explanation": "Zn²⁺ is a product of the reaction. Lowering its concentration makes Q = [Zn²⁺]/[Cu²⁺] smaller than 1, and the reaction is then further from equilibrium. The voltage rises a little above 1.10 V. A fall would be right if Cu²⁺, the reactant ion, had been diluted. The value 1.10 V belongs to these metals only at standard concentrations.",
+      "sources": [
+        "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "4c.q.white_solid_at_the_bridge",
+      "topic": "electrochemistry",
+      "subtopic": "Salt bridges",
+      "prompt": "A cell has a copper strip in Cu(NO₃)₂ and a silver strip in AgNO₃, joined by a salt bridge filled with KCl. A white solid collects where the bridge meets the silver solution, and the voltage slowly falls. What is the best fix?",
+      "options": {
+        "a": "Fill the bridge with KNO₃, which doesn’t form a solid with Ag⁺",
+        "b": "Replace the bridge with a copper wire, which lets electrons cross",
+        "c": "Fill the bridge with AgCl, which adds Ag⁺ to the silver solution",
+        "d": "Fill the bridge with more concentrated KCl, which carries charge better"
+      },
+      "key": "a",
+      "hint": "What could the white solid be? Which ion from the bridge is needed to make it?",
+      "explanation": "Chloride from the bridge meets Ag⁺ and forms solid AgCl. That removes Ag⁺, a reactant, and can clog the bridge. Nitrates dissolve well, so KNO₃ carries charge without reacting. Stronger KCl would only make more solid. A wire doesn’t let ions move between the solutions, which is the bridge’s job.",
+      "sources": [
+        "os_chem_17_2",
+        "os_chem_4_2"
+      ]
+    },
+    {
+      "id": "4c.q.voltage_or_electrons",
+      "topic": "electrochemistry",
+      "subtopic": "Cell potential and free energy",
+      "prompt": "Reaction 1 transfers 2 mol of electrons per mole of reaction in a cell with E° = +0.50 V. Reaction 2 transfers 1 mol of electrons per mole of reaction in a cell with E° = +0.80 V. Which one releases more free energy per mole of reaction under standard conditions?",
+      "options": {
+        "a": "Neither, because both are spontaneous",
+        "b": "Reaction 2, because it needs fewer electrons",
+        "c": "Reaction 2, because its cell voltage is larger",
+        "d": "Reaction 1, because its charge times voltage is larger"
+      },
+      "key": "d",
+      "hint": "Voltage is energy per unit of charge. What else do you need in order to find the total energy?",
+      "explanation": "The free energy released is nFE°. For reaction 1 that is 2 × 0.50 = 1.0 times F, and for reaction 2 it is 1 × 0.80 = 0.80 times F. So reaction 1 releases more, although its voltage is lower. Voltage gives the energy for each coulomb, and reaction 1 moves twice as many coulombs. Being spontaneous tells you the sign of ΔG°, not its size.",
+      "sources": [
+        "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "4c.q.potassium_salt_in_water",
+      "topic": "electrochemistry",
+      "subtopic": "Electrolysis",
+      "prompt": "A current is passed through a neutral solution of K₂SO₄ in water. Two possible reductions are K⁺ + e⁻ → K, with E° = −2.93 V, and 2H₂O + 2e⁻ → H₂ + 2OH⁻, with E° = −0.83 V. What happens at the cathode?",
+      "options": {
+        "a": "Potassium metal forms, and the solution nearby stays neutral",
+        "b": "Hydrogen gas forms, and the solution nearby becomes basic",
+        "c": "Hydrogen gas forms, and the solution nearby becomes acidic",
+        "d": "Potassium metal forms, and the solution nearby becomes acidic"
+      },
+      "key": "b",
+      "hint": "Which of the two reductions takes less voltage to drive? Look at everything it makes.",
+      "explanation": "The reduction with the less negative potential is easier to drive, so water is reduced in place of K⁺. It makes H₂ and also OH⁻, so the solution near the cathode becomes basic. Potassium ions do move toward the cathode, which makes potassium metal tempting, but they stay in solution. Potassium metal can form when a melted salt is used, because then there is no water to reduce.",
+      "sources": [
+        "os_chem_17_7"
+      ]
+    },
+    {
+      "id": "4c.q.aluminum_and_silver",
+      "topic": "electrochemistry",
+      "subtopic": "Electrons and amounts",
+      "prompt": "A galvanic cell has an aluminum anode, which forms Al³⁺, and a silver cathode in a solution of Ag⁺. While the cell runs, 0.10 mol of aluminum dissolves. By how much does the mass of the silver electrode increase? (Al = 27 g/mol, Ag = 108 g/mol)",
+      "options": {
+        "a": "2.7 g",
+        "b": "3.6 g",
+        "c": "11 g",
+        "d": "32 g"
+      },
+      "key": "d",
+      "hint": "How many electrons does each aluminum atom give up? How many does each silver ion need?",
+      "explanation": "Each Al atom gives up 3 electrons, so 0.10 mol of Al supplies 0.30 mol of electrons. Each Ag⁺ takes one electron, so 0.30 mol of silver forms: 0.30 × 108 ≈ 32 g. A one-to-one match of atoms gives 11 g, but the electrons are what must balance. The silver electrode gains silver, so the 2.7 g of aluminum that dissolves doesn’t set its gain directly.",
+      "sources": [
+        "os_chem_17_1"
       ]
     }
   ]
