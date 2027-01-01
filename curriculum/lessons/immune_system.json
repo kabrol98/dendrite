@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_status": "awaiting-blind-check",
+  "content_status": "source-checked",
   "id": "lesson.immune_system",
   "category": "3B",
   "topic": "immune_system",
@@ -68,7 +68,7 @@
     },
     {
       "id": "lesson.immune_system.claim.kills",
-      "text": "Cytotoxic T cells kill infected cells by making them undergo apoptosis, before the virus finishes copying itself.",
+      "text": "Cytotoxic T cells kill infected cells by making them undergo apoptosis, often before the virus finishes copying itself.",
       "sources": [
         "os_ap_21_3",
         "os_ap_21_5"
@@ -225,7 +225,7 @@
       ],
       "question": {
         "id": "lesson.immune_system.glowing_muscle",
-        "prompt": "Some of a mouse’s muscle cells are given a gene for a jellyfish protein. They make it and keep it inside. The mouse has already been immunized against this protein. What is most likely to happen to these muscle cells?",
+        "prompt": "Some of a mouse’s muscle cells are given a gene for a jellyfish protein. They make it and keep it inside. An earlier vaccine gave the mouse antibodies, helper T cells and killer T cells that recognize this protein. What is most likely to happen to these muscle cells?",
         "options": {
           "a": "Helper T cells see the protein on class II and kill the muscle cells",
           "b": "Antibodies enter the muscle cells and mark the protein for removal",
@@ -236,7 +236,7 @@
         "hint": "Was the protein made in the cell or taken in from outside? Follow that to the window and then to the T cell.",
         "replies": {
           "a": "Not quite. Two things to check. Did the muscle cells swallow this protein or make it? And is killing what helper T cells do?",
-          "b": "Not quite. An immunized mouse probably has antibodies to it. But the protein stays inside the cells. Can an antibody get there?",
+          "b": "Not quite. The mouse does have antibodies to it. But the protein stays inside the cells. Can an antibody get there?",
           "c": "Yes. The cells make the protein, so pieces of it go up on class I like those of any other protein they make. To the mouse it looks foreign, just as a viral protein would.",
           "d": "Not quite. A T cell can’t tell what a protein does, or whether it’s dangerous. It responds to the shape of a displayed piece. Is this shape one that the mouse normally makes?"
         }
