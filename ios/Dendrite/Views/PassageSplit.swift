@@ -25,7 +25,6 @@ struct PassageSplit<Question: View>: View {
     @ViewBuilder let question: Question
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
-    @State private var room = CGSize.zero
     @State private var pane = Pane.both
 
     static func isSideBySide(_ room: CGSize, isCompact: Bool, _ type: DynamicTypeSize) -> Bool {
@@ -33,8 +32,13 @@ struct PassageSplit<Question: View>: View {
     }
 
     var body: some View {
+        // The room the screen offers, not the size of what is in it: that depends on the width set here, and would never settle.
+        GeometryReader { room in panes(room.size) }
+    }
+
+    private func panes(_ room: CGSize) -> some View {
         let isWide = Self.isSideBySide(room, isCompact: width == .compact, type)
-        VStack(spacing: 0) {
+        return VStack(spacing: 0) {
             if !isWide {
                 Picker("Show", selection: $pane) { ForEach(Pane.allCases, id: \.self) { Text($0.rawValue) } }
                     .pickerStyle(.segmented).padding(.horizontal, width == .compact ? 18 : 40).padding(.vertical, 8)
@@ -43,15 +47,14 @@ struct PassageSplit<Question: View>: View {
             let layout = isWide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
             layout {
                 if isWide || pane != .question {
-                    PassagePane(passage: passage, scroll: scroll, onScroll: onScroll).frame(width: isWide ? room.width * 0.52 : nil)
+                    PassagePane(passage: passage, scroll: scroll, onScroll: onScroll).frame(width: isWide ? (room.width * 0.52).rounded() : nil)
                 }
                 if isWide || pane == .both { Color.line.frame(width: isWide ? 1 : nil, height: isWide ? nil : 2) }
                 if isWide || pane != .passage { question.frame(maxWidth: .infinity, maxHeight: .infinity) }
             }
             .frame(maxHeight: .infinity)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .onGeometryChange(for: CGSize.self) { $0.size } action: { room = $0 }
+        .frame(width: room.width, height: room.height)
     }
 }
 
@@ -81,7 +84,7 @@ struct PassagePane: View {
                     .id(Self.contentID)
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .scrollView) } action: { moved($0, reader) }
             }
-            .onGeometryChange(for: Double.self) { $0.size.height } action: { place.viewport = $0; restore(reader) }
+            .onGeometryChange(for: Double.self) { $0.size.height } action: { if abs($0 - place.viewport) > 0.5 { place.viewport = $0; restore(reader) } }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.paper)
@@ -90,7 +93,7 @@ struct PassagePane: View {
 
     private func moved(_ frame: CGRect, _ reader: ScrollViewProxy) {
         // Turning the iPad or another text size changes the height, and then the same part should stay in view.
-        guard frame.height == place.content else { place.content = frame.height; restore(reader); return }
+        guard abs(frame.height - place.content) <= 0.5 else { place.content = frame.height; restore(reader); return }
         let hidden = place.content - place.viewport
         guard hidden > 1, .now >= place.settles else { return }
         let fraction = min(max(-frame.minY / hidden, 0), 1)

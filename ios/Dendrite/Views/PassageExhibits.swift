@@ -191,11 +191,12 @@ struct PassageTable: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             ExhibitTitle(label: table.label, caption: table.caption)
+                // Measured here rather than on the columns, whose width follows from it.
+                .frame(maxWidth: .infinity, alignment: .leading).onGeometryChange(for: Double.self) { $0.size.width.rounded(.down) } action: { width = $0 }
             VStack(alignment: .leading, spacing: 0) {
-                if width > 0 { if let widths { grid(widths) } else { lists } } else { Color.clear.frame(height: 1) }
+                if width > 0 { if let widths { grid(widths) } else { lists } }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .onGeometryChange(for: Double.self) { $0.size.width } action: { width = $0 }
             .background(Color.canvas).clipShape(.rect(cornerRadius: 14))
             .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color.line) }
         }

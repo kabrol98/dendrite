@@ -247,7 +247,9 @@ private struct QuestionPage: View {
     let model: PracticeModel
     @Environment(\.horizontalSizeClass) private var width
     /// Where the passage is scrolled to. Each question starts at the top of its own.
-    @State private var scroll = 0.0
+    @State private var place = Place()
+    /// Not observed, so scrolling doesn't draw the whole page again.
+    private final class Place { var scroll = 0.0 }
 
     var body: some View {
         if let session = model.session, let question = model.question, let use = model.current {
@@ -255,7 +257,7 @@ private struct QuestionPage: View {
                 if let passage = model.passage {
                     VStack(spacing: 0) {
                         PassageBar { top(session); QuestionNotice(model: model) }
-                        PassageSplit(passage: passage, scroll: scroll, onScroll: { scroll = $0 }) { QuestionScroll(use: use) { card(question, use) } }
+                        PassageSplit(passage: passage, scroll: place.scroll, onScroll: { place.scroll = $0 }) { QuestionScroll(use: use) { card(question, use) } }
                     }
                 } else {
                     QuestionScroll(use: use) { top(session); QuestionNotice(model: model); card(question, use) }

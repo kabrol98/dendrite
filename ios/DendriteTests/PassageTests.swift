@@ -319,6 +319,32 @@ import UIKit
         #expect(model.number == 2 && abs(reopened.contentOffset.y / (reopened.contentSize.height - reopened.bounds.height) - 0.5) < 0.05, "\(reopened.contentOffset)")
     }
 
+    /// Nothing may keep laying itself out: a screen left alone uses no processor time.
+    @Test(arguments: [CGSize(width: 1210, height: 834), CGSize(width: 834, height: 1210)], [DynamicTypeSize.large, .accessibility5])
+    func thePassageRestsWhenLeftAlone(_ size: CGSize, _ type: DynamicTypeSize) throws {
+        // One with a chart, one with a table, and one with both.
+        for id in ["bb.p.salt_response_gene", "ps.p.quarry_panels", "bb.p.hormone_timing_and_bone", "ps.p.two_routes_to_the_cochlea", "cp.p.lactone_opening"] {
+            var starter = try StarterBank.demo()
+            starter.addShippedPassages()
+            starter.passages = starter.passages.filter { $0.id == id }
+            try #require(starter.passages.count == 1)
+            let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), starter: starter, now: { [clock] in clock.now })
+            let account = Harness().app(), navigation = Navigation(), models = ScreenModels(study: study, account: account)
+            models.passages.start()
+            navigation.openPassages()
+            let window = try show(RootView(study: study, account: account, navigation: navigation, models: models), size: size, type: type)
+            defer { window.isHidden = true }
+            RunLoop.main.run(until: .now + 1.5)
+            var usage = timespec()
+            clock_gettime(CLOCK_THREAD_CPUTIME_ID, &usage)
+            let before = Double(usage.tv_sec) + Double(usage.tv_nsec) / 1e9
+            RunLoop.main.run(until: .now + 1)
+            clock_gettime(CLOCK_THREAD_CPUTIME_ID, &usage)
+            let used = Double(usage.tv_sec) + Double(usage.tv_nsec) / 1e9 - before
+            #expect(used < 0.1, "\(id) used \(used) s in a second")
+        }
+    }
+
     @Test func aReturningQuestionShowsItsPassage() throws {
         let model = try launch()
         model.start()
