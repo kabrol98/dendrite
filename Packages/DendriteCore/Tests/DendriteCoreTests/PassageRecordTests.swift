@@ -25,6 +25,7 @@ func fillPassages(_ store: some StudyStore) throws {
     try store.savePassages(first, use: use("p1", q[0], "a", noon(4, 1)), hiding: nil)
     first.ended = noon(4, 3)
     try store.savePassages(first, use: use("p1", q[1], "b", noon(4, 2)), hiding: (q[2], noon(4, 3)))
+    try store.saveTimed(first, use: nil, mark: PassageMark(sessionID: "p1", questionID: q[1], milliseconds: 1_500, isFlagged: true, reason: .misread), with: nil)
     try store.saveSession(session("r1", .five, at: noon(5)), use: use("r1", q[1], noon(5, 1)))
 }
 

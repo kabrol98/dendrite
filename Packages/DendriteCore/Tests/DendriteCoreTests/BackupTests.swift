@@ -108,7 +108,7 @@ private let ink = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         #expect(try backup.store.setting("draft") != nil)
     }
 
-    @Test(arguments: [Schema.v1, Schema.v2, Schema.v3, Schema.v4, Schema.v5, Schema.v6]) func anOlderBackupIsMigrated(_ version: String) throws {
+    @Test(arguments: [Schema.v1, Schema.v2, Schema.v3, Schema.v4, Schema.v5, Schema.v6, Schema.v9]) func anOlderBackupIsMigrated(_ version: String) throws {
         let old = try DatabaseQueue(path: file.path(percentEncoded: false))
         try Schema.migrator.migrate(old, upTo: version)
         try old.close()

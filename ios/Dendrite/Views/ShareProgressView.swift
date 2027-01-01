@@ -10,7 +10,7 @@ struct ShareProgressView: View {
     var body: some View {
         Form {
             Section {
-                Text("If you want to show Dendrite’s maker how studying is going, this makes two files: a short summary you can read, and a data file with more detail. The data file holds each answer, with those to science passages, and each study session and logged lesson. You choose where they go. Nothing leaves this iPad until you do.")
+                Text("If you want to show Dendrite’s maker how studying is going, this makes two files: a short summary you can read, and a data file with more detail. The data file holds each answer, with those to science passages, and each study session, timed section and logged lesson. You choose where they go. Nothing leaves this iPad until you do.")
                 if let notice = model.notice { Label(notice, systemImage: "info.circle").foregroundStyle(Color.ring) }
             }
             Section("Included") {

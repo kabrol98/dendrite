@@ -263,6 +263,10 @@ final class FailingStore: StudyStore, @unchecked Sendable {
     func savePassages(_ session: PassageSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
         store.savePassages(session, use: use, hiding: flag)
     }
+    func saveTimed(_ session: PassageSession, use: QuestionUse?, mark: PassageMark?, with setting: SettingChange?) throws {
+        if failsToAppend { throw CocoaError(.fileWriteOutOfSpace) }
+        store.saveTimed(session, use: use, mark: mark, with: setting)
+    }
     func facts() throws -> FactRecord { store.facts() }
     func append(_ review: FactReview, with change: MarkChange?) throws { try store.append(review, with: change) }
     func setClaimed(_ isClaimed: Bool, _ reviewID: String, with change: MarkChange?) throws { try store.setClaimed(isClaimed, reviewID, with: change) }

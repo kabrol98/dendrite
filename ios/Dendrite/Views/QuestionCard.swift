@@ -3,18 +3,23 @@ import SwiftUI
 
 /// Says what just happened, and offers to undo it.
 struct QuestionNotice: View {
-    let model: any QuestionAnswering
+    let notice: PracticeModel.Notice?
+    let undo: () -> Void
 
     var body: some View {
-        if let notice = model.notice {
+        if let notice {
             Flow {
                 Label(notice.text, systemImage: "info.circle").foregroundStyle(Color.sideChain).frame(minHeight: 44).accessibilityIdentifier("practice-notice")
                 if notice.hidden != nil {
-                    Button("Undo", systemImage: "arrow.uturn.backward") { model.undoHide() }.buttonStyle(.quiet).accessibilityLabel("Undo hiding the question")
+                    Button("Undo", systemImage: "arrow.uturn.backward") { undo() }.buttonStyle(.quiet).accessibilityLabel("Undo hiding the question")
                 }
             }
         }
     }
+}
+
+extension QuestionNotice {
+    init(model: any QuestionAnswering) { self.init(notice: model.notice, undo: model.undoHide) }
 }
 
 /// A page with a question that scrolls to the feedback once there is some.

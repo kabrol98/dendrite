@@ -29,7 +29,7 @@ public protocol StudyStore: MistakeStore, PassageStore {
     /// Permanently removes an observation with everything it corrects or that corrects it.
     func deleteObservation(id: String) throws
     /// Permanently removes everything: history, edited topic mappings, settings, messages, the question bank, fact card reviews,
-    /// exam mistakes and passage answers.
+    /// exam mistakes, passage answers and timed sections.
     func deleteAll() throws
 
     /// Preferences and unfinished work, such as a draft. Study evidence belongs in observations.
@@ -318,6 +318,14 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
 
     public func savePassages(_ session: PassageSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) {
         lock.withLock { passageRecord.save(session, uses: [use].compactMap { $0 }, hiding: flag) }
+    }
+
+    public func saveTimed(_ session: PassageSession, use: QuestionUse?, mark: PassageMark?, with setting: SettingChange?) {
+        lock.withLock {
+            passageRecord.save(session, uses: [use].compactMap { $0 })
+            if let mark { passageRecord.save(mark) }
+            if let setting { settings[setting.key] = setting.value }
+        }
     }
 
     public func facts() -> FactRecord { lock.withLock { factRecord } }

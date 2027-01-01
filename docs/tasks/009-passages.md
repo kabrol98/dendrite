@@ -30,7 +30,7 @@ Migration `v9-passages` adds `passage_sessions`, `passage_uses` and `passage_fla
 
 `BankSnapshot.including` adds the answered and hidden passage questions to the question bank, so returning questions, topic labels and hidden questions need no rules of their own. It puts them in the order they were answered, since a passage's questions are all saved when it starts.
 
-## For timed sections
+## For [timed sections](010-timed-sections.md)
 
 - `PassageRecord.unused(_:section:)` lists the passages never opened or reserved.
 - `PassageSession.reserve(_:questionIDs:)` makes the rows for a session's passages and any single questions.

@@ -6,13 +6,14 @@ struct PracticeView: View {
     let model: PracticeModel
     let topUps: TopUpModel
     var passages: PassageModel?
+    var timed: TimedSectionModel?
     @Environment(Navigation.self) private var navigation
 
     var body: some View {
         Group {
             // Each step starts at the top of the page.
             switch model.screen {
-            case .choosing: PracticeChooser(model: model, topUps: topUps, passages: passages)
+            case .choosing: PracticeChooser(model: model, topUps: topUps, passages: passages, timed: timed)
             case .question: QuestionPage(model: model).id(model.current?.questionID)
             case .outOfQuestions(let reviews): OutOfQuestions(model: model, reviews: reviews)
             case .report: ReportPage(model: model)
@@ -45,6 +46,7 @@ private struct PracticeChooser: View {
     let model: PracticeModel
     let topUps: TopUpModel
     var passages: PassageModel?
+    var timed: TimedSectionModel?
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
@@ -65,7 +67,14 @@ private struct PracticeChooser: View {
                 QuestionNotice(model: model)
                 TopUpNote(model: topUps)
                 if let passages, passages.hasPassages {
-                    LinkRow(title: "Science passage", detail: passages.summary, icon: "doc.text", color: .sage) { passages.closeResults(); navigation.openPassages() }.card()
+                    VStack(spacing: 0) {
+                        LinkRow(title: "Science passage", detail: passages.summary, icon: "doc.text", color: .sage) { passages.closeResults(); navigation.openPassages() }
+                        if let timed, timed.isOffered {
+                            Color.line.frame(height: 1)
+                            LinkRow(title: "Timed section", detail: "59 questions in 95 minutes, or half of that", icon: "timer", color: .sage) { timed.closeResults(); navigation.openTimed() }
+                        }
+                    }
+                    .card()
                 }
                 if model.lastReported != nil || !model.bank.hidden.isEmpty {
                     Flow {

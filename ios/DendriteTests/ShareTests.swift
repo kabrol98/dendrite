@@ -114,6 +114,8 @@ import Testing
             INSERT INTO passage_uses (session_id, passage_id, question_id, was_hinted, option_id, used_ms, used_zone, used_day) VALUES
                 ('\(m)', '\(m)', 'bb.p.salt_response_gene.q1', 0, 'a', \(time)), ('\(m)', '\(m)', 'bb.p.\(m).q1', 0, 'a', \(time));
             INSERT INTO passage_flags VALUES ('bb.p.\(m).q1', \(time));
+            INSERT INTO passage_sessions VALUES ('\(m).t', 'timed', '\(m)', 5700000, 0, \(time), \(time)), ('\(m).u', 'timed', 'BB', 5700000, 60000, \(time), \(time));
+            INSERT INTO passage_marks VALUES ('\(m).t', '\(m)', 1000, 1, 'misread');
             INSERT INTO fact_reviews (id, card_id, kind, answer, is_correct, is_claimed, grade, reviewed_ms, reviewed_zone, reviewed_day) VALUES
                 ('\(m).1', '\(fact.id)', 'typed', '\(m) typed', 0, 1, NULL, \(time)), ('\(m).2', '\(m)', 'typed', '\(m) typed', 0, 0, NULL, \(time));
             INSERT INTO fact_marks VALUES ('\(m)', 'flagged', \(time)), ('\(m)', 'known', \(time));
@@ -140,6 +142,21 @@ import Testing
         // An ID that isn't the app's own stays out, for an answer and for a question marked as wrong.
         #expect(progress.answers.contains { $0.kind == .question && $0.item == nil } && json.contains("A question ChatGPT wrote"))
         #expect(progress.flagged.contains { $0.kind == .questionByChatGPT && $0.id == nil } && text.contains("- written by ChatGPT: A question ChatGPT wrote"))
+    }
+
+    @Test func aTimedSectionIsSharedOnceItHasEnded() async throws {
+        let models = try launch(), study = models.practice.study, passage = try #require(study.starter?.passages.first)
+        var session = PassageSession(id: "t", kind: .timed, section: passage.section, limitMilliseconds: 5_700_000, started: study.now())
+        var uses = session.reserve([passage])
+        uses[0].optionID = passage.questions[0].content.keyID
+        try study.store.startPassages(session, reserving: uses)
+        #expect(try await loaded(models).progress.timedSections.isEmpty)
+        (session.activeMilliseconds, session.ended) = (600_000, study.now())
+        try study.store.savePassages(session, use: nil, hiding: (passage.questions[1].id, study.now()))
+        models.practice.reload()
+        let progress = try await loaded(models).progress
+        #expect(progress.timedSections == [.init(day: study.now().localDay.description, section: passage.section, minutesAllowed: 95, secondsSpent: 600, questionsRight: 1, questions: uses.count - 1)])
+        #expect(progress.features.timedSections == 1 && progress.text.contains("1 of \(uses.count - 1) right in 10 of 95 min"))
     }
 
     @Test func passageAnswersAreSharedAndHiddenOnesAreNot() async throws {
@@ -178,6 +195,7 @@ import Testing
     @Test func theDataFileHasOnlyWhatTheScreenSays() async throws {
         let models = try launch()
         try study(models)
+        try models.practice.study.store.saveTimed(PassageSession(id: "t", kind: .timed, section: "BB", limitMilliseconds: 60_000, started: clock.now, ended: clock.now), use: nil, mark: nil, with: nil)
         let (share, progress) = try await loaded(launch())
         share.setNote("The key looks off", on: try #require(progress.flagged.first).key)
         await share.prepare()

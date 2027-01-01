@@ -261,7 +261,7 @@ import UIKit
         old.savePlace()
         // As 0.3 left its file, before passages.
         if isOlder {
-            try edit("old", "DROP TABLE passage_sessions; DROP TABLE passage_uses; DROP TABLE passage_flags; DELETE FROM grdb_migrations WHERE identifier = 'v9-passages'; DELETE FROM settings WHERE key = 'passage.place';")
+            try edit("old", "DROP TABLE passage_sessions; DROP TABLE passage_uses; DROP TABLE passage_flags; DROP TABLE passage_marks; DELETE FROM grdb_migrations WHERE identifier IN ('v9-passages', 'v10-timed-sections'); DELETE FROM settings WHERE key = 'passage.place';")
         }
         let file = folder.appending(path: "file.dendritebackup")
         try (old.practice.study.store as! SQLiteStudyStore).writeBackup(to: file)

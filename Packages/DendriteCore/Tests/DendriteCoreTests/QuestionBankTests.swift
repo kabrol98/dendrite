@@ -121,8 +121,8 @@ func fillBank(_ store: some StudyStore) throws {
             try store.saveMessages([ChatMessage(id: "m", conversationID: "c", role: .student, text: "hi", sent: noon(1))])
             let old = try DatabaseQueue(path: file.path)
             try old.write { db in
-                for table in ["bank_uses", "bank_flags", "bank_sessions", "bank_questions", "fact_reviews", "fact_marks", "mistake_entries", "mistake_exams", "passage_sessions", "passage_uses", "passage_flags"] { try db.execute(sql: "DROP TABLE \(table)") }
-                try db.execute(sql: "DELETE FROM grdb_migrations WHERE identifier IN (?, ?, ?, ?)", arguments: [Schema.v4, Schema.v5, Schema.v6, Schema.v9])
+                for table in ["bank_uses", "bank_flags", "bank_sessions", "bank_questions", "fact_reviews", "fact_marks", "mistake_entries", "mistake_exams", "passage_sessions", "passage_uses", "passage_flags", "passage_marks"] { try db.execute(sql: "DROP TABLE \(table)") }
+                try db.execute(sql: "DELETE FROM grdb_migrations WHERE identifier IN (?, ?, ?, ?, ?)", arguments: [Schema.v4, Schema.v5, Schema.v6, Schema.v9, Schema.v10])
             }
             #expect(try old.read { try Schema.migrator.appliedMigrations($0) } == [Schema.v1, Schema.v2, Schema.v3])
             return try old.read { (try rows($0), try tables($0)) }

@@ -23,7 +23,7 @@ Multiple-choice questions stored on the iPad and practiced in sessions on one to
 
 An open session is saved at every step, including an opened hint, and continues after a relaunch on the question she was on. Whether an answer was right is worked out from the question's key each time, so correcting a key corrects old results.
 
-Missed questions from a [science passage](009-passages.md) come back in these sessions too, beside their passage.
+Missed questions from a [science passage](009-passages.md) come back in these sessions too, beside their passage. So do those from a [timed section](010-timed-sections.md). While one is open, its questions are not asked here.
 
 ## Choosing a topic
 

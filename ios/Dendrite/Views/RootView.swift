@@ -19,6 +19,7 @@ import SwiftUI
     var exams: ExamPlanModel { plans.exams }
     lazy var practice = PracticeModel(study: study)
     lazy var passages = PassageModel(practice: practice)
+    lazy var timed = TimedSectionModel(practice: practice)
     var plan: RecallPlan { plans.recall }
     lazy var review = RecallSession(.review, study: study, plan: plan)
     lazy var session = RecallSession(.topic, study: study, plan: plan)
@@ -86,12 +87,15 @@ struct RootView: View {
     private var practice: PracticeModel { models.practice }
     private var topUps: TopUpModel { models.topUps }
     private var tour: TourModel { models.tour }
+    private var timed: TimedSectionModel { models.timed }
 
     private var isCompact: Bool { width == .compact || type.isAccessibilitySize }
 
     var body: some View {
         VStack(spacing: 0) {
-            if tour.isShowing {
+            if timed.screen == .running {
+                TimedSectionPage(model: timed).ignoresTapsAtFirst(timed.screen)
+            } else if tour.isShowing {
                 TourView(tour: tour, study: study, account: account, exams: exams, sessions: practice, backup: models.backup)
             } else {
                 if tour.isAside { TourBar(tour: tour) }
@@ -100,6 +104,11 @@ struct RootView: View {
         }
         // Opening a screen from the tour, or from a sheet over it, makes way for that screen.
         .onChange(of: navigation.moves) { tour.stepAside() }
+        // A section that ran out while the app was closed shows its results right away.
+        .onChange(of: timed.screen) { _, screen in
+            models.passages.appeared()
+            if screen == .results, navigation.screen != .timed { navigation.openTimed() }
+        }
         // When only a bar is left of the keyboard, its frame changes but it never hides.
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { isKeyboardUp = Self.isOnScreenKeyboard($0) }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in isKeyboardUp = false }
@@ -152,7 +161,8 @@ struct RootView: View {
         // Session time stops under Profile and the other sheets.
         .onChange(of: navigation.sheet != nil) { _, isCovered in practice.isCovered = isCovered }
         .onChange(of: scenePhase) { _, phase in
-            guard phase == .active else { practice.pause(); return }
+            guard phase == .active else { practice.pause(); timed.pause(); return }
+            timed.tick()
             practice.refresh()
             exams.refresh()
             refreshCards()
@@ -237,8 +247,9 @@ struct RootView: View {
     @ViewBuilder private var screen: some View {
         switch navigation.screen {
         case nil: firstPage
-        case .practice: PracticeView(model: practice, topUps: topUps, passages: models.passages)
+        case .practice: PracticeView(model: practice, topUps: topUps, passages: models.passages, timed: timed)
         case .passage: PassageView(model: models.passages)
+        case .timed: TimedSectionView(model: timed)
         case .connections: TopicsScreen(study: study)
         case .subject(let subject): SubjectPage(catalog: models.catalog, subject: subject)
         case .topic(let id, let exercise):

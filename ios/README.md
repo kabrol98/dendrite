@@ -62,6 +62,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/PracticeChoices` | The order of topics on the session page, and its search |
 | `Study/PracticeModel`, `Study/StarterBank` | [Study sessions on the question bank](../docs/tasks/003-question-bank.md). Hidden while no questions ship |
 | `Study/PassageModel`, `Study/PassageCharts` | [Science passages](../docs/tasks/009-passages.md): choosing, answering and results, and chart scales and descriptions |
+| `Study/TimedSectionModel`, `Views/TimedSectionView` | [Timed sections](../docs/tasks/010-timed-sections.md): choosing, the clock, answering, results and review |
 | `Views/` | Garden screens. `Theme` has the colors and type, `MoleculeView` draws structures, `DrillViews` has equations and pathways |
 | `SignIn/SignInFlow`, `OAuth`, `IDToken` | Sign-in steps, OAuth requests, ID token verification |
 | `SignIn/CallbackReceiver`, `LoopbackServer` | Sheet and `127.0.0.1` callback |
@@ -91,7 +92,7 @@ Profile → **Share your progress** lists what is included, then opens the iPad'
 | File | Holds |
 |---|---|
 | Text | Days used, time in study sessions, results by topic, reviews due, features used, exam mistakes by section, topic and reason, and items marked as looking wrong, including ones ChatGPT wrote, with their ID, text and her optional note of up to 500 characters |
-| JSON, `version` 1 | The same, with each answer's day (science passages included), kind, topic, item ID and result, each session's day, topic, chosen and spent time and whether it was finished, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order among all her exams |
+| JSON, `version` 1 | The same, with each answer's day (science passages included), kind, topic, item ID and result, each session's day, topic, chosen and spent time and whether it was finished, each timed section's day, section, time allowed and spent, and questions right, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order among all her exams |
 
 Left out: tutor chats, drawings, what she typed as answers, topic titles she made up, exam names, dates and notes, her name, the tutor's name, the MCAT date, and anything from sign-in.
 
@@ -111,7 +112,7 @@ Profile → **Back up and restore** saves all of it to one unencrypted `.dendrit
 
 Practice exams and their goals are one setting, `exam.plan`, with a version number. What a goal is about is the text in `place` (`GoalPlace`). A version that does not know one keeps the goal but cannot count or open it. For a suggested goal, `isTicked` means it was finished once, so it stays finished, unless `isLowered` says it was finished with fewer than it first asked for. The app ships with none. The MCAT date is separate, in the preferences. A plan that is damaged or from a newer version is left as it is until the student chooses to start a new one. Logged mistakes are in their own tables (`v6-exam-mistakes`), so they outlast the plan. The exams she chose not to log are the setting `today.examLogDismissed`. Unfinished entries are the setting `mistake.drafts`, so backups hold them, like the tutor's drafts.
 
-The place in each unfinished guided lesson is the setting `lessons.open`, and the place in an open passage is `passage.place`.
+The place in each unfinished guided lesson is the setting `lessons.open`, the place in an open passage is `passage.place`, and the clock and place of an open timed section are `timed.place`.
 
 Notes on marked items, for sharing, are the setting `share.notes`. Backups hold them too.
 

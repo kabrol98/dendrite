@@ -42,6 +42,22 @@ extension Schema {
     }
 }
 
+extension Schema {
+    /// What a timed section keeps for each question besides its answer: time on screen, the student's flag, and why it was missed.
+    static func createPassageMarks(_ db: Database) throws {
+        try db.execute(sql: """
+            CREATE TABLE passage_marks (
+                session_id TEXT NOT NULL,
+                question_id TEXT NOT NULL,
+                active_ms INTEGER NOT NULL,
+                is_flagged INTEGER NOT NULL,
+                reason TEXT,
+                PRIMARY KEY (session_id, question_id)
+            );
+            """)
+    }
+}
+
 extension SQLiteStudyStore {
     public func passages() throws -> PassageRecord { try database.read(Self.passages) }
 
@@ -55,6 +71,7 @@ extension SQLiteStudyStore {
         }
         record.sessions = try read("passage_sessions", passageSession)
         for (id, moment) in try read("passage_flags", flag) { record.flags[id] = moment }
+        record.marks = try read("passage_marks", passageMark)
         record.uses = try read("passage_uses", by: "sequence") { row in
             if let use = use(row) { return use }
             if let session: String = field(row, "session_id"), let id: String = field(row, "question_id") {
@@ -74,6 +91,29 @@ extension SQLiteStudyStore {
         else { return nil }
         return PassageSession(
             id: id, kind: kind, section: section, limitMilliseconds: limit.map(Int.init), activeMilliseconds: Int(active), started: started, ended: ended)
+    }
+
+    private static func passageMark(_ row: Row) -> PassageMark? {
+        let reason: String? = field(row, "reason")
+        guard let session: String = field(row, "session_id"), let question: String = field(row, "question_id"), let active: Int64 = field(row, "active_ms"),
+            (0...years.upperBound).contains(active), let flagged: Int64 = field(row, "is_flagged"), (0...1).contains(flagged),
+            (row["reason"] as DatabaseValue).isNull || reason.flatMap(MistakeReason.init) != nil
+        else { return nil }
+        return PassageMark(sessionID: session, questionID: question, milliseconds: Int(active), isFlagged: flagged == 1, reason: reason.flatMap(MistakeReason.init))
+    }
+
+    public func saveTimed(_ session: PassageSession, use: QuestionUse?, mark: PassageMark?, with setting: SettingChange?) throws {
+        try database.write { db in
+            try Self.save(db, session)
+            if let use { try Self.savePassageUse(db, use) }
+            if let mark {
+                try db.execute(sql: """
+                    INSERT INTO passage_marks (session_id, question_id, active_ms, is_flagged, reason) VALUES (?, ?, ?, ?, ?)
+                    ON CONFLICT (session_id, question_id) DO UPDATE SET active_ms = excluded.active_ms, is_flagged = excluded.is_flagged, reason = excluded.reason
+                    """, arguments: [mark.sessionID, mark.questionID, mark.milliseconds, mark.isFlagged, mark.reason?.rawValue])
+            }
+            if let setting { try Self.save(setting, db) }
+        }
     }
 
     public func startPassages(_ session: PassageSession, reserving uses: [QuestionUse]) throws {

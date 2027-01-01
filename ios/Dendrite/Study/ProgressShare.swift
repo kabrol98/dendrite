@@ -8,7 +8,7 @@ import Observation
 /// and to `ProgressShare.included`. Raise `version` when a field changes its meaning.
 struct SharedProgress: Encodable, Equatable {
     struct Features: Encodable, Equatable {
-        var factCardAnswers = 0, structureCardAnswers = 0, drawingsRated = 0, lessonAnswers = 0, studySessions = 0, passagesOpened = 0
+        var factCardAnswers = 0, structureCardAnswers = 0, drawingsRated = 0, lessonAnswers = 0, studySessions = 0, passagesOpened = 0, timedSections = 0
         var lessonsLogged = 0, examMistakesLogged = 0, practiceExamsPlanned = 0, cardsMarkedKnown = 0, questionsAddedByChatGPT = 0
     }
     /// By the latest answer without help to each question and card, as on Progress.
@@ -34,6 +34,11 @@ struct SharedProgress: Encodable, Equatable {
         /// 0 for no limit.
         let minutesChosen, secondsSpent: Int
         let isFinished: Bool
+    }
+    /// One that has ended. A question without an answer counts as not right.
+    struct TimedSection: Encodable, Equatable {
+        let day, section: String
+        let minutesAllowed, secondsSpent, questionsRight, questions: Int
     }
     struct LoggedLesson: Encodable, Equatable { let day: String; let topic: String? }
     struct ExamMistake: Encodable, Equatable {
@@ -67,6 +72,7 @@ struct SharedProgress: Encodable, Equatable {
     let topics: [Topic]
     let answers: [Answer]
     let sessions: [Session]
+    let timedSections: [TimedSection]
     let loggedLessons: [LoggedLesson]
     var examMistakes: [ExamMistake]
     var flagged: [Flagged]
@@ -182,7 +188,7 @@ extension SharedProgress {
         let counts = answers.reduce(into: [:]) { $0[$1.answer.kind, default: 0] += 1 }
         features = Features(
             factCardAnswers: counts[.factCard] ?? 0, structureCardAnswers: counts[.structureCard] ?? 0, drawingsRated: counts[.drawing] ?? 0, lessonAnswers: counts[.lessonQuestion] ?? 0,
-            studySessions: bank.record.sessions.count, passagesOpened: records.passages.sessions.count { $0.kind == .practice }, lessonsLogged: lessons.count, examMistakesLogged: log.mistakes.count, practiceExamsPlanned: records.examDays.count,
+            studySessions: bank.record.sessions.count, passagesOpened: records.passages.sessions.count { $0.kind == .practice }, timedSections: records.passages.sessions.count { $0.kind == .timed }, lessonsLogged: lessons.count, examMistakesLogged: log.mistakes.count, practiceExamsPlanned: records.examDays.count,
             cardsMarkedKnown: schedule?.cards(marked: .known).count ?? 0, questionsAddedByChatGPT: bank.record.questions.count { $0.origin == .generated })
 
         // Topic results already leave out questions and facts that are hidden or withdrawn, but not a withdrawn structure.
@@ -205,6 +211,13 @@ extension SharedProgress {
         self.answers = answers.enumerated().sorted { ($0.element.at, $0.offset) < ($1.element.at, $1.offset) }.map(\.element.answer)
         sessions = bank.record.sessions.map {
             Session(day: $0.started.localDay.description, topic: topic($0.topicID), minutesChosen: $0.length.rawValue, secondsSpent: $0.activeMilliseconds / 1000, isFinished: $0.ended != nil)
+        }
+        timedSections = records.passages.sessions.filter { $0.kind == .timed && $0.ended != nil }.compactMap { session in
+            guard let section = ExamSection(rawValue: session.section) else { return nil }
+            let uses = records.passages.uses(in: session.id).filter { shipped[$0.questionID] != nil && bank.record.flags[$0.questionID] == nil }
+            return TimedSection(
+                day: session.started.localDay.description, section: section.rawValue, minutesAllowed: (session.limitMilliseconds ?? 0) / 60_000, secondsSpent: session.activeMilliseconds / 1000,
+                questionsRight: uses.count { $0.optionID == shipped[$0.questionID]?.content.keyID }, questions: uses.count)
         }
         loggedLessons = lessons
         examMistakes = log.mistakes.map { ExamMistake(exam: examNumbers[$0.examID] ?? 0, section: $0.section.rawValue, topic: topic($0.topicID), reason: $0.reason.rawValue) }
@@ -251,7 +264,7 @@ extension SharedProgress {
 
         let counts = [
             ("Fact card answers", features.factCardAnswers), ("Amino acid and functional group answers", features.structureCardAnswers), ("Drawings rated", features.drawingsRated),
-            ("Lesson answers", features.lessonAnswers), ("Study sessions", features.studySessions), ("Science passages", features.passagesOpened), ("Lessons logged", features.lessonsLogged),
+            ("Lesson answers", features.lessonAnswers), ("Study sessions", features.studySessions), ("Science passages", features.passagesOpened), ("Timed sections", features.timedSections), ("Lessons logged", features.lessonsLogged),
             ("Exam mistakes logged", features.examMistakesLogged), ("Practice exams planned", features.practiceExamsPlanned),
             ("Cards marked “I know this already”", features.cardsMarkedKnown), ("Questions added by ChatGPT", features.questionsAddedByChatGPT),
         ]
@@ -264,6 +277,11 @@ extension SharedProgress {
             return "\(topic.name): \(shares.joined(separator: ", ")). \(topic.label)"
         }))
 
+        if !timedSections.isEmpty {
+            parts.append(part("Timed sections", timedSections.map {
+                "\($0.day), \(ExamSection(rawValue: $0.section)?.title ?? $0.section): \($0.questionsRight) of \($0.questions) right in \($0.secondsSpent / 60) of \($0.minutesAllowed) min"
+            }))
+        }
         parts.append(part("Practice exam mistakes", examMistakes.isEmpty ? ["None logged"] : mistakeLines(names)))
         parts.append(part("Marked as looking wrong", flagged.isEmpty ? ["None"] : flagged.map { item in
             [item.id, item.kind == .questionByChatGPT ? "written by ChatGPT" : nil].compactMap { $0 }.joined(separator: ", ") + ": \(item.question)" + (item.note.map { "\n  Note: \($0)" } ?? "")
@@ -320,11 +338,13 @@ final class ProgressShare {
         ("Each answer and drawing, including answers to science passages: the day, what kind it was, the topic, which question or card, and how it went", ["answers.day", "answers.kind", "answers.topic", "answers.item", "answers.result"]),
         ("Each study session: the day, the topic, the time you chose, the time you spent, and if you finished it. Also your total time",
          ["sessions.day", "sessions.topic", "sessions.minutesChosen", "sessions.secondsSpent", "sessions.isFinished", "studySessionSeconds"]),
+        ("Each timed section: the day, which section, the time allowed, the time you spent, and how many questions you got right",
+         ["day", "section", "minutesAllowed", "secondsSpent", "questionsRight", "questions"].map { "timedSections." + $0 }),
         ("Each lesson you logged: the day and topic", ["loggedLessons.day", "loggedLessons.topic"]),
         ("Results by topic, and how many reviews are due",
          ["topics.id", "topics.name", "topics.label", "topics.questionsRight", "topics.questionsAnswered", "topics.cardsRight", "topics.cardsAnswered", "cardsDue", "questionsDue"]),
         ("How much you used each part of the app, and how many practice exams you planned, cards you already knew and questions ChatGPT added",
-         ["factCardAnswers", "structureCardAnswers", "drawingsRated", "lessonAnswers", "studySessions", "passagesOpened", "lessonsLogged", "examMistakesLogged", "practiceExamsPlanned", "cardsMarkedKnown", "questionsAddedByChatGPT"].map { "features." + $0 }),
+         ["factCardAnswers", "structureCardAnswers", "drawingsRated", "lessonAnswers", "studySessions", "passagesOpened", "timedSections", "lessonsLogged", "examMistakesLogged", "practiceExamsPlanned", "cardsMarkedKnown", "questionsAddedByChatGPT"].map { "features." + $0 }),
         ("Practice exam mistakes: the section, topic and reason, and if it was your first exam, your second and so on", ["examMistakes.exam", "examMistakes.section", "examMistakes.topic", "examMistakes.reason"]),
         ("Questions and cards you marked as wrong, including ones ChatGPT wrote, with any note you add below", ["flagged.id", "flagged.kind", "flagged.question", "flagged.note"]),
         ("The day you share, the app’s version, and how many saved records it can’t read", ["madeOn", "appVersion", "version", "unreadableRecords"]),

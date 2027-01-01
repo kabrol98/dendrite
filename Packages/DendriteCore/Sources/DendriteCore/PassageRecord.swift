@@ -53,6 +53,8 @@ public struct PassageRecord: Hashable, Sendable {
     public var uses: [QuestionUse]
     /// Passage questions the student said look wrong, and when.
     public var flags: [String: StudyMoment]
+    /// For the questions of timed sections, in no order.
+    public var marks: [PassageMark] = []
     /// Rows left out of the above because this version cannot read them. They stay in the file, and in backups.
     public var unreadable = 0
     /// Questions by session where that row cannot be read. They are still used up.
@@ -86,6 +88,10 @@ public struct PassageRecord: Hashable, Sendable {
         new.forEach { save($0) }
     }
 
+    public mutating func save(_ mark: PassageMark) {
+        if let index = marks.firstIndex(where: { ($0.sessionID, $0.questionID) == (mark.sessionID, mark.questionID) }) { marks[index] = mark } else { marks.append(mark) }
+    }
+
     mutating func save(_ use: QuestionUse) {
         if let index = uses.firstIndex(where: { ($0.sessionID, $0.questionID) == (use.sessionID, use.questionID) }) { uses[index] = use } else { uses.append(use) }
     }
@@ -98,6 +104,8 @@ public protocol PassageStore: Sendable {
     func startPassages(_ session: PassageSession, reserving uses: [QuestionUse]) throws
     /// Updates a session, together with one question's use and one flag when given.
     func savePassages(_ session: PassageSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws
+    /// Updates a timed session, together with one question's use, its mark and a setting when given.
+    func saveTimed(_ session: PassageSession, use: QuestionUse?, mark: PassageMark?, with setting: SettingChange?) throws
 }
 
 extension BankSnapshot {
