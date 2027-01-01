@@ -9,6 +9,11 @@ extension RecallExercise {
         case .draw: "Draw it"
         case .find: "Find the groups"
         case .facts: "Fact cards"
+        case .solve: "Solve it"
+        case .equation: "Equations"
+        case .order: "Put in order"
+        case .enzyme: "Name the enzyme"
+        case .control: "What controls it"
         }
     }
 
@@ -19,6 +24,11 @@ extension RecallExercise {
         case .draw: topicID == FunctionalGroupDeck.topicID ? "See a name, draw the group" : "See a name, draw the side chain"
         case .find: "See a molecule, name its groups"
         case .facts: "Charge, classes and peptide bonds"
+        case .solve: "Work out a number"
+        case .equation: "See its use, recall the equation"
+        case .order: "Steps of a pathway"
+        case .enzyme: "See a reaction, type its enzyme"
+        case .control: "See a step, recall its controls"
         }
     }
 }

@@ -308,6 +308,8 @@ final class RecallSession {
         case .group(let group): if !typed.isEmpty { check(typed, group) }
         case .molecule(let molecule): check(molecule)
         case .sideChain, .groupDrawing: break
+        // These cards have no screen yet, and the app doesn't load their decks.
+        case .equation, .pathwayOrder, .pathwayStep: break
         }
     }
 
@@ -411,6 +413,7 @@ final class RecallSession {
             guard let deck = study.groups, record(molecule.item.grade(.reveal)) else { return }
             result = .molecule(MoleculeAnswer(molecule, [], deck.read([], for: molecule), deck, wasShown: true))
         case .fact, .sideChain, .groupDrawing: isRevealed = true
+        case .equation, .pathwayOrder, .pathwayStep: return
         }
         (hint, unclear) = (nil, [])
     }

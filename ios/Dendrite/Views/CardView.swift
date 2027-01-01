@@ -98,6 +98,8 @@ struct CardView: View {
             caption("Which functional groups are in this molecule? Name each kind once.")
             MoleculeView(structure: structure, label: structure.spoken, emphasizes: true).frame(maxWidth: .infinity)
         case .sideChain, .groupDrawing: EmptyView()
+        // These cards have no screen yet, and the app doesn't load their decks.
+        case .equation, .pathwayOrder, .pathwayStep: EmptyView()
         }
     }
 
@@ -219,7 +221,7 @@ struct CardView: View {
                 if let acid = study.deck.aminoAcid(question.aminoAcidID) { AnswerCard(aminoAcid: acid, showsStructure: question.prompt != .structure, note: model.note) }
             case .group(let group): GroupCard(group: group, showsStructure: false, note: model.note)
             case .molecule(let molecule): if case .molecule(let answer) = result { MoleculeResult(molecule: molecule, answer: answer, shown: $shownPart) }
-            case .sideChain, .groupDrawing: EmptyView()
+            case .sideChain, .groupDrawing, .equation, .pathwayOrder, .pathwayStep: EmptyView()
             }
             ActionButtons(actions: model.actions)
         }

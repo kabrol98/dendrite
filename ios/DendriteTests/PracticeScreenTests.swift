@@ -137,7 +137,7 @@ import UIKit
     }
 
     /// The buttons are tested on the model. This checks that the card draws its main one, for every kind of card in every state.
-    @Test(arguments: RecallExercise.allCases) func theCardDrawsItsButtons(_ exercise: RecallExercise) throws {
+    @Test(arguments: [RecallExercise.name, .code, .draw, .find, .facts]) func theCardDrawsItsButtons(_ exercise: RecallExercise) throws {
         let study = try StudyModel(
             store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), groups: StudyModel.bundledGroups(), factCards: #require(CardLibrary.bundled(nil)), now: { [clock] in clock.now })
         let topic = switch exercise { case .code: AminoAcidDeck.topicID; case .facts: "enzymes"; default: FunctionalGroupDeck.topicID }

@@ -102,6 +102,7 @@ public struct CardSchedule: Sendable {
     /// Reviews of scheduled cards, due or not, least recently reviewed first.
     public let pending: [PendingReview]
     private let seen, namedRight, scheduledIDs: Set<String>
+    private let counts: [String: Int]
     /// Answers to a card that was not due, new or waiting for a retry, by position in `answers`.
     private let extraPractice: Set<Int>
 
@@ -111,7 +112,8 @@ public struct CardSchedule: Sendable {
         let reviews = answers.map(\.review)
         queue = ReviewQueue(reviews: reviews)
         extraPractice = Self.extraPractice(reviews)
-        let seen = Set(answers.map(\.cardID))
+        counts = Dictionary(answers.map { ($0.cardID, 1) }, uniquingKeysWith: +)
+        let seen = Set(counts.keys)
         self.seen = seen
         namedRight = Set(answers.filter { if case .typed(_, isRight: true) = $0.response { true } else { false } }.map(\.cardID))
         let met = Set(cards.all.filter { $0.isStructure && $0.subjects.count == 1 && seen.contains($0.id) }.flatMap(\.subjects))
@@ -148,6 +150,8 @@ public struct CardSchedule: Sendable {
             return (fact.isCore || record.marks[.added]?[fact.id] != nil || (fact.wasCore && seen.contains(fact.id)))
                 && record.marks[.known]?[fact.id] == nil && record.marks[.flagged]?[fact.id] == nil
         }
+        // An equation or pathway joins once she has practiced it.
+        if card.isDrill { return seen.contains(card.id) && record.marks[.known]?[card.id] == nil && record.marks[.flagged]?[card.id] == nil }
         // Another group joins once she has named or drawn it, and another molecule once she has named all its groups.
         return card.isCore || seen.contains(card.id)
             || (card.exercise == .find ? card.prerequisites.allSatisfy(right.contains) : !card.subjects.isDisjoint(with: met))
@@ -333,6 +337,9 @@ public struct CardSchedule: Sendable {
         }
         return right
     }
+
+    /// How many answers a card has. An equation's or a pathway's next question follows from it.
+    public func timesAnswered(_ cardID: String) -> Int { counts[cardID] ?? 0 }
 
     /// When a card was last answered.
     public func lastReviewed(_ cardID: String) -> StudyMoment? { answers.last { $0.cardID == cardID }?.moment }

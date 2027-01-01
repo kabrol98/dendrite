@@ -9,9 +9,19 @@ public enum RecallExercise: String, CaseIterable, Codable, Hashable, Sendable {
     /// See a molecule, name its groups.
     case find
     case facts
+    /// Work out a number.
+    case solve
+    /// See what an equation is for, recall it.
+    case equation
+    /// Put a pathway's steps in order.
+    case order
+    /// See a step of a pathway, type its enzyme.
+    case enzyme
+    /// See a step of a pathway, recall what controls it.
+    case control
 }
 
-/// One card of any kind: a fact, or a question about an amino acid or a functional group.
+/// One card of any kind: a fact, a question about an amino acid or a functional group, or a drill on an equation or a pathway.
 public struct RecallCard: Identifiable, Sendable {
     /// Boxed, since a day's cards are looked up thousands of times.
     public indirect enum Kind: Sendable {
@@ -21,6 +31,11 @@ public struct RecallCard: Identifiable, Sendable {
         case group(FunctionalGroupDeck.Group)
         case groupDrawing(FunctionalGroupDeck.Group)
         case molecule(FunctionalGroupDeck.Molecule)
+        /// `EquationDeck.problem(for:number:)` makes the problem, from `CardSchedule.timesAnswered`.
+        case equation(EquationDeck.Equation, EquationDeck.Form)
+        /// `PathwayDeck.ordering(for:number:)` picks the steps, likewise.
+        case pathwayOrder(PathwayDeck.Pathway)
+        case pathwayStep(PathwayDeck.Question)
     }
 
     /// The ID its answers are stored under.
@@ -37,17 +52,35 @@ public struct RecallCard: Identifiable, Sendable {
 
     public var fact: FactCard? { if case .fact(let card) = kind { card } else { nil } }
     /// An amino acid or functional group card. Its answers are in the study history, and it can't be skipped or hidden.
-    public var isStructure: Bool { fact == nil }
+    public var isStructure: Bool {
+        switch kind {
+        case .aminoAcid, .sideChain, .group, .groupDrawing, .molecule: true
+        case .fact, .equation, .pathwayOrder, .pathwayStep: false
+        }
+    }
+    /// An equation or pathway card. Its answers are stored like a fact's, and it can be skipped or hidden like one.
+    public var isDrill: Bool { fact == nil && !isStructure }
     /// Graded. The student rates the others.
     public var isTyped: Bool {
         switch kind {
         case .fact(let card): card.typedItem != nil
         case .aminoAcid, .group, .molecule: true
+        case .equation(_, let form): form == .solve
+        case .pathwayOrder: true
+        case .pathwayStep(let question): question.form == .enzyme
         case .sideChain, .groupDrawing: false
         }
     }
     /// A rough time, not measured.
-    func seconds(isNew: Bool) -> Int { (isTyped && exercise != .find ? 20 : 40) + (isNew ? 20 : 0) }
+    func seconds(isNew: Bool) -> Int {
+        let usual = switch exercise {
+        case .solve: 90
+        case .order: 60
+        case .find, .equation, .control: 40
+        case .name, .code, .draw, .facts, .enzyme: isTyped ? 20 : 40
+        }
+        return usual + (isNew ? 20 : 0)
+    }
 }
 
 extension RecallCard: Hashable {
@@ -62,29 +95,33 @@ public struct RecallCards: Sendable {
     public let library: CardLibrary?
     public let aminoAcids: AminoAcidDeck?
     public let groups: FunctionalGroupDeck?
+    public let equations: EquationDeck?
+    public let pathways: PathwayDeck?
     public let all: [RecallCard]
     /// The order to learn cards in before any lesson is logged.
     public let order: CardOrder
     private let byID: [String: RecallCard]
-    private let structures: [String: [RecallCard]]
+    /// Cards that are not facts.
+    private let others: [String: [RecallCard]]
 
-    public init(library: CardLibrary? = nil, aminoAcids: AminoAcidDeck? = nil, groups: FunctionalGroupDeck? = nil) {
-        (self.library, self.aminoAcids, self.groups) = (library, aminoAcids, groups)
+    public init(library: CardLibrary? = nil, aminoAcids: AminoAcidDeck? = nil, groups: FunctionalGroupDeck? = nil, equations: EquationDeck? = nil, pathways: PathwayDeck? = nil) {
+        (self.library, self.aminoAcids, self.groups, self.equations, self.pathways) = (library, aminoAcids, groups, equations, pathways)
         let facts = (library?.cards ?? []).map {
             RecallCard(id: $0.id, topicID: $0.topicID, kind: .fact($0), exercise: .facts, isCore: $0.isCore, prerequisites: [], subjects: [])
         }
         let structures = Self.alternating(aminoAcids.map(Self.cards) ?? [], groups.map(Self.cards) ?? [])
-        all = facts + structures
+        let drills = (equations.map(Self.cards) ?? []) + (pathways.map(Self.cards) ?? [])
+        all = facts + structures + drills
         order = CardOrder(all, library: library, watched: [])
         byID = Dictionary(all.map { ($0.id, $0) }) { first, _ in first }
-        self.structures = Dictionary(grouping: structures, by: \.topicID)
+        others = Dictionary(grouping: structures + drills, by: \.topicID)
     }
 
     public func card(_ id: String) -> RecallCard? { byID[id] }
 
     /// Cards on a topic and the narrower ones under it.
     public func cards(topicID: String) -> [RecallCard] {
-        (structures[topicID] ?? []) + (library?.cards(topicID: topicID) ?? []).compactMap { byID[$0.id] }
+        (others[topicID] ?? []) + (library?.cards(topicID: topicID) ?? []).compactMap { byID[$0.id] }
     }
 
     /// A name first, then the same structure's other cards a few places later.
@@ -132,6 +169,29 @@ public struct RecallCards: Sendable {
             return (parts.map { places[$0]! }.max()! + 2, card(molecule.card.id, .molecule(molecule), .find, parts, after: parts.map { cardIDs[$0]! }))
         }
         return staggered(groups + molecules)
+    }
+
+    /// Not core, so they join the daily review once answered. The two forms of an equation give each other away.
+    private static func cards(_ deck: EquationDeck) -> [RecallCard] {
+        EquationDeck.Form.allCases.flatMap { form in
+            deck.equations.map {
+                RecallCard(
+                    id: $0.cardID(form), topicID: $0.topicID, kind: .equation($0, form), exercise: form == .solve ? .solve : .equation, isCore: false,
+                    prerequisites: [], subjects: [$0.id])
+            }
+        }
+    }
+
+    private static func cards(_ deck: PathwayDeck) -> [RecallCard] {
+        deck.pathways.flatMap { pathway in
+            let order = RecallCard(
+                id: pathway.orderCardID, topicID: pathway.topicID, kind: .pathwayOrder(pathway), exercise: .order, isCore: false, prerequisites: [], subjects: [pathway.id])
+            return [order] + deck.questions.filter { $0.pathwayID == pathway.id }.map {
+                RecallCard(
+                    id: $0.id, topicID: pathway.topicID, kind: .pathwayStep($0), exercise: $0.form == .enzyme ? .enzyme : .control, isCore: false,
+                    prerequisites: [], subjects: [$0.step.id])
+            }
+        }
     }
 
     private static func alternating(_ a: [RecallCard], _ b: [RecallCard]) -> [RecallCard] {
