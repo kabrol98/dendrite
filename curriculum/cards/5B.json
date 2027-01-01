@@ -148,7 +148,7 @@
       "topic": "lewis_structures",
       "kind": "reveal",
       "prompt": "Several Lewis structures are possible for one molecule. How do formal charges help you pick the best one?",
-      "answer": "Prefer the structure whose formal charges are zero or as small as possible. If some remain, put the negative ones on the more electronegative atoms.",
+      "answer": "For atoms such as C, N and O, favor complete octets first. Then prefer the structure whose formal charges are zero or as small as possible. If some remain, put the negative ones on the more electronegative atoms.",
       "explanation": "Formal charge is a bookkeeping tool. It is not the real charge on the atom.",
       "sources": [
         "os_7-4-formal-charges-and-resonance"
@@ -528,9 +528,10 @@
         "their atomic number",
         "their atomic numbers",
         "proton number",
-        "number of protons"
+        "number of protons",
+        "Z"
       ],
-      "explanation": "The larger number ranks higher. If two atoms tie, move outward along each group to the first difference.",
+      "explanation": "The larger number ranks higher. Compare tied groups outward to the first difference in atomic number. If only isotopes differ, higher mass number takes priority.",
       "sources": [
         "os_5-5-sequence-rules-for-specifying-configuration"
       ],

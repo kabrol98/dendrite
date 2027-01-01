@@ -410,7 +410,9 @@
         "5 prime to 3 prime direction",
         "from the 5' end to the 3' end",
         "5' end to 3' end",
-        "5' > 3'"
+        "5' > 3'",
+        "5→3",
+        "5 → 3"
       ],
       "explanation": "Each new nucleotide is added to the free 3′ hydroxyl at the end of the growing chain. RNA polymerase works in the same direction.",
       "sources": [
@@ -487,7 +489,7 @@
       "id": "1b.fragment_joining_enzyme",
       "topic": "replication_machinery",
       "kind": "typed",
-      "prompt": "Which enzyme seals the gaps between Okazaki fragments in the backbone of the new strand?",
+      "prompt": "Which enzyme seals the nicks between Okazaki fragments in the backbone of the new strand?",
       "answer": "DNA ligase",
       "accepted_answers": [
         "DNA ligase",
@@ -1231,7 +1233,7 @@
       "topic": "cloning",
       "kind": "reveal",
       "prompt": "How is a gene inserted into a plasmid to clone it?",
-      "answer": "Both are cut with the same restriction enzyme. Their matching sticky ends pair up, and DNA ligase seals them.",
+      "answer": "Both are cut with the same restriction enzyme that leaves sticky ends. Their matching sticky ends pair up, and DNA ligase seals them.",
       "explanation": "Bacteria then take up the plasmid and copy it. An antibiotic resistance gene on the plasmid is often used to pick out the cells that took it up.",
       "sources": [
         "os_17-1-biotechnology"
