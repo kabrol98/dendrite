@@ -15,19 +15,19 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Residents of a city were invited to help plan a fire-safety campaign. In the first study, 240 of them read a two-page briefing. A table in it stated that, of every 1,000 house fires in the region, 480 began with cooking, 300 with electrical faults and 60 with candles. Chance decided what else each person read. One quarter read nothing more. One quarter read a vivid account of one family's escape from a fire started by a candle. The remaining half read twelve brief, plain reports of candle fires, which together were as long as the vivid account."
+      "text": "Residents of a city were invited to help plan a fire-safety campaign. In the first study, 240 of them read a briefing. It stated that, of every 1,000 house fires in the region, 480 began with cooking, 300 with electrical faults and 60 with candles. Chance decided what else each person read. Forty people read nothing more. Forty read one plain account of a candle fire. Forty read a vivid version of that account. The other 120 read twelve brief, plain reports of candle fires. All three kinds of extra reading were equally long."
     },
     {
       "kind": "text",
-      "text": "A week later, without the briefing, everyone estimated how many of every 1,000 fires began with candles. The average was 80 after the briefing alone, 90 after the vivid account, and 220 after the twelve reports. Half of the people who had read the twelve reports were asked to list five other causes of fire just before estimating. Their average was 218, and the average of the others was 222."
+      "text": "A week later, without the briefing, everyone estimated how many of every 1,000 fires began with candles. The average was 80 after the briefing alone, 80 after the plain account, 90 after the vivid account, and 220 after the twelve reports. That last average comes from half of the people who had read the reports. The other half, chosen by chance, were first asked to list five other causes of fire, and their average was 115."
     },
     {
       "kind": "text",
-      "text": "In the second study, 200 new residents watched a researcher draw a numbered ball from a bag and were told that the number was random. They said whether the true number of candle fires in every 1,000 was above or below it, and then gave an estimate. The bag had been arranged to give only 20 or 400. Among people who had read nothing, the average estimate was 70 after a 20 and 190 after a 400. Among people who had just read the briefing, it was 62 after a 20 and 66 after a 400."
+      "text": "In the second study, 200 new people filled in a survey on paper. At the top, each of them copied a routing number from a card, which was 20 or 400 by chance. They then estimated the number of candle fires in every 1,000. Half had read nothing (group N), and half had just read the briefing (group B). In group N, the average estimate was 70 after copying 20 and 190 after copying 400. In group B, it was 62 after copying 20 and 176 after copying 400."
     },
     {
       "kind": "text",
-      "text": "In the third study, 120 residents who had named candles as the main cause of fires were asked to check their view by choosing one of four reports. Three of the reports dealt only with candle fires. The fourth compared the yearly counts for every cause. The fourth report was chosen by 84 people."
+      "text": "In the third study, 120 residents who had named candles as the main cause of fires were asked to check their view by choosing one of four reports. Report 1 gave candle safety tips and was chosen by 30 people. Report 2 described recent candle fires and was chosen by 28. Report 3 compared the yearly counts for every cause and was chosen by 36. Report 4 covered fires caused by scented candles and was chosen by 26."
     }
   ],
   "questions": [
@@ -36,16 +36,16 @@
       "topic": "cognition",
       "subtopic": "Shortcuts and biases",
       "needs_passage": true,
-      "prompt": "Which feature of the extra reading had the larger effect on the estimates in the first study?",
+      "prompt": "Which feature of the extra reading raised the estimates more in the first study?",
       "options": {
-        "a": "How many examples it gave, more than how vivid they were",
-        "b": "Neither its vividness nor the number of its examples",
-        "c": "How long it was, more than how many examples it gave",
-        "d": "How vivid its examples were, more than how many it gave"
+        "a": "The number of examples, which added far more than vivid detail did",
+        "b": "The length of the reading, which added more than examples or detail did",
+        "c": "The number of examples and the vivid detail, which added about the same",
+        "d": "The vivid detail, which added far more than the number of examples did"
       },
       "key": "a",
-      "hint": "Compare both kinds of extra reading with the briefing alone.",
-      "explanation": "The vivid account moved the average only from 80 to 90, while twelve plain reports moved it to 220. A single dramatic story is the usual picture of the availability heuristic, but here repeated examples counted for more. The two kinds of reading were equally long, so length can't explain the gap between them.",
+      "hint": "Look for two readings that differ only in detail, and two that differ only in the number of examples.",
+      "explanation": "The plain and vivid accounts each described one fire, and the vivid one raised the average by 10, from 80 to 90. One plain account and twelve plain reports differ in number, and the twelve raised it by 140, from 80 to 220. All of the readings were equally long, so length can't explain either gap. Vivid events are often easy to recall, but here repeated examples counted for more.",
       "sources": [
         "os_psy_7_3"
       ]
@@ -55,16 +55,16 @@
       "topic": "cognition",
       "subtopic": "Shortcuts and biases",
       "needs_passage": true,
-      "prompt": "What does listing other causes just before the estimate show about the people who had read twelve reports?",
+      "prompt": "Twelve reports raised the average above that of people who read only the briefing. How much of this rise disappeared in the people who first listed other causes?",
       "options": {
-        "a": "Their estimates fell toward those of people who had read only the briefing",
-        "b": "Their estimates did not depend much on which causes had just come to mind",
-        "c": "Their estimates depended mostly on which causes had just come to mind",
-        "d": "Their estimates rose because listing took their attention off the briefing"
+        "a": "About one quarter",
+        "b": "About one half",
+        "c": "About three quarters",
+        "d": "Nearly all of it"
       },
-      "key": "b",
-      "hint": "What would the average have been if the estimates followed whatever was on people's minds at that moment?",
-      "explanation": "The average was 218 with the listing and 222 without it, so bringing other causes to mind made almost no difference. If people had simply reported what came to mind most easily at that moment, the listing should have pulled the estimate down. The impression left by the twelve reports seems to have been settled earlier.",
+      "key": "c",
+      "hint": "Measure both averages from the briefing-only group, not from zero.",
+      "explanation": "The reports raised the average from 80 to 220, a rise of 140. After listing other causes it was 115, a rise of only 35. So 105 of the 140, or three quarters, disappeared. Comparing 115 with 220 directly gives about half, but that counts the 80 that was there without any reports. Bringing other causes to mind weakened the pull of the candle examples, as the availability heuristic predicts.",
       "sources": [
         "os_psy_7_3"
       ]
@@ -74,16 +74,16 @@
       "topic": "cognition",
       "subtopic": "Shortcuts and biases",
       "needs_passage": true,
-      "prompt": "Which statement about the second study is best supported?",
+      "prompt": "Which statement about the routing number is best supported?",
       "options": {
-        "a": "The ball pulled the estimates of readers, but hardly those of people who had read nothing",
-        "b": "The ball had little effect on either group, because both knew that it had been random",
-        "c": "The ball pulled the estimates of people who had read nothing, but hardly those of readers",
-        "d": "The ball pulled the estimates of both groups toward its number by about the same amount"
+        "a": "It pulled the estimates of group B toward it, but hardly those of group N",
+        "b": "It pulled the estimates of groups N and B toward it by similar amounts",
+        "c": "It pulled the estimates of group N toward it, but hardly those of group B",
+        "d": "It pushed the estimates of groups N and B away from it by similar amounts"
       },
-      "key": "c",
-      "hint": "For each group, find the gap between the averages after a 20 and after a 400.",
-      "explanation": "Among people who had read nothing, the averages were 120 apart, 70 and 190, which is a strong anchoring effect even though the number was known to be random. Among readers, they were only 4 apart, 62 and 66. Anchoring is common, so it is tempting to expect it in both groups, but fresh knowledge of the true count left little room for it here.",
+      "key": "b",
+      "hint": "For each group, find the gap between the two averages.",
+      "explanation": "The averages were 120 apart in group N, 70 and 190, and 114 apart in group B, 62 and 176. In both groups the higher number went with the higher estimate. This is anchoring. It is tempting to expect that having just read the true count would protect group B, but anchors often affect people who have good information too.",
       "sources": [
         "os_psy_7_3"
       ]
@@ -93,16 +93,16 @@
       "topic": "cognition",
       "subtopic": "Shortcuts and biases",
       "needs_passage": true,
-      "prompt": "Do the choices in the third study show confirmation bias in most of these residents?",
+      "prompt": "In the third study, how many people made a choice that fits confirmation bias?",
       "options": {
-        "a": "Yes, because all of them had formed a view before they chose a report",
-        "b": "Yes, because most chose a report that could only have supported their view",
-        "c": "No, because the reports were too much alike for the choice to matter",
-        "d": "No, because most chose the report that could have shown them to be wrong"
+        "a": "36",
+        "b": "58",
+        "c": "84",
+        "d": "120"
       },
-      "key": "d",
-      "hint": "Which report could have contradicted these people, and what share of them chose it?",
-      "explanation": "Only the report comparing all causes could have shown that candles aren't the main cause, and 84 of 120 people, or 70%, chose it. Confirmation bias would have led most of them to the reports about candles alone. Holding a view beforehand isn't a bias in itself. What counts is how a person looks for evidence.",
+      "key": "c",
+      "hint": "Which reports could not have shown these people to be wrong?",
+      "explanation": "Confirmation bias is a preference for information that agrees with a belief. Reports 1, 2 and 4 dealt only with candles, so they couldn't have shown that another cause was more common, and 30 + 28 + 26 = 84 people chose one of them. The 36 who chose report 3 picked the one that could have corrected them. All 120 held the belief, but a belief isn't a biased search for evidence.",
       "sources": [
         "os_psy_7_3"
       ]
