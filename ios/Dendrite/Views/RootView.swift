@@ -32,6 +32,7 @@ import SwiftUI
     lazy var backup = BackupModel(study: study)
     /// Made again each time, since it holds a copy of the records.
     func share() -> ProgressShare { ProgressShare(study: study, sessions: practice, plan: plan, exams: exams) }
+    lazy var gaps = GapModel(study: study, practice: practice, strengths: strengths, guided: guided, service: account)
     let network: Connectivity
 
     private var chats: [String: TutorChat] = [:]
@@ -59,6 +60,7 @@ import SwiftUI
     func cancelReplies() {
         tutor.cancel()
         operons.cancel()
+        gaps.cancelReplies()
         chats.values.forEach { $0.cancel() }
     }
 }
@@ -130,9 +132,9 @@ struct RootView: View {
             // Made before anything is sent, so a limit the tutor meets is noted.
             _ = topUps
             models.network.start()
-            async let lessons: Void = models.guided.load()
+            async let content: Void = models.gaps.load()
             await account.load()
-            await lessons
+            await content
         }
         // Erasing or restoring all data replaces this view, so stop any answer still arriving.
         .onDisappear { models.cancelReplies(); topUps.cancel() }
@@ -244,22 +246,25 @@ struct RootView: View {
         case .review: SessionView(study: study, model: models.review).id(RecallSession.Scope.review)
         case .session: SessionView(study: study, model: models.session).id(RecallSession.Scope.topic)
         case .tutorTopic(let id):
-            TutorTopicPage(study: study, account: account, chat: models.chat(on: id), catalog: models.catalog, practice: practice, guided: models.guided, lessons: models.lessons).id(id)
+            TutorTopicPage(study: study, gaps: models.gaps, account: account, chat: models.chat(on: id), catalog: models.catalog, practice: practice, guided: models.guided, lessons: models.lessons).id(id)
         case .lesson(let lesson):
             // Each lesson has its own conversation and ink, so nothing on the page carries over.
             LessonPage(study: study, account: account, tutor: lesson == .operons ? models.operons : models.tutor, lessons: models.lessons, sessions: practice).id(lesson)
         case .guidedLesson(let id):
-            if let lesson = models.guided.model(id) { GuidedLessonPage(model: lesson, topic: models.plan.name(of: lesson.lesson.topicID), session: models.session).id(id) }
+            if let lesson = models.guided.model(id) { GuidedLessonPage(model: lesson, topic: models.plan.name(of: lesson.lesson.topicID), session: models.session, gaps: models.gaps).id(id) }
+        case .gapStart(let id): GapStartPage(gaps: models.gaps, guided: models.guided, account: account, topicID: id).id(id)
+        case .gap: if let session = models.gaps.session { GapSessionPage(study: study, gaps: models.gaps, guided: models.guided, account: account, session: session).id(session.place.id) }
+        case .gapCheck(let id): GapCheckPage(gaps: models.gaps, topicID: id).id(id)
         }
     }
 
     @ViewBuilder private var firstPage: some View {
         switch navigation.destination {
         case .today:
-            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog)
+            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog, gaps: models.gaps)
         case .tutor: TutorHome(catalog: models.catalog, guided: models.guided, lessons: models.lessons)
         case .recall: RecallHome(study: study, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog)
-        case .progress: ProgressScreen(study: study, plan: models.plan, sessions: practice, strengths: models.strengths)
+        case .progress: ProgressScreen(study: study, plan: models.plan, sessions: practice, strengths: models.strengths, gaps: models.gaps, guided: models.guided)
         }
     }
 }

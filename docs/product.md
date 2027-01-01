@@ -9,6 +9,7 @@ Dendrite is the practice layer beside the student's MCAT course. The course teac
 - **Question bank:** 1,371 starter questions ship with the app and work offline. Her ChatGPT plan can add more on the topics she needs, once she turns that on.
 - **Lessons:** 139 short ones, one for nearly every topic. Each clears up one common mix-up, and works offline.
 - **Tutor:** a chat she can open on any topic, or from any answered question or report.
+- **Working on a gap:** the app picks a weak topic. Her tutor, a lesson or the explanations help her fix the mix-up, then she answers new questions on her own. Before anything is shared, she sees exactly what.
 - **Progress:** coverage, performance and confidence stay separate. It names stronger and weaker topics, and suggests a video to rewatch after misses on two different days.
 - **Sharing:** she can send a summary of her progress, and what she marked as wrong, when she chooses to.
 - **Exam plan:** practice exams, goals before each one and logged mistakes shape what comes next.

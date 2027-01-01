@@ -34,7 +34,9 @@ final class PracticeModel {
 
     let study: StudyModel
     private let generation: Int
-    private(set) var bank: QuestionBank
+    private(set) var bank: QuestionBank { didSet { changes += 1 } }
+    /// Counts every change to `bank`.
+    private(set) var changes = 0
     /// The saved questions could not be read, so `bank` is empty.
     let isUnreadable: Bool
     private(set) var screen = Screen.choosing
@@ -61,7 +63,7 @@ final class PracticeModel {
         self.study = study
         self.uptime = uptime
         (generation, now) = (study.generation, study.now())
-        do { (bank, isUnreadable) = (QuestionBank(try study.store.bank()), false) } catch {
+        do { (bank, isUnreadable) = (QuestionBank(try study.store.bank(), discussed: study.discussed), false) } catch {
             (bank, isUnreadable) = (QuestionBank(BankSnapshot()), true)
             study.saveFailed = true
         }
@@ -235,7 +237,7 @@ final class PracticeModel {
         defer { picked = nil }
         var record = bank.record
         if let id { record.flags[id] = moment }
-        switch (id == nil ? bank : QuestionBank(record)).next(in: session, at: moment) {
+        switch (id == nil ? bank : QuestionBank(record, discussed: study.discussed)).next(in: session, at: moment) {
         case .question(let question):
             let use = bank.uses(in: session.id).first { $0.questionID == question.id }
                 ?? QuestionUse(sessionID: session.id, questionID: question.id, used: moment)
@@ -244,7 +246,7 @@ final class PracticeModel {
         case .offerReview(let count):
             guard id == nil || save(hiding: id) else { return false }
             (current, screen) = (nil, .outOfQuestions(reviews: count))
-        case .nothingLeft where QuestionBank(record).reviews(at: moment).contains { $0.isDue && (session.coversAllTopics || $0.question.topicID == session.topicID) }:
+        case .nothingLeft where QuestionBank(record, discussed: study.discussed).reviews(at: moment).contains { $0.isDue && (session.coversAllTopics || $0.question.topicID == session.topicID) }:
             // What it asked on an earlier day is due again, and a session never repeats a question, so a new one has to.
             return finish(hiding: id)
         case .nothingLeft:
@@ -311,9 +313,30 @@ final class PracticeModel {
         let new = try study.store.addGeneratedQuestions(questions, topicID: topicID)
         var record = bank.record
         record.questions += new
-        bank = QuestionBank(record)
+        bank = QuestionBank(record, discussed: study.discussed)
         return new.count
     }
+
+    // MARK: Working on gaps
+
+    /// She is seeing these with their answers, so they wait until tomorrow. False if that could not be saved.
+    func goOver(_ itemIDs: [String]) -> Bool {
+        guard study.generation == generation, study.discuss(itemIDs) else { return false }
+        bank = QuestionBank(bank.record, discussed: study.discussed)
+        return true
+    }
+
+    /// Saves an answer given outside the session page. Its session is never open, so it can't get in the way of one that is.
+    func save(_ optionID: String, to question: BankQuestion, in sessionID: String) -> Bool {
+        let moment = study.now()
+        var session = bank.record.sessions.first { $0.id == sessionID } ?? PracticeSession(id: sessionID, topicID: question.topicID, length: .freestyle, started: moment)
+        session.ended = moment
+        let use = QuestionUse(sessionID: sessionID, questionID: question.id, optionID: optionID, used: moment)
+        return write({ try study.store.saveSession(session, use: use, hiding: nil) }, then: { $0.save(session, use: use) })
+    }
+
+    /// The session in progress, by name.
+    var openName: String? { session.flatMap { $0.ended == nil ? name(of: $0.topicID) : nil } }
 
     private func setFlag(_ questionID: String, _ moment: StudyMoment?) -> Bool {
         write { try study.store.setFlag(questionID, moment) } then: { $0.flags[questionID] = moment }
@@ -355,7 +378,7 @@ final class PracticeModel {
         }
         var record = bank.record
         update(&record)
-        bank = QuestionBank(record)
+        bank = QuestionBank(record, discussed: study.discussed)
         study.onAnswer()
         return true
     }

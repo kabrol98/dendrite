@@ -36,6 +36,18 @@ final class MockProvider: Transport {
     var editCheck: (inout [String: Any]) -> Void = { _ in }
     var editReview: (inout [String: Any]) -> Void = { _ in }
     var editPages: (inout [String]) -> Void = { _ in }
+    /// How the tutor replies in a session on gaps: `-demo -gap-replies twice`, for example.
+    var gapReplies = GapReplies.good
+    enum GapReplies: String {
+        case good
+        /// Every first reply is broken, and the second one is fine.
+        case once
+        /// Nothing usable ever comes. The rest are ways to be unusable.
+        case twice, long, claim, question
+        /// The plan's limit is reached, or nothing comes until she cancels.
+        case limit, slow
+    }
+    private var gapRequests = 0
     var respond: (URLRequest) async throws -> (Int, Data)? = { _ in nil }
     private(set) var requests: [URLRequest] = []
     private(set) var registered = 0
@@ -125,8 +137,12 @@ final class MockProvider: Transport {
             (status, chunks) = (code, [body])
         } else if scenario == .revoked {
             (status, chunks) = (401, [Self.json(["error": ["code": "subscription_sharing_invalid_user"]])])
-        } else if scenario == .rateLimit {
+        } else if scenario == .rateLimit || gapReplies == .limit && Self.formName(request)?.hasPrefix("gap_") == true {
             (status, chunks) = (429, [Self.json(["error": ["code": "subscription_sharing_usage_limit_exceeded"]])])
+        } else if let text = gapReply(to: request) {
+            if gapReplies == .slow { try await Task.sleep(for: .seconds(60)) }
+            chunks = [Self.event(["type": "response.output_text.delta", "delta": text])]
+            if scenario != .interruptedStream { chunks.append(Self.event(["type": "response.completed", "response": ["status": "completed"]])) }
         } else if let events = sessionEvents(for: request) {
             chunks = scenario == .interruptedStream ? Array(events.prefix(events.count / 2)) : events
         } else {
@@ -148,6 +164,42 @@ final class MockProvider: Transport {
             continuation.onTermination = { _ in task.cancel() }
         }
         return (Self.response(request, status), stream)
+    }
+
+    // MARK: Sessions on gaps
+
+    private static func formName(_ request: URLRequest) -> String? {
+        let body = (try? JSONSerialization.jsonObject(with: request.httpBody ?? Data())) as? [String: Any]
+        return ((body?["text"] as? [String: Any])?["format"] as? [String: Any])?["name"] as? String
+    }
+
+    /// A usable reply to each step. Its words say that it is a demo.
+    static func goodGapReply(_ name: String) -> [String: Any]? {
+        func idea(_ title: String, _ question: String) -> [String: Any] {
+            ["about": "missed_1", "title": title, "paragraphs": ["Demo idea. Start at the ten and count up by the other number, one step at a time.", "Each step adds exactly one. The last number you say is the sum."],
+             "another_way": "Demo idea, another way. Picture ten coins in a row. Put the other coins after them and count the whole row.", "question": question]
+        }
+        return switch name {
+        case "gap_opening": ["question": "Demo question from your tutor: what led you to that answer?", "quick_replies": ["I counted the ten twice", "I stopped counting too early", "I guessed"]]
+        case "gap_guess": ["guess": "It sounds like you counted the ten as the first step, so your sum came out one off."]
+        case "gap_ideas": ["ideas": [idea("Counting starts after the ten", "How would you add 3 to a row of 20 coins?"), idea("Each step adds one", "Why does counting a coin twice change the sum?")]]
+        case "gap_reply": ["reply": "Right: you start after the coins you already have. One thing is missing: each new coin counts once."]
+        case "gap_answer": ["reply": "Demo answer. Yes, the same works for any row: the coins you have stay as they are, and only the new ones are counted."]
+        default: nil
+        }
+    }
+
+    private func gapReply(to request: URLRequest) -> String? {
+        guard let name = Self.formName(request), var reply = Self.goodGapReply(name) else { return nil }
+        gapRequests += 1
+        switch gapReplies {
+        case .once where !gapRequests.isMultiple(of: 2), .twice: return "Sure! Here is the next step."
+        case .long: for key in reply.keys where reply[key] is String { reply[key] = String(repeating: "word ", count: 90) + "?" }
+        case .claim: for key in reply.keys where reply[key] is String { reply[key] = "You’ve mastered this topic. Ready?" }
+        case .question: for key in reply.keys where reply[key] is String { reply[key] = (reply[key] as! String) + " Does that help?" }
+        case .good, .once, .limit, .slow: break
+        }
+        return String(decoding: Self.json(reply), as: UTF8.self)
     }
 
     // MARK: Study sessions. Arithmetic, so nobody mistakes it for study material.

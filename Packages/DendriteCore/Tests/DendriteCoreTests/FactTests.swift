@@ -202,7 +202,7 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Se
         #expect(schedule(library).next(in: offer(schedule(library), noon(1, 3)), at: noon(1, 3))?.id == "t2", "one more card first")
         answer("t2", known, noon(1, 3))
         #expect(schedule(library).next(in: offer(schedule(library), noon(1, 4)), at: noon(1, 4))?.id == "r1", "ahead of new cards")
-        #expect(Set(offer(schedule(library), noon(1, 4)).due) == ["r1", "t1"] && schedule(library).waitingForRetry.map(\.id) == ["r1", "t1"])
+        #expect(Set(offer(schedule(library), noon(1, 4)).due) == ["r1", "t1"] && schedule(library).waitingForRetry(at: noon(1, 4)).map(\.id) == ["r1", "t1"])
         #expect(Set(offer(schedule(library), noon(2)).due) == ["r1", "t1", "r2", "t2"])
     }
 
@@ -258,12 +258,12 @@ private func library(typed: Int = 0, rated: Int = 0, extra: Int = 0, demoted: Se
         let library = try library(typed: 2)
         answer("t1", missed, noon(1))
         let before = record, missedPending = schedule(library).pending
-        #expect(schedule(library).claim(on: "t1") == nil && schedule(library).waitingForRetry.count == 1)
+        #expect(schedule(library).claim(on: "t1") == nil && schedule(library).waitingForRetry(at: noon(1, 4)).count == 1)
         let id = "t1 \(noon(1).millisecondsSince1970)"
         var isDone = record.setClaimed(true, id)
         #expect(isDone)
         let claimed = schedule(library)
-        #expect(claimed.waitingForRetry.isEmpty && claimed.claim(on: "t1") != nil && !claimed.pending[0].followsMiss)
+        #expect(claimed.waitingForRetry(at: noon(1, 4)).isEmpty && claimed.claim(on: "t1") != nil && !claimed.pending[0].followsMiss)
         #expect(claimed.results.typed == Tally() && claimed.results.rated == [.matched: 1] && claimed.results.core.correct == 1)
         #expect(offer(claimed, noon(1, 1)).due.isEmpty && offer(claimed, noon(2)).due == ["t1"])
         isDone = record.setClaimed(false, id)

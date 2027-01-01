@@ -93,6 +93,7 @@ public struct CardSchedule: Sendable {
     public let cards: RecallCards
     /// Answers to fact cards, and the student's marks.
     public private(set) var record: FactRecord
+    private let discussed: Discussions
     /// Every answer to any card, in the order given.
     public private(set) var answers: [FactReview] = []
     /// Reviews of every kind of card, since they are practiced in one round.
@@ -115,8 +116,8 @@ public struct CardSchedule: Sendable {
     /// When the latest answer in `history` was given, by the clock.
     private let historyEnd: Int64?
 
-    public init(cards: RecallCards, record: FactRecord = FactRecord(), history: StudyHistory = StudyHistory([])) {
-        (self.cards, self.record, self.history) = (cards, record, history)
+    public init(cards: RecallCards, record: FactRecord = FactRecord(), history: StudyHistory = StudyHistory([]), discussed: Discussions = Discussions()) {
+        (self.cards, self.record, self.history, self.discussed) = (cards, record, history, discussed)
         let others = history.cardAnswers
         historyEnd = others.map(\.moment.millisecondsSince1970).max()
         for answer in Self.joined(others, record.reviews) { _ = take(answer) }
@@ -129,7 +130,7 @@ public struct CardSchedule: Sendable {
         // By time it belongs before others, so everything after it changes.
         if let historyEnd, historyEnd > answer.moment.millisecondsSince1970 {
             record.reviews.append(answer)
-            self = CardSchedule(cards: cards, record: record, history: history)
+            self = CardSchedule(cards: cards, record: record, history: history, discussed: discussed)
             return
         }
         record.reviews.append(answer)
@@ -145,7 +146,7 @@ public struct CardSchedule: Sendable {
             firstAnswers.insert(answers.count)
             if let card = cards.card(answer.cardID), card.isCore { introductions.append((card.id, card.isStructure, answer.moment)) }
         }
-        if tracker.take(answer.review) { extraPractice.insert(answers.count) }
+        if !isNew && isAfterSeeing(answer) || tracker.take(answer.review) { extraPractice.insert(answers.count) }
         answers.append(answer)
         guard case .typed(_, isRight: true) = answer.response else { return isNew }
         return namedRight.insert(answer.cardID).inserted || isNew
@@ -175,6 +176,12 @@ public struct CardSchedule: Sendable {
         return joined + a + b
     }
 
+    /// A right answer to a card she had just gone over. It proves nothing, so the card's review stays as it was. The first answer
+    /// always counts, or the card would never come back.
+    private func isAfterSeeing(_ answer: FactReview) -> Bool {
+        answer.review.outcome == .success && isHeld(answer.cardID, at: answer.moment)
+    }
+
     private static func isScheduled(_ card: RecallCard, _ record: FactRecord, _ seen: Set<String>, met: Set<String>, _ right: Set<String>) -> Bool {
         if let fact = card.fact {
             return (fact.isCore || record.marks[.added]?[fact.id] != nil || (fact.wasCore && seen.contains(fact.id)))
@@ -196,6 +203,10 @@ public struct CardSchedule: Sendable {
     public func has(_ mark: FactMark, _ cardID: String) -> Bool { record.marks[mark]?[cardID] != nil }
     public func isSeen(_ cardID: String) -> Bool { seen.contains(cardID) }
     public func isScheduled(_ card: RecallCard) -> Bool { scheduledIDs.contains(card.id) }
+    /// She went over it today with its answer in view, so it waits until tomorrow. Its due date stays.
+    public func isHeld(_ cardID: String, at now: StudyMoment) -> Bool {
+        discussed.last(cardID, upTo: now).map { !TopicStrengths.isLaterDay(now, than: $0) } ?? false
+    }
     /// Started, and no longer core. It keeps coming up, but doesn't count as a core card.
     public func isKept(_ card: FactCard) -> Bool { card.wasCore && !card.isCore && seen.contains(card.id) }
 
@@ -236,7 +247,7 @@ public struct CardSchedule: Sendable {
                 return fits
             })
         }
-        let asked = Set(extra?.cards ?? [])
+        let asked = Set(extra?.cards ?? []), pending = pending.filter { !isHeld($0.cardID, at: now) }
         let retries = pending.filter { $0.isSameDayRetry(at: now) }.map(\.cardID), fresh = own.filter { isFromToday($0) || asked.contains($0) }
         let isDue = inOrder(pending.filter { !$0.isSameDayRetry(at: now) && $0.isReady(at: now) }, at: now, order)
         let kept = isDue.filter(asked.contains), due = isDue.filter { !asked.contains($0) }
@@ -331,7 +342,7 @@ public struct CardSchedule: Sendable {
     /// least useful. Another topic goes ahead when the last card was on this one. `nil` when only misses still waiting for
     /// other cards are left, or nothing.
     public func next(in offer: Offer, at now: StudyMoment) -> RecallCard? {
-        let ready = Set(pending.filter { $0.isReady(at: now) }.map(\.cardID)), due = offer.due.filter(ready.contains)
+        let ready = Set(pending.filter { $0.isReady(at: now) && !isHeld($0.cardID, at: now) }.map(\.cardID)), due = offer.due.filter(ready.contains)
         let last = answers.last.flatMap { card($0.cardID) }, first = Self.next(among: (due.isEmpty ? offer.new : due).compactMap(card), after: last)
         // With only such cards due, a new one goes between.
         if let last, let first, last.givesAway(first), let new = Self.next(among: offer.new.compactMap(card), after: last), !last.givesAway(new) { return new }
@@ -349,7 +360,9 @@ public struct CardSchedule: Sendable {
     }
 
     /// Missed cards waiting for others to come first.
-    public var waitingForRetry: [RecallCard] { pending.filter { $0.cardsUntilRetry != nil }.compactMap { card($0.cardID) } }
+    public func waitingForRetry(at now: StudyMoment) -> [RecallCard] {
+        pending.filter { $0.cardsUntilRetry != nil && !isHeld($0.cardID, at: now) }.compactMap { card($0.cardID) }
+    }
 
     /// In how many days each review is expected: 0 if it is offered today, otherwise when it is due, or the first day after
     /// that with time for it.
@@ -373,7 +386,7 @@ public struct CardSchedule: Sendable {
     /// Typed core facts and functional group cards that are due, not counting a miss from today that waits for its retry.
     /// Amino acids have goals of their own.
     public func typedDue(at now: StudyMoment) -> [String] {
-        pending.filter { $0.daysUntilDue(at: now) == 0 }.compactMap { card($0.cardID) }
+        pending.filter { $0.daysUntilDue(at: now) == 0 && !isHeld($0.cardID, at: now) }.compactMap { card($0.cardID) }
             .filter { card in if case .aminoAcid = card.kind { false } else { card.isCore && card.isTyped } }.map(\.id)
     }
 
@@ -382,7 +395,9 @@ public struct CardSchedule: Sendable {
     public func answeredRight(where counts: (StudyMoment) -> Bool) -> Set<String> {
         var (last, right) = ([String: StudyMoment](), Set<String>())
         for answer in answers {
-            let isFresh = last[answer.cardID].map { TopicStrengths.isLaterDay(answer.moment, than: $0) } ?? true
+            let isFresh = [last[answer.cardID], discussed.last(answer.cardID, upTo: answer.moment)].allSatisfy { seen in
+                seen.map { TopicStrengths.isLaterDay(answer.moment, than: $0) } ?? true
+            }
             last[answer.cardID] = answer.moment
             if isFresh, case .typed(_, isRight: true) = answer.response, counts(answer.moment) { right.insert(answer.cardID) }
         }

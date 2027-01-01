@@ -165,7 +165,7 @@ struct ProfileSheet: View {
                 Button("Disconnect", role: .destructive) { account.disconnect() }.disabled(!isIdle)
             }
         } header: { Text(account.mode == .mock ? "Connection (demo)" : "Connection") } footer: {
-            Text(ConnectionControls.note)
+            Text(ConnectionControls.note + " Working on your gaps sends what you missed only after you tap Share and start. In other chats, what’s sent is listed under the text field.")
         }
     }
 }
