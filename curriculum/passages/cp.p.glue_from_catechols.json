@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.glue_from_catechols",
+  "section": "CP",
+  "title": "A glue based on catechol groups",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_org_17_10",
+      "title": "Organic Chemistry: 17.10 Reactions of Phenols",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-10-reactions-of-phenols"
+    },
+    {
+      "id": "os_org_24_3",
+      "title": "Organic Chemistry: 24.3 Basicity of Amines",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-3-basicity-of-amines"
+    },
+    {
+      "id": "os_org_19_13",
+      "title": "Organic Chemistry: 19.13 Conjugate Nucleophilic Addition to α,β‑Unsaturated Aldehydes and Ketones",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-13-conjugate-nucleophilic-addition-to-a-b-unsaturated-aldehydes-and-ketones"
+    },
+    {
+      "id": "os_chem_17_1",
+      "title": "Chemistry 2e: 17.1 Review of Redox Chemistry",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-1-review-of-redox-chemistry"
+    },
+    {
+      "id": "os_org_17_2",
+      "title": "Organic Chemistry: 17.2 Properties of Alcohols and Phenols",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-2-properties-of-alcohols-and-phenols"
+    },
+    {
+      "id": "os_org_18_1",
+      "title": "Organic Chemistry: 18.1 Names and Properties of Ethers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/18-1-names-and-properties-of-ethers"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Few glues hold on a wet surface, because water already covers it. Chemists made a water-soluble polymer whose side chains end in a catechol, a benzene ring with two OH groups on neighboring carbons. Some of its other side chains end in an amine, RNH₂."
+    },
+    {
+      "kind": "text",
+      "text": "Sodium periodate was mixed in just before use. It quickly and completely oxidizes one catechol per periodate to an ortho-quinone, a ring with two neighboring C=O groups. Amines then add slowly to a ring carbon of the quinone, which joins two chains. Two small titanium disks, whose surface is an oxide, were glued together under water and left for a day. The force needed to pull them apart was measured (Figure 1). The researchers also noted where the joint had broken."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Strength of joints made under water. Error bars show the standard deviation of six joints",
+      "style": "bar",
+      "x": {
+        "label": "Periodate per catechol (mol/mol)"
+      },
+      "y": {
+        "label": "Strength",
+        "unit": "kPa",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Catechol polymer",
+          "points": [
+            {
+              "category": "0",
+              "y": 15,
+              "error": 3
+            },
+            {
+              "category": "0.25",
+              "y": 55,
+              "error": 6
+            },
+            {
+              "category": "0.5",
+              "y": 80,
+              "error": 8
+            },
+            {
+              "category": "0.75",
+              "y": 45,
+              "error": 6
+            },
+            {
+              "category": "1.0",
+              "y": 20,
+              "error": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "With 0 or 0.25 mol of periodate per mole of catechol, the glue itself tore, and both disks stayed covered. With 0.75 or 1.0 mol, the glue came away whole and left one disk bare. With 0.5 mol both kinds of failure were seen. In a separate test, a single chain without periodate was pulled off titanium oxide. This took several times more force than pulling off a chain whose catechols had all been oxidized."
+    },
+    {
+      "kind": "text",
+      "text": "A joint needs two things: the glue must hold on to the surface, and it must hold together. The authors propose that the two states of the ring do different jobs. They point out that a real surface also carries proteins and salts, which compete for binding. They did not test whether the glue keeps its strength beyond one day, when the quinones that remain may react further."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.glue_from_catechols.q1",
+      "topic": "phenols_and_quinones",
+      "subtopic": "Two roles of one ring",
+      "needs_passage": true,
+      "prompt": "Why is the joint weaker with 1.0 mol of periodate per mole of catechol than with 0.5 mol?",
+      "options": {
+        "a": "Most quinones are turned back into catechols",
+        "b": "Few links form between the polymer chains",
+        "c": "Most amines have been used to hold the titanium oxide",
+        "d": "Few catechols remain to hold the titanium oxide"
+      },
+      "key": "d",
+      "hint": "Where did the joint break with this much periodate? Which state of the ring holds the surface?",
+      "explanation": "With 1.0 mol the glue came away whole and left a disk bare, so its hold on the surface failed while the glue itself held together. Full oxidation turns every catechol into a quinone, and the test on single chains shows that oxidized chains hold titanium oxide much less strongly. Too few links between chains would make the glue tear, which is what happened with little or no periodate.",
+      "sources": [
+        "os_org_17_10"
+      ]
+    },
+    {
+      "id": "cp.p.glue_from_catechols.q2",
+      "topic": "phenols_and_quinones",
+      "subtopic": "Blocking the cross-linking reaction",
+      "needs_passage": true,
+      "prompt": "The polymer is treated so that every amine becomes an amide, RNHCOCH₃, and is then used with 0.5 mol of periodate per mole of catechol. What is the most likely result?",
+      "options": {
+        "a": "A weaker joint, in which the glue leaves one disk bare",
+        "b": "A stronger joint, in which the glue itself tears",
+        "c": "A weaker joint, in which the glue itself tears",
+        "d": "An equally strong joint, since periodate acts only on the catechols"
+      },
+      "key": "c",
+      "hint": "What does the amine do after periodate has acted? Can the nitrogen of an amide do the same?",
+      "explanation": "Chains are joined when an amine nitrogen uses its lone pair to attack a ring carbon of a quinone. In an amide that lone pair is delocalized into the C=O group, so the nitrogen is a poor nucleophile and few links form. Half of the catechols still hold the surface, so the weak point is the glue itself, as it was without periodate. Periodate does act only on the catechols, but the quinones it makes strengthen the glue only if something adds to them.",
+      "sources": [
+        "os_org_24_3",
+        "os_org_19_13"
+      ]
+    },
+    {
+      "id": "cp.p.glue_from_catechols.q3",
+      "topic": "stoichiometry",
+      "subtopic": "Undoing an oxidation",
+      "needs_passage": true,
+      "prompt": "For each mole of catechol in the polymer, a chemist adds 0.5 mol of periodate. Once all of it has reacted, but before any amines have added, the chemist stirs in 0.5 mol of a reducing agent per mole of original catechol. Each molecule of the reducing agent supplies two electrons. What strength is expected after a day?",
+      "options": {
+        "a": "About 15 kPa",
+        "b": "About 20 kPa",
+        "c": "About 55 kPa",
+        "d": "About 80 kPa"
+      },
+      "key": "a",
+      "hint": "How many electrons does each catechol lose when it becomes a quinone? What is left after the reducing agent has acted?",
+      "explanation": "A catechol loses two electrons and two protons when it becomes an ortho-quinone. Half of the catechols were oxidized, and 0.5 mol of a two-electron reducing agent per mole of original catechol turns all of these back. The polymer is then as it was without periodate, and that joint held 15 kPa (Figure 1). A strength of 55 kPa would be expected if half of the quinones were left. For the 20 kPa joint, all rings were oxidized before cross-linking, weakening surface adhesion.",
+      "sources": [
+        "os_org_17_10",
+        "os_chem_17_1"
+      ]
+    },
+    {
+      "id": "cp.p.glue_from_catechols.q4",
+      "topic": "phenols_and_quinones",
+      "subtopic": "Choosing a control polymer",
+      "needs_passage": false,
+      "prompt": "A polymer with catechol side groups (benzene rings with two neighboring OH groups) sticks to titanium oxide. A reader argues that the flat rings hold the surface and that the OH groups are not needed. Which test would best check this?",
+      "options": {
+        "a": "The catechol polymer, pulled from a surface of a different metal oxide",
+        "b": "A polymer in which both OH groups of each ring are replaced by OCH₃",
+        "c": "The catechol polymer, pulled from the surface at several speeds",
+        "d": "A polymer in which each ring and its OH groups are replaced by CH₃"
+      },
+      "key": "b",
+      "hint": "Which polymer keeps the feature the reader thinks is important and changes only the one in dispute?",
+      "explanation": "The test has to keep the ring and remove the OH groups. Replacing OH by OCH₃ leaves the benzene ring in place, but the groups can no longer give up a proton to bind the oxide or donate hydrogen bonds. If the hold stays strong, the OH groups aren't needed. If it is lost, they matter. Replacing the whole ring removes both features at once, so a weak hold would fit either view. Changing the pulling speed or the oxide leaves the polymer as it was.",
+      "sources": [
+        "os_org_17_2",
+        "os_org_18_1"
+      ]
+    }
+  ]
+}

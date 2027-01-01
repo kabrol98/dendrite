@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.switch_panel",
+  "section": "PS",
+  "title": "Following Spoken Steps at a Switch Panel",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_7_2",
+      "title": "Language, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/7-2-language"
+    },
+    {
+      "id": "os_psy_8_1",
+      "title": "How Memory Functions, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions"
+    },
+    {
+      "id": "wiki_sentence_processing",
+      "title": "Sentence processing, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sentence_processing"
+    },
+    {
+      "id": "wiki_pragmatics",
+      "title": "Pragmatics, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pragmatics"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Safety instructions often contain two steps that must be done in order. The same order can be put into words in several ways. In “After you press red, press blue,” the steps are heard in the order in which they must be done. In “Press blue after you press red,” they are heard in reverse."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers tested how well people follow such sentences. Forty-eight adults sat in front of a panel with six colored switches and carried out recorded instructions. Each instruction named two switches, and nothing except the sentence showed which came first. Half of the participants had spoken the language of the instructions since birth. The others had learned it as adults and had used it at work for at least five years. At the start, everyone explained correctly what “before” and “after” mean. Table 1 shows how often the instructions were carried out wrongly. In all four examples, red has to be pressed first."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Instructions carried out wrongly (%)",
+      "columns": [
+        "Form of the instruction",
+        "Spoken since birth",
+        "Learned as adults"
+      ],
+      "rows": [
+        [
+          "After you press red, press blue",
+          "4",
+          "8"
+        ],
+        [
+          "Press red before you press blue",
+          "4",
+          "8"
+        ],
+        [
+          "Before you press blue, press red",
+          "12",
+          "30"
+        ],
+        [
+          "Press blue after you press red",
+          "12",
+          "30"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "On reversed instructions, nearly all errors involved pressing the two named switches in the order in which people heard them."
+    },
+    {
+      "kind": "text",
+      "text": "In a second session, the participants who had spoken the language since birth did the task in two new ways. In one, they kept six digits in mind while they listened and had to repeat them after pressing the switches. Errors stayed at 4% when the steps were heard in order, but rose to 25% when they were heard in reverse. In the other, they had no digits to remember, and the sentence stayed on a screen until they had finished. Errors were then 4% when the steps were given in order and 5% when they were given in reverse."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers advised writers of instructions to think about the listener and not only about the facts. They pointed out that the sentences had all been short and that real alarms, noise and haste might change the results."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.switch_panel.q1",
+      "topic": "language",
+      "subtopic": "Word order and meaning",
+      "needs_passage": true,
+      "prompt": "Across the four forms of instruction, what best predicts how often people made errors?",
+      "options": {
+        "a": "Whether the sentence begins with the word “before” or “after”",
+        "b": "Whether the steps are named in the order in which they must be done",
+        "c": "Whether the switch that is pressed first is named in a main clause",
+        "d": "Whether the sentence uses the word “before” or the word “after”"
+      },
+      "key": "b",
+      "hint": "Sort the four forms in Table 1 into those with few errors and those with many. What does each pair share?",
+      "explanation": "The two forms with few errors name red first, and the two with many errors name blue first, while red always has to be pressed first. Each pair contains one sentence with “before” and one with “after,” and one that begins with that word and one that does not, so neither of these can be the reason. The main clause doesn't work either: red is in the main clause in one sentence of each pair.",
+      "sources": [
+        "os_psy_7_2"
+      ]
+    },
+    {
+      "id": "ps.p.switch_panel.q2",
+      "topic": "language",
+      "subtopic": "Proficiency and sentence form",
+      "needs_passage": true,
+      "prompt": "Naming the steps in reverse raised errors in both groups. By how many more percentage points did it raise them in people who had learned the language as adults?",
+      "options": {
+        "a": "4",
+        "b": "14",
+        "c": "18",
+        "d": "22"
+      },
+      "key": "b",
+      "hint": "Find the rise within each group first.",
+      "explanation": "In people who had spoken the language since birth, errors rose from 4% to 12%, or 8 points. In people who had learned it as adults, they rose from 8% to 30%, or 22 points. The difference is 14 points. Subtracting the two error rates for reversed steps gives 18, but that includes the gap of 4 points that was already there when the steps were named in order.",
+      "sources": [
+        "os_psy_7_2"
+      ]
+    },
+    {
+      "id": "ps.p.switch_panel.q3",
+      "topic": "language",
+      "subtopic": "Holding a sentence in mind",
+      "needs_passage": true,
+      "prompt": "Taken together, what do the two new tasks in the second session suggest about errors with reversed steps?",
+      "options": {
+        "a": "They arise when people have to remember the sentence while they reorder it",
+        "b": "They arise when people mix up the names of the switches in a sentence",
+        "c": "They arise because people are unsure what “before” and “after” mean",
+        "d": "They arise because the first part of a spoken sentence is hard to hear"
+      },
+      "key": "a",
+      "hint": "How did each new task change the gap between the two kinds of instruction?",
+      "explanation": "Six extra digits doubled the errors with reversed steps (12% to 25%), and a sentence that stayed in view almost removed them (5%). Steps named in order were hardly affected. So the trouble seems to lie in holding the words while working out the order. Everyone could explain “before” and “after.” Digits would not make the recording harder to hear, and people pressed the switches that had been named, only in the wrong order.",
+      "sources": [
+        "os_psy_8_1",
+        "wiki_sentence_processing"
+      ]
+    },
+    {
+      "id": "ps.p.switch_panel.q4",
+      "topic": "language",
+      "subtopic": "Meaning in context",
+      "needs_passage": false,
+      "prompt": "A visitor stops a clerk and asks, “Do you know where the station is?” The clerk understands every word, says “Yes, I do,” and goes back to work. Which aspect of language has the clerk failed to use?",
+      "options": {
+        "a": "Semantics",
+        "b": "Phonology",
+        "c": "Pragmatics",
+        "d": "Syntax"
+      },
+      "key": "c",
+      "hint": "Did the clerk misunderstand the sentence, or the reason for saying it?",
+      "explanation": "Pragmatics concerns how people use language in context. The visitor was making an indirect request for directions, and the clerk answered only the literal question. The clerk knew what the words meant (semantics), how they were arranged (syntax) and which sounds they contained (phonology), so none of those failed.",
+      "sources": [
+        "os_psy_7_2",
+        "wiki_pragmatics"
+      ]
+    }
+  ]
+}

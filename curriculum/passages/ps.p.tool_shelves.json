@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.tool_shelves",
+  "section": "PS",
+  "title": "Two Layouts for a Tool Store",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_8_3",
+      "title": "Problems with Memory, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/8-3-problems-with-memory"
+    },
+    {
+      "id": "os_psy_8_1",
+      "title": "How Memory Functions, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions"
+    },
+    {
+      "id": "wiki_interference_theory",
+      "title": "Interference theory, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Interference_theory"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "New workers at a large tool store have to learn which shelf holds each tool. When the store is rearranged, they have to learn again. Researchers studied what the second round of learning does to the first, and the reverse. They used a made-up store on a computer, which none of the 120 participants had seen before."
+    },
+    {
+      "kind": "text",
+      "text": "Participants were assigned by chance to four groups of 30. In the first hour, groups R, S and T learned layout 1, which gave the shelves of 24 tools. They studied it until they could name the shelves of 20 tools from memory. Group U solved number puzzles during this hour. In the second hour, group R learned layout 2, in which the same 24 tools were on new shelves. Group S learned the shelves of 24 different tools. Group T solved number puzzles. Group U learned the same layout as group R did in this hour. Everyone who learned a second set also stopped after naming 20 shelves, and the groups needed about the same time."
+    },
+    {
+      "kind": "text",
+      "text": "All of the participants came back the next day. For each set that they had learned, they were told which set was being tested and given the name of each tool, and had to produce its shelf from memory. Then those who had learned layout 1 had to pick each tool's shelf in that layout out of four that were shown. The three wrong shelves had never been used for that tool in either layout. Table 1 shows the average results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Average number correct out of 24 on the next day",
+      "columns": [
+        "Group",
+        "First set, from memory",
+        "First set, picked from four",
+        "Second set, from memory"
+      ],
+      "rows": [
+        [
+          "R",
+          "10",
+          "19",
+          "13"
+        ],
+        [
+          "S",
+          "16",
+          "19",
+          "18"
+        ],
+        [
+          "T",
+          "16",
+          "19",
+          "Not studied"
+        ],
+        [
+          "U",
+          "Not studied",
+          "Not studied",
+          "18"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Everyone in the study had slept for at least seven hours, and nobody had been told that there would be a test. When participants in group R gave a wrong shelf for layout 1, it was often the shelf that the same tool had in layout 2. They reported that two shelves sometimes came to mind for one tool, and that they could not tell which layout each belonged to. Participants in the other groups rarely said this."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.tool_shelves.q1",
+      "topic": "memory",
+      "subtopic": "Proactive and retroactive interference",
+      "needs_passage": true,
+      "prompt": "Which comparison in Table 1 measures how much older learning about a tool got in the way of newer learning about the same tool?",
+      "options": {
+        "a": "Groups R and T on the first set",
+        "b": "Groups R and U on the second set",
+        "c": "Groups S and U on the second set",
+        "d": "Groups S and T on the first set"
+      },
+      "key": "b",
+      "hint": "Which people learned new shelves for tools that they already knew? Who learned the same shelves without that history?",
+      "explanation": "Older learning that disrupts newer learning is proactive interference. Group R had learned other shelves for the same 24 tools before layout 2, and group U had not. They recalled 13 and 18 shelves from it. Group S had learned an earlier set too, but with different tools, so comparing it with group U does not test conflicting shelves. Comparing groups R and T on the first set (10 and 16) measures the reverse, retroactive interference.",
+      "sources": [
+        "os_psy_8_3"
+      ]
+    },
+    {
+      "id": "ps.p.tool_shelves.q2",
+      "topic": "memory",
+      "subtopic": "Storage and retrieval",
+      "needs_passage": true,
+      "prompt": "What do the two tests of the first set suggest about group R?",
+      "options": {
+        "a": "Its memories had faded faster than those of group T",
+        "b": "Layout 2 had erased most of layout 1 from storage",
+        "c": "It had learned layout 1 less well on the first day",
+        "d": "Much that it failed to produce was still stored"
+      },
+      "key": "d",
+      "hint": "Compare group R with group T on each of the two tests.",
+      "explanation": "From memory, group R produced far fewer shelves than group T (10 and 16). When the right shelf only had to be picked out, the groups did equally well (19). If layout 2 had erased the first set, or if it had faded faster, picking should have suffered too. So the memories were still there, and the difficulty lay in retrieving them. Both groups had learned 20 shelves on the first day.",
+      "sources": [
+        "os_psy_8_3",
+        "os_psy_8_1"
+      ]
+    },
+    {
+      "id": "ps.p.tool_shelves.q3",
+      "topic": "memory",
+      "subtopic": "When memories compete",
+      "needs_passage": true,
+      "prompt": "Groups R and S each learned a second set. What best explains why they did so differently on the first set when recalling it from memory?",
+      "options": {
+        "a": "Only group R had learned two shelves for the same tool",
+        "b": "Only group S had been free to rehearse in the second hour",
+        "c": "Only group S had learned layout 1 until it knew it well",
+        "d": "Only group R had spent the second hour on a hard task"
+      },
+      "key": "a",
+      "hint": "What was the same and what was different about the two second sets?",
+      "explanation": "Both groups learned 24 new shelves, to the same level and in about the same time. For group R, each tool became a cue for two shelves, and the wrong one often came to mind. For group S, the new tools did not share cues with the old ones, and it recalled as much as the group that solved puzzles (16). Both groups had been able to name 20 shelves of layout 1 on the first day, and neither was given a break in the second hour.",
+      "sources": [
+        "os_psy_8_3",
+        "wiki_interference_theory"
+      ]
+    },
+    {
+      "id": "ps.p.tool_shelves.q4",
+      "topic": "memory",
+      "subtopic": "Predicting interference",
+      "needs_passage": true,
+      "prompt": "Suppose that a new group learns layout 1 and then a second set in which 12 of the same tools have new shelves and the other 12 tools are all different ones. If interference acts separately on each tool, about how many shelves from layout 1 would the group recall on the next day?",
+      "options": {
+        "a": "8",
+        "b": "10",
+        "c": "13",
+        "d": "16"
+      },
+      "key": "c",
+      "hint": "Treat the 24 tools as two halves, and find a rate of recall for each.",
+      "explanation": "Half of the tools in layout 1 would be treated as they were in group R and half as they were in group S. Group R recalled 10 of 24, so 12 such tools should give about 5. Group S recalled 16 of 24, so the other 12 should give about 8. The total is about 13. The numbers 10 and 16 would apply if all of the tools, or none of them, had been moved.",
+      "sources": [
+        "os_psy_8_3"
+      ]
+    },
+    {
+      "id": "ps.p.tool_shelves.q5",
+      "topic": "memory",
+      "subtopic": "Comparing two kinds of interference",
+      "needs_passage": true,
+      "prompt": "For group R, about how many shelves did interference cost in each set when recalling from memory?",
+      "options": {
+        "a": "6 in the first set and 3 in the second",
+        "b": "6 in the first set and 5 in the second",
+        "c": "5 in the first set and 6 in the second",
+        "d": "9 in the first set and 5 in the second"
+      },
+      "key": "b",
+      "hint": "For each set, find a group that learned the same shelves without a conflicting set.",
+      "explanation": "For the first set, the right comparison is group T, which learned only layout 1: 16 − 10 = 6. For the second set, it is group U, which learned only layout 2: 18 − 13 = 5. So newer learning harmed older learning about as much as the reverse. The number 9 compares two kinds of test within group R (19 and 10), and 3 compares different sets (16 and 13).",
+      "sources": [
+        "os_psy_8_3"
+      ]
+    }
+  ]
+}

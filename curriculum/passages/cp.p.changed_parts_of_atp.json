@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.changed_parts_of_atp",
+  "section": "CP",
+  "title": "Testing which parts of ATP matter",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_org_28_1",
+      "title": "Organic Chemistry: 28.1 Nucleotides and Nucleic Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/28-1-nucleotides-and-nucleic-acids"
+    },
+    {
+      "id": "os_bio_6_4",
+      "title": "Biology 2e: 6.4 ATP: Adenosine Triphosphate",
+      "url": "https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate"
+    },
+    {
+      "id": "os_org_29_1",
+      "title": "Organic Chemistry: 29.1 An Overview of Metabolism and Biochemical Energy",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-1-an-overview-of-metabolism-and-biochemical-energy"
+    },
+    {
+      "id": "os_bio_6_5",
+      "title": "Biology 2e: 6.5 Enzymes",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "An enzyme from a mold moves a phosphate group from ATP to an OH group of a small alcohol. ATP is made up of adenine, the sugar ribose and a chain of three phosphates called α, β and γ, counted from the sugar. To learn what each part does, researchers tested compounds that differ from ATP in one place."
+    },
+    {
+      "kind": "text",
+      "text": "Analog C has a CH₂ group in place of the oxygen atom that bridges the β and γ phosphates. In dATP the OH group on carbon 2′ of the sugar is replaced by a hydrogen atom. GTP has guanine in place of adenine. ADP lacks the γ phosphate. For each compound the researchers measured the dissociation constant Kd, where a lower value means tighter binding. They also measured the rate of phosphate transfer with the enzyme saturated by the compound (Table 1). All solutions contained Mg²⁺ and an excess of the alcohol."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Binding to the enzyme and transfer of phosphate to the alcohol",
+      "columns": [
+        "Compound",
+        "Kd (µM)",
+        "Phosphate transferred (per s)"
+      ],
+      "rows": [
+        [
+          "ATP",
+          "20",
+          "48"
+        ],
+        [
+          "dATP",
+          "24",
+          "45"
+        ],
+        [
+          "GTP",
+          "900",
+          "6"
+        ],
+        [
+          "ADP",
+          "120",
+          "0"
+        ],
+        [
+          "Analog C",
+          "30",
+          "0"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Analog C was also mixed with ATP. It slowed the reaction, and adding more ATP restored the full rate, as expected if the two compete for one site. Both bind and leave much faster than phosphate is transferred, so binding stays at equilibrium during the reaction. After a day with the enzyme and the alcohol, all of the analog could be recovered unchanged."
+    },
+    {
+      "kind": "text",
+      "text": "A crystal of the enzyme with analog C and the alcohol showed the γ phosphate 3.2 Å from the OH group of the alcohol. The authors take this as a picture of the enzyme just before the transfer. They admit that the CH₂ group is slightly larger than an oxygen atom and can't accept a hydrogen bond, so the positions may not be exactly those of ATP."
+    },
+    {
+      "kind": "text",
+      "text": "They plan to test a further compound, analog D, in which the CH₂ group lies between the α and β phosphates and the oxygen between β and γ is kept."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.changed_parts_of_atp.q1",
+      "topic": "nucleotide_roles",
+      "subtopic": "Which part of ATP is recognized",
+      "needs_passage": true,
+      "prompt": "Of the three changes tested in dATP, GTP and analog C, which part of ATP does the enzyme depend on most for binding?",
+      "options": {
+        "a": "The base attached to the sugar",
+        "b": "The charge on the γ phosphate",
+        "c": "The OH group on carbon 2′ of the sugar",
+        "d": "The oxygen between the β and γ phosphates"
+      },
+      "key": "a",
+      "hint": "Which change raises Kd the most? What was changed in that compound?",
+      "explanation": "Changing adenine to guanine raises Kd from 20 to 900 µM, or 45-fold (Table 1). Removing the 2′ OH group gives 24 µM, and replacing the bridging oxygen gives 30 µM, both close to ATP. The loss of the whole γ phosphate in ADP weakens binding sixfold, but the three changes named here leave it in place. A low rate with analog C says nothing about how tightly it binds.",
+      "sources": [
+        "os_org_28_1",
+        "os_bio_6_4"
+      ]
+    },
+    {
+      "id": "cp.p.changed_parts_of_atp.q2",
+      "topic": "nucleotide_roles",
+      "subtopic": "The bond that is broken in transfer",
+      "needs_passage": true,
+      "prompt": "Why does analog C transfer no phosphate to the alcohol?",
+      "options": {
+        "a": "The bond that would have to break is P–C, and it can't be reached by the OH group of the alcohol",
+        "b": "Its γ phosphate lacks the negative charge that holds it in the enzyme",
+        "c": "Its γ phosphate has already moved to the enzyme and can't be released",
+        "d": "The bond that would have to break is P–C, and its carbon is a very poor leaving group"
+      },
+      "key": "d",
+      "hint": "Which atom leaves with the β phosphate when ATP gives up its γ phosphate?",
+      "explanation": "Transfer from ATP breaks the bond between the γ phosphorus and the bridging oxygen, and the electrons leave on an oxygen of ADP, where they are stabilized. In analog C that position is a carbon, which would have to leave with a negative charge. Its Kd shows that it binds well, and the crystal shows the γ phosphate next to the OH group, so reach isn't the problem. All of the analog was recovered unchanged, so no phosphate went to the enzyme.",
+      "sources": [
+        "os_bio_6_4",
+        "os_org_29_1"
+      ]
+    },
+    {
+      "id": "cp.p.changed_parts_of_atp.q3",
+      "topic": "enzymes",
+      "subtopic": "Two ligands share one site",
+      "needs_passage": true,
+      "prompt": "The enzyme is mixed with 20 µM free ATP and 30 µM free analog C. About what rate of transfer is expected, per second?",
+      "options": {
+        "a": "16",
+        "b": "19",
+        "c": "24",
+        "d": "48"
+      },
+      "key": "a",
+      "hint": "Compare each concentration with its Kd. Into how many states is the enzyme divided, and how large is each?",
+      "explanation": "Each compound is present at a concentration equal to its Kd, so empty enzyme, enzyme with ATP and enzyme with the analog occur in equal amounts. A third of the enzyme holds ATP, and 48 ÷ 3 = 16. Without the analog, half would hold ATP, and the rate would be 24. The value of 19 comes from the share of ATP in the total of 50 µM, 20 ÷ 50, which ignores the empty enzyme and the different values of Kd.",
+      "sources": [
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "cp.p.changed_parts_of_atp.q4",
+      "topic": "nucleotide_roles",
+      "subtopic": "Two ways to split ATP",
+      "needs_passage": true,
+      "prompt": "Analog D is tested with this enzyme and also with a different enzyme, which splits ATP into AMP and a pair of linked phosphates. If analog D binds well to both, what should be found?",
+      "options": {
+        "a": "It works with both enzymes",
+        "b": "It works with the first enzyme but not with the second",
+        "c": "It works with the second enzyme but not with the first",
+        "d": "It works with neither enzyme"
+      },
+      "key": "b",
+      "hint": "Between which two phosphates does each enzyme break the chain?",
+      "explanation": "The enzyme in the passage breaks the chain between β and γ, and analog D keeps the oxygen there, so the γ phosphate can still be moved. Making AMP and a linked pair of phosphates means breaking the chain between α and β. In analog D that link is a P–C bond, which doesn't break. Analog C would give the opposite pattern. Assuming that any CH₂ group blocks every reaction of ATP overlooks where it lies.",
+      "sources": [
+        "os_bio_6_4",
+        "os_org_29_1"
+      ]
+    }
+  ]
+}
